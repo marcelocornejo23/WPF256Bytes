@@ -28,9 +28,10 @@ namespace AppDRO
             _oEntContext = new EdlERP.Deudores.rfAccount();
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE EMISION" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE FECHA DE VTO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE HISTORICO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN CUENTA CORRIENTE" });
             ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN GENERAL" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES PENDIENTE HISTORICO" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DEUDORES RESUMEN GENERAL HISTORICO" });
             ReportOrders = "CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
             ReportGroups = "CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
             InitializeComponent();
@@ -42,9 +43,9 @@ namespace AppDRO
             EdlERP.Deudores.rfAccount obj = (EdlERP.Deudores.rfAccount)_oEntContext;
             obj.DateIni = DateTime.ParseExact("20010101", "yyyyMMdd", null);
             obj.DateEnd = DateTime.Now;
-            bool GroupIsEnabled = obj.Report == 4 ? true : false;
-            bool OrderIsEnabled = obj.Report == 4 ? false : true;
-            DateIni.IsEnabled = obj.Report == 4 ? false : true;
+            bool GroupIsEnabled = obj.Report == 3 || obj.Report == 5 ? true : false;
+            bool OrderIsEnabled = obj.Report == 3 || obj.Report == 5 ? false : true;
+            DateIni.IsEnabled = obj.Report == 3 || obj.Report == 5 ? false : true;
             DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
             if (dpParent != null)
             {
@@ -80,80 +81,10 @@ namespace AppDRO
                 decimal AmountSum = 0;
                 switch (obj.Report)
                 {
-                    case 1:
-                        #region AccountExp
-                        List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(0, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
-                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
-                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
-                        switch (obj.Orders)
-                        {
-                            case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
-                                break;
-                            case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.SPersonName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
-                                break;
-                            case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
-                                break;
-                            case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
-                                break;
-                        }
-                        AppERP.Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable dt0 = new AppERP.Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable();
-                        foreach (EdlERP.Deudores.rpAccountPen item in SortedList0)
-                        {
-                            string grupo = "";
-                            switch (obj.Orders)
-                            {
-                                case 1:
-                                    grupo = item.InvTypeName;
-                                    break;
-                                case 2:
-                                    grupo = item.SPersonName;
-                                    break;
-                                case 3:
-                                    grupo = item.CustTypeName;
-                                    break;
-                                case 4:
-                                    grupo = item.ProvinceName;
-                                    break;
-                            }
-                            if (EntityID != item.CustomerID)
-                            {
-                                EntityID = item.CustomerID;
-                                AmountSum = 0;
-                            }
-                            AmountSum += item.AmountDeu;
-                            dt0.AdddtAccountsPenRow(item.DocDate,
-                                item.Doc,
-                                item.Note,
-                                item.ExpDate,
-                                item.ExpDays,
-                                Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
-                                item.CustomerName,
-                                item.CityName,
-                                item.ProvCode,
-                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
-                                item.SubAccount,
-                                item.AmountDoc,
-                                item.AmountPay,
-                                item.AmountFin,
-                                item.AmountDeu,
-                                AmountSum,
-                                grupo);
-                        }
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
-                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
-                        FormRep.BuildReport(new Reports.Deudores.rpSAccountExp(), dt0, oCF);
-                        break;
-                    #endregion
                     case 0:
-                    case 2:
+                    case 4:
                         #region AccountPen
-                        List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(1, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
+                        List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz.RepAccountsPen(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
@@ -221,9 +152,79 @@ namespace AppDRO
                         FormRep.BuildReport(new Reports.Deudores.rpSAccountPen(), dt1, oCF);
                         break;
                     #endregion
-                    case 3:
+                    case 1:
+                        #region AccountExp
+                        List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
+                            obj.GroupID, obj.CustTypeID, obj.ProvinceID,
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                        switch (obj.Orders)
+                        {
+                            case 1:
+                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                break;
+                            case 2:
+                                SortedList0 = oCol0.OrderBy(x => x.SPersonName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                break;
+                            case 3:
+                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                break;
+                            case 4:
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                break;
+                        }
+                        AppERP.Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable dt0 = new AppERP.Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable();
+                        foreach (EdlERP.Deudores.rpAccountPen item in SortedList0)
+                        {
+                            string grupo = "";
+                            switch (obj.Orders)
+                            {
+                                case 1:
+                                    grupo = item.InvTypeName;
+                                    break;
+                                case 2:
+                                    grupo = item.SPersonName;
+                                    break;
+                                case 3:
+                                    grupo = item.CustTypeName;
+                                    break;
+                                case 4:
+                                    grupo = item.ProvinceName;
+                                    break;
+                            }
+                            if (EntityID != item.CustomerID)
+                            {
+                                EntityID = item.CustomerID;
+                                AmountSum = 0;
+                            }
+                            AmountSum += item.AmountDeu;
+                            dt0.AdddtAccountsPenRow(item.DocDate,
+                                item.Doc,
+                                item.Note,
+                                item.ExpDate,
+                                item.ExpDays,
+                                Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
+                                item.CustomerName,
+                                item.CityName,
+                                item.ProvCode,
+                                Wpf256.BaseHelper.StrZero(item.CustInvID, 5, true),
+                                item.SubAccount,
+                                item.AmountDoc,
+                                item.AmountPay,
+                                item.AmountFin,
+                                item.AmountDeu,
+                                AmountSum,
+                                grupo);
+                        }
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
+                        oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
+                        FormRep.BuildReport(new Reports.Deudores.rpSAccountExp(), dt0, oCF);
+                        break;
+                    #endregion
+                    case 2:
                         #region AccountBal
-                        List<EdlERP.Deudores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.CustomerID, obj.InvTypeID, obj.SPersonID,
+                        List<EdlERP.Deudores.rpAccountBal> oCol3 = oBiz.RepAccountsBal(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList3 = oCol3.OrderBy(x => x.CustomerName).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.Doc);
@@ -286,10 +287,11 @@ namespace AppDRO
                         FormRep.BuildReport(new AppERP.Reports.Deudores.rpSAccountBal(), dt3, oCF);
                         break;
                     #endregion
-                    case 4:
+                    case 3:
+                    case 5:
                         #region AccountSum
                         int decimals = 2;
-                        List<EdlERP.Deudores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.CustomerID, obj.InvTypeID, obj.SPersonID,
+                        List<EdlERP.Deudores.rpAccountSum> oCol4 = oBiz.RepAccountsSum(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList4 = oCol4.Select(x => new EdlERP.General.rpSummary
