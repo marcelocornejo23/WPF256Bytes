@@ -49,6 +49,8 @@ GO
 Create Procedure [acc].[uspRepSubDiariosL]
 (
 	@SubDiaID int,
+	@EntryIni int,@EntryEnd int,
+	@EntDesc varchar(100), @AccountID char(7),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -66,6 +68,9 @@ Begin
 			Where (a.SubDiaID=@SubDiaID Or @SubDiaID=0) and
 				a.EntDate>=@DateIni and a.EntDate<dateadd(dd,1,@DateEnd)
 				and a.StdID<>'A'
+				and (@EntryEnd=0 or (a.EntryID>=@EntryIni and a.EntryID<=@EntryEnd))
+				and (len(rtrim(@EntDesc))=0 or a.EntDesc Like @EntDesc+'%')
+				and (len(rtrim(@AccountID))=0 or b.AccountID=@AccountID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

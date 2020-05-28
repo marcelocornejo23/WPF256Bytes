@@ -17,7 +17,7 @@ namespace BrlERP
             try
             {
                 DalERP.daRepEntries oDal = new DalERP.daRepEntries();
-                DataTable dt = oDal.RepSubDiarios(Report, SubDiaID,
+                DataTable dt = oDal.RepSubDiariosR(Report, SubDiaID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -42,13 +42,17 @@ namespace BrlERP
 
         #region RepSubDiariosL
         public List<EdlERP.rpSubDiariosL> RepSubDiariosL(int Report, int SubDiaID,
+            int EntryIni, int EntryEnd, string EntDesc, string AccountID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpSubDiariosL> oCollection = new List<EdlERP.rpSubDiariosL>();
             try
             {
                 DalERP.daRepEntries oDal = new DalERP.daRepEntries();
-                DataTable dt = oDal.RepSubDiarios(Report, SubDiaID,
+                DataTable dt = oDal.RepSubDiariosL(Report, SubDiaID,
+                    EntryIni, EntryEnd,
+                    String.IsNullOrEmpty(EntDesc) ? "" : EntDesc,
+                    String.IsNullOrEmpty(AccountID) ? "" : AccountID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -98,7 +102,7 @@ namespace BrlERP
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     decimal Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDeb = Amount > 0 ? Amount : 0;
-                    oEntity.AmountHab = Amount < 0 ? Amount*-1 : 0;
+                    oEntity.AmountHab = Amount < 0 ? Amount * -1 : 0;
                     oCollection.Add(oEntity);
                 }
             }

@@ -42,10 +42,22 @@ namespace AppERP
             switch (obj.Report)
             {
                 case 0:
+                    SubDiaID.IsEnabled = true;
+                    AccIniID.IsEnabled = false;
+                    AccEndID.IsEnabled = false;
+                    EntryIni.IsEnabled = false;
+                    EntryEnd.IsEnabled = false;
+                    AccountID.IsEnabled = false;
+                    EntDesc.IsEnabled = false;
+                    break;
                 case 1:
                     SubDiaID.IsEnabled = true;
                     AccIniID.IsEnabled = false;
                     AccEndID.IsEnabled = false;
+                    EntryIni.IsEnabled = true;
+                    EntryEnd.IsEnabled = true;
+                    AccountID.IsEnabled = true;
+                    EntDesc.IsEnabled = true;
                     break;
                 case 2:
                 case 3:
@@ -53,13 +65,27 @@ namespace AppERP
                     SubDiaID.IsEnabled = false;
                     AccIniID.IsEnabled = true;
                     AccEndID.IsEnabled = true;
+                    EntryIni.IsEnabled = false;
+                    EntryEnd.IsEnabled = false;
+                    AccountID.IsEnabled = false;
+                    EntDesc.IsEnabled = false;
                     break;
                 case 5:
                     SubDiaID.IsEnabled = false;
                     AccIniID.IsEnabled = false;
                     AccEndID.IsEnabled = false;
+                    EntryIni.IsEnabled = false;
+                    EntryEnd.IsEnabled = false;
+                    AccountID.IsEnabled = false;
+                    EntDesc.IsEnabled = false;
                     break;
             }
+            EntryIni.Visibility = obj.Report == 1 ? Visibility.Visible : Visibility.Collapsed;
+            EntryEnd.Visibility = obj.Report == 1 ? Visibility.Visible : Visibility.Collapsed;
+            AccountID.Visibility = obj.Report == 1 ? Visibility.Visible : Visibility.Collapsed;
+            EntDesc.Visibility = obj.Report == 1 ? Visibility.Visible : Visibility.Collapsed;
+            AccIniID.Visibility = obj.Report == 1 ? Visibility.Collapsed : Visibility.Visible;
+            AccEndID.Visibility = obj.Report == 1 ? Visibility.Collapsed : Visibility.Visible;
         }
         #endregion
 
@@ -88,7 +114,7 @@ namespace AppERP
                     #endregion
                     case 1:
                         #region SubDiario Listado
-                        List<EdlERP.rpSubDiariosL> oCol1 = oBiz.RepSubDiariosL(obj.Report, obj.SubDiaID,
+                        List<EdlERP.rpSubDiariosL> oCol1 = oBiz.RepSubDiariosL(obj.Report, obj.SubDiaID, obj.EntryIni, obj.EntryEnd, obj.EntDesc, obj.AccountID, 
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.SubDiaID).ThenBy(x => x.EntDate).ThenBy(x => x.EntryID).ThenByDescending(x => x.IsDebit).ThenBy(x => x.AccountID);
                         Reports.Contabilidad.dsRepContabilidad.dtSubdiarioListadoDataTable dt1 = new Reports.Contabilidad.dsRepContabilidad.dtSubdiarioListadoDataTable();

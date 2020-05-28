@@ -182,6 +182,10 @@ namespace EdlERP
     {
         private string _acciniid = "";
         private string _accendid = "";
+        private int _EntryIni;
+        private int _EntryEnd;
+        private string _entdesc = "";
+        private string _accountid = "";
         public int SubDiaID { get; set; }
         public string AccIniID
         {
@@ -192,6 +196,26 @@ namespace EdlERP
         {
             get { return _accendid; }
             set { _accendid = value; RaisePropertyChanged("AccEndID"); }
+        }
+        public int EntryIni
+        {
+            get { return _EntryIni; }
+            set { _EntryIni = value; RaisePropertyChanged("EntryIni"); }
+        }
+        public int EntryEnd
+        {
+            get { return _EntryEnd; }
+            set { _EntryEnd = value; RaisePropertyChanged("EntryEnd"); }
+        }
+        public string EntDesc
+        {
+            get { return _entdesc; }
+            set { _entdesc = value; RaisePropertyChanged("EntDesc"); }
+        }
+        public string AccountID
+        {
+            get { return _accountid; }
+            set { _accountid = value; RaisePropertyChanged("AccountID"); }
         }
     }
     #endregion
