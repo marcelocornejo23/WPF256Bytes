@@ -227,7 +227,7 @@
                 Height="20" PopPlacementMode="Top"                                    
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccButton x:Name="btnSetDate"  
-                Content="CORREGIR" ToolTip="Correcion"         
+                Content="CORREGIR" ToolTip="Correccion"         
                 Width="90" Margin="80,0,15,0" IsEnabled="False"
                 Click="btnSetDate_Click" Height="20"
                 Style="{DynamicResource ButtonStyle}"/>

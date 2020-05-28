@@ -303,9 +303,14 @@
                     <cc:ccLblTextBox Grid.Row="0" x:Name="NoteHeader" 
                         valBinding="True" cntMargin="0,0,0,0"
                         lblWidth="25" Key="Obs:"
-                        valWidth="400" txtHeight="20"          
+                        valWidth="300" txtHeight="20"          
                         Style="{DynamicResource genNoteStyle}"
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <cc:ccButton Grid.Row="0" x:Name="btnSetDate"  
+                    Content="CORREGIR" ToolTip="Correccion"         
+                    Width="90" Margin="170,-4,15,0" IsEnabled="False"
+                    Click="btnSetDate_Click" Height="20"
+                    Style="{DynamicResource ButtonStyle}"/>
                     <cc:ccPopupExpander Grid.Row="0"
                         CntMain="AppERP.cnTotFAmountDoc,AppERP"     
                         CntChild="AppERP.cnTotFAmountDet,AppERP"         

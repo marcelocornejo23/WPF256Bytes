@@ -111,7 +111,7 @@
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccButton Grid.Row="0" x:Name="btnSetDate"  
-                    Content="CORREGIR" ToolTip="Correcion"         
+                    Content="CORREGIR" ToolTip="Correccion"         
                     Width="90" Margin="155,-4,15,0" IsEnabled="False"
                     Click="btnSetDate_Click" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>

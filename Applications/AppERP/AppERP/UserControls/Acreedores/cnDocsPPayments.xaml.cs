@@ -77,17 +77,25 @@ namespace AppERP
             {
                 ParEntity((EdlERP.cmSupplier)obj.Entity);
             }
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                btnSetDate.IsEnabled = true;
+            }
         }
         public override void SetParameters()
         {
             try
             {
+                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
                     BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                obj.ValDateMin = par.ValDateMin;
+                obj.ValDateMax = par.ValDateMax;
+                btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             }
             catch (Exception ex)
             {
@@ -333,38 +341,59 @@ namespace AppERP
                 EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
                 obj.SetTotal();
                 obj.InvoicesRaise();
-                if (obj.Amount == 0 & obj.SumAmountDeb == 0)
-                    RetVal = "NO HA INGRESADO NINGUN VALOR, NI CANCELADO NINGUN COMPROBANTE";
-                else
+
+                foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
                 {
-                    if (obj.SumAmountPag > obj.Amount)
-                        RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
+                    if (item.CheckDate.Year != obj.ValDateMax.Year)
+                    {
+                        RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.CheckDate.Year.ToString() + ")";
+                        break;
+                    }
+                }
+                foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+                {
+                    if (item.DocDate.Year != obj.ValDateMax.Year)
+                    {
+                        RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.DocDate.Year.ToString() + ")";
+                        break;
+                    }
+                }
+
+                if (string.IsNullOrWhiteSpace(RetVal))
+                {
+                    if (obj.Amount == 0 & obj.SumAmountDeb == 0)
+                        RetVal = "NO HA INGRESADO NINGUN VALOR, NI CANCELADO NINGUN COMPROBANTE";
                     else
                     {
-                        if (obj.Amount == 0 & obj.SumAmountDeb != obj.SumAmountCre)
-                        {
-                            RetVal = "NO COINCIDE LA SUMA DE DEBITOS CON LA DE CREDITOS";
-                        }
+                        if (obj.SumAmountPag > obj.Amount)
+                            RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
                         else
                         {
-                            if (obj.Amount == 0)
+                            if (obj.Amount == 0 & obj.SumAmountDeb != obj.SumAmountCre)
                             {
-                                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                    "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
-                                {
-                                    RetVal = "NODIALOG";
-                                }
+                                RetVal = "NO COINCIDE LA SUMA DE DEBITOS CON LA DE CREDITOS";
                             }
                             else
                             {
-                                if (obj.Amount > obj.SumAmountPag)
+                                if (obj.Amount == 0)
                                 {
-                                    string saldo = obj.AmountDif.ToString("0.00").Trim();
                                     if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                        "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
-                                        saldo) == MessageBoxResult.No)
+                                        "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
                                     {
                                         RetVal = "NODIALOG";
+                                    }
+                                }
+                                else
+                                {
+                                    if (obj.Amount > obj.SumAmountPag)
+                                    {
+                                        string saldo = obj.AmountDif.ToString("0.00").Trim();
+                                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                            "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
+                                            saldo) == MessageBoxResult.No)
+                                        {
+                                            RetVal = "NODIALOG";
+                                        }
                                     }
                                 }
                             }
@@ -648,6 +677,27 @@ namespace AppERP
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region btnSetDate
+        private void btnSetDate_Click(object sender, RoutedEventArgs e)
+        {
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
+            {
+                if (item.CheckDate.Year != obj.ValDateMax.Year)
+                {
+                    item.CheckDate = new DateTime(obj.ValDateMax.Year, item.CheckDate.Month, item.CheckDate.Day);
+                }
+            }
+            foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+            {
+                if (item.DocDate.Year != obj.ValDateMax.Year)
+                {
+                    item.DocDate = new DateTime(obj.ValDateMax.Year, item.DocDate.Month, item.DocDate.Day);
+                }
             }
         }
         #endregion

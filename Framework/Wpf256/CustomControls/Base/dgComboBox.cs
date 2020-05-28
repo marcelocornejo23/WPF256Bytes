@@ -853,7 +853,7 @@ namespace Wpf256.CustomControls
                                 }
                                 else
                                 {
-                                    //CORRECION. SIEMPRE DEBE ACTUALIZAR LA LISTA A MEDIDA QUE SE VA TECLEANDO
+                                    //Correccion. SIEMPRE DEBE ACTUALIZAR LA LISTA A MEDIDA QUE SE VA TECLEANDO
                                     //NO SOLO POR SI LA BUSQUEDA CONTIENE MAS ITEMS QUE EL MAXIMO DE 30 Y
                                     //POR LO TANTO SE ACTUALIZA PARA MOSTRAR LOS 30 PROXIMOS ITEMS POSIBLE
                                     //SINO QUE TAMBIEN PARA DEJAR LA LISTA VACIA SI EL NUEVO CARACTER HACE QUE
