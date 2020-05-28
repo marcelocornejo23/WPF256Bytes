@@ -21,17 +21,22 @@ namespace DalERP.Acreedores
                 switch (Report)
                 {
                     case 0:
-                        SpName = "[pur].[uspRepAccountsExp]";
-                        break;
-                    case 1:
-                    case 2:
                         SpName = "[pur].[uspRepAccountsPen]";
                         break;
-                    case 3:
+                    case 1:
+                        SpName = "[pur].[uspRepAccountsExp]";
+                        break;
+                    case 2:
                         SpName = "[pur].[uspRepAccountsBal]";
                         break;
-                    case 4:
+                    case 3:
                         SpName = "[pur].[uspRepAccountsSum]";
+                        break;
+                    case 4:
+                        SpName = "[pur].[uspRepAccountsHis]";
+                        break;
+                    case 5:
+                        SpName = "[pur].[uspRepAccountsSuh]";
                         break;
                 }
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
@@ -43,7 +48,7 @@ namespace DalERP.Acreedores
                 oCmd.Parameters.Add("@GroupID", SqlDbType.Int).Value = GroupID;
                 oCmd.Parameters.Add("@SuppTypeID", SqlDbType.TinyInt).Value = SuppTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.TinyInt).Value = ProvinceID;
-                if (Report != 4)
+                if (Report == 0 || Report == 1 || Report == 2 || Report == 4)
                     oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

@@ -58,7 +58,7 @@ namespace BrlERP.Deudores
         #endregion
 
         #region RepAccountsBal
-        public List<EdlERP.Deudores.rpAccountBal> RepAccountsBal(
+        public List<EdlERP.Deudores.rpAccountBal> RepAccountsBal(int RepType,
             int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID,
             int ProvinceID,DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -66,7 +66,7 @@ namespace BrlERP.Deudores
             try
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
-                DataTable dt = oDal.RepData(3, CustomerID, InvTypeID, SPersonID,
+                DataTable dt = oDal.RepData(RepType, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -100,7 +100,7 @@ namespace BrlERP.Deudores
         #endregion
 
         #region RepAccountsSum
-        public List<EdlERP.Deudores.rpAccountSum> RepAccountsSum(
+        public List<EdlERP.Deudores.rpAccountSum> RepAccountsSum(int RepType,
             int CustomerID, int InvTypeID, int SPersonID, int GroupID, int CustTypeID, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -108,7 +108,7 @@ namespace BrlERP.Deudores
             try
             {
                 DalERP.Deudores.daRepAccounts oDal = new DalERP.Deudores.daRepAccounts();
-                DataTable dt = oDal.RepData(4, CustomerID, InvTypeID, SPersonID,
+                DataTable dt = oDal.RepData(RepType, CustomerID, InvTypeID, SPersonID,
                     GroupID, CustTypeID, ProvinceID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
