@@ -84,8 +84,9 @@ Begin
 						Left Outer Join Deleted d On i.UserID=d.UserID
 						Left Outer Join [sal].[GroupAccess] b On b.UserGroupID=i.UserGroupID
 							and b.UserProfileID=i.UserProfileID	
-						Where i.UserGroupID<>d.UserGroupID or 
-							i.UserProfileID<>d.UserProfileID
+						Where b.GroupName is not null and
+							(i.UserGroupID<>d.UserGroupID or 
+							i.UserProfileID<>d.UserProfileID)
 				Delete From [pur].[UserAccess] 
 					Where UserName In (Select i.UserName
 						From Inserted i
@@ -99,8 +100,9 @@ Begin
 						Left Outer Join Deleted d On i.UserID=d.UserID
 						Left Outer Join [pur].[GroupAccess] b On b.UserGroupID=i.UserGroupID
 							and b.UserProfileID=i.UserProfileID	
-						Where i.UserGroupID<>d.UserGroupID or 
-							i.UserProfileID<>d.UserProfileID
+						Where b.GroupName is not null and
+							(i.UserGroupID<>d.UserGroupID or 
+							i.UserProfileID<>d.UserProfileID)
 				Delete From [fin].[UserAccess] 
 					Where UserName In (Select i.UserName
 						From Inserted i
@@ -114,8 +116,9 @@ Begin
 						Left Outer Join Deleted d On i.UserID=d.UserID
 						Left Outer Join [fin].[GroupAccess] b On b.UserGroupID=i.UserGroupID
 							and b.UserProfileID=i.UserProfileID	
-						Where i.UserGroupID<>d.UserGroupID or 
-							i.UserProfileID<>d.UserProfileID
+						Where b.GroupName is not null and
+							(i.UserGroupID<>d.UserGroupID or 
+							i.UserProfileID<>d.UserProfileID)
 			End
 	End Try
 	Begin Catch
