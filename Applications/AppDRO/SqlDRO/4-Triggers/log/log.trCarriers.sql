@@ -12,8 +12,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [log].[CarrierZones]
-			(Name,Active,ZonDefault,CarrierID,PickupTime,UpdUser,UpdDate)
-			Select 'GENERAL',1,1,CarrierID,PickupTime,CreUser,CreDate
+			(Name,Active,ZonDefault,CarrierID,UpdUser,UpdDate)
+			Select 'GENERAL',1,1,CarrierID,CreUser,CreDate
 				From Inserted
 				Where CarrierID<998
 	End Try

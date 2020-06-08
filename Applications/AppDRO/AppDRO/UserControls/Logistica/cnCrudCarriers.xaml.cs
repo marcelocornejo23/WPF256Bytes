@@ -157,7 +157,6 @@ namespace AppDRO
                     ctrEn++;
                     Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
                 }
-                dgp.IsReadOnly = dgp.RowDetailVisible;
             }
             catch { }
         }
@@ -166,46 +165,50 @@ namespace AppDRO
         #region dtgCarrierZones_SelectionChanged
         private void dtgCarrierZones_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            dtgSetControls();
+            //dtgSetControls();
         }
         private void dtgSetControls()
         {
             EdlDRO.cmCrudCarrier obj = (EdlDRO.cmCrudCarrier)_oEntContext;
-            foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(dtgCarrierZones))
+            foreach (Grid grd in Wpf256.ControlsHelper.FindVisualChildren<Grid>(dtgCarrierZones))
             {
-                ctrl.SetLblForeground(ctrl.lblForeground);
-                string tooltip = null;
-                string ctrlname = ctrl.Name.ToLower();
-                if (TabIsReadOnly)
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(grd))
                 {
-                    ctrl.IsEnabled = false;
-                }
-                else
-                {
-                    if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
+                    TabIsReadOnly = false;
+                    ctrl.SetLblForeground(ctrl.lblForeground);
+                    string tooltip = null;
+                    string ctrlname = ctrl.Name.ToLower();
+                    if (TabIsReadOnly)
                     {
-                        ctrl.IsEnabled = true;
+                        ctrl.IsEnabled = false;
                     }
-                    if (ctrl.IsEnabled)
+                    else
                     {
-                        tooltip = "";
                         if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
                         {
-                            if (ctrl.cntIsRequired)
+                            ctrl.IsEnabled = true;
+                        }
+                        if (ctrl.IsEnabled)
+                        {
+                            tooltip = "";
+                            if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
                             {
-                                ctrl.SetLblForeground(Brushes.Red);
-                                tooltip = "Este Campo es Obligatorio";
+                                if (ctrl.cntIsRequired)
+                                {
+                                    ctrl.SetLblForeground(Brushes.Red);
+                                    tooltip = "Este Campo es Obligatorio";
+                                }
+                            }
+                            if (!String.IsNullOrEmpty(ctrl.cntTipNote))
+                            {
+                                if (tooltip.Length > 0)
+                                    tooltip = tooltip + Environment.NewLine;
+                                tooltip = tooltip + ctrl.cntTipNote;
                             }
                         }
-                        if (!String.IsNullOrEmpty(ctrl.cntTipNote))
-                        {
-                            if (tooltip.Length > 0)
-                                tooltip = tooltip + Environment.NewLine;
-                            tooltip = tooltip + ctrl.cntTipNote;
-                        }
                     }
+                    ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
                 }
-                ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
             }
         }
         #endregion

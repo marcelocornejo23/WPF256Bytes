@@ -70,9 +70,8 @@ namespace AppDRO
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
-            obj.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
-            obj.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
-            obj.CarrierSignDispatchNotes = CarrierID.oEntity.SignDispatchNotes;
+            //obj.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
+            //obj.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
         }
         #endregion
 

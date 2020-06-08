@@ -222,10 +222,7 @@ namespace AppDRO
                 oEntity.ProvCode = EntityID == 0 ? "" : val._oItems[Index].ValStr7.ToString();
                 oEntity.OwnCarrier = EntityID == 0 ? false : val._oItems[Index].ValStr8.ToString() == "X" ? true : false;
                 oEntity.DirDispatch = EntityID == 0 ? false : val._oItems[Index].ValStr9.ToString() == "X" ? true : false;
-                oEntity.DeliveryPayment = EntityID == 0 ? false : val._oItems[Index].ValLog0;
-                oEntity.LargeVolumes = EntityID == 0 ? false : val._oItems[Index].ValLog1;
-                oEntity.SignDispatchNotes = EntityID == 0 ? false : val._oItems[Index].ValLog2;
-                oEntity.PickupRequest = EntityID == 0 ? false : val._oItems[Index].ValLog3;
+                oEntity.PickupRequest = EntityID == 0 ? false : val._oItems[Index].ValLog0;
             }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
@@ -258,10 +255,7 @@ namespace AppDRO
                             ValStr7 = oEntity.ProvCode,
                             ValStr8 = oEntity.OwnCarrier ? "X" : "",
                             ValStr9 = oEntity.DirDispatch ? "X" : "",
-                            ValLog0 = oEntity.DeliveryPayment,
-                            ValLog1 = oEntity.LargeVolumes,
-                            ValLog2 = oEntity.SignDispatchNotes,
-                            ValLog3 = oEntity.PickupRequest,
+                            ValLog0 = oEntity.PickupRequest,
                             Flag = oEntity.Flag.ToString(),
                         });
                     }

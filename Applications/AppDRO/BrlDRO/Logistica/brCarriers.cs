@@ -61,9 +61,6 @@ namespace BrlDRO
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
-                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
-                    oEntity.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
                     oEntity.PickupRequest = Bdl256.fnHelper.ConvertToBool(dr["PickupRequest"]);
                     oEntities.Add(oEntity);
                 }
@@ -120,18 +117,22 @@ namespace BrlDRO
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
-                    oEntity.CDay = Bdl256.fnHelper.ConvertToBool(dr["CDay"]);
-                    oEntity.CFri = Bdl256.fnHelper.ConvertToBool(dr["CFri"]);
-                    oEntity.CSat = Bdl256.fnHelper.ConvertToBool(dr["CSat"]);
-                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
-                    oEntity.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
-                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
+
                     oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
                     oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
                     oEntity.DWed = Bdl256.fnHelper.ConvertToBool(dr["DWed"]);
                     oEntity.DThu = Bdl256.fnHelper.ConvertToBool(dr["DThu"]);
                     oEntity.DFri = Bdl256.fnHelper.ConvertToBool(dr["DFri"]);
                     oEntity.DSat = Bdl256.fnHelper.ConvertToBool(dr["DSat"]);
+                    oEntity.CDay = Bdl256.fnHelper.ConvertToBool(dr["CDay"]);
+                    oEntity.CFri = Bdl256.fnHelper.ConvertToBool(dr["CFri"]);
+                    oEntity.CSat = Bdl256.fnHelper.ConvertToBool(dr["CSat"]);
+                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
+                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
+                    oEntity.HighValue = Bdl256.fnHelper.ConvertToBool(dr["HighValue"]);
+                    oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
+                    oEntity.DevOrders = Bdl256.fnHelper.ConvertToBool(dr["DevOrders"]);
+                    oEntity.Documents = Bdl256.fnHelper.ConvertToBool(dr["Documents"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -182,21 +183,9 @@ namespace BrlDRO
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
                     oEntity.PickupRequest = Bdl256.fnHelper.ConvertToBool(dr["PickupRequest"]);
-                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
-                    oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
-                    oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
-                    oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
-                    oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
-                    oEntity.DWed = Bdl256.fnHelper.ConvertToBool(dr["DWed"]);
-                    oEntity.DThu = Bdl256.fnHelper.ConvertToBool(dr["DThu"]);
-                    oEntity.DFri = Bdl256.fnHelper.ConvertToBool(dr["DFri"]);
-                    oEntity.DSat = Bdl256.fnHelper.ConvertToBool(dr["DSat"]);
-                    oEntity.CDay = Bdl256.fnHelper.ConvertToBool(dr["CDay"]);
-                    oEntity.CFri = Bdl256.fnHelper.ConvertToBool(dr["CFri"]);
-                    oEntity.CSat = Bdl256.fnHelper.ConvertToBool(dr["CSat"]);
-                    oEntity.CBox = Bdl256.fnHelper.ConvertToBool(dr["CBox"]);
+
                     oEntity.ShipFileEmail = dr["ShipFileEmail"].ToString().Trim();
                     oEntity.ShipFileEsp = Bdl256.fnHelper.ConvertToBool(dr["ShipFileEsp"]);
                     oEntity.ShipFileTxt = Bdl256.fnHelper.ConvertToBool(dr["ShipFileTxt"]);
@@ -207,8 +196,6 @@ namespace BrlDRO
                     oEntity.ShipTxtSchema = Bdl256.fnHelper.ConvertToBool(dr["ShipTxtSchema"]);
                     oEntity.ShipTxtFixed = Bdl256.fnHelper.ConvertToBool(dr["ShipTxtFixed"]);
                     oEntity.ShipTxtSeparator = dr["ShipTxtSeparator"].ToString().Trim();
-                    oEntity.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
-                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     oEntity.PanelGroupID = Bdl256.fnHelper.ConvertToInt32(dr["PanelGroupID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
@@ -239,9 +226,33 @@ namespace BrlDRO
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ZonDefault = Bdl256.fnHelper.ConvertToBool(dr["ZonDefault"]);
+                    oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+
+                    oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
+                    oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
+                    oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
+                    oEntity.DWed = Bdl256.fnHelper.ConvertToBool(dr["DWed"]);
+                    oEntity.DThu = Bdl256.fnHelper.ConvertToBool(dr["DThu"]);
+                    oEntity.DFri = Bdl256.fnHelper.ConvertToBool(dr["DFri"]);
+                    oEntity.DSat = Bdl256.fnHelper.ConvertToBool(dr["DSat"]);
+                    oEntity.CDay = Bdl256.fnHelper.ConvertToBool(dr["CDay"]);
+                    oEntity.CFri = Bdl256.fnHelper.ConvertToBool(dr["CFri"]);
+                    oEntity.CSat = Bdl256.fnHelper.ConvertToBool(dr["CSat"]);
+                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
+                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
+                    oEntity.HighValue = Bdl256.fnHelper.ConvertToBool(dr["HighValue"]);
+                    oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
+                    oEntity.DevOrders = Bdl256.fnHelper.ConvertToBool(dr["DevOrders"]);
+                    oEntity.Documents = Bdl256.fnHelper.ConvertToBool(dr["Documents"]);
+
+                    oEntity.ZonDefault = Bdl256.fnHelper.ConvertToBool(dr["ZonDefault"]);
+                    oEntity.Consolidado = Bdl256.fnHelper.ConvertToBool(dr["Consolidado"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name));

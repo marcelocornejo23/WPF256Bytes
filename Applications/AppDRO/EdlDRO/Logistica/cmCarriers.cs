@@ -16,10 +16,7 @@ namespace EdlDRO
         public int CityID { get; set; }
         public string CityName { get; set; }
         public string ProvCode { get; set; }
-        public bool DeliveryPayment { get; set; }
-        public bool LargeVolumes { get; set; }
         public bool PickupRequest { get; set; }
-        public bool SignDispatchNotes { get; set; }
 
         private int _carrierid;
         private int _dcarrierid;
@@ -125,22 +122,12 @@ namespace EdlDRO
         private string _phone;
         private string _fax;
         private string _note;
+
         private string _pickuptime;
         private bool? _pickuprequest;
-        private bool? _deliverypayment;
         private bool? _owncarrier;
         private bool? _dirdispatch;
-        private int _deliveryhour;
-        private bool? _dmon;
-        private bool? _dtue;
-        private bool? _dwed;
-        private bool? _dthu;
-        private bool? _dfri;
-        private bool? _dsat;
-        private bool? _cday;
-        private bool? _cfri;
-        private bool? _csat;
-        private bool? _cbox;
+
         private string _shipfileemail;
         private bool? _shipfileesp;
         private bool? _shipfiletxt;
@@ -151,8 +138,7 @@ namespace EdlDRO
         private bool? _shiptxtschema;
         private bool? _shiptxtfixed;
         private string _shiptxtseparator;
-        private bool? _signdispatchnotes;
-        private bool? _largevolumes;
+
         private int _panelgroupid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
@@ -193,11 +179,6 @@ namespace EdlDRO
                 }
                 return retval;
             }
-        }
-        public int DeliveryHour
-        {
-            get { return _deliveryhour; }
-            set { _deliveryhour = value; RaisePropertyChanged("DeliveryHour"); }
         }
         public int SupplierID
         {
@@ -294,11 +275,6 @@ namespace EdlDRO
             get { return _pickuprequest; }
             set { _pickuprequest = value; RaisePropertyChanged("PickupRequest"); }
         }
-        public bool? DeliveryPayment
-        {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
-        }
         public bool? OwnCarrier
         {
             get { return _owncarrier; }
@@ -309,56 +285,7 @@ namespace EdlDRO
             get { return _dirdispatch; }
             set { _dirdispatch = value; RaisePropertyChanged("DirDispatch"); }
         }
-        public bool? DMon
-        {
-            get { return _dmon; }
-            set { _dmon = value; RaisePropertyChanged("DMon"); }
-        }
-        public bool? DTue
-        {
-            get { return _dtue; }
-            set { _dtue = value; RaisePropertyChanged("DTue"); }
-        }
-        public bool? DWed
-        {
-            get { return _dwed; }
-            set { _dwed = value; RaisePropertyChanged("DWed"); }
-        }
-        public bool? DThu
-        {
-            get { return _dthu; }
-            set { _dthu = value; RaisePropertyChanged("DThu"); }
-        }
-        public bool? DFri
-        {
-            get { return _dfri; }
-            set { _dfri = value; RaisePropertyChanged("DFri"); }
-        }
-        public bool? DSat
-        {
-            get { return _dsat; }
-            set { _dsat = value; RaisePropertyChanged("DSat"); }
-        }
-        public bool? CDay
-        {
-            get { return _cday; }
-            set { _cday = value; RaisePropertyChanged("CDay"); }
-        }
-        public bool? CFri
-        {
-            get { return _cfri; }
-            set { _cfri = value; RaisePropertyChanged("CFri"); }
-        }
-        public bool? CSat
-        {
-            get { return _csat; }
-            set { _csat = value; RaisePropertyChanged("CSat"); }
-        }
-        public bool? CBox
-        {
-            get { return _cbox; }
-            set { _cbox = value; RaisePropertyChanged("CBox"); }
-        }
+
         public string ShipFileEmail
         {
             get { return _shipfileemail; }
@@ -383,11 +310,6 @@ namespace EdlDRO
         {
             get { return _shipfilepdf; }
             set { _shipfilepdf = value; RaisePropertyChanged("ShipFilePdf"); }
-        }
-        public bool? SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
         }
         public bool? ShipFileZip
         {
@@ -414,11 +336,7 @@ namespace EdlDRO
             get { return _shiptxtseparator; }
             set { _shiptxtseparator = value; RaisePropertyChanged("ShipTxtSeparator"); }
         }
-        public bool? LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
+
         public int PanelGroupID
         {
             get { return _panelgroupid; }
@@ -467,20 +385,28 @@ namespace EdlDRO
         public bool Active;
         public int OrdNum;
         public int DeliveryHour;
-        public bool CDay;
-        public bool CFri;
-        public bool CSat;
         public string PickupTime;
         public bool PickupRequest;
-        public bool DeliveryPayment;
-        public bool SignDispatchNotes;
-        public bool LargeVolumes;
+        public bool Consolidado;
+        public string Note;
+        public int InvTypeID;
+        public int CustomerID;
+
         public bool DMon;
         public bool DTue;
         public bool DWed;
         public bool DThu;
         public bool DFri;
         public bool DSat;
+        public bool CDay;
+        public bool CFri;
+        public bool CSat;
+        public bool DeliveryPayment;
+        public bool LargeVolumes;
+        public bool HighValue;
+        public bool Fragile;
+        public bool DevOrders;
+        public bool Documents;
     }
     #endregion
 }
