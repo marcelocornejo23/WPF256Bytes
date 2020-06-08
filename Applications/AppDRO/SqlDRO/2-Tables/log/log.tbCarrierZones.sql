@@ -1,8 +1,19 @@
-﻿IF  EXISTS (SELECT * FROM sys.foreign_keys WHERE name = 'FK_log.CarrierZonesDetail_CarrierZones')
-	ALTER TABLE [log].[CarrierZonesDetail] DROP CONSTRAINT [FK_log.CarrierZonesDetail_CarrierZones]
+﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_logCarriers_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[logCarrierZones]'))
+	DROP INDEX [IX_logCarriers_ID_PERIOD_COLUMNS] ON [his].[logCarriers]
+GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'CarrierZonesDetail' AND TABLE_SCHEMA = 'log')
-    DROP TABLE  [log].[CarrierZonesDetail]
+	WHERE TABLE_NAME = 'CarrierZones' AND TABLE_SCHEMA = 'log')
+	BEGIN
+		ALTER TABLE [log].[CarrierZones] SET (SYSTEM_VERSIONING = OFF) 
+		DROP TABLE  [log].[CarrierZones]
+	END
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'logCarrierZones' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[logCarrierZones]
+GO
+
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'CarrierZones' AND TABLE_SCHEMA = 'log')
     DROP TABLE  [log].[CarrierZones]
@@ -13,6 +24,7 @@ CREATE TABLE [log].[CarrierZones](
 	[Name] [varchar](50) NOT NULL,
 	[CarrierID] [log].[CarrierID] NOT NULL,
 	[Active] [dbo].[Active],
+	[OrdNum] [tinyint] NOT NULL DEFAULT(0),
 	[DeliveryHour] [tinyint] NOT NULL,
 	[PickupTime] [gen].[Hour] NOT NULL,
 	[ZonDefault] [bit] NOT NULL DEFAULT(0),
@@ -57,33 +69,17 @@ ALTER TABLE [log].[CarrierZones] ADD CONSTRAINT [DF_CarrierZones_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-CREATE TABLE [log].[CarrierZonesDetail](
-	[CarrierZoneID] [log].[CarrierZoneID] NOT NULL,
-	[ProvinceID] [tinyint] NOT NULL,
-	[CityID] [gen].[CityID] NOT NULL,
-	[LogType] [log].[LogType] NOT NULL,
-	[LogAgentID] [int] NOT NULL,
-	[RouteOrd] [tinyint] NOT NULL DEFAULT(0),
-	[UpdUser] [dbo].[UpdUser],
-	[UpdDate] [dbo].[UpdDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_log.CarrierZonesDetail] PRIMARY KEY CLUSTERED 
-([CarrierZoneID] ASC, [ProvinceID] ASC, [CityID] ASC, [LogType] ASC, [LogAgentID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_log.CarrierZonesDetail] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
-) ON [PRIMARY]
+ALTER TABLE [log].[CarrierZones]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [log].[CarrierZones]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logCarrierZones))   
 GO
 
-ALTER TABLE [log].[CarrierZonesDetail] ADD CONSTRAINT [DF_CarrierZonesDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
-Alter Table [log].[CarrierZonesDetail] With Check
-	Add Constraint [FK_log.CarrierZonesDetail_CarrierZones] Foreign Key ([CarrierZoneID])
-	References [log].[CarrierZones] ([CarrierZoneID])
-	On Delete Cascade
+CREATE NONCLUSTERED INDEX IX_logCarrierZones_ID_PERIOD_COLUMNS   
+   ON his.logCarrierZones (ValidFrom, ValidTo, CarrierZoneID);   
 GO
