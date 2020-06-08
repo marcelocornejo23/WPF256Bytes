@@ -374,6 +374,50 @@ namespace EdlDRO
             }
         }
         #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierZone":
+                    CarrierZones.RemoveAt(currIndex);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DuplicateItemList
+        public override void DuplicateItemList(Edl256.dgRow oRow)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierZone":
+                    EdlDRO.dgCarrierZone obj = new EdlDRO.dgCarrierZone();
+                    Edl256.InpcHelper.CopyObject((EdlDRO.dgCarrierZone)oRow, obj);
+                    obj.CarrierZoneID = 0;
+                    obj.Name = "";
+                    CarrierZones.Add(obj);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierZone":
+                    CarrierZones.RemoveAt(prevIndex);
+                    CarrierZones.Insert(currIndex, (EdlDRO.dgCarrierZone)oRow);
+                    break;
+            }
+        }
+        #endregion
     }
     #endregion
 

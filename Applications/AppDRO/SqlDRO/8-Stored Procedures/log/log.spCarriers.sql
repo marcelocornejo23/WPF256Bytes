@@ -16,7 +16,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.CarrierZoneID,a.Name,a.Active,
+		Select a.CarrierZoneID,a.Name,a.Active,a.OrdNum,
 			a.CarrierID,CarrierName=isnull(b.Name,''),
 			b.OwnCarrier,b.DirDispatch,DCarrierID=isnull(b.DCarrierID,0),
 			a.DeliveryHour,a.PickupTime,a.ZonDefault,a.Consolidado,
@@ -59,7 +59,8 @@ Begin
 				(Select rtrim(Name) From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50)))
 			Update [log].[CarrierZones]
-				Set Active=x.Active,DeliveryHour=x.DeliveryHour,
+				Set Name=x.Name,Active=x.Active,OrdNum=x.OrdNum,
+					DeliveryHour=x.DeliveryHour,
 					ZonDefault=x.ZonDefault,PickupTime=x.PickupTime,
 					Consolidado=x.Consolidado,Note=x.Note,
 					InvTypeID=x.InvTypeID,CustomerID=x.CustomerID,
@@ -73,20 +74,35 @@ Begin
 					UpdUser=@UserLog,UpdDate=getdate()
 				From [log].[CarrierZones] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (CarrierZoneID int,Active bit,DeliveryHour int,
+					With (CarrierZoneID int,Name varchar(50),Active bit,DeliveryHour int,
 					ZonDefault bit,PickupTime char(5),Consolidado bit,
 					Note varchar(250),InvTypeID int,CustomerID int,
 					DMon bit,DTue bit,DWed bit,DThu bit,DFri bit,DSat bit,
 					CDay bit,CFri bit,CSat bit,DeliveryPayment bit,
 					LargeVolumes bit,HighValue bit,Fragile bit,
-					DevOrders bit,Documents bit) x
+					DevOrders bit,Documents bit,OrdNum int) x
 				Where a.CarrierZoneID=x.CarrierZoneID
 			Insert Into [log].[CarrierZones]
-				(CarrierID,Name,Active,ZonDefault,PickupTime,UpdUser)
-				Select @EntityID,x.Name,x.Active,x.ZonDefault,x.PickupTime,@UserLog
+				(CarrierID,Name,Active,OrdNum,DeliveryHour,
+					ZonDefault,PickupTime,Consolidado,
+					Note,InvTypeID,CustomerID,
+					DMon,DTue,DWed,DThu,DFri,DSat,
+					CDay,CFri,CSat,DeliveryPayment,LargeVolumes,
+					HighValue,Fragile,DevOrders,Documents,UpdUser)
+				Select @EntityID,x.Name,x.Active,x.OrdNum,x.DeliveryHour,
+					x.ZonDefault,x.PickupTime,x.Consolidado,
+					x.Note,x.InvTypeID,x.CustomerID,
+					x.DMon,x.DTue,x.DWed,x.DThu,x.DFri,x.DSat,
+					x.CDay,x.CFri,x.CSat,x.DeliveryPayment,x.LargeVolumes,
+					x.HighValue,x.Fragile,x.DevOrders,x.Documents,@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (CarrierZoneID int,Name varchar(50),Active bit,
-					ZonDefault bit,PickupTime char(5)) x
+					With (CarrierZoneID int,Name varchar(50),Active bit,DeliveryHour int,
+					ZonDefault bit,PickupTime char(5),Consolidado bit,
+					Note varchar(250),InvTypeID int,CustomerID int,
+					DMon bit,DTue bit,DWed bit,DThu bit,DFri bit,DSat bit,
+					CDay bit,CFri bit,CSat bit,DeliveryPayment bit,
+					LargeVolumes bit,HighValue bit,Fragile bit,
+					DevOrders bit,Documents bit,OrdNum int) x
 				Left Outer Join [log].[CarrierZones] y On @EntityID=y.CarrierID
 					and x.Name=y.Name
 				Where y.CarrierZoneID Is Null and len(rtrim(x.Name))>0

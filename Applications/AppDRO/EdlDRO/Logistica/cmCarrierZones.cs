@@ -106,19 +106,19 @@ namespace EdlDRO
         #endregion
 
         #region IDataErrorInfo
-        //public override string CheckColumns(string ColumnName)
-        //{
+        public override string CheckColumns(string ColumnName)
+        {
 
-        //    string ErrorMsg = "";
-        //    switch (ColumnName)
-        //    {
-        //        case "Name":
-        //            if (string.IsNullOrEmpty(Name))
-        //                ErrorMsg = "EL NOMBRE DE LA ZONA NO PUEDE QUEDAR VACIO";
-        //            break;
-        //    }
-        //    return ErrorMsg;
-        //}
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "Name":
+                    if (string.IsNullOrEmpty(Name))
+                        ErrorMsg = "EL NOMBRE DE LA ZONA NO PUEDE QUEDAR VACIO";
+                    break;
+            }
+            return ErrorMsg;
+        }
         #endregion
 
         #region Properties

@@ -83,7 +83,7 @@
                                 valBinding="True" lblWidth="105" 
                                 cntMargin="180,0,0,0"              
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
-                            <cc:ccLblCheckBox Grid.Row="4" x:Name="LargeVolume" 
+                            <cc:ccLblCheckBox Grid.Row="4" x:Name="LargeVolumes" 
                                 Key="Gran Volumen:"  
                                 valBinding="True" cntMargin="35,0,0,0"
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
@@ -119,8 +119,8 @@
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
                             <cc:ccLblCheckBox Grid.Row="1" x:Name="Consolidado" 
                                 Key="Despacho Consolidado:"
-                                valBinding="True" lblWidth="165" 
-                                cntMargin="120,0,0,0"              
+                                valBinding="True" lblWidth="125" 
+                                cntMargin="160,0,0,0"              
                                 Style="{DynamicResource LblCheckBoxStyle}"/>                            
                             <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
                                 lblWidth="70" Key="Obs:"   

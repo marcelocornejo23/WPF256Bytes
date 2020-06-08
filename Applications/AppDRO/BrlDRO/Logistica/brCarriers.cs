@@ -229,7 +229,7 @@ namespace BrlDRO
                     oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
-
+                    oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
                     oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
                     oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
@@ -255,7 +255,7 @@ namespace BrlDRO
 
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.Name));
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x=>x.OrdNum).ThenBy(x => x.Name));
             }
             catch (Exception ex)
             {
