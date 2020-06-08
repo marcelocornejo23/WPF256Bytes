@@ -16,8 +16,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.CarrierZoneID,a.Name,a.CarrierID,a.ZonDefault,
-			a.Active,a.PickupTime,CarrierName=isnull(b.Name,'')
+		Select a.CarrierZoneID,a.Name,a.Active,
+			a.CarrierID,CarrierName=isnull(b.Name,''),
+			b.OwnCarrier,b.DirDispatch,DCarrierID=isnull(b.DCarrierID,0),
+			a.DeliveryHour,a.PickupTime,a.ZonDefault,a.Consolidado,
+			a.Note,a.InvTypeID,a.CustomerID,
+			a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
+			a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
+			a.DevOrders,a.Documents
 			From [log].[CarrierZones] a
 			Left Outer Join [log].[Carriers] b On a.CarrierID=b.CarrierID
 			Where a.CarrierID=@EntityID
@@ -53,11 +59,27 @@ Begin
 				(Select rtrim(Name) From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50)))
 			Update [log].[CarrierZones]
-				Set Active=x.Active,ZonDefault=x.ZonDefault,PickupTime=x.PickupTime,
+				Set Active=x.Active,DeliveryHour=x.DeliveryHour,
+					ZonDefault=x.ZonDefault,PickupTime=x.PickupTime,
+					Consolidado=x.Consolidado,Note=x.Note,
+					InvTypeID=x.InvTypeID,CustomerID=x.CustomerID,
+					DMon=x.DMon,DTue=x.DTue,DWed=x.DWed,
+					DThu=x.DThu,DFri=x.DFri,DSat=x.DSat,
+					CDay=x.CDay,CFri=x.CFri,CSat=x.CSat,
+					DeliveryPayment=x.DeliveryPayment,
+					LargeVolumes=x.LargeVolumes,
+					HighValue=x.HighValue,Fragile=x.Fragile,
+					DevOrders=x.DevOrders,Documents=x.Documents,
 					UpdUser=@UserLog,UpdDate=getdate()
 				From [log].[CarrierZones] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (CarrierZoneID int,Active bit,ZonDefault bit,PickupTime char(5)) x
+					With (CarrierZoneID int,Active bit,DeliveryHour int,
+						ZonDefault bit,PickupTime char(5),Consolidado bit,
+						InvTypeID int,CustomerID int,
+						DMon bit,DTue bit,DWed bit,DThu bit,DFri bit,DSat bit,
+					CDay bit,CFri bit,CSat bit,DeliveryPayment bit,
+					LargeVolumes bit,HighValue bit,Fragile bit,
+					DevOrders bit,Documents bit) x
 				Where a.CarrierZoneID=x.CarrierZoneID
 			Insert Into [log].[CarrierZones]
 				(CarrierID,Name,Active,ZonDefault,PickupTime,UpdUser)

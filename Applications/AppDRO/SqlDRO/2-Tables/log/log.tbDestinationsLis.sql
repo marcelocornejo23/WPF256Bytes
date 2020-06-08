@@ -1,21 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_logDestinationsExc_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[logDestinationsExc]'))
-	DROP INDEX [IX_logDestinationsExc_ID_PERIOD_COLUMNS] ON [his].[logDestinationsExc]
-GO
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'DestinationsExc' AND TABLE_SCHEMA = 'log')
-	BEGIN
-		ALTER TABLE [log].[DestinationsExc] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [log].[DestinationsExc]
-	END
-GO
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'logDestinationsExc' AND TABLE_SCHEMA = 'his')
-    DROP TABLE  [his].[logDestinationsExc]
-GO
-
-
-IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_logDestinationsLis_ID_PERIOD_COLUMNS' 
+﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_logDestinationsLis_ID_PERIOD_COLUMNS' 
     AND object_id = OBJECT_ID('[his].[logDestinationsLis]'))
 	DROP INDEX [IX_logDestinationsLis_ID_PERIOD_COLUMNS] ON [his].[logDestinationsLis]
 GO
@@ -32,9 +15,6 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'DestinationsExc' AND TABLE_SCHEMA = 'log')
-    DROP TABLE  [log].[DestinationsExc]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DestinationsLis' AND TABLE_SCHEMA = 'log')
     DROP TABLE  [log].[DestinationsLis]
@@ -95,6 +75,5 @@ ALTER TABLE [log].[DestinationsLis]
 GO
 
 CREATE NONCLUSTERED INDEX IX_logDestinationsLis_ID_PERIOD_COLUMNS   
-   ON his.logDestinationsLis (ValidFrom, ValidTo, DestinationID);   
+   ON his.logDestinationsLis (ValidFrom, ValidTo, CarrierID, CarrierZoneID, ProvinceID, CityID, LogAgentID);   
 GO
-
