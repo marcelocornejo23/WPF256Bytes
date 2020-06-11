@@ -13,6 +13,31 @@ namespace AppDRO
 {
     public class ccCboCarriers : Wpf256.CustomControls.ccLblComboBox
     {
+        public EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();
+
+        #region ValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboDispatchDCarriers));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+            oEntity.CarrierID = EntityID;
+            int Index = val.SelectedIndex - val.FirstItem;
+            if (Index > -1)
+            {
+                oEntity.Name = EntityID == 0 ? "" : val._oItems[Index].Name.ToString();
+            }
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {

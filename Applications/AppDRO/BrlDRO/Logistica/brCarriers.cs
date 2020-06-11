@@ -84,11 +84,32 @@ namespace BrlDRO
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enCarrierZone oEntity = new EdlDRO.enCarrierZone();
-                    oEntity.CarrierZoneID = Convert.ToInt32(dr["CarrierZoneID"].ToString());
+                    oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ZonDefault = Bdl256.fnHelper.ConvertToBool(dr["ZonDefault"]);
+                    oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
+                    oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
+                    oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
+                    oEntity.DWed = Bdl256.fnHelper.ConvertToBool(dr["DWed"]);
+                    oEntity.DThu = Bdl256.fnHelper.ConvertToBool(dr["DThu"]);
+                    oEntity.DFri = Bdl256.fnHelper.ConvertToBool(dr["DFri"]);
+                    oEntity.DSat = Bdl256.fnHelper.ConvertToBool(dr["DSat"]);
+                    oEntity.CDay = Bdl256.fnHelper.ConvertToBool(dr["CDay"]);
+                    oEntity.CFri = Bdl256.fnHelper.ConvertToBool(dr["CFri"]);
+                    oEntity.CSat = Bdl256.fnHelper.ConvertToBool(dr["CSat"]);
+                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
+                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
+                    oEntity.HighValue = Bdl256.fnHelper.ConvertToBool(dr["HighValue"]);
+                    oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
+                    oEntity.DevOrders = Bdl256.fnHelper.ConvertToBool(dr["DevOrders"]);
+                    oEntity.Documents = Bdl256.fnHelper.ConvertToBool(dr["Documents"]);
+                    oEntity.ZonDefault = Bdl256.fnHelper.ConvertToBool(dr["ZonDefault"]);
+                    oEntity.Consolidado = Bdl256.fnHelper.ConvertToBool(dr["Consolidado"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -246,7 +267,6 @@ namespace BrlDRO
                     oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
                     oEntity.DevOrders = Bdl256.fnHelper.ConvertToBool(dr["DevOrders"]);
                     oEntity.Documents = Bdl256.fnHelper.ConvertToBool(dr["Documents"]);
-
                     oEntity.ZonDefault = Bdl256.fnHelper.ConvertToBool(dr["ZonDefault"]);
                     oEntity.Consolidado = Bdl256.fnHelper.ConvertToBool(dr["Consolidado"]);
                     oEntity.Note = dr["Note"].ToString().Trim();

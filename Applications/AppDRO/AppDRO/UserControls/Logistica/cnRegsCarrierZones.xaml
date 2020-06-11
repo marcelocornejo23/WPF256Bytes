@@ -1,0 +1,71 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsCarrierZones"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"           
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"           
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <dro:ccCboCarriers Grid.Row="1" x:Name="CarrierID" 
+            Key="Transporte:" valBinding="true" 
+            cntMargin="-35,0,0,0" 
+            RaiseValueChanged="CarrierID_RaiseValueChanged"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <dro:ccCboCarrierZones Grid.Row="1" x:Name="CarrierZoneID" 
+            Key="Zona:" cntTabOrder="1"
+            valBinding="true" 
+            valWidth="200" cntMargin="230,0,0,0" 
+            RaiseValueChanged="CarrierZoneID_RaiseValueChanged"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
+            Content="BUSCAR" ToolTip="Buscar"  Height="20"
+            Click="btnSearch_Click" HorizontalAlignment="Right"
+            Width="70" Margin="0,0,0,0"
+            Style="{DynamicResource ButtonStyle}"/>
+        <erp:ccCboProvinces Grid.Row="2" x:Name="ProvinceID" 
+            Key="Provincia:" valBinding="true" 
+            cntMargin="-35,0,0,0" 
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <erp:ccCboCities Grid.Row="2" x:Name="CityID" 
+            cntMargin="260,0,0,0" valBinding="true"
+            Style="{DynamicResource genCities1Style}"/>
+
+
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3" 
+            Width="800" Height="560"  Margin="0,10,0,0"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="PROVINCIA" Width="120"
+                    Binding="{Binding ProvinceName}"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Header="LOCALIDAD" Width="200"
+                    Binding="{Binding CityName}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="AGENTE SANITARIO" Width="250"
+                    Binding="{Binding LogAgentName}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
+                    CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
+                    Header="ACT" Width="30"/>
+                <DataGridTextColumn Header="E" Width="10"
+                        Binding="{Binding Flag}"
+                        CellStyle="{DynamicResource DataGridFlagStyle}"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+
+    </Grid>
+</ui:cnRegs>

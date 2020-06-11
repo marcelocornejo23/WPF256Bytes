@@ -19,7 +19,7 @@ namespace EdlDRO
         public bool Consolidado { get; set; }
         public string Note { get; set; }
         public int InvTypeID { get; set; }
-        public int EntityID { get; set; }
+        public int CustomerID { get; set; }
 
 
         public bool DMon { get; set; }
@@ -41,8 +41,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgCarrierZone
-    public class dgCarrierZone : Edl256.dgRowCrud
+    #region dgCarrierZoneItem
+    public class dgCarrierZoneItem : Edl256.dgRow
     {
         #region Fields
         private int _carrierzoneid;

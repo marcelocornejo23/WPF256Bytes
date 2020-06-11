@@ -377,6 +377,9 @@
     <Compile Include="UserControls\Logistica\cnDocsPackages.xaml.cs">
       <DependentUpon>cnDocsPackages.xaml</DependentUpon>
     </Compile>
+    <Compile Include="UserControls\Logistica\cnRegsCarrierZones.xaml.cs">
+      <DependentUpon>cnRegsCarrierZones.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Logistica\cnRepsReEntries.xaml.cs">
       <DependentUpon>cnRepsReEntries.xaml</DependentUpon>
     </Compile>
@@ -863,6 +866,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Logistica\cnDocsPackages.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="UserControls\Logistica\cnRegsCarrierZones.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
