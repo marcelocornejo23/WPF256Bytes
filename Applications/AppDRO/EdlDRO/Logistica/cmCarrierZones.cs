@@ -5,25 +5,12 @@ using System.Text;
 
 namespace EdlDRO
 {
-    #region enCarrierZone
-    public class enCarrierZone
+    #region enCarrierZoneParam
+    public class enCarrierZoneParam
     {
-        public int CarrierZoneID { get; set; }
-        public string Name { get; set; }
-        public bool Active { get; set; }
-        public int CarrierID { get; set; }
-        public string CarrierName { get; set; }
         public int DeliveryHour { get; set; }
-        public string PickupTime { get; set; }
-        public bool ZonDefault { get; set; }
-        public bool Consolidado { get; set; }
-        public string Note { get; set; }
-        public int InvTypeID { get; set; }
-        public int CustomerID { get; set; }
-
-
         public bool DMon { get; set; }
-        public bool DTue{ get; set; }
+        public bool DTue { get; set; }
         public bool DWed { get; set; }
         public bool DThu { get; set; }
         public bool DFri { get; set; }
@@ -41,23 +28,73 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgCarrierZoneItem
-    public class dgCarrierZoneItem : Edl256.dgRow
+    #region enCarrierZone
+    public class enCarrierZone: enCarrierZoneParam
     {
-        #region Fields
-        private int _carrierzoneid;
-        private string _name;
-        private bool _active=true;
-        private int _deliveryhour;
-        private string _pickuptime="";
-        private bool _zondefault;
-        private bool _consolidado;
-        private string _note;
-        private int _invtypeid;
-        private int _customerid;
+        public int CarrierZoneID { get; set; }
+        public string Name { get; set; }
+        public bool Active { get; set; }
+        public int CarrierID { get; set; }
+        public string CarrierName { get; set; }
+        public string PickupTime { get; set; }
+        public bool ZonDefault { get; set; }
+        public bool Consolidado { get; set; }
+        public string Note { get; set; }
+        public int InvTypeID { get; set; }
+        public int CustomerID { get; set; }
+    }
+    #endregion
+
+    #region dgZoneItem
+    public class dgZoneItem : Edl256.dgRow
+    {
+        #region Validation Unique
+        private int _provinceid;
+        private int _cityid;
+        private int _logagentid;
+        public int ProvinceID
+        {
+            get { return _provinceid; }
+            set
+            {
+                _provinceid = value;
+                RaisePropertyChanged("ProvinceID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int CityID
+        {
+            get { return _cityid; }
+            set
+            {
+                _cityid = value;
+                RaisePropertyChanged("CityID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int LogAgentID
+        {
+            get { return _logagentid; }
+            set
+            {
+                _logagentid = value;
+                RaisePropertyChanged("LogAgentID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+
+        public override string UniqueID
+        {
+            get
+            {
+                return ProvinceID.ToString() + "*" + CityID.ToString() + "*" + LogAgentID.ToString();
+            }
+        }
         #endregion
 
-        #region FieldsParameters
+        #region Fields
+        private bool _active;
+        private int _deliveryhour;
         private bool _dmon;
         private bool _dtue;
         private bool _dwed;
@@ -75,52 +112,6 @@ namespace EdlDRO
         private bool _documents;
         #endregion
 
-        #region Validation Unique
-        public int CarrierZoneID
-        {
-            get { return _carrierzoneid; }
-            set
-            {
-                _carrierzoneid = value;
-                RaisePropertyChanged("CarrierZoneID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public string Name
-        {
-            get { return _name; }
-            set
-            {
-                _name = value;
-                RaisePropertyChanged("Name");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public override string UniqueID
-        {
-            get
-            {
-                return CarrierZoneID.ToString() + "*" + Name.ToString();
-            }
-        }
-        #endregion
-
-        #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
-
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "Name":
-                    if (string.IsNullOrEmpty(Name))
-                        ErrorMsg = "EL NOMBRE DE LA ZONA NO PUEDE QUEDAR VACIO";
-                    break;
-            }
-            return ErrorMsg;
-        }
-        #endregion
-
         #region Properties
         public bool Active
         {
@@ -132,39 +123,6 @@ namespace EdlDRO
             get { return _deliveryhour; }
             set { _deliveryhour = value; RaisePropertyChanged("DeliveryHour"); }
         }
-        public string PickupTime
-        {
-            get { return _pickuptime; }
-            set { _pickuptime = value; RaisePropertyChanged("PickupTime"); }
-        }
-        public bool ZonDefault
-        {
-            get { return _zondefault; }
-            set { _zondefault = value; RaisePropertyChanged("ZonDefault"); }
-        }
-        public bool Consolidado
-        {
-            get { return _consolidado; }
-            set { _consolidado = value; RaisePropertyChanged("Consolidado"); }
-        }
-        public string Note
-        {
-            get { return _note; }
-            set { _note = value; RaisePropertyChanged("Note"); }
-        }
-        public int InvTypeID
-        {
-            get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
-        }
-        public int CustomerID
-        {
-            get { return _customerid; }
-            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
-        }
-        #endregion
-
-        #region PropertiesParameters
         public bool DMon
         {
             get { return _dmon; }
@@ -239,6 +197,52 @@ namespace EdlDRO
         {
             get { return _documents; }
             set { _documents = value; RaisePropertyChanged("Documents"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region cmRegsCarrierZone
+    public class cmRegsCarrierZone: Edl256.cmBaseINPC
+    {
+        #region Fields
+        private int _carrierid;
+        private int _carrierzoneid;
+        private int _provinceid;
+        private int _cityid;
+        #endregion
+
+        #region Properties
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public int CarrierZoneID
+        {
+            get { return _carrierzoneid; }
+            set { _carrierzoneid = value; RaisePropertyChanged("CarrierZoneID"); }
+        }
+        public int ProvinceID
+        {
+            get { return _provinceid; }
+            set { _provinceid = value; RaisePropertyChanged("ProvinceID"); }
+        }
+        public int CityID
+        {
+            get { return _cityid; }
+            set { _cityid = value; RaisePropertyChanged("CityID"); }
+        }
+        #endregion
+
+        public enCarrierZoneParam ZoneParam = new enCarrierZoneParam();
+
+        public Edl256.FullObservableCollection<EdlDRO.dgZoneItem> ZoneItems = new Edl256.FullObservableCollection<EdlDRO.dgZoneItem>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (ZoneItems != null) ZoneItems.Clear();
         }
         #endregion
     }

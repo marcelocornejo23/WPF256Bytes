@@ -58,6 +58,22 @@
                 <DataGridTextColumn Header="AGENTE SANITARIO" Width="250"
                     Binding="{Binding LogAgentName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="HOR" Width="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DeliveryHour, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger MaxLength="3"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumCentStyle}"        
+                                    Text="{Binding Path=DeliveryHour, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
                     CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
                     Header="ACT" Width="30"/>

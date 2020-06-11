@@ -345,82 +345,6 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmCrudCarrier
-    public class cmCrudCarrier : cmCarrier
-    {
-        public Edl256.FullObservableCollection<EdlDRO.dgCarrierZone> CarrierZones = new Edl256.FullObservableCollection<EdlDRO.dgCarrierZone>();
-
-        #region ResetList
-        public override void ResetList()
-        {
-            if (CarrierZones != null) CarrierZones.Clear();
-        }
-        #endregion
-
-        #region RemoveInvalidItems
-        public override void RemoveInvalidItems()
-        {
-            List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
-            dgRow.AddRange(CarrierZones.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
-            int j = 0;
-            for (int i = 0; i < dgRow.Count; i++)
-            {
-                if (dgRow[i].RowInvalid)
-                {
-                    CarrierZones.RemoveAt(j);
-                    j--;
-                }
-                j++;
-            }
-        }
-        #endregion
-
-        #region DeleteItemList
-        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
-        {
-            Type type = oRow.GetType();
-            switch (type.Name)
-            {
-                case "dgCarrierZone":
-                    CarrierZones.RemoveAt(currIndex);
-                    break;
-            }
-        }
-        #endregion
-
-        #region DuplicateItemList
-        public override void DuplicateItemList(Edl256.dgRow oRow)
-        {
-            Type type = oRow.GetType();
-            switch (type.Name)
-            {
-                case "dgCarrierZone":
-                    EdlDRO.dgCarrierZone obj = new EdlDRO.dgCarrierZone();
-                    Edl256.InpcHelper.CopyObject((EdlDRO.dgCarrierZone)oRow, obj);
-                    obj.CarrierZoneID = 0;
-                    obj.Name = "";
-                    CarrierZones.Add(obj);
-                    break;
-            }
-        }
-        #endregion
-
-        #region DropItemList
-        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
-        {
-            Type type = oRow.GetType();
-            switch (type.Name)
-            {
-                case "dgCarrierZone":
-                    CarrierZones.RemoveAt(prevIndex);
-                    CarrierZones.Insert(currIndex, (EdlDRO.dgCarrierZone)oRow);
-                    break;
-            }
-        }
-        #endregion
-    }
-    #endregion
-
     #region dgCarrierZone
     public class dgCarrierZone : Edl256.dgRowCrud
     {
@@ -623,6 +547,84 @@ namespace EdlDRO
         #endregion
     }
     #endregion
+
+    #region cmCrudCarrier
+    public class cmCrudCarrier : cmCarrier
+    {
+        public Edl256.FullObservableCollection<EdlDRO.dgCarrierZone> CarrierZones = new Edl256.FullObservableCollection<EdlDRO.dgCarrierZone>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (CarrierZones != null) CarrierZones.Clear();
+        }
+        #endregion
+
+        #region RemoveInvalidItems
+        public override void RemoveInvalidItems()
+        {
+            List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
+            dgRow.AddRange(CarrierZones.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            int j = 0;
+            for (int i = 0; i < dgRow.Count; i++)
+            {
+                if (dgRow[i].RowInvalid)
+                {
+                    CarrierZones.RemoveAt(j);
+                    j--;
+                }
+                j++;
+            }
+        }
+        #endregion
+
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierZone":
+                    CarrierZones.RemoveAt(currIndex);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DuplicateItemList
+        public override void DuplicateItemList(Edl256.dgRow oRow)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierZone":
+                    EdlDRO.dgCarrierZone obj = new EdlDRO.dgCarrierZone();
+                    Edl256.InpcHelper.CopyObject((EdlDRO.dgCarrierZone)oRow, obj);
+                    obj.CarrierZoneID = 0;
+                    obj.Name = "";
+                    CarrierZones.Add(obj);
+                    break;
+            }
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierZone":
+                    CarrierZones.RemoveAt(prevIndex);
+                    CarrierZones.Insert(currIndex, (EdlDRO.dgCarrierZone)oRow);
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+
 
 
 
