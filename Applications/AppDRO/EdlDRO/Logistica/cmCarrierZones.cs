@@ -210,6 +210,7 @@ namespace EdlDRO
         private int _carrierzoneid;
         private int _provinceid;
         private int _cityid;
+        private int _searchtype;
         #endregion
 
         #region Properties
@@ -232,6 +233,11 @@ namespace EdlDRO
         {
             get { return _cityid; }
             set { _cityid = value; RaisePropertyChanged("CityID"); }
+        }
+        public int SearchType
+        {
+            get { return _searchtype; }
+            set { _searchtype = value; RaisePropertyChanged("SearchType"); }
         }
         #endregion
 

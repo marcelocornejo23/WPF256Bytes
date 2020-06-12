@@ -267,6 +267,7 @@
     <None Include="8-Stored Procedures\log\log.spPackages.sql" />
     <None Include="9-Data\99-Data\82-logTest2.sql" />
     <None Include="8-Stored Procedures\log\log.spXDestination.sql" />
+    <None Include="8-Stored Procedures\log\log.spCarrierCovergage.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -592,7 +593,7 @@
     <None Include="2-Tables\sal\sal.tbDevOrders.sql" />
     <None Include="2-Tables\log\log.tbCarrierZones.sql" />
     <None Include="2-Tables\log\log.tbSchedules.sql" />
-    <None Include="2-Tables\log\log.tbDestinationsLis.sql" />
+    <None Include="2-Tables\log\log.tbCoverageCarriers.sql" />
     <None Include="2-Tables\log\log.tbPackages.sql" />
     <None Include="2-Tables\log\log.tbShipTypes.sql" />
     <None Include="2-Tables\log\log.tbServiceTypes.sql" />

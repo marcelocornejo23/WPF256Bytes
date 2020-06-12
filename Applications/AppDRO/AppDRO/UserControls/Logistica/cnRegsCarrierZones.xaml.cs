@@ -26,6 +26,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmRegsCarrierZone();
             EdlDRO.cmRegsCarrierZone def = new EdlDRO.cmRegsCarrierZone();
             Wpf256.InpcHelper.ResetProperties(def);
+            def.SearchType = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -100,11 +101,6 @@ namespace AppDRO
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
-            //CarrierID.SetIndex(obj.CarrierID);
-            //obj.DCarrierID = CarrierID.oEntity.DCarrierID;
-            //obj.DCarrierName = CarrierID.oEntity.DCarrierName;
-            //DCarrierID.SetIndex(obj.DCarrierID);
-            //CarrierZoneID.UpdList(obj.Package.LogAgentID, true);
             CarrierZoneID.IsEnabled = true;
             if (obj.CarrierID == 999)
             {
@@ -116,8 +112,6 @@ namespace AppDRO
                 CarrierZoneID.UpdList(obj.CarrierID, true);
                 CarrierZoneID.IsEnabled = true;
             }
-
-
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -128,54 +122,49 @@ namespace AppDRO
         }
         #endregion
 
-        #region CarrierZoneID_RaiseValueChanged
-        private void CarrierZoneID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            //EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
-            //CarrierZoneID.SetIndex(obj.CarrierZoneID);
-        }
-        #endregion
-
-
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
-            if ((obj.CarrierID != 0 & obj.CarrierZoneID != 0) || obj.CarrierID == 999)
+            if (obj.CarrierID == 0 || obj.CarrierZoneID == 0)
             {
+                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL TRANSPORTE Y LA ZONA");
+            }
+            else
+            { 
                 BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
-                //try
-                //{
-                //    oBrl.GetPenDispatchs(obj.PackagesDetail, obj.CarrierID, obj.CarrierZoneID,
-                //        Wpf256.bcApplication._UserLog);
-                //    if (obj.PackagesDetail.Count == 0)
-                //        Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PREDESPACHOS", "NO EXISTEN ENVIOS PENDIENTES DE DESPACHOS");
-                //    else
-                //    {
-                //        SCarrierID.IsEnabled = false;
-                //        SCarrierZoneID.IsEnabled = false;
-                //        btnSearch.IsEnabled = false;
-                //        if (UserLevelID == 1)
-                //        {
-                //            CarrierID.IsEnabled = true;
-                //            CarrierZoneID.IsEnabled = true;
-                //            DCarrierID.IsEnabled = obj.DCarrierID != 0 ? true : false;
-                //        }
-                //        dtgPackagesBoxCod.IsEnabled = true;
-                //        dtgPackagesBoxCod.SelectedIndex = 0;
-                //        PrinterDoc.IsEnabled = true;
-                //        Copies.IsEnabled = true;
-                //        PrinterLab.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
-                //        Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false;
-                //        btnPanel.IsEnabled = true;
-                //        DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
-                //        if (FirstCell != null) FirstCell.Focus();
-                //    }
-                //}
-                //catch (Exception exCmd)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                //}
+                try
+                {
+                    //oBrl.GetPenDispatchs(obj.PackagesDetail, obj.CarrierID, obj.CarrierZoneID,
+                    //    Wpf256.bcApplication._UserLog);
+                    //if (obj.PackagesDetail.Count == 0)
+                    //    Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PREDESPACHOS", "NO EXISTEN ENVIOS PENDIENTES DE DESPACHOS");
+                    //else
+                    //{
+                    //    SCarrierID.IsEnabled = false;
+                    //    SCarrierZoneID.IsEnabled = false;
+                    //    btnSearch.IsEnabled = false;
+                    //    if (UserLevelID == 1)
+                    //    {
+                    //        CarrierID.IsEnabled = true;
+                    //        CarrierZoneID.IsEnabled = true;
+                    //        DCarrierID.IsEnabled = obj.DCarrierID != 0 ? true : false;
+                    //    }
+                    //    dtgPackagesBoxCod.IsEnabled = true;
+                    //    dtgPackagesBoxCod.SelectedIndex = 0;
+                    //    PrinterDoc.IsEnabled = true;
+                    //    Copies.IsEnabled = true;
+                    //    PrinterLab.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
+                    //    Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false;
+                    //    btnPanel.IsEnabled = true;
+                    //    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
+                    //    if (FirstCell != null) FirstCell.Focus();
+                    //}
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

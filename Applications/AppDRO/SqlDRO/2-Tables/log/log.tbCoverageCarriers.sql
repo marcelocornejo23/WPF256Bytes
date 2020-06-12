@@ -1,31 +1,30 @@
-﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_logDestinationsLis_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[logDestinationsLis]'))
-	DROP INDEX [IX_logDestinationsLis_ID_PERIOD_COLUMNS] ON [his].[logDestinationsLis]
+﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_logCarrierCoverage_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[logCarrierCoverage]'))
+	DROP INDEX [IX_logCarrierCoverage_ID_PERIOD_COLUMNS] ON [his].[logCarrierCoverage]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'DestinationsLis' AND TABLE_SCHEMA = 'log')
+	WHERE TABLE_NAME = 'CarrierCoverage' AND TABLE_SCHEMA = 'log')
 	BEGIN
-		ALTER TABLE [log].[DestinationsLis] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [log].[DestinationsLis]
+		ALTER TABLE [log].[CarrierCoverage] SET (SYSTEM_VERSIONING = OFF) 
+		DROP TABLE  [log].[CarrierCoverage]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'logDestinationsLis' AND TABLE_SCHEMA = 'his')
-    DROP TABLE  [his].[logDestinationsLis]
+	WHERE TABLE_NAME = 'logCarrierCoverage' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[logCarrierCoverage]
 GO
 
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'DestinationsLis' AND TABLE_SCHEMA = 'log')
-    DROP TABLE  [log].[DestinationsLis]
+	WHERE TABLE_NAME = 'CarrierCoverage' AND TABLE_SCHEMA = 'log')
+    DROP TABLE  [log].[CarrierCoverage]
 GO
 
-CREATE TABLE [log].[DestinationsLis](
+CREATE TABLE [log].[CarrierCoverage](
 	[CarrierID] [log].[CarrierID] NOT NULL,
 	[CarrierZoneID] [log].[CarrierZoneID] NOT NULL,
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
-	[CityID] [gen].[CityID] NOT NULL,
-	[LogAgentID] [int] NOT NULL,
+	[EntityType] [char](1) NOT NULL,
+	[EntityID] [int] NOT NULL,
 	[OrdNum] [tinyint] NOT NULL,
 	[Active] [dbo].[Active],
 	[DeliveryHour] [tinyint] NOT NULL,
@@ -48,32 +47,32 @@ CREATE TABLE [log].[DestinationsLis](
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_log.DestinationsLis] PRIMARY KEY CLUSTERED 
-(	[CarrierID] ASC, [CarrierZoneID] ASC, [ProvinceID] ASC, [CityID] ASC, [LogAgentID] ASC
+ CONSTRAINT [PK_log.CarrierCoverage] PRIMARY KEY CLUSTERED 
+(	[CarrierID] ASC, [CarrierZoneID] ASC, [EntityType] ASC, [EntityID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_log.DestinationsLis] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_log.CarrierCoverage] UNIQUE NONCLUSTERED 
 (	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [log].[DestinationsLis] ADD CONSTRAINT [DF_DestinationsLis_rowguid]  
+ALTER TABLE [log].[CarrierCoverage] ADD CONSTRAINT [DF_CarrierCoverage_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [log].[DestinationsLis]
+ALTER TABLE [log].[CarrierCoverage]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
    ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
    ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
 GO
   
-ALTER TABLE [log].[DestinationsLis]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logDestinationsLis))   
+ALTER TABLE [log].[CarrierCoverage]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logCarrierCoverage))   
 GO
 
-CREATE NONCLUSTERED INDEX IX_logDestinationsLis_ID_PERIOD_COLUMNS   
-   ON his.logDestinationsLis (ValidFrom, ValidTo, CarrierID, CarrierZoneID, ProvinceID, CityID, LogAgentID);   
+CREATE NONCLUSTERED INDEX IX_logCarrierCoverage_ID_PERIOD_COLUMNS   
+   ON his.logCarrierCoverage (ValidFrom, ValidTo, CarrierID, CarrierZoneID, EntityType, EntityID);   
 GO
