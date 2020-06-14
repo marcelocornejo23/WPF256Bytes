@@ -132,34 +132,12 @@ namespace AppDRO
             }
             else
             { 
-                BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
+                BrlDRO.brCarrierCoverage oBrl = new BrlDRO.brCarrierCoverage();
                 try
                 {
-                    //oBrl.GetPenDispatchs(obj.PackagesDetail, obj.CarrierID, obj.CarrierZoneID,
-                    //    Wpf256.bcApplication._UserLog);
-                    //if (obj.PackagesDetail.Count == 0)
-                    //    Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PREDESPACHOS", "NO EXISTEN ENVIOS PENDIENTES DE DESPACHOS");
-                    //else
-                    //{
-                    //    SCarrierID.IsEnabled = false;
-                    //    SCarrierZoneID.IsEnabled = false;
-                    //    btnSearch.IsEnabled = false;
-                    //    if (UserLevelID == 1)
-                    //    {
-                    //        CarrierID.IsEnabled = true;
-                    //        CarrierZoneID.IsEnabled = true;
-                    //        DCarrierID.IsEnabled = obj.DCarrierID != 0 ? true : false;
-                    //    }
-                    //    dtgPackagesBoxCod.IsEnabled = true;
-                    //    dtgPackagesBoxCod.SelectedIndex = 0;
-                    //    PrinterDoc.IsEnabled = true;
-                    //    Copies.IsEnabled = true;
-                    //    PrinterLab.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
-                    //    Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false;
-                    //    btnPanel.IsEnabled = true;
-                    //    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
-                    //    if (FirstCell != null) FirstCell.Focus();
-                    //}
+                    oBrl.GetData(obj.Detail, obj.CarrierID, obj.CarrierZoneID,
+                        obj.ProvinceID, obj.CityID, obj.SearchType,
+                        Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -168,8 +146,6 @@ namespace AppDRO
             }
         }
         #endregion
-
-
 
         public override void Debug()
         {

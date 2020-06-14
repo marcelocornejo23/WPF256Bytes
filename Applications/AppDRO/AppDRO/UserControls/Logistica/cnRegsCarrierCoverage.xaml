@@ -26,34 +26,35 @@
             RaiseValueChanged="CarrierID_RaiseValueChanged"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboCarrierZones Grid.Row="1" x:Name="CarrierZoneID" 
-            Key="Zona:" cntTabOrder="1"
-            valBinding="true" 
-            valWidth="200" cntMargin="230,0,0,0" 
+            Key="Zona:" lblWidth="60"
+            valBinding="true" cntMargin="280,0,0,0" 
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboZoneSearchType Grid.Row="1" x:Name="SearchType" 
             Key="Tipo:" lblWidth="40" valWidth="110"
-            valBinding="true" cntMargin="550,0,0,0" 
+            valBinding="true" cntMargin="540,0,0,0" 
             Style="{DynamicResource RbvComboBoxStyle}"/>        
         <erp:ccCboProvinces Grid.Row="2" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" 
             cntMargin="-35,0,0,0" 
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCities Grid.Row="2" x:Name="CityID" 
-            cntMargin="260,0,0,0" valBinding="true"
-            Style="{DynamicResource genCities1Style}"/>
+            lblWidth="60"
+            cntMargin="280,0,0,0" valBinding="true"
+            Style="{DynamicResource genCities0Style}"/>
         <cc:ccButton Grid.Row="2" x:Name="btnSearch" 
             Content="BUSCAR" ToolTip="Buscar"  Height="20"
             Click="btnSearch_Click" HorizontalAlignment="Right"
-            Width="70" Margin="0,0,0,0"
+            Width="70" Margin="0,0,10,0"
             Style="{DynamicResource ButtonStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3" 
-            Width="800" Height="560"  Margin="0,10,0,0"
+            CanUserAddRows="False"
+            Width="682" Height="560"  Margin="10,10,10,0"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="PROVINCIA" Width="120"
+                <DataGridTextColumn Header="PROVINCIA" Width="130"
                     Binding="{Binding ProvinceName}"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="LOCALIDAD" Width="200"
                     Binding="{Binding CityName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

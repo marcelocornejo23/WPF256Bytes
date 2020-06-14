@@ -14,20 +14,13 @@
     </ResourceDictionary.MergedDictionaries>
 
     <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
-        BasedOn="{StaticResource LbhComboMC1Style}">
+        BasedOn="{StaticResource LbvComboMC0Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
         <Setter Property="Key" Value="Localidad:"/>
-        <Setter Property="lblWidth" Value="70"/>
-        <Setter Property="valWidth" Value="175"/>
-        <Setter Property="Key1" Value="Pcia:"/>
-        <Setter Property="val1Path" Value="ValStr1"/>
-        <Setter Property="lbl1Width" Value="0"/>
-        <Setter Property="val1Width" Value="30"/>
-        <Setter Property="val1HorizontalAlignment" Value="Center"/>
         <Setter Property="col0Header" Value="localidad"/>
         <Setter Property="col1Header" Value="pcia"/>
         <Setter Property="col2Header" Value="  c.p."/>
