@@ -88,6 +88,7 @@
     <Compile Include="General\brParameters.cs" />
     <Compile Include="Logistica\brBoxes.cs" />
     <Compile Include="Logistica\brBoxTypes.cs" />
+    <Compile Include="Logistica\brCarrierCoverage.cs" />
     <Compile Include="Logistica\brCarriers.cs" />
     <Compile Include="Logistica\brCarrierZones.cs" />
     <Compile Include="Logistica\brDeliveryPerson.cs" />

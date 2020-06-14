@@ -44,8 +44,8 @@ CREATE TABLE [log].[CarrierCoverage](
 	[DevOrders] [bit] NOT NULL DEFAULT (0),
 	[Documents] [bit] NOT NULL DEFAULT(0),
 	[IsCustom] [bit] NOT NULL default(0),
-	[UpdUser] [dbo].[UpdUser],
-	[UpdDate] [dbo].[UpdDate],
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_log.CarrierCoverage] PRIMARY KEY CLUSTERED 
 (	[CarrierID] ASC, [CarrierZoneID] ASC, [EntityType] ASC, [EntityID] ASC

@@ -19,19 +19,19 @@ using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnRegsCarrierZones : Wpf256.cnRegs
+    public partial class cnRegsCarrierCoverage : Wpf256.cnRegs
     {
-        public cnRegsCarrierZones()
+        public cnRegsCarrierCoverage()
         {
-            _oEntContext = new EdlDRO.cmRegsCarrierZone();
-            EdlDRO.cmRegsCarrierZone def = new EdlDRO.cmRegsCarrierZone();
+            _oEntContext = new EdlDRO.cmCarrierCoverage();
+            EdlDRO.cmCarrierCoverage def = new EdlDRO.cmCarrierCoverage();
             Wpf256.InpcHelper.ResetProperties(def);
             def.SearchType = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
-            dtgDetail.ItemsSource = obj.ZoneItems;
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            dtgDetail.ItemsSource = obj.Detail;
         }
 
         #region OnLoaded
@@ -53,7 +53,7 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
+                EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
                 CarrierID.IsEnabled = true;
                 //CarrierZoneID.IsEnabled = false;
                 btnSearch.IsEnabled = false;
@@ -70,7 +70,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
 
             return RetVal;
         }
@@ -83,7 +83,7 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
+                EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
                 pgbUpdate(5);
                 //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
@@ -100,7 +100,7 @@ namespace AppDRO
         #region CarrierID_RaiseValueChanged
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
             CarrierZoneID.IsEnabled = true;
             if (obj.CarrierID == 999)
             {
@@ -125,7 +125,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
             if (obj.CarrierID == 0 || obj.CarrierZoneID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL TRANSPORTE Y LA ZONA");
@@ -173,7 +173,7 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.cmRegsCarrierZone obj = (EdlDRO.cmRegsCarrierZone)_oEntContext;
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
         }
     }
 }

@@ -1,4 +1,7 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[log].[uspUpdCarrierCoverage]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [log].[uspUpdCarrierCoverage]
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspGetCarrierCoverage]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspGetCarrierCoverage]
 GO
@@ -112,5 +115,104 @@ Begin
 End	
 GO
 
+Create Procedure [log].[uspUpdCarrierCoverage]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathDetail varchar(100),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Declare @CarrierID int,@CarrierZoneID int
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Select @CarrierID=x.CarrierID,@CarrierZoneID=x.CarrierZoneID
+			From OpenXml (@iDoc,@XmlPath,2) 
+					With (CarrierID int,CarrierZoneID int) x
+
+			Delete a From [log].[CarrierCoverage] a
+				Left Outer Join OpenXml (@iDoc,@XmlPathDetail,2) 
+				With (EntityType char(1),EntityID int,Active bit) x
+				On a.EntityType=x.EntityType 
+					and a.EntityID=x.EntityID and x.Active=1
+				Where a.CarrierID=@CarrierID
+					and a.CarrierZoneID=@CarrierZoneID
+					and x.EntityType Is Null
+
+			Update [log].[CarrierCoverage]
+				Set OrdNum=x.OrdNum,Active=x.Active,
+				DeliveryHour=x.DeliveryHour,
+				DMon=x.DMon,DTue=x.DTue,DWed=x.DWed,
+				DThu=x.DThu,DFri=x.DFri,DSat=x.DSat,
+				CDay=x.CDay,CFri=x.CFri,CSat=x.CSat,
+				DeliveryPayment=x.DeliveryPayment,
+				LargeVolumes=x.LargeVolumes,
+				HighValue=x.HighValue,Fragile=x.Fragile,
+				DevOrders=x.DevOrders,Documents=x.Documents,
+				IsCustom=x.IsCustom
+				From [log].[CarrierCoverage] y,
+					OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (EntityType char(1),EntityID int,
+						OrdNum int,Active bit,DeliveryHour int,
+						DMon bit,DTue bit,DWed bit,DThu bit,
+						DFri bit,DSat bit,CDay bit,CFri bit,
+						CSat bit,IsCustom bit,
+						DeliveryPayment bit,LargeVolumes bit,
+						HighValue bit,Fragile bit,
+						DevOrders bit,Documents bit) x
+				Where y.CarrierID=@CarrierID
+					and y.CarrierZoneID=@CarrierZoneID
+					and y.EntityType=x.EntityType
+					and y.EntityID=x.EntityID
+
+			Insert Into [log].[CarrierCoverage]
+				(CarrierID,CarrierZoneID,EntityType,EntityID,
+					OrdNum,Active,DeliveryHour,
+					DMon,DTue,DWed,DThu,DFri,DSat,CDay,CFri,CSat,
+					DeliveryPayment,LargeVolumes,HighValue,Fragile,
+					DevOrders,Documents,IsCustom,UpdUser)
+				Select @CarrierID,@CarrierZoneID,
+					x.EntityType,x.EntityID,
+					x.OrdNum,x.Active,x.DeliveryHour,
+					x.DMon,x.DTue,x.DWed,x.DThu,x.DFri,x.DSat,
+					x.CDay,x.CFri,x.CSat,
+					x.DeliveryPayment,x.LargeVolumes,
+					x.HighValue,x.Fragile,
+					x.DevOrders,x.Documents,x.IsCustom,@UserLog
+					From OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (EntityType char(1),EntityID int,
+						OrdNum int,Active bit,DeliveryHour int,
+						DMon bit,DTue bit,DWed bit,DThu bit,
+						DFri bit,DSat bit,CDay bit,CFri bit,
+						CSat bit,IsCustom bit,
+						DeliveryPayment bit,LargeVolumes bit,
+						HighValue bit,Fragile bit,
+						DevOrders bit,Documents bit) x
+					Left Outer Join [log].[CarrierCoverage] y On 
+						y.CarrierID=@CarrierID
+						and y.CarrierZoneID=@CarrierZoneID
+						and y.EntityType=x.EntityType
+						and y.EntityID=x.EntityID
+					Where y.EntityType Is Null
+			
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
 
 

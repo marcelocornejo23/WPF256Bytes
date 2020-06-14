@@ -76,6 +76,7 @@
     <Compile Include="General\enDocPrinted.cs" />
     <Compile Include="Logistica\cmBoxes.cs" />
     <Compile Include="Logistica\cmBoxTypes.cs" />
+    <Compile Include="Logistica\cmCarrierCoverage.cs" />
     <Compile Include="Logistica\cmCarriers.cs" />
     <Compile Include="Logistica\cmCarrierZones.cs" />
     <Compile Include="Logistica\cmDeliveryPerson.cs" />
