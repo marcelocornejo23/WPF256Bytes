@@ -37,7 +37,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //dtgPackagesBoxCod._Action = Wpf256.Forms.Action.Insert;
+            dtgDetail._Action = Wpf256.Forms.Action.Insert;
             Init();
         }
         #endregion
@@ -55,9 +55,12 @@ namespace AppDRO
                 }
                 EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
                 CarrierID.IsEnabled = true;
-                //CarrierZoneID.IsEnabled = false;
-                btnSearch.IsEnabled = false;
-                //dtgPackagesBoxCod.IsEnabled = false;
+                CarrierZoneID.IsEnabled = true;
+                ProvinceID.IsEnabled = true;
+                CityID.IsEnabled = true;
+                SearchType.IsEnabled = true;
+                btnSearch.IsEnabled = true;
+                dtgDetail.IsEnabled = false;
             }
             catch (Exception exCmd)
             {
@@ -126,22 +129,22 @@ namespace AppDRO
         private void CarrierZoneID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
-            obj.DeliveryHour = CarrierZoneID.oEntity.DeliveryHour;
-            obj.DMon = CarrierZoneID.oEntity.DMon;
-            obj.DTue = CarrierZoneID.oEntity.DTue;
-            obj.DWed = CarrierZoneID.oEntity.DWed;
-            obj.DThu = CarrierZoneID.oEntity.DThu;
-            obj.DFri = CarrierZoneID.oEntity.DFri;
-            obj.DSat = CarrierZoneID.oEntity.DSat;
-            obj.CDay = CarrierZoneID.oEntity.CDay;
-            obj.CFri = CarrierZoneID.oEntity.CFri;
-            obj.CSat = CarrierZoneID.oEntity.CSat;
-            obj.DeliveryPayment = CarrierZoneID.oEntity.DeliveryPayment;
-            obj.LargeVolumes = CarrierZoneID.oEntity.LargeVolumes;
-            obj.HighValue = CarrierZoneID.oEntity.HighValue;
-            obj.Fragile = CarrierZoneID.oEntity.Fragile;
-            obj.DevOrders = CarrierZoneID.oEntity.DevOrders;
-            obj.Documents = CarrierZoneID.oEntity.Documents;
+            obj.ZonDeliveryHour = CarrierZoneID.oEntity.DeliveryHour;
+            obj.ZonDMon = CarrierZoneID.oEntity.DMon;
+            obj.ZonDTue = CarrierZoneID.oEntity.DTue;
+            obj.ZonDWed = CarrierZoneID.oEntity.DWed;
+            obj.ZonDThu = CarrierZoneID.oEntity.DThu;
+            obj.ZonDFri = CarrierZoneID.oEntity.DFri;
+            obj.ZonDSat = CarrierZoneID.oEntity.DSat;
+            obj.ZonCDay = CarrierZoneID.oEntity.CDay;
+            obj.ZonCFri = CarrierZoneID.oEntity.CFri;
+            obj.ZonCSat = CarrierZoneID.oEntity.CSat;
+            obj.ZonDeliveryPayment = CarrierZoneID.oEntity.DeliveryPayment;
+            obj.ZonLargeVolumes = CarrierZoneID.oEntity.LargeVolumes;
+            obj.ZonHighValue = CarrierZoneID.oEntity.HighValue;
+            obj.ZonFragile = CarrierZoneID.oEntity.Fragile;
+            obj.ZonDevOrders = CarrierZoneID.oEntity.DevOrders;
+            obj.ZonDocuments = CarrierZoneID.oEntity.Documents;
         }
         #endregion
 
@@ -154,7 +157,14 @@ namespace AppDRO
                 Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL TRANSPORTE Y LA ZONA");
             }
             else
-            { 
+            {
+                CarrierID.IsEnabled = false;
+                CarrierZoneID.IsEnabled = false;
+                ProvinceID.IsEnabled = false;
+                CityID.IsEnabled = false;
+                SearchType.IsEnabled = false;
+                btnSearch.IsEnabled = false;
+                dtgDetail.IsEnabled = true;
                 BrlDRO.brCarrierCoverage oBrl = new BrlDRO.brCarrierCoverage();
                 try
                 {
@@ -184,11 +194,16 @@ namespace AppDRO
                 }
             }
             catch { }
+            SetTemplate();
         }
         #endregion
 
         #region dtgDetail_Active_Events
         private void dtgDetail_Active_Events(object sender, RoutedEventArgs e)
+        {
+            SetTemplate();
+        }
+        private void SetTemplate()
         {
             EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
             int i = dtgDetail.SelectedIndex;
@@ -197,23 +212,24 @@ namespace AppDRO
                 EdlDRO.dgCoverageDetail item = obj.Detail[i];
                 if (item.Active)
                 {
-                    item.DeliveryHour = obj.DeliveryHour;
-                    item.DMon = obj.DMon;
-                    item.DTue = obj.DTue;
-                    item.DWed = obj.DWed;
-                    item.DThu = obj.DThu;
-                    item.DFri = obj.DFri;
-                    item.DSat = obj.DSat;
-                    item.CDay = obj.CDay;
-                    item.CFri = obj.CFri;
-                    item.CSat = obj.CSat;
-                    item.DeliveryPayment = obj.DeliveryPayment;
-                    item.LargeVolumes = obj.LargeVolumes;
-                    item.HighValue = obj.HighValue;
-                    item.Fragile = obj.Fragile;
-                    item.DevOrders = obj.DevOrders;
-                    item.Documents = obj.Documents;
+                    item.DeliveryHour = obj.ZonDeliveryHour;
+                    item.DMon = obj.ZonDMon;
+                    item.DTue = obj.ZonDTue;
+                    item.DWed = obj.ZonDWed;
+                    item.DThu = obj.ZonDThu;
+                    item.DFri = obj.ZonDFri;
+                    item.DSat = obj.ZonDSat;
+                    item.CDay = obj.ZonCDay;
+                    item.CFri = obj.ZonCFri;
+                    item.CSat = obj.ZonCSat;
+                    item.DeliveryPayment = obj.ZonDeliveryPayment;
+                    item.LargeVolumes = obj.ZonLargeVolumes;
+                    item.HighValue = obj.ZonHighValue;
+                    item.Fragile = obj.ZonFragile;
+                    item.DevOrders = obj.ZonDevOrders;
+                    item.Documents = obj.ZonDocuments;
                 }
+                obj.CheckIsCustom();
             }
         }
         #endregion
@@ -249,22 +265,22 @@ namespace AppDRO
                         foreach (EdlDRO.dgCoverageDetail item in obj.Detail)
                         {
                             item.Active = true;
-                            item.DeliveryHour = obj.DeliveryHour;
-                            item.DMon = obj.DMon;
-                            item.DTue = obj.DTue;
-                            item.DWed = obj.DWed;
-                            item.DThu = obj.DThu;
-                            item.DFri = obj.DFri;
-                            item.DSat = obj.DSat;
-                            item.CDay = obj.CDay;
-                            item.CFri = obj.CFri;
-                            item.CSat = obj.CSat;
-                            item.DeliveryPayment = obj.DeliveryPayment;
-                            item.LargeVolumes = obj.LargeVolumes;
-                            item.HighValue = obj.HighValue;
-                            item.Fragile = obj.Fragile;
-                            item.DevOrders = obj.DevOrders;
-                            item.Documents = obj.Documents;
+                            item.DeliveryHour = obj.ZonDeliveryHour;
+                            item.DMon = obj.ZonDMon;
+                            item.DTue = obj.ZonDTue;
+                            item.DWed = obj.ZonDWed;
+                            item.DThu = obj.ZonDThu;
+                            item.DFri = obj.ZonDFri;
+                            item.DSat = obj.ZonDSat;
+                            item.CDay = obj.ZonCDay;
+                            item.CFri = obj.ZonCFri;
+                            item.CSat = obj.ZonCSat;
+                            item.DeliveryPayment = obj.ZonDeliveryPayment;
+                            item.LargeVolumes = obj.ZonLargeVolumes;
+                            item.HighValue = obj.ZonHighValue;
+                            item.Fragile = obj.ZonFragile;
+                            item.DevOrders = obj.ZonDevOrders;
+                            item.Documents = obj.ZonDocuments;
                         }
                     }
                     else
@@ -273,6 +289,15 @@ namespace AppDRO
                     }
                 }
             }
+            obj.CheckIsCustom();
+        }
+        #endregion
+
+        #region dtgDetail_SelectionChanged
+        private void dtgDetail_SelectedCellsChanged(object sender, SelectedCellsChangedEventArgs e)
+        {
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            obj.CheckIsCustom();
         }
         #endregion
         public override void Debug()

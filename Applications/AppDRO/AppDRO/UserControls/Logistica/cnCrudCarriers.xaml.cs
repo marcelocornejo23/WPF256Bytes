@@ -162,57 +162,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgCarrierZones_SelectionChanged
-        private void dtgCarrierZones_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            //dtgSetControls();
-        }
-        private void dtgSetControls()
-        {
-            EdlDRO.cmCrudCarrier obj = (EdlDRO.cmCrudCarrier)_oEntContext;
-            foreach (Grid grd in Wpf256.ControlsHelper.FindVisualChildren<Grid>(dtgCarrierZones))
-            {
-                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(grd))
-                {
-                    TabIsReadOnly = false;
-                    ctrl.SetLblForeground(ctrl.lblForeground);
-                    string tooltip = null;
-                    string ctrlname = ctrl.Name.ToLower();
-                    if (TabIsReadOnly)
-                    {
-                        ctrl.IsEnabled = false;
-                    }
-                    else
-                    {
-                        if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
-                        {
-                            ctrl.IsEnabled = true;
-                        }
-                        if (ctrl.IsEnabled)
-                        {
-                            tooltip = "";
-                            if ((_FormAction == Wpf256.Forms.Action.Insert || _FormAction == Wpf256.Forms.Action.Update))
-                            {
-                                if (ctrl.cntIsRequired)
-                                {
-                                    ctrl.SetLblForeground(Brushes.Red);
-                                    tooltip = "Este Campo es Obligatorio";
-                                }
-                            }
-                            if (!String.IsNullOrEmpty(ctrl.cntTipNote))
-                            {
-                                if (tooltip.Length > 0)
-                                    tooltip = tooltip + Environment.NewLine;
-                                tooltip = tooltip + ctrl.cntTipNote;
-                            }
-                        }
-                    }
-                    ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
-                }
-            }
-        }
-        #endregion
-
         #region dtgCarrierZones_MouseDoubleClick
         private void dtgCarrierZones_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {

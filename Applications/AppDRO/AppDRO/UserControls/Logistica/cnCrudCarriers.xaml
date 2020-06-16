@@ -292,7 +292,6 @@
                         RowDetailsTemplate="{StaticResource ZonesTemplate}" 
                         RowDetailsVisibilityChanged="dtgCarrierZones_RowDetailsVisibilityChanged" 
                         MouseDoubleClick="dtgCarrierZones_MouseDoubleClick"
-                        SelectionChanged="dtgCarrierZones_SelectionChanged"                                   
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="ZONA" Width="200">

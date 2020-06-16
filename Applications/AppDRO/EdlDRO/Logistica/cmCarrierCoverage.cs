@@ -214,110 +214,187 @@ namespace EdlDRO
         #endregion
 
         #region Fields
-        private int _deliveryhour;
-        private bool _dmon;
-        private bool _dtue;
-        private bool _dwed;
-        private bool _dthu;
-        private bool _dfri;
-        private bool _dsat;
-        private bool _cday;
-        private bool _cfri;
-        private bool _csat;
-        private bool _deliverypayment;
-        private bool _highvalue;
-        private bool _largevolumes;
-        private bool _fragile;
-        private bool _devorders;
-        private bool _documents;
+        private int _zondeliveryhour;
+        private bool _zondmon;
+        private bool _zondtue;
+        private bool _zondwed;
+        private bool _zondthu;
+        private bool _zondfri;
+        private bool _zondsat;
+        private bool _zoncday;
+        private bool _zoncfri;
+        private bool _zoncsat;
+        private bool _zondeliverypayment;
+        private bool _zonhighvalue;
+        private bool _zonlargevolumes;
+        private bool _zonfragile;
+        private bool _zondevorders;
+        private bool _zondocuments;
         #endregion
 
         #region Properties
-        public int DeliveryHour
+        public int ZonDeliveryHour
         {
-            get { return _deliveryhour; }
-            set { _deliveryhour = value; RaisePropertyChanged("DeliveryHour"); }
+            get { return _zondeliveryhour; }
+            set { _zondeliveryhour = value; RaisePropertyChanged("ZonDeliveryHour"); }
         }
-        public bool DMon
+        public bool ZonDMon
         {
-            get { return _dmon; }
+            get { return _zondmon; }
             set
             {
-                _dmon = value; RaisePropertyChanged("DMon");
-                Detail.Update(x => DMon = _dmon).Where(x => x.Active & !x.IsCustom);
+                _zondmon = value;
+                Detail.Where(x=>x.Active & !x.IsCustom).Update(x => x.DMon = _zondmon);
+                RaisePropertyChanged("ZonDMon");
             }
         }
-        public bool DTue
+        public bool ZonDTue
         {
-            get { return _dtue; }
-            set { _dtue = value; RaisePropertyChanged("DTue"); }
+            get { return _zondtue; }
+            set
+            {
+                _zondtue = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.DTue = _zondtue);
+                RaisePropertyChanged("ZonDTue");
+            }
         }
-        public bool DWed
+        public bool ZonDWed
         {
-            get { return _dwed; }
-            set { _dwed = value; RaisePropertyChanged("DWed"); }
+            get { return _zondwed; }
+            set
+            {
+                _zondwed = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.DWed = _zondwed);
+                RaisePropertyChanged("ZonDWed");
+            }
         }
-        public bool DThu
+        public bool ZonDThu
         {
-            get { return _dthu; }
-            set { _dthu = value; RaisePropertyChanged("DThu"); }
+            get { return _zondthu; }
+            set
+            {
+                _zondthu = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.DThu = _zondthu);
+                RaisePropertyChanged("ZonDThu");
+            }
         }
-        public bool DFri
+        public bool ZonDFri
         {
-            get { return _dfri; }
-            set { _dfri = value; RaisePropertyChanged("DFri"); }
+            get { return _zondfri; }
+            set
+            {
+                _zondfri = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.DFri = _zondfri);
+                RaisePropertyChanged("ZonDFri");
+            }
         }
-        public bool DSat
+        public bool ZonDSat
         {
-            get { return _dsat; }
-            set { _dsat = value; RaisePropertyChanged("DSat"); }
+            get { return _zondsat; }
+            set
+            {
+                _zondsat = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.DSat = _zondsat);
+                RaisePropertyChanged("ZonDSat");
+            }
         }
-        public bool CDay
+        public bool ZonCDay
         {
-            get { return _cday; }
-            set { _cday = value; RaisePropertyChanged("CDay"); }
+            get { return _zoncday; }
+            set
+            {
+                _zoncday = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.CDay = _zoncday);
+                RaisePropertyChanged("ZonCDay");
+            }
         }
-        public bool CFri
+        public bool ZonCFri
         {
-            get { return _cfri; }
-            set { _cfri = value; RaisePropertyChanged("CFri"); }
+            get { return _zoncfri; }
+            set
+            {
+                _zoncfri = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.CFri = _zoncfri);
+                RaisePropertyChanged("ZonCFri");
+            }
         }
-        public bool CSat
+        public bool ZonCSat
         {
-            get { return _csat; }
-            set { _csat = value; RaisePropertyChanged("CSat"); }
+            get { return _zoncsat; }
+            set
+            {
+                _zoncsat = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.CSat = _zoncsat);
+                RaisePropertyChanged("ZonCSat");
+            }
         }
-        public bool DeliveryPayment
+        public bool ZonDeliveryPayment
         {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+            get { return _zondeliverypayment; }
+            set
+            {
+                _zondeliverypayment = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.DeliveryPayment = _zondeliverypayment);
+                RaisePropertyChanged("ZonDeliveryPayment");
+            }
         }
-        public bool HighValue
+        public bool ZonLargeVolumes
         {
-            get { return _highvalue; }
-            set { _highvalue = value; RaisePropertyChanged("HighValue"); }
+            get { return _zonlargevolumes; }
+            set
+            {
+                _zonlargevolumes = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.LargeVolumes = _zonlargevolumes);
+                RaisePropertyChanged("ZonLargeVolumes");
+            }
         }
-        public bool LargeVolumes
+        public bool ZonHighValue
         {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
+            get { return _zonhighvalue; }
+            set
+            {
+                _zonhighvalue = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.HighValue = _zonhighvalue);
+                RaisePropertyChanged("ZonHighValue");
+            }
         }
-        public bool Fragile
+        public bool ZonFragile
         {
-            get { return _fragile; }
-            set { _fragile = value; RaisePropertyChanged("Fragile"); }
+            get { return _zonfragile; }
+            set
+            {
+                _zonfragile = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.Fragile = _zonfragile);
+                RaisePropertyChanged("ZonFragile");
+            }
         }
-        public bool DevOrders
+        public bool ZonDevOrders
         {
-            get { return _devorders; }
-            set { _devorders = value; RaisePropertyChanged("DevOrders"); }
+            get { return _zondevorders; }
+            set
+            {
+                _zondevorders = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.DevOrders = _zondevorders);
+                RaisePropertyChanged("ZonDevOrders");
+            }
         }
-        public bool Documents
+        public bool ZonDocuments
         {
-            get { return _documents; }
-            set { _documents = value; RaisePropertyChanged("Documents"); }
+            get { return _zondocuments; }
+            set
+            {
+                _zondocuments = value;
+                Detail.Where(x => x.Active & !x.IsCustom).Update(x => x.Documents = _zondocuments);
+                RaisePropertyChanged("ZonDocuments");
+            }
         }
         #endregion
+
+        #region Detail
+        public cmCarrierCoverage()
+        {
+            Detail.CollectionChanged += Detail_CollectionChanged;
+        }
 
         public Edl256.FullObservableCollection<EdlDRO.dgCoverageDetail> Detail = new Edl256.FullObservableCollection<EdlDRO.dgCoverageDetail>();
 
@@ -333,15 +410,16 @@ namespace EdlDRO
                 if (item.Active)
                 {
                     bool isCustom = false;
-                    if (item.DMon != DMon || item.DTue != DTue || item.DWed != DWed || item.DThu != DThu || item.DFri != DFri ||
-                        item.CDay != CDay || item.CFri != CFri || item.CSat != CSat || item.DeliveryPayment != DeliveryPayment ||
-                        item.LargeVolumes != LargeVolumes || item.HighValue != HighValue || item.Fragile != Fragile ||
-                        item.DevOrders != DevOrders || item.Documents != Documents)
+                    if (item.DMon != ZonDMon || item.DTue != ZonDTue || item.DWed != ZonDWed || item.DThu != ZonDThu || item.DFri != ZonDFri ||
+                        item.CDay != ZonCDay || item.CFri != ZonCFri || item.CSat != ZonCSat || item.DeliveryPayment != ZonDeliveryPayment ||
+                        item.LargeVolumes != ZonLargeVolumes || item.HighValue != ZonHighValue || item.Fragile != ZonFragile ||
+                        item.DevOrders != ZonDevOrders || item.Documents != ZonDocuments)
                         isCustom = true;
                     item.IsCustom = isCustom;
                 }
             }
         }
+        #endregion
 
         #region ResetList
         public override void ResetList()
