@@ -122,6 +122,29 @@ namespace AppDRO
         }
         #endregion
 
+        #region CarrierZoneID_RaiseValueChanged
+        private void CarrierZoneID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            obj.DeliveryHour = CarrierZoneID.oEntity.DeliveryHour;
+            obj.DMon = CarrierZoneID.oEntity.DMon;
+            obj.DTue = CarrierZoneID.oEntity.DTue;
+            obj.DWed = CarrierZoneID.oEntity.DWed;
+            obj.DThu = CarrierZoneID.oEntity.DThu;
+            obj.DFri = CarrierZoneID.oEntity.DFri;
+            obj.DSat = CarrierZoneID.oEntity.DSat;
+            obj.CDay = CarrierZoneID.oEntity.CDay;
+            obj.CFri = CarrierZoneID.oEntity.CFri;
+            obj.CSat = CarrierZoneID.oEntity.CSat;
+            obj.DeliveryPayment = CarrierZoneID.oEntity.DeliveryPayment;
+            obj.LargeVolumes = CarrierZoneID.oEntity.LargeVolumes;
+            obj.HighValue = CarrierZoneID.oEntity.HighValue;
+            obj.Fragile = CarrierZoneID.oEntity.Fragile;
+            obj.DevOrders = CarrierZoneID.oEntity.DevOrders;
+            obj.Documents = CarrierZoneID.oEntity.Documents;
+        }
+        #endregion
+
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
@@ -147,6 +170,87 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgDetail_RowDetailsVisibilityChanged
+        private void dtgDetail_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
+                int ctrEn = 0;
+                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
+                {
+                    ctrEn++;
+                    Wpf256.ControlsHelper.SetCtrEnabled(Wpf256.Forms.Action.Insert, !dgp.IsReadOnly, ctrl, ctrEn);
+                }
+            }
+            catch { }
+        }
+        #endregion
+
+        #region dtgDetail_SelectionChanged
+        private void dtgDetail_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            //dtgSetControls();
+        }
+        #endregion
+
+        #region dtgDetail_MouseDoubleClick
+        private void dtgDetail_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgDetail_MouseClick(e, false);
+        }
+
+        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgDetail_MouseClick(e, true);
+        }
+        private void dtgDetail_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if(IndexCol==4)
+                {
+                    if (Enabled)
+                    {
+                        foreach (EdlDRO.dgCoverageDetail item in obj.Detail)
+                        {
+                            item.Active = true;
+                            item.DeliveryHour = obj.DeliveryHour;
+                            item.DMon = obj.DMon;
+                            item.DTue = obj.DTue;
+                            item.DWed = obj.DWed;
+                            item.DThu = obj.DThu;
+                            item.DFri = obj.DFri;
+                            item.DSat = obj.DSat;
+                            item.CDay = obj.CDay;
+                            item.CFri = obj.CFri;
+                            item.CSat = obj.CSat;
+                            item.DeliveryPayment = obj.DeliveryPayment;
+                            item.LargeVolumes = obj.LargeVolumes;
+                            item.HighValue = obj.HighValue;
+                            item.Fragile = obj.Fragile;
+                            item.DevOrders = obj.DevOrders;
+                            item.Documents = obj.Documents;
+                        }
+                    }
+                    else
+                    {
+                        obj.Detail.Update(x => x.Active = false);
+                    }
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;

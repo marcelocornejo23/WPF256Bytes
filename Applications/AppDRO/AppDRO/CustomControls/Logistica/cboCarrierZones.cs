@@ -13,7 +13,7 @@ namespace AppDRO
 {
     public class ccCboCarrierZones : Wpf256.CustomControls.ccLblComboBox
     {
-        List<EdlDRO.enCarrierZone> oEntities;
+        public EdlDRO.enCarrierZone oEntity = new EdlDRO.enCarrierZone();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
@@ -26,6 +26,30 @@ namespace AppDRO
 
         public override void ValueChanged(object sender, RoutedEventArgs e)
         {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+            oEntity.CarrierID = EntityID;
+            int Index = val.SelectedIndex - val.FirstItem;
+            if (Index > -1)
+            {
+                oEntity.Name = EntityID == 0 ? "" : val._oItems[Index].Name.ToString();
+                oEntity.DeliveryHour = EntityID == 0 ? 0 : val._oItems[Index].ValInt0;
+                oEntity.DMon = EntityID == 0 ? false : val._oItems[Index].ValLog0;
+                oEntity.DTue = EntityID == 0 ? false : val._oItems[Index].ValLog1;
+                oEntity.DWed = EntityID == 0 ? false : val._oItems[Index].ValLog2;
+                oEntity.DThu = EntityID == 0 ? false : val._oItems[Index].ValLog3;
+                oEntity.DFri = EntityID == 0 ? false : val._oItems[Index].ValLog4;
+                oEntity.DSat = EntityID == 0 ? false : val._oItems[Index].ValLog5;
+                oEntity.CDay = EntityID == 0 ? false : val._oItems[Index].ValLog6;
+                oEntity.CFri = EntityID == 0 ? false : val._oItems[Index].ValLog7;
+                oEntity.CSat = EntityID == 0 ? false : val._oItems[Index].ValLog8;
+                oEntity.DeliveryPayment = EntityID == 0 ? false : val._oItems[Index].ValStr0.ToString() == "X" ? true : false;
+                oEntity.LargeVolumes = EntityID == 0 ? false : val._oItems[Index].ValStr1.ToString() == "X" ? true : false;
+                oEntity.HighValue = EntityID == 0 ? false : val._oItems[Index].ValStr2.ToString() == "X" ? true : false;
+                oEntity.Fragile = EntityID == 0 ? false : val._oItems[Index].ValStr3.ToString() == "X" ? true : false;
+                oEntity.DevOrders = EntityID == 0 ? false : val._oItems[Index].ValStr4.ToString() == "X" ? true : false;
+                oEntity.Documents = EntityID == 0 ? false : val._oItems[Index].ValStr5.ToString() == "X" ? true : false;
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -36,7 +60,7 @@ namespace AppDRO
             BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
             try
             {
-                oEntities = oBrl.GetCarrierZones(EntityID, Wpf256.bcApplication._UserLog);
+                List<EdlDRO.enCarrierZone> oEntities = oBrl.GetCarrierZones(EntityID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -48,6 +72,22 @@ namespace AppDRO
                             IdInt = oEntity.CarrierZoneID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
+                            ValInt0 = oEntity.DeliveryHour,
+                            ValLog0 = oEntity.DMon,
+                            ValLog1 = oEntity.DThu,
+                            ValLog2 = oEntity.DWed,
+                            ValLog3 = oEntity.DThu,
+                            ValLog4 = oEntity.DFri,
+                            ValLog5 = oEntity.DSat,
+                            ValLog6 = oEntity.CDay,
+                            ValLog7 = oEntity.CFri,
+                            ValLog8 = oEntity.CSat,
+                            ValStr0 = oEntity.DeliveryPayment ? "X" : "",
+                            ValStr1 = oEntity.LargeVolumes ? "X" : "",
+                            ValStr2 = oEntity.HighValue ? "X" : "",
+                            ValStr3 = oEntity.Fragile ? "X" : "",
+                            ValStr4 = oEntity.DevOrders ? "X" : "",
+                            ValStr5 = oEntity.Documents ? "X" : ""
                         });
                     }
                     val.SelectedValuePath = "IdInt";

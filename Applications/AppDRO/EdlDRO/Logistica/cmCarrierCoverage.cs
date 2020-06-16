@@ -201,7 +201,107 @@ namespace EdlDRO
         }
         #endregion
 
-        public enCarrierZoneParam ZoneParam = new enCarrierZoneParam();
+        #region Fields
+        private int _deliveryhour;
+        private bool _dmon;
+        private bool _dtue;
+        private bool _dwed;
+        private bool _dthu;
+        private bool _dfri;
+        private bool _dsat;
+        private bool _cday;
+        private bool _cfri;
+        private bool _csat;
+        private bool _deliverypayment;
+        private bool _highvalue;
+        private bool _largevolumes;
+        private bool _fragile;
+        private bool _devorders;
+        private bool _documents;
+        #endregion
+
+        #region Properties
+        public int DeliveryHour
+        {
+            get { return _deliveryhour; }
+            set { _deliveryhour = value; RaisePropertyChanged("DeliveryHour"); }
+        }
+        public bool DMon
+        {
+            get { return _dmon; }
+            set { _dmon = value; RaisePropertyChanged("DMon"); }
+        }
+        public bool DTue
+        {
+            get { return _dtue; }
+            set { _dtue = value; RaisePropertyChanged("DTue"); }
+        }
+        public bool DWed
+        {
+            get { return _dwed; }
+            set { _dwed = value; RaisePropertyChanged("DWed"); }
+        }
+        public bool DThu
+        {
+            get { return _dthu; }
+            set { _dthu = value; RaisePropertyChanged("DThu"); }
+        }
+        public bool DFri
+        {
+            get { return _dfri; }
+            set { _dfri = value; RaisePropertyChanged("DFri"); }
+        }
+        public bool DSat
+        {
+            get { return _dsat; }
+            set { _dsat = value; RaisePropertyChanged("DSat"); }
+        }
+        public bool CDay
+        {
+            get { return _cday; }
+            set { _cday = value; RaisePropertyChanged("CDay"); }
+        }
+        public bool CFri
+        {
+            get { return _cfri; }
+            set { _cfri = value; RaisePropertyChanged("CFri"); }
+        }
+        public bool CSat
+        {
+            get { return _csat; }
+            set { _csat = value; RaisePropertyChanged("CSat"); }
+        }
+        public bool DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+        }
+        public bool HighValue
+        {
+            get { return _highvalue; }
+            set { _highvalue = value; RaisePropertyChanged("HighValue"); }
+        }
+        public bool LargeVolumes
+        {
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
+        }
+        public bool Fragile
+        {
+            get { return _fragile; }
+            set { _fragile = value; RaisePropertyChanged("Fragile"); }
+        }
+        public bool DevOrders
+        {
+            get { return _devorders; }
+            set { _devorders = value; RaisePropertyChanged("DevOrders"); }
+        }
+        public bool Documents
+        {
+            get { return _documents; }
+            set { _documents = value; RaisePropertyChanged("Documents"); }
+        }
+        #endregion
 
         public Edl256.FullObservableCollection<EdlDRO.dgCoverageDetail> Detail = new Edl256.FullObservableCollection<EdlDRO.dgCoverageDetail>();
 

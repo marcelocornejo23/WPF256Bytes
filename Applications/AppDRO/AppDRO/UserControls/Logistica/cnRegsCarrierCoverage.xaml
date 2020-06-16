@@ -10,6 +10,79 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="DetailTemplate">
+            <Grid Background="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5px"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DMon" 
+                    Key="Lun:"
+                    valBinding="True" lblWidth="25"    
+                    cntMargin="10,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DTue" 
+                    Key="Mar:" lblWidth="25" 
+                    valBinding="True" cntMargin="75,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DWed" 
+                    Key="Mie:" lblWidth="25" 
+                    valBinding="True"  cntMargin="145,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DThu" 
+                    Key="Jue:" lblWidth="25" 
+                    valBinding="True" cntMargin="210,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DFri" 
+                    Key="Vie:" lblWidth="25" 
+                    valBinding="True" cntMargin="275,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DSat" 
+                    Key="Sab:" cntTabOrder="14" 
+                    valBinding="True" lblWidth="25" 
+                    cntMargin="345,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="CDay" 
+                    Key="Frio (Lun/Jue):" lblWidth="80" 
+                    valBinding="True" cntMargin="420,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="CFri" 
+                    Key="Vie:" lblWidth="25" 
+                    valBinding="True" cntMargin="530,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="CSat" 
+                    Key="Sab:" lblWidth="25" 
+                    valBinding="True" cntMargin="590,0,0,0"    
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="DeliveryPayment" 
+                    Key="Contrareembolso:" lblWidth="90"
+                    valBinding="True" cntMargin="10,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="HighValue" 
+                    Key="Alto Valor:" lblWidth="60" 
+                    valBinding="True" cntMargin="130,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="LargeVolumes" 
+                    Key="Gran Volumen:" lblWidth="80"  
+                    valBinding="True" cntMargin="220,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="Fragile" 
+                    Key="Fragil:" lblWidth="50" 
+                    valBinding="True" cntMargin="320,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="DevOrders" 
+                    Key="Retiro Devolucion:" lblWidth="110"
+                    valBinding="True" cntMargin="390,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="Documents" 
+                    Key="Documentacion:" lblWidth="100"
+                    valBinding="True" cntMargin="515,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
     <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -28,11 +101,13 @@
         <dro:ccCboCarrierZones Grid.Row="1" x:Name="CarrierZoneID" 
             Key="Zona:" lblWidth="60"
             valBinding="true" cntMargin="280,0,0,0" 
+            RaiseValueChanged="CarrierZoneID_RaiseValueChanged"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboZoneSearchType Grid.Row="1" x:Name="SearchType" 
-            Key="Tipo:" lblWidth="40" valWidth="110"
+            Key="Tipo:" lblWidth="40" valWidth="100"
             valBinding="true" cntMargin="540,0,0,0" 
-            Style="{DynamicResource RbvComboBoxStyle}"/>        
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+
         <erp:ccCboProvinces Grid.Row="2" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" 
             cntMargin="-35,0,0,0" 
@@ -46,11 +121,94 @@
             Click="btnSearch_Click" HorizontalAlignment="Right"
             Width="70" Margin="0,0,10,0"
             Style="{DynamicResource ButtonStyle}"/>
+        
+        <Grid Background="LightGray" Grid.Row="3" Margin="10,5,10,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="15px"/>
+                <ColumnDefinition/>                
+                <ColumnDefinition Width="15px"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5px"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="5px"/>                
+                </Grid.RowDefinitions>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DMon" 
+                    Key="Lun:" lblWidth="25" 
+                    valBinding="True" cntMargin="10,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DTue" 
+                    Key="Mar:" lblWidth="25" 
+                    valBinding="True" cntMargin="75,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DWed" 
+                    Key="Mie:" lblWidth="25" 
+                    valBinding="True"  cntMargin="145,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DThu" 
+                    Key="Jue:" lblWidth="25" 
+                    valBinding="True" cntMargin="210,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DFri" 
+                    Key="Vie:" lblWidth="25" 
+                    valBinding="True" cntMargin="275,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="DSat" 
+                    Key="Sab:" lblWidth="25" 
+                    valBinding="True" cntMargin="345,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="CDay" 
+                    Key="Frio (Lun/Jue):" lblWidth="80" 
+                    valBinding="True" cntMargin="420,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="CFri" 
+                    Key="Vie:" lblWidth="25" 
+                    valBinding="True" cntMargin="530,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="CSat" 
+                    Key="Sab:" lblWidth="25" 
+                    valBinding="True" cntMargin="590,0,0,0"    
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="DeliveryPayment" 
+                    Key="Contrareembolso:" lblWidth="90"
+                    valBinding="True" cntMargin="10,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="HighValue" 
+                    Key="Alto Valor:" lblWidth="60" 
+                    valBinding="True" cntMargin="130,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="LargeVolumes" 
+                    Key="Gran Volumen:" lblWidth="80"  
+                    valBinding="True" cntMargin="220,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="Fragile" 
+                    Key="Fragil:" lblWidth="50" 
+                    valBinding="True" cntMargin="320,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="DevOrders" 
+                    Key="Retiro Devolucion:" lblWidth="110"
+                    valBinding="True" cntMargin="390,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="2" x:Name="Documents" 
+                    Key="Documentacion:" lblWidth="100"
+                    valBinding="True" cntMargin="515,0,0,0"              
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+            </Grid>
+        </Grid>
 
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3" 
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="4" 
             CanUserAddRows="False"
-            Width="682" Height="560"  Margin="10,10,10,0"
-            Style="{DynamicResource DataGridStyle}">
+            Width="676" Height="560"  Margin="10,10,10,0"
+            MinHeight="500" MaxHeight="560" 
+            RowStyle="{StaticResource DataGridRowBaseStyle}"                       
+            RowDetailsTemplate="{StaticResource DetailTemplate}" 
+            RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 
+            MouseDoubleClick="dtgDetail_MouseDoubleClick"
+            MouseRightButtonUp="dtgDetail_MouseRightButtonUp"
+            SelectionChanged="dtgDetail_SelectionChanged"                         
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="PROVINCIA" Width="130"
                     Binding="{Binding ProvinceName}"
@@ -58,7 +216,7 @@
                 <DataGridTextColumn Header="LOCALIDAD" Width="200"
                     Binding="{Binding CityName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="AGENTE SANITARIO" Width="250"
+                <DataGridTextColumn Header="AGENTE SANITARIO" Width="230"
                     Binding="{Binding LogAgentName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="HOR" Width="40">
