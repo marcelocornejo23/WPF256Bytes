@@ -85,8 +85,8 @@ namespace AppDRO
                 pgbBegin(10);
                 EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
                 pgbUpdate(5);
-                //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
-                //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
+                BrlDRO.brCarrierCoverage oBrl = new BrlDRO.brCarrierCoverage();
+                RetVal = oBrl.UpdData(obj, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -187,10 +187,34 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_SelectionChanged
-        private void dtgDetail_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        #region dtgDetail_Active_Events
+        private void dtgDetail_Active_Events(object sender, RoutedEventArgs e)
         {
-            //dtgSetControls();
+            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            int i = dtgDetail.SelectedIndex;
+            if (i > -1)
+            {
+                EdlDRO.dgCoverageDetail item = obj.Detail[i];
+                if (item.Active)
+                {
+                    item.DeliveryHour = obj.DeliveryHour;
+                    item.DMon = obj.DMon;
+                    item.DTue = obj.DTue;
+                    item.DWed = obj.DWed;
+                    item.DThu = obj.DThu;
+                    item.DFri = obj.DFri;
+                    item.DSat = obj.DSat;
+                    item.CDay = obj.CDay;
+                    item.CFri = obj.CFri;
+                    item.CSat = obj.CSat;
+                    item.DeliveryPayment = obj.DeliveryPayment;
+                    item.LargeVolumes = obj.LargeVolumes;
+                    item.HighValue = obj.HighValue;
+                    item.Fragile = obj.Fragile;
+                    item.DevOrders = obj.DevOrders;
+                    item.Documents = obj.Documents;
+                }
+            }
         }
         #endregion
 

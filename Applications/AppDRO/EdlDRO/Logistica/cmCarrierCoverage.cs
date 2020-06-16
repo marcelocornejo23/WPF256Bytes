@@ -156,7 +156,19 @@ namespace EdlDRO
         public bool IsCustom
         {
             get { return _iscustom; }
-            set { _iscustom = value; RaisePropertyChanged("IsCustom"); }
+            set
+            {
+                _iscustom = value;
+                RaisePropertyChanged("IsCustom");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                return IsCustom ? "red" : "";
+            }
         }
         #endregion
     }
@@ -229,7 +241,11 @@ namespace EdlDRO
         public bool DMon
         {
             get { return _dmon; }
-            set { _dmon = value; RaisePropertyChanged("DMon"); }
+            set
+            {
+                _dmon = value; RaisePropertyChanged("DMon");
+                Detail.Update(x => DMon = _dmon).Where(x => x.Active & !x.IsCustom);
+            }
         }
         public bool DTue
         {
@@ -304,6 +320,28 @@ namespace EdlDRO
         #endregion
 
         public Edl256.FullObservableCollection<EdlDRO.dgCoverageDetail> Detail = new Edl256.FullObservableCollection<EdlDRO.dgCoverageDetail>();
+
+        private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            CheckIsCustom();
+        }
+
+        public void CheckIsCustom()
+        {
+            foreach (dgCoverageDetail item in Detail)
+            {
+                if (item.Active)
+                {
+                    bool isCustom = false;
+                    if (item.DMon != DMon || item.DTue != DTue || item.DWed != DWed || item.DThu != DThu || item.DFri != DFri ||
+                        item.CDay != CDay || item.CFri != CFri || item.CSat != CSat || item.DeliveryPayment != DeliveryPayment ||
+                        item.LargeVolumes != LargeVolumes || item.HighValue != HighValue || item.Fragile != Fragile ||
+                        item.DevOrders != DevOrders || item.Documents != Documents)
+                        isCustom = true;
+                    item.IsCustom = isCustom;
+                }
+            }
+        }
 
         #region ResetList
         public override void ResetList()

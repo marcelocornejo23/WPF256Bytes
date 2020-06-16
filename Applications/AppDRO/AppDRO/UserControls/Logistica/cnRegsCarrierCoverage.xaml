@@ -207,7 +207,6 @@
             RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 
             MouseDoubleClick="dtgDetail_MouseDoubleClick"
             MouseRightButtonUp="dtgDetail_MouseRightButtonUp"
-            SelectionChanged="dtgDetail_SelectionChanged"                         
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="PROVINCIA" Width="130"
@@ -235,9 +234,14 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
-                    CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
-                    Header="ACT" Width="30"/>
+                <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledS, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="dtgDetail_Active_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
                 <DataGridTextColumn Header="E" Width="10"
                         Binding="{Binding Flag}"
                         CellStyle="{DynamicResource DataGridFlagStyle}"/>
