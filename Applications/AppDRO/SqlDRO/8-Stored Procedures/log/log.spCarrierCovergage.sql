@@ -19,7 +19,7 @@ Begin
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(b.Name,''),
 				CityName='',LogAgentName='',
 				a.OrdNum,a.Active,a.DeliveryHour,
-				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.CDay,a.CFri,a.CSat,
+				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
 				From [log].[CarrierCoverage] a
@@ -30,7 +30,7 @@ Begin
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName='',
 				a.OrdNum,a.Active,a.DeliveryHour,
-				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.CDay,a.CFri,a.CSat,
+				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
 				From [log].[CarrierCoverage] a
@@ -42,7 +42,7 @@ Begin
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(d.Name,''),
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
 				a.OrdNum,a.Active,a.DeliveryHour,
-				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.CDay,a.CFri,a.CSat,
+				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
 				From [log].[CarrierCoverage] a
@@ -135,14 +135,35 @@ Begin
 			From OpenXml (@iDoc,@XmlPath,2) 
 					With (CarrierID int,CarrierZoneID int) x
 
+			Update [log].[CarrierZones]
+				Set DMon=x.ZonDMon,DTue=x.ZonDTue,DWed=x.ZonDWed,
+					DThu=x.ZonDThu,DFri=x.ZonDFri,DSat=x.ZonDSat,
+					CDay=x.ZonCDay,CFri=x.ZonCFri,CSat=x.ZonCSat,
+					DeliveryPayment=x.ZonDeliveryPayment,
+					LargeVolumes=x.ZonLargeVolumes,
+					Fragile=x.ZonFragile,HighValue=x.ZonHighValue,
+					DevOrders=x.ZonDevOrders,Documents=x.ZonDocuments
+				From [log].[CarrierZones] y,
+				OpenXml (@iDoc,@XmlPath,2) 
+					With (CarrierID int,CarrierZoneID int,
+					ZonDMon bit,ZonDTue bit,ZonDWed bit,
+					ZonDThu bit,ZonDFri bit,ZonDSat bit,
+					ZonCDay bit,ZonCFri bit,ZonCSat bit,
+					ZonDeliveryPayment bit,ZonFragile bit,
+					ZonLargeVolumes bit,ZonHighValue bit,
+					ZonDevOrders bit,ZonDocuments bit) x
+				Where y.CarrierID=x.CarrierID
+					and y.CarrierZoneID=x.CarrierZoneID
+
 			Delete a From [log].[CarrierCoverage] a
 				Left Outer Join OpenXml (@iDoc,@XmlPathDetail,2) 
 				With (EntityType char(1),EntityID int,Active bit) x
 				On a.EntityType=x.EntityType 
-					and a.EntityID=x.EntityID and x.Active=1
+					and a.EntityID=x.EntityID and x.Active=0
 				Where a.CarrierID=@CarrierID
 					and a.CarrierZoneID=@CarrierZoneID
-					and x.EntityType Is Null
+					and a.EntityType=x.EntityType
+					and a.EntityID=x.EntityID
 
 			Update [log].[CarrierCoverage]
 				Set OrdNum=x.OrdNum,Active=x.Active,
@@ -198,7 +219,7 @@ Begin
 						and y.CarrierZoneID=@CarrierZoneID
 						and y.EntityType=x.EntityType
 						and y.EntityID=x.EntityID
-					Where y.EntityType Is Null
+					Where x.Active=1 and y.EntityType Is Null
 			
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

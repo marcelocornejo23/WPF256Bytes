@@ -67,7 +67,7 @@ namespace BrlDRO
                 EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)oEntity;
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathDetail = XmlPath + "/Detail";
+                string XmlPathDetail = XmlPath + "/Detail/dgCoverageDetail";
                 RetVal = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
             }
             catch (Exception ex)
