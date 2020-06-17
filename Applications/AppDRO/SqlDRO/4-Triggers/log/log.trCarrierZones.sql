@@ -7,7 +7,7 @@ Create Trigger [log].[fdCarrierZones] On [log].[CarrierZones] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [log].[CarrierZonesDetail] Where CarrierZoneID In 
+		Delete From [log].[CarrierCoverage] Where CarrierZoneID In 
 			(Select CarrierZoneID From Deleted)
 	End Try
 	Begin Catch

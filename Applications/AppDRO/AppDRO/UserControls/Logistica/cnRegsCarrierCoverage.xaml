@@ -198,10 +198,55 @@
             </Grid>
         </Grid>
 
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="4" 
+        <cc:ceDataGrid x:Name="dtgTesting" Grid.Row="4" 
+            Width="676" Height="60"  Margin="10,10,10,0"
+            Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="PROVINCIA" Width="130"
+                    Binding="{Binding ProvinceName}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="LOCALIDAD" Width="200"
+                    Binding="{Binding CityName}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="AGENTE SANITARIO" Width="230"
+                    Binding="{Binding LogAgentName}"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+
+                <cc:dgTemplateColumn Header="HOR" Width="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DeliveryHour, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger MaxLength="3"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumCentStyle}"        
+                                    Text="{Binding Path=DeliveryHour, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+
+                <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False"
+                     Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="dtgDetail_Active_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridTextColumn Header="E" Width="10"
+                        Binding="{Binding Flag}"
+                        CellStyle="{DynamicResource DataGridFlagStyle}"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="5" 
             CanUserAddRows="False"
-            Width="676" Height="560"  Margin="10,10,10,0"
-            MinHeight="500" MaxHeight="560"                        
+            Width="676" Height="360"  Margin="10,10,10,0"
+            MinHeight="300" MaxHeight="560"                        
             RowStyle="{StaticResource DataGridRowBaseStyle}"                        
             RowDetailsTemplate="{StaticResource DetailTemplate}" 
             RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 

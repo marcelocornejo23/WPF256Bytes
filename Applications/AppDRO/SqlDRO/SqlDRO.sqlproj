@@ -593,7 +593,7 @@
     <None Include="2-Tables\sal\sal.tbDevOrders.sql" />
     <None Include="2-Tables\log\log.tbCarrierZones.sql" />
     <None Include="2-Tables\log\log.tbSchedules.sql" />
-    <None Include="2-Tables\log\log.tbCoverageCarriers.sql" />
+    <None Include="2-Tables\log\log.tbCarrierCoverage.sql" />
     <None Include="2-Tables\log\log.tbPackages.sql" />
     <None Include="2-Tables\log\log.tbShipTypes.sql" />
     <None Include="2-Tables\log\log.tbServiceTypes.sql" />

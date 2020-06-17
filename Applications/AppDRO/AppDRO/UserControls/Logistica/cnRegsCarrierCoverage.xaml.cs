@@ -32,6 +32,7 @@ namespace AppDRO
             InitializeComponent();
             EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
             dtgDetail.ItemsSource = obj.Detail;
+            dtgTesting.ItemsSource = obj.Detail;
         }
 
         #region OnLoaded
