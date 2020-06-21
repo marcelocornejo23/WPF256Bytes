@@ -22,7 +22,7 @@ namespace BrlDRO
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgCoverageDetail oEntity = new EdlDRO.dgCoverageDetail();
-                    oEntity.Active = true;
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.EntityType = dr["EntityType"].ToString().Trim();
                     oEntity.EntityID= Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.ProvinceName= dr["ProvinceName"].ToString().Trim();

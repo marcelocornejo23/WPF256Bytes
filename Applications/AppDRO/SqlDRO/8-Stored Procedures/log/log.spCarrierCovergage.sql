@@ -18,7 +18,7 @@ Begin
 		If @SearchType=1
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(b.Name,''),
 				CityName='',LogAgentName='',
-				a.OrdNum,a.DeliveryHour,
+				Active=1,a.OrdNum,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -29,7 +29,7 @@ Begin
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName='',
-				a.OrdNum,a.DeliveryHour,
+				Active=1,a.OrdNum,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -41,7 +41,7 @@ Begin
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(d.Name,''),
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
-				a.OrdNum,a.DeliveryHour,
+				Active=1,a.OrdNum,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -54,6 +54,7 @@ Begin
 		If @SearchType=2
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
 				CityName='',LogAgentName='',
+				Active=case when z.CarrierZoneID is null then 0 else 1 end,
 				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
@@ -70,6 +71,7 @@ Begin
 		If @SearchType=3
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
+				Active=case when z.CarrierZoneID is null then 0 else 1 end,
 				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
@@ -88,6 +90,7 @@ Begin
 		If @SearchType=4
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
+				Active=case when z.CarrierZoneID is null then 0 else 1 end,
 				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
@@ -234,5 +237,3 @@ Begin
 End
 Return @Flag
 GO
-
-
