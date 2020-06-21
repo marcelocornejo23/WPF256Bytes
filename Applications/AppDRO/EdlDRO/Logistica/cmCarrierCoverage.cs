@@ -417,6 +417,7 @@ namespace EdlDRO
                         isCustom = true;
                     item.IsCustom = isCustom;
                 }
+                else item.IsCustom = false;
             }
         }
         #endregion

@@ -629,7 +629,6 @@
     <None Include="4-Triggers\sal\sal.trSegOrders.sql" />
     <None Include="4-Triggers\sal\sal.trDispatchNotes.sql" />
     <None Include="4-Triggers\sal\sal.trOrders.sql" />
-    <None Include="6-Views\log\log.vDestinations.sql" />
     <None Include="4-Triggers\log\log.trCarriers.sql" />
     <None Include="4-Triggers\log\log.trCarrierZones.sql" />
     <None Include="6-Views\log\log.vPackages.sql" />

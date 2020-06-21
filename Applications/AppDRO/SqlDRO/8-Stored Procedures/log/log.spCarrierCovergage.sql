@@ -18,7 +18,7 @@ Begin
 		If @SearchType=1
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(b.Name,''),
 				CityName='',LogAgentName='',
-				a.OrdNum,a.Active,a.DeliveryHour,
+				a.OrdNum,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -29,7 +29,7 @@ Begin
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName='',
-				a.OrdNum,a.Active,a.DeliveryHour,
+				a.OrdNum,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -41,7 +41,7 @@ Begin
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(d.Name,''),
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
-				a.OrdNum,a.Active,a.DeliveryHour,
+				a.OrdNum,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -54,7 +54,7 @@ Begin
 		If @SearchType=2
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
 				CityName='',LogAgentName='',
-				OrdNum=isnull(z.OrdNum,0),Active=isnull(z.Active,0),DeliveryHour=isnull(z.DeliveryHour,''),
+				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
 				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
@@ -70,7 +70,7 @@ Begin
 		If @SearchType=3
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
-				OrdNum=isnull(z.OrdNum,0),Active=isnull(z.Active,0),DeliveryHour=isnull(z.DeliveryHour,''),
+				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
 				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
@@ -88,7 +88,7 @@ Begin
 		If @SearchType=4
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				OrdNum=isnull(z.OrdNum,0),Active=isnull(z.Active,0),DeliveryHour=isnull(z.DeliveryHour,''),
+				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
 				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
@@ -166,8 +166,7 @@ Begin
 					and a.EntityID=x.EntityID
 
 			Update [log].[CarrierCoverage]
-				Set OrdNum=x.OrdNum,Active=x.Active,
-				DeliveryHour=x.DeliveryHour,
+				Set OrdNum=x.OrdNum,DeliveryHour=x.DeliveryHour,
 				DMon=x.DMon,DTue=x.DTue,DWed=x.DWed,
 				DThu=x.DThu,DFri=x.DFri,DSat=x.DSat,
 				CDay=x.CDay,CFri=x.CFri,CSat=x.CSat,
@@ -193,13 +192,13 @@ Begin
 
 			Insert Into [log].[CarrierCoverage]
 				(CarrierID,CarrierZoneID,EntityType,EntityID,
-					OrdNum,Active,DeliveryHour,
+					OrdNum,DeliveryHour,
 					DMon,DTue,DWed,DThu,DFri,DSat,CDay,CFri,CSat,
 					DeliveryPayment,LargeVolumes,HighValue,Fragile,
 					DevOrders,Documents,IsCustom,UpdUser)
 				Select @CarrierID,@CarrierZoneID,
 					x.EntityType,x.EntityID,
-					x.OrdNum,x.Active,x.DeliveryHour,
+					x.OrdNum,x.DeliveryHour,
 					x.DMon,x.DTue,x.DWed,x.DThu,x.DFri,x.DSat,
 					x.CDay,x.CFri,x.CSat,
 					x.DeliveryPayment,x.LargeVolumes,

@@ -22,12 +22,12 @@ namespace BrlDRO
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgCoverageDetail oEntity = new EdlDRO.dgCoverageDetail();
+                    oEntity.Active = true;
                     oEntity.EntityType = dr["EntityType"].ToString().Trim();
                     oEntity.EntityID= Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.ProvinceName= dr["ProvinceName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.LogAgentName= dr["LogAgentName"].ToString().Trim();
-                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.OrdNum= Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);

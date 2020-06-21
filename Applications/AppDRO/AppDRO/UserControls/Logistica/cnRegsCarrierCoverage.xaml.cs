@@ -32,7 +32,6 @@ namespace AppDRO
             InitializeComponent();
             EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
             dtgDetail.ItemsSource = obj.Detail;
-            dtgTesting.ItemsSource = obj.Detail;
         }
 
         #region OnLoaded
@@ -195,7 +194,6 @@ namespace AppDRO
                 }
             }
             catch { }
-            SetTemplate();
         }
         #endregion
 
@@ -240,7 +238,6 @@ namespace AppDRO
         {
             dtgDetail_MouseClick(e, false);
         }
-
         private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             dtgDetail_MouseClick(e, true);
@@ -259,29 +256,32 @@ namespace AppDRO
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                if(IndexCol==4)
+                if (IndexCol == 4)
                 {
                     if (Enabled)
                     {
                         foreach (EdlDRO.dgCoverageDetail item in obj.Detail)
                         {
-                            item.Active = true;
-                            item.DeliveryHour = obj.ZonDeliveryHour;
-                            item.DMon = obj.ZonDMon;
-                            item.DTue = obj.ZonDTue;
-                            item.DWed = obj.ZonDWed;
-                            item.DThu = obj.ZonDThu;
-                            item.DFri = obj.ZonDFri;
-                            item.DSat = obj.ZonDSat;
-                            item.CDay = obj.ZonCDay;
-                            item.CFri = obj.ZonCFri;
-                            item.CSat = obj.ZonCSat;
-                            item.DeliveryPayment = obj.ZonDeliveryPayment;
-                            item.LargeVolumes = obj.ZonLargeVolumes;
-                            item.HighValue = obj.ZonHighValue;
-                            item.Fragile = obj.ZonFragile;
-                            item.DevOrders = obj.ZonDevOrders;
-                            item.Documents = obj.ZonDocuments;
+                            if (!item.IsCustom)
+                            {
+                                item.Active = true;
+                                item.DeliveryHour = obj.ZonDeliveryHour;
+                                item.DMon = obj.ZonDMon;
+                                item.DTue = obj.ZonDTue;
+                                item.DWed = obj.ZonDWed;
+                                item.DThu = obj.ZonDThu;
+                                item.DFri = obj.ZonDFri;
+                                item.DSat = obj.ZonDSat;
+                                item.CDay = obj.ZonCDay;
+                                item.CFri = obj.ZonCFri;
+                                item.CSat = obj.ZonCSat;
+                                item.DeliveryPayment = obj.ZonDeliveryPayment;
+                                item.LargeVolumes = obj.ZonLargeVolumes;
+                                item.HighValue = obj.ZonHighValue;
+                                item.Fragile = obj.ZonFragile;
+                                item.DevOrders = obj.ZonDevOrders;
+                                item.Documents = obj.ZonDocuments;
+                            }
                         }
                     }
                     else
@@ -294,8 +294,8 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_SelectionChanged
-        private void dtgDetail_SelectedCellsChanged(object sender, SelectedCellsChangedEventArgs e)
+        #region TemplateParamValueChanged
+        private void TemplateParam_ValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
             obj.CheckIsCustom();
