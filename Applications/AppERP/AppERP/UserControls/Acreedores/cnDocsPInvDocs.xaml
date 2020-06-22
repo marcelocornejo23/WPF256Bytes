@@ -164,7 +164,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0"
-                Width="300" Height="120" cntIsRequired="False"
+                Width="300" Height="160" cntIsRequired="False"
                 CanUserAddRows="False" CanUserDeleteRows="False"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
                 Style="{DynamicResource DataGridEditErrorStyle}">
