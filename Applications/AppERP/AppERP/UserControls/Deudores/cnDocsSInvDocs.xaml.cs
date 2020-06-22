@@ -374,6 +374,33 @@ namespace AppERP
                         }
                     }
                 }
+                // agrega impuestos que fueron registrados pero que actualmente en la ficha del cliente se encuentran inactivos
+                foreach (EdlERP.enTaxBook item in _TaxBook)
+                {
+                    bool flag = false;
+                    foreach (EdlERP.enTaxBook itez in obj.TaxBook)
+                    {
+                        if (item.TaxID == itez.TaxID)
+                        {
+                            flag = true;
+                            break;
+                        }
+                    }
+                    if (!flag)
+                    {
+                        obj.TaxBook.Add(new EdlERP.enTaxBook()
+                        {
+                            TaxTypeID = item.TaxTypeID,
+                            TaxID = item.TaxID,
+                            Tasa = item.Tasa,
+                            AccountID = item.AccountID,
+                            AccountName = item.AccountName,
+                            ShortName = item.ShortName,
+                            AmountGrav = item.AmountGrav,
+                            AmountTax = item.AmountTax
+                        });
+                    }
+                }
             }
             obj.SetTaxes(false);
         }

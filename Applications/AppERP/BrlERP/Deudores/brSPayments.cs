@@ -86,7 +86,7 @@ namespace BrlERP.Deudores
                 DataTable dt = oDal.GetTaxes(EntityID, DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    if (Bdl256.fnHelper.ConvertToBool(dr["Active"]))
+                    if (Bdl256.fnHelper.ConvertToBool(dr["Active"]) || Bdl256.fnHelper.ConvertToDecimal(dr["Amount"])>0)
                     {
                         EdlERP.Finanzas.dgTaxesBook oEntity = new EdlERP.Finanzas.dgTaxesBook();
                         oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
