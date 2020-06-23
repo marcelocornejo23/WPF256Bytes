@@ -481,12 +481,12 @@ namespace Wpf256
                                     {
                                         if (ColumnValue == "0" & Precision > 0 & MaxLength - Precision - 1 > 0)
                                         {
-                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength - Precision - 1) + DecimalSeparator +
-                                                 BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), Precision);
+                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt64(ColumnValue), MaxLength - Precision - 1) + DecimalSeparator +
+                                                 BaseHelper.StrZero(BaseHelper.ConvertToInt64(ColumnValue), Precision);
                                         }
                                         else
                                         {
-                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt32(ColumnValue), MaxLength, Format == "Z" ? true : false);
+                                            ColumnValue = BaseHelper.StrZero(BaseHelper.ConvertToInt64(ColumnValue), MaxLength, Format == "Z" ? true : false);
                                         }
                                     }
                                     break;

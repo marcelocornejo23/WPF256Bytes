@@ -188,6 +188,29 @@ namespace Wpf256
             }
         }
 
+        public static string StrZero(Int64 i, int Lenght, bool EmptyIsZero = false)
+        {
+            string result = i.ToString();
+            result = result.Trim();
+            if (result.Length >= Lenght)
+                return result.Substring(0, Lenght);
+            else
+            {
+                string character = "0";
+                if (EmptyIsZero & i == 0)
+                {
+                    character = " ";
+                    result = " ";
+                }
+                string zeros = "";
+                for (int j = 1; j <= Lenght - result.Length; j++)
+                {
+                    zeros = zeros + character;
+                }
+                return zeros + result;
+            }
+        }
+
         public static string DecimalFormat(decimal Value, int MaxLength, int DecLength)
         {
             string result = "";
@@ -422,6 +445,18 @@ namespace Wpf256
             {
                 if (!String.IsNullOrEmpty(Value.ToString()))
                     Result = Convert.ToInt16(Value);
+            }
+            catch { }
+            return Result;
+        }
+
+        public static Int64 ConvertToInt64(string Value)
+        {
+            Int64 Result = 0;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value))
+                    Result = Convert.ToInt64(Value);
             }
             catch { }
             return Result;

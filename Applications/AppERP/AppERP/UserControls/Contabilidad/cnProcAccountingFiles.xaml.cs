@@ -486,6 +486,8 @@ namespace AppERP
                     string ComprobanteTipo = "R";
                     string ComprobanteLetra = "";
                     string ComprobanteOriginal = "00000000" + Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8);
+                    Int64 toto = Convert.ToInt64(item.CerNum);
+                    string sulti = Convert.ToInt64(item.CerNum) != 0 ? item.CerNum : item.DocNum.ToString();
                     dt.AdddtSifereRetRow(item.AfipCode.Trim().PadLeft(3),
                         item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
                         item.DocDate,
