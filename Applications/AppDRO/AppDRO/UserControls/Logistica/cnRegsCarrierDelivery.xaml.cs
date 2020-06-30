@@ -23,14 +23,14 @@ namespace AppDRO
     {
         public cnRegsCarrierDelivery()
         {
-            _oEntContext = new EdlDRO.cmCarrierCoverage();
-            EdlDRO.cmCarrierCoverage def = new EdlDRO.cmCarrierCoverage();
+            _oEntContext = new EdlDRO.cmCarrierDelivery();
+            EdlDRO.cmCarrierDelivery def = new EdlDRO.cmCarrierDelivery();
             Wpf256.InpcHelper.ResetProperties(def);
             def.SearchType = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
             dtgDetail.ItemsSource = obj.Detail;
         }
 
@@ -53,9 +53,8 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+                EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
                 CarrierID.IsEnabled = true;
-                CarrierZoneID.IsEnabled = true;
                 ProvinceID.IsEnabled = true;
                 CityID.IsEnabled = true;
                 SearchType.IsEnabled = true;
@@ -73,7 +72,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
 
             return RetVal;
         }
@@ -86,9 +85,9 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+                EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
                 pgbUpdate(5);
-                BrlDRO.brCarrierCoverage oBrl = new BrlDRO.brCarrierCoverage();
+                BrlDRO.brCarrierDelivery oBrl = new BrlDRO.brCarrierDelivery();
                 RetVal = oBrl.UpdData(obj, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
@@ -100,82 +99,27 @@ namespace AppDRO
         }
         #endregion
 
-        #region CarrierID_RaiseValueChanged
-        private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
-            CarrierZoneID.IsEnabled = true;
-            if (obj.CarrierID == 999)
-            {
-                CarrierZoneID.cntIsRequiredChanged(false);
-            }
-            else
-            {
-                CarrierZoneID.cntIsRequiredChanged(true);
-                CarrierZoneID.UpdList(obj.CarrierID, true);
-                CarrierZoneID.IsEnabled = true;
-            }
-            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
-            {
-                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                ucr.btnEnabled(true, true);
-            }
-            btnSearch.IsEnabled = true;
-        }
-        #endregion
-
-        #region CarrierZoneID_RaiseValueChanged
-        private void CarrierZoneID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
-            obj.ZonDeliveryHour = CarrierZoneID.oEntity.DeliveryHour;
-            obj.ZonDMon = CarrierZoneID.oEntity.DMon;
-            obj.ZonDTue = CarrierZoneID.oEntity.DTue;
-            obj.ZonDWed = CarrierZoneID.oEntity.DWed;
-            obj.ZonDThu = CarrierZoneID.oEntity.DThu;
-            obj.ZonDFri = CarrierZoneID.oEntity.DFri;
-            obj.ZonDSat = CarrierZoneID.oEntity.DSat;
-            obj.ZonCDay = CarrierZoneID.oEntity.CDay;
-            obj.ZonCFri = CarrierZoneID.oEntity.CFri;
-            obj.ZonCSat = CarrierZoneID.oEntity.CSat;
-            obj.ZonDeliveryPayment = CarrierZoneID.oEntity.DeliveryPayment;
-            obj.ZonLargeVolumes = CarrierZoneID.oEntity.LargeVolumes;
-            obj.ZonHighValue = CarrierZoneID.oEntity.HighValue;
-            obj.ZonFragile = CarrierZoneID.oEntity.Fragile;
-            obj.ZonDevOrders = CarrierZoneID.oEntity.DevOrders;
-            obj.ZonDocuments = CarrierZoneID.oEntity.Documents;
-        }
-        #endregion
-
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
-            if (obj.CarrierID == 0 || obj.CarrierZoneID == 0)
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            CarrierID.IsEnabled = false;
+            ProvinceID.IsEnabled = false;
+            CityID.IsEnabled = false;
+            SearchType.IsEnabled = false;
+            btnSearch.IsEnabled = false;
+            dtgDetail.IsEnabled = true;
+            BrlDRO.brCarrierDelivery oBrl = new BrlDRO.brCarrierDelivery();
+            try
             {
-                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL TRANSPORTE Y LA ZONA");
+                oBrl.GetData(obj.Coverage,
+                    obj.ProvinceID, obj.CityID, obj.CarrierID, obj.SearchType,
+                    Wpf256.bcApplication._UserLog);
+                obj.SetDetail();
             }
-            else
+            catch (Exception exCmd)
             {
-                CarrierID.IsEnabled = false;
-                CarrierZoneID.IsEnabled = false;
-                ProvinceID.IsEnabled = false;
-                CityID.IsEnabled = false;
-                SearchType.IsEnabled = false;
-                btnSearch.IsEnabled = false;
-                dtgDetail.IsEnabled = true;
-                BrlDRO.brCarrierCoverage oBrl = new BrlDRO.brCarrierCoverage();
-                try
-                {
-                    oBrl.GetData(obj.Detail, obj.CarrierID, obj.CarrierZoneID,
-                        obj.ProvinceID, obj.CityID, obj.SearchType,
-                        Wpf256.bcApplication._UserLog);
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion
@@ -204,31 +148,12 @@ namespace AppDRO
         }
         private void SetTemplate()
         {
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
             int i = dtgDetail.SelectedIndex;
             if (i > -1)
             {
-                EdlDRO.dgCoverageDetail item = obj.Detail[i];
-                if (item.Active)
-                {
-                    item.DeliveryHour = obj.ZonDeliveryHour;
-                    item.DMon = obj.ZonDMon;
-                    item.DTue = obj.ZonDTue;
-                    item.DWed = obj.ZonDWed;
-                    item.DThu = obj.ZonDThu;
-                    item.DFri = obj.ZonDFri;
-                    item.DSat = obj.ZonDSat;
-                    item.CDay = obj.ZonCDay;
-                    item.CFri = obj.ZonCFri;
-                    item.CSat = obj.ZonCSat;
-                    item.DeliveryPayment = obj.ZonDeliveryPayment;
-                    item.LargeVolumes = obj.ZonLargeVolumes;
-                    item.HighValue = obj.ZonHighValue;
-                    item.Fragile = obj.ZonFragile;
-                    item.DevOrders = obj.ZonDevOrders;
-                    item.Documents = obj.ZonDocuments;
-                }
-                obj.CheckIsCustom();
+                EdlDRO.dgDeliveryDetail item = obj.Detail[i];
+
             }
         }
         #endregion
@@ -244,7 +169,7 @@ namespace AppDRO
         }
         private void dtgDetail_MouseClick(MouseButtonEventArgs e, bool Enabled)
         {
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
             DependencyObject dep = (DependencyObject)e.OriginalSource;
             while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
             {
@@ -256,54 +181,21 @@ namespace AppDRO
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                if (IndexCol == 4)
-                {
-                    if (Enabled)
-                    {
-                        foreach (EdlDRO.dgCoverageDetail item in obj.Detail)
-                        {
-                            if (!item.IsCustom)
-                            {
-                                item.Active = true;
-                                item.DeliveryHour = obj.ZonDeliveryHour;
-                                item.DMon = obj.ZonDMon;
-                                item.DTue = obj.ZonDTue;
-                                item.DWed = obj.ZonDWed;
-                                item.DThu = obj.ZonDThu;
-                                item.DFri = obj.ZonDFri;
-                                item.DSat = obj.ZonDSat;
-                                item.CDay = obj.ZonCDay;
-                                item.CFri = obj.ZonCFri;
-                                item.CSat = obj.ZonCSat;
-                                item.DeliveryPayment = obj.ZonDeliveryPayment;
-                                item.LargeVolumes = obj.ZonLargeVolumes;
-                                item.HighValue = obj.ZonHighValue;
-                                item.Fragile = obj.ZonFragile;
-                                item.DevOrders = obj.ZonDevOrders;
-                                item.Documents = obj.ZonDocuments;
-                            }
-                        }
-                    }
-                    else
-                    {
-                        obj.Detail.Update(x => x.Active = false);
-                    }
-                }
+
             }
-            obj.CheckIsCustom();
         }
         #endregion
 
         #region TemplateParamValueChanged
         private void TemplateParam_ValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
-            obj.CheckIsCustom();
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+
         }
         #endregion
         public override void Debug()
         {
-            EdlDRO.cmCarrierCoverage obj = (EdlDRO.cmCarrierCoverage)_oEntContext;
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
         }
     }
 }

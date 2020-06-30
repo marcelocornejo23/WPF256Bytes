@@ -110,12 +110,6 @@
         <dro:ccCboCarriers Grid.Row="2" x:Name="CarrierID" 
             Key="Transporte:" valBinding="true" 
             cntMargin="-35,0,0,0" 
-            RaiseValueChanged="CarrierID_RaiseValueChanged"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboCarrierZones Grid.Row="2" x:Name="CarrierZoneID" 
-            Key="Zona:" lblWidth="60"
-            valBinding="true" cntMargin="280,0,0,0" 
-            RaiseValueChanged="CarrierZoneID_RaiseValueChanged"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboZoneSearchType Grid.Row="1" x:Name="SearchType" 
             Key="Tipo:" lblWidth="40" valWidth="100"
