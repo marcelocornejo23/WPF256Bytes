@@ -140,7 +140,7 @@ Begin
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.CustomerID In 
-					(Select CustomerID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
+					(Select EntityID From [sal].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
 					 or (@InvTypeID=100 and h.Name Is Null))
 				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and b.Name Is Null))
 				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and c.Name Is Null))

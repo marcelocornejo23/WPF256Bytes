@@ -46,7 +46,7 @@ Begin
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.SupplierID In 
-					(Select SupplierID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
+					(Select EntityID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
 					 or (@InvTypeID=100 and b.Name Is Null))
 				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and d.Name Is Null))
 				and (@FilComID='' or @FilComID=
@@ -113,7 +113,7 @@ Begin
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
 				and (@InvTypeID=0 or a.SupplierID In 
-					(Select SupplierID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
+					(Select EntityID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
 					 or (@InvTypeID=100 and y.Name Is Null))
 				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
 				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
