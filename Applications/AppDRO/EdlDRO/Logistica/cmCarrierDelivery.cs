@@ -12,8 +12,8 @@ namespace EdlDRO
         public string CarrierName { get; set; }
 
         #region Fields
-        private bool _active;
-        private int _ordnum;
+        //private bool _active;
+        //private int _ordnum;
         #endregion
 
         #region Validation Unique
@@ -114,12 +114,7 @@ namespace EdlDRO
         public string CityName { get; set; }
         public string LogAgentName { get; set; }
         public string CarrierName { get; set; }
-
-        #region Fields
-        private string _carriername;
-        private bool _active;
-        private int _ordnum;
-        #endregion
+        public int LevNum { get; set; }
 
         #region Validation Unique
         private string _entitytype;
@@ -216,7 +211,7 @@ namespace EdlDRO
             int EntityID = 0;
             int Index = 0;
             foreach (dgDeliveryCoverage item in Coverage.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName)
-                .ThenBy(x => x.EntityType).ThenBy(x => x.EntityID).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName))
+                .ThenBy(x => x.EntityType).ThenBy(x => x.EntityID).ThenBy(x => x.LevNum).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName))
             {
                 if (item.EntityType != EntityType || item.EntityID != EntityID)
                 {
@@ -232,27 +227,30 @@ namespace EdlDRO
                         LogAgentName = item.LogAgentName
                     });
                 }
-                EdlDRO.dgDeliveryCarrier Carrier = new dgDeliveryCarrier()
+                if (item.CarrierID != 0)
                 {
-                    EntityType = item.EntityType,
-                    EntityID = item.EntityID,
-                    CarrierName = item.CarrierName,
-                    OrdNum = item.OrdNum
-                };
-                dgDeliveryDetail carr = Detail.Where(x => x.EntityType == item.EntityType & x.EntityID==item.EntityID).First();
-                carr.Carriers.Add(Carrier);
-                Index++;
-                switch(Index)
-                {
-                    case 1:
-                        carr.CarrierName1 = Carrier.CarrierName;
-                        break;
-                    case 2:
-                        carr.CarrierName2 = Carrier.CarrierName;
-                        break;
-                    case 3:
-                        carr.CarrierName3 = Carrier.CarrierName;
-                        break;
+                    EdlDRO.dgDeliveryCarrier Carrier = new dgDeliveryCarrier()
+                    {
+                        EntityType = item.EntityType,
+                        EntityID = item.EntityID,
+                        CarrierName = item.CarrierName,
+                        OrdNum = item.OrdNum
+                    };
+                    dgDeliveryDetail carr = Detail.Where(x => x.EntityType == item.EntityType & x.EntityID == item.EntityID).First();
+                    carr.Carriers.Add(Carrier);
+                    Index++;
+                    switch (Index)
+                    {
+                        case 1:
+                            carr.CarrierName1 = Carrier.CarrierName;
+                            break;
+                        case 2:
+                            carr.CarrierName2 = Carrier.CarrierName;
+                            break;
+                        case 3:
+                            carr.CarrierName3 = Carrier.CarrierName;
+                            break;
+                    }
                 }
             }
         }

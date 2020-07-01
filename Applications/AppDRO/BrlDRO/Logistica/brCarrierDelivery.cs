@@ -29,6 +29,7 @@ namespace BrlDRO
                     oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.LevNum = Bdl256.fnHelper.ConvertToInt32(dr["LevNum"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }
