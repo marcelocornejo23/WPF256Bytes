@@ -31,6 +31,7 @@ namespace BrlDRO
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.LevNum = Bdl256.fnHelper.ConvertToInt32(dr["LevNum"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
                 }

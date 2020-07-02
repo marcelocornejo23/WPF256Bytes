@@ -144,13 +144,12 @@
                 <DataGridTextColumn Header="PROVINCIA" Width="130"
                     Binding="{Binding ProvinceName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="LOCALIDAD" Width="200"
+                <DataGridTextColumn Header="LOCALIDAD" Width="180"
                     Binding="{Binding CityName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="AGENTE SANITARIO" Width="230"
                     Binding="{Binding LogAgentName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                
                 <cc:dgTemplateColumn Header="HOR" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -167,7 +166,6 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
-
                 <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False" 
                      Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridCheckBoxColumn.CellStyle>
@@ -177,18 +175,24 @@
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
-                <DataGridTextColumn Header="E" Width="10"
-                        Binding="{Binding Flag}"
-                        CellStyle="{DynamicResource DataGridFlagStyle}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
                     Binding="{Binding CarrierName1}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="E" Width="10"
+                    Binding="{Binding Flag1}"
+                    CellStyle="{DynamicResource DataGridFlag1Style}"/>                
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
                     Binding="{Binding CarrierName2}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="E" Width="10"
+                    Binding="{Binding Flag2}"
+                    CellStyle="{DynamicResource DataGridFlag2Style}"/>                
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
                     Binding="{Binding CarrierName3}"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="E" Width="10"
+                    Binding="{Binding Flag3}"
+                    CellStyle="{DynamicResource DataGridFlag3Style}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
 

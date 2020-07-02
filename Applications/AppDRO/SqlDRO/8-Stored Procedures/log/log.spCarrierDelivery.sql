@@ -92,8 +92,9 @@ Begin
 		If @SearchType=1
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [gen].[Cities] a
 				Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='C'
@@ -110,8 +111,9 @@ Begin
 			Union
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
-				LevNum=1,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=1,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [gen].[Cities] a
 				Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
@@ -131,8 +133,9 @@ Begin
 		If @SearchType=2
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				LevNum=0,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -149,8 +152,9 @@ Begin
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				LevNum=1,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=1,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -170,8 +174,9 @@ Begin
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				LevNum=2,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=2,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -191,8 +196,9 @@ Begin
 		If @SearchType=3
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
 				CityName='',LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [gen].[Provinces] a
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
 					and a.ProvinceID=z.EntityID
@@ -205,8 +211,9 @@ Begin
 		If @SearchType=4
 			Select EntityType='P',EntityID=b.ProvinceID,ProvinceName=b.Name,
 				CityName='',LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [log].[CarrierCoverage] a
 				Left Outer Join [gen].[Provinces] b On a.EntityID=b.ProvinceID
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
@@ -218,8 +225,9 @@ Begin
 			Union
 			Select EntityType='C',EntityID=b.CityID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [log].[CarrierCoverage] a
 				Left Outer Join [gen].[Cities] b On a.EntityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -233,8 +241,9 @@ Begin
 			Union
 			Select EntityType='A',EntityID=b.CityID,ProvinceName=isnull(d.Name,''),
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
-				LevNum=0,OrdNum=isnull(v.OrdNum,0),Active=isnull(v.Active,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
+				DeliveryHour=isnull(z.DeliveryHour,0)
 				From [log].[CarrierCoverage] a
 				Left Outer Join [sal].[Customers] b On a.EntityID=b.CustomerID
 				Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
@@ -255,6 +264,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 
 
