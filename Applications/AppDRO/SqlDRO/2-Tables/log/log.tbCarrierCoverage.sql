@@ -25,7 +25,6 @@ CREATE TABLE [log].[CarrierCoverage](
 	[CarrierZoneID] [log].[CarrierZoneID] NOT NULL,
 	[EntityType] [char](1) NOT NULL,
 	[EntityID] [int] NOT NULL,
-	[OrdNum] [tinyint] NOT NULL,
 	[DeliveryHour] [tinyint] NOT NULL,
 	[DMon] [bit] NOT NULL DEFAULT (1),
 	[DTue] [bit] NOT NULL DEFAULT (1),

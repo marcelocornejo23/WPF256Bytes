@@ -115,6 +115,7 @@ namespace EdlDRO
         public string LogAgentName { get; set; }
         public string CarrierName { get; set; }
         public int LevNum { get; set; }
+        public bool Active { get; set; }
 
         #region Validation Unique
         private string _entitytype;

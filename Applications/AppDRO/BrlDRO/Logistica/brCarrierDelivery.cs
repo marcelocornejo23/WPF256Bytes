@@ -31,6 +31,7 @@ namespace BrlDRO
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.LevNum = Bdl256.fnHelper.ConvertToInt32(dr["LevNum"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName));

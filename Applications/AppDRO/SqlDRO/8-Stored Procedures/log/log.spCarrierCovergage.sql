@@ -19,7 +19,7 @@ Begin
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
 				Active=case when z.CarrierZoneID is null then 0 else 1 end,
-				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
+				DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
 				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
@@ -39,7 +39,7 @@ Begin
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
 				Active=case when z.CarrierZoneID is null then 0 else 1 end,
-				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
+				DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
 				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
@@ -61,7 +61,7 @@ Begin
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
 				CityName='',LogAgentName='',
 				Active=case when z.CarrierZoneID is null then 0 else 1 end,
-				OrdNum=isnull(z.OrdNum,0),DeliveryHour=isnull(z.DeliveryHour,''),
+				DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
 				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
 				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
@@ -77,7 +77,7 @@ Begin
 		If @SearchType=4
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(b.Name,''),
 				CityName='',LogAgentName='',
-				Active=1,a.OrdNum,a.DeliveryHour,
+				Active=1,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -88,7 +88,7 @@ Begin
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName='',
-				Active=1,a.OrdNum,a.DeliveryHour,
+				Active=1,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -100,7 +100,7 @@ Begin
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(d.Name,''),
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
-				Active=1,a.OrdNum,a.DeliveryHour,
+				Active=1,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
@@ -170,7 +170,7 @@ Begin
 					and a.EntityID=x.EntityID
 
 			Update [log].[CarrierCoverage]
-				Set OrdNum=x.OrdNum,DeliveryHour=x.DeliveryHour,
+				Set DeliveryHour=x.DeliveryHour,
 				DMon=x.DMon,DTue=x.DTue,DWed=x.DWed,
 				DThu=x.DThu,DFri=x.DFri,DSat=x.DSat,
 				CDay=x.CDay,CFri=x.CFri,CSat=x.CSat,
@@ -182,7 +182,7 @@ Begin
 				From [log].[CarrierCoverage] y,
 					OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (EntityType char(1),EntityID int,
-						OrdNum int,Active bit,DeliveryHour int,
+						Active bit,DeliveryHour int,
 						DMon bit,DTue bit,DWed bit,DThu bit,
 						DFri bit,DSat bit,CDay bit,CFri bit,
 						CSat bit,IsCustom bit,
@@ -195,14 +195,12 @@ Begin
 					and y.EntityID=x.EntityID
 
 			Insert Into [log].[CarrierCoverage]
-				(CarrierID,CarrierZoneID,EntityType,EntityID,
-					OrdNum,DeliveryHour,
+				(CarrierID,CarrierZoneID,EntityType,EntityID,DeliveryHour,
 					DMon,DTue,DWed,DThu,DFri,DSat,CDay,CFri,CSat,
 					DeliveryPayment,LargeVolumes,HighValue,Fragile,
 					DevOrders,Documents,IsCustom,UpdUser)
 				Select @CarrierID,@CarrierZoneID,
-					x.EntityType,x.EntityID,
-					x.OrdNum,x.DeliveryHour,
+					x.EntityType,x.EntityID,x.DeliveryHour,
 					x.DMon,x.DTue,x.DWed,x.DThu,x.DFri,x.DSat,
 					x.CDay,x.CFri,x.CSat,
 					x.DeliveryPayment,x.LargeVolumes,
@@ -210,7 +208,7 @@ Begin
 					x.DevOrders,x.Documents,x.IsCustom,@UserLog
 					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (EntityType char(1),EntityID int,
-						OrdNum int,Active bit,DeliveryHour int,
+						Active bit,DeliveryHour int,
 						DMon bit,DTue bit,DWed bit,DThu bit,
 						DFri bit,DSat bit,CDay bit,CFri bit,
 						CSat bit,IsCustom bit,

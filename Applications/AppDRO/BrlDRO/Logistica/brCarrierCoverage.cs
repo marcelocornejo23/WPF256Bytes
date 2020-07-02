@@ -28,7 +28,6 @@ namespace BrlDRO
                     oEntity.ProvinceName= dr["ProvinceName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.LogAgentName= dr["LogAgentName"].ToString().Trim();
-                    oEntity.OrdNum= Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
                     oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
