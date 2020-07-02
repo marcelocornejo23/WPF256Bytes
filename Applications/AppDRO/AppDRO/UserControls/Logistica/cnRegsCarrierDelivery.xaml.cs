@@ -109,6 +109,12 @@ namespace AppDRO
             SearchType.IsEnabled = false;
             btnSearch.IsEnabled = false;
             dtgDetail.IsEnabled = true;
+            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                ucr.btnEnabled(true, true);
+            }
             BrlDRO.brCarrierDelivery oBrl = new BrlDRO.brCarrierDelivery();
             try
             {

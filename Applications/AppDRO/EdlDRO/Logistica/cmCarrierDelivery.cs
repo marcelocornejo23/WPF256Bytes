@@ -273,6 +273,7 @@ namespace EdlDRO
         #region ResetList
         public override void ResetList()
         {
+            if (Coverage != null) Coverage.Clear();
             if (Detail != null) Detail.Clear();
         }
         #endregion

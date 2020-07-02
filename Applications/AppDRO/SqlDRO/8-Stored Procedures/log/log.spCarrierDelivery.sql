@@ -1,4 +1,79 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[log].[ufnGetCarrierCoverageA]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [log].[ufnGetCarrierCoverageA]
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[log].[ufnGetCarrierCoverageC]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION [log].[ufnGetCarrierCoverageC]
+GO
+
+Create Function [log].[ufnGetCarrierCoverageA]
+(
+	@CarrierID int
+)
+Returns Table
+As
+Return
+(
+Select z.CustomerID From 
+	(Select a.CustomerID
+	From [sal].[Customers] a
+	Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+	Left Outer Join [log].[CarrierCoverage] c On c.CarrierID=@CarrierID
+		and c.EntityType='P'
+		and b.ProvinceID=c.EntityID
+	Where a.ATypeID>0 and a.Active=1
+		and c.EntityID Is Not Null
+	Union
+	Select a.CustomerID
+	From [sal].[Customers] a
+	Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+	Left Outer Join [log].[CarrierCoverage] c On c.CarrierID=@CarrierID
+		and c.EntityType='C'
+		and b.CityID=c.EntityID
+	Where a.ATypeID>0 and a.Active=1
+		and c.EntityID Is Not Null
+	Union
+	Select a.CustomerID
+	From [sal].[Customers] a
+	Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+	Left Outer Join [log].[CarrierCoverage] c On c.CarrierID=@CarrierID
+		and c.EntityType='A'
+		and a.CustomerID=c.EntityID
+	Where a.ATypeID>0 and a.Active=1
+		and c.EntityID Is Not Null) z
+Group By z.CustomerID
+)
+GO
+
+Create Function [log].[ufnGetCarrierCoverageC]
+(
+	@CarrierID int
+)
+Returns Table
+As
+Return
+(
+Select z.CityID From 
+	(Select a.CityID
+	From [gen].[Cities] a
+	Left Outer Join [log].[CarrierCoverage] b On b.CarrierID=@CarrierID
+		and b.EntityType='P'
+		and a.ProvinceID=b.EntityID
+	Where b.EntityID Is Not Null
+	Union
+	Select a.CityID
+	From [gen].[Cities] a
+	Left Outer Join [log].[CarrierCoverage] b On b.CarrierID=@CarrierID
+		and b.EntityType='C'
+		and a.CityID=b.EntityID
+	Where b.EntityID Is Not Null) z
+Group By z.CityID
+)
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspUpdCarrierDelivery]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspUpdCarrierDelivery]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -15,18 +90,9 @@ As
 Begin
 	Begin Try
 		If @SearchType=1
-			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
-				CityName='',LogAgentName='',
-				OrdNum=isnull(z.OrdNum,0),
-				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
-				From [gen].[Provinces] a
-				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
-					and a.ProvinceID=z.EntityID
-				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
-		If @SearchType=2
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
-				OrdNum=isnull(z.OrdNum,0),
+				LevNum=0,OrdNum=isnull(z.OrdNum,0),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
 				From [gen].[Cities] a
 				Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID
@@ -34,10 +100,27 @@ Begin
 					and a.CityID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
 				Where (a.ProvinceID=@ProvinceID or @ProvinceID=0)
-		If @SearchType=3
+					and (a.CityID=@CityID or @CityID=0)
+					and (@CarrierID=0 or a.CityID In (Select CityID 
+					From [log].[ufnGetCarrierCoverageC](@CarrierID)))
+			Union
+			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
+				CityName=a.Name,LogAgentName='',
+				LevNum=1,OrdNum=isnull(z.OrdNum,0),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				From [gen].[Cities] a
+				Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID
+				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
+					and b.ProvinceID=z.EntityID
+				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
+				Where (a.ProvinceID=@ProvinceID or @ProvinceID=0)
+					and (a.CityID=@CityID or @CityID=0)
+					and (@CarrierID=0 or a.CityID In (Select CityID 
+					From [log].[ufnGetCarrierCoverageC](@CarrierID)))
+		If @SearchType=2
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				OrdNum=isnull(z.OrdNum,0),
+				LevNum=0,OrdNum=isnull(z.OrdNum,0),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
@@ -48,10 +131,56 @@ Begin
 				Where a.ATypeID>0 and a.Active=1
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
+					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
+					From [log].[ufnGetCarrierCoverageA](@CarrierID)))
+			Union
+			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
+				CityName=isnull(b.Name,''),LogAgentName=a.Name,
+				LevNum=1,OrdNum=isnull(z.OrdNum,0),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				From [sal].[Customers] a
+				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='C'
+					and b.CityID=z.EntityID
+				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
+				Where a.ATypeID>0 and a.Active=1
+					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
+					and (b.CityID=@CityID or @CityID=0)
+					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
+					From [log].[ufnGetCarrierCoverageA](@CarrierID)))
+			Union
+			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
+				CityName=isnull(b.Name,''),LogAgentName=a.Name,
+				LevNum=2,OrdNum=isnull(z.OrdNum,0),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				From [sal].[Customers] a
+				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
+				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
+					and c.ProvinceID=z.EntityID
+				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
+				Where a.ATypeID>0 and a.Active=1
+					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
+					and (b.CityID=@CityID or @CityID=0)
+					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
+					From [log].[ufnGetCarrierCoverageA](@CarrierID)))
+		If @SearchType=3
+			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
+				CityName='',LogAgentName='',
+				LevNum=0,OrdNum=isnull(z.OrdNum,0),
+				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
+				From [gen].[Provinces] a
+				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
+					and a.ProvinceID=z.EntityID
+				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
+				Where @CarrierID=0 Or a.ProvinceID In 
+					(Select EntityID From [log].[CarrierCoverage]
+						Where EntityType='P' and CarrierID=@CarrierID)
 		If @SearchType=4
 			Select EntityType='P',EntityID=b.ProvinceID,ProvinceName=b.Name,
 				CityName='',LogAgentName='',
-				OrdNum=isnull(z.OrdNum,0),
+				LevNum=0,OrdNum=isnull(z.OrdNum,0),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
 				From [log].[CarrierCoverage] a
 				Left Outer Join [gen].[Provinces] b On a.EntityID=b.ProvinceID
@@ -62,7 +191,7 @@ Begin
 			Union
 			Select EntityType='C',EntityID=b.CityID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName='',
-				OrdNum=isnull(z.OrdNum,0),
+				LevNum=0,OrdNum=isnull(z.OrdNum,0),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
 				From [log].[CarrierCoverage] a
 				Left Outer Join [gen].[Cities] b On a.EntityID=b.CityID
@@ -75,7 +204,7 @@ Begin
 			Union
 			Select EntityType='A',EntityID=b.CityID,ProvinceName=isnull(d.Name,''),
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
-				OrdNum=isnull(z.OrdNum,0),
+				LevNum=0,OrdNum=isnull(z.OrdNum,0),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,'')
 				From [log].[CarrierCoverage] a
 				Left Outer Join [sal].[Customers] b On a.EntityID=b.CustomerID
@@ -95,5 +224,7 @@ Begin
 	End Catch
 End	
 GO
+
+
 
 
