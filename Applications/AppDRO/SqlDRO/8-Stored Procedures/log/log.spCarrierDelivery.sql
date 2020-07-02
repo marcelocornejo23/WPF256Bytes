@@ -99,10 +99,12 @@ Begin
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='C'
 					and a.CityID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
-				Where (a.ProvinceID=@ProvinceID or @ProvinceID=0)
+				Left Outer Join [log].[ufnGetCarrierCoverageC](@CarrierID) w 
+					On a.CityID=w.CityID
+				Where a.Active=1
+					and (a.ProvinceID=@ProvinceID or @ProvinceID=0)
 					and (a.CityID=@CityID or @CityID=0)
-					and (@CarrierID=0 or a.CityID In (Select CityID 
-					From [log].[ufnGetCarrierCoverageC](@CarrierID)))
+					and (@CarrierID=0 or w.CityID is not null)
 			Union
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
@@ -113,10 +115,15 @@ Begin
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
 					and b.ProvinceID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
-				Where (a.ProvinceID=@ProvinceID or @ProvinceID=0)
+				Left Outer Join [log].[CarrierCoverage] x On x.EntityType='C'
+					and a.CityID=x.EntityID and x.CarrierID=z.CarrierID
+				Left Outer Join [log].[ufnGetCarrierCoverageC](@CarrierID) w 
+					On a.CityID=w.CityID
+				Where a.Active=1
+					and (a.ProvinceID=@ProvinceID or @ProvinceID=0)
 					and (a.CityID=@CityID or @CityID=0)
-					and (@CarrierID=0 or a.CityID In (Select CityID 
-					From [log].[ufnGetCarrierCoverageC](@CarrierID)))
+					and (@CarrierID=0 or w.CityID is not null)
+					and x.EntityID Is Null
 		If @SearchType=2
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
@@ -128,11 +135,12 @@ Begin
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='A'
 					and a.CustomerID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
+				Left Outer Join [log].[ufnGetCarrierCoverageA](@CarrierID) w 
+					On a.CustomerID=w.CustomerID
 				Where a.ATypeID>0 and a.Active=1
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
-					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
-					From [log].[ufnGetCarrierCoverageA](@CarrierID)))
+					and (@CarrierID=0 or w.CustomerID is not null)
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
@@ -144,11 +152,15 @@ Begin
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='C'
 					and b.CityID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
+				Left Outer Join [log].[CarrierCoverage] x On x.EntityType='A'
+					and a.CustomerID=x.EntityID and x.CarrierID=z.CarrierID
+				Left Outer Join [log].[ufnGetCarrierCoverageA](@CarrierID) w 
+					On a.CustomerID=w.CustomerID
 				Where a.ATypeID>0 and a.Active=1
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
-					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
-					From [log].[ufnGetCarrierCoverageA](@CarrierID)))
+					and (@CarrierID=0 or w.CustomerID is not null)
+					and x.EntityID Is Null
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
@@ -160,11 +172,15 @@ Begin
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
 					and c.ProvinceID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
+				Left Outer Join [log].[CarrierCoverage] x On x.EntityType='A'
+					and a.CustomerID=x.EntityID and x.CarrierID=z.CarrierID
+				Left Outer Join [log].[ufnGetCarrierCoverageA](@CarrierID) w 
+					On a.CustomerID=w.CustomerID
 				Where a.ATypeID>0 and a.Active=1
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
-					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
-					From [log].[ufnGetCarrierCoverageA](@CarrierID)))
+					and (@CarrierID=0 or w.CustomerID is not null)
+					and x.EntityID Is Null
 		If @SearchType=3
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
 				CityName='',LogAgentName='',
@@ -224,6 +240,8 @@ Begin
 	End Catch
 End	
 GO
+
+
 
 
 
