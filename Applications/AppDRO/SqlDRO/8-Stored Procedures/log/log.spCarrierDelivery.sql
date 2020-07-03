@@ -125,7 +125,7 @@ Begin
 					On a.CityID=w.CityID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
 					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
-				Where a.Active=1
+				Where a.Active=1 and z.CarrierID is not null
 					and (a.ProvinceID=@ProvinceID or @ProvinceID=0)
 					and (a.CityID=@CityID or @CityID=0)
 					and (@CarrierID=0 or W.CityID is not null)
@@ -165,7 +165,7 @@ Begin
 					and a.CustomerID=x.EntityID and x.CarrierID=z.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
 					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
-				Where a.ATypeID>0 and a.Active=1
+				Where a.ATypeID>0 and a.Active=1 and z.CarrierID is not null
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
 					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
@@ -187,7 +187,7 @@ Begin
 					and a.CustomerID=x.EntityID and x.CarrierID=z.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
 					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
-				Where a.ATypeID>0 and a.Active=1
+				Where a.ATypeID>0 and a.Active=1 and z.CarrierID is not null
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
 					and (@CarrierID=0 or a.CustomerID In (Select CustomerID 
@@ -264,6 +264,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 
 

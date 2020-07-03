@@ -133,17 +133,31 @@ namespace AppDRO
         #region dtgDetail_RowDetailsVisibilityChanged
         private void dtgDetail_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            try
+            //try
+            //{
+            //    Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
+            //    foreach (Wpf256.CustomControls.ceDataGrid ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(e.DetailsElement))
+            //    {
+            //        EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            //        int i = dtgDetail.SelectedIndex;
+            //        if (i > -1)
+            //        {
+            //            ctrl.ItemsSource = obj.Detail[i].Carriers;
+            //        }
+            //    }
+            //}
+            //catch { }
+            DataGrid dgp = (DataGrid)sender;
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
             {
-                Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
-                int ctrEn = 0;
-                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
+                try
                 {
-                    ctrEn++;
-                    Wpf256.ControlsHelper.SetCtrEnabled(Wpf256.Forms.Action.Insert, !dgp.IsReadOnly, ctrl, ctrEn);
+                    dtg.SetCtrls(Wpf256.Forms.Action.Insert, false);
+                    dtg.ItemsSource = obj.Detail[dtgDetail.SelectedIndex].Carriers;
                 }
+                catch { }
             }
-            catch { }
         }
         #endregion
 
@@ -197,6 +211,66 @@ namespace AppDRO
         {
             EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
 
+        }
+        #endregion
+
+        #region dtgCarrier_MouseDoubleClick
+        private void dtgCarrier_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgCarrier_MouseClick(e, true);
+        }
+        private void dtgCarrier_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+
+            }
+        }
+        #endregion
+
+        #region dtgDetCarrier_MouseDoubleClick
+        private void dtgDetCarrier_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            dtgDetCarrier_MouseClick(e, true);
+        }
+        private void dtgDetCarrier_MouseClick(MouseButtonEventArgs e, bool Enabled)
+        {
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+
+            }
+        }
+        #endregion
+
+        #region dtgDetail_SelectionChanged
+        private void dtgDetail_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            int i = dtgDetail.SelectedIndex;
+            if (i > -1)
+            {
+
+            }
         }
         #endregion
         public override void Debug()

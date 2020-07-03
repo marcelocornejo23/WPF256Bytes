@@ -13,87 +13,75 @@
     <UserControl.Resources>
         <DataTemplate x:Key="DetailTemplate">
             <Grid Background="LightGray">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="5px"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="DMon" 
-                    Key="Lun:" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" lblWidth="25"    
-                    cntMargin="10,0,0,0"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="DTue" 
-                    Key="Mar:" lblWidth="25" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="75,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="DWed" 
-                    Key="Mie:" lblWidth="25" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True"  cntMargin="145,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="DThu" 
-                    Key="Jue:" lblWidth="25" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="210,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="DFri" 
-                    Key="Vie:" lblWidth="25" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="275,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="DSat" 
-                    Key="Sab:" cntTabOrder="14" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" lblWidth="25" 
-                    cntMargin="345,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="CDay" 
-                    Key="Frio (Lun/Jue):" lblWidth="80" 
-                    valBinding="True" cntMargin="420,0,0,0"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="CFri" 
-                    Key="Vie:" lblWidth="25" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="530,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="CSat" 
-                    Key="Sab:" lblWidth="25" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="590,0,0,0"    
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="2" x:Name="DeliveryPayment" 
-                    Key="Contrareembolso:" lblWidth="90"
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="10,0,0,0"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="2" x:Name="HighValue" 
-                    Key="Alto Valor:" lblWidth="60" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="130,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="2" x:Name="LargeVolumes" 
-                    Key="Gran Volumen:" lblWidth="80"  
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="220,0,0,0"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="2" x:Name="Fragile" 
-                    Key="Fragil:" lblWidth="50" 
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="320,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="2" x:Name="DevOrders" 
-                    Key="Retiro Devolucion:" lblWidth="110"
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="390,0,0,0"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="2" x:Name="Documents" 
-                    Key="Documentacion:" lblWidth="100"
-                    ValueChanged="TemplateParam_ValueChanged"
-                    valBinding="True" cntMargin="515,0,0,0"              
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ceDataGrid x:Name="dtgDetCarrier" HorizontalAlignment="Left"
+                    CanUserAddRows="False" CanUserDeleteRows="False"
+                    Width="980" Height="80"  Margin="10,5,10,5"
+                    MouseDoubleClick="dtgDetCarrier_MouseDoubleClick"
+                    CellStyle="{DynamicResource DataGridCellXStyle}"
+                    RowStyle="{DynamicResource DataGridRowXStyle}"
+                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="TRANSPORTE" Width="153"
+                            Binding="{Binding CarrierName}"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="HOR" Width="30">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding DeliveryHour, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Header="E" Width="10"
+                            Binding="{Binding Flag}"
+                            CellStyle="{DynamicResource DataGridFlagStyle}"/>
+                        <DataGridTextColumn Header="LUN" Width="50"
+                            Binding="{Binding Flag0}"
+                            CellStyle="{DynamicResource DataGridFlag0Style}"/>
+                        <DataGridTextColumn Header="MAR" Width="50"
+                            Binding="{Binding Flag1}"
+                            CellStyle="{DynamicResource DataGridFlag1Style}"/>
+                        <DataGridTextColumn Header="MIE" Width="50"
+                            Binding="{Binding Flag2}"
+                            CellStyle="{DynamicResource DataGridFlag2Style}"/>
+                        <DataGridTextColumn Header="JUE" Width="50"
+                            Binding="{Binding Flag3}"
+                            CellStyle="{DynamicResource DataGridFlag3Style}"/>
+                        <DataGridTextColumn Header="VIE" Width="50"
+                            Binding="{Binding Flag4}"
+                            CellStyle="{DynamicResource DataGridFlag4Style}"/>
+                        <DataGridTextColumn Header="SAB" Width="50"
+                            Binding="{Binding Flag5}"
+                            CellStyle="{DynamicResource DataGridFlag5Style}"/>
+                        <DataGridTextColumn Header="FRIO(L/J)" Width="50"
+                            Binding="{Binding Flag6}"
+                            CellStyle="{DynamicResource DataGridFlag6Style}"/>
+                        <DataGridTextColumn Header="FRIO VIE" Width="50"
+                            Binding="{Binding Flag7}"
+                            CellStyle="{DynamicResource DataGridFlag7Style}"/>
+                        <DataGridTextColumn Header="FRIO SAB" Width="50"
+                            Binding="{Binding Flag8}"
+                            CellStyle="{DynamicResource DataGridFlag8Style}"/>
+                        <DataGridTextColumn Header="CON.RMB" Width="50"
+                            Binding="{Binding Flag9}"
+                            CellStyle="{DynamicResource DataGridFlag9Style}"/>
+                        <DataGridTextColumn Header="ALT.VAL" Width="50"
+                            Binding="{Binding FlagA}"
+                            CellStyle="{DynamicResource DataGridFlagAStyle}"/>
+                        <DataGridTextColumn Header="GRD.VOL" Width="50"
+                            Binding="{Binding FlagB}"
+                            CellStyle="{DynamicResource DataGridFlagBStyle}"/>
+                        <DataGridTextColumn Header="FRAGIL" Width="50"
+                            Binding="{Binding FlagC}"
+                            CellStyle="{DynamicResource DataGridFlagCStyle}"/>
+                        <DataGridTextColumn Header="DEVOL" Width="50"
+                            Binding="{Binding FlagD}"
+                            CellStyle="{DynamicResource DataGridFlagDStyle}"/>
+                        <DataGridTextColumn Header="DOCS" Width="50"
+                            Binding="{Binding FlagE}"
+                            CellStyle="{DynamicResource DataGridFlagEStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ceDataGrid>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
@@ -139,6 +127,7 @@
             RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 
             MouseDoubleClick="dtgDetail_MouseDoubleClick"
             MouseRightButtonUp="dtgDetail_MouseRightButtonUp"
+            SelectionChanged="dtgDetail_SelectionChanged"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="PROVINCIA" Width="130"
@@ -157,14 +146,6 @@
                                     Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                    <DataGridTemplateColumn.CellEditingTemplate>
-                        <DataTemplate>
-                            <cc:dgTextBoxInteger MaxLength="3"   
-                                    Style="{DynamicResource dgTemplateTextBoxNumCentStyle}"        
-                                    Text="{Binding Path=DeliveryHour, StringFormat={}{0:0;;#}, 
-                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False" 
                      Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}">
