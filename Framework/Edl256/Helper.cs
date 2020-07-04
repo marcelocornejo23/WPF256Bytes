@@ -404,7 +404,7 @@ namespace Edl256
             bool Result = false;
             try
             {
-                if (!String.IsNullOrEmpty(Value.ToString()))
+                if (Value!=null)
                     Result = Convert.ToBoolean(Value);
             }
             catch { }

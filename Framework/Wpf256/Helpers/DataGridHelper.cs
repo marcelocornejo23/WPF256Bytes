@@ -151,12 +151,21 @@ namespace Wpf256
         public static IEnumerable<DataGridRow> GetDataGridRows(DataGrid grid)
         {
             var itemsSource = grid.ItemsSource as IEnumerable;
-            if (null == itemsSource) yield return null;
-            foreach (var item in itemsSource)
+            if (null != itemsSource)
             {
-                var row = grid.ItemContainerGenerator.ContainerFromItem(item) as DataGridRow;
-                if (null != row) yield return row;
+                foreach (var item in itemsSource)
+                {
+                    var row = grid.ItemContainerGenerator.ContainerFromItem(item) as DataGridRow;
+                    if (null != row) yield return row;
+                }
             }
+            //var itemsSource = grid.ItemsSource as IEnumerable;
+            //if (null == itemsSource) yield return null;
+            //foreach (var item in itemsSource)
+            //{
+            //    var row = grid.ItemContainerGenerator.ContainerFromItem(item) as DataGridRow;
+            //    if (null != row) yield return row;
+            //}
         }
         #endregion
 
