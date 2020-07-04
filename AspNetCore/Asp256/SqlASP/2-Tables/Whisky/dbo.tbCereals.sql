@@ -6,6 +6,7 @@ GO
 CREATE TABLE [dbo].[Cereals](
 	[CerealID] [int] IDENTITY(1,1) NOT NULL,
 	[Name] [varchar](30) NOT NULL,
+	[Image] [varbynary](max) NULL,
  CONSTRAINT [PK_dbo_Cereals] PRIMARY KEY CLUSTERED 
 ([CerealID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

@@ -9,6 +9,7 @@ CREATE TABLE [dbo].[Barrels](
 	[CharLevel] [varchar](50) NOT NULL,
 	[Capacity] [varchar](20) NOT NULL,
 	[ABV] [varchar](10) NOT NULL,
+	[Image] [varbynary](max) NULL,
  CONSTRAINT [PK_dbo_Barrels] PRIMARY KEY CLUSTERED 
 ([BarrelID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

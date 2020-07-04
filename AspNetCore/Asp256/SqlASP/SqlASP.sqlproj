@@ -68,6 +68,7 @@
     <Folder Include="2-Tables\AspNet" />
     <Folder Include="2-Tables\Whisky" />
     <Folder Include="6-Views\Whisky" />
+    <Folder Include="8-Stored Procedures" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\AspNet\dbo.tbRoleClaims.sql" />

@@ -5,7 +5,8 @@ GO
 
 CREATE TABLE [dbo].[Colors](
 	[ColorID] [int] IDENTITY(1,1) NOT NULL,
-	[Name] [varchar](30) NOT NULL,
+	[Name] [varchar](20) NOT NULL,
+	[Image] [varbynary](max) NULL,
  CONSTRAINT [PK_dbo_Colors] PRIMARY KEY CLUSTERED 
 ([ColorID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
