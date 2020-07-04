@@ -30,12 +30,9 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="DataGridRowXStyle" TargetType="{x:Type DataGridRow}"
+    <Style x:Key="DataGridRow15Style" TargetType="{x:Type DataGridRow}"
            BasedOn="{StaticResource DataGridRowBaseStyle}">
         <Setter Property="FontSize" Value="9"/>
-        <Setter Property="Height" Value="15"/>
-    </Style>
-    <Style TargetType="DataGridCell" x:Key="DataGridCellXStyle">
         <Setter Property="Height" Value="15"/>
     </Style>
 

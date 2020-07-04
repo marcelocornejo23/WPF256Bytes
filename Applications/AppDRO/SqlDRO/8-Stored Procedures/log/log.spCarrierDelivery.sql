@@ -94,7 +94,13 @@ Begin
 				CityName=a.Name,LogAgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [gen].[Cities] a
 				Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='C'
@@ -113,7 +119,13 @@ Begin
 				CityName=a.Name,LogAgentName='',
 				LevNum=1,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [gen].[Cities] a
 				Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
@@ -135,7 +147,13 @@ Begin
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -154,7 +172,13 @@ Begin
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
 				LevNum=1,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -176,7 +200,13 @@ Begin
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
 				LevNum=2,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [sal].[Customers] a
 				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -198,7 +228,13 @@ Begin
 				CityName='',LogAgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [gen].[Provinces] a
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
 					and a.ProvinceID=z.EntityID
@@ -213,7 +249,13 @@ Begin
 				CityName='',LogAgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [log].[CarrierCoverage] a
 				Left Outer Join [gen].[Provinces] b On a.EntityID=b.ProvinceID
 				Left Outer Join [log].[CarrierCoverage] z On z.EntityType='P'
@@ -227,7 +269,13 @@ Begin
 				CityName=isnull(b.Name,''),LogAgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [log].[CarrierCoverage] a
 				Left Outer Join [gen].[Cities] b On a.EntityID=b.CityID
 				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
@@ -243,7 +291,13 @@ Begin
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
-				DeliveryHour=isnull(z.DeliveryHour,0)
+				DeliveryHour=isnull(z.DeliveryHour,0),
+				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
+				DThu=isnull(z.DThu,0),DFri=isnull(z.DFri,0),DSat=isnull(z.DSat,0),
+				CDay=isnull(z.CDay,0),CFri=isnull(z.CFri,0),CSat=isnull(z.CSat,0),
+				DeliveryPayment=isnull(z.DeliveryPayment,0),Fragile=isnull(z.Fragile,0),
+				HighValue=isnull(z.HighValue,0),LargeVolumes=isnull(z.LargeVolumes,0),
+				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0)
 				From [log].[CarrierCoverage] a
 				Left Outer Join [sal].[Customers] b On a.EntityID=b.CustomerID
 				Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
@@ -264,6 +318,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 
 

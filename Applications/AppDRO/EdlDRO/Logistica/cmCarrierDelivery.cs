@@ -67,13 +67,167 @@ namespace EdlDRO
 
         #region Fields
         private bool _active;
+        private bool _dmon;
+        private bool _dtue;
+        private bool _dwed;
+        private bool _dthu;
+        private bool _dfri;
+        private bool _dsat;
+        private bool _cday;
+        private bool _cfri;
+        private bool _csat;
+        private bool _deliverypayment;
+        private bool _highvalue;
+        private bool _largevolumes;
+        private bool _fragile;
+        private bool _devorders;
+        private bool _documents;
         #endregion
 
         #region Properties
         public bool Active
         {
             get { return _active; }
-            set { _active = value; RaisePropertyChanged("Active"); }
+            set
+            {
+                _active = value; RaisePropertyChanged("Active");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public bool DMon
+        {
+            get { return _dmon; }
+            set
+            {
+                _dmon = value; RaisePropertyChanged("DMon");
+                RaisePropertyChanged("Flag0");
+            }
+        }
+        public bool DTue
+        {
+            get { return _dtue; }
+            set
+            {
+                _dtue = value; RaisePropertyChanged("DTue");
+                RaisePropertyChanged("Flag1");
+            }
+        }
+        public bool DWed
+        {
+            get { return _dwed; }
+            set
+            {
+                _dwed = value; RaisePropertyChanged("DWed");
+                RaisePropertyChanged("Flag2");
+            }
+        }
+        public bool DThu
+        {
+            get { return _dthu; }
+            set
+            {
+                _dthu = value; RaisePropertyChanged("DThu");
+                RaisePropertyChanged("Flag3");
+            }
+        }
+        public bool DFri
+        {
+            get { return _dfri; }
+            set
+            {
+                _dfri = value; RaisePropertyChanged("DFri");
+                RaisePropertyChanged("Flag4");
+            }
+        }
+        public bool DSat
+        {
+            get { return _dsat; }
+            set
+            {
+                _dsat = value; RaisePropertyChanged("DSat");
+                RaisePropertyChanged("Flag5");
+            }
+        }
+        public bool CDay
+        {
+            get { return _cday; }
+            set
+            {
+                _cday = value; RaisePropertyChanged("CDay");
+                RaisePropertyChanged("Flag6");
+            }
+        }
+        public bool CFri
+        {
+            get { return _cfri; }
+            set
+            {
+                _cfri = value; RaisePropertyChanged("CFri");
+                RaisePropertyChanged("Flag7");
+            }
+        }
+        public bool CSat
+        {
+            get { return _csat; }
+            set
+            {
+                _csat = value; RaisePropertyChanged("CSat");
+                RaisePropertyChanged("Flag8");
+            }
+        }
+        public bool DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set
+            {
+                _deliverypayment = value; RaisePropertyChanged("DeliveryPayment");
+                RaisePropertyChanged("Flag9");
+            }
+        }
+        public bool HighValue
+        {
+            get { return _highvalue; }
+            set
+            {
+                _highvalue = value; RaisePropertyChanged("HighValue");
+                RaisePropertyChanged("FlagA");
+            }
+        }
+        public bool LargeVolumes
+        {
+            get { return _largevolumes; }
+            set
+            {
+                _largevolumes = value; RaisePropertyChanged("LargeVolumes");
+                RaisePropertyChanged("FlagB");
+            }
+        }
+        public bool Fragile
+        {
+            get { return _fragile; }
+            set
+            {
+                _fragile = value; RaisePropertyChanged("Fragile");
+                RaisePropertyChanged("FlagC");
+            }
+        }
+        public bool DevOrders
+        {
+            get { return _devorders; }
+            set
+            {
+                _devorders = value; RaisePropertyChanged("DevOrders");
+                RaisePropertyChanged("FlagD");
+            }
+        }
+        public bool Documents
+        {
+            get { return _documents; }
+            set
+            {
+                _documents = value; RaisePropertyChanged("Documents");
+                RaisePropertyChanged("FlagE");
+            }
         }
         #endregion
 
@@ -119,13 +273,73 @@ namespace EdlDRO
             }
         }
         #endregion
+
+        #region Flags
         public string Flag
         {
-            get
-            {
-                return !Active ? "gray" : "";
-            }
+            get { return !Active ? "gray" : ""; }
         }
+        public string Flag0
+        {
+            get { return !DMon ? "lightgray" : "gray"; }
+        }
+        public string Flag1
+        {
+            get { return !DTue ? "lightgray" : "gray"; }
+        }
+        public string Flag2
+        {
+            get { return !DWed ? "lightgray" : "gray"; }
+        }
+        public string Flag3
+        {
+            get { return !DThu ? "lightgray" : "gray"; }
+        }
+        public string Flag4
+        {
+            get { return !DFri ? "lightgray" : "gray"; }
+        }
+        public string Flag5
+        {
+            get { return !DSat ? "lightgray" : "gray"; }
+        }
+        public string Flag6
+        {
+            get { return !CDay ? "lightgray" : "gray"; }
+        }
+        public string Flag7
+        {
+            get { return !CFri ? "lightgray" : "gray"; }
+        }
+        public string Flag8
+        {
+            get { return !CSat ? "lightgray" : "gray"; }
+        }
+        public string Flag9
+        {
+            get { return !DeliveryPayment ? "lightgray" : "gray"; }
+        }
+        public string FlagA
+        {
+            get { return !Fragile ? "lightgray" : "gray"; }
+        }
+        public string FlagB
+        {
+            get { return !HighValue ? "lightgray" : "gray"; }
+        }
+        public string FlagC
+        {
+            get { return !LargeVolumes ? "lightgray" : "gray"; }
+        }
+        public string FlagD
+        {
+            get { return !DevOrders ? "lightgray" : "gray"; }
+        }
+        public string FlagE
+        {
+            get { return !Documents ? "lightgray" : "gray"; }
+        }
+        #endregion
     }
     #endregion
 
@@ -190,7 +404,7 @@ namespace EdlDRO
                 return CarrierID1 != 0 & !CarrierActive1 ? "gray" : "";
             }
         }
-        public string Fla2
+        public string Flag2
         {
             get
             {
@@ -214,10 +428,116 @@ namespace EdlDRO
         public string ProvinceName { get; set; }
         public string CityName { get; set; }
         public string LogAgentName { get; set; }
-        public int DeliveryHour { get; set; }
         public string CarrierName { get; set; }
         public int LevNum { get; set; }
-        public bool Active { get; set; }
+
+        #region Fields
+        private bool _active;
+        private int _deliveryhour;
+        private bool _dmon;
+        private bool _dtue;
+        private bool _dwed;
+        private bool _dthu;
+        private bool _dfri;
+        private bool _dsat;
+        private bool _cday;
+        private bool _cfri;
+        private bool _csat;
+        private bool _deliverypayment;
+        private bool _highvalue;
+        private bool _largevolumes;
+        private bool _fragile;
+        private bool _devorders;
+        private bool _documents;
+        #endregion
+
+        #region Properties
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public int DeliveryHour
+        {
+            get { return _deliveryhour; }
+            set { _deliveryhour = value; RaisePropertyChanged("DeliveryHour"); }
+        }
+        public bool DMon
+        {
+            get { return _dmon; }
+            set { _dmon = value; RaisePropertyChanged("DMon"); }
+        }
+        public bool DTue
+        {
+            get { return _dtue; }
+            set { _dtue = value; RaisePropertyChanged("DTue"); }
+        }
+        public bool DWed
+        {
+            get { return _dwed; }
+            set { _dwed = value; RaisePropertyChanged("DWed"); }
+        }
+        public bool DThu
+        {
+            get { return _dthu; }
+            set { _dthu = value; RaisePropertyChanged("DThu"); }
+        }
+        public bool DFri
+        {
+            get { return _dfri; }
+            set { _dfri = value; RaisePropertyChanged("DFri"); }
+        }
+        public bool DSat
+        {
+            get { return _dsat; }
+            set { _dsat = value; RaisePropertyChanged("DSat"); }
+        }
+        public bool CDay
+        {
+            get { return _cday; }
+            set { _cday = value; RaisePropertyChanged("CDay"); }
+        }
+        public bool CFri
+        {
+            get { return _cfri; }
+            set { _cfri = value; RaisePropertyChanged("CFri"); }
+        }
+        public bool CSat
+        {
+            get { return _csat; }
+            set { _csat = value; RaisePropertyChanged("CSat"); }
+        }
+        public bool DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+        }
+        public bool HighValue
+        {
+            get { return _highvalue; }
+            set { _highvalue = value; RaisePropertyChanged("HighValue"); }
+        }
+        public bool LargeVolumes
+        {
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
+        }
+        public bool Fragile
+        {
+            get { return _fragile; }
+            set { _fragile = value; RaisePropertyChanged("Fragile"); }
+        }
+        public bool DevOrders
+        {
+            get { return _devorders; }
+            set { _devorders = value; RaisePropertyChanged("DevOrders"); }
+        }
+        public bool Documents
+        {
+            get { return _documents; }
+            set { _documents = value; RaisePropertyChanged("Documents"); }
+        }
+        #endregion
 
         #region Validation Unique
         private string _entitytype;
@@ -340,9 +660,24 @@ namespace EdlDRO
                         EntityID = item.EntityID,
                         CarrierID = item.CarrierID,
                         CarrierName = item.CarrierName,
-                        DeliveryHour = item.DeliveryHour,
                         OrdNum = item.OrdNum,
-                        Active = item.Active
+                        Active = item.Active,
+                        DeliveryHour = item.DeliveryHour,
+                        DMon = item.DMon,
+                        DTue = item.DTue,
+                        DWed = item.DWed,
+                        DThu = item.DThu,
+                        DFri = item.DFri,
+                        DSat = item.DSat,
+                        CDay = item.CDay,
+                        CFri = item.CFri,
+                        CSat = item.CSat,
+                        DeliveryPayment = item.DeliveryPayment,
+                        Fragile = item.Fragile,
+                        HighValue = item.HighValue,
+                        LargeVolumes = item.LargeVolumes,
+                        DevOrders = item.DevOrders,
+                        Documents = item.Documents
                     };
                     dgDeliveryDetail carr = Detail.Where(x => x.EntityType == item.EntityType & x.EntityID == item.EntityID).First();
                     carr.Carriers.Add(Carrier);
