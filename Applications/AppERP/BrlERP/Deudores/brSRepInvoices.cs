@@ -13,7 +13,7 @@ namespace BrlERP.Deudores
         #region RepInvoicesDet
         public List<EdlERP.Deudores.rpInvoiceDet> RepInvoicesDet(int CustomerID,
             int InvTypeID, int SPersonID,
-            int GroupID, int CustTypeID, int ProvinceID,string Doc,
+            int GroupID, int CustTypeID, int ProvinceID,string Doc, string StdID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Deudores.rpInvoiceDet> oCollection = new List<EdlERP.Deudores.rpInvoiceDet>();
@@ -21,7 +21,7 @@ namespace BrlERP.Deudores
             {
                 DalERP.Deudores.daRepInvoices oDal = new DalERP.Deudores.daRepInvoices();
                 DataTable dt = oDal.RepData(1, CustomerID, InvTypeID, SPersonID,
-                    GroupID, CustTypeID, ProvinceID, Doc,
+                    GroupID, CustTypeID, ProvinceID, Doc, StdID, 
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)

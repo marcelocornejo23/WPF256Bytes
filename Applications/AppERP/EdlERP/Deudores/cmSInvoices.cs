@@ -629,6 +629,7 @@ namespace EdlERP.Deudores
         private int _custtypeid;
         private int _provinceid;
         private string _doc;
+        private string _stdid="";
         #endregion
 
         #region Properties
@@ -689,6 +690,16 @@ namespace EdlERP.Deudores
             {
                 _doc = value;
                 RaisePropertyChanged("Doc");
+                IsParamsChanged = true;
+            }
+        }
+        public string StdID
+        {
+            get { return _stdid; }
+            set
+            {
+                _stdid = value;
+                RaisePropertyChanged("StdID");
                 IsParamsChanged = true;
             }
         }

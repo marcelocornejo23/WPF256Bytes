@@ -23,6 +23,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
@@ -55,7 +56,11 @@
         <my:ccCboDocs Grid.Row="7" x:Name="Doc" 
             Key="Comprobante:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-     </Grid>
+        <my:ccCboStates Grid.Row="8" x:Name="StdID" 
+            Key="Estado:" valBinding="true" 
+            cntDocTyp="FV" valWidth="250" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+    </Grid>
 </ui:cnReps>
 
 

@@ -44,7 +44,7 @@ namespace AppERP
                         #region InvoiceDet
                         List<EdlERP.Deudores.rpInvoiceDet> oCol0 = oBiz.RepInvoicesDet(obj.CustomerID,
                             obj.InvTypeID, obj.SPersonID, obj.GroupID, obj.CustTypeID, obj.ProvinceID,
-                            obj.Doc, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                            obj.Doc, obj.StdID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.DocDate).ThenBy(x => x.DocNum);
                         switch (obj.Orders)
                         {

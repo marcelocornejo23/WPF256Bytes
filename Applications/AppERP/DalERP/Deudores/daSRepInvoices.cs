@@ -13,7 +13,7 @@ namespace DalERP.Deudores
         public DataTable RepData(int Report, int CustomerID, 
             int InvTypeID, int SPersonID,
             int GroupID, int CustTypeID, int ProvinceID,
-            string Doc, string DateIni, string DateEnd, string UserLog)
+            string Doc, string StdID, string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -36,6 +36,7 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@CustTypeID", SqlDbType.Int).Value = CustTypeID;
                 oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = String.IsNullOrEmpty(Doc) ? "" : Doc;
+                oCmd.Parameters.Add("@StdID", SqlDbType.VarChar, 1).Value = String.IsNullOrEmpty(StdID) ? "" : StdID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

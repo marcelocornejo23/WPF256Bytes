@@ -21,6 +21,9 @@ namespace BrlERP
                     oEntities.Add(new EdlERP.enState { State = "C", Name = "CONVOCATORIA" });
                     oEntities.Add(new EdlERP.enState { State = "P", Name = "PERDIDA"});
                     break;
+                case "FV":
+                    oEntities.Add(new EdlERP.enState { State = "C", Name = "CANCELADO" });
+                    break;
                 default:
                     oEntities.Add(new EdlERP.enState { State = " ", Name = ""});
                     oEntities.Add(new EdlERP.enState { State = "A", Name = "ANULADO"});

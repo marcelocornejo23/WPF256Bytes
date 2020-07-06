@@ -9,6 +9,7 @@ Create Procedure [sal].[uspRepInvoicesDet]
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,@Doc char(2),
+	@StdID char(1),
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -29,6 +30,7 @@ Begin
 			Left Outer Join [sal].[SalesPersons] f On b.SPersonID=f.SPersonID
 			Left Outer Join [sal].[InvTypes] g On a.InvTypeID=g.InvTypeID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
+				and (@StdID='' or @StdID=a.StdID)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
@@ -44,5 +46,3 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
-GO
-
