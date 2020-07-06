@@ -31,9 +31,10 @@ namespace AppDRO
             ReportTypes.Add(new Edl256.edReportType { Name = "SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO MENSUAL", VerticalOrientation = false });
-            ReportSTypes = "COMPRAS,UNIDADES";
+            SubRepTypes.Add(new Edl256.edReportType { Name = "UNIDADES" });
+            SubRepTypes.Add(new Edl256.edReportType { Name = "COMPRAS", UserLevelID = 1 });
             ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR";
-            ReportOrdSub = "IMPORTE,ALFABETICAMENTE";
+            ReportOrdSub = "VALOR,ALFABETICAMENTE";
             ReportGroups = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,PROVEEDOR,TIPO DE COMPRA,TIPO DE PROVEEDOR";
             InitializeComponent();
         }
@@ -45,7 +46,7 @@ namespace AppDRO
             {
                 EdlERP.Deudores.rfInvoice obj = (EdlERP.Deudores.rfInvoice)_oEntContext;
                 BrlERP.Deudores.brRepInvoices oBiz = new BrlERP.Deudores.brRepInvoices();
-                int decimals = 2;
+                int decimals = obj.STypes == 0 ? 0 : 2;
 
             }
             catch (Exception exCmd)

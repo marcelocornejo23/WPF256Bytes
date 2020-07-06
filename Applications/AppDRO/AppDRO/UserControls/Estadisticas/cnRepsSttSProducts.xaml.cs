@@ -31,9 +31,11 @@ namespace AppDRO
             ReportTypes.Add(new Edl256.edReportType { Name = "SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO MENSUAL", VerticalOrientation = false });
-            ReportSTypes = "VENTAS,RENTABILIDAD,UNIDADES";
+            SubRepTypes.Add(new Edl256.edReportType { Name = "UNIDADES" });
+            SubRepTypes.Add(new Edl256.edReportType { Name = "VENTAS", UserLevelID = 1 });
+            SubRepTypes.Add(new Edl256.edReportType { Name = "RENTABILIDAD", UserLevelID = 1 });
             ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
-            ReportOrdSub = "IMPORTE,ALFABETICAMENTE";
+            ReportOrdSub = "VALOR,ALFABETICAMENTE";
             ReportGroups = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,CLIENTE,TIPO DE VENTA,VENDEDOR,TIPO DE CLIENTE,PROVINCIA";
             InitializeComponent();
         }
@@ -45,7 +47,7 @@ namespace AppDRO
             {
                 EdlDRO.Estadisticas.rfSProducts obj = (EdlDRO.Estadisticas.rfSProducts)_oEntContext;
                 BrlDRO.Estadisticas.brRepSProducts oBiz = new BrlDRO.Estadisticas.brRepSProducts();
-                int decimals = obj.STypes == 2 ? 0 : 2;
+                int decimals = obj.STypes == 0 ? 0 : 2;
                 switch (obj.Report)
                 {
                     case 0:

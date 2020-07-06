@@ -19,6 +19,7 @@ namespace Wpf256
     {
         public bool _QueryFormVisible = true;
         public List<Edl256.edReportType> ReportTypes=new List<Edl256.edReportType>();
+        public List<Edl256.edReportType> SubRepTypes = new List<Edl256.edReportType>();
         public string ReportSTypes = "";
         public string ReportOrders = "";
         public string ReportOrdSub = "";
@@ -45,6 +46,7 @@ namespace Wpf256
             if (dpParent != null)
             {
                 bcChildWindow ucParent = ControlsHelper.FindParent<bcChildWindow>(dpParent);
+                int SubReport = SubRepTypes.Where(x => UserLevelID <= x.UserLevelID).Count();
                 if (ucParent != null)
                 {
                     ucParent.DataContext = _oEntContext;
@@ -55,10 +57,13 @@ namespace Wpf256
                         CustomControls.ccLblComboLis ctr = (CustomControls.ccLblComboLis)dks.FindName("STypes");
                         if (ctr != null)
                         {
-                            if (String.IsNullOrEmpty(ReportSTypes))
+                            if (String.IsNullOrEmpty(ReportSTypes) & SubReport == 0)
                                 ctr.Visibility = Visibility.Collapsed;
                             else
-                                ctr.StrLoaded(ReportSTypes.Split(','));
+                            {
+                                if (!String.IsNullOrEmpty(ReportSTypes))
+                                    ctr.StrLoaded(ReportSTypes.Split(','));
+                            }
                         }
                     }
                     bool SubOrden = false;
@@ -143,17 +148,35 @@ namespace Wpf256
                     {
                         Reports[i] = Rep.ReportTypes[i].Name;
                     }
-                    CustomControls.ccCboPrinterTrays prn = (CustomControls.ccCboPrinterTrays)ucParent.FindName("PrnTrays");
-                    prn.UpdList(ReportTypes[0].PrintForm);
-                    DockPanel dkp = (DockPanel)ucParent.FindName("dkpReports");
-                    if (dkp != null)
+                    DockPanel dkprep = (DockPanel)ucParent.FindName("dkpReports");
+                    if (dkprep != null)
                     {
-                        CustomControls.ccLblComboLis ctr = (CustomControls.ccLblComboLis)dkp.FindName("Report");
+                        CustomControls.ccLblComboLis ctr = (CustomControls.ccLblComboLis)dkprep.FindName("Report");
                         if (ctr != null)
                         {
                             ctr.StrLoaded(Reports);
                         }
                     }
+                    if (SubReport > 0)
+                    {
+                        Rep.SubRepTypes = SubRepTypes.Where(x => UserLevelID <= x.UserLevelID).ToList();
+                        string[] SubReps = new string[Rep.SubRepTypes.Count];
+                        for (int i = 0; i < Rep.SubRepTypes.Count; i++)
+                        {
+                            SubReps[i] = Rep.SubRepTypes[i].Name;
+                        }
+                        DockPanel dkpsub = (DockPanel)ucParent.FindName("dkpSTypes");
+                        if (dkpsub != null)
+                        {
+                            CustomControls.ccLblComboLis ctr = (CustomControls.ccLblComboLis)dkpsub.FindName("STypes");
+                            if (ctr != null)
+                            {
+                                ctr.StrLoaded(SubReps);
+                            }
+                        }
+                    }
+                    CustomControls.ccCboPrinterTrays prn = (CustomControls.ccCboPrinterTrays)ucParent.FindName("PrnTrays");
+                    prn.UpdList(ReportTypes[0].PrintForm);
                 }
                 IniReport();
             }

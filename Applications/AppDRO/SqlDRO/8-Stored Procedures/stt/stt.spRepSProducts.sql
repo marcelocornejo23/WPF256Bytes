@@ -39,9 +39,9 @@ Begin
 			SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
 			z.ProductID,ProductName=isnull(y.Name,''),PTypeName=isnull(y.PTypeName,''),
 			LaboratoryName=isnull(y.LaboratoryName,''),DrugName=isnull(y.DrugName,''),
-			Amount=case when @STypes=0 then sum(z.TPrice)
-				when @STypes=1 then sum(z.TRent)
-				when @STypes=2 then sum(z.TUnits) end
+			Amount=case when @STypes=0 then sum(z.TUnits) 
+				when @STypes=1 then sum(z.TPrice)
+				when @STypes=2 then sum(z.TRent) end
 			From [sal].[Invoices] a
 			Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
 			Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
@@ -116,9 +116,9 @@ Begin
 				DrugName=isnull(y.DrugName,''),
 				YeaNum=datepart(year,a.DocDate),
 				MesNum=datepart(month,a.DocDate),
-				Amount=case when @STypes=0 then sum(z.TPrice)
-					when @STypes=1 then sum(z.TRent)
-					when @STypes=2 then sum(z.TUnits) end
+				Amount=case when @STypes=0 then sum(z.TUnits) 
+					when @STypes=1 then sum(z.TPrice)
+					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
 				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
@@ -189,9 +189,9 @@ Begin
 				YeaNum=datepart(year,a.DocDate),
 				MesNum=datepart(month,a.DocDate),
 				SemNum=dbo.ufnGetWeekMonth(a.DocDate),
-				Amount=case when @STypes=0 then sum(z.TPrice)
-					when @STypes=1 then sum(z.TRent)
-					when @STypes=2 then sum(z.TUnits) end
+				Amount=case when @STypes=0 then sum(z.TUnits) 
+					when @STypes=1 then sum(z.TPrice)
+					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
 				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
@@ -263,9 +263,9 @@ Begin
 				MesNum=datepart(month,a.DocDate),
 				SemNum=dbo.ufnGetWeekMonth(a.DocDate),
 				DayNom=dbo.ufnGetSDayName(a.DocDate),
-				Amount=case when @STypes=0 then sum(z.TPrice)
-					when @STypes=1 then sum(z.TRent)
-					when @STypes=2 then sum(z.TUnits) end
+				Amount=case when @STypes=0 then sum(z.TUnits) 
+					when @STypes=1 then sum(z.TPrice)
+					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
 				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
@@ -361,9 +361,9 @@ Begin
 				YeaNum=datepart(year,a.DocDate),
 				MesNum=datepart(month,a.DocDate),
 				DayNum=Right('00'+Convert(varchar(2),datepart(day,a.DocDate)),2),
-				Amount=case when @STypes=0 then sum(z.TPrice)
-					when @STypes=1 then sum(z.TRent)
-					when @STypes=2 then sum(z.TUnits) end
+				Amount=case when @STypes=0 then sum(z.TUnits) 
+					when @STypes=1 then sum(z.TPrice)
+					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
 				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID

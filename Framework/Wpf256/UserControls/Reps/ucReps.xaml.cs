@@ -30,6 +30,7 @@ namespace Wpf256
         public bool _ReportFormVerticalVisible = false;
         public bool _ReportFormHorizontalVisible = false;
         public List<Edl256.edReportType> ReportTypes = new List<Edl256.edReportType>();
+        public List<Edl256.edReportType> SubRepTypes = new List<Edl256.edReportType>();
         private string ReportName = "";
         public ucReps()
         {

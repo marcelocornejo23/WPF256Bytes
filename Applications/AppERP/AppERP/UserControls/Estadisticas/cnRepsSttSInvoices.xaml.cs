@@ -31,8 +31,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO SEMANAL", VerticalOrientation = true });
             ReportTypes.Add(new Edl256.edReportType { Name = "DIARIO MENSUAL", VerticalOrientation = false });
-            ReportSTypes = "VENTAS,RENTABILIDAD";
-            ReportSTypes = "VENTAS";
+            SubRepTypes.Add(new Edl256.edReportType { Name = "VENTAS" });
+            SubRepTypes.Add(new Edl256.edReportType { Name = "RENTABILIDAD", UserLevelID = 1 });
             ReportOrders = "CLIENTES,TIPOS DE VENTA,VENDEDORES,TIPOS DE CLIENTES,PROVINCIAS";
             ReportOrdSub = "IMPORTE,ALFABETICAMENTE";
             ReportGroups = "CLIENTES,TIPOS DE VENTA,VENDEDORES,TIPOS DE CLIENTES,PROVINCIAS";
