@@ -58,15 +58,22 @@ namespace AppERP
                 BrlERP.brCrudBankAccounts oBrl = new BrlERP.brCrudBankAccounts();
                 try
                 {
-                    switch (TabName)
+                    if (FormAction == Wpf256.Forms.Action.Update)
                     {
-                        case "Tab1":
-                            if (!Tab1Refresh)
-                            {
-                                Tab1Refresh = true;
-                                oBrl.GetExpenses(obj.Expenses, obj.BankID, Wpf256.bcApplication._UserLog);
-                            }
-                            break;
+                        oBrl.GetExpenses(obj.Expenses, obj.BankID, Wpf256.bcApplication._UserLog);
+                    }
+                    else
+                    {
+                        switch (TabName)
+                        {
+                            case "Tab1":
+                                if (!Tab1Refresh)
+                                {
+                                    Tab1Refresh = true;
+                                    oBrl.GetExpenses(obj.Expenses, obj.BankID, Wpf256.bcApplication._UserLog);
+                                }
+                                break;
+                        }
                     }
                 }
                 catch (Exception exCmd)

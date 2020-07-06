@@ -84,16 +84,6 @@
                 </cc:ceDataGrid>
             </Grid>
         </DataTemplate>
-        <Style TargetType="DataGridCell" x:Key="DataGridLUNStyle">
-            <Setter Property="Height" Value="15"/>
-            <Setter Property="Background" Value="{Binding Flag0}"/>
-            <Setter Property="Foreground" Value="{Binding Flag0}"/>
-        </Style>
-        <Style TargetType="DataGridCell" x:Key="DataGridMARStyle">
-            <Setter Property="Height" Value="15"/>
-            <Setter Property="Background" Value="{Binding Flag1}"/>
-            <Setter Property="Foreground" Value="{Binding Flag1}"/>
-        </Style>        
     </UserControl.Resources>
     <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>

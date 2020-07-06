@@ -161,6 +161,18 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgDetail_SelectionChanged
+        private void dtgDetail_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            int i = dtgDetail.SelectedIndex;
+            if (i > -1)
+            {
+
+            }
+        }
+        #endregion
+
         #region dtgDetail_Active_Events
         private void dtgDetail_Active_Events(object sender, RoutedEventArgs e)
         {
@@ -262,17 +274,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_SelectionChanged
-        private void dtgDetail_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            int i = dtgDetail.SelectedIndex;
-            if (i > -1)
-            {
 
-            }
-        }
-        #endregion
         public override void Debug()
         {
             EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;

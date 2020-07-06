@@ -250,21 +250,30 @@ namespace AppERP
                         RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
                     else
                     {
+                        bool errordate = false;
                         foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
                         {
-                            if (item.CheckDate.Year != obj.ValDateMax.Year)
+                            if (item.CheckDate.Year > obj.ValDateMax.Year)
                             {
                                 RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.CheckDate.Year.ToString() + ")";
+                                errordate = true;
                                 break;
                             }
                         }
                         foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
                         {
-                            if (item.DocDate.Year != obj.ValDateMax.Year)
+                            if (item.DocDate.Year > obj.ValDateMax.Year)
                             {
                                 RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.DocDate.Year.ToString() + ")";
+                                errordate = true;
                                 break;
                             }
+                        }
+                        if (errordate)
+                        {
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(RetVal + " , DESEA CONTINUAR") == MessageBoxResult.No)
+                                RetVal = "NODIALOG";
+                            else RetVal = "";
                         }
                     }
                 }
@@ -303,7 +312,7 @@ namespace AppERP
             EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
             foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
             {
-                if (item.CheckDate.Year != obj.ValDateMax.Year)
+                if (item.CheckDate.Year > obj.ValDateMax.Year)
                 {
                     item.CheckDate = new DateTime(obj.ValDateMax.Year, item.CheckDate.Month, item.CheckDate.Day);
                 }

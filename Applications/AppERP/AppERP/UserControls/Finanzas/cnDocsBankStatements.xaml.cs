@@ -201,13 +201,21 @@ namespace AppERP
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
                 else
                 {
+                    bool errordate = false;
                     foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
                     {
-                        if (item.BankDate.Year != obj.ValDateMax.Year)
+                        if (item.BankDate.Year > obj.ValDateMax.Year)
                         {
                             RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.BankDate.Year.ToString() + ")";
+                            errordate = true;
                             break;
                         }
+                    }
+                    if (errordate)
+                    {
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(RetVal + " , DESEA CONTINUAR") == MessageBoxResult.No)
+                            RetVal = "NODIALOG";
+                        else RetVal = "";
                     }
                 }
             }

@@ -342,21 +342,30 @@ namespace AppERP
                 obj.SetTotal();
                 obj.InvoicesRaise();
 
+                bool errordate = false;
                 foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
                 {
-                    if (item.CheckDate.Year != obj.ValDateMax.Year)
+                    if (item.CheckDate.Year > obj.ValDateMax.Year)
                     {
                         RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.CheckDate.Year.ToString() + ")";
+                        errordate = true;
                         break;
                     }
                 }
                 foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
                 {
-                    if (item.DocDate.Year != obj.ValDateMax.Year)
+                    if (item.DocDate.Year > obj.ValDateMax.Year)
                     {
                         RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.DocDate.Year.ToString() + ")";
+                        errordate = true;
                         break;
                     }
+                }
+                if (errordate)
+                {
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes(RetVal + " , DESEA CONTINUAR") == MessageBoxResult.No)
+                        RetVal = "NODIALOG";
+                    else RetVal = "";
                 }
 
                 if (string.IsNullOrWhiteSpace(RetVal))
@@ -687,7 +696,7 @@ namespace AppERP
             EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
             {
-                if (item.CheckDate.Year != obj.ValDateMax.Year)
+                if (item.CheckDate.Year > obj.ValDateMax.Year)
                 {
                     item.CheckDate = new DateTime(obj.ValDateMax.Year, item.CheckDate.Month, item.CheckDate.Day);
                 }
