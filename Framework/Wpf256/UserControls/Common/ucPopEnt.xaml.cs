@@ -67,7 +67,7 @@ namespace Wpf256
                         Forms.Action FormAction = Forms.Action.Init;
                         foreach (Wpf256.CustomControls.bcPopupExpander pp in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcPopupExpander>(popupStackPanel))
                         {
-                            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(pp);
+                            Wpf256.cnChildForm ucParent = Wpf256.ControlsHelper.FindParentcnChildForm(pp);
                             FormAction = ucParent.FormAction;
                         }
                         UserControl uc = (UserControl)Activator.CreateInstance(cnt);

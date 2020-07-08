@@ -41,6 +41,7 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            FormAction = Forms.Action.Insert;
             DockPanel dpParent = Wpf256.ControlsHelper.FindParent<DockPanel>(this);
             if (dpParent != null)
             {

@@ -27,6 +27,8 @@ namespace Wpf256
         public virtual void Debug() { }
         public int _AlertUserLevelID = 2;
         public bool _AlertSaveMessage = true;
+        public Forms.Action FormAction;
+        public Forms.Action _FormAction;
     }
 
     public class cnDockForm : DockPanel

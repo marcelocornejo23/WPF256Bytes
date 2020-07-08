@@ -95,28 +95,35 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <dro:ccCboCarriers Grid.Row="2" x:Name="CarrierID" 
-            Key="Transporte:" valBinding="true" 
-            cntMargin="-35,0,0,0" 
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <dro:ccCboZoneSearchType Grid.Row="1" x:Name="SearchType" 
-            Key="Tipo:" lblWidth="40" valWidth="100"
-            valBinding="true" cntMargin="540,0,0,0" 
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-
         <erp:ccCboProvinces Grid.Row="1" x:Name="ProvinceID" 
             Key="Provincia:" valBinding="true" 
             cntMargin="-35,0,0,0" 
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCities Grid.Row="1" x:Name="CityID" 
             lblWidth="60"
-            cntMargin="280,0,0,0" valBinding="true"
+            cntMargin="270,0,0,0" valBinding="true"
             Style="{DynamicResource genCities0Style}"/>
-        <cc:ccButton Grid.Row="2" x:Name="btnSearch" 
+        <dro:ccCboCarriers Grid.Row="1" x:Name="CarrierID" 
+            Key="Transporte:" valBinding="true" 
+            cntMargin="530,0,0,0" lblWidth="70"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <dro:ccCboZoneSearchType Grid.Row="1" x:Name="SearchType" 
+            Key="Tipo:" lblWidth="40" valWidth="120"
+            valBinding="true" cntMargin="800,0,0,0" 
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
             Content="BUSCAR" ToolTip="Buscar"  Height="20"
             Click="btnSearch_Click" HorizontalAlignment="Right"
-            Width="70" Margin="0,0,10,0"
+            Width="70" Margin="0,-3,10,0"
             Style="{DynamicResource ButtonStyle}"/>
+
+        <cc:ccPopupExpander Grid.Row="2" 
+            IsEntity="False" Height="15" 
+            Param1="0" Param2="200" Margin="0,10,10,0"
+            BarTitle="    T R A N S P O R T E S   D I S P O N I B L E S"   
+            CntMain="AppDRO.cnCarriersDelivery,AppDRO"     
+            CntChild="AppDRO.cnCarriersDelivery,AppDRO"           
+            HorizontalAlignment="Right" VerticalAlignment="Top"/>        
         
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="4" 
             CanUserAddRows="False" CanUserDeleteRows="False"
@@ -161,13 +168,13 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10"
                     Binding="{Binding Flag1}"
-                    CellStyle="{DynamicResource DataGridFlag1Style}"/>                
+                    CellStyle="{DynamicResource DataGridFlag1Style}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
                     Binding="{Binding CarrierName2}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10"
                     Binding="{Binding Flag2}"
-                    CellStyle="{DynamicResource DataGridFlag2Style}"/>                
+                    CellStyle="{DynamicResource DataGridFlag2Style}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
                     Binding="{Binding CarrierName3}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

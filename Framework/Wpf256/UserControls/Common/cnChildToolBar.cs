@@ -31,7 +31,6 @@ namespace Wpf256
         public int IndexQ;
         public bool _ItemActive = true;
         public bool _ItemEnable = true;
-        public Forms.Action FormAction;
         public string TabName = "";
         public bool TabIsReadOnly = false;
         public bool _IsCnDocs = false;
@@ -39,7 +38,6 @@ namespace Wpf256
         public bool IsFileLoaded = false;
         public Edl256.enParameters _oParameters;
         public bool _IsSetPrinter = false;
-        public Wpf256.Forms.Action _FormAction;
         public bool _IsPrintOtherDocs = false;
         public bool _IsExistPrintOtherDocs = false;
         #endregion
