@@ -64,7 +64,6 @@ namespace EdlDRO
     public class dgCarrierDetail : Edl256.dgRow
     {
         public string CarrierName { get; set; }
-
         public int LevNum { get; set; }
         public int DeliveryHour { get; set; }
 
@@ -633,7 +632,9 @@ namespace EdlDRO
         #region SetDetail
         public void SetDetail()
         {
+            Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> _carriers = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier>();
             Detail.Clear();
+            Carriers.Clear();
             string EntityType = "";
             int EntityID = 0;
             int Index = 0;
@@ -658,20 +659,20 @@ namespace EdlDRO
                 if (item.CarrierID != 0)
                 {
                     bool isfound = false;
-                    foreach (EdlDRO.dgDeliveryCarrier itec in Carriers)
+                    foreach (EdlDRO.dgDeliveryCarrier itec in _carriers)
                     {
-                        if(itec.CarrierID==item.CarrierID)
+                        if (itec.CarrierID == item.CarrierID)
                         {
                             isfound = true;
                             break;
                         }
                     }
-                    if(!isfound)
+                    if (!isfound)
                     {
-                        Carriers.Add(new dgDeliveryCarrier() 
-                        { 
-                            CarrierID=item.CarrierID,
-                            CarrierName=item.CarrierName
+                        _carriers.Add(new dgDeliveryCarrier()
+                        {
+                            CarrierID = item.CarrierID,
+                            CarrierName = item.CarrierName
                         });
                     }
                     EdlDRO.dgCarrierDetail Carrier = new dgCarrierDetail()
@@ -725,16 +726,16 @@ namespace EdlDRO
             }
             foreach (dgDeliveryDetail item in Detail)
             {
+                int index = 0;
                 foreach (EdlDRO.dgCarrierDetail itec in item.Carriers)
                 {
-                    int index = 0;
-                    foreach (dgDeliveryCarrier carr in Carriers)
+                    index++;
+                    foreach (dgDeliveryCarrier carr in _carriers)
                     {
-                        index++;
-                        if(itec.CarrierID==carr.CarrierID)
+                        if (itec.CarrierID == carr.CarrierID)
                         {
                             int multiplo = 1;
-                            switch(itec.LevNum)
+                            switch (itec.LevNum)
                             {
                                 case 1:
                                     multiplo = 100;
@@ -743,12 +744,12 @@ namespace EdlDRO
                                     multiplo = 1000;
                                     break;
                             }
-                            carr.CarrierOrder += (index*multiplo);
-                            break;
+                            carr.CarrierOrder += (index * multiplo);
                         }
                     }
                 }
             }
+            Carriers.AddRange(_carriers.OrderBy(x => x.CarrierOrder).ToList());
         }
         #endregion
 
