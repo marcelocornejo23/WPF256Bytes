@@ -43,6 +43,21 @@ namespace AppDRO
         {
             base.Set(Expand, Param1, Param2);
             dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
+            dtgDetail.AllowDrop = true;
+        }
+        #endregion
+
+        #region dtgDetail_MouseDoubleClick
+        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcDataGrid dtg = (Wpf256.CustomControls.bcDataGrid)sender;
+                EdlDRO.dgDeliveryCarrier obj = (EdlDRO.dgDeliveryCarrier)dtg.CurrentItem;
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.Active ? "DESEA DESACTIVAR ESTE REGISTRO" : "DESEA ACTIVAR ESTE REGISTRO") == MessageBoxResult.Yes)
+                    obj.Active = !obj.Active;
+            }
+            catch { }
         }
         #endregion
     }

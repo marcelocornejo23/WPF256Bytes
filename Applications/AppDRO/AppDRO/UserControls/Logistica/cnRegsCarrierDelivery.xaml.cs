@@ -21,6 +21,7 @@ namespace AppDRO
 {
     public partial class cnRegsCarrierDelivery : Wpf256.cnRegs
     {
+        private int _dtgInternalIndex;
         public cnRegsCarrierDelivery()
         {
             _oEntContext = new EdlDRO.cmCarrierDelivery();
@@ -82,19 +83,13 @@ namespace AppDRO
         public override string Process()
         {
             string RetVal = "";
-            try
-            {
-                pgbBegin(10);
-                EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-                pgbUpdate(5);
-                BrlDRO.brCarrierDelivery oBrl = new BrlDRO.brCarrierDelivery();
-                RetVal = oBrl.UpdData(obj, Wpf256.bcApplication._UserLog);
-                pgbEnd();
-            }
-            catch (Exception exCmd)
-            {
-                throw (exCmd);
-            }
+            pgbBegin(10);
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            pgbUpdate(5);
+            BrlDRO.brCarrierDelivery oBrl = new BrlDRO.brCarrierDelivery();
+            RetVal = oBrl.UpdData(obj, Wpf256.bcApplication._UserLog);
+            oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
+            pgbEnd();
             return RetVal;
         }
         #endregion
@@ -116,37 +111,19 @@ namespace AppDRO
                 ucr.btnEnabled(true, true);
             }
             BrlDRO.brCarrierDelivery oBrl = new BrlDRO.brCarrierDelivery();
-            try
-            {
-                oBrl.GetData(obj.Coverage,
-                    obj.ProvinceID, obj.CityID, obj.CarrierID, obj.SearchType,
-                    Wpf256.bcApplication._UserLog);
+            oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
+            oBrl.GetData(obj.Coverage,
+                obj.ProvinceID, obj.CityID, obj.CarrierID, obj.SearchType,
+                Wpf256.bcApplication._UserLog);
+            if (obj.Coverage.Count != 0)
                 obj.SetDetail();
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
+            else Init();
         }
         #endregion
 
         #region dtgDetail_RowDetailsVisibilityChanged
         private void dtgDetail_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            //try
-            //{
-            //    Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
-            //    foreach (Wpf256.CustomControls.ceDataGrid ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(e.DetailsElement))
-            //    {
-            //        EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            //        int i = dtgDetail.SelectedIndex;
-            //        if (i > -1)
-            //        {
-            //            ctrl.ItemsSource = obj.Detail[i].Carriers;
-            //        }
-            //    }
-            //}
-            //catch { }
             DataGrid dgp = (DataGrid)sender;
             EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
             foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
@@ -190,34 +167,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_MouseDoubleClick
-        private void dtgDetail_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            dtgDetail_MouseClick(e, false);
-        }
-        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            dtgDetail_MouseClick(e, true);
-        }
-        private void dtgDetail_MouseClick(MouseButtonEventArgs e, bool Enabled)
-        {
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep == null)
-                return;
-            if (dep is DataGridColumnHeader)
-            {
-                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                int IndexCol = columnHeader.DisplayIndex;
-
-            }
-        }
-        #endregion
-
         #region TemplateParamValueChanged
         private void TemplateParam_ValueChanged(object sender, RoutedEventArgs e)
         {
@@ -226,54 +175,23 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgCarrier_MouseDoubleClick
-        private void dtgCarrier_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            dtgCarrier_MouseClick(e, true);
-        }
-        private void dtgCarrier_MouseClick(MouseButtonEventArgs e, bool Enabled)
-        {
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep == null)
-                return;
-            if (dep is DataGridColumnHeader)
-            {
-                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                int IndexCol = columnHeader.DisplayIndex;
 
-            }
-        }
-        #endregion
+
+
 
         #region dtgDetCarrier_MouseDoubleClick
         private void dtgDetCarrier_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            dtgDetCarrier_MouseClick(e, true);
-        }
-        private void dtgDetCarrier_MouseClick(MouseButtonEventArgs e, bool Enabled)
-        {
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            try
             {
-                dep = VisualTreeHelper.GetParent(dep);
+                Wpf256.CustomControls.bcDataGrid dtg = (Wpf256.CustomControls.bcDataGrid)sender;
+                EdlDRO.dgCarrierDetail obj = (EdlDRO.dgCarrierDetail)dtg.CurrentItem;
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.Active ? "DESEA DESACTIVAR ESTE REGISTRO" : "DESEA ACTIVAR ESTE REGISTRO") == MessageBoxResult.Yes)
+                    obj.Active = !obj.Active;
             }
-            if (dep == null)
-                return;
-            if (dep is DataGridColumnHeader)
-            {
-                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                int IndexCol = columnHeader.DisplayIndex;
-
-            }
+            catch { }
         }
         #endregion
-
 
         public override void Debug()
         {

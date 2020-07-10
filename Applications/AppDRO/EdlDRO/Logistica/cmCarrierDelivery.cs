@@ -21,7 +21,9 @@ namespace EdlDRO
         public bool Active
         {
             get { return _active; }
-            set { _active = value; RaisePropertyChanged("Active"); }
+            set { _active = value; RaisePropertyChanged("Active");
+                RaisePropertyChanged("Flag");
+            }
         }
         public bool Apply
         {
@@ -283,63 +285,63 @@ namespace EdlDRO
         }
         public string Flag0
         {
-            get { return !DMon ? "lightgray" : "gray"; }
+            get { return !DMon ? "white" : "lightgray"; }
         }
         public string Flag1
         {
-            get { return !DTue ? "lightgray" : "gray"; }
+            get { return !DTue ? "white" : "lightgray"; }
         }
         public string Flag2
         {
-            get { return !DWed ? "lightgray" : "gray"; }
+            get { return !DWed ? "white" : "lightgray"; }
         }
         public string Flag3
         {
-            get { return !DThu ? "lightgray" : "gray"; }
+            get { return !DThu ? "white" : "lightgray"; }
         }
         public string Flag4
         {
-            get { return !DFri ? "lightgray" : "gray"; }
+            get { return !DFri ? "white" : "lightgray"; }
         }
         public string Flag5
         {
-            get { return !DSat ? "lightgray" : "gray"; }
+            get { return !DSat ? "white" : "lightgray"; }
         }
         public string Flag6
         {
-            get { return !CDay ? "lightgray" : "gray"; }
+            get { return !CDay ? "white" : "lightgray"; }
         }
         public string Flag7
         {
-            get { return !CFri ? "lightgray" : "gray"; }
+            get { return !CFri ? "white" : "lightgray"; }
         }
         public string Flag8
         {
-            get { return !CSat ? "lightgray" : "gray"; }
+            get { return !CSat ? "white" : "lightgray"; }
         }
         public string Flag9
         {
-            get { return !DeliveryPayment ? "lightgray" : "gray"; }
+            get { return !DeliveryPayment ? "white" : "lightgray"; }
         }
         public string FlagA
         {
-            get { return !Fragile ? "lightgray" : "gray"; }
+            get { return !Fragile ? "white" : "lightgray"; }
         }
         public string FlagB
         {
-            get { return !HighValue ? "lightgray" : "gray"; }
+            get { return !HighValue ? "white" : "lightgray"; }
         }
         public string FlagC
         {
-            get { return !LargeVolumes ? "lightgray" : "gray"; }
+            get { return !LargeVolumes ? "white" : "lightgray"; }
         }
         public string FlagD
         {
-            get { return !DevOrders ? "lightgray" : "gray"; }
+            get { return !DevOrders ? "white" : "lightgray"; }
         }
         public string FlagE
         {
-            get { return !Documents ? "lightgray" : "gray"; }
+            get { return !Documents ? "white" : "lightgray"; }
         }
         #endregion
     }
@@ -418,6 +420,20 @@ namespace EdlDRO
             get
             {
                 return CarrierID3 != 0 & !CarrierActive3 ? "gray" : "";
+            }
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierDetail":
+                    Carriers.RemoveAt(prevIndex);
+                    Carriers.Insert(currIndex, (dgCarrierDetail)oRow);
+                    break;
             }
         }
         #endregion
@@ -773,6 +789,20 @@ namespace EdlDRO
             if (Coverage != null) Coverage.Clear();
             if (Detail != null) Detail.Clear();
             if (Carriers != null) Carriers.Clear();
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgDeliveryCarrier":
+                    Carriers.RemoveAt(prevIndex);
+                    Carriers.Insert(currIndex, (dgDeliveryCarrier)oRow);
+                    break;
+            }
         }
         #endregion
     }

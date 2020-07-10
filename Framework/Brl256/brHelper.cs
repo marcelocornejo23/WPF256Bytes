@@ -359,4 +359,20 @@ namespace Brl256
         }
     }
     #endregion
+
+    #region ErrorEventArgs
+    public class ErrorEventArgs: EventArgs
+    {
+        public ErrorEventArgs(string message)
+        {
+            this.Message = message;
+        }
+        public string Message { get; set; }
+        public ErrorEventArgs(Exception ex)
+        {
+            this.Ex = ex;
+        }
+        public Exception Ex { get; set; }
+    }
+    #endregion
 }

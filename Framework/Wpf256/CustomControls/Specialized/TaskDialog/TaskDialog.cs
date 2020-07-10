@@ -578,6 +578,16 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region Static ShowEventHandler
+        public static void ShowEventHandler(string message, Exception exception)
+        {
+            if(!String.IsNullOrEmpty(message))
+                ShowWarning(null, message, null);
+            else
+                ShowException(string.Format("Ha Ocurrido un Error Inesperado", exception.GetType().Name), exception);
+        }
+        #endregion
+
         #endregion
 
         #region Instance Methods

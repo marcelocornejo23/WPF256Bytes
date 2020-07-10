@@ -13,9 +13,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="270" Height="40"
-            cntIsRequired="False" cntValidate="True"
-            CanUserAddRows="False"
+            Width="270" Height="40" cntIsRequired="False" 
+            CanUserAddRows="False" cntCanUserDropRow="True"
+            MouseDoubleClick="dtgDetail_MouseDoubleClick"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding CarrierName}" 

@@ -15,6 +15,7 @@
             <Grid Background="LightGray">
                 <cc:ceDataGrid x:Name="dtgDetCarrier" HorizontalAlignment="Left"
                     CanUserAddRows="False" CanUserDeleteRows="False"
+                    cntCanUserDropRow="True"
                     Width="980" Height="80"  Margin="10,5,10,5"
                     MouseDoubleClick="dtgDetCarrier_MouseDoubleClick"
                     CellStyle="{DynamicResource DataGridCellXStyle}"
@@ -22,9 +23,9 @@
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="TRANSPORTE" Width="153"
-                            Binding="{Binding CarrierName}"
+                            Binding="{Binding CarrierName}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                        <cc:dgTemplateColumn Header="HOR" Width="30">
+                        <cc:dgTemplateColumn Header="HOR" Width="30" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding DeliveryHour, StringFormat={}{0:0;;#}}" 
@@ -33,52 +34,52 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
                         <DataGridTextColumn Header="E" Width="10"
-                            Binding="{Binding Flag}"
+                            Binding="{Binding Flag}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlagStyle}"/>
                         <DataGridTextColumn Header="LUN" Width="50"
-                            Binding="{Binding Flag0}"
+                            Binding="{Binding Flag0}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag0Style}"/>
                         <DataGridTextColumn Header="MAR" Width="50"
-                            Binding="{Binding Flag1}"
+                            Binding="{Binding Flag1}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag1Style}"/>
                         <DataGridTextColumn Header="MIE" Width="50"
-                            Binding="{Binding Flag2}"
+                            Binding="{Binding Flag2}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag2Style}"/>
                         <DataGridTextColumn Header="JUE" Width="50"
-                            Binding="{Binding Flag3}"
+                            Binding="{Binding Flag3}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag3Style}"/>
                         <DataGridTextColumn Header="VIE" Width="50"
-                            Binding="{Binding Flag4}"
+                            Binding="{Binding Flag4}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag4Style}"/>
                         <DataGridTextColumn Header="SAB" Width="50"
-                            Binding="{Binding Flag5}"
+                            Binding="{Binding Flag5}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag5Style}"/>
                         <DataGridTextColumn Header="FRIO(L/J)" Width="50"
-                            Binding="{Binding Flag6}"
+                            Binding="{Binding Flag6}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag6Style}"/>
                         <DataGridTextColumn Header="FRIO VIE" Width="50"
-                            Binding="{Binding Flag7}"
+                            Binding="{Binding Flag7}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag7Style}"/>
                         <DataGridTextColumn Header="FRIO SAB" Width="50"
-                            Binding="{Binding Flag8}"
+                            Binding="{Binding Flag8}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag8Style}"/>
                         <DataGridTextColumn Header="CON.RMB" Width="50"
-                            Binding="{Binding Flag9}"
+                            Binding="{Binding Flag9}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlag9Style}"/>
                         <DataGridTextColumn Header="ALT.VAL" Width="50"
-                            Binding="{Binding FlagA}"
+                            Binding="{Binding FlagA}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlagAStyle}"/>
                         <DataGridTextColumn Header="GRD.VOL" Width="50"
-                            Binding="{Binding FlagB}"
+                            Binding="{Binding FlagB}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlagBStyle}"/>
                         <DataGridTextColumn Header="FRAGIL" Width="50"
-                            Binding="{Binding FlagC}"
+                            Binding="{Binding FlagC}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlagCStyle}"/>
                         <DataGridTextColumn Header="DEVOL" Width="50"
-                            Binding="{Binding FlagD}"
+                            Binding="{Binding FlagD}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlagDStyle}"/>
                         <DataGridTextColumn Header="DOCS" Width="50"
-                            Binding="{Binding FlagE}"
+                            Binding="{Binding FlagE}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridFlagEStyle}"/>
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
@@ -123,30 +124,27 @@
             BarTitle="    T R A N S P O R T E S   D I S P O N I B L E S"   
             CntMain="AppDRO.cnCarriersDelivery,AppDRO"     
             CntChild="AppDRO.cnCarriersDelivery,AppDRO"           
-            HorizontalAlignment="Right" VerticalAlignment="Top"/>        
-        
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="4" 
+            HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="4" 
             CanUserAddRows="False" CanUserDeleteRows="False"
             Width="1036" Height="400"  Margin="10,10,10,0"
             MinHeight="400" MaxHeight="460"                        
             RowStyle="{StaticResource DataGridRowBaseStyle}"                        
             RowDetailsTemplate="{StaticResource DetailTemplate}" 
             RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 
-            MouseDoubleClick="dtgDetail_MouseDoubleClick"
-            MouseRightButtonUp="dtgDetail_MouseRightButtonUp"
             SelectionChanged="dtgDetail_SelectionChanged"
-            Style="{DynamicResource DataGridEditErrorStyle}">
+            Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="PROVINCIA" Width="130"
-                    Binding="{Binding ProvinceName}"
+                    Binding="{Binding ProvinceName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="LOCALIDAD" Width="180"
-                    Binding="{Binding CityName}"
+                    Binding="{Binding CityName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="AGENTE SANITARIO" Width="230"
-                    Binding="{Binding LogAgentName}"
+                    Binding="{Binding LogAgentName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgTemplateColumn Header="HOR" Width="40">
+                <cc:dgTemplateColumn Header="HOR" Width="40" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DeliveryHour, StringFormat={}{0:0;;#}}" 
@@ -164,25 +162,25 @@
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
-                    Binding="{Binding CarrierName1}"
+                    Binding="{Binding CarrierName1}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10"
-                    Binding="{Binding Flag1}"
+                    Binding="{Binding Flag1}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridFlag1Style}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
-                    Binding="{Binding CarrierName2}"
+                    Binding="{Binding CarrierName2}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10"
-                    Binding="{Binding Flag2}"
+                    Binding="{Binding Flag2}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridFlag2Style}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
-                    Binding="{Binding CarrierName3}"
+                    Binding="{Binding CarrierName3}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10"
-                    Binding="{Binding Flag3}"
+                    Binding="{Binding Flag3}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridFlag3Style}"/>
             </DataGrid.Columns>
-        </cc:ceDataGrid>
+        </cc:ccDataGrid>
 
     </Grid>
 </ui:cnRegs>
