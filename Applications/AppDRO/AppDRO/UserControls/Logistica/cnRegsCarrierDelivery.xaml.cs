@@ -138,14 +138,18 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_SelectionChanged
-        private void dtgDetail_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        #region dtgDetail_MouseRightButtonDown
+        private void dtgDetail_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            int i = dtgDetail.SelectedIndex;
-            if (i > -1)
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridColumnHeader) & !(dep is DataGridRow))
             {
-
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRow)
+            {
+                DataGridRow row = dep as DataGridRow;
+                row.DetailsVisibility = row.DetailsVisibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
             }
         }
         #endregion
