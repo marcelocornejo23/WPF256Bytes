@@ -11,6 +11,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppXam", "AppXam\AppXam\App
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppXam.iOS", "AppXam\AppXam.iOS\AppXam.iOS.csproj", "{92A011D9-800E-4175-919D-D4D2CFF3F094}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi", "WebApi\WebApi.csproj", "{78972D04-7A25-4AE6-AE28-0AF9E84433A9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -85,6 +87,18 @@ Global
 		{92A011D9-800E-4175-919D-D4D2CFF3F094}.Release|iPhone.Build.0 = Release|iPhone
 		{92A011D9-800E-4175-919D-D4D2CFF3F094}.Release|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
 		{92A011D9-800E-4175-919D-D4D2CFF3F094}.Release|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Debug|iPhone.ActiveCfg = Debug|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Debug|iPhone.Build.0 = Debug|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Debug|iPhoneSimulator.ActiveCfg = Debug|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Debug|iPhoneSimulator.Build.0 = Debug|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Release|iPhone.ActiveCfg = Release|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Release|iPhone.Build.0 = Release|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Release|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{78972D04-7A25-4AE6-AE28-0AF9E84433A9}.Release|iPhoneSimulator.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -93,7 +107,7 @@ Global
 		SolutionGuid = {A4159404-C2DC-46AB-B9B1-27BF748523AA}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 5
+		SccNumberOfProjects = 6
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -109,5 +123,8 @@ Global
 		SccProjectUniqueName4 = AppXam\\AppXam.iOS\\AppXam.iOS.csproj
 		SccProjectName4 = AppXam/AppXam.iOS
 		SccLocalPath4 = AppXam\\AppXam.iOS
+		SccProjectUniqueName5 = WebApi\\WebApi.csproj
+		SccProjectName5 = WebApi
+		SccLocalPath5 = WebApi
 	EndGlobalSection
 EndGlobal
