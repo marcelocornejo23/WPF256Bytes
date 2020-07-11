@@ -25,8 +25,8 @@ namespace BrlERP.Comprobantes
             Comprobante.EmpresaInscripcionIngresosBrutos = System.Configuration.ConfigurationManager.AppSettings["EmpresaInscripcionIngresosBrutos"];
             Comprobante.EmpresaCondicionIngresosBrutos = System.Configuration.ConfigurationManager.AppSettings["EmpresaCondicionIngresosBrutos"];
             Comprobante.EmpresaFechaInicioActividades = System.Configuration.ConfigurationManager.AppSettings["EmpresaFechaInicioActividades"];
-            Comprobante.EmpresaLogoCabecera = Edl256.ImgString.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["EmpresaLogoCabecera"]);
-            Comprobante.EmpresaLogoDetalle = Edl256.ImgString.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["EmpresaLogoDetalle"]);
+            Comprobante.EmpresaLogoCabecera = Brl256.ImgString.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["EmpresaLogoCabecera"]);
+            Comprobante.EmpresaLogoDetalle = Brl256.ImgString.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["EmpresaLogoDetalle"]);
         }
         #endregion
 

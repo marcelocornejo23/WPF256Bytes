@@ -15,7 +15,7 @@
             <Grid Background="LightGray">
                 <cc:ceDataGrid x:Name="dtgDetCarrier" HorizontalAlignment="Left"
                     CanUserAddRows="False" CanUserDeleteRows="False"
-                    cntCanUserDropRow="True"
+                    cntCanUserDropRow="True" 
                     Width="980" Height="80"  Margin="10,5,10,5"
                     MouseDoubleClick="dtgDetCarrier_MouseDoubleClick"
                     CellStyle="{DynamicResource DataGridCellXStyle}"

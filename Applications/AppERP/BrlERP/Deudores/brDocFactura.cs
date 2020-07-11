@@ -79,7 +79,7 @@ namespace BrlERP.Deudores
                         Edl256.Helper.StrZero(Comprobante.ComprobantePuntoVenta, 5) +
                         Comprobante.CAE +
                         Edl256.Helper.DateToYYYYMMDD(Comprobante.CAEFechaVencimiento);
-                    string[] RetVal = Edl256.BarCodeHelper.StringToInterleaved2of5(Comprobante.CAECodificado);
+                    string[] RetVal = Brl256.BarCodeHelper.StringToInterleaved2of5(Comprobante.CAECodificado);
                     Comprobante.CAECodificado = RetVal[0];
                     Comprobante.CAECodigoBarras = RetVal[1];
                     #endregion

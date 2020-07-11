@@ -109,7 +109,7 @@
         </Grid.RowDefinitions>
         <dro:ccCboCarriers Grid.Row="1" x:Name="CarrierID" 
             Key="Transporte:" valBinding="true" 
-            cntMargin="-35,0,0,0" 
+            cntMargin="-35,0,0,0" cboMaxItemsCollection="100" 
             RaiseValueChanged="CarrierID_RaiseValueChanged"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboCarrierZones Grid.Row="1" x:Name="CarrierZoneID" 

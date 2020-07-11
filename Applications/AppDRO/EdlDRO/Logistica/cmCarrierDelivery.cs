@@ -21,7 +21,9 @@ namespace EdlDRO
         public bool Active
         {
             get { return _active; }
-            set { _active = value; RaisePropertyChanged("Active");
+            set
+            {
+                _active = value; RaisePropertyChanged("Active");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -350,23 +352,91 @@ namespace EdlDRO
     #region dgDeliveryDetail
     public class dgDeliveryDetail : Edl256.dgRow
     {
+        #region Fields
+        private int _deliveryhour;
+        private string _carriername1;
+        private string _carriername2;
+        private string _carriername3;
+        private bool _carrieractive1;
+        private bool _carrieractive2;
+        private bool _carrieractive3;
+        #endregion
+
         #region Properties
         public string ProvinceName { get; set; }
         public string CityName { get; set; }
         public string LogAgentName { get; set; }
-        public int DeliveryHour { get; set; }
-        public int CarrierID1 { get; set; }
-        public int CarrierID2 { get; set; }
-        public int CarrierID3 { get; set; }
-        public string CarrierName1 { get; set; }
-        public string CarrierName2 { get; set; }
-        public string CarrierName3 { get; set; }
-        public bool CarrierActive1 { get; set; }
-        public bool CarrierActive2 { get; set; }
-        public bool CarrierActive3 { get; set; }
+
+        public int DeliveryHour
+        {
+            get { return _deliveryhour; }
+            set { _deliveryhour = value; RaisePropertyChanged("DeliveryHour"); }
+        }
+        public string CarrierName1
+        {
+            get { return _carriername1; }
+            set { _carriername1 = value; RaisePropertyChanged("CarrierName1"); }
+        }
+        public string CarrierName2
+        {
+            get { return _carriername2; }
+            set { _carriername2 = value; RaisePropertyChanged("CarrierName2"); }
+        }
+        public string CarrierName3
+        {
+            get { return _carriername3; }
+            set { _carriername3 = value; RaisePropertyChanged("CarrierName3"); }
+        }
+        public bool CarrierActive1
+        {
+            get { return _carrieractive1; }
+            set { _carrieractive1 = value; RaisePropertyChanged("CarrierActive1");
+                RaisePropertyChanged("Flag1");
+            }
+        }
+        public bool CarrierActive2
+        {
+            get { return _carrieractive2; }
+            set { _carrieractive2 = value; RaisePropertyChanged("CarrierActive2");
+                RaisePropertyChanged("Flag2");
+            }
+        }
+        public bool CarrierActive3
+        {
+            get { return _carrieractive3; }
+            set { _carrieractive3 = value; RaisePropertyChanged("CarrierActive3");
+                RaisePropertyChanged("Flag3");
+            }
+        }
         #endregion
 
+        public dgDeliveryDetail()
+        {
+            Carriers.CollectionChanged += Carriers_CollectionChanged;
+        }
+
         public Edl256.FullObservableCollection<EdlDRO.dgCarrierDetail> Carriers = new Edl256.FullObservableCollection<EdlDRO.dgCarrierDetail>();
+
+        private void Carriers_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            int Index = 0;
+            foreach (dgCarrierDetail item in Carriers.OrderBy(x => x.OrdNum))
+            {
+                Index++;
+                switch (Index)
+                {
+                    case 1:
+                        CarrierActive1 = item.Active;
+                        break;
+                    case 2:
+                        CarrierActive2 = item.Active;
+                        break;
+                    case 3:
+                        CarrierActive3 = item.Active;
+                        break;
+                }
+            }
+        }
 
         #region Validation Unique
         private string _entitytype;
@@ -405,21 +475,21 @@ namespace EdlDRO
         {
             get
             {
-                return CarrierID1 != 0 & !CarrierActive1 ? "gray" : "";
+                return !String.IsNullOrEmpty(CarrierName1) & !CarrierActive1 ? "gray" : "";
             }
         }
         public string Flag2
         {
             get
             {
-                return CarrierID2 != 0 & !CarrierActive2 ? "gray" : "";
+                return !String.IsNullOrEmpty(CarrierName2) & !CarrierActive2 ? "gray" : "";
             }
         }
         public string Flag3
         {
             get
             {
-                return CarrierID3 != 0 & !CarrierActive3 ? "gray" : "";
+                return !String.IsNullOrEmpty(CarrierName3) & !CarrierActive3 ? "gray" : "";
             }
         }
         #endregion
@@ -433,6 +503,36 @@ namespace EdlDRO
                 case "dgCarrierDetail":
                     Carriers.RemoveAt(prevIndex);
                     Carriers.Insert(currIndex, (dgCarrierDetail)oRow);
+                    break;
+            }
+        }
+        public override void AfterDropItem(Edl256.dgRow oRow)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgCarrierDetail":
+                    int Index = 0;
+                    foreach (dgCarrierDetail item in Carriers.OrderBy(x => x.OrdNum))
+                    {
+                        Index++;
+                        switch (Index)
+                        {
+                            case 1:
+                                DeliveryHour = item.DeliveryHour;
+                                CarrierName1 = item.CarrierName;
+                                CarrierActive1 = item.Active;
+                                break;
+                            case 2:
+                                CarrierName2 = item.CarrierName;
+                                CarrierActive2 = item.Active;
+                                break;
+                            case 3:
+                                CarrierName3 = item.CarrierName;
+                                CarrierActive3 = item.Active;
+                                break;
+                        }
+                    }
                     break;
             }
         }
@@ -635,12 +735,6 @@ namespace EdlDRO
         }
         #endregion
 
-        #region Detail
-        public cmCarrierDelivery()
-        {
-            Detail.CollectionChanged += Detail_CollectionChanged;
-        }
-
         public Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> Carriers = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier>();
         public Edl256.FullObservableCollection<EdlDRO.dgDeliveryDetail> Detail = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryDetail>();
         public Edl256.FullObservableCollection<EdlDRO.dgDeliveryCoverage> Coverage = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryCoverage>();
@@ -655,7 +749,8 @@ namespace EdlDRO
             int EntityID = 0;
             int Index = 0;
             foreach (dgDeliveryCoverage item in Coverage.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName)
-                .ThenBy(x => x.EntityType).ThenBy(x => x.EntityID).ThenBy(x => x.LevNum).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName))
+                .ThenBy(x => x.EntityType).ThenBy(x => x.EntityID)
+                .ThenBy(x => x.LevNum).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName))
             {
                 if (item.EntityType != EntityType || item.EntityID != EntityID)
                 {
@@ -723,17 +818,14 @@ namespace EdlDRO
                     switch (Index)
                     {
                         case 1:
-                            carr.CarrierID1 = Carrier.CarrierID;
                             carr.CarrierName1 = Carrier.CarrierName;
                             carr.CarrierActive1 = Carrier.Active;
                             break;
                         case 2:
-                            carr.CarrierID2 = Carrier.CarrierID;
                             carr.CarrierName2 = Carrier.CarrierName;
                             carr.CarrierActive2 = Carrier.Active;
                             break;
                         case 3:
-                            carr.CarrierID3 = Carrier.CarrierID;
                             carr.CarrierName3 = Carrier.CarrierName;
                             carr.CarrierActive3 = Carrier.Active;
                             break;
@@ -766,20 +858,6 @@ namespace EdlDRO
                 }
             }
             Carriers.AddRange(_carriers.OrderBy(x => x.CarrierOrder).ToList());
-        }
-        #endregion
-
-        private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            CheckDetail();
-        }
-
-        public void CheckDetail()
-        {
-            foreach (dgDeliveryDetail item in Detail)
-            {
-
-            }
         }
         #endregion
 

@@ -5,6 +5,10 @@ using System.Text;
 
 namespace Edl256
 {
+    /// <summary>
+    /// Clase de coleccion que se utiliza para definir combinaciones de teclas asociadas a texto
+    /// que nos facilitan la escritura de frases de uso frecuente, ej: Ctrl+M "Aguante la Lepra"
+    /// </summary>
     public class dgKeyBinding : Edl256.dgRow
     {
         private int _userid;

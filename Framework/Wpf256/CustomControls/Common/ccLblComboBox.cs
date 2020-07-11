@@ -15,6 +15,9 @@ using System.Windows.Shapes;
 
 namespace Wpf256.CustomControls
 {
+    /// <summary>
+    /// Control Combobox de una sola columna
+    /// </summary>
     public class ccLblComboBox : ccLblBase
     {
         #region Parameters
@@ -308,6 +311,10 @@ namespace Wpf256.CustomControls
         }
         #endregion
     }
+
+    /// <summary>
+    /// Control tipo ListBox
+    /// </summary>
     public class ccLblComboLis : ccLblComboBox
     {
         public int SelectedIndex = 0;
@@ -351,6 +358,10 @@ namespace Wpf256.CustomControls
         }
         #endregion
     }
+
+    /// <summary>
+    /// Control ComboBox de multiple columnas
+    /// </summary>
     public class ccLblComboMul : ccLblComboBox
     {
         #region OnApplyTemplate

@@ -30,6 +30,12 @@ namespace Edl256
     #endregion
 
     #region cmBaseINPC
+    /// <summary>
+    /// Es una entidad base que implementa las interfaces INotifyPropertyChanged, 
+    /// IClonable, IDataErrorInfo, ademas contiene los siguientes metodos que se
+    /// utilizan en el manejo de colecciones (ItemList,ResetList,RemoveInvalidItems,
+    /// DuplicateItemList,DropItemList,AfterDropItem).
+    /// </summary>
     public abstract class cmBaseINPC : INotifyPropertyChanged, ICloneable, IDataErrorInfo
     {
         #region Implementacion INotifyPropertyChanged
@@ -107,12 +113,52 @@ namespace Edl256
         #endregion
 
         #region ItemsList
+        /// <summary>
+        /// Este metodo puede llamarse para aplicar alguna logica recorriendo
+        /// la coleccion, por ejemplo: numerar la propiedad item para luego
+        /// ser utilizada como numero de renglon.
+        /// </summary>
         public virtual void ItemsList() { }
+
+        /// <summary>
+        /// Este metodo se usara para limpiar las colecciones de una entidad.
+        /// </summary>
         public virtual void ResetList() { }
+
+        /// <summary>
+        /// Se utilizara para remover items considerados invalidos.
+        /// </summary>
         public virtual void RemoveInvalidItems() { }
+
+        /// <summary>
+        /// Desde una grilla se usara este metodo para borrar un renglon.
+        /// </summary>
+        /// <param name="oRow"></param>
+        /// <param name="currIndex"></param>
         public virtual void DeleteItemList(Edl256.dgRow oRow, int currIndex) { }
+
+        /// <summary>
+        /// Desde una grilla se usara este metodo para duplicar un renglon.
+        /// </summary>
+        /// <param name="oRow"></param>
         public virtual void DuplicateItemList(Edl256.dgRow oRow) { }
+
+        /// <summary>
+        /// Desde una grilla se usara este metodo para arrastrar un renglon 
+        /// y cambiarlo de posicion en la coleccion.
+        /// Si cntAllowOrderDropRow=true se actualizara la propiedad OrdNum.
+        /// </summary>
+        /// <param name="oRow"></param>
+        /// <param name="prevIndex"></param>
+        /// <param name="currIndex"></param>
         public virtual void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex) { }
+
+        /// <summary>
+        /// Luego de DropItemList si en la grilla cntAllowOrderDropRow=true se
+        /// ejecutara este evento teniendo lista actualizada su indice OrdNum.
+        /// </summary>
+        /// <param name="oRow"></param>
+        public virtual void AfterDropItem(Edl256.dgRow oRow) { } 
         #endregion
 
         public bool IsFormEditing;
@@ -122,6 +168,11 @@ namespace Edl256
         public virtual string ChildrenQueryCondition() { return ""; }
 
         private bool? _inedition;
+        /// <summary>
+        /// Esta propiedad nos indica si la entidad esta en modo de edicion,
+        /// en algunos casos aplicaremos logicas diferentes de acuerdo a 
+        /// esta condicion
+        /// </summary>
         public bool? InEdition
         {
             get { return _inedition; }

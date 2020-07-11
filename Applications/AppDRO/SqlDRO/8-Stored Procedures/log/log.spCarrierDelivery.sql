@@ -241,9 +241,10 @@ Begin
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
 					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
-				Where @CarrierID=0 Or a.ProvinceID In 
+				Where (@ProvinceID=0 or a.ProvinceID=@ProvinceID) 
+					and (@CarrierID=0 Or a.ProvinceID In 
 					(Select EntityID From [log].[CarrierCoverage]
-						Where EntityType='P' and CarrierID=@CarrierID)
+						Where EntityType='P' and CarrierID=@CarrierID))
 		If @SearchType=4
 			Select EntityType='P',EntityID=b.ProvinceID,ProvinceName=b.Name,
 				CityName='',LogAgentName='',

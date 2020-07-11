@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Data;
 using System.Linq;
 using System.Text;
@@ -67,7 +68,7 @@ namespace BrlWPF
         #endregion
     }
 
-    public class brCrudUsers: Brl256.brINPC
+    public class brCrudUsers : Brl256.brINPC
     {
         public brCrudUsers()
         {

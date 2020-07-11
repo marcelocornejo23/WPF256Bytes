@@ -1186,7 +1186,8 @@ namespace Wpf256.CustomControls
                                 obj = (Edl256.dgRow)Items[i];
                                 obj.OrdNum = i;
                             }
-                        }
+                            var.AfterDropItem(obj);
+                        } 
                     }
                 }
                 catch { }

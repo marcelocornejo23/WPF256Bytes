@@ -17,6 +17,9 @@ using System.Globalization;
 
 namespace Wpf256.CustomControls
 {
+    /// <summary>
+    /// Combobox base de una sola columna
+    /// </summary>
     public class bcComboBox : ComboBox
     {
         #region Properties
@@ -1152,6 +1155,9 @@ namespace Wpf256.CustomControls
         #endregion
     }
 
+    /// <summary>
+    /// Combobox de multiple columnas
+    /// </summary>
     public class bcComboMul : bcComboBox
     {
         private cnChildToolBar _ucParent;
