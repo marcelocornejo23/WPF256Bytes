@@ -7,6 +7,7 @@ namespace AppXam.Models
     public enum MenuItemType
     {
         Browse,
+        Users,
         About
     }
     public class HomeMenuItem

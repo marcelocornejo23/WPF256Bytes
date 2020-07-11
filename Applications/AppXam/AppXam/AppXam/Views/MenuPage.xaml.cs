@@ -21,6 +21,7 @@ namespace AppXam.Views
             menuItems = new List<HomeMenuItem>
             {
                 new HomeMenuItem {Id = MenuItemType.Browse, Title="Browse" },
+                new HomeMenuItem {Id = MenuItemType.Users, Title="Users" },
                 new HomeMenuItem {Id = MenuItemType.About, Title="About" }
             };
 
