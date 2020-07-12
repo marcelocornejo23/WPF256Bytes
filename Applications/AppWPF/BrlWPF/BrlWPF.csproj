@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>BrlWPF</RootNamespace>
     <AssemblyName>BrlWPF</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <SccProjectName>SAK</SccProjectName>
     <SccLocalPath>SAK</SccLocalPath>
@@ -35,14 +35,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DalWPF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Debug\DalWPF.dll</HintPath>
-    </Reference>
-    <Reference Include="EdlWPF, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Debug\EdlWPF.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -82,9 +74,21 @@
       <Project>{ef3e80d6-7431-4248-9ac6-1e4d29d64f9c}</Project>
       <Name>Brl256</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\Framework\Dal256\Dal256.csproj">
+      <Project>{91cba0c3-59c6-4929-b785-3a6b98317ebd}</Project>
+      <Name>Dal256</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
       <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
       <Name>Edl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DalWPF\DalWPF.csproj">
+      <Project>{486f5b32-6f7d-48c2-83b2-030e68cdc4ee}</Project>
+      <Name>DalWPF</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\EdlWPF\EdlWPF.csproj">
+      <Project>{a1cd251b-ea2b-47f3-82ff-2a0252379080}</Project>
+      <Name>EdlWPF</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
