@@ -55,6 +55,7 @@ namespace AppDRO
                     ucr.btnEnabled(false, false);
                 }
                 EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+                obj.Apply = false;
                 CarrierID.IsEnabled = true;
                 ProvinceID.IsEnabled = true;
                 CityID.IsEnabled = true;
@@ -153,35 +154,6 @@ namespace AppDRO
             }
         }
         #endregion
-
-        #region dtgDetail_Active_Events
-        private void dtgDetail_Active_Events(object sender, RoutedEventArgs e)
-        {
-            SetTemplate();
-        }
-        private void SetTemplate()
-        {
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            int i = dtgDetail.SelectedIndex;
-            if (i > -1)
-            {
-                EdlDRO.dgDeliveryDetail item = obj.Detail[i];
-
-            }
-        }
-        #endregion
-
-        #region TemplateParamValueChanged
-        private void TemplateParam_ValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-
-        }
-        #endregion
-
-
-
-
 
         #region dtgDetCarrier_MouseDoubleClick
         private void dtgDetCarrier_MouseDoubleClick(object sender, MouseButtonEventArgs e)

@@ -154,15 +154,8 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Header="ACT" Width="30" IsReadOnly="False" 
-                     Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}">
-                    <DataGridCheckBoxColumn.CellStyle>
-                        <Style>
-                            <EventSetter Event="CheckBox.Click" Handler="dtgDetail_Active_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="dtgDetail_Active_Events"/>
-                        </Style>
-                    </DataGridCheckBoxColumn.CellStyle>
-                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="APL" Width="30" IsReadOnly="False" 
+                     Binding="{Binding Apply, UpdateSourceTrigger=PropertyChanged}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="120"
                     Binding="{Binding CarrierName1}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

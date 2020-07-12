@@ -13,7 +13,7 @@ namespace EdlDRO
         public int CarrierOrder { get; set; }
 
         #region Fields
-        private bool _active;
+        private bool _active=true;
         private bool _apply;
         #endregion
 
@@ -353,6 +353,7 @@ namespace EdlDRO
     public class dgDeliveryDetail : Edl256.dgRow
     {
         #region Fields
+        private bool _apply;
         private int _deliveryhour;
         private string _carriername1;
         private string _carriername2;
@@ -366,6 +367,11 @@ namespace EdlDRO
         public string ProvinceName { get; set; }
         public string CityName { get; set; }
         public string LogAgentName { get; set; }
+        public bool Apply
+        {
+            get { return _apply; }
+            set { _apply = value; RaisePropertyChanged("Apply"); }
+        }
 
         public int DeliveryHour
         {
@@ -705,6 +711,8 @@ namespace EdlDRO
     #region cmCarrierDelivery
     public class cmCarrierDelivery : Edl256.cmBaseINPC
     {
+        public bool Apply;
+
         #region Fields
         private int _carrierid;
         private int _provinceid;

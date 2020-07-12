@@ -12,10 +12,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-            Width="270" Height="40" cntIsRequired="False" 
+        <cc:ceDataGrid x:Name="dtgSumDetail" Grid.Row="0"
+            Width="280" Height="40" cntIsRequired="False" 
             CanUserAddRows="False" cntCanUserDropRow="True"
-            MouseDoubleClick="dtgDetail_MouseDoubleClick"
+            MouseDoubleClick="dtgSumDetail_MouseDoubleClick"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding CarrierName}" 
@@ -23,17 +23,21 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="A" Width="10"
                     Binding="{Binding Flag}"
-                    CellStyle="{DynamicResource DataGridFlagStyle}"/>                
+                    CellStyle="{DynamicResource DataGridFlagStyle}"/>
                 <DataGridCheckBoxColumn Header="APL" Width="30" IsReadOnly="False" 
-                     Binding="{Binding Apply, UpdateSourceTrigger=PropertyChanged}">
-                    <!--<DataGridCheckBoxColumn.CellStyle>
-                        <Style>
-                            <EventSetter Event="CheckBox.Click" Handler="dtgDetail_Active_Events"/>
-                            <EventSetter Event="CheckBox.Checked" Handler="dtgDetail_Active_Events"/>
-                        </Style>
-                    </DataGridCheckBoxColumn.CellStyle>-->
-                </DataGridCheckBoxColumn>
+                     Binding="{Binding Apply, UpdateSourceTrigger=PropertyChanged}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
+        <cc:ccButton Grid.Row="1" x:Name="btnMark" 
+            Content="MARCAR" ToolTip="Buscar"  Height="20"
+            Click="btnMark_Click" HorizontalAlignment="Left"
+            Width="80" Margin="0,5,0,5"
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton Grid.Row="1" x:Name="btnApply" 
+            Content="APLICAR" ToolTip="Aplicar"  Height="20"
+            Click="btnApply_Click" HorizontalAlignment="Right"
+            Width="80" Margin="0,5,0,5"
+            Style="{DynamicResource ButtonStyle}"/>
+       
     </Grid>
 </ui:ucDocExp>

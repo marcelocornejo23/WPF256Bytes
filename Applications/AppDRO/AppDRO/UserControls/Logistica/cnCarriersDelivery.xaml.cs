@@ -31,7 +31,8 @@ namespace AppDRO
                 try
                 {
                     EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)this.DataContext;
-                    dtgDetail.ItemsSource = obj.Carriers;
+                    dtgSumDetail.ItemsSource = obj.Carriers;
+                    btnMark.Content = obj.Apply ? "DESMARCAR" : "MARCAR";
                 }
                 catch { }
             }
@@ -42,13 +43,13 @@ namespace AppDRO
         public override void Set(bool Expand, string Param1, string Param2)
         {
             base.Set(Expand, Param1, Param2);
-            dtgDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
-            dtgDetail.AllowDrop = true;
+            dtgSumDetail.Height = Expand ? Convert.ToInt32(Param2) : Convert.ToInt32(Param1);
+            dtgSumDetail.AllowDrop = true;
         }
         #endregion
 
-        #region dtgDetail_MouseDoubleClick
-        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        #region dtgSumDetail_MouseDoubleClick
+        private void dtgSumDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             try
             {
@@ -58,6 +59,25 @@ namespace AppDRO
                     obj.Active = !obj.Active;
             }
             catch { }
+        }
+        #endregion
+
+        #region btnMark
+        private void btnMark_Click(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)this.DataContext;
+            obj.Apply = !obj.Apply;
+            obj.Detail.Update(x => x.Apply = obj.Apply);
+            btnMark.Content = obj.Apply ? "DESMARCAR" : "MARCAR";
+        }
+        #endregion
+
+
+        #region btnApply
+        private void btnApply_Click(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)this.DataContext;
+            //obj.Detail.Update(x => x.Apply = _apply);
         }
         #endregion
     }
