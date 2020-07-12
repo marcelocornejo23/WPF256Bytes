@@ -55,8 +55,7 @@ namespace AppDRO
             {
                 Wpf256.CustomControls.bcDataGrid dtg = (Wpf256.CustomControls.bcDataGrid)sender;
                 EdlDRO.dgDeliveryCarrier obj = (EdlDRO.dgDeliveryCarrier)dtg.CurrentItem;
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.Active ? "DESEA DESACTIVAR ESTE REGISTRO" : "DESEA ACTIVAR ESTE REGISTRO") == MessageBoxResult.Yes)
-                    obj.Active = !obj.Active;
+                obj.Active = !obj.Active;
             }
             catch { }
         }

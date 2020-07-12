@@ -14,7 +14,6 @@ namespace EdlDRO
 
         #region Fields
         private bool _active=true;
-        private bool _apply;
         #endregion
 
         #region Properties
@@ -26,11 +25,6 @@ namespace EdlDRO
                 _active = value; RaisePropertyChanged("Active");
                 RaisePropertyChanged("Flag");
             }
-        }
-        public bool Apply
-        {
-            get { return _apply; }
-            set { _apply = value; RaisePropertyChanged("Apply"); }
         }
         #endregion
 

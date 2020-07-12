@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ceDataGrid x:Name="dtgSumDetail" Grid.Row="0"
-            Width="280" Height="40" cntIsRequired="False" 
+            Width="247" Height="40" cntIsRequired="False" 
             CanUserAddRows="False" cntCanUserDropRow="True"
             MouseDoubleClick="dtgSumDetail_MouseDoubleClick"
             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -24,8 +24,6 @@
                 <DataGridTextColumn Header="A" Width="10"
                     Binding="{Binding Flag}"
                     CellStyle="{DynamicResource DataGridFlagStyle}"/>
-                <DataGridCheckBoxColumn Header="APL" Width="30" IsReadOnly="False" 
-                     Binding="{Binding Apply, UpdateSourceTrigger=PropertyChanged}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccButton Grid.Row="1" x:Name="btnMark" 
