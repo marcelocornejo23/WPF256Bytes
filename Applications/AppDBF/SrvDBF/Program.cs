@@ -37,13 +37,15 @@ namespace SrvDBF
                 SrvLog.ServiceID = Service.ServiceID;
                 SrvLog.Params = "";
                 oSrv.GetServiceParams(Service, _UserLog);
+                Service.Testing = true;
                 #endregion
 
+                //Errors += Process2();
                 Errors += Process6();
                 //Errors += Process5();
                 //Errors += Process4();
                 //Errors += Process3();
-                //Errors += Process2();
+
                 Errors += Process1();
 
 
@@ -96,8 +98,6 @@ namespace SrvDBF
                 Errors += ClipperToSql("FACBOS", "[dbf].[uspUpdcomFACBOS]");
                 Errors += ClipperToSql("PECBOS", "[dbf].[uspUpdcomPECBOS]");
                 Errors += ClipperToSql("RECBOS", "[dbf].[uspUpdcomRECBOS]");
-
-                Errors += ClipperToSql("ASIBOS", "[dbf].[uspUpdconASIBOS]");
 
                 Errors += ClipperToSql("CFLBOS", "[dbf].[uspUpdconCFLBOS]");
                 Errors += ClipperToSql("ESRBOS", "[dbf].[uspUpdconESRBOS]");
@@ -159,7 +159,8 @@ namespace SrvDBF
             string Errors = "";
             try
             {
-                Errors += ClipperToSql("FAVBOS", "[dbf].[uspUpdvtaFAVBOS]");
+                Errors += ClipperToSql("ASIBOS", "[dbf].[uspUpdconASIBOS]");
+                Errors += ClipperToSql("CASBOS", "[dbf].[uspUpdconCASBOS]");
             }
             catch (Exception ex)
             {
@@ -187,7 +188,7 @@ namespace SrvDBF
             string Errors = "";
             try
             {
-                Errors += ClipperToSql("CASBOS", "[dbf].[uspUpdconCASBOS]");
+                Errors += ClipperToSql("FAVBOS", "[dbf].[uspUpdvtaFAVBOS]");
                 Errors += ClipperToSql("MATBOS", "[dbf].[uspUpdvtaMATBOS]");
                 Errors += ClipperToSql("PREBOS", "[dbf].[uspUpdvtaPREBOS]");
             }
@@ -222,9 +223,9 @@ namespace SrvDBF
                 Errors += ClipperToSql("ASCBOS", "[dbf].[uspUpdcliASCBOS]");
                 Errors += ClipperToSql("CTCBOS", "[dbf].[uspUpdcliCTCBOS]");
                 //Errors += ClipperToSql("CHEBOS", "[dbf].[uspUpdfinCHEBOS]");
-                //Errors += ClipperToSql("VENBOS", "[dbf].[uspUpdvenVENBOS]");
-                //Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
-                //Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
+                Errors += ClipperToSql("VENBOS", "[dbf].[uspUpdvenVENBOS]");
+                Errors += ClipperToSql("CLIBOS", "[dbf].[uspUpdcliCLIBOS]");
+                Errors += ClipperToSql("RUBBOS", "[dbf].[uspUpdcliRUBBOS]");
             }
             catch (Exception ex)
             {

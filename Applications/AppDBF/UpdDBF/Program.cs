@@ -47,7 +47,7 @@ namespace UpdDBF
 
                 BrlDBF.brUpdSQL oBrs = new BrlDBF.brUpdSQL();
                 Errors += oBrs.UpdCliSql(PathDBF, _UserLog);
-                Errors += oBrs.UpdFinSql(PathDBF, _UserLog);
+                //Errors += oBrs.UpdFinSql(PathDBF, _UserLog);
 
                 if (!Service.Testing)
                 {
