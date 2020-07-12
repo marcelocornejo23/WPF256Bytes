@@ -14,18 +14,6 @@ namespace App256
             WslAfipFElect.enRespuestaCAE RetVal = new WslAfipFElect.enRespuestaCAE();
             try
             {
-                WslAfipFElect.ClientTest clienttest = new WslAfipFElect.ClientTest(
-                   System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
-                   System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
-                   System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrlTest"),
-                  Emisor.CertificatePath, Emisor.Testing, Emisor.Cuit, "WS");
-
-                WslAfipFElect.Client client = new WslAfipFElect.Client(
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrl"),
-                   Emisor.CertificatePath, Emisor.Testing, Emisor.Cuit, "WS");
-
                 WslAfipFElect.enFacturas Facturas = new WslAfipFElect.enFacturas();
                 Facturas.Cab.CantReg = 1;
                 Facturas.Cab.PtoVta = Emisor.DocPto;
@@ -110,9 +98,23 @@ namespace App256
                 Facturas.Det.Add(Det);
 
                 if (Emisor.Testing)
+                {
+                    WslAfipFElect.ClientTest clienttest = new WslAfipFElect.ClientTest(
+                       System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
+                       System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
+                       System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrlTest"),
+                      Emisor.CertificatePath, Emisor.Testing, Emisor.Cuit, "WS");
                     RetVal = clienttest.GetCae(Facturas);
+                }
                 else
+                {
+                    WslAfipFElect.Client client = new WslAfipFElect.Client(
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrl"),
+                       Emisor.CertificatePath, Emisor.Testing, Emisor.Cuit, "WS");
                     RetVal = client.GetCae(Facturas);
+                }
             }
             catch (Exception ex)
             {

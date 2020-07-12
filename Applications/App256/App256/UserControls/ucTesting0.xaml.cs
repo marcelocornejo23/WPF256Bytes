@@ -39,21 +39,26 @@ namespace App256
             Emisor.CertificatePathTest = "C:\\256Bytes\\Certificates\\256BytesTesting\\256Bytes.pfx";
             Emisor.Cbu = "3300004410040004121063";
             Emisor.CbuAlias = "GRUPO.BOSCH.BSF";
-
             CAE.enInvoice obj = (CAE.enInvoice)DataContext;
             obj.DocLet = "C";
             obj.Doc = "NC";
             obj.DocPto = 3;
             obj.FCE = true;
-            obj.Cuit = 30546057328;
-            obj.Amount = (decimal)243637.68;
             obj.DocDate = DateTime.Now;
             obj.ExpDate = DateTime.Now;
             obj.AsocCbteTipo = 211;
             obj.AsocDoc = "FC";
             obj.AsocDocPto = 3;
-            obj.AsocDocNum = 24;
-            obj.AsocCbteFch = DateTime.ParseExact("20191126", "yyyyMMdd", null);
+
+            //obj.Cuit = 30546057328;
+            //obj.Amount = (decimal)243637.68;
+            //obj.AsocDocNum = 24;
+            //obj.AsocCbteFch = DateTime.ParseExact("20191126", "yyyyMMdd", null);
+
+            obj.Cuit = 30546022524;
+            obj.Amount = (decimal)292266.80;
+            obj.AsocDocNum = 111;
+            obj.AsocCbteFch = DateTime.ParseExact("20200318", "yyyyMMdd", null);
         }
         #endregion
 

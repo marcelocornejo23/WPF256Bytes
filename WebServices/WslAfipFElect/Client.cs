@@ -222,9 +222,8 @@ namespace WslAfipFElect
                     var ms = new MemoryStream();
                     serxml.Serialize(ms, FECAERequest);
                     string xml = Encoding.UTF8.GetString(ms.ToArray());
-                    //string XmlRequest = SerializeObjectToXML(FECAERequest);
                     objRetVal = ws.FECAESolicitar(Auth, FECAERequest);
-                    //string XmlResponse = SerializeObjectToXML(objRetVal);
+                    string XmlResponse = SerializeObjectToXML(objRetVal);
                     if (objRetVal.Errors != null)
                     {
                         throw new Exception(objRetVal.Errors[0].Msg);
