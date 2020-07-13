@@ -32,7 +32,7 @@ Begin
 	Begin Try
 		Delete From [log].[CarrierZones] Where CarrierID In 
 			(Select CarrierID From Deleted)
-		Delete From [log].[DestinationsLis] Where CarrierID In 
+		Delete From [log].[CarrierCoverage] Where CarrierID In 
 			(Select CarrierID From Deleted)
 	End Try
 	Begin Catch

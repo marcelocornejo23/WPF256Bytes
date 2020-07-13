@@ -278,7 +278,7 @@ namespace EdlDRO
         #region Flags
         public string Flag
         {
-            get { return !Active ? "gray" : ""; }
+            get { return !Active ? "gray" : OrdNum == 99 ? "yellow" : "green"; }
         }
         public string Flag0
         {
@@ -350,6 +350,7 @@ namespace EdlDRO
         #region Fields
         private bool _apply;
         private int _deliveryhour;
+        private string _flag = "";
         private string _carriername1;
         private string _carriername2;
         private string _carriername3;
@@ -478,6 +479,11 @@ namespace EdlDRO
         #endregion
 
         #region Flags
+        public string Flag
+        {
+            get { return _flag; }
+            set { _flag = value; RaisePropertyChanged("Flag"); }
+        }
         public string Flag1
         {
             get
@@ -855,7 +861,36 @@ namespace EdlDRO
                 }
             }
             SetCarriers(carriers);
+            SetDetailFlag();
             Manual = true;
+        }
+        #endregion
+
+        #region SetDetailFlag
+        private void SetDetailFlag()
+        {
+            foreach (dgDeliveryDetail itema in Detail)
+            {
+                string flag = "";
+                foreach (dgCarrierDetail itemb in itema.Carriers)
+                {
+                    switch (itemb.Flag)
+                    {
+                        case "green":
+                            flag = itemb.Flag;
+                            break;
+                        case "yellow":
+                            if (flag != "green")
+                                flag = itemb.Flag;
+                            break;
+                        case "gray":
+                            if (flag != "green" & flag != "yellow")
+                                flag = itemb.Flag;
+                            break;
+                    }
+                }
+                itema.Flag = flag;
+            }
         }
         #endregion
 

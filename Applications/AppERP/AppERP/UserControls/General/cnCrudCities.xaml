@@ -17,6 +17,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityID" 
                     cntTabOrder="1"
@@ -49,8 +50,8 @@
                     txtStringFormatEnabled="####" txtStringFormatDisabled="0000;;####"     
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="2" x:Name="PostalEnabled" 
-                    Key="Habilitado" cntMargin="275,0,10,0"
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="PostalEnabled" 
+                    Key="Postal Habilitado" 
                     Style="{DynamicResource LblCheckBoxStyle}"/>
     </Grid>
 </ui:cnCRUD>

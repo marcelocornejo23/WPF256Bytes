@@ -92,7 +92,8 @@ Begin
 		If @SearchType=1
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -117,7 +118,8 @@ Begin
 			Union
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
 				CityName=a.Name,LogAgentName='',
-				LevNum=1,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -145,7 +147,8 @@ Begin
 		If @SearchType=2
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -170,7 +173,8 @@ Begin
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				LevNum=1,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=1,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -198,7 +202,8 @@ Begin
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName=a.Name,
-				LevNum=2,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=1,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -226,7 +231,8 @@ Begin
 		If @SearchType=3
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
 				CityName='',LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -248,7 +254,8 @@ Begin
 		If @SearchType=4
 			Select EntityType='P',EntityID=b.ProvinceID,ProvinceName=b.Name,
 				CityName='',LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -268,7 +275,8 @@ Begin
 			Union
 			Select EntityType='C',EntityID=b.CityID,ProvinceName=isnull(c.Name,''),
 				CityName=isnull(b.Name,''),LogAgentName='',
-				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -290,7 +298,8 @@ Begin
 			Union
 			Select EntityType='A',EntityID=b.CityID,ProvinceName=isnull(d.Name,''),
 				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
-				LevNum=0,OrdNum=isnull(v.OrdNum,99),Active=isnull(v.Active,1),
+				LevNum=0,OrdNum=isnull(v.OrdNum,99),
+				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
 				DeliveryHour=isnull(z.DeliveryHour,0),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
