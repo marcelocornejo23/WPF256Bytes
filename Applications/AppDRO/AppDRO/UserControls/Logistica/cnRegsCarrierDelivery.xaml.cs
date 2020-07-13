@@ -86,6 +86,7 @@ namespace AppDRO
             string RetVal = "";
             pgbBegin(10);
             EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
+            obj.SetCoverage();
             pgbUpdate(5);
             BrlDRO.brCarrierDelivery oBrl = new BrlDRO.brCarrierDelivery();
             RetVal = oBrl.UpdData(obj, Wpf256.bcApplication._UserLog);

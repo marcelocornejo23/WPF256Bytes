@@ -66,17 +66,19 @@ namespace AppDRO
         {
             EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)this.DataContext;
             obj.Apply = !obj.Apply;
+            obj.Manual = false;
             obj.Detail.Update(x => x.Apply = obj.Apply);
             btnMark.Content = obj.Apply ? "DESMARCAR" : "MARCAR";
+            obj.Manual = true;
         }
         #endregion
-
 
         #region btnApply
         private void btnApply_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)this.DataContext;
-            //obj.Detail.Update(x => x.Apply = _apply);
+            obj.SetApply();
+            btnMark.Content = "MARCAR";
         }
         #endregion
     }

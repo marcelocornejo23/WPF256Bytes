@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -13,7 +14,7 @@ namespace EdlDRO
         public int CarrierOrder { get; set; }
 
         #region Fields
-        private bool _active=true;
+        private bool _active = true;
         #endregion
 
         #region Properties
@@ -390,21 +391,27 @@ namespace EdlDRO
         public bool CarrierActive1
         {
             get { return _carrieractive1; }
-            set { _carrieractive1 = value; RaisePropertyChanged("CarrierActive1");
+            set
+            {
+                _carrieractive1 = value; RaisePropertyChanged("CarrierActive1");
                 RaisePropertyChanged("Flag1");
             }
         }
         public bool CarrierActive2
         {
             get { return _carrieractive2; }
-            set { _carrieractive2 = value; RaisePropertyChanged("CarrierActive2");
+            set
+            {
+                _carrieractive2 = value; RaisePropertyChanged("CarrierActive2");
                 RaisePropertyChanged("Flag2");
             }
         }
         public bool CarrierActive3
         {
             get { return _carrieractive3; }
-            set { _carrieractive3 = value; RaisePropertyChanged("CarrierActive3");
+            set
+            {
+                _carrieractive3 = value; RaisePropertyChanged("CarrierActive3");
                 RaisePropertyChanged("Flag3");
             }
         }
@@ -705,8 +712,6 @@ namespace EdlDRO
     #region cmCarrierDelivery
     public class cmCarrierDelivery : Edl256.cmBaseINPC
     {
-        public bool Apply;
-
         #region Fields
         private int _carrierid;
         private int _provinceid;
@@ -737,22 +742,37 @@ namespace EdlDRO
         }
         #endregion
 
+        public bool Apply;
+        public bool Manual = true;
+
         public Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> Carriers = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier>();
         public Edl256.FullObservableCollection<EdlDRO.dgDeliveryDetail> Detail = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryDetail>();
         public Edl256.FullObservableCollection<EdlDRO.dgDeliveryCoverage> Coverage = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryCoverage>();
 
+        public cmCarrierDelivery()
+        {
+            Detail.CollectionChanged += Detail_CollectionChanged;
+        }
+        private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            if (Manual && !Apply && Detail.Count > 0)
+                SetCarriers(Carriers);
+
+        }
+
         #region SetDetail
         public void SetDetail()
         {
-            Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> _carriers = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier>();
+            Manual = false;
+            Apply = false;
+            Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> carriers = new Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier>();
             Detail.Clear();
-            Carriers.Clear();
             string EntityType = "";
             int EntityID = 0;
             int Index = 0;
             foreach (dgDeliveryCoverage item in Coverage.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName)
                 .ThenBy(x => x.EntityType).ThenBy(x => x.EntityID)
-                .ThenBy(x => x.LevNum).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName))
+                .ThenBy(x => x.OrdNum).ThenBy(x => x.LevNum).ThenBy(x => x.CarrierName))
             {
                 if (item.EntityType != EntityType || item.EntityID != EntityID)
                 {
@@ -772,7 +792,7 @@ namespace EdlDRO
                 if (item.CarrierID != 0)
                 {
                     bool isfound = false;
-                    foreach (EdlDRO.dgDeliveryCarrier itec in _carriers)
+                    foreach (EdlDRO.dgDeliveryCarrier itec in carriers)
                     {
                         if (itec.CarrierID == item.CarrierID)
                         {
@@ -782,7 +802,7 @@ namespace EdlDRO
                     }
                     if (!isfound)
                     {
-                        _carriers.Add(new dgDeliveryCarrier()
+                        carriers.Add(new dgDeliveryCarrier()
                         {
                             CarrierID = item.CarrierID,
                             CarrierName = item.CarrierName
@@ -834,6 +854,17 @@ namespace EdlDRO
                     }
                 }
             }
+            SetCarriers(carriers);
+            Manual = true;
+        }
+        #endregion
+
+        #region SetCarriers
+        private void SetCarriers(Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> carriers)
+        {
+            Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> _carriers = new Edl256.FullObservableCollection<dgDeliveryCarrier>();
+            _carriers.AddRange(carriers);
+            _carriers.Update(x => x.CarrierOrder = 0);
             foreach (dgDeliveryDetail item in Detail)
             {
                 int index = 0;
@@ -844,22 +875,66 @@ namespace EdlDRO
                     {
                         if (itec.CarrierID == carr.CarrierID)
                         {
-                            int multiplo = 1;
-                            switch (itec.LevNum)
+                            int multiplo = 0;
+                            if (itec.OrdNum == 99)
                             {
-                                case 1:
-                                    multiplo = 100;
-                                    break;
-                                case 2:
-                                    multiplo = 1000;
-                                    break;
+                                multiplo += index;
+                            }
+                            else
+                            {
+                                multiplo = itec.OrdNum + 1;
                             }
                             carr.CarrierOrder += (index * multiplo);
                         }
                     }
                 }
             }
+            Carriers.Clear();
             Carriers.AddRange(_carriers.OrderBy(x => x.CarrierOrder).ToList());
+            for (int i = 0; i < Carriers.Count; i++)
+            {
+                Carriers[i].OrdNum = i;
+            }
+            Manual = true;
+        }
+        #endregion
+
+        #region SetApply
+        public void SetApply()
+        {
+            Manual = false;
+            bool flag = false;
+            foreach (dgDeliveryDetail itema in Detail.Where(x => x.Apply))
+            {
+                foreach (dgCarrierDetail itemb in itema.Carriers)
+                {
+                    flag = true;
+                    foreach (dgDeliveryCoverage itemc in Coverage.Where(x => x.CarrierID == itemb.CarrierID & x.EntityType == itema.EntityType & x.EntityID == itema.EntityID))
+                    {
+                        itemc.Active = Carriers.Where(x => x.CarrierID == itemc.CarrierID).First().Active;
+                        itemc.OrdNum = Carriers.Where(x => x.CarrierID == itemc.CarrierID).First().OrdNum;
+                    }
+                }
+            }
+            if (flag)
+                SetDetail();
+            Manual = true;
+        }
+        #endregion
+
+        #region SetCoverage
+        public void SetCoverage()
+        {
+            foreach (dgDeliveryDetail itema in Detail)
+            {
+                foreach (dgCarrierDetail itemb in itema.Carriers)
+                {
+                    Coverage.Where(x => x.CarrierID == itemb.CarrierID & x.EntityType == itema.EntityType & x.EntityID == itema.EntityID)
+                        .Update(x => x.OrdNum = itemb.OrdNum);
+                    Coverage.Where(x => x.CarrierID == itemb.CarrierID & x.EntityType == itema.EntityType & x.EntityID == itema.EntityID)
+                        .Update(x => x.Active = itemb.Active);
+                }
+            }
         }
         #endregion
 

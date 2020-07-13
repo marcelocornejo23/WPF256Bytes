@@ -109,7 +109,7 @@ Begin
 				Left Outer Join [log].[ufnGetCarrierCoverageC](@CarrierID) w 
 					On a.CityID=w.CityID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and v.EntityType='C' and a.CityID=v.EntityID
 				Where a.Active=1
 					and (a.ProvinceID=@ProvinceID or @ProvinceID=0)
 					and (a.CityID=@CityID or @CityID=0)
@@ -136,7 +136,7 @@ Begin
 				Left Outer Join [log].[ufnGetCarrierCoverageC](@CarrierID) w 
 					On a.CityID=w.CityID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and v.EntityType='C' and a.CityID=v.EntityID
 				Where a.Active=1 and z.CarrierID is not null
 					and (a.ProvinceID=@ProvinceID or @ProvinceID=0)
 					and (a.CityID=@CityID or @CityID=0)
@@ -161,7 +161,7 @@ Begin
 					and a.CustomerID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and v.EntityType='A' and a.CustomerID=v.EntityID
 				Where a.ATypeID>0 and a.Active=1
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
@@ -188,7 +188,7 @@ Begin
 				Left Outer Join [log].[CarrierCoverage] x On x.EntityType='A'
 					and a.CustomerID=x.EntityID and x.CarrierID=z.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and v.EntityType='A' and a.CustomerID=v.EntityID
 				Where a.ATypeID>0 and a.Active=1 and z.CarrierID is not null
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
@@ -216,7 +216,7 @@ Begin
 				Left Outer Join [log].[CarrierCoverage] x On x.EntityType='A'
 					and a.CustomerID=x.EntityID and x.CarrierID=z.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and v.EntityType='A' and a.CustomerID=v.EntityID
 				Where a.ATypeID>0 and a.Active=1 and z.CarrierID is not null
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
@@ -240,7 +240,7 @@ Begin
 					and a.ProvinceID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and v.EntityType='P' and a.ProvinceID=v.EntityID
 				Where (@ProvinceID=0 or a.ProvinceID=@ProvinceID) 
 					and (@CarrierID=0 Or a.ProvinceID In 
 					(Select EntityID From [log].[CarrierCoverage]
@@ -263,7 +263,7 @@ Begin
 					and b.ProvinceID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and a.EntityType=v.EntityType and a.EntityID=v.EntityID
 				Where a.CarrierID=@CarrierID and a.EntityType='P'
 			Union
 			Select EntityType='C',EntityID=b.CityID,ProvinceName=isnull(c.Name,''),
@@ -284,7 +284,7 @@ Begin
 					and b.CityID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and a.EntityType=v.EntityType and a.EntityID=v.EntityID
 				Where a.CarrierID=@CarrierID and a.EntityType='C'
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0)
 			Union
@@ -307,7 +307,7 @@ Begin
 					and b.CustomerID=z.EntityID
 				Left Outer Join [log].[Carriers] y On z.CarrierID=y.CarrierID
 				Left Outer Join [log].[CarrierDelivery] v On z.CarrierID=v.CarrierID
-					and z.EntityType=v.EntityType and z.EntityID=v.EntityID
+					and a.EntityType=v.EntityType and a.EntityID=v.EntityID
 				Where a.CarrierID=@CarrierID and a.EntityType='A'
 					and (c.ProvinceID=@ProvinceID or @ProvinceID=0) 
 					and (b.CityID=@CityID or @CityID=0)
@@ -319,6 +319,61 @@ Begin
 	End Catch
 End	
 GO
+
+Create Procedure [log].[uspUpdCarrierDelivery]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathDetail varchar(100),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Declare @CarrierID int,@CarrierZoneID int
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [log].[CarrierDelivery]
+				Set Active=z.Active,OrdNum=z.OrdNum,
+					UpdUser=@UserLog,UpdDate=getdate()
+				From [log].[CarrierDelivery] y,
+				OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (CarrierID int,EntityType char(1),EntityID int,
+						Active bit,OrdNum int) z
+				Where y.CarrierID=z.CarrierID
+					and y.EntityType=z.EntityType
+					and y.EntityID=z.EntityID
+			Insert Into [log].[CarrierDelivery]
+				(CarrierID,EntityType,EntityID,Active,OrdNum,UpdUser)
+				Select x.CarrierID,x.EntityType,x.EntityID,x.Active,x.OrdNum,@UserLog
+					From OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (CarrierID int,EntityType char(1),EntityID int,
+						Active bit,OrdNum int) x
+					Left Outer Join [log].[CarrierDelivery] y On 
+						y.CarrierID=x.CarrierID
+						and y.EntityType=x.EntityType
+						and y.EntityID=x.EntityID
+					Where y.CarrierID is null
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+
 
 
 
