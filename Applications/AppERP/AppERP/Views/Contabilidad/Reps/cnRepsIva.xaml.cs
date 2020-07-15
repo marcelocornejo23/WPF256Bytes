@@ -92,7 +92,6 @@ namespace AppERP
                         Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable dt2 = new Reports.Estadisticas.dsRepPeriod.dtMonthlyDataTable();
                         string Period = "";
                         string parentname = "";
-                        int entityid = 0;
                         string entityname = "";
                         string entitydet = "";
                         int decimals = 2;

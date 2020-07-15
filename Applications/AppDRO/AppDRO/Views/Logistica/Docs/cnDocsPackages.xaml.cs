@@ -62,7 +62,7 @@ namespace AppDRO
         #region CityID
         private void CityID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            int a = 1;
+
         }
         #endregion
 
@@ -78,7 +78,7 @@ namespace AppDRO
         #region ItemPrint
         public override void ItemPrint(bool Preview, string OtherDocs = null)
         {
-            int a = 1;
+
         }
         #endregion
         public override void Debug()
