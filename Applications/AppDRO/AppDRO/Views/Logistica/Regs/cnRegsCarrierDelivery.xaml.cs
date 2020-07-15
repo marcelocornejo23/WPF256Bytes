@@ -126,15 +126,19 @@ namespace AppDRO
         private void dtgDetail_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;
-            EdlDRO.cmCarrierDelivery obj = (EdlDRO.cmCarrierDelivery)_oEntContext;
-            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            var row = Wpf256.DataGridHelper.GetSelectedRow(dgp);
+            if(row is DataGridRow)
             {
-                try
+                EdlDRO.dgDeliveryDetail obj = (EdlDRO.dgDeliveryDetail)row.Item;
+                foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
                 {
-                    dtg.SetCtrls(Wpf256.Forms.Action.Insert, false);
-                    dtg.ItemsSource = obj.Detail[dtgDetail.SelectedIndex].Carriers;
+                    try
+                    {
+                        dtg.SetCtrls(Wpf256.Forms.Action.Insert, false);
+                        dtg.ItemsSource = obj.Carriers;
+                    }
+                    catch { }
                 }
-                catch { }
             }
         }
         #endregion

@@ -685,18 +685,23 @@ namespace Wpf256.CustomControls
         #region OnPreviewMouseRightButtonDown
         private void OnPreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            prevRowIndex = GetDataGridItemCurrentRowIndex(e.GetPosition);
-            if (prevRowIndex < 0)
-                return;
-            SelectedIndex = prevRowIndex;
-            Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
-            if (obj == null)
-                return;
-            DragDropEffects dragdropeffects = DragDropEffects.Move;
-            if (DragDrop.DoDragDrop(this, obj, dragdropeffects)
-                                != DragDropEffects.None)
+            // no se puede tener dos grillas anidadas con la posibilidad de arrastrar las filas
+            // ej cnRegsCarrierDelivery, solo lo hacemos en la grilla interna
+            if (cntCanUserDropRow)
             {
-                SelectedItem = obj;
+                prevRowIndex = GetDataGridItemCurrentRowIndex(e.GetPosition);
+                if (prevRowIndex < 0)
+                    return;
+                SelectedIndex = prevRowIndex;
+                Edl256.dgRow obj = Items[prevRowIndex] as Edl256.dgRow;
+                if (obj == null)
+                    return;
+                DragDropEffects dragdropeffects = DragDropEffects.Move;
+                if (DragDrop.DoDragDrop(this, obj, dragdropeffects)
+                                    != DragDropEffects.None)
+                {
+                    SelectedItem = obj;
+                }
             }
         }
         private int GetDataGridItemCurrentRowIndex(GetDragDropPosition pos)
@@ -1239,7 +1244,7 @@ namespace Wpf256.CustomControls
                     var row = (DataGridRow)vis;
 
                     // me aseguro que quede seleccionada la fila que se esta expandiendo
-                    DataGrid dtg = ItemsControl.ItemsControlFromItemContainer(row)  as DataGrid;
+                    DataGrid dtg = ItemsControl.ItemsControlFromItemContainer(row) as DataGrid;
                     int index = row == null ? -1 : dtg.ItemContainerGenerator.
                         IndexFromContainer(row);
                     dtg.SelectedIndex = index;

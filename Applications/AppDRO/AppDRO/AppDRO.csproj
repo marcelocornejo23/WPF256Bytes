@@ -107,6 +107,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -383,6 +384,9 @@
     </Compile>
     <Compile Include="Views\Logistica\Regs\cnRegsCarrierCoverage.xaml.cs">
       <DependentUpon>cnRegsCarrierCoverage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Logistica\Regs\cnRegsShipmentsQueue.xaml.cs">
+      <DependentUpon>cnRegsShipmentsQueue.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Logistica\Reps\cnRepsReEntries.xaml.cs">
       <DependentUpon>cnRepsReEntries.xaml</DependentUpon>
@@ -883,6 +887,10 @@
     <Page Include="Views\Logistica\Regs\cnRegsCarrierCoverage.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Logistica\Regs\cnRegsShipmentsQueue.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Logistica\Reps\cnRepsReEntries.xaml">
       <Generator>MSBuild:Compile</Generator>
