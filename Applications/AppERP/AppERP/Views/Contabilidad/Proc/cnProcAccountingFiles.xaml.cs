@@ -488,6 +488,12 @@ namespace AppERP
                     string ComprobanteOriginal = "00000000" + Edl256.Helper.StrZero(item.DocPto, 4) + Edl256.Helper.StrZero(item.DocNum, 8);
                     Int64 toto = Convert.ToInt64(item.CerNum);
                     string sulti = Convert.ToInt64(item.CerNum) != 0 ? item.CerNum : item.DocNum.ToString();
+                    if (item.CerNum.Length > 16)
+                    {
+                        int dif = item.CerNum.Length - 16;
+                        item.CerPto = Convert.ToInt32(item.CerNum.Substring(0, dif));
+                        item.CerNum = item.CerNum.Substring(dif, 16);
+                    }
                     dt.AdddtSifereRetRow(item.AfipCode.Trim().PadLeft(3),
                         item.Cuit.Substring(0, 2) + "-" + item.Cuit.Substring(2, 8) + "-" + item.Cuit.Substring(10, 1),
                         item.DocDate,

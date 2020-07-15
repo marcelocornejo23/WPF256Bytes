@@ -3299,7 +3299,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImporteRetenido);
                 this.columnJuridisccion.MaxLength = 3;
                 this.columnCuit.MaxLength = 13;
-                this.columnComprobanteNumero.MaxLength = 15;
+                this.columnComprobanteNumero.MaxLength = 16;
                 this.columnComprobanteTipo.MaxLength = 1;
                 this.columnComprobanteLetra.MaxLength = 1;
                 this.columnComprobanteOriginal.MaxLength = 20;
