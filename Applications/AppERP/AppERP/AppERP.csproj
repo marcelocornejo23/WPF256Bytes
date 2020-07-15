@@ -1992,13 +1992,7 @@
     <Resource Include="Resources\Splash256BytesVerde.png" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="UserControls\Acreedores\" />
-    <Folder Include="UserControls\Calidad\" />
-    <Folder Include="UserControls\Contabilidad\" />
-    <Folder Include="UserControls\Deudores\" />
-    <Folder Include="UserControls\Estadisticas\" />
-    <Folder Include="UserControls\Finanzas\" />
-    <Folder Include="UserControls\General\" />
+    <Folder Include="UserControls\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
