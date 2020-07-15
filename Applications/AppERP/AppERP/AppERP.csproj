@@ -530,406 +530,406 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnCrudSupplierGroupsEnt.xaml.cs">
+    <Compile Include="Views\Acreedores\Crud\cnCrudSupplierGroupsEnt.xaml.cs">
       <DependentUpon>cnCrudSupplierGroupsEnt.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnCrudSupplierGroupsCit.xaml.cs">
+    <Compile Include="Views\Acreedores\Crud\cnCrudSupplierGroupsCit.xaml.cs">
       <DependentUpon>cnCrudSupplierGroupsCit.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnCrudSupplierGroups.xaml.cs">
+    <Compile Include="Views\Acreedores\Crud\cnCrudSupplierGroups.xaml.cs">
       <DependentUpon>cnCrudSupplierGroups.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnCrudPFacTypes.xaml.cs">
+    <Compile Include="Views\Acreedores\Crud\cnCrudPFacTypes.xaml.cs">
       <DependentUpon>cnCrudPFacTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnCrudPInvTypes.xaml.cs">
+    <Compile Include="Views\Acreedores\Crud\cnCrudPInvTypes.xaml.cs">
       <DependentUpon>cnCrudPInvTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnCrudSuppliers.xaml.cs">
+    <Compile Include="Views\Acreedores\Crud\cnCrudSuppliers.xaml.cs">
       <DependentUpon>cnCrudSuppliers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnCrudSupplierTypes.xaml.cs">
+    <Compile Include="Views\Acreedores\Crud\cnCrudSupplierTypes.xaml.cs">
       <DependentUpon>cnCrudSupplierTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnDocsPInvDocs.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnDocsPInvDocs.xaml.cs">
       <DependentUpon>cnDocsPInvDocs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnEntSupplierDet.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnEntSupplierDet.xaml.cs">
       <DependentUpon>cnEntSupplierDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnDocsPAdjustmentsAcc.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnDocsPAdjustmentsAcc.xaml.cs">
       <DependentUpon>cnDocsPAdjustmentsAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnDocsPInvDes.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnDocsPInvDes.xaml.cs">
       <DependentUpon>cnDocsPInvDes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnDocsPPayments.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnDocsPPayments.xaml.cs">
       <DependentUpon>cnDocsPPayments.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsSuppGroupsProfAcc.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsSuppGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsSuppGroupsProfAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsSuppGroupsUserAcc.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsSuppGroupsUserAcc.xaml.cs">
       <DependentUpon>cnRegsSuppGroupsUserAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsPUserAccess.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsPUserAccess.xaml.cs">
       <DependentUpon>cnRegsPUserAccess.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsPAccountControl.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsPAccountControl.xaml.cs">
       <DependentUpon>cnRegsPAccountControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsPAccPayControl.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsPAccPayControl.xaml.cs">
       <DependentUpon>cnRegsPAccPayControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsPGrpupAccess.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsPGrpupAccess.xaml.cs">
       <DependentUpon>cnRegsPGrpupAccess.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnEntSupplierDoc.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnEntSupplierDoc.xaml.cs">
       <DependentUpon>cnEntSupplierDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnTotPAmountDet.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnTotPAmountDet.xaml.cs">
       <DependentUpon>cnTotPAmountDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnTotPAmountDoc.xaml.cs">
+    <Compile Include="Views\Acreedores\Docs\cnTotPAmountDoc.xaml.cs">
       <DependentUpon>cnTotPAmountDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsPAccountManagement.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsPAccountManagement.xaml.cs">
       <DependentUpon>cnRegsPAccountManagement.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRegsPAdmDocTypes.xaml.cs">
+    <Compile Include="Views\Acreedores\Regs\cnRegsPAdmDocTypes.xaml.cs">
       <DependentUpon>cnRegsPAdmDocTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRepsPAccounts.xaml.cs">
+    <Compile Include="Views\Acreedores\Reps\cnRepsPAccounts.xaml.cs">
       <DependentUpon>cnRepsPAccounts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRepsPInvoices.xaml.cs">
+    <Compile Include="Views\Acreedores\Reps\cnRepsPInvoices.xaml.cs">
       <DependentUpon>cnRepsPInvoices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRepsPPayments.xaml.cs">
+    <Compile Include="Views\Acreedores\Reps\cnRepsPPayments.xaml.cs">
       <DependentUpon>cnRepsPPayments.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Acreedores\cnRepsSuppliers.xaml.cs">
+    <Compile Include="Views\Acreedores\Reps\cnRepsSuppliers.xaml.cs">
       <DependentUpon>cnRepsSuppliers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudCustomerGroupsCit.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudCustomerGroupsCit.xaml.cs">
       <DependentUpon>cnCrudCustomerGroupsCit.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudCustomerGroupsEnt.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudCustomerGroupsEnt.xaml.cs">
       <DependentUpon>cnCrudCustomerGroupsEnt.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnDocsSInvDocs.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnDocsSInvDocs.xaml.cs">
       <DependentUpon>cnDocsSInvDocs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsCtrlLimCred.xaml.cs">
+    <Compile Include="Views\Deudores\Reps\cnRepsCtrlLimCred.xaml.cs">
       <DependentUpon>cnRepsCtrlLimCred.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsCtrlNumsInv.xaml.cs">
+    <Compile Include="Views\Deudores\Reps\cnRepsCtrlNumsInv.xaml.cs">
       <DependentUpon>cnRepsCtrlNumsInv.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Estadisticas\cnRepsSttPInvoices.xaml.cs">
+    <Compile Include="Views\Estadisticas\cnRepsSttPInvoices.xaml.cs">
       <DependentUpon>cnRepsSttPInvoices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Estadisticas\cnRepsSttPPayments.xaml.cs">
+    <Compile Include="Views\Estadisticas\cnRepsSttPPayments.xaml.cs">
       <DependentUpon>cnRepsSttPPayments.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Estadisticas\cnRepsSttSPayments.xaml.cs">
+    <Compile Include="Views\Estadisticas\cnRepsSttSPayments.xaml.cs">
       <DependentUpon>cnRepsSttSPayments.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudPaymentMethods.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudPaymentMethods.xaml.cs">
       <DependentUpon>cnCrudPaymentMethods.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnProcAccountingFiles.xaml.cs">
+    <Compile Include="Views\Contabilidad\Proc\cnProcAccountingFiles.xaml.cs">
       <DependentUpon>cnProcAccountingFiles.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRegsEntries.xaml.cs">
+    <Compile Include="Views\Contabilidad\Regs\cnRegsEntries.xaml.cs">
       <DependentUpon>cnRegsEntries.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRegsParGanancias.xaml.cs">
+    <Compile Include="Views\Contabilidad\Regs\cnRegsParGanancias.xaml.cs">
       <DependentUpon>cnRegsParGanancias.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRepsAccountingFiles.xaml.cs">
+    <Compile Include="Views\Contabilidad\Reps\cnRepsAccountingFiles.xaml.cs">
       <DependentUpon>cnRepsAccountingFiles.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudSalesPersons.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudSalesPersons.xaml.cs">
       <DependentUpon>cnCrudSalesPersons.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsCustGroupsProfAcc.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsCustGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsCustGroupsProfAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsCustGroupsUserAcc.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsCustGroupsUserAcc.xaml.cs">
       <DependentUpon>cnRegsCustGroupsUserAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSAccPayControl.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsSAccPayControl.xaml.cs">
       <DependentUpon>cnRegsSAccPayControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnDocsSPayDisc.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnDocsSPayDisc.xaml.cs">
       <DependentUpon>cnDocsSPayDisc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnDocsSPayments.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnDocsSPayments.xaml.cs">
       <DependentUpon>cnDocsSPayments.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnDocsSInvCheck.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnDocsSInvCheck.xaml.cs">
       <DependentUpon>cnDocsSInvCheck.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSAccountControl.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsSAccountControl.xaml.cs">
       <DependentUpon>cnRegsSAccountControl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSGrpupAccess.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsSGrpupAccess.xaml.cs">
       <DependentUpon>cnRegsSGrpupAccess.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSUserAccess.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsSUserAccess.xaml.cs">
       <DependentUpon>cnRegsSUserAccess.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsSInvDocs.xaml.cs">
+    <Compile Include="Views\Deudores\Reps\cnRepsSInvDocs.xaml.cs">
       <DependentUpon>cnRepsSInvDocs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudAccounts.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudAccounts.xaml.cs">
       <DependentUpon>cnCrudAccounts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudIngBrutosTypes.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudIngBrutosTypes.xaml.cs">
       <DependentUpon>cnCrudIngBrutosTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudGciasRegimenes.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudGciasRegimenes.xaml.cs">
       <DependentUpon>cnCrudGciasRegimenes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudIva.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudIva.xaml.cs">
       <DependentUpon>cnCrudIva.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudIvaTasas.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudIvaTasas.xaml.cs">
       <DependentUpon>cnCrudIvaTasas.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudSubDialy.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudSubDialy.xaml.cs">
       <DependentUpon>cnCrudSubDialy.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudTaxes.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudTaxes.xaml.cs">
       <DependentUpon>cnCrudTaxes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudTaxTypes.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudTaxTypes.xaml.cs">
       <DependentUpon>cnCrudTaxTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnDocsEntries.xaml.cs">
+    <Compile Include="Views\Contabilidad\Docs\cnDocsEntries.xaml.cs">
       <DependentUpon>cnDocsEntries.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnDocsEntry.xaml.cs">
+    <Compile Include="Views\Contabilidad\Docs\cnDocsEntry.xaml.cs">
       <DependentUpon>cnDocsEntry.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRegsParIngBrutos.xaml.cs">
+    <Compile Include="Views\Contabilidad\Regs\cnRegsParIngBrutos.xaml.cs">
       <DependentUpon>cnRegsParIngBrutos.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudTaxGroups.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudTaxGroups.xaml.cs">
       <DependentUpon>cnCrudTaxGroups.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRepsAccounts.xaml.cs">
+    <Compile Include="Views\Contabilidad\Reps\cnRepsAccounts.xaml.cs">
       <DependentUpon>cnRepsAccounts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRepsEntries.xaml.cs">
+    <Compile Include="Views\Contabilidad\Reps\cnRepsEntries.xaml.cs">
       <DependentUpon>cnRepsEntries.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRepsRetGanancias.xaml.cs">
+    <Compile Include="Views\Contabilidad\Reps\cnRepsRetGanancias.xaml.cs">
       <DependentUpon>cnRepsRetGanancias.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRepsRetIngBrutos.xaml.cs">
+    <Compile Include="Views\Contabilidad\Reps\cnRepsRetIngBrutos.xaml.cs">
       <DependentUpon>cnRepsRetIngBrutos.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnRepsIva.xaml.cs">
+    <Compile Include="Views\Contabilidad\Reps\cnRepsIva.xaml.cs">
       <DependentUpon>cnRepsIva.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudCustomerGroups.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudCustomerGroups.xaml.cs">
       <DependentUpon>cnCrudCustomerGroups.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudCustomers.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudCustomers.xaml.cs">
       <DependentUpon>cnCrudCustomers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudCustomerTypes.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudCustomerTypes.xaml.cs">
       <DependentUpon>cnCrudCustomerTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Contabilidad\cnCrudPaymentTypes.xaml.cs">
+    <Compile Include="Views\Contabilidad\Crud\cnCrudPaymentTypes.xaml.cs">
       <DependentUpon>cnCrudPaymentTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudDocTypes.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudDocTypes.xaml.cs">
       <DependentUpon>cnCrudDocTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudSFacTypes.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudSFacTypes.xaml.cs">
       <DependentUpon>cnCrudSFacTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudSInvTypes.xaml.cs">
+    <Compile Include="Views\Deudores\Crud\cnCrudSInvTypes.xaml.cs">
       <DependentUpon>cnCrudSInvTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnEntCustomerDet.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnEntCustomerDet.xaml.cs">
       <DependentUpon>cnEntCustomerDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnEntCustomerDoc.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnEntCustomerDoc.xaml.cs">
       <DependentUpon>cnEntCustomerDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnDocsSAdjustmentsAcc.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnDocsSAdjustmentsAcc.xaml.cs">
       <DependentUpon>cnDocsSAdjustmentsAcc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnDocsSInvDes.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnDocsSInvDes.xaml.cs">
       <DependentUpon>cnDocsSInvDes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSAccountManagement.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsSAccountManagement.xaml.cs">
       <DependentUpon>cnRegsSAccountManagement.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRegsSAdmDocTypes.xaml.cs">
+    <Compile Include="Views\Deudores\Regs\cnRegsSAdmDocTypes.xaml.cs">
       <DependentUpon>cnRegsSAdmDocTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsCustomers.xaml.cs">
+    <Compile Include="Views\Deudores\Reps\cnRepsCustomers.xaml.cs">
       <DependentUpon>cnRepsCustomers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsSAccounts.xaml.cs">
+    <Compile Include="Views\Deudores\Reps\cnRepsSAccounts.xaml.cs">
       <DependentUpon>cnRepsSAccounts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsSInvoices.xaml.cs">
+    <Compile Include="Views\Deudores\Reps\cnRepsSInvoices.xaml.cs">
       <DependentUpon>cnRepsSInvoices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnRepsSPayments.xaml.cs">
+    <Compile Include="Views\Deudores\Reps\cnRepsSPayments.xaml.cs">
       <DependentUpon>cnRepsSPayments.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnTotSAmountDet.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnTotSAmountDet.xaml.cs">
       <DependentUpon>cnTotSAmountDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnTotSAmountDoc.xaml.cs">
+    <Compile Include="Views\Deudores\Docs\cnTotSAmountDoc.xaml.cs">
       <DependentUpon>cnTotSAmountDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Estadisticas\cnRepsSttSInvoices.xaml.cs">
+    <Compile Include="Views\Estadisticas\cnRepsSttSInvoices.xaml.cs">
       <DependentUpon>cnRepsSttSInvoices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudBankAccounts.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudBankAccounts.xaml.cs">
       <DependentUpon>cnCrudBankAccounts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudBankAccountTypes.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudBankAccountTypes.xaml.cs">
       <DependentUpon>cnCrudBankAccountTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudBankExpenses.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudBankExpenses.xaml.cs">
       <DependentUpon>cnCrudBankExpenses.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudBanks.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudBanks.xaml.cs">
       <DependentUpon>cnCrudBanks.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudCash.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudCash.xaml.cs">
       <DependentUpon>cnCrudCash.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudCheckPBook.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudCheckPBook.xaml.cs">
       <DependentUpon>cnCrudCheckPBook.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudChecksBook.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudChecksBook.xaml.cs">
       <DependentUpon>cnCrudChecksBook.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudCheckTBook.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudCheckTBook.xaml.cs">
       <DependentUpon>cnCrudCheckTBook.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudCurrencies.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudCurrencies.xaml.cs">
       <DependentUpon>cnCrudCurrencies.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnCrudTransfTypes.xaml.cs">
+    <Compile Include="Views\Finanzas\Crud\cnCrudTransfTypes.xaml.cs">
       <DependentUpon>cnCrudTransfTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnEntCashDet.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnEntCashDet.xaml.cs">
       <DependentUpon>cnEntCashDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnEntBankAccountDet.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnEntBankAccountDet.xaml.cs">
       <DependentUpon>cnEntBankAccountDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnEntCashDoc.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnEntCashDoc.xaml.cs">
       <DependentUpon>cnEntCashDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRegsFUserAccess.xaml.cs">
+    <Compile Include="Views\Finanzas\Regs\cnRegsFUserAccess.xaml.cs">
       <DependentUpon>cnRegsFUserAccess.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRegsFGrpupAccess.xaml.cs">
+    <Compile Include="Views\Finanzas\Regs\cnRegsFGrpupAccess.xaml.cs">
       <DependentUpon>cnRegsFGrpupAccess.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRegsTransTBook.xaml.cs">
+    <Compile Include="Views\Finanzas\Regs\cnRegsTransTBook.xaml.cs">
       <DependentUpon>cnRegsTransTBook.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValCashsReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValCashsReg.xaml.cs">
       <DependentUpon>cnValCashsReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValExpensSum.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValExpensSum.xaml.cs">
       <DependentUpon>cnValExpensSum.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValCheckPReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValCheckPReg.xaml.cs">
       <DependentUpon>cnValCheckPReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsBankStatements.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnDocsBankStatements.xaml.cs">
       <DependentUpon>cnDocsBankStatements.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsCashTransfers.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnDocsCashTransfers.xaml.cs">
       <DependentUpon>cnDocsCashTransfers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsBankTransfers.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnDocsBankTransfers.xaml.cs">
       <DependentUpon>cnDocsBankTransfers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsPaymentsVarE.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnDocsPaymentsVarE.xaml.cs">
       <DependentUpon>cnDocsPaymentsVarE.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsPaymentsVarI.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnDocsPaymentsVarI.xaml.cs">
       <DependentUpon>cnDocsPaymentsVarI.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnEntBankAccountDoc.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnEntBankAccountDoc.xaml.cs">
       <DependentUpon>cnEntBankAccountDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnDocsDeposits.xaml.cs">
+    <Compile Include="Views\Finanzas\Docs\cnDocsDeposits.xaml.cs">
       <DependentUpon>cnDocsDeposits.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValCashsSum.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValCashsSum.xaml.cs">
       <DependentUpon>cnValCashsSum.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValRetActReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValRetActReg.xaml.cs">
       <DependentUpon>cnValRetActReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTaxesRReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTaxesRReg.xaml.cs">
       <DependentUpon>cnValTaxesRReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTransFSum.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTransFSum.xaml.cs">
       <DependentUpon>cnValTransFSum.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTransTSum.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTransTSum.xaml.cs">
       <DependentUpon>cnValTransTSum.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTransPSum.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTransPSum.xaml.cs">
       <DependentUpon>cnValTransPSum.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValCheckPSum.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValCheckPSum.xaml.cs">
       <DependentUpon>cnValCheckPSum.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValCheckTSum.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValCheckTSum.xaml.cs">
       <DependentUpon>cnValCheckTSum.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTaxesPReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTaxesPReg.xaml.cs">
       <DependentUpon>cnValTaxesPReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTaxesTReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTaxesTReg.xaml.cs">
       <DependentUpon>cnValTaxesTReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTransPReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTransPReg.xaml.cs">
       <DependentUpon>cnValTransPReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValTransTReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValTransTReg.xaml.cs">
       <DependentUpon>cnValTransTReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnValCheckTReg.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnValCheckTReg.xaml.cs">
       <DependentUpon>cnValCheckTReg.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnTotFAmountDet.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnTotFAmountDet.xaml.cs">
       <DependentUpon>cnTotFAmountDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnTotFAmountDoc.xaml.cs">
+    <Compile Include="Views\Finanzas\Vars\cnTotFAmountDoc.xaml.cs">
       <DependentUpon>cnTotFAmountDoc.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsDocsFin.xaml.cs">
+    <Compile Include="Views\Finanzas\Reps\cnRepsDocsFin.xaml.cs">
       <DependentUpon>cnRepsDocsFin.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsBankBook.xaml.cs">
+    <Compile Include="Views\Finanzas\Reps\cnRepsBankBook.xaml.cs">
       <DependentUpon>cnRepsBankBook.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsCashBook.xaml.cs">
+    <Compile Include="Views\Finanzas\Reps\cnRepsCashBook.xaml.cs">
       <DependentUpon>cnRepsCashBook.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsChecks.xaml.cs">
+    <Compile Include="Views\Finanzas\Reps\cnRepsChecks.xaml.cs">
       <DependentUpon>cnRepsChecks.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Finanzas\cnRepsTransfers.xaml.cs">
+    <Compile Include="Views\Finanzas\Reps\cnRepsTransfers.xaml.cs">
       <DependentUpon>cnRepsTransfers.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\General\Crud\cnCrudAdmDocs.xaml.cs">
@@ -1005,539 +1005,539 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="UserControls\Acreedores\cnCrudSupplierGroupsEnt.xaml">
+    <Page Include="Views\Acreedores\Crud\cnCrudSupplierGroupsEnt.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnCrudSupplierGroupsCit.xaml">
+    <Page Include="Views\Acreedores\Crud\cnCrudSupplierGroupsCit.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnCrudSupplierGroups.xaml">
+    <Page Include="Views\Acreedores\Crud\cnCrudSupplierGroups.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnCrudPFacTypes.xaml">
+    <Page Include="Views\Acreedores\Crud\cnCrudPFacTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnCrudPInvTypes.xaml">
+    <Page Include="Views\Acreedores\Crud\cnCrudPInvTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnCrudSuppliers.xaml">
+    <Page Include="Views\Acreedores\Crud\cnCrudSuppliers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnCrudSupplierTypes.xaml">
+    <Page Include="Views\Acreedores\Crud\cnCrudSupplierTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnDocsPInvDocs.xaml">
+    <Page Include="Views\Acreedores\Docs\cnDocsPInvDocs.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnEntSupplierDet.xaml">
+    <Page Include="Views\Acreedores\Docs\cnEntSupplierDet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnDocsPAdjustmentsAcc.xaml">
+    <Page Include="Views\Acreedores\Docs\cnDocsPAdjustmentsAcc.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnDocsPInvDes.xaml">
+    <Page Include="Views\Acreedores\Docs\cnDocsPInvDes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnDocsPPayments.xaml">
+    <Page Include="Views\Acreedores\Docs\cnDocsPPayments.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsSuppGroupsProfAcc.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsSuppGroupsProfAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsSuppGroupsUserAcc.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsSuppGroupsUserAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsPUserAccess.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsPUserAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsPAccountControl.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsPAccountControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsPAccPayControl.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsPAccPayControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsPGrpupAccess.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsPGrpupAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnEntSupplierDoc.xaml">
+    <Page Include="Views\Acreedores\Docs\cnEntSupplierDoc.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnTotPAmountDet.xaml">
+    <Page Include="Views\Acreedores\Docs\cnTotPAmountDet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnTotPAmountDoc.xaml">
+    <Page Include="Views\Acreedores\Docs\cnTotPAmountDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsPAccountManagement.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsPAccountManagement.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRegsPAdmDocTypes.xaml">
+    <Page Include="Views\Acreedores\Regs\cnRegsPAdmDocTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRepsPAccounts.xaml">
+    <Page Include="Views\Acreedores\Reps\cnRepsPAccounts.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRepsPInvoices.xaml">
+    <Page Include="Views\Acreedores\Reps\cnRepsPInvoices.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRepsPPayments.xaml">
+    <Page Include="Views\Acreedores\Reps\cnRepsPPayments.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Acreedores\cnRepsSuppliers.xaml">
+    <Page Include="Views\Acreedores\Reps\cnRepsSuppliers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudCustomerGroupsCit.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudCustomerGroupsCit.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudCustomerGroupsEnt.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudCustomerGroupsEnt.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnDocsSInvDocs.xaml">
+    <Page Include="Views\Deudores\Docs\cnDocsSInvDocs.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRepsCtrlLimCred.xaml">
+    <Page Include="Views\Deudores\Reps\cnRepsCtrlLimCred.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRepsCtrlNumsInv.xaml">
+    <Page Include="Views\Deudores\Reps\cnRepsCtrlNumsInv.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Estadisticas\cnRepsSttPInvoices.xaml">
+    <Page Include="Views\Estadisticas\cnRepsSttPInvoices.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Estadisticas\cnRepsSttPPayments.xaml">
+    <Page Include="Views\Estadisticas\cnRepsSttPPayments.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Estadisticas\cnRepsSttSPayments.xaml">
+    <Page Include="Views\Estadisticas\cnRepsSttSPayments.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudPaymentMethods.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudPaymentMethods.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnProcAccountingFiles.xaml">
+    <Page Include="Views\Contabilidad\Proc\cnProcAccountingFiles.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRegsEntries.xaml">
+    <Page Include="Views\Contabilidad\Regs\cnRegsEntries.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRegsParGanancias.xaml">
+    <Page Include="Views\Contabilidad\Regs\cnRegsParGanancias.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRepsAccountingFiles.xaml">
+    <Page Include="Views\Contabilidad\Reps\cnRepsAccountingFiles.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudSalesPersons.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudSalesPersons.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsCustGroupsProfAcc.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsCustGroupsProfAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsCustGroupsUserAcc.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsCustGroupsUserAcc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsSAccPayControl.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsSAccPayControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnDocsSPayDisc.xaml">
+    <Page Include="Views\Deudores\Docs\cnDocsSPayDisc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnDocsSPayments.xaml">
+    <Page Include="Views\Deudores\Docs\cnDocsSPayments.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnDocsSInvCheck.xaml">
+    <Page Include="Views\Deudores\Docs\cnDocsSInvCheck.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsSAccountControl.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsSAccountControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsSGrpupAccess.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsSGrpupAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsSUserAccess.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsSUserAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnRepsSInvDocs.xaml">
+    <Page Include="Views\Deudores\Reps\cnRepsSInvDocs.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudAccounts.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudAccounts.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudIngBrutosTypes.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudIngBrutosTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudGciasRegimenes.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudGciasRegimenes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudIva.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudIva.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudIvaTasas.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudIvaTasas.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudSubDialy.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudSubDialy.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudTaxes.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudTaxes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudTaxTypes.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudTaxTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnDocsEntries.xaml">
+    <Page Include="Views\Contabilidad\Docs\cnDocsEntries.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnDocsEntry.xaml">
+    <Page Include="Views\Contabilidad\Docs\cnDocsEntry.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRegsParIngBrutos.xaml">
+    <Page Include="Views\Contabilidad\Regs\cnRegsParIngBrutos.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudTaxGroups.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudTaxGroups.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRepsAccounts.xaml">
+    <Page Include="Views\Contabilidad\Reps\cnRepsAccounts.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRepsEntries.xaml">
+    <Page Include="Views\Contabilidad\Reps\cnRepsEntries.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRepsRetGanancias.xaml">
+    <Page Include="Views\Contabilidad\Reps\cnRepsRetGanancias.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRepsRetIngBrutos.xaml">
+    <Page Include="Views\Contabilidad\Reps\cnRepsRetIngBrutos.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnRepsIva.xaml">
+    <Page Include="Views\Contabilidad\Reps\cnRepsIva.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudCustomerGroups.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudCustomerGroups.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudCustomers.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudCustomers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudCustomerTypes.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudCustomerTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Contabilidad\cnCrudPaymentTypes.xaml">
+    <Page Include="Views\Contabilidad\Crud\cnCrudPaymentTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudDocTypes.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudDocTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudSFacTypes.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudSFacTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudSInvTypes.xaml">
+    <Page Include="Views\Deudores\Crud\cnCrudSInvTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnEntCustomerDet.xaml">
+    <Page Include="Views\Deudores\Docs\cnEntCustomerDet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnEntCustomerDoc.xaml">
+    <Page Include="Views\Deudores\Docs\cnEntCustomerDoc.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnDocsSAdjustmentsAcc.xaml">
+    <Page Include="Views\Deudores\Docs\cnDocsSAdjustmentsAcc.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnDocsSInvDes.xaml">
+    <Page Include="Views\Deudores\Docs\cnDocsSInvDes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsSAccountManagement.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsSAccountManagement.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRegsSAdmDocTypes.xaml">
+    <Page Include="Views\Deudores\Regs\cnRegsSAdmDocTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRepsCustomers.xaml">
+    <Page Include="Views\Deudores\Reps\cnRepsCustomers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRepsSAccounts.xaml">
+    <Page Include="Views\Deudores\Reps\cnRepsSAccounts.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRepsSInvoices.xaml">
+    <Page Include="Views\Deudores\Reps\cnRepsSInvoices.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnRepsSPayments.xaml">
+    <Page Include="Views\Deudores\Reps\cnRepsSPayments.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnTotSAmountDet.xaml">
+    <Page Include="Views\Deudores\Docs\cnTotSAmountDet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Deudores\cnTotSAmountDoc.xaml">
+    <Page Include="Views\Deudores\Docs\cnTotSAmountDoc.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Estadisticas\cnRepsSttSInvoices.xaml">
+    <Page Include="Views\Estadisticas\cnRepsSttSInvoices.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudBankAccounts.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudBankAccounts.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudBankAccountTypes.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudBankAccountTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudBankExpenses.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudBankExpenses.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudBanks.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudBanks.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudCash.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudCash.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudCheckPBook.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudCheckPBook.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudChecksBook.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudChecksBook.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudCheckTBook.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudCheckTBook.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudCurrencies.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudCurrencies.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnCrudTransfTypes.xaml">
+    <Page Include="Views\Finanzas\Crud\cnCrudTransfTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnEntCashDet.xaml">
+    <Page Include="Views\Finanzas\Docs\cnEntCashDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnEntBankAccountDet.xaml">
+    <Page Include="Views\Finanzas\Docs\cnEntBankAccountDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnEntCashDoc.xaml">
+    <Page Include="Views\Finanzas\Docs\cnEntCashDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRegsFUserAccess.xaml">
+    <Page Include="Views\Finanzas\Regs\cnRegsFUserAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRegsFGrpupAccess.xaml">
+    <Page Include="Views\Finanzas\Regs\cnRegsFGrpupAccess.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRegsTransTBook.xaml">
+    <Page Include="Views\Finanzas\Regs\cnRegsTransTBook.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValCashsReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValCashsReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValExpensSum.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValExpensSum.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValCheckPReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValCheckPReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsBankStatements.xaml">
+    <Page Include="Views\Finanzas\Docs\cnDocsBankStatements.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsCashTransfers.xaml">
+    <Page Include="Views\Finanzas\Docs\cnDocsCashTransfers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsBankTransfers.xaml">
+    <Page Include="Views\Finanzas\Docs\cnDocsBankTransfers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsPaymentsVarE.xaml">
+    <Page Include="Views\Finanzas\Docs\cnDocsPaymentsVarE.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsPaymentsVarI.xaml">
+    <Page Include="Views\Finanzas\Docs\cnDocsPaymentsVarI.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnEntBankAccountDoc.xaml">
+    <Page Include="Views\Finanzas\Docs\cnEntBankAccountDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnDocsDeposits.xaml">
+    <Page Include="Views\Finanzas\Docs\cnDocsDeposits.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValCashsSum.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValCashsSum.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValRetActReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValRetActReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTaxesRReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTaxesRReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTransFSum.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTransFSum.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTransTSum.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTransTSum.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTransPSum.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTransPSum.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValCheckPSum.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValCheckPSum.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValCheckTSum.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValCheckTSum.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTaxesPReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTaxesPReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTaxesTReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTaxesTReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTransPReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTransPReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValTransTReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValTransTReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnValCheckTReg.xaml">
+    <Page Include="Views\Finanzas\Vars\cnValCheckTReg.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnTotFAmountDet.xaml">
+    <Page Include="Views\Finanzas\Vars\cnTotFAmountDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnTotFAmountDoc.xaml">
+    <Page Include="Views\Finanzas\Vars\cnTotFAmountDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsDocsFin.xaml">
+    <Page Include="Views\Finanzas\Reps\cnRepsDocsFin.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsBankBook.xaml">
+    <Page Include="Views\Finanzas\Reps\cnRepsBankBook.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsCashBook.xaml">
+    <Page Include="Views\Finanzas\Reps\cnRepsCashBook.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsChecks.xaml">
+    <Page Include="Views\Finanzas\Reps\cnRepsChecks.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\Finanzas\cnRepsTransfers.xaml">
+    <Page Include="Views\Finanzas\Reps\cnRepsTransfers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1992,13 +1992,13 @@
     <Resource Include="Resources\Splash256BytesVerde.png" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="UserControls\Acreedores\" />
     <Folder Include="UserControls\Calidad\" />
+    <Folder Include="UserControls\Contabilidad\" />
+    <Folder Include="UserControls\Deudores\" />
+    <Folder Include="UserControls\Estadisticas\" />
+    <Folder Include="UserControls\Finanzas\" />
     <Folder Include="UserControls\General\" />
-    <Folder Include="Views\Acreedores\" />
-    <Folder Include="Views\Contabilidad\" />
-    <Folder Include="Views\Deudores\" />
-    <Folder Include="Views\Estadisticas\" />
-    <Folder Include="Views\Finanzas\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
