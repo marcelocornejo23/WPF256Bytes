@@ -1618,19 +1618,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
-    <Folder Include="UserControls\Acreedores\" />
-    <Folder Include="UserControls\AlfaBeta\" />
-    <Folder Include="UserControls\Clipper\" />
-    <Folder Include="UserControls\Compras\" />
-    <Folder Include="UserControls\Deudores\" />
-    <Folder Include="UserControls\Estadisticas\" />
-    <Folder Include="UserControls\Gerencia\" />
-    <Folder Include="UserControls\Logistica\" />
-    <Folder Include="UserControls\Productos\" />
-    <Folder Include="UserControls\Stock\" />
-    <Folder Include="UserControls\Trazabilidad\" />
-    <Folder Include="UserControls\Vendedores\" />
-    <Folder Include="UserControls\Ventas\" />
+    <Folder Include="UserControls\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
