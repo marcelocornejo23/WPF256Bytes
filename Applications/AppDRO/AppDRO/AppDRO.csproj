@@ -1621,7 +1621,7 @@
     <Folder Include="UserControls\Acreedores\" />
     <Folder Include="UserControls\AlfaBeta\" />
     <Folder Include="UserControls\Clipper\" />
-    <Folder Include="UserControls\Compras\Templates\" />
+    <Folder Include="UserControls\Compras\" />
     <Folder Include="UserControls\Deudores\" />
     <Folder Include="UserControls\Estadisticas\" />
     <Folder Include="UserControls\Gerencia\" />
@@ -1630,7 +1630,7 @@
     <Folder Include="UserControls\Stock\" />
     <Folder Include="UserControls\Trazabilidad\" />
     <Folder Include="UserControls\Vendedores\" />
-    <Folder Include="UserControls\Ventas\Templates\" />
+    <Folder Include="UserControls\Ventas\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
