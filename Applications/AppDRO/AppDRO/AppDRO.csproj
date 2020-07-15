@@ -366,7 +366,7 @@
     <Compile Include="Views\Estadisticas\cnRepsSttPProducts.xaml.cs">
       <DependentUpon>cnRepsSttPProducts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnCrudPTemplates.xaml.cs">
+    <Compile Include="Views\Compras\Crud\cnCrudPTemplates.xaml.cs">
       <DependentUpon>cnCrudPTemplates.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\cnRepsSAccounts.xaml.cs">
@@ -435,43 +435,43 @@
     <Compile Include="Views\Clipper\cnRegsNCFactDupl.xaml.cs">
       <DependentUpon>cnRegsNCFactDupl.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnCrudPDevOrderTypes.xaml.cs">
+    <Compile Include="Views\Compras\Crud\cnCrudPDevOrderTypes.xaml.cs">
       <DependentUpon>cnCrudPDevOrderTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnCrudCosts.xaml.cs">
+    <Compile Include="Views\Compras\Crud\cnCrudCosts.xaml.cs">
       <DependentUpon>cnCrudCosts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnDocsPDevolutions.xaml.cs">
+    <Compile Include="Views\Compras\Docs\cnDocsPDevolutions.xaml.cs">
       <DependentUpon>cnDocsPDevolutions.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnDocsPDevOrders.xaml.cs">
+    <Compile Include="Views\Compras\Docs\cnDocsPDevOrders.xaml.cs">
       <DependentUpon>cnDocsPDevOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnDocsPQuoteRequest.xaml.cs">
+    <Compile Include="Views\Compras\Docs\cnDocsPQuoteRequest.xaml.cs">
       <DependentUpon>cnDocsPQuoteRequest.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnCrudPPanelGroups.xaml.cs">
+    <Compile Include="Views\Compras\Crud\cnCrudPPanelGroups.xaml.cs">
       <DependentUpon>cnCrudPPanelGroups.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnCrudPPriceList.xaml.cs">
+    <Compile Include="Views\Compras\Crud\cnCrudPPriceList.xaml.cs">
       <DependentUpon>cnCrudPPriceList.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnDocsPOrders.xaml.cs">
+    <Compile Include="Views\Compras\Docs\cnDocsPOrders.xaml.cs">
       <DependentUpon>cnDocsPOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnDocsPPricesList.xaml.cs">
+    <Compile Include="Views\Compras\Docs\cnDocsPPricesList.xaml.cs">
       <DependentUpon>cnDocsPPricesList.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnDocsPReceivings.xaml.cs">
+    <Compile Include="Views\Compras\Docs\cnDocsPReceivings.xaml.cs">
       <DependentUpon>cnDocsPReceivings.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\cnRegsPPriceBase.xaml.cs">
+    <Compile Include="Views\Compras\Regs\cnRegsPPriceBase.xaml.cs">
       <DependentUpon>cnRegsPPriceBase.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Templates\cnTemOPTenders.xaml.cs">
+    <Compile Include="Views\Compras\Docs\Templates\cnTemOPTenders.xaml.cs">
       <DependentUpon>cnTemOPTenders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Templates\ucDocViewsPPrice.xaml.cs">
+    <Compile Include="Views\Compras\Docs\Templates\ucDocViewsPPrice.xaml.cs">
       <DependentUpon>ucDocViewsPPrice.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\cnCrudCustomers.xaml.cs">
@@ -860,7 +860,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\cnCrudPTemplates.xaml">
+    <Page Include="Views\Compras\Crud\cnCrudPTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -952,55 +952,55 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\cnCrudPDevOrderTypes.xaml">
+    <Page Include="Views\Compras\Crud\cnCrudPDevOrderTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\cnCrudCosts.xaml">
+    <Page Include="Views\Compras\Crud\cnCrudCosts.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\cnDocsPDevolutions.xaml">
+    <Page Include="Views\Compras\Docs\cnDocsPDevolutions.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\cnDocsPDevOrders.xaml">
+    <Page Include="Views\Compras\Docs\cnDocsPDevOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\cnDocsPQuoteRequest.xaml">
+    <Page Include="Views\Compras\Docs\cnDocsPQuoteRequest.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\cnCrudPPanelGroups.xaml">
+    <Page Include="Views\Compras\Crud\cnCrudPPanelGroups.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\cnCrudPPriceList.xaml">
+    <Page Include="Views\Compras\Crud\cnCrudPPriceList.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\cnDocsPOrders.xaml">
+    <Page Include="Views\Compras\Docs\cnDocsPOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\cnDocsPPricesList.xaml">
+    <Page Include="Views\Compras\Docs\cnDocsPPricesList.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\cnDocsPReceivings.xaml">
+    <Page Include="Views\Compras\Docs\cnDocsPReceivings.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\cnRegsPPriceBase.xaml">
+    <Page Include="Views\Compras\Regs\cnRegsPPriceBase.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\Templates\cnTemOPTenders.xaml">
+    <Page Include="Views\Compras\Docs\Templates\cnTemOPTenders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\Templates\ucDocViewsPPrice.xaml">
+    <Page Include="Views\Compras\Docs\Templates\ucDocViewsPPrice.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1618,7 +1618,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
-    <Folder Include="Views\Ventas\Templates\" />
+    <Folder Include="Views\Compras\Templates\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
