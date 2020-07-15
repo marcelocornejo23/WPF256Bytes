@@ -654,100 +654,100 @@
     <Compile Include="Views\Vendedores\cnCrudBusinessAgentTypes.xaml.cs">
       <DependentUpon>cnCrudBusinessAgentTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnCrudSDevOrderTypes.xaml.cs">
+    <Compile Include="Views\Ventas\Crud\cnCrudSDevOrderTypes.xaml.cs">
       <DependentUpon>cnCrudSDevOrderTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnCrudSTemplates.xaml.cs">
+    <Compile Include="Views\Ventas\Crud\cnCrudSTemplates.xaml.cs">
       <DependentUpon>cnCrudSTemplates.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnCrudTenderTypes.xaml.cs">
+    <Compile Include="Views\Ventas\Crud\cnCrudTenderTypes.xaml.cs">
       <DependentUpon>cnCrudTenderTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnCrudSPriceList.xaml.cs">
+    <Compile Include="Views\Ventas\Crud\cnCrudSPriceList.xaml.cs">
       <DependentUpon>cnCrudSPriceList.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnCrudSPanelGroups.xaml.cs">
+    <Compile Include="Views\Ventas\Crud\cnCrudSPanelGroups.xaml.cs">
       <DependentUpon>cnCrudSPanelGroups.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\cnDocsSInvProds.xaml.cs">
       <DependentUpon>cnDocsSInvProds.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnDocsSTenders.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\cnDocsSTenders.xaml.cs">
       <DependentUpon>cnDocsSTenders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnDocsSDispatchNotes.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\cnDocsSDispatchNotes.xaml.cs">
       <DependentUpon>cnDocsSDispatchNotes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnDocsSInvoices.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\cnDocsSInvoices.xaml.cs">
       <DependentUpon>cnDocsSInvoices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnDocsSBudGets.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\cnDocsSBudGets.xaml.cs">
       <DependentUpon>cnDocsSBudGets.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnGridProdAlt.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnGridProdAlt.xaml.cs">
       <DependentUpon>cnGridProdAlt.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnGridSTenders.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnGridSTenders.xaml.cs">
       <DependentUpon>cnGridSTenders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnGridProdSst.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnGridProdSst.xaml.cs">
       <DependentUpon>cnGridProdSst.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTempSTender.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSTender.xaml.cs">
       <DependentUpon>cnTempSTender.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTempSBudGet.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSBudGet.xaml.cs">
       <DependentUpon>cnTempSBudGet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTempSDispatch.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSDispatch.xaml.cs">
       <DependentUpon>cnTempSDispatch.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTempSInvoice.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSInvoice.xaml.cs">
       <DependentUpon>cnTempSInvoice.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTemOSTenders.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemOSTenders.xaml.cs">
       <DependentUpon>cnTemOSTenders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTemESTenders.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemESTenders.xaml.cs">
       <DependentUpon>cnTemESTenders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTemESBudgets.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemESBudgets.xaml.cs">
       <DependentUpon>cnTemESBudgets.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTemESGeneral.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemESGeneral.xaml.cs">
       <DependentUpon>cnTemESGeneral.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTemISTenders.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemISTenders.xaml.cs">
       <DependentUpon>cnTemISTenders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTemISBudgets.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemISBudgets.xaml.cs">
       <DependentUpon>cnTemISBudgets.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTemISGeneral.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTemISGeneral.xaml.cs">
       <DependentUpon>cnTemISGeneral.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnDocsSOrders.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\cnDocsSOrders.xaml.cs">
       <DependentUpon>cnDocsSOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnDocsSDevOrders.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\cnDocsSDevOrders.xaml.cs">
       <DependentUpon>cnDocsSDevOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnRegsSInvoices.xaml.cs">
+    <Compile Include="Views\Ventas\Regs\cnRegsSInvoices.xaml.cs">
       <DependentUpon>cnRegsSInvoices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\cnTempSOrder.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempSOrder.xaml.cs">
       <DependentUpon>cnTempSOrder.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\cnWorkOrders.xaml.cs">
+    <Compile Include="Views\Ventas\Regs\cnWorkOrders.xaml.cs">
       <DependentUpon>cnWorkOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Templates\ucDocViewsTender.xaml.cs">
+    <Compile Include="Views\Ventas\Docs\Templates\ucDocViewsTender.xaml.cs">
       <DependentUpon>ucDocViewsTender.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\ucPanelProducts.xaml.cs">
+    <Compile Include="Views\Ventas\Regs\ucPanelProducts.xaml.cs">
       <DependentUpon>ucPanelProducts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\wiWorkOrders.xaml.cs">
+    <Compile Include="Views\Ventas\Regs\wiWorkOrders.xaml.cs">
       <DependentUpon>wiWorkOrders.xaml</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
@@ -1244,23 +1244,23 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\cnCrudSDevOrderTypes.xaml">
+    <Page Include="Views\Ventas\Crud\cnCrudSDevOrderTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\cnCrudSTemplates.xaml">
+    <Page Include="Views\Ventas\Crud\cnCrudSTemplates.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnCrudTenderTypes.xaml">
+    <Page Include="Views\Ventas\Crud\cnCrudTenderTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnCrudSPriceList.xaml">
+    <Page Include="Views\Ventas\Crud\cnCrudSPriceList.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnCrudSPanelGroups.xaml">
+    <Page Include="Views\Ventas\Crud\cnCrudSPanelGroups.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1268,107 +1268,107 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnDocsSTenders.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSTenders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnDocsSDispatchNotes.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSDispatchNotes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnDocsSInvoices.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSInvoices.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnDocsSBudGets.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSBudGets.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnGridProdAlt.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnGridProdAlt.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnGridSTenders.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnGridSTenders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnGridProdSst.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnGridProdSst.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTempSTender.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSTender.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTempSBudGet.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSBudGet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTempSDispatch.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSDispatch.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTempSInvoice.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSInvoice.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTemOSTenders.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTemOSTenders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTemESTenders.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTemESTenders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTemESBudgets.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTemESBudgets.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTemESGeneral.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTemESGeneral.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTemISTenders.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTemISTenders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTemISBudgets.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTemISBudgets.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTemISGeneral.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTemISGeneral.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\cnDocsSOrders.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\cnDocsSDevOrders.xaml">
+    <Page Include="Views\Ventas\Docs\cnDocsSDevOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\cnRegsSInvoices.xaml">
+    <Page Include="Views\Ventas\Regs\cnRegsSInvoices.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\Templates\cnTempSOrder.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnTempSOrder.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\cnWorkOrders.xaml">
+    <Page Include="Views\Ventas\Regs\cnWorkOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\Templates\ucDocViewsTender.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\ucDocViewsTender.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\ucPanelProducts.xaml">
+    <Page Include="Views\Ventas\Regs\ucPanelProducts.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\wiWorkOrders.xaml">
+    <Page Include="Views\Ventas\Regs\wiWorkOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1618,6 +1618,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
+    <Folder Include="Views\Ventas\Templates\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
