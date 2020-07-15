@@ -932,43 +932,43 @@
     <Compile Include="UserControls\Finanzas\cnRepsTransfers.xaml.cs">
       <DependentUpon>cnRepsTransfers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnCrudAdmDocs.xaml.cs">
+    <Compile Include="Views\General\Crud\cnCrudAdmDocs.xaml.cs">
       <DependentUpon>cnCrudAdmDocs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnCrudAppDocs.xaml.cs">
+    <Compile Include="Views\General\Crud\cnCrudAppDocs.xaml.cs">
       <DependentUpon>cnCrudAppDocs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnCrudCities.xaml.cs">
+    <Compile Include="Views\General\Crud\cnCrudCities.xaml.cs">
       <DependentUpon>cnCrudCities.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnCrudStdCauses.xaml.cs">
+    <Compile Include="Views\General\Crud\cnCrudStdCauses.xaml.cs">
       <DependentUpon>cnCrudStdCauses.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnCrudHolidays.xaml.cs">
+    <Compile Include="Views\General\Crud\cnCrudHolidays.xaml.cs">
       <DependentUpon>cnCrudHolidays.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnCrudProvinces.xaml.cs">
+    <Compile Include="Views\General\Crud\cnCrudProvinces.xaml.cs">
       <DependentUpon>cnCrudProvinces.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnCrudRegions.xaml.cs">
+    <Compile Include="Views\General\Crud\cnCrudRegions.xaml.cs">
       <DependentUpon>cnCrudRegions.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnRegsAppDocs.xaml.cs">
+    <Compile Include="Views\General\Regs\cnRegsAppDocs.xaml.cs">
       <DependentUpon>cnRegsAppDocs.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnRegsDocNums.xaml.cs">
+    <Compile Include="Views\General\Regs\cnRegsDocNums.xaml.cs">
       <DependentUpon>cnRegsDocNums.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnRegsParameters.xaml.cs">
+    <Compile Include="Views\General\Regs\cnRegsParameters.xaml.cs">
       <DependentUpon>cnRegsParameters.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnStdDocDet.xaml.cs">
+    <Compile Include="Views\General\Vars\cnStdDocDet.xaml.cs">
       <DependentUpon>cnStdDocDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnStdDocStd.xaml.cs">
+    <Compile Include="Views\General\Vars\cnStdDocStd.xaml.cs">
       <DependentUpon>cnStdDocStd.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\General\cnStdDocSum.xaml.cs">
+    <Compile Include="Views\General\Vars\cnStdDocSum.xaml.cs">
       <DependentUpon>cnStdDocSum.xaml</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
@@ -1541,55 +1541,55 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\General\cnCrudAdmDocs.xaml">
+    <Page Include="Views\General\Crud\cnCrudAdmDocs.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\General\cnCrudAppDocs.xaml">
+    <Page Include="Views\General\Crud\cnCrudAppDocs.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\General\cnCrudCities.xaml">
+    <Page Include="Views\General\Crud\cnCrudCities.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\General\cnCrudStdCauses.xaml">
+    <Page Include="Views\General\Crud\cnCrudStdCauses.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\General\cnCrudHolidays.xaml">
+    <Page Include="Views\General\Crud\cnCrudHolidays.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\General\cnCrudProvinces.xaml">
+    <Page Include="Views\General\Crud\cnCrudProvinces.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\General\cnCrudRegions.xaml">
+    <Page Include="Views\General\Crud\cnCrudRegions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\General\cnRegsAppDocs.xaml">
+    <Page Include="Views\General\Regs\cnRegsAppDocs.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\General\cnRegsDocNums.xaml">
+    <Page Include="Views\General\Regs\cnRegsDocNums.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\General\cnRegsParameters.xaml">
+    <Page Include="Views\General\Regs\cnRegsParameters.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\General\cnStdDocDet.xaml">
+    <Page Include="Views\General\Vars\cnStdDocDet.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\General\cnStdDocStd.xaml">
+    <Page Include="Views\General\Vars\cnStdDocStd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\General\cnStdDocSum.xaml">
+    <Page Include="Views\General\Vars\cnStdDocSum.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1999,9 +1999,6 @@
     <Folder Include="Views\Deudores\" />
     <Folder Include="Views\Estadisticas\" />
     <Folder Include="Views\Finanzas\" />
-    <Folder Include="Views\General\Crud\" />
-    <Folder Include="Views\General\Regs\" />
-    <Folder Include="Views\General\Vars\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
