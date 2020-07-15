@@ -1618,7 +1618,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CustomControls\Calidad\" />
-    <Folder Include="UserControls\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.5.2">
