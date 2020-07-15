@@ -162,85 +162,85 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="UserControls\cnCrudPaperSizes.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudPaperSizes.xaml.cs">
       <DependentUpon>cnCrudPaperSizes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudPaperTypes.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudPaperTypes.xaml.cs">
       <DependentUpon>cnCrudPaperTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudPrintForms.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudPrintForms.xaml.cs">
       <DependentUpon>cnCrudPrintForms.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudUserProfiles.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudUserProfiles.xaml.cs">
       <DependentUpon>cnCrudUserProfiles.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnProcServices.xaml.cs">
+    <Compile Include="Views\Proc\cnProcServices.xaml.cs">
       <DependentUpon>cnProcServices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsAccessFilters.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsAccessFilters.xaml.cs">
       <DependentUpon>cnRegsAccessFilters.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsPrinters.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsPrinters.xaml.cs">
       <DependentUpon>cnRegsPrinters.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsComputers.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsComputers.xaml.cs">
       <DependentUpon>cnRegsComputers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsPermisGroup.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsPermisGroup.xaml.cs">
       <DependentUpon>cnRegsPermisGroup.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudComputers.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudComputers.xaml.cs">
       <DependentUpon>cnCrudComputers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudPrinters.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudPrinters.xaml.cs">
       <DependentUpon>cnCrudPrinters.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudPrintServers.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudPrintServers.xaml.cs">
       <DependentUpon>cnCrudPrintServers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudProcess.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudProcess.xaml.cs">
       <DependentUpon>cnCrudProcess.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudThemes.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudThemes.xaml.cs">
       <DependentUpon>cnCrudThemes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudUserGroups.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudUserGroups.xaml.cs">
       <DependentUpon>cnCrudUserGroups.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudUserLevels.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudUserLevels.xaml.cs">
       <DependentUpon>cnCrudUserLevels.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudUsers.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudUsers.xaml.cs">
       <DependentUpon>cnCrudUsers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsAssemblyMenu.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsAssemblyMenu.xaml.cs">
       <DependentUpon>cnRegsAssemblyMenu.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsMenu.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsMenu.xaml.cs">
       <DependentUpon>cnRegsMenu.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsPadMenu.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsPadMenu.xaml.cs">
       <DependentUpon>cnRegsPadMenu.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRegsPermissions.xaml.cs">
+    <Compile Include="Views\Regs\cnRegsPermissions.xaml.cs">
       <DependentUpon>cnRegsPermissions.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnCrudTemplates.xaml.cs">
+    <Compile Include="Views\Crud\cnCrudTemplates.xaml.cs">
       <DependentUpon>cnCrudTemplates.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRepsComputers.xaml.cs">
+    <Compile Include="Views\Reps\cnRepsComputers.xaml.cs">
       <DependentUpon>cnRepsComputers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRepsMenu.xaml.cs">
+    <Compile Include="Views\Reps\cnRepsMenu.xaml.cs">
       <DependentUpon>cnRepsMenu.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRepsPermissions.xaml.cs">
+    <Compile Include="Views\Reps\cnRepsPermissions.xaml.cs">
       <DependentUpon>cnRepsPermissions.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRepsPrinters.xaml.cs">
+    <Compile Include="Views\Reps\cnRepsPrinters.xaml.cs">
       <DependentUpon>cnRepsPrinters.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\cnRepsUsers.xaml.cs">
+    <Compile Include="Views\Reps\cnRepsUsers.xaml.cs">
       <DependentUpon>cnRepsUsers.xaml</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
@@ -259,111 +259,111 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="UserControls\cnCrudPaperSizes.xaml">
+    <Page Include="Views\Crud\cnCrudPaperSizes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnCrudPaperTypes.xaml">
+    <Page Include="Views\Crud\cnCrudPaperTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnCrudPrintForms.xaml">
+    <Page Include="Views\Crud\cnCrudPrintForms.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnCrudUserProfiles.xaml">
+    <Page Include="Views\Crud\cnCrudUserProfiles.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnProcServices.xaml">
+    <Page Include="Views\Proc\cnProcServices.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnRegsAccessFilters.xaml">
+    <Page Include="Views\Regs\cnRegsAccessFilters.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnRegsPrinters.xaml">
+    <Page Include="Views\Regs\cnRegsPrinters.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnRegsComputers.xaml">
+    <Page Include="Views\Regs\cnRegsComputers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnRegsPermisGroup.xaml">
+    <Page Include="Views\Regs\cnRegsPermisGroup.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnCrudComputers.xaml">
+    <Page Include="Views\Crud\cnCrudComputers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnCrudPrinters.xaml">
+    <Page Include="Views\Crud\cnCrudPrinters.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnCrudPrintServers.xaml">
+    <Page Include="Views\Crud\cnCrudPrintServers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnCrudProcess.xaml">
+    <Page Include="Views\Crud\cnCrudProcess.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnCrudThemes.xaml">
+    <Page Include="Views\Crud\cnCrudThemes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnCrudUserGroups.xaml">
+    <Page Include="Views\Crud\cnCrudUserGroups.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnCrudUserLevels.xaml">
+    <Page Include="Views\Crud\cnCrudUserLevels.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnCrudUsers.xaml">
+    <Page Include="Views\Crud\cnCrudUsers.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\cnRegsAssemblyMenu.xaml">
+    <Page Include="Views\Regs\cnRegsAssemblyMenu.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRegsMenu.xaml">
+    <Page Include="Views\Regs\cnRegsMenu.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRegsPadMenu.xaml">
+    <Page Include="Views\Regs\cnRegsPadMenu.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRegsPermissions.xaml">
+    <Page Include="Views\Regs\cnRegsPermissions.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnCrudTemplates.xaml">
+    <Page Include="Views\Crud\cnCrudTemplates.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRepsComputers.xaml">
+    <Page Include="Views\Reps\cnRepsComputers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRepsMenu.xaml">
+    <Page Include="Views\Reps\cnRepsMenu.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRepsPermissions.xaml">
+    <Page Include="Views\Reps\cnRepsPermissions.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRepsPrinters.xaml">
+    <Page Include="Views\Reps\cnRepsPrinters.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\cnRepsUsers.xaml">
+    <Page Include="Views\Reps\cnRepsUsers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -480,6 +480,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="rojo.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="UserControls\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
