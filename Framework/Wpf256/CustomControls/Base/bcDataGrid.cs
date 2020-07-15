@@ -1237,6 +1237,14 @@ namespace Wpf256.CustomControls
                 if (vis is DataGridRow)
                 {
                     var row = (DataGridRow)vis;
+
+                    // me aseguro que quede seleccionada la fila que se esta expandiendo
+                    DataGrid dtg = ItemsControl.ItemsControlFromItemContainer(row)  as DataGrid;
+                    int index = row == null ? -1 : dtg.ItemContainerGenerator.
+                        IndexFromContainer(row);
+                    dtg.SelectedIndex = index;
+                    //
+
                     Edl256.dgRow obj = (Edl256.dgRow)row.Item;
                     if (obj.IsValid & String.IsNullOrWhiteSpace(obj.Error))
                     {

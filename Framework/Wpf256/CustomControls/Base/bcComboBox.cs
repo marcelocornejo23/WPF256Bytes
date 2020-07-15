@@ -146,44 +146,47 @@ namespace Wpf256.CustomControls
                     new System.Windows.Controls.TextChangedEventHandler(TextBoxBase_TextChanged));
             /// este codigo es necesario para actualizar combos en fichas con varias solapas
             /// ejemplo CrudCustomers solapa Impuestos control IvaID
-            Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
-            if (IsTargetUpdateEnabled)
+            if (DataContext != null)
             {
-                cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-                cnRegs ucRegs = Wpf256.ControlsHelper.FindParentcnRegs(this);
-                if (ucParent != null || ucRegs != null)
+                Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
+                if (IsTargetUpdateEnabled)
                 {
-                    cnChildForm ucForm = ucParent != null ? (cnChildForm)ucParent : (cnChildForm)ucRegs;
-                    Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
-                    if (myBinding != null)
+                    cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
+                    cnRegs ucRegs = Wpf256.ControlsHelper.FindParentcnRegs(this);
+                    if (ucParent != null || ucRegs != null)
                     {
-                        string ctrlName = myBinding.Path.Path;
-                        //MODIFICADO
-                        //string id = InpcHelper.GetValueProperty(ucForm._oEntContext, ctrlName);
-                        string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
-                        //MODIFICADO
-                        if (Items.Count == 0)
+                        cnChildForm ucForm = ucParent != null ? (cnChildForm)ucParent : (cnChildForm)ucRegs;
+                        Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
+                        if (myBinding != null)
                         {
-                            string entityname = ctrlName.Replace("ID", "Name");
+                            string ctrlName = myBinding.Path.Path;
                             //MODIFICADO
-                            //string valuename = InpcHelper.GetValueProperty(ucForm._oEntContext, entityname);
-                            string valuename = InpcHelper.GetValueProperty(objDataContext, entityname);
+                            //string id = InpcHelper.GetValueProperty(ucForm._oEntContext, ctrlName);
+                            string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
                             //MODIFICADO
-                            TargetUpdateByName(id, valuename, id, valuename);
-                        }
-                        else
-                        {
-                            if (!String.IsNullOrEmpty(id) & SelectedIndex < 0)
+                            if (Items.Count == 0)
                             {
-                                int i = 0;
-                                foreach (Edl256.edComboBox oEntity in Items)
+                                string entityname = ctrlName.Replace("ID", "Name");
+                                //MODIFICADO
+                                //string valuename = InpcHelper.GetValueProperty(ucForm._oEntContext, entityname);
+                                string valuename = InpcHelper.GetValueProperty(objDataContext, entityname);
+                                //MODIFICADO
+                                TargetUpdateByName(id, valuename, id, valuename);
+                            }
+                            else
+                            {
+                                if (!String.IsNullOrEmpty(id) & SelectedIndex < 0)
                                 {
-                                    if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                                    int i = 0;
+                                    foreach (Edl256.edComboBox oEntity in Items)
                                     {
-                                        SelectedIndex = i;
-                                        break;
+                                        if (oEntity.IdInt.ToString() == id || oEntity.IdStr == id)
+                                        {
+                                            SelectedIndex = i;
+                                            break;
+                                        }
+                                        i++;
                                     }
-                                    i++;
                                 }
                             }
                         }
@@ -435,7 +438,7 @@ namespace Wpf256.CustomControls
                 }
                 ctr.DisplayValue = displayvalue;
             }
-            if(RaiseValueChanged)
+            if (RaiseValueChanged)
                 RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }
         #endregion
@@ -552,7 +555,7 @@ namespace Wpf256.CustomControls
                 ResetSearch();
                 return;
             }
-            if(IsPreLoaded & Items.Count==0)
+            if (IsPreLoaded & Items.Count == 0)
             {
                 AddHeader();
                 foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))

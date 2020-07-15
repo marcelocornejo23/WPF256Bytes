@@ -126,16 +126,15 @@
             CntMain="AppDRO.cnCarriersDelivery,AppDRO"     
             CntChild="AppDRO.cnCarriersDelivery,AppDRO"           
             HorizontalAlignment="Right" VerticalAlignment="Top"/>
-        <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="4" 
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="4" 
             CanUserAddRows="False" CanUserDeleteRows="False"
             Width="1036" Height="400"  Margin="10,10,10,0"
-            MinHeight="400" MaxHeight="460"  CanUserSortColumns="True"                      
-            RowStyle="{StaticResource DataGridRowBaseStyle}"   
+            MinHeight="400" MaxHeight="460"  CanUserSortColumns="False"                      
+            RowStyle="{StaticResource DataGridRowBaseStyle}"                       
             RowDetailsVisibilityMode="Collapsed"
             RowDetailsTemplate="{StaticResource DetailTemplate}" 
             RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged" 
-            MouseRightButtonDown="dtgDetail_MouseRightButtonDown"
-            Style="{DynamicResource DataGridStyle}">
+            Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="PROVINCIA" Width="130"
                     Binding="{Binding ProvinceName}" IsReadOnly="True"
@@ -178,7 +177,7 @@
                     Binding="{Binding Flag3}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridFlag3Style}"/>
             </DataGrid.Columns>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
 
     </Grid>
 </ui:cnRegs>

@@ -21,7 +21,6 @@ namespace AppDRO
 {
     public partial class cnRegsCarrierDelivery : Wpf256.cnRegs
     {
-        private int _dtgInternalIndex;
         public cnRegsCarrierDelivery()
         {
             _oEntContext = new EdlDRO.cmCarrierDelivery();
@@ -136,22 +135,6 @@ namespace AppDRO
                     dtg.ItemsSource = obj.Detail[dtgDetail.SelectedIndex].Carriers;
                 }
                 catch { }
-            }
-        }
-        #endregion
-
-        #region dtgDetail_MouseRightButtonDown
-        private void dtgDetail_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridColumnHeader) & !(dep is DataGridRow))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep != null && dep is DataGridRow)
-            {
-                DataGridRow row = dep as DataGridRow;
-                row.DetailsVisibility = row.DetailsVisibility == Visibility.Collapsed ? Visibility.Visible : Visibility.Collapsed;
             }
         }
         #endregion

@@ -474,7 +474,7 @@
     <Compile Include="UserControls\Compras\Templates\ucDocViewsPPrice.xaml.cs">
       <DependentUpon>ucDocViewsPPrice.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\Deudores\cnCrudCustomers.xaml.cs">
+    <Compile Include="Views\Deudores\cnCrudCustomers.xaml.cs">
       <DependentUpon>cnCrudCustomers.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Deudores\cnCrudSFacTypes.xaml.cs">
@@ -1004,7 +1004,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\Deudores\cnCrudCustomers.xaml">
+    <Page Include="Views\Deudores\cnCrudCustomers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
