@@ -196,8 +196,6 @@ GO
 ALTER TABLE [log].[Carriers] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [log].[DeliveryNotes] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [log].[DeliveryNotesDocs] SET (SYSTEM_VERSIONING = OFF)
-ALTER TABLE [log].[DestinationsExc] SET (SYSTEM_VERSIONING = OFF)
-ALTER TABLE [log].[DestinationsLis] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [log].[Schedules] SET (SYSTEM_VERSIONING = OFF)
 ALTER TABLE [log].[SchedulesDetail] SET (SYSTEM_VERSIONING = OFF)
 GO
@@ -287,8 +285,6 @@ GO
 DELETE FROM [his].[logCarriers]
 DELETE FROM [his].[logDeliveryNotes]
 DELETE FROM [his].[logDeliveryNotesDocs]
-DELETE FROM [his].[logDestinationsExc]
-DELETE FROM [his].[logDestinationsLis]
 DELETE FROM [his].[logSchedules]
 DELETE FROM [his].[logSchedulesDetail]
 GO
@@ -377,8 +373,6 @@ GO
 ALTER TABLE [log].[Carriers] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logCarriers))
 ALTER TABLE [log].[DeliveryNotes] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logDeliveryNotes))
 ALTER TABLE [log].[DeliveryNotesDocs] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logDeliveryNotesDocs))
-ALTER TABLE [log].[DestinationsExc] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logDestinationsExc))
-ALTER TABLE [log].[DestinationsLis] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logDestinationsLis))
 ALTER TABLE [log].[Schedules] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logSchedules))
 ALTER TABLE [log].[SchedulesDetail] SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.logSchedulesDetail))
 GO

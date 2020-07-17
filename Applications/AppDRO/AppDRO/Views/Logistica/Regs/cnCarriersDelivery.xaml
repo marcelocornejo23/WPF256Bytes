@@ -19,11 +19,8 @@
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding CarrierName}" 
-                    Header="TRANSPORTE" Width="150" IsReadOnly="True"
+                    Header="TRANSPORTE" Width="200" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding CarrierOrder}" 
-                    Header="TRANSPORTE" Width="50" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
                 <DataGridTextColumn Header="A" Width="10"
                     Binding="{Binding Flag}"
                     CellStyle="{DynamicResource DataGridFlagStyle}"/>

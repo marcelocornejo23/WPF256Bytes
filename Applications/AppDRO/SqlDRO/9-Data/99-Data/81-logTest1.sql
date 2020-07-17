@@ -29,52 +29,6 @@ Insert Into [log].[CarrierZonesDetail]
 	Values (@ID+3,'CO',0,'',0)	
 GO
 
-Delete From [log].[DestinationsLis] Where OrdNum>2
-Insert Into [log].[DestinationsLis]
-	(CityID,CarrierID,OrdNum,Active,DSat,CDay,CFri,CSat,DeliveryHour,UpdUser,UpdDate)
-	Select a.CityID,CarrierID=41,OrdNum=3,a.Active,a.DSat,a.CDay,a.CFri,a.CSat,a.DeliveryHour,a.UpdUser,a.UpdDate
-		From [log].[DestinationsLis] a
-		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-		Left Outer Join [log].[DestinationsLis] c On a.CityID=c.CityID and c.CarrierID=41
-		Where a.CarrierID=29 and b.ProvinceID In ('SF','ER','CR') and c.CarrierID is null
-	Union
-	Select a.CityID,CarrierID=36,OrdNum=4,a.Active,a.DSat,a.CDay,a.CFri,a.CSat,a.DeliveryHour,a.UpdUser,a.UpdDate
-		From [log].[DestinationsLis] a
-		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-		Left Outer Join [log].[DestinationsLis] c On a.CityID=c.CityID and c.CarrierID=36
-		Where a.CarrierID=29 and b.ProvinceID='CR' and c.CarrierID is null
-	Union
-	Select a.CityID,CarrierID=29,OrdNum=3,a.Active,a.DSat,a.CDay,a.CFri,a.CSat,a.DeliveryHour,a.UpdUser,a.UpdDate
-		From [log].[DestinationsLis] a
-		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-		Left Outer Join [log].[DestinationsLis] c On a.CityID=c.CityID and c.CarrierID=29
-		Where b.ProvinceID='ER' and c.CarrierID is null
-	Union
-	Select a.CityID,CarrierID=41,OrdNum=3,a.Active,a.DSat,a.CDay,a.CFri,a.CSat,a.DeliveryHour,a.UpdUser,a.UpdDate
-		From [log].[DestinationsLis] a
-		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-		Left Outer Join [log].[DestinationsLis] c On a.CityID=c.CityID and c.CarrierID=41
-		Where b.ProvinceID='SF' and a.CityID<11000 and c.CarrierID is null	
-GO
-
---Select ProvinceID,ProvinceName,CityID,CityName,OrdExc,OrdNum,
---	CarrierID,CarrierName,CarrierZoneID,CarrierZoneName
---	From log.vDestinationsReg
---	Where ProvinceID='SF'
---	-- In ('SF','ER','CR')
---	Order By ProvinceID,CityID,OrdExc Desc,OrdNum
-
---Delete From log.DestinationsExc	
---Insert Into log.DestinationsExc
---	(CarrierID,ProvinceID,CarrierID,CityID,Active,InvTypeID,LogType,LogAgentID,Priority,ColdType)
---	Values (41,'CR',0,0,1,0,'',0,0,1)
---Insert Into log.DestinationsExc
---	(CarrierID,ProvinceID,CarrierID,CityID,Active,InvTypeID,LogType,LogAgentID,Priority,ColdType)
---	Values (36,'CR',0,4906,1,0,'',0,0,1)	
---Insert Into log.DestinationsExc
---	(CarrierID,ProvinceID,CarrierID,CityID,Active,InvTypeID,LogType,LogAgentID,Priority,ColdType)
---	Values (41,'SF',29,0,1,0,'',0,0,1)	
---GO
 
 Update [log].[Carriers] 
 	Set DCarrierID=case when CarrierID in (6,7,11,12,15,16) then 29 else 0 end,

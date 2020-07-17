@@ -11,7 +11,8 @@ namespace EdlDRO
     public class dgDeliveryCarrier : Edl256.dgRow
     {
         public string CarrierName { get; set; }
-        public int CarrierOrder { get; set; }
+        public decimal CarrierOrder { get; set; }
+        public int CarrierCount { get; set; }
 
         #region Fields
         private bool _active = true;
@@ -900,6 +901,7 @@ namespace EdlDRO
             Edl256.FullObservableCollection<EdlDRO.dgDeliveryCarrier> _carriers = new Edl256.FullObservableCollection<dgDeliveryCarrier>();
             _carriers.AddRange(carriers);
             _carriers.Update(x => x.CarrierOrder = 0);
+            _carriers.Update(x => x.CarrierCount = 0);
             foreach (dgDeliveryDetail item in Detail)
             {
                 int index = 0;
@@ -920,10 +922,12 @@ namespace EdlDRO
                                 multiplo = itec.OrdNum + 1;
                             }
                             carr.CarrierOrder += (index * multiplo);
+                            carr.CarrierCount++;
                         }
                     }
                 }
             }
+            _carriers.Update(x => x.CarrierOrder = x.CarrierOrder/x.CarrierCount);
             Carriers.Clear();
             Carriers.AddRange(_carriers.OrderBy(x => x.CarrierOrder).ToList());
             for (int i = 0; i < Carriers.Count; i++)

@@ -13,11 +13,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace AppDRO.Views.Logistica.Regs
+namespace AppDRO.Views.Logistica
 {
-    /// <summary>
-    /// Interaction logic for cnRegsShipmentsQueue.xaml
-    /// </summary>
     public partial class cnRegsShipmentsQueue : UserControl
     {
         public cnRegsShipmentsQueue()

@@ -32,9 +32,6 @@ Insert Into dbo.Menu
 	Values (33,12,'Reportes de ReIngresos','AppDRO','ucReps','cnRepsReEntries','Report','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (33,13,'Rutas de Despacho','AppDRO','ucCrud','cnRegsDestinationsLis','Road','')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (33,14,'Transportes','AppDRO','ucCrud','cnCrudCarriers','Van','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)

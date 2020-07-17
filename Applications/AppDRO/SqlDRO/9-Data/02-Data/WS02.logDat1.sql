@@ -1,10 +1,4 @@
-﻿DBCC CHECKIDENT ('[log].[DestinationsLis]', RESEED, 0);
-GO
-Delete From [log].[DestinationsLis]
-GO
-
-
-Delete From [log].[PanelGroups]
+﻿Delete From [log].[PanelGroups]
 Set Identity_Insert [log].[PanelGroups] On	
 Insert Into [log].[PanelGroups]
 	(PanelGroupID,Name,Active,OrdNum) values (1,'VARIOS',1,99)
@@ -27,7 +21,6 @@ Insert Into [log].[PanelGroups]
 Set Identity_Insert [log].[PanelGroups] Off	
 GO
 
-Delete From [log].[DestinationsLis]
 Update [log].[CarrierZones] Set Active=0 From [log].[CarrierZones]
 Delete From [log].[CarrierZones]
 DBCC CHECKIDENT ('[log].[CarrierZones]', RESEED, 0);
@@ -63,12 +56,6 @@ Set Identity_Insert [log].[Carriers] Off
 GO
 
 
-Insert Into [log].[DestinationsLis]
-	(CityID,CarrierID,OrdNum,Active,DSat,CDay,CFri,CSat,DeliveryHour,UpdUser,UpdDate)
-	Select CityID,SCarrierID,OrdNum=case when main=2 then 2 else 1 end,
-		Active=1,DSat,CDay,CFri,CSat,HourDel,UpdUser,UpdDate
-		From [WS02].[ERPBosch].[Logistics].[ShipRoutes] Where ShipRouID<>246 and SCarrierID<>3
-GO
 
 --CONTROL DE DUPLICADOS		
 --Select * From ERPBosch.Logistics.ShipRoutes
