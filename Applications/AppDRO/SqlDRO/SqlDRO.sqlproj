@@ -58,7 +58,6 @@
   <ItemGroup>
     <Folder Include="Properties" />
     <Folder Include="9-Data" />
-    <Folder Include="9-Data\00-Menu" />
     <Folder Include="9-Data\99-Data" />
     <Folder Include="0-Data Base" />
     <Folder Include="8-Stored Procedures" />
@@ -122,6 +121,8 @@
     <Folder Include="7-Functions\pro" />
     <Folder Include="8-Stored Procedures\stt" />
     <Folder Include="z-DocsOperativos" />
+    <Folder Include="z-zBorrar" />
+    <Folder Include="z-zBorrar\00-Menu" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -160,7 +161,6 @@
     <None Include="8-Stored Procedures\sto\sto.spRepStockUni.sql" />
     <None Include="8-Stored Procedures\sto\sto.spRepStockVal.sql" />
     <None Include="8-Stored Procedures\sto\sto.spRepStockProducts.sql" />
-    <None Include="9-Data\00-Menu\99-MenuAjuste.sql" />
     <None Include="9-Data\Validaciones\01-Control de Lotes.sql" />
     <None Include="8-Stored Procedures\sto\sto.spLosses.sql" />
     <None Include="6-Views\sto\sto.vLosses.sql" />
@@ -179,7 +179,6 @@
     <None Include="8-Stored Procedures\sal\sal.spWorkOrders.sql" />
     <None Include="4-Triggers\log\log.trDeliveryNotes.sql" />
     <None Include="z-Deploy\256DRO.01.dbTes.sql" />
-    <None Include="9-Data\00-Menu\01-MenuWpf.sql" />
     <None Include="9-Data\03-Data\WS00.proAlfaBeta.sql" />
     <None Include="9-Data\99-ErpBosch\01-Users.sql" />
     <None Include="8-Stored Procedures\pro\xpro.spProductsInf.sql" />
@@ -242,8 +241,6 @@
     <None Include="7-Functions\sal\sal.ufnGetCustomerGroups.sql" />
     <None Include="7-Functions\sal\pur.ufnGetSupplierGroups.sql" />
     <None Include="8-Stored Procedures\sal\sal.spInvoices.sql" />
-    <None Include="9-Data\00-Menu\09-MenuEstadisticas.sql" />
-    <None Include="9-Data\00-Menu\08-MenuCalidad.sql" />
     <None Include="2-Tables\sal\sal.tbFacCommercials.sql" />
     <None Include="2-Tables\sal\sal.tbFacDocuments.sql" />
     <None Include="8-Stored Procedures\sal\sal.spFacCommercials.sql" />
@@ -273,54 +270,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\02-MenuPad.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\03-MenuGeneral.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\04-MenuDeudores.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\05-MenuAcreedores.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\06-MenuContabilidad.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\07-MenuFinanzas.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\11-MenuGerencia.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\12-MenuProduccion.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\13-MenuVentas.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\14-MenuCompras.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\22-MenuAdministracion.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\31-MenuProductos.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\32-MenuStock.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\33-MenuLogistica.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\34-MenuCalidad.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\00-Menu\35-MenuTrazabilidad.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="9-Data\99-Data\92-DosageForms.sql" />
@@ -652,7 +601,6 @@
     <None Include="8-Stored Procedures\snt\snt.spPanelGroups.sql" />
     <None Include="8-Stored Procedures\log\log.spBoxes.sql" />
     <None Include="8-Stored Procedures\log\log.spServiceTypes.sql" />
-    <None Include="9-Data\00-Menu\10-MenuDireccion.sql" />
     <None Include="8-Stored Procedures\log\log.spShipments.sql" />
     <None Include="2-Tables\pro\pro.tbProdDrugs.sql" />
     <None Include="2-Tables\pro\pro.tbProdLaboratories.sql" />
@@ -790,5 +738,68 @@
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="8-Stored Procedures\log\log.spCarrierDelivery.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\01-MenuWpf.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\02-MenuPad.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\03-MenuGeneral.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\04-MenuDeudores.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\05-MenuAcreedores.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\06-MenuContabilidad.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\07-MenuFinanzas.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\08-MenuCalidad.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\09-MenuEstadisticas.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\10-MenuDireccion.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\11-MenuGerencia.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\12-MenuProduccion.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\13-MenuVentas.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\14-MenuCompras.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\22-MenuAdministracion.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\31-MenuProductos.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\32-MenuStock.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\33-MenuLogistica.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\34-MenuCalidad.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\35-MenuTrazabilidad.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\00-Menu\99-MenuAjuste.sql" />
   </ItemGroup>
 </Project>
