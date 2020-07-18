@@ -201,7 +201,12 @@ namespace EdlWPF
     #region rgMenu
     public class rgMenu : Edl256.cmRegs
     {
-        public int PadID { get; set; }
+        private int _padid;
+        public int PadID
+        {
+            get { return _padid; }
+            set { _padid = value; RaisePropertyChanged("PadID"); }
+        }
 
         public Edl256.FullObservableCollection<dgMenu> Detail = new Edl256.FullObservableCollection<dgMenu>();
 

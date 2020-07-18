@@ -9,6 +9,8 @@ Begin
 	Begin Try
 		Delete From [log].[CarrierCoverage] Where CarrierZoneID In 
 			(Select CarrierZoneID From Deleted)
+		Delete From [log].[SchedulesDetail] Where CarrierZoneID In 
+			(Select CarrierZoneID From Deleted)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

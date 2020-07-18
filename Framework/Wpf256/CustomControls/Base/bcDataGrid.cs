@@ -766,13 +766,17 @@ namespace Wpf256.CustomControls
                 DataGridRow dgRow = DataGridHelper.GetRow(this, currRowIndex);
                 if (dgRow != null)
                 {
-                    string rowError = Validation.GetHasError(dgRow) ? dgRow.ToolTip.ToString() : "";
                     Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
-                    if (obj != null)
+                    string rowError = "";
+                    if (dgRow.ToolTip != null)
                     {
-                        if (!obj.IsValid)
+                        rowError = Validation.GetHasError(dgRow) ? dgRow.ToolTip.ToString() : "";
+                        if (obj != null)
                         {
-                            rowError = dgRow.ToolTip.ToString();
+                            if (!obj.IsValid)
+                            {
+                                rowError = dgRow.ToolTip.ToString();
+                            }
                         }
                     }
                     if (rowError != "")
@@ -1192,7 +1196,7 @@ namespace Wpf256.CustomControls
                                 obj.OrdNum = i;
                             }
                             var.AfterDropItem(obj);
-                        } 
+                        }
                     }
                 }
                 catch { }

@@ -58,7 +58,6 @@
   <ItemGroup>
     <Folder Include="Properties" />
     <Folder Include="9-Data" />
-    <Folder Include="9-Data\99-Data" />
     <Folder Include="0-Data Base" />
     <Folder Include="8-Stored Procedures" />
     <Folder Include="8-Stored Procedures\sal" />
@@ -93,24 +92,14 @@
     <Folder Include="4-Triggers\sal" />
     <Folder Include="4-Triggers\sto" />
     <Folder Include="4-Triggers\" />
-    <Folder Include="9-Data\99-ErpBosch" />
     <Folder Include="7-Functions\log" />
     <Folder Include="7-Functions\snt" />
     <Folder Include="2-Tables\dbo" />
-    <Folder Include="9-Data\01-Data" />
-    <Folder Include="9-Data\51-DRO" />
-    <Folder Include="9-Data\51-DRO\51-Docs" />
     <Folder Include="z-Deploy" />
-    <Folder Include="9-Data\02-Data" />
-    <Folder Include="9-Data\03-Data" />
-    <Folder Include="9-Data\04-Data" />
     <Folder Include="7-Functions\tmp" />
-    <Folder Include="9-Data\Validaciones" />
-    <Folder Include="9-Data\05-Data" />
     <Folder Include="2-Tables\sto\Varios" />
     <Folder Include="2-Tables\tmp" />
     <Folder Include="6-Views\alf" />
-    <Folder Include="9-Data\99-SNT" />
     <Folder Include="6-Views\snt\snt" />
     <Folder Include="6-Views\snt\erp" />
     <Folder Include="7-Functions\snt\snt" />
@@ -123,35 +112,22 @@
     <Folder Include="z-DocsOperativos" />
     <Folder Include="z-zBorrar" />
     <Folder Include="z-zBorrar\00-Menu" />
+    <Folder Include="z-zBorrar\01-Data" />
+    <Folder Include="z-zBorrar\02-Data" />
+    <Folder Include="z-zBorrar\03-Data" />
+    <Folder Include="z-zBorrar\04-Data" />
+    <Folder Include="z-zBorrar\05-Data" />
+    <Folder Include="z-zBorrar\51-DRO" />
+    <Folder Include="z-zBorrar\51-DRO\51-Docs" />
+    <Folder Include="z-zBorrar\99-Data" />
+    <Folder Include="z-zBorrar\99-ErpBosch" />
+    <Folder Include="z-zBorrar\99-SNT" />
+    <Folder Include="z-zBorrar\Validaciones" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
     <None Include="z-Deploy\256DRO.0.db.sql" />
-    <None Include="9-Data\01-Data\alfData.sql" />
-    <None Include="9-Data\01-Data\dboData.sql" />
-    <None Include="9-Data\01-Data\accData.sql" />
-    <None Include="9-Data\01-Data\finData.sql" />
-    <None Include="9-Data\01-Data\genData.sql" />
-    <None Include="9-Data\01-Data\logData.sql" />
-    <None Include="9-Data\01-Data\proData.sql" />
-    <None Include="9-Data\02-Data\WS02.accData.sql" />
-    <None Include="9-Data\02-Data\WS02.dboData.sql" />
-    <None Include="9-Data\02-Data\WS02.genData.sql" />
-    <None Include="9-Data\02-Data\WS00.purData.sql" />
-    <None Include="9-Data\02-Data\WS00.salData.sql" />
-    <None Include="9-Data\02-Data\WS02.logDat1.sql" />
-    <None Include="9-Data\01-Data\stoData.sql" />
-    <None Include="9-Data\02-Data\WS02.sntData.sql" />
-    <None Include="9-Data\03-Data\WS02.purSuppliers.sql" />
-    <None Include="9-Data\03-Data\WS02.salCustomers.sql" />
-    <None Include="9-Data\01-Data\purData.sql" />
-    <None Include="9-Data\03-Data\WS02.proProducts.sql" />
-    <None Include="9-Data\03-Data\WS02.proBatchs.sql" />
     <None Include="7-Functions\tmp\tmp.fnGetWareHID.sql" />
-    <None Include="9-Data\04-Data\02-purReceivings.sql" />
-    <None Include="9-Data\04-Data\01-stoInventories.sql" />
-    <None Include="9-Data\04-Data\03-proProdSerials.sql" />
-    <None Include="9-Data\04-Data\00.stoMovements.sql" />
     <None Include="2-Tables\pro\pro.tbProductGroups.sql" />
     <None Include="8-Stored Procedures\pro\pro.spProductGroups.sql" />
     <None Include="6-Views\sal\sal.vSalesPersons.sql" />
@@ -161,7 +137,6 @@
     <None Include="8-Stored Procedures\sto\sto.spRepStockUni.sql" />
     <None Include="8-Stored Procedures\sto\sto.spRepStockVal.sql" />
     <None Include="8-Stored Procedures\sto\sto.spRepStockProducts.sql" />
-    <None Include="9-Data\Validaciones\01-Control de Lotes.sql" />
     <None Include="8-Stored Procedures\sto\sto.spLosses.sql" />
     <None Include="6-Views\sto\sto.vLosses.sql" />
     <None Include="8-Stored Procedures\sto\sto.spDesOrders.sql" />
@@ -174,13 +149,9 @@
     <None Include="8-Stored Procedures\sto\sto.spDocSerials.sql" />
     <None Include="8-Stored Procedures\sto\sto.spDestructions.sql" />
     <None Include="6-Views\sto\sto.vDestructions.sql" />
-    <None Include="9-Data\05-Data\WS02.salOrders.sql" />
-    <None Include="9-Data\05-Data\WS02.salWorkOrders.sql" />
     <None Include="8-Stored Procedures\sal\sal.spWorkOrders.sql" />
     <None Include="4-Triggers\log\log.trDeliveryNotes.sql" />
     <None Include="z-Deploy\256DRO.01.dbTes.sql" />
-    <None Include="9-Data\03-Data\WS00.proAlfaBeta.sql" />
-    <None Include="9-Data\99-ErpBosch\01-Users.sql" />
     <None Include="8-Stored Procedures\pro\xpro.spProductsInf.sql" />
     <None Include="2-Tables\tmp\tmp.Testing.sql" />
     <None Include="8-Stored Procedures\alf\alf.spDrugDosagePower.sql" />
@@ -189,15 +160,12 @@
     <None Include="2-Tables\pro\pro.tbSaleTypes.sql" />
     <None Include="8-Stored Procedures\pro\pro.spSaleTypes.sql" />
     <None Include="5-Indexes\pro.inProducts.sql" />
-    <None Include="9-Data\99-Data\95-ProdHospitalarios.sql" />
     <None Include="z-Deploy\256DRO.09-tt.sql" />
     <None Include="2-Tables\alf\alf.tbProductDrugs.sql" />
     <None Include="6-Views\alf\alf.vProductDrugs.sql" />
     <None Include="4-Triggers\pro\pro.trProducts.sql" />
     <None Include="8-Stored Procedures\alf\alf.spProductDrugs.sql" />
-    <None Include="9-Data\99-Data\92-PowerMUnitID.sql" />
     <None Include="0-Data Base\256DRO.FileGroup.sql" />
-    <None Include="9-Data\01-Data\filData.sql" />
     <None Include="8-Stored Procedures\pro\xpro.spProductsLab.sql" />
     <None Include="2-Tables\pur\pur.tbPricesListLabProds.sql" />
     <None Include="8-Stored Procedures\pur\pur.spPricesBase.sql" />
@@ -209,12 +177,10 @@
     <None Include="8-Stored Procedures\sal\sal.spInvProds.sql" />
     <None Include="6-Views\sal\sal.vInvoices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spInvPendPrn.sql" />
-    <None Include="9-Data\01-Data\srvData.sql" />
     <None Include="8-Stored Procedures\sal\sal.spDocClipper.sql" />
     <None Include="z-Deploy\256DRO.99.VarParamsTesting.sql" />
     <None Include="8-Stored Procedures\sal\sal.spErrAddInvoices.sql" />
     <None Include="0-Data Base\LinkedServer.sql" />
-    <None Include="9-Data\99-SNT\01-TransacInf.sql" />
     <None Include="2-Tables\snt\snt.tbTransacAnn.sql" />
     <None Include="7-Functions\snt\snt\snt.fnGetSNT.sql" />
     <None Include="8-Stored Procedures\snt\snt.spRepTransacInf.sql" />
@@ -262,23 +228,14 @@
     <None Include="8-Stored Procedures\sto\sto.spProductBatchs.sql" />
     <None Include="z-DocsOperativos\33-sal.DispatchNotes.sql" />
     <None Include="8-Stored Procedures\log\log.spPackages.sql" />
-    <None Include="9-Data\99-Data\82-logTest2.sql" />
     <None Include="8-Stored Procedures\log\log.spXDestination.sql" />
     <None Include="8-Stored Procedures\log\log.spCarrierCovergage.sql" />
     <None Include="2-Tables\log\log.tbCarrierDelivery.sql" />
     <None Include="4-Triggers\log\log.trCarrierCoverage.sql" />
+    <None Include="4-Triggers\log\log.trSchedules.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-Data\92-DosageForms.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-Data\93-ProdDrugs.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-Data\94-ProdLaboratories.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.DBSize.sql" />
@@ -583,10 +540,6 @@
     <None Include="4-Triggers\log\log.trCarriers.sql" />
     <None Include="4-Triggers\log\log.trCarrierZones.sql" />
     <None Include="6-Views\log\log.vPackages.sql" />
-    <None Include="2-Tables\log\log.tbPanelGroups.sql" />
-    <None Include="9-Data\99-Data\81-logTest1.sql" />
-    <None Include="2-Tables\pur\pur.tbPanelGroups.sql" />
-    <None Include="2-Tables\sal\sal.tbPanelGroups.sql" />
     <None Include="2-Tables\pur\pur.tbInvTypes.sql" />
     <None Include="2-Tables\sal\sal.tbInvTypes.sql" />
     <None Include="4-Triggers\pur\pur.trInvTypes.sql" />
@@ -594,17 +547,11 @@
     <None Include="6-Views\log\log.vShipments.sql" />
     <None Include="8-Stored Procedures\log\log.spBoxTypes.sql" />
     <None Include="8-Stored Procedures\log\log.spSchedules.sql" />
-    <None Include="8-Stored Procedures\log\log.spPanelGroups.sql" />
-    <None Include="2-Tables\snt\snt.tbPanelGroups.sql" />
-    <None Include="8-Stored Procedures\pur\pur.spPanelGroups.sql" />
-    <None Include="8-Stored Procedures\sal\sal.spPanelGroups.sql" />
-    <None Include="8-Stored Procedures\snt\snt.spPanelGroups.sql" />
     <None Include="8-Stored Procedures\log\log.spBoxes.sql" />
     <None Include="8-Stored Procedures\log\log.spServiceTypes.sql" />
     <None Include="8-Stored Procedures\log\log.spShipments.sql" />
     <None Include="2-Tables\pro\pro.tbProdDrugs.sql" />
     <None Include="2-Tables\pro\pro.tbProdLaboratories.sql" />
-    <None Include="9-Data\99-Data\91.proProducts.sql" />
     <None Include="5-Indexes\log.inPackages.sql" />
     <None Include="8-Stored Procedures\log\log.spShipmentsFiles.sql" />
     <None Include="8-Stored Procedures\snt\snt.spRegTransacInf.sql" />
@@ -633,32 +580,7 @@
     <None Include="4-Triggers\sto\sto.trAdjustmentsNeg.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\71-Suppliers-Farmanet.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\72-Suppliers-Rofina.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\73-Suppliers-Global.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\74-Suppliers-Disprofarma.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\75-Suppliers-Pharmos.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\76-Suppliers-LogAgents.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\99-Ejemplo.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="9-Data\99-ErpBosch\94-FaltaClasificar.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="7-Functions\log\log.fnGetShipDocs.sql" />
-    <None Include="9-Data\99-Data\83-logTest3.sql" />
     <None Include="6-Views\pur\pur.vQouteRequests.sql" />
     <None Include="8-Stored Procedures\pur\pur.spQuoteRequests.sql" />
     <None Include="2-Tables\snt\snt.tbEventGroups.sql" />
@@ -667,17 +589,6 @@
     <None Include="6-Views\sal\sal.vDevOrders.sql" />
     <None Include="2-Tables\dbo\dbo.tbParameters.sql" />
     <None Include="8-Stored Procedures\snt\snt.spParameters.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\52-purDevOrders.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\53-purDevolutions.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\81-stoAdjustmentsNeg.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\82-stoAdjustmentsPos.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\63-salDispatchNotes.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\64-salInvoices.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\61-salOrders.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\62-salWorkOrders.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\65-salDevOrders.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\67-salDevolutions.sql" />
-    <None Include="9-Data\51-DRO\51-Docs\66-salDevReceivings.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sto\sto.spRepStockExps.sql" />
@@ -801,5 +712,185 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\00-Menu\99-MenuAjuste.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\accData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\alfData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\dboData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\filData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\finData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\genData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\logData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\proData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\purData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\srvData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\stoData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\02-Data\WS00.purData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\02-Data\WS00.salData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\02-Data\WS02.accData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\02-Data\WS02.dboData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\02-Data\WS02.genData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\02-Data\WS02.logDat1.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\02-Data\WS02.sntData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\03-Data\WS00.proAlfaBeta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\03-Data\WS02.proBatchs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\03-Data\WS02.proProducts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\03-Data\WS02.purSuppliers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\03-Data\WS02.salCustomers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\04-Data\00.stoMovements.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\04-Data\01-stoInventories.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\04-Data\02-purReceivings.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\04-Data\03-proProdSerials.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\05-Data\WS02.salOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\05-Data\WS02.salWorkOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\52-purDevOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\53-purDevolutions.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\61-salOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\62-salWorkOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\63-salDispatchNotes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\64-salInvoices.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\65-salDevOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\66-salDevReceivings.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\67-salDevolutions.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\81-stoAdjustmentsNeg.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\51-DRO\51-Docs\82-stoAdjustmentsPos.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\81-logTest1.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\82-logTest2.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\83-logTest3.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\91.proProducts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\92-DosageForms.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\92-PowerMUnitID.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\93-ProdDrugs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\94-ProdLaboratories.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-Data\95-ProdHospitalarios.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\01-Users.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\71-Suppliers-Farmanet.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\72-Suppliers-Rofina.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\73-Suppliers-Global.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\74-Suppliers-Disprofarma.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\75-Suppliers-Pharmos.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\76-Suppliers-LogAgents.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\94-FaltaClasificar.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-ErpBosch\99-Ejemplo.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\99-SNT\01-TransacInf.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\Validaciones\01-Control de Lotes.sql" />
   </ItemGroup>
 </Project>

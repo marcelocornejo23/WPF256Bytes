@@ -77,7 +77,4 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (14,45,'Tipos de Devoluciones','AppDRO','ucCrud','cnCrudPDevOrderTypes','Crud','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (14,46,'Panel Grupos','AppDRO','ucCrud','cnCrudPPanelGroups','Crud','Varios')
 GO

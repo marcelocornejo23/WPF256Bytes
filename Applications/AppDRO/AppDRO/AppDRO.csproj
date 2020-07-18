@@ -133,7 +133,6 @@
     <Compile Include="CustomControls\AlfaBeta\cboDrugProducts.cs" />
     <Compile Include="CustomControls\AlfaBeta\cboProductDrugs.cs" />
     <Compile Include="CustomControls\Compras\cboCosts.cs" />
-    <Compile Include="CustomControls\Compras\cboPanelGroups.cs" />
     <Compile Include="CustomControls\Compras\cboPPriceList.cs" />
     <Compile Include="CustomControls\Compras\cboPTemplates.cs" />
     <Compile Include="CustomControls\Deudores\cboAccountsManagers.cs" />
@@ -145,7 +144,6 @@
     <Compile Include="CustomControls\Logistica\cboBoxes.cs" />
     <Compile Include="CustomControls\Logistica\cboBoxTypes.cs" />
     <Compile Include="CustomControls\Logistica\cboCarrierZones.cs" />
-    <Compile Include="CustomControls\Logistica\cboPanelGroups.cs" />
     <Compile Include="CustomControls\Logistica\cboSchedules.cs" />
     <Compile Include="CustomControls\Logistica\cboServiceTypes.cs" />
     <Compile Include="CustomControls\Productos\cboProdSerials.cs" />
@@ -159,10 +157,8 @@
     <Compile Include="CustomControls\Compras\cboPProductsLab.cs" />
     <Compile Include="CustomControls\Stock\cboIngs.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboEventGroups.cs" />
-    <Compile Include="CustomControls\Trazabilidad\cboPanelGroups.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboTransTypes.cs" />
     <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
-    <Compile Include="CustomControls\Ventas\cboPanelGroups.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSTemplates.cs" />
     <Compile Include="Reports\Acreedores\dsRepAcreedores.Designer.cs">
@@ -454,9 +450,6 @@
     <Compile Include="Views\Compras\Docs\cnDocsPQuoteRequest.xaml.cs">
       <DependentUpon>cnDocsPQuoteRequest.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Crud\cnCrudPPanelGroups.xaml.cs">
-      <DependentUpon>cnCrudPPanelGroups.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\Compras\Crud\cnCrudPPriceList.xaml.cs">
       <DependentUpon>cnCrudPPriceList.xaml</DependentUpon>
     </Compile>
@@ -513,9 +506,6 @@
     </Compile>
     <Compile Include="Views\Logistica\Crud\cnCrudDeliveryPerson.xaml.cs">
       <DependentUpon>cnCrudDeliveryPerson.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Logistica\Crud\cnCrudLPanelGroups.xaml.cs">
-      <DependentUpon>cnCrudLPanelGroups.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Logistica\Crud\cnCrudSchedules.xaml.cs">
       <DependentUpon>cnCrudSchedules.xaml</DependentUpon>
@@ -637,9 +627,6 @@
     <Compile Include="Views\Trazabilidad\Crud\cnCrudIncludeTypes.xaml.cs">
       <DependentUpon>cnCrudIncludeTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Trazabilidad\Crud\cnCrudTPanelGroups.xaml.cs">
-      <DependentUpon>cnCrudTPanelGroups.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsTransacInf.xaml.cs">
       <DependentUpon>cnRegsTransacInf.xaml</DependentUpon>
     </Compile>
@@ -669,9 +656,6 @@
     </Compile>
     <Compile Include="Views\Ventas\Crud\cnCrudSPriceList.xaml.cs">
       <DependentUpon>cnCrudSPriceList.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="Views\Ventas\Crud\cnCrudSPanelGroups.xaml.cs">
-      <DependentUpon>cnCrudSPanelGroups.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\cnDocsSInvProds.xaml.cs">
       <DependentUpon>cnDocsSInvProds.xaml</DependentUpon>
@@ -980,10 +964,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\Crud\cnCrudPPanelGroups.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Views\Compras\Crud\cnCrudPPriceList.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1059,10 +1039,6 @@
     <Page Include="Views\Logistica\Crud\cnCrudDeliveryPerson.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\Logistica\Crud\cnCrudLPanelGroups.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Logistica\Crud\cnCrudSchedules.xaml">
       <SubType>Designer</SubType>
@@ -1224,10 +1200,6 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Trazabilidad\Crud\cnCrudTPanelGroups.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Page Include="Views\Trazabilidad\Regs\cnRegsTransacInf.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1267,10 +1239,6 @@
     <Page Include="Views\Ventas\Crud\cnCrudSPriceList.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Views\Ventas\Crud\cnCrudSPanelGroups.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Deudores\cnDocsSInvProds.xaml">
       <Generator>MSBuild:Compile</Generator>

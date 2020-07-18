@@ -66,7 +66,6 @@
     <Compile Include="Compras\brPDevolutions.cs" />
     <Compile Include="Compras\brPDevOrders.cs" />
     <Compile Include="Compras\brPDevOrderTypes.cs" />
-    <Compile Include="Compras\brPanelGroups.cs" />
     <Compile Include="Compras\brPOrders.cs" />
     <Compile Include="Compras\brPPriceList.cs" />
     <Compile Include="Compras\brPPricesBase.cs" />
@@ -94,7 +93,6 @@
     <Compile Include="Logistica\brCarrierZones.cs" />
     <Compile Include="Logistica\brDeliveryPerson.cs" />
     <Compile Include="Logistica\brPackages.cs" />
-    <Compile Include="Logistica\brPanelGroups.cs" />
     <Compile Include="Logistica\brSchedules.cs" />
     <Compile Include="Logistica\brServiceTypes.cs" />
     <Compile Include="Logistica\brShipments.cs" />
@@ -135,13 +133,11 @@
     <Compile Include="Trazabilidad\brRegTransacAnn.cs" />
     <Compile Include="Trazabilidad\brRegTransacErr.cs" />
     <Compile Include="Trazabilidad\brIncludeTypes.cs" />
-    <Compile Include="Trazabilidad\brPanelGroups.cs" />
     <Compile Include="Trazabilidad\brRepTransacInf.cs" />
     <Compile Include="Vendedores\brBusinessAgents.cs" />
     <Compile Include="Vendedores\brBusinessAgentTypes.cs" />
     <Compile Include="Ventas\brRegSInvoices.cs" />
     <Compile Include="Ventas\brSDevOrderTypes.cs" />
-    <Compile Include="Ventas\brPanelGroups.cs" />
     <Compile Include="Ventas\brSInvoices.cs" />
     <Compile Include="Ventas\brSInvProds.cs" />
     <Compile Include="Ventas\brSProducts.cs" />

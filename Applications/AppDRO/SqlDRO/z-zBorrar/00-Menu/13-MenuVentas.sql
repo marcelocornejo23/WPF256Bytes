@@ -106,7 +106,4 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (13,95,'Ofertas Especiales','AppDRO','ucRegs','cnRegsSPriceOffers','Gear','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (13,96,'Panel Grupos','AppDRO','ucCrud','cnCrudSPanelGroups','Crud','Varios')
 GO

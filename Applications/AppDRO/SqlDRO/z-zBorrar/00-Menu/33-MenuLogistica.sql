@@ -60,7 +60,4 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (33,23,'Tipos de Cajas','AppDRO','ucCrud','cnCrudBoxTypes','BoxTypes','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (33,24,'Panel Grupos','AppDRO','ucCrud','cnCrudLPanelGroups','Crud','Varios')
 GO

@@ -60,9 +60,6 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (5,43,'Documentacion','AppERP','ucRegs','cnRegsPAdmDocTypes','Document2','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (5,49,'Panel Grupos','AppDRO','ucCrud','cnCrudAPanelGroups','Crud','Varios')
 GO
 
 Insert Into dbo.Menu

@@ -1,27 +1,4 @@
-﻿Delete From [log].[PanelGroups]
-Set Identity_Insert [log].[PanelGroups] On	
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (1,'VARIOS',1,99)
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (2,'REPARTO BOSCH',1,1)
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (3,'CORREO ARGENTINO',1,2)	
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (4,'SERVIJUR',1,3)	
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (5,'LOGISTICA ROSARIO',1,4)	
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (6,'TRANSPORTE SER',1,5)	
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (7,'DIRECTO',1,6)	
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (8,'INDIRECTO',1,7)	
-Insert Into [log].[PanelGroups]
-	(PanelGroupID,Name,Active,OrdNum) values (9,'CONTACTAR',1,8)	
-Set Identity_Insert [log].[PanelGroups] Off	
-GO
-
-Update [log].[CarrierZones] Set Active=0 From [log].[CarrierZones]
+﻿Update [log].[CarrierZones] Set Active=0 From [log].[CarrierZones]
 Delete From [log].[CarrierZones]
 DBCC CHECKIDENT ('[log].[CarrierZones]', RESEED, 0);
 Delete From [log].[Carriers]

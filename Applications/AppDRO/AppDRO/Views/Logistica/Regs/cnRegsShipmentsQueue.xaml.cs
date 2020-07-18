@@ -13,9 +13,9 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace AppDRO.Views.Logistica
+namespace AppDRO
 {
-    public partial class cnRegsShipmentsQueue : UserControl
+    public partial class cnRegsShipmentsQueue : Wpf256.cnRegs
     {
         public cnRegsShipmentsQueue()
         {
