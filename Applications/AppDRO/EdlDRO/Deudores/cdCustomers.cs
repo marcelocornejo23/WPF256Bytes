@@ -17,7 +17,6 @@ namespace EdlDRO
         private int _invtypeid;
         private int _smanagerid;
         private int _amanagerid;
-        private int _panelgroupid;
         #endregion
 
         #region Properties
@@ -60,11 +59,6 @@ namespace EdlDRO
         {
             get { return _amanagerid; }
             set { _amanagerid = value; RaisePropertyChanged("AManagerID"); }
-        }
-        public int PanelGroupID
-        {
-            get { return _panelgroupid; }
-            set { _panelgroupid = value; RaisePropertyChanged("PanelGroupID"); }
         }
         #endregion
 

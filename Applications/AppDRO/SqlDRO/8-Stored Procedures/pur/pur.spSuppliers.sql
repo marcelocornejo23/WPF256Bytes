@@ -211,7 +211,7 @@ Begin
 			cityid,cityname,citypostalcode,provcode,provincename,
 			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
 			vacations,VacationsDateIni,VacationsDateEnd,
-			invprod,invtypeid,atypeid,gln,glnactive,panelgroupid,
+			invprod,invtypeid,atypeid,gln,glnactive,
 			paytypeid,paytypename,paymethid,paymethname,daysexp,
 			gciatypeid,accdeuid,accdeuname,accacrid,accacrname'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
@@ -264,7 +264,7 @@ Begin
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,PanelGroupID,
+					IngBExcIni,IngBExcEnd,IngBExcPer,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
@@ -276,7 +276,7 @@ Begin
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
 					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,PanelGroupID,
+					IngBExcIni,IngBExcEnd,IngBExcPer,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
@@ -293,7 +293,7 @@ Begin
 						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),SuppPayID int,
-						AddressStreet varchar(80),PanelGroupID int,
+						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
@@ -374,7 +374,6 @@ Begin
 					VacationsDateEnd=x.VacationsDateEnd,
 					InvProd=x.InvProd,ATypeID=x.ATypeID,
 					Gln=x.Gln,GlnActive=x.GlnActive,
-					PanelGroupID=x.PanelGroupID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -389,7 +388,7 @@ Begin
 						AccDeuID char(7),AccAcrID char(7),
 						Cai char(14),CaiExp smalldatetime,BankID int,
 						BankAccount char(16),CBU char(22),
-						AddressStreet varchar(80),PanelGroupID int,
+						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,SuppPayID int,

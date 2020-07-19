@@ -381,8 +381,8 @@
     <Compile Include="Views\Logistica\Regs\cnRegsCarrierCoverage.xaml.cs">
       <DependentUpon>cnRegsCarrierCoverage.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Logistica\Regs\cnRegsShipmentsQueue.xaml.cs">
-      <DependentUpon>cnRegsShipmentsQueue.xaml</DependentUpon>
+    <Compile Include="Views\Logistica\Regs\cnRegsSchedulesQueue.xaml.cs">
+      <DependentUpon>cnRegsSchedulesQueue.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Logistica\Reps\cnRepsReEntries.xaml.cs">
       <DependentUpon>cnRepsReEntries.xaml</DependentUpon>
@@ -872,7 +872,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Logistica\Regs\cnRegsShipmentsQueue.xaml">
+    <Page Include="Views\Logistica\Regs\cnRegsSchedulesQueue.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -192,7 +192,7 @@
                         cntIsRequired="true" txtMaxLength="20"      
                         valBinding="True"      
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <dro:ccCboDCarriers Grid.Row="4" x:Name="DCarrierID" 
+                    <dro:ccCboDCarriers Grid.Row="4" x:Name="DCarrierZoneID" 
                         Key="Distribuidor:" cntTabOrder="5"
                         valBinding="true" 
                         valWidth="175"

@@ -26,7 +26,7 @@ namespace BrlDRO
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
-                    oEntity.DCarrierID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierID"]);
+                    oEntity.DCarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierZoneID"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -54,7 +54,7 @@ namespace BrlDRO
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
-                    oEntity.DCarrierID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierID"]);
+                    oEntity.DCarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierZoneID"]);
                     oEntity.DCarrierName = dr["DCarrierName"].ToString().Trim();
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
@@ -185,7 +185,7 @@ namespace BrlDRO
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.ShortName = dr["ShortName"].ToString().Trim();
-                    oEntity.DCarrierID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierID"]);
+                    oEntity.DCarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["DCarrierZoneID"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.AddressStreet = dr["AddressStreet"].ToString().Trim();
@@ -217,7 +217,6 @@ namespace BrlDRO
                     oEntity.ShipTxtSchema = Bdl256.fnHelper.ConvertToBool(dr["ShipTxtSchema"]);
                     oEntity.ShipTxtFixed = Bdl256.fnHelper.ConvertToBool(dr["ShipTxtFixed"]);
                     oEntity.ShipTxtSeparator = dr["ShipTxtSeparator"].ToString().Trim();
-                    oEntity.PanelGroupID = Bdl256.fnHelper.ConvertToInt32(dr["PanelGroupID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

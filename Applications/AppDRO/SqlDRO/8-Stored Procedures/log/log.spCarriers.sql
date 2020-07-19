@@ -18,7 +18,7 @@ Begin
 	Begin Try
 		Select a.CarrierZoneID,a.Name,a.Active,a.OrdNum,
 			a.CarrierID,CarrierName=isnull(b.Name,''),
-			b.OwnCarrier,b.DirDispatch,DCarrierID=isnull(b.DCarrierID,0),
+			b.OwnCarrier,b.DirDispatch,DCarrierZoneID=isnull(b.DCarrierZoneID,0),
 			a.DeliveryHour,a.PickupTime,a.ZonDefault,a.Consolidado,
 			a.Note,a.InvTypeID,a.CustomerID,
 			a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
@@ -122,12 +122,7 @@ End
 Return @Flag
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetCarriers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetCarriers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetCarriersDispatch]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetCarriersDispatch]
+
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspAddCrudCarriers]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspAddCrudCarriers]
@@ -145,63 +140,6 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCrudCarriers]
 GO
 
-
-Create Procedure [log].[uspGetCarriers]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,
-			a.DirDispatch,a.DCarrierID
-			From [log].[Carriers] a
-			Where a.Enabled=1
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Procedure [log].[uspGetCarriersDispatch]
-(
-	@Filter bit, @UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select a.CarrierID,a.Name,a.Active,a.OwnCarrier,a.DirDispatch,
-			a.DCarrierID,DCarrierName=isnull(c.Name,''),
-			Address=rtrim(a.AddressStreet)+
-			case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+
-			case when a.AddressFloor=0 then '' else ' Piso '+
-			Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
-			a.CityID,a.PostalCode,
-			CityName=isnull(b.Name,''),ProvCode=isnull(b.provcode,''),
-			a.PickupRequest
-			From [log].[Carriers] a
-			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-			Left Outer Join [log].[Carriers] c On a.DCarrierID=c.CarrierID
-			Where (@Filter=0 or a.CarrierID in (Select CarrierID From [log].[Packages]
-				Where StdID=' ' Group By CarrierID))
-				and a.Enabled=1
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
 
 Create Procedure [log].[uspAddCrudCarriers]
 (
@@ -221,23 +159,23 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [log].[Carriers]
-				(name,active,shortname,supplierid,dcarrierid,addressstreet,
+				(name,active,shortname,supplierid,dcarrierzoneid,addressstreet,
 				addressnumber,addressfloor,cityid,postalcode,contact,
 				schedule,phone,fax,email,note,
 				pickuptime,pickuprequest,shipfileemail,shipfileesp,
 				shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
 				shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-				panelgroupid,owncarrier,dirdispatch,CreUser)
-				Select name,Active,shortname,supplierid,dcarrierid,addressstreet,
+				owncarrier,dirdispatch,CreUser)
+				Select name,Active,shortname,supplierid,dcarrierzoneid,addressstreet,
 					addressnumber,addressfloor,cityid,postalcode,Contact,
 					schedule,phone,fax,email,note,
 					pickuptime,pickuprequest,shipfileemail,shipfileesp,
 					shipfiletxt,shipfilexls,shipfilepdf,shipfilezip,
 					shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-					panelgroupid,owncarrier,dirdispatch,@UserLog
+					owncarrier,dirdispatch,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,ShortName varchar(20),
-					SupplierID int,	DCarrierID int,AddressStreet varchar(80),
+					SupplierID int,	DCarrierZoneID int,AddressStreet varchar(80),
 					AddressFloor tinyint,AddressNumber varchar(10),
 					CityID int,PostalCode char(8),Contact varchar(200),
 					Schedule varchar(200),Phone varchar(200),
@@ -247,7 +185,7 @@ Begin
 					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
 					ShipFileZip bit,ShipTxtHeader bit,ShipTxtSchema bit,
 					ShipTxtFixed bit,ShipTxtSeparator char(1),
-					PanelGroupID tinyint,OwnCarrier bit,DirDispatch bit)
+					OwnCarrier bit,DirDispatch bit)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -288,13 +226,12 @@ Begin
 			Update [log].[Carriers]
 				Set name=x.name,Active=x.Active,shortname=x.shortname,
 					owncarrier=x.owncarrier,supplierid=x.supplierid,
-					dcarrierid=x.dcarrierid,addressstreet=x.addressstreet,
+					dcarrierzoneid=x.dcarrierzoneid,addressstreet=x.addressstreet,
 					addressnumber=x.addressnumber,
 					addressfloor=x.addressfloor,cityid=x.cityid,
 					postalcode=x.postalcode,contact=x.Contact,
 					schedule=x.schedule,phone=x.phone,fax=x.fax,
-					email=x.email,note=x.note,
-					panelgroupid=x.panelgroupid,dirdispatch=x.dirdispatch,
+					email=x.email,note=x.note,dirdispatch=x.dirdispatch,
 					pickuptime=x.pickuptime,pickuprequest=x.pickuprequest,
 					shipfileemail=x.shipfileemail,shipfileesp=x.shipfileesp,
 					shipfiletxt=x.shipfiletxt,shipfilexls=x.shipfilexls,
@@ -305,12 +242,12 @@ Begin
 				From [log].[Carriers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CarrierID int,Name varchar(50),Active bit,ShortName varchar(20),
-					SupplierID int,DCarrierID int,AddressStreet varchar(80),
+					SupplierID int,DCarrierZoneID int,AddressStreet varchar(80),
 					AddressFloor tinyint,AddressNumber varchar(10),
 					CityID int,PostalCode char(8),Contact varchar(200),
 					Schedule varchar(200),Phone varchar(200),
 					Fax varchar(200),Email varchar(200),Note varchar(250),
-					PanelGroupID tinyint,OwnCarrier bit,DirDispatch bit,
+					OwnCarrier bit,DirDispatch bit,
 					PickupTime char(5),PickupRequest bit,
 					ShipFileEmail varchar(250),ShipFileEsp bit,
 					ShipFileTxt bit,ShipFileXls bit,ShipFilePdf bit,
@@ -419,13 +356,12 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(700),@Sql varchar(1000)
 		Set @Source='[log].[vCarriers]'
 		Set @Columns='CarrierID,name,shortname,active,enabled,postalcode,
-			dcarrierid,supplierid,addressstreet,addressnumber,addressfloor,phone,
+			dcarrierzoneid,supplierid,addressstreet,addressnumber,addressfloor,phone,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			fax,email,contact,schedule,pickuptime,pickuprequest,note,
 			shipfileemail,shipfileesp,shipfiletxt,shipfilexls,shipfilepdf,
 			shipfilezip,shiptxtheader,shiptxtschema,shiptxtfixed,shiptxtseparator,
-			owncarrier,dirdispatch,panelgroupid,
-			upduser,upddate,creuser,credate' 
+			owncarrier,dirdispatch,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

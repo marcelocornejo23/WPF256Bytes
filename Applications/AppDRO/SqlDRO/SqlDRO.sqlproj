@@ -228,11 +228,12 @@
     <None Include="8-Stored Procedures\sto\sto.spProductBatchs.sql" />
     <None Include="z-DocsOperativos\33-sal.DispatchNotes.sql" />
     <None Include="8-Stored Procedures\log\log.spPackages.sql" />
-    <None Include="8-Stored Procedures\log\log.spXDestination.sql" />
     <None Include="8-Stored Procedures\log\log.spCarrierCovergage.sql" />
     <None Include="2-Tables\log\log.tbCarrierDelivery.sql" />
     <None Include="4-Triggers\log\log.trCarrierCoverage.sql" />
     <None Include="4-Triggers\log\log.trSchedules.sql" />
+    <None Include="8-Stored Procedures\log\log.spCarrierZones.sql" />
+    <None Include="8-Stored Procedures\log\log.spSchedulesDetail.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -892,5 +893,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\Validaciones\01-Control de Lotes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\Validaciones\log.spXDestination.sql" />
   </ItemGroup>
 </Project>

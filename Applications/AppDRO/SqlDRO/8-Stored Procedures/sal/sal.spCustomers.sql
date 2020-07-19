@@ -236,7 +236,7 @@ Begin
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,ownchecks,fce,
 			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
 			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename,paymethname,
-			invprod,invtypeid,notedel,smanagerid,amanagerid,atypeid,gln,glnactive,panelgroupid,
+			invprod,invtypeid,notedel,smanagerid,amanagerid,atypeid,gln,glnactive,
 			paytypeid,paytypename,paymethid,paymethname,daysexp,
 			accdeuid,accdeuname,accacrid,accacrname,
 			spersonid,persale,perpaid'			
@@ -294,7 +294,7 @@ Begin
 					VacationsDateIni,VacationsDateEnd,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
 					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
-					SManagerID,AManagerID,PanelGroupID,CreUser,PayTypeID)
+					SManagerID,AManagerID,CreUser,PayTypeID)
 				Select Name,Active,AdmDoc,CustTypeID,OwnChecks,FCE,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AddressStreet,
@@ -303,7 +303,7 @@ Begin
 					VacationsDateIni,VacationsDateEnd,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
 					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
-					SManagerID,AManagerID,PanelGroupID,@UserLog,0
+					SManagerID,AManagerID,@UserLog,0
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,TaxName varchar(50),
@@ -315,7 +315,7 @@ Begin
 						AddressNumber varchar(10),
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
-						PostalCode char(8),Email varchar(200),PanelGroupID int,
+						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),InvProd bit,
 						Contact varchar(200),Schedule varchar(200),
 						VacationsDateIni date,VacationsDateEnd date,
@@ -391,7 +391,7 @@ Begin
 					NoteInv=x.NoteInv,NoteDel=x.NoteDel,
 					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive,
 					SManagerID=x.SManagerID,AManagerID=x.AManagerID,
-					PanelGroupID=x.PanelGroupID,CustPayID=x.CustPayID,
+					CustPayID=x.CustPayID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -406,7 +406,7 @@ Begin
 						AddressNote varchar(200),CityID int,
 						OwnChecks bit,FCE bit,
 						PostalCode char(8),Email varchar(200),CustPayID int,
-						Phone varchar(200),Fax varchar(200),PanelGroupID int,
+						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
 						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
@@ -475,7 +475,7 @@ Begin
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
 					CustPayID=x.CustPayID,UpdUser=@UserLog,UpdDate=GETDATE(),
 					NoteDel=x.NoteDel,ATypeID=x.ATypeID,
-					Gln=x.Gln,GlnActive=x.GlnActive,PanelGroupID=x.PanelGroupID
+					Gln=x.Gln,GlnActive=x.GlnActive
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,
@@ -489,8 +489,7 @@ Begin
 						PostalCode char(8),Phone varchar(200),
 						VacationsDateIni date,VacationsDateEnd date,
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit,
-						PanelGroupID int) x
+						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
 		Commit Transaction

@@ -19,7 +19,7 @@ namespace EdlDRO
         public bool PickupRequest { get; set; }
 
         private int _carrierid;
-        private int _dcarrierid;
+        private int _dcarrierzoneid;
         private bool _owncarrier;
         private bool _dirdispatch;
         public int CarrierID
@@ -27,10 +27,10 @@ namespace EdlDRO
             get { return _carrierid; }
             set { _carrierid = value; RaisePropertyChanged("CarrierID");}
         }
-        public int DCarrierID
+        public int DCarrierZoneID
         {
-            get { return _dcarrierid; }
-            set { _dcarrierid = value; RaisePropertyChanged("DCarrierID"); }
+            get { return _dcarrierzoneid; }
+            set { _dcarrierzoneid = value; RaisePropertyChanged("DCarrierZoneID"); }
         }
         public bool OwnCarrier
         {
@@ -59,7 +59,7 @@ namespace EdlDRO
                     retval = "R";
                 else
                 {
-                    if (_dcarrierid != 0)
+                    if (_dcarrierzoneid != 0)
                     {
                         retval = "O";
                     }
@@ -89,7 +89,7 @@ namespace EdlDRO
             get
             {
                 bool retval = false;
-                if (_dcarrierid != 0)
+                if (_dcarrierzoneid != 0)
                     retval = true;
                 return retval;
             }
@@ -105,7 +105,7 @@ namespace EdlDRO
         private string _shortname;
         private bool? _active;
         private bool? _enabled;
-        private int _dcarrierid;
+        private int _dcarrierzoneid;
         private int _supplierid;
         private int _cityid;
         private string _postalcode;
@@ -138,8 +138,6 @@ namespace EdlDRO
         private bool? _shiptxtschema;
         private bool? _shiptxtfixed;
         private string _shiptxtseparator;
-
-        private int _panelgroupid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int CarrierID
@@ -185,10 +183,10 @@ namespace EdlDRO
             get { return _supplierid; }
             set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
         }
-        public int DCarrierID
+        public int DCarrierZoneID
         {
-            get { return _dcarrierid; }
-            set { _dcarrierid = value; RaisePropertyChanged("DCarrierID"); }
+            get { return _dcarrierzoneid; }
+            set { _dcarrierzoneid = value; RaisePropertyChanged("DCarrierZoneID"); }
         }
         public string AddressStreet
         {
@@ -335,12 +333,6 @@ namespace EdlDRO
         {
             get { return _shiptxtseparator; }
             set { _shiptxtseparator = value; RaisePropertyChanged("ShipTxtSeparator"); }
-        }
-
-        public int PanelGroupID
-        {
-            get { return _panelgroupid; }
-            set { _panelgroupid = value; RaisePropertyChanged("PanelGroupID"); }
         }
     }
     #endregion

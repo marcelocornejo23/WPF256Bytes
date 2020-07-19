@@ -136,10 +136,10 @@ Begin
 				End
 
 			Insert Into [log].[Shipments]
-				(CarrierID,CarrierZoneID,DPersonID,DCarrierID,PackID,UpdUser)
-				Select CarrierID,CarrierZoneID,DPersonID,DCarrierID,@PackID,@UserLog
+				(CarrierID,CarrierZoneID,DPersonID,DCarrierZoneID,PackID,UpdUser)
+				Select CarrierID,CarrierZoneID,DPersonID,DCarrierZoneID,@PackID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (CarrierID int,CarrierZoneID int,DPersonID int,DCarrierID int)
+					With (CarrierID int,CarrierZoneID int,DPersonID int,DCarrierZoneID int)
 			Declare @ShipID int=(Select Scope_Identity())
 			Set @RetVal=Right('0000000000'+Convert(varchar(10),@ShipID),10)+
 						Right('0000000000'+Convert(varchar(10),@PackID),10)

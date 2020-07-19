@@ -31,7 +31,7 @@ GO
 
 
 Update [log].[Carriers] 
-	Set DCarrierID=case when CarrierID in (6,7,11,12,15,16) then 29 else 0 end,
+	Set DCarrierZoneID=case when CarrierID in (6,7,11,12,15,16) then 29 else 0 end,
 		CityID=case when CityID=0 then 11468 else CityID end
 	From [log].[Carriers] 
 Update [log].[Carriers] 
@@ -45,9 +45,9 @@ GO
 Delete From [log].[CarrierZones] Where CarrierID=29 and ZonDefault=0
 Insert Into [log].[CarrierZones]
 	(CarrierID,Name,Active,ZonDefault,PickupTime) 
-	Select a.DCarrierID,a.Name,1,0,b.PickupTime
+	Select a.DCarrierZoneID,a.Name,1,0,b.PickupTime
 		From [log].[Carriers] a
-		Left Outer Join [log].[Carriers] b On a.DCarrierID=b.CarrierID
+		Left Outer Join [log].[Carriers] b On a.DCarrierZoneID=b.CarrierID
 		Where a.CarrierID in (6,7)
 Insert Into [log].[CarrierZones]
 	(CarrierID,Name,Active,ZonDefault,PickupTime) 
@@ -56,7 +56,7 @@ Insert Into [log].[CarrierZonesDetail]
 	(CarrierZoneID,ProvinceID,CityID,LogType,LogAgentID)
 	Select b.CarrierZoneID,a.ProvinceID,a.CityID,'T',a.CarrierID
 		From [log].[vCarriers] a
-		Left Outer Join [log].[CarrierZones] b On a.DCarrierID=b.CarrierID
+		Left Outer Join [log].[CarrierZones] b On a.DCarrierZoneID=b.CarrierID
 			and rtrim(a.Name)=rtrim(b.Name)
 		Where a.CarrierID in (6,7)
 Insert Into [log].[CarrierZonesDetail]

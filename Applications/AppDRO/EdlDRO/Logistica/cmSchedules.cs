@@ -5,13 +5,27 @@ using System.Text;
 
 namespace EdlDRO
 {
+    #region enSchedule
     public class enSchedule
     {
         public int ScheduleID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
+        public bool DMon { get; set; }
+        public bool DTue { get; set; }
+        public bool DWed { get; set; }
+        public bool DThu { get; set; }
+        public bool DFri { get; set; }
+        public bool DSat { get; set; }
+        public bool CDay { get; set; }
+        public bool CFri { get; set; }
+        public bool CSat { get; set; }
+        public string HourIni { get; set; }
+        public string HourEnd { get; set; }
     }
+    #endregion
 
+    #region cmSchedule
     public class cmSchedule : Edl256.cmCRUD
     {
         private int _scheduleid;
@@ -24,8 +38,8 @@ namespace EdlDRO
         private bool? _dthu;
         private bool? _dfri;
         private bool? _dsat;
-        private string _hourini;
-        private string _hourend;
+        private string _hourini="";
+        private string _hourend="";
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int ScheduleID
@@ -102,4 +116,98 @@ namespace EdlDRO
             set { _hourend = value; RaisePropertyChanged("HourEnd"); }
         }
     }
+    #endregion
+
+    #region dgScheduleDetail
+    public class dgScheduleDetail : Edl256.dgRow
+    {
+        public int CarrierID { get; set; }
+        public string CarrierName { get; set; }
+        public string CarrierZoneName { get; set; }
+        public int DCarrierID { get; set; }
+        public string DCarrierName { get; set; }
+        public int DCarrierZoneID { get; set; }
+        public string DCarrierZoneName { get; set; }
+        public string PickupTime { get; set; }
+
+        #region Fields
+        private bool _active;
+        #endregion
+
+        #region Properties
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        private int _carrierzoneid;
+        private bool _cold;
+        public int CarrierZoneID
+        {
+            get { return _carrierzoneid; }
+            set
+            {
+                _carrierzoneid = value;
+                RaisePropertyChanged("CarrierZoneID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public bool Cold
+        {
+            get { return _cold; }
+            set
+            {
+                _cold = value;
+                RaisePropertyChanged("Cold");
+                RaisePropertyChanged("UniqueID");
+                RaisePropertyChanged("Flag");
+            }
+        }
+
+        public override string UniqueID
+        {
+            get
+            {
+                return CarrierZoneID.ToString() + "*" + (Cold ? "1" : "0");
+            }
+
+        }
+        public string Flag
+        {
+            get { return Cold ? "gray" : ""; }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region cmScheduleQueue
+    public class cmScheduleQueue : cmSchedule
+    {
+        public Edl256.FullObservableCollection<dgScheduleDetail> Detail = new Edl256.FullObservableCollection<dgScheduleDetail>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Detail != null) Detail.Clear();
+        }
+        #endregion
+
+        #region DropItemList
+        public override void DropItemList(Edl256.dgRow oRow, int prevIndex, int currIndex)
+        {
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgScheduleDetail":
+                    Detail.RemoveAt(prevIndex);
+                    Detail.Insert(currIndex, (dgScheduleDetail)oRow);
+                    break;
+            }
+        }
+        #endregion
+    }
+    #endregion
 }

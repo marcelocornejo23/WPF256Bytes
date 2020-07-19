@@ -27,7 +27,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select ScheduleID,Name,Active
+		Select ScheduleID,Name,Active,
+			DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd
 			From [log].[Schedules]
 			Where Enabled=1
 	End Try

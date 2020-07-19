@@ -14,7 +14,6 @@ namespace EdlDRO
         private bool? _glnactive;
         private bool? _invprod;
         private int _invtypeid;
-        private int _panelgroupid;
         #endregion
 
         #region Properties
@@ -42,11 +41,6 @@ namespace EdlDRO
         {
             get { return _invtypeid; }
             set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
-        }
-        public int PanelGroupID
-        {
-            get { return _panelgroupid; }
-            set { _panelgroupid = value; RaisePropertyChanged("PanelGroupID"); }
         }
         #endregion
 

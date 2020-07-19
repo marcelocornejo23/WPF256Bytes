@@ -46,7 +46,7 @@ As
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),a.VacationsDateEnd,112)
 			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
 		a.NoteInv,a.CustPayID,CustPayName=isnull(c.Name,''),
-		a.InvProd,a.PanelGroupID,a.NoteDel,
+		a.InvProd,a.NoteDel,
 		a.ATypeID,a.Gln,a.GlnActive,a.SManagerID,a.AManagerID,
 		InvTypeID=isnull(z.InvTypeID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),

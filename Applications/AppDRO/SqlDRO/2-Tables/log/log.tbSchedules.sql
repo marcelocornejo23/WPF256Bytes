@@ -93,6 +93,8 @@ CREATE TABLE [log].[SchedulesDetail](
 	[Cold] [bit] NOT NULL,
 	[OrdNum] [tinyint] NOT NULL,
 	[Active] [dbo].[Active],
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_log.SchedulesDetail] PRIMARY KEY CLUSTERED 
 ([ScheduleID] ASC, [CarrierZoneID] ASC, [Cold] ASC

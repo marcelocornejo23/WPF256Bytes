@@ -86,7 +86,6 @@ CREATE TABLE [pur].[Suppliers](
 	[GlnActive] [dbo].[Active] NOT NULL,
 	[Discount3] [smallmoney] NOT NULL Default(0),
 	[Discount4] [smallmoney] NOT NULL Default(0),
-	[PanelGroupID] [gen].[PanelGroupID] NOT NULL DEFAULT(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.Suppliers] PRIMARY KEY CLUSTERED 
 ([SupplierID] ASC

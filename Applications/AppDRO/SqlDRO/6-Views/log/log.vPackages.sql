@@ -15,7 +15,7 @@ As
 		ServiceCode=case when d.ServiceCode is not null 
 			then d.ServiceCode else c.ServiceCode end,
 		a.ShipTypeID,ShipTypeName=e.Name,
-		b.DCarrierID,DCarrierName=isnull(g.Name,''),
+		b.DCarrierZoneID,DCarrierName=isnull(h.Name,''),
 		a.EntityName,a.LogAgentID,a.LogAgentName,
 		f.ProvinceID,f.ProvCode,f.ProvinceName,CityName=f.Name,
 		a.Address,a.PostalCode,a.AddressNote,
@@ -28,5 +28,6 @@ As
 			and a.ServiceTypeID=d.ServiceTypeID
 		Left Outer Join [log].[ShipTypes] e On a.ShipTypeID=e.ShipTypeID
 		Left Outer Join [gen].[vCities] f On a.CityID=f.CityID
-		Left Outer Join [log].[Carriers] g On b.DCarrierID=g.CarrierID
+		Left Outer Join [log].[CarrierZones] g On b.DCarrierZoneID=g.CarrierZoneID
+		Left Outer Join [log].[Carriers] h On g.CarrierID=h.CarrierID
 GO

@@ -67,7 +67,6 @@ CREATE TABLE [sal].[Customers](
 	[ATypeID] [snt].[ATypeID] NOT NULL Default(0),
 	[Gln] [snt].[Gln] NOT NULL,
 	[GlnActive] [dbo].[Active] NOT NULL,
-	[PanelGroupID] [gen].[PanelGroupID] NOT NULL DEFAULT(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.Customers] PRIMARY KEY CLUSTERED 
 ([CustomerID] ASC

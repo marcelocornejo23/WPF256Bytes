@@ -231,7 +231,6 @@ namespace BrlDRO
                     oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
                     oEntity.Gln = dr["Gln"].ToString().Trim();
                     oEntity.GlnActive = Bdl256.fnHelper.ConvertToBoolean(dr["GlnActive"]);
-                    oEntity.PanelGroupID = Bdl256.fnHelper.ConvertToInt32(dr["PanelGroupID"]);
                     oEntities.Add(oEntity);
                 }
             }

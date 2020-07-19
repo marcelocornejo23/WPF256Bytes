@@ -8,5 +8,4 @@ CREATE TYPE [gen].[ColdType] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[PrepType] FROM [tinyint] NOT NULL
 CREATE TYPE [gen].[FileName] FROM [varchar](50) NOT NULL
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[gen].[FileName]' , @futureonly='futureonly'
-CREATE TYPE [gen].[PanelGroupID] FROM [tinyint] NOT NULL
 GO

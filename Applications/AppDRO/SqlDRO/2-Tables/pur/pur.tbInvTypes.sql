@@ -8,7 +8,6 @@ CREATE TABLE [pur].[InvTypes](
 	[Name] [char](30) NOT NULL,
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
-	[PanelGroupID] [gen].[PanelGroupID] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

@@ -62,7 +62,7 @@
                 valBinding="true" cntIsRequired="true" 
                 valWidth="200" cntMargin="260,0,0,0" 
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-            <dro:ccCboDispatchDCarriers Grid.Row="1" x:Name="DCarrierID" 
+            <dro:ccCboDispatchDCarriers Grid.Row="1" x:Name="DCarrierZoneID" 
                 Key="Transporte:" lblWidth="70"
                 valBinding="true"
                 valWidth="170" cntMargin="565,0,0,0" 

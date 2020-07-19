@@ -74,15 +74,15 @@ Insert Into log.Packages
 	(CarrierID,UpdDate,ServiceTypeID,ShipTypeID,Priority,Boxes,EntityName,
 		LogAgentID,LogAgentName,Address,CityID,PostalCode,AddressNote,
 		DeliveryPayment,NotDispatch,ColdType,LargeVolumes)
-	Select CarrierID=b.DCarrierID,UpdDate=Convert(varchar(8),a.UpdDate,112),
+	Select CarrierID=b.DCarrierZoneID,UpdDate=Convert(varchar(8),a.UpdDate,112),
 		ServiceTypeID=1,ShipTypeID=9,Priority=2,Boxes=3,EntityName=b.Name,
 		LogAgentID=b.CarrierID,LogAgentName=b.Name,
 		Address=rtrim(b.AddressStreet)+b.AddressNumber,b.CityID,b.PostalCode,
 		AddressNote='',a.DeliveryPayment,a.NotDispatch,a.ColdType,a.LargeVolumes
 		From log.Packages a
 		Left Outer Join log.Carriers b On a.CarrierID=b.CarrierID
-		Where b.DCarrierID<>0 and a.UpdDate<'20170101'
-		Group By b.DCarrierID,Convert(varchar(8),a.UpdDate,112),
+		Where b.DCarrierZoneID<>0 and a.UpdDate<'20170101'
+		Group By b.DCarrierZoneID,Convert(varchar(8),a.UpdDate,112),
 			b.CarrierID,b.Name,b.AddressStreet,b.AddressNumber,
 			b.CityID,b.PostalCode,a.DeliveryPayment,a.NotDispatch,
 			a.ColdType,a.LargeVolumes
@@ -108,7 +108,7 @@ Insert Into log.Shipments
 					and d.CityID=0 and d.LogAgentID=0))
 		Left Outer Join [log].[CarrierZones] e On a.CarrierID=e.CarrierID
 			and e.ZonDefault=1 		
-		Where b.DCarrierID=0 and a.UpdDate<'20170101'
+		Where b.DCarrierZoneID=0 and a.UpdDate<'20170101'
 		Group By a.CarrierID,Convert(varchar(8),a.UpdDate,112),
 			d.CarrierZoneID,e.CarrierZoneID
 GO
@@ -138,19 +138,19 @@ Insert Into log.ShipmentsBoxes
 			and z.CarrierZoneID=case when d.CarrierZoneID 
 			is not null then d.CarrierZoneID when e.CarrierZoneID 
 			is not null then e.CarrierZoneID else 0 end
-		Where b.DCarrierID=0 and a.UpdDate<'20170101'
+		Where b.DCarrierZoneID=0 and a.UpdDate<'20170101'
 		Order By z.ShipID,a.PackID
 GO
 
 Select count(a.packid),sum(a.boxes)
 		From log.Packages a
 		Left Outer Join log.Carriers b On a.CarrierID=b.CarrierID
-		Where b.DCarrierID<>0 and a.UpdDate<'20170101'
+		Where b.DCarrierZoneID<>0 and a.UpdDate<'20170101'
 
 Select count(a.packid),sum(a.boxes)
 	From log.Packages a
 	Left Outer Join log.Carriers b On a.CarrierID=b.CarrierID
-	Where b.DCarrierID=0 and a.UpdDate<'20170101'
+	Where b.DCarrierZoneID=0 and a.UpdDate<'20170101'
 select * from log.shipments 
 select * from log.ShipmentsBoxes
 select * from log.Packages where packid=19045

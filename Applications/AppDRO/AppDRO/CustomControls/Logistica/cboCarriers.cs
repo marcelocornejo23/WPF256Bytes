@@ -84,7 +84,7 @@ namespace AppDRO
                 {
                     foreach (EdlDRO.enCarrier oEntity in oEntities.OrderBy(x => x.Name))
                     {
-                        if (oEntity.DCarrierID == 0 & oEntity.Active)
+                        if (oEntity.DCarrierZoneID == 0 & oEntity.Active)
                         {
                             val._oItems.Add(new Edl256.edComboBox()
                             {
@@ -169,7 +169,7 @@ namespace AppDRO
                 if (val != null)
                 {
                     foreach (EdlDRO.enCarrier oEntity in oEntities.OrderByDescending(x => x.OwnCarrier).ThenByDescending(x => x.PreDispatch).
-                        ThenBy(x => x.DirDispatch).ThenBy(x => x.NotDispatch).ThenBy(x => x.Name).Where(x => x.DCarrierID == 0 & x.Active))
+                        ThenBy(x => x.DirDispatch).ThenBy(x => x.NotDispatch).ThenBy(x => x.Name).Where(x => x.DCarrierZoneID == 0 & x.Active))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -238,7 +238,7 @@ namespace AppDRO
             if (Index > -1)
             {
                 oEntity.Name = EntityID == 0 ? "" : val._oItems[Index].Name.ToString();
-                oEntity.DCarrierID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[Index].ValStr1.ToString());
+                oEntity.DCarrierZoneID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[Index].ValStr1.ToString());
                 oEntity.DCarrierName = EntityID == 0 ? "" : val._oItems[Index].ValStr2.ToString();
                 oEntity.Address = EntityID == 0 ? "" : val._oItems[Index].ValStr3.ToString();
                 oEntity.PostalCode = EntityID == 0 ? "" : val._oItems[Index].ValStr4.ToString();
@@ -271,7 +271,7 @@ namespace AppDRO
                             IdInt = oEntity.CarrierID,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.Name.ToString(),
-                            ValStr1 = oEntity.DCarrierID.ToString(),
+                            ValStr1 = oEntity.DCarrierZoneID.ToString(),
                             ValStr2 = oEntity.DCarrierName.ToString(),
                             ValStr3 = oEntity.Address,
                             ValStr4 = oEntity.PostalCode,

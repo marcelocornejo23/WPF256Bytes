@@ -251,7 +251,6 @@ namespace BrlDRO
                     oEntity.NoteDel = dr["NoteDel"].ToString().Trim();
                     oEntity.SManagerID = Bdl256.fnHelper.ConvertToInt32(dr["SManagerID"]);
                     oEntity.AManagerID = Bdl256.fnHelper.ConvertToInt32(dr["AManagerID"]);
-                    oEntity.PanelGroupID = Bdl256.fnHelper.ConvertToInt32(dr["PanelGroupID"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -719,7 +718,6 @@ namespace BrlDRO
                     oEntity.NoteDel = dr["NoteDel"].ToString().Trim();
                     oEntity.SManagerID = Bdl256.fnHelper.ConvertToInt32(dr["SManagerID"]);
                     oEntity.AManagerID = Bdl256.fnHelper.ConvertToInt32(dr["AManagerID"]);
-                    oEntity.PanelGroupID = Bdl256.fnHelper.ConvertToInt32(dr["PanelGroupID"]);
 
                     #region FacCommercials
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);

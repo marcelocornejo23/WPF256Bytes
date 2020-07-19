@@ -84,7 +84,7 @@ namespace EdlDRO
         #region Properties
         private int _scarrierid;
         private int _scarrierzoneid;
-        private int _dcarrierid;
+        private int _dcarrierzoneid;
         private string _dcarriername;
         private int _copies;
         private string _printerdoc;
@@ -109,10 +109,10 @@ namespace EdlDRO
                 CarrierZoneID = value;
             }
         }
-        public int DCarrierID
+        public int DCarrierZoneID
         {
-            get { return _dcarrierid; }
-            set { _dcarrierid = value; RaisePropertyChanged("DCarrierID"); }
+            get { return _dcarrierzoneid; }
+            set { _dcarrierzoneid = value; RaisePropertyChanged("DCarrierZoneID"); }
         }
         public string DCarrierName
         {

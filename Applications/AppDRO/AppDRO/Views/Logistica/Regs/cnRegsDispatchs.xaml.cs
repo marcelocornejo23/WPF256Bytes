@@ -59,7 +59,7 @@ namespace AppDRO
                 SCarrierZoneID.IsEnabled = false;
                 CarrierID.IsEnabled = false;
                 CarrierZoneID.IsEnabled = false;
-                DCarrierID.IsEnabled = false;
+                DCarrierZoneID.IsEnabled = false;
                 DPersonID.IsEnabled = false;
                 btnSearch.IsEnabled = false;
                 dtgPackagesBoxCod.IsEnabled = false;
@@ -97,7 +97,7 @@ namespace AppDRO
                     if (obj.SumPacFal > 0 & obj.CarrierID != 999)
                         RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
                 }
-                if ((String.IsNullOrEmpty(RetVal) || RetVal.Substring(0, 1) == "*") && obj.DCarrierID != 0)
+                if ((String.IsNullOrEmpty(RetVal) || RetVal.Substring(0, 1) == "*") && obj.DCarrierZoneID != 0)
                 {
                     if (obj.Boxes == 0)
                     {
@@ -181,9 +181,9 @@ namespace AppDRO
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             CarrierID.SetIndex(obj.CarrierID);
-            obj.DCarrierID = CarrierID.oEntity.DCarrierID;
+            obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
             obj.DCarrierName = CarrierID.oEntity.DCarrierName;
-            DCarrierID.SetIndex(obj.DCarrierID);
+            DCarrierZoneID.SetIndex(obj.DCarrierZoneID);
             SCarrierZoneID.UpdList(obj.Package.LogAgentID, true);
             SCarrierZoneID.IsEnabled = true;
             if (obj.SCarrierID == 999)
@@ -220,11 +220,11 @@ namespace AppDRO
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            obj.DCarrierID = CarrierID.oEntity.DCarrierID;
-            if (obj.DCarrierID != 0)
+            obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
+            if (obj.DCarrierZoneID != 0)
             {
                 obj.Package.ShipTypeID = 9; // predespacho a comisionistas
-                obj.Package.CarrierID = CarrierID.oEntity.DCarrierID;
+                obj.Package.CarrierID = CarrierID.oEntity.DCarrierZoneID;
                 obj.Package.CarrierName = CarrierID.oEntity.DCarrierName;
                 obj.Package.LogAgentID = CarrierID.oEntity.CarrierID;
                 obj.Package.LogAgentName = CarrierID.oEntity.Name;
@@ -255,11 +255,11 @@ namespace AppDRO
             bool DeliveryPerson = obj.OwnCarrier ? true : obj.PreDispatch ? false : obj.DirDispatch ? false : true;
             DPersonID.IsEnabled = DeliveryPerson;
             DPersonID.cntIsRequiredChanged(DeliveryPerson);
-            DPersonID.Visibility = obj.DCarrierID != 0 ? Visibility.Collapsed : Visibility.Visible;
-            DCarrierName.Visibility = obj.DCarrierID != 0 ? Visibility.Visible : Visibility.Collapsed;
-            DCarrierID.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
-            PrinterLab.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
-            Boxes.cntIsRequiredChanged(obj.DCarrierID != 0 ? true : false);
+            DPersonID.Visibility = obj.DCarrierZoneID != 0 ? Visibility.Collapsed : Visibility.Visible;
+            DCarrierName.Visibility = obj.DCarrierZoneID != 0 ? Visibility.Visible : Visibility.Collapsed;
+            DCarrierZoneID.cntIsRequiredChanged(obj.DCarrierZoneID != 0 ? true : false);
+            PrinterLab.cntIsRequiredChanged(obj.DCarrierZoneID != 0 ? true : false);
+            Boxes.cntIsRequiredChanged(obj.DCarrierZoneID != 0 ? true : false);
         }
         #endregion
 
@@ -287,14 +287,14 @@ namespace AppDRO
                         {
                             CarrierID.IsEnabled = true;
                             CarrierZoneID.IsEnabled = true;
-                            DCarrierID.IsEnabled = obj.DCarrierID != 0 ? true : false;
+                            DCarrierZoneID.IsEnabled = obj.DCarrierZoneID != 0 ? true : false;
                         }
                         dtgPackagesBoxCod.IsEnabled = true;
                         dtgPackagesBoxCod.SelectedIndex = 0;
                         PrinterDoc.IsEnabled = true;
                         Copies.IsEnabled = true;
-                        PrinterLab.IsEnabled = obj.DCarrierID != 0 ? true : false; ;
-                        Boxes.IsEnabled = obj.DCarrierID != 0 ? true : false;
+                        PrinterLab.IsEnabled = obj.DCarrierZoneID != 0 ? true : false; ;
+                        Boxes.IsEnabled = obj.DCarrierZoneID != 0 ? true : false;
                         btnPanel.IsEnabled = true;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();

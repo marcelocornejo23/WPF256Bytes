@@ -13,6 +13,42 @@ namespace AppDRO
 {
     public class ccCboSchedules : Wpf256.CustomControls.ccLblComboBox
     {
+        public EdlDRO.enSchedule oEntity = new EdlDRO.enSchedule();
+
+        #region ValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboSchedules));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+            oEntity.ScheduleID = EntityID;
+            int Index = val.SelectedIndex - val.FirstItem;
+            if (Index > -1)
+            {
+                oEntity.Name = EntityID == 0 ? "" : val._oItems[Index].Name.ToString();
+                oEntity.DMon = EntityID == 0 ? false : val._oItems[Index].ValLog0;
+                oEntity.DTue = EntityID == 0 ? false : val._oItems[Index].ValLog1;
+                oEntity.DWed = EntityID == 0 ? false : val._oItems[Index].ValLog2;
+                oEntity.DThu = EntityID == 0 ? false : val._oItems[Index].ValLog3;
+                oEntity.DFri = EntityID == 0 ? false : val._oItems[Index].ValLog4;
+                oEntity.DSat = EntityID == 0 ? false : val._oItems[Index].ValLog5;
+                oEntity.CDay = EntityID == 0 ? false : val._oItems[Index].ValLog6;
+                oEntity.CFri = EntityID == 0 ? false : val._oItems[Index].ValLog7;
+                oEntity.CSat = EntityID == 0 ? false : val._oItems[Index].ValLog8;
+                oEntity.HourIni = EntityID == 0 ? "" : val._oItems[Index].ValStr0.ToString();
+                oEntity.HourEnd = EntityID == 0 ? "" : val._oItems[Index].ValStr1.ToString();
+            }
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
@@ -30,6 +66,17 @@ namespace AppDRO
                             IdInt = oEntity.ScheduleID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
+                            ValLog0 = oEntity.DMon,
+                            ValLog1 = oEntity.DThu,
+                            ValLog2 = oEntity.DWed,
+                            ValLog3 = oEntity.DThu,
+                            ValLog4 = oEntity.DFri,
+                            ValLog5 = oEntity.DSat,
+                            ValLog6 = oEntity.CDay,
+                            ValLog7 = oEntity.CFri,
+                            ValLog8 = oEntity.CSat,
+                            ValStr0 = oEntity.HourIni,
+                            ValStr1 = oEntity.HourEnd
                         });
                     }
                 }
