@@ -105,7 +105,7 @@
                 <Setter Property="Background" Value="Red" />
                 <Setter Property="Foreground" Value="Red"/>
             </DataTrigger>
-            <DataTrigger Binding="{Binding Flag2}" Value="blue">
+            <DataTrigger Binding="{Binding Flag}" Value="blue">
                 <Setter Property="Background" Value="Blue" />
                 <Setter Property="Foreground" Value="Blue"/>
             </DataTrigger>

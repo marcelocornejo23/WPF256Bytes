@@ -177,7 +177,7 @@ namespace EdlDRO
         }
         public string Flag
         {
-            get { return Cold ? "gray" : ""; }
+            get { return Cold ? "blue" : ""; }
         }
         #endregion
     }
