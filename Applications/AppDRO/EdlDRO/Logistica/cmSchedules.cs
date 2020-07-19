@@ -121,20 +121,109 @@ namespace EdlDRO
     #region dgScheduleDetail
     public class dgScheduleDetail : Edl256.dgRow
     {
-        public int CarrierID { get; set; }
         public string CarrierName { get; set; }
         public string CarrierZoneName { get; set; }
         public int DCarrierID { get; set; }
         public string DCarrierName { get; set; }
-        public int DCarrierZoneID { get; set; }
         public string DCarrierZoneName { get; set; }
         public string PickupTime { get; set; }
 
         #region Fields
+        private int _carrierid;
+        private int _dcarrierzoneid;
         private bool _active;
-        #endregion
+        private bool _owncarrier;
+        private bool _dirdispatch;
 
-        #region Properties
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set
+            {
+                _carrierid = value;
+                RaisePropertyChanged("CarrierID");
+                RaisePropertyChanged("Flag1");
+            }
+        }
+        public int DCarrierZoneID
+        {
+            get { return _dcarrierzoneid; }
+            set
+            {
+                _dcarrierzoneid = value;
+                RaisePropertyChanged("CarrierZoneID");
+                RaisePropertyChanged("Flag1");
+            }
+        }
+        public bool OwnCarrier
+        {
+            get { return _owncarrier; }
+            set
+            {
+                _owncarrier = value;
+                RaisePropertyChanged("OwnCarrier");
+                RaisePropertyChanged("Flag1");
+            }
+        }
+        public bool DirDispatch
+        {
+            get { return _dirdispatch; }
+            set
+            {
+                _dirdispatch = value;
+                RaisePropertyChanged("DirDispatch");
+                RaisePropertyChanged("Flag1");
+            }
+        }
+        public string Flag1
+        {
+            get
+            {
+                string retval = "";
+                if (_owncarrier)
+                    retval = "red";
+                else
+                {
+                    if (_dcarrierzoneid != 0)
+                    {
+                        retval = "orange";
+                    }
+                    else
+                    {
+                        if (_carrierid == 0 || _carrierid == 999)
+                            retval = "gray";
+                        else
+                            retval = _dirdispatch ? "green" : "yellow";
+                    }
+                }
+                return retval;
+            }
+        }
+
+        public string Description
+        {
+            get
+            {
+                string retval = "";
+                if (_owncarrier)
+                    retval = "PROPIO";
+                else
+                {
+                    if (_dcarrierzoneid != 0)
+                    {
+                        retval = "REDESPACHO";
+                    }
+                    else
+                    {
+                        if (_carrierid == 0 || _carrierid == 999)
+                            retval = "D";
+                        else
+                            retval = _dirdispatch ? "DIRECTO" : "INDIRECTO";
+                    }
+                }
+                return retval;
+            }
+        }
         public bool Active
         {
             get { return _active; }
@@ -163,7 +252,7 @@ namespace EdlDRO
                 _cold = value;
                 RaisePropertyChanged("Cold");
                 RaisePropertyChanged("UniqueID");
-                RaisePropertyChanged("Flag");
+                RaisePropertyChanged("Flag2");
             }
         }
 
@@ -175,7 +264,7 @@ namespace EdlDRO
             }
 
         }
-        public string Flag
+        public string Flag2
         {
             get { return Cold ? "blue" : ""; }
         }

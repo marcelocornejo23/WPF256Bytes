@@ -100,14 +100,28 @@ namespace AppDRO
         private void ScheduleID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmScheduleQueue obj = (EdlDRO.cmScheduleQueue)_oEntContext;
-            obj.DMon = ScheduleID.oEntity.DMon;
-            obj.DTue = ScheduleID.oEntity.DTue;
-            obj.DWed = ScheduleID.oEntity.DWed;
-            obj.DThu = ScheduleID.oEntity.DThu;
-            obj.DFri = ScheduleID.oEntity.DFri;
-            obj.DSat = ScheduleID.oEntity.DSat;
-            obj.HourIni = ScheduleID.oEntity.HourIni;
-            obj.HourEnd = ScheduleID.oEntity.HourEnd;
+            if (obj.ScheduleID == 0)
+            {
+                obj.DMon = null;
+                obj.DTue = null;
+                obj.DWed = null;
+                obj.DThu = null;
+                obj.DFri = null;
+                obj.DSat = null;
+                obj.HourIni = "";
+                obj.HourEnd = "";
+            }
+            else
+            {
+                obj.DMon = ScheduleID.oEntity.DMon;
+                obj.DTue = ScheduleID.oEntity.DTue;
+                obj.DWed = ScheduleID.oEntity.DWed;
+                obj.DThu = ScheduleID.oEntity.DThu;
+                obj.DFri = ScheduleID.oEntity.DFri;
+                obj.DSat = ScheduleID.oEntity.DSat;
+                obj.HourIni = ScheduleID.oEntity.HourIni;
+                obj.HourEnd = ScheduleID.oEntity.HourEnd;
+            }
         }
         #endregion
 

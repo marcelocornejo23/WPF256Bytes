@@ -133,6 +133,8 @@ namespace BrlDRO
                             oEntity.Cold = Bdl256.fnHelper.ConvertToBool(dr["Cold"]);
                             oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                             oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                            oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
+                            oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
                             oEntities.Add(oEntity);
                         }
                         oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName));

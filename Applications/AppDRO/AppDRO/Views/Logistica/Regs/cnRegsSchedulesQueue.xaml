@@ -17,9 +17,40 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <dro:ccCboSchedules Grid.Row="1" x:Name="ScheduleID" 
-            Key="Horario:" valBinding="true" 
-            cntMargin="-35,0,0,0" 
+            Key="Despacho:" valBinding="true" 
+            cntMargin="10,0,0,0" lblWidth="50"
+            RaiseValueChanged="ScheduleID_RaiseValueChanged"
             Style="{DynamicResource RbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="DMon" 
+            Key="Lun:" IsEnabled="False"
+            valBinding="True" lblWidth="25"    
+            cntMargin="280,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="DTue" 
+            Key="Mar:" IsEnabled="False"
+            valBinding="True" lblWidth="25" 
+            cntMargin="330,0,0,0"              
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="DWed" 
+            Key="Mie:" IsEnabled="False" 
+            valBinding="True" lblWidth="25" 
+            cntMargin="380,0,0,0"              
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="DThu" 
+            Key="Jue:" IsEnabled="False"
+            valBinding="True" lblWidth="25"
+            cntMargin="420,0,0,0"              
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="DFri" 
+            Key="Vie:" IsEnabled="False"
+            valBinding="True" lblWidth="25"
+            cntMargin="470,0,0,0"              
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="DSat" 
+            Key="Sab:" IsEnabled="False"
+            valBinding="True" lblWidth="25" 
+            cntMargin="520,0,10,0"              
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
             Content="BUSCAR" ToolTip="Buscar"  Height="20"
             Click="btnSearch_Click" HorizontalAlignment="Right"
@@ -32,14 +63,23 @@
             MinHeight="400" MaxHeight="460"  cntCanUserDropRow="True"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
+                <DataGridTextColumn Header="T" Width="10"
+                    Binding="{Binding Flag1}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridFlag1Style}"/>
+                <DataGridTextColumn Header="TIPO" Width="70"
+                    Binding="{Binding Description}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="200"
                     Binding="{Binding CarrierName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="ZONA" Width="120"
+                    Binding="{Binding CarrierZoneName}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
                 <DataGridTextColumn Header="F" Width="10"
-                    Binding="{Binding Flag}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridFlagStyle}"/>
+                    Binding="{Binding Flag2}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridFlag2Style}"/>
                 <DataGridCheckBoxColumn Header="ACT" Width="30" 
-                     Binding="{Binding Cold, UpdateSourceTrigger=PropertyChanged}"/>
+                     Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
 

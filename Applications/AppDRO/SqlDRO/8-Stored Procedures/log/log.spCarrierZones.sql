@@ -79,7 +79,7 @@ Begin
 		Select a.CarrierZoneID,a.Name,a.CarrierID,CarrierName=isnull(b.Name,'')
 			From [log].[CarrierZones] a
 			Left Outer Join [log].[Carriers] b On a.CarrierID=b.CarrierID
-			Where a.Enabled=1
+			Where b.Enabled=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
