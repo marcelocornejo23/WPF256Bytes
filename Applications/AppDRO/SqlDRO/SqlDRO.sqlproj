@@ -240,6 +240,7 @@
     <None Include="2-Tables\pla\pla.tbOrdPriorities.sql" />
     <None Include="4-Triggers\pla\log.trOrdPriorities.sql" />
     <None Include="8-Stored Procedures\pla\log.spOrdPriorities.sql" />
+    <None Include="4-Triggers\pla\log.trOrdScheduling.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

@@ -39,7 +39,7 @@
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblSpinner Grid.Row="2" x:Name="PriorityIni" 
             Key="Prioridades Desde:"
-            valBinding="true" 
+            valBinding="true" cntMargin="0,0,0,5" 
             valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" 
             txtStringFormatDisabled="000;;###"
@@ -47,7 +47,7 @@
             Style="{DynamicResource LbvSpinnerStyle}"/>
         <cc:ccLblSpinner Grid.Row="2" x:Name="PriorityEnd" 
             Key="Hasta:"
-            cntMargin="160,0,0,0" lblWidth="35" 
+            cntMargin="160,0,0,5" lblWidth="35" 
             valBinding="true" 
             valWidth="30" txtMaxLength="3"
             txtStringFormatEnabled="###" 
