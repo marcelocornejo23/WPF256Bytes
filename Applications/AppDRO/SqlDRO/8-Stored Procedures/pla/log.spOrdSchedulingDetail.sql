@@ -77,7 +77,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)	
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Select @ScheduleID=ScheduleID
-				From OpenXml (@iDoc,@XmlPathDetail,2) 
+				From OpenXml (@iDoc,@XmlPath,2) 
 					With (ScheduleID int)
 			Update [pla].[OrdSchedulingDetail]
 				Set OrdNum=z.OrdNum,Active=z.Active,
