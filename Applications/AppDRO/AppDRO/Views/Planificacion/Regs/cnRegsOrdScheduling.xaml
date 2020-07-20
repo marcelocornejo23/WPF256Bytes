@@ -1,4 +1,4 @@
-﻿<ui:cnRegs x:Class="AppDRO.cnRegsSchedulesQueue"
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsOrdScheduling"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <dro:ccCboSchedules Grid.Row="1" x:Name="ScheduleID" 
+        <dro:ccCboOrdScheduling Grid.Row="1" x:Name="ScheduleID" 
             Key="Despacho:" valBinding="true" 
             cntMargin="10,0,0,0" lblWidth="50"
             RaiseValueChanged="ScheduleID_RaiseValueChanged"
@@ -74,7 +74,10 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="ZONA" Width="120"
                     Binding="{Binding CarrierZoneName}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="PRIORIDAD" Width="100"
+                    Binding="{Binding OrdPrioName}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="F" Width="10"
                     Binding="{Binding Flag2}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridFlag2Style}"/>

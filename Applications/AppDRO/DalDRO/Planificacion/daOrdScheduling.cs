@@ -8,20 +8,20 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
-    public class daSchedules : Bdl256.bdINPC
+    public class daOrdScheduling : Bdl256.bdINPC
     {
-        public daSchedules()
+        public daOrdScheduling()
         {
-            spGetList = "[log].[uspGetSchedules]";
-            spGetData = "[log].[uspGetCrudSchedules]";
-            spAddData = "[log].[uspAddCrudSchedules]";
-            spUpdData = "[log].[uspUpdCrudSchedules]";
-            spDelData = "[log].[uspDelCrudSchedules]";
-            spActData = "[log].[uspActCrudSchedules]";
+            spGetList = "[pla].[uspGetOrdScheduling]";
+            spGetData = "[pla].[uspGetCrudOrdScheduling]";
+            spAddData = "[pla].[uspAddCrudOrdScheduling]";
+            spUpdData = "[pla].[uspUpdCrudOrdScheduling]";
+            spDelData = "[pla].[uspDelCrudOrdScheduling]";
+            spActData = "[pla].[uspActCrudOrdScheduling]";
         }
     }
 
-    public class daSchedulesDetail : Bdl256.bdINPC
+    public class daOrdSchedulingDetail : Bdl256.bdINPC
     {
         #region GetData
         public DataTable GetData(int ScheduleID, string UserLog)
@@ -30,7 +30,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[log].[uspGetSchedulesDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pla].[uspGetOrdSchedulingDetail]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@ScheduleID", SqlDbType.Int).Value = ScheduleID;
@@ -70,7 +70,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[log].[uspUpdSchedulesDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pla].[uspUpdOrdSchedulingDetail]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;

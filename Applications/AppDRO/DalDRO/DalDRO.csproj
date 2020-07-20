@@ -80,7 +80,8 @@
     <Compile Include="Logistica\daCarrierCoverage.cs" />
     <Compile Include="Logistica\daDeliveryPerson.cs" />
     <Compile Include="Logistica\daPackages.cs" />
-    <Compile Include="Logistica\daSchedules.cs" />
+    <Compile Include="Planificacion\daOrdPriorities.cs" />
+    <Compile Include="Planificacion\daOrdScheduling.cs" />
     <Compile Include="Logistica\daServiceTypes.cs" />
     <Compile Include="Logistica\daShipments.cs" />
     <Compile Include="Logistica\daShipmentsFiles.cs" />
@@ -147,7 +148,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Calidad\" />
-    <Folder Include="Planificacion\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">

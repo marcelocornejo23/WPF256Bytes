@@ -15,16 +15,16 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnCrudSchedules : Wpf256.cnCRUD
+    public partial class cnCrudOrdPriorities : Wpf256.cnCRUD
     {
-        public cnCrudSchedules()
+        public cnCrudOrdPriorities()
         {
-            EdlDRO.cmSchedule def = new EdlDRO.cmSchedule();
+            EdlDRO.cmOrdPriorities def = new EdlDRO.cmOrdPriorities();
             Wpf256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
-            _oEntContext = new EdlDRO.cmSchedule();
-            _oBrl = new BrlDRO.brCrudSchedules();
+            _oEntContext = new EdlDRO.cmOrdPriorities();
+            _oBrl = new BrlDRO.brCrudOrdPriorities();
             InitializeComponent();
         }
     }

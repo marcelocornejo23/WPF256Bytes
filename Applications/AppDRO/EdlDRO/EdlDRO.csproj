@@ -82,7 +82,8 @@
     <Compile Include="Logistica\cmDeliveryPerson.cs" />
     <Compile Include="Logistica\cmPackages.cs" />
     <Compile Include="Logistica\cmReEntries.cs" />
-    <Compile Include="Planificacion\cmSchedules.cs" />
+    <Compile Include="Planificacion\cmOrdPriorities.cs" />
+    <Compile Include="Planificacion\cmOrdScheduling.cs" />
     <Compile Include="Logistica\cmServiceTypes.cs" />
     <Compile Include="Logistica\cmDispatch.cs" />
     <Compile Include="Logistica\cmShipmentsFiles.cs" />

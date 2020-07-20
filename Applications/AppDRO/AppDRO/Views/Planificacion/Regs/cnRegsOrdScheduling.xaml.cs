@@ -15,17 +15,17 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnRegsSchedulesQueue : Wpf256.cnRegs
+    public partial class cnRegsOrdScheduling : Wpf256.cnRegs
     {
-        public cnRegsSchedulesQueue()
+        public cnRegsOrdScheduling()
         {
-            _oEntContext = new EdlDRO.cmScheduleQueue();
-            EdlDRO.cmScheduleQueue def = new EdlDRO.cmScheduleQueue();
+            _oEntContext = new EdlDRO.cmOrdSchedulingQueue();
+            EdlDRO.cmOrdSchedulingQueue def = new EdlDRO.cmOrdSchedulingQueue();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.cmScheduleQueue obj = (EdlDRO.cmScheduleQueue)_oEntContext;
+            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
             dtgDetail.ItemsSource = obj.Detail;
         }
 
@@ -49,7 +49,7 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                EdlDRO.cmScheduleQueue obj = (EdlDRO.cmScheduleQueue)_oEntContext;
+                EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
                 ScheduleID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgDetail.IsEnabled = false;
@@ -66,9 +66,9 @@ namespace AppDRO
         {
             string RetVal = "";
             pgbBegin(10);
-            EdlDRO.cmScheduleQueue obj = (EdlDRO.cmScheduleQueue)_oEntContext;
+            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
             pgbUpdate(5);
-            BrlDRO.brSchedulesDetail oBrl = new BrlDRO.brSchedulesDetail();
+            BrlDRO.brOrdSchedulingDetail oBrl = new BrlDRO.brOrdSchedulingDetail();
             RetVal = oBrl.UpdData(obj, Wpf256.bcApplication._UserLog);
             oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
             pgbEnd();
@@ -79,7 +79,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmScheduleQueue obj = (EdlDRO.cmScheduleQueue)_oEntContext;
+            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
             ScheduleID.IsEnabled = false;
             btnSearch.IsEnabled = false;
             dtgDetail.IsEnabled = true;
@@ -89,7 +89,7 @@ namespace AppDRO
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                 ucr.btnEnabled(true, true);
             }
-            BrlDRO.brSchedulesDetail oBrl = new BrlDRO.brSchedulesDetail();
+            BrlDRO.brOrdSchedulingDetail oBrl = new BrlDRO.brOrdSchedulingDetail();
             oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
             oBrl.GetData(obj.Detail,obj.ScheduleID,Wpf256.bcApplication._UserLog);
             if (obj.Detail.Count == 0)
@@ -100,7 +100,7 @@ namespace AppDRO
         #region ScheduleID
         private void ScheduleID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmScheduleQueue obj = (EdlDRO.cmScheduleQueue)_oEntContext;
+            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
             if (obj.ScheduleID == 0)
             {
                 obj.DMon = null;
@@ -128,7 +128,7 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.cmScheduleQueue obj = (EdlDRO.cmScheduleQueue)_oEntContext;
+            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
         }
     }
 }

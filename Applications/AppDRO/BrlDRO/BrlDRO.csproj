@@ -93,7 +93,8 @@
     <Compile Include="Logistica\brCarrierZones.cs" />
     <Compile Include="Logistica\brDeliveryPerson.cs" />
     <Compile Include="Logistica\brPackages.cs" />
-    <Compile Include="Logistica\brSchedules.cs" />
+    <Compile Include="Planificacion\brOrdPriorities.cs" />
+    <Compile Include="Planificacion\brOrdScheduling.cs" />
     <Compile Include="Logistica\brServiceTypes.cs" />
     <Compile Include="Logistica\brShipments.cs" />
     <Compile Include="Logistica\brShipmentsFiles.cs" />
@@ -180,9 +181,7 @@
       <Name>SntDRO</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Planificacion\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

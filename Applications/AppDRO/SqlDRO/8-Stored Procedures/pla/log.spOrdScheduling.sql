@@ -20,7 +20,7 @@ GO
 
 Create Procedure [pla].[uspGetOrdScheduling]
 (
-	@Userpla varchar(20)
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -35,7 +35,7 @@ Begin
 	Begin Catch
 		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
@@ -44,7 +44,7 @@ GO
 Create Procedure [pla].[uspAddCrudOrdScheduling]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Userpla varchar(20),
+		@UserLog varchar(20),
 		@RetVal Varchar(100) output
 )
 As
@@ -59,7 +59,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pla].[OrdScheduling]
 				(Name,Active,DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd,CreUser)
-				Select Name,Active,DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd,@Userpla
+				Select Name,Active,DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,DMon bit,DTue bit,DWed bit,
 						DThu bit,DFri bit,DSat bit,HourIni char(5),HourEnd char(5))
@@ -72,7 +72,7 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -82,7 +82,7 @@ GO
 Create Procedure [pla].[uspUpdCrudOrdScheduling]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Userpla varchar(20)
+		@UserLog varchar(20)
 )
 As
 Begin
@@ -98,7 +98,7 @@ Begin
 				Set Name=x.Name,Active=x.Active,DMon=x.DMon,DTue=x.DTue,
 					DWed=x.DWed,DThu=x.DThu,DFri=x.DFri,DSat=x.DSat,
 					HourIni=x.HourIni,HourEnd=x.HourEnd,
-					UpdUser=@Userpla,UpdDate=GETDATE()
+					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pla].[OrdScheduling] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (ScheduleID int,Name varchar(50),Active bit,DMon bit,
@@ -114,7 +114,7 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -124,7 +124,7 @@ GO
 Create Procedure [pla].[uspDelCrudOrdScheduling] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Userpla varchar(20)
+		@UserLog varchar(20)
 	)
 As
 Begin
@@ -146,7 +146,7 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -156,7 +156,7 @@ GO
 Create Procedure [pla].[uspActCrudOrdScheduling] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Active bit,@Enabled bit,@Userpla varchar(20)
+		@Active bit,@Enabled bit,@UserLog varchar(20)
 	)
 As
 Begin
@@ -169,7 +169,7 @@ Begin
 		Update [pla].[OrdScheduling] 
 			Set Active=case when @Active is null then Active else @Active end,
 				Enabled=case when @Enabled is null then Enabled else @Enabled end,
-			UpdUser=@Userpla,UpdDate=getdate() 
+			UpdUser=@UserLog,UpdDate=getdate() 
 			From [pla].[OrdScheduling]
 			Where ScheduleID In (Select ScheduleID From 
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -182,7 +182,7 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -192,7 +192,7 @@ GO
 
 Create Procedure [pla].[uspGetCrudOrdScheduling] 
 	(
-		@Condition varchar(200),@Userpla varchar(20)
+		@Condition varchar(200),@UserLog varchar(20)
 	)
 As
 Begin
@@ -211,7 +211,7 @@ Begin
 	Begin Catch
 		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End

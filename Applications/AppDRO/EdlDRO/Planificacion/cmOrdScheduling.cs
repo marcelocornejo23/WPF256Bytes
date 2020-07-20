@@ -5,8 +5,8 @@ using System.Text;
 
 namespace EdlDRO
 {
-    #region enSchedule
-    public class enSchedule
+    #region enOrdScheduling
+    public class enOrdScheduling
     {
         public int ScheduleID { get; set; }
         public string Name { get; set; }
@@ -25,8 +25,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmSchedule
-    public class cmSchedule : Edl256.cmCRUD
+    #region cmOrdScheduling
+    public class cmOrdScheduling : Edl256.cmCRUD
     {
         private int _scheduleid;
         private string _name;
@@ -118,8 +118,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgScheduleDetail
-    public class dgScheduleDetail : Edl256.dgRow
+    #region dgOrdSchedulingDetail
+    public class dgOrdSchedulingDetail : Edl256.dgRow
     {
         public string CarrierName { get; set; }
         public string CarrierZoneName { get; set; }
@@ -127,6 +127,7 @@ namespace EdlDRO
         public string DCarrierName { get; set; }
         public string DCarrierZoneName { get; set; }
         public string PickupTime { get; set; }
+        public string OrdPrioName { get; set; }
 
         #region Fields
         private int _carrierid;
@@ -134,6 +135,7 @@ namespace EdlDRO
         private bool _active;
         private bool _owncarrier;
         private bool _dirdispatch;
+        private bool _pickuptimestop;
 
         public int CarrierID
         {
@@ -224,6 +226,17 @@ namespace EdlDRO
                 return retval;
             }
         }
+
+        public bool PickupTimeStop
+        {
+            get { return _pickuptimestop; }
+            set
+            {
+                _pickuptimestop = value;
+                RaisePropertyChanged("PickupTimeStop");
+                RaisePropertyChanged("Flag3");
+            }
+        }
         public bool Active
         {
             get { return _active; }
@@ -233,6 +246,7 @@ namespace EdlDRO
 
         #region Validation Unique
         private int _carrierzoneid;
+        private int _ordprioid;
         private bool _cold;
         public int CarrierZoneID
         {
@@ -241,6 +255,17 @@ namespace EdlDRO
             {
                 _carrierzoneid = value;
                 RaisePropertyChanged("CarrierZoneID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+
+        public int OrdPrioID
+        {
+            get { return _ordprioid; }
+            set
+            {
+                _ordprioid = value;
+                RaisePropertyChanged("OrdPrioID");
                 RaisePropertyChanged("UniqueID");
             }
         }
@@ -260,7 +285,7 @@ namespace EdlDRO
         {
             get
             {
-                return CarrierZoneID.ToString() + "*" + (Cold ? "1" : "0");
+                return OrdPrioID.ToString() + "*" + (Cold ? "1" : "0" + CarrierZoneID.ToString());
             }
 
         }
@@ -272,10 +297,10 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmScheduleQueue
-    public class cmScheduleQueue : cmSchedule
+    #region cmOrdSchedulingQueue
+    public class cmOrdSchedulingQueue : cmOrdScheduling
     {
-        public Edl256.FullObservableCollection<dgScheduleDetail> Detail = new Edl256.FullObservableCollection<dgScheduleDetail>();
+        public Edl256.FullObservableCollection<dgOrdSchedulingDetail> Detail = new Edl256.FullObservableCollection<dgOrdSchedulingDetail>();
 
         #region ResetList
         public override void ResetList()
@@ -290,9 +315,9 @@ namespace EdlDRO
             Type type = oRow.GetType();
             switch (type.Name)
             {
-                case "dgScheduleDetail":
+                case "dgOrdSchedulingDetail":
                     Detail.RemoveAt(prevIndex);
-                    Detail.Insert(currIndex, (dgScheduleDetail)oRow);
+                    Detail.Insert(currIndex, (dgOrdSchedulingDetail)oRow);
                     break;
             }
         }

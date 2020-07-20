@@ -11,13 +11,13 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class ccCboSchedules : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboOrdScheduling : Wpf256.CustomControls.ccLblComboBox
     {
-        public EdlDRO.enSchedule oEntity = new EdlDRO.enSchedule();
+        public EdlDRO.enOrdScheduling oEntity = new EdlDRO.enOrdScheduling();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ccCboSchedules));
+            typeof(RoutedEventHandler), typeof(ccCboOrdScheduling));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -52,14 +52,14 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brSchedules oBrl = new BrlDRO.brSchedules();
+            BrlDRO.brOrdScheduling oBrl = new BrlDRO.brOrdScheduling();
             try
             {
-                List<EdlDRO.enSchedule> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlDRO.enOrdScheduling> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.enSchedule oEntity in oEntities.OrderBy(x => x.ScheduleID))
+                    foreach (EdlDRO.enOrdScheduling oEntity in oEntities.OrderBy(x => x.ScheduleID))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
