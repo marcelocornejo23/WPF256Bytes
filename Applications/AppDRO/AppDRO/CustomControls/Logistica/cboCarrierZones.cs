@@ -161,7 +161,7 @@ namespace AppDRO
                             val._oItems.Add(new Edl256.edComboBox()
                             {
                                 IdInt = oEntity.CarrierZoneID,
-                                Name = oEntity.CarrierZoneName.ToString(),
+                                Name = oEntity.CarrierName.ToString(),
                                 Active = oEntity.Active,
                             });
                         }
