@@ -28,6 +28,7 @@ CREATE TABLE [log].[Carriers](
 	[DirDispatch] [bit] NOT NULL,
 	[PickupTime] [gen].[Hour] NOT NULL,
 	[PickupRequest] [bit] NOT NULL,
+	[PickupTimeStop] [bit] NOT NULL default(0),
 	[DCarrierZoneID] [log].[CarrierZoneID] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[AddressStreet] [gen].[AddressStreet] NOT NULL,

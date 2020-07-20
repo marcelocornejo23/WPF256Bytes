@@ -123,6 +123,9 @@
     <Folder Include="z-zBorrar\99-ErpBosch" />
     <Folder Include="z-zBorrar\99-SNT" />
     <Folder Include="z-zBorrar\Validaciones" />
+    <Folder Include="2-Tables\pla" />
+    <Folder Include="4-Triggers\pla" />
+    <Folder Include="8-Stored Procedures\pla" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -233,7 +236,10 @@
     <None Include="4-Triggers\log\log.trCarrierCoverage.sql" />
     <None Include="4-Triggers\log\log.trSchedules.sql" />
     <None Include="8-Stored Procedures\log\log.spCarrierZones.sql" />
-    <None Include="8-Stored Procedures\log\log.spSchedulesDetail.sql" />
+    <None Include="1-User Defined Types\pla.udDataTypes.sql" />
+    <None Include="2-Tables\pla\pla.tbOrdPriorities.sql" />
+    <None Include="4-Triggers\pla\log.trOrdPriorities.sql" />
+    <None Include="8-Stored Procedures\pla\log.spOrdPriorities.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -501,7 +507,6 @@
     <None Include="2-Tables\pur\pur.tbDevolutions.sql" />
     <None Include="2-Tables\sal\sal.tbDevOrders.sql" />
     <None Include="2-Tables\log\log.tbCarrierZones.sql" />
-    <None Include="2-Tables\log\log.tbSchedules.sql" />
     <None Include="2-Tables\log\log.tbCarrierCoverage.sql" />
     <None Include="2-Tables\log\log.tbPackages.sql" />
     <None Include="2-Tables\log\log.tbShipTypes.sql" />
@@ -547,7 +552,6 @@
     <None Include="4-Triggers\sal\sal.trInvTypes.sql" />
     <None Include="6-Views\log\log.vShipments.sql" />
     <None Include="8-Stored Procedures\log\log.spBoxTypes.sql" />
-    <None Include="8-Stored Procedures\log\log.spSchedules.sql" />
     <None Include="8-Stored Procedures\log\log.spBoxes.sql" />
     <None Include="8-Stored Procedures\log\log.spServiceTypes.sql" />
     <None Include="8-Stored Procedures\log\log.spShipments.sql" />
@@ -896,5 +900,14 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\Validaciones\log.spXDestination.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\pla\pla.tbOrdScheduling.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pla\log.spOrdScheduling.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pla\log.spOrdSchedulingDetail.sql" />
   </ItemGroup>
 </Project>

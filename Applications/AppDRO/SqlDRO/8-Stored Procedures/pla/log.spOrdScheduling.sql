@@ -1,26 +1,26 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetSchedules]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetSchedules]
+	OBJECT_ID(N'[pla].[uspGetOrdScheduling]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspGetOrdScheduling]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspAddCrudSchedules]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspAddCrudSchedules]
+	OBJECT_ID(N'[pla].[uspAddCrudOrdScheduling]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspAddCrudOrdScheduling]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdCrudSchedules]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdCrudSchedules]
+	OBJECT_ID(N'[pla].[uspUpdCrudOrdScheduling]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspUpdCrudOrdScheduling]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspDelCrudSchedules]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspDelCrudSchedules]
+	OBJECT_ID(N'[pla].[uspDelCrudOrdScheduling]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspDelCrudOrdScheduling]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspActCrudSchedules]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspActCrudSchedules]
+	OBJECT_ID(N'[pla].[uspActCrudOrdScheduling]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspActCrudOrdScheduling]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetCrudSchedules]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetCrudSchedules]
+	OBJECT_ID(N'[pla].[uspGetCrudOrdScheduling]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspGetCrudOrdScheduling]
 GO
 
-Create Procedure [log].[uspGetSchedules]
+Create Procedure [pla].[uspGetOrdScheduling]
 (
-	@UserLog varchar(20)
+	@Userpla varchar(20)
 )
 As
 Begin
@@ -29,22 +29,22 @@ Begin
 	Begin Try
 		Select ScheduleID,Name,Active,
 			DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd
-			From [log].[Schedules]
+			From [pla].[OrdScheduling]
 			Where Enabled=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
 GO
 
-Create Procedure [log].[uspAddCrudSchedules]
+Create Procedure [pla].[uspAddCrudOrdScheduling]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20),
+		@Userpla varchar(20),
 		@RetVal Varchar(100) output
 )
 As
@@ -57,9 +57,9 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [log].[Schedules]
+			Insert Into [pla].[OrdScheduling]
 				(Name,Active,DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd,CreUser)
-				Select Name,Active,DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd,@UserLog
+				Select Name,Active,DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd,@Userpla
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,DMon bit,DTue bit,DWed bit,
 						DThu bit,DFri bit,DSat bit,HourIni char(5),HourEnd char(5))
@@ -72,17 +72,17 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdCrudSchedules]
+Create Procedure [pla].[uspUpdCrudOrdScheduling]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
+		@Userpla varchar(20)
 )
 As
 Begin
@@ -94,12 +94,12 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [log].[Schedules]
+			Update [pla].[OrdScheduling]
 				Set Name=x.Name,Active=x.Active,DMon=x.DMon,DTue=x.DTue,
 					DWed=x.DWed,DThu=x.DThu,DFri=x.DFri,DSat=x.DSat,
 					HourIni=x.HourIni,HourEnd=x.HourEnd,
-					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [log].[Schedules] a,
+					UpdUser=@Userpla,UpdDate=GETDATE()
+				From [pla].[OrdScheduling] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (ScheduleID int,Name varchar(50),Active bit,DMon bit,
 						DTue bit,DWed bit,DThu bit,DFri bit,DSat bit,
@@ -114,17 +114,17 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
 Return @Flag
 GO
 
-Create Procedure [log].[uspDelCrudSchedules] 
+Create Procedure [pla].[uspDelCrudOrdScheduling] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
+		@Userpla varchar(20)
 	)
 As
 Begin
@@ -134,7 +134,7 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [log].[Schedules]
+		Delete From [pla].[OrdScheduling]
 			Where ScheduleID In (Select ScheduleID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (ScheduleID int))
@@ -146,17 +146,17 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
 Return @Flag
 GO
 
-Create Procedure [log].[uspActCrudSchedules] 
+Create Procedure [pla].[uspActCrudOrdScheduling] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Active bit,@Enabled bit,@UserLog varchar(20)
+		@Active bit,@Enabled bit,@Userpla varchar(20)
 	)
 As
 Begin
@@ -166,11 +166,11 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Update [log].[Schedules] 
+		Update [pla].[OrdScheduling] 
 			Set Active=case when @Active is null then Active else @Active end,
 				Enabled=case when @Enabled is null then Enabled else @Enabled end,
-			UpdUser=@UserLog,UpdDate=getdate() 
-			From [log].[Schedules]
+			UpdUser=@Userpla,UpdDate=getdate() 
+			From [pla].[OrdScheduling]
 			Where ScheduleID In (Select ScheduleID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (ScheduleID int))
@@ -182,7 +182,7 @@ Begin
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -190,9 +190,9 @@ Return @Flag
 GO
 
 
-Create Procedure [log].[uspGetCrudSchedules] 
+Create Procedure [pla].[uspGetCrudOrdScheduling] 
 	(
-		@Condition varchar(200),@UserLog varchar(20)
+		@Condition varchar(200),@Userpla varchar(20)
 	)
 As
 Begin
@@ -200,7 +200,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[log].[Schedules]'
+		Set @Source='[pla].[OrdScheduling]'
 		Set @Columns='ScheduleID,name,active,enabled,
 			DMon,DTue,DWed,DThu,DFri,DSat,HourIni,HourEnd,
 			upduser,upddate,creuser,credate' 
@@ -211,7 +211,7 @@ Begin
 	Begin Catch
 		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@Userpla
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End

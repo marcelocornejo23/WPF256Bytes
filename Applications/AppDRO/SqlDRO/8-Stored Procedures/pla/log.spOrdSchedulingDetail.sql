@@ -1,12 +1,12 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdSchedulesDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdSchedulesDetail]
+	OBJECT_ID(N'[pla].[uspUpdOrdSchedulingDetail]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspUpdOrdSchedulingDetail]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetSchedulesDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetSchedulesDetail]
+	OBJECT_ID(N'[pla].[uspGetOrdSchedulingDetail]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pla].[uspGetOrdSchedulingDetail]
 GO
 
-Create Procedure [log].[uspGetSchedulesDetail]
+Create Procedure [pla].[uspGetOrdSchedulingDetail]
 (
 	@ScheduleID int,@UserLog varchar(20)
 )
@@ -21,13 +21,15 @@ Begin
 			Cold=0,OrdNum=isnull(z.OrdNum,99),ScheduleID=isnull(z.ScheduleID,0),
 			Active=isnull(z.Active,0),PickupTime=case when a.DCarrierZoneID=0 
 				then b.PickupTime else c.PickupTime end,
-			a.OwnCarrier,a.DirDispatch
+			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,e.OrdPrioID,OrdPrioName=e.Name
 		From [log].[Carriers] a
 		Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID
 		Left Outer Join [log].[CarrierZones] c On a.DCarrierZoneID=c.CarrierZoneID
 		Left Outer Join [log].[Carriers] d On c.CarrierID=d.CarrierID
-		Left Outer Join [log].[SchedulesDetail] z On b.CarrierZoneID=z.CarrierZoneID
-			and z.Cold=0
+		Left Outer Join [pla].[OrdPriorities] e On e.OrdPrioID is not null
+		Left Outer Join [pla].[OrdSchedulingDetail] z On z.Cold=0
+			and e.OrdPrioID=z.OrdPrioID
+			and b.CarrierZoneID=z.CarrierZoneID
 		Where a.Active=1
 			and (@ScheduleID=0 or z.ScheduleID=@ScheduleID)
 		Union
@@ -37,13 +39,15 @@ Begin
 			Cold=1,OrdNum=isnull(z.OrdNum,99),ScheduleID=isnull(z.ScheduleID,0),
 			Active=isnull(z.Active,0),PickupTime=case when a.DCarrierZoneID=0 
 				then b.PickupTime else c.PickupTime end,
-			a.OwnCarrier,a.DirDispatch
+			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,e.OrdPrioID,OrdPrioName=e.Name
 		From [log].[Carriers] a
 		Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID
 		Left Outer Join [log].[CarrierZones] c On a.DCarrierZoneID=c.CarrierZoneID
 		Left Outer Join [log].[Carriers] d On c.CarrierID=d.CarrierID
-		Left Outer Join [log].[SchedulesDetail] z On b.CarrierZoneID=z.CarrierZoneID
-			and z.Cold=1
+		Left Outer Join [pla].[OrdPriorities] e On e.OrdPrioID is not null
+		Left Outer Join [pla].[OrdSchedulingDetail] z On z.Cold=1
+			and e.OrdPrioID=z.OrdPrioID
+			and b.CarrierZoneID=z.CarrierZoneID
 		Where a.Active=1
 			and (@ScheduleID=0 or z.ScheduleID=@ScheduleID)
 	End Try
@@ -56,7 +60,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspUpdSchedulesDetail]
+Create Procedure [pla].[uspUpdOrdSchedulingDetail]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetail varchar(100),@UserLog varchar(20)
@@ -75,22 +79,28 @@ Begin
 			Select @ScheduleID=ScheduleID
 				From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (ScheduleID int)
-			Update [log].[SchedulesDetail]
+			Update [pla].[OrdSchedulingDetail]
 				Set OrdNum=z.OrdNum,Active=z.Active,
 					UpdUser=@UserLog,UpdDate=getdate()
-				From [log].[SchedulesDetail] y,
-				(Select CarrierZoneID,OrdNum,Active
+				From [pla].[OrdSchedulingDetail] y,
+				(Select OrdPrioID,Cold,CarrierZoneID,OrdNum,Active
 					From OpenXml (@iDoc,@XmlPathDetail,2) 
-					With (CarrierZoneID int,OrdNum int,Active bit)) z
+					With (OrdPrioID int,Cold bit,CarrierZoneID int,
+						OrdNum int,Active bit)) z
 				Where y.ScheduleID=@ScheduleID 
+					and y.OrdPrioID=z.OrdPrioID
+					and y.Cold=z.Cold
 					and y.CarrierZoneID=z.CarrierZoneID
-			Insert Into [log].[SchedulesDetail]
-				(ScheduleID,CarrierZoneID,OrdNum,Active)
-				Select @ScheduleID,y.CarrierZoneID,y.OrdNum,y.Active
+			Insert Into [pla].[OrdSchedulingDetail]
+				(ScheduleID,OrdPrioID,Cold,CarrierZoneID,OrdNum,Active,UpdUser)
+				Select @ScheduleID,y.OrdPrioID,y.Cold,y.CarrierZoneID,y.OrdNum,y.Active,@UserLog
 					From OpenXml (@iDoc,@XmlPathDetail,2) 
-					With (CarrierZoneID int,OrdNum int,Active bit) y
-					Left Outer Join [log].[SchedulesDetail] z On 
+					With (OrdPrioID int,Cold bit,CarrierZoneID int,
+						OrdNum int,Active bit) y
+					Left Outer Join [pla].[OrdSchedulingDetail] z On 
 						z.ScheduleID=@ScheduleID 
+						and y.OrdPrioID=z.OrdPrioID
+						and y.Cold=z.Cold
 						and z.CarrierZoneID=y.CarrierZoneID
 					Where z.ScheduleID is null
 			Exec sp_xml_removedocument @iDoc

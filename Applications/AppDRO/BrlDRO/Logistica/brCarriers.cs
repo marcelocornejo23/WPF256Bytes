@@ -204,6 +204,7 @@ namespace BrlDRO
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
                     oEntity.PickupRequest = Bdl256.fnHelper.ConvertToBool(dr["PickupRequest"]);
+                    oEntity.PickupTimeStop = Bdl256.fnHelper.ConvertToBool(dr["PickupTimeStop"]);
                     oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                     oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
 

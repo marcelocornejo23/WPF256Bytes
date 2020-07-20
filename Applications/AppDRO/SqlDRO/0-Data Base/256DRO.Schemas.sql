@@ -8,6 +8,8 @@ Create Schema sto
 GO
 Create Schema snt
 GO
+Create Schema pla
+GO
 
 Create Schema tmp
 GO

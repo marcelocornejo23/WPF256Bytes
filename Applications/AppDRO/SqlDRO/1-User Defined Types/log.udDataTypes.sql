@@ -12,5 +12,4 @@ CREATE TYPE [log].[BoxTypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [log].[BoxNum] FROM [int] NOT NULL
 CREATE TYPE [log].[Boxes] FROM [int] NOT NULL
 CREATE TYPE [log].[LogType] FROM [char](1) NOT NULL
-CREATE TYPE [log].[ScheduleID] FROM [tinyint] NOT NULL
 GO

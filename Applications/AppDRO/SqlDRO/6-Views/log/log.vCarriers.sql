@@ -16,6 +16,7 @@ As
 		CityPostalCode=isnull(b.PostalCode,''),
 		a.Email,a.Phone,a.Fax,a.Contact,a.Note,
 		a.Schedule,a.PickupTime,a.PickupRequest,
+		a.PickupTimeStop,8
 		a.ShipFileEmail,a.ShipFileEsp,
 		a.ShipFileTxt,a.ShipFileXls,a.ShipFilePdf,
 		a.ShipFileZip,a.ShipTxtHeader,a.ShipTxtSchema,

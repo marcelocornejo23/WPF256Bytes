@@ -125,6 +125,7 @@ namespace EdlDRO
 
         private string _pickuptime;
         private bool? _pickuprequest;
+        private bool? _pickuptimestop;
         private bool? _owncarrier;
         private bool? _dirdispatch;
 
@@ -272,6 +273,11 @@ namespace EdlDRO
         {
             get { return _pickuprequest; }
             set { _pickuprequest = value; RaisePropertyChanged("PickupRequest"); }
+        }
+        public bool? PickupTimeStop
+        {
+            get { return _pickuptimestop; }
+            set { _pickuptimestop = value; RaisePropertyChanged("PickupTimeStop"); }
         }
         public bool? OwnCarrier
         {
@@ -621,6 +627,7 @@ namespace EdlDRO
 
 
     #region enCarrierDestination
+    //REVISAR//
     public class enCarrierDestination
     {
         public int CarrierID;

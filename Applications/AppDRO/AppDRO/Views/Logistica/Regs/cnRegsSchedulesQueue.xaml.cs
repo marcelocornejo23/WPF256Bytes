@@ -33,6 +33,7 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             dtgDetail._Action = Wpf256.Forms.Action.Insert;
+            dtgDetail.IsReadOnlyChanged();
             Init();
         }
         #endregion

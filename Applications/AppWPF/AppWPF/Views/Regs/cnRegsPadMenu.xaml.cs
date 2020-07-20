@@ -51,6 +51,8 @@ namespace AppWPF
                 EdlWPF.rgPadMenu obj = (EdlWPF.rgPadMenu)_oEntContext;
                 BrlWPF.brRegsPadMenu oBiz = new BrlWPF.brRegsPadMenu();
                 oBiz.GetData(obj.Detail, Wpf256.bcApplication._UserLog);
+                if ((obj.Detail.Count + 1) * 20 > dtgParent.Height)
+                    dtgParent.Height = (obj.Detail.Count + 1) * 20;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
