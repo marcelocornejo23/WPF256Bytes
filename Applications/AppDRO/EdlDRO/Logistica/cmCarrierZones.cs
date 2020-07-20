@@ -44,4 +44,16 @@ namespace EdlDRO
         public int CustomerID { get; set; }
     }
     #endregion
+
+    #region enCarrierZones
+    public class enCarrierZones
+    {
+        public int CarrierZoneID { get; set; }
+        public string CarrierZoneName { get; set; }
+        public bool Active { get; set; }
+        public int CarrierID { get; set; }
+        public string CarrierName { get; set; }
+        public int DCarrierZoneID { get; set; }
+    }
+    #endregion
 }

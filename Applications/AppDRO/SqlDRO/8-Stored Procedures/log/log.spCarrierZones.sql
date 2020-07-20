@@ -76,7 +76,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.CarrierZoneID,a.Name,a.CarrierID,CarrierName=isnull(b.Name,'')
+		Select a.CarrierZoneID,CarrierZoneName=a.Name,
+			a.CarrierID,CarrierName=isnull(b.Name,''),DCarrierZoneID=isnull(b.DCarrierZoneID,0)
 			From [log].[CarrierZones] a
 			Left Outer Join [log].[Carriers] b On a.CarrierID=b.CarrierID
 			Where b.Enabled=1

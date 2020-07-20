@@ -70,67 +70,6 @@ namespace AppDRO
         }
         #endregion
     }
-    public class ccCboDCarriers : Wpf256.CustomControls.ccLblComboBox
-    {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
-        {
-            BrlDRO.brCarriers oBrl = new BrlDRO.brCarriers();
-            try
-            {
-                List<EdlDRO.enCarrier> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
-                {
-                    foreach (EdlDRO.enCarrier oEntity in oEntities.OrderBy(x => x.Name))
-                    {
-                        if (oEntity.DCarrierZoneID == 0 & oEntity.Active)
-                        {
-                            val._oItems.Add(new Edl256.edComboBox()
-                            {
-                                IdInt = oEntity.CarrierID,
-                                Name = oEntity.Name.ToString(),
-                                Active = oEntity.Active,
-                            });
-                        }
-                    }
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
-            }
-        }
-        #endregion
-
-        #region SetIndex
-        public void SetIndex(int EntityID)
-        {
-            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-            if (val != null)
-            {
-                val.UpdList();
-                int index = -1;
-                int counter = -1;
-                foreach (Edl256.edComboBox item in val.Items)
-                {
-                    counter++;
-                    if (item.IdInt == EntityID & !String.IsNullOrEmpty(item.Name))
-                    {
-                        index = counter;
-                        break;
-                    }
-                }
-                val.SelectedIndex = index;
-            }
-        }
-        #endregion
-    }
-
     public class ccCboDispatchDCarriers : Wpf256.CustomControls.ccLblComboMul
     {
         public EdlDRO.enCarrier oEntity = new EdlDRO.enCarrier();

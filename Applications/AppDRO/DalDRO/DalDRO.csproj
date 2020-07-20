@@ -78,6 +78,7 @@
     <Compile Include="Logistica\daCarrierDelivery.cs" />
     <Compile Include="Logistica\daCarriers.cs" />
     <Compile Include="Logistica\daCarrierCoverage.cs" />
+    <Compile Include="Logistica\daCarrierZones.cs" />
     <Compile Include="Logistica\daDeliveryPerson.cs" />
     <Compile Include="Logistica\daPackages.cs" />
     <Compile Include="Planificacion\daOrdPriorities.cs" />
