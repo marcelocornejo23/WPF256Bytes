@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"  
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="OrdPrioID" cntEmptyCondition="OrdPrioID NOT IN (999)"
@@ -15,6 +16,8 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="OrdPrioID" 
             cntTabOrder="1"
@@ -34,5 +37,25 @@
             cntIsRequired="true"     
             valBinding="True"      
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblSpinner Grid.Row="2" x:Name="PriorityIni" 
+            Key="Prioridades Desde:"
+            valBinding="true" 
+            valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" 
+            txtStringFormatDisabled="000;;###"
+            cntIsRequired="true"                         
+            Style="{DynamicResource LbvSpinnerStyle}"/>
+        <cc:ccLblSpinner Grid.Row="2" x:Name="PriorityEnd" 
+            Key="Hasta:"
+            cntMargin="160,0,0,0" lblWidth="35" 
+            valBinding="true" 
+            valWidth="30" txtMaxLength="3"
+            txtStringFormatEnabled="###" 
+            txtStringFormatDisabled="000;;###"
+            cntIsRequired="true"                         
+            Style="{DynamicResource LbvSpinnerStyle}"/>
+        <erp:ccCboCustomerGroups Grid.Row="3" x:Name="GroupID" 
+            Key="Grupo:" valBinding="true" valWidth="200" 
+            Style="{DynamicResource RbvComboBoxStyle}"/>
     </Grid>
 </ui:cnCRUD>

@@ -21,7 +21,8 @@ Begin
 			Cold=0,OrdNum=isnull(z.OrdNum,99),ScheduleID=isnull(z.ScheduleID,0),
 			Active=isnull(z.Active,0),PickupTime=case when a.DCarrierZoneID=0 
 				then b.PickupTime else c.PickupTime end,
-			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,e.OrdPrioID,OrdPrioName=e.Name
+			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,
+			e.OrdPrioID,OrdPrioName=e.Name,e.PriorityIni
 		From [log].[Carriers] a
 		Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID
 		Left Outer Join [log].[CarrierZones] c On a.DCarrierZoneID=c.CarrierZoneID
@@ -39,7 +40,8 @@ Begin
 			Cold=1,OrdNum=isnull(z.OrdNum,99),ScheduleID=isnull(z.ScheduleID,0),
 			Active=isnull(z.Active,0),PickupTime=case when a.DCarrierZoneID=0 
 				then b.PickupTime else c.PickupTime end,
-			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,e.OrdPrioID,OrdPrioName=e.Name
+			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,
+			e.OrdPrioID,OrdPrioName=e.Name,e.PriorityIni
 		From [log].[Carriers] a
 		Left Outer Join [log].[CarrierZones] b On a.CarrierID=b.CarrierID
 		Left Outer Join [log].[CarrierZones] c On a.DCarrierZoneID=c.CarrierZoneID

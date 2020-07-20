@@ -57,10 +57,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pla].[OrdPriorities]
-				(Name,Active,CreUser)
-				Select Name,Active,@UserLog
-					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50),Active bit)
+				(Name,Active,PriorityIni,PriorityEnd,GroupID,CreUser)
+				Select Name,Active,PriorityIni,PriorityEnd,GroupID,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2)		
+					With (Name varchar(50),Active bit,
+						PriorityIni int,PriorityEnd int,GroupID int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -93,11 +94,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pla].[OrdPriorities]
-				Set Name=x.Name,Active=x.Active,
+				Set Name=x.Name,Active=x.Active,GroupID=x.GroupID,
+					PriorityIni=x.PriorityIni,PriorityEnd=x.PriorityEnd,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pla].[OrdPriorities] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (OrdPrioID int,Name varchar(50),Active bit) x
+					With (OrdPrioID int,Name varchar(50),Active bit,
+						PriorityIni int,PriorityEnd int,GroupID int) x
 				Where a.OrdPrioID=x.OrdPrioID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -195,8 +198,8 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pla].[OrdPriorities]'
-		Set @Columns='OrdPrioID,name,active,enabled,
-			upduser,upddate,creuser,credate' 
+		Set @Columns='OrdPrioID,name,active,enabled,groupid,
+			priorityini,priorityend,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

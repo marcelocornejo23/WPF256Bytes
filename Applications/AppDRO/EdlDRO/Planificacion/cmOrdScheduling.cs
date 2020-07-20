@@ -128,6 +128,7 @@ namespace EdlDRO
         public string DCarrierZoneName { get; set; }
         public string PickupTime { get; set; }
         public string OrdPrioName { get; set; }
+        public int PriorityIni { get; set; }
 
         #region Fields
         private int _carrierid;

@@ -138,9 +138,10 @@ namespace BrlDRO
                             oEntity.OwnCarrier = Bdl256.fnHelper.ConvertToBool(dr["OwnCarrier"]);
                             oEntity.DirDispatch = Bdl256.fnHelper.ConvertToBool(dr["DirDispatch"]);
                             oEntity.PickupTimeStop = Bdl256.fnHelper.ConvertToBool(dr["PickupTimeStop"]);
+                            oEntity.PriorityIni = Bdl256.fnHelper.ConvertToInt32(dr["PriorityIni"]);
                             oEntities.Add(oEntity);
                         }
-                        oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName));
+                        oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName).ThenBy(x => x.PriorityIni).ThenBy(x => x.Cold));
                     }
                 }
                 catch (Exception ex)

@@ -19,6 +19,9 @@ namespace EdlDRO
         private string _name;
         private bool? _active;
         private bool? _enabled;
+        private int _priorityini;
+        private int _priorityend;
+        private int _groupid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int OrdPrioID
@@ -40,6 +43,21 @@ namespace EdlDRO
         {
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public int PriorityIni
+        {
+            get { return _priorityini; }
+            set { _priorityini = value; RaisePropertyChanged("PriorityIni"); }
+        }
+        public int PriorityEnd
+        {
+            get { return _priorityend; }
+            set { _priorityend = value; RaisePropertyChanged("PriorityEnd"); }
+        }
+        public int GroupID
+        {
+            get { return _groupid; }
+            set { _groupid = value; RaisePropertyChanged("GroupID"); }
         }
         public string Flag
         {
