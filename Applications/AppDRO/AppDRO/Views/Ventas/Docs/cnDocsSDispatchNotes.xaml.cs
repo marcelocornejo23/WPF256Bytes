@@ -118,7 +118,7 @@ namespace AppDRO
         private void LogAgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.cmDocOrder obj = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
-            CarrierID.UpdList(LogAgentID.oEntity.CityID, true);
+            CarrierID.UpdList(LogAgentID.oEntity.LogAgentID, LogAgentID.oEntity.CityID, true);
         }
         #endregion
 

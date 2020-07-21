@@ -143,6 +143,7 @@
     <Compile Include="CustomControls\General\cboColdTypes.cs" />
     <Compile Include="CustomControls\Logistica\cboBoxes.cs" />
     <Compile Include="CustomControls\Logistica\cboBoxTypes.cs" />
+    <Compile Include="CustomControls\Logistica\cboCarriersDest.cs" />
     <Compile Include="CustomControls\Logistica\cboCarrierZones.cs" />
     <Compile Include="CustomControls\Planificacion\cboOrdScheduling.cs" />
     <Compile Include="CustomControls\Logistica\cboServiceTypes.cs" />

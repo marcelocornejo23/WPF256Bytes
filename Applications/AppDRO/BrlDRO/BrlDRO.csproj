@@ -90,6 +90,7 @@
     <Compile Include="Logistica\brCarrierCoverage.cs" />
     <Compile Include="Logistica\brCarrierDelivery.cs" />
     <Compile Include="Logistica\brCarriers.cs" />
+    <Compile Include="Logistica\brCarriersDest.cs" />
     <Compile Include="Logistica\brCarrierZones.cs" />
     <Compile Include="Logistica\brDeliveryPerson.cs" />
     <Compile Include="Logistica\brPackages.cs" />

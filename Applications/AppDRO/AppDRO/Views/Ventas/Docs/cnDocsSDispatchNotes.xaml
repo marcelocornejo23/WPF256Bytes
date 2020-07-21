@@ -100,7 +100,7 @@
                             cntIsRequired="true" cntMargin="0,0,0,0" 
                             RaiseValueChanged="LogAgentID_RaiseValueChanged"
                             Style="{DynamicResource snvLogAgentStyle}"/>
-                        <dro:ccCboCarriersCity Grid.Row="2" x:Name="CarrierID" 
+                        <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
                             Key="Transporte:" lblWidth="55"
                             valBinding="true" cntMargin="0,5,0,0" 
                             valWidth="270" cntIsRequired="true"

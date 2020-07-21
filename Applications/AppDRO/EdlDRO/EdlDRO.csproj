@@ -77,6 +77,7 @@
     <Compile Include="Logistica\cmBoxTypes.cs" />
     <Compile Include="Logistica\cmCarrierCoverage.cs" />
     <Compile Include="Logistica\cmCarrierDelivery.cs" />
+    <Compile Include="Logistica\cmCarrierDest.cs" />
     <Compile Include="Logistica\cmCarriers.cs" />
     <Compile Include="Logistica\cmCarrierZones.cs" />
     <Compile Include="Logistica\cmDeliveryPerson.cs" />

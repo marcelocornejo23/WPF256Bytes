@@ -1,4 +1,24 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+﻿IF EXISTS(SELECT 1 from sys.views where name='vCarrierCoverage' and type='v')
+	DROP VIEW [log].[vCarrierCoverage]
+GO
+Create View [log].[vCarrierCoverage]
+As
+	Select a.CarrierID,a.CarrierZoneID,CarrierZoneName=a.Name,
+		Active=case when c.Active is not null then c.Active 
+			when d.Active=0 then 0 else a.Active end,
+		d.Enabled,a.ZonDefault,a.PickupTime,
+		EntityType=isnull(b.EntityType,''),
+		EntityID=isnull(b.EntityID,0),
+		OrdNum=isnull(c.OrdNum,0)
+		From [log].[CarrierZones] a
+		Left Outer Join [log].[CarrierCoverage] b On a.CarrierZoneID=b.CarrierZoneID
+		Left Outer Join [log].[CarrierDelivery] c On a.CarrierID=c.CarrierID
+			and b.EntityType=c.EntityType and b.EntityID=c.EntityID
+		Left Outer Join [log].[Carriers] d On a.CarrierID=d.CarrierID
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[log].[uspRepReEntries]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [log].[uspRepReEntries]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -52,7 +72,7 @@ Begin
 			LogAgentName=case when a.LogAgentName='' then a.EntityName else a.LogAgentName end,
 			ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.Name,''),
 			a.Priority,a.DeliveryPayment,a.NotDispatch,a.LargeVolumes,a.ReEntry,
-			RouteOrd=isnull(d.RouteOrd,0),
+			RouteOrd=isnull(d.OrdNum,0),
 			CarrierZoneID=case when d.CarrierZoneID is not null then d.CarrierZoneID 
 					when e.CarrierZoneID is not null then e.CarrierZoneID else 0 end,
 			CarrierZoneName=isnull(g.Name,''),
@@ -62,15 +82,13 @@ Begin
 			From [log].[Packages] a
 			Left Outer Join [log].[PackagesBoxes] b On a.PackID=b.PackID
 			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
-			Left Outer Join [log].[vCarrierZonesDetail] d On a.CarrierID=d.CarrierID
-				and ((case when a.ShipTypeID=1 or a.ShipTypeID=4 then 'C'
-						when a.ShipTypeID=2 or a.ShipTypeID=3 then 'P'
-						when a.ShipTypeID=9 then 'T' else ' ' end=d.LogType
-					and a.LogAgentID=d.LogAgentID 
-					and a.CityID=d.CityID and c.ProvinceID=d.ProvinceID) or 
-					(a.CityID=d.CityID and d.CityID<>0 and d.LogAgentID=0) or
-					(c.ProvinceID=d.ProvinceID and d.ProvinceID<>0
-						and d.CityID=0 and d.LogAgentID=0))
+			Left Outer Join [log].[vCarrierCoverage] d On a.CarrierID=d.CarrierID
+				and ((case when a.ShipTypeID=1 or a.ShipTypeID=4 then 'A'
+						when a.ShipTypeID=2 or a.ShipTypeID=3 then 'X'
+						when a.ShipTypeID=9 then 'X' else ' ' end=d.EntityType
+					and a.LogAgentID=d.EntityID) or
+					(a.CityID=d.EntityID and d.EntityType='C') or
+					(c.ProvinceID=d.EntityID and d.EntityType='P'))
 			Left Outer Join [log].[CarrierZones] e On a.CarrierID=e.CarrierID
 				and e.ZonDefault=1 
 			Left Outer Join [log].[Carriers] f On a.CarrierID=f.CarrierID
@@ -86,7 +104,7 @@ Begin
 				a.ColdType,a.EntityName,a.LogAgentName,a.LogAgentID,
 				c.ProvCode,c.Name,a.Priority,a.DeliveryPayment,
 				a.NotDispatch,a.LargeVolumes,a.ReEntry,
-				d.RouteOrd,d.CarrierZoneID,e.CarrierZoneID,
+				d.OrdNum,d.CarrierZoneID,e.CarrierZoneID,
 				f.Name,g.Name
 	End Try
 	Begin Catch
@@ -96,6 +114,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 Create Procedure [log].[uspUpdShipments]
 (
