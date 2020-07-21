@@ -196,7 +196,7 @@
                         Key="Distribuidor:" cntTabOrder="5"
                         valBinding="true" 
                         valWidth="175"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                        Style="{DynamicResource logDCarrierZoneStyle}"/>
                     <erp:ccCboSuppliers Grid.Row="5" x:Name="SupplierID" 
                         Key="Proveedor:" cntTabOrder="6"
                         valBinding="true" 

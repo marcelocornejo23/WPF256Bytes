@@ -12,7 +12,19 @@
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
     </ResourceDictionary.MergedDictionaries>
- 
+
+    <Style x:Key="logDCarrierZoneStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cboMaxItemsCollection" Value="100"/>
+        <Setter Property="Key" Value="Transporte:"/>
+        <Setter Property="col0Header" Value="Transporte"/>
+        <Setter Property="col0Width" Value="180"/>
+        <Setter Property="value0Path" Value="carriername"/>
+        <Setter Property="col1Header" Value="Zona"/>
+        <Setter Property="col1Width" Value="80"/>
+        <Setter Property="value1Path" Value="carrierzonename"/>
+    </Style>
+
     <Style x:Key="logDCarrierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
         <Setter Property="Key" Value="Transporte:"/>

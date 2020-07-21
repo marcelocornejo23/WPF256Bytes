@@ -163,6 +163,8 @@ namespace AppDRO
                                 IdInt = oEntity.CarrierZoneID,
                                 Name = oEntity.CarrierName.ToString(),
                                 Active = oEntity.Active,
+                                ValStr0=oEntity.CarrierName,
+                                ValStr1=oEntity.CarrierZoneName
                             });
                         }
                     }
