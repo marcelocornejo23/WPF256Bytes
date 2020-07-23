@@ -126,6 +126,7 @@
     <Folder Include="2-Tables\pla" />
     <Folder Include="4-Triggers\pla" />
     <Folder Include="8-Stored Procedures\pla" />
+    <Folder Include="9-Data\Logistica" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -242,6 +243,7 @@
     <None Include="8-Stored Procedures\pla\log.spOrdPriorities.sql" />
     <None Include="4-Triggers\pla\log.trOrdScheduling.sql" />
     <None Include="8-Stored Procedures\log\log.spCarriersDest.sql" />
+    <None Include="9-Data\Logistica\01-logCarriers.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -739,9 +741,6 @@
     <None Include="z-zBorrar\01-Data\genData.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="z-zBorrar\01-Data\logData.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="z-zBorrar\01-Data\proData.sql" />
   </ItemGroup>
   <ItemGroup>
@@ -767,9 +766,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\02-Data\WS02.genData.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-zBorrar\02-Data\WS02.logDat1.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\02-Data\WS02.sntData.sql" />
