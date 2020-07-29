@@ -1,0 +1,44 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using System.Xml;
+using System.Xml.Serialization;
+using Microsoft.Win32.TaskScheduler;
+using LiveCharts;
+
+
+namespace App256
+{
+    public partial class ucTesting9 : Wpf256.bcChildWindow
+    {
+
+        public ucTesting9()
+        {
+            InitializeComponent();
+            Loaded += OnLoaded;
+        }
+
+
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            Chart.Update();
+        }
+    }
+}
+
+

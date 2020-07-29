@@ -21,10 +21,10 @@ using Microsoft.Win32.TaskScheduler;
 
 namespace App256
 {
-    public partial class ucTesting9 : Wpf256.bcChildWindow
+    public partial class ucCotTask : Wpf256.bcChildWindow
     {
 
-        public ucTesting9()
+        public ucCotTask()
         {
             DataContext = new App256.cmTesting8();
             InitializeComponent();

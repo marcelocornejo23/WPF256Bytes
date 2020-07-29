@@ -4,6 +4,8 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+    xmlns:d3="http://research.microsoft.com/DynamicDataDisplay/1.0"
+    xmlns:lvc="clr-namespace:LiveCharts;assembly=LiveCharts"
     xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
     xmlns:my="clr-namespace:App256"             
     mc:Ignorable="d">
@@ -22,11 +24,22 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Button Grid.Row="2" x:Name="btnCOT" Margin="0,-5,0,10"
-            Width="150" Height="20" Content="COT" 
-            Click="btnCOT_Click" />
-        <Button Grid.Row="3" x:Name="btnTask" Margin="0,-5,0,10"
-            Width="150" Height="20" Content="TASK" 
-            Click="btnTask_Click" />        
+
+        <lvc:BarChart Name="Chart" Grid.Row="1"  LegendLocation="Bottom" Width="500" Height="400">
+            <lvc:BarChart.Series>
+                <lvc:BarSeries Title="Maria"    Values="20, 40, 45, 60, 55, 60, 65, 70"/>
+                <lvc:BarSeries Title="John"     Values="30, 35, 43, 68, 65 ,70, 55, 60"/>
+                <lvc:LineSeries Title="Averge"  Values="25, 37.5, 44, 64, 60, 65, 60, 65" Fill="Transparent" />
+            </lvc:BarChart.Series>
+            <lvc:BarChart.AxisY>
+                <lvc:Axis Name="PrimaryAxis" Title="Sold Items"></lvc:Axis>
+            </lvc:BarChart.AxisY>
+            <lvc:BarChart.AxisX>
+                <lvc:Axis Title="Month" 
+                          Labels="Jan, Feb, Mar, Apr, May, Jun, Ago, Sep, Oct, Nov, Dec" 
+                          Separator="{x:Static lvc:DefaultAxes.CleanSeparator}"
+                          IsEnabled="False"/>
+            </lvc:BarChart.AxisX>
+        </lvc:BarChart>
     </Grid>
 </ui:bcChildWindow>

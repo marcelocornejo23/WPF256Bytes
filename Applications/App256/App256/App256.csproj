@@ -72,6 +72,10 @@
   <PropertyGroup />
   <PropertyGroup />
   <ItemGroup>
+    <Reference Include="LiveCharts, Version=0.6.5.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Framework\Wpf256\DLL\LiveCharts.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Office.Interop.Excel.15.0.4795.1000\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -104,50 +108,53 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Views\ucCotTask.xaml.cs">
+      <DependentUpon>ucCotTask.xaml</DependentUpon>
+    </Compile>
     <Compile Include="wsAfipCAE\AfipCAE.cs" />
     <Compile Include="wsAfipCAE\enInvoice.cs" />
     <Compile Include="Afip\brAfipCae.cs" />
     <Compile Include="Clipper\enFactura.cs" />
-    <Compile Include="UserControls\ucTesting1.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting1.xaml.cs">
       <DependentUpon>ucTesting1.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting0.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting0.xaml.cs">
       <DependentUpon>ucTesting0.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting9.xaml.cs">
+    <Compile Include="Views\ucTesting9.xaml.cs">
       <DependentUpon>ucTesting9.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting8.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting8.xaml.cs">
       <DependentUpon>ucTesting8.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting2.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting2.xaml.cs">
       <DependentUpon>ucTesting2.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting3.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting3.xaml.cs">
       <DependentUpon>ucTesting3.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting4.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting4.xaml.cs">
       <DependentUpon>ucTesting4.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting5.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting5.xaml.cs">
       <DependentUpon>ucTesting5.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting7.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting7.xaml.cs">
       <DependentUpon>ucTesting7.xaml</DependentUpon>
     </Compile>
-    <Compile Include="UserControls\ucTesting6.xaml.cs">
+    <Compile Include="Views\Testing\ucTesting6.xaml.cs">
       <DependentUpon>ucTesting6.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Varios\ucTestingA.xaml.cs">
+    <Compile Include="Views\Varios\ucTestingA.xaml.cs">
       <DependentUpon>ucTestingA.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Varios\ucTestingB.xaml.cs">
+    <Compile Include="Views\Varios\ucTestingB.xaml.cs">
       <DependentUpon>ucTestingB.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Varios\ucTestingC.xaml.cs">
+    <Compile Include="Views\Varios\ucTestingC.xaml.cs">
       <DependentUpon>ucTestingC.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Varios\ucTestingD.xaml.cs">
+    <Compile Include="Views\Varios\ucTestingD.xaml.cs">
       <DependentUpon>ucTestingD.xaml</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
@@ -162,61 +169,65 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="UserControls\ucTesting1.xaml">
+    <Page Include="Views\Testing\ucTesting1.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting0.xaml">
+    <Page Include="Views\Testing\ucTesting0.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\ucTesting9.xaml">
+    <Page Include="Views\ucTesting9.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\ucTesting8.xaml">
+    <Page Include="Views\Testing\ucTesting8.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\ucTesting2.xaml">
+    <Page Include="Views\Testing\ucTesting2.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting3.xaml">
+    <Page Include="Views\Testing\ucTesting3.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting4.xaml">
+    <Page Include="Views\Testing\ucTesting4.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting5.xaml">
+    <Page Include="Views\Testing\ucTesting5.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="UserControls\ucTesting7.xaml">
+    <Page Include="Views\Testing\ucTesting7.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="UserControls\ucTesting6.xaml">
+    <Page Include="Views\Testing\ucTesting6.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Varios\ucTestingA.xaml">
+    <Page Include="Views\Varios\ucTestingA.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Varios\ucTestingB.xaml">
+    <Page Include="Views\Varios\ucTestingB.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Varios\ucTestingC.xaml">
+    <Page Include="Views\Varios\ucTestingC.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Varios\ucTestingD.xaml">
+    <Page Include="Views\Varios\ucTestingD.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ucCotTask.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
   <ItemGroup>
@@ -416,6 +427,10 @@
     <Resource Include="Docs\Impuestos\Ingresos Brutos\Sircar\Sircar1Per-SF 20190801-20190815.txt" />
     <Resource Include="Docs\Impuestos\Ingresos Brutos\Sircar\Sircar1Ret-SF 20190801-20190815.txt" />
     <Resource Include="Docs\Impuestos\Ingresos Brutos\Sircar\Sircar2Per-CO 20190801-20190815.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="UserControls\" />
+    <Folder Include="Views\Graphics\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
