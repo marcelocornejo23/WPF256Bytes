@@ -1,0 +1,40 @@
+﻿<ui:bcChildWindow  x:Class="App256.ucGraphic1"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+    xmlns:d3="http://research.microsoft.com/DynamicDataDisplay/1.0"
+    xmlns:lvc="clr-namespace:LiveCharts;assembly=LiveCharts"
+    xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
+    xmlns:my="clr-namespace:App256"             
+    mc:Ignorable="d">
+
+    <Grid Name="GridParent" Background="{DynamicResource UserControlBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <lvc:StackedBarChart Name="Chart" Grid.Row="1"  LegendLocation="Bottom" Width="600" Height="500" Margin="10,10,10,10">
+            <lvc:StackedBarChart.AxisY>
+                <lvc:Axis Name="PrimaryAxis" Title="PEDIDOS FACTURADOS" FontWeight="Bold" Foreground="Black"></lvc:Axis>
+            </lvc:StackedBarChart.AxisY>
+            <lvc:StackedBarChart.AxisX>
+                <lvc:Axis Title="HORAS" FontWeight="Bold" Foreground="Black"
+                          Labels="13, 14, 15, 16, 17, 18, 19, 20, 21" 
+                          Separator="{x:Static lvc:DefaultAxes.CleanSeparator}"
+                          IsEnabled="False"/>
+            </lvc:StackedBarChart.AxisX>
+        </lvc:StackedBarChart>
+    </Grid>
+</ui:bcChildWindow>
