@@ -26,23 +26,30 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
+            <dro:ccCboDispatchTypes Grid.Row="0" x:Name="DispatchType" 
+                Key="Tipo:" lblWidth="60"
+                valBinding="true" 
+                valWidth="160" cntMargin="0,0,0,0" 
+                Style="{DynamicResource RbvComboBoxStyle}"/>            
             <dro:ccCboDispatchCarriers Grid.Row="0" x:Name="SCarrierID" 
-                Key="Facturado a:"
+                Key="Facturado a:" lblWidth="70"
                 valBinding="true" cntIsRequired="true"
-                valWidth="200" cntMargin="-35,0,0,0" 
+                valWidth="180" cntMargin="230,0,0,0" 
                 RaiseValueChanged="SCarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
             <dro:ccCboCarrierZones Grid.Row="0" x:Name="SCarrierZoneID" 
-                Key="Zona de Reparto:" cntTabOrder="1"
+                Key="Zona:" lblWidth="40" 
                 valBinding="true" cntIsRequired="true" 
-                valWidth="200" cntMargin="260,0,0,0" 
+                valWidth="140" cntMargin="485,0,0,0" 
                 RaiseValueChanged="SCarrierZoneID_RaiseValueChanged"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-            <dro:ccCboDeliveryPerson Grid.Row="0" x:Name="DPersonID" 
-                Key="Repartidor:" lblWidth="70"
+            <cc:ccLblTextBox Grid.Row="0" x:Name="xDCarrierName" 
+                Key="Retira:" lblWidth="60"
+                cntIsEnabled="False"
                 valBinding="true" 
-                valWidth="170" cntMargin="565,0,0,0" 
-                Style="{DynamicResource RbvComboBoxStyle}"/>
+                valWidth="150" cntMargin="675,0,0,0"
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+
             <cc:ccLblTextBox Grid.Row="0" x:Name="DCarrierName" 
                 Key="Transporte:" lblWidth="70"
                 cntIsEnabled="False"
@@ -50,44 +57,51 @@
                 valWidth="170" cntMargin="565,0,0,0"
                 Style="{DynamicResource LbvTextBoxStyle}"/>
 
+
+
+            <dro:ccCboDeliveryPerson Grid.Row="1" x:Name="DPersonID" 
+                Key="Repartidor:" lblWidth="60"
+                valBinding="true" 
+                valWidth="160" cntMargin="0,0,0,0" 
+                Style="{DynamicResource RbvComboBoxStyle}"/>
             <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
-                Key="Transporte:" 
+                Key="Transporte:" lblWidth="70"
                 cboParameter="TODOS" cboActiveOnly="true"
                 valBinding="true" cntIsRequired="true"
-                valWidth="200" cntMargin="-35,0,0,0" 
+                valWidth="180" cntMargin="230,0,0,0" 
                 RaiseValueChanged="CarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
             <dro:ccCboCarrierZones Grid.Row="1" x:Name="CarrierZoneID" 
-                Key="Zona de Reparto:" cntTabOrder="1"
+                Key="Zona:" lblWidth="40" 
                 valBinding="true" cntIsRequired="true" 
-                valWidth="200" cntMargin="260,0,0,0" 
+                valWidth="140" cntMargin="485,0,0,0" 
                 Style="{DynamicResource RbvComboBoxStyle}"/>
             <dro:ccCboDispatchDCarriers Grid.Row="1" x:Name="DCarrierZoneID" 
-                Key="Transporte:" lblWidth="70"
+                Key="Transporte:" lblWidth="60"
                 valBinding="true"
-                valWidth="170" cntMargin="565,0,0,0" 
+                valWidth="150" cntMargin="675,0,0,0" 
                 Style="{DynamicResource logDCarrierStyle}"/>
 
 
-            <Grid Grid.Row="2" Margin="10,5,10,0">
+            <Grid Grid.Row="2" Margin="10,2,10,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgPackagesDetail" Grid.Row="0" 
-                    Width="800" Height="560"  IsReadOnly="True"
+                    Width="878" Height="480"  IsReadOnly="True"
+                    ColumnHeaderStyle ="{StaticResource DatagridSortColumnHeaderStyle}"
                     Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="TEMP" Width="30"
-                        Binding="{Binding ColdTypeName}"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <cc:dgTemplateColumn Header="RING" Width="30">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding ReEntry, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Header="T" Width="10"
+                        Binding="{Binding Flag1}"
+                        CellStyle="{DynamicResource DataGridFlag1Style}"/>
+                        <DataGridTextColumn Header="R" Width="10"
+                        Binding="{Binding Fla2}"
+                        CellStyle="{DynamicResource DataGridFlag2Style}"/>                        
+                        <DataGridTextColumn Header="TRANSPORTE" Width="118"
+                        Binding="{Binding CarrierName}"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
                         <DataGridTextColumn Header="ENTIDAD" Width="170"
                         Binding="{Binding EntityName}"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -147,18 +161,18 @@
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" 
                     Key="Bultos:" lblWidth="40" 
-                    valWidth="0" cntMargin="603,0,0,0"           
+                    valWidth="0" cntMargin="681,0,0,0"           
                     Style="{DynamicResource LbvTextBlockStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxes" 
-                    valWidth="40" cntMargin="648,0,0,0" valBinding="True"
+                    valWidth="40" cntMargin="726,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxDes" 
-                    valWidth="40" cntMargin="688,0,0,0" valBinding="True"
+                    valWidth="40" cntMargin="766,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxFal" 
-                    valWidth="40" cntMargin="728,0,0,0" valBinding="True"
+                    valWidth="40" cntMargin="806,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
@@ -190,7 +204,7 @@
                 valWidth="25" txtMaxLength="2"
                 txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"
                 Style="{DynamicResource LbvSpinnerStyle}"/>
-            <Grid Grid.Row="2" Margin="10,5,10,10">
+            <Grid Grid.Row="2" Margin="10,2,10,10">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -203,11 +217,11 @@
                 <Grid Grid.Row="1">
                     <ui:ucPanelFly x:Name="ucPanel" Panel.ZIndex="2"
                         panUserControl="AppDRO.ucPanelReEntry,AppDRO" 
-                        panType="T" panHeight="500" panWidth="330" 
+                        panType="T" panHeight="420" panWidth="330" 
                         panBorderBrush="Transparent" panHeightAdjust="0"
                         HorizontalAlignment="Right" VerticalAlignment="Top"/>
                     <cc:ceDataGrid x:Name="dtgPackagesBoxCod" 
-                        Width="330" Height="500" CanUserDeleteRows="False" 
+                        Width="330" Height="420" CanUserDeleteRows="False" 
                         UniqueErrorMsg="ESTA ETIQUETA YA HA SIDO LEIDA"  
                         DataGridCellValue="dtgPackagesBoxCod_DataGridCellValue"
                         cntIsRequired="true" 

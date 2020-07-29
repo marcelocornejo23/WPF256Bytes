@@ -145,6 +145,7 @@
     <Compile Include="CustomControls\Logistica\cboBoxTypes.cs" />
     <Compile Include="CustomControls\Logistica\cboCarriersDest.cs" />
     <Compile Include="CustomControls\Logistica\cboCarrierZones.cs" />
+    <Compile Include="CustomControls\Logistica\cboDispatchTypes.cs" />
     <Compile Include="CustomControls\Planificacion\cboOrdScheduling.cs" />
     <Compile Include="CustomControls\Logistica\cboServiceTypes.cs" />
     <Compile Include="CustomControls\Productos\cboProdSerials.cs" />

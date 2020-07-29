@@ -27,6 +27,7 @@ namespace BrlDRO
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
                     oEntity.BoxDes = Bdl256.fnHelper.ConvertToInt32(dr["BoxDes"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
@@ -41,7 +42,7 @@ namespace BrlDRO
                 }
                 //oCollection.AddRange(oEntities.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName));
                 //usar el orden anterior para imprimir la planilla
-                oCollection.AddRange(oEntities.OrderBy(x => x.LogAgentName));
+                oCollection.AddRange(oEntities.OrderByDescending(x=>x.ReEntry).ThenBy(x => x.LogAgentName));
             }
             catch (Exception ex)
             {

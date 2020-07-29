@@ -348,6 +348,7 @@ namespace EdlDRO
         private int _packid;
         private int _boxes;
         private int _coldtype;
+        private string _carriername;
         private string _entityname;
         private string _logagentname;
         private string _cityname;
@@ -411,10 +412,10 @@ namespace EdlDRO
             {
                 _coldtype = value;
                 RaisePropertyChanged("ColdType");
-                RaisePropertyChanged("ColdTypeName");
+                RaisePropertyChanged("Flag1");
             }
         }
-        public string ColdTypeName
+        public string Flag1
         {
             get
             {
@@ -422,17 +423,22 @@ namespace EdlDRO
                 switch (ColdType)
                 {
                     case 1:
-                        retval = "NATURAL";
+                        retval = "lightgray";
                         break;
                     case 2:
-                        retval = "FRIO";
+                        retval = "blue";
                         break;
                     case 3:
-                        retval = "MIXTO";
+                        retval = "lightblue";
                         break;
                 }
                 return retval;
             }
+        }
+        public string CarrierName
+        {
+            get { return _carriername; }
+            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
         }
         public string EntityName
         {
@@ -482,7 +488,22 @@ namespace EdlDRO
         public int ReEntry
         {
             get { return _reentry; }
-            set { _reentry = value; RaisePropertyChanged("ReEntry"); }
+            set { _reentry = value; 
+                RaisePropertyChanged("ReEntry");
+                RaisePropertyChanged("Flag2");
+            }
+        }
+        public string Flag2
+        {
+            get
+            {
+                string retval = "";
+                if (ReEntry > 0)
+                {
+                    retval = "orange";
+                }
+                return retval;
+            }
         }
         public int BoxDes
         {
