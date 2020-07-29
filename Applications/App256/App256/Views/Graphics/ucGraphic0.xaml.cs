@@ -24,10 +24,10 @@ using LiveCharts;
 
 namespace App256
 {
-    public partial class ucTesting9 : Wpf256.bcChildWindow
+    public partial class ucGraphic0 : Wpf256.bcChildWindow
     {
 
-        public ucTesting9()
+        public ucGraphic0()
         {
             InitializeComponent();
             Loaded += OnLoaded;

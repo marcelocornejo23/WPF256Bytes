@@ -108,8 +108,8 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Views\ucCotTask.xaml.cs">
-      <DependentUpon>ucCotTask.xaml</DependentUpon>
+    <Compile Include="Views\Testing\ucTesting9.xaml.cs">
+      <DependentUpon>ucTesting9.xaml</DependentUpon>
     </Compile>
     <Compile Include="wsAfipCAE\AfipCAE.cs" />
     <Compile Include="wsAfipCAE\enInvoice.cs" />
@@ -121,8 +121,8 @@
     <Compile Include="Views\Testing\ucTesting0.xaml.cs">
       <DependentUpon>ucTesting0.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\ucTesting9.xaml.cs">
-      <DependentUpon>ucTesting9.xaml</DependentUpon>
+    <Compile Include="Views\Graphics\ucGraphic0.xaml.cs">
+      <DependentUpon>ucGraphic0.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Testing\ucTesting8.xaml.cs">
       <DependentUpon>ucTesting8.xaml</DependentUpon>
@@ -177,7 +177,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\ucTesting9.xaml">
+    <Page Include="Views\Graphics\ucGraphic0.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -225,7 +225,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\ucCotTask.xaml">
+    <Page Include="Views\Testing\ucTesting9.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -428,10 +428,7 @@
     <Resource Include="Docs\Impuestos\Ingresos Brutos\Sircar\Sircar1Ret-SF 20190801-20190815.txt" />
     <Resource Include="Docs\Impuestos\Ingresos Brutos\Sircar\Sircar2Per-CO 20190801-20190815.txt" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="UserControls\" />
-    <Folder Include="Views\Graphics\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
