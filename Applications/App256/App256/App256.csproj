@@ -108,6 +108,30 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Views\Graphics\ucGraphic9.xaml.cs">
+      <DependentUpon>ucGraphic9.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Graphics\ucGraphic8.xaml.cs">
+      <DependentUpon>ucGraphic8.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Graphics\ucGraphic7.xaml.cs">
+      <DependentUpon>ucGraphic7.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Graphics\ucGraphic6.xaml.cs">
+      <DependentUpon>ucGraphic6.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Graphics\ucGraphic5.xaml.cs">
+      <DependentUpon>ucGraphic5.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Graphics\ucGraphic4.xaml.cs">
+      <DependentUpon>ucGraphic4.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Graphics\ucGraphic3.xaml.cs">
+      <DependentUpon>ucGraphic3.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Graphics\ucGraphic2.xaml.cs">
+      <DependentUpon>ucGraphic2.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Graphics\ucGraphic1.xaml.cs">
       <DependentUpon>ucGraphic1.xaml</DependentUpon>
     </Compile>
@@ -172,6 +196,38 @@
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\Graphics\ucGraphic9.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Graphics\ucGraphic8.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Graphics\ucGraphic7.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Graphics\ucGraphic6.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Graphics\ucGraphic5.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Graphics\ucGraphic4.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Graphics\ucGraphic3.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Graphics\ucGraphic2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Graphics\ucGraphic1.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
