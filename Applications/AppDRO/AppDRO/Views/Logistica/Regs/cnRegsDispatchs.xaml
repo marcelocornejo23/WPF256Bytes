@@ -26,61 +26,47 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <dro:ccCboDispatchTypes Grid.Row="0" x:Name="DispatchType" 
-                Key="Tipo:" lblWidth="60"
-                valBinding="true" 
-                valWidth="160" cntMargin="0,0,0,0" 
-                Style="{DynamicResource RbvComboBoxStyle}"/>            
             <dro:ccCboDispatchCarriers Grid.Row="0" x:Name="SCarrierID" 
-                Key="Facturado a:" lblWidth="70"
+                Key="Facturado a:"
                 valBinding="true" cntIsRequired="true"
-                valWidth="180" cntMargin="230,0,0,0" 
+                valWidth="210" cntMargin="-35,0,0,0" 
                 RaiseValueChanged="SCarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
             <dro:ccCboCarrierZones Grid.Row="0" x:Name="SCarrierZoneID" 
-                Key="Zona:" lblWidth="40" 
+                Key="Zona de Reparto:" cntTabOrder="1"
                 valBinding="true" cntIsRequired="true" 
-                valWidth="140" cntMargin="485,0,0,0" 
+                valWidth="210" cntMargin="280,0,0,0" 
                 RaiseValueChanged="SCarrierZoneID_RaiseValueChanged"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="0" x:Name="xDCarrierName" 
-                Key="Retira:" lblWidth="60"
-                cntIsEnabled="False"
+            <dro:ccCboDeliveryPerson Grid.Row="0" x:Name="DPersonID" 
+                Key="Repartidor:" lblWidth="70"
                 valBinding="true" 
-                valWidth="150" cntMargin="675,0,0,0"
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-
-            <cc:ccLblTextBox Grid.Row="0" x:Name="DCarrierName" 
-                Key="Transporte:" lblWidth="70"
-                cntIsEnabled="False"
-                valBinding="true" Visibility="Collapsed"
-                valWidth="170" cntMargin="565,0,0,0"
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-
-
-
-            <dro:ccCboDeliveryPerson Grid.Row="1" x:Name="DPersonID" 
-                Key="Repartidor:" lblWidth="60"
-                valBinding="true" 
-                valWidth="160" cntMargin="0,0,0,0" 
+                valWidth="210" cntMargin="600,0,0,0" 
                 Style="{DynamicResource RbvComboBoxStyle}"/>
+
             <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
-                Key="Transporte:" lblWidth="70"
+                Key="Transporte:" 
                 cboParameter="TODOS" cboActiveOnly="true"
                 valBinding="true" cntIsRequired="true"
-                valWidth="180" cntMargin="230,0,0,0" 
+                valWidth="210" cntMargin="-35,0,0,0" 
                 RaiseValueChanged="CarrierID_RaiseValueChanged"
                 Style="{DynamicResource logDCarrierStyle}"/>
             <dro:ccCboCarrierZones Grid.Row="1" x:Name="CarrierZoneID" 
-                Key="Zona:" lblWidth="40" 
+                Key="Zona de Reparto:" cntTabOrder="1"
                 valBinding="true" cntIsRequired="true" 
-                valWidth="140" cntMargin="485,0,0,0" 
+                valWidth="210" cntMargin="280,0,0,0" 
                 Style="{DynamicResource RbvComboBoxStyle}"/>
-            <dro:ccCboDispatchDCarriers Grid.Row="1" x:Name="DCarrierZoneID" 
-                Key="Transporte:" lblWidth="60"
-                valBinding="true"
-                valWidth="150" cntMargin="675,0,0,0" 
-                Style="{DynamicResource logDCarrierStyle}"/>
+            <cc:ccLblTextBox Grid.Row="1" x:Name="RCarrierName" 
+                Key="Retirado por:" lblWidth="70"
+                cntIsEnabled="False"
+                valBinding="true" 
+                valWidth="210" cntMargin="600,0,0,0"
+                Style="{DynamicResource LbvTextBoxStyle}"/>            
+            <dro:ccCboDCarrierZones Grid.Row="1" x:Name="DCarrierZoneID" 
+                Key="PreDespacho:" lblWidth="70"
+                valBinding="true" Visibility="Collapsed"
+                valWidth="210" cntMargin="600,0,0,0" 
+                Style="{DynamicResource logDCarrierZoneStyle}"/>
 
 
             <Grid Grid.Row="2" Margin="10,2,10,0">

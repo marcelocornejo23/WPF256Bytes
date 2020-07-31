@@ -18,7 +18,7 @@
         <Setter Property="cboMaxItemsCollection" Value="100"/>
         <Setter Property="Key" Value="Transporte:"/>
         <Setter Property="col0Header" Value="Transporte"/>
-        <Setter Property="col0Width" Value="180"/>
+        <Setter Property="col0Width" Value="210"/>
         <Setter Property="value0Path" Value="carriername"/>
         <Setter Property="col1Header" Value="Zona"/>
         <Setter Property="col1Width" Value="80"/>

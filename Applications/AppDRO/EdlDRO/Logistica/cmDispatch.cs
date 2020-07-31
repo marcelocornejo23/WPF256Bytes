@@ -86,6 +86,7 @@ namespace EdlDRO
         private int _scarrierzoneid;
         private int _dcarrierzoneid;
         private string _dcarriername;
+        private string _rcarriername;
         private int _copies;
         private string _printerdoc;
         private string _printerlab;
@@ -118,6 +119,11 @@ namespace EdlDRO
         {
             get { return _dcarriername; }
             set { _dcarriername = value; RaisePropertyChanged("DCarrierName"); }
+        }
+        public string RCarrierName
+        {
+            get { return _rcarriername; }
+            set { _rcarriername = value; RaisePropertyChanged("RCarrierName"); }
         }
         public int Copies
         {

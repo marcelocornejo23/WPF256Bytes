@@ -59,7 +59,7 @@ namespace EdlDRO
                     retval = "R";
                 else
                 {
-                    if (_dcarrierzoneid != 0)
+                    if (_dcarrierzoneid != 0 & _dirdispatch)
                     {
                         retval = "O";
                     }
@@ -89,7 +89,7 @@ namespace EdlDRO
             get
             {
                 bool retval = false;
-                if (_dcarrierzoneid != 0)
+                if (_dcarrierzoneid != 0 & _dirdispatch)
                     retval = true;
                 return retval;
             }

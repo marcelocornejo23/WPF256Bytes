@@ -181,6 +181,7 @@ namespace AppDRO
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             CarrierID.SetIndex(obj.CarrierID);
+            obj.CarrierName = CarrierID.oEntity.Name;
             obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
             obj.DCarrierName = CarrierID.oEntity.DCarrierName;
             DCarrierZoneID.SetIndex(obj.DCarrierZoneID);
@@ -220,8 +221,10 @@ namespace AppDRO
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+            obj.CarrierName = CarrierID.oEntity.Name;
+            obj.DCarrierName = CarrierID.oEntity.DCarrierName;
             obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
-            if (obj.DCarrierZoneID != 0)
+            if (obj.PreDispatch)
             {
                 obj.Package.ShipTypeID = 9; // predespacho a comisionistas
                 obj.Package.CarrierID = CarrierID.oEntity.DCarrierZoneID;
@@ -252,14 +255,16 @@ namespace AppDRO
                 CarrierZoneID.IsEnabled = CarrierID.IsEnabled;
                 obj.DirDispatch = CarrierID.oEntity.DirDispatch;
             }
+            obj.RCarrierName = obj.OwnCarrier ? obj.CarrierName : (obj.PreDispatch || !obj.DirDispatch ? obj.DCarrierName : obj.CarrierName);
             bool DeliveryPerson = obj.OwnCarrier ? true : obj.PreDispatch ? false : obj.DirDispatch ? false : true;
             DPersonID.IsEnabled = DeliveryPerson;
             DPersonID.cntIsRequiredChanged(DeliveryPerson);
-            DPersonID.Visibility = obj.DCarrierZoneID != 0 ? Visibility.Collapsed : Visibility.Visible;
-            DCarrierName.Visibility = obj.DCarrierZoneID != 0 ? Visibility.Visible : Visibility.Collapsed;
-            DCarrierZoneID.cntIsRequiredChanged(obj.DCarrierZoneID != 0 ? true : false);
-            PrinterLab.cntIsRequiredChanged(obj.DCarrierZoneID != 0 ? true : false);
-            Boxes.cntIsRequiredChanged(obj.DCarrierZoneID != 0 ? true : false);
+            RCarrierName.Visibility = obj.PreDispatch ? Visibility.Collapsed : Visibility.Visible;
+            DCarrierZoneID.Visibility = obj.PreDispatch ? Visibility.Visible : Visibility.Collapsed;
+            DCarrierZoneID.IsEnabled = obj.PreDispatch;
+            DCarrierZoneID.cntIsRequiredChanged(obj.PreDispatch ? true : false);
+            PrinterLab.cntIsRequiredChanged(obj.PreDispatch ? true : false);
+            Boxes.cntIsRequiredChanged(obj.PreDispatch ? true : false);
         }
         #endregion
 
@@ -287,14 +292,14 @@ namespace AppDRO
                         {
                             CarrierID.IsEnabled = true;
                             CarrierZoneID.IsEnabled = true;
-                            DCarrierZoneID.IsEnabled = obj.DCarrierZoneID != 0 ? true : false;
+                            DCarrierZoneID.IsEnabled = obj.PreDispatch ? true : false;
                         }
                         dtgPackagesBoxCod.IsEnabled = true;
                         dtgPackagesBoxCod.SelectedIndex = 0;
                         PrinterDoc.IsEnabled = true;
                         Copies.IsEnabled = true;
-                        PrinterLab.IsEnabled = obj.DCarrierZoneID != 0 ? true : false; ;
-                        Boxes.IsEnabled = obj.DCarrierZoneID != 0 ? true : false;
+                        PrinterLab.IsEnabled = obj.PreDispatch ? true : false; ;
+                        Boxes.IsEnabled = obj.PreDispatch ? true : false;
                         btnPanel.IsEnabled = true;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();
