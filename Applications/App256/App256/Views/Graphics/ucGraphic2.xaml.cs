@@ -20,25 +20,36 @@ using System.Xml;
 using System.Xml.Serialization;
 using Microsoft.Win32.TaskScheduler;
 using LiveCharts;
-
+using System.Windows.Threading;
 
 namespace App256
 {
     public partial class ucGraphic2 : Wpf256.bcChildWindow
     {
-
         public ucGraphic2()
         {
             InitializeComponent();
             Loaded += OnLoaded;
         }
 
-
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //Chart.Update();
+            Chart.Series.Add(new StackedBarSeries
+            {
+                Title = "PENDIENTE",
+                Values = new ChartValues<double> { 3, 50, 80, 12},
+                DataLabels = true
+            });
+            Chart.Series.Add(new StackedBarSeries
+            {
+                Title = "CONTROLADO",
+                Values = new ChartValues<double> { 30, 15, 28, 120 },
+                DataLabels = true
+            });
+            Chart.Update();
         }
     }
 }
+
 
 

@@ -9,7 +9,6 @@
     xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
     xmlns:my="clr-namespace:App256"             
     mc:Ignorable="d">
-
     <Grid Name="GridParent" Background="{DynamicResource UserControlBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="10px"/>
@@ -18,8 +17,18 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="1" Content="BarChart" FontSize="20" Margin="10,0,0,10" Foreground="Red"/>
+        <Label Grid.Row="1" Content="StackedBarChart, StackedBarSeries" FontSize="20" Margin="10,0,0,10" Foreground="Red"/>
 
-
+        <lvc:StackedBarChart Name="Chart" Grid.Row="2"  LegendLocation="Bottom" Width="600" Height="400" Margin="10,10,10,10">
+            <lvc:StackedBarChart.AxisY>
+                <lvc:Axis Name="PrimaryAxis" Title="PEDIDOS FACTURADOS" FontWeight="Bold" Foreground="Black"></lvc:Axis>
+            </lvc:StackedBarChart.AxisY>
+            <lvc:StackedBarChart.AxisX>
+                <lvc:Axis Title="HORAS" FontWeight="Bold" Foreground="Black"
+                          Labels="PRIVADO, PAMI, IOMA, PAMI337" 
+                          Separator="{x:Static lvc:DefaultAxes.CleanSeparator}"
+                          IsEnabled="False"/>
+            </lvc:StackedBarChart.AxisX>
+        </lvc:StackedBarChart>
     </Grid>
 </ui:bcChildWindow>
