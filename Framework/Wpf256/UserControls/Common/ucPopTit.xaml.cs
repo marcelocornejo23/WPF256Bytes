@@ -30,8 +30,10 @@ namespace Wpf256
         {
             txt.Key = BarTitle;
             txt.lblWidth = this.ActualWidth - btn.Width;
+            txt.HorizontalAlignment = BtnRightAlignment ? HorizontalAlignment.Left : HorizontalAlignment.Right;
             txt.OnApplyTemplate();
             btn.Content = popupStackPanel == null ? "═╬═" : "═══";
+            btn.HorizontalAlignment = BtnRightAlignment ? HorizontalAlignment.Right : HorizontalAlignment.Left;
             if (popupStackPanel != null)
             {
                 if (CntChild != "")

@@ -1,5 +1,4 @@
-﻿
-<ui:cnRegs x:Class="AppERP.cnRegsSAccountControl"
+﻿<ui:cnRegs x:Class="AppERP.cnRegsSAccountControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -177,11 +176,17 @@
         </Grid>
 
         <Grid Grid.Row="5" Margin="10,0,14,0">
+            <cc:ccPopupExpander  x:Name="PopChart"
+                BarTitle="  G R A F I C O  C O M P A R A T I V A"   
+                CntChild="AppERP.cnRegsSAccPayChart,AppERP"         
+                ChildTop="False" Width="1388" PopType="2"           
+                Height="20" PopPlacementMode="Top" BtnRightAlignment="false"
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>            
             <cc:ccPopupExpander  x:Name="PopImputaciones"
                 BarTitle="  D E T A L L E   D E   C O B R A N Z A S"   
                 CntChild="AppERP.cnRegsSAccPayControl,AppERP"         
                 ChildTop="False" Width="828" PopType="2"           
-                Height="20" PopPlacementMode="Top"                                   
+                Height="20" PopPlacementMode="Top" 
                 HorizontalAlignment="Right" VerticalAlignment="Top"/>
         </Grid>
 

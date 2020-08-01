@@ -130,6 +130,13 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(Param2Property); }
             set { SetValue(Param2Property, value); }
         }
+        public static DependencyProperty BtnRightAlignmentProperty =
+            DependencyProperty.Register("BtnRightAlignment", typeof(bool), typeof(ccPopupExpander), new UIPropertyMetadata(true));
+        public bool BtnRightAlignment
+        {
+            get { return (bool)base.GetValue(BtnRightAlignmentProperty); }
+            set { SetValue(BtnRightAlignmentProperty, value); }
+        }
         #endregion
 
         public StackPanel popupStackPanel = null;
@@ -177,6 +184,7 @@ namespace Wpf256.CustomControls
                     ucp2.BarTitle = BarTitle;
                     ucp2.CntChild = CntChild;
                     ucp2.ChildTop = ChildTop;
+                    ucp2.BtnRightAlignment = BtnRightAlignment;
                     Children.Add(ucp2);
                     break;
                 case 3:

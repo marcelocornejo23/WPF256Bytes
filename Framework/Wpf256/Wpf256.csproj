@@ -163,6 +163,7 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="UserControls\Common\ucPopTit.xaml.cs" />
     <Compile Include="UserControls\Docs\ucDocDet.cs" />
     <Compile Include="UserControls\Docs\ucDocExp.cs" />
     <Compile Include="UserControls\Menu\cnRegsKeyBindings.xaml.cs">
@@ -227,9 +228,6 @@
     <Compile Include="UserControls\Common\cnPopup.cs" />
     <Compile Include="UserControls\Common\ucPopStd.xaml.cs">
       <DependentUpon>ucPopStd.xaml</DependentUpon>
-    </Compile>
-    <Compile Include="UserControls\Common\ucPopTit.xaml.cs">
-      <DependentUpon>ucPopTit.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Common\ucPopTot.xaml.cs">
       <DependentUpon>ucPopTot.xaml</DependentUpon>
@@ -535,6 +533,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="UserControls\Common\ucPopTit.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="UserControls\Menu\cnRegsKeyBindings.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -816,10 +818,6 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Common\ucPopStd.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\Common\ucPopTit.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

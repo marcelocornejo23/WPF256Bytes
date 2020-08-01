@@ -1,0 +1,35 @@
+﻿<ui:cnPopup x:Class="AppERP.cnRegsSAccPayChart"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lvc="clr-namespace:LiveCharts;assembly=LiveCharts"            
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:local="clr-namespace:AppERP"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="5px"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <lvc:BarChart Name="Chart" Grid.Row="1"  LegendLocation="Bottom" Width="1388" Height="400">
+            <lvc:BarChart.Series>
+                <lvc:BarSeries Title="VENTAS"    Values="20, 40, 45, 60, 55, 60, 65, 70, 58, 90, 70, 80"/>
+                <lvc:BarSeries Title="COBRANZAS"     Values="30, 35, 43, 68, 65 ,70, 55, 60, 40, 50, 60, 30"/>
+                <lvc:LineSeries Title="PROMEDIO"  Values="25, 37.5, 44, 64, 60, 65, 60, 65, 80, 45, 62, 30" Fill="Transparent" />
+            </lvc:BarChart.Series>
+            <lvc:BarChart.AxisY>
+                <lvc:Axis Name="PrimaryAxis" Title="SITUACION COMERCIAL"></lvc:Axis>
+            </lvc:BarChart.AxisY>
+            <lvc:BarChart.AxisX>
+                <lvc:Axis Title="Month" 
+                          Labels="SEP, OCT, NOV, DIC, ENE, FEB, MAR, ABR, MAY, JUN, JUL, AGO" 
+                          Separator="{x:Static lvc:DefaultAxes.CleanSeparator}"
+                          IsEnabled="False"/>
+            </lvc:BarChart.AxisX>
+        </lvc:BarChart>
+    </Grid>
+</ui:cnPopup>

@@ -138,7 +138,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>                
+                <RowDefinition Height="Auto"/> 
             </Grid.RowDefinitions>
             <cc:ccLblTextBlock Key="          P L A Z O S" 
                 Grid.Row="0" lblWidth="1388" lblFontSize="8"
@@ -163,7 +163,7 @@
                 Style="{DynamicResource DataGridBaseStyle}">
             </cc:cmDataGrid>
         </Grid>
-
+        
         <Grid Grid.Row="5" Margin="10,0,14,0">
             <cc:ccPopupExpander  x:Name="PopImputaciones"
                 BarTitle="  D E T A L L E   D E   P A G O S"   

@@ -84,6 +84,13 @@ namespace Wpf256
             get { return (string)base.GetValue(Param2Property); }
             set { SetValue(Param2Property, value); }
         }
+        public static DependencyProperty BtnRightAlignmentProperty =
+            DependencyProperty.Register("BtnRightAlignment", typeof(bool), typeof(ucPopup), new UIPropertyMetadata(true));
+        public bool BtnRightAlignment
+        {
+            get { return (bool)base.GetValue(BtnRightAlignmentProperty); }
+            set { SetValue(BtnRightAlignmentProperty, value); }
+        }
         #endregion
 
         public StackPanel popupStackPanel = null;
