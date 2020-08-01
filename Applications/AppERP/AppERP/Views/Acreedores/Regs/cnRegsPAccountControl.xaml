@@ -165,6 +165,12 @@
         </Grid>
         
         <Grid Grid.Row="5" Margin="10,0,14,0">
+            <cc:ccPopupExpander  x:Name="PopChart"
+                BarTitle="  G R A F I C O  C O M P A R A T I V A"   
+                CntChild="AppERP.cnRegsPAccPayChart,AppERP"         
+                ChildTop="False" Width="1388" PopType="2"           
+                Height="20" PopPlacementMode="Top" BtnRightAlignment="false"
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander  x:Name="PopImputaciones"
                 BarTitle="  D E T A L L E   D E   P A G O S"   
                 CntChild="AppERP.cnRegsPAccPayControl,AppERP"         
