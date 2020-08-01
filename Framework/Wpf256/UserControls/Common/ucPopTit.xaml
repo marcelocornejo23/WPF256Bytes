@@ -38,7 +38,7 @@
         <Grid Grid.Row="0">
             <DockPanel Name="stt" HorizontalAlignment="Left" VerticalAlignment="Top"/>
         </Grid>
-        <Grid Grid.Row="1" Background="White">
+        <Grid Grid.Row="1" Background="White" >
             <cc:ccLblTextBlock x:Name="txt" SizeChanged="txt_SizeChanged"
                     Style="{DynamicResource LbvTextBlockTitleStyle}"/>
             <Button Name="btn" Style="{DynamicResource btnExpTitStyle}" 

@@ -102,6 +102,7 @@ namespace Wpf256
                             uc.BarTitle = BarTitle;
                             uc.CntChild = CntChild;
                             uc.ChildTop = ChildTop;
+                            uc.BtnRightAlignment = BtnRightAlignment;
                             uc.Width = this.ActualWidth;
                             uc.popupStackPanel = stk;
                             if (pop._oEntContext != null)
@@ -111,6 +112,10 @@ namespace Wpf256
                             }
                             dkp.Children.Add(uc);
                             break;
+                        }
+                        if (pop.Placement == PlacementMode.Top)
+                        {
+                            pop.VerticalOffset = -20;
                         }
                         pop.IsOpen = true;
                         break;
