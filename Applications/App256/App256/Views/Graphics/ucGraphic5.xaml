@@ -4,7 +4,6 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
     xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
-    xmlns:d3="http://research.microsoft.com/DynamicDataDisplay/1.0"
     xmlns:lvc="clr-namespace:LiveCharts;assembly=LiveCharts"
     xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
     xmlns:my="clr-namespace:App256"             
