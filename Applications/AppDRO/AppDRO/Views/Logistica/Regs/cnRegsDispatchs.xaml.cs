@@ -180,7 +180,7 @@ namespace AppDRO
         private void SCarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            CarrierID.SetIndex(obj.CarrierID);
+            CarrierID.SetIndex(obj.SCarrierID);
             obj.CarrierName = CarrierID.oEntity.Name;
             obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
             obj.DCarrierName = CarrierID.oEntity.DCarrierName;

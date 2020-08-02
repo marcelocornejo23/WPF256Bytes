@@ -27,7 +27,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <dro:ccCboDispatchCarriers Grid.Row="0" x:Name="SCarrierID" 
-                Key="Facturado a:"
+                Key="Facturado a:" cboMaxItemsCollection="100"
                 valBinding="true" cntIsRequired="true"
                 valWidth="210" cntMargin="-35,0,0,0" 
                 RaiseValueChanged="SCarrierID_RaiseValueChanged"
@@ -45,7 +45,7 @@
                 Style="{DynamicResource RbvComboBoxStyle}"/>
 
             <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
-                Key="Transporte:" 
+                Key="Transporte:" cboMaxItemsCollection="100"
                 cboParameter="TODOS" cboActiveOnly="true"
                 valBinding="true" cntIsRequired="true"
                 valWidth="210" cntMargin="-35,0,0,0" 
