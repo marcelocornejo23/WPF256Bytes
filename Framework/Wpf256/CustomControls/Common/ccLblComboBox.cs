@@ -20,60 +20,12 @@ namespace Wpf256.CustomControls
     /// </summary>
     public class ccLblComboBox : ccLblBase
     {
-        #region Parameters
-        /// <summary>
-        /// Parameters
-        /// </summary>
-        /// -- cboSelectedValuePath, establece por defecto el valor de SelectedValuePath
-        /// -- cboDisplayMemberPath, establece por defecto el valor de DisplayMemberPath
-        /// -- MaxItemsCollections, es la cantidad maxima de elementos que se mostrararn en DropDown, esta seteado en 30
-        ///     si es una lista precargada IsPreLoaded=true y _Items.Count es menor o igual MaxItemsCollection no se 
-        ///     permitira que se borre la coleccion con dobleclick porque no tiene sentido vaciarla para recargarla ya
-        ///     que los elementos posibles fueron agregados en la carga inicial
-        /// -- IsPreLoaded, carga todos los elementos de la coleccion, recomendado para colecciones menores 1000 elementos
-        ///     GetList se carga desde el evento Load o desde TargetUpdate  
-        /// -- IsReadOnly no se permite editar en el textbox, se utilizara en los combos de opciones predefinidas, por ej
-        ///     en las opciones de tipo de reporte, ordenado por, etc, tambien puede aplicarse a colecciones menores
-        ///     al no poder editar no se permiten busqueda por texto ingresado
-        /// -- IsEnabledDoubleClickClearText, permite limpiar el control con dobleclick, de este modo se asignara el valor
-        ///     cero al control, luego la coleccion se limpiara o no de acuerdo a lo descripto anteriormente
-        /// -- ActiveOnly, solo carga en la coleccion elementos activos
-        /// -- IsTargetUpdateEnabled, habilita este evento, se utilizara en CRUD, no se utiliza en Reps, Proc, etc
-        ///     entonces desde aqui tambien se llamara a GetList
-        /// -- IsTargetUpdateByID, si IsPreLoaded=false y IsTargetUpdateEnabled=true significa que la coleccion no esta 
-        ///     cargada, esto se utilizara en coleccioens grandes, luego el valor del control se actualizara obteniendo
-        ///     el dato desde la vista del registro principal que debera incluir estos valores, por ejemplo en la vista
-        ///     de CRUDProdSerials la vista incluye productname,detail,batchname,vtodate que alimentara los combos de
-        ///     productos y lotes respectivamente, de lo contrario si estos datos no estan en la vista se debera establecer
-        ///     IsTargetUpdateByID=true para que se busque por id el valor requerido, por lo tanto si es posible incluir
-        ///     estos valores en la vista nos ahorramos la busqueda por id
-        /// -- StringCollection, permite cargar la coleccion por un string con las elementos separados por coma
-        /// -- UnClasiffiedID, permite agregar un elemento con un valor superior a los posibles de la coleccion para que
-        ///     al ser seleccionado puedan filtrarse los reportes para aquellas datos donde su valor es nulll
-        ///     por ej podria utilizarse para obtener todos los clientes que no tengan asignado el tipo de cliente
-        /// -- Parameter, se utiliza para establecer un parametro de busqueda en la busqueda de algunas colecciones, por
-        ///     ej en CboPrinterTrays se obtienen las bandejas disponible para el tipo de formulario GENERAL
-        /// -- MinLengthToSearch, establece la cantidad de caracteres que deberan ser tipeados para disparar la busqueda
-        ///     en al coleccion o en GetList a traves de TextSearch, para el caso de coleccioenes menoes ya precargadas 
-        ///     este valor sera cero, de lo contrario se utilizara para activar la actualizacion de la coleccion en casos
-        ///     como productos su valor sera 1, en lotes 2 y en series 17, evitando de este modo cargar colecciones grandes
-        ///     como podria darse si su valor fuera 1 y en la busqueda de series traeria todas las series que empiezan con 1
-        /// -- IsDeviceKeyPressEnabled, si su valor es true significa que se permite la edicion del textbox a traves de
-        ///     dispositivos tales como lectores de codigos de barras, de ser asi, se evaluara de acuerdo al tiempo 
-        ///     transcurrido entre caracteres tecleados si los mismos fueron ingresados manualmente o no, luego para los casos
-        ///     de ingresos manuales la busqueda se disparara por cada caracter ingresado a partir del minimo establecido
-        ///     en MinLengthToSearch, pero si se evaluo que el ingreso es automatico por medio de algun dispositivo solo se 
-        ///     disparara la busqueda luego de detectar el enter, de este modo cuando leamos una serie por su etiqueta a 
-        ///     traves de un lector de codigos de barras la busqueda se disparara solo despues de leer toda la etiqueta 
-        /// -- DeviceKeyPressOnly, solo permite ingreso de texto a traves de dispositivos impidiendo el tipeo manual
-        /// -- IsEnterSearch, solo se lanzara la busqueda despues de presionar enter (ProdSerials)
-        /// -- IsNumericSearch, si se habilita esta opcion se evaluara si el valor tecleado es numerico, en tal caso
-        ///     espera hasta la confirmacion por enter para iniciar la busqueda por el ide ingresado
-        #endregion
-
         #region Properties
         public static DependencyProperty cboSelectedValuePathProperty =
             DependencyProperty.Register("cboSelectedValuePath", typeof(string), typeof(ccLblComboBox), new UIPropertyMetadata("IdInt"));
+        /// <summary>
+        /// Establece por defecto el valor de SelectedValuePath
+        /// </summary>
         public string cboSelectedValuePath
         {
             get { return (string)base.GetValue(cboSelectedValuePathProperty); }
@@ -81,6 +33,9 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboDisplayMemberPathProperty =
             DependencyProperty.Register("cboDisplayMemberPath", typeof(string), typeof(ccLblComboBox), new UIPropertyMetadata("Name"));
+        /// <summary>
+        /// Establece por defecto el valor de DisplayMemberPath
+        /// </summary>
         public string cboDisplayMemberPath
         {
             get { return (string)base.GetValue(cboDisplayMemberPathProperty); }
@@ -88,6 +43,10 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboIsPreLoadedProperty =
             DependencyProperty.Register("cboIsPreLoaded", typeof(bool), typeof(ccLblComboBox), new PropertyMetadata(true));
+        /// <summary>
+        ///  Carga todos los elementos de la coleccion, recomendado para colecciones menores 1000 elementos
+        ///  GetList se carga desde el evento Load o desde TargetUpdate 
+        /// </summary>
         public bool cboIsPreLoaded
         {
             get { return (bool)GetValue(cboIsPreLoadedProperty); }
@@ -95,6 +54,11 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboIsReadOnlyProperty =
             DependencyProperty.Register("cboIsReadOnly", typeof(bool), typeof(ccLblComboBox), new PropertyMetadata(false));
+        /// <summary>
+        /// No se permite editar en el textbox, se utilizara en los combos de opciones predefinidas, por ej
+        /// en las opciones de tipo de reporte, ordenado por, etc, tambien puede aplicarse a colecciones menores
+        /// al no poder editar no se permiten busqueda por texto ingresado
+        /// </summary>
         public bool cboIsReadOnly
         {
             get { return (bool)GetValue(cboIsReadOnlyProperty); }
@@ -102,6 +66,12 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboMaxItemsCollectionProperty =
             DependencyProperty.Register("cboMaxItemsCollection", typeof(int), typeof(ccLblComboBox), new PropertyMetadata(30));
+        /// <summary>
+        /// Es la cantidad maxima de elementos que se mostrararn en DropDown, esta seteado en 30
+        /// si es una lista precargada IsPreLoaded=true y _Items.Count es menor o igual MaxItemsCollection no se 
+        /// permitira que se borre la coleccion con dobleclick porque no tiene sentido vaciarla para recargarla ya
+        /// que los elementos posibles fueron agregados en la carga inicial
+        /// </summary>
         public int cboMaxItemsCollection
         {
             get { return (int)GetValue(cboMaxItemsCollectionProperty); }
@@ -109,6 +79,9 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboIsTargetUpdateEnabledProperty =
             DependencyProperty.Register("cboIsTargetUpdateEnabled", typeof(bool), typeof(ccLblComboBox), new UIPropertyMetadata(true));
+        /// <summary>
+        /// Habilita este evento, se utilizara en CRUD, no se utiliza en Reps, Proc, etc. Entonces desde aqui tambien se llamara a GetList
+        /// </summary>
         public bool cboIsTargetUpdateEnabled
         {
             get { return (bool)base.GetValue(cboIsTargetUpdateEnabledProperty); }
@@ -116,6 +89,15 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboIsTargetUpdateByIDProperty =
             DependencyProperty.Register("cboIsTargetUpdateByID", typeof(bool), typeof(ccLblComboBox), new UIPropertyMetadata(false));
+        /// <summary>
+        /// Si IsPreLoaded=false y IsTargetUpdateEnabled=true significa que la coleccion no esta 
+        /// cargada, esto se utilizara en coleccioens grandes, luego el valor del control se actualizara obteniendo
+        /// el dato desde la vista del registro principal que debera incluir estos valores, por ejemplo en la vista
+        /// de CRUDProdSerials la vista incluye productname,detail,batchname,vtodate que alimentara los combos de
+        /// productos y lotes respectivamente, de lo contrario si estos datos no estan en la vista se debera establecer
+        /// IsTargetUpdateByID=true para que se busque por id el valor requerido, por lo tanto si es posible incluir
+        /// estos valores en la vista nos ahorramos la busqueda por id
+        /// </summary>
         public bool cboIsTargetUpdateByID
         {
             get { return (bool)base.GetValue(cboIsTargetUpdateByIDProperty); }
@@ -123,6 +105,10 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboIsEnterSearchProperty =
             DependencyProperty.Register("cboIsEnterSearch", typeof(bool), typeof(ccLblComboBox), new UIPropertyMetadata(false));
+        /// <summary>
+        /// Si se habilita esta opcion se evaluara si el valor tecleado es numerico, en tal caso 
+        /// espera hasta la confirmacion por enter para iniciar la busqueda por el ide ingresado
+        /// </summary>
         public bool cboIsEnterSearch
         {
             get { return (bool)base.GetValue(cboIsEnterSearchProperty); }
@@ -130,6 +116,9 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboIsNumericSearchProperty =
             DependencyProperty.Register("cboIsNumericSearch", typeof(bool), typeof(ccLblComboBox), new UIPropertyMetadata(false));
+        /// <summary>
+        /// Solo se lanzara la busqueda despues de presionar enter (ProdSerials)
+        /// </summary>
         public bool cboIsNumericSearch
         {
             get { return (bool)base.GetValue(cboIsNumericSearchProperty); }
@@ -137,6 +126,9 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboActiveOnlyProperty =
             DependencyProperty.Register("cboActiveOnly", typeof(bool), typeof(ccLblComboBox), new UIPropertyMetadata(false));
+        /// <summary>
+        /// Solo carga en la coleccion elementos activos
+        /// </summary>
         public bool cboActiveOnly
         {
             get { return (bool)base.GetValue(cboActiveOnlyProperty); }
@@ -144,6 +136,15 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboIsDeviceKeyPressEnabledProperty =
             DependencyProperty.Register("cboIsDeviceKeyPressEnabled", typeof(bool), typeof(ccLblComboBox), new UIPropertyMetadata(false));
+        /// <summary>
+        /// Si su valor es true significa que se permite la edicion del textbox a traves de
+        /// dispositivos tales como lectores de codigos de barras, de ser asi, se evaluara de acuerdo al tiempo 
+        /// transcurrido entre caracteres tecleados si los mismos fueron ingresados manualmente o no, luego para los casos
+        /// de ingresos manuales la busqueda se disparara por cada caracter ingresado a partir del minimo establecido
+        /// en MinLengthToSearch, pero si se evaluo que el ingreso es automatico por medio de algun dispositivo solo se 
+        /// disparara la busqueda luego de detectar el enter, de este modo cuando leamos una serie por su etiqueta a 
+        /// traves de un lector de codigos de barras la busqueda se disparara solo despues de leer toda la etiqueta 
+        /// </summary>
         public bool cboIsDeviceKeyPressEnabled
         {
             get { return (bool)base.GetValue(cboIsDeviceKeyPressEnabledProperty); }
@@ -151,6 +152,13 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboMinLengthToSearchProperty =
             DependencyProperty.Register("cboMinLengthToSearch", typeof(int), typeof(ccLblComboBox), new UIPropertyMetadata(1));
+        /// <summary>
+        /// Establece la cantidad de caracteres que deberan ser tipeados para disparar la busqueda
+        /// en al coleccion o en GetList a traves de TextSearch, para el caso de coleccioenes menoes ya precargadas 
+        /// este valor sera cero, de lo contrario se utilizara para activar la actualizacion de la coleccion en casos
+        /// como productos su valor sera 1, en lotes 2 y en series 17, evitando de este modo cargar colecciones grandes
+        /// como podria darse si su valor fuera 1 y en la busqueda de series traeria todas las series que empiezan con 1
+        /// </summary>
         public int cboMinLengthToSearch
         {
             get { return (int)base.GetValue(cboMinLengthToSearchProperty); }
@@ -158,6 +166,9 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboDeviceKeyPressOnlyProperty =
             DependencyProperty.Register("cboDeviceKeyPressOnly", typeof(bool), typeof(ccLblComboBox), new UIPropertyMetadata(false));
+        /// <summary>
+        /// Solo permite ingreso de texto a traves de dispositivos impidiendo el tipeo manual
+        /// </summary>
         public bool cboDeviceKeyPressOnly
         {
             get { return (bool)base.GetValue(cboDeviceKeyPressOnlyProperty); }
@@ -165,6 +176,11 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboUnClassifiedIDProperty =
             DependencyProperty.Register("cboUnClassifiedID", typeof(int), typeof(ccLblComboBox), new UIPropertyMetadata(0));
+        /// <summary>
+        /// Permite agregar un elemento con un valor superior a los posibles de la coleccion para que
+        /// al ser seleccionado puedan filtrarse los reportes para aquellas datos donde su valor es nulll
+        /// por ej podria utilizarse para obtener todos los clientes que no tengan asignado el tipo de cliente
+        /// </summary>
         public int cboUnClassifiedID
         {
             get { return (int)base.GetValue(cboUnClassifiedIDProperty); }
@@ -172,6 +188,10 @@ namespace Wpf256.CustomControls
         }
         public static DependencyProperty cboParameterProperty =
             DependencyProperty.Register("cboParameter", typeof(string), typeof(ccLblComboBox), new UIPropertyMetadata(""));
+        /// <summary>
+        /// Se utiliza para establecer un parametro de busqueda en la busqueda de algunas colecciones, por
+        /// ej en CboPrinterTrays se obtienen las bandejas disponible para el tipo de formulario GENERAL
+        /// </summary>
         public string cboParameter
         {
             get { return (string)base.GetValue(cboParameterProperty); }
@@ -180,6 +200,9 @@ namespace Wpf256.CustomControls
 
         public static DependencyProperty cboStringCollectionProperty =
             DependencyProperty.Register("cboStringCollection", typeof(string), typeof(ccLblComboBox), new PropertyMetadata(""));
+        /// <summary>
+        /// Permite cargar la coleccion por un string con las elementos separados por coma
+        /// </summary>
         public string cboStringCollection
         {
             get { return ((string)base.GetValue(cboStringCollectionProperty)); }
@@ -188,6 +211,10 @@ namespace Wpf256.CustomControls
 
         public static DependencyProperty cboIsEnabledDoubleClickClearTextProperty =
             DependencyProperty.Register("cboIsEnabledDoubleClickClearText", typeof(bool), typeof(ccLblComboBox), new PropertyMetadata(true));
+        /// <summary>
+        /// Permite limpiar el control con dobleclick, de este modo se asignara el valor
+        /// cero al control, luego la coleccion se limpiara o no de acuerdo a lo descripto anteriormente
+        /// </summary>
         public bool cboIsEnabledDoubleClickClearText
         {
             get { return (bool)GetValue(cboIsEnabledDoubleClickClearTextProperty); }
@@ -206,8 +233,10 @@ namespace Wpf256.CustomControls
 
         #region RoutedEvents
         public virtual void GetList(object sender, RoutedEventArgs e) { }
+        /// <summary>
+        /// RoutedEventHandler ValueChanged
+        /// </summary>
         public virtual void ValueChanged(object sender, RoutedEventArgs e) { }
-
         public static readonly RoutedEvent HandlerValueChangedEvent = EventManager.RegisterRoutedEvent("HandlerValueChanged", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ccLblComboBox));
         public event RoutedEventHandler HandlerValueChanged

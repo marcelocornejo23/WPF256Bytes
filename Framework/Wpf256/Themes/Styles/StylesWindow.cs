@@ -140,7 +140,7 @@ namespace Wpf256
                     else btnMax.ToolTip = "Maximizar";
                 }
             }
-            catch (Exception ex){}
+            catch {}
         }
 
         private void OnWindowLoaded(object sender, RoutedEventArgs e)

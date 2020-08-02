@@ -20,7 +20,7 @@ namespace Wpf256
         public string ParentFormID;
         public double _FormHeight = 53;
         public double _ContainerHeight;
-        private bool _firstime = true;
+        //private bool _firstime = true;
         private string Index = "";
         public ucQueryForm()
         {
@@ -32,7 +32,7 @@ namespace Wpf256
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             Index = "";
-            _firstime = true;
+            //_firstime = true;
             var dtg = (CustomControls.bcDataGrid)this.FindName("dtgQuery");
             if (dtg != null)
             {
@@ -195,7 +195,7 @@ namespace Wpf256
             DataGrid dataGrid = sender as DataGrid;
             //if(!_firstime)
                 QueryShow(dataGrid.SelectedIndex);
-            _firstime = false;
+            //_firstime = false;
         }
         private void dtgQuery_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {

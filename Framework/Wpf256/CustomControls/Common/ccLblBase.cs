@@ -39,8 +39,8 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region Constants
-        int _cntVerticalHeight = 20;
-        int _lblVerticalHeight = 20;
+        //int _cntVerticalHeight = 20;
+        //int _lblVerticalHeight = 20;
         int _cntHorizontalHeight = 35;
         int _lblHorizontalHeight = 15;
         int _valHeight = 20;

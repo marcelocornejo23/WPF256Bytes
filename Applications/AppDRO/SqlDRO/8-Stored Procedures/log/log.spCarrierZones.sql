@@ -54,7 +54,8 @@ Begin
 			Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 			Left Outer Join [log].[CarrierZones] c On a.DCarrierZoneID=c.CarrierZoneID
 			Left Outer Join [log].[Carriers] d On c.CarrierID=d.CarrierID
-			Where (@Filter=0 or a.CarrierID in (Select CarrierID From [log].[Packages]
+			Where ((@Filter=0 and a.CarrierID<>998) or 
+				a.CarrierID in (Select CarrierID From [log].[Packages]
 				Where StdID=' ' Group By CarrierID))
 				and a.Enabled=1
 	End Try

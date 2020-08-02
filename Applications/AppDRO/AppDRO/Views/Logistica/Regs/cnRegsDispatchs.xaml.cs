@@ -187,7 +187,7 @@ namespace AppDRO
             DCarrierZoneID.SetIndex(obj.DCarrierZoneID);
             SCarrierZoneID.UpdList(obj.Package.LogAgentID, true);
             SCarrierZoneID.IsEnabled = true;
-            if (obj.SCarrierID == 999)
+            if (obj.SCarrierID > 997)
             {
                 SCarrierZoneID.cntIsRequiredChanged(false);
             }
@@ -288,7 +288,7 @@ namespace AppDRO
                         SCarrierID.IsEnabled = false;
                         SCarrierZoneID.IsEnabled = false;
                         btnSearch.IsEnabled = false;
-                        if (UserLevelID == 1)
+                        if (UserLevelID == 1 || obj.SCarrierID==998)
                         {
                             CarrierID.IsEnabled = true;
                             CarrierZoneID.IsEnabled = true;
