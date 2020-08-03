@@ -17,6 +17,16 @@ Begin
 				From Inserted) z
 			Where y.PackID=z.PackID and y.BoxNum=z.BoxNum
 
+		Update [log].[Packages]
+			Set CarrierID=z.CarrierID
+			From [log].[Packages] y,
+			(Select a.PackID,b.CarrierID
+				From Inserted a
+				Left Outer Join [log].[Shipments] b On a.ShipID=b.ShipID
+				Left Outer Join [log].[Packages] c On a.PackID=c.PackID
+				Where b.CarrierID<>c.CarrierID) z
+			Where y.PackID=z.PackID 
+
 		Declare @ShipTypeID tinyint=1
 		Update [sal].[WorkOrders] Set ShipID=z.ShipID,ShipDate=z.UpdDate
 			From [sal].[WorkOrders] y,
