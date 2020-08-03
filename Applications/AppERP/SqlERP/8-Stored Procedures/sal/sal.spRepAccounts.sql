@@ -29,7 +29,7 @@ As
 Begin
 	Begin Try
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=datediff(day,a.DueDate,GetDate()),
+			DueDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -66,7 +66,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=datediff(day,a.DueDate,GetDate()),
+			DueDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -102,7 +102,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=0,
+			DueDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
@@ -154,7 +154,7 @@ As
 Begin
 	Begin Try
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=datediff(day,a.DueDate,GetDate()),
+			DueDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -191,7 +191,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=datediff(day,a.DueDate,GetDate()),
+			DueDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -226,7 +226,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=0,
+			DueDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,
@@ -586,7 +586,7 @@ As
 Begin
 	Begin Try
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=datediff(day,a.DueDate,GetDate()),
+			DueDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -623,7 +623,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=datediff(day,a.DueDate,GetDate()),
+			DueDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -659,7 +659,7 @@ Begin
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
 		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
-			ExpDays=0,
+			DueDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
 			AmountDeu=(a.AmountDoc-a.AmountPay-a.AmountPan)*-1,

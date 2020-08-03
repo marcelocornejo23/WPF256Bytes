@@ -32,7 +32,7 @@ namespace BrlERP.Deudores
                         oEntity.Doc = dr["Doc"].ToString().Trim();
                         oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                         oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
-                        oEntity.ExpDays = Bdl256.fnHelper.ConvertToInt32(dr["ExpDays"]);
+                        oEntity.DueDays = Bdl256.fnHelper.ConvertToInt32(dr["DueDays"]);
                         oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                         oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                         oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);

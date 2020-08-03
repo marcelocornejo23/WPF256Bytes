@@ -112,7 +112,7 @@
                     <DataGridTextColumn Binding="{Binding DueDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FECVTO" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding ExpDays, StringFormat={}{0:0;;#}}" 
+                    <DataGridTextColumn Binding="{Binding DueDays, StringFormat={}{0:0;;#}}" 
                         Header="DIAS" Width="40" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
