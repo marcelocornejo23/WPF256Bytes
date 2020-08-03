@@ -113,7 +113,7 @@ namespace FacEClip
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
                 Det.CbteFch = Invoice.DocDate;
                 DateTime FchVtoPago = Det.FchVtoPago;
-                Det.FchVtoPago = Invoice.ExpDate;
+                Det.FchVtoPago = Invoice.DueDate;
                 Det.FchServDesde = Det.CbteFch;
                 Det.FchServHasta = Det.FchVtoPago;
                 Det.Concepto = 3;   // productos y servicios

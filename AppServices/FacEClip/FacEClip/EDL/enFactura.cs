@@ -30,12 +30,12 @@ namespace FacEClip.EDL
         public int DocNum { get; set; }
         public int Trans { get; set; }
         public DateTime DocDate { get; set; }
-        public DateTime ExpDate { get; set; }
+        public DateTime DueDate { get; set; }
         public int CustomerID { get; set; }
         public int CustPayID { get; set; }
         public long Cuit { get; set; }
         public int IvaID { get; set; }
-        public int DaysExp { get; set; }
+        public int DaysDue { get; set; }
         public int DaysTol { get; set; }
         public decimal Amount { get; set; }
         public decimal AmountPIBr { get; set; }

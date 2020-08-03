@@ -85,16 +85,16 @@ Begin
 					case when z.SPersonID in (32,36,54,55,56,57,71,81,84) then 2 else 1 end end,
 					PayTypeID=case when y.PayTypeID=0 then z.PayTypeID else y.PayTypeID end,
 					SPersonID=case when y.SPersonID=0 then z.SPersonID else y.SPersonID end,
-					DaysExp=z.DaysExp,FDiscount=z.FDiscount,Active=1,Enabled=1
+					DaysDue=z.DaysDue,FDiscount=z.FDiscount,Active=1,Enabled=1
 				From [256DRO].[sal].[Customers] y,
-				(Select CustomerID,InvTypeID,DaysExp=DATEDIFF(dd,DocDate,Expdate),
-					PayTypeID=case when DATEDIFF(dd,DocDate,Expdate)>0 then 1 else 2 end,
+				(Select CustomerID,InvTypeID,DaysDue=DATEDIFF(dd,DocDate,Duedate),
+					PayTypeID=case when DATEDIFF(dd,DocDate,Duedate)>0 then 1 else 2 end,
 					FDiscount=case when DiscFinc>0 then 1 else 0 end,SPersonID
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (Doc char(2),InvTypeID tinyint,CustomerID int,DiscFinc money,
-						DocDate smalldatetime,ExpDate smalldatetime,SPersonID int)
+						DocDate smalldatetime,DueDate smalldatetime,SPersonID int)
 					Where Doc='FC'
-					Group By InvTypeID,CustomerID,DocDate,ExpDate,DiscFinc,SPersonID) z
+					Group By InvTypeID,CustomerID,DocDate,DueDate,DiscFinc,SPersonID) z
 				Where y.CustomerID=z.CustomerID
 
 			Insert Into [256DRO].[gen].[Documents]
@@ -116,22 +116,19 @@ Begin
 			Insert Into [256DRO].[sal].[Invoices]
 				(DocID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
 					CustomerID,CustPayID,DocDate,
-
 					InvTypeID,FacTypeID,FacItemID,SPersonID,PerSale,PerPaid,
-					PayTypeID,PayMethID,DaysVal,ExpDate,FinDate,
-
+					PayTypeID,PayMethID,DaysVal,DueDate,FinDate,
 					Concepto,Amount,AmountPIBr,DiscFinc,Cai,CaiExp,AmountCost,
 					Note,NoteHeader,NoteFooter,CreUser,CreDate,IvaTasas,
 					AmountGrav,AmountIFac,AmountIInt,AmountIva,AmountNGra,
 					AmountOTri,AmountPIva,AmountPMun,TmpPto,TmpNum,Printed)
 				Select z.DocID,x.DocTypeID,x.DocLet,x.Doc,x.DocPto,x.DocNum,x.CbteTipo,x.Trans,
-
 					x.CustomerID,case when w.CustPayID<>0 then w.CustPayID else x.CustomerID end,x.DocDate,
 					w.InvTypeID,w.FacTypeID,w.FacItemID,w.SPersonID,w.PerSale,w.PerPaid,
 					PayTypeID=case when x.CbteTipo>200 then 1 else w.PayTypeID end,
 					PayMethID=case when x.CbteTipo>200 then 98 else w.PayMethID end,w.DaysVal,
-					ExpDate=dateadd(dd,w.DaysExp,x.DocDate),
-					FinDate=dateadd(dd,w.DaysExp+case when x.Doc='NC' then 0 else isnull(x.DaysTol,0) end,x.DocDate),
+					DueDate=dateadd(dd,w.DaysDue,x.DocDate),
+					FinDate=dateadd(dd,w.DaysDue+case when x.Doc='NC' then 0 else isnull(x.DaysTol,0) end,x.DocDate),
 
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,x.AmountCost,
 					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
@@ -186,11 +183,11 @@ Begin
 
 			Insert Into [256DRO].[sal].[DispatchNotes]
 				(InvTypeID,FacTypeID,DocTypeID,DocPto,DocNum,Trans,DocDate,CustomerID,
-					CustInvID,CustPayID,LogAgentID,PayTypeID,DaysExp,DaysFin,
+					CustInvID,CustPayID,LogAgentID,PayTypeID,DaysDue,DaysFin,
 					CreUser,CreDate,WorkID)
 				Select y.InvTypeID,FacTypeID=0,DocTypeID=0,RemPto=2,x.RemNum,Trans=0,
 					x.RemDate,x.LogAgentID,x.LogAgentID,x.LogAgentID,x.LogAgentID,
-					y.PayTypeID,DaysExp=0,DaysFin=0,x.RemUser,x.RemDate,WorkID=0
+					y.PayTypeID,DaysDue=0,DaysFin=0,x.RemUser,x.RemDate,WorkID=0
 					From OpenXml (@iDoc,@XmlPathProdFav,2) 
 					With (CustomerID int,Doc char(2),DocPto int,DocNum int,RemPto int,RemNum int,
 						RemDate datetime,RemUser varchar(20),ProductID int,LaboratoryID int,

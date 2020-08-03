@@ -103,7 +103,7 @@ namespace FacEClip
                             }
                             Invoice.Concepto = 1;
                             Invoice.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["FEC"]);
-                            Invoice.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
+                            Invoice.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
                             Invoice.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["COD"]);
                             Invoice.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["COD"]);
                             Invoice.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["VEN"]);
@@ -123,7 +123,7 @@ namespace FacEClip
                                     Invoice.AsocDocPto = 3;
                                     Invoice.AsocCbteTipo = 211;
                                     Invoice.AsocCbteFch = Bdl256.fnHelper.ConvertToDateTime(dr["FOP"]);
-                                    Invoice.ExpDate = Invoice.DocDate;
+                                    Invoice.DueDate = Invoice.DocDate;
                                 }
                             }
 

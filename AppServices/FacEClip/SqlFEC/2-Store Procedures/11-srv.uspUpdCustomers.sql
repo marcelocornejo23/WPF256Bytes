@@ -18,7 +18,7 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[sal].[Customers] On
 			Insert Into [256DRO].[sal].[Customers]
-				(CustomerID,Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysExp,
+				(CustomerID,Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysDue,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
@@ -27,7 +27,7 @@ Begin
 					VacationsDateIni,VacationsDateEnd,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,
 					ATypeID,Gln,GlnActive,CreUser,CreDate,Enabled)
-				Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.CustTypeID,a.PayTypeID,a.DaysExp,
+				Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.CustTypeID,a.PayTypeID,a.DaysDue,
 					a.TaxName,Cuit=case when SUBSTRING(a.cuit,1,7)='NOPOSEE' then '' else a.Cuit end,
 					a.IvaID,GciaTypeID=0,GciaInsc='',
 					IngBTypeID=a.PIBType,IngBInsc=a.IngBrutos,
@@ -47,14 +47,14 @@ Begin
 			Set Identity_Insert [256DRO].[sal].[Customers] Off
 			Update [256DRO].[sal].[Customers]
 				Set Name=z.Name,TaxName=z.TaxName,Active=z.Active,
-					CustTypeID=z.CustTypeID,PayTypeID=z.PayTypeID,DaysExp=z.DaysExp,
+					CustTypeID=z.CustTypeID,PayTypeID=z.PayTypeID,DaysDue=z.DaysDue,
 					Cuit=z.Cuit,IvaID=z.IvaID,IngBTypeID=z.IngBTypeID,IngBInsc=z.IngBInsc,
 					GlnActive=z.GlnActie,Gln=z.Gln,ATypeID=z.ATypeID,
 					AddressStreet=z.AddressStreet,CityID=z.CityID,PostalCode=z.PostalCode,
 					Phone=z.Phone,Fax=z.Fax,Email=z.Email,
 					UpdUser=z.UpdUser,UpdDate=z.UpdDate
 				From [256DRO].[sal].[Customers] y,
-				(Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.CustTypeID,a.PayTypeID,a.DaysExp,
+				(Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.CustTypeID,a.PayTypeID,a.DaysDue,
 					a.TaxName,Cuit=case when SUBSTRING(a.cuit,1,7)='NOPOSEE' then '' else a.Cuit end,
 					a.IvaID,GciaTypeID=0,GciaInsc='',IngBTypeID=a.PIBType,IngBInsc=a.IngBrutos,
 					AccDeuID='',AccAcrID='',AddressStreet=a.Address,

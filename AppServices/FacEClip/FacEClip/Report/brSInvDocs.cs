@@ -35,7 +35,7 @@ namespace FacEClip.Report
                     Header.ComprobanteNumero = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     Header.ComprobanteCodigo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     Header.FechaEmision = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    Header.FechaVencimiento = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    Header.FechaVencimiento = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     Header.FechaPeriodoDesde = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerIni"]);
                     Header.FechaPeriodoHasta = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerEnd"]);
                     Header.ClienteCodigo = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
