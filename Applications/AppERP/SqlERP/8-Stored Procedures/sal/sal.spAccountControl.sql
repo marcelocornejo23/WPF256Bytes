@@ -113,10 +113,10 @@ Create Procedure [sal].[uspGetRegsAccountControlPen]
 As
 Begin
 	Begin Try
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=case when b.FinDate is null then a.ExpDate else b.FinDate end,
-			TolDate=dateadd(dd,d.DaysTol,case when b.FinDate is null then a.ExpDate else b.FinDate end),
+			FinDate=case when b.FinDate is null then a.DueDate else b.FinDate end,
+			TolDate=dateadd(dd,d.DaysTol,case when b.FinDate is null then a.DueDate else b.FinDate end),
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [sal].[Accounts] a
@@ -128,9 +128,9 @@ Begin
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=a.ExpDate,TolDate=a.ExpDate,
+			FinDate=a.DueDate,TolDate=a.DueDate,
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
@@ -141,10 +141,10 @@ Begin
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=a.ExpDate,
-			TolDate=dateadd(dd,d.DaysTol,a.ExpDate),
+			FinDate=a.DueDate,
+			TolDate=dateadd(dd,d.DaysTol,a.DueDate),
 			DiscFinc=0,
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [sal].[Accounts] a
@@ -156,9 +156,9 @@ Begin
 			and substring(a.Doc,1,2) In ('FC','ND')
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			FinDate=a.ExpDate,TolDate=a.ExpDate,DiscFinc=0,
+			FinDate=a.DueDate,TolDate=a.DueDate,DiscFinc=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On b.Doc='NC' and a.DocID=b.DocID
@@ -168,9 +168,9 @@ Begin
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
-			FinDate=a.ExpDate,TolDate=a.ExpDate,DiscFinc=0,
+			FinDate=a.DueDate,TolDate=a.DueDate,DiscFinc=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
@@ -220,7 +220,7 @@ As
 Begin
 	Begin Try
 		Select a.DocID,PayDate=a.DocDate,PayNum=a.DocNum,
-			DocInv=b.DocD,c.DocDate,c.ExpDate,c.Amount,c.CustomerID
+			DocInv=b.DocD,c.DocDate,c.DueDate,c.Amount,c.CustomerID
 		From [sal].[Payments] a
 		Left Outer Join [sal].[AccRel] b On a.DocID=b.DocID 
 			and substring(b.DocC,1,2)='RE'
@@ -231,7 +231,7 @@ Begin
 			and a.Amount>0 and c.DocID is not null
 		Union
 		Select a.DocID,PayDate=a.DocDate,PayNum=a.DocNum,
-			DocInv=b.DocD,c.DocDate,ExpDate=c.DocDate,c.Amount,c.CustomerID
+			DocInv=b.DocD,c.DocDate,DueDate=c.DocDate,c.Amount,c.CustomerID
 		From [sal].[Payments] a
 		Left Outer Join [sal].[AccRel] b On a.DocID=b.DocID 
 			and substring(b.DocC,1,2)='RE'

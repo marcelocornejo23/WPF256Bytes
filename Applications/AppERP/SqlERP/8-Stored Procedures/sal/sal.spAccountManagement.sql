@@ -13,8 +13,8 @@ Create Procedure [sal].[uspGetRegsAccountManagement]
 	)
 As
 Begin
-	Select a.DocID,a.Doc,a.DocDate,a.ExpDate,
-		ExpDays=datediff(day,a.ExpDate,GetDate()),
+	Select a.DocID,a.Doc,a.DocDate,a.DueDate,
+		ExpDays=datediff(day,a.DueDate,GetDate()),
 		AmountDoc=case when substring(a.Doc,1,2) In ('FC','ND') then a.AmountDoc else a.AmountDoc*-1 end,
 		AmountPay=case when substring(a.Doc,1,2) In ('FC','ND') then a.AmountPay else a.AmountPay*-1 end,
 		AmountPan=case when substring(a.Doc,1,2) In ('FC','ND') then a.AmountPan else a.AmountPan*-1 end,

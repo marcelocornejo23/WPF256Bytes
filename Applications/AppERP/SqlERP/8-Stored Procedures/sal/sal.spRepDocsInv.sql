@@ -26,7 +26,7 @@ Begin
 	Begin Try
 		Select a.DocID,a.DocTypeID,a.Concepto,
 			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.CbteTipo,a.StdID,
-			a.DocDate,a.ExpDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
+			a.DocDate,a.DueDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
 			CustomerName=ISNULL(b.Name,''),IvaName=ISNULL(e.Name,''),
 			b.CUIT,Address=rtrim(RTRIM(b.AddressStreet)+' '+
 				b.AddressNumber+' '+case when b.AddressFloor>0 

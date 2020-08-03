@@ -26,7 +26,7 @@ namespace BrlERP.Deudores
                         ComprobanteNumero = item.DocNum,
                         ComprobanteCodigo = item.CbteTipo,
                         FechaEmision = item.DocDate,
-                        FechaVencimiento = item.ExpDate,
+                        FechaVencimiento = item.DueDate,
                         FechaPeriodoDesde = item.PerSerIni,
                         FechaPeriodoHasta = item.PerSerEnd,
                         ClienteCodigo = item.CustomerID,

@@ -38,7 +38,7 @@ namespace EdlERP.Acreedores
         private int _docpto;
         private int _trans;
         private DateTime _docdate;
-        private DateTime _expdate;
+        private DateTime _duedate;
         private DateTime _findate;
         private DateTime _regdate;
         private DateTime _recdate;
@@ -159,25 +159,25 @@ namespace EdlERP.Acreedores
                 _recdate = value;
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _expdate = _recdate.AddDays(_daysexp);
+                    _duedate = _recdate.AddDays(_daysexp);
                     _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
                 RaisePropertyChanged("RecDate");
-                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DueDate");
                 RaisePropertyChanged("FinDate");
             }
         }
-        public DateTime ExpDate
+        public DateTime DueDate
         {
-            get { return _expdate; }
+            get { return _duedate; }
             set
             {
-                _expdate = value;
+                _duedate = value;
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _daysexp = Convert.ToInt32((_expdate - _recdate).TotalDays);
+                    _daysexp = Convert.ToInt32((_duedate - _recdate).TotalDays);
                 }
-                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DueDate");
                 RaisePropertyChanged("DaysExp");
             }
         }
@@ -189,10 +189,10 @@ namespace EdlERP.Acreedores
                 _daysexp = value;
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _expdate = _recdate.AddDays(_daysexp);
+                    _duedate = _recdate.AddDays(_daysexp);
                 }
                 RaisePropertyChanged("DaysExp");
-                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DueDate");
             }
         }
         public decimal DiscExp

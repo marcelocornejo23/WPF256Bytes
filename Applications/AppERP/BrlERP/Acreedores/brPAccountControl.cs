@@ -209,7 +209,7 @@ namespace BrlERP.Acreedores
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr0["SupplierID"]);
                     oEntity.DocInv = dr0["DocInv"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr0["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr0["ExpDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr0["DueDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr0["Amount"]);
                     oColDoc.Add(oEntity);
                 }
@@ -234,7 +234,7 @@ namespace BrlERP.Acreedores
 
                 #region Imputaciones
                 List<EdlERP.General.dgPaymentExp> oImputaciones = new List<EdlERP.General.dgPaymentExp>();
-                foreach (EdlERP.General.enPaymentDoc item in oColDoc.OrderBy(x => x.ExpDate))
+                foreach (EdlERP.General.enPaymentDoc item in oColDoc.OrderBy(x => x.DueDate))
                 {
                     decimal valor = 0;
                     foreach (var vals in oColVal.Where(x => x.DocID == item.DocID & x.Amount > x.Imputado).OrderBy(x => x.ValDate))
@@ -250,7 +250,7 @@ namespace BrlERP.Acreedores
                             EntityID = item.EntityID,
                             DocInv = item.DocInv,
                             DocDate = item.DocDate,
-                            ExpDate = item.ExpDate,
+                            DueDate = item.DueDate,
                             DocVal = vals.DocVal,
                             ValDate = vals.ValDate,
                             PagDate = vals.PagDate,
@@ -262,7 +262,7 @@ namespace BrlERP.Acreedores
                         }
                     }
                 }
-                oCollection.AddRange(oImputaciones.OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.ExpDate).ToList());
+                oCollection.AddRange(oImputaciones.OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.DueDate).ToList());
                 #endregion
             }
             catch (Exception ex)
@@ -289,16 +289,16 @@ namespace BrlERP.Acreedores
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
-                    oEntity.TolDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.TolDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
                     oCol.Add(oEntity);
                 }
-                oCollection.AddRange(oCol.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));
+                oCollection.AddRange(oCol.OrderBy(x => x.DueDate).ThenBy(x => x.Doc));
                 decimal AmountDeu = 0;
                 foreach (EdlERP.General.dgPendientes item in oCollection)
                 {

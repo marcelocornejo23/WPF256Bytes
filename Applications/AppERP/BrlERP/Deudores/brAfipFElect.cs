@@ -111,7 +111,7 @@ namespace BrlERP.Deudores
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();
                 Det.CbteFch = Invoice.DocDate;
                 DateTime FchVtoPago = Det.FchVtoPago;
-                Det.FchVtoPago = Invoice.ExpDate;
+                Det.FchVtoPago = Invoice.DueDate;
                 Det.Concepto = Invoice.Concepto;
                 if (Invoice.Concepto > 1)
                 {

@@ -152,7 +152,7 @@
                 cntMargin="175,0,10,0" lblWidth="55"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
 
-            <cc:ccLblDatePicker Grid.Row="1" x:Name="ExpDate" 
+            <cc:ccLblDatePicker Grid.Row="1" x:Name="DueDate" 
                 Key="Vencimiento:" lblWidth="80"
                 cntTabOrder="7" cntMargin="244,0,0,0"
                 valBinding="True" cntIsRequired="True" 

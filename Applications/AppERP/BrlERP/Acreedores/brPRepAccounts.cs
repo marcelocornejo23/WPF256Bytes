@@ -27,7 +27,7 @@ namespace BrlERP.Acreedores
                 {
                     EdlERP.Acreedores.rpAccountPen oEntity = new EdlERP.Acreedores.rpAccountPen();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.ExpDays = Bdl256.fnHelper.ConvertToInt32(dr["ExpDays"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
@@ -72,7 +72,7 @@ namespace BrlERP.Acreedores
                 {
                     EdlERP.Acreedores.rpAccountBal oEntity = new EdlERP.Acreedores.rpAccountBal();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);

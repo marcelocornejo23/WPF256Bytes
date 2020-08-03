@@ -296,7 +296,7 @@ namespace BrlERP
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.AdmDocID = Bdl256.fnHelper.ConvertToInt32(dr["AdmDocID"]);
                     oEntity.AdmDocName = dr["AdmDocName"].ToString().Trim();
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
                 }

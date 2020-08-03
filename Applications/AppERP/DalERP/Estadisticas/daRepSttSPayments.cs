@@ -31,7 +31,7 @@ namespace DalERP.Estadisticas
                                 SpName = "[stt].[uspRepSAccountsPenSum]";
                                 break;
                             case 2:
-                                SpName = "[stt].[uspRepSAccountsExpSum]";
+                                SpName = "[stt].[uspRepSAccountsDueSum]";
                                 break;
                         }
                         break;
@@ -45,7 +45,7 @@ namespace DalERP.Estadisticas
                                 SpName = "[stt].[uspRepSAccountsPenMen]";
                                 break;
                             case 2:
-                                SpName = "[stt].[uspRepSAccountsExpMen]";
+                                SpName = "[stt].[uspRepSAccountsDueMen]";
                                 break;
                         }
                         break;
@@ -60,7 +60,7 @@ namespace DalERP.Estadisticas
                                     "ntsPenWek]";
                                 break;
                             case 2:
-                                SpName = "[stt].[uspRepSAccountsExpWek]";
+                                SpName = "[stt].[uspRepSAccountsDueWek]";
                                 break;
                         }
                         break;
@@ -74,7 +74,7 @@ namespace DalERP.Estadisticas
                                 SpName = "[stt].[uspRepSAccountsPenWed]";
                                 break;
                             case 2:
-                                SpName = "[stt].[uspRepSAccountsExpWed]";
+                                SpName = "[stt].[uspRepSAccountsDueWed]";
                                 break;
                         }
                         break;
@@ -88,7 +88,7 @@ namespace DalERP.Estadisticas
                                 SpName = "[stt].[uspRepSAccountsPenDay]";
                                 break;
                             case 2:
-                                SpName = "[stt].[uspRepSAccountsExpDay]";
+                                SpName = "[stt].[uspRepSAccountsDueDay]";
                                 break;
                         }
                         break;

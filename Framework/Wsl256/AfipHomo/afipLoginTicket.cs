@@ -116,7 +116,7 @@ namespace Wsl256.AfipHomo
                 #region Actualizo Ticket en la Base de Datos
                 enTA.Service = this.Service;
                 enTA.GenDate = this.GenerationTime;
-                enTA.ExpDate = this.ExpirationTime;
+                enTA.DueDate = this.ExpirationTime;
                 enTA.Sign = this.Sign;
                 enTA.Token = this.Token;
                 Helpers.BDAfip oBdl = new Helpers.BDAfip();

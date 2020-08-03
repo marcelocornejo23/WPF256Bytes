@@ -306,7 +306,7 @@ namespace BrlERP.Acreedores
                         oEntity.EntityName = dr["EntityName"].ToString().Trim();
                         oEntity.Note = dr["Note"].ToString().Trim();
                         oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                        oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                        oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                         oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                         oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                         oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
@@ -317,7 +317,7 @@ namespace BrlERP.Acreedores
                 }
                 oEntities.AddRange(oColPagado);
                 oCollection.Clear();
-                oCollection.AddRange(oEntities.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));
+                oCollection.AddRange(oEntities.OrderBy(x => x.DueDate).ThenBy(x => x.Doc));
             }
             catch (Exception ex)
             {
@@ -344,7 +344,7 @@ namespace BrlERP.Acreedores
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
@@ -353,7 +353,7 @@ namespace BrlERP.Acreedores
                     oEntity.AmountIvc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIvc"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc));
+                oCollection.AddRange(oEntities.OrderBy(x => x.DueDate).ThenBy(x => x.Doc));
             }
             catch (Exception ex)
             {

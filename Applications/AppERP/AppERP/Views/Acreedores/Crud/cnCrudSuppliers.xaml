@@ -591,13 +591,13 @@
                             <cc:dgDatePickerColumn Header="VTO" Width="55">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Style="{DynamicResource TextBlockExpDateStyle}"/>
+                                        <TextBlock Style="{DynamicResource TextBlockDueDateStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
-                                SelectedDate="{Binding Path=ExpDate, Mode=TwoWay, 
+                                SelectedDate="{Binding Path=DueDate, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>

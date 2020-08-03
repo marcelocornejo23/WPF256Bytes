@@ -284,7 +284,7 @@ namespace EdlERP.General
         private int _entityid;
         private string _entityname;
         private string _doc;
-        private DateTime _expdate;
+        private DateTime _duedate;
         private DateTime _docdate;
         private DateTime _findate;
         private DateTime _toldate;
@@ -328,13 +328,13 @@ namespace EdlERP.General
                 RaisePropertyChanged("Flag");
             }
         }
-        public DateTime ExpDate
+        public DateTime DueDate
         {
-            get { return _expdate; }
+            get { return _duedate; }
             set
             {
-                _expdate = value;
-                RaisePropertyChanged("ExpDate");
+                _duedate = value;
+                RaisePropertyChanged("DueDate");
                 RaisePropertyChanged("DaysExp");
                 RaisePropertyChanged("DaysCre");
             }
@@ -365,14 +365,14 @@ namespace EdlERP.General
         {
             get
             {
-                return Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                return Convert.ToInt32((DueDate - DocDate).TotalDays);
             }
         }
         public int DaysCre
         {
             get
             {
-                return Convert.ToInt32((FinDate - ExpDate).TotalDays);
+                return Convert.ToInt32((FinDate - DueDate).TotalDays);
             }
         }
         public int DaysTol
@@ -619,7 +619,7 @@ namespace EdlERP.General
         public int EntityID { get; set; }
         public string DocInv { get; set; }
         public DateTime DocDate { get; set; }
-        public DateTime ExpDate { get; set; }
+        public DateTime DueDate { get; set; }
         public decimal Amount { get; set; }
         public decimal Imputado { get; set; }
     }
@@ -647,7 +647,7 @@ namespace EdlERP.General
         private int _entityid;
         private string _docinv;
         private DateTime _docdate;
-        private DateTime _expdate;
+        private DateTime _duedate;
         private string _docval;
         private DateTime _pagdate;
         private DateTime _valdate;
@@ -685,20 +685,20 @@ namespace EdlERP.General
                 RaisePropertyChanged("DaysVal");
             }
         }
-        public DateTime ExpDate
+        public DateTime DueDate
         {
-            get { return _expdate; }
+            get { return _duedate; }
             set
             {
-                _expdate = value;
-                RaisePropertyChanged("ExpDate");
+                _duedate = value;
+                RaisePropertyChanged("DueDate");
                 RaisePropertyChanged("DaysExp");
             }
         }
 
         public int DaysExp
         {
-            get { return Convert.ToInt32((ExpDate - DocDate).TotalDays); }
+            get { return Convert.ToInt32((DueDate - DocDate).TotalDays); }
         }
         public DateTime ValDate
         {
@@ -751,7 +751,7 @@ namespace EdlERP.General
                 int RetVal = 0;
                 if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
                 {
-                    RetVal = Convert.ToInt32(((ValDate < PagDate ? (_docval.Contains("TRANSFER") ? ValDate : PagDate) : ValDate) - DocDate).TotalDays) - Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    RetVal = Convert.ToInt32(((ValDate < PagDate ? (_docval.Contains("TRANSFER") ? ValDate : PagDate) : ValDate) - DocDate).TotalDays) - Convert.ToInt32((DueDate - DocDate).TotalDays);
                 }
                 return RetVal;
             }
@@ -763,7 +763,7 @@ namespace EdlERP.General
                 string RetVal = "";
                 if (DocInv.Substring(0, 2) == "FC" || DocInv.Substring(0, 2) == "ND")
                 {
-                    int plazo = Convert.ToInt32((ExpDate - DocDate).TotalDays);
+                    int plazo = Convert.ToInt32((DueDate - DocDate).TotalDays);
                     int pagos = Convert.ToInt32(((ValDate < PagDate ? (_docval.Contains("TRANSFER") ? ValDate : PagDate) : ValDate) - DocDate).TotalDays);
                     RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
                 }
@@ -795,7 +795,7 @@ namespace EdlERP.General
                 if (_selmonth != 0 & Imputaciones != null)
                 {
                     ImputacionMensual.Clear();
-                    ImputacionMensual.AddRange(Imputaciones.Where(x => x.PayDate.Month == SelMonth).OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.ExpDate));
+                    ImputacionMensual.AddRange(Imputaciones.Where(x => x.PayDate.Month == SelMonth).OrderBy(x => x.PayDate).ThenBy(x => x.PayNum).ThenBy(x => x.DueDate));
                 }
             }
         }

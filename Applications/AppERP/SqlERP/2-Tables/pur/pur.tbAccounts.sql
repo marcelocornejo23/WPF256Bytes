@@ -22,7 +22,7 @@ CREATE TABLE [pur].[Accounts](
 	[DocID] [gen].[DocID] NOT NULL,
 	[Doc] [gen].[DocAccount] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
-	[ExpDate] [gen].[DocDate] NOT NULL,
+	[DueDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[AmountDoc] [gen].[Amount] NOT NULL,
 	[AmountPay] [gen].[Amount] NOT NULL,

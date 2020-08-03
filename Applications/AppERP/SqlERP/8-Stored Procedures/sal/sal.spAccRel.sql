@@ -14,7 +14,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
@@ -31,7 +31,7 @@ Begin
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
@@ -48,9 +48,9 @@ Begin
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			Note=isnull(b.Note,''),FinDate=a.ExpDate,DiscFinc=0,AmountTax=0,
+			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On a.DocID=b.DocID
@@ -61,9 +61,9 @@ Begin
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 			and a.DocDate>@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			Note=isnull(b.Note,''),FinDate=a.ExpDate,DiscFinc=0,AmountTax=0,
+			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On b.Doc='NC' and a.DocID=b.DocID
@@ -74,7 +74,7 @@ Begin
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
 
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),
 			FinDate='19000101',	DiscFinc=0,AmountTax=0,
@@ -112,7 +112,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
@@ -127,13 +127,13 @@ Begin
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
 		Where z.DocID=@DocID
 			and substring(a.Doc,3,1)<>'X'
-		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			c.CustomerID,c.Name,b.Note,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountIva,
 			b.AmountPIva,b.AmountIInt,b.AmountOTri
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),
 			FinDate=case when b.FinDate is null then '19000101' else b.FinDate end,
@@ -149,15 +149,15 @@ Begin
 		Where z.DocID=@DocID 
 			and substring(a.Doc,3,1)<>'X'
 			and substring(z.DocC,1,2)='NC'
-		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			c.CustomerID,c.Name,b.Note,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountIva,
 			b.AmountPIva,b.AmountIInt,b.AmountOTri
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			Note=isnull(b.Note,''),FinDate=a.ExpDate,DiscFinc=0,AmountTax=0,
+			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay-sum(z.Amount),
 			AmountPan=a.AmountPan,AmountPag=sum(z.Amount)
 		From [sal].[AccRel] z
@@ -166,13 +166,13 @@ Begin
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
 		Where z.DocID=@DocID
 			and substring(a.Doc,3,1)='X'
-		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			c.CustomerID,c.Name,b.Note,
 			a.AmountDoc,a.AmountPay,a.AmountPan
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
-			Note=isnull(b.Note,''),FinDate=a.ExpDate,DiscFinc=0,AmountTax=0,
+			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
 			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
 		From [sal].[AccRel] z
@@ -182,12 +182,12 @@ Begin
 		Where z.DocID=@DocID 
 			and substring(a.Doc,3,1)='X'
 			and substring(z.DocC,1,2)='NC'
-		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			c.CustomerID,c.Name,b.Note,
 			a.AmountDoc,a.AmountPay,a.AmountPan
 
 		Union
-		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),
 			FinDate='19000101',	DiscFinc=0,AmountTax=0,
@@ -198,7 +198,7 @@ Begin
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
 		Where z.DocID=@DocID and substring(z.DocC,1,2)='RE' and z.DocIDC<>@DocID
-		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.ExpDate,
+		Group By z.DocIDC,a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			b.CustomerID,c.Name,b.Note,
 			a.AmountDoc,a.AmountPay,a.AmountPan
 		Set @Flag=@@Rowcount

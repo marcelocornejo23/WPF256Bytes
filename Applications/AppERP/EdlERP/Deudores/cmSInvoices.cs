@@ -36,7 +36,7 @@ namespace EdlERP.Deudores
         private bool? _fce;
         private int _trans;
         private DateTime _docdate;
-        private DateTime _expdate;
+        private DateTime _duedate;
         private DateTime _findate;
         private int _customerid;
         private string _customername;
@@ -187,18 +187,18 @@ namespace EdlERP.Deudores
                 _docdate = value;
                 if (_docdate != null)
                 {
-                    _expdate = _docdate.AddDays(_daysexp);
+                    _duedate = _docdate.AddDays(_daysexp);
                     _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
                 RaisePropertyChanged("DocDate");
-                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DueDate");
                 RaisePropertyChanged("FinDate");
             }
         }
-        public DateTime ExpDate
+        public DateTime DueDate
         {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            get { return _duedate; }
+            set { _duedate = value; RaisePropertyChanged("DueDate"); }
         }
         public DateTime FinDate
         {
@@ -213,11 +213,11 @@ namespace EdlERP.Deudores
                 _daysexp = value;
                 if (_docdate != null)
                 {
-                    _expdate = _docdate.AddDays(_daysexp);
+                    _duedate = _docdate.AddDays(_daysexp);
                     _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
                 }
                 RaisePropertyChanged("DaysExp");
-                RaisePropertyChanged("ExpDate");
+                RaisePropertyChanged("DueDate");
                 RaisePropertyChanged("FinDate");
             }
         }

@@ -313,10 +313,10 @@
     <None Include="8-Stored Procedures\sal\sal.spFacTypesEntGen.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepSPayments.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepSAccountsPen.sql" />
-    <None Include="8-Stored Procedures\stt\stt.spRepSAccountsExp.sql" />
+    <None Include="8-Stored Procedures\stt\stt.spRepSAccountsDue.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepPPayments.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepPAccountsPen.sql" />
-    <None Include="8-Stored Procedures\stt\stt.spRepPAccountsExp.sql" />
+    <None Include="8-Stored Procedures\stt\stt.spRepPAccountsDue.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepSInvoices.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepPInvoices.sql" />
     <None Include="8-Stored Procedures\pur\pur.spRepPayments.sql" />

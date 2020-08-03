@@ -391,7 +391,7 @@ namespace Wsl256.Helpers
                     DataRow dr = dt.Rows[0];
                     enTA.Service= dr["Service"].ToString().Trim();
                     enTA.GenDate= Base.ConvertToDateTime(dr["GenDate"]);
-                    enTA.ExpDate = Base.ConvertToDateTime(dr["ExpDate"]);
+                    enTA.DueDate = Base.ConvertToDateTime(dr["DueDate"]);
                     enTA.Sign = dr["Sign"].ToString().Trim();
                     enTA.Token = dr["Token"].ToString().Trim();
                 }

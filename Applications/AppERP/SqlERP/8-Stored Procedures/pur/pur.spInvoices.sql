@@ -16,7 +16,7 @@ Begin
 		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,findate,regdate,recdate,daysexp,discexp,daysfin,discfin,
+			trans,docdate,duedate,findate,regdate,recdate,daysexp,discexp,daysfin,discfin,
 			SupplierID,SuppPayID,Suppliername,paytypeid,paymethid,daysval,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
@@ -77,14 +77,14 @@ Begin
 			Exec [gen].[uspAddDocuments] @Doc,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [pur].[Invoices]
 				(DocID,InvTypeID,FacTypeID,FacItemID,DocLet,Doc,DocPto,DocNum,Trans,
-					SupplierID,SuppPayID,DocDate,ExpDate,FinDate,RegDate,RecDate,
+					SupplierID,SuppPayID,DocDate,DueDate,FinDate,RegDate,RecDate,
 					PayTypeID,PayMethID,DaysVal,DiscExp,DiscFin,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,GciaTypeID,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					DiscountG,DiscFinc,AmountDiscf,DocIDDiscf,
 					PurchaseOrder,Cai,CaiExp,Note,CreUser)
 				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocLet,Doc,DocPto,DocNum,Trans,
-					SupplierID,SuppPayID,DocDate,ExpDate,FinDate,
+					SupplierID,SuppPayID,DocDate,DueDate,FinDate,
 					RegDate=case when RegDate is null or RegDate<DocDate then DocDate else RegDate end,
 					RecDate=case when RecDate is null or RecDate<DocDate then DocDate else RecDate end,
 					PayTypeID,PayMethID,DaysVal,DiscExp,DiscFin,
@@ -95,7 +95,7 @@ Begin
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
-						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
+						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						RegDate smalldatetime,RecDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
 						DiscExp smallmoney,DiscFin smallmoney,GciaTypeID int,
@@ -153,7 +153,7 @@ Begin
 					Trans=x.Trans,SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DiscExp=x.DiscExp,DiscFin=x.DiscFin,GciaTypeID=x.GciaTypeID,
-					DocDate=x.DocDate,ExpDate=x.ExpDate,FinDate=x.FinDate,Amount=x.Amount,
+					DocDate=x.DocDate,DueDate=x.DueDate,FinDate=x.FinDate,Amount=x.Amount,
 					AmountGrav=x.AmountGrav,AmountNGra=x.AmountNGra,AmountIva=x.AmountIva,
 					AmountPIva=x.AmountPIva,AmountPIBr=x.AmountPIBr,AmountPMun=x.AmountPMun,
 					AmountIInt=x.AmountIInt,AmountOTri=x.AmountOTri,AmountIFac=x.AmountIFac,
@@ -166,7 +166,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
-						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
+						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						RegDate smalldatetime,RecDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
 						DiscExp smallmoney,DiscFin smallmoney,GciaTypeID int,

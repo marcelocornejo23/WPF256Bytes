@@ -9,7 +9,7 @@ GO
 CREATE TABLE [afi].[Tickets](
 	[Service] [varchar](100) NOT NULL,
 	[GenDate] [datetime],
-	[ExpDate] [datetime],
+	[DueDate] [datetime],
 	[Sign] [nvarchar](max),
 	[Token] [nvarchar](max),
 	[UpdUser] [dbo].[CreUser],
@@ -38,7 +38,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select x.Service,x.GenDate,x.ExpDate,x.Sign,x.Token
+		Select x.Service,x.GenDate,x.DueDate,x.Sign,x.Token
 			From [afi].[Tickets] x
 			Where x.Service=@Condition
 	End Try
@@ -68,19 +68,19 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [afi].[Tickets]
-				Set GenDate=x.GenDate,ExpDate=x.ExpDate,
+				Set GenDate=x.GenDate,DueDate=x.DueDate,
 					[Sign]=x.Sign,Token=x.Token,
 					UpdUser=@UserLog,UpdDate=GetDate()
 				From [afi].[Tickets] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (Service varchar(100), GenDate datetime, ExpDate datetime,
+					With (Service varchar(100), GenDate datetime, DueDate datetime,
 						[Sign] nvarchar(max), Token nvarchar(max)) x
 				Where a.Service=x.Service	
 			Insert Into [afi].[Tickets]	
-				([Service],GenDate,ExpDate,[Sign],Token)
-				Select x.Service,x.GenDate,x.ExpDate,x.Sign,x.Token
+				([Service],GenDate,DueDate,[Sign],Token)
+				Select x.Service,x.GenDate,x.DueDate,x.Sign,x.Token
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Service varchar(100), GenDate datetime, ExpDate datetime,
+					With (Service varchar(100), GenDate datetime, DueDate datetime,
 						[Sign] nvarchar(max), Token nvarchar(max)) x
 					Left Outer Join [afi].[Tickets] y On x.Service=y.Service
 					Where y.Service Is Null

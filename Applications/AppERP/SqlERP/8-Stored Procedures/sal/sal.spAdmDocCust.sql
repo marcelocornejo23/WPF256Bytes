@@ -17,13 +17,13 @@ Begin
 	Begin Try
 		If @EntityID=0
 			Select CustomerID=0,a.AdmDocID,AdmDocName=isnull(b.Name,''),
-				Active=0,ExpDate=null
+				Active=0,DueDate=null
 				From [sal].[AdmDocTypes] a
 				Left Outer Join [gen].[AdmDocs] b On a.AdmDocID=b.AdmDocID
 				Group By a.AdmDocID,b.Name
 		Else 
 			Select CustomerID=@EntityID,b.AdmDocID,AdmDocName=isnull(c.Name,''),
-				Active=isnull(d.Active,0),d.ExpDate
+				Active=isnull(d.Active,0),d.DueDate
 				From [sal].[Customers] a
 				Left Join [sal].[AdmDocTypes] b On b.CustTypeID=@EntityTypeID
 				Right Outer Join [gen].[AdmDocs] c On b.AdmDocID=c.AdmDocID
@@ -63,18 +63,18 @@ Begin
 						From OpenXml (@iDoc,@XmlPath,2) 
 						With (AdmDocID int)) 
 			Update [sal].[AdmDocCust]
-				Set Active=x.Active,ExpDate=x.ExpDate
+				Set Active=x.Active,DueDate=x.DueDate
 				From [sal].[AdmDocCust] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (AdmDocID int,Active bit,
-						ExpDate smalldatetime) x
+						DueDate smalldatetime) x
 				Where a.CustomerID=@EntityID and a.AdmDocID=x.AdmDocID
 			Insert Into [sal].[AdmDocCust]
-				(CustomerID,AdmDocID,Active,ExpDate)
-				Select @EntityID,x.AdmDocID,x.Active,x.ExpDate
+				(CustomerID,AdmDocID,Active,DueDate)
+				Select @EntityID,x.AdmDocID,x.Active,x.DueDate
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (AdmDocID int,Active bit,
-						ExpDate smalldatetime) x
+						DueDate smalldatetime) x
 					Left Outer Join [sal].[AdmDocCust] y On 
 						@EntityID=y.CustomerID and x.AdmDocID=y.AdmDocID
 					Where y.CustomerID Is Null

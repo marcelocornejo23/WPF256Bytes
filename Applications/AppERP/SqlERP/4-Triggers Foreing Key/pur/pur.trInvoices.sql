@@ -14,10 +14,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [pur].[Accounts]
-			(doc,docid,docdate,expdate,SupplierID,amountdoc)
+			(doc,docid,docdate,duedate,SupplierID,amountdoc)
 			Select Doc+DocLet+Right('00000'+Convert(varchar(5),DocPto),5)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
-				docid,docdate,expdate,SuppPayID,amount	
+				docid,docdate,duedate,SuppPayID,amount	
 				From Inserted Where StdID<>'A'	
 		If (Select sum(AmountDiscf) From Inserted)>0
 			Begin
@@ -95,7 +95,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		If Update(DocLet) OR Update(Doc) OR Update(DocPto) OR Update(DocNum) OR Update(SupplierID)		
-			OR Update(DocDate) OR Update(ExpDate) 
+			OR Update(DocDate) OR Update(DueDate) 
 			Begin
 				Update [gen].[Documents]
 					Set Doc=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
@@ -106,7 +106,7 @@ Begin
 				Update [pur].[Accounts]
 					Set Doc=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
-						DocDate=i.DocDate,ExpDate=i.ExpDate
+						DocDate=i.DocDate,DueDate=i.DueDate
 					From [pur].[Accounts] a, Inserted i
 					Where a.DocID=i.DocID	
 				Update [pur].[AccRel]
@@ -182,12 +182,12 @@ Begin
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')
 				End
-		If Update(RegDate) or Update(DocDate) or Update(ExpDate)
+		If Update(RegDate) or Update(DocDate) or Update(DueDate)
 			Begin
 				Update [pur].[Accounts] 
-					Set DocDate=i.DocDate,ExpDate=i.ExpDate
+					Set DocDate=i.DocDate,DueDate=i.DueDate
 					From [pur].[Accounts] a,
-					(Select DocID,DocDate,ExpDate From inserted) i
+					(Select DocID,DocDate,DueDate From inserted) i
 					Where a.DocID=i.DocID
 				Update [acc].[Entries] 
 					Set EntDate=i.RegDate,CreDate=i.RegDate

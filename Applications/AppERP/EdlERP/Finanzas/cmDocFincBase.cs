@@ -1358,7 +1358,7 @@ namespace EdlERP.Finanzas
         private int _entityid;
         private string _entityname;
         private string _doc;
-        private DateTime _expdate;
+        private DateTime _duedate;
         private DateTime _docdate;
         private DateTime _findate;
         private decimal _discfinc;
@@ -1403,10 +1403,10 @@ namespace EdlERP.Finanzas
                 RaisePropertyChanged("Flag2");
             }
         }
-        public DateTime ExpDate
+        public DateTime DueDate
         {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            get { return _duedate; }
+            set { _duedate = value; RaisePropertyChanged("DueDate"); }
         }
         public DateTime DocDate
         {

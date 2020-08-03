@@ -14,7 +14,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sal].[Accounts]
-			(doc,docid,docdate,expdate,CustomerID,amountdoc)
+			(doc,docid,docdate,duedate,CustomerID,amountdoc)
 			Select DocTyp+DocLet+Right('00000'+Convert(varchar(5),DocPto),5)+
 				Right('00000000'+Convert(varchar(8),DocNum),8),
 				docid,docdate,docdate,CustPayID,amount	
@@ -79,7 +79,7 @@ Begin
 				Update [sal].[Accounts]
 					Set Doc=i.DocTyp+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
-						DocDate=i.DocDate,ExpDate=i.DocDate
+						DocDate=i.DocDate,DueDate=i.DocDate
 					From [sal].[Accounts] a, Inserted i
 					Where a.DocID=i.DocID	
 				Update [sal].[AccRel]

@@ -22,7 +22,7 @@ CREATE TABLE [pur].[AdmDocSupp](
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[AdmDocID] [gen].[AdmDocID] NOT NULL,
 	[Active] [dbo].[Active],
-	[ExpDate] [smalldatetime] NULL,
+	[DueDate] [smalldatetime] NULL,
 	[FileID] [int] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],

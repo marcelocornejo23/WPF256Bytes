@@ -106,23 +106,23 @@ namespace AppERP
                         List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz1.RepAccountsPen(0, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                        var SortedList1 = oCol1.OrderBy(x => x.DueDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 2:
-                                SortedList1 = oCol1.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 3:
-                                SortedList1 = oCol1.OrderBy(x => x.SPersonName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.SPersonName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 4:
-                                SortedList1 = oCol1.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 5:
-                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                         }
                         Reports.Deudores.dsRepDeudores.dtPaymentsDetDataTable dt1 = new Reports.Deudores.dsRepDeudores.dtPaymentsDetDataTable();

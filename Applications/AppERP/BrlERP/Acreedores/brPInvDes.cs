@@ -31,7 +31,7 @@ namespace BrlERP.Acreedores
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Trans = Bdl256.fnHelper.ConvertToInt32(dr["Trans"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
                     oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.RecDate = Bdl256.fnHelper.ConvertToDateTime(dr["RecDate"]);

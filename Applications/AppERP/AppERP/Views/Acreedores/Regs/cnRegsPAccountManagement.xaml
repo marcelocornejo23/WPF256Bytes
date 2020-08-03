@@ -109,7 +109,7 @@
                 RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                               
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding ExpDate, StringFormat=\{0:dd/MM/yy\}}" 
+                    <DataGridTextColumn Binding="{Binding DueDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FECVTO" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ExpDays, StringFormat={}{0:0;;#}}" 

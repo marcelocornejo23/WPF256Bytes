@@ -21,7 +21,7 @@
         <Setter Property="txtMaxLength" Value="20"/>
     </Style>    
     
-    <Style x:Key="proExpDateStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+    <Style x:Key="proDueDateStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
         <Setter Property="ToolTip" Value="El formato de ingreso es AAMM"/>
         <Setter Property="Key" Value="Vto:"/>

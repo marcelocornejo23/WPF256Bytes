@@ -99,20 +99,20 @@ namespace AppERP
                         List<EdlERP.Acreedores.rpAccountPen> oCol1 = oBiz1.RepAccountsPen(0, obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                        var SortedList1 = oCol1.OrderBy(x => x.DueDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 2:
-                                SortedList1 = oCol1.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 3:
-                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 4:
-                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList1 = oCol1.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtPaymentsDetDataTable dt1 = new Reports.Acreedores.dsRepAcreedores.dtPaymentsDetDataTable();
@@ -134,7 +134,7 @@ namespace AppERP
                                     grupo = item.ProvinceName;
                                     break;
                             }
-                            dt1.AdddtPaymentsDetRow(item.ExpDate,
+                            dt1.AdddtPaymentsDetRow(item.DueDate,
                                 item.Doc,
                                 "",
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),

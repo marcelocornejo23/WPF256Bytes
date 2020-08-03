@@ -13,7 +13,7 @@ namespace EdlERP.Deudores
         private string _doc;
         private int _customerid;
         private DateTime _docdate;
-        private DateTime _expdate;
+        private DateTime _duedate;
         private int _expdays;
         private decimal _amountdoc;
         private decimal _amountpay;
@@ -34,10 +34,10 @@ namespace EdlERP.Deudores
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
-        public DateTime ExpDate
+        public DateTime DueDate
         {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            get { return _duedate; }
+            set { _duedate = value; RaisePropertyChanged("DueDate"); }
         }
         public int ExpDays
         {
@@ -193,7 +193,7 @@ namespace EdlERP.Deudores
     {
         public DateTime DocDate { get; set; }
         public string Doc { get; set; }
-        public DateTime ExpDate { get; set; }
+        public DateTime DueDate { get; set; }
         public int ExpDays { get; set; }
         public string Note { get; set; }
         public int CustomerID { get; set; }
@@ -220,7 +220,7 @@ namespace EdlERP.Deudores
         public DateTime DocDate { get; set; }
         public string Doc { get; set; }
         public string Note { get; set; }
-        public DateTime ExpDate { get; set; }
+        public DateTime DueDate { get; set; }
         public int CustomerID { get; set; }
         public string CustomerName { get; set; }
         public int CustInvID { get; set; }

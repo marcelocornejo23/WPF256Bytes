@@ -10,7 +10,7 @@ namespace Wsl256.Afip
     {
         public string Service;
         public DateTime GenDate;
-        public DateTime ExpDate;
+        public DateTime DueDate;
         public string Sign;
         public string Token;
     }

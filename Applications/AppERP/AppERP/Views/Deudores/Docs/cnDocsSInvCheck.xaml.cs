@@ -65,7 +65,7 @@ namespace AppERP
                 def.DocTypeID = 2;
                 def.IvaTaxID = par.IvaTaxIDSal;
                 def.DocDate = DateTime.Now;
-                def.ExpDate = DateTime.Now;
+                def.DueDate = DateTime.Now;
                 def.Concepto = 2;
                 def.PerSerIni = DateTime.Now;
                 def.PerSerEnd = DateTime.Now;
@@ -279,7 +279,7 @@ namespace AppERP
                     obj.DiscExp = FacTipoID.oEntity.DiscExp;
                     obj.DaysFin = FacTipoID.oEntity.DaysFin;
                     obj.DiscFin = FacTipoID.oEntity.DiscFin;
-                    obj.ExpDate = obj.DocDate.AddDays(FacTipoID.oEntity.DaysExp);
+                    obj.DueDate = obj.DocDate.AddDays(FacTipoID.oEntity.DaysExp);
                     obj.FinDate = obj.DocDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysExp : FacTipoID.oEntity.DaysFin);
                     obj.SPersonID = FacTipoID.oEntity.SPersonID;
                     obj.PerSale = FacTipoID.oEntity.PerSale;

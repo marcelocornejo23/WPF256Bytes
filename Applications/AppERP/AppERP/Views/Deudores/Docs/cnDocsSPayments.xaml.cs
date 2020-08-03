@@ -638,7 +638,7 @@ namespace AppERP
                 objNC.Doc = "NC";
                 objNC.DocTyp = "FV";
                 objNC.DocDate = DateTime.Now;
-                objNC.ExpDate = DateTime.Now;
+                objNC.DueDate = DateTime.Now;
                 objNC.PerSerIni = DateTime.Now;
                 objNC.PerSerEnd = DateTime.Now;
                 objNC.DocTypeID = 4;

@@ -28,8 +28,8 @@ Create Procedure [sal].[uspRepAccountsPen]
 As
 Begin
 	Begin Try
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			ExpDays=datediff(day,a.ExpDate,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
+			ExpDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -65,8 +65,8 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			ExpDays=datediff(day,a.ExpDate,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
+			ExpDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -101,7 +101,7 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			ExpDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
@@ -153,8 +153,8 @@ Create Procedure [sal].[uspRepAccountsExp]
 As
 Begin
 	Begin Try
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			ExpDays=datediff(day,a.ExpDate,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
+			ExpDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -179,7 +179,7 @@ Begin
 			Left Outer Join [sal].[SubAccounts] y On a.CustomerID=y.CustomerID
 				and x.CustomerID=y.CustPayID
 			Left Outer Join [sal].[Customers] z On y.CustPayID=z.CustomerID
-			Where a.ExpDate>=@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
+			Where a.DueDate>=@DateIni and a.DueDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)<>'X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
@@ -190,8 +190,8 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			ExpDays=datediff(day,a.ExpDate,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
+			ExpDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -215,7 +215,7 @@ Begin
 			Left Outer Join [sal].[AdjustmentsAcc] x On a.DocID=x.DocID
 			Left Outer Join [sal].[Customers] z On x.CustomerID=z.CustomerID
 				and x.CustomerID<>a.CustomerID
-			Where a.ExpDate>=@DateIni and a.ExpDate<dateadd(dd,1,@DateEnd)
+			Where a.DueDate>=@DateIni and a.DueDate<dateadd(dd,1,@DateEnd)
 				and substring(a.Doc,1,2)<>'RE' and substring(a.Doc,3,1)='X'
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
@@ -225,7 +225,7 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			ExpDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,
@@ -278,7 +278,7 @@ As
 Begin
 	Begin Try
 		Select Doc='SALDO ANTERIOR',Note='',
-			DocDate=dateadd(dd,-1,@DateIni),ExpDate=dateadd(dd,-1,@DateIni),
+			DocDate=dateadd(dd,-1,@DateIni),DueDate=dateadd(dd,-1,@DateIni),
 			AmountDeb=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end),
 			AmountHab=sum(case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end),
 			a.CustomerID,CustomerName=isnull(b.Name,''),
@@ -309,7 +309,7 @@ Begin
 			Having sum(case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end)>0
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
 			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
@@ -337,7 +337,7 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			AmountDeb=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountDoc else a.AmountPan end,
 			AmountHab=case when substring(a.Doc,1,2) in ('FC','ND') then a.AmountPan else a.AmountDoc end,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
@@ -365,7 +365,7 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			AmountDeb=a.AmountPan,AmountHab=a.AmountDoc,
 			a.CustomerID,CustomerName=isnull(b.Name,''),
 			CityName=isnull(c.Name,''),ProvCode=isnull(c.ProvCode,''),
@@ -549,23 +549,23 @@ Returns Table
 As
 Return
 (	
-	Select a.DocID,a.Doc,a.DocDate,a.ExpDate,a.CustomerID,a.AmountDoc,a.AmountPan,
+	Select a.DocID,a.Doc,a.DocDate,a.DueDate,a.CustomerID,a.AmountDoc,a.AmountPan,
 		AmountPay=isnull(sum(b.Amount),0),
 		State=case when a.AmountDoc-a.AmountPan-isnull(sum(b.Amount),0)=0 then 'X' else ' ' end
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[vAccRel] b On a.DocID=b.DocIDD and b.DocDateC<dateadd(dd,1,@DateEnd)
 		Where substring(a.Doc,1,2) in ('FC','ND') 
 			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-		Group By a.DocID,a.Doc,a.DocDate,a.ExpDate,a.CustomerID,a.AmountDoc,a.AmountPan
+		Group By a.DocID,a.Doc,a.DocDate,a.DueDate,a.CustomerID,a.AmountDoc,a.AmountPan
 	Union
-	Select a.DocID,a.Doc,a.DocDate,a.ExpDate,a.CustomerID,a.AmountDoc,a.AmountPan,
+	Select a.DocID,a.Doc,a.DocDate,a.DueDate,a.CustomerID,a.AmountDoc,a.AmountPan,
 		AmountPay=isnull(sum(b.Amount),0),
 		State=case when a.AmountDoc-a.AmountPan-isnull(sum(b.Amount),0)=0 then 'X' else ' ' end
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[vAccRel] b On a.DocID=b.DocIDC and b.DocDateD<dateadd(dd,1,@DateEnd)
 		Where substring(a.Doc,1,2) in ('NC','RE') 
 			and a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-		Group By a.DocID,a.Doc,a.DocDate,a.ExpDate,a.CustomerID,a.AmountDoc,a.AmountPan
+		Group By a.DocID,a.Doc,a.DocDate,a.DueDate,a.CustomerID,a.AmountDoc,a.AmountPan
 )
 GO
 
@@ -585,8 +585,8 @@ Create Procedure [sal].[uspRepAccountsHis]
 As
 Begin
 	Begin Try
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			ExpDays=datediff(day,a.ExpDate,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
+			ExpDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -622,8 +622,8 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
-			ExpDays=datediff(day,a.ExpDate,GetDate()),
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
+			ExpDays=datediff(day,a.DueDate,GetDate()),
 			AmountDoc=case when substring(a.Doc,1,2) in ('FC','ND') 
 				then a.AmountDoc else a.AmountDoc*-1 end,
 			AmountPay=case when substring(a.Doc,1,2) in ('FC','ND') 
@@ -658,7 +658,7 @@ Begin
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
 		Union
-		Select a.Doc,Note=a.State,a.DocDate,a.ExpDate,
+		Select a.Doc,Note=a.State,a.DocDate,a.DueDate,
 			ExpDays=0,
 			AmountDoc=a.AmountDoc*-1,
 			AmountPay=(a.AmountPay+a.AmountPan)*-1,

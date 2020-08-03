@@ -59,7 +59,7 @@ namespace AppERP
                 def.DocLet = bcApplication.IvaID == 1 ? "A" : "C";
                 def.IvaTaxID = par.IvaTaxIDPur;
                 def.Doc = "FC";
-                def.ExpDate = DateTime.Now;
+                def.DueDate = DateTime.Now;
                 def.RegDate = DateTime.Now;
                 def.RecDate = DateTime.Now;
                 def.Cai = "";
@@ -159,7 +159,7 @@ namespace AppERP
                     obj.DiscExp = FacTipoID.oEntity.DiscExp;
                     obj.DaysFin = FacTipoID.oEntity.DaysFin;
                     obj.DiscFin = FacTipoID.oEntity.DiscFin;
-                    obj.ExpDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysExp);
+                    obj.DueDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysExp);
                     obj.FinDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysExp : FacTipoID.oEntity.DaysFin);
 
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);

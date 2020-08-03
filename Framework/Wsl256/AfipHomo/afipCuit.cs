@@ -35,7 +35,7 @@ namespace Wsl256.AfipHomo
                 }
                 Wsl256.Helpers.BDAfip oBD = new Wsl256.Helpers.BDAfip();
                 enTA = oBD.GetTicket(strIdServicioNegocio, UserLog);
-                if (DateTime.Now > enTA.ExpDate)
+                if (DateTime.Now > enTA.DueDate)
                 {
                     Wsl256.AfipHomo.LoginTicket oBiz = new Wsl256.AfipHomo.LoginTicket();
                     enTA = oBiz.ObtenerLoginTicketResponse(strIdServicioNegocio, strUrlWsaaWsdl, 

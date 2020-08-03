@@ -12,7 +12,7 @@ namespace EdlERP
         private int _admdocid;
         private string _admdocname;
         private bool _active;
-        private DateTime _expdate;
+        private DateTime _duedate;
 
         #region Properties
         public string AdmDocName
@@ -25,10 +25,10 @@ namespace EdlERP
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
         }
-        public DateTime ExpDate
+        public DateTime DueDate
         {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            get { return _duedate; }
+            set { _duedate = value; RaisePropertyChanged("DueDate"); }
         }
         #endregion
 

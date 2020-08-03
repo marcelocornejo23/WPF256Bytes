@@ -123,7 +123,7 @@ namespace AppERP
                             dt1.AdddtAccountsPenRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
-                                item.ExpDate,
+                                item.DueDate,
                                 item.ExpDays,
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
                                 item.SupplierName,
@@ -149,17 +149,17 @@ namespace AppERP
                         List<EdlERP.Acreedores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.Report, obj.SupplierID, obj.InvTypeID,
                             obj.GroupID, obj.SuppTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                        var SortedList0 = oCol0.OrderBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.SuppTypeName).ThenBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.SupplierName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                         }
                         Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable dt0 = new Reports.Acreedores.dsRepAcreedores.dtAccountsPenDataTable();
@@ -187,7 +187,7 @@ namespace AppERP
                             dt0.AdddtAccountsPenRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
-                                item.ExpDate,
+                                item.DueDate,
                                 item.ExpDays,
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
                                 item.SupplierName,
@@ -251,7 +251,7 @@ namespace AppERP
                             dt3.AdddtAccountsBalRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
-                                item.ExpDate,
+                                item.DueDate,
                                 Wpf256.BaseHelper.StrZero(item.SupplierID, 5),
                                 item.SupplierName,
                                 item.CityName,
