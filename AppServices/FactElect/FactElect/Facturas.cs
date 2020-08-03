@@ -63,7 +63,7 @@ namespace FactElect
                             Invoice.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["SUC"]);
                             Invoice.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["NRO"]);
                             Invoice.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["FEC"]);
-                            Invoice.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
+                            Invoice.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["FVE"]);
                             Invoice.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["COD"]);
                             Invoice.AmountPIbr = Bdl256.fnHelper.ConvertToDecimal(dr["PIB"]);
                             Invoice.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["IMP"]);
