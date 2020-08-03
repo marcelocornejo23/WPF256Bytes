@@ -20,7 +20,7 @@ namespace BrlDRO.Deudores
                     if (item.DiscFinc > 0 & item.Amount > 0)
                     {
                         dtofincleyenda = item.ObsAdicionales6 + " " +
-                            Bdl256.fnHelper.ConvertToDD_MM_YY(item.ExpDate) +
+                            Bdl256.fnHelper.ConvertToDD_MM_YY(item.DueDate) +
                             "      $ " + item.AmountFinc.ToString("N", new CultureInfo("is-IS"));
                     }
                     #region Header
@@ -34,7 +34,7 @@ namespace BrlDRO.Deudores
                         ComprobanteNumero = item.DocNum,
                         ComprobanteCodigo = item.CbteTipo,
                         FechaEmision = item.DocDate,
-                        FechaVencimiento = item.ExpDate,
+                        FechaVencimiento = item.DueDate,
                         FechaPeriodoDesde = item.PerSerIni,
                         FechaPeriodoHasta = item.PerSerEnd,
                         ClienteCodigo = item.CustomerID,

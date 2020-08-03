@@ -49,7 +49,7 @@ CREATE TABLE [sal].[Orders](
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
 	[DesID] [sal].[DesID] NOT NULL Default(0),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL Default(0),
-	[DaysExp] [int] NOT NULL Default(0),
+	[DaysDue] [int] NOT NULL Default(0),
 	[PayMethID] [acc].[PayMethID] NOT NULL,
 	[DaysVal] [int] NOT NULL Default(0),
 	[FixPrice] [tinyint] NOT NULL Default(1),

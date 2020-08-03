@@ -3,7 +3,7 @@ GO
 Set Identity_Insert sal.Invoices On
 Insert Into sal.Invoices
 	(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,DocPto,DocNum,Trans,
-		DocDate,ExpDate,CustomerID,CustPayID,PayTypeID,WorkID,StockID,
+		DocDate,DueDate,CustomerID,CustPayID,PayTypeID,WorkID,StockID,
 		LogAgentID,EventTypeID,Amount,AmountGrav,AmountNGra,IvaTasas,
 		AmountPIva,AmountPIbr,AmountPMun,AmountIInt,AmountOTri,
 		AmountIFac,Discount1,Discount2,DiscFinc,Cai,CaiExp,State,
@@ -11,7 +11,7 @@ Insert Into sal.Invoices
 		CarUser,CarDate,UpdUser,UpdDate,CreUser,CreDate)
 	Select a.DocID,InvTypeID=1,FacTypeID=1,DocTypeID=a.DocType,
 		DocLet=a.DocL,DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,
-		a.DocDate,ExpDate=a.DocVto,a.CustomerID,a.CustPayID,a.PayTypeID,
+		a.DocDate,DueDate=a.DocVto,a.CustomerID,a.CustPayID,a.PayTypeID,
 		WorkID=a.JobID,a.StockID,a.LogAgentID,EventTypeID=1,
 		a.Amount,a.AmountGrav,AmountNGra=0,IvaTasas=0,AmountPIva=0,
 		AmountPIbr=0,AmountPMun=0,AmountIInt=0,AmountOTri=0,

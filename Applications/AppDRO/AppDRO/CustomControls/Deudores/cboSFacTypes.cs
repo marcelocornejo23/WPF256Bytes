@@ -36,8 +36,8 @@ namespace AppDRO
                         ValInt3 = oEntity.PayMethID,
                         ValInt4 = oEntity.DaysVal,
                         ValLog1 = oEntity.FDiscount,
-                        ValInt5 = oEntity.DaysExp,
-                        ValDec0 = oEntity.DiscExp,
+                        ValInt5 = oEntity.DaysDue,
+                        ValDec0 = oEntity.DiscDue,
                         ValInt6 = oEntity.DaysFin,
                         ValDec1 = oEntity.DiscFin,
                         ValDec2 = oEntity.Discount1,
@@ -118,8 +118,8 @@ namespace AppDRO
                 obj.PayMethID = oEntity.ValInt3;
                 obj.DaysVal = oEntity.ValInt4;
                 obj.FDiscount = oEntity.ValLog1;
-                obj.DaysExp = oEntity.ValInt5;
-                obj.DiscExp = oEntity.ValDec0;
+                obj.DaysDue = oEntity.ValInt5;
+                obj.DiscDue = oEntity.ValDec0;
                 obj.DaysFin = oEntity.ValInt6;
                 obj.DiscFin = oEntity.ValDec1;
                 obj.Discount1 = oEntity.ValDec2;
@@ -306,7 +306,7 @@ namespace AppDRO
                             IdStr = oEntity.IdStr,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.PayTypeName,
-                            ValStr1 = oEntity.DaysExp == 0 ? "" : oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
+                            ValStr1 = oEntity.DaysDue == 0 ? "" : oEntity.DaysDue.ToString().Trim().PadLeft(4, ' ') + " DIAS",
                             ValStr2 = oEntity.FDiscount ? "(S)" : "   ",
                             ValStr3 = Wpf256.BaseHelper.StrZero(oEntity.PListID, 2, true),
                             ValStr4 = oEntity.PayMethName,
@@ -359,7 +359,7 @@ namespace AppDRO
                             IdStr = oEntity.IdStr,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.PayTypeName,
-                            ValStr1 = oEntity.DaysExp == 0 ? "" : oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
+                            ValStr1 = oEntity.DaysDue == 0 ? "" : oEntity.DaysDue.ToString().Trim().PadLeft(4, ' ') + " DIAS",
                             ValStr2 = oEntity.FDiscount ? "(S)" : "   ",
                             ValStr3 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
                         });

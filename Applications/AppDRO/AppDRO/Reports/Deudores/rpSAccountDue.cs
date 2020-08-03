@@ -16,14 +16,14 @@ namespace AppDRO.Reports.Deudores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpSAccountExp : ReportClass {
+    public class rpSAccountDue : ReportClass {
         
-        public rpSAccountExp() {
+        public rpSAccountDue() {
         }
         
         public override string ResourceName {
             get {
-                return "rpSAccountExp.rpt";
+                return "rpSAccountDue.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppDRO.Reports.Deudores {
         
         public override string FullResourceName {
             get {
-                return "AppDRO.Reports.Deudores.rpSAccountExp.rpt";
+                return "AppDRO.Reports.Deudores.rpSAccountDue.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace AppDRO.Reports.Deudores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpSAccountExp : Component, ICachedReport {
+    public class CachedrpSAccountDue : Component, ICachedReport {
         
-        public CachedrpSAccountExp() {
+        public CachedrpSAccountDue() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace AppDRO.Reports.Deudores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpSAccountExp rpt = new rpSAccountExp();
+            rpSAccountDue rpt = new rpSAccountDue();
             rpt.Site = this.Site;
             return rpt;
         }

@@ -131,8 +131,8 @@ namespace AppDRO
                             dt1.AdddtAccountsPenRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
-                                item.ExpDate,
-                                item.ExpDays,
+                                item.DueDate,
+                                item.DueDays,
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
                                 item.CustomerName,
                                 item.CityName,
@@ -153,24 +153,24 @@ namespace AppDRO
                         break;
                     #endregion
                     case 1:
-                        #region AccountExp
+                        #region AccountDue
                         List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                        var SortedList0 = oCol0.OrderBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.InvTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.SPersonName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.SPersonName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.CustTypeName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                             case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.ExpDate).ThenBy(x => x.Doc);
+                                SortedList0 = oCol0.OrderBy(x => x.ProvinceName).ThenBy(x => x.CustomerName).ThenBy(x => x.DueDate).ThenBy(x => x.Doc);
                                 break;
                         }
                         AppERP.Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable dt0 = new AppERP.Reports.Deudores.dsRepDeudores.dtAccountsPenDataTable();
@@ -201,8 +201,8 @@ namespace AppDRO
                             dt0.AdddtAccountsPenRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
-                                item.ExpDate,
-                                item.ExpDays,
+                                item.DueDate,
+                                item.DueDays,
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
                                 item.CustomerName,
                                 item.CityName,
@@ -219,7 +219,7 @@ namespace AppDRO
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
-                        FormRep.BuildReport(new Reports.Deudores.rpSAccountExp(), dt0, oCF);
+                        FormRep.BuildReport(new Reports.Deudores.rpSAccountDue(), dt0, oCF);
                         break;
                     #endregion
                     case 2:
@@ -271,7 +271,7 @@ namespace AppDRO
                             dt3.AdddtAccountsBalRow(item.DocDate,
                                 item.Doc,
                                 item.Note,
-                                item.ExpDate,
+                                item.DueDate,
                                 Wpf256.BaseHelper.StrZero(item.CustomerID, 5),
                                 item.CustomerName,
                                 item.CityName,

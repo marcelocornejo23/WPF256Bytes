@@ -33,8 +33,8 @@ namespace BrlDRO.Ventas
                     oEntity.FCE = Bdl256.fnHelper.ConvertToBoolean(dr["FCE"]);
                     oEntity.Trans = Bdl256.fnHelper.ConvertToInt32(dr["Trans"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExpDate"]);
-                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oEntity.Concepto = Bdl256.fnHelper.ConvertToInt32(dr["Concepto"]);
                     oEntity.PerSerIni = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerIni"]);
                     oEntity.PerSerEnd = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerEnd"]);

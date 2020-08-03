@@ -119,7 +119,7 @@
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
+                    <cc:ccLblTextBox Grid.Row="4" x:Name="DaysDue" 
                         Key="Vencimiento (Dias):" 
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  

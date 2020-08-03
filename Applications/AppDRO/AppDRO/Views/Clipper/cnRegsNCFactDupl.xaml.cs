@@ -134,13 +134,13 @@ namespace AppDRO
                     Invoice.Cuit = item.Cuit;
                     Invoice.CustomerID = item.CustomerID;
                     Invoice.CustPayID = item.CustomerID;
-                    Invoice.DaysExp = item.DaysExp;
+                    Invoice.DaysDue = item.DaysDue;
                     Invoice.Doc = item.NCDoc;
                     Invoice.FCE = item.FCE;
                     Invoice.DocLet = item.DocLet;
                     Invoice.DocPto = item.DocPto;
                     Invoice.DocDate = DateTime.Now;
-                    Invoice.ExpDate = DateTime.Now;
+                    Invoice.DueDate = DateTime.Now;
                     Invoice.PerSerIni = item.PerSerIni;
                     Invoice.PerSerEnd = item.PerSerEnd;
                     Invoice.InvTypeID = item.InvTypeID;

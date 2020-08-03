@@ -46,7 +46,7 @@ namespace AppDRO
             FilPayID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
             PayTypeID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
             PayMethID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
-            DaysExp.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
+            DaysDue.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
 
             switch (obj.Report)
             {
@@ -95,7 +95,7 @@ namespace AppDRO
                         List<EdlDRO.rpSupplier> oCol0 = oBiz.RepDataCom(obj.Filter,
                             obj.InvTypeID, obj.GroupID, obj.SuppTypeID,
                             obj.FilComID, obj.FilPayID, obj.PayTypeID, obj.PayMethID,
-                            obj.DaysExp, 
+                            obj.DaysDue, 
                             Wpf256.bcApplication._UserLog);
 
                         #region Orders
@@ -112,7 +112,7 @@ namespace AppDRO
                                 SortedList0 = oCol0.OrderBy(x => x.PayMethName).ThenBy(x => x.Name);
                                 break;
                             case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.DaysExp).ThenBy(x => x.Name);
+                                SortedList0 = oCol0.OrderBy(x => x.DaysDue).ThenBy(x => x.Name);
                                 break;
                         }
                         #endregion
@@ -137,7 +137,7 @@ namespace AppDRO
                                     Grupo = oEnt.PayMethName;
                                     break;
                                 case 4:
-                                    Grupo = oEnt.DaysExpName;
+                                    Grupo = oEnt.DaysDueName;
                                     break;
                             }
                             dt0.AdddtCustomersComRow(Wpf256.BaseHelper.StrZero(oEnt.SupplierID, 5),
@@ -152,7 +152,7 @@ namespace AppDRO
                                 oEnt.FilPayName,
                                 oEnt.PayTypeName,
                                 oEnt.PayMethName,
-                                oEnt.DaysExpName,
+                                oEnt.DaysDueName,
                                 "",
                                 "",
                                 0,0,0,
@@ -252,7 +252,7 @@ namespace AppDRO
             FilPayID.UpdList();
             PayTypeID.UpdList();
             PayMethID.UpdList();
-            DaysExp.UpdList();
+            DaysDue.UpdList();
         }
         #endregion
 

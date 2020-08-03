@@ -50,6 +50,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <NoWarn>108</NoWarn>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -202,8 +203,8 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Deudores\rpSAccountExp.cs">
-      <DependentUpon>rpSAccountExp.rpt</DependentUpon>
+    <Compile Include="Reports\Deudores\rpSAccountDue.cs">
+      <DependentUpon>rpSAccountDue.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1392,9 +1393,9 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpDocRecibo.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpSAccountExp.rpt">
+    <EmbeddedResource Include="Reports\Deudores\rpSAccountDue.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpSAccountExp.cs</LastGenOutput>
+      <LastGenOutput>rpSAccountDue.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Deudores\rpSAccountPen.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

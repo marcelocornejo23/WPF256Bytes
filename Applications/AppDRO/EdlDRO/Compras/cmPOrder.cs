@@ -30,7 +30,7 @@ namespace EdlDRO.Compras
         private int _paytypeid;
         private int _paymethid;
         private int _daysval;
-        private int _daysexp;
+        private int _daysdue;
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discfinc;
@@ -42,12 +42,12 @@ namespace EdlDRO.Compras
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
+            get { return _daysdue; }
             set
             {
-                _daysexp = value; RaisePropertyChanged("DaysExp");
+                _daysdue = value; RaisePropertyChanged("DaysDue");
             }
         }
         public int DecPrice

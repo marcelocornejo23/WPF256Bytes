@@ -43,7 +43,7 @@ Delete From [sal].[Customers]
 GO
 Set Identity_Insert [sal].[Customers] On
 Insert Into [sal].[Customers]
-	(CustomerID,Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysExp,
+	(CustomerID,Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysDue,
 		TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 		IngBTypeID,IngBInsc,AccDeuID,AccAcrID,AddressStreet,
 		AddressNumber,AddressFloor,AddressNote,CityID,
@@ -52,7 +52,7 @@ Insert Into [sal].[Customers]
 		VacationsDateIni,VacationsDateEnd,
 		LimCredCtr,LimCredInv,LimCredVal,LimCredDay,
 		ATypeID,Gln,GlnActive,CreUser,CreDate)
-	Select CustomerID,Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysExp,
+	Select CustomerID,Name,Active,AdmDoc,CustTypeID,PayTypeID,DaysDue,
 		TaxName,Cuit=case when SUBSTRING(cuit,1,7)='NOPOSEE' then '' else Cuit end,
 		IvaID,GciaTypeID=0,GciaInsc='',
 		IngBTypeID=PIBType,IngBInsc=IngBrutos,

@@ -48,7 +48,7 @@ CREATE TABLE [sal].[BudGets](
 	[LogAgentID] [sal].[CustomerID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(0),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL Default(0),
-	[DaysExp] [int] NOT NULL Default(0),
+	[DaysDue] [int] NOT NULL Default(0),
 	[PayMethID] [acc].[PayMethID] NOT NULL,
 	[DaysVal] [int] NOT NULL Default(0),
 	[Discount1] [smallmoney] NOT NULL DEFAULT(0),

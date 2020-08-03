@@ -38,7 +38,7 @@ CREATE TABLE [pur].[QuoteRequests](
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(0),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
-	[DaysExp] [int] NOT NULL,
+	[DaysDue] [int] NOT NULL,
 	[PayMethID] [acc].[PayMethID] NOT NULL,
 	[DaysVal] [int] NOT NULL Default(0),
 	[DiscFinc] [smallmoney] NOT NULL DEFAULT(0),

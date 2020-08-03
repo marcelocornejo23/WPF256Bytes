@@ -19,17 +19,17 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[FacCommercials]
-				(PayTypeID,PayMethID,DaysVal,DaysExp,DiscExp,
+				(PayTypeID,PayMethID,DaysVal,DaysDue,DiscDue,
 					DaysFin,DiscFin,FDiscount,DiscountG,
 					Discount1,Discount2,CreUser,
 					Discount3,Discount4)
-				Select x.PayTypeID,x.PayMethID,x.DaysVal,x.DaysExp,x.DiscExp,
+				Select x.PayTypeID,x.PayMethID,x.DaysVal,x.DaysDue,x.DiscDue,
 					x.DaysFin,x.DiscFin,x.FDiscount,x.DiscountG,
 					x.Discount1,x.Discount2,@UserLog,
 					x.Discount3,x.Discount4
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (PayTypeID int,PayMethID int,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
+						DaysDue int,DiscDue smallmoney,
 						DaysFin int,DiscFin smallmoney,
 						FDiscount bit,DiscountG smallmoney,
 						Discount1 smallmoney,Discount2 smallmoney,
@@ -37,13 +37,13 @@ Begin
 					Left Outer Join [pur].[FacCommercials] y On
 						x.PayTypeID=y.PayTypeID and x.PayMethID=y.PayMethID
 						and x.DaysVal=y.DaysVal and 
-						x.DaysExp=y.DaysExp and x.DiscExp=y.DiscExp and
+						x.DaysDue=y.DaysDue and x.DiscDue=y.DiscDue and
 						x.DaysFin=y.DaysFin and x.DiscFin=y.DiscFin and
 						x.FDiscount=y.FDiscount and x.DiscountG=y.DiscountG and
 						x.Discount1=y.Discount1 and x.Discount2=y.Discount2 and
 						x.Discount3=y.Discount3 and x.Discount4=y.Discount4
 					Group By x.PayTypeID,x.PayMethID,x.DaysVal,
-						x.DaysExp,x.DiscExp,x.DaysFin,x.DiscFin,
+						x.DaysDue,x.DiscDue,x.DaysFin,x.DiscFin,
 						x.FDiscount,x.DiscountG,x.Discount1,x.Discount2,
 						x.Discount3,x.Discount4
 			Exec sp_xml_removedocument @iDoc

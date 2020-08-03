@@ -11,7 +11,7 @@ GO
 Set Identity_Insert sal.Orders On
 Insert Into sal.Orders
 	(DocID,InvTypeID,FacTypeID,DocTypeID,CustomerID,CustPayID,
-		StockID,EventTypeID,LogAgentID,PayTypeID,DaysExp,State,
+		StockID,EventTypeID,LogAgentID,PayTypeID,DaysDue,State,
 		SttCauseID,SttNote,Note,Fragile,SignDispatchNotes,
 		DeliveryPayment,Priority,NotDispatch,
 		FixCarrier,CarrierID,PrepType,HeldID,ResID,
@@ -19,7 +19,7 @@ Insert Into sal.Orders
 		UpdUser,UpdDate,CreUser,CreDate)
 	Select a.DocID,InvTypeID=1,FacTypeID=1,DocTypeID=a.DocType,
 		a.CustomerID,a.CustPayID,a.StockID,EventTypeID=1,
-		a.LogAgentID,a.PayTypeID,a.DaysExp,a.State,
+		a.LogAgentID,a.PayTypeID,a.DaysDue,a.State,
 		SttCauseID=a.AnnCauseID,SttNote=a.AnnNote,a.Note,Fragile=0,
 		SignDispatchNotes=0,DeliveryPayment=0,a.Priority,NotDispatch=0,
 		FixCarrier=0,CarrierID=a.SCarrierID,PrepType=0,HeldID=a.DelRetID,

@@ -47,7 +47,7 @@ CREATE TABLE [sal].[Tenders](
 	[DaysBid] [int] NOT NULL,
 	[DaysDis] [int] NOT NULL,
 	[PayTypeID] [acc].[PayTypeID] NOT NULL Default(0),
-	[DaysExp] [int] NOT NULL Default(0),
+	[DaysDue] [int] NOT NULL Default(0),
 	[Expediente] [varchar](20) NOT NULL Default(''),
 	[PurchaseOrder] [varchar](20) NOT NULL Default(''),
 	[AmountGar] [money] NOT NULL,

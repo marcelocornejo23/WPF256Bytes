@@ -9,38 +9,38 @@ Begin
 	Begin Try
 		Declare @FacTypeID int,@FacComID int,@FacAccID int,
 		@FacDocID int,@FacSalID int,@PListID int,
-		@CustomerID int,@DaysExp int,@PayTypeID int,
+		@CustomerID int,@DaysDue int,@PayTypeID int,
 		@InvTypeID int,@SPersonID int,@FDiscount bit,
 		@CreUser varchar(20),@UpdUser varchar(20),
 		@Description varchar(30),@Rows int
 		Declare C_CUSTOMERS Cursor Static For
-			Select CustomerID,InvTypeID,PayTypeID,DaysExp,
+			Select CustomerID,InvTypeID,PayTypeID,DaysDue,
 				FDiscount,SPersonID,CreUser,UpdUser
 				From Inserted 
 		Open C_CUSTOMERS
 		Fetch Next From C_CUSTOMERS Into @CustomerID,
-			@InvTypeID,@PayTypeID,@DaysExp,
+			@InvTypeID,@PayTypeID,@DaysDue,
 			@FDiscount,@SPersonID,@CreUser,@UpdUser
 		While @@FETCH_STATUS<>-1
 			Begin
 				If @InvTypeID=0 Set @InvTypeID=1
-				Set @PListID=case when @DaysExp<=60 then 1 when @DaysExp<=90 then 2 else 3 end
+				Set @PListID=case when @DaysDue<=60 then 1 when @DaysDue<=90 then 2 else 3 end
 				Set @FacTypeID=(Select Top 1 FacTypeID From [sal].[FacTypes] Where InvTypeID=@InvTypeID)
 				If @FacTypeID is null Set @FacTypeID=1
 				Set @FacComID=(Select Top 1 FacComID From [sal].[FacCommercials]
 								Where PayTypeID=@PayTypeID
-									and PayMethID=1 and DaysExp=@DaysExp and FDiscount=@FDiscount
+									and PayMethID=1 and DaysDue=@DaysDue and FDiscount=@FDiscount
 									and FacComID In (Select FacComID From [sal].[FacTypesEnt] Where EntityID=@CustomerID))
 				If @FacComID Is Null
 					Set @FacComID=(Select Top 1 FacComID From [sal].[FacCommercials] Where PayTypeID=@PayTypeID
-						and PayMethID=1 and DaysExp=@DaysExp and FDiscount=@FDiscount)
+						and PayMethID=1 and DaysDue=@DaysDue and FDiscount=@FDiscount)
 				If @FacComID Is Null
 					Begin
 						Insert Into [sal].[FacCommercials]
-							(PayTypeID,PayMethID,DaysExp,FDiscount,PListID,
-								DiscExp,DaysVal,DaysFin,DiscFin,DiscountG,
+							(PayTypeID,PayMethID,DaysDue,FDiscount,PListID,
+								DiscDue,DaysVal,DaysFin,DiscFin,DiscountG,
 								Discount1,Discount2,Discount3,Discount4,CreUser)	
-							Values (@PayTypeID,1,@DaysExp,@FDiscount,@PListID,
+							Values (@PayTypeID,1,@DaysDue,@FDiscount,@PListID,
 								0,0,0,0,0,0,0,0,0,
 								case when @UpdUser='' then @CreUser else @UpdUser end)
 						Set @FacComID=(Select Scope_Identity())
@@ -74,15 +74,15 @@ Begin
 						and FacComID=@FacComID and FacAccID=@FacAccID
 						and FacDocID=@FacDocID and FacSalID=@FacSalID)
 
-				Update [sal].[FacTypesEnt] Set IsDefault=case when y.Description=@Description then 1 else 0 end
-					From [sal].[FacTypesEnt] y,
-					(Select a.EntityID,a.FacTypeID,a.Description
-						From [sal].[FacTypesEnt] a
-						Where a.EntityID=@CustomerID) z
-					Where y.EntityID=z.EntityID
-						and y.FacTypeID=z.FacTypeID and y.Description=z.Description
+				--Update [sal].[FacTypesEnt] Set IsDefault=case when y.Description=@Description then 1 else 0 end
+				--	From [sal].[FacTypesEnt] y,
+				--	(Select a.EntityID,a.FacTypeID,a.Description
+				--		From [sal].[FacTypesEnt] a
+				--		Where a.EntityID=@CustomerID) z
+				--	Where y.EntityID=z.EntityID
+				--		and y.FacTypeID=z.FacTypeID and y.Description=z.Description
 				Fetch Next From C_CUSTOMERS Into @CustomerID,
-					@InvTypeID,@PayTypeID,@DaysExp,
+					@InvTypeID,@PayTypeID,@DaysDue,
 					@FDiscount,@SPersonID,@CreUser,@UpdUser
 			End
 		Close C_CUSTOMERS

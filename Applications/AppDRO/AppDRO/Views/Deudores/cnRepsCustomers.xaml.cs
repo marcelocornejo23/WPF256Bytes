@@ -48,7 +48,7 @@ namespace AppDRO
             FilPayID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
             PayTypeID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
             PayMethID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
-            DaysExp.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
+            DaysDue.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
             FDiscount.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
             PListID.Visibility = obj.Report == 0 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -99,7 +99,7 @@ namespace AppDRO
                         List<EdlDRO.rpCustomer> oCol0 = oBiz.RepDataCom(obj.Filter,
                             obj.InvTypeID, obj.GroupID, obj.SPersonID, obj.CustTypeID,
                             obj.FilComID, obj.FilPayID, obj.PayTypeID, obj.PayMethID,
-                            obj.DaysExp, obj.FDiscount, obj.PListID,
+                            obj.DaysDue, obj.FDiscount, obj.PListID,
                             Wpf256.bcApplication._UserLog);
 
                         #region Orders
@@ -116,7 +116,7 @@ namespace AppDRO
                                 SortedList0 = oCol0.OrderBy(x => x.PayMethName).ThenBy(x => x.Name);
                                 break;
                             case 4:
-                                SortedList0 = oCol0.OrderBy(x => x.DaysExp).ThenBy(x => x.Name);
+                                SortedList0 = oCol0.OrderBy(x => x.DaysDue).ThenBy(x => x.Name);
                                 break;
                             case 5:
                                 SortedList0 = oCol0.OrderBy(x => x.FDiscount).ThenBy(x => x.Name);
@@ -147,7 +147,7 @@ namespace AppDRO
                                     Grupo = oEnt.PayMethName;
                                     break;
                                 case 4:
-                                    Grupo = oEnt.DaysExpName;
+                                    Grupo = oEnt.DaysDueName;
                                     break;
                                 case 5:
                                     Grupo = oEnt.FDiscountName;
@@ -168,7 +168,7 @@ namespace AppDRO
                                 oEnt.FilPayName,
                                 oEnt.PayTypeName,
                                 oEnt.PayMethName,
-                                oEnt.DaysExpName,
+                                oEnt.DaysDueName,
                                 oEnt.FDiscountName,
                                 oEnt.PListName,
                                 oEnt.LimCredInv,
@@ -291,7 +291,7 @@ namespace AppDRO
             FilPayID.UpdList();
             PayTypeID.UpdList();
             PayMethID.UpdList();
-            DaysExp.UpdList();
+            DaysDue.UpdList();
             FDiscount.UpdList();
             PListID.UpdList();
         }

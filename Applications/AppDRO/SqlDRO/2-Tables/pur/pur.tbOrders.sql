@@ -46,7 +46,7 @@ CREATE TABLE [pur].[Orders](
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[SuppPayID] [pur].[SupplierID] NOT NULL,	
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
-	[DaysExp] [int] NOT NULL,
+	[DaysDue] [int] NOT NULL,
 	[PayMethID] [acc].[PayMethID] NOT NULL,
 	[DaysVal] [int] NOT NULL Default(0),
 	[DecPrice] [tinyint] NOT NULL Default(2),

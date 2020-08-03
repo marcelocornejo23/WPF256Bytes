@@ -30,7 +30,7 @@ namespace EdlDRO.Ventas
         private int _custpayid;
         private int _logagentid;
         private int _paytypeid;
-        private int _daysexp;
+        private int _daysdue;
         private int _priority;
         private string _purchaseorder;
         private int _templateid;
@@ -80,12 +80,12 @@ namespace EdlDRO.Ventas
             get { return _paytypeid; }
             set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
+            get { return _daysdue; }
             set
             {
-                _daysexp = value; RaisePropertyChanged("DaysExp");
+                _daysdue = value; RaisePropertyChanged("DaysDue");
             }
         }
         public int Priority

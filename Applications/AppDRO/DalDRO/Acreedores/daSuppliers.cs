@@ -529,7 +529,7 @@ namespace DalDRO
         #region RepDataCom
         public DataTable RepDataCom(int Filter, int InvTypeID, int GroupID,
             int SuppTypeID, string FilComID, string FilPayID,
-            int PayTypeID, int PayMethID, string DaysExp, 
+            int PayTypeID, int PayMethID, string DaysDue, 
             string UserLog)
         {
             DataTable dt = new DataTable();
@@ -547,7 +547,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@FilPayID", SqlDbType.Char).Value = FilPayID;
                 oCmd.Parameters.Add("@PayTypeID", SqlDbType.TinyInt).Value = PayTypeID;
                 oCmd.Parameters.Add("@PayMethID", SqlDbType.TinyInt).Value = PayMethID;
-                oCmd.Parameters.Add("@DaysExp", SqlDbType.Char).Value = DaysExp;
+                oCmd.Parameters.Add("@DaysDue", SqlDbType.Char).Value = DaysDue;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

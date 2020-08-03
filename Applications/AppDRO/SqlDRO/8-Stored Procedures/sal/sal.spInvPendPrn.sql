@@ -1,6 +1,6 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[sal].[uspUpdPPrnInvoices]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[sal].[uspUpdPPrnInvoices]
+	OBJECT_ID(N'[sal].[uspUpdPPrnInvoices]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspUpdPPrnInvoices]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspRepPPrnInvDesProds]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspRepPPrnInvDesProds]
@@ -27,7 +27,7 @@ Begin
 	Begin Try
 		Select a.DocID,a.DocTypeID,a.Concepto,
 			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.CbteTipo,a.StdID,
-			a.DocDate,a.ExpDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
+			a.DocDate,a.DueDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
 			CustomerName=ISNULL(b.Name,''),IvaName=ISNULL(e.Name,''),
 			b.CUIT,b.GLN,Address=rtrim(RTRIM(b.AddressStreet)+' '+
 				b.AddressNumber+' '+case when b.AddressFloor>0 

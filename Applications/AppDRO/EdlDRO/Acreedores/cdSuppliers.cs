@@ -277,7 +277,7 @@ namespace EdlDRO
         public string SuppTypeName;
         public string FilComName;
         public string FilPayName;
-        public string DaysExpName;
+        public string DaysDueName;
         public string IngBTypeName;
 
         public int ProvinceID;
@@ -285,7 +285,7 @@ namespace EdlDRO
 
         #region FacCommercials
         public int DaysVal;
-        public decimal DiscExp;
+        public decimal DiscDue;
         public int DaysFin;
         public decimal DiscFin;
         public bool? FDiscount;

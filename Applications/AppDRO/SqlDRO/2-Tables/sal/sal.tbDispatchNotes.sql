@@ -42,7 +42,7 @@ CREATE TABLE [sal].[DispatchNotes](
 	[CustInvID] [sal].[CustomerID] NOT NULL,	
 	[CustPayID] [sal].[CustomerID] NOT NULL,	
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
-	[DaysExp] [int] NOT NULL Default(0),
+	[DaysDue] [int] NOT NULL Default(0),
 	[PayMethID] [acc].[PayMethID] NOT NULL,
 	[DaysVal] [int] NOT NULL Default(0),
 	[WorkID] [gen].[WorkID] NOT NULL,

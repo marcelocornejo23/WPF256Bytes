@@ -15,7 +15,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(2000),@Sql varchar(8000)
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,daysexp,discexp,findate,daysfin,discfin,
+			trans,docdate,duedate,daysdue,discdue,findate,daysfin,discfin,
 			concepto,perserini,perserend,
 			CustomerID,CustPayID,paytypeid,paymethid,daysval,customername,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,

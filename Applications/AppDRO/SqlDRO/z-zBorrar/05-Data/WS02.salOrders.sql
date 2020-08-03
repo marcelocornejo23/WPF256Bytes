@@ -9,11 +9,11 @@ GO
 Set Identity_Insert sal.Orders On
 Insert Into sal.Orders
 	(DocID,InvTypeID,FacTypeID,DocTypeID,CustomerID,CustInvID,CustPayID,LogAgentID,Note,
-		PurchaseOrder,DeliveryPayment,DesID,PayTypeID,DaysExp,Priority,ColdType,CarrierID,
+		PurchaseOrder,DeliveryPayment,DesID,PayTypeID,DaysDue,Priority,ColdType,CarrierID,
 		PrepType,PrepMan,ResID,WorkID,UpdDate,UpdUser,CreDate,CreUser,StdID,StdCauseID,StdNote)
 	Select
 		DocID,InvTypeID=invtype,FacTypeID=Invtypeid,DocTypeID=doctype,CustomerID,CustInvID,CustPayID,LogAgentID,Note,
-		PurchaseOrder=POrder,DeliveryPayment=conreem,DesID,PayTypeID,DaysExp,Priority,ColdType=coltype,CarrierID=scarrierid,
+		PurchaseOrder=POrder,DeliveryPayment=conreem,DesID,PayTypeID,DaysDue,Priority,ColdType=coltype,CarrierID=scarrierid,
 		PrepType=pretype,PrepMan,ResID,WorkID=jobid,UpdDate,UpdUser,CreDate,CreUser,
 		StdID=state,StdCauseID=anncauseid,StdNote=annnote
 		From WS02.ERPBOSCH.SALES.ORDERS

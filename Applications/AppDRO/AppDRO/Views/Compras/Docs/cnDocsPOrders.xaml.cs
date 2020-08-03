@@ -63,7 +63,7 @@ namespace AppDRO
                     obj.SupplierID = oSupplier.SupplierID;
                     obj.SuppPayID = oSupplier.SupplierID;
                     obj.PayTypeID = oSupplier.PayTypeID;
-                    obj.DaysExp = oSupplier.DaysExp;
+                    obj.DaysDue = oSupplier.DaysDue;
                 }
                 else
                 {
@@ -94,7 +94,7 @@ namespace AppDRO
                     obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
                     obj.PayMethID = FacTipoID.oEntity.PayMethID;
                     obj.DaysVal = FacTipoID.oEntity.DaysVal;
-                    obj.DaysExp = FacTipoID.oEntity.DaysExp;
+                    obj.DaysDue = FacTipoID.oEntity.DaysDue;
                     obj.Discount1 = FacTipoID.oEntity.Discount1;
                     obj.Discount2 = FacTipoID.oEntity.Discount2;
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);

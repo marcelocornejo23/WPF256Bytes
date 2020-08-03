@@ -58,7 +58,7 @@ Begin
 				a.Active,IsDefault=0,OrdNum=0,
 				FacComID=0,PayTypeID=0,PayMethID=0,DaysVal=0,
 				PayTypeName='',PayMethName='',
-				DaysExp=0,DiscExp=0,DaysFin=0,DiscFin=0,
+				DaysDue=0,DiscDue=0,DaysFin=0,DiscFin=0,
 				FDiscount=0,DiscountG=0,
 				Discount1=0,Discount2=0,
 				FacAccID=0,ConceptoID=0,AccDeuID=0,AccDeuName='',
@@ -79,7 +79,7 @@ Begin
 				a.IsDefault,a.OrdNum,
 				a.FacComID,d.PayTypeID,d.PayMethID,d.DaysVal,
 				d.PayTypeName,d.PayMethName,
-				d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
+				d.DaysDue,d.DiscDue,d.DaysFin,d.DiscFin,
 				d.FDiscount,d.DiscountG,
 				d.Discount1,d.Discount2,
 				a.FacAccID,e.ConceptoID,e.AccDeuID,e.AccDeuName,
@@ -129,7 +129,7 @@ Begin
 			Active=case when a.Active=0 or b.Active=0 then 0 else 1 end,
 			a.IsDefault,a.OrdNum,b.InvTypeID,
 			a.FacComID,b.FacComRO,d.PayTypeID,d.PayMethID,d.DaysVal,
-			d.DaysExp,d.DiscExp,d.DaysFin,d.DiscFin,
+			d.DaysDue,d.DiscDue,d.DaysFin,d.DiscFin,
 			d.FDiscount,d.DiscountG,
 			d.Discount1,d.Discount2,
 			a.FacAccID,b.FacAccRO,e.ConceptoID,
@@ -212,7 +212,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Description varchar(30),
 						PayTypeID int,PayMethID int,DaysVal int,
-						DaysExp int,DiscExp smallmoney,
+						DaysDue int,DiscDue smallmoney,
 						DaysFin int,DiscFin smallmoney,
 						FDiscount bit,DiscountG smallmoney,
 						Discount1 smallmoney,Discount2 smallmoney,
@@ -224,7 +224,7 @@ Begin
 						RemCopies int,RemCopDif int,FinPrice bit) x
 				Left Outer Join [sal].[FacCommercials] b On x.PayTypeID=b.PayTypeID
 					and x.PayMethID=b.PayMethID and x.DaysVal=b.DaysVal
-					and x.DaysExp=b.DaysExp and x.DiscExp=b.DiscExp
+					and x.DaysDue=b.DaysDue and x.DiscDue=b.DiscDue
 					and x.DaysFin=b.DaysFin and x.DiscFin=b.DiscFin
 					and x.FDiscount=b.FDiscount and x.DiscountG=b.DiscountG
 					and x.Discount1=b.Discount1 and x.Discount2=b.Discount2

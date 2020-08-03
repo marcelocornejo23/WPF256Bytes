@@ -51,7 +51,7 @@ Begin
 			FacDocID,FacDocRO,FacSalID,FacSalRO,
 			FacExtID,FacExtRO,
 			PayTypeID,PayTypeName,PayMethID,PayMethName,DaysVal,
-			DaysExp,DiscExp,DaysFin,DiscFin,FDiscount,DiscountG,
+			DaysDue,DiscDue,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
 			ConceptoID,AccDeuID,AccDeuName,AccAcrID,AccAcrName,
 			DocTypeID,NoteDoc,InvCopies,InvCopDif,

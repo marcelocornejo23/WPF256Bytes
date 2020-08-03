@@ -49,7 +49,7 @@ Begin
 			upduser,upddate,creuser,credate,
 			FacComID,FacComRO,FacAccID,FacAccRO,FacExtID,FacExtRO,
 			PayTypeID,PayTypeName,PayMethID,PayMethName,DaysVal,
-			DaysExp,DiscExp,DaysFin,DiscFin,FDiscount,DiscountG,
+			DaysDue,DiscDue,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
 			GciaTypeID,GciaTypeName,AccDeuID,AccDeuName,AccAcrID,AccAcrName,
 			StockID,TemplateID,DecPrice,UniPrice,

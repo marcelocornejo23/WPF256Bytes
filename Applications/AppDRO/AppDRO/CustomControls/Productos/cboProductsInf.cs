@@ -89,10 +89,10 @@ namespace AppDRO
         public override void ValueChanged()
         {
             this.contador = this.contador + 1;
-            if (this.contador > 1)
-            {
-                int a = 1;
-            }
+            //if (this.contador > 1)
+            //{
+            //    int a = 1;
+            //}
             EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
             obj.ProductName = oEntity.ValStr1;
             // mostraba el titulo presentacion y despues detail

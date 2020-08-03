@@ -128,8 +128,8 @@ namespace EdlDRO.Acreedores
         private int _paymethid;
         private string _paymethname;
         private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
+        private int _daysdue;
+        private decimal _discdue;
         private int _daysfin;
         private decimal _discfin;
         private bool? _fdiscount;
@@ -170,15 +170,15 @@ namespace EdlDRO.Acreedores
             get { return _daysval; }
             set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
         }
-        public decimal DiscExp
+        public decimal DiscDue
         {
-            get { return _discexp; }
-            set { _discexp = value; RaisePropertyChanged("DiscExp"); }
+            get { return _discdue; }
+            set { _discdue = value; RaisePropertyChanged("DiscDue"); }
         }
         public int DaysFin
         {

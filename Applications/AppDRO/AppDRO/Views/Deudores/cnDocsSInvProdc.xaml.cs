@@ -91,12 +91,12 @@ namespace AppDRO
                 //obj.PayTypeID = oEntity.PayTypeID;
                 //obj.PayMethID = oEntity.PayMethID;
                 //obj.DaysVal = oEntity.DaysVal;
-                //obj.DaysExp = oEntity.DaysExp;
-                //obj.DiscExp = oEntity.DiscExp;
+                //obj.DaysDue = oEntity.DaysDue;
+                //obj.DiscDue = oEntity.DiscDue;
                 //obj.DaysFin = oEntity.DaysFin;
                 //obj.DiscFin = oEntity.DiscFin;
-                //obj.ExpDate = obj.DocDate.AddDays(oEntity.DaysExp);
-                //obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysExp : oEntity.DaysFin);
+                //obj.DueDate = obj.DocDate.AddDays(oEntity.DaysDue);
+                //obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysDue : oEntity.DaysFin);
                 //obj.DiscountG = oEntity.DiscountG;
                 //obj.PayTypeName = oEntity.PayTypeName;
                 //obj.PayMethName = oEntity.PayMethName;

@@ -18,7 +18,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(4000)
 		Set @Source='[sal].[vFacCommercials]'
 		Set @Columns='faccomid,name,paytypeid,paytypename,paymethid,paymethname,
-			daysval,daysexp,discexp,daysfin,discfin,fdiscount,discountg,
+			daysval,daysdue,DiscDue,daysfin,discfin,fdiscount,discountg,
 			discount1,discount2,upduser,upddate,creuser,credate,
 			discount3,discount4,plistid' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -55,14 +55,14 @@ Begin
 			Select Top 1 @RetVal=y.FacComID
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-					DaysExp int,DiscExp smallmoney,
+					DaysDue int,DiscDue smallmoney,
 					DaysFin int,DiscFin smallmoney,
 					FDiscount bit,DiscountG smallmoney,
 					Discount1 smallmoney,Discount2 smallmoney,
 					Discount3 smallmoney,Discount4 smallmoney,PListID int) x
 				Left Outer Join [sal].[FacCommercials] y On x.PayTypeID=y.PayTypeID
 					and x.PayMethID=y.PayMethID and x.DaysVal=y.DaysVal
-					and x.DaysExp=y.DaysExp and x.DiscExp=y.DiscExp
+					and x.DaysDue=y.DaysDue and x.DiscDue=y.DiscDue
 					and x.DaysFin=y.DaysFin and x.DiscFin=y.DiscFin
 					and x.FDiscount=y.FDiscount and x.DiscountG=y.DiscountG
 					and x.Discount1=y.Discount1 and x.Discount2=y.Discount2
@@ -77,7 +77,7 @@ Begin
 							Update [sal].[FacCommercials]
 								Set PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,
 									DaysVal=x.DaysVal,
-									DaysExp=x.DaysExp,DiscExp=x.DiscExp,
+									DaysDue=x.DaysDue,DiscDue=x.DiscDue,
 									DaysFin=x.DaysFin,DiscFin=x.DiscFin,
 									FDiscount=x.FDiscount,DiscountG=x.DiscountG,
 									Discount1=x.Discount1,Discount2=x.Discount2,
@@ -85,13 +85,13 @@ Begin
 									Discount3=x.Discount3,Discount4=x.Discount4,
 									PListID=x.PListID
 								From [sal].[FacCommercials] y,
-								(Select PayTypeID,PayMethID,DaysVal,DaysExp,DiscExp,
+								(Select PayTypeID,PayMethID,DaysVal,DaysDue,DiscDue,
 									DaysFin,DiscFin,FDiscount,DiscountG,
 									Discount1,Discount2,
 									Discount3,Discount4,PListID
 									From OpenXml (@iDoc,@XmlPath,2) 
 									With (PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-										DaysExp int,DiscExp smallmoney,
+										DaysDue int,DiscDue smallmoney,
 										DaysFin int,DiscFin smallmoney,
 										FDiscount bit,DiscountG smallmoney,
 										Discount1 smallmoney,Discount2 smallmoney,
@@ -102,17 +102,17 @@ Begin
 					Else
 						Begin
 							Insert Into [sal].[FacCommercials]
-								(PayTypeID,PayMethID,DaysVal,DaysExp,DiscExp,
+								(PayTypeID,PayMethID,DaysVal,DaysDue,DiscDue,
 									DaysFin,DiscFin,FDiscount,DiscountG,
 									Discount1,Discount2,CreUser,
 									Discount3,Discount4,PListID)
-								Select PayTypeID,PayMethID,DaysVal,DaysExp,DiscExp,
+								Select PayTypeID,PayMethID,DaysVal,DaysDue,DiscDue,
 									DaysFin,DiscFin,FDiscount,DiscountG,
 									Discount1,Discount2,@UserLog,
 									Discount3,Discount4,PListID
 									From OpenXml (@iDoc,@XmlPath,2) 
 									With (PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-										DaysExp int,DiscExp smallmoney,
+										DaysDue int,DiscDue smallmoney,
 										DaysFin int,DiscFin smallmoney,
 										FDiscount bit,DiscountG smallmoney,
 										Discount1 smallmoney,Discount2 smallmoney,

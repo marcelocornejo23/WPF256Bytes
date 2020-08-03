@@ -17,7 +17,7 @@ Begin
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,
 			doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,expdate,daysexp,discexp,findate,daysfin,discfin,
+			trans,docdate,duedate,daysdue,discdue,findate,daysfin,discfin,
 			spersonid,persale,perpaid,concepto,perserini,perserend,
 			CustomerID,CustPayID,customername,paytypeid,paymethid,daysval,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
@@ -93,7 +93,7 @@ Begin
 			Exec [gen].[uspAddDocuments] @Doc,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
+					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
 					Concepto,PerSerIni,PerSerEnd,CbteTipo,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
@@ -102,7 +102,7 @@ Begin
 					Note,NoteHeader,NoteFooter,Copies,CreUser,
 					WorkID,StockID,EventTypeID,LogAgentID,TemplateID,Printed,TmpPto,TmpNum)
 				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-					CustomerID,CustPayID,DocDate,ExpDate,FinDate,DiscExp,DiscFin,
+					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
 					Concepto,PerSerIni,PerSerEnd,CbteTipo,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
@@ -117,9 +117,9 @@ Begin
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
-						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
+						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,CbteTipo int,
-						DiscExp smallmoney,DiscFin smallmoney,AsocDocID int,
+						DiscDue smallmoney,DiscFin smallmoney,AsocDocID int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
@@ -175,9 +175,9 @@ Begin
 					DocTypeID=x.DocTypeID,DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,
 					Trans=x.Trans,CustomerID=x.CustomerID,CustPayID=x.CustPayID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DiscExp=x.DiscExp,DiscFin=x.DiscFin,CbteTipo=x.CbteTipo,
+					DiscDue=x.DiscDue,DiscFin=x.DiscFin,CbteTipo=x.CbteTipo,
 					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
-					DocDate=x.DocDate,ExpDate=x.ExpDate,FinDate=x.FinDate,Amount=x.Amount,
+					DocDate=x.DocDate,DueDate=x.DueDate,FinDate=x.FinDate,Amount=x.Amount,
 					AmountGrav=x.AmountGrav,AmountNGra=x.AmountNGra,AmountIva=x.AmountIva,
 					AmountPIva=x.AmountPIva,AmountPIBr=x.AmountPIBr,AmountPMun=x.AmountPMun,
 					AmountIInt=x.AmountIInt,AmountOTri=x.AmountOTri,AmountIFac=x.AmountIFac,
@@ -196,9 +196,9 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,DocTypeID tinyint,
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
-						DocDate smalldatetime,ExpDate smalldatetime,FinDate smalldatetime,
+						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DiscExp smallmoney,DiscFin smallmoney,CbteTipo int,
+						DiscDue smallmoney,DiscFin smallmoney,CbteTipo int,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,

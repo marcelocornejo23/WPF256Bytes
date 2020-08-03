@@ -128,7 +128,7 @@
                     valBinding="true" lblWidth="75"
                     valWidth="200" cntIsRequired="true" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="2" x:Name="DaysExp" 
+                <cc:ccLblTextBox Grid.Row="2" x:Name="DaysDue" 
                     Key="Vto (días):" lblWidth="60"
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" cntMargin="305,0,0,0"

@@ -101,7 +101,7 @@
                     valWidth="165" cntIsRequired="true"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysExp" 
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysDue" 
                     Key="Vto.(Dias):" lblWidth="60"
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" cntMargin="235,0,0,0"
@@ -152,7 +152,7 @@
                     Key="FacCred:" valBinding="True"  
                     cntMargin="170,0,10,0" lblWidth="55"
                     Style="{DynamicResource LblCheckBoxStyle}"/>                
-                <cc:ccLblDatePicker Grid.Row="1" x:Name="ExpDate" 
+                <cc:ccLblDatePicker Grid.Row="1" x:Name="DueDate" 
                     Key="Vencimiento:" lblWidth="65"
                     cntTabOrder="5" cntMargin="260,0,0,0"
                     valBinding="True" 
