@@ -30,8 +30,8 @@ namespace EdlERP.Acreedores
         private int _paymethid;
         private string _paymethname;
         private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
+        private int _daysdue;
+        private decimal _discdue;
         private int _daysfin;
         private decimal _discfin;
         private bool _fdiscount;
@@ -66,15 +66,15 @@ namespace EdlERP.Acreedores
             get { return _daysval; }
             set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
         }
-        public decimal DiscExp
+        public decimal DiscDue
         {
-            get { return _discexp; }
-            set { _discexp = value; RaisePropertyChanged("DiscExp"); }
+            get { return _discdue; }
+            set { _discdue = value; RaisePropertyChanged("DiscDue"); }
         }
         public int DaysFin
         {
@@ -236,8 +236,8 @@ namespace EdlERP.Acreedores
         private int _paymethid;
         private string _paymethname;
         private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
+        private int _daysdue;
+        private decimal _discdue;
         private int _daysfin;
         private decimal _discfin;
         private bool? _fdiscount;
@@ -282,15 +282,15 @@ namespace EdlERP.Acreedores
             get { return _daysval; }
             set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
         }
-        public decimal DiscExp
+        public decimal DiscDue
         {
-            get { return _discexp; }
-            set { _discexp = value; RaisePropertyChanged("DiscExp"); }
+            get { return _discdue; }
+            set { _discdue = value; RaisePropertyChanged("DiscDue"); }
         }
         public int DaysFin
         {
@@ -401,8 +401,8 @@ namespace EdlERP.Acreedores
         public int PayTypeID;
         public int PayMethID;
         public int DaysVal;
-        public int DaysExp;
-        public decimal DiscExp;
+        public int DaysDue;
+        public decimal DiscDue;
         public int DaysFin;
         public decimal DiscFin;
         public bool FDiscount;
@@ -468,8 +468,8 @@ namespace EdlERP.Acreedores
         public int PayMethID { get; set; }
         public string PayMethName { get; set; }
         public int DaysVal { get; set; }
-        public int DaysExp { get; set; }
-        public decimal DiscExp { get; set; }
+        public int DaysDue { get; set; }
+        public decimal DiscDue { get; set; }
         public int DaysFin { get; set; }
         public decimal DiscFin { get; set; }
         public bool FDiscount { get; set; }
@@ -538,8 +538,8 @@ namespace EdlERP.Acreedores
         private int _paymethid;
         private string _paymethname;
         private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
+        private int _daysdue;
+        private decimal _discdue;
         private int _daysfin;
         private decimal _discfin;
         private bool? _fdiscount;
@@ -580,15 +580,15 @@ namespace EdlERP.Acreedores
             get { return _daysval; }
             set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
         }
-        public decimal DiscExp
+        public decimal DiscDue
         {
-            get { return _discexp; }
-            set { _discexp = value; RaisePropertyChanged("DiscExp"); }
+            get { return _discdue; }
+            set { _discdue = value; RaisePropertyChanged("DiscDue"); }
         }
         public int DaysFin
         {

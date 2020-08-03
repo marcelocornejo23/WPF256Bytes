@@ -9,12 +9,12 @@ As
 	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,a.facitemid,a.doctypeid,
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
 		a.docdate,a.duedate,a.findate,a.concepto,a.perserini,a.perserend,
-		daysexp=case when a.docdate is not null and a.duedate is not null 
+		daysdue=case when a.docdate is not null and a.duedate is not null 
 			then datediff(dd,a.docdate,a.duedate) else 0 end,
 		daysfin=case when a.docdate is not null and a.findate is not null 
 			then datediff(dd,a.docdate,a.findate) else 0 end,
 		a.customerid,a.custpayid,a.SPersonID,a.PerSale,a.PerPaid,
-		a.paytypeid,a.paymethid,a.daysval,a.discexp,a.discfin,
+		a.paytypeid,a.paymethid,a.daysval,a.discdue,a.discfin,
 		CustomerName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),

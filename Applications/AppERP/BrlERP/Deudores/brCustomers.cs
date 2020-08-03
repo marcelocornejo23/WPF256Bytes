@@ -42,7 +42,7 @@ namespace BrlERP
         public List<EdlERP.rpCustomer> RepDataCom(int Filter,
              int GroupID, int SPersonID, int CustTypeID,
              string FilComID, string FilPayID, int PayTypeID,
-             int PayMethID, string DaysExp,
+             int PayMethID, string DaysDue,
              string UserLog)
         {
             List<EdlERP.rpCustomer> oEntities = new List<EdlERP.rpCustomer>();
@@ -51,7 +51,7 @@ namespace BrlERP
                 DalERP.daCustomers oDal = new DalERP.daCustomers();
                 DataTable dt = oDal.RepDataCom(Filter, GroupID,
                     SPersonID, CustTypeID, FilComID, FilPayID,
-                    PayTypeID, PayMethID, DaysExp,
+                    PayTypeID, PayMethID, DaysDue,
                     UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -67,7 +67,7 @@ namespace BrlERP
                     oEntity.CustTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CustTypeID"]);
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
-                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oEntity.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
                     oEntity.LimCredInv = Bdl256.fnHelper.ConvertToDecimal(dr["LimCredInv"]);
                     oEntity.LimCredVal = Bdl256.fnHelper.ConvertToDecimal(dr["LimCredVal"]);
@@ -151,8 +151,8 @@ namespace BrlERP
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
-                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
-                    oEntity.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
+                    oEntity.DiscDue = Bdl256.fnHelper.ConvertToDecimal(dr["DiscDue"]);
                     oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
                     oEntity.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
                     oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
@@ -342,8 +342,8 @@ namespace BrlERP
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
-                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
-                    oEntity.DiscExp = Bdl256.fnHelper.ConvertToDecimal(dr["DiscExp"]);
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
+                    oEntity.DiscDue = Bdl256.fnHelper.ConvertToDecimal(dr["DiscDue"]);
                     oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
                     oEntity.DiscFin = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFin"]);
                     oEntity.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
@@ -621,7 +621,7 @@ namespace BrlERP
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
-                    oEntity.DaysExp = Bdl256.fnHelper.ConvertToInt32(dr["DaysExp"]);
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     #endregion
 
                     #region FacAccounting

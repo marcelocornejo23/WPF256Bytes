@@ -48,12 +48,12 @@ namespace DalERP.Acreedores
     }
     #endregion
 
-    #region FacTypesEntDaysExp
-    public class daFacTypesEntDaysExp : Bdl256.bdGetCollection
+    #region FacTypesEntDaysDue
+    public class daFacTypesEntDaysDue : Bdl256.bdGetCollection
     {
-        public daFacTypesEntDaysExp()
+        public daFacTypesEntDaysDue()
         {
-            spGetList = "[pur].[uspGetFacTypesEntDaysExp]";
+            spGetList = "[pur].[uspGetFacTypesEntDaysDue]";
         }
     }
     #endregion

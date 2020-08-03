@@ -10,11 +10,11 @@ As
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
 		a.docdate,a.duedate,a.findate,a.regdate,a.recdate,
 		a.Supplierid,a.SuppPayid,a.GciaTypeID,
-		a.paytypeid,a.paymethid,a.daysval,a.discexp,a.discfin,
+		a.paytypeid,a.paymethid,a.daysval,a.discdue,a.discfin,
 		SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
-		daysexp=case when a.recdate is not null and a.duedate is not null 
+		daysdue=case when a.recdate is not null and a.duedate is not null 
 			then datediff(dd,a.recdate,a.duedate) else 0 end,
 		daysfin=case when a.recdate is not null and a.findate is not null 
 			then datediff(dd,a.recdate,a.findate) else 0 end,

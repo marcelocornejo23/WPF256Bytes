@@ -93,12 +93,12 @@
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
+                    <cc:ccLblTextBox Grid.Row="4" x:Name="DaysDue" 
                         Key="Primer Vto. (Dias):" cntMargin="50,0,0,0"
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="DiscExp" 
+                    <cc:ccLblTextBox Grid.Row="4" x:Name="DiscDue" 
                         Key="Descuento:" lblWidth="60"
                         valBinding="True" cntMargin="190,0,0,0"     
                         Style="{DynamicResource wpfDisc2DecStyle}"/>

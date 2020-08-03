@@ -44,13 +44,13 @@
                                 valBinding="True" valWidth="30" txtMaxLength="3"
                                 txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="4" x:Name="DaysExp" 
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="DaysDue" 
                                 Key="Primer Vto. (Dias):" 
                                 valBinding="True" valWidth="30" txtMaxLength="3"
                                 txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                                 cntMargin="20,0,0,0" lblWidth="115"
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                            <cc:ccLblTextBox Grid.Row="4" x:Name="DiscExp" 
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="DiscDue" 
                                 Key="Descuento:" lblWidth="60"
                                 valBinding="True" cntMargin="180,0,0,0"     
                                 Style="{DynamicResource wpfDisc2DecStyle}"/>
@@ -334,7 +334,7 @@
                             <cc:dgTemplateColumn Header="PLZ" Width="30">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding DaysExp, StringFormat={}{0:0;;#}}" 
+                                        <TextBlock Text="{Binding DaysDue, StringFormat={}{0:0;;#}}" 
                                     Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -342,7 +342,7 @@
                                     <DataTemplate>
                                         <cc:dgTextBoxInteger MaxLength="3"   
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                    Text="{Binding Path=DaysExp, StringFormat={}{0:0;;#}, 
+                                    Text="{Binding Path=DaysDue, StringFormat={}{0:0;;#}, 
                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>

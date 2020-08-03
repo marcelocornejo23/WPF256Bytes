@@ -42,7 +42,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccLblTextBox Grid.Row="0" x:Name="DaysExp" 
+                <cc:ccLblTextBox Grid.Row="0" x:Name="DaysDue" 
                         cntTabOrder="4" Key="Factura Vto. (Dias):" cntMargin="0,0,0,0"   
                         valBinding="True" valWidth="30" txtMaxLength="3"
                         txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  

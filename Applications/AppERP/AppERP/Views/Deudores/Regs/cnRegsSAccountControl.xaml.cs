@@ -86,7 +86,7 @@ namespace AppERP
                 {
                     if (chw._oPermission.IsEnabledI)
                     {
-                        DaysExp.IsEnabled = true;
+                        DaysDue.IsEnabled = true;
                         LimCredDay.IsEnabled = true;
                         LimCredInv.IsEnabled = true;
                         Note.IsEnabled = true;
@@ -106,7 +106,7 @@ namespace AppERP
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
             obj.Entity = oCustomer;
-            obj.DaysExp = oCustomer.DaysExp;
+            obj.DaysDue = oCustomer.DaysDue;
             obj.LimCredDay = oCustomer.LimCredDay;
             obj.LimCredInv = oCustomer.LimCredInv;
             obj.LimCredVal = oCustomer.LimCredVal;

@@ -37,7 +37,7 @@
                 <cc:dgTemplateColumn Header="PLAZO" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding DaysExp, StringFormat={}{0:0;;#}}" 
+                            <TextBlock Text="{Binding DaysDue, StringFormat={}{0:0;;#}}" 
                                     Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
@@ -82,7 +82,7 @@
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
-        <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysExp"
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysDue"
             valWidth="40" cntMargin="342,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             
             Style="{DynamicResource LbvDGTotCenterStyle}"/>

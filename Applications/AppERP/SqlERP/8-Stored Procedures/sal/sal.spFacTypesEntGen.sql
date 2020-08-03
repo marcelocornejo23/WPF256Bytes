@@ -8,8 +8,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntPayTypeDays]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypeDays]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetFacTypesEntDaysExp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetFacTypesEntDaysExp]
+	OBJECT_ID(N'[sal].[uspGetFacTypesEntDaysDue]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sal].[uspGetFacTypesEntDaysDue]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetFacTypesEntFDiscount]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetFacTypesEntFDiscount]
@@ -61,16 +61,16 @@ Begin
 	Begin Try
 		Select a.IdStr,a.Name,Items=count(z.CustomerID),
 			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
-			a.PayMethName,a.DaysExp
+			a.PayMethName,a.DaysDue
 			From [sal].[vFacComPayTypeMethDays] a
 			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
-				and a.DaysExp=z.DaysExp and a.PayMethID=z.PayMethID
+				and a.DaysDue=z.DaysDue and a.PayMethID=z.PayMethID
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
 			Group By a.IdStr,a.Name,
-				a.PayTypeName,a.PayMethName,a.DaysExp
+				a.PayTypeName,a.PayMethName,a.DaysDue
 			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch
@@ -93,16 +93,16 @@ Begin
 	Begin Try
 		Select a.IdStr,a.Name,Items=count(z.CustomerID),
 			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
-			a.DaysExp
+			a.DaysDue
 			From [sal].[vFacComPayTypeDays] a
 			Left Outer Join [sal].[vCustomersBase] z On a.PayTypeID=z.PayTypeID
-				and a.DaysExp=z.DaysExp
+				and a.DaysDue=z.DaysDue
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
 			Group By a.IdStr,a.Name,
-				a.PayTypeName,a.DaysExp
+				a.PayTypeName,a.DaysDue
 			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch
@@ -114,7 +114,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetFacTypesEntDaysExp]
+Create Procedure [sal].[uspGetFacTypesEntDaysDue]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -123,14 +123,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DaysExp,a.Name,Items=count(z.CustomerID)
-			From [sal].[vFacComDaysExp] a
-			Left Outer Join [sal].[vCustomersBase] z On a.DaysExp=z.DaysExp
+		Select a.DaysDue,a.Name,Items=count(z.CustomerID)
+			From [sal].[vFacComDaysDue] a
+			Left Outer Join [sal].[vCustomersBase] z On a.DaysDue=z.DaysDue
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
-			Group By a.DaysExp,a.Name
+			Group By a.DaysDue,a.Name
 			Having count(z.CustomerID)>0
 	End Try
 	Begin Catch

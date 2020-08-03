@@ -13,7 +13,7 @@ Create Procedure [sal].[uspRepCustomersCom]
 	@SPersonID int,@CustTypeID int,
 	@FilComID char(10),@FilPayID char(6),
 	@PayTypeID int,@PayMethID int,
-	@DaysExp char(3),
+	@DaysDue char(3),
 	@UserLog varchar(20)
 )
 As
@@ -22,25 +22,25 @@ Begin
 		Select a.CustomerID,a.Name,a.Active,
 			a.CityID,a.CityName,a.ProvCode,a.ProvinceID,a.ProvinceName,
 			a.SPersonID,a.CustTypeID,
-			a.PayTypeID,a.PayMethID,a.DaysExp,a.FDiscount,
+			a.PayTypeID,a.PayMethID,a.DaysDue,a.FDiscount,
 			a.LimCredInv,a.LimCredVal,a.LimCredDay,
 			SPersonName=isnull(c.Name,''),
 			CustTypeName=isnull(d.Name,''),FilComName=isnull(e.Name,''),
 			FilPayName=isnull(f.Name,''),PayTypeName=isnull(g.Name,''),
-			PayMethName=isnull(h.Name,''),DaysExpName=isnull(i.Name,'')
+			PayMethName=isnull(h.Name,''),DaysDueName=isnull(i.Name,'')
 			From [sal].[vCustomers] a
 			Left Outer Join [sal].[SalesPersons] c On a.SPersonID=c.SPersonID
 			Left Outer Join [sal].[CustomerTypes] d On a.CustTypeID=d.CustTypeID
 			Left Outer Join [sal].[vFacComPayTypeMethDays] e On e.IdStr=
 				Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 				Right('00'+Convert(varchar(2),a.PayMethID),2)+
-				Right('000'+Convert(varchar(3),a.DaysExp),3)
+				Right('000'+Convert(varchar(3),a.DaysDue),3)
 			Left Outer Join [sal].[vFacComPayTypeDays] f On f.IdStr=
 				Right('00'+Convert(varchar(2),a.PayTypeID),2)+
-				Right('000'+Convert(varchar(3),a.DaysExp),3)
+				Right('000'+Convert(varchar(3),a.DaysDue),3)
 			Left Outer Join [sal].[vFacComPayTypes] g On a.PayTypeID=g.PayTypeID
 			Left Outer Join [sal].[vFacComPayMeths] h On a.PayMethID=h.PayMethID
-			Left Outer Join [sal].[vFacComDaysExp] i On a.DaysExp=i.DaysExp
+			Left Outer Join [sal].[vFacComDaysDue] i On a.DaysDue=i.DaysDue
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
@@ -49,13 +49,13 @@ Begin
 				and (@FilComID='' or @FilComID=
 					Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 					Right('00'+Convert(varchar(2),a.PayMethID),2)+
-					Right('000'+Convert(varchar(3),a.DaysExp),3))
+					Right('000'+Convert(varchar(3),a.DaysDue),3))
 				and (@FilPayID='' or @FilPayID=
 					Right('00'+Convert(varchar(2),a.PayTypeID),2)+
-					Right('000'+Convert(varchar(3),a.DaysExp),3))
+					Right('000'+Convert(varchar(3),a.DaysDue),3))
 				and (@PayTypeID=0 or @PayTypeID=a.PayTypeID)
 				and (@PayMethID=0 or @PayMethID=a.PayMethID)
-				and (@DaysExp='' or Convert(int,@DaysExp)=a.DaysExp)
+				and (@DaysDue='' or Convert(int,@DaysDue)=a.DaysDue)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
 				and a.Enabled=1
 				and a.CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions](@UserLog))
@@ -93,7 +93,7 @@ Begin
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,''),
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
-			a.DaysExp,a.DiscExp,a.DaysFin,a.DiscFin,
+			a.DaysDue,a.DiscDue,a.DaysFin,a.DiscFin,
 			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
 			a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName,
 			a.SPersonID,a.PerSale,a.PerPaid,SPersonName=isnull(c.Name,'')
@@ -200,7 +200,7 @@ Begin
 			ownchecks,fce,noteinv,custpayid,custpayname,
 			vacations,vacationsdateini,vacationsdateend,
 			limcredctr,limcredinv,limcredval,limcredday,ivaname,
-			paytypeid,paytypename,paymethid,paymethname,daysexp,
+			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
 			spersonid,persale,perpaid' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter

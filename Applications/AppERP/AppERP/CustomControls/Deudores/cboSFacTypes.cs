@@ -71,8 +71,8 @@ namespace AppERP
                         ValInt3 = oEntity.PayMethID,
                         ValInt4 = oEntity.DaysVal,
                         ValLog1 = oEntity.FDiscount,
-                        ValInt5 = oEntity.DaysExp,
-                        ValDec0 = oEntity.DiscExp,
+                        ValInt5 = oEntity.DaysDue,
+                        ValDec0 = oEntity.DiscDue,
                         ValInt6 = oEntity.DaysFin,
                         ValDec1 = oEntity.DiscFin,
                         ValDec2 = oEntity.Discount1,
@@ -133,8 +133,8 @@ namespace AppERP
                 obj.PayMethID = oEntity.ValInt3;
                 obj.DaysVal = oEntity.ValInt4;
                 obj.FDiscount = oEntity.ValLog1;
-                obj.DaysExp = oEntity.ValInt5;
-                obj.DiscExp = oEntity.ValDec0;
+                obj.DaysDue = oEntity.ValInt5;
+                obj.DiscDue = oEntity.ValDec0;
                 obj.DaysFin = oEntity.ValInt6;
                 obj.DiscFin = oEntity.ValDec1;
                 obj.Discount1 = oEntity.ValDec2;
@@ -302,7 +302,7 @@ namespace AppERP
                             IdStr = oEntity.IdStr,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.PayTypeName,
-                            ValStr1 = oEntity.DaysExp == 0 ? "" : oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
+                            ValStr1 = oEntity.DaysDue == 0 ? "" : oEntity.DaysDue.ToString().Trim().PadLeft(4, ' ') + " DIAS",
                             ValStr2 = oEntity.FDiscount ? "(S)" : "   ",
                             ValStr3 = oEntity.PayMethName,
                             ValStr4 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
@@ -354,7 +354,7 @@ namespace AppERP
                             IdStr = oEntity.IdStr,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.PayTypeName,
-                            ValStr1 = oEntity.DaysExp == 0 ? "" : oEntity.DaysExp.ToString().Trim().PadLeft(4, ' ') + " DIAS",
+                            ValStr1 = oEntity.DaysDue == 0 ? "" : oEntity.DaysDue.ToString().Trim().PadLeft(4, ' ') + " DIAS",
                             ValStr2 = oEntity.Items.ToString().Trim().PadLeft(5, ' ')
                         });
                     }
@@ -375,7 +375,7 @@ namespace AppERP
         #endregion
     }
 
-    public class ccCboSFacTypesEntDaysExp : Wpf256.CustomControls.ccLblComboMul
+    public class ccCboSFacTypesEntDaysDue : Wpf256.CustomControls.ccLblComboMul
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
@@ -387,7 +387,7 @@ namespace AppERP
         #region UpdList
         public void UpdList()
         {
-            BrlERP.Deudores.brFacTypesEntDaysExp oBrl = new BrlERP.Deudores.brFacTypesEntDaysExp();
+            BrlERP.Deudores.brFacTypesEntDaysDue oBrl = new BrlERP.Deudores.brFacTypesEntDaysDue();
             try
             {
                 Edl256.cmReps oContext = (Edl256.cmReps)DataContext;

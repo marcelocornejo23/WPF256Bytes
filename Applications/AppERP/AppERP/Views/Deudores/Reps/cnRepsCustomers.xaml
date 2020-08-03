@@ -57,8 +57,8 @@
         <erp:ccCboPaymentMethodsCust Grid.Row="8" 
            x:Name="PayMethID" Key="Forma de Pago:" 
            Style="{DynamicResource genActGeneralStyle}"/>
-        <erp:ccCboSFacTypesEntDaysExp Grid.Row="9" 
-           x:Name="DaysExp" Key="Plazo:" 
+        <erp:ccCboSFacTypesEntDaysDue Grid.Row="9" 
+           x:Name="DaysDue" Key="Plazo:" 
            Style="{DynamicResource genActGeneralStyle}"/>
     </Grid>
 </ui:cnReps>

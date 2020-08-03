@@ -98,7 +98,7 @@
                     valWidth="165" cntIsRequired="true"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysExp" 
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysDue" 
                     Key="Vto.(Dias):" lblWidth="60"
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" cntMargin="235,0,0,0"

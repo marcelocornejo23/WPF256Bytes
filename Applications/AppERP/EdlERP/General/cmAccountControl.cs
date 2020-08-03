@@ -322,7 +322,7 @@ namespace EdlERP.General
             {
                 _docdate = value;
                 RaisePropertyChanged("DocDate");
-                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysDue");
                 RaisePropertyChanged("DaysVal");
                 RaisePropertyChanged("DaysExd");
                 RaisePropertyChanged("Flag");
@@ -335,7 +335,7 @@ namespace EdlERP.General
             {
                 _duedate = value;
                 RaisePropertyChanged("DueDate");
-                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysDue");
                 RaisePropertyChanged("DaysCre");
             }
         }
@@ -361,7 +361,7 @@ namespace EdlERP.General
                 RaisePropertyChanged("Flag");
             }
         }
-        public int DaysExp
+        public int DaysDue
         {
             get
             {
@@ -387,7 +387,7 @@ namespace EdlERP.General
         {
             get
             {
-                string RetVal = DaysExp > 0 ? DaysExp.ToString("###") : "";
+                string RetVal = DaysDue > 0 ? DaysDue.ToString("###") : "";
                 if (string.IsNullOrEmpty(RetVal))
                     RetVal = DaysCre > 0 ? DaysCre.ToString("###") : "";
                 else
@@ -681,7 +681,7 @@ namespace EdlERP.General
             {
                 _docdate = value;
                 RaisePropertyChanged("DocDate");
-                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysDue");
                 RaisePropertyChanged("DaysVal");
             }
         }
@@ -692,11 +692,11 @@ namespace EdlERP.General
             {
                 _duedate = value;
                 RaisePropertyChanged("DueDate");
-                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysDue");
             }
         }
 
-        public int DaysExp
+        public int DaysDue
         {
             get { return Convert.ToInt32((DueDate - DocDate).TotalDays); }
         }
@@ -781,7 +781,7 @@ namespace EdlERP.General
         private int _selmonth;
         private DateTime _dateini;
         private DateTime _dateend;
-        private int _daysexp;
+        private int _daysdue;
         private string _note;
 
         #region Properties
@@ -821,10 +821,10 @@ namespace EdlERP.General
                 RaisePropertyChanged("DateIni");
             }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
-            set { _daysexp = value; RaisePropertyChanged("DaysExp"); }
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
         }
         public string Note
         {
@@ -893,9 +893,9 @@ namespace EdlERP.General
         {
             get { return Cheques.Count(); }
         }
-        public decimal QtyDaysExp
+        public decimal QtyDaysDue
         {
-            get { return ImputacionMensual.Count() == 0 ? 0 : ImputacionMensual.Select(x => x.DaysExp).Sum() / ImputacionMensual.Count(); }
+            get { return ImputacionMensual.Count() == 0 ? 0 : ImputacionMensual.Select(x => x.DaysDue).Sum() / ImputacionMensual.Count(); }
         }
         public decimal QtyDaysVal
         {

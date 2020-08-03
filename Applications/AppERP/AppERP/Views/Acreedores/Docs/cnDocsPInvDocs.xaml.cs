@@ -141,12 +141,12 @@ namespace AppERP
                     obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
                     obj.PayMethID = FacTipoID.oEntity.PayMethID;
                     obj.DaysVal = FacTipoID.oEntity.DaysVal;
-                    obj.DaysExp = FacTipoID.oEntity.DaysExp;
-                    obj.DiscExp = FacTipoID.oEntity.DiscExp;
+                    obj.DaysDue = FacTipoID.oEntity.DaysDue;
+                    obj.DiscDue = FacTipoID.oEntity.DiscDue;
                     obj.DaysFin = FacTipoID.oEntity.DaysFin;
                     obj.DiscFin = FacTipoID.oEntity.DiscFin;
-                    obj.DueDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysExp);
-                    obj.FinDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysExp : FacTipoID.oEntity.DaysFin);
+                    obj.DueDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysDue);
+                    obj.FinDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysDue : FacTipoID.oEntity.DaysFin);
 
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
                     PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);

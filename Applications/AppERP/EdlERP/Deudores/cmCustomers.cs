@@ -368,7 +368,7 @@ namespace EdlERP
         public string PayTypeName;
         public int PayMethID;
         public string PayMethName;
-        public int DaysExp;
+        public int DaysDue;
         #endregion
     }
     #endregion
@@ -576,11 +576,11 @@ namespace EdlERP
         }
         public int PayTypeID { get; set; }
         public int PayMethID { get; set; }
-        private string _daysexp = "";
-        public string DaysExp
+        private string _daysdue = "";
+        public string DaysDue
         {
-            get { return _daysexp; }
-            set { _daysexp = value == null ? "" : value; RaisePropertyChanged("DaysExp"); }
+            get { return _daysdue; }
+            set { _daysdue = value == null ? "" : value; RaisePropertyChanged("DaysDue"); }
         }
         private string _fdiscount = "";
         public string FDiscount
@@ -602,11 +602,11 @@ namespace EdlERP
         public string IngBTypeName;
         public string FilComName;
         public string FilPayName;
-        public string DaysExpName;
+        public string DaysDueName;
 
         #region FacCommercials
         public int DaysVal;
-        public decimal DiscExp;
+        public decimal DiscDue;
         public int DaysFin;
         public decimal DiscFin;
         public bool FDiscount;

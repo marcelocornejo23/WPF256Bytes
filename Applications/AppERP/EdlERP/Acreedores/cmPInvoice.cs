@@ -50,8 +50,8 @@ namespace EdlERP.Acreedores
         private int _paytypeid;
         private int _paymethid;
         private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
+        private int _daysdue;
+        private decimal _discdue;
         private int _daysfin;
         private decimal _discfin;
         private int _gciatypeid;
@@ -159,8 +159,8 @@ namespace EdlERP.Acreedores
                 _recdate = value;
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _duedate = _recdate.AddDays(_daysexp);
-                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                    _duedate = _recdate.AddDays(_daysdue);
+                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysdue : _daysfin);
                 }
                 RaisePropertyChanged("RecDate");
                 RaisePropertyChanged("DueDate");
@@ -175,31 +175,31 @@ namespace EdlERP.Acreedores
                 _duedate = value;
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _daysexp = Convert.ToInt32((_duedate - _recdate).TotalDays);
+                    _daysdue = Convert.ToInt32((_duedate - _recdate).TotalDays);
                 }
                 RaisePropertyChanged("DueDate");
-                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysDue");
             }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
+            get { return _daysdue; }
             set
             {
-                _daysexp = value;
+                _daysdue = value;
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
                 {
-                    _duedate = _recdate.AddDays(_daysexp);
+                    _duedate = _recdate.AddDays(_daysdue);
                 }
-                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysDue");
                 RaisePropertyChanged("DueDate");
             }
         }
-        public decimal DiscExp
+        public decimal DiscDue
         {
-            get { return _discexp; }
+            get { return _discdue; }
             set
-            { _discexp = value; RaisePropertyChanged("DiscExp"); }
+            { _discdue = value; RaisePropertyChanged("DiscDue"); }
         }
         public DateTime FinDate
         {
@@ -218,7 +218,7 @@ namespace EdlERP.Acreedores
             {
                 _daysfin = value;
                 if (_recdate != null && _recdate.ToString("dd/MM/yy") != "01/01/01")
-                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                    _findate = _recdate.AddDays(_daysfin == 0 ? _daysdue : _daysfin);
                 RaisePropertyChanged("DaysFin");
                 RaisePropertyChanged("FinDate");
             }

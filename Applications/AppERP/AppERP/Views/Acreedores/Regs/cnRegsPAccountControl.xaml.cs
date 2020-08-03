@@ -86,7 +86,7 @@ namespace AppERP
                 {
                     if (chw._oPermission.IsEnabledI)
                     {
-                        DaysExp.IsEnabled = true;
+                        DaysDue.IsEnabled = true;
                         Note.IsEnabled = true;
                     }
                 }
@@ -104,7 +104,7 @@ namespace AppERP
             EdlERP.cmSupplier oSupplierID = (EdlERP.cmSupplier)oEntity;
             EdlERP.Acreedores.cmAccountControl obj = (EdlERP.Acreedores.cmAccountControl)_oEntContext;
             obj.Entity = oSupplierID;
-            obj.DaysExp = oSupplierID.DaysExp;
+            obj.DaysDue = oSupplierID.DaysDue;
             obj.Note = oSupplierID.Note;
             btnBegin.IsEnabled = obj.SupplierID == 0 ? false : true;
         }

@@ -25,7 +25,7 @@ namespace BrlERP.Deudores
                     oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
-                    oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
+                    oEntity.DaysDue = Convert.ToInt32(dr["DaysDue"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -54,7 +54,7 @@ namespace BrlERP.Deudores
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
-                    oEntity.DaysExp = Convert.ToInt32(dr["DaysExp"].ToString());
+                    oEntity.DaysDue = Convert.ToInt32(dr["DaysDue"].ToString());
                     oEntities.Add(oEntity);
                 }
             }
@@ -67,7 +67,7 @@ namespace BrlERP.Deudores
         #endregion
     }
 
-    public class brFacTypesEntDaysExp
+    public class brFacTypesEntDaysDue
     {
         #region GetList
         public List<EdlERP.enFacTypesEntCommercials> GetList(string Filter, string UserLog)
@@ -75,12 +75,12 @@ namespace BrlERP.Deudores
             List<EdlERP.enFacTypesEntCommercials> oEntities = new List<EdlERP.enFacTypesEntCommercials>();
             try
             {
-                DalERP.Deudores.daFacTypesEntDaysExp oDal = new DalERP.Deudores.daFacTypesEntDaysExp();
+                DalERP.Deudores.daFacTypesEntDaysDue oDal = new DalERP.Deudores.daFacTypesEntDaysDue();
                 DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enFacTypesEntCommercials oEntity = new EdlERP.enFacTypesEntCommercials();
-                    oEntity.IdInt = Convert.ToInt32(dr["DaysExp"].ToString());
+                    oEntity.IdInt = Convert.ToInt32(dr["DaysDue"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Items = Convert.ToInt32(dr["Items"].ToString());
                     oEntities.Add(oEntity);

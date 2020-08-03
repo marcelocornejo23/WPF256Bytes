@@ -17,7 +17,7 @@ Begin
 		Set @Source='[sal].[vDocInvoices]'
 		Set @Columns='docid,doctyp,invtypeid,factypeid,facitemid,
 			doctypeid,doclet,doc,docpto,docnum,
-			trans,docdate,duedate,daysexp,discexp,findate,daysfin,discfin,
+			trans,docdate,duedate,daysdue,discdue,findate,daysfin,discfin,
 			spersonid,persale,perpaid,concepto,perserini,perserend,
 			CustomerID,CustPayID,customername,paytypeid,paymethid,daysval,
 			cityname,provcode,amount,amountgrav,amountngra,amountiva,ivatasas,
@@ -98,7 +98,7 @@ Begin
 			Exec [gen].[uspAddDocuments] @Doc,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
-					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscExp,DiscFin,
+					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
 					Concepto,PerSerIni,PerSerEnd,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
@@ -106,7 +106,7 @@ Begin
 					DiscountG,DiscFinc,Cai,CaiExp,StdDocID,StdID,AsocDocID,
 					Note,NoteHeader,NoteFooter,Copies,CreUser)
 				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
-					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscExp,DiscFin,
+					CustomerID,CustPayID,DocDate,DueDate,FinDate,DiscDue,DiscFin,
 					PayTypeID,PayMethID,DaysVal,SPersonID,PerSale,PerPaid,
 					Concepto,PerSerIni,PerSerEnd,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
@@ -119,7 +119,7 @@ Begin
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DiscExp smallmoney,DiscFin smallmoney,
+						DiscDue smallmoney,DiscFin smallmoney,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,
@@ -174,7 +174,7 @@ Begin
 					DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,
 					Trans=x.Trans,CustomerID=x.CustomerID,CustPayID=x.CustPayID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DiscExp=x.DiscExp,DiscFin=x.DiscFin,CbteTipo=x.CbteTipo,
+					DiscDue=x.DiscDue,DiscFin=x.DiscFin,CbteTipo=x.CbteTipo,
 					SPersonID=x.SPersonID,PerSale=x.PerSale,PerPaid=x.PerPaid,
 					DocDate=x.DocDate,DueDate=x.DueDate,FinDate=x.FinDate,Amount=x.Amount,
 					AmountGrav=x.AmountGrav,AmountNGra=x.AmountNGra,AmountIva=x.AmountIva,
@@ -193,7 +193,7 @@ Begin
 						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DiscExp smallmoney,DiscFin smallmoney,
+						DiscDue smallmoney,DiscFin smallmoney,
 						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
 						CustomerID int,CustPayID int,Amount money,
 						AmountGrav money,AmountNGra money,AmountIva money,IvaTasas int,

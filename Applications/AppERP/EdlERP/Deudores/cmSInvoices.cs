@@ -46,8 +46,8 @@ namespace EdlERP.Deudores
         private int _paytypeid;
         private int _paymethid;
         private int _daysval;
-        private int _daysexp;
-        private decimal _discexp;
+        private int _daysdue;
+        private decimal _discdue;
         private int _daysfin;
         private decimal _discfin;
         private decimal _amount;
@@ -187,8 +187,8 @@ namespace EdlERP.Deudores
                 _docdate = value;
                 if (_docdate != null)
                 {
-                    _duedate = _docdate.AddDays(_daysexp);
-                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                    _duedate = _docdate.AddDays(_daysdue);
+                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysdue : _daysfin);
                 }
                 RaisePropertyChanged("DocDate");
                 RaisePropertyChanged("DueDate");
@@ -205,18 +205,18 @@ namespace EdlERP.Deudores
             get { return _findate; }
             set { _findate = value; RaisePropertyChanged("FinDate"); }
         }
-        public int DaysExp
+        public int DaysDue
         {
-            get { return _daysexp; }
+            get { return _daysdue; }
             set
             {
-                _daysexp = value;
+                _daysdue = value;
                 if (_docdate != null)
                 {
-                    _duedate = _docdate.AddDays(_daysexp);
-                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                    _duedate = _docdate.AddDays(_daysdue);
+                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysdue : _daysfin);
                 }
-                RaisePropertyChanged("DaysExp");
+                RaisePropertyChanged("DaysDue");
                 RaisePropertyChanged("DueDate");
                 RaisePropertyChanged("FinDate");
             }
@@ -228,16 +228,16 @@ namespace EdlERP.Deudores
             {
                 _daysfin = value;
                 if (_docdate != null)
-                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysexp : _daysfin);
+                    _findate = _docdate.AddDays(_daysfin == 0 ? _daysdue : _daysfin);
                 RaisePropertyChanged("DaysFin");
                 RaisePropertyChanged("FinDate");
             }
         }
-        public decimal DiscExp
+        public decimal DiscDue
         {
-            get { return _discexp; }
+            get { return _discdue; }
             set
-            { _discexp = value; RaisePropertyChanged("DiscExp"); }
+            { _discdue = value; RaisePropertyChanged("DiscDue"); }
         }
         public decimal DiscFin
         {

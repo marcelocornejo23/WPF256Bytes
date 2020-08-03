@@ -8,8 +8,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[pur].[uspGetFacTypesEntPayTypeDays]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspGetFacTypesEntPayTypeDays]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetFacTypesEntDaysExp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetFacTypesEntDaysExp]
+	OBJECT_ID(N'[pur].[uspGetFacTypesEntDaysDue]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspGetFacTypesEntDaysDue]
 GO
 
 Create Procedure [pur].[uspGetFacTypesEntAccounting]
@@ -56,16 +56,16 @@ Begin
 	Begin Try
 		Select a.IdStr,a.Name,Items=count(z.SupplierID),
 			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
-			a.PayMethName,a.DaysExp
+			a.PayMethName,a.DaysDue
 			From [pur].[vFacComPayTypeMethDays] a
 			Left Outer Join [pur].[vSuppliersBase] z On a.PayTypeID=z.PayTypeID
-				and a.DaysExp=z.DaysExp and a.PayMethID=z.PayMethID
+				and a.DaysDue=z.DaysDue and a.PayMethID=z.PayMethID
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
 			Group By a.IdStr,a.Name,
-				a.PayTypeName,a.PayMethName,a.DaysExp
+				a.PayTypeName,a.PayMethName,a.DaysDue
 			Having count(z.SupplierID)>0
 	End Try
 	Begin Catch
@@ -88,16 +88,16 @@ Begin
 	Begin Try
 		Select a.IdStr,a.Name,Items=count(z.SupplierID),
 			PayTypeName=case when a.PayTypeName='' then 'SIN CLASIFICAR' else a.PayTypeName end,
-			a.DaysExp
+			a.DaysDue
 			From [pur].[vFacComPayTypeDays] a
 			Left Outer Join [pur].[vSuppliersBase] z On a.PayTypeID=z.PayTypeID
-				and a.DaysExp=z.DaysExp
+				and a.DaysDue=z.DaysDue
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
 			Group By a.IdStr,a.Name,
-				a.PayTypeName,a.DaysExp
+				a.PayTypeName,a.DaysDue
 			Having count(z.SupplierID)>0
 	End Try
 	Begin Catch
@@ -109,7 +109,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspGetFacTypesEntDaysExp]
+Create Procedure [pur].[uspGetFacTypesEntDaysDue]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -118,14 +118,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DaysExp,a.Name,Items=count(z.SupplierID)
-			From [pur].[vFacComDaysExp] a
-			Left Outer Join [pur].[vSuppliersBase] z On a.DaysExp=z.DaysExp
+		Select a.DaysDue,a.Name,Items=count(z.SupplierID)
+			From [pur].[vFacComDaysDue] a
+			Left Outer Join [pur].[vSuppliersBase] z On a.DaysDue=z.DaysDue
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
-			Group By a.DaysExp,a.Name
+			Group By a.DaysDue,a.Name
 			Having count(z.SupplierID)>0
 	End Try
 	Begin Catch

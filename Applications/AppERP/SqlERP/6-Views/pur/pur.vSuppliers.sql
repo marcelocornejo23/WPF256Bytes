@@ -8,7 +8,7 @@ As
 		GciaTypeID=isnull(z.GciaTypeID,0),
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		InvTypeID=isnull(z.InvTypeID,0),
-		PayTypeID=isnull(z.PayTypeID,0),DaysExp=isnull(z.DaysExp,0),
+		PayTypeID=isnull(z.PayTypeID,0),DaysDue=isnull(z.DaysDue,0),
 		PayMethID=isnull(z.PayMethID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		FacComID=isnull(z.FacComID,0),FacAccID=isnull(z.FacAccID,0)
@@ -50,7 +50,7 @@ As
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),
 		PayMethID=isnull(z.PayMethID,0),PayMethName=isnull(z.PayMethName,''),
 		DaysVal=isnull(z.DaysVal,0),
-		DaysExp=isnull(z.DaysExp,0),DiscExp=isnull(z.DiscExp,0),
+		DaysDue=isnull(z.DaysDue,0),DiscDue=isnull(z.DiscDue,0),
 		DaysFin=isnull(z.DaysFin,0),DiscFin=isnull(z.DiscFin,0),
 		Discount1=isnull(z.Discount1,0),Discount2=isnull(z.Discount2,0),
 		DiscountG=isnull(z.DiscountG,0),FDiscount=isnull(z.FDiscount,0),
