@@ -647,6 +647,16 @@
                 <Setter Property="Background" Value="Orange"/>
                 <Setter Property="Foreground" Value="Orange" />
             </DataTrigger>
+            <!--turquesa-->
+            <DataTrigger Binding="{Binding Flag}" Value="T">
+                <Setter Property="Background" Value="DarkTurquoise"/>
+                <Setter Property="Foreground" Value="DarkTurquoise" />
+            </DataTrigger>
+            <!--violeta-->
+            <DataTrigger Binding="{Binding Flag}" Value="V">
+                <Setter Property="Background" Value="DarkViolet"/>
+                <Setter Property="Foreground" Value="DarkViolet" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 

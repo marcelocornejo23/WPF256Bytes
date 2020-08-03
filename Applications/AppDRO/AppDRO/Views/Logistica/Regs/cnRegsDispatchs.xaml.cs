@@ -81,69 +81,74 @@ namespace AppDRO
         {
             string RetVal = "";
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            if (obj.Copies != 0 & String.IsNullOrEmpty(obj.PrinterDoc))
-                RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LA PLANILLA";
+            if (obj.CarrierID == 0 || obj.CarrierZoneID == 0)
+                RetVal = "DEBE SELECCIONAR EL TRANSPORTE Y LA ZONA DE REPARTO";
             else
             {
-                for (int i = 0; i < obj.PackagesDetail.Count; i++)
-                {
-                    if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                        RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
-                }
-                if (RetVal != "")
-                    RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
+                if (obj.Copies != 0 & String.IsNullOrEmpty(obj.PrinterDoc))
+                    RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LA PLANILLA";
                 else
                 {
-                    if (obj.SumPacFal > 0 & obj.CarrierID != 999)
-                        RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
-                }
-                if ((String.IsNullOrEmpty(RetVal) || RetVal.Substring(0, 1) == "*") && obj.DCarrierZoneID != 0)
-                {
-                    if (obj.Boxes == 0)
+                    for (int i = 0; i < obj.PackagesDetail.Count; i++)
                     {
-                        RetVal = "DEBE ESPECIFICAR LA CANTIDAD DE BULTOS DEL CONSOLIDADO";
+                        if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
+                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
                     }
+                    if (RetVal != "")
+                        RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
                     else
                     {
-                        if (String.IsNullOrEmpty(obj.PrinterLab))
-                            RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LAS ETIQUETAS DE DESPACHO";
+                        if (obj.SumPacFal > 0 & obj.CarrierID != 999)
+                            RetVal = "*QUEDAN ENVIOS PENDIENTE DE DESPACHO";
+                    }
+                    if ((String.IsNullOrEmpty(RetVal) || RetVal.Substring(0, 1) == "*") && obj.DCarrierZoneID != 0)
+                    {
+                        if (obj.Boxes == 0)
+                        {
+                            RetVal = "DEBE ESPECIFICAR LA CANTIDAD DE BULTOS DEL CONSOLIDADO";
+                        }
                         else
                         {
-                            try
+                            if (String.IsNullOrEmpty(obj.PrinterLab))
+                                RetVal = "DEBE SELECCIONAR LA IMPRESORA PARA IMPRIMIR LAS ETIQUETAS DE DESPACHO";
+                            else
                             {
-                                obj.Package.ShipTypeID = 9;
-                                obj.Package.Boxes = obj.Boxes;
-                                bool ColdType1 = false;
-                                bool ColdType2 = false;
-                                bool ColdType3 = false;
-                                bool LargeVolumes = false;
-                                int Priority = 9;
-                                for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                                try
                                 {
-                                    if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                                        RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
-                                    if (obj.PackagesDetail[i].LargeVolumes) ColdType1 = true;
-                                    if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
-                                    if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
-                                    if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
+                                    obj.Package.ShipTypeID = 9;
+                                    obj.Package.Boxes = obj.Boxes;
+                                    bool ColdType1 = false;
+                                    bool ColdType2 = false;
+                                    bool ColdType3 = false;
+                                    bool LargeVolumes = false;
+                                    int Priority = 9;
+                                    for (int i = 0; i < obj.PackagesDetail.Count; i++)
+                                    {
+                                        if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
+                                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                                        if (obj.PackagesDetail[i].LargeVolumes) ColdType1 = true;
+                                        if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
+                                        if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
+                                        if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
+                                    }
+                                    obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
+                                    obj.Package.LargeVolumes = LargeVolumes;
+                                    obj.Package.Priority = Priority;
+                                    obj.Package.Urgent = Priority == 1 ? true : false;
+                                    BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                                    EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(obj.Package.CarrierID, obj.Package.ProvCode, obj.Package.CityID, obj.Package.LogType, obj.Package.LogAgentID);
+                                    obj.Package.CarrierZoneID = oZon.CarrierZoneID;
+                                    obj.Package.CarrierZoneName = oZon.Name;
+                                    EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,
+                                        obj.Package.ColdType, obj.Package.Urgent, Wpf256.bcApplication._UserLog);
+                                    obj.Package.ServiceTypeID = oCod.ServiceTypeID;
+                                    obj.Package.ServiceTypeName = oCod.Name;
+                                    obj.Package.ServiceCode = oCod.ServiceCode;
                                 }
-                                obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
-                                obj.Package.LargeVolumes = LargeVolumes;
-                                obj.Package.Priority = Priority;
-                                obj.Package.Urgent = Priority == 1 ? true : false;
-                                BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
-                                EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(obj.Package.CarrierID, obj.Package.ProvCode, obj.Package.CityID, obj.Package.LogType, obj.Package.LogAgentID);
-                                obj.Package.CarrierZoneID = oZon.CarrierZoneID;
-                                obj.Package.CarrierZoneName = oZon.Name;
-                                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,
-                                    obj.Package.ColdType, obj.Package.Urgent, Wpf256.bcApplication._UserLog);
-                                obj.Package.ServiceTypeID = oCod.ServiceTypeID;
-                                obj.Package.ServiceTypeName = oCod.Name;
-                                obj.Package.ServiceCode = oCod.ServiceCode;
-                            }
-                            catch (Exception exCmd)
-                            {
-                                throw (exCmd);
+                                catch (Exception exCmd)
+                                {
+                                    throw (exCmd);
+                                }
                             }
                         }
                     }
@@ -180,15 +185,26 @@ namespace AppDRO
         private void SCarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            CarrierID.SetIndex(obj.SCarrierID);
-            obj.CarrierName = CarrierID.oEntity.Name;
-            obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
-            obj.DCarrierName = CarrierID.oEntity.DCarrierName;
-            DCarrierZoneID.SetIndex(obj.DCarrierZoneID);
-            SCarrierZoneID.UpdList(obj.Package.LogAgentID, true);
-            SCarrierZoneID.IsEnabled = true;
+            if (obj.SCarrierID == 998)  // transporte sin asignar
+            {
+                CarrierID.SetIndex(0);
+                obj.CarrierID = 0;
+                obj.CarrierZoneID = 0;
+            }
+            else
+            {
+                CarrierID.SetIndex(obj.SCarrierID);
+                obj.CarrierName = CarrierID.oEntity.Name;
+                obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
+                obj.DCarrierName = CarrierID.oEntity.DCarrierName;
+                DCarrierZoneID.SetIndex(obj.DCarrierZoneID);
+                SCarrierZoneID.UpdList(obj.Package.LogAgentID, true);
+                SCarrierZoneID.IsEnabled = true;
+            }
             if (obj.SCarrierID > 997)
             {
+                obj.SCarrierZoneID = 0;
+                SCarrierZoneID.IsEnabled = false;
                 SCarrierZoneID.cntIsRequiredChanged(false);
             }
             else
@@ -197,8 +213,6 @@ namespace AppDRO
                 SCarrierZoneID.UpdList(obj.CarrierID, true);
                 SCarrierZoneID.IsEnabled = true;
             }
-
-
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -274,12 +288,12 @@ namespace AppDRO
             PrinterDoc.UpdList(PrinterDoc.cboParameter);
             PrinterLab.UpdList(PrinterLab.cboParameter);
             EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            if ((obj.CarrierID != 0 & obj.CarrierZoneID != 0) || obj.CarrierID == 999)
+            if ((obj.SCarrierID != 0 & obj.SCarrierZoneID != 0) || obj.SCarrierID == 998 || obj.SCarrierID == 999)
             {
                 BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 try
                 {
-                    oBrl.GetPenDispatchs(obj.PackagesDetail, obj.CarrierID, obj.CarrierZoneID,
+                    oBrl.GetPenDispatchs(obj.PackagesDetail, obj.SCarrierID, obj.SCarrierZoneID,
                         Wpf256.bcApplication._UserLog);
                     if (obj.PackagesDetail.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PREDESPACHOS", "NO EXISTEN ENVIOS PENDIENTES DE DESPACHOS");
@@ -309,6 +323,10 @@ namespace AppDRO
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
+            }
+            else
+            {
+                Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PREDESPACHOS", "DEBE SELECCIONAR EL TRANSPORTE Y LA ZONA DEL REPARTO");
             }
         }
         #endregion

@@ -205,23 +205,26 @@ namespace AppDRO
                     foreach (EdlDRO.enCarrier oEntity in oEntities.OrderByDescending(x => x.OwnCarrier).ThenByDescending(x => x.PreDispatch).
                         ThenBy(x => x.DirDispatch).ThenBy(x => x.NotDispatch).ThenBy(x => x.Name))
                     {
-                        val._oItems.Add(new Edl256.edComboBox()
+                        if (!cboActiveOnly || (cboActiveOnly & oEntity.Active))
                         {
-                            IdInt = oEntity.CarrierID,
-                            Name = oEntity.Name.ToString(),
-                            ValStr0 = oEntity.Name.ToString(),
-                            ValStr1 = oEntity.DCarrierZoneID.ToString(),
-                            ValStr2 = oEntity.DCarrierName.ToString(),
-                            ValStr3 = oEntity.Address,
-                            ValStr4 = oEntity.PostalCode,
-                            ValStr5 = oEntity.CityID.ToString(),
-                            ValStr6 = oEntity.CityName,
-                            ValStr7 = oEntity.ProvCode,
-                            ValStr8 = oEntity.OwnCarrier ? "X" : "",
-                            ValStr9 = oEntity.DirDispatch ? "X" : "",
-                            ValLog0 = oEntity.PickupRequest,
-                            Flag = oEntity.Flag.ToString(),
-                        });
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdInt = oEntity.CarrierID,
+                                Name = oEntity.Name.ToString(),
+                                ValStr0 = oEntity.Name.ToString(),
+                                ValStr1 = oEntity.DCarrierZoneID.ToString(),
+                                ValStr2 = oEntity.DCarrierName.ToString(),
+                                ValStr3 = oEntity.Address,
+                                ValStr4 = oEntity.PostalCode,
+                                ValStr5 = oEntity.CityID.ToString(),
+                                ValStr6 = oEntity.CityName,
+                                ValStr7 = oEntity.ProvCode,
+                                ValStr8 = oEntity.OwnCarrier ? "X" : "",
+                                ValStr9 = oEntity.DirDispatch ? "X" : "",
+                                ValLog0 = oEntity.PickupRequest,
+                                Flag = oEntity.Flag.ToString(),
+                            });
+                        }
                     }
                 }
             }

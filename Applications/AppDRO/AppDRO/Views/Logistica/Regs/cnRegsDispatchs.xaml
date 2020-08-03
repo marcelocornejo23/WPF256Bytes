@@ -34,7 +34,7 @@
                 Style="{DynamicResource logDCarrierStyle}"/>
             <dro:ccCboCarrierZones Grid.Row="0" x:Name="SCarrierZoneID" 
                 Key="Zona de Reparto:" cntTabOrder="1"
-                valBinding="true" cntIsRequired="true" 
+                valBinding="true" 
                 valWidth="210" cntMargin="280,0,0,0" 
                 RaiseValueChanged="SCarrierZoneID_RaiseValueChanged"
                 Style="{DynamicResource RbvComboBoxStyle}"/>

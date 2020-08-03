@@ -50,26 +50,38 @@ namespace EdlDRO
                 RaisePropertyChanged("DirDispatch");
             }
         }
+
         public string Flag
         {
             get
             {
                 string retval = "";
-                if (_owncarrier)
-                    retval = "R";
-                else
+                switch(_carrierid)
                 {
-                    if (_dcarrierzoneid != 0 & _dirdispatch)
-                    {
-                        retval = "O";
-                    }
-                    else
-                    {
-                        if (_carrierid == 0 || _carrierid == 999)
-                            retval = "D";
+                    case 0:
+                        retval = "D";
+                        break;
+                    case 998:
+                        retval = "T";
+                        break;
+                    case 999:
+                        retval = "V";
+                        break;
+                    default:
+                        if (_owncarrier)
+                            retval = "R";
                         else
-                            retval = _dirdispatch ? "G" : "Y";
-                    }
+                        {
+                            if (_dcarrierzoneid != 0 & _dirdispatch)
+                            {
+                                retval = "O";
+                            }
+                            else
+                            {
+                                retval = _dirdispatch ? "G" : "Y";
+                            }
+                        }
+                        break;
                 }
                 return retval;
             }
