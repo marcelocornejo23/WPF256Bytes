@@ -24,7 +24,7 @@ namespace DalERP.Acreedores
                         SpName = "[pur].[uspRepAccountsPen]";
                         break;
                     case 1:
-                        SpName = "[pur].[uspRepAccountsExp]";
+                        SpName = "[pur].[uspRepAccountsDue]";
                         break;
                     case 2:
                         SpName = "[pur].[uspRepAccountsBal]";

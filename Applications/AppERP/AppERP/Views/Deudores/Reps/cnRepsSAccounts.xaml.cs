@@ -153,7 +153,7 @@ namespace AppERP
                         break;
                     #endregion
                     case 1:
-                        #region AccountExp
+                        #region AccountDue
                         List<EdlERP.Deudores.rpAccountPen> oCol0 = oBiz.RepAccountsPen(obj.Report, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupID, obj.CustTypeID, obj.ProvinceID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
@@ -219,7 +219,7 @@ namespace AppERP
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DiasVto", MaxLength = 4, Format = "I" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "SubCuenta", MaxLength = 0, Format = "X" });
                         oCF.Add(new Edl256.dtColumnFormat { Caption = "DeudaFin", MaxLength = 0, Format = "X" });
-                        FormRep.BuildReport(new Reports.Deudores.rpSAccountExp(), dt0, oCF);
+                        FormRep.BuildReport(new Reports.Deudores.rpSAccountDue(), dt0, oCF);
                         break;
                     #endregion
                     case 2:

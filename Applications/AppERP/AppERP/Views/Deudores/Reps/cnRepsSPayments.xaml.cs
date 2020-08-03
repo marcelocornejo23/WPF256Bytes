@@ -101,7 +101,7 @@ namespace AppERP
                         break;
                     #endregion
                     case 1:
-                        #region AccountExp
+                        #region AccountDue
                         BrlERP.Deudores.brRepAccounts oBiz1 = new BrlERP.Deudores.brRepAccounts();
                         List<EdlERP.Deudores.rpAccountPen> oCol1 = oBiz1.RepAccountsPen(0, obj.CustomerID, obj.InvTypeID, obj.SPersonID,
                             obj.GroupID, obj.CustTypeID, obj.ProvinceID,

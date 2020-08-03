@@ -2,8 +2,8 @@
 	OBJECT_ID(N'[pur].[uspRepAccountsPen]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspRepAccountsPen]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepAccountsExp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepAccountsExp]
+	OBJECT_ID(N'[pur].[uspRepAccountsDue]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspRepAccountsDue]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[pur].[uspRepAccountsBal]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pur].[uspRepAccountsBal]
@@ -132,7 +132,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspRepAccountsExp]
+Create Procedure [pur].[uspRepAccountsDue]
 (
 	@SupplierID int,@InvTypeID tinyint,
 	@GroupID int,@SuppTypeID tinyint,

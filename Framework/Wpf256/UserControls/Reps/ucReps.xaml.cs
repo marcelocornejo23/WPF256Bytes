@@ -89,7 +89,7 @@ namespace Wpf256
                 {
                     rep.SetReport(this);
                 }
-                if (oDT.Rows.Count == 0)
+                if (oDT != null && oDT.Rows.Count == 0)
                 {
                     CustomControls.TaskDialog.Show(ReportName, "NO EXISTEN DATOS PARA ESTE REPORTE");
                 }

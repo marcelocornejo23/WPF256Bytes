@@ -16,14 +16,14 @@ namespace AppERP.Reports.Acreedores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpPAccountExp : ReportClass {
+    public class rpPAccountDue : ReportClass {
         
-        public rpPAccountExp() {
+        public rpPAccountDue() {
         }
         
         public override string ResourceName {
             get {
-                return "rpPAccountExp.rpt";
+                return "rpPAccountDue.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Acreedores {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Acreedores.rpPAccountExp.rpt";
+                return "AppERP.Reports.Acreedores.rpPAccountDue.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace AppERP.Reports.Acreedores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpPAccountExp : Component, ICachedReport {
+    public class CachedrpPAccountDue : Component, ICachedReport {
         
-        public CachedrpPAccountExp() {
+        public CachedrpPAccountDue() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace AppERP.Reports.Acreedores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpPAccountExp rpt = new rpPAccountExp();
+            rpPAccountDue rpt = new rpPAccountDue();
             rpt.Site = this.Site;
             return rpt;
         }
