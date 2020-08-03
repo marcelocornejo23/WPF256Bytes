@@ -19,7 +19,7 @@ Begin
 					and b.DocID Is Null
 		Insert Into [256DRO].[sal].[Invoices]
 			(DocID,InvTypeID,FacTypeID,DocTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-				CustomerID,CustPayID,PayTypeID,Concepto,DocDate,ExpDate,FinDate,
+				CustomerID,CustPayID,PayTypeID,Concepto,DocDate,DueDate,FinDate,
 				Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 				AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 				Discount1,Discount2,DiscFinc,Cai,CaiExp,Note,Printed,Copies,CreUser)
@@ -30,7 +30,7 @@ Begin
 					when a.mot='F' then 3 else 99 end,
 				DocLet='C',Doc=a.com,DocPto=a.suc,DocNum=a.nro,Trans=0,
 				CustomerID=a.cod,CustPayID=a.cod,PayTypeID=1,Concepto=1,
-				DocDate=a.fec,ExpDate=a.fve,
+				DocDate=a.fec,DueDate=a.fve,
 				FinDate=a.fve,Amount=a.imp,AmountGra=0,AmountNGra=0,
 				AmountIva=0,IvaTasas=0,AmountPIva=0,AmountPIBr=a.pib,
 				AmountPMun=0,AmountIInt=0,AmountOtri=0,AmountIFac=0,

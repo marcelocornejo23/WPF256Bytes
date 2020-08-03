@@ -20,10 +20,10 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [256DRO].[sal].[Customers]
 				Set LimCredInv=z.LimCred,LimCredDay=z.LimCredDay,
-					DaysExp=z.DaysExp,LimCredCtr=z.LimCredCtr
+					DaysDue=z.DaysDue,LimCredCtr=z.LimCredCtr
 				From [256DRO].[sal].[Customers] y,
 				(Select CustomerID=COD,LimCred=CRE,
-					DaysExp=VTO,LimCredDay=VTH,
+					DaysDue=VTO,LimCredDay=VTH,
 					LimCredCtr=case when LCR='S' then 1 else 0 end
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (COD int,CRE money,VTO int,VTH int,LCR char(1))) z
@@ -65,7 +65,7 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [256DRO].[sal].[Invoices]
-				Set FinDate=dateadd(dd,z.DaysTol,ExpDate)
+				Set FinDate=dateadd(dd,z.DaysTol,DueDate)
 				From [256DRO].[sal].[Invoices] y,
 				(Select CustomerID=COD,Doc=COM,
 					DocPto=SUC,DocNum=NRO,DaysTol=VTH

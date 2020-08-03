@@ -24,7 +24,7 @@ Begin
 					and b.DocID Is Null
 		Insert Into [256DRO].[pur].[Invoices]
 			(DocID,InvTypeID,FacTypeID,DocLet,Doc,DocPto,DocNum,Trans,
-				SupplierID,SuppPayID,PayTypeID,DocDate,ExpDate,FinDate,RegDate,
+				SupplierID,SuppPayID,PayTypeID,DocDate,DueDate,FinDate,RegDate,
 				Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
 				AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 				Discount1,Discount2,DiscFinc,Cai,CaiExp,Note,CreUser)
@@ -33,7 +33,7 @@ Begin
 				DocLet=case when c.iva=0 then 'B' else 'C' end,
 				Doc=a.com,DocPto=a.suc,DocNum=a.nro,Trans=0,
 				SupplierID=a.cod,SuppPayID=a.cod,PayTypeID=1,
-				DocDate=a.fec,ExpDate=a.fve,FinDate=a.fve,RegDate=a.fer,
+				DocDate=a.fec,DueDate=a.fve,FinDate=a.fve,RegDate=a.fer,
 				Amount=a.imp,AmountGra=0,AmountNGra=0,AmountIva=0,IvaTasas=0,
 				AmountPIva=0,AmountPIBr=a.pib,AmountPMun=0,AmountIInt=0,
 				AmountOtri=0,AmountIFac=0,
