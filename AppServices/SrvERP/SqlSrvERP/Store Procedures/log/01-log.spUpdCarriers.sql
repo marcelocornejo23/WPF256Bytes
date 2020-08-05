@@ -41,7 +41,7 @@ Begin
 					Where a.CarrierID Not In (5,58,65) and 
 						(a.Active=1 or a.CarrierID In (Select SCarrierID From [ERPBosch].[Sales].[JobOrders] Group By SCarrierID))	
 						and b.CarrierID is null
-			Set Identity_Insert [log].[Carriers] Off	
+			Set Identity_Insert [256DRO].[log].[Carriers] Off	
 			Update [256DRO].[256DRO].[log].[Carriers]
 				Set Name=z.Name,Active=z.Active,DirDispatch=z.DirDispatch,CityID=z.CityID,
 					AddressStreet=z.AddressStreet,PostalCode=z.PostalCode,Email=z.Email,Phone=z.Phone,PickupTime=z.PickupTime,

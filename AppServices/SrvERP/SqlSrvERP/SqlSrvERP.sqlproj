@@ -65,5 +65,16 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
+    <None Include="Store Procedures\log\02-log.spUpdCarrierZones.sql" />
+    <None Include="Store Procedures\log\03-log.spDeliveryPerson.sql" />
+    <None Include="Store Procedures\log\04-log.spCarrierCoverage.sql" />
+    <None Include="Store Procedures\log\05-log.spCarrierDelivery.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Store Procedures\log\Script1.sql" />
+    <None Include="Store Procedures\log\06-log.spPackages.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Store Procedures\log\07-log.spShipments.sql" />
   </ItemGroup>
 </Project>
