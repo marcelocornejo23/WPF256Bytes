@@ -183,7 +183,7 @@
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
-    <Grid x:Name="grdChildForm"
+    <Grid x:Name="grdChildForm" 
         Style="{DynamicResource GridChildFormStyle}">
         <TabControl x:Name="tabChildForm" Background="Transparent">
             <cc:bcTabItem x:Name="Tab0" Header="Principales"
