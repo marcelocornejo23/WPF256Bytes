@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace Wpf256.CustomControls
 {
@@ -88,6 +89,21 @@ namespace Wpf256.CustomControls
                         foreach (System.Windows.Shapes.Path pat in ControlsHelper.FindVisualChildren<System.Windows.Shapes.Path>(btn))
                         {
                             bcApplication.ReportHeaderForeground = pat.Fill;
+                        }
+                    }
+                }
+                UserControl uc = ControlsHelper.FindParentUserControl(this);
+                if(uc!=null)
+                {
+                    //labels en PanelSet
+                    foreach (CustomControls.ccLblBase cc in ControlsHelper.FindVisualChildren<CustomControls.ccLblBase>(uc))
+                    {
+                        foreach (CustomControls.bcTextBlock lbl in ControlsHelper.FindVisualChildren<CustomControls.bcTextBlock>(cc))
+                        {
+                            if(lbl.Name=="lbl")
+                            {
+                                lbl.Foreground = cc.lblForeground;
+                            }
                         }
                     }
                 }

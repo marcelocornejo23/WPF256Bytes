@@ -69,6 +69,7 @@ namespace Wpf256
                 StackPanel stk = ControlsHelper.FindParentStackPanel(this);
                 if (stk != null)
                 {
+                    bool flagChilTop = false;
                     foreach (CustomControls.bcPopupExpander pop in ControlsHelper.FindVisualChildren<CustomControls.bcPopupExpander>(stk))
                     {
                         foreach (StackPanel dkp in ControlsHelper.FindLogicalChildren<StackPanel>(pop))
@@ -102,6 +103,7 @@ namespace Wpf256
                             uc.BarTitle = BarTitle;
                             uc.CntChild = CntChild;
                             uc.ChildTop = ChildTop;
+                            flagChilTop = ChildTop;
                             uc.BtnRightAlignment = BtnRightAlignment;
                             uc.Width = this.ActualWidth;
                             uc.popupStackPanel = stk;
@@ -113,7 +115,7 @@ namespace Wpf256
                             dkp.Children.Add(uc);
                             break;
                         }
-                        if (pop.Placement == PlacementMode.Top)
+                        if (pop.Placement == PlacementMode.Top && !flagChilTop) //situacion comercial detalle cobranzas y graficos
                         {
                             pop.VerticalOffset = -20;
                         }

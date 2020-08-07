@@ -31,7 +31,7 @@ namespace AppERP
             if (ucp != null)
             {
                 EdlERP.Acreedores.cmAccountControl obj = (EdlERP.Acreedores.cmAccountControl)ucp.DataContext;
-                if (obj != null)
+                if (obj != null && obj.Facturas.Count > 0)
                 {
                     string[] AxisXLabel=new string[12];
                     ChartValues<double> series1 = new ChartValues<double>();
