@@ -23,16 +23,18 @@
             <cc:ccCboThemes Grid.Row="1" x:Name="cboThemes" 
                 cboMaxItemsCollection="50" valBinding="True"
                 Style="{DynamicResource wpfThemeStyle}"
-                cntMargin="10,0,10,0" lblForeground="White" 
+                cntMargin="10,0,10,0" lblFontWeight="Bold"
+                lblForeground="{DynamicResource PanelSetForegroundBrush}" 
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccLblCheckBox Grid.Row="2" x:Name="OpenMenu" 
-                Key="Desplegar Menu:" lblWidth="80"
-                cntMargin="60,10,10,0" lblForeground="White" 
-                valBinding="True"      
+                Key="Desplegar Menu:" lblWidth="90" lblFontWeight="Bold"
+                cntMargin="50,10,10,0" valBinding="True"      
+                lblForeground="{DynamicResource PanelSetForegroundBrush}" 
                 Style="{DynamicResource wpfActiveStyle}"/>
             <cc:ccLblSpinner Grid.Row="3" x:Name="FormZoom" 
                 Key="Zoom:" 
-                cntMargin="55,10,10,0" lblForeground="White" 
+                cntMargin="55,10,10,0" lblFontWeight="Bold"
+                lblForeground="{DynamicResource PanelSetForegroundBrush}" 
                 lblWidth="50" valBinding="True"
                 valWidth="30" txtMaxLength="3"
                 cntMinValue="70" cntMaxValue="200" cntInterval="10"
@@ -42,7 +44,8 @@
             <cc:ccCboResolutions Grid.Row="4" x:Name="Resolution" 
                 Key="Resolucion:"          
                 lblWidth="60" valBinding="true"
-                cntMargin="10,10,10,0" lblForeground="White" 
+                cntMargin="10,10,10,0" lblFontWeight="Bold"
+                lblForeground="{DynamicResource PanelSetForegroundBrush}" 
                 Style="{DynamicResource wpfScreenResolutionsStyle}"/>
 
             <Grid Grid.Row="5" Margin="0,10,0,0"

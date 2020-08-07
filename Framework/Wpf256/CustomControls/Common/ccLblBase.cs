@@ -167,6 +167,14 @@ namespace Wpf256.CustomControls
             get { return (double)GetValue(lblFontSizeProperty); }
             set { SetValue(lblFontSizeProperty, value); }
         }
+        public static DependencyProperty lblFontWeightProperty =
+            DependencyProperty.Register("lblFontWeight", typeof(FontWeight), typeof(ccLblBase),
+            new UIPropertyMetadata(FontWeights.Normal));
+        public FontWeight lblFontWeight
+        {
+            get { return (FontWeight)GetValue(lblFontWeightProperty); }
+            set { SetValue(lblFontWeightProperty, value); }
+        }
         public static DependencyProperty lblTextAlignmentProperty =
             DependencyProperty.Register("lblTextAlignment", typeof(TextAlignment), typeof(ccLblBase),
             new PropertyMetadata(TextAlignment.Justify));
@@ -354,6 +362,7 @@ namespace Wpf256.CustomControls
                         lbl.TextAlignment = TextAlignment.Right;
                     else
                         lbl.TextAlignment = lblTextAlignment;
+                    lbl.FontWeight = lblFontWeight;
                     lbl.FontSize = lblFontSize;
                     lbl.FontStyle = lblFontStyle;
                     if (this.Name != "LblTabHeader")

@@ -37,10 +37,11 @@
     <SolidColorBrush x:Key="{x:Static SystemColors.WindowFrameBrushKey}" Color="#FF646464"/>                <!--color of a window frame-->
     <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="Black" />                    <!--color of the text in the client area of a window.-->
     <!--SolidColor-->
+    <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="{DynamicResource PanelSetForegroundColor}"/>
     <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{DynamicResource ControlBackgroundColor}"/>
     <SolidColorBrush x:Key="ControlForegroundBrush" Color="{DynamicResource ControlForegroundColor}"/>    
     <SolidColorBrush x:Key="DefaultBackgroundBrush" Color="{DynamicResource FocusedBackgroundColor}"/>
-    <SolidColorBrush x:Key="DefaultForegroundBrush" Color="{DynamicResource FocusedForegroundColor}"/>
+    <SolidColorBrush x:Key="DefaultForegroundBrush"  Color="{DynamicResource FocusedForegroundColor}"/>
     <SolidColorBrush x:Key="FocusedBackgroundBrush" Color="{DynamicResource FocusedBackgroundColor}"/>
     <SolidColorBrush x:Key="FocusedForegroundBrush" Color="{DynamicResource FocusedForegroundColor}"/>
     <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="{DynamicResource FocusedBackgroundColor}"/>
