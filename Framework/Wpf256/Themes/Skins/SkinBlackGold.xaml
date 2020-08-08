@@ -3,7 +3,11 @@
     <!--Colors-->
     <SolidColorBrush x:Key="ThemeBackgroundColor" Color="#FFF2C811"/>
     <SolidColorBrush x:Key="ThemeForegroundColor" Color="Black"/>
+    
     <Color x:Key="PanelSetForegroundColor">Black</Color>
+    <Color x:Key="TitleBarBackgroundColor">#FFF2C811</Color>
+
+
     <Color x:Key="FocusedBackgroundColor">Black</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
     <Color x:Key="SelectedBackgroundColor">Black</Color>
