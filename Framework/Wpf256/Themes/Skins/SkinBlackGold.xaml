@@ -33,12 +33,9 @@
     <Color x:Key="GradientUserCtrl2Color">#FFF2C811</Color>    
     <Color x:Key="GradientEntity1Color">#FFDFDFDE</Color>
     <Color x:Key="GradientEntity2Color">#FF727164</Color>
-    <!--<Color x:Key="GradientLightColor">#FFDFDFDE</Color>
+    <Color x:Key="GradientLightColor">#FFDFDFDE</Color>
     <Color x:Key="GradientMediumColor">Gold</Color>
-    <Color x:Key="GradientDarkColor">#FF727164</Color>-->
+    <Color x:Key="GradientDarkColor">#FF727164</Color>
 
-    <Color x:Key="GradientLightColor">Red</Color>
-    <Color x:Key="GradientMediumColor">Blue</Color>
-    <Color x:Key="GradientDarkColor">Green</Color>
 
 </ResourceDictionary>      

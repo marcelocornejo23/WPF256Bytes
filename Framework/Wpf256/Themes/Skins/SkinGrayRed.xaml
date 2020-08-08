@@ -5,8 +5,8 @@
     <SolidColorBrush x:Key="ThemeForegroundColor" Color="Black"/>
     
     <Color x:Key="PanelSetForegroundColor">White</Color>
-    <Color x:Key="TitleBarBackgroundColor">Gray</Color>    
-    
+    <Color x:Key="TitleBarBackgroundColor">Gray</Color>
+
     <Color x:Key="FocusedBackgroundColor">Red</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
     <Color x:Key="SelectedBackgroundColor">DarkGray</Color>
@@ -22,7 +22,9 @@
     <SolidColorBrush x:Key="TouchMenuForeground" Color="White"/>
     <SolidColorBrush x:Key="MenuIcon2" Color="Red"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
-    <SolidColorBrush x:Key="MenuTopForeground" Color="Red"/>
+
+
+    <SolidColorBrush x:Key="MenuTopForeground" Color="Green"/>
     <SolidColorBrush x:Key="MenuTopBackground" Color="White"/>
     <!--Gradient-->
     <Color x:Key="GradientWindow1Color">#FFDFDFDE</Color>
