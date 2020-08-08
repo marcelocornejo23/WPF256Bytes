@@ -65,9 +65,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Grid Background="White">
+                    <Grid Background="Transparent">
                         <Border Margin="1,1,1,1" BorderThickness="1" 
-                            CornerRadius="4,4,4,4"
+                            CornerRadius="4,4,4,4" Background="White"
                             BorderBrush="Black"/>
                         <Path Data="M0,17.099997L22.5,17.099997 22.5,23.199999 0,23.199999z M25.199997,12.800011L32,12.800011 28.599991,16.899985z M0,8.6000016L22.5,8.6000016 22.5,14.700004 0,14.700004z M28.599991,6.3999903L32,10.499995 25.199997,10.499995z M0,0L22.5,0 22.5,6.1000025 0,6.1000025z"
                             Width="40" Height="18" Stretch="Uniform" 
