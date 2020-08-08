@@ -11,7 +11,7 @@
     <Style x:Key="StyleRecBackground" TargetType="Rectangle">
         <Style.Triggers>
             <Trigger Property="Tag" Value="Dialog">
-                <Setter Property="Fill" Value="{DynamicResource ThemeBackgroundColor}"/>
+                <Setter Property="Fill" Value="{DynamicResource DialogBackgroundBrush}"/>
             </Trigger>
             <Trigger Property="Tag" Value="Warning">
                 <Setter Property="Fill" Value="Yellow"/>
@@ -27,7 +27,7 @@
     <Style x:Key="StyleRecForeground" TargetType="TextBlock">
         <Style.Triggers>
             <DataTrigger Binding="{Binding Path=Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Dialog">
-                <Setter Property="Foreground" Value="{DynamicResource ThemeForegroundColor}"/>
+                <Setter Property="Foreground" Value="{DynamicResource DialogForegroundBrush}"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding Path=Tag, RelativeSource={RelativeSource TemplatedParent}}" Value="Warning">
                 <Setter Property="Foreground" Value="Black"/>

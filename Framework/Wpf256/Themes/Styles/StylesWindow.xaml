@@ -261,17 +261,15 @@
 
     </Style>
 
-    <Style x:Key="TitleBarBackgroundBorder" TargetType="Border">
+    <Style x:Key="WindowTitleBarBackgroundBorder" TargetType="Border">
         <Setter Property="Height" Value="30" />
         <Setter Property="CornerRadius" Value="{StaticResource TitleCorderRadius}" />
-        <Setter Property="Background" Value="{DynamicResource TitleBarBackgroundBrush}" />
-
+        <Setter Property="Background" Value="{DynamicResource WindowBarTitleBackgroundBrush}" />
         <Style.Triggers>
             <DataTrigger Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=WindowState}" Value="Maximized">
                 <Setter Property="CornerRadius" Value="0"/>
             </DataTrigger>
         </Style.Triggers>
-
     </Style>
 
     <Style x:Key="WindowRoot" TargetType="Grid">
@@ -293,7 +291,6 @@
         <ControlTemplate.Resources>
             <GridLength x:Key="BorderWidth">7</GridLength>
         </ControlTemplate.Resources>
-
         <Grid x:Name="WindowRoot" Style="{DynamicResource WindowRoot}" 
               SizeChanged="OnWindowSizeChanged" Loaded="OnWindowLoaded">
             <Border x:Name="WindowFrame" Style="{DynamicResource WindowBorder}">
@@ -301,14 +298,15 @@
 
                     <!-- The title bar. -->
                     <Grid Margin="0" VerticalAlignment="Top">
-                        <Border Style="{DynamicResource TitleBarBackgroundBorder}" 
+                        <Border Style="{DynamicResource WindowTitleBarBackgroundBorder}" 
                                 MouseLeftButtonDown="MoveWindow" MouseMove="OnBorderMouseMove" />
                         <Button Click="btnIcon_Click" Style="{DynamicResource btnIconStyle}">
                             <Image x:Name="IconApp" Style="{DynamicResource imgIconStyle}"/>                            
                         </Button>
-                        <TextBlock x:Name="TitleWindow"  Foreground="{DynamicResource TextBrush}" Text="{TemplateBinding Title}" 
+                        <TextBlock x:Name="TitleWindow" Text="{TemplateBinding Title}" 
+                            Foreground="{DynamicResource WindowBarTitleForegroundBrush}" 
                             Margin="40,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" 
-                            FontWeight="Normal" MouseLeftButtonDown="MoveWindow"/>
+                            FontWeight="Bold" MouseLeftButtonDown="MoveWindow"/>
 
                         <!-- Window state buttons -->
                         <StackPanel Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
@@ -317,9 +315,10 @@
                             </Button>
                             <Button x:Name="btnKeys" Style="{DynamicResource btnKeysStyle}" Click="KeysWindow" 
                                     HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,1,0"/>
-                            <TextBlock x:Name="CompanyName"  Foreground="{DynamicResource TextBrush}" 
+                            <TextBlock x:Name="CompanyName"  
+                                   Foreground="{DynamicResource WindowBarTitleForegroundBrush}"
                                    Margin="5, 0, 5, 0" Text="{TemplateBinding Tag}" 
-                                   HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Normal"/>
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold"/>
                             <cc:ccCboScreenResolutions x:Name="cboScreenResolutions" 
                                 Style="{DynamicResource wpfScreenResolutionsStyle}"/>
                             <Button x:Name="btnLoc" Style="{DynamicResource btnLockStyle}" Click="LockWindow" 
@@ -385,7 +384,7 @@
 
                     <!-- The title bar. -->
                     <Grid Margin="0" VerticalAlignment="Top">
-                        <Border Style="{DynamicResource TitleBarBackgroundBorder}" 
+                        <Border Style="{DynamicResource WindowTitleBarBackgroundBorder}" 
                                 MouseLeftButtonDown="MoveWindow" MouseMove="OnBorderMouseMove" />
                         <TextBlock x:Name="TitleWindow"  Foreground="{DynamicResource TextBrush}" Text="{TemplateBinding Title}" 
                             Margin="10,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" 

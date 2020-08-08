@@ -1,11 +1,11 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--Colors-->
-    <SolidColorBrush x:Key="ThemeBackgroundColor" Color="#FF006890"/>
-    <SolidColorBrush x:Key="ThemeForegroundColor" Color="Black"/>
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#FF006890"/>
+    <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
 
-    <Color x:Key="TitleBarBackgroundColor">Gray</Color>
-    <Color x:Key="PanelSetForegroundColor">White</Color>
+    <Color x:Key="WindowBarTitleBackgroundBrush">Gray</Color>
+    <Color x:Key="PanelSetForegroundBrush">White</Color>
     
     <Color x:Key="FocusedBackgroundColor">Black</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
@@ -18,19 +18,19 @@
     <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>
     <Color x:Key="DisabledForegroundColor">Black</Color>
     <!--Menu-->
-    <SolidColorBrush x:Key="TouchMenuBackground" Color="Gray"/>
-    <SolidColorBrush x:Key="TouchMenuForeground" Color="White"/>
+    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="Gray"/>
+    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="White"/>
     <SolidColorBrush x:Key="MenuIcon2" Color="#FF006890"/>
-    <SolidColorBrush x:Key="MenuTopForeground" Color="#FF006890"/>
-    <SolidColorBrush x:Key="MenuTopBackground" Color="White"/>
+    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="#FF006890"/>
+    <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--Gradient-->
-    <Color x:Key="GradientWindow1Color">Black</Color>
-    <Color x:Key="GradientWindow2Color">DarkGray</Color>
-    <Color x:Key="GradientUserCtrl1Color">White</Color>
-    <Color x:Key="GradientUserCtrl2Color">White</Color>
-    <Color x:Key="GradientEntity1Color">#FFDFDFDE</Color>
-    <Color x:Key="GradientEntity2Color">#FF727164</Color>
+    <Color x:Key="WindowBackgroudGradient1Color">Black</Color>
+    <Color x:Key="WindowBackgroudGradient2Color">DarkGray</Color>
+    <Color x:Key="ViewBackgroudGradient1Color">White</Color>
+    <Color x:Key="ViewBackgroudGradient2Color">White</Color>
+    <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
+    <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>
     <Color x:Key="GradientLightColor">#FFDFDFDE</Color>
     <Color x:Key="GradientMediumColor">#FF006890</Color>
     <Color x:Key="GradientDarkColor">#FF727164</Color>

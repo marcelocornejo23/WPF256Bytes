@@ -13,7 +13,7 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0" VerticalAlignment="Top">
-                <Grid Height="30" Background="{DynamicResource MenuTopBackground}">
+                <Grid Height="30" Background="{DynamicResource MenuTopBackgroundBrush}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="78"/>

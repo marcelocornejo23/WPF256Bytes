@@ -49,18 +49,18 @@
     </Style>    
     
     <Style TargetType="Path" x:Key="MenuPathStyle">
-        <Setter Property="Fill" Value="{DynamicResource MenuTopForeground}"/>
+        <Setter Property="Fill" Value="{DynamicResource MenuTopForegroundBrush}"/>
         <Setter Property="Stretch" Value="Uniform"/>
         <Style.Triggers>
             <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Fill" Value="{DynamicResource MenuIcon3}"/>
+                <Setter Property="Fill" Value="Green"/>
             </Trigger>
             <MultiDataTrigger>
                 <MultiDataTrigger.Conditions>
                     <Condition Binding="{Binding ElementName=IconMnu, Path=Height}" Value="16" />
                     <Condition Binding="{Binding ElementName=IconMnu, Path=IsEnabled}" Value="True" />
                 </MultiDataTrigger.Conditions>
-                <Setter Property="Fill" Value="{DynamicResource MenuIcon2}"/>
+                <Setter Property="Fill" Value="Violet"/>
             </MultiDataTrigger>
         </Style.Triggers>
     </Style>

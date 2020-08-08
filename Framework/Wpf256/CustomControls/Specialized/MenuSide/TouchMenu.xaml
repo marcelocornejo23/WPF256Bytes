@@ -25,7 +25,7 @@
         </Style>
     </UserControl.Resources>
 
-    <Grid Background="{DynamicResource TouchMenuBackground}">
+    <Grid Background="{DynamicResource TouchMenuBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="30"/>

@@ -85,7 +85,7 @@
             </Border>
                 <TextBlock x:Name="txt" Grid.Row="1" FontSize="9"
                     Width="75" Height="25" Margin="0,5,0,0" 
-                    Foreground="{DynamicResource TouchMenuForeground}"
+                    Foreground="{DynamicResource TouchMenuForegroundBrush}"
                     VerticalAlignment="Top" HorizontalAlignment="Center" 
                     TextAlignment="Center" TextWrapping="Wrap" />
             </Grid>

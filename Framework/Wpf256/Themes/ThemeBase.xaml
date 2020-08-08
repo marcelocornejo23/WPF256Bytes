@@ -37,9 +37,6 @@
     <SolidColorBrush x:Key="{x:Static SystemColors.WindowFrameBrushKey}" Color="#FF646464"/>                <!--color of a window frame-->
     <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="Black" />                    <!--color of the text in the client area of a window.-->
     <!--SolidColor-->
-    <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="{DynamicResource PanelSetForegroundColor}"/>
-    <SolidColorBrush x:Key="TitleBarBackgroundBrush" Color="{DynamicResource TitleBarBackgroundColor}"/>    
-    
     <SolidColorBrush x:Key="ControlBackgroundBrush" Color="{DynamicResource ControlBackgroundColor}"/>
     <SolidColorBrush x:Key="ControlForegroundBrush" Color="{DynamicResource ControlForegroundColor}"/>    
     <SolidColorBrush x:Key="DefaultBackgroundBrush" Color="{DynamicResource FocusedBackgroundColor}"/>
@@ -58,18 +55,18 @@
     <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{DynamicResource DisabledForegroundColor}"/>    
     <!--Window-->
     <LinearGradientBrush x:Key="WindowBackgroundBrush" EndPoint="0.2,1" StartPoint="0.5,0">
-        <GradientStop Color="{StaticResource GradientWindow1Color}" />
-        <GradientStop Color="{StaticResource GradientWindow2Color}" Offset="1" />
+        <GradientStop Color="{StaticResource WindowBackgroudGradient1Color}" />
+        <GradientStop Color="{StaticResource WindowBackgroudGradient2Color}" Offset="1" />
     </LinearGradientBrush>    
     <!--UserControl-->
     <LinearGradientBrush x:Key="UserControlBackgroundBrush" EndPoint="0.2,1" StartPoint="0.5,0">
-        <GradientStop Color="{StaticResource GradientUserCtrl1Color}" />
-        <GradientStop Color="{StaticResource GradientUserCtrl2Color}" Offset="1" />
+        <GradientStop Color="{StaticResource ViewBackgroudGradient1Color}" />
+        <GradientStop Color="{StaticResource ViewBackgroudGradient2Color}" Offset="1" />
     </LinearGradientBrush>
     <!--DocEntinty-->
     <LinearGradientBrush x:Key="DocEntBackgroundBrush" EndPoint="0.5,0" StartPoint="0.2,0">
-        <GradientStop Color="{StaticResource GradientEntity1Color}" />
-        <GradientStop Color="{StaticResource GradientEntity2Color}" Offset="1" />
+        <GradientStop Color="{StaticResource EntityBackgroudGradient1Color}" />
+        <GradientStop Color="{StaticResource EntityBackgroudGradient2Color}" Offset="1" />
     </LinearGradientBrush>
     
 </ResourceDictionary>
