@@ -20,7 +20,7 @@
     <!--Menu-->
     <SolidColorBrush x:Key="TouchMenuBackground" Color="Gray"/>
     <SolidColorBrush x:Key="TouchMenuForeground" Color="White"/>
-    <SolidColorBrush x:Key="MenuIcon1" Color="RoyalBlue"/>
+    <SolidColorBrush x:Key="MenuTopForeground" Color="RoyalBlue"/>
     <SolidColorBrush x:Key="MenuIcon2" Color="#FFDD0000"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--Gradient-->

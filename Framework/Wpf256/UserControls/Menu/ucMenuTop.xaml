@@ -13,16 +13,16 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
             <Grid Grid.Row="0" VerticalAlignment="Top">
-                <Grid Height="30">
+                <Grid Height="30" Background="{DynamicResource MenuTopBackground}">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
                         <ColumnDefinition Width="78"/>
                     </Grid.ColumnDefinitions>
                     <DockPanel Grid.Column="0">
-                        <Menu DockPanel.Dock="Top" x:Name="MenuTop"/>
+                        <Menu DockPanel.Dock="Top" x:Name="MenuTop" Background="Transparent"/>
                     </DockPanel>
                     <DockPanel Grid.Column="1" Width="78" 
-                        Background="{DynamicResource {x:Static SystemColors.MenuBrushKey}}">
+                        Background="Transparent">
                         <ui:ccBtnMenu x:Name="btnMenuFly" 
                             Margin="0,0,0,0" 
                             VerticalAlignment="Center"

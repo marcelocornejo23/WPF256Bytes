@@ -21,8 +21,9 @@
     <SolidColorBrush x:Key="TouchMenuBackground" Color="Gray"/>
     <SolidColorBrush x:Key="TouchMenuForeground" Color="White"/>
     <SolidColorBrush x:Key="MenuIcon2" Color="Red"/>
-    <SolidColorBrush x:Key="MenuIcon1" Color="Red"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
+    <SolidColorBrush x:Key="MenuTopForeground" Color="Red"/>
+    <SolidColorBrush x:Key="MenuTopBackground" Color="White"/>
     <!--Gradient-->
     <Color x:Key="GradientWindow1Color">#FFDFDFDE</Color>
     <Color x:Key="GradientWindow2Color">#FF727164</Color>

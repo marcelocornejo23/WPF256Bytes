@@ -49,7 +49,7 @@
     </Style>    
     
     <Style TargetType="Path" x:Key="MenuPathStyle">
-        <Setter Property="Fill" Value="{DynamicResource MenuIcon1}"/>
+        <Setter Property="Fill" Value="{DynamicResource MenuTopForeground}"/>
         <Setter Property="Stretch" Value="Uniform"/>
         <Style.Triggers>
             <Trigger Property="IsEnabled" Value="False">
