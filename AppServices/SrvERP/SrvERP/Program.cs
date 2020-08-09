@@ -74,6 +74,12 @@ namespace SrvERP
             try
             {
                 Errors += UpdateFromERP("[log].[uspUpdFromErpCarriers]");
+                Errors += UpdateFromERP("[log].[uspUpdFromErpCarrierZones]");
+                Errors += UpdateFromERP("[log].[uspUpdFromErpDeliveryPerson]");
+                Errors += UpdateFromERP("[log].[uspUpdFromErpCarrierCoverage]");
+                Errors += UpdateFromERP("[log].[uspUpdFromErpCarrierDelivery]");
+                Errors += UpdateFromERP("[log].[uspUpdFromErpPackages]");
+                Errors += UpdateFromERP("[log].[uspUpdFromErpShipments]");
             }
             catch (Exception ex)
             {

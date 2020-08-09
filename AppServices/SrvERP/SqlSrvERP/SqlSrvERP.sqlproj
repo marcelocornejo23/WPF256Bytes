@@ -62,6 +62,7 @@
     <Folder Include="Properties" />
     <Folder Include="Store Procedures" />
     <Folder Include="Store Procedures\log" />
+    <Folder Include="Store Procedures\pur" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -76,5 +77,14 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\07-log.spShipments.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Store Procedures\pur\01-pur.spDevOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Store Procedures\log\09-log.spDeliveryNotes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Store Procedures\log\08-log.spReEntries.sql" />
   </ItemGroup>
 </Project>

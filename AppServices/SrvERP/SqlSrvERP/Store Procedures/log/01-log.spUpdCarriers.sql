@@ -42,12 +42,12 @@ Begin
 						(a.Active=1 or a.CarrierID In (Select SCarrierID From [ERPBosch].[Sales].[JobOrders] Group By SCarrierID))	
 						and b.CarrierID is null
 			Set Identity_Insert [256DRO].[log].[Carriers] Off	
-			Update [256DRO].[256DRO].[log].[Carriers]
+			Update [256DRO].[log].[Carriers]
 				Set Name=z.Name,Active=z.Active,DirDispatch=z.DirDispatch,CityID=z.CityID,
 					AddressStreet=z.AddressStreet,PostalCode=z.PostalCode,Email=z.Email,Phone=z.Phone,PickupTime=z.PickupTime,
 					ShipFileEmail=z.FileEmail,ShipFileEsp=z.FileEsp,ShipFileTxt=z.FileTxt,ShipFileXls=z.FileXls,
 					ShipFilePdf=z.FilePdf,UpdUser=z.UpdUser,UpdDate=z.UpdDate,
-					DCarrierZoneID=case when z.DirDispatch=1 then 0 else (Select CarrierZoneID From log.CarrierZones Where CarrierID=1) end,
+					DCarrierZoneID=case when z.DirDispatch=1 then 0 else (Select CarrierZoneID From [256DRO].[log].[CarrierZones] Where CarrierID=1) end,
 					ShortName=
 						case when z.ShortName<>'' then z.ShortName 
 							when substring(z.Name,1,11)='TRANSPORTE' then replace(z.Name,'TRANSPORTE ','') 
