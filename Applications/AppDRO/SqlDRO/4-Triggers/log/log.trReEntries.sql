@@ -23,7 +23,7 @@ Begin
 			(Select b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State=' '
+				Where a.ShipTypeID=@ShipTypeID and a.StdID=' '
 				Group By b.SendID
 				Union
 			Select d.SendID From Inserted i
@@ -31,7 +31,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.State=' '
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.StdID=' '
 				Group By d.SendID) z
 			Where y.WorkID=z.SendID
 		Set @ShipTypeID=2
@@ -40,7 +40,7 @@ Begin
 			(Select b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State=' '
+				Where a.ShipTypeID=@ShipTypeID and a.StdID=' '
 				Group By b.SendID
 				Union
 			Select d.SendID From Inserted i
@@ -48,7 +48,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.State=' '
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.StdID=' '
 				Group By d.SendID) z
 			Where y.DocID=z.SendID
 		Set @ShipTypeID=3
@@ -57,7 +57,7 @@ Begin
 			(Select b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State=' '
+				Where a.ShipTypeID=@ShipTypeID and a.StdID=' '
 				Group By b.SendID
 				Union
 			Select d.SendID From Inserted i
@@ -65,7 +65,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.State=' '
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.StdID=' '
 				Group By d.SendID) z
 			Where y.DocID=z.SendID
 		Set @ShipTypeID=4
@@ -74,7 +74,7 @@ Begin
 			(Select b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State=' '
+				Where a.ShipTypeID=@ShipTypeID and a.StdID=' '
 				Group By b.SendID
 				Union
 			Select d.SendID From Inserted i
@@ -82,7 +82,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.State=' '
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.StdID=' '
 				Group By d.SendID) z
 			Where y.DocID=z.SendID
 		Set @ShipTypeID=5
@@ -91,7 +91,7 @@ Begin
 			(Select b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State=' '
+				Where a.ShipTypeID=@ShipTypeID and a.StdID=' '
 				Group By b.SendID
 				Union
 			Select d.SendID From Inserted i
@@ -99,7 +99,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.State=' '
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.StdID=' '
 				Group By d.SendID) z
 			Where y.DocID=z.SendID
 	End Try
@@ -129,7 +129,7 @@ Begin
 			(Select d.ShipID,d.ShipDate,b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By d.ShipID,d.ShipDate,b.SendID
 				Union
 			Select x.ShipID,x.ShipDate,d.SendID From Deleted x
@@ -137,7 +137,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.State='X'
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.StdID='X'
 				Group By x.ShipID,x.ShipDate,d.SendID) z
 			Where y.WorkID=z.SendID
 		Set @ShipTypeID=2
@@ -146,7 +146,7 @@ Begin
 			(Select d.ShipID,d.ShipDate,b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By d.ShipID,d.ShipDate,b.SendID
 				Union
 			Select x.ShipID,x.ShipDate,d.SendID From Deleted x
@@ -154,7 +154,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.State='X'
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and c.StdID='X'
 				Group By x.ShipID,x.ShipDate,d.SendID) z
 			Where y.DocID=z.SendID
 		Set @ShipTypeID=3
@@ -163,7 +163,7 @@ Begin
 			(Select d.ShipID,d.ShipDate,b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By d.ShipID,d.ShipDate,b.SendID
 				Union
 			Select x.ShipID,x.ShipDate,d.SendID From Deleted x
@@ -171,7 +171,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By x.ShipID,x.ShipDate,d.SendID) z
 			Where y.DocID=z.SendID
 		Set @ShipTypeID=4
@@ -180,7 +180,7 @@ Begin
 			(Select d.ShipID,d.ShipDate,b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By d.ShipID,d.ShipDate,b.SendID
 				Union
 			Select x.ShipID,x.ShipDate,d.SendID From Deleted x
@@ -188,7 +188,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By x.ShipID,x.ShipDate,d.SendID) z
 			Where y.DocID=z.SendID
 		Set @ShipTypeID=5
@@ -197,7 +197,7 @@ Begin
 			(Select d.ShipID,d.ShipDate,b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
-				Where a.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By d.ShipID,d.ShipDate,b.SendID
 				Union
 			Select x.ShipID,x.ShipDate,d.SendID From Deleted x
@@ -205,7 +205,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 				Left Outer Join [log].[Packages] c On b.SendID=c.PackID
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
-				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and a.State='X'
+				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID and a.StdID='X'
 				Group By x.ShipID,x.ShipDate,d.SendID) z
 			Where y.DocID=z.SendID
 	End Try

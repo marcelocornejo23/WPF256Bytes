@@ -235,7 +235,6 @@
     <None Include="8-Stored Procedures\log\log.spCarrierCovergage.sql" />
     <None Include="2-Tables\log\log.tbCarrierDelivery.sql" />
     <None Include="4-Triggers\log\log.trCarrierCoverage.sql" />
-    <None Include="4-Triggers\log\log.trSchedules.sql" />
     <None Include="8-Stored Procedures\log\log.spCarrierZones.sql" />
     <None Include="1-User Defined Types\pla.udDataTypes.sql" />
     <None Include="2-Tables\pla\pla.tbOrdPriorities.sql" />
