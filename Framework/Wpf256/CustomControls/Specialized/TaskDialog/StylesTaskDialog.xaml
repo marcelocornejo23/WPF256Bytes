@@ -51,7 +51,7 @@
     <DataTemplate x:Key="{ComponentResourceKey TypeInTargetAssembly={x:Type l:TaskDialog}, ResourceId=headerDataTemplate}">
         <TextBlock Name="TaskDialogHeader" Text="{TemplateBinding Content}" Style="{StaticResource StyleRecForeground}"
             TextWrapping="WrapWithOverflow" TextTrimming="None" 
-			FontWeight="Bold" FontSize="13"  
+			FontWeight="Bold" FontSize="13" 
             />
     </DataTemplate>
     <!-- Content-->
@@ -137,7 +137,7 @@
 
                                 <!-- Header -->
                                 <ContentPresenter
-                                    x:Name="headerPresenter"
+                                    x:Name="headerPresenter" 
 									Grid.Column="1"
 									VerticalAlignment="Top"
 									HorizontalAlignment="Left"

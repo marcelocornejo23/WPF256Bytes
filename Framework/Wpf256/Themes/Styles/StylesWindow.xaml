@@ -386,7 +386,8 @@
                     <Grid Margin="0" VerticalAlignment="Top">
                         <Border Style="{DynamicResource WindowTitleBarBackgroundBorder}" 
                                 MouseLeftButtonDown="MoveWindow" MouseMove="OnBorderMouseMove" />
-                        <TextBlock x:Name="TitleWindow"  Foreground="{DynamicResource TextBrush}" Text="{TemplateBinding Title}" 
+                        <TextBlock x:Name="TitleWindow" Text="{TemplateBinding Title}" 
+                            Foreground="{DynamicResource WindowBarTitleForegroundBrush}" 
                             Margin="10,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" 
                             FontWeight="Normal" MouseLeftButtonDown="MoveWindow"/>
                         <!--<Button Style="{DynamicResource btnIconStyle}" HorizontalAlignment="Right" Margin="0,0,3,0">

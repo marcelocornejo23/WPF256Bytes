@@ -1,15 +1,35 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!--Colors-->
+    <!--Window-->
+    <Color x:Key="WindowBackgroudGradient1Color">#FFFF7500</Color>
+    <Color x:Key="WindowBackgroudGradient2Color">White</Color>
+    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="#FFFF7500"/>
+    <SolidColorBrush x:Key="WindowBarTitleForegroundBrush" Color="White"/>
+    <!--Menu-->
+    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="LightGray"/>
+    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="#FFFF7500"/>
+    <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
+    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="#FFFF7500"/>
+    <SolidColorBrush x:Key="MenuIcon2" Color="#FF009688"/>
+    <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
+    <!--PanelSet-->
+    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="#FFFF7500"/>
+    <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="White"/>
+    <!--View-->
+    <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="#ABABAB"/>
+    <SolidColorBrush x:Key="ViewBarTitleForegroundBrush" Color="Black"/>
+    <Color x:Key="ViewBackgroudGradient1Color">White</Color>
+    <Color x:Key="ViewBackgroudGradient2Color">WhiteSmoke</Color>
+    <!--Entity-->
+    <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
+    <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>
+    <!--Dialog-->
     <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#FFFF7500"/>
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
-
-    <Color x:Key="WindowBarTitleBackgroundBrush">Gray</Color>
-    <Color x:Key="PanelSetForegroundBrush">White</Color>
-    
-    <Color x:Key="FocusedBackgroundColor">#FFFF7500</Color>
+    <!--Controls-->
+    <Color x:Key="FocusedBackgroundColor">Orange</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
-    <Color x:Key="SelectedBackgroundColor">DarkGray</Color>
+    <Color x:Key="SelectedBackgroundColor">#FFFF7500</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
     <Color x:Key="PressedBackgroundColor">#FFFF7500</Color>
     <Color x:Key="PressedForegroundColor">White</Color>
@@ -17,20 +37,7 @@
     <Color x:Key="MouseOverForegroundColor">White</Color>
     <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>
     <Color x:Key="DisabledForegroundColor">Black</Color>
-    <!--Menu-->
-    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="Gray"/>
-    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="White"/>
-    <SolidColorBrush x:Key="MenuIcon2" Color="#FFFF7500"/>
-    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="#FFFF7500"/>
-    <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
-    <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--Gradient-->
-    <Color x:Key="WindowBackgroudGradient1Color">Orange</Color>
-    <Color x:Key="WindowBackgroudGradient2Color">#FFFF7500</Color>
-    <Color x:Key="ViewBackgroudGradient1Color">White</Color>
-    <Color x:Key="ViewBackgroudGradient2Color">White</Color>
-    <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
-    <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>
     <Color x:Key="GradientLightColor">#FFDFDFDE</Color>
     <Color x:Key="GradientMediumColor">#FFFF7500</Color>
     <Color x:Key="GradientDarkColor">#FF727164</Color>
