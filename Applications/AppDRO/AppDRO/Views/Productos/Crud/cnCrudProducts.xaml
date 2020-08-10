@@ -81,7 +81,7 @@
                     <local:ccCboDrugs Grid.Row="6" x:Name="DrugID" 
                                 Key="Droga:" cntTabOrder="6"
                                 valBinding="true" valWidth="220"
-                                cntIsRequired="true"
+                                cntIsRequired="true" cboIsPreLoaded="False"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                     <local:ccCboProductTypes Grid.Row="7" x:Name="PTypeID" 
                                 Key="Tipo de Producto:" cntTabOrder="6"

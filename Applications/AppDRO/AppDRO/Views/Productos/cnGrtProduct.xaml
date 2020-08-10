@@ -40,7 +40,7 @@
         <local:ccCboDrugs Grid.Row="1" x:Name="DrugID" 
             Key="MonoDroga:" 
             valBinding="true" valWidth="220"
-            cntIsRequired="true"
+            cntIsRequired="true" cboIsPreLoaded="False"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Power" 
             Key="Potencia:" cntTabOrder="4" 

@@ -51,7 +51,7 @@
                 valWidth="250" cboUnClassifiedID="10000"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
             <my:ccCboDrugs Grid.Row="5" x:Name="DrugID" 
-                Key="Droga:" valBinding="true" 
+                Key="Droga:" valBinding="true" cboIsPreLoaded="False"
                 valWidth="250" cboUnClassifiedID="10000"
                 Style="{DynamicResource RbvComboBoxStyle}"/>
             <my:ccCboProductTypes Grid.Row="6" x:Name="PTypeID" 
