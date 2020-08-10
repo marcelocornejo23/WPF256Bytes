@@ -126,6 +126,11 @@
                     cntTabOrder="1" cntIsGridQuery="true" 
                     valBinding="True" cntIsRequired="True" 
                     Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccButton Grid.Row="0" x:Name="btnSetDate"  
+                    Content="CORREGIR" ToolTip="Correccion"         
+                    Width="90" Margin="155,-4,15,0" IsEnabled="False"
+                    Click="btnSetDate_Click" Height="20"
+                    Style="{DynamicResource ButtonStyle}"/>                
                 <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
                     valBinding="True" cntMargin="20,0,0,0" 
                     valWidth="225" txtHeight="175"          

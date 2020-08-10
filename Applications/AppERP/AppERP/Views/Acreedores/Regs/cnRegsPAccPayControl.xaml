@@ -83,7 +83,7 @@
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysDue"
-            valWidth="40" cntMargin="342,0,0,0" valBinding="True"
+            valWidth="40" cntMargin="318,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             
             Style="{DynamicResource LbvDGTotCenterStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="QtyDaysVal"
