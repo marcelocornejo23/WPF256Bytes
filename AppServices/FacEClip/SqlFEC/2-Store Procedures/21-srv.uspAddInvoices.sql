@@ -274,11 +274,11 @@ Begin
 					Group By x.DocID,x.Amount) z
 				Where y.DocID=z.DocID
 
-			Update [256DRO].[sal].[Invoices]
-				Set StdID='A',UpdUser=y.CreUser,
-					UpdDate=dateadd(ss,1,y.CreDate)
-				From [256DRO].[sal].[Invoices] y
-				Where y.Amount=0 and y.StdID=''
+			--Update [256DRO].[sal].[Invoices]
+			--	Set StdID='A',UpdUser=y.CreUser,
+			--		UpdDate=dateadd(ss,1,y.CreDate)
+			--	From [256DRO].[sal].[Invoices] y
+			--	Where y.Amount=0 and y.StdID=''
 
 			Update [256DRO].[sal].[DispatchNotes]
 				Set DocTypeID=z.DocTypeID,FacTypeID=z.FacTypeID
