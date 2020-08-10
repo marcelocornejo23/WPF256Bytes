@@ -206,7 +206,11 @@ namespace Wpf256
         #region WindowMouseMove
         public void OnMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            this.DragMove();
+            try
+            {
+                this.DragMove();
+            }
+            catch {}
         }
         #endregion
 

@@ -41,16 +41,16 @@ Begin
 			NOV=case when [11] is null then 0 else [11] end,
 			DIC=case when [12] is null then 0 else [12] end
 			From (
-			Select a.SupplierID,SupplierName=isnull(b.Name,''),
+			Select SupplierID=@SupplierID,SupplierName=isnull(b.Name,''),
 				MesNum=DATEPART(MONTH,a.DocDate),
 				Amount=sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
 				From [pur].[Invoices] a
-				Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
+				Left Outer Join [pur].[Suppliers] b On b.SupplierID=@SupplierID
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@SupplierID=a.SupplierID 
 					or a.SupplierID in (Select SupplierID From [pur].[Suppliers] Where SuppPayID=@SupplierID))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-				Group By a.SupplierID,b.Name,a.DocDate
+				Group By b.Name,a.DocDate
 					) v PIVOT (Sum(Amount) For MesNum
 					In ([01],[02],[03],[04],[05],[06],
 					[07],[08],[09],[10],[11],[12])) as PT
