@@ -43,7 +43,7 @@ namespace BrlERP.Finanzas
                         EntidadLocalidad = "",
                         EntidadProvincia = "",
                         EntidadCodigoPostal = "",
-                        ObservacionesCabecera = item.NoteHeader,
+                        ObservacionesCabecera = item.Note,
                         ObservacionesPie = item.NoteFooter,
                         TotalPagado = item.Amount,
                         CajaEfectivo = cajaEfectivo,
