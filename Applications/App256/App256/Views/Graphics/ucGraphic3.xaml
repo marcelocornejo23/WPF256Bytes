@@ -19,6 +19,21 @@
 
         <Label Grid.Row="1" Content="BarChart" FontSize="20" Margin="10,0,0,10" Foreground="Red"/>
 
-
+        <lvc:PieChart Name="Chart" Grid.Row="2" Background="#505050" PieRotation="90" Width="600" Height="400" Margin="10,10,10,10">
+            <lvc:PieChart.AxisY>
+                <lvc:Axis Title="Sold Items" IsEnabled="False" Foreground="White" FontSize="13" FontFamily="Arial">
+                    <lvc:Axis.Separator>
+                        <lvc:Separator Color="#404040" StrokeThickness="2" IsEnabled="True"></lvc:Separator>
+                    </lvc:Axis.Separator>
+                </lvc:Axis>
+            </lvc:PieChart.AxisY>
+            <lvc:PieChart.AxisX>
+                <lvc:Axis Title="Month" IsEnabled="False">
+                    <lvc:Axis.Separator>
+                        <lvc:Separator IsEnabled="False"></lvc:Separator>
+                    </lvc:Axis.Separator>
+                </lvc:Axis>
+            </lvc:PieChart.AxisX>
+        </lvc:PieChart>
     </Grid>
 </ui:bcChildWindow>

@@ -36,7 +36,19 @@ namespace App256
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //Chart.Update();
+            Chart.Series.Add(new PieSeries
+            {
+                Title = "PENDIENTE",
+                Values = new ChartValues<double> { 0, 1885, 5, 0},
+                DataLabels = true
+            });
+            Chart.Series.Add(new PieSeries
+            {
+                Title = "CONTROLADO",
+                Values = new ChartValues<double> { 1607, 1708, 273, 77 },
+                DataLabels = true
+            });
+            Chart.Update();
         }
     }
 }

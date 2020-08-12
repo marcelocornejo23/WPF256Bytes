@@ -36,7 +36,33 @@ namespace App256
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //Chart.Update();
+            Double ValueL = 1895;
+            Double ValueR = 3665;
+            ChartValues<double> series1 = new ChartValues<double>();
+            ChartValues<double> series2 = new ChartValues<double>();
+            series1.Insert(0, (double)ValueL);
+            series2.Insert(0, (double)ValueR);
+            Chart.Series.Add(new PieSeries
+            {
+                Title = "PENDIENTE",
+                Values = series1,
+                Fill = System.Windows.Media.Brushes.White,
+                Stroke = System.Windows.Media.Brushes.Gray,
+                DataLabels = true,
+                FontSize = 36,
+                Foreground = System.Windows.Media.Brushes.Black
+            });
+            Chart.Series.Add(new PieSeries
+            {
+                Title = "SERIALIZADO",
+                Values = series2,
+                Fill = System.Windows.Media.Brushes.Red,
+                Stroke = System.Windows.Media.Brushes.Gray,
+                DataLabels = true,
+                FontSize = 36,
+                Foreground = System.Windows.Media.Brushes.White
+            });
+            Chart.Update();
         }
     }
 }
