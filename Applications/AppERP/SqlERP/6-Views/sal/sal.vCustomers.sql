@@ -37,7 +37,7 @@ As
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
 		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,a.OwnChecks,a.FCE,
-		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,
+		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,GenDaysTol=e.DaysTol,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
 			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),a.VacationsDateIni,112)
@@ -61,6 +61,7 @@ As
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[Customers] c On a.CustPayID=c.CustomerID 
 		Left Outer Join [acc].[Iva] d On a.IvaID=d.IvaID
+		Left Outer Join [gen].[Parameters] e On e.ParameterID=1
 		Left Outer Join [acc].[ParIngBrutos] w On b.ProvinceID=w.ProvinceID
 		Left Outer Join [acc].[Accounts] x On w.AccVtaID=x.AccountID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID

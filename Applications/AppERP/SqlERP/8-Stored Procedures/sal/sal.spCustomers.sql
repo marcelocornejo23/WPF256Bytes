@@ -199,7 +199,7 @@ Begin
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,
 			ownchecks,fce,noteinv,custpayid,custpayname,
 			vacations,vacationsdateini,vacationsdateend,
-			limcredctr,limcredinv,limcredval,limcredday,ivaname,
+			limcredctr,limcredinv,limcredval,limcredday,gendaystol,ivaname,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
 			spersonid,persale,perpaid' 

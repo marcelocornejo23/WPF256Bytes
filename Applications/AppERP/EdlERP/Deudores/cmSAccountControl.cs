@@ -13,6 +13,7 @@ namespace EdlERP.Deudores
     {
         private int _customerid;
         private int _limcredday;
+        private int _gendaystol;
         private decimal _limcredinv;
         private decimal _limcredval;
 
@@ -36,6 +37,11 @@ namespace EdlERP.Deudores
         {
             get { return _limcredday; }
             set { _limcredday = value; RaisePropertyChanged("LimCredDay"); }
+        }
+        public int GenDaysTol
+        {
+            get { return _gendaystol; }
+            set { _gendaystol = value; RaisePropertyChanged("GenDaysTol"); }
         }
         #endregion
     }

@@ -280,6 +280,7 @@ namespace EdlERP.General
     public class dgPendientes : Edl256.dgRow
     {
         public int LimCredDay;
+        public int GenDaysTol;
 
         private int _entityid;
         private string _entityname;
@@ -641,6 +642,7 @@ namespace EdlERP.General
     public class dgPaymentExp : Edl256.dgRow
     {
         public int LimCredDay;
+        public int GenDaysTol;
 
         private DateTime _paydate;
         private int _paynum;
@@ -765,7 +767,7 @@ namespace EdlERP.General
                 {
                     int plazo = Convert.ToInt32((DueDate - DocDate).TotalDays);
                     int pagos = Convert.ToInt32(((ValDate < PagDate ? (_docval.Contains("TRANSFER") ? ValDate : PagDate) : ValDate) - DocDate).TotalDays);
-                    RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay ? "yellow" : "red";
+                    RetVal = pagos <= plazo ? "" : pagos <= plazo + LimCredDay + GenDaysTol ? "yellow" : "red";
                 }
                 return RetVal;
             }

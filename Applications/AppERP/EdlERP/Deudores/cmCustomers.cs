@@ -58,6 +58,7 @@ namespace EdlERP
         private decimal _limcredinv;
         private decimal _limcredval;
         private int _limcredday;
+        private int _gendaystol;
         private string _noteinv;
         private int _custpayid;
         private string _custpayname;
@@ -332,7 +333,11 @@ namespace EdlERP
             get { return _limcredday; }
             set { _limcredday = value; RaisePropertyChanged("LimCredDay"); }
         }
-
+        public int GenDaysTol
+        {
+            get { return _gendaystol; }
+            set { _gendaystol = value; RaisePropertyChanged("GenDaysTol"); }
+        }
         public string NoteInv
         {
             get { return _noteinv; }

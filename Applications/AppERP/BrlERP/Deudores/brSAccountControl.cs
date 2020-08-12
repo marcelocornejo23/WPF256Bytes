@@ -18,7 +18,7 @@ namespace BrlERP.Deudores
                 if (obj.Facturas.Count == 0) obj.Facturas.Add(new EdlERP.General.dgMensual());
                 GetDataPay(obj.Pagos, obj.CustomerID, obj.DateIni, obj.DateEnd, UserLog);
                 if (obj.Pagos.Count == 0) obj.Pagos.Add(new EdlERP.General.dgMensual());
-                GetDataPen(obj.Pendientes, obj.CustomerID, obj.LimCredDay, UserLog);
+                GetDataPen(obj.Pendientes, obj.CustomerID, obj.LimCredDay, obj.GenDaysTol, UserLog);
                 GetDataChe(obj.Cheques, obj.CustomerID, UserLog);
                 GetDataExp(obj.Imputaciones, obj.CustomerID, obj.LimCredDay, obj.DateIni, obj.DateEnd, UserLog);
 
@@ -324,7 +324,7 @@ namespace BrlERP.Deudores
 
         #region GetDataPen
         private void GetDataPen(Edl256.FullObservableCollection<EdlERP.General.dgPendientes> oCollection,
-            int CustomerID, int LimCredDay, string UserLog)
+            int CustomerID, int LimCredDay, int GenDaysTol, string UserLog)
         {
             try
             {
@@ -335,6 +335,7 @@ namespace BrlERP.Deudores
                 {
                     EdlERP.General.dgPendientes oEntity = new EdlERP.General.dgPendientes();
                     oEntity.LimCredDay = LimCredDay;
+                    oEntity.GenDaysTol = GenDaysTol;
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();

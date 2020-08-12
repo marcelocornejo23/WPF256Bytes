@@ -110,6 +110,7 @@ namespace AppERP
             obj.LimCredDay = oCustomer.LimCredDay;
             obj.LimCredInv = oCustomer.LimCredInv;
             obj.LimCredVal = oCustomer.LimCredVal;
+            obj.GenDaysTol = oCustomer.GenDaysTol;
             obj.Note = oCustomer.Note;
             btnBegin.IsEnabled = obj.CustomerID == 0 ? false : true;
         }
