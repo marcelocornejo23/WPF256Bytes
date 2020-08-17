@@ -235,7 +235,7 @@ Begin
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
 			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,ownchecks,fce,
 			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
-			limcredctr,limcredinv,limcredval,limcredday,ivaname,paytypename,paymethname,
+			limcredctr,limcredinv,limcredval,limcredday,gendaytol,ivaname,paytypename,paymethname,
 			invprod,invtypeid,notedel,smanagerid,amanagerid,atypeid,gln,glnactive,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,

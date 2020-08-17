@@ -34,6 +34,9 @@
                 <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FEC.FAC" Width="54" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <!--<DataGridTextColumn Binding="{Binding DaysPlz}" 
+                        Header="PLAZO" Width="70" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>-->
                 <cc:dgTemplateColumn Header="PLAZO" Width="40">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

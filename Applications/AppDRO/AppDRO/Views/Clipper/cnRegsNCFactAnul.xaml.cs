@@ -130,7 +130,6 @@ namespace AppDRO
                     Invoice.AmountPIBr = item.AmountPIBr;
                     Invoice.CreDate = DateTime.Now;
                     Invoice.CreUser = Wpf256.bcApplication._UserLog;
-                    Invoice.Concepto = item.Concepto;
                     Invoice.Cuit = item.Cuit;
                     Invoice.CustomerID = item.CustomerID;
                     Invoice.CustPayID = item.CustomerID;
@@ -141,8 +140,12 @@ namespace AppDRO
                     Invoice.DocPto = item.DocPto;
                     Invoice.DocDate = DateTime.Now;
                     Invoice.DueDate = DateTime.Now;
-                    Invoice.PerSerIni = item.PerSerIni;
-                    Invoice.PerSerEnd = item.PerSerEnd;
+                    //Invoice.Concepto = item.Concepto;
+                    //Invoice.PerSerIni = item.PerSerIni;
+                    //Invoice.PerSerEnd = item.PerSerEnd;
+                    Invoice.Concepto = 3;
+                    Invoice.PerSerIni = DateTime.Now;
+                    Invoice.PerSerEnd = DateTime.Now;
                     Invoice.InvTypeID = item.InvTypeID;
                     Invoice.FacTypeID = item.FacTypeID;
                     Invoice.FacItemID = item.FacItemID;
