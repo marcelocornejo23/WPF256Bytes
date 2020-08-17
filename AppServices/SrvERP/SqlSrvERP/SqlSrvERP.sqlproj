@@ -65,7 +65,7 @@
     <Folder Include="Store Procedures\pur" />
     <Folder Include="Scripts" />
     <Folder Include="Views" />
-    <Folder Include="Store Procedures\sto" />
+    <Folder Include="Store Procedures\Docs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -76,7 +76,8 @@
     <None Include="Scripts\01-InicializarLogistica.sql" />
     <None Include="Scripts\02-InicializarComprobantes.sql" />
     <None Include="Views\vproBatchs.sql" />
-    <None Include="Store Procedures\sto\01-sto.spInventories.sql" />
+    <None Include="Store Procedures\Docs\01-sto.spInventories.sql" />
+    <None Include="Store Procedures\Docs\02-pur.spReceivings.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
