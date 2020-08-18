@@ -432,9 +432,10 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set Gtin=b.Gtin,AlfUser=@UserLog,AlfDate=GETDATE()
+				Set Gtin=b.Gtin,Serialized=1,SNTInf=1,
+					AlfUser=@UserLog,AlfDate=GETDATE()
 				From [pro].[Products] a,
-				(Select a.AlfaBetaID,Gtin=case when z.AlfaBetaID is not null then '' else a.Gtin end
+				(Select AlfaBetaID=a.AlfaBetaID,Gtin=case when z.AlfaBetaID is not null then '' else a.Gtin end
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (AlfaBetaID int,Gtin char(14)) a
 					Left Outer Join [pro].[Products] z On rtrim(a.Gtin)<>'' and a.Gtin=z.Gtin and a.AlfaBetaID<>z.AlfaBetaID) b

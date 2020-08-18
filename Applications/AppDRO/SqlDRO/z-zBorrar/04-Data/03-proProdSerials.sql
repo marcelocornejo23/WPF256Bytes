@@ -53,3 +53,10 @@ GO
 --por eso debo agregar upddate en pk.movements 
 --select * from sto.movements 
 --where docid=123 and productid=16998 order by upddate 
+
+
+select b.name,a.*
+from [256DRO].sto.Movements a
+left outer join [256DRO].sto.WareHouses b on a.WareHID=b.WareHID
+where (docid=123 or ingid=123) and a.productid=16998
+order by a.upddate 
