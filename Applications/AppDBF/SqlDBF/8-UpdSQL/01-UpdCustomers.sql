@@ -20,14 +20,20 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [256DRO].[sal].[Customers]
 				Set LimCredInv=z.LimCred,LimCredDay=z.LimCredDay,
-					DaysDue=z.DaysDue,LimCredCtr=z.LimCredCtr
+					DaysDue=z.DaysDue,LimCredCtr=z.LimCredCtr,
+					SPersonID=z.SPersonID,CustTypeID=z.CustTypeID
 				From [256DRO].[sal].[Customers] y,
 				(Select CustomerID=COD,LimCred=CRE,
 					DaysDue=VTO,LimCredDay=VTH,
-					LimCredCtr=case when LCR='S' then 1 else 0 end
+					LimCredCtr=case when LCR='S' then 1 else 0 end,
+					SPersonID=VEN,CustTypeID=case when RUB=39 then 99 else RUB end
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (COD int,CRE money,VTO int,VTH int,LCR char(1))) z
+					With (COD int,CRE money,VTO int,VTH int,LCR char(1),VEN int,RUB int)) z
 				Where y.CustomerID=z.CustomerID
+					and (y.LimCredInv<>z.LimCred or y.LimCredDay<>z.LimCredDay
+						or y.DaysDue<>z.DaysDue or y.LimCredCtr<>z.LimCredCtr
+						or y.SPersonID<>z.SPersonID
+						or y.CustTypeID<>z.CustTypeID)
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

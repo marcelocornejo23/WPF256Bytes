@@ -20,7 +20,7 @@ namespace BrlDBF
                 string sBase = SQLDBF;
                 string sConn = "Driver={Microsoft dBASE Driver (*.dbf)};DriverID=277;Dbq=" +
                                    System.IO.Path.GetDirectoryName(sBase);
-                string sSelect = "Select cod,vto,vth,cre,lcr From " + sBase;
+                string sSelect = "Select cod,vto,vth,cre,lcr,ven,rub From " + sBase;
                 using (System.Data.Odbc.OdbcConnection dbConn = new System.Data.Odbc.OdbcConnection(sConn))
                 {
                     try
@@ -36,6 +36,8 @@ namespace BrlDBF
                             Entity.VTO = Bdl256.fnHelper.ConvertToInt32(dr["VTO"]);
                             Entity.VTH = Bdl256.fnHelper.ConvertToInt32(dr["VTH"]);
                             Entity.CRE = Bdl256.fnHelper.ConvertToDecimal(dr["CRE"]);
+                            Entity.VEN = Bdl256.fnHelper.ConvertToInt32(dr["VEN"]);
+                            Entity.RUB = Bdl256.fnHelper.ConvertToInt32(dr["RUB"]);
                             Entity.LCR = dr["LCR"].ToString().Trim();
                             oEntities.Add(Entity);
                         }

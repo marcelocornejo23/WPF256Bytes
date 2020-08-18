@@ -41,11 +41,11 @@ namespace SrvDBF
                 #endregion
 
                 //Errors += Process2();
-                Errors += Process6();
+                //Errors += Process6();
                 //Errors += Process5();
                 Errors += Process4();
                 //Errors += Process3();
-                Errors += Process1();
+                //Errors += Process1();
 
 
                 #region Notificar Log Sin Novedades

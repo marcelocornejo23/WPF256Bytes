@@ -13,6 +13,8 @@ namespace EdlDBF
         public int VTH;
         public decimal CRE;
         public string LCR;
+        public int VEN;
+        public int RUB;
     }
 
     public class enUpdFinSql
