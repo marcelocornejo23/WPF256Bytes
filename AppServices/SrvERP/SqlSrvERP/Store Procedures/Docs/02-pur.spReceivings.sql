@@ -1,9 +1,9 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdFromErpReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdFromErpReceivings]
+	OBJECT_ID(N'[pur].[uspUpdFromErpReceivings]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdFromErpReceivings]
 GO
 
-Create Procedure [log].[uspUpdFromErpReceivings]
+Create Procedure [pur].[uspUpdFromErpReceivings]
 (
 	@UserLog varchar(20)
 )
@@ -90,7 +90,8 @@ Begin
 					TClassID=b.PActID,MUnitID=b.PUnitID,CTypeID=case when b.CTypeID=0 then 1
 					when b.CTypeID='A' then 9 when b.CTypeID>5 then b.CTypeID-1 else b.CTypeID end,
 					b.STypeID,b.UTypeID,b.ZTypeID,b.Power,CTempID=case when b.Cold=1 then 2 else 1 end,
-					SNTInf=1,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,PPrice=b.UnitPrice,PPriceDate=b.DateValidity,
+					SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,
+					PPrice=b.UnitPrice,PPriceDate=b.DateValidity,
 					LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 					CreUser=b.UpdUser,CreDate=b.UpdDate
 					From [ERPBosch].[Products].[StockInvDetails] a
@@ -111,7 +112,7 @@ Begin
 				Select a.BatchID,b.Batch,b.Active,b.ProductID,b.GTIN,b.BarCode,
 					b.Troquel,b.VtoDate,b.CreUser,b.CreDate
 				From [ERPBosch].[Products].[StockInvDetails] a
-				Left Outer Join [256SRV].[erp].[vproBatchs] b On a.BatchID=b.BatchID
+				Left Outer Join [256SRV].[pro].[vproBatchs] b On a.BatchID=b.BatchID
 				Left Outer Join [256DRO].[pro].[Batchs] z On a.BatchID=z.BatchID
 				Where z.BatchID is null
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off
@@ -123,10 +124,10 @@ Begin
 						when a.upddate<@DateTop then 7 
 						when d.Serialized=0 then 7 else 3 end,
 					Item=0,b.QtyRem,b.QtyIng,
-					SNTInf=case when c.ProductID is not null then 1 
-						when a.upddate<@DateTop then 0 else d.SNTInf end,
-					Serialized=case when c.ProductID is not null then 1 
-						when a.upddate<@DateTop then 0 else d.Serialized end
+					SNTInf=isnull(case when c.ProductID is not null then 1 
+						when a.upddate<@DateTop then 0 else d.SNTInf end,0),
+					Serialized=isnull(case when c.ProductID is not null then 1 
+						when a.upddate<@DateTop then 0 else d.Serialized end,0)
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='IC'
@@ -134,6 +135,7 @@ Begin
 					Left Outer Join [256DRO].[pro].[Products] d On b.ProductID=d.ProductID
 					Left Outer Join [256DRO].[pur].[ReceivingsDetail] z On a.DocNo=z.DocID
 						and b.ProductID=z.ProductID and b.BatchID=z.BatchID
+					Where z.DocID is null
 					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,
 						c.ProductID,d.SNTInf,d.Serialized,a.upddate
 
@@ -149,8 +151,8 @@ Begin
 					and y.Controlled=0
 
 			Insert Into [256DRO].[pur].[FacTypesEnt]
-				(EntityID,FacTypeID,Active)
-				Select a.SupplierID,a.FacTypeID,1
+				(EntityID,FacTypeID,Active,Description)
+				Select a.SupplierID,a.FacTypeID,1,''
 					From [256DRO].[pur].[Receivings] a
 					Left Outer Join [256DRO].[pur].[FacTypesEnt] b On a.SupplierID=b.EntityID
 						and a.FacTypeID=b.FacTypeID

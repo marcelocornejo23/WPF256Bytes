@@ -1,8 +1,8 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdFromErpInventories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdFromErpInventories]
+	OBJECT_ID(N'[sto].[uspUpdFromErpInventories]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspUpdFromErpInventories]
 GO
-Create Procedure [log].[uspUpdFromErpInventories]
+Create Procedure [sto].[uspUpdFromErpInventories]
 (
 	@UserLog varchar(20)
 )
@@ -49,7 +49,7 @@ Begin
 					TClassID=b.PActID,MUnitID=b.PUnitID,CTypeID=case when b.CTypeID=0 then 1
 					when b.CTypeID='A' then 9 when b.CTypeID>5 then b.CTypeID-1 else b.CTypeID end,
 					b.STypeID,b.UTypeID,b.ZTypeID,b.Power,CTempID=case when b.Cold=1 then 2 else 1 end,
-					SNTInf=1,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,PPrice=b.UnitPrice,PPriceDate=b.DateValidity,
+					SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,PPrice=b.UnitPrice,PPriceDate=b.DateValidity,
 					LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 					CreUser=b.UpdUser,CreDate=b.UpdDate
 					From [ERPBosch].[Products].[StockInvDetails] a
@@ -70,7 +70,7 @@ Begin
 				Select a.BatchID,b.Batch,b.Active,b.ProductID,b.GTIN,b.BarCode,
 					b.Troquel,b.VtoDate,b.CreUser,b.CreDate
 				From [ERPBosch].[Products].[StockInvDetails] a
-				Left Outer Join [256SRV].[erp].[vproBatchs] b On a.BatchID=b.BatchID
+				Left Outer Join [256SRV].[pro].[vproBatchs] b On a.BatchID=b.BatchID
 				Left Outer Join [256DRO].[pro].[Batchs] z On a.BatchID=z.BatchID
 				Where z.BatchID is null
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off

@@ -1,10 +1,12 @@
-﻿Create Schema erp
+﻿Create Schema pro
+GO
+Create Schema sto
 GO
 
 IF EXISTS(SELECT 1 from sys.views where name='vproBatchs' and type='v')
-	DROP VIEW [erp].[vproBatchs]
+	DROP VIEW [pro].[vproBatchs]
 GO
-Create View [erp].[vproBatchs]
+Create View [pro].[vproBatchs]
 As
 	Select a.BatchID,a.ProductID,b.Active,b.Batch,
 		Troquel=case when c.Troquel=0 then '' else convert(char(7),c.Troquel) end,
@@ -26,4 +28,24 @@ As
 	Where z.rn=1 
 	Group By a.BatchID,a.ProductID,b.Active,b.Batch,c.Troquel,substring(a.TraceCode,3,14),
 		substring(a.TraceCode,4,13),a.VtoDate,b.ExpDate,z.CreUser,z.CreDate
+GO
+
+IF EXISTS(SELECT 1 from sys.views where name='vProdItemsIng' and type='v')
+	DROP VIEW [pro].[vProdItemsIng]
+GO
+-- esta vista muestra el primer movimiento de una serie
+Create View [pro].[vProdItemsIng]
+As
+Select z.ItemID,z.Doc,IngID=case when z.Doc='IN' then a.DocNo else b.DocNo end
+From
+(
+	Select a.ItemID,a.Doc,a.DocID,
+		ROW_NUMBER() Over (Partition by a.ItemID order by a.UpdDate) y
+		From [ERPBosch].[Products].[StockItems] a
+		Left Outer Join [ERPBosch].[Products].[ProdItems]  b On a.ItemID=b.ItemID
+		Where a.doc in ('IC','IN')
+) z
+Left Outer Join WS02.ERPBosch.Products.StockInv a On z.DocID=a.DocID
+Left Outer Join WS02.ERPBosch.Purchasing.Receivings b On z.DocID=b.DocID
+Where y=1
 GO
