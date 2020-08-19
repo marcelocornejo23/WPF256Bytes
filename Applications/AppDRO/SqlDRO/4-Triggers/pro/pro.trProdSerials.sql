@@ -9,36 +9,55 @@ IF EXISTS (SELECT * FROM sys.triggers
 	Drop Trigger [pro].[fdProdSerials]
 GO
 
+
 Create Trigger [pro].[fiProdSerials] On [pro].[ProdSerials] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Declare @WareHID tinyint=3 -- SERIALIZACION
+		Update [sto].[SerOrders]
+			Set StdID='',UpdUser=z.CreUser,UpdDate=z.CreDate
+			From [sto].[SerOrders] y,
+			(Select z.DocID,i.CreUser,i.CreDate	
+				From Inserted i
+				Left Outer Join [sto].[SerOrders] z On i.Doc=z.Ing and i.IngID=z.IngID
+					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
+					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
+				Where z.DocID Is Not Null
+				Group By z.DocID,i.CreUser,i.CreDate) z
+			Where y.DocID=z.DocID
 		Insert Into [sto].[SerOrders]
 			(StockID,DocDate,ProductID,BatchID,Ing,IngID,CreDate,CreUser)
-			Select x.StockID,x.CreDate,x.ProductID,x.BatchID,x.Doc,x.IngID,x.CreDate,x.CreUser
-				From 
-				(Select a.Doc,a.IngID,a.StockID,a.ProductID,a.BatchID,a.CreDate,a.CreUser,
-					Row_Number() Over (partition by a.Doc,a.IngID,a.StockID,a.ProductID,a.BatchID order by a.CreDate) RowNum
-					From Inserted a) x
-				Left Outer Join Inserted y On x.Doc=y.Doc and x.IngID=y.IngID and x.StockID=y.StockID
-					and x.ProductID=y.ProductID and x.BatchID=y.BatchID
-				Where x.RowNum=1
-				Group By x.StockID,x.ProductID,x.BatchID,x.Doc,x.IngID,x.CreDate,x.CreUser
+			Select i.StockID,i.CreDate,i.ProductID,i.BatchID,i.Doc,i.IngID,i.CreDate,i.CreUser
+				From Inserted i
+				Left Outer Join [sto].[SerOrders] z On i.Doc=z.Ing and i.IngID=z.IngID
+					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
+					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
+				Where z.DocID Is Null
+				Group By i.StockID,i.ProductID,i.BatchID,i.Doc,i.IngID,i.CreDate,i.CreUser
+		Update [sto].[Movements]	
+			Set Quantity=y.Quantity-z.Quantity
+			From [sto].[Movements] y,
+			(Select Doc=z.DocTyp,z.DocID,Quantity=Sum(i.UnitItem)
+				From Inserted i
+				Left Outer Join [sto].[SerOrders] z On i.Doc=z.Ing and i.IngID=z.IngID
+					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
+					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
+				Group By z.DocTyp,z.DocID) z
+			Where y.Doc=z.Doc and y.DocID=z.DocID
 		Insert Into [sto].[Movements]
 			(UpdDate,StockID,WareHID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
-			Select x.CreDate,x.StockID,@WareHID,x.ProductID,x.BatchID,0,z.DocTyp,z.DocID,x.Doc,x.IngID,Sum(y.UnitItem)*-1
-				From 
-				(Select a.Doc,a.IngID,a.StockID,a.ProductID,a.BatchID,a.CreDate,
-					Row_Number() Over (partition by a.Doc,a.IngID,a.StockID,a.ProductID,a.BatchID order by a.CreDate) RowNum
-					From Inserted a) x
-				Left Outer Join Inserted y On x.Doc=y.Doc and x.IngID=y.IngID and x.StockID=y.StockID
-					and x.ProductID=y.ProductID and x.BatchID=y.BatchID
-				Left Outer Join [sto].[SerOrders] z On z.Ing=y.Doc and z.IngID=y.IngID
-					and z.ProductID=y.ProductID and z.BatchID=y.BatchID
-				Where x.RowNum=1
-				Group By x.CreDate,x.StockID,x.ProductID,x.BatchID,x.Doc,x.IngID,z.DocTyp,z.DocID
+			Select i.CreDate,z.StockID,@WareHID,i.ProductID,i.BatchID,SerialID=0,
+				z.DocTyp,z.DocID,i.Doc,i.IngID,Sum(i.UnitItem)*-1
+				From Inserted i
+				Left Outer Join [sto].[SerOrders] z On i.Doc=z.Ing and i.IngID=z.IngID
+					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
+					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
+				Left Outer Join [sto].[Movements] x On z.DocTyp=x.Doc 
+					and z.DocID=x.DocID and x.SerialID=0
+				Where x.DocID Is Null
+				Group By i.CreDate,z.StockID,i.ProductID,i.BatchID,z.DocTyp,z.DocID,i.Doc,i.IngID
 		Insert Into [sto].[Movements]
 			(UpdDate,StockID,WareHID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
 			Select DateAdd(s,1,i.CreDate),i.StockID,i.WareHID,i.ProductID,
@@ -46,6 +65,7 @@ Begin
 				From Inserted i
 				Left Outer Join [sto].[SerOrders] z On z.Ing=i.Doc and z.IngID=i.IngID
 					and z.ProductID=i.ProductID and z.BatchID=i.BatchID
+					and z.CreUser=i.CreUser and z.CreDate=i.CreDate
 		Update [sto].[InventoriesDetail] 
 			Set QtySer=y.QtySer+z.QtySer
 			From [sto].[InventoriesDetail] y,
@@ -61,6 +81,68 @@ Begin
 			From [pur].[ReceivingsDetail] y,
 			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
 				From Inserted a
+				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
+				Where a.Doc='IC'
+				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
+			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
+				and y.BatchID=z.BatchID			
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Trigger [pro].[fdProdSerials] On [pro].[ProdSerials] For Delete
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		--FALTA CONTROLAR QUE NO SE ELIMINEN SERIES CON MOVIMIENTOS POSTERIORES AL SERIALZADO
+		Delete From [sto].[Movements]
+			Where SerialID In (Select SerialID From Deleted)
+		--elimina movimiento de OS que ya no tengan series
+		Delete From [sto].[Movements] 
+			From [sto].[Movements] y,
+			(Select Doc=z.DocTyp,z.DocID
+				From Deleted d
+				Left Outer Join [sto].[SerOrders] z On d.Doc=z.Ing and d.IngID=z.IngID
+					and d.ProductID=z.ProductID and d.BatchID=z.BatchID
+					and d.CreUser=z.CreUser and d.CreDate=z.CreDate
+				Left Outer Join [sto].[Movements] x On z.DocTyp=x.Doc 
+					and z.DocID=x.DocID and x.SerialID=0
+				Group By z.DocTyp,z.DocID,x.Quantity
+				Having sum(d.UnitItem)*-1=x.Quantity) z
+			Where y.Doc=z.Doc and y.DocID=z.DocID and y.SerialID=0
+		--descuenta unidades del movimiento de OS que siguen teniendo series
+		Update [sto].[Movements]
+			Set Quantity=y.Quantity+z.Quantity
+			From [sto].[Movements] y,
+			(Select Doc=z.DocTyp,z.DocID,Quantity=sum(d.UnitItem)
+				From Deleted d
+				Left Outer Join [sto].[SerOrders] z On d.Doc=z.Ing and d.IngID=z.IngID
+					and d.ProductID=z.ProductID and d.BatchID=z.BatchID
+					and d.CreUser=z.CreUser and d.CreDate=z.CreDate
+				Group By z.DocTyp,z.DocID) z
+			Where y.Doc=z.Doc and y.DocID=z.DocID and y.SerialID=0
+		Update [sto].[InventoriesDetail] 
+			Set QtySer=y.QtySer-z.QtySer
+			From [sto].[InventoriesDetail] y,
+			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
+				From Deleted a
+				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
+				Where a.Doc='IN'
+				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
+			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
+				and y.BatchID=z.BatchID
+		Update [pur].[ReceivingsDetail] 
+			Set QtySer=y.QtySer-z.QtySer
+			From [pur].[ReceivingsDetail] y,
+			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
+				From Deleted a
 				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
 				Where a.Doc='IC'
 				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
@@ -101,37 +183,4 @@ Begin
 End
 GO
 
-Create Trigger [pro].[fdProdSerials] On [pro].[ProdSerials] For Delete
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Begin Try
-		Update [sto].[InventoriesDetail] 
-			Set QtySer=y.QtySer-z.QtySer
-			From [sto].[InventoriesDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
-				From Deleted a
-				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
-				Where a.Doc='IN'
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
-			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
-				and y.BatchID=z.BatchID
-		Update [pur].[ReceivingsDetail] 
-			Set QtySer=y.QtySer-z.QtySer
-			From [pur].[ReceivingsDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
-				From Deleted a
-				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
-				Where a.Doc='IC'
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
-			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
-				and y.BatchID=z.BatchID			
-	End Try
-	Begin Catch
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=0
-		Exec [dbo].[uspErrorLog] @ErrorID Output
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
-	End Catch
-End
-GO
+
