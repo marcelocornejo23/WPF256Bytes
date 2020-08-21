@@ -12,8 +12,8 @@
   DTS:ObjectName="DailyETLMain"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="60"
-  DTS:VersionGUID="{11B60C5F-A0C2-402B-8F17-543EF0F5BE22}">
+  DTS:VersionBuild="62"
+  DTS:VersionGUID="{CFFEA232-F53F-4432-A4B4-EFE82FA8E092}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -10091,11 +10091,11 @@ WITH RESULT SETS
         <NodeLayout
           Size="238,42"
           Id="Package\Calculate ETL Cutoff Time backup"
-          TopLeft="32,134.5" />
+          TopLeft="33,21.5" />
         <NodeLayout
           Size="291,42"
           Id="Package\Ensure Date Dimension includes current year"
-          TopLeft="706.5,136.5" />
+          TopLeft="707.5,23.5" />
         <NodeLayout
           Size="252,42"
           Id="Package\Load City Dimension\Extract Updated City Data to Staging"
@@ -10236,7 +10236,7 @@ WITH RESULT SETS
           PanelSize="263,612"
           Size="198,43"
           Id="Package\Load City Dimension"
-          TopLeft="41.5,246.5" />
+          TopLeft="35.5,127.5" />
         <NodeLayout
           Size="279,42"
           Id="Package\Load Customer Dimension\Extract Updated Customer Data to Staging"
@@ -10387,7 +10387,7 @@ WITH RESULT SETS
           PanelSize="290,613"
           Size="225,43"
           Id="Package\Load Customer Dimension"
-          TopLeft="42,344.5" />
+          TopLeft="36,225.5" />
         <NodeLayout
           Size="280,42"
           Id="Package\Load Employee Dimension\Extract Updated Employee Data to Staging"
@@ -10538,7 +10538,7 @@ WITH RESULT SETS
           PanelSize="291,613"
           Size="226,43"
           Id="Package\Load Employee Dimension"
-          TopLeft="39.5,445.5" />
+          TopLeft="33.5,326.5" />
         <NodeLayout
           Size="284,42"
           Id="Package\Load Movement Fact\Extract Updated Movement Data to Staging"
@@ -10689,7 +10689,7 @@ WITH RESULT SETS
           PanelSize="295,613"
           Size="200,43"
           Id="Package\Load Movement Fact"
-          TopLeft="484.500000000001,240.5" />
+          TopLeft="478.500000000001,121.5" />
         <NodeLayout
           Size="261,42"
           Id="Package\Load Order Fact\Extract Updated Order Data to Staging"
@@ -10840,7 +10840,7 @@ WITH RESULT SETS
           PanelSize="272,613"
           Size="178,43"
           Id="Package\Load Order Fact"
-          TopLeft="700.000000000001,335.5" />
+          TopLeft="694.000000000001,216.5" />
         <NodeLayout
           Size="314,42"
           Id="Package\Load Payment Method Dimension\Extract Updated Payment Method Data to Staging"
@@ -10991,7 +10991,7 @@ WITH RESULT SETS
           PanelSize="325,613"
           Size="260,43"
           Id="Package\Load Payment Method Dimension"
-          TopLeft="44.5,552.5" />
+          TopLeft="38.5,433.5" />
         <NodeLayout
           Size="277,42"
           Id="Package\Load Purchase Fact\Extract Updated Purchase Data to Staging"
@@ -11142,7 +11142,7 @@ WITH RESULT SETS
           PanelSize="288,613"
           Size="193,43"
           Id="Package\Load Purchase Fact"
-          TopLeft="714.000000000001,431.5" />
+          TopLeft="708.000000000001,312.5" />
         <NodeLayout
           Size="254,42"
           Id="Package\Load Sale Fact\Extract Updated Sale Data to Staging"
@@ -11293,7 +11293,7 @@ WITH RESULT SETS
           PanelSize="265,613"
           Size="171,43"
           Id="Package\Load Sale Fact"
-          TopLeft="720.500000000001,536.5" />
+          TopLeft="714.500000000001,417.5" />
         <NodeLayout
           Size="271,42"
           Id="Package\Load Stock Holding Fact\Extract All Stock Holding Data to Staging"
@@ -11444,7 +11444,7 @@ WITH RESULT SETS
           PanelSize="282,613"
           Size="215,43"
           Id="Package\Load Stock Holding Fact"
-          TopLeft="726.000000000001,631.5" />
+          TopLeft="720.000000000001,512.5" />
         <NodeLayout
           Size="286,42"
           Id="Package\Load Stock Item Dimension\Extract Updated Stock Item Data to Staging"
@@ -11595,7 +11595,7 @@ WITH RESULT SETS
           PanelSize="297,613"
           Size="231,43"
           Id="Package\Load Stock Item Dimension"
-          TopLeft="37.5,654.5" />
+          TopLeft="31.5,535.5" />
         <NodeLayout
           Size="273,42"
           Id="Package\Load Supplier Dimension\Extract Updated Supplier Data to Staging"
@@ -11746,7 +11746,7 @@ WITH RESULT SETS
           PanelSize="284,613"
           Size="218,43"
           Id="Package\Load Supplier Dimension"
-          TopLeft="44.000000000001,736.5" />
+          TopLeft="38.000000000001,617.5" />
         <NodeLayout
           Size="289,42"
           Id="Package\Load Transaction Fact\Extract Updated Transaction Data to Staging"
@@ -11897,7 +11897,7 @@ WITH RESULT SETS
           PanelSize="300,613"
           Size="206,43"
           Id="Package\Load Transaction Fact"
-          TopLeft="733.000000000001,707.5" />
+          TopLeft="727.000000000001,588.5" />
         <NodeLayout
           Size="316,42"
           Id="Package\Load Transaction Type Dimension\Extract Updated Transaction Type Data to Staging"
@@ -12048,14 +12048,14 @@ WITH RESULT SETS
           PanelSize="327,613"
           Size="261,43"
           Id="Package\Load Transaction Type Dimension"
-          TopLeft="211.500000000001,826.5" />
+          TopLeft="205.500000000001,707.5" />
         <NodeLayout
           Size="180,42"
           Id="Package\Trim Any Milliseconds"
-          TopLeft="415,134.5" />
+          TopLeft="416,21.5" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
-          TopLeft="270,155.5">
+          TopLeft="271,42.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12077,30 +12077,30 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 1]"
-          TopLeft="852,178.5">
+          TopLeft="853,65.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-711.5,68"
+              EndConnector="-718.5,62"
               Start="0,0"
-              End="-711.5,60.5">
+              End="-718.5,54.5">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,30" />
+                    End="0,27" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,30"
-                    Point2="0,34"
-                    Point3="-4,34" />
+                    Point1="0,27"
+                    Point2="0,31"
+                    Point3="-4,31" />
                   <mssgle:LineSegment
-                    End="-707.5,34" />
+                    End="-714.5,31" />
                   <mssgle:CubicBezierSegment
-                    Point1="-707.5,34"
-                    Point2="-711.5,34"
-                    Point3="-711.5,38" />
+                    Point1="-714.5,31"
+                    Point2="-718.5,31"
+                    Point3="-718.5,35" />
                   <mssgle:LineSegment
-                    End="-711.5,60.5" />
+                    End="-718.5,54.5" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -12111,7 +12111,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 10]"
-          TopLeft="616.500000000001,283.5">
+          TopLeft="610.500000000001,164.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12145,7 +12145,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 11]"
-          TopLeft="789.000000000001,378.5">
+          TopLeft="783.000000000001,259.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12179,7 +12179,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 12]"
-          TopLeft="808.250000000001,474.5">
+          TopLeft="802.250000000001,355.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12201,7 +12201,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 13]"
-          TopLeft="806.000000000001,579.5">
+          TopLeft="800.000000000001,460.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12235,7 +12235,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 14]"
-          TopLeft="834.750000000001,674.5">
+          TopLeft="828.750000000001,555.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12257,7 +12257,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 2]"
-          TopLeft="595,156.5">
+          TopLeft="596,43.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12279,7 +12279,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 3]"
-          TopLeft="140.5,289.5">
+          TopLeft="134.5,170.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12313,7 +12313,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 4]"
-          TopLeft="153.5,387.5">
+          TopLeft="147.5,268.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12335,7 +12335,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 5]"
-          TopLeft="152.5,488.5">
+          TopLeft="146.5,369.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12369,7 +12369,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 6]"
-          TopLeft="174.5,595.5">
+          TopLeft="168.5,476.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12403,7 +12403,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 7]"
-          TopLeft="153.000000000001,697.5">
+          TopLeft="147.000000000001,578.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12425,7 +12425,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 8]"
-          TopLeft="153.000000000001,779.5">
+          TopLeft="147.000000000001,660.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -12459,7 +12459,7 @@ WITH RESULT SETS
         </EdgeLayout>
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint 9]"
-          TopLeft="384.166666666668,826.5">
+          TopLeft="378.166666666668,707.5">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
