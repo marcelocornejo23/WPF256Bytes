@@ -20,9 +20,8 @@ Begin
 					EntityName,LogAgentID,LogAgentName,Address,CityID,PostalCode,
 					AddressNote,Priority,DeliveryPayment,NotDispatch,ColdType,
 					LargeVolumes,Note,StdID,ReEntry,UpdDate,UpdUser)		
-				Select PackID=a.SPackID,CarrierID=case when a.CarrierID=5 then 64
-					when a.CarrierID in (2,58) then 999 when a.CarrierID=3 then 998
-					else a.CarrierID end,
+				Select PackID=a.SPackID,
+					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
 					ServiceTypeID=isnull(c.ServiceTypeID,0),
 					ShipTypeID=case when SUBSTRING(a.packid,1,1)='1' then 1
 						when SUBSTRING(a.packid,1,1)='2' then 2

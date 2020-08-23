@@ -29,9 +29,7 @@ Begin
 				(DocID,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,QtyDev)
 				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID,
-					--3 serializacion, 9 dev ventas, 4 snt ingresos, 6 revision, 7 distribucion
-					WarehID=case when a.SDepID=1 then 3 when a.SDepID=6 then 9 
-						when a.SDepID=15 then 4 when a.SDepID=11 then 6 else 7 end,
+					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
 					SerialID=a.ItemID,a.QtyDev
 					From [ERPBosch].[Purchasing].[DevOrderDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[DevOrders] b On a.DocID=b.DocID

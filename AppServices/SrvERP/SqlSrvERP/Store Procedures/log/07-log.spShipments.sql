@@ -16,25 +16,18 @@ Begin
 		Begin Transaction
 			Insert Into [256DRO].[log].[Shipments]
 				(ERPShipID,CarrierID,CarrierZoneID,DPersonID,DCarrierZoneID,PackID,FilUser,FilDate,UpdUser,UpdDate)
-				Select a.ShipID,CarrierID=case when c.CarrierID=5 then 64
-					when c.CarrierID in (2,58) then 999 when c.CarrierID=3 then 998	else c.CarrierID end,
+				Select a.ShipID,CarrierID=[256SRV].[erp].[ufnGetCarrierID](c.CarrierID),
 					CarrierZoneID=isnull(d.CarrierZoneID,0),a.DelEmplID,
 					DCarrierZoneID=0,PackID=0,a.FilUser,a.FilDate,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Logistics].[Shipments] a
 					Left Outer Join [ERPBosch].[Logistics].[ShipmentDet] b On a.ShipID=b.ShipID
 					Left Outer Join [ERPBosch].[Logistics].[vShipPack] c On b.PackID=c.SPackID
-					Left Outer Join [256DRO].[log].[CarrierZones] d On case when c.CarrierID=5 then 64
-						when c.CarrierID=2 then 999 when c.CarrierID=3 then 998
-						else c.CarrierID end=d.CarrierID and rtrim(d.Name)='GENERAL'
+					Left Outer Join [256DRO].[log].[CarrierZones] d On 
+						[256SRV].[erp].[ufnGetCarrierID](c.CarrierID)=d.CarrierID and rtrim(d.Name)='GENERAL'
 					Left Outer Join [256DRO].[log].[Shipments] z On a.ShipID=z.ERPShipID
-						and case when c.CarrierID=5 then 64
-								when c.CarrierID in (2,58) then 999 when c.CarrierID=3 then 998
-								else c.CarrierID end=z.CarrierID
+						and [256SRV].[erp].[ufnGetCarrierID](c.CarrierID)=z.CarrierID
 					Where z.ShipID is null
-					and case when c.CarrierID=5 then 64
-							when c.CarrierID in (2,58) then 999 
-							when c.CarrierID=3 then 998
-							else c.CarrierID end is not null
+						and [256SRV].[erp].[ufnGetCarrierID](c.CarrierID) is not null
 					Group By a.ShipID,c.CarrierID,d.CarrierZoneID,a.DelEmplID,
 						a.FilUser,a.FilDate,a.UpdUser,a.UpdDate
 
@@ -49,10 +42,7 @@ Begin
 					Left Outer Join [256DRO].[log].[PackagesBoxes] x On b.PackID=x.PackID
 					Left Outer Join [256DRO].[log].[Packages] w On x.PackID=w.PackID
 					Left Outer Join [256DRO].[log].[Shipments] y On a.ShipID=y.ERPShipID
-						and case when c.CarrierID=5 then 64
-								when c.CarrierID in (2,58) then 999 
-								when c.CarrierID=3 then 998
-								else c.CarrierID end=y.CarrierID
+						and [256SRV].[erp].[ufnGetCarrierID](c.CarrierID)=y.CarrierID
 					Left Outer Join [256DRO].[log].[ShipmentsBoxes] z On y.ShipID=z.ShipID
 						and str(w.ShipTypeID,1)+
 							Right('000000000'+Convert(varchar(9),x.PackID),9)+

@@ -67,6 +67,7 @@
     <Folder Include="Views" />
     <Folder Include="Store Procedures\Docs" />
     <Folder Include="Docs" />
+    <Folder Include="Helpers" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -88,6 +89,11 @@
     <None Include="Scripts\05-purDevOrders.sql" />
     <None Include="Scripts\00-CorreccionesERP.sql" />
     <None Include="Scripts\03-proProdSerial.sql" />
+    <None Include="Helpers\erp.ufnGetWarehID.sql" />
+    <None Include="Helpers\erp.ufnGetCarrierID.sql" />
+    <None Include="Helpers\erp.ufnGetEventTypeID.sql" />
+    <None Include="Store Procedures\Docs\05-pur.spDevolutions.sql" />
+    <None Include="Scripts\06-purDevolutions.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

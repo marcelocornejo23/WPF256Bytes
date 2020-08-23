@@ -120,12 +120,12 @@ Begin
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off
 
 			Insert Into [256DRO].[pur].[ReceivingsDetail]
-				(DocID,ProductID,BatchID,WarehID,Item,QtyRem,QtyIng,SNTInf,Serialized)
+				(DocID,ProductID,BatchID,WarehID,QtyRem,QtyIng,SNTInf,Serialized)
 				Select a.DocNo,b.ProductID,b.BatchID,
 					WarehID=case when c.ProductID is not null then 3 
 						when a.upddate<@DateTop then 7 
 						when d.Serialized=0 then 7 else 3 end,
-					Item=0,b.QtyRem,b.QtyIng,
+					b.QtyRem,b.QtyIng,
 					SNTInf=isnull(case when c.ProductID is not null then 1 
 						when a.upddate<@DateTop then 0 else d.SNTInf end,0),
 					Serialized=isnull(case when c.ProductID is not null then 1 

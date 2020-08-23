@@ -1,0 +1,81 @@
+﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[log].[uspUpdFromErpPurDevolutions]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [log].[uspUpdFromErpPurDevolutions]
+GO
+
+Create Procedure [log].[uspUpdFromErpPurDevolutions]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Declare @DateTop char(8)='20170301'
+			Set Identity_Insert [256DRO].[pur].[Devolutions] On
+			Insert Into [256DRO].[pur].[Devolutions]
+				(DocID,DocPto,DocNum,StockID,WarehID,DocDate,EventTypeID,
+					SupplierID,LogAgentID,Priority,NotDispatch,
+					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,
+					ShipID,ShipDate,Cai,Note,CreUser,CreDate)
+				Select DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,
+					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),a.DocDate,
+					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
+					a.SupplierID,a.LogAgentID,Priority=3,
+					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
+					ColdType=case when a.Cold=0 then 1 else 2 end,LargeVolumes=0,
+					FixCarrier=0,CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					PackID=a.SPackID,ShipID=isnull(b.ShipID,0),ShipDate=b.UpdDate,
+					Cai='',a.Note,a.UpdUser,a.UpdDate
+					From [ERPBosch].[Purchasing].[Devolutions] a
+					Left Outer Join [256DRO].[log].[Shipments] b On a.ShipID=b.ERPShipID
+						and [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
+					Left Outer Join [256DRO].[pur].[Devolutions] z On a.DocNo=z.DocID
+					Where z.DocID is null
+			Set Identity_Insert [256DRO].[pur].[Devolutions] Off
+			Insert Into [256DRO].[pur].[DevolutionsDetail]
+				(DocID,PackID,ProductID,BatchID,WarehID,
+					SerialID,Quantity,SNTInf,OrdID)
+				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,
+					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
+					SerialID=a.ItemID,Quantity=a.QtyDev,
+					SNTInf=isnull(case when c.ProductID is not null then 1 
+						when b.upddate<@DateTop then 0 else d.SNTInf end,0),
+					OrdID=isnull(e.OrdID,0)
+					From [ERPBosch].[Purchasing].[DevolutionDetails] a
+					Left Outer Join [ERPBosch].[Purchasing].[Devolutions] b On a.DocID=b.DocID
+					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='DC'
+						and a.DocID=c.DocID and a.ProductID=c.ProductID and a.BatchID=c.BatchID
+					Left Outer Join [256DRO].[pro].[Products] d On a.ProductID=d.ProductID
+					Left Outer Join [ERPBosch].[Purchasing].[DevOrdCancel] e On a.DocID=e.DocID
+						and a.ProductID=e.ProductID and a.BatchID=e.BatchID
+					Left Outer Join [256DRO].[pur].[DevolutionsDetail] z On b.DocNo=z.DocID
+						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
+						and a.ItemID=z.SerialID
+					Where z.DocID is null
+			Update [256DRO].[pur].[Devolutions]
+				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				From [256DRO].[pur].[DevOrders] y,
+				(Select b.DocID,StdID=a.State,
+					StdNote=case when a.State='A' then a.AnnNote else '' end,
+					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
+					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end
+					From [ERPBosch].[Purchasing].[Devolutions] a
+					Left Outer Join [256DRO].[pur].[Devolutions] b On a.DocNo=b.DocID
+					Where b.StdID<>a.State and a.State='A') z
+				Where y.DocID=z.DocID
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
