@@ -16,10 +16,10 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[pro].[ProdSerials] On
 			Insert Into [256DRO].[pro].[ProdSerials]
-				(SerialID,Active,ProductID,BatchID,StockID,WareHID,Doc,IngID,
+				(SerialID,Active,ProductID,BatchID,StockID,WarehID,Doc,IngID,
 					SerieLength,TraceCode,LabelCode,PackID,SNTInf,CreUser,CreDate)
 				Select a.ItemID,a.Active,a.ProductID,a.BatchID,a.StockID,
-					WareHID=case when c.SNTInf=1 then 4 else 7 end,
+					WarehID=case when c.SNTInf=1 then 4 else 7 end,
 					b.Doc,b.IngID,SerieLength=len(rtrim(substring(a.TraceCode,19,len(a.TraceCode)-18))),
 					a.TraceCode,case when a.LabelCode='' then a.TraceCode else a.LabelCode end,a.PackID,
 					SNTInf=a.Anmat,CreUser=a.printuser,CreDate=a.printdate
@@ -31,7 +31,7 @@ Begin
 					Where b.Doc='IC' and z.SerialID is null
 				Union
 				Select a.ItemID,a.Active,a.ProductID,a.BatchID,a.StockID,
-					WareHID=case when c.SNTInf=1 then 4 else 7 end,
+					WarehID=case when c.SNTInf=1 then 4 else 7 end,
 					b.Doc,b.IngID,SerieLength=len(rtrim(substring(a.TraceCode,19,len(a.TraceCode)-18))),
 					a.TraceCode,case when a.LabelCode='' then a.TraceCode else a.LabelCode end,a.PackID,
 					SNTInf=a.Anmat,CreUser=a.printuser,CreDate=a.printdate

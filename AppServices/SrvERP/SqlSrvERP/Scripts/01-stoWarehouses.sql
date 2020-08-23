@@ -19,7 +19,7 @@ CREATE TABLE [sto].[Warehouses](
 	[CreDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.Warehouses] PRIMARY KEY CLUSTERED 
-([WareHID] ASC
+([WarehID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sto.Warehouses_ColName] UNIQUE NONCLUSTERED 
@@ -333,36 +333,36 @@ If @@ROWCOUNT>0
 	DBCC CHECKIDENT ('[sto].[WareHouses]', RESEED, 0);
 Set Identity_Insert [sto].[WareHouses] On
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (01,'CONTROL INGRESOS','WStoCon',12)
+	(WarehID,Name,ColName,OrdNum) values (01,'CONTROL INGRESOS','WStoCon',12)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (02,'ETIQUETADO','WStoEti',13)
+	(WarehID,Name,ColName,OrdNum) values (02,'ETIQUETADO','WStoEti',13)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (03,'SERIALIZACION','WStoSer',14)
+	(WarehID,Name,ColName,OrdNum) values (03,'SERIALIZACION','WStoSer',14)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (04,'SNT INGRESOS','WStoSnt',3)
+	(WarehID,Name,ColName,OrdNum) values (04,'SNT INGRESOS','WStoSnt',3)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (05,'REPOSICION','WStoRep',6)
+	(WarehID,Name,ColName,OrdNum) values (05,'REPOSICION','WStoRep',6)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (06,'REVISION','WStoRev',7)
+	(WarehID,Name,ColName,OrdNum) values (06,'REVISION','WStoRev',7)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (07,'DISTRIBUCION','WStoMan',1)
+	(WarehID,Name,ColName,OrdNum) values (07,'DISTRIBUCION','WStoMan',1)
 --Insert Into [sto].[WareHouses]
---	(WareHID,Name,ColName,OrdNum) values (08,'AUTOMATICO','WStoAut',2)
+--	(WarehID,Name,ColName,OrdNum) values (08,'AUTOMATICO','WStoAut',2)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (09,'DEV.VENTAS','WRetDev',5)
+	(WarehID,Name,ColName,OrdNum) values (09,'DEV.VENTAS','WRetDev',5)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (10,'SNT.DEV.VTAS','WRetSnv',10)
+	(WarehID,Name,ColName,OrdNum) values (10,'SNT.DEV.VTAS','WRetSnv',10)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (11,'DEV.COMPRAS','WRetDec',4)
+	(WarehID,Name,ColName,OrdNum) values (11,'DEV.COMPRAS','WRetDec',4)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (12,'DESTRUCCION','WRetDes',8)
+	(WarehID,Name,ColName,OrdNum) values (12,'DESTRUCCION','WRetDes',8)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (13,'FALTANTES','WRetFal',9)
+	(WarehID,Name,ColName,OrdNum) values (13,'FALTANTES','WRetFal',9)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (14,'INGRESOS RETENIDOS','WRetIng',15)
+	(WarehID,Name,ColName,OrdNum) values (14,'INGRESOS RETENIDOS','WRetIng',15)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (15,'DEV.VTA. RECHAZADOS','WRetRdv',16)
+	(WarehID,Name,ColName,OrdNum) values (15,'DEV.VTA. RECHAZADOS','WRetRdv',16)
 Insert Into [sto].[WareHouses]
-	(WareHID,Name,ColName,OrdNum) values (16,'SNT RECHAZADOS','WRetSnt',11)
+	(WarehID,Name,ColName,OrdNum) values (16,'SNT RECHAZADOS','WRetSnt',11)
 Set Identity_Insert [sto].[WareHouses] Off
 GO

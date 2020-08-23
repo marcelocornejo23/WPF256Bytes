@@ -42,7 +42,7 @@ CREATE TABLE [sto].[Transactions](
 	[Doc] [gen].[Doc] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WarehID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL Default(0),
@@ -82,7 +82,7 @@ ALTER TABLE [sto].[Transactions]
 GO
 
 CREATE NONCLUSTERED INDEX IX_stoTransactions_ID_PERIOD_COLUMNS   
-   ON his.stoTransactions (ValidFrom, ValidTo, Doc, DocID, StockID, WareHID, ProductID, BatchID, SerialID, Ing, IngID);   
+   ON his.stoTransactions (ValidFrom, ValidTo, Doc, DocID, StockID, WarehID, ProductID, BatchID, SerialID, Ing, IngID);   
 GO
 
 IF EXISTS (SELECT * FROM sys.triggers 

@@ -13,7 +13,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Declare @WareHIDC tinyint=1 -- CONTROL DE INGRESOS
+			Declare @WarehIDC tinyint=1 -- CONTROL DE INGRESOS
 			Set Identity_Insert [256DRO].[sto].[Inventories] On
 			Insert Into [256DRO].[sto].[Inventories]
 				(DocID,DocDate,StockID,StdID,LaboratoryID,
@@ -76,8 +76,8 @@ Begin
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off
 
 			Insert Into [256DRO].[sto].[InventoriesDetail]
-				(DocID,ProductID,BatchID,WareHID,QtyInv,QtySer,SNTInf,Serialized)
-				Select DocID=b.DocNo,a.ProductID,a.BatchID,@WareHIDC,a.Quantity,0,1,1
+				(DocID,ProductID,BatchID,WarehID,QtyInv,QtySer,SNTInf,Serialized)
+				Select DocID=b.DocNo,a.ProductID,a.BatchID,@WarehIDC,a.Quantity,0,1,1
 					From [ERPBosch].[Products].[StockInvDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockInv] b On a.DocID=b.DocID
 					Left Outer Join [256DRO].[pro].[Products] c On a.ProductID=c.ProductID
