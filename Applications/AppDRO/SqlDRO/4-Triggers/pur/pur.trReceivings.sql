@@ -25,10 +25,6 @@ Begin
 			(Select docid From Deleted)	
 		Delete From [sal].[SegOrders] Where DocID In
 			(Select docid From Deleted)		
-		Delete From [sto].[Transactions] Where Doc='IN' and DocID In 
-			(Select docid From Deleted)
-		Delete From [sto].[Transactions] Where Doc='CI' and Ing='IN' and IngID In 
-			(Select docid From Deleted)			
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
