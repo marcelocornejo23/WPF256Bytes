@@ -92,7 +92,7 @@ CREATE TABLE [pur].[ReceivingsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[QtyRem] [int] NOT NULL,
 	[QtyIng] [int] NOT NULL,

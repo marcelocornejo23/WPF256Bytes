@@ -42,7 +42,7 @@ CREATE TABLE [pur].[DevOrders](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('OD'),
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL default(11),
+	[WarehID] [sto].[WarehID] NOT NULL default(11),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[DOrdTypeID] [pur].[DOrdTypeID] NOT NULL,
@@ -96,14 +96,14 @@ CREATE TABLE [pur].[DevOrdersDetail](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[QtyDev] [int] NOT NULL,
 	[QtyDes] [int] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DevOrdersDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WareHID] ASC, [SerialID] ASC)
+	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.DevOrdersDetail] UNIQUE NONCLUSTERED 
@@ -129,7 +129,7 @@ ALTER TABLE [pur].[DevOrdersDetail]
 GO
 
 CREATE NONCLUSTERED INDEX IX_purDevOrdersDetail_ID_PERIOD_COLUMNS   
-   ON his.purDevOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WareHID, SerialID);   
+   ON his.purDevOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
 GO
 
 CREATE TABLE [pur].[DevOrdersCancel](

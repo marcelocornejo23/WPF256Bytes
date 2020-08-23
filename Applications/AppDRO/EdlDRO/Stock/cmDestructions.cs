@@ -37,10 +37,10 @@ namespace EdlDRO
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
 
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public DateTime DocDate
         {
@@ -241,7 +241,7 @@ namespace EdlDRO
             get
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WareHID.ToString() + "*" + SerialID.ToString();
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
         #endregion

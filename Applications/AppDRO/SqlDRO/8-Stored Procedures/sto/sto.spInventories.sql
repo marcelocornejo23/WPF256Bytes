@@ -30,7 +30,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,a.WareHID,
+		Select a.DocID,a.Item,a.ProductID,a.WarehID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
 			a.QtyInv,a.QtySer,
@@ -70,13 +70,13 @@ Begin
 			Delete From [sto].[InventoriesDetail] 
 				Where DocID=@DocID
 			Insert Into [sto].[InventoriesDetail]
-				(DocID,WareHID,Item,ProductID,BatchID,QtyInv,QtySer,
+				(DocID,WarehID,Item,ProductID,BatchID,QtyInv,QtySer,
 					SNTInf,Serialized,Labelled)
-				Select @DocID,x.WareHID,x.Item,
+				Select @DocID,x.WarehID,x.Item,
 					x.ProductID,x.BatchID,x.QtyInv,x.QtySer,
 					x.SNTInf,x.Serialized,x.Labelled
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (WareHID int,Item int,ProductID int,
+					With (WarehID int,Item int,ProductID int,
 						BatchID int,QtyInv int,QtySer int,
 						SNTInf bit,Serialized bit,Labelled bit) x
 			Set @Flag=@@Rowcount

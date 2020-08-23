@@ -118,7 +118,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vStockSerialsMov' and type='v')
 GO
 Create View [sto].[vStockSerialsMov]
 As
-	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WareHID,a.SerialID,
+	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,a.SerialID,
 		StockName=isnull(b.Name,''),WareHName=isnull(c.Name,''),
 		UnitItem=a.Quantity,d.TraceCode,d.LabelCode,d.ProductID,d.BatchID,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
@@ -215,7 +215,7 @@ As
 		else '' end
 	From [sto].[Movements] a
 	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
-	Left Outer Join [sto].[WareHouses] c On a.WareHID=c.WareHID
+	Left Outer Join [sto].[Warehouses] c On a.WarehID=c.WarehID
 	Left Outer Join [pro].[ProdSerials] d On a.SerialID=d.SerialID
 	Left Outer Join [pro].[Products] e On d.ProductID=e.ProductID
 	Left Outer Join [pro].[Batchs] f On d.BatchID=f.BatchID
@@ -296,7 +296,7 @@ GO
 Create Procedure [sto].[uspRepStockSerialsAct]
 (
 	@ProductID int,@BatchID int,
-	@StockID tinyint,@WareHID tinyint,
+	@StockID tinyint,@WarehID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
 	@GroupID tinyint,
@@ -309,7 +309,7 @@ Begin
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			a.BatchID,BatchName=isnull(c.Batch,''),VtoDate=c.VtoDate,
 			a.StockID,StockName=isnull(d.Name,''),
-			a.WareHID,WareHName=isnull(e.Name,''),
+			a.WarehID,WareHName=isnull(e.Name,''),
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
@@ -318,7 +318,7 @@ Begin
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 			Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-			Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+			Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 			Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
 			Left Outer Join [alf].[Drugs] g On b.DrugID=g.DrugID
 			Left Outer Join [pro].[ProductTypes] h On b.PTypeID=h.PTypeID
@@ -327,7 +327,7 @@ Begin
 				and (@ProductID=0 or @ProductID=a.ProductID)
 				and (@BatchID=0 or @BatchID=a.BatchID)
 				and (@StockID=0 or @StockID=a.StockID)
-				and (@WareHID=0 or @WareHID=a.WareHID)
+				and (@WarehID=0 or @WarehID=a.WarehID)
 				and (@LaboratoryID=0 or @LaboratoryID=b.LaboratoryID or (@LaboratoryID=10000 and f.Name Is Null))
 				and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 				and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))

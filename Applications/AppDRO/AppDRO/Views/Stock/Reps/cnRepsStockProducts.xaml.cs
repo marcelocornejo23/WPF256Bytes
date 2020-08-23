@@ -54,13 +54,13 @@ namespace AppDRO
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
                         StockID.Visibility = Visibility.Visible;
-                        WareHID.Visibility = Visibility.Visible;
+                        WarehID.Visibility = Visibility.Visible;
                         DateIni.Visibility = Visibility.Collapsed;
                         DateEnd.Visibility = Visibility.Collapsed;
                         ProductID.IsEnabled = true;
                         BatchID.IsEnabled = true;
                         StockID.IsEnabled = true;
-                        WareHID.IsEnabled = true;
+                        WarehID.IsEnabled = true;
                         LaboratoryID.IsEnabled = true;
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
@@ -75,13 +75,13 @@ namespace AppDRO
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
                         StockID.Visibility = Visibility.Visible;
-                        WareHID.Visibility = Visibility.Collapsed;
+                        WarehID.Visibility = Visibility.Collapsed;
                         DateIni.Visibility = Visibility.Visible;
                         DateEnd.Visibility = Visibility.Visible;
                         ProductID.IsEnabled = true;
                         BatchID.IsEnabled = true;
                         StockID.IsEnabled = true;
-                        WareHID.IsEnabled = false;
+                        WarehID.IsEnabled = false;
                         LaboratoryID.IsEnabled = false;
                         DrugID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
@@ -92,13 +92,13 @@ namespace AppDRO
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
                         StockID.Visibility = Visibility.Visible;
-                        WareHID.Visibility = Visibility.Visible;
+                        WarehID.Visibility = Visibility.Visible;
                         DateIni.Visibility = Visibility.Collapsed;
                         DateEnd.Visibility = Visibility.Collapsed;
                         ProductID.IsEnabled = true;
                         BatchID.IsEnabled = true;
                         StockID.IsEnabled = true;
-                        WareHID.IsEnabled = true;
+                        WarehID.IsEnabled = true;
                         LaboratoryID.IsEnabled = true;
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
@@ -109,13 +109,13 @@ namespace AppDRO
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
                         StockID.Visibility = Visibility.Visible;
-                        WareHID.Visibility = Visibility.Collapsed;
+                        WarehID.Visibility = Visibility.Collapsed;
                         DateIni.Visibility = Visibility.Visible;
                         DateEnd.Visibility = Visibility.Visible;
                         ProductID.IsEnabled = true;
                         BatchID.IsEnabled = true;
                         StockID.IsEnabled = true;
-                        WareHID.IsEnabled = false;
+                        WarehID.IsEnabled = false;
                         LaboratoryID.IsEnabled = true;
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
@@ -169,23 +169,23 @@ namespace AppDRO
                             case 0:
                                 #region StockUniPro
                                 List<EdlDRO.rpStockUniPro> oCol0 = oBiz.RepStocksUniWPro(obj.Report, obj.Detail, obj.Filter,
-                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
+                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID,
                                     obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
-                                var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                 switch (obj.Orders)
                                 {
                                     case 1:
-                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                         break;
                                     case 2:
-                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                         break;
                                     case 3:
-                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                         break;
                                 }
@@ -221,23 +221,23 @@ namespace AppDRO
                             case 1:
                                 #region StockUniExp
                                 List<EdlDRO.rpStockUniExp> oCol1 = oBiz.RepStocksUniWExp(obj.Report, obj.Detail, obj.Filter,
-                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
+                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID,
                                     obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
-                                var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x=>x.ExpDate);
                                 switch (obj.Orders)
                                 {
                                     case 1:
-                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 2:
-                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 3:
-                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                 }
@@ -273,23 +273,23 @@ namespace AppDRO
                             case 2:
                                 #region StockUniBat
                                 List<EdlDRO.rpStockUniBat> oCol2 = oBiz.RepStocksUniWBat(obj.Report, obj.Detail, obj.Filter,
-                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
+                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID,
                                     obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
-                                var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                 switch (obj.Orders)
                                 {
                                     case 1:
-                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 2:
-                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 3:
-                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                 }
@@ -331,23 +331,23 @@ namespace AppDRO
                             case 0:
                                 #region StockValPro
                                 List<EdlDRO.rpStockValPro> oCol0 = oBiz.RepStocksValWPro(obj.Report, obj.Detail, obj.Filter,
-                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
+                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID,
                                     obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
-                                var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                 switch (obj.Orders)
                                 {
                                     case 1:
-                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                         break;
                                     case 2:
-                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                         break;
                                     case 3:
-                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail);
                                         break;
                                 }
@@ -385,23 +385,23 @@ namespace AppDRO
                             case 1:
                                 #region StockValExp
                                 List<EdlDRO.rpStockValExp> oCol1 = oBiz.RepStocksValWExp(obj.Report, obj.Detail, obj.Filter,
-                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
+                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID,
                                     obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
-                                var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                 switch (obj.Orders)
                                 {
                                     case 1:
-                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 2:
-                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 3:
-                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                 }
@@ -440,23 +440,23 @@ namespace AppDRO
                             case 2:
                                 #region StockValBat
                                 List<EdlDRO.rpStockValBat> oCol2 = oBiz.RepStocksValWBat(obj.Report, obj.Detail, obj.Filter,
-                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID,
+                                    obj.ProductID, obj.BatchID, obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID,
                                     obj.PTypeID, obj.CTempID, obj.GroupID, obj.DateIni, obj.DateEnd,
                                     Wpf256.bcApplication._UserLog);
-                                var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                var SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                 switch (obj.Orders)
                                 {
                                     case 1:
-                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 2:
-                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                     case 3:
-                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                        SortedList2 = oCol2.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                             ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                         break;
                                 }

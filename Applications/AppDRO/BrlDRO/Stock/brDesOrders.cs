@@ -28,7 +28,7 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
                     oEntity.DocCauseID = Bdl256.fnHelper.ConvertToInt32(dr["DocCauseID"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
@@ -82,7 +82,7 @@ namespace BrlDRO
                     oEntity.ExpDate = Bdl256.fnHelper.ConvertToYYMM(oEntity.VtoDate);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
                     oEntity.TraceCode = dr["TraceCode"].ToString().Trim();

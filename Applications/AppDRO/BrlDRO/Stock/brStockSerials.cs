@@ -11,7 +11,7 @@ namespace BrlDRO
     {
         #region RepStockSerialsAct
         public List<EdlDRO.rpStockSerialAct> RepStockSerialsAct(int ProductID, int BatchID,
-                int StockID, int WareHID, int LaboratoryID, int DrugID,
+                int StockID, int WarehID, int LaboratoryID, int DrugID,
                 int PTypeID, int CTempID, int GroupID,
                 string UserLog)
         {
@@ -19,7 +19,7 @@ namespace BrlDRO
             try
             {
                 DalDRO.daStockSerials oDal = new DalDRO.daStockSerials();
-                DataTable dt = oDal.RepStockSerialsAct(ProductID, BatchID, StockID, WareHID,
+                DataTable dt = oDal.RepStockSerialsAct(ProductID, BatchID, StockID, WarehID,
                     LaboratoryID, DrugID, PTypeID, CTempID, GroupID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -35,7 +35,7 @@ namespace BrlDRO
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDD_MM_YY(dr["VtoDate"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
@@ -78,7 +78,7 @@ namespace BrlDRO
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDD_MM_YY(dr["VtoDate"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocTip = dr["DocTip"].ToString().Trim();
@@ -127,7 +127,7 @@ namespace BrlDRO
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDD_MM_YY(dr["VtoDate"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocTip = dr["DocTip"].ToString().Trim();

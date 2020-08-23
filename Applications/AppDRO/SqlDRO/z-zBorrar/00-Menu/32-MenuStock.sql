@@ -53,7 +53,7 @@ Insert Into dbo.Menu
 	Values (32,21,'Tipos de Stock','AppDRO','ucCrud','cnCrudStocks','Crud','Varios')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (32,22,'Depositos','AppDRO','ucCrud','cnCrudWareHouses','Crud','Varios')
+	Values (32,22,'Depositos','AppDRO','ucCrud','cnCrudWarehouses','Crud','Varios')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (32,23,'Reportes de Faltantes','AppDRO','ucReps','cnRepsProdLosses','Report','Varios')

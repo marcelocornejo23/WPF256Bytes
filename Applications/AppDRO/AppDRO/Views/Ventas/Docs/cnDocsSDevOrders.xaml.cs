@@ -47,7 +47,7 @@ namespace AppDRO
                 Wpf256.InpcHelper.ResetProperties(def);
                 def.DocTyp="PD";
                 def.StockID = 1;
-                //def.WareHID = 11;
+                //def.WarehID = 11;
                 //def.DocDate = DateTime.Now;
                 _oNewContext = def;
             }

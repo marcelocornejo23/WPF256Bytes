@@ -8,7 +8,7 @@ CREATE TABLE [sto].[Incomes](
 	[DocTyp] [gen].[DocTyp] NOT NULL default('CI'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL default(1),
+	[WarehID] [sto].[WarehID] NOT NULL default(1),
 	[Ing] [gen].[Doc] NOT NULL,
 	[IngID] [gen].[DocID] NOT NULL,
 	[StdID] [gen].[StdID],

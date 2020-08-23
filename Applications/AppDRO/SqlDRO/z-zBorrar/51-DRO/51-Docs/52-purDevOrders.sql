@@ -31,9 +31,9 @@ Set Identity_Insert pur.DevOrders Off
 GO
 
 Insert Into pur.DevOrdersDetail
-	(DocID,ProductID,BatchID,SerialID,WareHID,QtyDev,QtyDes)
+	(DocID,ProductID,BatchID,SerialID,WarehID,QtyDev,QtyDes)
 	Select DocID=b.DocNo,a.ProductID,a.BatchID,SerialID=a.ItemID,
-		WareHID=case when a.SDepID=6 then 9 
+		WarehID=case when a.SDepID=6 then 9 
 			when a.SDepID=11 then 6
 			when a.SDepID=1 then 1 else 7 end,
 		a.QtyDev,a.QtyDes

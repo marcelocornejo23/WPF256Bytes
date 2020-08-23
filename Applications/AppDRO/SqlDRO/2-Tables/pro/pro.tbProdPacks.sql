@@ -46,7 +46,7 @@ CREATE TABLE [pro].[ProdPacks](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,	
-	[WareHID] [sto].[WareHID] NOT NULL,	
+	[WarehID] [sto].[WarehID] NOT NULL,	
 	[LabelCode] [pro].[LabelCode] NOT NULL,	
 	[UnitPack] [pro].[UnitPack] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],

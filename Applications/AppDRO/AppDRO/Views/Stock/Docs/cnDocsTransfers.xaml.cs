@@ -109,15 +109,15 @@ namespace AppDRO
             EdlDRO.dgTransfersDetail obj = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             if (obj.BatchID == 0)
             {
-                obj.WareHID = 0;
+                obj.WarehID = 0;
                 obj.WareHName = "";
                 obj.Quantity = 0;
             }
         }
-        private void WareHID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.dgTransfersDetail obj = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            if (obj.WareHID == 0)
+            if (obj.WarehID == 0)
             {
                 obj.Quantity = 0;
             }

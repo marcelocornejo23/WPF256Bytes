@@ -34,7 +34,7 @@
         <my:ccCboStocks Grid.Row="2" x:Name="StockID" 
             Key="Stock:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <my:ccCboWareHouses Grid.Row="3" x:Name="WareHID" 
+        <my:ccCboWarehouses Grid.Row="3" x:Name="WarehID" 
             Key="Deposito:" valBinding="true" valWidth="250"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboLaboratories Grid.Row="4" x:Name="LaboratoryID" 

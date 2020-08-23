@@ -5,24 +5,24 @@ using System.Text;
 
 namespace EdlDRO
 {
-    public class enWareHouses
+    public class enWarehouses
     {
-        public int WareHID { get; set; }
+        public int WarehID { get; set; }
         public string Name { get; set; }
         public int OrdNum { get; set; }
         public int QtyDisp { get; set; }
     }
 
-    public class cmWareHouses : Edl256.cmCRUD
+    public class cmWarehouses : Edl256.cmCRUD
     {
         private int _warehid;
         private string _name;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public string Name
         {

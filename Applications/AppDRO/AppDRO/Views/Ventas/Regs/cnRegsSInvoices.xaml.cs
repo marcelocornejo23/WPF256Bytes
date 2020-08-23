@@ -263,15 +263,15 @@ namespace AppDRO
             }
             else
             {
-                obj.WareHID = 0;
+                obj.WarehID = 0;
                 obj.WareHName = "";
                 obj.Quantity = 0;
             }
         }
-        private void WareHID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            if (obj.WareHID == 0)
+            if (obj.WarehID == 0)
             {
                 obj.Quantity = 0;
             }

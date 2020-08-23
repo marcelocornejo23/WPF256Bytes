@@ -86,7 +86,7 @@ namespace BrlDRO.Compras
                 {
                     EdlDRO.Compras.dgReceivingDetail oEntity = new EdlDRO.Compras.dgReceivingDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();

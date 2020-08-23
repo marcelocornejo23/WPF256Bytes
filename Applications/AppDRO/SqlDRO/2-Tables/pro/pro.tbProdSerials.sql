@@ -25,7 +25,7 @@ CREATE TABLE [pro].[ProdSerials](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,	
-	[WareHID] [sto].[WareHID] NOT NULL,	
+	[WarehID] [sto].[WarehID] NOT NULL,	
 	[Doc] [gen].[Doc] NOT NULL,
 	[IngID] [gen].[DocID] NOT NULL,	
 	[SerieLength] [tinyint] NOT NULL,

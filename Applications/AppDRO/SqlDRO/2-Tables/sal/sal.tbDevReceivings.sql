@@ -91,7 +91,7 @@ CREATE TABLE [sal].[DevReceivingsDetail](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[QtyIng] [int] NOT NULL,
 	[QtyRdv] [int] NOT NULL,
 	[QtySnv] [int] NOT NULL,

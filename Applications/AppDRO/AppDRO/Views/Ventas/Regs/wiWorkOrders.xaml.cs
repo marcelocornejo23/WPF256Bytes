@@ -43,7 +43,7 @@ namespace AppDRO
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             //EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            //if (obj.WareHID == 0)
+            //if (obj.WarehID == 0)
             //{
             //    obj.Quantity = 0;
             //}

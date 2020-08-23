@@ -49,7 +49,7 @@ namespace AppDRO
                 def.DocTyp = "IC";
                 def.EventTypeID = 2;
                 def.StockID = 1;
-                //def.WareHID = 1;
+                //def.WarehID = 1;
                 def.DocDate = DateTime.Now;
                 def.Priority = 3;
                 def.RemLet = "R";

@@ -22,7 +22,7 @@ namespace BrlDRO
                 {
                     EdlDRO.dgDocSerie oEntity = new EdlDRO.dgDocSerie();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.PackCode = dr["PackCode"].ToString().Trim();

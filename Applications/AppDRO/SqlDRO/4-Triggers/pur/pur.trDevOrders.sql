@@ -29,6 +29,8 @@ Begin
 			(Select docid From Deleted)
 		Delete From [pur].[DevOrdersCancel] Where DocID In 
 			(Select docid From Deleted)
+		Delete From [sto].[Movements] Where Doc='OD' and DocID In
+			(Select docid From Deleted)	
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -65,14 +67,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,a.StockID,i.WareHID,i.ProductID,i.BatchID,
-				i.PackID,i.SerialID,a.CreDate,i.QtyDev*-1
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
+			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
+				i.SerialID,i.PackID,a.CreDate,i.QtyDev*-1
 				From Inserted i
 				Left Outer Join [pur].[DevOrders] a On i.DocID=a.DocID
 				Where i.PackID=0
 			Union
-			Select a.DocTyp,i.DocID,a.StockID,i.WareHID,i.ProductID,i.BatchID,
+			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
 				b.SerialID,i.PackID,a.CreDate,c.UnitItem*-1
 				From Inserted i
 				Left Outer Join [pur].[DevOrders] a On i.DocID=a.DocID
@@ -80,14 +82,14 @@ Begin
 				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
 				Where i.PackID<>0
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,a.StockID,a.WareHID,i.ProductID,i.BatchID,
-				i.PackID,i.SerialID,DateAdd(s,1,a.CreDate),i.QtyDev
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
+			Select a.DocTyp,i.DocID,a.StockID,a.WarehID,i.ProductID,i.BatchID,
+				i.SerialID,i.PackID,DateAdd(s,1,a.CreDate),i.QtyDev
 				From Inserted i
 				Left Outer Join [pur].[DevOrders] a On i.DocID=a.DocID
 				Where i.PackID=0
 			Union
-			Select a.DocTyp,i.DocID,a.StockID,a.WareHID,i.ProductID,i.BatchID,
+			Select a.DocTyp,i.DocID,a.StockID,a.WarehID,i.ProductID,i.BatchID,
 				b.SerialID,i.PackID,a.CreDate,c.UnitItem
 				From Inserted i
 				Left Outer Join [pur].[DevOrders] a On i.DocID=a.DocID
@@ -108,15 +110,16 @@ Create Trigger [pur].[fdDevOrdersDetail] On [pur].[DevOrdersDetail] For Delete A
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
-			(Select	a.DocID,a.ProductID,a.BatchID,a.WareHID,a.SerialID
+		Delete y From [sto].[Movements] y,
+			(Select	Doc=b.DocTyp,a.DocID,a.ProductID,a.BatchID,
+				a.WarehID,a.SerialID,WareDID=b.WarehID
 				From Deleted a
 				Left Outer Join [pur].[DevOrders] b On a.DocID=b.DocID) z
-			Where y.Doc='OD' and y.DocID=z.DocID 
+			Where y.Doc=z.Doc
+				and y.DocID=z.DocID 
 				and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID 
-				and y.WareHID=z.WareHID
+				and (y.WarehID=z.WarehID or y.WarehID=z.WareDID)
 				and y.SerialID=z.SerialID
 	End Try
 	Begin Catch

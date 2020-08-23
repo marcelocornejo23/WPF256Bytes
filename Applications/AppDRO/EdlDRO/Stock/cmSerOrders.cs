@@ -35,10 +35,10 @@ namespace EdlDRO
         private string _ing;
         private int _ingid;
 
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public DateTime DocDate
         {

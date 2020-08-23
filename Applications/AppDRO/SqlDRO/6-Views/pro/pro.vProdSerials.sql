@@ -8,7 +8,7 @@ Select a.SerialID,a.Active,a.Enabled,a.PackID,a.ProductID,
 	ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 	a.BatchID,BatchName=isnull(c.Batch,''),c.VtoDate,
 	a.SerieLength,BatchLength=len(Rtrim(c.Batch)),
-	a.StockID,StockName=d.Name,a.WareHID,WareHName=e.Name,
+	a.StockID,StockName=d.Name,a.WarehID,WareHName=e.Name,
 	a.TraceCode,a.LabelCode,a.SNTInf,a.Labelled,a.Doc,a.IngID,
 	c.Gtin,c.Troquel,c.BarCode,a.UnitItem,
 	a.CreUser,a.CreDate,a.UpdUser,a.UpdDate,
@@ -17,7 +17,7 @@ Select a.SerialID,a.Active,a.Enabled,a.PackID,a.ProductID,
 	Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 	Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 	Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-	Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+	Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 	Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
 	Left Outer Join [alf].[Drugs] g On b.DrugID=g.DrugID
 GO

@@ -10,7 +10,7 @@ IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IN_pro.ProdSerials_ActivePBSWU
 	DROP INDEX [IN_pro.ProdSerials_ActivePBSWU] ON [pro].[ProdSerials]
 CREATE NONCLUSTERED INDEX [IN_pro.ProdSerials_ActivePBSWU]
 	ON [pro].[ProdSerials] ([Active],[BatchID])
-	INCLUDE ([ProductID],[StockID],[WareHID],[UnitItem])
+	INCLUDE ([ProductID],[StockID],[WarehID],[UnitItem])
 GO
 
 

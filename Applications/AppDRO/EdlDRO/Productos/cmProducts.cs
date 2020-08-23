@@ -879,10 +879,10 @@ namespace EdlDRO
             get { return _stockname; }
             set { _stockname = value; RaisePropertyChanged("StockName"); }
         }
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public string WareHName
         {

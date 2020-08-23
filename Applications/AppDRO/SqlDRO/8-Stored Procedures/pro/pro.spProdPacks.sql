@@ -45,13 +45,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pro].[ProdPacks]
 				(ProductID,BatchID,Active,Cancel,
-					LabelCode,StockID,WareHID,UnitPack,CreUser)
+					LabelCode,StockID,WarehID,UnitPack,CreUser)
 				Select ProductID,BatchID,Active,Cancel,
-					LabelCode,StockID,WareHID,UnitPack,@UserLog
+					LabelCode,StockID,WarehID,UnitPack,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,BatchID int,Active bit,
 					Cancel bit,LabelCode varchar(100),
-					StockID tinyint,WareHID tinyint,UnitPack int)
+					StockID tinyint,WarehID tinyint,UnitPack int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -87,13 +87,13 @@ Begin
 				Set ProductID=x.ProductID,BatchID=x.BatchID,
 					Active=x.Active,Cancel=x.Cancel,
 					LabelCode=x.LabelCode,UnitPack=x.UnitPack,
-					StockID=x.StockID,WareHID=x.WareHID,
+					StockID=x.StockID,WarehID=x.WarehID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[ProdPacks] a,
 					OpenXml (@iDoc,@XmlPath,2) 
 					With (PackID int,ProductID int,BatchID int,
 					Active bit,Cancel bit,StockID tinyint,
-					WareHID tinyint,LabelCode varchar(100),
+					WarehID tinyint,LabelCode varchar(100),
 					UnitPack int) x
 				Where a.PackID=x.PackID	
 			Set @Flag=@@Rowcount
@@ -193,7 +193,7 @@ Begin
 		Set @Source='[pro].[vProdPacks]'
 		Set @Columns='PackID,productid,ProductName,Detail,
 			batchid,batchname,vtodate,active,enabled,cancel,labelcode,
-			stockid,stockname,WareHID,warehname,unitpack,
+			stockid,stockname,WarehID,warehname,unitpack,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

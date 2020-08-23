@@ -31,7 +31,7 @@ CREATE TABLE [sto].[Transfers](
 	[DocTyp] [gen].[DocTyp] NOT NULL default('TR'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
@@ -81,12 +81,12 @@ CREATE TABLE [sto].[TransfersDetail](
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[Quantity] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.TransfersDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [StockID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WareHID] ASC, [SerialID] ASC)
+	([DocID] ASC, [StockID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sto.TransfersDetail] UNIQUE NONCLUSTERED 
@@ -112,5 +112,5 @@ ALTER TABLE [sto].[TransfersDetail]
 GO
 
 CREATE NONCLUSTERED INDEX IX_stoTransfersDetail_ID_PERIOD_COLUMNS   
-   ON his.stoTransfersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, WareHID, SerialID);   
+   ON his.stoTransfersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, WarehID, SerialID);   
 GO

@@ -15,7 +15,7 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WareHID tinyint=3 -- SERIALIZACION
+		Declare @WarehID tinyint=3 -- SERIALIZACION
 		Update [sto].[SerOrders]
 			Set StdID='',UpdUser=z.CreUser,UpdDate=z.CreDate
 			From [sto].[SerOrders] y,
@@ -47,8 +47,8 @@ Begin
 				Group By z.DocTyp,z.DocID) z
 			Where y.Doc=z.Doc and y.DocID=z.DocID
 		Insert Into [sto].[Movements]
-			(UpdDate,StockID,WareHID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
-			Select i.CreDate,z.StockID,@WareHID,i.ProductID,i.BatchID,SerialID=0,
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
+			Select i.CreDate,z.StockID,@WarehID,i.ProductID,i.BatchID,SerialID=0,
 				z.DocTyp,z.DocID,i.Doc,i.IngID,Sum(i.UnitItem)*-1
 				From Inserted i
 				Left Outer Join [sto].[SerOrders] z On i.Doc=z.Ing and i.IngID=z.IngID
@@ -59,8 +59,8 @@ Begin
 				Where x.DocID Is Null
 				Group By i.CreDate,z.StockID,i.ProductID,i.BatchID,z.DocTyp,z.DocID,i.Doc,i.IngID
 		Insert Into [sto].[Movements]
-			(UpdDate,StockID,WareHID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
-			Select DateAdd(s,1,i.CreDate),i.StockID,i.WareHID,i.ProductID,
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
+			Select DateAdd(s,1,i.CreDate),i.StockID,i.WarehID,i.ProductID,
 				i.BatchID,SerialID,z.DocTyp,z.DocID,i.Doc,i.IngID,UnitItem
 				From Inserted i
 				Left Outer Join [sto].[SerOrders] z On z.Ing=i.Doc and z.IngID=i.IngID
@@ -163,15 +163,15 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		If Update(active) or Update(stockid) or UPDATE(WareHID)
+		If Update(active) or Update(stockid) or UPDATE(WarehID)
 			Update [pro].[ProdPacks]
-				Set StockID=b.StockID,WareHID=b.WareHID,
+				Set StockID=b.StockID,WarehID=b.WarehID,
 					Active=b.Active
 				From [pro].[ProdPacks] a,
-				(Select PackID,StockID,WareHID,Active
+				(Select PackID,StockID,WarehID,Active
 					From Inserted 
 					Where PackID<>0
-					Group By PackID,StockID,WareHID,Active) b
+					Group By PackID,StockID,WarehID,Active) b
 				Where a.PackID=b.PackID	
 	End Try
 	Begin Catch

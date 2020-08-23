@@ -23,7 +23,7 @@ CREATE TABLE [sto].[SerOrders](
 	[DocTyp] [gen].[DocTyp] NOT NULL default('OS'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL default(3),
+	[WarehID] [sto].[WarehID] NOT NULL default(3),
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[Ing] [gen].[Doc] NOT NULL,

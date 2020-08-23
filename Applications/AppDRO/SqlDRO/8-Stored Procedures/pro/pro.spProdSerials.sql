@@ -65,7 +65,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pro].[vProdSerials]'
 		Set @Columns='SerialID,productid,batchid,active,enabled,
-			productname,detail,stockid,stockname,WareHID,warehname,
+			productname,detail,stockid,stockname,WarehID,warehname,
 			troquel,barcode,gtin,tracecode,labelled,
 			serielength,batchlength,
 			packid,doc,ingid,unititem,sntinf,labelcode,batchname,vtodate,
@@ -101,14 +101,14 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pro].[ProdSerials]
-				(ProductID,BatchID,Active,StockID,WareHID,PackID,Doc,IngID,
+				(ProductID,BatchID,Active,StockID,WarehID,PackID,Doc,IngID,
 					TraceCode,LabelCode,UnitItem,SNTInf,Labelled,SerieLength,CreUser)
-				Select ProductID,BatchID,Active,StockID,WareHID,
+				Select ProductID,BatchID,Active,StockID,WarehID,
 					PackID,Doc,IngID,TraceCode,LabelCode,UnitItem,
 					SNTInf,Labelled,SerieLength,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,BatchID int,Active bit,
-					StockID tinyint,WareHID tinyint,PackID int,Doc char(2),
+					StockID tinyint,WarehID tinyint,PackID int,Doc char(2),
 					IngID int,TraceCode varchar(38),LabelCode varchar(100),UnitItem int,
 					SNTInf bit,Labelled bit,SerieLength tinyint)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -144,7 +144,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[ProdSerials]
 				Set ProductID=x.ProductID,BatchID=x.BatchID,Active=x.Active,
-					StockID=x.StockID,WareHID=x.WareHID,PackID=x.PackID,
+					StockID=x.StockID,WarehID=x.WarehID,PackID=x.PackID,
 					Doc=x.Doc,IngID=x.IngID,UnitItem=x.UnitItem,
 					SNTInf=x.SNTInf,Labelled=x.Labelled,
 					SerieLength=x.SerieLength,
@@ -153,7 +153,7 @@ Begin
 				From [pro].[ProdSerials] a,
 					OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,BatchID int,Active bit,
-					StockID tinyint,WareHID tinyint,PackID int,
+					StockID tinyint,WarehID tinyint,PackID int,
 					Doc char(2),IngID int,SerieLength tinyint,
 					TraceCode varchar(38),LabelCode varchar(100),
 					UnitItem int,SNTInf bit,Labelled bit,
@@ -260,7 +260,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[ProdSerials]
 				Set ProductID=x.ProductID,BatchID=x.BatchID,Active=x.Active,
-					StockID=x.StockID,WareHID=x.WareHID,PackID=x.PackID,
+					StockID=x.StockID,WarehID=x.WarehID,PackID=x.PackID,
 					Doc=x.Doc,IngID=x.IngID,UnitItem=x.UnitItem,
 					SNTInf=x.SNTInf,Labelled=x.Labelled,
 					SerieLength=x.SerieLength,
@@ -269,7 +269,7 @@ Begin
 				From [pro].[ProdSerials] a,
 					OpenXml (@iDoc,@XmlPath,2) 
 					With (ProductID int,BatchID int,Active bit,
-					StockID tinyint,WareHID tinyint,PackID int,
+					StockID tinyint,WarehID tinyint,PackID int,
 					Doc char(2),IngID int,SerieLength tinyint,
 					TraceCode varchar(38),LabelCode varchar(100),
 					UnitItem int,SNTInf bit,Labelled bit,

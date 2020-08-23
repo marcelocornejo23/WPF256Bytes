@@ -47,13 +47,13 @@ namespace AppDRO
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
                         StockID.Visibility = Visibility.Visible;
-                        WareHID.Visibility = Visibility.Visible;
+                        WarehID.Visibility = Visibility.Visible;
                         DateIni.Visibility = Visibility.Collapsed;
                         DateEnd.Visibility = Visibility.Collapsed;
                         ProductID.IsEnabled = true;
                         BatchID.IsEnabled = true;
                         StockID.IsEnabled = true;
-                        WareHID.IsEnabled = true;
+                        WarehID.IsEnabled = true;
                         LaboratoryID.IsEnabled = true;
                         DrugID.IsEnabled = true;
                         PTypeID.IsEnabled = true;
@@ -66,13 +66,13 @@ namespace AppDRO
                         ProductID.Visibility = Visibility.Collapsed;
                         BatchID.Visibility = Visibility.Collapsed;
                         StockID.Visibility = Visibility.Collapsed;
-                        WareHID.Visibility = Visibility.Visible;
+                        WarehID.Visibility = Visibility.Visible;
                         DateIni.Visibility = Visibility.Collapsed;
                         DateEnd.Visibility = Visibility.Collapsed;
                         ProductID.IsEnabled = false;
                         BatchID.IsEnabled = false;
                         StockID.IsEnabled = false;
-                        WareHID.IsEnabled = false;
+                        WarehID.IsEnabled = false;
                         LaboratoryID.IsEnabled = false;
                         DrugID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
@@ -85,13 +85,13 @@ namespace AppDRO
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
                         StockID.Visibility = Visibility.Visible;
-                        WareHID.Visibility = Visibility.Collapsed;
+                        WarehID.Visibility = Visibility.Collapsed;
                         DateIni.Visibility = Visibility.Visible;
                         DateEnd.Visibility = Visibility.Visible;
                         ProductID.IsEnabled = true;
                         BatchID.IsEnabled = true;
                         StockID.IsEnabled = true;
-                        WareHID.IsEnabled = false;
+                        WarehID.IsEnabled = false;
                         LaboratoryID.IsEnabled = false;
                         DrugID.IsEnabled = false;
                         PTypeID.IsEnabled = false;
@@ -118,7 +118,7 @@ namespace AppDRO
                 {
                     case 0:
                         List<EdlDRO.rpStockSerialAct> oCol0 = oBiz.RepStockSerialsAct(obj.ProductID, obj.BatchID,
-                            obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
+                            obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
                             obj.CTempID, obj.GroupID, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.ProductName).ThenBy(x => x.TraceCode);
                         switch (obj.Orders)

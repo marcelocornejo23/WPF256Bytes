@@ -30,7 +30,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,a.WareHID,
+		Select a.DocID,a.Item,a.ProductID,a.WarehID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
 			a.QtyRem,a.QtyIng,a.QtyDev,a.QtySer,
@@ -70,13 +70,13 @@ Begin
 			Delete From [pur].[ReceivingsDetail] 
 				Where DocID=@DocID
 			Insert Into [pur].[ReceivingsDetail]
-				(DocID,WareHID,Item,ProductID,BatchID,QtyRem,QtyIng,QtyDev,
+				(DocID,WarehID,Item,ProductID,BatchID,QtyRem,QtyIng,QtyDev,
 					SNTInf,Serialized,Labelled)
-				Select @DocID,x.WareHID,x.Item,x.ProductID,x.BatchID,
+				Select @DocID,x.WarehID,x.Item,x.ProductID,x.BatchID,
 					x.QtyRem,x.QtyIng,x.QtyDev,
 					x.SNTInf,x.Serialized,x.Labelled
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (WareHID int,Item int,ProductID int,
+					With (WarehID int,Item int,ProductID int,
 						BatchID int,QtyRem int,QtyIng int,QtyDev int,
 						SNTInf bit,Serialized bit,Labelled bit) x
 			Set @Flag=@@Rowcount
@@ -180,7 +180,7 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Receivings] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,WareHID int,InvTypeID tinyint,
+					With (DocID int,StockID int,WarehID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID tinyint,
 						SupplierID int,SuppPayID int,LaboratoryID int,LogAgentID int,
 						CarrierID int,EventTypeID int,DocDate smalldatetime,Priority int,

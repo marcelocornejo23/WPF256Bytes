@@ -14,7 +14,7 @@ Begin
 	Begin Try
 		If @Doc='IC' or @Doc='IN'
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-				a.WareHID,WareHName=isnull(b.Name,''),
+				a.WarehID,WareHName=isnull(b.Name,''),
 				a.ProductID,c.ProductName,c.Detail,
 				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
 				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
@@ -22,14 +22,14 @@ Begin
 					else a.Quantity end,a.SNTInf,a.TransNum,
 				a.PackID,PackCode=isnull(d.LabelCode,'')
 				From [sto].[Movements] a
-				Left Outer Join [sto].[WareHouses] b On a.WareHID=b.WareHID
+				Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 				Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 				Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
 				Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
 				Where a.Ing=@Doc and a.IngID=@DocID and a.SerialID<>0
 		Else
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-				a.WareHID,WareHName=isnull(b.Name,''),
+				a.WarehID,WareHName=isnull(b.Name,''),
 				a.ProductID,c.ProductName,c.Detail,
 				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
 				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
@@ -37,7 +37,7 @@ Begin
 					else a.Quantity end,a.SNTInf,a.TransNum,
 				a.PackID,PackCode=isnull(d.LabelCode,'')
 				From [sto].[Movements] a
-				Left Outer Join [sto].[WareHouses] b On a.WareHID=b.WareHID
+				Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 				Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 				Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
 				Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID

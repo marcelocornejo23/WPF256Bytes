@@ -48,7 +48,7 @@ Begin
 				If @SearchByID=0
 					Select PackID=0,LabelPack='',a.Active,
 						StockID=@StockID,StockName=isnull(c.Name,''),
-						WareHID=0,WareHName='',
+						WarehID=0,WareHName='',
 						a.ProductID,ProductName=a.Name,a.Detail,
 						BatchID=0,Batch='',VtoDate='',
 						a.BarCode,a.Troquel,a.Gtin,
@@ -66,7 +66,7 @@ Begin
 						If Len(@SearchText)<6	
 							Select PackID=0,LabelPack='',a.Active,
 								StockID=@StockID,StockName=isnull(c.Name,''),
-								WareHID=0,WareHName='',
+								WarehID=0,WareHName='',
 								a.ProductID,ProductName=a.Name,a.Detail,
 								BatchID=0,Batch='',VtoDate='',
 								a.BarCode,a.Troquel,a.Gtin,
@@ -82,7 +82,7 @@ Begin
 						Else
 							Select PackID=0,LabelPack='',a.Active,
 								StockID=@StockID,StockName=isnull(c.Name,''),
-								WareHID=0,WareHName='',
+								WarehID=0,WareHName='',
 								a.ProductID,ProductName=a.Name,a.Detail,
 								BatchID=0,Batch='',VtoDate='',
 								a.BarCode,a.Troquel,a.Gtin,
@@ -104,7 +104,7 @@ Begin
 				If @SearchByID=1
 					Select PackID=0,LabelPack='',a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WareHID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WareHName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
@@ -115,12 +115,12 @@ Begin
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 						Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-						Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+						Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 						Where SerialID=Convert(int,@SearchText)
 				Else
 					Select PackID=0,LabelPack='',a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WareHID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WareHName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
@@ -131,7 +131,7 @@ Begin
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 						Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-						Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+						Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 						Where (len(@SearchText)<21 and rtrim(substring(TraceCode,19,len(TraceCode)-18))=@SearchText)
 							or (len(@SearchText)>20 and LabelCode=@SearchText)
 			End
@@ -140,7 +140,7 @@ Begin
 				If @SearchByID=1
 					Select a.PackID,LabelPack=a.LabelCode,a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WareHID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WareHName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
@@ -151,12 +151,12 @@ Begin
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 						Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-						Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+						Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 						Where PackID=Convert(int,@SearchText)
 				Else
 					Select a.PackID,LabelPack=a.LabelCode,a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WareHID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WareHName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
@@ -167,7 +167,7 @@ Begin
 						Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 						Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 						Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-						Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+						Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 						Where (len(@SearchText)<21 and rtrim(substring(LabelCode,19,len(LabelCode)-18))=@SearchText)
 							or (len(@SearchText)>20 and LabelCode=@SearchText)
 			End

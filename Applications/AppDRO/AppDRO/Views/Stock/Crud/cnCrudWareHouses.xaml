@@ -1,4 +1,4 @@
-﻿<ui:cnCRUD x:Class="AppDRO.cnCrudWareHouses"
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudWarehouses"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -7,8 +7,8 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="WareHID" cntEvalEnable="False"
-             cntQueryOrder="WareHID" cntEmptyCondition="WareHID NOT IN (999)"
+             cntPrimaryKey="WarehID" cntEvalEnable="False"
+             cntQueryOrder="WarehID" cntEmptyCondition="WarehID NOT IN (999)"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="WareHID" 
+        <cc:ccLblTextBox Grid.Row="0" x:Name="WarehID" 
                     cntTabOrder="1"
                     valWidth="25" txtMaxLength="2"
                     txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     

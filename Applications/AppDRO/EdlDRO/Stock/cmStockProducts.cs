@@ -10,7 +10,7 @@ namespace EdlDRO
     public class rfStockProduct : Edl256.cmReps
     {
         public int StockID { get; set; }
-        public int WareHID { get; set; }
+        public int WarehID { get; set; }
         public int LaboratoryID { get; set; }
         public int DrugID { get; set; }
         public int PTypeID { get; set; }
@@ -60,10 +60,10 @@ namespace EdlDRO
             get { return _stockname; }
             set { _stockname = value; RaisePropertyChanged("StockName"); }
         }
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public string WareHName
         {
@@ -167,10 +167,10 @@ namespace EdlDRO
             get { return _stockname; }
             set { _stockname = value; RaisePropertyChanged("StockName"); }
         }
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public string WareHName
         {
@@ -385,10 +385,10 @@ namespace EdlDRO
             get { return _stockname; }
             set { _stockname = value; RaisePropertyChanged("StockName"); }
         }
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public string WareHName
         {

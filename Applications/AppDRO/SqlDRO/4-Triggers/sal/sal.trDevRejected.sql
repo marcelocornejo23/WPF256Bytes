@@ -53,10 +53,10 @@ Create Trigger [sal].[fiDevRejectedDetail] On [sal].[DevRejectedDetail] For Inse
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WareHID int=(Select WareHID From [sto].[WareHouses] Where ColName='WRetRdv')
+		Declare @WarehID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,a.StockID,@WareHID,i.ProductID,i.BatchID,i.SerialID,
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
+			Select a.DocTyp,i.DocID,a.StockID,@WarehID,i.ProductID,i.BatchID,i.SerialID,
 				a.CreDate,i.Quantity*-1 From Inserted i 
 				Left Outer Join [sal].[DevRejected] a On i.DocID=a.DocID
 	End Try

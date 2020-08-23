@@ -11,7 +11,7 @@ namespace BrlDRO
     {
         #region RepStockExpsPro
         public List<EdlDRO.rpStockExpPro> RepStockÈxpsPro(DateTime DateIni, DateTime DateEnd,
-                int StockID, int WareHID, int LaboratoryID, int DrugID,
+                int StockID, int WarehID, int LaboratoryID, int DrugID,
                 int PTypeID, int CTempID, int GroupID, int ProductID,
                 string UserLog)
         {
@@ -20,7 +20,7 @@ namespace BrlDRO
             {
                 DalDRO.daStockExps oDal = new DalDRO.daStockExps();
                 DataTable dt = oDal.RepStockExpsPro(Bdl256.fnHelper.DateToYYMM(DateIni),
-                    Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WareHID,
+                    Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WarehID,
                     LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -32,7 +32,7 @@ namespace BrlDRO
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
@@ -51,7 +51,7 @@ namespace BrlDRO
 
         #region RepStockExpsSer
         public List<EdlDRO.rpStockExpSer> RepStockExpsSer(DateTime DateIni, DateTime DateEnd,
-                int StockID, int WareHID, int LaboratoryID, int DrugID,
+                int StockID, int WarehID, int LaboratoryID, int DrugID,
                 int PTypeID, int CTempID, int GroupID, int ProductID,
                 string UserLog)
         {
@@ -60,7 +60,7 @@ namespace BrlDRO
             {
                 DalDRO.daStockExps oDal = new DalDRO.daStockExps();
                 DataTable dt = oDal.RepStockExpsSer(Bdl256.fnHelper.DateToYYMM(DateIni),
-                    Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WareHID,
+                    Bdl256.fnHelper.DateToYYMM(DateEnd), StockID, WarehID,
                     LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -73,7 +73,7 @@ namespace BrlDRO
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();

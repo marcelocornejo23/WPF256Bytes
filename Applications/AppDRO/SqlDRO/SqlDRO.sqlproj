@@ -346,7 +346,7 @@
     <None Include="2-Tables\log\log.tbDeliveryPerson.sql" />
     <None Include="2-Tables\log\log.tbCarriers.sql" />
     <None Include="6-Views\log\log.vCarriers.sql" />
-    <None Include="2-Tables\sto\sto.tbWareHouses.sql" />
+    <None Include="2-Tables\sto\sto.tbWarehouses.sql" />
     <None Include="2-Tables\sto\sto.tbStocks.sql" />
     <None Include="2-Tables\sto\sto.tbInventories.sql" />
     <None Include="6-Views\sto\sto.vInventories.sql" />
@@ -434,7 +434,7 @@
     <None Include="8-Stored Procedures\log\log.spShipTypes.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\sto\sto.tbMovements.sql" />
+    <None Include="2-Tables\sto\sto.tbTransactions.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sto\sto.tbProductStock.sql" />
@@ -458,7 +458,7 @@
     <None Include="8-Stored Procedures\sto\sto.spStocks.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\sto\sto.spWareHouses.sql" />
+    <None Include="8-Stored Procedures\sto\sto.spWarehouses.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\alf\alf.spAdministrationMethods.sql" />
@@ -581,7 +581,7 @@
     <None Include="4-Triggers\sto\sto.trDestructions.sql" />
     <None Include="4-Triggers\sto\sto.trInventories.sql" />
     <None Include="4-Triggers\sto\sto.trLosses.sql" />
-    <None Include="4-Triggers\sto\sto.trMovements.sql" />
+    <None Include="4-Triggers\sto\sto.trTransactions.sql" />
     <None Include="4-Triggers\sto\sto.trProdExpBatchs.sql" />
     <None Include="4-Triggers\sto\sto.trProductBatchs.sql" />
     <None Include="4-Triggers\sto\sto.trTransfers.sql" />

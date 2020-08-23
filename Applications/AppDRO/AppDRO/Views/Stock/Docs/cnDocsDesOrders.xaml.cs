@@ -48,7 +48,7 @@ namespace AppDRO
                 Wpf256.InpcHelper.ResetProperties(def);
                 def.DocTyp = "OT";
                 def.StockID = 1;
-                def.WareHID = 12;
+                def.WarehID = 12;
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;
             }
@@ -110,15 +110,15 @@ namespace AppDRO
             EdlDRO.dgDesOrdersDetail obj = (EdlDRO.dgDesOrdersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             if (obj.BatchID == 0)
             {
-                obj.WareHID = 0;
+                obj.WarehID = 0;
                 obj.WareHName = "";
                 obj.QtyRet = 0;
             }
         }
-        private void WareHID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.dgDesOrdersDetail obj = (EdlDRO.dgDesOrdersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            if (obj.WareHID == 0)
+            if (obj.WarehID == 0)
             {
                 obj.QtyRet = 0;
             }

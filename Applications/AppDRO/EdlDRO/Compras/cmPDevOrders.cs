@@ -34,10 +34,10 @@ namespace EdlDRO.Compras
         private int _priority;
         private string _ingdoc;
         private int _ingid;
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public int DOrdTypeID
         {
@@ -170,7 +170,7 @@ namespace EdlDRO.Compras
             get
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WareHID.ToString() + "*" + SerialID.ToString();
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
         #endregion

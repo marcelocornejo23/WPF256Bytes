@@ -22,10 +22,10 @@ namespace EdlDRO
         private int _warehid;
         private int _doccauseid;
         private DateTime _docdate;
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public int DocCauseID
         {
@@ -67,8 +67,8 @@ namespace EdlDRO
                     if (BatchID == 0 & (ProductID != 0 || Quantity != 0))
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
-                case "WareHID":
-                    if (WareHID == 0 & (ProductID != 0 || BatchID != 0))
+                case "WarehID":
+                    if (WarehID == 0 & (ProductID != 0 || BatchID != 0))
                         ErrorMsg = "DEBE ESPECIFICAR EL DEPOSITO";
                     break;
                 case "Quantity":
@@ -86,7 +86,7 @@ namespace EdlDRO
             get
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WareHID.ToString() + "*" + SerialID.ToString();
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
         #endregion

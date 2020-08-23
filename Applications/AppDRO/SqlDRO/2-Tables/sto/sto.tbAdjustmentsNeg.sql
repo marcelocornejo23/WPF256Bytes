@@ -43,7 +43,7 @@ CREATE TABLE [sto].[AdjustmentsNeg](
 	[DocTyp] [gen].[DocTyp] NOT NULL default('AN'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL default(13),
+	[WarehID] [sto].[WarehID] NOT NULL default(13),
 	[DocCauseID] [gen].[StdCauseID],
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
@@ -91,14 +91,14 @@ CREATE TABLE [sto].[AdjustmentsNegDetail](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[QtyNeg] [int] NOT NULL,
 	[QtyPos] [int] NOT NULL default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.AdjustmentsNegDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WareHID] ASC, [SerialID] ASC)
+	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sto.AdjustmentsNegDetail] UNIQUE NONCLUSTERED 
@@ -124,7 +124,7 @@ ALTER TABLE [sto].[AdjustmentsNegDetail]
 GO
 
 CREATE NONCLUSTERED INDEX IX_stoAdjustmentsNegDetail_ID_PERIOD_COLUMNS   
-   ON his.stoAdjustmentsNegDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WareHID, SerialID);   
+   ON his.stoAdjustmentsNegDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
 GO 
 
 CREATE TABLE [sto].[AdjustmentsNegCancel](

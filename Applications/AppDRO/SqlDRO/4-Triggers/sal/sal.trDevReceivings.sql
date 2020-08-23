@@ -53,11 +53,11 @@ Create Trigger [sal].[fiDevReceivingsDetail] On [sal].[DevReceivingsDetail] For 
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WRetDevID int=(Select WareHID From [sto].[WareHouses] Where ColName='WRetDev')
-		Declare @WRetSnvID int=(Select WareHID From [sto].[WareHouses] Where ColName='WRetSnv')
-		Declare @WRetRdvID int=(Select WareHID From [sto].[WareHouses] Where ColName='WRetRdv')
+		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')
+		Declare @WRetSnvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetSnv')
+		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,UpdDate,Quantity)
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,@WRetDevID,i.ProductID,i.BatchID,i.SerialID,
 				a.CreDate,i.QtyDev	From Inserted i 
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID

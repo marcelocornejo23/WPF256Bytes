@@ -1,5 +1,5 @@
-﻿Declare @WareHIDS tinyint=3 -- SERIALIZACION
-Declare @WareHIDD tinyint=7 -- DISTRIBUCION
+﻿Declare @WarehIDS tinyint=3 -- SERIALIZACION
+Declare @WarehIDD tinyint=7 -- DISTRIBUCION
 Declare @DateTop char(8)='20170301'
 Delete From pur.Receivings
 Set Identity_Insert pur.Receivings On
@@ -54,9 +54,9 @@ Insert Into pur.Receivings
 			a.AppUser,a.AppDate,a.UpdDate,a.UpdUser,a.UpdDate,a.UpdUser
 Set Identity_Insert pur.Receivings Off
 Insert Into pur.ReceivingsDetail
-	(DocID,ProductID,BatchID,WareHID,Item,QtyRem,QtyIng,SNTInf,Serialized)
+	(DocID,ProductID,BatchID,WarehID,Item,QtyRem,QtyIng,SNTInf,Serialized)
 	Select a.DocNo,b.ProductID,b.BatchID,
-		WareHID=case when c.ProductID is not null then 3 
+		WarehID=case when c.ProductID is not null then 3 
 			when a.upddate<@DateTop then 7 
 			when z.Serialized=0 then 7 else 3 end,
 		Item=0,b.QtyRem,b.QtyIng,

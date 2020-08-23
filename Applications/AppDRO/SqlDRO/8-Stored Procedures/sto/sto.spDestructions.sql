@@ -28,41 +28,41 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-			a.WareHID,WareHName=isnull(b.Name,''),
+			a.WarehID,WareHName=isnull(b.Name,''),
 			a.PackID,LabelPack='',a.ProductID,ProductName=isnull(c.Name,''),
 			Detail=isnull(c.detail,''),BarCode=isnull(c.BarCode,''),
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',SerieLength=0,
 			UnitItem=0,a.Quantity,a.SNTInf
 			From [sto].[DestructionsDetail] a
-			Left Outer Join [sto].[WareHouses] b On a.WareHID=b.WareHID
+			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
 			Left Outer Join [pro].[Batchs] d On a.BatchID=d.BatchID
 			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
 			Where a.DocID=@DocID and a.PackID=0 and a.SerialID=0
 		Union
 		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-			a.WareHID,WareHName=isnull(b.Name,''),
+			a.WarehID,WareHName=isnull(b.Name,''),
 			a.PackID,LabelPack='',
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
 			c.UnitItem,a.Quantity,a.SNTInf
 			From [sto].[DestructionsDetail] a
-			Left Outer Join [sto].[WareHouses] b On a.WareHID=b.WareHID
+			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
 			Where a.DocID=@DocID and a.SerialID<>0
 		Union
 		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-			a.WareHID,WareHName=isnull(b.Name,''),
+			a.WarehID,WareHName=isnull(b.Name,''),
 			a.PackID,LabelPack=c.LabelCode,
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',SerieLength=0,
 			UnitItem=UnitPack,a.Quantity,a.SNTInf
 			From [sto].[DestructionsDetail] a
-			Left Outer Join [sto].[WareHouses] b On a.WareHID=b.WareHID
+			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[vProdPacks] c On a.PackID=c.PackID
 			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
 			Where a.DocID=@DocID and a.PackID<>0
@@ -97,13 +97,13 @@ Begin
 			Delete From [sto].[DestructionsDetail] 
 				Where DocID=@DocID
 			Insert Into [sto].[DestructionsDetail]
-				(DocID,PackID,ProductID,BatchID,WareHID,
+				(DocID,PackID,ProductID,BatchID,WarehID,
 					SerialID,Quantity,SNTInf,OrdID)
 				Select @DocID,x.PackID,x.ProductID,x.BatchID,
-					x.WareHID,x.SerialID,x.Quantity,x.SNTInf,x.OrdID
+					x.WarehID,x.SerialID,x.Quantity,x.SNTInf,x.OrdID
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (PackID int,ProductID int,BatchID int,
-						WareHID int,SerialID int,Quantity int,SNTInf bit,OrdID int) x
+						WarehID int,SerialID int,Quantity int,SNTInf bit,OrdID int) x
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -138,16 +138,16 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sto].[Destructions]
-				(DocLet,DocPto,DocNum,StockID,WareHID,DocDate,SupplierID,EventTypeID,
+				(DocLet,DocPto,DocNum,StockID,WarehID,DocDate,SupplierID,EventTypeID,
 					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,CreUser)
-				Select DocLet,DocPto,DocNum,StockID,WareHID,DocDate,SupplierID,EventTypeID,
+				Select DocLet,DocPto,DocNum,StockID,WarehID,DocDate,SupplierID,EventTypeID,
 					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocLet char(1),DocPto int,DocNum int,StockID int,WareHID int,
+					With (DocLet char(1),DocPto int,DocNum int,StockID int,WarehID int,
 						DocDate smalldatetime,SupplierID int,EventTypeID int,LogAgentID int,
 						ShipTypeID int,SignDispatchNotes bit,Priority int,NotDispatch bit,
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,

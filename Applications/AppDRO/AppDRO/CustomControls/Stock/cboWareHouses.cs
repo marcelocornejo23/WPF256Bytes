@@ -11,23 +11,23 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class ccCboWareHouses : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboWarehouses : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brWareHouses oBrl = new BrlDRO.brWareHouses();
+            BrlDRO.brWarehouses oBrl = new BrlDRO.brWarehouses();
             try
             {
-                List<EdlDRO.enWareHouses> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlDRO.enWarehouses> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.enWareHouses oEntity in oEntities.OrderBy(x => x.OrdNum))
+                    foreach (EdlDRO.enWarehouses oEntity in oEntities.OrderBy(x => x.OrdNum))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.WareHID,
+                            IdInt = oEntity.WarehID,
                             Name = oEntity.Name.ToString(),
                         });
                     }
@@ -45,11 +45,11 @@ namespace AppDRO
         #endregion
     }
 
-    public class dgCboWareHouses : Wpf256.CustomControls.dgComboMul
+    public class dgCboWarehouses : Wpf256.CustomControls.dgComboMul
     {
         #region RaiseValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(dgCboWareHouses));
+            typeof(RoutedEventHandler), typeof(dgCboWarehouses));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -62,35 +62,35 @@ namespace AppDRO
         {
             EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
             EdlDRO.dgProdFulDetail obj = (EdlDRO.dgProdFulDetail)dgParent.Items[dgParent.SelectedIndex];
-            BrlDRO.brWareHouses oBrl = new BrlDRO.brWareHouses();
+            BrlDRO.brWarehouses oBrl = new BrlDRO.brWarehouses();
             try
             {
-                List<EdlDRO.enWareHouses> oEntities = oBrl.GetList(SearchText, SearchByID,
+                List<EdlDRO.enWarehouses> oEntities = oBrl.GetList(SearchText, SearchByID,
                             obj.StockID, obj.ProductID, obj.BatchID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.OrdNum).ToList();
-                foreach (EdlDRO.enWareHouses oEntity in SortedList)
+                foreach (EdlDRO.enWarehouses oEntity in SortedList)
                 {
                     bool IsValid = true;
                     switch(objParent.DocTyp)
                     {
                         case "AN":
-                            if (oEntity.WareHID == 13) IsValid = false;
+                            if (oEntity.WarehID == 13) IsValid = false;
                             break;
                         case "AP":
-                            if (oEntity.WareHID != 13) IsValid = false;
+                            if (oEntity.WarehID != 13) IsValid = false;
                             break;
                         case "OT":
-                            if (oEntity.WareHID == 12) IsValid = false;
+                            if (oEntity.WarehID == 12) IsValid = false;
                             break;
                         case "OD":
-                            if (oEntity.WareHID == 11) IsValid = false;
+                            if (oEntity.WarehID == 11) IsValid = false;
                             break;
                     }
                     if (IsValid)
                     {
                         _oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.WareHID,
+                            IdInt = oEntity.WarehID,
                             Name = oEntity.Name.ToString(),
                             ValStr0 = oEntity.Name.ToString().Trim().PadRight(30, ' '),
                             ValStr1 = oEntity.QtyDisp.ToString().PadLeft(9, ' '),

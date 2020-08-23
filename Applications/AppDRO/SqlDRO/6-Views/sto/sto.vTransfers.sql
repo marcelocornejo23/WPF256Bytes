@@ -10,7 +10,7 @@ GO
 
 Create View [sto].[vTransfers]
 As
-	Select a.docid,a.doctyp,a.docdate,a.stockid,a.warehid,a.note,
+	Select a.docid,a.doctyp,a.docdate,a.stockid,a.WarehID,a.note,
 		StockName=isnull(b.name,''),a.doccauseid,
 		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
@@ -35,7 +35,7 @@ As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[Transfers] a
 		Left Outer Join [sto].[Movements] b 
-			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WareHID=b.WareHID
+			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WarehID=b.WarehID
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
@@ -44,5 +44,5 @@ As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[Transfers] a
 		Left Outer Join [sto].[Movements] b 
-			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WareHID=b.WareHID
+			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WarehID=b.WarehID
 GO

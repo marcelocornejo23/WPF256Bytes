@@ -8,16 +8,16 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
-    public class daWareHouses : Bdl256.bdINPC
+    public class daWarehouses : Bdl256.bdINPC
     {
-        public daWareHouses()
+        public daWarehouses()
         {
-            spGetList = "[sto].[uspGetWareHouses]";
-            spGetData = "[sto].[uspGetCrudWareHouses]";
-            spAddData = "[sto].[uspAddCrudWareHouses]";
-            spUpdData = "[sto].[uspUpdCrudWareHouses]";
-            spDelData = "[sto].[uspDelCrudWareHouses]";
-            spActData = "[sto].[uspActCrudWareHouses]";
+            spGetList = "[sto].[uspGetWarehouses]";
+            spGetData = "[sto].[uspGetCrudWarehouses]";
+            spAddData = "[sto].[uspAddCrudWarehouses]";
+            spUpdData = "[sto].[uspUpdCrudWarehouses]";
+            spDelData = "[sto].[uspDelCrudWarehouses]";
+            spActData = "[sto].[uspActCrudWarehouses]";
         }
 
         #region GetList
@@ -28,7 +28,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sto].[uspGetWareHousesStock]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sto].[uspGetWarehousesStock]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;

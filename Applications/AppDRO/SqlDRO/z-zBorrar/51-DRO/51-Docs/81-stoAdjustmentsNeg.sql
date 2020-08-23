@@ -13,10 +13,10 @@ Set Identity_Insert sto.AdjustmentsNeg Off
 GO
 
 Insert Into sto.AdjustmentsNegDetail
-	(DocID,ProductID,BatchID,SerialID,WareHID,QtyNeg,QtyPos)
+	(DocID,ProductID,BatchID,SerialID,WarehID,QtyNeg,QtyPos)
 	Select DocID=b.DocNo,a.ProductID,a.BatchID,
 		SerialID=case when c.ItemID is null then 0 else c.ItemID end,
-		WareHID=a.SDepID,QtyNeg=a.Quantity,QtyPos=0
+		WarehID=a.SDepID,QtyNeg=a.Quantity,QtyPos=0
 		From WS02.ERPBosch.Products.StockAdjNegDetails a
 		Left Outer Join WS02.ERPBosch.Products.StockAdjNeg b On a.DocID=b.DocID
 		Left Outer Join WS02.ERPBosch.Products.vStockItems c On c.Doc='AN'

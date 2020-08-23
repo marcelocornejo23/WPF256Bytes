@@ -31,7 +31,7 @@ CREATE TABLE [sto].[DesOrders](
 	[DocTyp] [gen].[DocTyp] NOT NULL default('OT'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
 	[StdID] [gen].[StdID],
@@ -80,7 +80,7 @@ CREATE TABLE [sto].[DesOrdersDetail](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[OrdID] [gen].[DocID] NOT NULL default(0),
 	[Item] [int] NOT NULL default(0),
@@ -88,7 +88,7 @@ CREATE TABLE [sto].[DesOrdersDetail](
 	[QtyDes] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.DesOrdersDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WareHID] ASC, [SerialID] ASC, [OrdID] ASC)
+	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC, [OrdID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sto.DesOrdersDetail] UNIQUE NONCLUSTERED 
@@ -114,5 +114,5 @@ ALTER TABLE [sto].[DesOrdersDetail]
 GO
 
 CREATE NONCLUSTERED INDEX IX_stoDesOrdersDetail_ID_PERIOD_COLUMNS   
-   ON his.stoDesOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WareHID, SerialID);   
+   ON his.stoDesOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
 GO

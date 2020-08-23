@@ -125,7 +125,7 @@ namespace EdlDRO
         public bool Active { get; set; }
         public int StockID { get; set; }
         public string StockName { get; set; }
-        public int WareHID { get; set; }
+        public int WarehID { get; set; }
         public string WareHName { get; set; }
         public string Troquel { get; set; }
         public string BarCode { get; set; }
@@ -283,10 +283,10 @@ namespace EdlDRO
             get { return _stockname; }
             set { _stockname = value; RaisePropertyChanged("StockName"); }
         }
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public string WareHName
         {

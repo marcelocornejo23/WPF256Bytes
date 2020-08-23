@@ -12,7 +12,7 @@ namespace DalDRO
     {
         #region RepStockUniWgBat
         public DataTable RepStockUniWgBat(int Report, int Filter, 
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID, 
             int GroupID, string DateIni, string DateEnd, 
             string UserLog)
@@ -29,7 +29,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -66,7 +66,7 @@ namespace DalDRO
 
         #region RepStockUniWhBat
         public DataTable RepStockUniWhBat(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -83,7 +83,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -120,7 +120,7 @@ namespace DalDRO
 
         #region RepStockUniWgExp
         public DataTable RepStockUniWgExp(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -137,7 +137,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -174,7 +174,7 @@ namespace DalDRO
 
         #region RepStockUniWhExp
         public DataTable RepStockUniWhExp(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -191,7 +191,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -228,7 +228,7 @@ namespace DalDRO
 
         #region RepStockUniWgPro
         public DataTable RepStockUniWgPro(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -245,7 +245,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -282,7 +282,7 @@ namespace DalDRO
 
         #region RepStockUniWhPro
         public DataTable RepStockUniWhPro(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -299,7 +299,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -336,7 +336,7 @@ namespace DalDRO
 
         #region RepStockValWgBat
         public DataTable RepStockValWgBat(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -353,7 +353,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -390,7 +390,7 @@ namespace DalDRO
 
         #region RepStockValWhBat
         public DataTable RepStockValWhBat(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -407,7 +407,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -444,7 +444,7 @@ namespace DalDRO
 
         #region RepStockValWgExp
         public DataTable RepStockValWgExp(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -461,7 +461,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -498,7 +498,7 @@ namespace DalDRO
 
         #region RepStockValWhExp
         public DataTable RepStockValWhExp(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -515,7 +515,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -552,7 +552,7 @@ namespace DalDRO
 
         #region RepStockValWgPro
         public DataTable RepStockValWgPro(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -569,7 +569,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -606,7 +606,7 @@ namespace DalDRO
 
         #region RepStockValWhPro
         public DataTable RepStockValWhPro(int Report, int Filter,
-            int ProductID, int BatchID, int StockID, int WareHID,
+            int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, string DateIni, string DateEnd,
             string UserLog)
@@ -623,7 +623,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;

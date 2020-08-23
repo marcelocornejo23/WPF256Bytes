@@ -22,11 +22,11 @@ GO
 Delete From pro.ProdSerials
 Set Identity_Insert pro.ProdSerials On
 Insert Into pro.ProdSerials
-	(SerialID,Active,ProductID,BatchID,StockID,WareHID,Doc,IngID,
+	(SerialID,Active,ProductID,BatchID,StockID,WarehID,Doc,IngID,
 		SerieLength,TraceCode,LabelCode,PackID,SNTInf,CreUser,CreDate)
 	Select a.ItemID,a.Active,a.ProductID,a.BatchID,a.StockID,
-		--WareHID=[tmp].[ufnGetWareHID](SDepID),
-		WareHID=case when c.SNTInf=1 then 4 else 7 end,
+		--WarehID=[tmp].[ufnGetWarehID](SDepID),
+		WarehID=case when c.SNTInf=1 then 4 else 7 end,
 		b.Doc,b.IngID,SerieLength=len(rtrim(substring(a.TraceCode,19,len(a.TraceCode)-18))),
 		a.TraceCode,case when a.LabelCode='' then a.TraceCode else a.LabelCode end,a.PackID,
 		SNTInf=a.Anmat,CreUser=a.printuser,CreDate=a.printdate
@@ -37,7 +37,7 @@ Insert Into pro.ProdSerials
 		Where b.Doc='IC'
 	Union
 	Select a.ItemID,a.Active,a.ProductID,a.BatchID,a.StockID,
-		WareHID=case when c.SNTInf=1 then 4 else 7 end,
+		WarehID=case when c.SNTInf=1 then 4 else 7 end,
 		b.Doc,b.IngID,SerieLength=len(rtrim(substring(a.TraceCode,19,len(a.TraceCode)-18))),
 		a.TraceCode,case when a.LabelCode='' then a.TraceCode else a.LabelCode end,a.PackID,
 		SNTInf=a.Anmat,CreUser=a.printuser,CreDate=a.printdate
@@ -57,6 +57,6 @@ GO
 
 select b.name,a.*
 from [256DRO].sto.Movements a
-left outer join [256DRO].sto.WareHouses b on a.WareHID=b.WareHID
+left outer join [256DRO].sto.Warehouses b on a.WarehID=b.WarehID
 where (docid=123 or ingid=123) and a.productid=16998
 order by a.upddate 

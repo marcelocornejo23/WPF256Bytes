@@ -219,12 +219,12 @@
         <Setter Property="col2Width" Value="150"/>
     </Style>
 
-    <Style x:Key="prodgWareHouseStyle" TargetType="{x:Type cc:dgComboMul}" 
+    <Style x:Key="prodgWarehousestyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="False"/>
         <Setter Property="cboMinLengthToSearch" Value="0"/>
-        <Setter Property="SelectedValue" Value="{Binding Path=WareHID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=WarehID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
         <Setter Property="ToolTip" Value="Las Búsquedas Pueden Iniciarse Progresivamente Ingresando Parte Del Nombre Del Deposito"/>

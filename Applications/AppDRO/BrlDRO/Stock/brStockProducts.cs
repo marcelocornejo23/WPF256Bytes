@@ -11,7 +11,7 @@ namespace BrlDRO
     {
         #region RepStocksUniWPro
         public List<EdlDRO.rpStockUniPro> RepStocksUniWPro(int Report, int Detail, 
-            int Filter, int ProductID, int BatchID, int StockID, int WareHID, 
+            int Filter, int ProductID, int BatchID, int StockID, int WarehID, 
             int LaboratoryID, int DrugID, int PTypeID, int CTempID, 
             int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -22,13 +22,13 @@ namespace BrlDRO
                 DataTable dt=new DataTable();
                 if(Detail==0)
                     dt= oDal.RepStockUniWgPro(Report, Filter, ProductID, 
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockUniWhPro(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -47,7 +47,7 @@ namespace BrlDRO
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     if (Detail == 1)
                     {
-                        oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                        oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                         oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
@@ -63,7 +63,7 @@ namespace BrlDRO
 
         #region RepStocksUniWExp
         public List<EdlDRO.rpStockUniExp> RepStocksUniWExp(int Report, int Detail,
-            int Filter, int ProductID, int BatchID, int StockID, int WareHID,
+            int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -74,13 +74,13 @@ namespace BrlDRO
                 DataTable dt = new DataTable();
                 if (Detail == 0)
                     dt = oDal.RepStockUniWgExp(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockUniWhExp(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -100,7 +100,7 @@ namespace BrlDRO
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     if (Detail == 1)
                     {
-                        oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                        oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                         oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
@@ -116,7 +116,7 @@ namespace BrlDRO
 
         #region RepStocksUniWBat
         public List<EdlDRO.rpStockUniBat> RepStocksUniWBat(int Report, int Detail,
-            int Filter, int ProductID, int BatchID, int StockID, int WareHID,
+            int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -127,13 +127,13 @@ namespace BrlDRO
                 DataTable dt = new DataTable();
                 if (Detail == 0)
                     dt = oDal.RepStockUniWgBat(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockUniWhBat(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -154,7 +154,7 @@ namespace BrlDRO
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     if (Detail == 1)
                     {
-                        oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                        oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                         oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
@@ -170,7 +170,7 @@ namespace BrlDRO
 
         #region RepStocksValWPro
         public List<EdlDRO.rpStockValPro> RepStocksValWPro(int Report, int Detail,
-            int Filter, int ProductID, int BatchID, int StockID, int WareHID,
+            int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -181,13 +181,13 @@ namespace BrlDRO
                 DataTable dt = new DataTable();
                 if (Detail == 0)
                     dt = oDal.RepStockValWgPro(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockValWhPro(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -205,13 +205,13 @@ namespace BrlDRO
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     if (Detail == 1)
                     {
-                        oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                        oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                         oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
@@ -227,7 +227,7 @@ namespace BrlDRO
 
         #region RepStocksValWExp
         public List<EdlDRO.rpStockValExp> RepStocksValWExp(int Report, int Detail,
-            int Filter, int ProductID, int BatchID, int StockID, int WareHID,
+            int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -238,13 +238,13 @@ namespace BrlDRO
                 DataTable dt = new DataTable();
                 if (Detail == 0)
                     dt = oDal.RepStockValWgExp(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockValWhExp(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -269,7 +269,7 @@ namespace BrlDRO
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     if (Detail == 1)
                     {
-                        oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                        oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                         oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
@@ -285,7 +285,7 @@ namespace BrlDRO
 
         #region RepStocksValWBat
         public List<EdlDRO.rpStockValBat> RepStocksValWBat(int Report, int Detail,
-            int Filter, int ProductID, int BatchID, int StockID, int WareHID,
+            int Filter, int ProductID, int BatchID, int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, DateTime DateIni, DateTime DateEnd, string UserLog)
         {
@@ -296,13 +296,13 @@ namespace BrlDRO
                 DataTable dt = new DataTable();
                 if (Detail == 0)
                     dt = oDal.RepStockValWgBat(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 else
                     dt = oDal.RepStockValWhBat(Report, Filter, ProductID,
-                        BatchID, StockID, WareHID,
+                        BatchID, StockID, WarehID,
                         LaboratoryID, DrugID, PTypeID, CTempID, GroupID,
                         Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                         Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
@@ -322,13 +322,13 @@ namespace BrlDRO
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     if (Detail == 1)
                     {
-                        oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                        oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                         oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
@@ -369,7 +369,7 @@ namespace BrlDRO
                     oEntity.ExpDate = dr["ExpDate"].ToString();
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WareHName = dr["WareHName"].ToString().Trim();
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocTip = dr["DocTip"].ToString().Trim();

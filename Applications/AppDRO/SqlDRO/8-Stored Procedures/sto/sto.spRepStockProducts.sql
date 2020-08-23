@@ -3,7 +3,7 @@
 GO
 Create View [sto].[vStockMovProdB]
 As
-	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WareHID,
+	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,
 		StockName=isnull(b.Name,''),WareHName=isnull(c.Name,''),
 		a.ProductID,a.BatchID,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
@@ -101,7 +101,7 @@ As
 		else '' end
 	From [sto].[Movements] a
 	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
-	Left Outer Join [sto].[WareHouses] c On a.WareHID=c.WareHID
+	Left Outer Join [sto].[Warehouses] c On a.WarehID=c.WarehID
 	Left Outer Join [pro].[Products] e On a.ProductID=e.ProductID
 	Left Outer Join [pro].[Batchs] f On a.BatchID=f.BatchID
 	Left Outer Join [sto].[AdjustmentsNeg] da On a.Doc='AN' and a.DocID=da.DocID
@@ -120,7 +120,7 @@ As
 	Left Outer Join [sal].[vDevRejectedSto] dn On a.Doc='RD' and a.DocID=dn.DocID
 	Left Outer Join [sal].[vDispatchNotesSto] do On a.Doc='RV' and a.DocID=do.DocID
 	Left Outer Join [sal].[vInvoicesSto] dp On a.Doc='ID' and a.DocID=dp.DocID
-	Group By a.UpdDate,a.Doc,a.DocID,a.StockID,a.WareHID,
+	Group By a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,
 		a.ProductID,a.BatchID,b.Name,c.Name,e.Name,e.Detail,f.Batch,f.ExpDate,
 		dk.DocLet,do.DocLet,dp.DocLet,dl.DocLet,dm.DocLet,dn.DocLet,
 		dk.DocTip,do.DocTip,dp.DocTip,dl.DocTip,dm.DocTip,dn.DocTip,
@@ -155,7 +155,7 @@ Begin
 	Begin Try
 		--Select STOCKINICIAL
 		--Union
-		Select UpdDate,Doc,DocID,StockID,WareHID,StockName,WareHName,
+		Select UpdDate,Doc,DocID,StockID,WarehID,StockName,WareHName,
 			ProductID,BatchID,ProductName,Detail,BatchName,ExpDate,
 			Quantity,DocLet,DocTip,DocPto,DocNum,
 			EntityID,EntityName,LogAgentID,LogAgentName,UpdUser

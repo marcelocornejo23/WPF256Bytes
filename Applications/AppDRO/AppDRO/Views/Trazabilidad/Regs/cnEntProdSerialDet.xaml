@@ -65,7 +65,7 @@
             valWidth="215"
             cntIsRequired="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboWareHouses Grid.Row="6" x:Name="WareHID" 
+        <dro:ccCboWarehouses Grid.Row="6" x:Name="WarehID" 
             Key="Deposito:" cntTabOrder="8"
             valBinding="true" 
             valWidth="215"

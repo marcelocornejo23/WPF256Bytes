@@ -1,4 +1,4 @@
-﻿Declare @WareHIDC tinyint=1 -- CONTROL DE INGRESOS
+﻿Declare @WarehIDC tinyint=1 -- CONTROL DE INGRESOS
 Delete From sto.Inventories
 Set Identity_Insert sto.Inventories On
 Insert Into sto.Inventories
@@ -17,8 +17,8 @@ Insert Into sto.Inventories
 			a.AnnDate,a.UpdDate,a.AnnCauseID,a.AnnNote,c.LaboratoryID
 Set Identity_Insert sto.Inventories Off
 Insert Into sto.InventoriesDetail
-	(DocID,ProductID,BatchID,WareHID,QtyInv,QtySer,SNTInf,Serialized)
-	Select DocID=b.DocNo,a.ProductID,a.BatchID,@WareHIDC,a.Quantity,0,1,1
+	(DocID,ProductID,BatchID,WarehID,QtyInv,QtySer,SNTInf,Serialized)
+	Select DocID=b.DocNo,a.ProductID,a.BatchID,@WarehIDC,a.Quantity,0,1,1
 		From WS02.ERPBosch.Products.StockInvDetails a
 		Left Outer Join WS02.ERPBosch.Products.StockInv b On a.DocID=b.DocID
 		Left Outer Join pro.Products c On a.ProductID=c.ProductID

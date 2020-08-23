@@ -1,83 +1,83 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetWareHousesStock]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetWareHousesStock]
+	OBJECT_ID(N'[sto].[uspGetWarehousesStock]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspGetWarehousesStock]
 GO
 
-Create Procedure [sto].[uspGetWareHousesStock]
+Create Procedure [sto].[uspGetWarehousesStock]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@StockID int,@ProductID int,@BatchID int,
 		@UserLog varchar(20)
 	)
 As
--- Exec [sto].[uspGetWareHousesStock] '4',1,0,0,0,'marcelo'
--- Exec [sto].[uspGetWareHousesStock] '',0,1,3195,2010,'marcelo'
+-- Exec [sto].[uspGetWarehousesStock] '4',1,0,0,0,'marcelo'
+-- Exec [sto].[uspGetWarehousesStock] '',0,1,3195,2010,'marcelo'
 Begin
 	Begin Try
 		If @SearchByID=1
-			Select a.WareHID,a.Name,a.OrdNum,QtyDisp=case 
-				when a.WareHID=01 then b.WStoCon
-				when a.WareHID=02 then b.WStoEti
-				when a.WareHID=03 then b.WStoSer
-				when a.WareHID=04 then b.WStoSnt
-				when a.WareHID=05 then b.WStoRep
-				when a.WareHID=06 then b.WStoRev
-				when a.WareHID=07 then b.WStoMan
-				when a.WareHID=08 then b.WStoAut
-				when a.WareHID=09 then b.WRetDev
-				when a.WareHID=10 then b.WRetSnv
-				when a.WareHID=11 then b.WRetDec
-				when a.WareHID=12 then b.WRetDes
-				when a.WareHID=13 then b.WRetFal
-				when a.WareHID=14 then b.WRetIng
-				when a.WareHID=15 then b.WRetRdv
-				when a.WareHID=16 then b.WRetSnt
+			Select a.WarehID,a.Name,a.OrdNum,QtyDisp=case 
+				when a.WarehID=01 then b.WStoCon
+				when a.WarehID=02 then b.WStoEti
+				when a.WarehID=03 then b.WStoSer
+				when a.WarehID=04 then b.WStoSnt
+				when a.WarehID=05 then b.WStoRep
+				when a.WarehID=06 then b.WStoRev
+				when a.WarehID=07 then b.WStoMan
+				when a.WarehID=08 then b.WStoAut
+				when a.WarehID=09 then b.WRetDev
+				when a.WarehID=10 then b.WRetSnv
+				when a.WarehID=11 then b.WRetDec
+				when a.WarehID=12 then b.WRetDes
+				when a.WarehID=13 then b.WRetFal
+				when a.WarehID=14 then b.WRetIng
+				when a.WarehID=15 then b.WRetRdv
+				when a.WarehID=16 then b.WRetSnt
 				end
-				From [sto].[WareHouses] a
+				From [sto].[Warehouses] a
 				Left Outer Join [sto].[ProductBatchs] b
 					On b.StockID=@StockID and b.ProductID=@ProductID
 						and b.BatchID=@BatchID
-				Where WareHID=Convert(int,@SearchText)
+				Where WarehID=Convert(int,@SearchText)
 		Else
-			Select a.WareHID,a.Name,a.OrdNum,QtyDisp=case 
-				when a.WareHID=01 then b.WStoCon
-				when a.WareHID=02 then b.WStoEti
-				when a.WareHID=03 then b.WStoSer
-				when a.WareHID=04 then b.WStoSnt
-				when a.WareHID=05 then b.WStoRep
-				when a.WareHID=06 then b.WStoRev
-				when a.WareHID=07 then b.WStoMan
-				when a.WareHID=08 then b.WStoAut
-				when a.WareHID=09 then b.WRetDev
-				when a.WareHID=10 then b.WRetSnv
-				when a.WareHID=11 then b.WRetDec
-				when a.WareHID=12 then b.WRetDes
-				when a.WareHID=13 then b.WRetFal
-				when a.WareHID=14 then b.WRetIng
-				when a.WareHID=15 then b.WRetRdv
-				when a.WareHID=16 then b.WRetSnt
+			Select a.WarehID,a.Name,a.OrdNum,QtyDisp=case 
+				when a.WarehID=01 then b.WStoCon
+				when a.WarehID=02 then b.WStoEti
+				when a.WarehID=03 then b.WStoSer
+				when a.WarehID=04 then b.WStoSnt
+				when a.WarehID=05 then b.WStoRep
+				when a.WarehID=06 then b.WStoRev
+				when a.WarehID=07 then b.WStoMan
+				when a.WarehID=08 then b.WStoAut
+				when a.WarehID=09 then b.WRetDev
+				when a.WarehID=10 then b.WRetSnv
+				when a.WarehID=11 then b.WRetDec
+				when a.WarehID=12 then b.WRetDes
+				when a.WarehID=13 then b.WRetFal
+				when a.WarehID=14 then b.WRetIng
+				when a.WarehID=15 then b.WRetRdv
+				when a.WarehID=16 then b.WRetSnt
 				end
-				From [sto].[WareHouses] a
+				From [sto].[Warehouses] a
 				Left Outer Join [sto].[ProductBatchs] b
 					On b.StockID=@StockID and b.ProductID=@ProductID
 						and b.BatchID=@BatchID
 				Where case 
-					when a.WareHID=01 then b.WStoCon
-					when a.WareHID=02 then b.WStoEti
-					when a.WareHID=03 then b.WStoSer
-					when a.WareHID=04 then b.WStoSnt
-					when a.WareHID=05 then b.WStoRep
-					when a.WareHID=06 then b.WStoRev
-					when a.WareHID=07 then b.WStoMan
-					when a.WareHID=08 then b.WStoAut
-					when a.WareHID=09 then b.WRetDev
-					when a.WareHID=10 then b.WRetSnv
-					when a.WareHID=11 then b.WRetDec
-					when a.WareHID=12 then b.WRetDes
-					when a.WareHID=13 then b.WRetFal
-					when a.WareHID=14 then b.WRetIng
-					when a.WareHID=15 then b.WRetRdv
-					when a.WareHID=16 then b.WRetSnt
+					when a.WarehID=01 then b.WStoCon
+					when a.WarehID=02 then b.WStoEti
+					when a.WarehID=03 then b.WStoSer
+					when a.WarehID=04 then b.WStoSnt
+					when a.WarehID=05 then b.WStoRep
+					when a.WarehID=06 then b.WStoRev
+					when a.WarehID=07 then b.WStoMan
+					when a.WarehID=08 then b.WStoAut
+					when a.WarehID=09 then b.WRetDev
+					when a.WarehID=10 then b.WRetSnv
+					when a.WarehID=11 then b.WRetDec
+					when a.WarehID=12 then b.WRetDes
+					when a.WarehID=13 then b.WRetFal
+					when a.WarehID=14 then b.WRetIng
+					when a.WarehID=15 then b.WRetRdv
+					when a.WarehID=16 then b.WRetSnt
 					end>0
 	End Try
 	Begin Catch
@@ -90,26 +90,26 @@ GO
 
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetWareHouses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetWareHouses]
+	OBJECT_ID(N'[sto].[uspGetWarehouses]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspGetWarehouses]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspAddCrudWareHouses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspAddCrudWareHouses]
+	OBJECT_ID(N'[sto].[uspAddCrudWarehouses]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspAddCrudWarehouses]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspUpdCrudWareHouses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspUpdCrudWareHouses]
+	OBJECT_ID(N'[sto].[uspUpdCrudWarehouses]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspUpdCrudWarehouses]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspDelCrudWareHouses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspDelCrudWareHouses]
+	OBJECT_ID(N'[sto].[uspDelCrudWarehouses]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspDelCrudWarehouses]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspActCrudWareHouses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspActCrudWareHouses]
+	OBJECT_ID(N'[sto].[uspActCrudWarehouses]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspActCrudWarehouses]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetCrudWareHouses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetCrudWareHouses]
+	OBJECT_ID(N'[sto].[uspGetCrudWarehouses]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [sto].[uspGetCrudWarehouses]
 GO
 
-Create Procedure [sto].[uspGetWareHouses]
+Create Procedure [sto].[uspGetWarehouses]
 (
 	@UserLog varchar(20)
 )
@@ -118,8 +118,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select WareHID,Name,OrdNum
-			From [sto].[WareHouses]
+		Select WarehID,Name,OrdNum
+			From [sto].[Warehouses]
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -130,7 +130,7 @@ Begin
 End	
 GO
 
-Create Procedure [sto].[uspAddCrudWareHouses]
+Create Procedure [sto].[uspAddCrudWarehouses]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -146,7 +146,7 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [sto].[WareHouses]
+			Insert Into [sto].[Warehouses]
 				(Name,CreUser)
 				Select Name,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -167,7 +167,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdCrudWareHouses]
+Create Procedure [sto].[uspUpdCrudWarehouses]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -182,13 +182,13 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [sto].[WareHouses]
+			Update [sto].[Warehouses]
 				Set Name=x.Name,
 					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [sto].[WareHouses] a,
+				From [sto].[Warehouses] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (WareHID int,Name varchar(50)) x
-				Where a.WareHID=x.WareHID	
+					With (WarehID int,Name varchar(50)) x
+				Where a.WarehID=x.WarehID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -205,7 +205,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelCrudWareHouses] 
+Create Procedure [sto].[uspDelCrudWarehouses] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -218,10 +218,10 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [sto].[WareHouses]
-			Where WareHID In (Select WareHID From 
+		Delete From [sto].[Warehouses]
+			Where WarehID In (Select WarehID From 
 				OpenXml (@iDoc,@XmlPath,2) 
-				With (WareHID int))
+				With (WarehID int))
 		Set @Flag=@@Rowcount
 		Exec sp_xml_removedocument @iDoc
 	End Try
@@ -237,7 +237,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetCrudWareHouses] 
+Create Procedure [sto].[uspGetCrudWarehouses] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -247,8 +247,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[sto].[WareHouses]'
-		Set @Columns='WareHID,name,
+		Set @Source='[sto].[Warehouses]'
+		Set @Columns='WarehID,name,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

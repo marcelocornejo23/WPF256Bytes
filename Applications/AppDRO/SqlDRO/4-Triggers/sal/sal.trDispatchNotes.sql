@@ -100,8 +100,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,a.StockID,i.WareHID,i.ProductID,i.BatchID,i.SerialID,
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
+			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,i.SerialID,
 				a.CreDate,i.Quantity*-1
 				From Inserted i
 				Left Outer Join [sal].[DispatchNotes] a On i.DocID=a.DocID

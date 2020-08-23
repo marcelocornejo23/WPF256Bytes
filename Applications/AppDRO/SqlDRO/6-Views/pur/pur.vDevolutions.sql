@@ -10,7 +10,7 @@ GO
 
 Create View [pur].[vDevolutions]
 As
-	Select a.docid,a.doctyp,a.stockid,a.warehid,a.docdate,
+	Select a.docid,a.doctyp,a.stockid,a.WarehID,a.docdate,
 		a.Supplierid,SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
@@ -43,7 +43,7 @@ As
 	Select a.DocID,b.PackID,b.ProductID
 		From [pur].[Devolutions] a
 		Left Outer Join [sto].[Movements] b 
-			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WareHID=b.WareHID
+			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WarehID=b.WarehID
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
@@ -52,6 +52,6 @@ As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [pur].[Devolutions] a
 		Left Outer Join [sto].[Movements] b 
-			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WareHID=b.WareHID
+			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WarehID=b.WarehID
 GO
 

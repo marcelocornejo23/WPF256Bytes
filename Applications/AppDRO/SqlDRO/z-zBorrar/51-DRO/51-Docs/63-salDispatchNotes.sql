@@ -23,9 +23,9 @@ Set Identity_Insert sal.DispatchNotes Off
 GO
 
 Insert Into sal.DispatchNotesDetail
-	(DocID,OrdID,ProductID,BatchID,SerialID,WareHID,
+	(DocID,OrdID,ProductID,BatchID,SerialID,WarehID,
 		Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost)
-	Select a.DocID,a.OrdID,a.ProductID,a.BatchID,SerialID=a.ItemID,WareHID=7,
+	Select a.DocID,a.OrdID,a.ProductID,a.BatchID,SerialID=a.ItemID,WarehID=7,
 		a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,a.AverageCost,a.LastCost
 		From WS02.ERPBosch.Sales.RemitDetails a
 GO

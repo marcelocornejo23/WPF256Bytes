@@ -12,7 +12,7 @@ namespace DalDRO
     {
         #region RepStockExpsPro
         public DataTable RepStockExpsPro(string ExpIni, string ExpEnd,
-            int StockID, int WareHID,
+            int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID, 
             int GroupID, int ProductID, string UserLog)
         {
@@ -26,7 +26,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ExpIni", SqlDbType.Char,4).Value = ExpIni;
                 oCmd.Parameters.Add("@ExpEnd", SqlDbType.Char,4).Value = ExpEnd;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;
@@ -62,7 +62,7 @@ namespace DalDRO
 
         #region RepStockExpsSer
         public DataTable RepStockExpsSer(string ExpIni, string ExpEnd,
-            int StockID, int WareHID,
+            int StockID, int WarehID,
             int LaboratoryID, int DrugID, int PTypeID, int CTempID,
             int GroupID, int ProductID, string UserLog)
         {
@@ -76,7 +76,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ExpIni", SqlDbType.Char, 4).Value = ExpIni;
                 oCmd.Parameters.Add("@ExpEnd", SqlDbType.Char, 4).Value = ExpEnd;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@WareHID", SqlDbType.Int).Value = WareHID;
+                oCmd.Parameters.Add("@WarehID", SqlDbType.Int).Value = WarehID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@PTypeID", SqlDbType.TinyInt).Value = PTypeID;

@@ -54,14 +54,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,i.StockID,i.WareHID,i.ProductID,i.BatchID,
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
+			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,a.CreDate,i.QtyRet*-1
 				From Inserted i
 				Left Outer Join [sto].[DesOrders] a On i.DocID=a.DocID
 				Where i.PackID=0
 			Union
-			Select a.DocTyp,i.DocID,i.StockID,i.WareHID,i.ProductID,i.BatchID,
+			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				b.SerialID,i.PackID,a.CreDate,c.UnitItem*-1
 				From Inserted i
 				Left Outer Join [sto].[DesOrders] a On i.DocID=a.DocID
@@ -69,14 +69,14 @@ Begin
 				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
 				Where i.PackID<>0
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,i.StockID,a.WareHID,i.ProductID,i.BatchID,
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
+			Select a.DocTyp,i.DocID,i.StockID,a.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,DateAdd(s,1,a.CreDate),i.QtyRet
 				From Inserted i
 				Left Outer Join [sto].[DesOrders] a On i.DocID=a.DocID
 				Where i.PackID=0
 			Union
-			Select a.DocTyp,i.DocID,i.StockID,a.WareHID,i.ProductID,i.BatchID,
+			Select a.DocTyp,i.DocID,i.StockID,a.WarehID,i.ProductID,i.BatchID,
 				b.SerialID,i.PackID,a.CreDate,c.UnitItem
 				From Inserted i
 				Left Outer Join [sto].[DesOrders] a On i.DocID=a.DocID
@@ -103,13 +103,13 @@ Begin
 	Begin Try
 		Delete From [sto].[Movements] 
 			From [sto].[Movements] y,
-			(Select	a.DocID,a.ProductID,a.BatchID,a.StockID,a.WareHID,a.SerialID
+			(Select	a.DocID,a.ProductID,a.BatchID,a.StockID,a.WarehID,a.SerialID
 				From Deleted a) z
 			Where y.Doc='OT' and y.DocID=z.DocID 
 				and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID 
 				and y.StockID=z.StockID
-				and y.WareHID=z.WareHID
+				and y.WarehID=z.WarehID
 				and y.SerialID=z.SerialID
 		Delete From [pur].[DevOrdersCancel] 
 			From [pur].[DevOrdersCancel] y,

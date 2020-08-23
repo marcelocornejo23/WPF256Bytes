@@ -5,7 +5,7 @@ GO
 Create Procedure [sto].[uspRepStockExpsPro]
 (
 	@ExpIni char(4),@ExpEnd char(4),
-	@StockID tinyint,@WareHID tinyint,
+	@StockID tinyint,@WarehID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
 	@GroupID tinyint,@ProductID int,
@@ -14,7 +14,7 @@ Create Procedure [sto].[uspRepStockExpsPro]
 As
 Begin
 	Begin Try
-		Select a.StockID,StockName=d.Name,a.WareHID,WareHName=e.Name,
+		Select a.StockID,StockName=d.Name,a.WarehID,WareHName=e.Name,
 			a.ProductID,ProductName=b.Name,Detail=b.Detail,
 			c.ExpDate,Units=SUM(a.Quantity),
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
@@ -25,21 +25,21 @@ Begin
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-		Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+		Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 		Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
 		Left Outer Join [alf].[Drugs] g On b.DrugID=g.DrugID
 		Left Outer Join [pro].[ProductTypes] h On b.PTypeID=h.PTypeID
 		Left Outer Join [pro].[ConservationTemps] i On b.CTempID=i.CTempID
 		Where c.ExpDate>=@ExpIni and c.ExpDate<=@ExpEnd
 			and (@StockID=0 or @StockID=a.StockID)
-			and (@WareHID=0 or @WareHID=a.WareHID)
+			and (@WarehID=0 or @WarehID=a.WarehID)
 			and (@ProductID=0 or @ProductID=a.ProductID)
 			and (@LaboratoryID=0 or @LaboratoryID=b.LaboratoryID or (@LaboratoryID=10000 and f.Name Is Null))
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))
 			and (@PTypeID=0 or @PTypeID=b.PTypeID or (@PTypeID=100 and h.Name Is Null))
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
-		Group By a.StockID,a.WareHID,a.ProductID,
+		Group By a.StockID,a.WarehID,a.ProductID,
 			b.Name,b.Detail,c.ExpDate,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0
 	End Try
@@ -58,7 +58,7 @@ GO
 Create Procedure [sto].[uspRepStockExpsSer]
 (
 	@ExpIni char(4),@ExpEnd char(4),
-	@StockID tinyint,@WareHID tinyint,
+	@StockID tinyint,@WarehID tinyint,
 	@LaboratoryID int,@DrugID int,
 	@PTypeID tinyint,@CTempID tinyint,
 	@GroupID tinyint,@ProductID int,
@@ -67,7 +67,7 @@ Create Procedure [sto].[uspRepStockExpsSer]
 As
 Begin
 	Begin Try
-		Select a.StockID,StockName=d.Name,a.WareHID,WareHName=e.Name,
+		Select a.StockID,StockName=d.Name,a.WarehID,WareHName=e.Name,
 			a.ProductID,ProductName=b.Name,Detail=b.Detail,
 			c.ExpDate,a.TraceCode,Units=a.UnitItem,
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
@@ -78,7 +78,7 @@ Begin
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
-		Left Outer Join [sto].[WareHouses] e On a.WareHID=e.WareHID
+		Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 		Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
 		Left Outer Join [alf].[Drugs] g On b.DrugID=g.DrugID
 		Left Outer Join [pro].[ProductTypes] h On b.PTypeID=h.PTypeID
@@ -86,7 +86,7 @@ Begin
 		Where a.Active=1
 			and c.ExpDate>=@ExpIni and c.ExpDate<=@ExpEnd
 			and (@StockID=0 or @StockID=a.StockID)
-			and (@WareHID=0 or @WareHID=a.WareHID)
+			and (@WarehID=0 or @WarehID=a.WarehID)
 			and (@ProductID=0 or @ProductID=a.ProductID)
 			and (@LaboratoryID=0 or @LaboratoryID=b.LaboratoryID or (@LaboratoryID=10000 and f.Name Is Null))
 			and (@DrugID=0 or @DrugID=b.DrugID or (@DrugID=10000 and g.Name Is Null))

@@ -52,31 +52,31 @@ namespace AppDRO
                             switch (objParent.DocTyp)
                             {
                                 case "FV":
-                                    if (oEntities[0].WareHID == 7000)
+                                    if (oEntities[0].WarehID == 7000)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "NO PERTENECE AL DEPOSITO DE DISTRIBUCION" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "AN":
-                                    if (oEntities[0].WareHID == 13)
+                                    if (oEntities[0].WarehID == 13)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "YA PERTENECE AL DEPOSITO DE FALTANTES" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "AP":
-                                    if (oEntities[0].WareHID != 13)
+                                    if (oEntities[0].WarehID != 13)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "NO PERTENECE AL DEPOSITO DE FALTANTES" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "OT":
-                                    if (oEntities[0].WareHID == 12)
+                                    if (oEntities[0].WarehID == 12)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "YA PERTENECE AL DEPOSITO DE DESTRUCCION" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
                                     break;
                                 case "OD":
-                                    if (oEntities[0].WareHID == 11)
+                                    if (oEntities[0].WarehID == 11)
                                         ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK " : "ESTA SERIE " +
                                             "YA PERTENECE AL DEPOSITO DE DEVOLUCIONES A PROVEEDORES" +
                                             Environment.NewLine + oEntities[0].LabelGS1;
@@ -122,7 +122,7 @@ namespace AppDRO
                             ValInt2 = oEntity.BatchID,
                             ValInt3 = oEntity.SerieLength,
                             ValInt4 = oEntity.StockID,
-                            ValInt5 = oEntity.WareHID,
+                            ValInt5 = oEntity.WarehID,
                             ValInt6 = oEntity.UnitItem,
                             ValInt9 = oEntity.QtyDisp,
                             ValLog0 = oEntity.SNTInf,
@@ -169,7 +169,7 @@ namespace AppDRO
             obj.SerialID = oEntity.ValInt1;
             obj.SerieLength = oEntity.ValInt3;
             obj.StockID = oEntity.ValInt4;
-            obj.WareHID = oEntity.ValInt5;
+            obj.WarehID = oEntity.ValInt5;
             obj.SNTInf = oEntity.ValLog0;
             obj.Serialized = oEntity.ValLog1;
             obj.Labelled = oEntity.ValLog2;
@@ -226,7 +226,7 @@ namespace AppDRO
                             ValInt2 = oEntity.BatchID,
                             ValInt3 = oEntity.SerieLength,
                             ValInt4 = oEntity.StockID,
-                            ValInt5 = oEntity.WareHID,
+                            ValInt5 = oEntity.WarehID,
                             ValInt6 = oEntity.UnitItem,
                             ValInt9 = oEntity.QtyDisp,
                             ValLog0 = oEntity.SNTInf,
@@ -262,7 +262,7 @@ namespace AppDRO
             obj.PackID = oEntity.ValInt0;
             obj.SerialID = oEntity.ValInt1;
             obj.SerieLength = oEntity.ValInt3;
-            obj.WareHID = oEntity.ValInt5;
+            obj.WarehID = oEntity.ValInt5;
             obj.SNTInf = oEntity.ValLog0;
             obj.Batch = oEntity.ValStr3;
             obj.BatchID = oEntity.ValInt2;

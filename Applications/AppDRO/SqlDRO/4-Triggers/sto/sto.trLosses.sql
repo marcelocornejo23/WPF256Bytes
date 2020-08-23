@@ -54,14 +54,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sto].[Movements]
-			(Doc,DocID,StockID,WareHID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity,SNTInf)
-			Select a.DocTyp,i.DocID,i.StockID,i.WareHID,i.ProductID,i.BatchID,
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity,SNTInf)
+			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,a.CreDate,i.Quantity*-1,i.SNTInf
 				From Inserted i
 				Left Outer Join [sto].[Losses] a On i.DocID=a.DocID
 				Where i.PackID=0
 			Union
-			Select a.DocTyp,i.DocID,i.StockID,i.WareHID,i.ProductID,i.BatchID,
+			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				b.SerialID,i.PackID,a.CreDate,c.UnitItem*-1,i.SNTInf
 				From Inserted i
 				Left Outer Join [sto].[Losses] a On i.DocID=a.DocID
@@ -95,13 +95,13 @@ Begin
 	Begin Try
 		Delete From [sto].[Movements] 
 			From [sto].[Movements] y,
-			(Select	d.DocID,d.ProductID,d.BatchID,d.StockID,d.WareHID,d.SerialID
+			(Select	d.DocID,d.ProductID,d.BatchID,d.StockID,d.WarehID,d.SerialID
 				From Deleted d) z
 			Where y.Doc='PE' and y.DocID=z.DocID 
 				and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID 
 				and y.StockID=z.StockID
-				and y.WareHID=z.WareHID
+				and y.WarehID=z.WarehID
 				and y.SerialID=z.SerialID
 		Delete From [sto].[AdjustmentsNegCancel] 
 			From [sto].[AdjustmentsNegCancel] y,

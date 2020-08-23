@@ -63,7 +63,7 @@
                     cntIsRequired="true"
                     cntMargin="0,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <dro:ccCboWareHouses Grid.Row="1" x:Name="WareHID" 
+                <dro:ccCboWarehouses Grid.Row="1" x:Name="WarehID" 
                     Key="Deposito:" cntTabOrder="2" 
                     valBinding="true" valWidth="165"  lblWidth="45"
                     cntMargin="250,0,0,0" cntIsEnabled="False"
@@ -203,9 +203,9 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboWareHouses x:Name="cbo" 
-                                            Style="{DynamicResource prodgWareHouseStyle}"
-                                            RaiseValueChanged="WareHID_RaiseValueChanged"/>
+                                        <dro:dgCboWarehouses x:Name="cbo" 
+                                            Style="{DynamicResource prodgWarehousestyle}"
+                                            RaiseValueChanged="WarehID_RaiseValueChanged"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -407,9 +407,9 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboWareHouses x:Name="cbo" 
-                                            Style="{DynamicResource prodgWareHouseStyle}"
-                                            RaiseValueChanged="WareHID_RaiseValueChanged"/>
+                                        <dro:dgCboWarehouses x:Name="cbo" 
+                                            Style="{DynamicResource prodgWarehousestyle}"
+                                            RaiseValueChanged="WarehID_RaiseValueChanged"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

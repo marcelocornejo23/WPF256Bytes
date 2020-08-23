@@ -100,11 +100,11 @@ GO
 Create Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
-	Declare @WareHID tinyint=1 -- CONTROL DE INGRESO
+	Declare @WarehID tinyint=1 -- CONTROL DE INGRESO
 	Begin Try
 		Insert Into [sto].[Movements]
-			(StockID,WareHID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf)
-			Select a.StockID,@WareHID,i.ProductID,i.BatchID,a.DocTyp,
+			(StockID,WarehID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf)
+			Select a.StockID,@WarehID,i.ProductID,i.BatchID,a.DocTyp,
 				i.DocID,i.QtyRem,a.CreDate,i.SNTInf
 				From Inserted i
 				Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
@@ -205,14 +205,14 @@ Begin
 				Declare @WStoSer tinyint=03 -- SERIALIZADO
 				Declare @WStoMan tinyint=07 -- DISTRIBUCION
 				Insert Into [sto].[Movements]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WareHID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyRem*-1,i.ConDate,i.SNTInf,'IC',i.DocID,@WStoCon
 						From Inserted i 
 						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
 						Where i.Controlled=1
 				Insert Into [sto].[Movements]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WareHID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),i.SNTInf,'IC',i.DocID,
 						case when i.Retained=1 then @WStoRet

@@ -17,7 +17,7 @@ namespace EdlDRO
         }
         public int BatchID { get; set; }
         public int StockID { get; set; }
-        public int WareHID { get; set; }
+        public int WarehID { get; set; }
         public int LaboratoryID { get; set; }
         public int DrugID { get; set; }
         public int PTypeID { get; set; }

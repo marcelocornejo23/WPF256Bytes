@@ -1,9 +1,9 @@
 ﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[tmp].[ufnGetWareHID]') 
+	object_id(N'[tmp].[ufnGetWarehID]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [tmp].[ufnGetWareHID]
+    DROP FUNCTION [tmp].[ufnGetWarehID]
 GO
-Create Function [tmp].[ufnGetWareHID](@SDepID int)
+Create Function [tmp].[ufnGetWarehID](@SDepID int)
 Returns Int
 As
 Begin
@@ -28,5 +28,5 @@ Begin
 End
 GO
 
---Select * From sto.WareHouses
+--Select * From sto.Warehouses
 --Select * From ws02.erpbosch.products.stockdep 

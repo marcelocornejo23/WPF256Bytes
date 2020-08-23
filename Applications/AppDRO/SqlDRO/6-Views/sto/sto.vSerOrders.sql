@@ -10,7 +10,7 @@ GO
 
 Create View [sto].[vSerOrders]
 As
-	Select a.docid,a.doctyp,a.docdate,a.ing,a.ingid,a.stockid,a.warehid,a.ProductID,
+	Select a.docid,a.doctyp,a.docdate,a.ing,a.ingid,a.stockid,a.WarehID,a.ProductID,
 		ProductName=isnull(b.name,''),Detail=isnull(b.detail,''),
 		a.BatchID,BatchName=isnull(c.Batch,''),c.VtoDate,
 		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,a.note,

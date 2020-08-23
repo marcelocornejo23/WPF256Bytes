@@ -7,20 +7,20 @@ using System.Data.SqlClient;
 
 namespace BrlDRO
 {
-    public class brWareHouses
+    public class brWarehouses
     {
         #region GetList
-        public List<EdlDRO.enWareHouses> GetList(string UserLog)
+        public List<EdlDRO.enWarehouses> GetList(string UserLog)
         {
-            List<EdlDRO.enWareHouses> oEntities = new List<EdlDRO.enWareHouses>();
+            List<EdlDRO.enWarehouses> oEntities = new List<EdlDRO.enWarehouses>();
             try
             {
-                DalDRO.daWareHouses oDal = new DalDRO.daWareHouses();
+                DalDRO.daWarehouses oDal = new DalDRO.daWarehouses();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enWareHouses oEntity = new EdlDRO.enWareHouses();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    EdlDRO.enWarehouses oEntity = new EdlDRO.enWarehouses();
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
@@ -35,18 +35,18 @@ namespace BrlDRO
         #endregion
 
         #region GetList
-        public List<EdlDRO.enWareHouses> GetList(string SearchText, bool SearchByID,
+        public List<EdlDRO.enWarehouses> GetList(string SearchText, bool SearchByID,
             int StockID, int ProductID, int BatchID, string UserLog)
         {
-            List<EdlDRO.enWareHouses> oEntities = new List<EdlDRO.enWareHouses>();
+            List<EdlDRO.enWarehouses> oEntities = new List<EdlDRO.enWarehouses>();
             try
             {
-                DalDRO.daWareHouses oDal = new DalDRO.daWareHouses();
+                DalDRO.daWarehouses oDal = new DalDRO.daWarehouses();
                 DataTable dt = oDal.GetList(SearchText, SearchByID, StockID, ProductID, BatchID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enWareHouses oEntity = new EdlDRO.enWareHouses();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    EdlDRO.enWarehouses oEntity = new EdlDRO.enWarehouses();
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
@@ -62,11 +62,11 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brCrudWareHouses : Brl256.brINPC
+    public class brCrudWarehouses : Brl256.brINPC
     {
-        public brCrudWareHouses()
+        public brCrudWarehouses()
         {
-            _oDal = new DalDRO.daWareHouses();
+            _oDal = new DalDRO.daWarehouses();
         }
 
         #region GetData
@@ -77,8 +77,8 @@ namespace BrlDRO
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.cmWareHouses oEntity = new EdlDRO.cmWareHouses();
-                    oEntity.WareHID = Bdl256.fnHelper.ConvertToInt32(dr["WareHID"]);
+                    EdlDRO.cmWarehouses oEntity = new EdlDRO.cmWarehouses();
+                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);

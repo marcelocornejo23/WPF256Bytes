@@ -29,10 +29,10 @@ namespace EdlDRO
         private int _quantity;
 
         #region Deposito
-        public int WareHID
+        public int WarehID
         {
             get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WareHID"); }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
         public string WareHName
         {

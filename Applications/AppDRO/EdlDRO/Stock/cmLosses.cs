@@ -66,8 +66,8 @@ namespace EdlDRO
                     if (BatchID == 0 & (ProductID != 0 || Quantity != 0))
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
-                case "WareHID":
-                    if (WareHID == 0 & (ProductID != 0 || BatchID != 0))
+                case "WarehID":
+                    if (WarehID == 0 & (ProductID != 0 || BatchID != 0))
                         ErrorMsg = "DEBE ESPECIFICAR EL DEPOSITO";
                     break;
                 case "Quantity":
@@ -85,7 +85,7 @@ namespace EdlDRO
             get
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WareHID.ToString() + "*" + SerialID.ToString();
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
         #endregion

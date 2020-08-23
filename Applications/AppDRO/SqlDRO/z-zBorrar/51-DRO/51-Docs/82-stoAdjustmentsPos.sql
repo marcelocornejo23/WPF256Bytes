@@ -15,10 +15,10 @@ Set Identity_Insert sto.AdjustmentsPos Off
 GO
 
 Insert Into sto.AdjustmentsPosDetail
-	(DocID,ProductID,BatchID,SerialID,WareHID,Quantity)
+	(DocID,ProductID,BatchID,SerialID,WarehID,Quantity)
 	Select DocID=b.DocNo,a.ProductID,a.BatchID,
 		SerialID=case when c.ItemID is null then 0 else c.ItemID end,
-		WareHID=a.SDepID,
+		WarehID=a.SDepID,
 		Quantity=case when c.ItemID is null then a.Quantity else 1 end
 		From WS02.ERPBosch.Products.StockAdjPosDetails a
 		Left Outer Join WS02.ERPBosch.Products.StockAdjPos b On a.DocID=b.DocID

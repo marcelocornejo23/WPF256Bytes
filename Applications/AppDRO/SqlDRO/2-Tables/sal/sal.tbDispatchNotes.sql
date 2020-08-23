@@ -109,7 +109,7 @@ CREATE TABLE [sal].[DispatchNotesDetail](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[WareHID] [sto].[WareHID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[UnitPrice] [money] NOT NULL,
 	[Disc1] [gen].[Disc1] NOT NULL,
 	[Disc2] [gen].[Disc2] NOT NULL,

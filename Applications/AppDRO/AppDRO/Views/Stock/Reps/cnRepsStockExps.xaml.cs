@@ -44,22 +44,22 @@ namespace AppDRO
                 {
                     case 0:
                         List<EdlDRO.rpStockExpPro> oCol0 = oBiz.RepStockÈxpsPro(obj.DateIni, obj.DateEnd,
-                            obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
+                            obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
                             obj.CTempID, obj.GroupID, obj.ProductID, Wpf256.bcApplication._UserLog);
-                        var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                        var SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                             ThenBy(x=>x.LaboratoryName).ThenBy(x=>x.ProductName).ThenBy(x=>x.Detail).ThenBy(x=>x.ExpDate);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                 break;
                             case 2:
-                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                 break;
                             case 3:
-                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                SortedList0 = oCol0.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.ExpDate);
                                 break;
                         }
@@ -90,25 +90,25 @@ namespace AppDRO
                         break;
                     case 1:
                         List<EdlDRO.rpStockExpSer> oCol1 = oBiz.RepStockExpsSer(obj.DateIni, obj.DateEnd,
-                            obj.StockID, obj.WareHID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
+                            obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
                             obj.CTempID, obj.GroupID, obj.ProductID, Wpf256.bcApplication._UserLog);
-                        var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                        var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                             ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
                             ThenBy(x => x.ExpDate).ThenBy(x=> x.TraceCode);
                         switch (obj.Orders)
                         {
                             case 1:
-                                SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
                                     ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);
                                 break;
                             case 2:
-                                SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
                                     ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);
                                 break;
                             case 3:
-                                SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WareHID).
+                                SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
                                     ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);
                                 break;
