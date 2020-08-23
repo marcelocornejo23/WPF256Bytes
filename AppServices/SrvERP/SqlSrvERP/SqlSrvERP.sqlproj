@@ -86,6 +86,8 @@
     <None Include="Scripts\03-stoInventories.sql" />
     <None Include="Scripts\04-purReceivings.sql" />
     <None Include="Scripts\05-purDevOrders.sql" />
+    <None Include="Scripts\00-CorreccionesERP.sql" />
+    <None Include="Scripts\03-proProdSerial.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

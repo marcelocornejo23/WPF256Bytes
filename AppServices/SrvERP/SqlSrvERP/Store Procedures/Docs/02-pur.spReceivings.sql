@@ -21,12 +21,12 @@ Begin
 			Set Identity_Insert [256DRO].[pur].[Receivings] On
 			Insert Into [256DRO].[pur].[Receivings]
 				(DocID,RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,StockID,InvTypeID,
-					FacTypeID,DocDate,SupplierID,SuppPayID,LaboratoryID,
+					FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,LaboratoryID,
 					Priority,CarrierID,LogAgentID,EventTypeID,DocCauseID,Note,StdID,
 					StdCauseID,StdNote,UpdUser,UpdDate,CreUser,CreDate)
 				--ingresos con productos de diferentes laboratorios
 				Select a.DocNo,RemLet='R',a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
-					a.StockID,InvTypeID=1,FacTypeID=1,a.DocDate,a.SupplierID,a.SuppInvID,
+					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,a.SupplierID,a.SuppInvID,
 					LaboratoryID=0,Priority=3,CarrierID=0,a.LogAgentID,EventTypeID=2,
 					DocCauseID=0,a.Note,StdID=a.State,SdtCauseID=a.AnnCauseID,SdtNote=a.AnnNote,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
@@ -47,7 +47,7 @@ Begin
 				Union
 				--ingresos con productos de un unico laboratorio
 				Select a.DocNo,RemLet='R',a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
-					a.StockID,InvTypeID=1,FacTypeID=1,a.DocDate,a.SupplierID,a.SuppInvID,
+					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,a.SupplierID,a.SuppInvID,
 					c.LaboratoryID,Priority=3,CarrierID=0,a.LogAgentID,EventTypeID=2,
 					DocCauseID=0,a.Note,StdID=a.State,SdtCauseID=a.AnnCauseID,SdtNote=a.AnnNote,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
@@ -111,10 +111,12 @@ Begin
 					VtoDate,CreUser,CreDate)
 				Select a.BatchID,b.Batch,b.Active,b.ProductID,b.GTIN,b.BarCode,
 					b.Troquel,b.VtoDate,b.CreUser,b.CreDate
-				From [ERPBosch].[Products].[StockInvDetails] a
+				From [ERPBosch].[Purchasing].[ReceivingDetails] a
 				Left Outer Join [256SRV].[pro].[vproBatchs] b On a.BatchID=b.BatchID
 				Left Outer Join [256DRO].[pro].[Batchs] z On a.BatchID=z.BatchID
 				Where z.BatchID is null
+				Group By a.BatchID,b.Batch,b.Active,b.ProductID,b.GTIN,b.BarCode,
+					b.Troquel,b.VtoDate,b.CreUser,b.CreDate
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off
 
 			Insert Into [256DRO].[pur].[ReceivingsDetail]
@@ -151,13 +153,13 @@ Begin
 					and y.Controlled=0
 
 			Insert Into [256DRO].[pur].[FacTypesEnt]
-				(EntityID,FacTypeID,Active,Description)
-				Select a.SupplierID,a.FacTypeID,1,''
+				(EntityID,FacTypeID,FacItemID,Active,Description)
+				Select a.SupplierID,a.FacTypeID,a.FacItemID,1,''
 					From [256DRO].[pur].[Receivings] a
 					Left Outer Join [256DRO].[pur].[FacTypesEnt] b On a.SupplierID=b.EntityID
 						and a.FacTypeID=b.FacTypeID
 					Where b.EntityID is null
-					Group By a.SupplierID,a.FacTypeID
+					Group By a.SupplierID,a.FacTypeID,a.FacItemID
 
 		Commit Transaction
 	End Try

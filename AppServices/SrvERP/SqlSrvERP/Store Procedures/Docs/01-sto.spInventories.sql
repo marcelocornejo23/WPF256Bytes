@@ -73,6 +73,8 @@ Begin
 				Left Outer Join [256SRV].[pro].[vproBatchs] b On a.BatchID=b.BatchID
 				Left Outer Join [256DRO].[pro].[Batchs] z On a.BatchID=z.BatchID
 				Where z.BatchID is null
+				Group By a.BatchID,b.Batch,b.Active,b.ProductID,b.GTIN,b.BarCode,
+					b.Troquel,b.VtoDate,b.CreUser,b.CreDate
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off
 
 			Insert Into [256DRO].[sto].[InventoriesDetail]
