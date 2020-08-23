@@ -112,7 +112,7 @@ namespace AppDRO
                             ValStr6 = oEntity.Troquel.ToString(),
                             ValStr7 = oEntity.Gtin.ToString(),
                             ValStr8 = oEntity.StockName.ToString(),
-                            ValStr9 = oEntity.WareHName.ToString(),
+                            ValStr9 = oEntity.WarehName.ToString(),
                             ValStrc = oEntity.TraceCode.ToString(),
                             ValStrd = oEntity.LabelCode.ToString(),
                             ValStre = oEntity.LabelPack.ToString(),
@@ -161,7 +161,7 @@ namespace AppDRO
             obj.Gtin = oEntity.ValStr7;
             obj.Active = (bool)oEntity.Active;
             obj.StockName = oEntity.ValStr8;
-            obj.WareHName = oEntity.ValStr9;
+            obj.WarehName = oEntity.ValStr9;
             obj.TraceCode = oEntity.ValStrc;
             obj.LabelCode = oEntity.ValStrd;
             obj.LabelPack = oEntity.ValStre;
@@ -216,7 +216,7 @@ namespace AppDRO
                             ValStr6 = oEntity.Troquel.ToString(),
                             ValStr7 = oEntity.Gtin.ToString(),
                             ValStr8 = oEntity.StockName.ToString(),
-                            ValStr9 = oEntity.WareHName.ToString(),
+                            ValStr9 = oEntity.WarehName.ToString(),
                             ValStrc = oEntity.TraceCode.ToString(),
                             ValStrd = oEntity.LabelCode.ToString(),
                             ValStre = oEntity.LabelPack.ToString(),
@@ -256,7 +256,7 @@ namespace AppDRO
             obj.ProductName = oEntity.ValStr1;
             obj.Detail = oEntity.ValStr2;
             obj.Gtin = oEntity.ValStr7;
-            obj.WareHName = oEntity.ValStr9;
+            obj.WarehName = oEntity.ValStr9;
             obj.TraceCode = oEntity.ValStrc;
             obj.LabelCode = oEntity.ValStrd;
             obj.PackID = oEntity.ValInt0;

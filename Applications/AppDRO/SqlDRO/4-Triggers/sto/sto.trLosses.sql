@@ -34,7 +34,7 @@ Begin
 	Begin Try
 		If Update(StdID)
 			Begin
-				Delete From [sto].[Movements] Where Doc='PE' and DocID In
+				Delete From [sto].[Transactions] Where Doc='PE' and DocID In
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
@@ -53,7 +53,7 @@ Create Trigger [sto].[fiLossesDetail] On [sto].[LossesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity,SNTInf)
 			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,a.CreDate,i.Quantity*-1,i.SNTInf
@@ -93,8 +93,8 @@ Create Trigger [sto].[fdLossesDetail] On [sto].[LossesDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	d.DocID,d.ProductID,d.BatchID,d.StockID,d.WarehID,d.SerialID
 				From Deleted d) z
 			Where y.Doc='PE' and y.DocID=z.DocID 

@@ -60,7 +60,7 @@ Begin
 		If Update(StdID)
 			If (Select Count(docid) From Inserted Where StdID='A')>0
 				Begin
-					Delete From [sto].[Movements] Where Doc='RV' and DocID In
+					Delete From [sto].[Transactions] Where Doc='RV' and DocID In
 						(Select i.DocID From Inserted i
 							Left Outer Join Deleted d On i.DocID=d.DocID
 							Where i.StdID='A' and d.StdID<>'A')
@@ -99,7 +99,7 @@ Create Trigger [sal].[fiDispatchNotesDetail] On [sal].[DispatchNotesDetail] For 
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,i.SerialID,
 				a.CreDate,i.Quantity*-1
@@ -126,8 +126,8 @@ Create Trigger [sal].[fdDispatchNotesDetail] On [sal].[DispatchNotesDetail] For 
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialID
 				From Deleted d) z
 			Where y.Doc='RV' and y.DocID=z.DocID 

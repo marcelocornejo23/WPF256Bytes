@@ -8,7 +8,7 @@ Select SerialID=a.ItemID,a.Active,Enabled=1,a.PackID,a.ProductID,
 	ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 	a.BatchID,BatchName=isnull(c.Batch,''),a.VtoDate,
 	SerieLength=0,BatchLength=len(Rtrim(c.Batch)),
-	a.StockID,StockName=d.Name,WarehID=a.SDepID,WareHName=e.Name,
+	a.StockID,StockName=d.Name,WarehID=a.SDepID,WarehName=e.Name,
 	a.TraceCode,a.LabelCode,SNTInf=a.Anmat,Labelled=0,
 	b.Gtin,b.Troquel,b.BarCode,UnitItem=1,
 	LaboratoryName=ISNULL(f.Name,''),DrugName=ISNULL(g.Name,'')

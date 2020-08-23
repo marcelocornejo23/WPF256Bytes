@@ -4,7 +4,7 @@ GO
 Create View [sto].[vStockMovProdB]
 As
 	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,
-		StockName=isnull(b.Name,''),WareHName=isnull(c.Name,''),
+		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
 		a.ProductID,a.BatchID,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		BatchName=isnull(f.Batch,''),ExpDate=isnull(f.ExpDate,''),
@@ -99,7 +99,7 @@ As
 		when a.Doc='OS' then dg.UpdUser
 		when a.Doc='TR' then dh.UpdUser
 		else '' end
-	From [sto].[Movements] a
+	From [sto].[Transactions] a
 	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
 	Left Outer Join [sto].[Warehouses] c On a.WarehID=c.WarehID
 	Left Outer Join [pro].[Products] e On a.ProductID=e.ProductID
@@ -155,7 +155,7 @@ Begin
 	Begin Try
 		--Select STOCKINICIAL
 		--Union
-		Select UpdDate,Doc,DocID,StockID,WarehID,StockName,WareHName,
+		Select UpdDate,Doc,DocID,StockID,WarehID,StockName,WarehName,
 			ProductID,BatchID,ProductName,Detail,BatchName,ExpDate,
 			Quantity,DocLet,DocTip,DocPto,DocNum,
 			EntityID,EntityName,LogAgentID,LogAgentName,UpdUser

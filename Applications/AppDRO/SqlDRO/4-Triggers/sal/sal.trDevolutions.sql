@@ -34,7 +34,7 @@ Begin
 	Begin Try
 		If Update(StdID)
 			Begin
-				Delete From [sto].[Movements] Where Doc='DV' and DocID In
+				Delete From [sto].[Transactions] Where Doc='DV' and DocID In
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
@@ -57,13 +57,13 @@ Begin
 		Declare @WStoManID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan')
 		Declare @WStoRevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoRev')
 		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,@WRetDevID,i.ProductID,i.BatchID,i.SerialID,
 				a.CreDate,i.QtyDev*-1 From Inserted i 
 				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID
 				Where i.QtyApp>0
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,@WStoManID,i.ProductID,i.BatchID,i.SerialID,
 				DateAdd(s,1,a.CreDate),i.QtyApp From Inserted i 
@@ -99,8 +99,8 @@ Create Trigger [sal].[fdDevolutionsDetail] On [sal].[DevolutionsDetail] For Dele
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialID
 				From Deleted d) z
 			Where y.Doc='DV' and y.DocID=z.DocID 

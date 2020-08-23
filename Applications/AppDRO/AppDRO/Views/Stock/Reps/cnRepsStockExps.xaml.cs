@@ -84,7 +84,7 @@ namespace AppDRO
                             }
                             dt0.AdddtStockExpsProRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                 oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName, 
-                                oEnt.WareHName, oEnt.Units, Grupo);
+                                oEnt.WarehName, oEnt.Units, Grupo);
                         }
                         //FormRep.BuildReport(new Reports.Productos.rpStockExpsPro(), dt0, oCF);
                         break;
@@ -134,7 +134,7 @@ namespace AppDRO
                             }
                             dt1.AdddtStockExpsSerRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                 oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.TraceCode, 
-                                oEnt.StockName, oEnt.WareHName, oEnt.Units, Grupo);
+                                oEnt.StockName, oEnt.WarehName, oEnt.Units, Grupo);
                         }
                         //FormRep.BuildReport(new Reports.Productos.rpStockExpsSer(), dt1, oCF);
                         break;

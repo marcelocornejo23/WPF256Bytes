@@ -28,7 +28,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-			a.WarehID,WareHName=isnull(b.Name,''),
+			a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack='',a.ProductID,ProductName=isnull(c.Name,''),
 			Detail=isnull(c.detail,''),BarCode=isnull(c.BarCode,''),
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
@@ -42,7 +42,7 @@ Begin
 			Where a.DocID=@DocID and a.PackID=0 and a.SerialID=0
 		Union
 		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-			a.WarehID,WareHName=isnull(b.Name,''),
+			a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack='',
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
@@ -55,7 +55,7 @@ Begin
 			Where a.DocID=@DocID and a.SerialID<>0
 		Union
 		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-			a.WarehID,WareHName=isnull(b.Name,''),
+			a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack=c.LabelCode,
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,

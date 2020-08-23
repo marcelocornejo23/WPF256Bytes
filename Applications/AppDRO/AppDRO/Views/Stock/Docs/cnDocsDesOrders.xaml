@@ -147,7 +147,7 @@
                             <cc:dgTemplateColumn Header="DEPOSITO" Width="100" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding WareHName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                        <TextBlock Text="{Binding WarehName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -351,7 +351,7 @@
                             <cc:dgTemplateColumn Header="DEPOSITO" Width="100" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding WareHName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                        <TextBlock Text="{Binding WarehName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>

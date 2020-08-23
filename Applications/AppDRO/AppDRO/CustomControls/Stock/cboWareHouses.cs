@@ -114,7 +114,7 @@ namespace AppDRO
         public override void ValueChanged()
         {
             EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
-            obj.WareHName = oEntity.Name;
+            obj.WarehName = oEntity.Name;
             obj.QtyDisp = oEntity.ValInt0;
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }

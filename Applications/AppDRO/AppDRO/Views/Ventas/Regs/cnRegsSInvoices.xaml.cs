@@ -264,7 +264,7 @@ namespace AppDRO
             else
             {
                 obj.WarehID = 0;
-                obj.WareHName = "";
+                obj.WarehName = "";
                 obj.Quantity = 0;
             }
         }

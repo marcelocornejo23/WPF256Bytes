@@ -45,7 +45,7 @@ Begin
 	Begin Try
 		If Update(StdID)
 			Begin
-				Delete From [sto].[Movements] Where Doc='AN' and DocID In
+				Delete From [sto].[Transactions] Where Doc='AN' and DocID In
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
@@ -64,7 +64,7 @@ Create Trigger [sto].[fiAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] Fo
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,a.CreDate,i.QtyNeg*-1
@@ -79,7 +79,7 @@ Begin
 				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
 				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
 				Where i.PackID<>0
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,i.StockID,a.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,DateAdd(s,1,a.CreDate),i.QtyNeg
@@ -108,8 +108,8 @@ Create Trigger [sto].[fdAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] Fo
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	a.DocID,a.ProductID,a.BatchID,a.StockID,a.WarehID,a.SerialID
 				From Deleted a) z
 			Where y.Doc='AN' and y.DocID=z.DocID 

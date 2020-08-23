@@ -56,7 +56,7 @@ GO
 
 
 select b.name,a.*
-from [256DRO].sto.Movements a
+from [256DRO].sto.Transactions a
 left outer join [256DRO].sto.Warehouses b on a.WarehID=b.WarehID
 where (docid=123 or ingid=123) and a.productid=16998
 order by a.upddate 

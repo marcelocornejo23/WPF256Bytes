@@ -34,7 +34,7 @@ Create View [sto].[vDopLosses]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[Losses] a
-		Left Outer Join [sto].[Movements] b 
+		Left Outer Join [sto].[Transactions] b 
 			On a.DocTyp=b.Doc and a.DocID=b.DocID
 		Group By a.DocID,b.PackID,b.ProductID
 GO
@@ -43,6 +43,6 @@ Create View [sto].[vDosLosses]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[Losses] a
-		Left Outer Join [sto].[Movements] b 
+		Left Outer Join [sto].[Transactions] b 
 			On a.DocTyp=b.Doc and a.DocID=b.DocID
 GO

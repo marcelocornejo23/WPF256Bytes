@@ -32,7 +32,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION  [pro].[ufnChkProductsAlfaBetaID]
  GO
 
-Delete From sto.Movements
+Delete From sto.Transactions
 Delete From sto.ProductBatchs
 Delete From sto.ProdExpBatchs
 Delete From sto.ProductStock

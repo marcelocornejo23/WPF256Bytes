@@ -38,7 +38,7 @@ Begin
 	Begin Try
 		If Update(StdID)
 			Begin
-				Delete From [sto].[Movements] Where Doc='IN' and DocID In
+				Delete From [sto].[Transactions] Where Doc='IN' and DocID In
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
@@ -58,7 +58,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Declare @WarehID tinyint=1 -- CONTROL DE INGRESO
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Quantity,UpdDate,SNTInf)
 			Select a.StockID,@WarehID,
 				i.ProductID,i.BatchID,0,a.DocTyp,i.DocID,i.QtyInv,a.CreDate,i.SNTInf
@@ -90,14 +90,14 @@ Create Trigger [sto].[fdInventoriesDetail] On [sto].[InventoriesDetail] For Dele
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	DocID,ProductID,BatchID	From Deleted) z
 			Where y.Doc='IN' and y.DocID=z.DocID and 
 				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
 
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	DocID,ProductID,BatchID	From Deleted) z
 			Where y.Ing='IN' and y.IngID=z.DocID and 
 				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
@@ -129,9 +129,9 @@ Begin
 	Begin Try
 		If Update(QtyInv)
 			Begin
-				Update [sto].[Movements]
+				Update [sto].[Transactions]
 					Set Quantity=z.QtyInv
-					From [sto].[Movements] y,
+					From [sto].[Transactions] y,
 					(Select	Doc='IN',DocID,ProductID,BatchID,QtyInv
 						From Inserted Where QtyInv>QtySer) z
 					Where y.Doc=z.Doc and y.DocID=z.DocID
@@ -141,8 +141,8 @@ Begin
 
 		If UpDate(Controlled)
 			Begin
-				Delete From [sto].[Movements] 
-					From [sto].[Movements] y,
+				Delete From [sto].[Transactions] 
+					From [sto].[Transactions] y,
 					(Select	DocID,ProductID,BatchID
 						From Inserted 
 						Where Controlled=0
@@ -154,14 +154,14 @@ Begin
 				Declare @WStoEti tinyint=02	-- ETIQUETADO
 				Declare @WStoSer tinyint=03 -- SERIALIZADO
 				Declare @WStoMan tinyint=07 -- DISTRIBUCION
-				Insert Into [sto].[Movements]
+				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyInv*-1,i.ConDate,i.SNTInf,'IN',i.DocID,@WStoCon
 						From Inserted i 
 						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
 						Where i.Controlled=1
-				Insert Into [sto].[Movements]
+				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyInv,DateAdd(s,1,i.ConDate),i.SNTInf,'IN',i.DocID,

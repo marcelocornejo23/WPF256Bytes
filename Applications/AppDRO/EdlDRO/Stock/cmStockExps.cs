@@ -64,10 +64,10 @@ namespace EdlDRO
             get { return _warehid; }
             set { _warehid = value; RaisePropertyChanged("WarehID"); }
         }
-        public string WareHName
+        public string WarehName
         {
             get { return _warehname; }
-            set { _warehname = value; RaisePropertyChanged("WareHName"); }
+            set { _warehname = value; RaisePropertyChanged("WarehName"); }
         }
         public int Units
         {

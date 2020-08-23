@@ -14,14 +14,14 @@ Create Procedure [sto].[uspRepStockExpsPro]
 As
 Begin
 	Begin Try
-		Select a.StockID,StockName=d.Name,a.WarehID,WareHName=e.Name,
+		Select a.StockID,StockName=d.Name,a.WarehID,WarehName=e.Name,
 			a.ProductID,ProductName=b.Name,Detail=b.Detail,
 			c.ExpDate,Units=SUM(a.Quantity),
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
 			CTempName=isnull(i.Name,'SIN CLASIFICAR')
-		From [sto].[Movements] a
+		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
@@ -67,7 +67,7 @@ Create Procedure [sto].[uspRepStockExpsSer]
 As
 Begin
 	Begin Try
-		Select a.StockID,StockName=d.Name,a.WarehID,WareHName=e.Name,
+		Select a.StockID,StockName=d.Name,a.WarehID,WarehName=e.Name,
 			a.ProductID,ProductName=b.Name,Detail=b.Detail,
 			c.ExpDate,a.TraceCode,Units=a.UnitItem,
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),

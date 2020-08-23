@@ -34,7 +34,7 @@ Begin
 	Begin Try
 		If Update(StdID)
 			Begin
-				Delete From [sto].[Movements] Where Doc='TR' and DocID In
+				Delete From [sto].[Transactions] Where Doc='TR' and DocID In
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
@@ -53,7 +53,7 @@ Create Trigger [sto].[fiTransfersDetail] On [sto].[TransfersDetail] For Insert A
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,a.CreDate,i.Quantity*-1
@@ -68,7 +68,7 @@ Begin
 				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
 				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
 				Where i.PackID<>0
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,a.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,DateAdd(s,1,a.CreDate),i.Quantity
@@ -97,8 +97,8 @@ Create Trigger [sto].[fdTransfersDetail] On [sto].[TransfersDetail] For Delete A
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	d.DocID,d.ProductID,d.BatchID,d.WarehID,d.SerialID
 				From Deleted d) z
 			Where y.Doc='TR' and y.DocID=z.DocID 

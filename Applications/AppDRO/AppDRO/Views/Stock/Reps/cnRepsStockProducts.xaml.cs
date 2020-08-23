@@ -154,7 +154,7 @@ namespace AppDRO
                                 Wpf256.BaseHelper.StrZero(oEnt.DocID, 8),
                                 Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                 oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate,
-                                oEnt.StockName, oEnt.WareHName, oEnt.Document,
+                                oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                 Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
                                 Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
                                 oEnt.UpdUser);
@@ -210,7 +210,7 @@ namespace AppDRO
                                     }
                                     dt0.AdddtStockUniProRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.StockName,
-                                        oEnt.WareHName, oEnt.Units, Grupo);
+                                        oEnt.WarehName, oEnt.Units, Grupo);
                                 }
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgPro(), dt, oCF);
@@ -262,7 +262,7 @@ namespace AppDRO
                                     }
                                     dt1.AdddtStockUniExpRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName,
-                                        oEnt.WareHName, oEnt.Units, Grupo);
+                                        oEnt.WarehName, oEnt.Units, Grupo);
                                 }
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgExp(), dt, oCF);
@@ -314,7 +314,7 @@ namespace AppDRO
                                     }
                                     dt2.AdddtStockUniBatRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate, oEnt.StockName,
-                                        oEnt.WareHName, oEnt.Units, Grupo);
+                                        oEnt.WarehName, oEnt.Units, Grupo);
                                 }
                                 //if(obj.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgBat(), dt, oCF);
@@ -371,7 +371,7 @@ namespace AppDRO
                                             break;
                                     }
                                     dt0.AdddtStockValProRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
-                                        oEnt.ProductName, oEnt.Detail, oEnt.StockName, oEnt.WareHName, oEnt.Units, 
+                                        oEnt.ProductName, oEnt.Detail, oEnt.StockName, oEnt.WarehName, oEnt.Units, 
                                         oEnt.PPrice, oEnt.UPrice, oEnt.DPrice, oEnt.LastCost, oEnt.AverageCost,
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo);
@@ -426,7 +426,7 @@ namespace AppDRO
                                     }
                                     dt1.AdddtStockValExpRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName, 
-                                        oEnt.WareHName, oEnt.Units,
+                                        oEnt.WarehName, oEnt.Units,
                                         oEnt.PPrice, oEnt.UPrice, oEnt.DPrice, oEnt.LastCost, oEnt.AverageCost,
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo);
@@ -481,7 +481,7 @@ namespace AppDRO
                                     }
                                     dt2.AdddtStockValBatRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate, oEnt.StockName,
-                                        oEnt.WareHName, oEnt.Units,
+                                        oEnt.WarehName, oEnt.Units,
                                         oEnt.PPrice, oEnt.UPrice, oEnt.DPrice, oEnt.LastCost, oEnt.AverageCost,
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo);

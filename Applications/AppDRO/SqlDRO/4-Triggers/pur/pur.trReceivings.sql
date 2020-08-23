@@ -24,6 +24,10 @@ Begin
 		Delete From [pur].[OrdersCancel] Where DocID In
 			(Select docid From Deleted)	
 		Delete From [sal].[SegOrders] Where DocID In
+			(Select docid From Deleted)		
+		Delete From [sto].[Transactions] Where Doc='IN' and DocID In 
+			(Select docid From Deleted)
+		Delete From [sto].[Transactions] Where Doc='CI' and Ing='IN' and IngID In 
 			(Select docid From Deleted)			
 	End Try
 	Begin Catch
@@ -41,9 +45,9 @@ Begin
 	Begin Try
 		If Update(StockID)
 			Begin
-				Update [sto].[Movements]
+				Update [sto].[Transactions]
 					Set StockID=z.StockID
-					From [sto].[Movements] y,
+					From [sto].[Transactions] y,
 					(Select DocID,StockID From Inserted) z
 					Where y.Doc='IC' and y.DocID=z.DocID
 			End
@@ -57,7 +61,7 @@ Begin
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
-				Delete From [sto].[Movements] Where Doc='IC' and DocID In
+				Delete From [sto].[Transactions] Where Doc='IC' and DocID In
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
@@ -102,7 +106,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @WarehID tinyint=1 -- CONTROL DE INGRESO
 	Begin Try
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(StockID,WarehID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf)
 			Select a.StockID,@WarehID,i.ProductID,i.BatchID,a.DocTyp,
 				i.DocID,i.QtyRem,a.CreDate,i.SNTInf
@@ -135,16 +139,16 @@ Create Trigger [pur].[fdReceivingsDetail] On [pur].[ReceivingsDetail] For Delete
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	DocID,ProductID,BatchID
 				From Deleted
 				Group By DocID,ProductID,BatchID) z
 			Where y.Doc='IC' and y.DocID=z.DocID and 
 				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
 
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select	DocID,ProductID,BatchID
 				From Deleted
 				Group By DocID,ProductID,BatchID) z
@@ -179,9 +183,9 @@ Begin
 	Begin Try
 		If Update(QtyRem)
 			Begin
-				Update [sto].[Movements]
+				Update [sto].[Transactions]
 					Set Quantity=z.QtyRem
-					From [sto].[Movements] y,
+					From [sto].[Transactions] y,
 					(Select	Doc='IC',DocID,ProductID,BatchID,QtyRem
 						From Inserted) z
 					Where y.Doc=z.Doc and y.DocID=z.DocID
@@ -191,8 +195,8 @@ Begin
 
 		If UpDate(Controlled)
 			Begin
-				Delete From [sto].[Movements] 
-					From [sto].[Movements] y,
+				Delete From [sto].[Transactions] 
+					From [sto].[Transactions] y,
 					(Select	DocID,ProductID,BatchID
 						From Inserted 
 						Where Controlled=0
@@ -204,14 +208,14 @@ Begin
 				Declare @WStoEti tinyint=02	-- ETIQUETADO
 				Declare @WStoSer tinyint=03 -- SERIALIZADO
 				Declare @WStoMan tinyint=07 -- DISTRIBUCION
-				Insert Into [sto].[Movements]
+				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyRem*-1,i.ConDate,i.SNTInf,'IC',i.DocID,@WStoCon
 						From Inserted i 
 						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
 						Where i.Controlled=1
-				Insert Into [sto].[Movements]
+				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),i.SNTInf,'IC',i.DocID,

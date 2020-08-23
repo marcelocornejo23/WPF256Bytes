@@ -119,7 +119,7 @@ GO
 Create View [sto].[vStockSerialsMov]
 As
 	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,a.SerialID,
-		StockName=isnull(b.Name,''),WareHName=isnull(c.Name,''),
+		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
 		UnitItem=a.Quantity,d.TraceCode,d.LabelCode,d.ProductID,d.BatchID,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		BatchName=isnull(f.Batch,''),VtoDate=f.VtoDate,
@@ -213,7 +213,7 @@ As
 		when a.Doc='OS' then dg.UpdUser
 		when a.Doc='TR' then dh.UpdUser
 		else '' end
-	From [sto].[Movements] a
+	From [sto].[Transactions] a
 	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
 	Left Outer Join [sto].[Warehouses] c On a.WarehID=c.WarehID
 	Left Outer Join [pro].[ProdSerials] d On a.SerialID=d.SerialID
@@ -309,7 +309,7 @@ Begin
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			a.BatchID,BatchName=isnull(c.Batch,''),VtoDate=c.VtoDate,
 			a.StockID,StockName=isnull(d.Name,''),
-			a.WarehID,WareHName=isnull(e.Name,''),
+			a.WarehID,WarehName=isnull(e.Name,''),
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),

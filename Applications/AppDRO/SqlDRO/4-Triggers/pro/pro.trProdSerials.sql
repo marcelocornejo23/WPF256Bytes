@@ -36,9 +36,9 @@ Begin
 					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
 				Where z.DocID Is Null
 				Group By i.StockID,i.ProductID,i.BatchID,i.Doc,i.IngID,i.CreDate,i.CreUser
-		Update [sto].[Movements]	
+		Update [sto].[Transactions]	
 			Set Quantity=y.Quantity-z.Quantity
-			From [sto].[Movements] y,
+			From [sto].[Transactions] y,
 			(Select Doc=z.DocTyp,z.DocID,Quantity=Sum(i.UnitItem)
 				From Inserted i
 				Left Outer Join [sto].[SerOrders] z On i.Doc=z.Ing and i.IngID=z.IngID
@@ -46,7 +46,7 @@ Begin
 					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
 				Group By z.DocTyp,z.DocID) z
 			Where y.Doc=z.Doc and y.DocID=z.DocID
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
 			Select i.CreDate,z.StockID,@WarehID,i.ProductID,i.BatchID,SerialID=0,
 				z.DocTyp,z.DocID,i.Doc,i.IngID,Sum(i.UnitItem)*-1
@@ -54,11 +54,11 @@ Begin
 				Left Outer Join [sto].[SerOrders] z On i.Doc=z.Ing and i.IngID=z.IngID
 					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
 					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
-				Left Outer Join [sto].[Movements] x On z.DocTyp=x.Doc 
+				Left Outer Join [sto].[Transactions] x On z.DocTyp=x.Doc 
 					and z.DocID=x.DocID and x.SerialID=0
 				Where x.DocID Is Null
 				Group By i.CreDate,z.StockID,i.ProductID,i.BatchID,z.DocTyp,z.DocID,i.Doc,i.IngID
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
 			Select DateAdd(s,1,i.CreDate),i.StockID,i.WarehID,i.ProductID,
 				i.BatchID,SerialID,z.DocTyp,z.DocID,i.Doc,i.IngID,UnitItem
@@ -102,25 +102,25 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		--FALTA CONTROLAR QUE NO SE ELIMINEN SERIES CON MOVIMIENTOS POSTERIORES AL SERIALZADO
-		Delete From [sto].[Movements]
+		Delete From [sto].[Transactions]
 			Where SerialID In (Select SerialID From Deleted)
 		--elimina movimiento de OS que ya no tengan series
-		Delete From [sto].[Movements] 
-			From [sto].[Movements] y,
+		Delete From [sto].[Transactions] 
+			From [sto].[Transactions] y,
 			(Select Doc=z.DocTyp,z.DocID
 				From Deleted d
 				Left Outer Join [sto].[SerOrders] z On d.Doc=z.Ing and d.IngID=z.IngID
 					and d.ProductID=z.ProductID and d.BatchID=z.BatchID
 					and d.CreUser=z.CreUser and d.CreDate=z.CreDate
-				Left Outer Join [sto].[Movements] x On z.DocTyp=x.Doc 
+				Left Outer Join [sto].[Transactions] x On z.DocTyp=x.Doc 
 					and z.DocID=x.DocID and x.SerialID=0
 				Group By z.DocTyp,z.DocID,x.Quantity
 				Having sum(d.UnitItem)*-1=x.Quantity) z
 			Where y.Doc=z.Doc and y.DocID=z.DocID and y.SerialID=0
 		--descuenta unidades del movimiento de OS que siguen teniendo series
-		Update [sto].[Movements]
+		Update [sto].[Transactions]
 			Set Quantity=y.Quantity+z.Quantity
-			From [sto].[Movements] y,
+			From [sto].[Transactions] y,
 			(Select Doc=z.DocTyp,z.DocID,Quantity=sum(d.UnitItem)
 				From Deleted d
 				Left Outer Join [sto].[SerOrders] z On d.Doc=z.Ing and d.IngID=z.IngID

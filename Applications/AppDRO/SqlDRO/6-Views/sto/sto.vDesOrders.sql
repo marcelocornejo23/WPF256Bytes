@@ -34,7 +34,7 @@ Create View [sto].[vDopDesOrders]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[DesOrders] a
-		Left Outer Join [sto].[Movements] b 
+		Left Outer Join [sto].[Transactions] b 
 			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WarehID=b.WarehID
 		Group By a.DocID,b.PackID,b.ProductID
 GO
@@ -43,6 +43,6 @@ Create View [sto].[vDosDesOrders]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[DesOrders] a
-		Left Outer Join [sto].[Movements] b 
+		Left Outer Join [sto].[Transactions] b 
 			On a.DocTyp=b.Doc and a.DocID=b.DocID and a.WarehID=b.WarehID
 GO

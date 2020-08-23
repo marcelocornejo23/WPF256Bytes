@@ -29,7 +29,7 @@ Begin
 			(Select docid From Deleted)
 		Delete From [pur].[DevOrdersCancel] Where DocID In 
 			(Select docid From Deleted)
-		Delete From [sto].[Movements] Where Doc='OD' and DocID In
+		Delete From [sto].[Transactions] Where Doc='OD' and DocID In
 			(Select docid From Deleted)	
 	End Try
 	Begin Catch
@@ -47,7 +47,7 @@ Begin
 	Begin Try
 		If Update(StdID)
 			Begin
-				Delete From [sto].[Movements] Where Doc='OD' and DocID In
+				Delete From [sto].[Transactions] Where Doc='OD' and DocID In
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
@@ -66,7 +66,7 @@ Create Trigger [pur].[fiDevOrdersDetail] On [pur].[DevOrdersDetail] For Insert A
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,a.CreDate,i.QtyDev*-1
@@ -81,7 +81,7 @@ Begin
 				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
 				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
 				Where i.PackID<>0
-		Insert Into [sto].[Movements]
+		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,a.WarehID,i.ProductID,i.BatchID,
 				i.SerialID,i.PackID,DateAdd(s,1,a.CreDate),i.QtyDev
@@ -110,7 +110,7 @@ Create Trigger [pur].[fdDevOrdersDetail] On [pur].[DevOrdersDetail] For Delete A
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete y From [sto].[Movements] y,
+		Delete y From [sto].[Transactions] y,
 			(Select	Doc=b.DocTyp,a.DocID,a.ProductID,a.BatchID,
 				a.WarehID,a.SerialID,WareDID=b.WarehID
 				From Deleted a

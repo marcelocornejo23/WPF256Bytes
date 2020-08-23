@@ -47,7 +47,7 @@ Delete From sto.ProductBatchs
 Delete From sto.ProdExpBatchs
 Delete From sto.ProductStock
 Delete From pro.ProdSerials
-Delete From sto.Movements
+Delete From sto.Transactions
 GO
 
 Update [pro].[Products]

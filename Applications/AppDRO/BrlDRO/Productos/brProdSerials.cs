@@ -33,7 +33,7 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntity.BarCode = dr["BarCode"].ToString().Trim();
@@ -79,7 +79,7 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntity.BarCode = dr["BarCode"].ToString().Trim();
@@ -131,7 +131,7 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
@@ -193,7 +193,7 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);

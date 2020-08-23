@@ -111,7 +111,7 @@ namespace AppDRO
             if (obj.BatchID == 0)
             {
                 obj.WarehID = 0;
-                obj.WareHName = "";
+                obj.WarehName = "";
                 obj.QtyRet = 0;
             }
         }

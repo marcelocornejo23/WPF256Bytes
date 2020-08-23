@@ -14,14 +14,14 @@ Begin
 	Begin Try
 		If @Doc='IC' or @Doc='IN'
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-				a.WarehID,WareHName=isnull(b.Name,''),
+				a.WarehID,WarehName=isnull(b.Name,''),
 				a.ProductID,c.ProductName,c.Detail,
 				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
 				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
 				Quantity=case when a.Quantity<0 then a.Quantity*-1 
 					else a.Quantity end,a.SNTInf,a.TransNum,
 				a.PackID,PackCode=isnull(d.LabelCode,'')
-				From [sto].[Movements] a
+				From [sto].[Transactions] a
 				Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 				Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 				Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
@@ -29,14 +29,14 @@ Begin
 				Where a.Ing=@Doc and a.IngID=@DocID and a.SerialID<>0
 		Else
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
-				a.WarehID,WareHName=isnull(b.Name,''),
+				a.WarehID,WarehName=isnull(b.Name,''),
 				a.ProductID,c.ProductName,c.Detail,
 				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
 				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
 				Quantity=case when a.Quantity<0 then a.Quantity*-1 
 					else a.Quantity end,a.SNTInf,a.TransNum,
 				a.PackID,PackCode=isnull(d.LabelCode,'')
-				From [sto].[Movements] a
+				From [sto].[Transactions] a
 				Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 				Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 				Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID

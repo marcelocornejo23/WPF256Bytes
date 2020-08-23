@@ -32,7 +32,7 @@
                 <DataGridTextColumn Binding="{Binding ExpDate}"
                     Header="VTO" Width="40" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding WareHName}"
+                <DataGridTextColumn Binding="{Binding WarehName}"
                     Header="DEPOSITO" Width="70" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
                 <cc:dgTemplateColumn Header="CANT" Width="50" IsReadOnly="False">

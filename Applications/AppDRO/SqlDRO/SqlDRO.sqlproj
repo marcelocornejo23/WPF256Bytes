@@ -504,7 +504,7 @@
     <None Include="2-Tables\sto\sto.tbLosses.sql" />
     <None Include="2-Tables\sto\sto.tbDesOrders.sql" />
     <None Include="2-Tables\sto\sto.tbDestructions.sql" />
-    <None Include="5-Indexes\sto.inMovements.sql" />
+    <None Include="5-Indexes\sto.inTransactions.sql" />
     <None Include="2-Tables\sto\sto.tbTransfers.sql" />
     <None Include="2-Tables\pur\pur.tbDispatchNotes.sql" />
     <None Include="2-Tables\pur\pur.tbDevOrders.sql" />

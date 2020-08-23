@@ -172,7 +172,7 @@ namespace AppDRO
                                 Wpf256.BaseHelper.StrZero(oEnt.DocID, 8), oEnt.TraceCode,
                                 Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5), oEnt.ProductName, oEnt.Detail,
                                 oEnt.BatchName, oEnt.VtoDate,
-                                oEnt.StockName, oEnt.WareHName, oEnt.Document,
+                                oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                 Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
                                 Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
                                 oEnt.UpdUser);
@@ -191,7 +191,7 @@ namespace AppDRO
                                Wpf256.BaseHelper.StrZero(oEnt.DocID, 8), oEnt.TraceCode,
                                Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5), oEnt.ProductName, oEnt.Detail,
                                oEnt.BatchName, oEnt.VtoDate,
-                               oEnt.StockName, oEnt.WareHName, oEnt.Document,
+                               oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
                                Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
                                oEnt.UpdUser);

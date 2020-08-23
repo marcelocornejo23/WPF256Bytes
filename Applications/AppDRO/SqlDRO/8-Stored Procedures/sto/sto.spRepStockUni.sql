@@ -24,7 +24,7 @@ Begin
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
 			CTempName=isnull(i.Name,'SIN CLASIFICAR')
-		From [sto].[Movements] a
+		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
@@ -72,7 +72,7 @@ As
 Begin
 	Begin Try
 		Select a.StockID,StockName=isnull(d.Name,''),
-			a.WarehID,WareHName=isnull(e.Name,''),a.ProductID,
+			a.WarehID,WarehName=isnull(e.Name,''),a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			BatchName=isnull(c.Batch,''),ExpDate=isnull(c.ExpDate,''),
 			Units=SUM(a.Quantity),
@@ -80,7 +80,7 @@ Begin
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
 			CTempName=isnull(i.Name,'SIN CLASIFICAR')
-		From [sto].[Movements] a
+		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
@@ -136,7 +136,7 @@ Begin
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
 			CTempName=isnull(i.Name,'SIN CLASIFICAR')
-		From [sto].[Movements] a
+		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
@@ -184,14 +184,14 @@ As
 Begin
 	Begin Try
 		Select a.StockID,StockName=isnull(d.Name,''),
-			a.WarehID,WareHName=isnull(e.Name,''),a.ProductID,
+			a.WarehID,WarehName=isnull(e.Name,''),a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			ExpDate=isnull(c.ExpDate,''),Units=SUM(a.Quantity),
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
 			CTempName=isnull(i.Name,'SIN CLASIFICAR')
-		From [sto].[Movements] a
+		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
@@ -247,7 +247,7 @@ Begin
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
 			CTempName=isnull(i.Name,'SIN CLASIFICAR')
-		From [sto].[Movements] a
+		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
 		Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
@@ -294,14 +294,14 @@ As
 Begin
 	Begin Try
 		Select a.StockID,StockName=isnull(d.Name,''),
-			a.WarehID,WareHName=isnull(e.Name,''),a.ProductID,
+			a.WarehID,WarehName=isnull(e.Name,''),a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			Units=SUM(a.Quantity),
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
 			CTempName=isnull(i.Name,'SIN CLASIFICAR')
-		From [sto].[Movements] a
+		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
 		Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID

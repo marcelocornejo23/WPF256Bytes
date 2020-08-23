@@ -48,7 +48,7 @@ namespace BrlDRO
                     if (Detail == 1)
                     {
                         oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                        oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                        oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
                 }
@@ -101,7 +101,7 @@ namespace BrlDRO
                     if (Detail == 1)
                     {
                         oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                        oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                        oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
                 }
@@ -155,7 +155,7 @@ namespace BrlDRO
                     if (Detail == 1)
                     {
                         oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                        oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                        oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
                 }
@@ -212,7 +212,7 @@ namespace BrlDRO
                     if (Detail == 1)
                     {
                         oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                        oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                        oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
                 }
@@ -270,7 +270,7 @@ namespace BrlDRO
                     if (Detail == 1)
                     {
                         oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                        oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                        oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
                 }
@@ -329,7 +329,7 @@ namespace BrlDRO
                     if (Detail == 1)
                     {
                         oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                        oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                        oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     }
                     oEntities.Add(oEntity);
                 }
@@ -370,7 +370,7 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.WareHName = dr["WareHName"].ToString().Trim();
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocTip = dr["DocTip"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);

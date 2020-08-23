@@ -48,7 +48,7 @@ Begin
 				If @SearchByID=0
 					Select PackID=0,LabelPack='',a.Active,
 						StockID=@StockID,StockName=isnull(c.Name,''),
-						WarehID=0,WareHName='',
+						WarehID=0,WarehName='',
 						a.ProductID,ProductName=a.Name,a.Detail,
 						BatchID=0,Batch='',VtoDate='',
 						a.BarCode,a.Troquel,a.Gtin,
@@ -66,7 +66,7 @@ Begin
 						If Len(@SearchText)<6	
 							Select PackID=0,LabelPack='',a.Active,
 								StockID=@StockID,StockName=isnull(c.Name,''),
-								WarehID=0,WareHName='',
+								WarehID=0,WarehName='',
 								a.ProductID,ProductName=a.Name,a.Detail,
 								BatchID=0,Batch='',VtoDate='',
 								a.BarCode,a.Troquel,a.Gtin,
@@ -82,7 +82,7 @@ Begin
 						Else
 							Select PackID=0,LabelPack='',a.Active,
 								StockID=@StockID,StockName=isnull(c.Name,''),
-								WarehID=0,WareHName='',
+								WarehID=0,WarehName='',
 								a.ProductID,ProductName=a.Name,a.Detail,
 								BatchID=0,Batch='',VtoDate='',
 								a.BarCode,a.Troquel,a.Gtin,
@@ -104,7 +104,7 @@ Begin
 				If @SearchByID=1
 					Select PackID=0,LabelPack='',a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WarehID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WarehName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
@@ -120,7 +120,7 @@ Begin
 				Else
 					Select PackID=0,LabelPack='',a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WarehID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WarehName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
@@ -140,7 +140,7 @@ Begin
 				If @SearchByID=1
 					Select a.PackID,LabelPack=a.LabelCode,a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WarehID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WarehName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
@@ -156,7 +156,7 @@ Begin
 				Else
 					Select a.PackID,LabelPack=a.LabelCode,a.Active,
 						a.StockID,StockName=IsNull(d.Name,''),
-						a.WarehID,WareHName=IsNull(e.Name,''),
+						a.WarehID,WarehName=IsNull(e.Name,''),
 						a.ProductID,ProductName=IsNull(b.Name,''),Detail=IsNull(b.Detail,''),
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
