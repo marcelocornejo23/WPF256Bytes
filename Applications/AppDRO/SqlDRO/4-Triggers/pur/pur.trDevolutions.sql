@@ -69,8 +69,8 @@ Begin
 				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
 				Where i.PackID<>0
 		Insert Into [pur].[DevOrdersCancel] 
-			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)
-			Select i.OrdID,'DC',i.DocID,i.ProductID,i.BatchID,i.SerialID,i.Quantity
+			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,StockID,Quantity)
+			Select i.OrdID,'DC',i.DocID,i.ProductID,i.BatchID,i.SerialID,i.StockID,i.Quantity
 				From Inserted i
 	End Try
 	Begin Catch

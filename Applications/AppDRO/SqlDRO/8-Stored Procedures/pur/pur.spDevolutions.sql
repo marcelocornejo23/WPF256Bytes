@@ -31,7 +31,8 @@ Begin
 			a.PackID,LabelPack='',a.ProductID,ProductName=isnull(c.Name,''),
 			Detail=isnull(c.detail,''),BarCode=isnull(c.BarCode,''),
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
-			a.SerialID,TraceCode='',LabelCode='',SerieLength=0,
+			a.SerialID,a.StockID,a.CostID,
+			TraceCode='',LabelCode='',SerieLength=0,
 			UnitItem=0,a.Quantity,a.SNTInf
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
@@ -43,7 +44,8 @@ Begin
 			a.PackID,LabelPack='',
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
-			a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
+			a.SerialID,a.StockID,a.CostID,
+			c.TraceCode,c.LabelCode,c.SerieLength,
 			c.UnitItem,a.Quantity,a.SNTInf
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
@@ -54,7 +56,8 @@ Begin
 			a.PackID,LabelPack=c.LabelCode,
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
-			a.SerialID,TraceCode='',LabelCode='',SerieLength=0,
+			a.SerialID,a.StockID,a.CostID,
+			TraceCode='',LabelCode='',SerieLength=0,
 			UnitItem=UnitPack,a.Quantity,a.SNTInf
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
@@ -92,12 +95,14 @@ Begin
 				Where DocID=@DocID
 			Insert Into [pur].[DevolutionsDetail]
 				(DocID,Item,PackID,ProductID,BatchID,WarehID,
-					SerialID,Quantity,SNTInf,OrdID)
+					SerialID,StockID,CostID,Quantity,SNTInf,OrdID)
 				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
-					x.WarehID,x.SerialID,x.Quantity,x.SNTInf,x.OrdID
+					x.WarehID,x.SerialID,x.StockID,x.CostID,
+					x.Quantity,x.SNTInf,x.OrdID
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
-						WarehID int,SerialID int,Quantity int,SNTInf bit,OrdID int) x
+						WarehID int,SerialID int,StockID int,CostID int,
+						Quantity int,SNTInf bit,OrdID int) x
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
