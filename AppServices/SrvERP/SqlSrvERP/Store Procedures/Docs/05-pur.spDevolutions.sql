@@ -38,27 +38,31 @@ Begin
 			Set Identity_Insert [256DRO].[pur].[Devolutions] Off
 			Insert Into [256DRO].[pur].[DevolutionsDetail]
 				(DocID,PackID,ProductID,BatchID,WarehID,
-					SerialID,Quantity,SNTInf,OrdID)
+					SerialID,StockID,CostID,Quantity,SNTInf,OrdID)
 				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,
 					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
-					SerialID=a.ItemID,Quantity=a.QtyDev,
+					SerialID=a.ItemID,b.StockID,CostID=0,Quantity=a.QtyDev,
 					SNTInf=isnull(case when c.ProductID is not null then 1 
 						when b.upddate<@DateTop then 0 else d.SNTInf end,0),
 					OrdID=isnull(e.OrdID,0)
 					From [ERPBosch].[Purchasing].[DevolutionDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[Devolutions] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='DC'
-						and a.DocID=c.DocID and a.ProductID=c.ProductID and a.BatchID=c.BatchID
+						and a.DocID=c.DocID and a.ProductID=c.ProductID 
+						and a.BatchID=c.BatchID and a.ItemID=c.ItemID
 					Left Outer Join [256DRO].[pro].[Products] d On a.ProductID=d.ProductID
 					Left Outer Join [ERPBosch].[Purchasing].[DevOrdCancel] e On a.DocID=e.DocID
 						and a.ProductID=e.ProductID and a.BatchID=e.BatchID
+						and a.ItemID=e.ItemID
 					Left Outer Join [256DRO].[pur].[DevolutionsDetail] z On b.DocNo=z.DocID
 						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
 						and a.ItemID=z.SerialID
 					Where z.DocID is null
+					Group By b.DocNo,a.ProductID,a.BatchID,a.SDepID,a.ItemID,b.StockID,
+						a.QtyDev,c.productid,d.SNTInf,b.UpdDate,e.OrdID
 			Update [256DRO].[pur].[Devolutions]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
-				From [256DRO].[pur].[DevOrders] y,
+				From [256DRO].[pur].[Devolutions] y,
 				(Select b.DocID,StdID=a.State,
 					StdNote=case when a.State='A' then a.AnnNote else '' end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
