@@ -24,7 +24,7 @@ Begin
 					Where z.DocID is null
 			Set Identity_Insert [256DRO].[sto].[AdjustmentsNeg] Off
 			Insert Into [256DRO].[sto].[AdjustmentsNegDetail]
-				(DocID,PackID,ProductID,BatchID,WarehID,StockID,
+				(DocID,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,QtyNeg)
 				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID,
 					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),

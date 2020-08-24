@@ -96,6 +96,12 @@
     <None Include="Scripts\06-purDevolutions.sql" />
     <None Include="Store Procedures\Docs\06-stoAdjustmentsNeg.sql" />
     <None Include="Scripts\07-stoAdjustmentsNeg.sql" />
+    <None Include="Scripts\08-stoAdjustmentsPos.sql" />
+    <None Include="Store Procedures\Docs\07-stoAdjustmentsPos.sql" />
+    <None Include="Scripts\09-stoDesOrders.sql" />
+    <None Include="Store Procedures\Docs\08-stoDesOrders.sql" />
+    <None Include="Store Procedures\Docs\09-stoDestructions.sql" />
+    <None Include="Scripts\10.stoDestructions.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
