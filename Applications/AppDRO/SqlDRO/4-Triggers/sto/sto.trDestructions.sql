@@ -77,7 +77,6 @@ Begin
 				and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID
 				and y.StockID=z.StockID
-				and y.WarehID=z.WarehID
 				and y.SerialID=z.SerialID
 	End Try
 	Begin Catch
@@ -112,7 +111,6 @@ Begin
 				and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID
 				and y.StockID=z.StockID
-				and y.WarehID=z.WarehID
 				and y.SerialID=z.SerialID
 	End Try
 	Begin Catch

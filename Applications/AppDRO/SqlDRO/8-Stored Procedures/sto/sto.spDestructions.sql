@@ -138,16 +138,16 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sto].[Destructions]
-				(DocLet,DocPto,DocNum,StockID,WarehID,DocDate,SupplierID,EventTypeID,
+				(DocLet,DocPto,DocNum,StockID,DocDate,SupplierID,EventTypeID,
 					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,CreUser)
-				Select DocLet,DocPto,DocNum,StockID,WarehID,DocDate,SupplierID,EventTypeID,
+				Select DocLet,DocPto,DocNum,StockID,DocDate,SupplierID,EventTypeID,
 					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocLet char(1),DocPto int,DocNum int,StockID int,WarehID int,
+					With (DocLet char(1),DocPto int,DocNum int,StockID int,
 						DocDate smalldatetime,SupplierID int,EventTypeID int,LogAgentID int,
 						ShipTypeID int,SignDispatchNotes bit,Priority int,NotDispatch bit,
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,

@@ -26,7 +26,6 @@ namespace BrlDRO
                     EdlDRO.cmDestruction oEntity = new EdlDRO.cmDestruction();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();

@@ -31,7 +31,7 @@ CREATE TABLE [sto].[DesOrders](
 	[DocTyp] [gen].[DocTyp] NOT NULL default('OT'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WarehID] [sto].[WarehID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL default(12),
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
 	[StdID] [gen].[StdID],
@@ -85,7 +85,7 @@ CREATE TABLE [sto].[DesOrdersDetail](
 	[OrdID] [gen].[DocID] NOT NULL default(0),
 	[Item] [int] NOT NULL default(0),
 	[QtyRet] [int] NOT NULL,
-	[QtyDes] [int] NOT NULL,
+	[QtyDes] [int] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.DesOrdersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC, [OrdID] ASC)

@@ -87,6 +87,7 @@ Begin
 			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)
 			Select i.OrdID,'OT',i.DocID,i.ProductID,i.BatchID,i.SerialID,i.QtyRet
 				From Inserted i
+				Where i.OrdID>0
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

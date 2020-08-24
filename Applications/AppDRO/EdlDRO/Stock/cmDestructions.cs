@@ -23,7 +23,6 @@ namespace EdlDRO
         public string Doc = "DE";
 
         private int _eventtypeid;
-        private int _warehid;
         private DateTime _docdate;
         private int _supplierid;
         private string _suppliername;
@@ -37,11 +36,6 @@ namespace EdlDRO
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
 
-        public int WarehID
-        {
-            get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WarehID"); }
-        }
         public DateTime DocDate
         {
             get { return _docdate; }

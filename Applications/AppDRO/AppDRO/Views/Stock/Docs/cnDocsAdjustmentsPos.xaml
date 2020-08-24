@@ -41,7 +41,7 @@
                 <dro:ccCboWarehouses Grid.Row="1" x:Name="WarehID" 
                     Key="Deposito:" cntTabOrder="2" 
                     valBinding="true" valWidth="200"  
-                    cntMargin="-50,0,0,0" cntIsEnabled="False"
+                    cntMargin="-50,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboRegCauses Grid.Row="2" x:Name="DocCauseID" 
                     Key="Causa:" 
