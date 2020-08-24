@@ -94,6 +94,8 @@
     <None Include="Helpers\erp.ufnGetEventTypeID.sql" />
     <None Include="Store Procedures\Docs\05-pur.spDevolutions.sql" />
     <None Include="Scripts\06-purDevolutions.sql" />
+    <None Include="Store Procedures\Docs\06-stoAdjustmentsNeg.sql" />
+    <None Include="Scripts\07-stoAdjustmentsNeg.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

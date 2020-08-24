@@ -1,9 +1,9 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdFromErpPurDevolutions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdFromErpPurDevolutions]
+	OBJECT_ID(N'[pur].[uspUpdFromErpPurDevolutions]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pur].[uspUpdFromErpPurDevolutions]
 GO
 
-Create Procedure [log].[uspUpdFromErpPurDevolutions]
+Create Procedure [pur].[uspUpdFromErpPurDevolutions]
 (
 	@UserLog varchar(20)
 )
