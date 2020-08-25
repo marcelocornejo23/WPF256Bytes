@@ -17,17 +17,19 @@ Begin
 			Set Identity_Insert [256DRO].[sto].[Transfers] On
 			Insert Into [256DRO].[sto].[Transfers]
 				(DocID,StockID,DocDate,DocCauseID,WarehID,Note,CreUser,CreDate)
-				Select DocID=a.DocNo,a.StockID1,a.DocDate,DocCauseID=0,
-					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID1),
+				Select DocID=a.DocNo,a.StockID2,a.DocDate,DocCauseID=0,
+					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID2),
 					a.Note,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Products].[StockTransf] a
 					Left Outer Join [256DRO].[sto].[Transfers] z On a.DocNo=z.DocID
-					Where z.DocID is null
+					Where z.DocID is null and
+						[256SRV].[erp].[ufnGetWarehID](a.SDepID1)<>
+						[256SRV].[erp].[ufnGetWarehID](a.SDepID2)
 			Set Identity_Insert [256DRO].[sto].[Transfers] Off
 			Insert Into [256DRO].[sto].[TransfersDetail]
 				(DocID,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)
-				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID2,
-					WarehID=[256SRV].[erp].[ufnGetWarehID](b.SDepID2),
+				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID1,
+					WarehID=[256SRV].[erp].[ufnGetWarehID](b.SDepID1),
 					SerialID=isnull(c.ItemID,0),
 					Quantity=case when c.ItemID Is null then a.Quantity else 1 end
 					From [ERPBosch].[Products].[StockTransfDetails] a
@@ -35,11 +37,12 @@ Begin
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='TR'
 						and a.DocID=c.DocID and a.ProductID=c.productid
 						and a.BatchID=c.batchid
+					Left Outer Join [256DRO].[sto].[Transfers] y On b.DocNo=y.DocID
 					Left Outer Join [256DRO].[sto].[TransfersDetail] z On b.DocNo=z.DocID
 						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
 						and isnull(c.ItemID,0)=z.SerialID
-					Where z.DocID is null
-					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID2,b.SDepID2,
+					Where y.DocID is not null and z.DocID is null 
+					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID1,b.SDepID1,
 						c.ItemID,a.Quantity
 			Update [256DRO].[sto].[Transfers]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
