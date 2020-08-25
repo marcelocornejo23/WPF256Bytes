@@ -113,8 +113,11 @@ namespace WslAfipFElect
                     item.ImpOpEx = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].ImpOpEx, 15, 2);
                     item.ImpIVA = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].ImpIVA, 15, 2);
                     item.ImpTrib = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].ImpTrib, 15, 2);
-                    item.FchServDesde = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServDesde);
-                    item.FchServHasta = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServHasta);
+                    if (item.Concepto > 1)
+                    {
+                        item.FchServDesde = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServDesde);
+                        item.FchServHasta = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServHasta);
+                    }
                     if (item.Concepto > 1 || Facturas.Cab.FCE)
                     {
                         item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
