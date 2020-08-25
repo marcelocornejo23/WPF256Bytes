@@ -102,6 +102,8 @@
     <None Include="Store Procedures\Docs\08-stoDesOrders.sql" />
     <None Include="Store Procedures\Docs\09-stoDestructions.sql" />
     <None Include="Scripts\10.stoDestructions.sql" />
+    <None Include="Scripts\11-stoTransfers.sql" />
+    <None Include="Store Procedures\Docs\10-stoTransfers.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
