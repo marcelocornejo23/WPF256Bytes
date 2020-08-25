@@ -12,8 +12,8 @@
   DTS:ObjectName="DailyETLMain"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="62"
-  DTS:VersionGUID="{CFFEA232-F53F-4432-A4B4-EFE82FA8E092}">
+  DTS:VersionBuild="65"
+  DTS:VersionGUID="{4D531870-01A6-433D-8A9C-E5B2D48BC722}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
