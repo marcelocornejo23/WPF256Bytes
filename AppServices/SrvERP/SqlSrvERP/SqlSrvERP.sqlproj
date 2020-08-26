@@ -101,13 +101,15 @@
     <None Include="Scripts\09-stoDesOrders.sql" />
     <None Include="Store Procedures\Docs\08-stoDesOrders.sql" />
     <None Include="Store Procedures\Docs\09-stoDestructions.sql" />
-    <None Include="Scripts\10.stoDestructions.sql" />
+    <None Include="Scripts\10-stoDestructions.sql" />
     <None Include="Scripts\11-stoTransfers.sql" />
     <None Include="Store Procedures\Docs\10-stoTransfers.sql" />
     <None Include="Scripts\12-stoLosses.sql" />
     <None Include="Store Procedures\Docs\11-stoLosses.sql" />
-    <None Include="Scripts\13.salDevOrders.sql" />
-    <None Include="Scripts\14.salDevolutions.sql" />
+    <None Include="Scripts\13-salDevOrders.sql" />
+    <None Include="Scripts\15-salDevolutions.sql" />
+    <None Include="Scripts\14-salDevReceivings.sql" />
+    <None Include="Scripts\16-salDevRejected.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
@@ -130,5 +132,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Scripts\91-views y sp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Store Procedures\Docs\12-salDevOrders.sql" />
   </ItemGroup>
 </Project>
