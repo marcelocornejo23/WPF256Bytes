@@ -242,7 +242,6 @@
     <None Include="8-Stored Procedures\pla\log.spOrdPriorities.sql" />
     <None Include="4-Triggers\pla\log.trOrdScheduling.sql" />
     <None Include="8-Stored Procedures\log\log.spCarriersDest.sql" />
-    <None Include="9-Data\Logistica\01-logCarriers.sql" />
     <None Include="0-Data Base\256DRO.Diagrams.sql" />
   </ItemGroup>
   <ItemGroup>

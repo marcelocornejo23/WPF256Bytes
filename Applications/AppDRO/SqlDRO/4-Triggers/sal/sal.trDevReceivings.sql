@@ -53,8 +53,11 @@ Create Trigger [sal].[fiDevReceivingsDetail] On [sal].[DevReceivingsDetail] For 
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		-- productos no trazados que van directamente al deposito de devolucion para su control
 		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')
+		-- productos trazados que deben ser transmitidos por el proveedo
 		Declare @WRetSnvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetSnv')
+		-- prodictos rechazados que posteriormente se devolveran al cliente
 		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
