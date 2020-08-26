@@ -18,9 +18,9 @@ Set Identity_Insert sal.Devolutions Off
 GO
 
 Insert Into sal.DevolutionsDetail
-	(DocID,ProductID,BatchID,SerialID,QtyDev,QtyApp,QtyRev,QtyRdv,SerialPD)
+	(DocID,ProductID,BatchID,SerialID,QtyDev,QtyApp,QtyRev,QtyRdv,SerialID)
 	Select a.DocID,a.ProductID,a.BatchID,SerialID=a.ItemID,
 		QtyDev=1,QtyApp=case when a.QtySeg=1 then 0 else 1 end,
-		QtyRev=a.QtySeg,QtyRdv=0,SerialPD=a.ItemID
+		QtyRev=a.QtySeg,QtyRdv=0,SerialID=a.ItemID
 		From WS02.ERPBosch.Sales.DevolutionDetails a
 GO

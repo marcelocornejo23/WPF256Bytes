@@ -75,7 +75,6 @@ GO
 
 CREATE TABLE [sto].[TransfersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
-	[StockID] [sto].[StockID] NOT NULL default(1),
 	[PackID] [pro].[PackID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
@@ -86,7 +85,7 @@ CREATE TABLE [sto].[TransfersDetail](
 	[Quantity] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.TransfersDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [StockID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
+	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sto.TransfersDetail] UNIQUE NONCLUSTERED 

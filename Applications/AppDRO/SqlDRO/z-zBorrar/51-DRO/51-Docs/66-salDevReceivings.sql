@@ -18,8 +18,8 @@ Set Identity_Insert sal.DevReceivings Off
 GO
 
 Insert Into sal.DevReceivingsDetail
-	(DocID,ProductID,BatchID,SerialID,QtyIng,QtyRdv,QtySnv,SerialPD)
+	(DocID,ProductID,BatchID,SerialID,QtyIng,QtyRdv,QtySnv,SerialID)
 	Select a.DocID,a.ProductID,a.BatchID,SerialID=a.ItemID,
-		QtyIng=1,QtyRdv=0,QtySnv=0,SerialPD=a.ItemID
+		QtyIng=1,QtyRdv=0,QtySnv=0,SerialID=a.ItemID
 		From WS02.ERPBosch.Sales.DevolutionDetails a
 GO
