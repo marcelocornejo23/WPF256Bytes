@@ -126,7 +126,6 @@
     <Folder Include="2-Tables\pla" />
     <Folder Include="4-Triggers\pla" />
     <Folder Include="8-Stored Procedures\pla" />
-    <Folder Include="9-Data\Logistica" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -230,7 +229,6 @@
     <None Include="8-Stored Procedures\stt\stt.spProducts.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepSProducts.sql" />
     <None Include="8-Stored Procedures\sto\sto.spProductBatchs.sql" />
-    <None Include="z-DocsOperativos\33-sal.DispatchNotes.sql" />
     <None Include="8-Stored Procedures\log\log.spPackages.sql" />
     <None Include="8-Stored Procedures\log\log.spCarrierCovergage.sql" />
     <None Include="2-Tables\log\log.tbCarrierDelivery.sql" />
