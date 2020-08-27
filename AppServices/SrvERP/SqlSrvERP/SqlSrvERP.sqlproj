@@ -110,6 +110,10 @@
     <None Include="Scripts\15-salDevolutions.sql" />
     <None Include="Scripts\14-salDevReceivings.sql" />
     <None Include="Scripts\16-salDevRejected.sql" />
+    <None Include="Store Procedures\Docs\94-salDevolutions.sql" />
+    <None Include="Store Procedures\Docs\93-salDevReceivings.sql" />
+    <None Include="Store Procedures\Docs\15-salDispatchNotes.sql" />
+    <None Include="Scripts\17-salDispatchNotes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
