@@ -40,14 +40,22 @@ Delete From sto.AdjustmentsPos
 Delete From sto.Losses
 Delete From sto.SerOrders
 Delete From sto.Transfers
+Delete From sto.DesOrders
 Delete From sto.Destructions
 Delete From sto.Inventories
+Delete From sal.DispatchNotes
+Delete From sal.DevOrders
+Delete From sal.DevReceivings
+Delete From sal.Devolutions
+Delete From sal.DevRejected
+GO
 
 Delete From sto.ProductBatchs
 Delete From sto.ProdExpBatchs
 Delete From sto.ProductStock
 Delete From pro.ProdSerials
-Delete From sto.Movements
+Delete From sto.Transactions
+Delete From pro.Batchs
 GO
 
 Update [pro].[Products]

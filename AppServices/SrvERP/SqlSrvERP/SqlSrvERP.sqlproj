@@ -114,6 +114,7 @@
     <None Include="Store Procedures\Docs\93-salDevReceivings.sql" />
     <None Include="Store Procedures\Docs\15-salDispatchNotes.sql" />
     <None Include="Scripts\17-salDispatchNotes.sql" />
+    <None Include="Scripts\20-snt.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
