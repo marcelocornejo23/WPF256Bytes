@@ -24,7 +24,7 @@ Begin
 				and (@Doc='  ' or Doc=@Doc)
 				and (@DocPto=0 or DocPto=@DocPto)
 				and (@DocNum=0 or DocNum=@DocNum)
-				and (@SLogAgentID=0 or (OperadorID=@SLogAgentID and Doc In ('RV','FV','DV')))
+				and (@SLogAgentID=0 or (OperadorID=@SLogAgentID and Doc In ('RV','FV','ID')))
 				and (@PLogAgentID=0 or (OperadorID=@PLogAgentID and Doc In ('IC','DC')))
 				and (@ProductID=0 or ProductID=@ProductID)
 				and (@SerialID=0 or SerialID=@SerialID)

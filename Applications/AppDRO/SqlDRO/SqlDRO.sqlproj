@@ -109,7 +109,6 @@
     <Folder Include="7-Functions\sal" />
     <Folder Include="7-Functions\pro" />
     <Folder Include="8-Stored Procedures\stt" />
-    <Folder Include="z-DocsOperativos" />
     <Folder Include="z-zBorrar" />
     <Folder Include="z-zBorrar\00-Menu" />
     <Folder Include="z-zBorrar\01-Data" />

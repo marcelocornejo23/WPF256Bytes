@@ -99,12 +99,11 @@ Begin
 	Begin Try
 		Delete From [sto].[Transactions] 
 			From [sto].[Transactions] y,
-			(Select	d.DocID,d.ProductID,d.BatchID,d.WarehID,d.SerialID
+			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialID
 				From Deleted d) z
 			Where y.Doc='TR' and y.DocID=z.DocID 
 				and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID 
-				and y.WarehID=z.WarehID
 				and y.SerialID=z.SerialID
 	End Try
 	Begin Catch

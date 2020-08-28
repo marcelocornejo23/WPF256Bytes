@@ -55,7 +55,7 @@ Begin
 	Begin Try
 		-- productos no trazados que van directamente al deposito de devolucion para su control
 		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')
-		-- productos trazados que deben ser transmitidos por el proveedo
+		-- productos trazados que deben ser transmitidos por el proveedor
 		Declare @WRetSnvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetSnv')
 		-- prodictos rechazados que posteriormente se devolveran al cliente
 		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
