@@ -26,18 +26,18 @@ CREATE TABLE [sto].[Transactions](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL Default(0),
-	[Ing] [gen].[Doc] NOT NULL default(''),
-	[IngID] [gen].[DocID] NOT NULL default(0),
+	[DocTyp] [gen].[Doc] NOT NULL default(''),
+	[DocTypID] [gen].[DocID] NOT NULL default(0),
 	[Quantity] [int] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL Default(0),
-	[SNTInf] [bit] NOT NULL Default(0),
+	[SNTInf] [bit] NOT NULL default(0),
 	[TransNum] [snt].[TransNum] NOT NULL Default(0),
 	[UpdDate] [datetime] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.Transactions] PRIMARY KEY CLUSTERED 
 (	[Doc] ASC, [DocID] ASC, [StockID] ASC, [WarehID] ASC, 
 	[ProductID] ASC, [BatchID] ASC, [SerialID] ASC,
-	[Ing] ASC, [IngID] ASC
+	[DocTyp] ASC, [DocTypID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sto.Transactions] UNIQUE NONCLUSTERED 
@@ -62,5 +62,5 @@ ALTER TABLE [sto].[Transactions]
 GO
 
 CREATE NONCLUSTERED INDEX IX_stoTransactions_ID_PERIOD_COLUMNS   
-   ON his.stoTransactions (ValidFrom, ValidTo, Doc, DocID, StockID, WarehID, ProductID, BatchID, SerialID, Ing, IngID);   
+   ON his.stoTransactions (ValidFrom, ValidTo, Doc, DocID, StockID, WarehID, ProductID, BatchID, SerialID, DocTyp, DocTypID);   
 GO

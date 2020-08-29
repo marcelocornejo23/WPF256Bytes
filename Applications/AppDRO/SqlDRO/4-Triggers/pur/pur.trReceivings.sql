@@ -148,7 +148,7 @@ Begin
 			(Select	DocID,ProductID,BatchID
 				From Deleted
 				Group By DocID,ProductID,BatchID) z
-			Where y.Ing='IC' and y.IngID=z.DocID and 
+			Where y.DocTyp='IC' and y.DocTypID=z.DocID and 
 				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
 
 		Update [pur].[Receivings]
@@ -205,14 +205,14 @@ Begin
 				Declare @WStoSer tinyint=03 -- SERIALIZADO
 				Declare @WStoMan tinyint=07 -- DISTRIBUCION
 				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,DocTyp,DocTypID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyRem*-1,i.ConDate,i.SNTInf,'IC',i.DocID,@WStoCon
 						From Inserted i 
 						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
 						Where i.Controlled=1
 				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,Ing,IngID,WarehID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,DocTyp,DocTypID,WarehID)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),i.SNTInf,'IC',i.DocID,
 						case when i.Retained=1 then @WStoRet
@@ -244,3 +244,4 @@ Begin
 	End Catch
 End
 GO
+
