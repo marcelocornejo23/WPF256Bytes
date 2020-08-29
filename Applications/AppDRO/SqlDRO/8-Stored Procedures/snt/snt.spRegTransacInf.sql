@@ -32,14 +32,14 @@ Create Procedure [snt].[uspGetPendInfIC]
 As
 Begin
 	Begin Try
-		Select a.DocTyp,a.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'IC') a
-			Left Outer Join [snt].[vReceivings] b On a.DocID=b.DocID
+			Left Outer Join [snt].[vReceivings] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -57,14 +57,14 @@ Create Procedure [snt].[uspGetPendInfRV]
 As
 Begin
 	Begin Try
-		Select a.DocTyp,a.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'RV') a
-			Left Outer Join [snt].[vDispatchNotes] b On a.DocID=b.DocID
+			Left Outer Join [snt].[vDispatchNotes] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -82,14 +82,14 @@ Create Procedure [snt].[uspGetPendInfFV]
 As
 Begin
 	Begin Try
-		Select a.DocTyp,a.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'FV') a
-			Left Outer Join [snt].[vInvoices] b On a.DocID=b.DocID
+			Left Outer Join [snt].[vInvoices] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -107,14 +107,14 @@ Create Procedure [snt].[uspGetPendInfDC]
 As
 Begin
 	Begin Try
-		Select a.DocTyp,a.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DC') a
-			Left Outer Join [snt].[vPDevolutions] b On a.DocID=b.DocID
+			Left Outer Join [snt].[vPDevolutions] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -132,14 +132,14 @@ Create Procedure [snt].[uspGetPendInfDV]
 As
 Begin
 	Begin Try
-		Select a.DocTyp,a.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DV') a
-			Left Outer Join [snt].[vSDevolutions] b On a.DocID=b.DocID
+			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -157,14 +157,14 @@ Create Procedure [snt].[uspGetPendInfDE]
 As
 Begin
 	Begin Try
-		Select a.DocTyp,a.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DE') a
-			Left Outer Join [snt].[vDestructions] b On a.DocID=b.DocID
+			Left Outer Join [snt].[vDestructions] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -182,14 +182,14 @@ Create Procedure [snt].[uspGetPendInfPE]
 As
 Begin
 	Begin Try
-		Select a.DocTyp,a.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'PE') a
-			Left Outer Join [snt].[vLosses] b On a.DocID=b.DocID
+			Left Outer Join [snt].[vLosses] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

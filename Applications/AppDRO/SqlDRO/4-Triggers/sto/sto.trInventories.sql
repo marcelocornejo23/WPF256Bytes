@@ -1,5 +1,4 @@
-﻿
-IF EXISTS (SELECT * FROM sys.triggers 
+﻿IF EXISTS (SELECT * FROM sys.triggers 
 	WHERE object_id = OBJECT_ID(N'[sto].[fdInventories]'))
 	Drop Trigger [sto].[fdInventories]
 IF EXISTS (SELECT * FROM sys.triggers 
@@ -156,19 +155,19 @@ Begin
 				Declare @WStoSer tinyint=03 -- SERIALIZADO
 				Declare @WStoMan tinyint=07 -- DISTRIBUCION
 				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,DocTyp,DocTypID,WarehID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyInv*-1,i.ConDate,i.SNTInf,'IN',i.DocID,@WStoCon
+						i.DocID,i.QtyInv*-1,i.ConDate,'IN',i.DocID,@WStoCon,i.SNTInf
 						From Inserted i 
 						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
 						Where i.Controlled=1
 				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,DocTyp,DocTypID,WarehID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyInv,DateAdd(s,1,i.ConDate),i.SNTInf,'IN',i.DocID,
+						i.DocID,i.QtyInv,DateAdd(s,1,i.ConDate),'IN',i.DocID,
 						case when i.Retained=1 then @WStoRet
 							when i.Labelled=1 then @WStoEti
-							when i.Serialized=1 then @WStoSer else @WStoMan end
+							when i.Serialized=1 then @WStoSer else @WStoMan end,i.SNTInf
 						From Inserted i 
 						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
 						Where i.Controlled=1

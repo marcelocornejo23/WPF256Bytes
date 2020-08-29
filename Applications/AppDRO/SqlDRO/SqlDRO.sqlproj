@@ -125,6 +125,7 @@
     <Folder Include="2-Tables\pla" />
     <Folder Include="4-Triggers\pla" />
     <Folder Include="8-Stored Procedures\pla" />
+    <Folder Include="4-Triggers\snt" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -240,6 +241,7 @@
     <None Include="4-Triggers\pla\log.trOrdScheduling.sql" />
     <None Include="8-Stored Procedures\log\log.spCarriersDest.sql" />
     <None Include="0-Data Base\256DRO.Diagrams.sql" />
+    <None Include="4-Triggers\snt\snt.trTransacInf.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

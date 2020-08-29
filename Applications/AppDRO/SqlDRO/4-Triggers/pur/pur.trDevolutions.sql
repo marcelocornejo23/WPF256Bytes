@@ -54,15 +54,15 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sto].[Transactions]
-			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity,SNTInf)
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,DocTyp,DocTypID,UpdDate,Quantity,SNTInf)
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
-				i.SerialID,i.PackID,a.CreDate,i.Quantity*-1,i.SNTInf
+				i.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.Quantity*-1,i.SNTInf
 				From Inserted i
 				Left Outer Join [pur].[Devolutions] a On i.DocID=a.DocID
 				Where i.PackID=0
 			Union
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
-				b.SerialID,i.PackID,a.CreDate,c.UnitItem*-1,i.SNTInf
+				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,c.UnitItem*-1,i.SNTInf
 				From Inserted i
 				Left Outer Join [pur].[Devolutions] a On i.DocID=a.DocID
 				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID

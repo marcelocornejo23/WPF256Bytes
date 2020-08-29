@@ -12,7 +12,7 @@ IF EXISTS (SELECT * FROM sys.triggers
 	Drop Trigger [sal].[fdDevReceivingsDetail]
 GO
 
-Create Trigger [sal].[idDevReceivings] On [sal].[DevReceivings] For Delete As
+Create Trigger [sal].[fdDevReceivings] On [sal].[DevReceivings] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -66,15 +66,17 @@ Begin
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
 				Where i.QtyDev>0
 			Union
-			Select a.DocTyp,i.DocID,a.StockID,@WRetSnvID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.QtySnv	From Inserted i 
-				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
-				Where i.QtySnv>0
-			Union
 			Select a.DocTyp,i.DocID,a.StockID,@WRetRdvID,i.ProductID,i.BatchID,i.SerialID,
 				a.CreDate,i.QtyRdv	From Inserted i 
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
 				Where i.QtyRdv>0
+		Insert Into [sto].[Transactions]
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity,DocTyp,DocTypID,SNTInf)
+			Select a.DocTyp,i.DocID,a.StockID,@WRetSnvID,i.ProductID,i.BatchID,i.SerialID,
+				a.CreDate,i.QtySnv,a.DocTyp,i.DocID,SNTInf=1
+				From Inserted i 
+				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
+				Where i.QtySnv>0
 		Insert Into [sal].[DevOrdersCancel] 
 			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,QtyRdv,QtySnv,QtyDev)
 			Select a.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialPD,

@@ -80,10 +80,10 @@ Begin
 					SupplierID=z.SupplierID,SuppPayID=z.SuppPayID
 				From [pur].[Invoices] y,
 				(Select r.DocID,i.InvLet,i.InvPto,i.InvNum,
-					i.SupplierID,i.SuppayID
+					i.SupplierID,i.SuppPayID
 					From Inserted i
 					Left Outer Join Deleted d On i.DocID=d.DocID
-					Left Outer Join [inv].[Invoices] r On 
+					Left Outer Join [pur].[Invoices] r On 
 						d.SupplierID=r.SupplierID and d.DocDate=r.DocDate
 						and d.InvPto=r.DocPto and d.InvNum=r.DocNum) z
 				Where y.DocID=z.DocID
@@ -104,8 +104,8 @@ Begin
 	Begin Try
 		Insert Into [sto].[Transactions]
 			(StockID,WarehID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf)
-			Select a.StockID,@WarehID,i.ProductID,i.BatchID,a.DocTyp,
-				i.DocID,i.QtyRem,a.CreDate,i.SNTInf
+			Select a.StockID,@WarehID,i.ProductID,i.BatchID,a.DocTyp,i.DocID,
+				i.QtyRem,a.CreDate,i.SNTInf
 				From Inserted i
 				Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
 				Where a.StdID<>'R'
@@ -205,19 +205,19 @@ Begin
 				Declare @WStoSer tinyint=03 -- SERIALIZADO
 				Declare @WStoMan tinyint=07 -- DISTRIBUCION
 				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,DocTyp,DocTypID,WarehID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyRem*-1,i.ConDate,i.SNTInf,'IC',i.DocID,@WStoCon
+						i.DocID,i.QtyRem*-1,i.ConDate,'IC',i.DocID,@WStoCon,i.SNTInf
 						From Inserted i 
 						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
 						Where i.Controlled=1
 				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf,DocTyp,DocTypID,WarehID)
+					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),i.SNTInf,'IC',i.DocID,
+						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),'IC',i.DocID,
 						case when i.Retained=1 then @WStoRet
 							when i.Labelled=1 then @WStoEti
-							when i.Serialized=1 then @WStoSer else @WStoMan end
+							when i.Serialized=1 then @WStoSer else @WStoMan end,i.SNTInf
 						From Inserted i 
 						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
 						Where i.Controlled=1

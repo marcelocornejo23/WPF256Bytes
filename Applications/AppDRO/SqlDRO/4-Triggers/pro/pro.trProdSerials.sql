@@ -47,7 +47,7 @@ Begin
 				Group By z.DocTyp,z.DocID) z
 			Where y.Doc=z.Doc and y.DocID=z.DocID
 		Insert Into [sto].[Transactions]
-			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
 			Select i.CreDate,z.StockID,@WarehID,i.ProductID,i.BatchID,SerialID=0,
 				z.DocTyp,z.DocID,i.Doc,i.IngID,Sum(i.UnitItem)*-1
 				From Inserted i
@@ -59,7 +59,7 @@ Begin
 				Where x.DocID Is Null
 				Group By i.CreDate,z.StockID,i.ProductID,i.BatchID,z.DocTyp,z.DocID,i.Doc,i.IngID
 		Insert Into [sto].[Transactions]
-			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Ing,IngID,Quantity)
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
 			Select DateAdd(s,1,i.CreDate),i.StockID,i.WarehID,i.ProductID,
 				i.BatchID,SerialID,z.DocTyp,z.DocID,i.Doc,i.IngID,UnitItem
 				From Inserted i
