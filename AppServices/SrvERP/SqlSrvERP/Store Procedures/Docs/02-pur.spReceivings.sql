@@ -16,7 +16,6 @@ Begin
 		Begin Transaction
 			Declare @WarehIDS tinyint=3 -- SERIALIZACION
 			Declare @WarehIDD tinyint=7 -- DISTRIBUCION
-			Declare @DateTop char(8)='20170301'
 
 			Set Identity_Insert [256DRO].[pur].[Receivings] On
 			Insert Into [256DRO].[pur].[Receivings]
@@ -77,7 +76,7 @@ Begin
 			Set Identity_Insert [256DRO].[pro].[Products] On
 			Insert Into [256DRO].[pro].[Products]
 				(ProductID,Name,Detail,Active,BarCode,Gtin,Troquel,
-					Certificate,AlfaBetaID,LaboratoryID,DrugID,
+					Certificate,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
 					STypeID,UTypeID,ZTypeID,Power,CTempID,SNTInf,
 					Units,UnitFrac,UnitPack,UnitItem,PPrice,PPriceDate,
@@ -85,16 +84,15 @@ Begin
 				Select a.ProductID,b.Name,b.Detail,b.Active,b.BarCode,b.Gtin,
 					Troquel=case when b.Troquel=0 then '' else convert(char(7),b.Troquel) end,
 					Certificate=case when b.Certificate=0 then '' else convert(char(7),b.Certificate) end,
-					AlfabetaID=case when a.ProductID<60000 then a.ProductID else 0 end,
 					b.LaboratoryID,b.DrugID,DosageID=b.PShapeID,AMethID=b.AWayID,
 					TClassID=b.PActID,MUnitID=b.PUnitID,CTypeID=case when b.CTypeID=0 then 1
 					when b.CTypeID='A' then 9 when b.CTypeID>5 then b.CTypeID-1 else b.CTypeID end,
 					b.STypeID,b.UTypeID,b.ZTypeID,b.Power,CTempID=case when b.Cold=1 then 2 else 1 end,
 					SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,
-					PPrice=b.UnitPrice,PPriceDate=b.DateValidity,
+					PPrice=isnull(b.UnitPrice,0),PPriceDate=b.DateValidity,
 					LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 					CreUser=b.UpdUser,CreDate=b.UpdDate
-					From [ERPBosch].[Products].[StockInvDetails] a
+					From [ERPBosch].[Purchasing].[ReceivingDetails] a
 					Left Outer Join [ERPBosch].[Products].[Products] b On a.ProductID=b.ProductID
 					Left Outer Join [256DRO].[pro].[Products] z On a.ProductID=z.ProductID
 					Where z.ProductID is null
@@ -123,13 +121,12 @@ Begin
 				(DocID,ProductID,BatchID,WarehID,QtyRem,QtyIng,SNTInf,Serialized)
 				Select a.DocNo,b.ProductID,b.BatchID,
 					WarehID=case when c.ProductID is not null then 3 
-						when a.upddate<@DateTop then 7 
 						when d.Serialized=0 then 7 else 3 end,
 					b.QtyRem,b.QtyIng,
 					SNTInf=isnull(case when c.ProductID is not null then 1 
-						when a.upddate<@DateTop then 0 else d.SNTInf end,0),
+						else d.SNTInf end,0),
 					Serialized=isnull(case when c.ProductID is not null then 1 
-						when a.upddate<@DateTop then 0 else d.Serialized end,0)
+						else d.Serialized end,0)
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='IC'

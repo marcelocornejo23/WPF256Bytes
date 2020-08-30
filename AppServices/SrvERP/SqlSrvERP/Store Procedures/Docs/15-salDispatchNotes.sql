@@ -20,7 +20,7 @@ Begin
 					CustomerID,CustInvID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
 					EventTypeID,LogAgentID,Cai,CaiExp,
 					Note,Copies,SignDispatchNotes,CreUser,CreDate)
-				Select a.DocID,a.DocDate,InvTypeID=1,FacTypeID=1,FacItemID=1,DocTypeID=a.DocType,
+				Select a.DocID,a.DocDate,a.InvTypeID,a.FacTypeID,FacItemID=1,DocTypeID=a.DocType,
 					DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,a.CustomerID,
 					a.CustInvID,a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
 					EventTypeID=1,a.LogAgentID,a.Cai,a.CaiExp,a.Note,Copies=a.RemCop,
@@ -32,14 +32,20 @@ Begin
 			Set Identity_Insert [256DRO].[sal].[DispatchNotes] Off
 			Insert Into [256DRO].[sal].[DispatchNotesDetail]
 				(DocID,OrdID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
-					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost)
+					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)
 				Select a.DocID,a.OrdID,DesID=0,PackID=0,a.ProductID,a.BatchID,SerialID=a.ItemID,WarehID=7,
-					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,LastCost=0
+					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,LastCost=0,
+					SNTInf=isnull(case when c.ItemID is not null then 1 
+						else d.SNTInf end,0)
 					From [ERPBosch].[Sales].[RemitDetails] a
+					Left Outer Join [ERPBosch].[Products].[StockItems] c On c.Doc='RV'
+						and a.DocID=c.DocID and a.ItemID=c.ItemID
+					Left Outer Join [256DRO].[pro].[Products] d On a.ProductID=d.ProductID
 					Left Outer Join [256DRO].[sal].[DispatchNotesDetail] z On a.DocID=z.DocID
 						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
 						and a.ItemID=z.SerialID and a.UnitPrice=z.UnitPrice
 						and a.Disc1=z.Disc1 and a.Disc2=z.Disc2
+					Where z.DocID Is null
 			Update [256DRO].[sal].[DispatchNotes]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sal].[DispatchNotes] y,

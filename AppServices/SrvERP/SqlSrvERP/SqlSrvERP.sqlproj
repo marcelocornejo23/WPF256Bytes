@@ -68,6 +68,7 @@
     <Folder Include="Store Procedures\Docs" />
     <Folder Include="Docs" />
     <Folder Include="Helpers" />
+    <Folder Include="Testing" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -115,6 +116,10 @@
     <None Include="Store Procedures\Docs\15-salDispatchNotes.sql" />
     <None Include="Scripts\17-salDispatchNotes.sql" />
     <None Include="Scripts\20-snt.sql" />
+    <None Include="Helpers\erp.vAnmatTransc.sql" />
+    <None Include="Testing\his.Stock.sql" />
+    <None Include="Testing\his.Purchasing.sql" />
+    <None Include="Testing\his.Sales.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

@@ -14,7 +14,6 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Declare @DateTop char(8)='20170301'
 			Set Identity_Insert [256DRO].[pur].[Devolutions] On
 			Insert Into [256DRO].[pur].[Devolutions]
 				(DocID,DocPto,DocNum,StockID,WarehID,DocDate,EventTypeID,
@@ -43,7 +42,7 @@ Begin
 					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
 					SerialID=a.ItemID,b.StockID,CostID=0,Quantity=a.QtyDev,
 					SNTInf=isnull(case when c.ProductID is not null then 1 
-						when b.upddate<@DateTop then 0 else d.SNTInf end,0),
+						else d.SNTInf end,0),
 					OrdID=isnull(e.OrdID,0)
 					From [ERPBosch].[Purchasing].[DevolutionDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[Devolutions] b On a.DocID=b.DocID

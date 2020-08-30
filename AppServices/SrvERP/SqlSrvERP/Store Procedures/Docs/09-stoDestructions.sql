@@ -14,7 +14,6 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Declare @DateTop char(8)='20170301'
 			Set Identity_Insert [256DRO].[sto].[Destructions] On
 			Insert Into [256DRO].[sto].[Destructions]
 				(DocID,DocPto,DocNum,StockID,DocDate,SupplierID,
@@ -28,7 +27,7 @@ Begin
 					ColdType=case when a.Cold=0 then 1 else 2 end,LargeVolumes=0,
 					FixCarrier=0,CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
 					PackID=a.SPackID,ShipID=isnull(b.ShipID,0),ShipDate=b.UpdDate,
-					Cai='',a.Note,a.UpdUser,a.UpdDate
+					Cai='',a.Note,a.UpdUser,DateAdd(s,2,a.UpdDate)
 					From [ERPBosch].[Products].[StockDest] a
 					Left Outer Join [256DRO].[log].[Shipments] b On a.ShipID=b.ERPShipID
 						and [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
@@ -42,7 +41,7 @@ Begin
 					WarehID=12,SerialID=isnull(c.ItemID,0),
 					Quantity=case when c.ItemID Is null then a.Quantity else 1 end,
 					SNTInf=isnull(case when c.ProductID is not null then 1 
-						when b.upddate<@DateTop then 0 else d.SNTInf end,0)
+						else d.SNTInf end,0)
 					From [ERPBosch].[Products].[StockDestDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockDest] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='DE'

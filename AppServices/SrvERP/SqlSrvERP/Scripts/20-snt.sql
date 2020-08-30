@@ -12,7 +12,7 @@ Returns Table
 As
 Return
 (	
-	Select a.DocID,DocTyp=a.Doc,b.ProductID,b.BatchID,a.SerialID,a.UpdDate,b.TraceCode,
+	Select a.DocTypID,a.DocTyp,b.ProductID,b.BatchID,a.SerialID,a.UpdDate,b.TraceCode,
 		ProductName=c.name,c.Detail,d.Batch,d.VtoDate,
 		Gtin=case when SUBSTRING(b.TraceCode,1,2)='01' then SUBSTRING(b.TraceCode,3,14) else d.gtin end,
 		SerialNum=case when substring(b.TraceCode,1,3)='414' then 
@@ -21,15 +21,14 @@ Return
 		Left Outer Join [pro].[ProdSerials] b On a.SerialID=b.SerialID
 		Left Outer Join [pro].[Products] c On b.ProductID=c.ProductID
 		Left Outer Join [pro].[Batchs] d On b.BatchID=d.BatchID
-		Left Outer Join [snt].[TransacInf] x On a.Doc=x.Doc
-			and a.DocID=x.DocID and a.SerialID=x.SerialID
+		Left Outer Join [snt].[TransacInf] x On a.DocTyp=x.Doc
+			and a.DocTypID=x.DocID and a.SerialID=x.SerialID
 			and x.State<>'A'
 		Where a.UpdDate>=@DateIni and a.UpdDate<DATEADD(dd,1,@DateEnd)
-			and case when @Doc='IC' and a.Ing='IC' and a.WarehID=4 then 1
-					when @Doc='ID' and a.WarehID=10 then 1
-					when @Doc=a.Doc then 1 else 0 end=1
+			and a.DocTyp=@Doc
 			and a.SerialID>0
-			and a.TransNum=0 and b.SNTInf=1
+			and a.SNTInf=1
+			and a.TransNum=0 
 			and x.DocID is null
 )
 GO
@@ -90,7 +89,7 @@ Begin
 							and i.DocID=d.DocID and i.SerialID=d.SerialID
 						Where i.TransNum>0
 							and i.State<>d.State) z
-					Where y.Doc=z.Doc and y.DocID=z.DocID
+					Where y.DocTyp=z.Doc and y.DocTypID=z.DocID
 						and y.SerialID=z.SerialID
 			End
 	End Try
@@ -115,7 +114,7 @@ Begin
 			(Select d.Doc,d.DocID,d.SerialID,d.TransNum
 				From Deleted d
 				Where d.TransNum>0 and d.ErrMsg='') z
-			Where y.Doc=z.Doc and y.DocID=z.DocID
+			Where y.DocTyp=z.Doc and y.DocTypID=z.DocID
 				and y.SerialID=z.SerialID
 	End Try
 	Begin Catch

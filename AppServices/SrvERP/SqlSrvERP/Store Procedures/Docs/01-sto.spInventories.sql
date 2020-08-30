@@ -36,7 +36,7 @@ Begin
 			Set Identity_Insert [256DRO].[pro].[Products] On
 			Insert Into [256DRO].[pro].[Products]
 				(ProductID,Name,Detail,Active,BarCode,Gtin,Troquel,
-					Certificate,AlfaBetaID,LaboratoryID,DrugID,
+					Certificate,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
 					STypeID,UTypeID,ZTypeID,Power,CTempID,SNTInf,
 					Units,UnitFrac,UnitPack,UnitItem,PPrice,PPriceDate,
@@ -44,12 +44,11 @@ Begin
 				Select a.ProductID,b.Name,b.Detail,b.Active,b.BarCode,b.Gtin,
 					Troquel=case when b.Troquel=0 then '' else convert(char(7),b.Troquel) end,
 					Certificate=case when b.Certificate=0 then '' else convert(char(7),b.Certificate) end,
-					AlfabetaID=case when a.ProductID<60000 then a.ProductID else 0 end,
 					b.LaboratoryID,b.DrugID,DosageID=b.PShapeID,AMethID=b.AWayID,
 					TClassID=b.PActID,MUnitID=b.PUnitID,CTypeID=case when b.CTypeID=0 then 1
 					when b.CTypeID='A' then 9 when b.CTypeID>5 then b.CTypeID-1 else b.CTypeID end,
 					b.STypeID,b.UTypeID,b.ZTypeID,b.Power,CTempID=case when b.Cold=1 then 2 else 1 end,
-					SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,PPrice=b.UnitPrice,PPriceDate=b.DateValidity,
+					SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,PPrice=isnull(b.UnitPrice,0),PPriceDate=b.DateValidity,
 					LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 					CreUser=b.UpdUser,CreDate=b.UpdDate
 					From [ERPBosch].[Products].[StockInvDetails] a

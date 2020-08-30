@@ -26,22 +26,25 @@ Begin
 			Set Identity_Insert [256DRO].[sto].[Losses] Off
 			Insert Into [256DRO].[sto].[LossesDetail]
 				(DocID,PackID,ProductID,BatchID,StockID,WarehID,
-					SerialID,Quantity)
+					SerialID,Quantity,SNTInf)
 				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID,
 					WarehID=[256SRV].[erp].[ufnGetWarehID](b.SDepID),
 					SerialID=isnull(c.ItemID,0),
-					QtyPos=case when c.ItemID Is null then a.Quantity else 1 end
+					QtyPos=case when c.ItemID Is null then a.Quantity else 1 end,
+					SNTInf=isnull(case when c.ItemID is not null then 1 
+						else d.SNTInf end,0)
 					From [ERPBosch].[Products].[StockPerdDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockPerd] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='PE'
 						and a.DocID=c.DocID and a.ProductID=c.productid
 						and a.BatchID=c.batchid
+					Left Outer Join [256DRO].[pro].[Products] d On a.ProductID=d.ProductID
 					Left Outer Join [256DRO].[sto].[LossesDetail] z On b.DocNo=z.DocID
 						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
 						and isnull(c.ItemID,0)=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,
-						b.SDepID,c.ItemID,a.Quantity
+						b.SDepID,c.ItemID,a.Quantity,d.SNTInf
 			Update [256DRO].[sto].[Losses]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sto].[Losses] y,
