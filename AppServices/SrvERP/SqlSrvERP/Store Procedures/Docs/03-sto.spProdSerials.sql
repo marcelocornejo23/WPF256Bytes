@@ -18,27 +18,29 @@ Begin
 			Insert Into [256DRO].[pro].[ProdSerials]
 				(SerialID,Active,ProductID,BatchID,StockID,WarehID,Doc,IngID,
 					SerieLength,TraceCode,LabelCode,PackID,SNTInf,CreUser,CreDate)
-				Select a.ItemID,a.Active,a.ProductID,a.BatchID,a.StockID,
-					WarehID=case when c.SNTInf=1 then 4 else 7 end,
+				Select a.ItemID,a.Active,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,a.StockID,WarehID=case when c.SNTInf=1 then 4 else 7 end,
 					b.Doc,b.IngID,SerieLength=len(rtrim(substring(a.TraceCode,19,len(a.TraceCode)-18))),
 					a.TraceCode,case when a.LabelCode='' then a.TraceCode else a.LabelCode end,a.PackID,
 					SNTInf=a.Anmat,CreUser=a.printuser,CreDate=a.printdate
 					From [ERPBosch].[Products].[ProdItems] a
 					Left Outer Join [256SRV].[pro].[vProdItemsIng] b On a.ItemID=b.ItemID
 					Left Outer Join [256DRO].[pur].[ReceivingsDetail] c On b.IngID=c.DocID
-						and a.ProductID=c.ProductID and a.BatchID=c.BatchID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=c.ProductID 
+						and a.BatchID=c.BatchID
 					Left Outer Join [256DRO].[pro].[ProdSerials] z On a.ItemID=z.SerialID
 					Where b.Doc='IC' and z.SerialID is null
 				Union
-				Select a.ItemID,a.Active,a.ProductID,a.BatchID,a.StockID,
-					WarehID=case when c.SNTInf=1 then 4 else 7 end,
+				Select a.ItemID,a.Active,[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,a.StockID,WarehID=case when c.SNTInf=1 then 4 else 7 end,
 					b.Doc,b.IngID,SerieLength=len(rtrim(substring(a.TraceCode,19,len(a.TraceCode)-18))),
 					a.TraceCode,case when a.LabelCode='' then a.TraceCode else a.LabelCode end,a.PackID,
 					SNTInf=a.Anmat,CreUser=a.printuser,CreDate=a.printdate
 					From [ERPBosch].[Products].[ProdItems] a
 					Left Outer Join [256SRV].[pro].[vProdItemsIng] b On a.ItemID=b.ItemID
 					Left Outer Join [256DRO].[sto].[InventoriesDetail] c On b.IngID=c.DocID
-						and a.ProductID=c.ProductID and a.BatchID=c.BatchID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=c.ProductID 
+						and a.BatchID=c.BatchID
 					Left Outer Join [256DRO].[pro].[ProdSerials] z On a.ItemID=z.SerialID
 					Where b.Doc='IN' and z.SerialID is null
 			Set Identity_Insert [256DRO].[pro].[ProdSerials] Off

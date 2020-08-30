@@ -36,10 +36,10 @@ Begin
 					Where z.DocID is null
 			Set Identity_Insert [256DRO].[pur].[Devolutions] Off
 			Insert Into [256DRO].[pur].[DevolutionsDetail]
-				(DocID,PackID,ProductID,BatchID,WarehID,
+				(DocID,ProductID,BatchID,WarehID,PackID,
 					SerialID,StockID,CostID,Quantity,SNTInf,OrdID)
-				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,
-					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
+				Select DocID=b.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),PackID=0,
 					SerialID=a.ItemID,b.StockID,CostID=0,Quantity=a.QtyDev,
 					SNTInf=isnull(case when c.ProductID is not null then 1 
 						else d.SNTInf end,0),
@@ -54,8 +54,8 @@ Begin
 						and a.ProductID=e.ProductID and a.BatchID=e.BatchID
 						and a.ItemID=e.ItemID
 					Left Outer Join [256DRO].[pur].[DevolutionsDetail] z On b.DocNo=z.DocID
-						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
-						and a.ItemID=z.SerialID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+						and a.BatchID=z.BatchID	and a.ItemID=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,a.SDepID,a.ItemID,b.StockID,
 						a.QtyDev,c.productid,d.SNTInf,b.UpdDate,e.OrdID

@@ -27,8 +27,8 @@ Begin
 			Insert Into [256DRO].[sto].[DesOrdersDetail]
 				(DocID,OrdID,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,QtyRet)
-				Select DocID=b.DocNo,OrdID=0,PackID=0,a.ProductID,a.BatchID,b.StockID,
-					WarehID=7,SerialID=isnull(c.ItemID,0),
+				Select DocID=b.DocNo,OrdID=0,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,b.StockID,WarehID=7,SerialID=isnull(c.ItemID,0),
 					QtyRet=case when c.ItemID Is null then a.Quantity else 1 end
 					From [ERPBosch].[Products].[StockDestDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockDest] b On a.DocID=b.DocID
@@ -36,7 +36,8 @@ Begin
 						and a.DocID=c.DocID and a.ProductID=c.productid
 						and a.BatchID=c.batchid
 					Left Outer Join [256DRO].[sto].[DesOrdersDetail] z On b.DocNo=z.DocID
-						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+						and a.BatchID=z.BatchID
 						and isnull(c.ItemID,0)=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,

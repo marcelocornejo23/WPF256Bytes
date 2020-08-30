@@ -26,8 +26,8 @@ Begin
 			Insert Into [256DRO].[sto].[AdjustmentsNegDetail]
 				(DocID,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,QtyNeg)
-				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID,
-					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
+				Select DocID=b.DocNo,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,b.StockID,WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
 					SerialID=isnull(c.ItemID,0),
 					QtyNeg=case when c.ItemID Is null then a.Quantity else 1 end
 					From [ERPBosch].[Products].[StockAdjNegDetails] a
@@ -36,8 +36,8 @@ Begin
 						and a.DocID=c.DocID and a.ProductID=c.productid
 						and a.BatchID=c.batchid
 					Left Outer Join [256DRO].[sto].[AdjustmentsNegDetail] z On b.DocNo=z.DocID
-						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
-						and isnull(c.ItemID,0)=z.SerialID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+						and a.BatchID=z.BatchID	and isnull(c.ItemID,0)=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,
 						a.SDepID,c.ItemID,a.Quantity

@@ -29,10 +29,11 @@ Begin
 			Set Identity_Insert [256DRO].[sal].[DevOrders] Off
 			Insert Into [256DRO].[sal].[DevOrdersDetail]
 				(DocID,PackID,ProductID,BatchID,SerialID,QtyOrd)
-				Select a.DocID,PackID=0,a.ProductID,BatchID=0,SerialID=0,a.QtyDev
+				Select a.DocID,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					BatchID=0,SerialID=0,a.QtyDev
 					From [ERPBosch].[Sales].[DevOrderDetails] a
 					Left Outer Join [256DRO].[sal].[DevOrdersDetail] z On a.DocID=z.DocID
-						and a.ProductID=z.ProductID 
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
 					Where z.DocID is null
 			Update [256DRO].[sal].[DevOrders]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser

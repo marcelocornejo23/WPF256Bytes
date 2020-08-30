@@ -1,4 +1,7 @@
-﻿IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
+﻿Use [256DRO]
+GO
+
+IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
 	OBJECT_ID(N'[pro].[CK_pro.Products_Troquel]') 
 	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
 	ALTER TABLE [pro].[Products] DROP CONSTRAINT [CK_pro.Products_Troquel]
@@ -56,6 +59,7 @@ Delete From sto.ProductStock
 Delete From pro.ProdSerials
 Delete From sto.Transactions
 Delete From pro.Batchs
+Delete From pro.Products Where AlfaBetaID=0
 GO
 
 Update [pro].[Products]
@@ -66,15 +70,15 @@ Update [pro].[Products]
 	Set Active=1
 	From [pro].[Products]
 	Where ProductID In (Select a.ProductID
-	From [WS02].[ERPBosch].[Products].[ProductStock] a
-	Left Outer Join [WS02].[ERPBosch].[Products].[Products] b On a.Productid=b.ProductID
+	From [ERPBosch].[Products].[ProductStock] a
+	Left Outer Join [ERPBosch].[Products].[Products] b On a.Productid=b.ProductID
 	Where b.Active=1)
 GO
 Update [pro].[Products]
 	Set Serialized=1
 	From [pro].[Products]
 	Where ProductID In (Select ProductID
-		From [WS02].[ERPBosch].[Products].[ProdItems] Group By ProductID)
+		From [ERPBosch].[Products].[ProdItems] Group By ProductID)
 		Or SntInf=1
 GO
 

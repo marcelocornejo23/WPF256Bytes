@@ -53,8 +53,9 @@ Begin
 					CreUser=b.UpdUser,CreDate=b.UpdDate
 					From [ERPBosch].[Products].[StockInvDetails] a
 					Left Outer Join [ERPBosch].[Products].[Products] b On a.ProductID=b.ProductID
+					Left Outer Join [256SRV].[erp].[Products] y On a.ProductID=y.ERPProductID
 					Left Outer Join [256DRO].[pro].[Products] z On a.ProductID=z.ProductID
-					Where z.ProductID is null
+					Where z.ProductID is null and y.ERPProductID is null
 					Group By a.ProductID,b.Name,b.Detail,b.Active,b.Troquel,
 					b.BarCode,b.Gtin,b.Certificate,b.LaboratoryID,b.DrugID,b.PShapeID,b.AWayID,
 					b.PActID,b.PUnitID,b.CTypeID,b.STypeID,b.UTypeID,b.ZTypeID,b.Power,b.Cold,

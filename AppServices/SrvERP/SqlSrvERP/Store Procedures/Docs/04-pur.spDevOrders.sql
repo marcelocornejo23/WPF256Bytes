@@ -26,16 +26,15 @@ Begin
 					Where z.DocID is null 
 			Set Identity_Insert [256DRO].[pur].[DevOrders] Off
 			Insert Into [256DRO].[pur].[DevOrdersDetail]
-				(DocID,PackID,ProductID,BatchID,StockID,WarehID,
-					SerialID,QtyDev)
-				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID,
-					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
+				(DocID,PackID,ProductID,BatchID,StockID,WarehID,SerialID,QtyDev)
+				Select DocID=b.DocNo,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,b.StockID,WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
 					SerialID=a.ItemID,a.QtyDev
 					From [ERPBosch].[Purchasing].[DevOrderDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[DevOrders] b On a.DocID=b.DocID
 					Left Outer Join [256DRO].[pur].[DevOrdersDetail] z On b.DocNo=z.DocID
-						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
-						and a.ItemID=z.SerialID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+						and a.BatchID=z.BatchID	and a.ItemID=z.SerialID
 					Where z.DocID is null
 			Update [256DRO].[pur].[DevOrders]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser

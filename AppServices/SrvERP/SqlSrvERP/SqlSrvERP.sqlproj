@@ -120,6 +120,8 @@
     <None Include="Testing\his.Stock.sql" />
     <None Include="Testing\his.Purchasing.sql" />
     <None Include="Testing\his.Sales.sql" />
+    <None Include="Helpers\erp.ufnGetProductID.sql" />
+    <None Include="Helpers\erp.tbProducts.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

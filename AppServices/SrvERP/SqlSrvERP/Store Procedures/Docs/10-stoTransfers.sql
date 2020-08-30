@@ -28,8 +28,9 @@ Begin
 			Set Identity_Insert [256DRO].[sto].[Transfers] Off
 			Insert Into [256DRO].[sto].[TransfersDetail]
 				(DocID,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)
-				Select DocID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID1,
-					WarehID=[256SRV].[erp].[ufnGetWarehID](b.SDepID1),
+				Select DocID=b.DocNo,PackID=0,
+					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,b.StockID1,WarehID=[256SRV].[erp].[ufnGetWarehID](b.SDepID1),
 					SerialID=isnull(c.ItemID,0),
 					Quantity=case when c.ItemID Is null then a.Quantity else 1 end
 					From [ERPBosch].[Products].[StockTransfDetails] a
@@ -39,7 +40,8 @@ Begin
 						and a.BatchID=c.batchid
 					Left Outer Join [256DRO].[sto].[Transfers] y On b.DocNo=y.DocID
 					Left Outer Join [256DRO].[sto].[TransfersDetail] z On b.DocNo=z.DocID
-						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+						and a.BatchID=z.BatchID
 						and isnull(c.ItemID,0)=z.SerialID
 					Where y.DocID is not null and z.DocID is null 
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID1,b.SDepID1,

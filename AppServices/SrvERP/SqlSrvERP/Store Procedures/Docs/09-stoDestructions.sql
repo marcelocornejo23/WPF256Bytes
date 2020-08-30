@@ -37,8 +37,9 @@ Begin
 			Insert Into [256DRO].[sto].[DestructionsDetail]
 				(DocID,OrdID,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,Quantity,SNTInf)
-				Select DocID=b.DocNo,OrdID=b.DocNo,PackID=0,a.ProductID,a.BatchID,b.StockID,
-					WarehID=12,SerialID=isnull(c.ItemID,0),
+				Select DocID=b.DocNo,OrdID=b.DocNo,PackID=0,
+					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,b.StockID,WarehID=12,SerialID=isnull(c.ItemID,0),
 					Quantity=case when c.ItemID Is null then a.Quantity else 1 end,
 					SNTInf=isnull(case when c.ProductID is not null then 1 
 						else d.SNTInf end,0)
@@ -49,7 +50,8 @@ Begin
 						and a.BatchID=c.batchid
 					Left Outer Join [256DRO].[pro].[Products] d On a.ProductID=d.ProductID
 					Left Outer Join [256DRO].[sto].[DestructionsDetail] z On b.DocNo=z.DocID
-						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+						and a.BatchID=z.BatchID
 						and isnull(c.ItemID,0)=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,
