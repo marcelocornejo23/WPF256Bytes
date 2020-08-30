@@ -12,21 +12,30 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'DevOrdersCancel' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[DevOrdersCancel] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[DevOrdersCancel]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DevOrdersDetail' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[DevOrdersDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[DevOrdersDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DevOrders' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[DevOrders] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[DevOrders]
 	END
 GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'salDevOrdersCancel' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[salDevOrdersCancel]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'salDevOrdersDetail' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[salDevOrdersDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'salDevOrders' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[salDevOrders]
+GO
+
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DevOrdersCancel' AND TABLE_SCHEMA = 'sal')
     DROP TABLE  [sal].[DevOrdersCancel]

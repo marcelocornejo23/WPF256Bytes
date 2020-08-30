@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'DevRejectedDetail' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[DevRejectedDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[DevRejectedDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DevRejected' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[DevRejected] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[DevRejected]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
