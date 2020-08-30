@@ -68,7 +68,7 @@
     <Folder Include="Store Procedures\Docs" />
     <Folder Include="Docs" />
     <Folder Include="Helpers" />
-    <Folder Include="Testing" />
+    <Folder Include="History" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -78,7 +78,6 @@
     <None Include="Store Procedures\log\05-log.spCarrierDelivery.sql" />
     <None Include="Scripts\00-InicializarLogistica.sql" />
     <None Include="Scripts\99-InicializarComprobantes.sql" />
-    <None Include="Views\vproBatchs.sql" />
     <None Include="Store Procedures\Docs\01-sto.spInventories.sql" />
     <None Include="Store Procedures\Docs\02-pur.spReceivings.sql" />
     <None Include="Store Procedures\Docs\03-sto.spProdSerials.sql" />
@@ -118,7 +117,7 @@
     <None Include="Scripts\20-snt.sql" />
     <None Include="Helpers\erp.vAnmatTransc.sql" />
     <None Include="Testing\his.Stock.sql" />
-    <None Include="Testing\his.Purchasing.sql" />
+    <None Include="History\his.Purchasing.sql" />
     <None Include="Testing\his.Sales.sql" />
     <None Include="Helpers\erp.ufnGetProductID.sql" />
     <None Include="Helpers\erp.tbProducts.sql" />
@@ -148,5 +147,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\Docs\12-salDevOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Helpers\pro.vproBatchs.sql" />
   </ItemGroup>
 </Project>
