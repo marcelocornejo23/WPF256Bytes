@@ -18,3 +18,13 @@ Insert Into [256SRV].[erp].[Products]
 		and z.ERPProductID is null
 	Group By a.ProductID,c.ProductID
 GO
+
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (84406,25603)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98560,52297)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98803,50933)
+GO
+
+

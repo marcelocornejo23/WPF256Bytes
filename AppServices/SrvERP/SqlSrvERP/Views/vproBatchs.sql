@@ -3,10 +3,7 @@ GO
 Create Schema sto
 GO
 
-IF EXISTS(SELECT 1 from sys.views where name='vproBatchs' and type='v')
-	DROP VIEW [pro].[vproBatchs]
-GO
-Create View [pro].[vproBatchs]
+Create or Alter View [pro].[vproBatchs]
 As
 	Select a.BatchID,a.ProductID,b.Active,b.Batch,
 		Troquel=case when c.Troquel=0 then '' else convert(char(7),c.Troquel) end,
@@ -18,7 +15,7 @@ As
 				when substring(b.ExpDate,3,2)='02' then '28' else '30' end) end,
 		z.CreUser,z.CreDate
 	From [ERPBosch].[Products].[ProdItems] a
-	Left Outer Join [ERPBosch].[Products].[Batchs] b On a.BatchID=b.BatchID
+	Left Outer Join [ERPBosch].[Products].[Batchs] b On a.BatchID=b.BatchID and a.ProductID=b.ProductID
 	Left Outer Join [ERPBosch].[Products].[Products] c On a.ProductID=c.ProductID
 	Left Outer Join (Select a.BatchID,a.VtoDate,CreDate=a.PrintDate,CreUser=a.PrintUser,
 			SerieLab=substring(a.TraceCode,1,2),row_number() 
@@ -29,7 +26,7 @@ As
 			Group By a.BatchID,a.VtoDate,a.PrintDate,a.PrintUser,
 			substring(a.TraceCode,1,2)) z On a.BatchID=z.BatchID
 				and a.VtoDate=z.VtoDate and substring(a.TraceCode,1,2)=z.SerieLab
-	Where z.rn=1 
+	Where z.rn=1 and b.BatchID is not null 
 	Group By a.BatchID,a.ProductID,b.Active,b.Batch,c.Troquel,
 		substring(a.TraceCode,1,2),substring(a.TraceCode,3,14),
 		substring(a.TraceCode,4,13),a.VtoDate,b.ExpDate,

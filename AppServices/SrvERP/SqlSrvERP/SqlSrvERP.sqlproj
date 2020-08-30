@@ -122,6 +122,7 @@
     <None Include="Testing\his.Sales.sql" />
     <None Include="Helpers\erp.ufnGetProductID.sql" />
     <None Include="Helpers\erp.tbProducts.sql" />
+    <None Include="Helpers\dbo.Themes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
