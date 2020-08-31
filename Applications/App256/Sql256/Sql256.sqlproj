@@ -109,6 +109,7 @@
     <None Include="0-Data Base\ConsultasPolenta.sql" />
     <None Include="0-Data Base\ConsultasCopadas.sql" />
     <None Include="Python\0-ConfigurarExternalScript.sql" />
+    <None Include="0-Data Base\DropObjects.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\dbo.spProcess.sql" />
