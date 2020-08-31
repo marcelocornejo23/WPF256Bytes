@@ -64,7 +64,7 @@
     <Folder Include="Store Procedures\log" />
     <Folder Include="Store Procedures\pur" />
     <Folder Include="Scripts" />
-    <Folder Include="Views" />
+    <Folder Include="Procesar" />
     <Folder Include="Store Procedures\Docs" />
     <Folder Include="Docs" />
     <Folder Include="Helpers" />
@@ -122,6 +122,12 @@
     <None Include="Helpers\erp.ufnGetProductID.sql" />
     <None Include="Helpers\erp.tbProducts.sql" />
     <None Include="Helpers\dbo.Themes.sql" />
+    <None Include="Procesar\1-Iniciar.sql" />
+    <None Include="Procesar\2-Procesar.sql" />
+    <None Include="Procesar\3-Verficar Carga.sql" />
+    <None Include="Procesar\4-Verificar Productos.sql" />
+    <None Include="Helpers\snt.spGetTransacInf.sql" />
+    <None Include="Procesar\5-Verificar Trazabilidad.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
