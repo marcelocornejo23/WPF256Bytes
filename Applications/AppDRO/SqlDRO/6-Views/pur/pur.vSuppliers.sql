@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vSuppliersBase' and type='v')
-	DROP VIEW [pur].[vSuppliersBase]
-GO
-
-Create View [pur].[vSuppliersBase]
+﻿Create Or Alter View [pur].[vSuppliersBase]
 As
 	Select a.Supplierid,a.Name,a.SuppTypeID,a.Active,a.ATypeID,
 		GciaTypeID=isnull(z.GciaTypeID,0),
@@ -19,11 +15,7 @@ As
 			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
 GO
 
-IF EXISTS(SELECT 1 from sys.views where name='vSuppliers' and type='v')
-	DROP VIEW [pur].[vSuppliers]
-GO
-
-Create View [pur].[vSuppliers]
+Create Or Alter View [pur].[vSuppliers]
 As
 	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,
 		a.admdoc,a.taxname,a.cuit,a.ivaid,

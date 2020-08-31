@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetCrudProdPacks]
 GO
 
-Create Procedure [pro].[uspGetProdPacks]
+Create Or Alter Procedure [pro].[uspGetProdPacks]
 As
 Begin
 	Select *
@@ -27,7 +27,7 @@ Begin
 End	
 GO
 
-Create Procedure [pro].[uspAddCrudProdPacks]
+Create Or Alter Procedure [pro].[uspAddCrudProdPacks]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -68,7 +68,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudProdPacks]
+Create Or Alter Procedure [pro].[uspUpdCrudProdPacks]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -112,7 +112,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudProdPacks] 
+Create Or Alter Procedure [pro].[uspDelCrudProdPacks] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -144,7 +144,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspActCrudProdPacks] 
+Create Or Alter Procedure [pro].[uspActCrudProdPacks] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -180,7 +180,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspGetCrudProdPacks] 
+Create Or Alter Procedure [pro].[uspGetCrudProdPacks] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

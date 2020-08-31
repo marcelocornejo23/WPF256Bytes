@@ -1,13 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetUserAccess]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetUserAccess]
-GO
-
-Create Function [sal].[ufnGetUserAccess]
-	(
-		@UserName varchar(20)
-	)
+﻿Create Or Alter Function [sal].[ufnGetUserAccess]
+(
+	@UserName varchar(20)
+)
 Returns Table
 As
 Return

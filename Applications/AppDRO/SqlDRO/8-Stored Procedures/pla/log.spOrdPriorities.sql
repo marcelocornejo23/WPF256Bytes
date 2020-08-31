@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pla].[uspGetCrudOrdPriorities]
 GO
 
-Create Procedure [pla].[uspGetOrdPriorities]
+Create Or Alter Procedure [pla].[uspGetOrdPriorities]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [pla].[uspAddCrudOrdPriorities]
+Create Or Alter Procedure [pla].[uspAddCrudOrdPriorities]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -78,7 +78,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pla].[uspUpdCrudOrdPriorities]
+Create Or Alter Procedure [pla].[uspUpdCrudOrdPriorities]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -118,7 +118,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pla].[uspDelCrudOrdPriorities] 
+Create Or Alter Procedure [pla].[uspDelCrudOrdPriorities] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -150,7 +150,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pla].[uspActCrudOrdPriorities] 
+Create Or Alter Procedure [pla].[uspActCrudOrdPriorities] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -187,7 +187,7 @@ Return @Flag
 GO
 
 
-Create Procedure [pla].[uspGetCrudOrdPriorities] 
+Create Or Alter Procedure [pla].[uspGetCrudOrdPriorities] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

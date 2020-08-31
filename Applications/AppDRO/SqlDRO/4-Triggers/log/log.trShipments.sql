@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fiShipmentsBoxes]'))
-	Drop Trigger [log].[fiShipmentsBoxes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdShipmentsBoxes]'))
-	Drop Trigger [log].[fdShipmentsBoxes]
-GO
-
-Create Trigger [log].[fiShipmentsBoxes] On [log].[ShipmentsBoxes] For Insert As
+﻿Create Or Alter Trigger [log].[fiShipmentsBoxes] On [log].[ShipmentsBoxes] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -132,7 +124,7 @@ Begin
 End
 GO
 
-Create Trigger [log].[fdShipmentsBoxes] On [log].[ShipmentsBoxes] For Delete As
+Create Or Alter Trigger [log].[fdShipmentsBoxes] On [log].[ShipmentsBoxes] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

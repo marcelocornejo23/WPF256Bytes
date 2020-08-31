@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspUpdRegsPricesBaseProducts]
 GO
 
-Create Procedure [pur].[uspGetRegsPricesBaseProducts]
+Create Or Alter Procedure [pur].[uspGetRegsPricesBaseProducts]
 	(
 		@LaboratoryID int,@PTypeID int,@UserLog varchar(20)
 	)
@@ -35,7 +35,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdRegsPricesBaseProducts]
+Create Or Alter Procedure [pur].[uspUpdRegsPricesBaseProducts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathProducts varchar(100),

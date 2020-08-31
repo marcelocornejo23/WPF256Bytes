@@ -102,7 +102,6 @@
     <Folder Include="6-Views\alf" />
     <Folder Include="6-Views\snt\snt" />
     <Folder Include="6-Views\snt\erp" />
-    <Folder Include="7-Functions\snt\snt" />
     <Folder Include="7-Functions\snt\erp" />
     <Folder Include="8-Stored Procedures\snt\snt" />
     <Folder Include="8-Stored Procedures\snt\erp" />

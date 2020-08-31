@@ -3,7 +3,7 @@
 	DROP PROCEDURE [snt].[uspGetParameters]
 GO
 
-Create Procedure [snt].[uspGetParameters]
+Create Or Alter Procedure [snt].[uspGetParameters]
 With Encryption
 As
 Begin

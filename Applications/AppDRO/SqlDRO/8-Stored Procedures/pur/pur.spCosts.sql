@@ -19,7 +19,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [pur].[uspGetCosts]
+Create Or Alter Procedure [pur].[uspGetCosts]
 (
 	@UserLog varchar(20)
 )
@@ -41,7 +41,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspAddCrudCosts]
+Create Or Alter Procedure [pur].[uspAddCrudCosts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -78,7 +78,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudCosts]
+Create Or Alter Procedure [pur].[uspUpdCrudCosts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -116,7 +116,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelCrudCosts] 
+Create Or Alter Procedure [pur].[uspDelCrudCosts] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -148,7 +148,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActCrudCosts] 
+Create Or Alter Procedure [pur].[uspActCrudCosts] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -184,7 +184,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudCosts] 
+Create Or Alter Procedure [pur].[uspGetCrudCosts] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

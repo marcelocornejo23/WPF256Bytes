@@ -71,7 +71,7 @@ CREATE NONCLUSTERED INDEX IX_purPricesList_ID_PERIOD_COLUMNS
    ON his.purPricesList (ValidFrom, ValidTo, DocID);   
 GO
 
-Create Trigger [pur].[fdPricesList] On [pur].[PricesList] For Delete As
+Create Or Alter Trigger [pur].[fdPricesList] On [pur].[PricesList] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

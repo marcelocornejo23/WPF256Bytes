@@ -19,7 +19,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [sto].[uspGetStocks]
+Create Or Alter Procedure [sto].[uspGetStocks]
 (
 	@UserLog varchar(20)
 )
@@ -41,7 +41,7 @@ Begin
 End	
 GO
 
-Create Procedure [sto].[uspAddCrudStocks]
+Create Or Alter Procedure [sto].[uspAddCrudStocks]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -78,7 +78,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdCrudStocks]
+Create Or Alter Procedure [sto].[uspUpdCrudStocks]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -118,7 +118,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelCrudStocks] 
+Create Or Alter Procedure [sto].[uspDelCrudStocks] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -150,7 +150,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActCrudStocks] 
+Create Or Alter Procedure [sto].[uspActCrudStocks] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -186,7 +186,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetCrudStocks] 
+Create Or Alter Procedure [sto].[uspGetCrudStocks] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

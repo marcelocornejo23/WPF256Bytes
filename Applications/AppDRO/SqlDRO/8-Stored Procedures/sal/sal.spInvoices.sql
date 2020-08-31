@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sal].[uspGetDocsInvoices]
 GO
 
-Create Procedure [sal].[uspGetDocsInvoices] 
+Create Or Alter Procedure [sal].[uspGetDocsInvoices] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -53,7 +53,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspUpdDocsInvoices]
 GO
 
-Create Procedure [sal].[uspAddDocsInvoices]
+Create Or Alter Procedure [sal].[uspAddDocsInvoices]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathEntry varchar(100),@XmlPathTaxes varchar(100),
@@ -152,7 +152,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdDocsInvoices]
+Create Or Alter Procedure [sal].[uspUpdDocsInvoices]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathEntry varchar(100),@XmlPathTaxes varchar(100),

@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fiFacTypesEnt]'))
-	Drop Trigger [pur].[fiFacTypesEnt]
-GO
-
-Create Trigger [pur].[fiFacTypesEnt] On [pur].[FacTypesEnt] For Insert As
+﻿Create Or Alter Trigger [pur].[fiFacTypesEnt] On [pur].[FacTypesEnt] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

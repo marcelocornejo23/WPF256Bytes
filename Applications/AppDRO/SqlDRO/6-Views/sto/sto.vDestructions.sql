@@ -1,14 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDosDestructions' and type='v')
-	DROP VIEW [sto].[vDosDestructions]
-IF EXISTS(SELECT 1 from sys.views where name='vDopDestructions' and type='v')
-	DROP VIEW [sto].[vDopDestructions]
-IF EXISTS(SELECT 1 from sys.views where name='vDocDestructions' and type='v')
-	DROP VIEW [sto].[vDocDestructions]
-IF EXISTS(SELECT 1 from sys.views where name='vDestructions' and type='v')
-	DROP VIEW [sto].[vDestructions]
-GO
-
-Create View [sto].[vDestructions]
+﻿Create Or Alter View [sto].[vDestructions]
 As
 	Select a.*,SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
@@ -18,7 +8,7 @@ As
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 GO
 
-Create View [sto].[vDocDestructions]
+Create Or Alter View [sto].[vDocDestructions]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -30,7 +20,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [sto].[vDopDestructions]
+Create Or Alter View [sto].[vDopDestructions]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[Destructions] a
@@ -39,7 +29,7 @@ As
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
-Create View [sto].[vDosDestructions]
+Create Or Alter View [sto].[vDosDestructions]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[Destructions] a

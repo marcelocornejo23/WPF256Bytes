@@ -9,7 +9,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetBusinessAgentCust]
 GO
 
-Create Procedure [sal].[uspGetBusinessAgentCust] 
+Create Or Alter Procedure [sal].[uspGetBusinessAgentCust] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -47,7 +47,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetCrudBusinessAgentCust] 
+Create Or Alter Procedure [sal].[uspGetCrudBusinessAgentCust] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -76,7 +76,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudBusinessAgentCust]
+Create Or Alter Procedure [sal].[uspUpdCrudBusinessAgentCust]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)

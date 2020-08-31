@@ -1,12 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDopInventories' and type='v')
-	DROP VIEW [sto].[vDopInventories]
-IF EXISTS(SELECT 1 from sys.views where name='vDocInventories' and type='v')
-	DROP VIEW [sto].[vDocInventories]
-IF EXISTS(SELECT 1 from sys.views where name='vInventories' and type='v')
-	DROP VIEW [sto].[vInventories]
-GO
-
-Create View [sto].[vInventories]
+﻿Create Or Alter View [sto].[vInventories]
 As
 	Select a.docid,a.doctyp,a.docdate,a.stockid,a.LaboratoryID,
 		StockName=isnull(b.name,''),LaboratoryName=isnull(c.name,''),
@@ -17,7 +9,7 @@ As
 		Left Outer Join [alf].[Laboratories] c On a.LaboratoryID=c.LaboratoryID
 GO
 
-Create View [sto].[vDocInventories]
+Create Or Alter View [sto].[vDocInventories]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -29,7 +21,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [sto].[vDopInventories]
+Create Or Alter View [sto].[vDopInventories]
 As
 	Select a.DocID,b.ProductID
 		From [sto].[Inventories] a

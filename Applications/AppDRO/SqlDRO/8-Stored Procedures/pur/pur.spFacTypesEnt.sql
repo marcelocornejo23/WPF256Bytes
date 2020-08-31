@@ -12,7 +12,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetFacTypesEnt]	
 GO
 
-Create Procedure [pur].[uspGetInvTypesEnt] 
+Create Or Alter Procedure [pur].[uspGetInvTypesEnt] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -43,7 +43,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetFacTypesEnt] 
+Create Or Alter Procedure [pur].[uspGetFacTypesEnt] 
 	(
 		@EntityID int,@UserLog varchar(20)
 	)
@@ -100,7 +100,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudFacTypesEnt] 
+Create Or Alter Procedure [pur].[uspGetCrudFacTypesEnt] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -138,7 +138,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudFacTypesEnt]
+Create Or Alter Procedure [pur].[uspUpdCrudFacTypesEnt]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)

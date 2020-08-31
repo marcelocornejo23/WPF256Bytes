@@ -1,14 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDosLosses' and type='v')
-	DROP VIEW [sto].[vDosLosses]
-IF EXISTS(SELECT 1 from sys.views where name='vDopLosses' and type='v')
-	DROP VIEW [sto].[vDopLosses]
-IF EXISTS(SELECT 1 from sys.views where name='vDocLosses' and type='v')
-	DROP VIEW [sto].[vDocLosses]
-IF EXISTS(SELECT 1 from sys.views where name='vLosses' and type='v')
-	DROP VIEW [sto].[vLosses]
-GO
-
-Create View [sto].[vLosses]
+﻿Create Or Alter View [sto].[vLosses]
 As
 	Select a.docid,a.doctyp,a.docdate,a.stockid,a.eventtypeid,a.note,
 		StockName=isnull(b.name,''),a.DocCauseID,
@@ -18,7 +8,7 @@ As
 		Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
 GO
 
-Create View [sto].[vDocLosses]
+Create Or Alter View [sto].[vDocLosses]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -30,7 +20,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [sto].[vDopLosses]
+Create Or Alter View [sto].[vDopLosses]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[Losses] a
@@ -39,7 +29,7 @@ As
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
-Create View [sto].[vDosLosses]
+Create Or Alter View [sto].[vDosLosses]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[Losses] a

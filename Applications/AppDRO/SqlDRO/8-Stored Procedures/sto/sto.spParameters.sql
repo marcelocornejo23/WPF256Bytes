@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sto].[uspGetParameters]
 GO
 
-Create Procedure [sto].[uspGetParameters]
+Create Or Alter Procedure [sto].[uspGetParameters]
 (
 	@Condition varchar(200)
 )

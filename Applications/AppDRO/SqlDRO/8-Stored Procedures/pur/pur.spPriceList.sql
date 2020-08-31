@@ -33,7 +33,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetCrudPriceList]
 GO
 
-Create Procedure [pur].[uspGetPriceListCols]
+Create Or Alter Procedure [pur].[uspGetPriceListCols]
 As
 Begin
 	Select ColID,Name,Descrip,ColWid,ColOrd
@@ -41,7 +41,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspGetListTypes]
+Create Or Alter Procedure [pur].[uspGetListTypes]
 (
 	@UserLog varchar(20)
 )
@@ -62,7 +62,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspGetPriceList]
+Create Or Alter Procedure [pur].[uspGetPriceList]
 (
 	@UserLog varchar(20)
 )
@@ -84,7 +84,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspGetCrudPriceListColumns] 
+Create Or Alter Procedure [pur].[uspGetCrudPriceListColumns] 
 	(
 		@EntityID int
 	)
@@ -98,7 +98,7 @@ Begin
 End
 GO
 
-Create Procedure [pur].[uspGetDocsPriceListLab]
+Create Or Alter Procedure [pur].[uspGetDocsPriceListLab]
 	(
 		@LaboratoryID int
 	)
@@ -114,7 +114,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspUpdCrudPriceListColumns]
+Create Or Alter Procedure [pur].[uspUpdCrudPriceListColumns]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -151,7 +151,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspAddCrudPriceList]
+Create Or Alter Procedure [pur].[uspAddCrudPriceList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathPriceListColumns varchar(50),@UserLog varchar(20),
@@ -194,7 +194,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudPriceList]
+Create Or Alter Procedure [pur].[uspUpdCrudPriceList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathPriceListColumns varchar(50),@UserLog varchar(20)
@@ -242,7 +242,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelCrudPriceList] 
+Create Or Alter Procedure [pur].[uspDelCrudPriceList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -274,7 +274,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActCrudPriceList] 
+Create Or Alter Procedure [pur].[uspActCrudPriceList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -310,7 +310,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudPriceList] 
+Create Or Alter Procedure [pur].[uspGetCrudPriceList] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

@@ -1,7 +1,7 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vTransacErrSum' and type='v')
 	DROP VIEW [erp].[vTransacErrSum]
 GO
-Create View [erp].[vTransacErrSum]
+Create Or Alter View [erp].[vTransacErrSum]
 As
 Select a.State,b.UpdDate as DocDate,a.Doc,Series=COUNT(a.SerialID),ErrorID=isnull(x.ErrorID,0),Description=isnull(x.Name,'')
 	From [snt].[TransacInf] a

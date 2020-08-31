@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [snt].[uspGetCrudEventGroups]
 GO
 
-Create Procedure [snt].[uspGetEventGroups]
+Create Or Alter Procedure [snt].[uspGetEventGroups]
 (
 	@UserLog varchar(20)
 )
@@ -39,7 +39,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspAddCrudEventGroups]
+Create Or Alter Procedure [snt].[uspAddCrudEventGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -81,7 +81,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspUpdCrudEventGroups]
+Create Or Alter Procedure [snt].[uspUpdCrudEventGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -120,7 +120,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspDelCrudEventGroups] 
+Create Or Alter Procedure [snt].[uspDelCrudEventGroups] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -152,7 +152,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspGetCrudEventGroups] 
+Create Or Alter Procedure [snt].[uspGetCrudEventGroups] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

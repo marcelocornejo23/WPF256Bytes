@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCrudBoxes]
 GO
 
-Create Procedure [log].[uspGetBoxes]
+Create Or Alter Procedure [log].[uspGetBoxes]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspAddCrudBoxes]
+Create Or Alter Procedure [log].[uspAddCrudBoxes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -81,7 +81,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdCrudBoxes]
+Create Or Alter Procedure [log].[uspUpdCrudBoxes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -125,7 +125,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspDelCrudBoxes] 
+Create Or Alter Procedure [log].[uspDelCrudBoxes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -157,7 +157,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspActCrudBoxes] 
+Create Or Alter Procedure [log].[uspActCrudBoxes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -194,7 +194,7 @@ Return @Flag
 GO
 
 
-Create Procedure [log].[uspGetCrudBoxes] 
+Create Or Alter Procedure [log].[uspGetCrudBoxes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

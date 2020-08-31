@@ -33,7 +33,7 @@ GO
 Create Type [dbo].[UpdDate] From [datetime] Null
 GO
 
-Create Function dbo.ufnSplitList
+Create Or Alter Function dbo.ufnSplitList
 (
     @List varchar(max)
 )
@@ -1033,7 +1033,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspErrorLog]
 GO
 
-Create Procedure [dbo].[uspErrorPrint]
+Create Or Alter Procedure [dbo].[uspErrorPrint]
 	(@ErrorID int=0,@RaisError bit=0)
 As
 Begin
@@ -1057,7 +1057,7 @@ Begin
 End
 GO
 
-Create Procedure [dbo].[uspErrorLog] 
+Create Or Alter Procedure [dbo].[uspErrorLog] 
     @ErrorID int output,@UserLog varchar(20)='',@ErrorProcedure nvarchar(126)=''
 As                               
 Begin
@@ -1149,7 +1149,7 @@ IF EXISTS (SELECT * FROM sys.triggers
 	Drop Trigger [dbo].[fiUsers]
 GO
 
-Create Trigger [dbo].[fiUsers] On [dbo].[Users] For Insert As
+Create Or Alter Trigger [dbo].[fiUsers] On [dbo].[Users] For Insert As
 Begin
 	Set NoCount On
 	Begin Try
@@ -1183,7 +1183,7 @@ Begin
 End
 GO
 
-Create Trigger [dbo].[fdUsers] On [dbo].[Users] For Delete As
+Create Or Alter Trigger [dbo].[fdUsers] On [dbo].[Users] For Delete As
 Begin
 	Set NoCount On
 	Begin Try
@@ -1208,7 +1208,7 @@ IF EXISTS (SELECT * FROM sys.triggers
 	Drop Trigger [dbo].[fdUserGroups]
 GO
 
-Create Trigger [dbo].[fdUserGroups] On [dbo].[UserGroups] For Delete As
+Create Or Alter Trigger [dbo].[fdUserGroups] On [dbo].[UserGroups] For Delete As
 Begin
 	Set NoCount On
 	Begin Try
@@ -1235,7 +1235,7 @@ IF EXISTS (SELECT * FROM sys.triggers
 	Drop Trigger [dbo].[fdUserLevels]
 GO
 
-Create Trigger [dbo].[fdUserLevels] On [dbo].[UserLevels] For Delete As
+Create Or Alter Trigger [dbo].[fdUserLevels] On [dbo].[UserLevels] For Delete As
 Begin
 	Set NoCount On
 	Begin Try
@@ -1256,7 +1256,7 @@ IF EXISTS (SELECT * FROM sys.triggers
 	Drop Trigger [dbo].[fdMenu]
 GO
 
-Create Trigger [dbo].[fdMenu] On [dbo].[Menu] For Delete As
+Create Or Alter Trigger [dbo].[fdMenu] On [dbo].[Menu] For Delete As
 Begin
 	Set NoCount On
 	Begin Try
@@ -1280,7 +1280,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vMenu' and type='v')
 	DROP VIEW [dbo].[vMenu]
 GO
 
-Create View [dbo].[vMenu]
+Create Or Alter View [dbo].[vMenu]
 As
 Select a.MenuID,a.PadID,PadName=b.Name,PadIcon=b.Icon,PadOrdNum=b.OrdNum,
 	a.SubMenu,a.Header,a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,
@@ -1295,7 +1295,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPadPermissions' and type='v')
 	DROP VIEW [dbo].[vPadPermissions]
 GO
 
-Create View [dbo].[vPadMenu]
+Create Or Alter View [dbo].[vPadMenu]
 As
 	Select PadID,PadOrdNum=OrdNum,PadName=Name,MenuID=0,SubMenu='',
 		Header=Name,AssemblyName='',ParentControl='',UserControl='',
@@ -1316,7 +1316,7 @@ As
 		Where a.SubMenu<>''		
 GO
 
-Create View [dbo].[vPadPermissions]
+Create Or Alter View [dbo].[vPadPermissions]
 As
 Select a.PadID,b.UserID
 	From [dbo].[Menu] a
@@ -1339,7 +1339,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION [dbo].[ufnMenuUsers]
 GO
 
-Create Function [dbo].[ufnMenuUsers]
+Create Or Alter Function [dbo].[ufnMenuUsers]
 	(
 		@UserID int
 	)
@@ -1373,7 +1373,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION [dbo].[ufnKeyBindings]
 GO
 
-Create Function [dbo].[ufnKeyBindings]
+Create Or Alter Function [dbo].[ufnKeyBindings]
 	(
 		@UserID int
 	)
@@ -1402,7 +1402,7 @@ GO
 
 
 
-Create Procedure [dbo].[uspGetMenuFly]
+Create Or Alter Procedure [dbo].[uspGetMenuFly]
 	(@UserName Char(20))
 As
 Begin
@@ -1438,7 +1438,7 @@ Begin
 End
 GO
 
-Create Procedure [dbo].[uspGetMenuTop]
+Create Or Alter Procedure [dbo].[uspGetMenuTop]
 	(@UserName Char(20))
 As
 Begin
@@ -1480,7 +1480,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[dbo].[uspGetKeyBindings]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetKeyBindings]
 GO
-Create Procedure [dbo].[uspGetKeyBindings]
+Create Or Alter Procedure [dbo].[uspGetKeyBindings]
 	(@UserName Char(20))
 As
 Begin
@@ -1510,7 +1510,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [dbo].[uspGetProcFolder]
+Create Or Alter Procedure [dbo].[uspGetProcFolder]
 	(@ProcName varchar(100),@RetVal varchar(100) output)
 As
 Begin
@@ -1521,7 +1521,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetProcess]
+Create Or Alter Procedure [dbo].[uspGetProcess]
 As
 Begin
 	Select ProcID,Name,Folder
@@ -1534,7 +1534,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetTemplate]
 GO
 
-Create Procedure [dbo].[uspGetTemplate]
+Create Or Alter Procedure [dbo].[uspGetTemplate]
 	(@TemplateID int)
 As
 Begin
@@ -1561,7 +1561,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetThemeByUser]
 GO
 
-Create Procedure [dbo].[uspGetThemesApp]
+Create Or Alter Procedure [dbo].[uspGetThemesApp]
 As
 Begin
 	Select ThemeID,Name,Skin,Active
@@ -1569,7 +1569,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetThemeByUser] 
+Create Or Alter Procedure [dbo].[uspGetThemeByUser] 
 	(
 		@UserName Char(20),
 		@RetVal VarChar(40) OutPut
@@ -1707,7 +1707,7 @@ ALTER TABLE [dbo].[Files] ADD CONSTRAINT [DF_Files_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-Create Trigger [dbo].[fiFiles] On [dbo].[Files] For Insert
+Create Or Alter Trigger [dbo].[fiFiles] On [dbo].[Files] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -1727,7 +1727,7 @@ Begin
 						AND TABLE_NAME = @ParentTable AND TABLE_SCHEMA = @ParentSchema
 				IF NOT EXISTS (SELECT * FROM sys.triggers 
 					WHERE object_id = OBJECT_ID(@TriggerName))
-					Set @RunSQL='Create Trigger '+@TriggerName+' On '+@TableName+' For Delete ' +
+					Set @RunSQL='Create Or Alter Trigger '+@TriggerName+' On '+@TableName+' For Delete ' +
 					'As 
 					Begin 
 						Set Xact_Abort, NoCount On 
@@ -1762,7 +1762,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetFileTypesMenu]
 GO
 
-Create Procedure [dbo].[uspGetFileTypesMenu]
+Create Or Alter Procedure [dbo].[uspGetFileTypesMenu]
 	(@UserName Char(20))
 As
 Begin
@@ -1798,7 +1798,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdFiles]
 GO	
 
-Create Procedure [dbo].[uspGetFiles]
+Create Or Alter Procedure [dbo].[uspGetFiles]
 	(@MenuID int, @ParentID int, @UserLog varchar(20))
 As
 Begin
@@ -1818,7 +1818,7 @@ Begin
 End	
 GO
 
-CREATE Procedure [dbo].[uspUpdFiles]
+Create Or Alter Procedure [dbo].[uspUpdFiles]
 (
 	@FileID int,@Name varchar(100),@Extension varchar(10),
 	@DataBinary varbinary(max),@MenuID int,@FileTypeID int,
@@ -1859,7 +1859,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetFilesVar]
+Create Or Alter Procedure [dbo].[uspGetFilesVar]
 	(@MenuID int, @ParentIDList varchar(max),
 		@UserLog varchar(20))
 As
@@ -1889,7 +1889,7 @@ Begin
 End	
 GO
 
-CREATE Procedure [dbo].[uspUpdFilesVar]
+Create Or Alter Procedure [dbo].[uspUpdFilesVar]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdCustomers]'))
-	Drop Trigger [sal].[fdCustomers]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuCustomers]'))
-	Drop Trigger [sal].[fuCustomers]
-GO
-
-Create Trigger [sal].[fuCustomers] On [sal].[Customers] For Update As
+﻿Create Or Alter Trigger [sal].[fuCustomers] On [sal].[Customers] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -52,7 +44,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fdCustomers] On [sal].[Customers] For Delete As
+Create Or Alter Trigger [sal].[fdCustomers] On [sal].[Customers] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

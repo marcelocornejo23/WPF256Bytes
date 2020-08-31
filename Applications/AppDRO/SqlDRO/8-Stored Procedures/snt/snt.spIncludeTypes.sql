@@ -19,7 +19,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [snt].[uspGetIncludeTypes]
+Create Or Alter Procedure [snt].[uspGetIncludeTypes]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspAddCrudIncludeTypes]
+Create Or Alter Procedure [snt].[uspAddCrudIncludeTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -77,7 +77,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspUpdCrudIncludeTypes]
+Create Or Alter Procedure [snt].[uspUpdCrudIncludeTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -115,7 +115,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspDelCrudIncludeTypes] 
+Create Or Alter Procedure [snt].[uspDelCrudIncludeTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -147,7 +147,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspGetCrudIncludeTypes] 
+Create Or Alter Procedure [snt].[uspGetCrudIncludeTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

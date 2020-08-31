@@ -1,14 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDosTransfers' and type='v')
-	DROP VIEW [sto].[vDosTransfers]
-IF EXISTS(SELECT 1 from sys.views where name='vDopTransfers' and type='v')
-	DROP VIEW [sto].[vDopTransfers]
-IF EXISTS(SELECT 1 from sys.views where name='vDocTransfers' and type='v')
-	DROP VIEW [sto].[vDocTransfers]
-IF EXISTS(SELECT 1 from sys.views where name='vTransfers' and type='v')
-	DROP VIEW [sto].[vTransfers]
-GO
-
-Create View [sto].[vTransfers]
+﻿Create Or Alter View [sto].[vTransfers]
 As
 	Select a.docid,a.doctyp,a.docdate,a.stockid,a.WarehID,a.note,
 		StockName=isnull(b.name,''),a.doccauseid,
@@ -18,7 +8,7 @@ As
 		Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
 GO
 
-Create View [sto].[vDocTransfers]
+Create Or Alter View [sto].[vDocTransfers]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -30,7 +20,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [sto].[vDopTransfers]
+Create Or Alter View [sto].[vDopTransfers]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[Transfers] a
@@ -39,7 +29,7 @@ As
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
-Create View [sto].[vDosTransfers]
+Create Or Alter View [sto].[vDosTransfers]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[Transfers] a

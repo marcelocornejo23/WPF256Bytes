@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdDesOrders]'))
-	Drop Trigger [sto].[fdDesOrders]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuDesOrders]'))
-	Drop Trigger [sto].[fuDesOrders]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiDesOrdersDetail]'))
-	Drop Trigger [sto].[fiDesOrdersDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdDesOrdersDetail]'))
-	Drop Trigger [sto].[fdDesOrdersDetail]
-GO
-
-Create Trigger [sto].[fdDesOrders] On [sto].[DesOrders] For Delete As
+﻿Create Or Alter Trigger [sto].[fdDesOrders] On [sto].[DesOrders] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuDesOrders] On [sto].[DesOrders] For Update As
+Create Or Alter Trigger [sto].[fuDesOrders] On [sto].[DesOrders] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiDesOrdersDetail] On [sto].[DesOrdersDetail] For Insert As
+Create Or Alter Trigger [sto].[fiDesOrdersDetail] On [sto].[DesOrdersDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -98,7 +84,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdDesOrdersDetail] On [sto].[DesOrdersDetail] For Delete As
+Create Or Alter Trigger [sto].[fdDesOrdersDetail] On [sto].[DesOrdersDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

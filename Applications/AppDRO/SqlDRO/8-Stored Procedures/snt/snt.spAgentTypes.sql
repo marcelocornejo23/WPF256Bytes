@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [snt].[uspGetAgentTypesSupp]
 GO
 
-Create Procedure [snt].[uspGetAgentTypesCust]
+Create Or Alter Procedure [snt].[uspGetAgentTypesCust]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -35,7 +35,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetAgentTypesSupp]
+Create Or Alter Procedure [snt].[uspGetAgentTypesSupp]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -84,7 +84,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [snt].[uspGetCrudAgentTypes]
 GO
 
-Create Procedure [snt].[uspGetAgentTypes]
+Create Or Alter Procedure [snt].[uspGetAgentTypes]
 (
 	@UserLog varchar(20)
 )
@@ -105,7 +105,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspAddCrudAgentTypes]
+Create Or Alter Procedure [snt].[uspAddCrudAgentTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -142,7 +142,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspUpdCrudAgentTypes]
+Create Or Alter Procedure [snt].[uspUpdCrudAgentTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -180,7 +180,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspDelCrudAgentTypes] 
+Create Or Alter Procedure [snt].[uspDelCrudAgentTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -212,7 +212,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspGetCrudAgentTypes] 
+Create Or Alter Procedure [snt].[uspGetCrudAgentTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

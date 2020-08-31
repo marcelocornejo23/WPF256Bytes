@@ -1,14 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDosAdjustmentsPos' and type='v')
-	DROP VIEW [sto].[vDosAdjustmentsPos]
-IF EXISTS(SELECT 1 from sys.views where name='vDopAdjustmentsPos' and type='v')
-	DROP VIEW [sto].[vDopAdjustmentsPos]
-IF EXISTS(SELECT 1 from sys.views where name='vDocAdjustmentsPos' and type='v')
-	DROP VIEW [sto].[vDocAdjustmentsPos]
-IF EXISTS(SELECT 1 from sys.views where name='vAdjustmentsPos' and type='v')
-	DROP VIEW [sto].[vAdjustmentsPos]
-GO
-
-Create View [sto].[vAdjustmentsPos]
+﻿Create Or Alter View [sto].[vAdjustmentsPos]
 As
 	Select a.docid,a.doctyp,a.docdate,a.stockid,a.WarehID,a.note,
 		StockName=isnull(b.name,''),a.DocCauseID,
@@ -18,7 +8,7 @@ As
 		Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
 GO
 
-Create View [sto].[vDocAdjustmentsPos]
+Create Or Alter View [sto].[vDocAdjustmentsPos]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -30,7 +20,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [sto].[vDopAdjustmentsPos]
+Create Or Alter View [sto].[vDopAdjustmentsPos]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[AdjustmentsPos] a
@@ -39,7 +29,7 @@ As
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
-Create View [sto].[vDosAdjustmentsPos]
+Create Or Alter View [sto].[vDosAdjustmentsPos]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[AdjustmentsPos] a

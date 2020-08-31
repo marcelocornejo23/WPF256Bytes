@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdDevolutions]'))
-	Drop Trigger [pur].[fdDevolutions]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fuDevolutions]'))
-	Drop Trigger [pur].[fuDevolutions]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fiDevolutionsDetail]'))
-	Drop Trigger [pur].[fiDevolutionsDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdDevolutionsDetail]'))
-	Drop Trigger [pur].[fdDevolutionsDetail]
-GO
-
-Create Trigger [pur].[fdDevolutions] On [pur].[Devolutions] For Delete As
+﻿Create Or Alter Trigger [pur].[fdDevolutions] On [pur].[Devolutions] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fuDevolutions] On [pur].[Devolutions] For Update As
+Create Or Alter Trigger [pur].[fuDevolutions] On [pur].[Devolutions] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fiDevolutionsDetail] On [pur].[DevolutionsDetail] For Insert As
+Create Or Alter Trigger [pur].[fiDevolutionsDetail] On [pur].[DevolutionsDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -82,7 +68,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fdDevolutionsDetail] On [pur].[DevolutionsDetail] For Delete As
+Create Or Alter Trigger [pur].[fdDevolutionsDetail] On [pur].[DevolutionsDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

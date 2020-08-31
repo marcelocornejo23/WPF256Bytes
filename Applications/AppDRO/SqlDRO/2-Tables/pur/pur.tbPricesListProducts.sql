@@ -102,7 +102,7 @@ CREATE NONCLUSTERED INDEX IX_purPricesListProducts_ID_PERIOD_COLUMNS
    ON his.purPricesListProducts (ValidFrom, ValidTo, DocID, ProductID);   
 GO
 
-Create Trigger [pur].[fiPricesListProducts] On [pur].[PricesListProducts] For Insert As
+Create Or Alter Trigger [pur].[fiPricesListProducts] On [pur].[PricesListProducts] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

@@ -1,10 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDocInvoices' and type='v')
-	DROP VIEW [sal].[vDocInvoices]
-IF EXISTS(SELECT 1 from sys.views where name='vInvoices' and type='v')
-	DROP VIEW [sal].[vInvoices]
-GO
-
-Create View [sal].[vInvoices]
+﻿Create Or Alter View [sal].[vInvoices]
 As
 	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,a.facitemid,a.doctypeid,
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
@@ -52,7 +46,7 @@ As
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
-Create View [sal].[vDocInvoices]
+Create Or Alter View [sal].[vDocInvoices]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),

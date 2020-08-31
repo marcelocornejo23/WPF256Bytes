@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspRepSuppliersCom]
 GO
 
-Create Procedure [pur].[uspRepSuppliersCom]
+Create Or Alter Procedure [pur].[uspRepSuppliersCom]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID tinyint,
@@ -71,7 +71,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspRepSuppliersGen]
+Create Or Alter Procedure [pur].[uspRepSuppliersGen]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID tinyint,
@@ -140,7 +140,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetCrudSuppliers]
 GO
 
-Create Procedure [pur].[uspGetSuppliers]
+Create Or Alter Procedure [pur].[uspGetSuppliers]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -190,7 +190,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspGetCrudSuppliers] 
+Create Or Alter Procedure [pur].[uspGetCrudSuppliers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -239,7 +239,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspUpdDocsSuppliers]
 GO
 
-Create Procedure [pur].[uspAddCrudSuppliers]
+Create Or Alter Procedure [pur].[uspAddCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
@@ -331,7 +331,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudSuppliers]
+Create Or Alter Procedure [pur].[uspUpdCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
@@ -427,7 +427,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsSuppliers]
+Create Or Alter Procedure [pur].[uspUpdDocsSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
@@ -510,7 +510,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspActCrudSuppliers]
 GO
 
-Create Procedure [pur].[uspDelCrudSuppliers] 
+Create Or Alter Procedure [pur].[uspDelCrudSuppliers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -542,7 +542,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActCrudSuppliers] 
+Create Or Alter Procedure [pur].[uspActCrudSuppliers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)

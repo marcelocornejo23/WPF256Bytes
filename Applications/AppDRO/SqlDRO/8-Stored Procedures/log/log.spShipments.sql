@@ -1,7 +1,7 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vCarrierCoverage' and type='v')
 	DROP VIEW [log].[vCarrierCoverage]
 GO
-Create View [log].[vCarrierCoverage]
+Create Or Alter View [log].[vCarrierCoverage]
 As
 	Select a.CarrierID,a.CarrierZoneID,CarrierZoneName=a.Name,
 		Active=case when c.Active is not null then c.Active 
@@ -38,7 +38,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetPackageBox]
 GO
 
-Create Procedure [log].[uspGetPackageBox]
+Create Or Alter Procedure [log].[uspGetPackageBox]
 (
 	@PackID int,@BoxNum int
 )
@@ -55,7 +55,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspGetPenDispatchs]
+Create Or Alter Procedure [log].[uspGetPenDispatchs]
 (
 	@CarrierID int,@CarrierZoneID int,
 	@ReEntries bit,@UserLog varchar(20)
@@ -116,7 +116,7 @@ End
 GO
 
 
-Create Procedure [log].[uspUpdShipments]
+Create Or Alter Procedure [log].[uspUpdShipments]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathPackage varchar(100),
 		@XmlPathPackagesBoxCod varchar(100),@XmlPathPackagesReEnt varchar(100),
@@ -192,7 +192,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdReEntries]
+Create Or Alter Procedure [log].[uspUpdReEntries]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathPackagesBoxCod varchar(100),@XmlPathPackagesReEnt varchar(100),
@@ -244,7 +244,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspRepShipments]
+Create Or Alter Procedure [log].[uspRepShipments]
 (
 	@ShipID int,
 	@CarrierID int,@CarrierZoneID int,
@@ -272,7 +272,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspRepReEntries]
+Create Or Alter Procedure [log].[uspRepReEntries]
 (
   	@PackID int,
 	@CarrierID int,@CarrierZoneID int,

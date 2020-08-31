@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sal].[uspGetDocsInvClipper]
 GO
 
-Create Procedure [sal].[uspGetDocsInvClipper] 
+Create Or Alter Procedure [sal].[uspGetDocsInvClipper] 
 	(
 		@Condition varchar(1000),@UserLog varchar(20)
 	)
@@ -53,7 +53,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetDocsInvDesProds]
 GO
 
-Create Procedure [sal].[uspGetDocsInvDesProds]
+Create Or Alter Procedure [sal].[uspGetDocsInvDesProds]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -84,7 +84,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspAddDocsInvDesProds]
+Create Or Alter Procedure [sal].[uspAddDocsInvDesProds]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathEntry varchar(100),@XmlPathTaxes varchar(100),
@@ -139,7 +139,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdDocsInvDesProds]
+Create Or Alter Procedure [sal].[uspUpdDocsInvDesProds]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathEntry varchar(100),@XmlPathTaxes varchar(100),

@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sal].[uspGetAccountsManagersCust]
 GO
 
-Create Procedure [sal].[uspGetAccountsManagersCust]
+Create Or Alter Procedure [sal].[uspGetAccountsManagersCust]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -43,7 +43,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspUpdRegsAccountsManagers]
 GO
 
-Create Procedure [sal].[uspGetAccountsManagers]
+Create Or Alter Procedure [sal].[uspGetAccountsManagers]
 (
 	@UserLog varchar(20)
 )
@@ -67,7 +67,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetRegsAccountsManagers] 
+Create Or Alter Procedure [sal].[uspGetRegsAccountsManagers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -91,7 +91,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdRegsAccountsManagers]
+Create Or Alter Procedure [sal].[uspUpdRegsAccountsManagers]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

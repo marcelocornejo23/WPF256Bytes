@@ -1,10 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDocDevOrders' and type='v')
-	DROP VIEW [sal].[vDocDevOrders]
-IF EXISTS(SELECT 1 from sys.views where name='vDevOrders' and type='v')
-	DROP VIEW [sal].[vDevOrders]
-GO
-
-Create View [sal].[vDevOrders]
+﻿Create Or Alter View [sal].[vDevOrders]
 As
 	Select a.DocID,a.DocTyp,a.DevLet,a.DevID,a.StockID,a.DocDate,
 		a.CustomerID,a.DOrdTypeID,a.EventTypeID,a.DocCauseID,
@@ -24,7 +18,7 @@ As
 		Left Outer Join [sal].[Invoices] e On a.DevID=e.DocID and a.DevLet<>'R'
 GO
 
-Create View [sal].[vDocDevOrders]
+Create Or Alter View [sal].[vDocDevOrders]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),

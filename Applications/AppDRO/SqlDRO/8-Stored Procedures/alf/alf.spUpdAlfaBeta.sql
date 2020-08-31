@@ -1,45 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcTherapeuticClass]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcTherapeuticClass]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcDosageForms]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcDosageForms]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcDrugs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcMultiDrugs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcSizeTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcSizeTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcUnitTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcUnitTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcUnitsOfMeasurement]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcUnitsOfMeasurement]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcAdministrationMethods]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcAdministrationMethods]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspUpdProcBarCode]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspUpdProcBarCode]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspUpdProcGtin]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspUpdProcGtin]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspUpdProcManextra]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspUpdProcManextra]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcManualDat]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcManualDat]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddProcProdMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddProcProdMultiDrugs]
-GO
-
-Create Procedure [alf].[uspAddProcTherapeuticClass]
+﻿Create Or Alter Procedure [alf].[uspAddProcTherapeuticClass]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -88,7 +47,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcDosageForms]
+Create Or Alter Procedure [alf].[uspAddProcDosageForms]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -128,7 +87,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcDrugs]
+Create Or Alter Procedure [alf].[uspAddProcDrugs]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -177,7 +136,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcMultiDrugs]
+Create Or Alter Procedure [alf].[uspAddProcMultiDrugs]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -217,7 +176,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcSizeTypes]
+Create Or Alter Procedure [alf].[uspAddProcSizeTypes]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -257,7 +216,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcUnitTypes]
+Create Or Alter Procedure [alf].[uspAddProcUnitTypes]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -297,7 +256,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcUnitsOfMeasurement]
+Create Or Alter Procedure [alf].[uspAddProcUnitsOfMeasurement]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -337,7 +296,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcAdministrationMethods]
+Create Or Alter Procedure [alf].[uspAddProcAdministrationMethods]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -377,7 +336,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdProcBarCode]
+Create Or Alter Procedure [alf].[uspUpdProcBarCode]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -416,7 +375,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdProcGtin]
+Create Or Alter Procedure [alf].[uspUpdProcGtin]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -456,7 +415,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdProcManextra]
+Create Or Alter Procedure [alf].[uspUpdProcManextra]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -509,7 +468,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcProdMultiDrugs]
+Create Or Alter Procedure [alf].[uspAddProcProdMultiDrugs]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -548,7 +507,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspAddProcManualDat]
+Create Or Alter Procedure [alf].[uspAddProcManualDat]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

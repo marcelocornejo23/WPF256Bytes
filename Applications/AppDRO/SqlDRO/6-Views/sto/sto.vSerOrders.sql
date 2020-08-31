@@ -1,14 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDosSerOrders' and type='v')
-	DROP VIEW [sto].[vDosSerOrders]
-IF EXISTS(SELECT 1 from sys.views where name='vDopSerOrders' and type='v')
-	DROP VIEW [sto].[vDopSerOrders]
-IF EXISTS(SELECT 1 from sys.views where name='vDocSerOrders' and type='v')
-	DROP VIEW [sto].[vDocSerOrders]
-IF EXISTS(SELECT 1 from sys.views where name='vSerOrders' and type='v')
-	DROP VIEW [sto].[vSerOrders]
-GO
-
-Create View [sto].[vSerOrders]
+﻿Create Or Alter View [sto].[vSerOrders]
 As
 	Select a.docid,a.doctyp,a.docdate,a.ing,a.ingid,a.stockid,a.WarehID,a.ProductID,
 		ProductName=isnull(b.name,''),Detail=isnull(b.detail,''),
@@ -20,7 +10,7 @@ As
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 GO
 
-Create View [sto].[vDocSerOrders]
+Create Or Alter View [sto].[vDocSerOrders]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -32,7 +22,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [sto].[vDopSerOrders]
+Create Or Alter View [sto].[vDopSerOrders]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [sto].[SerOrders] a
@@ -41,7 +31,7 @@ As
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
-Create View [sto].[vDosSerOrders]
+Create Or Alter View [sto].[vDosSerOrders]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [sto].[SerOrders] a

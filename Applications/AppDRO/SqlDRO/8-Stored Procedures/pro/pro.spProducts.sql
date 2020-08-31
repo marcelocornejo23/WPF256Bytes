@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspUpdDocsProducts]
 GO
 
-Create Procedure [pro].[uspGetProducts]
+Create Or Alter Procedure [pro].[uspGetProducts]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -83,7 +83,7 @@ Begin
 End
 GO
 
-Create Procedure [pro].[uspAddCrudProducts]
+Create Or Alter Procedure [pro].[uspAddCrudProducts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -155,7 +155,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudProducts]
+Create Or Alter Procedure [pro].[uspUpdCrudProducts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -229,7 +229,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdDocsProducts]
+Create Or Alter Procedure [pro].[uspUpdDocsProducts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -275,7 +275,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudProducts] 
+Create Or Alter Procedure [pro].[uspDelCrudProducts] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -307,7 +307,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspActCrudProducts] 
+Create Or Alter Procedure [pro].[uspActCrudProducts] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -343,7 +343,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspGetCrudProducts] 
+Create Or Alter Procedure [pro].[uspGetCrudProducts] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -382,7 +382,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[pro].[uspRepProducts]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [pro].[uspRepProducts]
 GO
-Create Procedure [pro].[uspRepProducts]
+Create Or Alter Procedure [pro].[uspRepProducts]
 (
 	@Filter int,
 	@LaboratoryID int,@DrugID int,

@@ -75,7 +75,7 @@ Update pro.Products Set SNTInf=z.SNTInf
 	Where y.ProductID=z.ProductID
 GO
 
-Create Function [pro].[ufnChkProductsTroquel]
+Create Or Alter Function [pro].[ufnChkProductsTroquel]
 	(@Troquel char(7),@Active bit,@ProductID int)
 Returns char(7)
 AS
@@ -95,7 +95,7 @@ GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Troquel]
 GO
 
-Create Function [pro].[ufnChkProductsBarCode]
+Create Or Alter Function [pro].[ufnChkProductsBarCode]
 	(@BarCode char(13),@Active bit,@ProductID int)
 Returns char(13)
 AS
@@ -116,7 +116,7 @@ GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_BarCode]
 GO
 
-Create Function [pro].[ufnChkProductsGtin]
+Create Or Alter Function [pro].[ufnChkProductsGtin]
 	(@Gtin char(14),@Active bit,@ProductID int)
 Returns char(14)
 AS
@@ -138,7 +138,7 @@ ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Gtin]
 GO
 
            
-Create Function [pro].[ufnChkProductsAlfaBetaID]
+Create Or Alter Function [pro].[ufnChkProductsAlfaBetaID]
 	(@AlfaBetaID int,@Active bit,@ProductID int)
 Returns Int
 AS

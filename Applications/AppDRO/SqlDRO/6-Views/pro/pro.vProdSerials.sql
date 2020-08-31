@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vProdSerials' and type='v')
-	DROP VIEW [pro].[vProdSerials]
-GO
-
-Create View [pro].[vProdSerials]
+﻿Create Or Alter View [pro].[vProdSerials]
 As
 Select a.SerialID,a.Active,a.Enabled,a.PackID,a.ProductID,
 	ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
@@ -22,11 +18,7 @@ Select a.SerialID,a.Active,a.Enabled,a.PackID,a.ProductID,
 	Left Outer Join [alf].[Drugs] g On b.DrugID=g.DrugID
 GO
 
-IF EXISTS(SELECT 1 from sys.views where name='vProdSeries' and type='v')
-	DROP VIEW [pro].[vProdSeries]
-GO
-
-Create View [pro].[vProdSeries]
+Create Or Alter View [pro].[vProdSeries]
 As
 Select a.SerialID,a.SerieLength,a.UnitItem,a.ProductID,
 	ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),

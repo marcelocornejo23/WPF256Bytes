@@ -8,7 +8,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vStockItems' and type='v')
 IF EXISTS(SELECT 1 from sys.views where name='vTransacPenDet' and type='v')
 	DROP VIEW [erp].[vTransacPenDet]
 GO
-Create Function [erp].[ufnEtoDD_MM_YYYY](@ExpDate char(4),@VtoDate varchar(6))
+Create Or Alter Function [erp].[ufnEtoDD_MM_YYYY](@ExpDate char(4),@VtoDate varchar(6))
 Returns Char(10)
 AS
 Begin
@@ -26,7 +26,7 @@ Begin
 	Return (@cD+'/'+@cM+'/'+@cY)
 End
 GO
-Create View [erp].[vStockItems]
+Create Or Alter View [erp].[vStockItems]
 As
 Select a.StockID,a.SDepID,a.Doc,a.DocID,
 	a.ItemID,b.TraceCode,b.tracecgs1,a.UpdDate,
@@ -38,7 +38,7 @@ Select a.StockID,a.SDepID,a.Doc,a.DocID,
 	Left Outer Join [ERPBosch].[Products].[vProdItems] b On a.ItemID=b.itemid
 
 GO
-Create View [erp].[vTransacPenDet]
+Create Or Alter View [erp].[vTransacPenDet]
 As
 Select a.UpdDate,Doc='IC',a.DocID,DocPto=0,DocNum=a.DocNo,Convenio=isnull(f.Name,''),
 	OperadorID=a.LogAgentID,

@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetDocsAdjustmentsNeg]
 GO
 
-Create Procedure [sto].[uspGetDocsAdjustmentsNegDetail]
+Create Or Alter Procedure [sto].[uspGetDocsAdjustmentsNegDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -81,7 +81,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsAdjustmentsNegDetail]
+Create Or Alter Procedure [sto].[uspUpdDocsAdjustmentsNegDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -122,7 +122,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspAddDocsAdjustmentsNeg]
+Create Or Alter Procedure [sto].[uspAddDocsAdjustmentsNeg]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -166,7 +166,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsAdjustmentsNeg]
+Create Or Alter Procedure [sto].[uspUpdDocsAdjustmentsNeg]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -214,7 +214,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelDocsAdjustmentsNeg] 
+Create Or Alter Procedure [sto].[uspDelDocsAdjustmentsNeg] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -246,7 +246,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetDocsAdjustmentsNeg] 
+Create Or Alter Procedure [sto].[uspGetDocsAdjustmentsNeg] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -285,7 +285,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActDocsAdjustmentsNeg] 
+Create Or Alter Procedure [sto].[uspActDocsAdjustmentsNeg] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

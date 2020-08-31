@@ -1,24 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetUnitsOfMeasurement]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetUnitsOfMeasurement]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddCrudUnitsOfMeasurement]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddCrudUnitsOfMeasurement]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspUpdCrudUnitsOfMeasurement]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspUpdCrudUnitsOfMeasurement]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspDelCrudUnitsOfMeasurement]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspDelCrudUnitsOfMeasurement]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspActCrudUnitsOfMeasurement]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspActCrudUnitsOfMeasurement]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetCrudUnitsOfMeasurement]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetCrudUnitsOfMeasurement]
-GO
-
-Create Procedure [alf].[uspGetUnitsOfMeasurement]
+﻿Create Or Alter Procedure [alf].[uspGetUnitsOfMeasurement]
 (
 	@UserLog varchar(20)
 )
@@ -39,7 +19,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudUnitsOfMeasurement]
+Create Or Alter Procedure [alf].[uspAddCrudUnitsOfMeasurement]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -76,7 +56,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudUnitsOfMeasurement]
+Create Or Alter Procedure [alf].[uspUpdCrudUnitsOfMeasurement]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -114,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudUnitsOfMeasurement] 
+Create Or Alter Procedure [alf].[uspDelCrudUnitsOfMeasurement] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -146,7 +126,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudUnitsOfMeasurement] 
+Create Or Alter Procedure [alf].[uspGetCrudUnitsOfMeasurement] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

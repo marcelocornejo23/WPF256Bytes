@@ -1,21 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdReceivings]'))
-	Drop Trigger [pur].[fdReceivings]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fuReceivings]'))
-	Drop Trigger [pur].[fuReceivings]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fiReceivingsDetail]'))
-	Drop Trigger [pur].[fiReceivingsDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdReceivingsDetail]'))
-	Drop Trigger [pur].[fdReceivingsDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fuReceivingsDetail]'))
-	Drop Trigger [pur].[fuReceivingsDetail]
-GO
-
-Create Trigger [pur].[fdReceivings] On [pur].[Receivings] For Delete As
+﻿Create Or Alter Trigger [pur].[fdReceivings] On [pur].[Receivings] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -35,7 +18,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fuReceivings] On [pur].[Receivings] For Update As
+Create Or Alter Trigger [pur].[fuReceivings] On [pur].[Receivings] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -97,7 +80,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
+Create Or Alter Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @WarehID tinyint=1 -- CONTROL DE INGRESO
@@ -131,7 +114,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fdReceivingsDetail] On [pur].[ReceivingsDetail] For Delete As
+Create Or Alter Trigger [pur].[fdReceivingsDetail] On [pur].[ReceivingsDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -173,7 +156,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fuReceivingsDetail] On [pur].[ReceivingsDetail] For Update As
+Create Or Alter Trigger [pur].[fuReceivingsDetail] On [pur].[ReceivingsDetail] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

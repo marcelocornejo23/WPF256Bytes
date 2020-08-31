@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetDocsReceivings]
 GO
 
-Create Procedure [pur].[uspGetDocsReceivingsDetail]
+Create Or Alter Procedure [pur].[uspGetDocsReceivingsDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -52,7 +52,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsReceivingsDetail]
+Create Or Alter Procedure [pur].[uspUpdDocsReceivingsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -93,7 +93,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspAddDocsReceivings]
+Create Or Alter Procedure [pur].[uspAddDocsReceivings]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),@XmlPathOrders varchar(100),
@@ -149,7 +149,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsReceivings]
+Create Or Alter Procedure [pur].[uspUpdDocsReceivings]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),@XmlPathOrders varchar(100),
@@ -208,7 +208,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelDocsReceivings] 
+Create Or Alter Procedure [pur].[uspDelDocsReceivings] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -240,7 +240,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetDocsReceivings] 
+Create Or Alter Procedure [pur].[uspGetDocsReceivings] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -271,7 +271,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActDocsReceivings] 
+Create Or Alter Procedure [pur].[uspActDocsReceivings] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

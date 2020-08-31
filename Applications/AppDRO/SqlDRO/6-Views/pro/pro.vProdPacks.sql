@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vProdPacks' and type='v')
-	DROP VIEW [pro].[vProdPacks]
-GO
-
-Create View [pro].[vProdPacks]
+﻿Create Or Alter View [pro].[vProdPacks]
 As
 	Select a.PackID,a.Active,a.Enabled,a.ProductID,
 		ProductName=b.Name,b.Detail,a.Cancel,

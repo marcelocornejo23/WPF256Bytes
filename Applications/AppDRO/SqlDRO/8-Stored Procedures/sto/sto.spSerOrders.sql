@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetDocsSerOrders]
 GO
 
-Create Procedure [sto].[uspGetDocsSerOrders] 
+Create Or Alter Procedure [sto].[uspGetDocsSerOrders] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -45,7 +45,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActDocsSerOrders] 
+Create Or Alter Procedure [sto].[uspActDocsSerOrders] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

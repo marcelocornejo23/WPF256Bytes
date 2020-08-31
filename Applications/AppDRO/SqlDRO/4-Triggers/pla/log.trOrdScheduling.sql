@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pla].[fdOrdScheduling]'))
-	Drop Trigger [pla].[fdOrdScheduling]
-GO
-
-Create Trigger [pla].[fdOrdScheduling] On [pla].[OrdScheduling] For Delete As
+﻿Create Or Alter Trigger [pla].[fdOrdScheduling] On [pla].[OrdScheduling] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

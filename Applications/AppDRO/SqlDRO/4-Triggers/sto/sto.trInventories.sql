@@ -1,22 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdInventories]'))
-	Drop Trigger [sto].[fdInventories]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuInventories]'))
-	Drop Trigger [sto].[fuInventories]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiInventoriesDetail]'))
-	Drop Trigger [sto].[fiInventoriesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdInventoriesDetail]'))
-	Drop Trigger [sto].[fdInventoriesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuInventoriesDetail]'))
-	Drop Trigger [sto].[fuInventoriesDetail]
-GO
-
-
-Create Trigger [sto].[fdInventories] On [sto].[Inventories] For Delete As
+﻿Create Or Alter Trigger [sto].[fdInventories] On [sto].[Inventories] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -32,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuInventories] On [sto].[Inventories] For Update As
+Create Or Alter Trigger [sto].[fuInventories] On [sto].[Inventories] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -53,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiInventoriesDetail] On [sto].[InventoriesDetail] For Insert As
+Create Or Alter Trigger [sto].[fiInventoriesDetail] On [sto].[InventoriesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -86,7 +68,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdInventoriesDetail] On [sto].[InventoriesDetail] For Delete As
+Create Or Alter Trigger [sto].[fdInventoriesDetail] On [sto].[InventoriesDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -123,7 +105,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuInventoriesDetail] On [sto].[InventoriesDetail] For Update As
+Create Or Alter Trigger [sto].[fuInventoriesDetail] On [sto].[InventoriesDetail] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdCarriers]'))
-	Drop Trigger [log].[fdCarriers]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fiCarriers]'))
-	Drop Trigger [log].[fiCarriers]
-GO
-
-Create Trigger [log].[fiCarriers] On [log].[Carriers] For Insert
+﻿Create Or Alter Trigger [log].[fiCarriers] On [log].[Carriers] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -26,7 +18,7 @@ Begin
 End
 GO
 
-Create Trigger [log].[fdCarriers] On [log].[Carriers] For Delete As
+Create Or Alter Trigger [log].[fdCarriers] On [log].[Carriers] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

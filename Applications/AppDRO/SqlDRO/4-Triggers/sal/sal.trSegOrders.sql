@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdSegOrders]'))
-	Drop Trigger [sal].[fdSegOrders]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuSegOrdersDetail]'))
-	Drop Trigger [sal].[fuSegOrdersDetail]
-GO
-
-Create Trigger [sal].[fdSegOrders] On [sal].[SegOrders] For Delete As
+﻿Create Or Alter Trigger [sal].[fdSegOrders] On [sal].[SegOrders] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -22,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fuSegOrdersDetail] On [sal].[SegOrdersDetail] For Update As
+Create Or Alter Trigger [sal].[fuSegOrdersDetail] On [sal].[SegOrdersDetail] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

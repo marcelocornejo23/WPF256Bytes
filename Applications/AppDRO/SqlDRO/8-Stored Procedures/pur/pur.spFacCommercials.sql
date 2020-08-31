@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetCrudFacCommercials]
 GO
 
-Create Procedure [pur].[uspGetCrudFacCommercials]
+Create Or Alter Procedure [pur].[uspGetCrudFacCommercials]
 (
 	@Condition varchar(200),@UserLog varchar(20)
 )
@@ -34,7 +34,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspUpdCrudFacCommercials]
+Create Or Alter Procedure [pur].[uspUpdCrudFacCommercials]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),

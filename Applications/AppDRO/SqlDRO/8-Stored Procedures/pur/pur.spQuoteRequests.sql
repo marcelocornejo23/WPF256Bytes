@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetDocsQuoteRequests]
 GO
 
-Create Procedure [pur].[uspGetDocsQuoteRequestsDetail]
+Create Or Alter Procedure [pur].[uspGetDocsQuoteRequestsDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -49,7 +49,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsQuoteRequestsDetail]
+Create Or Alter Procedure [pur].[uspUpdDocsQuoteRequestsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -94,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspAddDocsQuoteRequests]
+Create Or Alter Procedure [pur].[uspAddDocsQuoteRequests]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -146,7 +146,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsQuoteRequests]
+Create Or Alter Procedure [pur].[uspUpdDocsQuoteRequests]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -204,7 +204,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelDocsQuoteRequests] 
+Create Or Alter Procedure [pur].[uspDelDocsQuoteRequests] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -236,7 +236,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetDocsQuoteRequests] 
+Create Or Alter Procedure [pur].[uspGetDocsQuoteRequests] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -267,7 +267,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActDocsQuoteRequests] 
+Create Or Alter Procedure [pur].[uspActDocsQuoteRequests] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspUpdDocsLogAgents]
 GO
 
-Create Procedure [pur].[uspGetLogAgents]
+Create Or Alter Procedure [pur].[uspGetLogAgents]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -68,7 +68,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspGetLogAgentSupp] 
+Create Or Alter Procedure [pur].[uspGetLogAgentSupp] 
 	(
 		@EntityID int,@UserLog varchar(20)
 	)
@@ -114,7 +114,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudLogAgentSupp] 
+Create Or Alter Procedure [pur].[uspGetCrudLogAgentSupp] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -142,7 +142,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudLogAgentSupp]
+Create Or Alter Procedure [pur].[uspUpdCrudLogAgentSupp]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -202,7 +202,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspUpdDocsLogAgents]
 GO
 
-Create Procedure [pur].[uspGetDocsLogAgents] 
+Create Or Alter Procedure [pur].[uspGetDocsLogAgents] 
 (
 		@Condition varchar(200),@UserLog varchar(20)
 )
@@ -231,7 +231,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsLogAgents]
+Create Or Alter Procedure [pur].[uspUpdDocsLogAgents]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)

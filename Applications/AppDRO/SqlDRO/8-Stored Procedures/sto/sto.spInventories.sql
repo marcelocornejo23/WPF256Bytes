@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetDocsInventories]
 GO
 
-Create Procedure [sto].[uspGetDocsInventoriesDetail]
+Create Or Alter Procedure [sto].[uspGetDocsInventoriesDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -52,7 +52,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsInventoriesDetail]
+Create Or Alter Procedure [sto].[uspUpdDocsInventoriesDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -95,7 +95,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspAddDocsInventories]
+Create Or Alter Procedure [sto].[uspAddDocsInventories]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -139,7 +139,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsInventories]
+Create Or Alter Procedure [sto].[uspUpdDocsInventories]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -186,7 +186,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelDocsInventories] 
+Create Or Alter Procedure [sto].[uspDelDocsInventories] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -218,7 +218,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetDocsInventories] 
+Create Or Alter Procedure [sto].[uspGetDocsInventories] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -253,7 +253,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActDocsInventories] 
+Create Or Alter Procedure [sto].[uspActDocsInventories] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

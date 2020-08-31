@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sal].[uspGetPriceListCust]
 GO
 
-Create Procedure [sal].[uspGetPriceListCust]
+Create Or Alter Procedure [sal].[uspGetPriceListCust]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -52,7 +52,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetCrudPriceList]
 GO
 
-Create Procedure [sal].[uspGetPriceList]
+Create Or Alter Procedure [sal].[uspGetPriceList]
 (
 	@UserLog varchar(20)
 )
@@ -74,7 +74,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspAddCrudPriceList]
+Create Or Alter Procedure [sal].[uspAddCrudPriceList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -111,7 +111,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudPriceList]
+Create Or Alter Procedure [sal].[uspUpdCrudPriceList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -149,7 +149,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspDelCrudPriceList] 
+Create Or Alter Procedure [sal].[uspDelCrudPriceList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -181,7 +181,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspActCrudPriceList] 
+Create Or Alter Procedure [sal].[uspActCrudPriceList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -217,7 +217,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetCrudPriceList] 
+Create Or Alter Procedure [sal].[uspGetCrudPriceList] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

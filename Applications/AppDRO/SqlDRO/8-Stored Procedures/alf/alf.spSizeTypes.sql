@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetSizeTypes]
+﻿Create Or Alter Procedure [alf].[uspGetSizeTypes]
 (
 	@UserLog varchar(20)
 )
@@ -19,7 +19,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudSizeTypes]
+Create Or Alter Procedure [alf].[uspAddCrudSizeTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -56,7 +56,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudSizeTypes]
+Create Or Alter Procedure [alf].[uspUpdCrudSizeTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -94,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudSizeTypes] 
+Create Or Alter Procedure [alf].[uspDelCrudSizeTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -126,7 +126,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudSizeTypes] 
+Create Or Alter Procedure [alf].[uspGetCrudSizeTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

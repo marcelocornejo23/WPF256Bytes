@@ -36,7 +36,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
 --    DROP FUNCTION  [pro].[ufnChkProductsAlfaBetaID]
  GO
  
--- Create Function [pro].[ufnChkBatchsProduct]
+-- Create Or Alter Function [pro].[ufnChkBatchsProduct]
 --	(@Batch varchar(20),@Active bit,@ProductID int)
 --Returns varchar(20)
 --AS
@@ -56,7 +56,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
 --ALTER TABLE [pro].[Batchs] CHECK CONSTRAINT [CK_pro.Batchs_Product]
 --GO
 
-Create Function [pro].[ufnChkProductsTroquel]
+Create Or Alter Function [pro].[ufnChkProductsTroquel]
 	(@Troquel char(7),@Active bit,@ProductID int)
 Returns char(7)
 AS
@@ -76,7 +76,7 @@ GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Troquel]
 GO
 
-Create Function [pro].[ufnChkProductsBarCode]
+Create Or Alter Function [pro].[ufnChkProductsBarCode]
 	(@BarCode char(13),@Active bit,@ProductID int)
 Returns char(13)
 AS
@@ -97,7 +97,7 @@ GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_BarCode]
 GO
 
-Create Function [pro].[ufnChkProductsGtin]
+Create Or Alter Function [pro].[ufnChkProductsGtin]
 	(@Gtin char(14),@Active bit,@ProductID int)
 Returns char(14)
 AS
@@ -119,7 +119,7 @@ ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Gtin]
 GO
 
            
---Create Function [pro].[ufnChkProductsAlfaBetaID]
+--Create Or Alter Function [pro].[ufnChkProductsAlfaBetaID]
 --	(@AlfaBetaID int,@Active bit,@ProductID int)
 --Returns Int
 --AS

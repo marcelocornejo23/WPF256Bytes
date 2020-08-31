@@ -2,7 +2,7 @@
 	OBJECT_ID(N'[sto].[uspRepStockValWgBat]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockValWgBat]
 GO
-Create Procedure [sto].[uspRepStockValWgBat]
+Create Or Alter Procedure [sto].[uspRepStockValWgBat]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -59,7 +59,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockValWhBat]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockValWhBat]
 GO
-Create Procedure [sto].[uspRepStockValWhBat]
+Create Or Alter Procedure [sto].[uspRepStockValWhBat]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -119,7 +119,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockValWgExp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockValWgExp]
 GO
-Create Procedure [sto].[uspRepStockValWgExp]
+Create Or Alter Procedure [sto].[uspRepStockValWgExp]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -175,7 +175,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockValWhExp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockValWhExp]
 GO
-Create Procedure [sto].[uspRepStockValWhExp]
+Create Or Alter Procedure [sto].[uspRepStockValWhExp]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -234,7 +234,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockValWgPro]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockValWgPro]
 GO
-Create Procedure [sto].[uspRepStockValWgPro]
+Create Or Alter Procedure [sto].[uspRepStockValWgPro]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -289,7 +289,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockValWhPro]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockValWhPro]
 GO
-Create Procedure [sto].[uspRepStockValWhPro]
+Create Or Alter Procedure [sto].[uspRepStockValWhPro]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,

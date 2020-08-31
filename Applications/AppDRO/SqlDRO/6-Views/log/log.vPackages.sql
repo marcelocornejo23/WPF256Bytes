@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vPackages' and type='v')
-	DROP VIEW [log].[vPackages]
-GO
-
-Create View [log].[vPackages]
+﻿Create Or Alter View [log].[vPackages]
 As
 	--Select PackCode=convert(char(1),a.ShipTypeID)+
 	--	Right('000000000'+Convert(varchar(9),a.PackID),9)+

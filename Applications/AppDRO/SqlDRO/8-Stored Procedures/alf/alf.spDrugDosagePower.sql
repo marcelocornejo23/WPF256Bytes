@@ -1,12 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetDrugDosagePower]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetDrugDosagePower]
-GO
-
-Create Procedure [alf].[uspGetDrugDosagePower]
-	(
-		@DrugID int,@UserLog varchar(20)
-	)
+﻿Create Or Alter Procedure [alf].[uspGetDrugDosagePower]
+(
+	@DrugID int,@UserLog varchar(20)
+)
 As
 Begin
 	Begin Try

@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fiDispatchNotesDetail]'))
-	Drop Trigger [pur].[fiDispatchNotesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdDispatchNotesDetail]'))
-	Drop Trigger [pur].[fdDispatchNotesDetail]
-GO
-
-Create Trigger [pur].[fiDispatchNotesDetail] On [pur].[DispatchNotesDetail] For Insert As
+﻿Create Or Alter Trigger [pur].[fiDispatchNotesDetail] On [pur].[DispatchNotesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -29,7 +21,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fdDispatchNotesDetail] On [pur].[DispatchNotesDetail] For Delete As
+Create Or Alter Trigger [pur].[fdDispatchNotesDetail] On [pur].[DispatchNotesDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

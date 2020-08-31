@@ -2,7 +2,7 @@
 	DROP VIEW [dbo].[vPermissionGroups]
 GO
 
-Create View [dbo].[vPermissionGroups]
+Create Or Alter View [dbo].[vPermissionGroups]
 As
 Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
 	a.MenuID,MenuName=a.Header,a.OrdNum,
@@ -33,7 +33,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPermissions' and type='v')
 	DROP VIEW [dbo].[vPermissions]
 GO
 
-Create View [dbo].[vPermissions]
+Create Or Alter View [dbo].[vPermissions]
 As
 Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
 	a.MenuID,MenuName=a.Header,a.OrdNum,c.UserID,
@@ -67,7 +67,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPrinterTrays' and type='v')
 	DROP VIEW [dbo].[vPrinterTrays]
 GO
 
-Create View [dbo].[vPrinterTrays]
+Create Or Alter View [dbo].[vPrinterTrays]
 As
 	Select a.PrintTrayID,a.PrinterID,a.Tray,a.PrintFormID,a.Active,a.Enabled,a.IsPrivate,
 		PrinterName=b.Name+
@@ -88,7 +88,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPrintForms' and type='v')
 	DROP VIEW [dbo].[vPrintForms]
 GO
 
-Create View [dbo].[vPrintForms]
+Create Or Alter View [dbo].[vPrintForms]
 As
 	Select a.PrintFormID,a.Name,a.PaperSizeID,PaperSize=isnull(b.Name,''),
 		a.PaperTypeID,PaperType=isnull(c.Name,''),a.Orientation,
@@ -102,7 +102,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vUsers' and type='v')
 	DROP VIEW [dbo].[vUsers]
 GO
 
-Create View [dbo].[vUsers]
+Create Or Alter View [dbo].[vUsers]
 As
 	Select a.UserID,a.UserName,a.Active,a.Enabled,a.ThemeID,
 		a.Email,a.Resolution,a.FormZoom,
@@ -118,7 +118,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPermissionGroups' and type='v')
 	DROP VIEW [dbo].[vPermissionGroups]
 GO
 
-Create View [dbo].[vPermissionGroups]
+Create Or Alter View [dbo].[vPermissionGroups]
 As
 Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
 	a.MenuID,MenuName=a.Header,a.OrdNum,
@@ -149,7 +149,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPermissions' and type='v')
 	DROP VIEW [dbo].[vPermissions]
 GO
 
-Create View [dbo].[vPermissions]
+Create Or Alter View [dbo].[vPermissions]
 As
 Select a.PadID,PadName=b.name,PadOrdNum=b.OrdNum,
 	a.MenuID,MenuName=a.Header,a.OrdNum,c.UserID,
@@ -183,7 +183,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPrinterTrays' and type='v')
 	DROP VIEW [dbo].[vPrinterTrays]
 GO
 
-Create View [dbo].[vPrinterTrays]
+Create Or Alter View [dbo].[vPrinterTrays]
 As
 	Select a.PrintTrayID,a.PrinterID,a.Tray,a.PrintFormID,a.Active,a.Enabled,a.IsPrivate,
 		PrinterName=b.Name+
@@ -204,7 +204,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vPrintForms' and type='v')
 	DROP VIEW [dbo].[vPrintForms]
 GO
 
-Create View [dbo].[vPrintForms]
+Create Or Alter View [dbo].[vPrintForms]
 As
 	Select a.PrintFormID,a.Name,a.PaperSizeID,PaperSize=isnull(b.Name,''),
 		a.PaperTypeID,PaperType=isnull(c.Name,''),a.Orientation,
@@ -218,7 +218,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vUsers' and type='v')
 	DROP VIEW [dbo].[vUsers]
 GO
 
-Create View [dbo].[vUsers]
+Create Or Alter View [dbo].[vUsers]
 As
 	Select a.UserID,a.UserName,a.Active,a.Enabled,a.ThemeID,
 		a.Email,a.Resolution,a.FormZoom,
@@ -242,7 +242,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdRegsAssemblyMenu]
 GO
 
-Create Procedure [dbo].[uspGetAssemblyMenu]
+Create Or Alter Procedure [dbo].[uspGetAssemblyMenu]
 As
 Begin
 	Select AssemblyID,Name
@@ -250,7 +250,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetRegsAssemblyMenu] 
+Create Or Alter Procedure [dbo].[uspGetRegsAssemblyMenu] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -276,7 +276,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsAssemblyMenu]
+Create Or Alter Procedure [dbo].[uspUpdRegsAssemblyMenu]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -354,7 +354,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudComputers]
 GO
 
-Create Procedure [dbo].[uspGetComputers]
+Create Or Alter Procedure [dbo].[uspGetComputers]
 As
 Begin
 	Select ComputerID,Name
@@ -363,7 +363,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspRepComputers]
+Create Or Alter Procedure [dbo].[uspRepComputers]
 (
 	@Filter TinyInt,@UserLog varchar(20)
 )
@@ -384,7 +384,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetCrudComputerForms] 
+Create Or Alter Procedure [dbo].[uspGetCrudComputerForms] 
 	(
 		@EntityID int,@UserLog varchar(20)
 	)
@@ -414,7 +414,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudComputerForms] 
+Create Or Alter Procedure [dbo].[uspUpdCrudComputerForms] 
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -461,7 +461,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspAddCrudComputers]
+Create Or Alter Procedure [dbo].[uspAddCrudComputers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathPrinterForms varchar(100),
@@ -508,7 +508,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudComputers]
+Create Or Alter Procedure [dbo].[uspUpdCrudComputers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathPrinterForms varchar(100),@UserLog varchar(20)
@@ -557,7 +557,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudComputers] 
+Create Or Alter Procedure [dbo].[uspDelCrudComputers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -590,7 +590,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspActCrudComputers] 
+Create Or Alter Procedure [dbo].[uspActCrudComputers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -626,7 +626,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudComputers] 
+Create Or Alter Procedure [dbo].[uspGetCrudComputers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -664,7 +664,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdRegsMenu]
 GO	
 
-Create Procedure [dbo].[uspRepMenu]
+Create Or Alter Procedure [dbo].[uspRepMenu]
 (
 	@PadID Tinyint,
 	@UserLog varchar(20)
@@ -687,7 +687,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetRegsMenu] 
+Create Or Alter Procedure [dbo].[uspGetRegsMenu] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -717,7 +717,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsMenu]
+Create Or Alter Procedure [dbo].[uspUpdRegsMenu]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -788,7 +788,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdRegsMenuUsers]
 GO
 
-Create Procedure [dbo].[uspGetRegsMenuUsers] 
+Create Or Alter Procedure [dbo].[uspGetRegsMenuUsers] 
 	(
 		@UserGroupID tinyint,@UserID int,
 		@UserLog varchar(20)
@@ -848,7 +848,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsMenuUsers]
+Create Or Alter Procedure [dbo].[uspUpdRegsMenuUsers]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -902,7 +902,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdRegsPadMenu]
 GO
 
-Create Procedure [dbo].[uspGetPadMenu]
+Create Or Alter Procedure [dbo].[uspGetPadMenu]
 As
 Begin
 	Select PadID,Name,OrdNum
@@ -910,7 +910,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetRegsPadMenu] 
+Create Or Alter Procedure [dbo].[uspGetRegsPadMenu] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -936,7 +936,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsPadMenu]
+Create Or Alter Procedure [dbo].[uspUpdRegsPadMenu]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -1008,7 +1008,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudPaperSizes]
 GO
 
-Create Procedure [dbo].[uspGetPaperSizes]
+Create Or Alter Procedure [dbo].[uspGetPaperSizes]
 As
 Begin
 	Select PaperSizeID,Name
@@ -1017,7 +1017,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspAddCrudPaperSizes]
+Create Or Alter Procedure [dbo].[uspAddCrudPaperSizes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -1054,7 +1054,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudPaperSizes]
+Create Or Alter Procedure [dbo].[uspUpdCrudPaperSizes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -1094,7 +1094,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudPaperSizes] 
+Create Or Alter Procedure [dbo].[uspDelCrudPaperSizes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -1127,7 +1127,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspActCrudPaperSizes] 
+Create Or Alter Procedure [dbo].[uspActCrudPaperSizes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -1163,7 +1163,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudPaperSizes] 
+Create Or Alter Procedure [dbo].[uspGetCrudPaperSizes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -1210,7 +1210,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudPaperTypes]
 GO
 
-Create Procedure [dbo].[uspGetPaperTypes]
+Create Or Alter Procedure [dbo].[uspGetPaperTypes]
 As
 Begin
 	Select PaperTypeID,Name
@@ -1219,7 +1219,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspAddCrudPaperTypes]
+Create Or Alter Procedure [dbo].[uspAddCrudPaperTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -1256,7 +1256,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudPaperTypes]
+Create Or Alter Procedure [dbo].[uspUpdCrudPaperTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -1295,7 +1295,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudPaperTypes] 
+Create Or Alter Procedure [dbo].[uspDelCrudPaperTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -1328,7 +1328,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspActCrudPaperTypes] 
+Create Or Alter Procedure [dbo].[uspActCrudPaperTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -1364,7 +1364,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudPaperTypes] 
+Create Or Alter Procedure [dbo].[uspGetCrudPaperTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -1402,7 +1402,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdRegsPermissionGroups]
 GO
 
-Create Procedure [dbo].[uspRepPermissionGroups]
+Create Or Alter Procedure [dbo].[uspRepPermissionGroups]
 (
 	@UserGroupID tinyint,@UserLevelID tinyint,
 	@PadID Tinyint,
@@ -1433,7 +1433,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetRegsPermissionGroups] 
+Create Or Alter Procedure [dbo].[uspGetRegsPermissionGroups] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -1464,7 +1464,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsPermissionGroups]
+Create Or Alter Procedure [dbo].[uspUpdRegsPermissionGroups]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -1525,7 +1525,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdRegsPermissions]
 GO
 
-Create Procedure [dbo].[uspRepPermissions]
+Create Or Alter Procedure [dbo].[uspRepPermissions]
 (
 	@UserID int,
 	@UserGroupID tinyint,@UserLevelID tinyint,
@@ -1557,7 +1557,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetRegsPermissions] 
+Create Or Alter Procedure [dbo].[uspGetRegsPermissions] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -1588,7 +1588,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsPermissions]
+Create Or Alter Procedure [dbo].[uspUpdRegsPermissions]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -1655,7 +1655,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudPrinterTrays]
 GO
 
-Create Procedure [dbo].[uspGetPrinterTrays]
+Create Or Alter Procedure [dbo].[uspGetPrinterTrays]
 (
 	@PrintFormName varchar(20),
 	@UserLog varchar(20),@ComputerName varchar(20)
@@ -1726,7 +1726,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetCrudPrinterTrays] 
+Create Or Alter Procedure [dbo].[uspGetCrudPrinterTrays] 
 	(
 		@EntityID int,@UserLog varchar(20)
 	)
@@ -1765,7 +1765,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudPrinterTrays] 
+Create Or Alter Procedure [dbo].[uspUpdCrudPrinterTrays] 
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -1837,7 +1837,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudPrinters]
 GO
 
-Create Procedure [dbo].[uspGetPrinters]
+Create Or Alter Procedure [dbo].[uspGetPrinters]
 As
 Begin
 	Select PrinterID,Name
@@ -1846,7 +1846,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspRepPrinters]
+Create Or Alter Procedure [dbo].[uspRepPrinters]
 (
 	@Filter TinyInt,@UserLog varchar(20)
 )
@@ -1867,7 +1867,7 @@ Begin
 End
 GO
 
-Create Procedure [dbo].[uspAddCrudPrinters]
+Create Or Alter Procedure [dbo].[uspAddCrudPrinters]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathPrinterTrays varchar(100),
@@ -1915,7 +1915,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudPrinters]
+Create Or Alter Procedure [dbo].[uspUpdCrudPrinters]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathPrinterTrays varchar(100),
@@ -1967,7 +1967,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspDelCrudPrinters] 
+Create Or Alter Procedure [dbo].[uspDelCrudPrinters] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -1999,7 +1999,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspActCrudPrinters] 
+Create Or Alter Procedure [dbo].[uspActCrudPrinters] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -2035,7 +2035,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudPrinters] 
+Create Or Alter Procedure [dbo].[uspGetCrudPrinters] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -2082,7 +2082,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudPrintForms]
 GO
 
-Create Procedure [dbo].[uspGetPrintForms]
+Create Or Alter Procedure [dbo].[uspGetPrintForms]
 As
 Begin
 	Select a.PrintFormID,a.Name,PaperSize=isnull(b.Name,''),
@@ -2095,7 +2095,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspAddCrudPrintForms]
+Create Or Alter Procedure [dbo].[uspAddCrudPrintForms]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -2136,7 +2136,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudPrintForms]
+Create Or Alter Procedure [dbo].[uspUpdCrudPrintForms]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -2179,7 +2179,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudPrintForms] 
+Create Or Alter Procedure [dbo].[uspDelCrudPrintForms] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -2212,7 +2212,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspActCrudPrintForms] 
+Create Or Alter Procedure [dbo].[uspActCrudPrintForms] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -2248,7 +2248,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudPrintForms] 
+Create Or Alter Procedure [dbo].[uspGetCrudPrintForms] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -2295,7 +2295,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudPrintServers]
 GO
 
-Create Procedure [dbo].[uspGetPrintServers]
+Create Or Alter Procedure [dbo].[uspGetPrintServers]
 As
 Begin
 	Select PrintServerID,Name,Location
@@ -2304,7 +2304,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspAddCrudPrintServers]
+Create Or Alter Procedure [dbo].[uspAddCrudPrintServers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -2341,7 +2341,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudPrintServers]
+Create Or Alter Procedure [dbo].[uspUpdCrudPrintServers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -2380,7 +2380,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudPrintServers] 
+Create Or Alter Procedure [dbo].[uspDelCrudPrintServers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -2413,7 +2413,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspActCrudPrintServers] 
+Create Or Alter Procedure [dbo].[uspActCrudPrintServers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -2449,7 +2449,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudPrintServers] 
+Create Or Alter Procedure [dbo].[uspGetCrudPrintServers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -2491,7 +2491,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [dbo].[uspAddCrudProcess]
+Create Or Alter Procedure [dbo].[uspAddCrudProcess]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -2528,7 +2528,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudProcess]
+Create Or Alter Procedure [dbo].[uspUpdCrudProcess]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -2567,7 +2567,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudProcess] 
+Create Or Alter Procedure [dbo].[uspDelCrudProcess] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -2599,7 +2599,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudProcess] 
+Create Or Alter Procedure [dbo].[uspGetCrudProcess] 
 	(
 		@Condition varchar(200)
 	)
@@ -2649,7 +2649,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudTemplateDetails]
 GO
 
-Create Procedure [dbo].[uspGetTemplates]
+Create Or Alter Procedure [dbo].[uspGetTemplates]
 As
 Begin
 	Select TemplateID,Name
@@ -2658,7 +2658,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspAddCrudTemplates]
+Create Or Alter Procedure [dbo].[uspAddCrudTemplates]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetails varchar(50),@UserLog varchar(20),
@@ -2726,7 +2726,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudTemplates]
+Create Or Alter Procedure [dbo].[uspUpdCrudTemplates]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetails varchar(50),@UserLog varchar(20)
@@ -2798,7 +2798,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudTemplates] 
+Create Or Alter Procedure [dbo].[uspDelCrudTemplates] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -2830,7 +2830,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspActCrudTemplates] 
+Create Or Alter Procedure [dbo].[uspActCrudTemplates] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -2866,7 +2866,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudTemplates] 
+Create Or Alter Procedure [dbo].[uspGetCrudTemplates] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -2893,7 +2893,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudTemplateDetails] 
+Create Or Alter Procedure [dbo].[uspGetCrudTemplateDetails] 
 	(
 		@EntityID int,@UserLog varchar(20)
 	)
@@ -2932,7 +2932,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudThemes]
 GO
 
-Create Procedure [dbo].[uspAddCrudThemes]
+Create Or Alter Procedure [dbo].[uspAddCrudThemes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -2969,7 +2969,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudThemes]
+Create Or Alter Procedure [dbo].[uspUpdCrudThemes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -3007,7 +3007,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudThemes] 
+Create Or Alter Procedure [dbo].[uspDelCrudThemes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -3039,7 +3039,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudThemes] 
+Create Or Alter Procedure [dbo].[uspGetCrudThemes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -3092,7 +3092,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudUserGroups]
 GO
 
-Create Procedure [dbo].[uspGetCrudUserGroupForms] 
+Create Or Alter Procedure [dbo].[uspGetCrudUserGroupForms] 
 	(
 		@EntityID int,@UserLog varchar(20)
 	)
@@ -3122,7 +3122,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudUserGroupForms] 
+Create Or Alter Procedure [dbo].[uspUpdCrudUserGroupForms] 
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -3169,7 +3169,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetUserGroups]
+Create Or Alter Procedure [dbo].[uspGetUserGroups]
 As
 Begin
 	Select UserGroupID,Name,Active
@@ -3177,7 +3177,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspAddCrudUserGroups]
+Create Or Alter Procedure [dbo].[uspAddCrudUserGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathPrinterForms varchar(100),
@@ -3219,7 +3219,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudUserGroups]
+Create Or Alter Procedure [dbo].[uspUpdCrudUserGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathPrinterForms varchar(100),
@@ -3263,7 +3263,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudUserGroups] 
+Create Or Alter Procedure [dbo].[uspDelCrudUserGroups] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -3296,7 +3296,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspActCrudUserGroups] 
+Create Or Alter Procedure [dbo].[uspActCrudUserGroups] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -3332,7 +3332,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudUserGroups] 
+Create Or Alter Procedure [dbo].[uspGetCrudUserGroups] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -3380,7 +3380,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudUserLevels]
 GO
 
-Create Procedure [dbo].[uspGetUserLevels]
+Create Or Alter Procedure [dbo].[uspGetUserLevels]
 As
 Begin
 	Select UserLevelID,Name
@@ -3389,7 +3389,7 @@ End
 GO
 
 
-Create Procedure [dbo].[uspAddCrudUserLevels]
+Create Or Alter Procedure [dbo].[uspAddCrudUserLevels]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -3426,7 +3426,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdCrudUserLevels]
+Create Or Alter Procedure [dbo].[uspUpdCrudUserLevels]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -3464,7 +3464,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudUserLevels] 
+Create Or Alter Procedure [dbo].[uspDelCrudUserLevels] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -3496,7 +3496,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudUserLevels] 
+Create Or Alter Procedure [dbo].[uspGetCrudUserLevels] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -3546,7 +3546,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetCrudUsers]
 GO
 
-Create Procedure [dbo].[uspRepUsers]
+Create Or Alter Procedure [dbo].[uspRepUsers]
 (
 	@Filter int,
 	@UserGroupID tinyint,@UserLevelID tinyint,
@@ -3575,7 +3575,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetUsers]
+Create Or Alter Procedure [dbo].[uspGetUsers]
 As
 Begin
 	Select UserID,UserName,UserGroupID,Active,UpdUser,UpdDate
@@ -3583,7 +3583,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspAddCrudUsers]
+Create Or Alter Procedure [dbo].[uspAddCrudUsers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -3625,7 +3625,7 @@ Return @Flag
 GO
 
 
-Create Procedure [dbo].[uspUpdCrudUsers]
+Create Or Alter Procedure [dbo].[uspUpdCrudUsers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -3668,7 +3668,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspDelCrudUsers] 
+Create Or Alter Procedure [dbo].[uspDelCrudUsers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -3700,7 +3700,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspActCrudUsers] 
+Create Or Alter Procedure [dbo].[uspActCrudUsers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -3736,7 +3736,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspGetCrudUsers] 
+Create Or Alter Procedure [dbo].[uspGetCrudUsers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -3772,7 +3772,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspUpdRegsKeyBindings]
 GO
 
-Create Procedure [dbo].[uspGetRegsKeyBindings] 
+Create Or Alter Procedure [dbo].[uspGetRegsKeyBindings] 
 	(
 		@UserGroupID tinyint,@UserID int,
 		@UserLog varchar(20)
@@ -3809,7 +3809,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [dbo].[uspUpdRegsKeyBindings]
+Create Or Alter Procedure [dbo].[uspUpdRegsKeyBindings]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -4029,7 +4029,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [dbo].[uspGetParameters]
 GO
 
-Create Procedure [dbo].[uspGetParameters]
+Create Or Alter Procedure [dbo].[uspGetParameters]
 (
 	@Condition varchar(200)
 )

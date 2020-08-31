@@ -30,7 +30,7 @@ ALTER TABLE [pro].[ProdLaboratories] ADD CONSTRAINT [DF_ProdLaboratories_rowguid
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-Create View [pro].[vProdLaboratories]
+Create Or Alter View [pro].[vProdLaboratories]
 As
 Select LaboratoryName=isnull(b.Name,''),a.Name,
 	DrugName=isnull(c.Name,''),DosageName=isnull(d.Name,''),

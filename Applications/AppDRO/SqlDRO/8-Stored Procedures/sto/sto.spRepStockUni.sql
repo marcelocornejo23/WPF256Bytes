@@ -2,7 +2,7 @@
 	OBJECT_ID(N'[sto].[uspRepStockUniWgBat]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockUniWgBat]
 GO
-Create Procedure [sto].[uspRepStockUniWgBat]
+Create Or Alter Procedure [sto].[uspRepStockUniWgBat]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -57,7 +57,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockUniWhBat]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockUniWhBat]
 GO
-Create Procedure [sto].[uspRepStockUniWhBat]
+Create Or Alter Procedure [sto].[uspRepStockUniWhBat]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -115,7 +115,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockUniWgExp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockUniWgExp]
 GO
-Create Procedure [sto].[uspRepStockUniWgExp]
+Create Or Alter Procedure [sto].[uspRepStockUniWgExp]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -169,7 +169,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockUniWhExp]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockUniWhExp]
 GO
-Create Procedure [sto].[uspRepStockUniWhExp]
+Create Or Alter Procedure [sto].[uspRepStockUniWhExp]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -226,7 +226,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockUniWgPro]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockUniWgPro]
 GO
-Create Procedure [sto].[uspRepStockUniWgPro]
+Create Or Alter Procedure [sto].[uspRepStockUniWgPro]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,
@@ -279,7 +279,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockUniWhPro]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockUniWhPro]
 GO
-Create Procedure [sto].[uspRepStockUniWhPro]
+Create Or Alter Procedure [sto].[uspRepStockUniWhPro]
 (
 	@Report tinyint,@Filter tinyint,
 	@ProductID int,@BatchID int,

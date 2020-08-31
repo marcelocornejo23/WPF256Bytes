@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fiProducts]'))
-	Drop Trigger [pro].[fiProducts]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fuProducts]'))
-	Drop Trigger [pro].[fuProducts]
-GO
-
-Create Trigger [pro].[fiProducts] On [pro].[Products] For Update
+﻿Create Or Alter Trigger [pro].[fiProducts] On [pro].[Products] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -30,7 +22,7 @@ Begin
 End
 GO
 
-Create Trigger [pro].[fuProducts] On [pro].[Products] For Update
+Create Or Alter Trigger [pro].[fuProducts] On [pro].[Products] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On

@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetCrudBusinessAgents]
 GO
 
-Create Procedure [sal].[uspGetBusinessAgents]
+Create Or Alter Procedure [sal].[uspGetBusinessAgents]
 (
 	@UserLog varchar(20)
 )
@@ -42,7 +42,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspAddCrudBusinessAgents]
+Create Or Alter Procedure [sal].[uspAddCrudBusinessAgents]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -79,7 +79,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudBusinessAgents]
+Create Or Alter Procedure [sal].[uspUpdCrudBusinessAgents]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -123,7 +123,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspDelCrudBusinessAgents] 
+Create Or Alter Procedure [sal].[uspDelCrudBusinessAgents] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -155,7 +155,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspActCrudBusinessAgents] 
+Create Or Alter Procedure [sal].[uspActCrudBusinessAgents] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -191,7 +191,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetCrudBusinessAgents] 
+Create Or Alter Procedure [sal].[uspGetCrudBusinessAgents] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

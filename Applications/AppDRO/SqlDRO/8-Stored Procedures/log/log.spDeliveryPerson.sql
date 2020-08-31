@@ -19,7 +19,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [log].[uspGetDeliveryPerson]
+Create Or Alter Procedure [log].[uspGetDeliveryPerson]
 (
 	@UserLog varchar(20)
 )
@@ -41,7 +41,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspAddCrudDeliveryPerson]
+Create Or Alter Procedure [log].[uspAddCrudDeliveryPerson]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -78,7 +78,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdCrudDeliveryPerson]
+Create Or Alter Procedure [log].[uspUpdCrudDeliveryPerson]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -116,7 +116,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspDelCrudDeliveryPerson] 
+Create Or Alter Procedure [log].[uspDelCrudDeliveryPerson] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -148,7 +148,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspActCrudDeliveryPerson] 
+Create Or Alter Procedure [log].[uspActCrudDeliveryPerson] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -184,7 +184,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspGetCrudDeliveryPerson] 
+Create Or Alter Procedure [log].[uspGetCrudDeliveryPerson] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

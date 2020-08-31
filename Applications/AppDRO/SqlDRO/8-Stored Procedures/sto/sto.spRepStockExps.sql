@@ -2,7 +2,7 @@
 	OBJECT_ID(N'[sto].[uspRepStockExpsPro]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockExpsPro]
 GO
-Create Procedure [sto].[uspRepStockExpsPro]
+Create Or Alter Procedure [sto].[uspRepStockExpsPro]
 (
 	@ExpIni char(4),@ExpEnd char(4),
 	@StockID tinyint,@WarehID tinyint,
@@ -55,7 +55,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockExpsSer]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockExpsSer]
 GO
-Create Procedure [sto].[uspRepStockExpsSer]
+Create Or Alter Procedure [sto].[uspRepStockExpsSer]
 (
 	@ExpIni char(4),@ExpEnd char(4),
 	@StockID tinyint,@WarehID tinyint,

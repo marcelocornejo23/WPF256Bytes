@@ -2,7 +2,7 @@
 	OBJECT_ID(N'[sal].[uspGetInvoicesDupl]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetInvoicesDupl]
 GO
-Create Procedure [sal].[uspGetInvoicesDupl]
+Create Or Alter Procedure [sal].[uspGetInvoicesDupl]
 	(
 		@DateIni char(8),@DateEnd char(8),
 		@UserLog varchar(20)
@@ -34,7 +34,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sal].[uspGetInvoicesPago]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetInvoicesPago]
 GO
-Create Procedure [sal].[uspGetInvoicesPago]
+Create Or Alter Procedure [sal].[uspGetInvoicesPago]
 	(
 		@UserLog varchar(20)
 	)
@@ -87,7 +87,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sal].[uspUpdInvoicesPago]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspUpdInvoicesPago]
 GO
-Create Procedure [sal].[uspUpdInvoicesPago]
+Create Or Alter Procedure [sal].[uspUpdInvoicesPago]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)

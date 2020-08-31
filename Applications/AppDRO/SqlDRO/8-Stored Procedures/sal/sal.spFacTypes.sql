@@ -12,7 +12,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetFacTypes]
 GO
 
-Create Procedure [sal].[uspGetFacTypes]
+Create Or Alter Procedure [sal].[uspGetFacTypes]
 (
 	@UserLog varchar(20)
 )
@@ -34,7 +34,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetCrudFacTypes]
+Create Or Alter Procedure [sal].[uspGetCrudFacTypes]
 (
 	@Condition varchar(200),@UserLog varchar(20)
 )
@@ -73,7 +73,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspAddCrudFacTypes]
+Create Or Alter Procedure [sal].[uspAddCrudFacTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@UserLog varchar(20),@RetVal Varchar(100) output
@@ -128,7 +128,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudFacTypes]
+Create Or Alter Procedure [sal].[uspUpdCrudFacTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
@@ -195,7 +195,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspActCrudFacTypes]
 GO
 
-Create Procedure [sal].[uspDelCrudFacTypes] 
+Create Or Alter Procedure [sal].[uspDelCrudFacTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -227,7 +227,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspActCrudFacTypes] 
+Create Or Alter Procedure [sal].[uspActCrudFacTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)

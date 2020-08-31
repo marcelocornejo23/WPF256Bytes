@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetTemplates]
 GO
 
-Create Procedure [pur].[uspGetTemplates]
+Create Or Alter Procedure [pur].[uspGetTemplates]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspAddCrudTemplates]
+Create Or Alter Procedure [pur].[uspAddCrudTemplates]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -77,7 +77,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudTemplates]
+Create Or Alter Procedure [pur].[uspUpdCrudTemplates]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -115,7 +115,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelCrudTemplates] 
+Create Or Alter Procedure [pur].[uspDelCrudTemplates] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -147,7 +147,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActCrudTemplates] 
+Create Or Alter Procedure [pur].[uspActCrudTemplates] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -183,7 +183,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudTemplates] 
+Create Or Alter Procedure [pur].[uspGetCrudTemplates] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

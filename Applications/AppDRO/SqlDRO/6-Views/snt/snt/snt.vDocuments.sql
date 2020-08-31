@@ -1,20 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vReceivings' and type='v')
-	DROP VIEW [snt].[vReceivings]
-IF EXISTS(SELECT 1 from sys.views where name='vDispatchNotes' and type='v')
-	DROP VIEW [snt].[vDispatchNotes]
-IF EXISTS(SELECT 1 from sys.views where name='vInvoices' and type='v')
-	DROP VIEW [snt].[vInvoices]
-IF EXISTS(SELECT 1 from sys.views where name='vPDevolutions' and type='v')
-	DROP VIEW [snt].[vPDevolutions]
-IF EXISTS(SELECT 1 from sys.views where name='vSDevolutions' and type='v')
-	DROP VIEW [snt].[vSDevolutions]
-IF EXISTS(SELECT 1 from sys.views where name='vDestructions' and type='v')
-	DROP VIEW [snt].[vDestructions]
-IF EXISTS(SELECT 1 from sys.views where name='vLosses' and type='v')
-	DROP VIEW [snt].[vLosses]
-GO
-
-Create View [snt].[vReceivings]
+﻿Create Or Alter View [snt].[vReceivings]
 As
 	Select a.DocID,a.DocDate,a.RemLet,a.RemPto,a.RemNum,
 		a.InvLet,a.InvPto,a.InvNum,
@@ -30,7 +14,7 @@ As
 			and d.ATypeTID=1 and d.ATypeSID=c.ATypeID
 GO
 
-Create View [snt].[vDispatchNotes]
+Create Or Alter View [snt].[vDispatchNotes]
 As
 	Select a.DocID,a.DocDate,
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
@@ -47,7 +31,7 @@ As
 			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
 GO
 
-Create View [snt].[vInvoices]
+Create Or Alter View [snt].[vInvoices]
 As
 	Select a.DocID,a.DocDate,
 		RemLet='',RemPto=0,RemNum=0,
@@ -64,7 +48,7 @@ As
 			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
 GO
 
-Create View [snt].[vPDevolutions]
+Create Or Alter View [snt].[vPDevolutions]
 As
 	Select a.DocID,a.DocDate,
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
@@ -81,7 +65,7 @@ As
 			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
 GO
 
-Create View [snt].[vSDevolutions]
+Create Or Alter View [snt].[vSDevolutions]
 As
 	Select a.DocID,a.DocDate,
 		RemLet=case when c.DocLet='R' then c.DocLet else '' end,
@@ -95,7 +79,7 @@ As
 		Gln=isnull(d.Gln,''),Cuit=isnull(d.Cuit,''),
 		EventID=isnull(z.EventID,0),
 		EventName=isnull(z.EventName,''),EventType=isnull(z.EventType,'')
-		From [sal].[Devolutions] a
+		From [sal].[DevReceivings] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [sal].[vDevOrders] c On a.OrdID=c.DocID
 		Left Outer Join [sal].[Customers] d On c.LogAgentID=d.CustomerID
@@ -103,7 +87,7 @@ As
 			and z.ATypeTID=1 and z.ATypeSID=d.ATypeID
 GO
 
-Create View [snt].[vDestructions]
+Create Or Alter View [snt].[vDestructions]
 As
 	Select a.DocID,a.DocDate,
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
@@ -117,7 +101,7 @@ As
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
 GO
 
-Create View [snt].[vLosses]
+Create Or Alter View [snt].[vLosses]
 As
 	Select a.DocID,a.DocDate,
 		RemLet='',RemPto=0,RemNum=0,

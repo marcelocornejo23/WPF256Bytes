@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdLosses]'))
-	Drop Trigger [sto].[fdLosses]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuLosses]'))
-	Drop Trigger [sto].[fuLosses]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiLossesDetail]'))
-	Drop Trigger [sto].[fiLossesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdLossesDetail]'))
-	Drop Trigger [sto].[fdLossesDetail]
-GO
-
-Create Trigger [sto].[fdLosses] On [sto].[Losses] For Delete As
+﻿Create Or Alter Trigger [sto].[fdLosses] On [sto].[Losses] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuLosses] On [sto].[Losses] For Update As
+Create Or Alter Trigger [sto].[fuLosses] On [sto].[Losses] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiLossesDetail] On [sto].[LossesDetail] For Insert As
+Create Or Alter Trigger [sto].[fiLossesDetail] On [sto].[LossesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -89,7 +75,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdLossesDetail] On [sto].[LossesDetail] For Delete As
+Create Or Alter Trigger [sto].[fdLossesDetail] On [sto].[LossesDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

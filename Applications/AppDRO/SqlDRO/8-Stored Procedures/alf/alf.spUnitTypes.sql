@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetUnitTypes]
+﻿Create Or Alter Procedure [alf].[uspGetUnitTypes]
 (
 	@UserLog varchar(20)
 )
@@ -19,7 +19,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudUnitTypes]
+Create Or Alter Procedure [alf].[uspAddCrudUnitTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -56,7 +56,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudUnitTypes]
+Create Or Alter Procedure [alf].[uspUpdCrudUnitTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -94,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudUnitTypes] 
+Create Or Alter Procedure [alf].[uspDelCrudUnitTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -126,7 +126,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudUnitTypes] 
+Create Or Alter Procedure [alf].[uspGetCrudUnitTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

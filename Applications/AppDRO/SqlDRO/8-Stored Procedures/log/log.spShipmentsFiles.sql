@@ -10,7 +10,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vShipmentsFilesSum' and type='v')
 	DROP VIEW [log].[vShipmentsFilesSum]
 GO
 
-Create View [log].[vShipmentsFilesSum]
+Create Or Alter View [log].[vShipmentsFilesSum]
 As
 Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	a.ShipID,a.UpdDate,c.CarrierID,c.CarrierName,a.FilDate
@@ -22,7 +22,7 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 		c.CarrierID,c.CarrierName
 GO
 
-Create Procedure [log].[uspGetShipmentsFilesSum]
+Create Or Alter Procedure [log].[uspGetShipmentsFilesSum]
 (
 	@DateIni char(8),@DateEnd char(8)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create View [log].[vShipmentsFilesDet]
+Create Or Alter View [log].[vShipmentsFilesDet]
 As
 Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	a.ShipID,ShipDate=a.UpdDate,
@@ -65,7 +65,7 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 GO
 
 
-Create Procedure [log].[uspGetShipmentsFilesDet]
+Create Or Alter Procedure [log].[uspGetShipmentsFilesDet]
 (
 	@DispatchList varchar(max)
 )

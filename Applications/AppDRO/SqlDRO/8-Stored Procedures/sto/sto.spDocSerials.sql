@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sto].[uspGetDocsSerialsDetail]
 GO
 
-Create Procedure [sto].[uspGetDocsSerialsDetail]
+Create Or Alter Procedure [sto].[uspGetDocsSerialsDetail]
 	(
 		@Doc char(2),@DocID int,@UserLog varchar(20)
 	)

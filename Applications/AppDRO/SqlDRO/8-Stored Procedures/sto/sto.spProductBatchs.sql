@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sto].[uspGetDocsProductBatchs]
 GO
 
-Create Procedure [sto].[uspGetDocsProductBatchs]
+Create Or Alter Procedure [sto].[uspGetDocsProductBatchs]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)

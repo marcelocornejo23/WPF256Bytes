@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdDeliveryNotes]'))
-	Drop Trigger [log].[fdDeliveryNotes]
-GO
-
-Create Trigger [log].[fdDeliveryNotes] On [log].[DeliveryNotes] For Delete As
+﻿Create Or Alter Trigger [log].[fdDeliveryNotes] On [log].[DeliveryNotes] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

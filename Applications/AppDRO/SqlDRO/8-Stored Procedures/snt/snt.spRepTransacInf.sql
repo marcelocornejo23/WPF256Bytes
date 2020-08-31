@@ -3,7 +3,7 @@
 	DROP PROCEDURE [snt].[uspRepTransacPenDet]
 GO
 
-Create Procedure [snt].[uspRepTransacPenDet]
+Create Or Alter Procedure [snt].[uspRepTransacPenDet]
 (
 	@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
@@ -51,7 +51,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [snt].[uspRepTransacAnnDet]
 GO
 
-Create Procedure [snt].[uspRepTransacErrSum]
+Create Or Alter Procedure [snt].[uspRepTransacErrSum]
 (
 	@ErrState char(1),@Doc char(2),@ErrorID int,
 	@DateIni char(8),@DateEnd char(8),
@@ -78,7 +78,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspRepTransacErrDet]
+Create Or Alter Procedure [snt].[uspRepTransacErrDet]
 (
 	@ErrState char(1),@Doc char(2),@ErrorID int,
 	@DateIni char(8),@DateEnd char(8),
@@ -107,7 +107,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspRepTransacInfDet]
+Create Or Alter Procedure [snt].[uspRepTransacInfDet]
 (
 	@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
@@ -130,7 +130,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspRepTransacInfSer]
+Create Or Alter Procedure [snt].[uspRepTransacInfSer]
 (
 	@SerialID int,
 	@UserLog varchar(20)
@@ -151,7 +151,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspRepTransacInfFul]
+Create Or Alter Procedure [snt].[uspRepTransacInfFul]
 (
 	@SerialID int,
 	@UserLog varchar(20)
@@ -171,7 +171,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspRepTransacInfDoc]
+Create Or Alter Procedure [snt].[uspRepTransacInfDoc]
 (
 	@Doc char(2),@DocPto int,@DocNum int,
 	@UserLog varchar(20)
@@ -192,7 +192,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspRepTransacInfTra]
+Create Or Alter Procedure [snt].[uspRepTransacInfTra]
 (
 	@TransNum bigint,
 	@UserLog varchar(20)
@@ -212,7 +212,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspRepTransacAnnDet]
+Create Or Alter Procedure [snt].[uspRepTransacAnnDet]
 (
 	@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
@@ -243,7 +243,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION [snt].[ufnRepTransacInfStt]
 GO
 
-Create Function [snt].[ufnRepTransacInfStt]
+Create Or Alter Function [snt].[ufnRepTransacInfStt]
 	(
 		@Doc char(2),@DateIni char(8),@DateEnd char(8)
 	)
@@ -263,7 +263,7 @@ Return
 )
 GO
 
-Create Procedure [snt].[uspRepTransacInfStt]
+Create Or Alter Procedure [snt].[uspRepTransacInfStt]
 (
 	@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),

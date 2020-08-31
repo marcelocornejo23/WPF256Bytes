@@ -3,7 +3,7 @@
 	DROP PROCEDURE [pro].[uspGetProductsFul]
 GO
 
-Create Procedure [pro].[uspGetProductsFul]
+Create Or Alter Procedure [pro].[uspGetProductsFul]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@SearchSource tinyint,@StockID int,

@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vBusinessAgents' and type='v')
-	DROP VIEW [sal].[vBusinessAgents]
-GO
-
-Create View [sal].[vBusinessAgents]
+﻿Create Or Alter View [sal].[vBusinessAgents]
 As
 	Select a.BAgentID,a.name,a.active,a.enabled,
 		a.BAgentTypeID,BAgentTypeName=isnull(c.Name,''),

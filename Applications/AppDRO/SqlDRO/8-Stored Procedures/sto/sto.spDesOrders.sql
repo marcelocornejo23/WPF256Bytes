@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetDocsDesOrders]
 GO
 
-Create Procedure [sto].[uspGetDocsDesOrdersDetail]
+Create Or Alter Procedure [sto].[uspGetDocsDesOrdersDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -81,7 +81,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsDesOrdersDetail]
+Create Or Alter Procedure [sto].[uspUpdDocsDesOrdersDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -122,7 +122,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspAddDocsDesOrders]
+Create Or Alter Procedure [sto].[uspAddDocsDesOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -166,7 +166,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsDesOrders]
+Create Or Alter Procedure [sto].[uspUpdDocsDesOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -214,7 +214,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelDocsDesOrders] 
+Create Or Alter Procedure [sto].[uspDelDocsDesOrders] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -246,7 +246,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetDocsDesOrders] 
+Create Or Alter Procedure [sto].[uspGetDocsDesOrders] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -285,7 +285,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActDocsDesOrders] 
+Create Or Alter Procedure [sto].[uspActDocsDesOrders] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

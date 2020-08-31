@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vLogAgents' and type='v')
-	DROP VIEW [sal].[vLogAgents]
-GO
-
-Create View [sal].[vLogAgents]
+﻿Create Or Alter View [sal].[vLogAgents]
 As
 	Select LogAgentID=a.Customerid,LogAgentName=a.Name,a.Active,a.Enabled,
 		a.AddressStreet,a.AddressNumber,a.AddressFloor,

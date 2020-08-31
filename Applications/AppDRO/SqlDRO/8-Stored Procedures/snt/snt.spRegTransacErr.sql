@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [snt].[uspUpdTransacErr]
 GO
 
-Create Procedure [snt].[uspGetTransacErr]
+Create Or Alter Procedure [snt].[uspGetTransacErr]
 (
 	@State char(1),
 	@Doc char(2),@DocPto int,@DocNum int,
@@ -39,7 +39,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspUpdTransacErr]
+Create Or Alter Procedure [snt].[uspUpdTransacErr]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

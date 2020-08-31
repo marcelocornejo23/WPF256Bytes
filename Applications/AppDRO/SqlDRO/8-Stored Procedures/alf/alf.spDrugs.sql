@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetDrugs]
+﻿Create Or Alter Procedure [alf].[uspGetDrugs]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -29,7 +29,7 @@ Begin
 End
 GO
 
-Create Procedure [alf].[uspAddCrudDrugs]
+Create Or Alter Procedure [alf].[uspAddCrudDrugs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -67,7 +67,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudDrugs]
+Create Or Alter Procedure [alf].[uspUpdCrudDrugs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -107,7 +107,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudDrugs] 
+Create Or Alter Procedure [alf].[uspDelCrudDrugs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -139,7 +139,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspActCrudDrugs] 
+Create Or Alter Procedure [alf].[uspActCrudDrugs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -175,7 +175,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudDrugs] 
+Create Or Alter Procedure [alf].[uspGetCrudDrugs] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

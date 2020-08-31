@@ -15,7 +15,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetCrudSaleTypes]
 GO
 
-Create Procedure [pro].[uspGetSaleTypes]
+Create Or Alter Procedure [pro].[uspGetSaleTypes]
 (
 	@UserLog varchar(20)
 )
@@ -36,7 +36,7 @@ Begin
 End	
 GO
 
-Create Procedure [pro].[uspAddCrudSaleTypes]
+Create Or Alter Procedure [pro].[uspAddCrudSaleTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -73,7 +73,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudSaleTypes]
+Create Or Alter Procedure [pro].[uspUpdCrudSaleTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -111,7 +111,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudSaleTypes] 
+Create Or Alter Procedure [pro].[uspDelCrudSaleTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -143,7 +143,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspGetCrudSaleTypes] 
+Create Or Alter Procedure [pro].[uspGetCrudSaleTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

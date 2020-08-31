@@ -1,15 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdInvTypes]'))
-	Drop Trigger [sal].[fdInvTypes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[idInvTypes]'))
-	Drop Trigger [sal].[idInvTypes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fiInvTypes]'))
-	Drop Trigger [sal].[fiInvTypes]
-GO
-
---Create Trigger [sal].[fiInvTypes] On [sal].[InvTypes] For Insert
+﻿--Create Or Alter Trigger [sal].[fiInvTypes] On [sal].[InvTypes] For Insert
 --As
 --Begin
 --	Set Xact_Abort, NoCount On
@@ -28,7 +17,7 @@ GO
 --End
 --GO
 
-Create Trigger [sal].[idInvTypes] On [sal].[InvTypes] Instead Of Delete As
+Create Or Alter Trigger [sal].[idInvTypes] On [sal].[InvTypes] Instead Of Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -51,7 +40,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fdInvTypes] On [sal].[InvTypes] For Delete As
+Create Or Alter Trigger [sal].[fdInvTypes] On [sal].[InvTypes] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

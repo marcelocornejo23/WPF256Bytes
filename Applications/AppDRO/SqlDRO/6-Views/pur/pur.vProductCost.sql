@@ -1,10 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pur].[ufnGetProductPricePur]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pur].[ufnGetProductPricePur]
-GO
-
-Create Function [pur].[ufnGetProductPricePur]
+﻿Create Or Alter Function [pur].[ufnGetProductPricePur]
 (
 	@PriceLis money,
 	@Disc1 money,@Disc2 money,@Disc3 money,@Disc4 money,
@@ -29,13 +23,7 @@ Begin
 End
 GO
 
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pur].[ufnGetProductPriceUni]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pur].[ufnGetProductPriceUni]
-GO
-
-Create Function [pur].[ufnGetProductPriceUni]
+Create Or Alter Function [pur].[ufnGetProductPriceUni]
 (
 	@Units int,@PriceLis money,
 	@Disc1 money,@Disc2 money,@Disc3 money,@Disc4 money,
@@ -62,11 +50,7 @@ Begin
 End
 GO
 
-IF EXISTS(SELECT 1 from sys.views where name='vProductCost' and type='v')
-	DROP VIEW [pur].[vProductCost]
-GO
-
-Create View [pur].[vProductCost]
+Create Or Alter View [pur].[vProductCost]
 As
 Select c.CostID,CostName=c.Name,a.ProductID,a.Units,PriceLis=case when isnull(b.PriceLis,0)=0 then a.PPrice else b.PriceLis end,
 	Disc1=ISNULL(b.Disc1,0),Disc2=ISNULL(b.Disc2,0),Disc3=ISNULL(b.Disc3,0),Disc4=ISNULL(b.Disc4,0),

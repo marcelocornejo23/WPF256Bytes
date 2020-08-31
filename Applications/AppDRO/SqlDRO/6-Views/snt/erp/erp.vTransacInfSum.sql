@@ -1,7 +1,7 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vTransacInfSum' and type='v')
 	DROP VIEW [erp].[vTransacInfSum]
 GO
-Create View [erp].[vTransacInfSum]
+Create Or Alter View [erp].[vTransacInfSum]
 As
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	DocPto=0,DocNum=b.DocNo,b.UpdDate as DocDate,

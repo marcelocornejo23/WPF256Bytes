@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCarrierCoverage]
 GO
 
-Create Procedure [log].[uspGetCarrierCoverage]
+Create Or Alter Procedure [log].[uspGetCarrierCoverage]
 (
 	@CarrierID int,@CarrierZoneID int,
 	@ProvinceID int,@CityID int,
@@ -119,7 +119,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspUpdCarrierCoverage]
+Create Or Alter Procedure [log].[uspUpdCarrierCoverage]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetail varchar(100),@UserLog varchar(20)

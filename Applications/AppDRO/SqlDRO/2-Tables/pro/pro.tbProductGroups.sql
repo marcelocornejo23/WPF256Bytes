@@ -114,7 +114,7 @@ IF EXISTS (SELECT * FROM sys.triggers
 	Drop Trigger [pro].[fdProductGroups]
 GO
 
-Create Trigger [pro].[fdProductGroups] On [pro].[ProductGroups] For Delete As
+Create Or Alter Trigger [pro].[fdProductGroups] On [pro].[ProductGroups] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuCustomersExt]'))
-	Drop Trigger [sal].[fuCustomersExt]
-GO
-
-Create Trigger [sal].[fuCustomersExt] On [sal].[Customers] For Update As
+﻿Create Or Alter Trigger [sal].[fuCustomersExt] On [sal].[Customers] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

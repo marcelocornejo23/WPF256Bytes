@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vCustomersBase' and type='v')
-	DROP VIEW [sal].[vCustomersBase]
-GO
-
-Create View [sal].[vCustomersBase]
+﻿Create Or Alter View [sal].[vCustomersBase]
 As
 	Select a.Customerid,a.Name,a.Active,a.CustTypeid,a.ATypeID,
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
@@ -22,11 +18,7 @@ As
 			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
 GO
 
-IF EXISTS(SELECT 1 from sys.views where name='vCustomers' and type='v')
-	DROP VIEW [sal].[vCustomers]
-GO
-
-Create View [sal].[vCustomers]
+Create Or Alter View [sal].[vCustomers]
 As
 	Select a.Customerid,a.name,a.active,a.enabled,a.custtypeid,
 		a.admdoc,a.taxname,a.cuit,a.ivaid,IvaName=isnull(d.Name,''),

@@ -1,7 +1,7 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vStockMovProdB' and type='v')
 	DROP VIEW [sto].[vStockMovProdB]
 GO
-Create View [sto].[vStockMovProdB]
+Create Or Alter View [sto].[vStockMovProdB]
 As
 	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
@@ -144,7 +144,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockMovProdB]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockMovProdB]
 GO
-Create Procedure [sto].[uspRepStockMovProdB]
+Create Or Alter Procedure [sto].[uspRepStockMovProdB]
 (
 	@ProductID int,@BatchID int,@StockID int,
 	@DateIni char(8),@DateEnd char(8),

@@ -3,7 +3,7 @@
 	DROP PROCEDURE [pro].[uspGetDocsBatchs]
 GO
 
-Create Procedure [pro].[uspGetDocsBatchs] 
+Create Or Alter Procedure [pro].[uspGetDocsBatchs] 
 	(
 		@ProductID int,@Batch varchar(20),
 		@ExpDate char(4),@StockID int,
@@ -64,7 +64,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetCrudBatchs]
 GO
 
-Create Procedure [pro].[uspGetBatchs] 
+Create Or Alter Procedure [pro].[uspGetBatchs] 
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@ParentID int,@UserLog varchar(20)
@@ -102,7 +102,7 @@ Begin
 End
 GO
 
-Create Procedure [pro].[uspGetCrudBatchs] 
+Create Or Alter Procedure [pro].[uspGetCrudBatchs] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -130,7 +130,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspAddCrudBatchs]
+Create Or Alter Procedure [pro].[uspAddCrudBatchs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -172,7 +172,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudBatchs]
+Create Or Alter Procedure [pro].[uspUpdCrudBatchs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -216,7 +216,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudBatchs] 
+Create Or Alter Procedure [pro].[uspDelCrudBatchs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -248,7 +248,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspActCrudBatchs] 
+Create Or Alter Procedure [pro].[uspActCrudBatchs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)

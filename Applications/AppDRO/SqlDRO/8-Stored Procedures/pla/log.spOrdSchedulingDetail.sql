@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pla].[uspGetOrdSchedulingDetail]
 GO
 
-Create Procedure [pla].[uspGetOrdSchedulingDetail]
+Create Or Alter Procedure [pla].[uspGetOrdSchedulingDetail]
 (
 	@ScheduleID int,@UserLog varchar(20)
 )
@@ -62,7 +62,7 @@ Begin
 End	
 GO
 
-Create Procedure [pla].[uspUpdOrdSchedulingDetail]
+Create Or Alter Procedure [pla].[uspUpdOrdSchedulingDetail]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetail varchar(100),@UserLog varchar(20)

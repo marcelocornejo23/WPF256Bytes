@@ -7,7 +7,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [log].[uspGetCrudCarrierZones] 
+Create Or Alter Procedure [log].[uspGetCrudCarrierZones] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -39,7 +39,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdCrudCarrierZones]
+Create Or Alter Procedure [log].[uspUpdCrudCarrierZones]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -141,7 +141,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [log].[uspAddCrudCarriers]
+Create Or Alter Procedure [log].[uspAddCrudCarriers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathCarrierZones varchar(100),
@@ -207,7 +207,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdCrudCarriers]
+Create Or Alter Procedure [log].[uspUpdCrudCarriers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathCarrierZones varchar(100),
@@ -276,7 +276,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspDelCrudCarriers] 
+Create Or Alter Procedure [log].[uspDelCrudCarriers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -308,7 +308,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspActCrudCarriers] 
+Create Or Alter Procedure [log].[uspActCrudCarriers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -344,7 +344,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspGetCrudCarriers] 
+Create Or Alter Procedure [log].[uspGetCrudCarriers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

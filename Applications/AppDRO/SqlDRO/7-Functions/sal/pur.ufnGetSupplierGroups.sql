@@ -1,10 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pur].[ufnGetSupplierGroups]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pur].[ufnGetSupplierGroups]
-GO
-
-Create Function [pur].[ufnGetSupplierGroups]
+﻿Create Or Alter Function [pur].[ufnGetSupplierGroups]
 (
 	@GroupID int
 )

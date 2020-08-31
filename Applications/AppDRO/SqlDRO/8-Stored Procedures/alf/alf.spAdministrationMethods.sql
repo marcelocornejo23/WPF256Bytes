@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetAdministrationMethods]
+﻿Create Or Alter Procedure [alf].[uspGetAdministrationMethods]
 (
 	@UserLog varchar(20)
 )
@@ -19,7 +19,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudAdministrationMethods]
+Create Or Alter Procedure [alf].[uspAddCrudAdministrationMethods]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -56,7 +56,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudAdministrationMethods]
+Create Or Alter Procedure [alf].[uspUpdCrudAdministrationMethods]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -94,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudAdministrationMethods] 
+Create Or Alter Procedure [alf].[uspDelCrudAdministrationMethods] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -126,7 +126,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudAdministrationMethods] 
+Create Or Alter Procedure [alf].[uspGetCrudAdministrationMethods] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

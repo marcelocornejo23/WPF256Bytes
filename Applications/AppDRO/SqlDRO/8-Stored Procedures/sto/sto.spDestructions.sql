@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetDocsDestructions]
 GO
 
-Create Procedure [sto].[uspGetDocsDestructionsDetail]
+Create Or Alter Procedure [sto].[uspGetDocsDestructionsDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -79,7 +79,7 @@ Return @Flag
 GO
 
 
-Create Procedure [sto].[uspUpdDocsDestructionsDetail]
+Create Or Alter Procedure [sto].[uspUpdDocsDestructionsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -120,7 +120,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspAddDocsDestructions]
+Create Or Alter Procedure [sto].[uspAddDocsDestructions]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -174,7 +174,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelDocsDestructions] 
+Create Or Alter Procedure [sto].[uspDelDocsDestructions] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -206,7 +206,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetDocsDestructions] 
+Create Or Alter Procedure [sto].[uspGetDocsDestructions] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -245,7 +245,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActDocsDestructions] 
+Create Or Alter Procedure [sto].[uspActDocsDestructions] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

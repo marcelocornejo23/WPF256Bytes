@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetProductDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetProductDrugs]
-GO
-
-Create Procedure [alf].[uspGetProductDrugs]
+﻿Create Or Alter Procedure [alf].[uspGetProductDrugs]
 	(
 		@DrugID int,@UserLog varchar(20)
 	)

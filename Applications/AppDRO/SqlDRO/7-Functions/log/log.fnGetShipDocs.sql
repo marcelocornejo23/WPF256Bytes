@@ -1,10 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[log].[ufnGetShipDocs]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [log].[ufnGetShipDocs]
-GO
-
-Create Function [log].[ufnGetShipDocs]
+﻿Create Or Alter Function [log].[ufnGetShipDocs]
 (
 		@ShipTypeID tinyint,@PackID int
 )

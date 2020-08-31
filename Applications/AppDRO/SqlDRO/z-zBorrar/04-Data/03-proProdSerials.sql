@@ -2,7 +2,7 @@
 	DROP VIEW [tmp].[vProdItemsIng]
 GO
 -- esta vista muestra el primer movimiento de una serie
-Create View [tmp].[vProdItemsIng]
+Create Or Alter View [tmp].[vProdItemsIng]
 As
 Select z.ItemID,z.Doc,IngID=case when z.Doc='IN' then a.DocNo else b.DocNo end
 From

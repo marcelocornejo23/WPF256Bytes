@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetCrudDevOrderTypes]
 GO
 
-Create Procedure [sal].[uspGetDevOrderTypes]
+Create Or Alter Procedure [sal].[uspGetDevOrderTypes]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspAddCrudDevOrderTypes]
+Create Or Alter Procedure [sal].[uspAddCrudDevOrderTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -77,7 +77,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudDevOrderTypes]
+Create Or Alter Procedure [sal].[uspUpdCrudDevOrderTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -116,7 +116,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspDelCrudDevOrderTypes] 
+Create Or Alter Procedure [sal].[uspDelCrudDevOrderTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -148,7 +148,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspActCrudDevOrderTypes] 
+Create Or Alter Procedure [sal].[uspActCrudDevOrderTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -184,7 +184,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetCrudDevOrderTypes] 
+Create Or Alter Procedure [sal].[uspGetCrudDevOrderTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

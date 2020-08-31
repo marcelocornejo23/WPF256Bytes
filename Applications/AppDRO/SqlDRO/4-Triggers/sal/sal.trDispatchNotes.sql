@@ -1,21 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fiDispatchNotesDetail]'))
-	Drop Trigger [sal].[fiDispatchNotesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDispatchNotesDetail]'))
-	Drop Trigger [sal].[fdDispatchNotesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fiDispatchNotes]'))
-	Drop Trigger [sal].[fiDispatchNotes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDispatchNotes]'))
-	Drop Trigger [sal].[fdDispatchNotes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuDispatchNotes]'))
-	Drop Trigger [sal].[fuDispatchNotes]
-GO
-
-Create Trigger [sal].[fiDispatchNotes] On [sal].[DispatchNotes] For Insert As
+﻿Create Or Alter Trigger [sal].[fiDispatchNotes] On [sal].[DispatchNotes] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -37,7 +20,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fdDispatchNotes] On [sal].[DispatchNotes] For Delete As
+Create Or Alter Trigger [sal].[fdDispatchNotes] On [sal].[DispatchNotes] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -53,7 +36,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fuDispatchNotes] On [sal].[DispatchNotes] For Update As
+Create Or Alter Trigger [sal].[fuDispatchNotes] On [sal].[DispatchNotes] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -95,7 +78,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fiDispatchNotesDetail] On [sal].[DispatchNotesDetail] For Insert As
+Create Or Alter Trigger [sal].[fiDispatchNotesDetail] On [sal].[DispatchNotesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -131,7 +114,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fdDispatchNotesDetail] On [sal].[DispatchNotesDetail] For Delete As
+Create Or Alter Trigger [sal].[fdDispatchNotesDetail] On [sal].[DispatchNotesDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

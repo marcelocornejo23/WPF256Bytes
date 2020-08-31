@@ -14,7 +14,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vLosses' and type='v')
 	DROP VIEW [snt].[vLosses]
 GO
 
-Create View [snt].[vReceivings]
+Create Or Alter View [snt].[vReceivings]
 As
 	Select DocID=a.DocNo,a.DocDate,
 		RemLet='R',RemPto=a.RemSucNo,RemNum=a.RemNo,
@@ -31,7 +31,7 @@ As
 			and d.ATypeTID=1 and d.ATypeSID=c.AgentID
 GO
 
-Create View [snt].[vDispatchNotes]
+Create Or Alter View [snt].[vDispatchNotes]
 As
 	Select a.DocID,a.DocDate,
 		RemLet='R',RemPto=a.SucNo,RemNum=a.DocNo,
@@ -48,7 +48,7 @@ As
 			and d.ATypeTID=c.AgentID and d.ATypeSID=1
 GO
 
-Create View [snt].[vInvoices]
+Create Or Alter View [snt].[vInvoices]
 As
 	Select a.DocID,a.DocDate,
 		RemLet='',RemPto=0,RemNum=0,
@@ -65,7 +65,7 @@ As
 			and d.ATypeTID=c.AgentID and d.ATypeSID=1
 GO
 
-Create View [snt].[vPDevolutions]
+Create Or Alter View [snt].[vPDevolutions]
 As
 	Select a.DocID,a.DocDate,
 		RemLet='R',RemPto=0,RemNum=a.DocNo,
@@ -85,7 +85,7 @@ As
 			and d.ATypeTID=c.AgentID and d.ATypeSID=1
 GO
 
-Create View [snt].[vSDevolutions]
+Create Or Alter View [snt].[vSDevolutions]
 As
 	Select a.DocID,DocDate=a.UpdDate,
 		RemLet=case when f.DevL='R' then f.DevL else '' end,
@@ -110,7 +110,7 @@ As
 		Left Outer Join [ERPBosch].[Sales].[vDevOrders] f On a.OrdID=f.DocID
 GO
 
-Create View [snt].[vDestructions]
+Create Or Alter View [snt].[vDestructions]
 As
 	Select a.DocID,a.DocDate,
 		RemLet='R',RemPto=0,RemNum=a.DocNo,
@@ -124,7 +124,7 @@ As
 		Left Outer Join [snt].[vEvents] d On d.EventTypeID=7
 GO
 
-Create View [snt].[vLosses]
+Create Or Alter View [snt].[vLosses]
 As
 	Select a.DocID,a.DocDate,
 		RemLet='R',RemPto=0,RemNum=a.DocNo,

@@ -8,7 +8,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vProductsInf' and type='v')
 	DROP VIEW [pro].[vProductsInf]
 GO
 
-Create View [pro].[vProductsInf]
+Create Or Alter View [pro].[vProductsInf]
 As
 	Select a.ProductID,a.Name,a.Detail,a.Active,a.Enabled,
 		a.Gtin,a.BarCode,a.Troquel,a.Certificate,
@@ -37,7 +37,7 @@ As
 GO
 
 
-Create Procedure [pro].[uspGetProductsInf]
+Create Or Alter Procedure [pro].[uspGetProductsInf]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -78,7 +78,7 @@ Begin
 End
 GO
 
-Create Procedure [sto].[uspGetProdExpDisp]
+Create Or Alter Procedure [sto].[uspGetProdExpDisp]
 	(
 		@StockID int,@ProductID int,
 		@UserLog varchar(20)

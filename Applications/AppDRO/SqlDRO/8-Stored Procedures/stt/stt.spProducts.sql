@@ -21,7 +21,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vInvDesProds' and type='v')
 	DROP VIEW [sal].[vInvDesProds]
 GO
 
-Create View [sal].[vInvDesProds]
+Create Or Alter View [sal].[vInvDesProds]
 As
 	Select z.*,
 		Price=z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
@@ -40,7 +40,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vProdClips' and type='v')
 	DROP VIEW [sal].[vProdClips]
 GO
 
-Create View [sal].[vProdClips]
+Create Or Alter View [sal].[vProdClips]
 As
 	Select a.ProductID,a.Name,a.LaboratoryID,a.DrugID,a.PTypeID,
 		LaboratoryName=isnull(b.name,''),

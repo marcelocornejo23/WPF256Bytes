@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sto].[uspGetWarehousesStock]
 GO
 
-Create Procedure [sto].[uspGetWarehousesStock]
+Create Or Alter Procedure [sto].[uspGetWarehousesStock]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@StockID int,@ProductID int,@BatchID int,
@@ -109,7 +109,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetCrudWarehouses]
 GO
 
-Create Procedure [sto].[uspGetWarehouses]
+Create Or Alter Procedure [sto].[uspGetWarehouses]
 (
 	@UserLog varchar(20)
 )
@@ -130,7 +130,7 @@ Begin
 End	
 GO
 
-Create Procedure [sto].[uspAddCrudWarehouses]
+Create Or Alter Procedure [sto].[uspAddCrudWarehouses]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -167,7 +167,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdCrudWarehouses]
+Create Or Alter Procedure [sto].[uspUpdCrudWarehouses]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -205,7 +205,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelCrudWarehouses] 
+Create Or Alter Procedure [sto].[uspDelCrudWarehouses] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -237,7 +237,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetCrudWarehouses] 
+Create Or Alter Procedure [sto].[uspGetCrudWarehouses] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

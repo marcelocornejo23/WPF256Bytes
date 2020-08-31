@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetDocsLosses]
 GO
 
-Create Procedure [sto].[uspGetDocsLossesDetail]
+Create Or Alter Procedure [sto].[uspGetDocsLossesDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -81,7 +81,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsLossesDetail]
+Create Or Alter Procedure [sto].[uspUpdDocsLossesDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -122,7 +122,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspAddDocsLosses]
+Create Or Alter Procedure [sto].[uspAddDocsLosses]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -166,7 +166,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsLosses]
+Create Or Alter Procedure [sto].[uspUpdDocsLosses]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -214,7 +214,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelDocsLosses] 
+Create Or Alter Procedure [sto].[uspDelDocsLosses] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -246,7 +246,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetDocsLosses] 
+Create Or Alter Procedure [sto].[uspGetDocsLosses] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -285,7 +285,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActDocsLosses] 
+Create Or Alter Procedure [sto].[uspActDocsLosses] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

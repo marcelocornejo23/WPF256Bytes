@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vPriceList' and type='v')
-	DROP VIEW [pur].[vPriceList]
-GO
-
-Create View [pur].[vPriceList]
+﻿Create Or Alter View [pur].[vPriceList]
 As
 Select a.PListID,a.Name,a.Active,a.Enabled,a.ProcFile,a.Formula,
 	a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
@@ -15,11 +11,7 @@ Select a.PListID,a.Name,a.Active,a.Enabled,a.ProcFile,a.Formula,
 	Left Outer Join [pur].[Costs] d On a.CostID=d.CostID
 GO
 
-IF EXISTS(SELECT 1 from sys.views where name='vPricesList' and type='v')
-	DROP VIEW [pur].[vPricesList]
-GO
-
-Create View [pur].[vPricesList]
+Create Or Alter View [pur].[vPricesList]
 As
 Select a.*,LaboratoryName=ISNULL(b.Name,''),
 	PTypeName=ISNULL(c.Name,''),
@@ -32,11 +24,7 @@ Select a.*,LaboratoryName=ISNULL(b.Name,''),
 	Left Outer Join [pur].[Costs] e On a.CostID=e.CostID
 GO
 
-IF EXISTS(SELECT 1 from sys.views where name='vPricesListProducts' and type='v')
-	DROP VIEW [pur].[vPricesListProducts]
-GO
-
-Create View [pur].[vPricesListProducts]
+Create Or Alter View [pur].[vPricesListProducts]
 As
 Select a.DocID,a.ProductID,a.LabProdID,a.AlfaBetaID,
 	ProductName=ISNULL(b.Name,''),Detail=ISNULL(b.Detail,''),

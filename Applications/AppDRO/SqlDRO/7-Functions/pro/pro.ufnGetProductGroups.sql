@@ -1,10 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pro].[ufnGetProductGroups]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pro].[ufnGetProductGroups]
-GO
-
-Create Function [pro].[ufnGetProductGroups]
+﻿Create Or Alter Function [pro].[ufnGetProductGroups]
 (
 	@GroupID int
 )
@@ -57,15 +51,7 @@ Return
 )
 GO
 
-
-
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pro].[ufnGetProductGroupsDetail]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pro].[ufnGetProductGroupsDetail]
-GO
-
-Create Function [pro].[ufnGetProductGroupsDetail]
+Create Or Alter Function [pro].[ufnGetProductGroupsDetail]
 (
 	@GroupID int
 )

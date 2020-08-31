@@ -3,7 +3,7 @@
 	DROP PROCEDURE [log].[uspGetPackCarrierZone]
 GO
 
-Create Procedure [log].[uspGetPackCarrierZone]
+Create Or Alter Procedure [log].[uspGetPackCarrierZone]
 	(
 		@CarrierID int,
 		@ProvCode char(2),@CityID int,
@@ -49,7 +49,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetPackServiceCode]
 GO
 
-Create Procedure [log].[uspGetPackServiceCode]
+Create Or Alter Procedure [log].[uspGetPackServiceCode]
 (
 	@CarrierID int,@ShipTypeID int,
 	@ColdType int,@Urgent bit,

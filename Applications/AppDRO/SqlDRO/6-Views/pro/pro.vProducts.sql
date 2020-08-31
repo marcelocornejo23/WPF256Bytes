@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vProducts' and type='v')
-	DROP VIEW [pro].[vProducts]
-GO
-
-Create View [pro].[vProducts]
+﻿Create Or Alter View [pro].[vProducts]
 As
 	Select a.*,
 		LaboratoryName=isnull(b.name,''),

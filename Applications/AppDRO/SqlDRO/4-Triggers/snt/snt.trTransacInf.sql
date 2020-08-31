@@ -1,15 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[snt].[fiTransacInf]'))
-	Drop Trigger [snt].[fiTransacInf]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[snt].[fuTransacInf]'))
-	Drop Trigger [snt].[fuTransacInf]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[snt].[fdTransacInf]'))
-	Drop Trigger [snt].[fdTransacInf]
-GO
-
-Create Trigger [snt].[fiTransacInf] On [snt].[TransacInf] For Insert As
+﻿Create Or Alter Trigger [snt].[fiTransacInf] On [snt].[TransacInf] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -33,7 +22,7 @@ Begin
 End
 GO
 
-Create Trigger [snt].[fuTransacInf] On [snt].[TransacInf] For Update As
+Create Or Alter Trigger [snt].[fuTransacInf] On [snt].[TransacInf] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -67,7 +56,7 @@ Begin
 End
 GO
 
-Create Trigger [snt].[fdTransacInf] On [snt].[TransacInf] For Delete As
+Create Or Alter Trigger [snt].[fdTransacInf] On [snt].[TransacInf] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

@@ -1,15 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiProductBatchs]'))
-	Drop Trigger [sto].[fiProductBatchs]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdProductBatchs]'))
-	Drop Trigger [sto].[fdProductBatchs]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuProductBatchs]'))
-	Drop Trigger [sto].[fuProductBatchs]
-GO
-
-Create Trigger [sto].[fiProductBatchs] On [sto].[ProductBatchs] For Insert
+﻿Create Or Alter Trigger [sto].[fiProductBatchs] On [sto].[ProductBatchs] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -67,7 +56,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdProductBatchs] On [sto].[ProductBatchs] For Delete
+Create Or Alter Trigger [sto].[fdProductBatchs] On [sto].[ProductBatchs] For Delete
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -104,7 +93,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuProductBatchs] On [sto].[ProductBatchs] For Update
+Create Or Alter Trigger [sto].[fuProductBatchs] On [sto].[ProductBatchs] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On

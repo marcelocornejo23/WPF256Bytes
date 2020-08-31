@@ -3,7 +3,7 @@
 	DROP PROCEDURE [pur].[uspUpdCrudFacCommercialsEnt]
 GO
 
-Create Procedure [pur].[uspUpdCrudFacCommercialsEnt]
+Create Or Alter Procedure [pur].[uspUpdCrudFacCommercialsEnt]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)

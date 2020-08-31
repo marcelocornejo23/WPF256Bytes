@@ -1,12 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDopQuoteRequests' and type='v')
-	DROP VIEW [pur].[vDopQuoteRequests]
-IF EXISTS(SELECT 1 from sys.views where name='vDocQuoteRequests' and type='v')
-	DROP VIEW [pur].[vDocQuoteRequests]
-IF EXISTS(SELECT 1 from sys.views where name='vQuoteRequests' and type='v')
-	DROP VIEW [pur].[vQuoteRequests]
-GO
-
-Create View [pur].[vQuoteRequests]
+﻿Create Or Alter View [pur].[vQuoteRequests]
 As
 	Select a.docid,a.doctyp,a.stockid,a.invtypeid,a.factypeid,a.facitemid,a.docdate,
 		a.Supplierid,a.LaboratoryID,a.Priority,
@@ -23,7 +15,7 @@ As
 		Left Outer Join [alf].[Laboratories] d On a.LaboratoryID=d.LaboratoryID
 GO
 
-Create View [pur].[vDocQuoteRequests]
+Create Or Alter View [pur].[vDocQuoteRequests]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -35,7 +27,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [pur].[vDopQuoteRequests]
+Create Or Alter View [pur].[vDopQuoteRequests]
 As
 	Select a.DocID,b.ProductID
 		From [pur].[QuoteRequests] a

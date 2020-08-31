@@ -15,7 +15,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCrudServiceTypes]
 GO
 
-Create Procedure [log].[uspGetServiceTypes]
+Create Or Alter Procedure [log].[uspGetServiceTypes]
 (
 	@UserLog varchar(20)
 )
@@ -36,7 +36,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspAddCrudServiceTypes]
+Create Or Alter Procedure [log].[uspAddCrudServiceTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -74,7 +74,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdCrudServiceTypes]
+Create Or Alter Procedure [log].[uspUpdCrudServiceTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -115,7 +115,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspDelCrudServiceTypes] 
+Create Or Alter Procedure [log].[uspDelCrudServiceTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -147,7 +147,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspGetCrudServiceTypes] 
+Create Or Alter Procedure [log].[uspGetCrudServiceTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

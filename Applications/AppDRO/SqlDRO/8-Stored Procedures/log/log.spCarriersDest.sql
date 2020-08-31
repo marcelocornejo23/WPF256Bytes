@@ -3,7 +3,7 @@
 	DROP PROCEDURE [log].[uspGetCarriersDest]
 go
 
---Create Procedure [log].[uspGetCarriersDest] 
+--Create Or Alter Procedure [log].[uspGetCarriersDest] 
 --	(
 --		@LogAgentID int,@CityID int,@UserLog varchar(20)
 --	)

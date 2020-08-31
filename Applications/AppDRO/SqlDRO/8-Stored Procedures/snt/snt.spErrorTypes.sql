@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [snt].[uspGetCrudErrorTypes]
 GO
 
-Create Procedure [snt].[uspGetErrorTypes]
+Create Or Alter Procedure [snt].[uspGetErrorTypes]
 (
 	@UserLog varchar(20)
 )
@@ -42,7 +42,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspAddCrudErrorTypes]
+Create Or Alter Procedure [snt].[uspAddCrudErrorTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -81,7 +81,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspUpdCrudErrorTypes]
+Create Or Alter Procedure [snt].[uspUpdCrudErrorTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -119,7 +119,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspDelCrudErrorTypes] 
+Create Or Alter Procedure [snt].[uspDelCrudErrorTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -151,7 +151,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspGetCrudErrorTypes] 
+Create Or Alter Procedure [snt].[uspGetCrudErrorTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

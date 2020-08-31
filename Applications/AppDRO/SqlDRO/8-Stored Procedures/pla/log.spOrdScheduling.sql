@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pla].[uspGetCrudOrdScheduling]
 GO
 
-Create Procedure [pla].[uspGetOrdScheduling]
+Create Or Alter Procedure [pla].[uspGetOrdScheduling]
 (
 	@UserLog varchar(20)
 )
@@ -41,7 +41,7 @@ Begin
 End	
 GO
 
-Create Procedure [pla].[uspAddCrudOrdScheduling]
+Create Or Alter Procedure [pla].[uspAddCrudOrdScheduling]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -79,7 +79,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pla].[uspUpdCrudOrdScheduling]
+Create Or Alter Procedure [pla].[uspUpdCrudOrdScheduling]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -121,7 +121,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pla].[uspDelCrudOrdScheduling] 
+Create Or Alter Procedure [pla].[uspDelCrudOrdScheduling] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -153,7 +153,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pla].[uspActCrudOrdScheduling] 
+Create Or Alter Procedure [pla].[uspActCrudOrdScheduling] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -190,7 +190,7 @@ Return @Flag
 GO
 
 
-Create Procedure [pla].[uspGetCrudOrdScheduling] 
+Create Or Alter Procedure [pla].[uspGetCrudOrdScheduling] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

@@ -1,30 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspUpdCrudPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspUpdCrudPriceList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetCrudPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetCrudPriceList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetLaboratories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetLaboratories]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddCrudLaboratories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddCrudLaboratories]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspUpdCrudLaboratories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspUpdCrudLaboratories]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspDelCrudLaboratories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspDelCrudLaboratories]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspActCrudLaboratories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspActCrudLaboratories]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetCrudLaboratories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetCrudLaboratories]
-GO
-
-Create Procedure [alf].[uspGetCrudPriceList] 
+﻿Create Or Alter Procedure [alf].[uspGetCrudPriceList] 
 (
 		@EntityID int
 )
@@ -38,7 +12,7 @@ Begin
 End
 GO
 
-Create Procedure [alf].[uspUpdCrudPriceList]
+Create Or Alter Procedure [alf].[uspUpdCrudPriceList]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -74,7 +48,7 @@ Return @Flag
 GO
 
 
-Create Procedure [alf].[uspGetLaboratories]
+Create Or Alter Procedure [alf].[uspGetLaboratories]
 (
 	@UserLog varchar(20)
 )
@@ -96,7 +70,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudLaboratories]
+Create Or Alter Procedure [alf].[uspAddCrudLaboratories]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathPriceList varchar(50),
 		@UserLog varchar(20),
@@ -139,7 +113,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudLaboratories]
+Create Or Alter Procedure [alf].[uspUpdCrudLaboratories]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathPriceList varchar(50),
 		@UserLog varchar(20)
@@ -185,7 +159,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudLaboratories] 
+Create Or Alter Procedure [alf].[uspDelCrudLaboratories] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -217,7 +191,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspActCrudLaboratories] 
+Create Or Alter Procedure [alf].[uspActCrudLaboratories] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -253,7 +227,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudLaboratories] 
+Create Or Alter Procedure [alf].[uspGetCrudLaboratories] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

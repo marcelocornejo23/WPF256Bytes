@@ -82,7 +82,7 @@ GO
 Create Schema tmp
 GO
 
-Create Function tmp.ufnNumbers (
+Create Or Alter Function tmp.ufnNumbers (
   @fromNumber int,
   @toNumber int,
   @byStep int

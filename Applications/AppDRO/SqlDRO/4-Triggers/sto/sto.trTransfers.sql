@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdTransfers]'))
-	Drop Trigger [sto].[fdTransfers]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuTransfers]'))
-	Drop Trigger [sto].[fuTransfers]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiTransfersDetail]'))
-	Drop Trigger [sto].[fiTransfersDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdTransfersDetail]'))
-	Drop Trigger [sto].[fdTransfersDetail]
-GO
-
-Create Trigger [sto].[fdTransfers] On [sto].[Transfers] For Delete As
+﻿Create Or Alter Trigger [sto].[fdTransfers] On [sto].[Transfers] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuTransfers] On [sto].[Transfers] For Update As
+Create Or Alter Trigger [sto].[fuTransfers] On [sto].[Transfers] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiTransfersDetail] On [sto].[TransfersDetail] For Insert As
+Create Or Alter Trigger [sto].[fiTransfersDetail] On [sto].[TransfersDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -93,7 +79,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdTransfersDetail] On [sto].[TransfersDetail] For Delete As
+Create Or Alter Trigger [sto].[fdTransfersDetail] On [sto].[TransfersDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

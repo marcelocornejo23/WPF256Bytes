@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[tmp].[ufnGetWarehID]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [tmp].[ufnGetWarehID]
-GO
-Create Function [tmp].[ufnGetWarehID](@SDepID int)
+﻿Create Or Alter Function [tmp].[ufnGetWarehID](@SDepID int)
 Returns Int
 As
 Begin

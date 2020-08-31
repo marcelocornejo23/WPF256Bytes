@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetFacTypesEntPayTypeDays]
 GO
 
-Create Procedure [sal].[uspGetFacTypesEntPayTypeMethDays]
+Create Or Alter Procedure [sal].[uspGetFacTypesEntPayTypeMethDays]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -39,7 +39,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetFacTypesEntPayTypeDays]
+Create Or Alter Procedure [sal].[uspGetFacTypesEntPayTypeDays]
 (
 	@Filter int,@UserLog varchar(20)
 )

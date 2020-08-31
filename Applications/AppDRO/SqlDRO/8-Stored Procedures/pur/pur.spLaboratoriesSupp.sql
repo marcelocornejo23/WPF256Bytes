@@ -9,7 +9,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetLaboratoriesSupp]
 GO
 
-Create Procedure [pur].[uspGetLaboratoriesSupp] 
+Create Or Alter Procedure [pur].[uspGetLaboratoriesSupp] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -38,7 +38,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudLaboratoriesSupp] 
+Create Or Alter Procedure [pur].[uspGetCrudLaboratoriesSupp] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -65,7 +65,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudLaboratoriesSupp]
+Create Or Alter Procedure [pur].[uspUpdCrudLaboratoriesSupp]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)

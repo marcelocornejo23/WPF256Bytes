@@ -18,7 +18,7 @@ GO
 --Exec [stt].[uspRepSInvProdsSum] 0,0,0,0,0,0,0,0,0,0,0,0,'20191001','20191031','mc'
 --GO
 
-Create Procedure [stt].[uspRepSInvProdsSum]
+Create Or Alter Procedure [stt].[uspRepSInvProdsSum]
 (
 	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -74,7 +74,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvProdsMen]
+Create Or Alter Procedure [stt].[uspRepSInvProdsMen]
 (
 	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -155,7 +155,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvProdsWek]
+Create Or Alter Procedure [stt].[uspRepSInvProdsWek]
 (
 	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -227,7 +227,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvProdsWed]
+Create Or Alter Procedure [stt].[uspRepSInvProdsWed]
 (
 	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -301,7 +301,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvProdsDay]
+Create Or Alter Procedure [stt].[uspRepSInvProdsDay]
 (
 	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,

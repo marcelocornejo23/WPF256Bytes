@@ -8,7 +8,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION [log].[ufnGetCarrierCoverageC]
 GO
 
-Create Function [log].[ufnGetCarrierCoverageA]
+Create Or Alter Function [log].[ufnGetCarrierCoverageA]
 (
 	@CarrierID int
 )
@@ -47,7 +47,7 @@ Group By z.CustomerID
 )
 GO
 
-Create Function [log].[ufnGetCarrierCoverageC]
+Create Or Alter Function [log].[ufnGetCarrierCoverageC]
 (
 	@CarrierID int
 )
@@ -81,7 +81,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCarrierDelivery]
 GO
 
-Create Procedure [log].[uspGetCarrierDelivery]
+Create Or Alter Procedure [log].[uspGetCarrierDelivery]
 (
 	@ProvinceID int,@CityID int,@CarrierID int,
 	@SearchType int,@UserLog varchar(20)
@@ -329,7 +329,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspUpdCarrierDelivery]
+Create Or Alter Procedure [log].[uspUpdCarrierDelivery]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetail varchar(100),@UserLog varchar(20)

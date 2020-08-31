@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdCarrierZones]'))
-	Drop Trigger [log].[fdCarrierZones]
-GO
-
-Create Trigger [log].[fdCarrierZones] On [log].[CarrierZones] For Delete As
+﻿Create Or Alter Trigger [log].[fdCarrierZones] On [log].[CarrierZones] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

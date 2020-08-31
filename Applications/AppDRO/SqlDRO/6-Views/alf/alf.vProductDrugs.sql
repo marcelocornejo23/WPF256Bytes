@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vProductDrugs' and type='v')
-	DROP VIEW [alf].[vProductDrugs]
-GO
-
-Create View [alf].[vProductDrugs]
+﻿Create Or Alter View [alf].[vProductDrugs]
 As
 	Select a.PDrugID,a.DrugID,a.Power,a.MUnitID,a.DosageID,a.AMethID,
 		DrugName=ISNULL(b.Name,''),DosageName=ISNULL(c.Name,''),

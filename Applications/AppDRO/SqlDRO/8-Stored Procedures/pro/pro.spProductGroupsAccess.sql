@@ -3,7 +3,7 @@
 	DROP PROCEDURE [pro].[uspGetProductGroups]
 GO
 
-Create Procedure [pro].[uspGetProductGroups]
+Create Or Alter Procedure [pro].[uspGetProductGroups]
 (
 	@UserLog varchar(20)
 )
@@ -34,7 +34,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetRegsProductGroupsProfAccess]
 GO
 
-Create Procedure [pro].[uspGetRegsProductGroupsProfAccess] 
+Create Or Alter Procedure [pro].[uspGetRegsProductGroupsProfAccess] 
 (
 	@UserGroupID int,@UserProfileID int,
 	@SUserGroupID int,@SUserProfileID int,
@@ -65,7 +65,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdRegsProductGroupsProfAccess]
+Create Or Alter Procedure [pro].[uspUpdRegsProductGroupsProfAccess]
 (
 	@UserGroupID int,@UserProfileID int,
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -144,7 +144,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetRegsProductGroupsUserAccess]
 GO
 
-Create Procedure [pro].[uspGetRegsProductGroupsUserAccess] 
+Create Or Alter Procedure [pro].[uspGetRegsProductGroupsUserAccess] 
 (
 	@UserID int,@SUserID int,
 	@UserLog varchar(20)
@@ -189,7 +189,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdRegsProductGroupsUserAccess]
+Create Or Alter Procedure [pro].[uspUpdRegsProductGroupsUserAccess]
 (
 	@EntityID int,
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),

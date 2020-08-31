@@ -2,7 +2,7 @@
 	DROP VIEW [sal].[vWorkOrdersPen]
 GO
 
-Create View [sal].[vWorkOrdersPen]
+Create Or Alter View [sal].[vWorkOrdersPen]
 As
 	Select a.WorkID,a.FacTypeID,FacTypeName=isnull(d.Name,''),a.FacItemID,
 		l.NoteDoc,l.RemCopies,l.RemCopDif,l.InvCopies,l.InvCopDif,
@@ -39,7 +39,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetWorkOrders]
 GO
 
-Create Procedure [sal].[uspGetWorkOrders] 
+Create Or Alter Procedure [sal].[uspGetWorkOrders] 
 	(
 		@WorkID int,
 		@InvTypeID int,@CustomerID int,

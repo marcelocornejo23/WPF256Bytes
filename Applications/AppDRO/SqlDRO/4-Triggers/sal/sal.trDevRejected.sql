@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDevRejected]'))
-	Drop Trigger [sal].[fdDevRejected]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuDevRejected]'))
-	Drop Trigger [sal].[fuDevRejected]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fiDevRejectedDetail]'))
-	Drop Trigger [sal].[fiDevRejectedDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDevRejectedDetail]'))
-	Drop Trigger [sal].[fdDevRejectedDetail]
-GO
-
-Create Trigger [sal].[fdDevRejected] On [sal].[DevRejected] For Delete As
+﻿Create Or Alter Trigger [sal].[fdDevRejected] On [sal].[DevRejected] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fuDevRejected] On [sal].[DevRejected] For Update As
+Create Or Alter Trigger [sal].[fuDevRejected] On [sal].[DevRejected] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fiDevRejectedDetail] On [sal].[DevRejectedDetail] For Insert As
+Create Or Alter Trigger [sal].[fiDevRejectedDetail] On [sal].[DevRejectedDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -69,7 +55,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fdDevRejectedDetail] On [sal].[DevRejectedDetail] For Delete As
+Create Or Alter Trigger [sal].[fdDevRejectedDetail] On [sal].[DevRejectedDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

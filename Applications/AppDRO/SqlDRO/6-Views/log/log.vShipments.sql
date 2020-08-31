@@ -1,19 +1,11 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vReEntries' and type='v')
-	DROP VIEW [log].[vReEntries]
-IF EXISTS(SELECT 1 from sys.views where name='vShipmentsDetail' and type='v')
-	DROP VIEW [log].[vShipmentsDetail]
-IF EXISTS(SELECT 1 from sys.views where name='vShipments' and type='v')
-	DROP VIEW [log].[vShipments]
-GO
-
-Create View [log].[vShipmentsDetail]
+﻿Create Or Alter View [log].[vShipmentsDetail]
 As
 	Select ShipID,PackID,Boxes=count(PackCode)
 		From [log].[ShipmentsBoxes]
 		Group By ShipID,PackID
 GO
 
-Create View [log].[vShipments]
+Create Or Alter View [log].[vShipments]
 As
 Select a.ShipID,ShipDate=a.UpdDate,
 	a.DPersonID,DPersonName=isnull(d.Name,''),
@@ -34,7 +26,7 @@ Select a.ShipID,ShipDate=a.UpdDate,
 		--and c.LogAgentID=e.LogAgentID
 GO
 
-Create View [log].[vReEntries]
+Create Or Alter View [log].[vReEntries]
 As
 Select a.REntID,RenDate=a.UpdDate,
 	DPersonID=isnull(d.DPersonID,0),DPersonName=isnull(e.Name,''),

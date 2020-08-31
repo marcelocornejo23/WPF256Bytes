@@ -1,30 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspUpdTransacInf]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspUpdTransacInf]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetPendInfIC]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetPendInfIC]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetPendInfRV]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetPendInfRV]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetPendInfFV]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetPendInfFV]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetPendInfDC]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetPendInfDC]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetPendInfDV]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetPendInfDV]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetPendInfDE]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetPendInfDE]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetPendInfPE]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetPendInfPE]
-GO
-
-Create Procedure [snt].[uspGetPendInfIC]
+﻿Create Or Alter Procedure [snt].[uspGetPendInfIC]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -49,7 +23,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetPendInfRV]
+Create Or Alter Procedure [snt].[uspGetPendInfRV]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -74,7 +48,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetPendInfFV]
+Create Or Alter Procedure [snt].[uspGetPendInfFV]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -99,7 +73,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetPendInfDC]
+Create Or Alter Procedure [snt].[uspGetPendInfDC]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -124,7 +98,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetPendInfDV]
+Create Or Alter Procedure [snt].[uspGetPendInfID]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -138,7 +112,7 @@ Begin
 			b.InvLet,b.InvPto,b.InvNum,
 			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DV') a
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'ID') a
 			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
@@ -149,7 +123,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetPendInfDE]
+Create Or Alter Procedure [snt].[uspGetPendInfDE]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -174,7 +148,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetPendInfPE]
+Create Or Alter Procedure [snt].[uspGetPendInfPE]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -199,7 +173,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspUpdTransacInf]
+Create Or Alter Procedure [snt].[uspUpdTransacInf]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

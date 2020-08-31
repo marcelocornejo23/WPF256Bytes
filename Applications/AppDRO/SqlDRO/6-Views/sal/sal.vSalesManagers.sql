@@ -1,7 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vSalesManagers' and type='v')
-	DROP VIEW [sal].[vSalesManagers]
-GO
-Create View [sal].[vSalesManagers]
+﻿Create Or Alter View [sal].[vSalesManagers]
 As
 	Select SManagerID=a.UserID,Name=isnull(b.UserName,''),a.Active,a.Enabled
 		From [sal].[SalesManagers] a

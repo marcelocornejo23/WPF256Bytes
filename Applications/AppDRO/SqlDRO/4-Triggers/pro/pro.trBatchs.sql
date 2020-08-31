@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fuBatchs]'))
-	Drop Trigger [pro].[fuBatchs]
-GO
-
-Create Trigger [pro].[fuBatchs] On [pro].[Batchs] For Update
+﻿Create Or Alter Trigger [pro].[fuBatchs] On [pro].[Batchs] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On

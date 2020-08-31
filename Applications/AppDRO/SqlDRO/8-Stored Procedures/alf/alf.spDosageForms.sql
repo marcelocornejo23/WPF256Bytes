@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetDosageForms]
+﻿Create Or Alter Procedure [alf].[uspGetDosageForms]
 (
 	@UserLog varchar(20)
 )
@@ -20,7 +20,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudDosageForms]
+Create Or Alter Procedure [alf].[uspAddCrudDosageForms]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -57,7 +57,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudDosageForms]
+Create Or Alter Procedure [alf].[uspUpdCrudDosageForms]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -96,7 +96,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspActCrudDosageForms] 
+Create Or Alter Procedure [alf].[uspActCrudDosageForms] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -132,7 +132,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudDosageForms] 
+Create Or Alter Procedure [alf].[uspDelCrudDosageForms] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -164,7 +164,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudDosageForms] 
+Create Or Alter Procedure [alf].[uspGetCrudDosageForms] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

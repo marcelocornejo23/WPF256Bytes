@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sto].[uspGetDocsTransfers]
 GO
 
-Create Procedure [sto].[uspGetDocsTransfersDetail]
+Create Or Alter Procedure [sto].[uspGetDocsTransfersDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -81,7 +81,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsTransfersDetail]
+Create Or Alter Procedure [sto].[uspUpdDocsTransfersDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -122,7 +122,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspAddDocsTransfers]
+Create Or Alter Procedure [sto].[uspAddDocsTransfers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -166,7 +166,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspUpdDocsTransfers]
+Create Or Alter Procedure [sto].[uspUpdDocsTransfers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -214,7 +214,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspDelDocsTransfers] 
+Create Or Alter Procedure [sto].[uspDelDocsTransfers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -246,7 +246,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspGetDocsTransfers] 
+Create Or Alter Procedure [sto].[uspGetDocsTransfers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -285,7 +285,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sto].[uspActDocsTransfers] 
+Create Or Alter Procedure [sto].[uspActDocsTransfers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

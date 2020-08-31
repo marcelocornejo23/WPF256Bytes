@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspUpdDocsProdSerials]
 GO
 
-Create Procedure [pro].[uspGetProdSerials]
+Create Or Alter Procedure [pro].[uspGetProdSerials]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -53,7 +53,7 @@ End
 GO
 
 
-Create Procedure [pro].[uspGetCrudProdSerials] 
+Create Or Alter Procedure [pro].[uspGetCrudProdSerials] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -84,7 +84,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspAddCrudProdSerials]
+Create Or Alter Procedure [pro].[uspAddCrudProdSerials]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -127,7 +127,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudProdSerials]
+Create Or Alter Procedure [pro].[uspUpdCrudProdSerials]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -175,7 +175,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudProdSerials] 
+Create Or Alter Procedure [pro].[uspDelCrudProdSerials] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -207,7 +207,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspActCrudProdSerials] 
+Create Or Alter Procedure [pro].[uspActCrudProdSerials] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -243,7 +243,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdDocProdSerials]
+Create Or Alter Procedure [pro].[uspUpdDocProdSerials]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)

@@ -1,26 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetUserCustRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetUserCustRestrictions]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetUserCTypRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetUserCTypRestrictions]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetUserSPerRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetUserSPerRestrictions]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetUserSManRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetUserSManRestrictions]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetUserAManRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetUserAManRestrictions]
-GO
-
-Create Function [sal].[ufnGetCustomerGroups]
+﻿Create Or Alter Function [sal].[ufnGetCustomerGroups]
 (
 	@GroupID int
 )
@@ -112,13 +90,7 @@ Return
 )
 GO
 
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetUserCustRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetUserCustRestrictions]
-GO
-
-Create Function [sal].[ufnGetUserCustRestrictions]
+Create Or Alter Function [sal].[ufnGetUserCustRestrictions]
 	(
 		@UserLog varchar(20)
 	)
@@ -229,7 +201,7 @@ Return
 )
 GO
 
-Create Function [sal].[ufnGetUserCTypRestrictions]
+Create Or Alter Function [sal].[ufnGetUserCTypRestrictions]
 	(
 		@UserLog varchar(20)
 	)
@@ -257,9 +229,7 @@ Return
 )
 GO
 
-
-
-Create Function [sal].[ufnGetUserSManRestrictions]
+Create Or Alter Function [sal].[ufnGetUserSManRestrictions]
 	(
 		@UserLog varchar(20)
 	)
@@ -287,7 +257,7 @@ Return
 )
 GO
 
-Create Function [sal].[ufnGetUserAManRestrictions]
+Create Or Alter Function [sal].[ufnGetUserAManRestrictions]
 	(
 		@UserLog varchar(20)
 	)

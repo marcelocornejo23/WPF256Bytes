@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetCrudTenderTypes]
 GO
 
-Create Procedure [sal].[uspGetTenderTypes]
+Create Or Alter Procedure [sal].[uspGetTenderTypes]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspAddCrudTenderTypes]
+Create Or Alter Procedure [sal].[uspAddCrudTenderTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -77,7 +77,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudTenderTypes]
+Create Or Alter Procedure [sal].[uspUpdCrudTenderTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -115,7 +115,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspDelCrudTenderTypes] 
+Create Or Alter Procedure [sal].[uspDelCrudTenderTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -147,7 +147,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspActCrudTenderTypes] 
+Create Or Alter Procedure [sal].[uspActCrudTenderTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -183,7 +183,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspGetCrudTenderTypes] 
+Create Or Alter Procedure [sal].[uspGetCrudTenderTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

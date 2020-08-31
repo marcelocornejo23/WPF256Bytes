@@ -32,7 +32,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
     DROP PROCEDURE [pur].[uspGetDocsPricesListPFile]
 GO
 
-Create Procedure [pur].[uspGetDocsPricesListProducts]
+Create Or Alter Procedure [pur].[uspGetDocsPricesListProducts]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -69,7 +69,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsPricesListProducts]
+Create Or Alter Procedure [pur].[uspUpdDocsPricesListProducts]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -155,7 +155,7 @@ Return @Flag
 GO
 
 
-Create Procedure [pur].[uspGetDocsPricesListProds]
+Create Or Alter Procedure [pur].[uspGetDocsPricesListProds]
 (
 	@LaboratoryID int,@CostID int
 )
@@ -181,7 +181,7 @@ Select a.ProductID,ProductName=a.Name,a.Detail,a.AlfaBetaID,a.Troquel,
 		--and a.Active=1
 GO
 
-Create Procedure [pur].[uspGetDocsPricesListPFile]
+Create Or Alter Procedure [pur].[uspGetDocsPricesListPFile]
 (
 	@CostID int,@XmlPath varchar(50),@XmlCollection nvarchar(max)
 )
@@ -251,7 +251,7 @@ Begin
 End
 GO
 
-Create Procedure [pur].[uspGetPricesList]
+Create Or Alter Procedure [pur].[uspGetPricesList]
 As
 Begin
 	Select a.*
@@ -259,7 +259,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspAddDocsPricesList]
+Create Or Alter Procedure [pur].[uspAddDocsPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -308,7 +308,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsPricesList]
+Create Or Alter Procedure [pur].[uspUpdDocsPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -360,7 +360,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelDocsPricesList] 
+Create Or Alter Procedure [pur].[uspDelDocsPricesList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -392,7 +392,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetDocsPricesList] 
+Create Or Alter Procedure [pur].[uspGetDocsPricesList] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -417,7 +417,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActDocsPricesList] 
+Create Or Alter Procedure [pur].[uspActDocsPricesList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

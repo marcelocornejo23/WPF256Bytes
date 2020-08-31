@@ -19,7 +19,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [snt].[uspGetEvents]
+Create Or Alter Procedure [snt].[uspGetEvents]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspAddCrudEvents]
+Create Or Alter Procedure [snt].[uspAddCrudEvents]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -82,7 +82,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspUpdCrudEvents]
+Create Or Alter Procedure [snt].[uspUpdCrudEvents]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -123,7 +123,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspDelCrudEvents] 
+Create Or Alter Procedure [snt].[uspDelCrudEvents] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -155,7 +155,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspGetCrudEvents] 
+Create Or Alter Procedure [snt].[uspGetCrudEvents] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

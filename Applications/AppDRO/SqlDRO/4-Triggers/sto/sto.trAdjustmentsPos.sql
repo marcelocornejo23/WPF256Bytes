@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdAdjustmentsPos]'))
-	Drop Trigger [sto].[fdAdjustmentsPos]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuAdjustmentsPos]'))
-	Drop Trigger [sto].[fuAdjustmentsPos]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiAdjustmentsPosDetail]'))
-	Drop Trigger [sto].[fiAdjustmentsPosDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdAdjustmentsPosDetail]'))
-	Drop Trigger [sto].[fdAdjustmentsPosDetail]
-GO
-
-Create Trigger [sto].[fdAdjustmentsPos] On [sto].[AdjustmentsPos] For Delete As
+﻿Create Or Alter Trigger [sto].[fdAdjustmentsPos] On [sto].[AdjustmentsPos] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuAdjustmentsPos] On [sto].[AdjustmentsPos] For Update As
+Create Or Alter Trigger [sto].[fuAdjustmentsPos] On [sto].[AdjustmentsPos] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiAdjustmentsPosDetail] On [sto].[AdjustmentsPosDetail] For Insert As
+Create Or Alter Trigger [sto].[fiAdjustmentsPosDetail] On [sto].[AdjustmentsPosDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -101,7 +87,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdAdjustmentsPosDetail] On [sto].[AdjustmentsPosDetail] For Delete As
+Create Or Alter Trigger [sto].[fdAdjustmentsPosDetail] On [sto].[AdjustmentsPosDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

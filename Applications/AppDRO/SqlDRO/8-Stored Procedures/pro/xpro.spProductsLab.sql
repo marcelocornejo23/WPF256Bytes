@@ -3,7 +3,7 @@
 	DROP PROCEDURE [pur].[uspGetProductsLab]
 GO
 
-Create Procedure [pur].[uspGetProductsLab]
+Create Or Alter Procedure [pur].[uspGetProductsLab]
 	(
 		@LaboratoryID int,@SearchText varchar(100),
 		@SearchByID bit,@UserLog varchar(20)

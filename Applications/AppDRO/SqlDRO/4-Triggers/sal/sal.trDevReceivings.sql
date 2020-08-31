@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDevReceivings]'))
-	Drop Trigger [sal].[fdDevReceivings]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuDevReceivings]'))
-	Drop Trigger [sal].[fuDevReceivings]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fiDevReceivingsDetail]'))
-	Drop Trigger [sal].[fiDevReceivingsDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDevReceivingsDetail]'))
-	Drop Trigger [sal].[fdDevReceivingsDetail]
-GO
-
-Create Trigger [sal].[fdDevReceivings] On [sal].[DevReceivings] For Delete As
+﻿Create Or Alter Trigger [sal].[fdDevReceivings] On [sal].[DevReceivings] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fuDevReceivings] On [sal].[DevReceivings] For Update As
+Create Or Alter Trigger [sal].[fuDevReceivings] On [sal].[DevReceivings] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fiDevReceivingsDetail] On [sal].[DevReceivingsDetail] For Insert As
+Create Or Alter Trigger [sal].[fiDevReceivingsDetail] On [sal].[DevReceivingsDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -93,7 +79,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fdDevReceivingsDetail] On [sal].[DevReceivingsDetail] For Delete As
+Create Or Alter Trigger [sal].[fdDevReceivingsDetail] On [sal].[DevReceivingsDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

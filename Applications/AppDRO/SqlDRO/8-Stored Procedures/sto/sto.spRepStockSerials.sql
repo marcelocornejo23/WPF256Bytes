@@ -1,7 +1,7 @@
 ﻿IF EXISTS(SELECT 1 from sys.views where name='vDevolutionsSto' and type='v')
 	DROP VIEW [pur].[vDevolutionsSto]
 GO
-Create View [pur].[vDevolutionsSto]
+Create Or Alter View [pur].[vDevolutionsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
@@ -13,7 +13,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vDevOrdersSto' and type='v')
 	DROP VIEW [pur].[vDevOrdersSto]
 GO
-Create View [pur].[vDevOrdersSto]
+Create Or Alter View [pur].[vDevOrdersSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
@@ -24,7 +24,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vReceivingsSto' and type='v')
 	DROP VIEW [pur].[vReceivingsSto]
 GO
-Create View [pur].[vReceivingsSto]
+Create Or Alter View [pur].[vReceivingsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='R',DocTip='RC',DocPto=a.RemPto,DocNum=a.RemNum,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
@@ -36,7 +36,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vDevolutionsSto' and type='v')
 	DROP VIEW [sal].[vDevolutionsSto]
 GO
-Create View [sal].[vDevolutionsSto]
+Create Or Alter View [sal].[vDevolutionsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
 	DocTip=case when d.DevLet='R' then 'RV' else f.Doc end,
@@ -54,7 +54,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vDevRejectedSto' and type='v')
 	DROP VIEW [sal].[vDevRejectedSto]
 GO
-Create View [sal].[vDevRejectedSto]
+Create Or Alter View [sal].[vDevRejectedSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
 	DocTip=case when d.DevLet='R' then 'RV' else f.Doc end,
@@ -72,7 +72,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vDevReceivingsSto' and type='v')
 	DROP VIEW [sal].[vDevReceivingsSto]
 GO
-Create View [sal].[vDevReceivingsSto]
+Create Or Alter View [sal].[vDevReceivingsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
 	DocTip=case when d.DevLet='R' then 'RV' else f.Doc end,
@@ -90,7 +90,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vDispatchNotesSto' and type='v')
 	DROP VIEW [sal].[vDispatchNotesSto]
 GO
-Create View [sal].[vDispatchNotesSto]
+Create Or Alter View [sal].[vDispatchNotesSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='R',
 	DocTip='RV',DocPto=a.DocPto,DocNum=a.DocNum,
@@ -103,7 +103,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vInvoicesSto' and type='v')
 	DROP VIEW [sal].[vInvoicesSto]
 GO
-Create View [sal].[vInvoicesSto]
+Create Or Alter View [sal].[vInvoicesSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=a.DocLet,
 	DocTip='FV',DocPto=a.DocPto,DocNum=a.DocNum,
@@ -116,7 +116,7 @@ GO
 IF EXISTS(SELECT 1 from sys.views where name='vStockSerialsMov' and type='v')
 	DROP VIEW [sto].[vStockSerialsMov]
 GO
-Create View [sto].[vStockSerialsMov]
+Create Or Alter View [sto].[vStockSerialsMov]
 As
 	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,a.SerialID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
@@ -241,7 +241,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockSerialsTra]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockSerialsTra]
 GO
-Create Procedure [sto].[uspRepStockSerialsTra]
+Create Or Alter Procedure [sto].[uspRepStockSerialsTra]
 (
 	@SerialID int,
 	@UserLog varchar(20)
@@ -265,7 +265,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockSerialsPro]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockSerialsPro]
 GO
-Create Procedure [sto].[uspRepStockSerialsPro]
+Create Or Alter Procedure [sto].[uspRepStockSerialsPro]
 (
 	@ProductID int,@BatchID int,@StockID int,
 	@DateIni char(8),@DateEnd char(8),
@@ -293,7 +293,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[sto].[uspRepStockSerialsAct]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sto].[uspRepStockSerialsAct]
 GO
-Create Procedure [sto].[uspRepStockSerialsAct]
+Create Or Alter Procedure [sto].[uspRepStockSerialsAct]
 (
 	@ProductID int,@BatchID int,
 	@StockID tinyint,@WarehID tinyint,

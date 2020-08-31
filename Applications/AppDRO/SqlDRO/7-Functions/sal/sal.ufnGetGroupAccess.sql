@@ -1,13 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[sal].[ufnGetGroupAccess]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [sal].[ufnGetGroupAccess]
-GO
-
-Create Function [sal].[ufnGetGroupAccess]
-	(
-		@UserGroupID int,@UserProfileID int
-	)
+﻿Create Or Alter Function [sal].[ufnGetGroupAccess]
+(
+	@UserGroupID int,@UserProfileID int
+)
 Returns Table
 As
 Return

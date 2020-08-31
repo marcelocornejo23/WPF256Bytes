@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vBatchs' and type='v')
-	DROP VIEW [pro].[vBatchs]
-GO
-
-Create View [pro].[vBatchs]
+﻿Create Or Alter View [pro].[vBatchs]
 As
 	Select a.BatchID,a.Batch,a.Active,a.Enabled,a.VtoDate,a.ProductID,
 		ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),

@@ -16,15 +16,8 @@ CREATE TABLE [clp].[AccRel](
 ) ON [PRIMARY]
 GO
 
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuAccRelClp]'))
-	Drop Trigger [sal].[fuAccRelClp]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdAccRelClp]'))
-	Drop Trigger [sal].[fdAccRelClp]
-GO
 
-Create Trigger [sal].[fuAccRelClp] On [sal].[AccRel] For Update As
+Create Or Alter Trigger [sal].[fuAccRelClp] On [sal].[AccRel] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -53,7 +46,7 @@ End
 GO
 
 
-Create Trigger [sal].[fdAccRelClp] On [sal].[AccRel] For Delete As
+Create Or Alter Trigger [sal].[fdAccRelClp] On [sal].[AccRel] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

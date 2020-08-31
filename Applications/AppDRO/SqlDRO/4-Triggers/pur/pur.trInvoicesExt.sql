@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fiInvoicesDetail]'))
-	Drop Trigger [pur].[fiInvoicesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdInvoicesDetail]'))
-	Drop Trigger [pur].[fdInvoicesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdInvoicesExt]'))
-	Drop Trigger [pur].[fdInvoicesExt]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fuInvoicesExt]'))
-	Drop Trigger [pur].[fuInvoicesExt]
-GO
-
-Create Trigger [pur].[fdInvoicesExt] On [pur].[Invoices] For Delete As
+﻿Create Or Alter Trigger [pur].[fdInvoicesExt] On [pur].[Invoices] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fuInvoicesExt] On [pur].[Invoices] For Update As
+Create Or Alter Trigger [pur].[fuInvoicesExt] On [pur].[Invoices] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -50,7 +36,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fiInvoicesDetail] On [pur].[InvoicesDetail] For Insert As
+Create Or Alter Trigger [pur].[fiInvoicesDetail] On [pur].[InvoicesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -76,7 +62,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fdInvoicesDetail] On [pur].[InvoicesDetail] For Delete As
+Create Or Alter Trigger [pur].[fdInvoicesDetail] On [pur].[InvoicesDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

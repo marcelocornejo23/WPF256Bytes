@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspGetDocsDevolutions]
 GO
 
-Create Procedure [pur].[uspGetDocsDevolutionsDetail]
+Create Or Alter Procedure [pur].[uspGetDocsDevolutionsDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -76,7 +76,7 @@ Return @Flag
 GO
 
 
-Create Procedure [pur].[uspUpdDocsDevolutionsDetail]
+Create Or Alter Procedure [pur].[uspUpdDocsDevolutionsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -119,7 +119,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspAddDocsDevolutions]
+Create Or Alter Procedure [pur].[uspAddDocsDevolutions]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -173,7 +173,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelDocsDevolutions] 
+Create Or Alter Procedure [pur].[uspDelDocsDevolutions] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -205,7 +205,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetDocsDevolutions] 
+Create Or Alter Procedure [pur].[uspGetDocsDevolutions] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -244,7 +244,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActDocsDevolutions] 
+Create Or Alter Procedure [pur].[uspActDocsDevolutions] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@UserLog varchar(20)

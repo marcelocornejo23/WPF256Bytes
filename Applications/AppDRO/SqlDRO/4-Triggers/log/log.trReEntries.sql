@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fiReEntriesBoxes]'))
-	Drop Trigger [log].[fiReEntriesBoxes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdReEntriesBoxes]'))
-	Drop Trigger [log].[fdReEntriesBoxes]
-GO
-
-Create Trigger [log].[fiReEntriesBoxes] On [log].[ReEntriesBoxes] For Insert As
+﻿Create Or Alter Trigger [log].[fiReEntriesBoxes] On [log].[ReEntriesBoxes] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -112,7 +104,7 @@ Begin
 End
 GO
 
-Create Trigger [log].[fdReEntriesBoxes] On [log].[ReEntriesBoxes] For Delete As
+Create Or Alter Trigger [log].[fdReEntriesBoxes] On [log].[ReEntriesBoxes] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

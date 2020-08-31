@@ -1,14 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDosDevolutions' and type='v')
-	DROP VIEW [pur].[vDosDevolutions]
-IF EXISTS(SELECT 1 from sys.views where name='vDopDevolutions' and type='v')
-	DROP VIEW [pur].[vDopDevolutions]
-IF EXISTS(SELECT 1 from sys.views where name='vDocDevolutions' and type='v')
-	DROP VIEW [pur].[vDocDevolutions]
-IF EXISTS(SELECT 1 from sys.views where name='vDevolutions' and type='v')
-	DROP VIEW [pur].[vDevolutions]
-GO
-
-Create View [pur].[vDevolutions]
+﻿Create Or Alter View [pur].[vDevolutions]
 As
 	Select a.docid,a.doctyp,a.stockid,a.WarehID,a.docdate,
 		a.Supplierid,SupplierName=isnull(b.Name,''),
@@ -26,7 +16,7 @@ As
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 GO
 
-Create View [pur].[vDocDevolutions]
+Create Or Alter View [pur].[vDocDevolutions]
 As
 	Select a.*,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
@@ -38,7 +28,7 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
 
-Create View [pur].[vDopDevolutions]
+Create Or Alter View [pur].[vDopDevolutions]
 As
 	Select a.DocID,b.PackID,b.ProductID
 		From [pur].[Devolutions] a
@@ -47,7 +37,7 @@ As
 		Group By a.DocID,b.PackID,b.ProductID
 GO
 
-Create View [pur].[vDosDevolutions]
+Create Or Alter View [pur].[vDosDevolutions]
 As
 	Select a.DocID,b.PackID,b.ProductID,b.SerialID
 		From [pur].[Devolutions] a

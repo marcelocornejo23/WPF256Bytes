@@ -1,12 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vFacCommercials' and type='v')
-	DROP VIEW [sal].[vFacCommercials]
-IF EXISTS(SELECT 1 from sys.views where name='vFacComPayTypeMethDays' and type='v')
-	DROP VIEW [sal].[vFacComPayTypeMethDays]
-IF EXISTS(SELECT 1 from sys.views where name='vFacComPayTypeDays' and type='v')
-	DROP VIEW [sal].[vFacComPayTypeDays]
-GO
-
-Create View [sal].[vFacCommercials]
+﻿Create Or Alter View [sal].[vFacCommercials]
 As
 	Select a.FacComID,
 		a.PayTypeID,PayTypeName=isnull(b.Name,''),
@@ -19,7 +11,7 @@ As
 		Left Outer Join [acc].[PaymentMethods] c On a.PayMethID=c.PayMethID
 GO
 
-Create View [sal].[vFacComPayTypeMethDays]
+Create Or Alter View [sal].[vFacComPayTypeMethDays]
 As
 	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 			Right('00'+Convert(varchar(2),a.PayMethID),2)+
@@ -42,7 +34,7 @@ As
 			a.PListID,b.Name,c.Name
 GO
 
-Create View [sal].[vFacComPayTypeDays]
+Create Or Alter View [sal].[vFacComPayTypeDays]
 As
 	Select IdStr=Right('00'+Convert(varchar(2),a.PayTypeID),2)+
 		Right('000'+Convert(varchar(3),a.DaysDue),3)+
@@ -60,7 +52,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vFacTypes' and type='v')
 	DROP VIEW [sal].[vFacTypes]
 GO
 
-Create View [sal].[vFacTypes]
+Create Or Alter View [sal].[vFacTypes]
 As
 	Select a.FacTypeID,a.Name,a.Active,a.Enabled,
 		a.InvTypeID,InvTypeName=isnull(b.Name,''),
@@ -92,7 +84,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vFacTypesEnt' and type='v')
 	DROP VIEW [sal].[vFacTypesEnt]
 GO
 
-Create View [sal].[vFacTypesEnt]
+Create Or Alter View [sal].[vFacTypesEnt]
 As
 	Select a.EntityID,a.FacTypeID,a.FacItemID,
 		a.Description,a.Active,a.IsDefault,
@@ -116,7 +108,7 @@ As
 		Left Outer Join [sal].[FacCommissions] f On a.FacSalID=f.FacSalID
 GO
 
-Create View [sal].[vFacTypesDef]
+Create Or Alter View [sal].[vFacTypesDef]
 As
 	Select EntityID,FacTypeID,Description
 	From (

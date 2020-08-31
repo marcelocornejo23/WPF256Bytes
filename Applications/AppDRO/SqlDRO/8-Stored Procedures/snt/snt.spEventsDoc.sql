@@ -3,7 +3,7 @@
 	DROP PROCEDURE [snt].[uspGetEventsDoc]
 GO
 
-Create Procedure [snt].[uspGetEventsDoc]
+Create Or Alter Procedure [snt].[uspGetEventsDoc]
 (
 	@EventTypeID int,@ATypeSID int,@ATypeTID int
 )

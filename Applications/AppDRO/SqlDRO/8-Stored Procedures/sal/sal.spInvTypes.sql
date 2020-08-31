@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sal].[uspGetInvTypesCust]
 GO
 
-Create Procedure [sal].[uspGetInvTypesCust]
+Create Or Alter Procedure [sal].[uspGetInvTypesCust]
 (
 	@Filter int,@UserLog varchar(20)
 )

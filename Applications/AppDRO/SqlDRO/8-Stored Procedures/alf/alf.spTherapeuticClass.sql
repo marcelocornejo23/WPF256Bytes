@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetTherapeuticClass]
+﻿Create Or Alter Procedure [alf].[uspGetTherapeuticClass]
 (
 	@UserLog varchar(20)
 )
@@ -19,7 +19,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudTherapeuticClass]
+Create Or Alter Procedure [alf].[uspAddCrudTherapeuticClass]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -56,7 +56,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudTherapeuticClass]
+Create Or Alter Procedure [alf].[uspUpdCrudTherapeuticClass]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -94,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudTherapeuticClass] 
+Create Or Alter Procedure [alf].[uspDelCrudTherapeuticClass] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -126,7 +126,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudTherapeuticClass] 
+Create Or Alter Procedure [alf].[uspGetCrudTherapeuticClass] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

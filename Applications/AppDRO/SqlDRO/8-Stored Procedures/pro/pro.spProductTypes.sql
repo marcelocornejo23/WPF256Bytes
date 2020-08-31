@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetCrudProductTypes]
 GO
 
-Create Procedure [pro].[uspGetProductTypes]
+Create Or Alter Procedure [pro].[uspGetProductTypes]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [pro].[uspAddCrudProductTypes]
+Create Or Alter Procedure [pro].[uspAddCrudProductTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -77,7 +77,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudProductTypes]
+Create Or Alter Procedure [pro].[uspUpdCrudProductTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -115,7 +115,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudProductTypes] 
+Create Or Alter Procedure [pro].[uspDelCrudProductTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -147,7 +147,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspGetCrudProductTypes] 
+Create Or Alter Procedure [pro].[uspGetCrudProductTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -174,7 +174,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspActCrudProductTypes] 
+Create Or Alter Procedure [pro].[uspActCrudProductTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)

@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fdFacTypes]'))
-	Drop Trigger [pur].[fdFacTypes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pur].[fuFacTypes]'))
-	Drop Trigger [pur].[fuFacTypes]
-GO
-
-Create Trigger [pur].[fuFacTypes] On [pur].[FacTypes] For Update As
+﻿Create Or Alter Trigger [pur].[fuFacTypes] On [pur].[FacTypes] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +20,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fdFacTypes] On [pur].[FacTypes] For Delete As
+Create Or Alter Trigger [pur].[fdFacTypes] On [pur].[FacTypes] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

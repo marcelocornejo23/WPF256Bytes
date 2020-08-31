@@ -3,7 +3,7 @@
 	DROP PROCEDURE [sal].[uspGetSalesManagersCust]
 GO
 
-Create Procedure [sal].[uspGetSalesManagersCust]
+Create Or Alter Procedure [sal].[uspGetSalesManagersCust]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -43,7 +43,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspUpdRegsSalesManagers]
 GO
 
-Create Procedure [sal].[uspGetSalesManagers]
+Create Or Alter Procedure [sal].[uspGetSalesManagers]
 (
 	@UserLog varchar(20)
 )
@@ -67,7 +67,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetRegsSalesManagers] 
+Create Or Alter Procedure [sal].[uspGetRegsSalesManagers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -91,7 +91,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdRegsSalesManagers]
+Create Or Alter Procedure [sal].[uspUpdRegsSalesManagers]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

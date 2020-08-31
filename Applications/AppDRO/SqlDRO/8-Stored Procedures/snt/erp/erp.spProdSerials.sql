@@ -2,7 +2,7 @@
 	DROP VIEW [erp].[vProdSerials]
 GO
 
-Create View [erp].[vProdSerials]
+Create Or Alter View [erp].[vProdSerials]
 As
 Select SerialID=a.ItemID,a.Active,Enabled=1,a.PackID,a.ProductID,
 	ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
@@ -27,7 +27,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [erp].[uspGetProdSerials]
 GO
 
-Create Procedure [erp].[uspGetProdSerials]
+Create Or Alter Procedure [erp].[uspGetProdSerials]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)

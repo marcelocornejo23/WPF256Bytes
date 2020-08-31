@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspUpdCrudFacCommercialsEnt]
 GO
 
-Create Procedure [sal].[uspUpdCrudFacCommercialsEnt]
+Create Or Alter Procedure [sal].[uspUpdCrudFacCommercialsEnt]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -65,7 +65,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudFacDocumentsEnt]
+Create Or Alter Procedure [sal].[uspUpdCrudFacDocumentsEnt]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)

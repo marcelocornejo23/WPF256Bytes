@@ -5,7 +5,7 @@ IF EXISTS(SELECT 1 from sys.views where name='vTransacAnnDet' and type='v')
 IF EXISTS(SELECT 1 from sys.views where name='vTransacInfDet' and type='v')
 	DROP VIEW [erp].[vTransacInfDet]
 GO
-Create View [erp].[vTransacInfDet]
+Create Or Alter View [erp].[vTransacInfDet]
 As
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	DocPto=0,DocNum=b.DocNo,b.UpdDate as DocDate,
@@ -148,7 +148,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Where a.Doc='PE'
 GO
 
-Create View [erp].[vTransacAnnDet]
+Create Or Alter View [erp].[vTransacAnnDet]
 As
 	Select a.* From [erp].[vTransacInfDet] a
 		Left Outer Join [snt].[TransacAnn] b On a.Doc=b.Doc and a.DocID=b.DocID 

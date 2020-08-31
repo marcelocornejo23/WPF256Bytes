@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [snt].[uspGetCrudAnexos]
 GO
 
-Create Procedure [snt].[uspGetAnexos]
+Create Or Alter Procedure [snt].[uspGetAnexos]
 (
 	@UserLog varchar(20)
 )
@@ -42,7 +42,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspGetAnexoDrugs]
+Create Or Alter Procedure [snt].[uspGetAnexoDrugs]
 As
 Begin
 	Select a.AnexoID,AnexoName=a.Name,DrugName=c.Name
@@ -52,7 +52,7 @@ Begin
 End	
 GO
 
-Create Procedure [snt].[uspAddCrudAnexos]
+Create Or Alter Procedure [snt].[uspAddCrudAnexos]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -89,7 +89,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspUpdCrudAnexos]
+Create Or Alter Procedure [snt].[uspUpdCrudAnexos]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -127,7 +127,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspDelCrudAnexos] 
+Create Or Alter Procedure [snt].[uspDelCrudAnexos] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -159,7 +159,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [snt].[uspGetCrudAnexos] 
+Create Or Alter Procedure [snt].[uspGetCrudAnexos] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

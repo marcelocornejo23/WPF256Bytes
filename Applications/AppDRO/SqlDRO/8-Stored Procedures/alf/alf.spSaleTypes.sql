@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetSaleTypes]
+﻿Create Or Alter Procedure [alf].[uspGetSaleTypes]
 (
 	@UserLog varchar(20)
 )
@@ -19,7 +19,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudSaleTypes]
+Create Or Alter Procedure [alf].[uspAddCrudSaleTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -56,7 +56,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudSaleTypes]
+Create Or Alter Procedure [alf].[uspUpdCrudSaleTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -94,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudSaleTypes] 
+Create Or Alter Procedure [alf].[uspDelCrudSaleTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -126,7 +126,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudSaleTypes] 
+Create Or Alter Procedure [alf].[uspGetCrudSaleTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

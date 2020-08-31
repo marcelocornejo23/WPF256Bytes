@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fiDevOrdersCancel]'))
-	Drop Trigger [sal].[fiDevOrdersCancel]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDevOrdersCancel]'))
-	Drop Trigger [sal].[fdDevOrdersCancel]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fuDevOrdersDetail]'))
-	Drop Trigger [sal].[fuDevOrdersDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sal].[fdDevOrders]'))
-	Drop Trigger [sal].[fdDevOrders]
-GO
-
-Create Trigger [sal].[fdDevOrders] On [sal].[DevOrders] For Delete As
+﻿Create Or Alter Trigger [sal].[fdDevOrders] On [sal].[DevOrders] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -30,7 +16,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fuDevOrdersDetail] On [sal].[DevOrdersDetail] For Update As
+Create Or Alter Trigger [sal].[fuDevOrdersDetail] On [sal].[DevOrdersDetail] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -57,7 +43,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fiDevOrdersCancel] On [sal].[DevOrdersCancel] For Insert As
+Create Or Alter Trigger [sal].[fiDevOrdersCancel] On [sal].[DevOrdersCancel] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -77,7 +63,7 @@ Begin
 End
 GO
 
-Create Trigger [sal].[fdDevOrdersCancel] On [sal].[DevOrdersCancel] For Delete As
+Create Or Alter Trigger [sal].[fdDevOrdersCancel] On [sal].[DevOrdersCancel] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdCarrierCoverage]'))
-	Drop Trigger [log].[fdCarrierCoverage]
-GO
-
-Create Trigger [log].[fdCarrierCoverage] On [log].[CarrierCoverage] For Delete As
+﻿Create Or Alter Trigger [log].[fdCarrierCoverage] On [log].[CarrierCoverage] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

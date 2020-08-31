@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fuProdPacks]'))
-	Drop Trigger [pro].[fuProdPacks]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fiProdPackSerials]'))
-	Drop Trigger [pro].[fiProdPackSerials]
-GO
-
-Create Trigger [pro].[fuProdPacks] On [pro].[ProdPacks] For Update
+﻿Create Or Alter Trigger [pro].[fuProdPacks] On [pro].[ProdPacks] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -26,7 +18,7 @@ Begin
 End
 GO
 
-Create Trigger [pro].[fiProdPackSerials] On [pro].[ProdPackSerials] For Insert
+Create Or Alter Trigger [pro].[fiProdPackSerials] On [pro].[ProdPackSerials] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On

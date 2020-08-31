@@ -29,7 +29,7 @@ ALTER TABLE [pro].[ProdDrugs] ADD CONSTRAINT [DF_ProdDrugs_rowguid]
 GO
 
 
-Create View [pro].[vProdDrugs]
+Create Or Alter View [pro].[vProdDrugs]
 As
 Select DrugName=isnull(c.Name,''),DosageName=isnull(d.Name,''),
 	a.Power,MUnitName=isnull(e.Name,''),

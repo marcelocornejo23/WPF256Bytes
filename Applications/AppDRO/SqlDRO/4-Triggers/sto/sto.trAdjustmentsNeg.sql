@@ -1,27 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiAdjustmentsNegCancel]'))
-	Drop Trigger [sto].[fiAdjustmentsNegCancel]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdAdjustmentsNegCancel]'))
-	Drop Trigger [sto].[fdAdjustmentsNegCancel]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdAdjustmentsNeg]'))
-	Drop Trigger [sto].[fdAdjustmentsNeg]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuAdjustmentsNeg]'))
-	Drop Trigger [sto].[fuAdjustmentsNeg]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiAdjustmentsNegDetail]'))
-	Drop Trigger [sto].[fiAdjustmentsNegDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdAdjustmentsNegDetail]'))
-	Drop Trigger [sto].[fdAdjustmentsNegDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuAdjustmentsNegDetail]'))
-	Drop Trigger [sto].[fuAdjustmentsNegDetail]
-GO
-
-Create Trigger [sto].[fdAdjustmentsNeg] On [sto].[AdjustmentsNeg] For Delete As
+﻿Create Or Alter Trigger [sto].[fdAdjustmentsNeg] On [sto].[AdjustmentsNeg] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -39,7 +16,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuAdjustmentsNeg] On [sto].[AdjustmentsNeg] For Update As
+Create Or Alter Trigger [sto].[fuAdjustmentsNeg] On [sto].[AdjustmentsNeg] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -60,7 +37,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] For Insert As
+Create Or Alter Trigger [sto].[fiAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -104,7 +81,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] For Delete As
+Create Or Alter Trigger [sto].[fdAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -127,7 +104,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] For Update As
+Create Or Alter Trigger [sto].[fuAdjustmentsNegDetail] On [sto].[AdjustmentsNegDetail] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -152,7 +129,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiAdjustmentsNegCancel] On [sto].[AdjustmentsNegCancel] For Insert As
+Create Or Alter Trigger [sto].[fiAdjustmentsNegCancel] On [sto].[AdjustmentsNegCancel] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -175,7 +152,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdAdjustmentsNegCancel] On [sto].[AdjustmentsNegCancel] For Delete As
+Create Or Alter Trigger [sto].[fdAdjustmentsNegCancel] On [sto].[AdjustmentsNegCancel] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

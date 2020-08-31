@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vEventGroupTypes' and type='v')
-	DROP VIEW [snt].[vEventGroupTypes]
-GO
-
-Create View [snt].[vEventGroupTypes]
+﻿Create Or Alter View [snt].[vEventGroupTypes]
 As
 	Select a.EventGroupID,EventGroupName=a.Name,
 		EventTypeID=isnull(b.EventTypeID,0),

@@ -1,21 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fiPackagesDetail]'))
-	Drop Trigger [log].[fiPackagesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdPackagesDetail]'))
-	Drop Trigger [log].[fdPackagesDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fuPackagesBoxes]'))
-	Drop Trigger [log].[fuPackagesBoxes]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fiPackages]'))
-	Drop Trigger [log].[fiPackages]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[log].[fdPackages]'))
-	Drop Trigger [log].[fdPackages]
-GO
-
-Create Trigger [log].[fdPackages] On [log].[Packages] For Delete
+﻿Create Or Alter Trigger [log].[fdPackages] On [log].[Packages] For Delete
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -32,7 +15,7 @@ Begin
 End
 GO
 
-Create Trigger [log].[fiPackages] On [log].[Packages] For Insert
+Create Or Alter Trigger [log].[fiPackages] On [log].[Packages] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -55,7 +38,7 @@ Begin
 End
 GO
 
-Create Trigger [log].[fiPackagesDetail] On [log].[PackagesDetail] For Insert As
+Create Or Alter Trigger [log].[fiPackagesDetail] On [log].[PackagesDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -104,7 +87,7 @@ Begin
 End
 GO
 
-Create Trigger [log].[fdPackagesDetail] On [log].[PackagesDetail] For Delete As
+Create Or Alter Trigger [log].[fdPackagesDetail] On [log].[PackagesDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -153,7 +136,7 @@ Begin
 End
 GO
 
-Create Trigger [log].[fuPackagesBoxes] On [log].[PackagesBoxes] For Update As
+Create Or Alter Trigger [log].[fuPackagesBoxes] On [log].[PackagesBoxes] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

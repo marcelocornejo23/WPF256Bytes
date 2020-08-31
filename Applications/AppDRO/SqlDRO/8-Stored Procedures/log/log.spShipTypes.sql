@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCrudShipTypes]
 GO
 
-Create Procedure [log].[uspGetShipTypes]
+Create Or Alter Procedure [log].[uspGetShipTypes]
 (
 	@UserLog varchar(20)
 )
@@ -39,7 +39,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspAddCrudShipTypes]
+Create Or Alter Procedure [log].[uspAddCrudShipTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -76,7 +76,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspUpdCrudShipTypes]
+Create Or Alter Procedure [log].[uspUpdCrudShipTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -114,7 +114,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspDelCrudShipTypes] 
+Create Or Alter Procedure [log].[uspDelCrudShipTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -146,7 +146,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [log].[uspGetCrudShipTypes] 
+Create Or Alter Procedure [log].[uspGetCrudShipTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetCrudConservationTemps]
 GO
 
-Create Procedure [pro].[uspGetConservationTemps]
+Create Or Alter Procedure [pro].[uspGetConservationTemps]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +40,7 @@ End
 GO
 
 
-Create Procedure [pro].[uspAddCrudConservationTemps]
+Create Or Alter Procedure [pro].[uspAddCrudConservationTemps]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -77,7 +77,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudConservationTemps]
+Create Or Alter Procedure [pro].[uspUpdCrudConservationTemps]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -116,7 +116,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudConservationTemps] 
+Create Or Alter Procedure [pro].[uspDelCrudConservationTemps] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -148,7 +148,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspGetCrudConservationTemps] 
+Create Or Alter Procedure [pro].[uspGetCrudConservationTemps] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

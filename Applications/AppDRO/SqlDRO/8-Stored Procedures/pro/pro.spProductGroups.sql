@@ -21,7 +21,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pro].[uspGetCrudProductGroups]
 GO
 
-Create Procedure [pro].[uspGetCrudProductGroupsDetail] 
+Create Or Alter Procedure [pro].[uspGetCrudProductGroupsDetail] 
 (
 	@EntityID int,@UserLog varchar(20)
 )
@@ -44,7 +44,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudProductGroupsDetail]
+Create Or Alter Procedure [pro].[uspUpdCrudProductGroupsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -112,7 +112,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspAddCrudProductGroups]
+Create Or Alter Procedure [pro].[uspAddCrudProductGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathGroupsDetail varchar(100),
@@ -151,7 +151,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspUpdCrudProductGroups]
+Create Or Alter Procedure [pro].[uspUpdCrudProductGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathGroupsDetail varchar(100),
@@ -193,7 +193,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspDelCrudProductGroups] 
+Create Or Alter Procedure [pro].[uspDelCrudProductGroups] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -225,7 +225,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pro].[uspGetCrudProductGroups] 
+Create Or Alter Procedure [pro].[uspGetCrudProductGroups] 
 (
 		@Condition varchar(200),@UserLog varchar(20)
 )

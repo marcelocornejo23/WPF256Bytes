@@ -1,18 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdDestructions]'))
-	Drop Trigger [sto].[fdDestructions]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuDestructions]'))
-	Drop Trigger [sto].[fuDestructions]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiDestructionsDetail]'))
-	Drop Trigger [sto].[fiDestructionsDetail]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdDestructionsDetail]'))
-	Drop Trigger [sto].[fdDestructionsDetail]
-GO
-
-Create Trigger [sto].[fdDestructions] On [sto].[Destructions] For Delete As
+﻿Create Or Alter Trigger [sto].[fdDestructions] On [sto].[Destructions] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -28,7 +14,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuDestructions] On [sto].[Destructions] For Update As
+Create Or Alter Trigger [sto].[fuDestructions] On [sto].[Destructions] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -49,7 +35,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fiDestructionsDetail] On [sto].[DestructionsDetail] For Insert As
+Create Or Alter Trigger [sto].[fiDestructionsDetail] On [sto].[DestructionsDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -88,7 +74,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdDestructionsDetail] On [sto].[DestructionsDetail] For Delete As
+Create Or Alter Trigger [sto].[fdDestructionsDetail] On [sto].[DestructionsDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

@@ -5,7 +5,7 @@ GO
 
 --exec [sal].[uspErrAddInvoices] 1801,'68519984411212','20181229',1840,'MARCELO.CORNEJO'
 
-Create Procedure [sal].[uspErrAddInvoices]
+Create Or Alter Procedure [sal].[uspErrAddInvoices]
 (
 	 @DocNum int,@Cai char(14),@CaiExp char(8),
 	 @TmpNum int,@UserLog varchar(20)

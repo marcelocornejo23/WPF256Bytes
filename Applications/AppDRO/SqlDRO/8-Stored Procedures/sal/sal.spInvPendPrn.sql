@@ -18,7 +18,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspRepPPrnInvHeaders]
 GO
 
-Create Procedure [sal].[uspRepPPrnInvHeaders]
+Create Or Alter Procedure [sal].[uspRepPPrnInvHeaders]
 (
 	@UserLog varchar(20)
 )
@@ -60,7 +60,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepPPrnInvDesDetail]
+Create Or Alter Procedure [sal].[uspRepPPrnInvDesDetail]
 (
 	@UserLog varchar(20)
 )
@@ -82,7 +82,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepPPrnInvDesCheck]
+Create Or Alter Procedure [sal].[uspRepPPrnInvDesCheck]
 (
 	@UserLog varchar(20)
 )
@@ -104,7 +104,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepPPrnInvTaxBook]
+Create Or Alter Procedure [sal].[uspRepPPrnInvTaxBook]
 (
 	@UserLog varchar(20)
 )
@@ -126,7 +126,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepPPrnInvDesProds]
+Create Or Alter Procedure [sal].[uspRepPPrnInvDesProds]
 (
 	@UserLog varchar(20)
 )
@@ -152,7 +152,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspUpdPPrnInvoices]
+Create Or Alter Procedure [sal].[uspUpdPPrnInvoices]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

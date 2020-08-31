@@ -9,7 +9,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCarriersDispatch]
 GO
 
-Create Procedure [log].[uspGetCarriers]
+Create Or Alter Procedure [log].[uspGetCarriers]
 (
 	@UserLog varchar(20)
 )
@@ -32,7 +32,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspGetCarriersDispatch]
+Create Or Alter Procedure [log].[uspGetCarriersDispatch]
 (
 	@Filter bit, @UserLog varchar(20)
 )
@@ -68,7 +68,7 @@ Begin
 End	
 GO
 
-Create Procedure [log].[uspGetCarrierZones]
+Create Or Alter Procedure [log].[uspGetCarrierZones]
 (
 	@UserLog varchar(20)
 )

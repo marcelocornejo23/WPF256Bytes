@@ -1,24 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetMultiDrugs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspAddCrudMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspAddCrudMultiDrugs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspUpdCrudMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspUpdCrudMultiDrugs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspDelCrudMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspDelCrudMultiDrugs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspActCrudMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspActCrudMultiDrugs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[alf].[uspGetCrudMultiDrugs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [alf].[uspGetCrudMultiDrugs]
-GO
-
-Create Procedure [alf].[uspGetMultiDrugs]
+﻿Create Or Alter Procedure [alf].[uspGetMultiDrugs]
 (
 	@UserLog varchar(20)
 )
@@ -40,7 +20,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudMultiDrugs]
+Create Or Alter Procedure [alf].[uspAddCrudMultiDrugs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -77,7 +57,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudMultiDrugs]
+Create Or Alter Procedure [alf].[uspUpdCrudMultiDrugs]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -115,7 +95,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudMultiDrugs] 
+Create Or Alter Procedure [alf].[uspDelCrudMultiDrugs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -147,7 +127,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspActCrudMultiDrugs] 
+Create Or Alter Procedure [alf].[uspActCrudMultiDrugs] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -183,7 +163,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudMultiDrugs] 
+Create Or Alter Procedure [alf].[uspGetCrudMultiDrugs] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)

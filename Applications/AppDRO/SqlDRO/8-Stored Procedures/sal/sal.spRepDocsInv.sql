@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspRepDocsInvHeaders]
 GO
 
-Create Procedure [sal].[uspRepDocsInvDesProds]
+Create Or Alter Procedure [sal].[uspRepDocsInvDesProds]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -49,7 +49,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepDocsInvHeaders]
+Create Or Alter Procedure [sal].[uspRepDocsInvHeaders]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,

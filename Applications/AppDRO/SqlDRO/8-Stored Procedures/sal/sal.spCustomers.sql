@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspRepCustomersCom]
 GO
 
-Create Procedure [sal].[uspRepCustomersCom]
+Create Or Alter Procedure [sal].[uspRepCustomersCom]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID tinyint,
@@ -92,7 +92,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspRepCustomersGen]
+Create Or Alter Procedure [sal].[uspRepCustomersGen]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID tinyint,
@@ -167,7 +167,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetCrudCustomers]
 GO
 
-Create Procedure [sal].[uspGetCustomers]
+Create Or Alter Procedure [sal].[uspGetCustomers]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -217,7 +217,7 @@ Begin
 End	
 GO
 
-Create Procedure [sal].[uspGetCrudCustomers] 
+Create Or Alter Procedure [sal].[uspGetCrudCustomers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -266,7 +266,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 
-Create Procedure [sal].[uspAddCrudCustomers]
+Create Or Alter Procedure [sal].[uspAddCrudCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
@@ -351,7 +351,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudCustomers]
+Create Or Alter Procedure [sal].[uspUpdCrudCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
@@ -443,7 +443,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdDocsCustomers]
+Create Or Alter Procedure [sal].[uspUpdDocsCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
@@ -518,7 +518,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspActCrudCustomers]
 GO
 
-Create Procedure [sal].[uspDelCrudCustomers] 
+Create Or Alter Procedure [sal].[uspDelCrudCustomers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -550,7 +550,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspActCrudCustomers] 
+Create Or Alter Procedure [sal].[uspActCrudCustomers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)

@@ -1,8 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vEventsDoc' and type='v')
-	DROP VIEW [snt].[vEventsDoc]
-GO
-
-Create View [snt].[vEventsDoc]
+﻿Create Or Alter View [snt].[vEventsDoc]
 As
 	Select a.DocTyp,a.SNTInf,
 		a.EventTypeID,EventTypeName=b.name,

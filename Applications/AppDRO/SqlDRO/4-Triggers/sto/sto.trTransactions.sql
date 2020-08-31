@@ -1,15 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fiTransactions]'))
-	Drop Trigger [sto].[fiTransactions]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fdTransactions]'))
-	Drop Trigger [sto].[fdTransactions]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[sto].[fuTransactions]'))
-	Drop Trigger [sto].[fuTransactions]
-GO
-
-Create Trigger [sto].[fiTransactions] On [sto].[Transactions] For Insert
+﻿Create Or Alter Trigger [sto].[fiTransactions] On [sto].[Transactions] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -117,7 +106,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fdTransactions] On [sto].[Transactions] For Delete
+Create Or Alter Trigger [sto].[fdTransactions] On [sto].[Transactions] For Delete
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -185,7 +174,7 @@ Begin
 End
 GO
 
-Create Trigger [sto].[fuTransactions] On [sto].[Transactions] For Update
+Create Or Alter Trigger [sto].[fuTransactions] On [sto].[Transactions] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On

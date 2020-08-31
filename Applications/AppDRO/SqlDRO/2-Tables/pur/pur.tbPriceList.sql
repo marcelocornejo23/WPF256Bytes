@@ -198,7 +198,7 @@ CREATE NONCLUSTERED INDEX IX_purPriceListColumns_ID_PERIOD_COLUMNS
 GO
 
 
-Create Trigger [pur].[fiPriceList] On [pur].[PriceList] For Insert As
+Create Or Alter Trigger [pur].[fiPriceList] On [pur].[PriceList] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -217,7 +217,7 @@ Begin
 End
 GO
 
-Create Trigger [pur].[fdPriceList] On [pur].[PriceList] For Delete As
+Create Or Alter Trigger [pur].[fdPriceList] On [pur].[PriceList] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

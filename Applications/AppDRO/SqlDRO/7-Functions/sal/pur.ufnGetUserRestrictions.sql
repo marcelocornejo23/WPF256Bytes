@@ -1,21 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pur].[ufnGetUserSuppRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pur].[ufnGetUserSuppRestrictions]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pur].[ufnGetUserSTypRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pur].[ufnGetUserSTypRestrictions]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pur].[ufnGetUserInvTRestrictions]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [pur].[ufnGetUserInvTRestrictions]
-GO
-
-Create Function [pur].[ufnGetUserSuppRestrictions]
-	(
-		@UserLog varchar(20)
-	)
+﻿Create Or Alter Function [pur].[ufnGetUserSuppRestrictions]
+(
+	@UserLog varchar(20)
+)
 Returns Table
 As
 Return
@@ -72,10 +58,10 @@ Return
 )
 GO
 
-Create Function [pur].[ufnGetUserSTypRestrictions]
-	(
-		@UserLog varchar(20)
-	)
+Create Or Alter Function [pur].[ufnGetUserSTypRestrictions]
+(
+	@UserLog varchar(20)
+)
 Returns Table
 As
 Return
@@ -100,10 +86,10 @@ Return
 )
 GO
 
-Create Function [pur].[ufnGetUserInvTRestrictions]
-	(
-		@UserLog varchar(20)
-	)
+Create Or Alter Function [pur].[ufnGetUserInvTRestrictions]
+(
+	@UserLog varchar(20)
+)
 Returns Table
 As
 Return

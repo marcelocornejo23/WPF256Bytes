@@ -10,7 +10,7 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
     DROP FUNCTION  [pro].[ufnGetProductsDrg]
 GO
 
-Create Function [pro].[ufnGetProductsDrg]
+Create Or Alter Function [pro].[ufnGetProductsDrg]
 	(
 		@DrugID int,@Power varchar(20),
 		@MunitID int,@DosageID int,
@@ -50,7 +50,7 @@ Return
 	)
 GO
 
-Create Procedure [sal].[uspGetProductsDrg]
+Create Or Alter Procedure [sal].[uspGetProductsDrg]
 	(
 		@CustomerID int,@FacTypeID int,@DesID int,
 		@DrugID int,@Power varchar(20),
@@ -70,7 +70,7 @@ Begin
 End
 GO
 
-Create Procedure [pur].[uspGetProductsDrg]
+Create Or Alter Procedure [pur].[uspGetProductsDrg]
 	(
 		@SupplierID int,@FacTypeID int,@DesID int,
 		@DrugID int,@Power varchar(20),

@@ -2,7 +2,7 @@
 	DROP VIEW [log].[vCarriersDest]
 GO
 
-Create View [log].[vCarriersDest]
+Create Or Alter View [log].[vCarriersDest]
 As
 	Select a.CarrierID,a.Name,a.Active,a.Enabled,a.SignDispatchNotes,
 		a.OwnCarrier,a.DeliveryPayment,a.DCarrierZoneID,
@@ -29,7 +29,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCarriersCity]
 go
 
---Create Procedure [log].[uspGetCarriersCity] 
+--Create Or Alter Procedure [log].[uspGetCarriersCity] 
 --	(
 --		@CityID int,@UserLog varchar(20)
 --	)

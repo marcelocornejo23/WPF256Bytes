@@ -5,7 +5,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	OBJECT_ID(N'[dbo].[uspGetThemes]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [dbo].[uspGetThemes]
 GO
-Create Procedure [dbo].[uspGetThemesApp]
+Create Or Alter Procedure [dbo].[uspGetThemesApp]
 As
 Begin
 	Select ThemeID,Name,Skin,Active
@@ -13,7 +13,7 @@ Begin
 End	
 GO
 
-Create Procedure [dbo].[uspGetThemes]
+Create Or Alter Procedure [dbo].[uspGetThemes]
 (
 	@UserLog varchar(20)
 )

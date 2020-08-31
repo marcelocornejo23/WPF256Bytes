@@ -1,4 +1,4 @@
-﻿Create Procedure [alf].[uspGetControlTypes]
+﻿Create Or Alter Procedure [alf].[uspGetControlTypes]
 (
 	@UserLog varchar(20)
 )
@@ -19,7 +19,7 @@ Begin
 End	
 GO
 
-Create Procedure [alf].[uspAddCrudControlTypes]
+Create Or Alter Procedure [alf].[uspAddCrudControlTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -56,7 +56,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspUpdCrudControlTypes]
+Create Or Alter Procedure [alf].[uspUpdCrudControlTypes]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -94,7 +94,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspDelCrudControlTypes] 
+Create Or Alter Procedure [alf].[uspDelCrudControlTypes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -126,7 +126,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [alf].[uspGetCrudControlTypes] 
+Create Or Alter Procedure [alf].[uspGetCrudControlTypes] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
