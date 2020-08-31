@@ -27,7 +27,7 @@ Return
 		Where a.UpdDate>=@DateIni and a.UpdDate<DATEADD(dd,1,@DateEnd)
 			and a.DocTyp=@Doc
 			and a.SerialID>0
-			and a.SNTInf=1
+			and b.SNTInf=1
 			and a.TransNum=0 
 			and x.DocID is null
 )

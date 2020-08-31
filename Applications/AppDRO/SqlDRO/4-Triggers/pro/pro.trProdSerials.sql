@@ -1,16 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fiProdSerials]'))
-	Drop Trigger [pro].[fiProdSerials]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fuProdSerials]'))
-	Drop Trigger [pro].[fuProdSerials]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[pro].[fdProdSerials]'))
-	Drop Trigger [pro].[fdProdSerials]
-GO
-
-
-Create Trigger [pro].[fiProdSerials] On [pro].[ProdSerials] For Insert
+﻿Create Or Alter Trigger [pro].[fiProdSerials] On [pro].[ProdSerials] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -59,9 +47,9 @@ Begin
 				Where x.DocID Is Null
 				Group By i.CreDate,z.StockID,i.ProductID,i.BatchID,z.DocTyp,z.DocID,i.Doc,i.IngID
 		Insert Into [sto].[Transactions]
-			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity,SNTInf)
 			Select DateAdd(s,1,i.CreDate),i.StockID,i.WarehID,i.ProductID,
-				i.BatchID,SerialID,z.DocTyp,z.DocID,i.Doc,i.IngID,UnitItem
+				i.BatchID,SerialID,z.DocTyp,z.DocID,i.Doc,i.IngID,UnitItem,i.SNTInf
 				From Inserted i
 				Left Outer Join [sto].[SerOrders] z On z.Ing=i.Doc and z.IngID=i.IngID
 					and z.ProductID=i.ProductID and z.BatchID=i.BatchID
@@ -96,7 +84,7 @@ Begin
 End
 GO
 
-Create Trigger [pro].[fdProdSerials] On [pro].[ProdSerials] For Delete
+Create Or Alter Trigger [pro].[fdProdSerials] On [pro].[ProdSerials] For Delete
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -158,7 +146,7 @@ Begin
 End
 GO
 
-Create Trigger [pro].[fuProdSerials] On [pro].[ProdSerials] For Update
+Create Or Alter Trigger [pro].[fuProdSerials] On [pro].[ProdSerials] For Update
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -182,5 +170,8 @@ Begin
 	End Catch
 End
 GO
+
+
+
 
 

@@ -97,13 +97,13 @@ namespace EdlDRO
 
         #region DispatchCarrier
         private int _shiptypeid;
-        private bool _signdispatchnotes;
-        private bool _deliverypayment;
+        private bool? _signdispatchnotes;
+        private bool? _deliverypayment;
         private int _priority;
-        private bool _notdispatch;
+        private bool? _notdispatch;
         private int _coldtype;
-        private bool _largevolumes;
-        private bool _fixcarrier;
+        private bool? _largevolumes;
+        private bool? _fixcarrier;
         private int _carrierid;
         private int _packid;
         private int _shipid;
@@ -118,12 +118,12 @@ namespace EdlDRO
                 RaisePropertyChanged("PackCode");
             }
         }
-        public bool SignDispatchNotes
+        public bool? SignDispatchNotes
         {
             get { return _signdispatchnotes; }
             set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNote"); }
         }
-        public bool DeliveryPayment
+        public bool? DeliveryPayment
         {
             get { return _deliverypayment; }
             set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
@@ -133,7 +133,7 @@ namespace EdlDRO
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
-        public bool NotDispatch
+        public bool? NotDispatch
         {
             get { return _notdispatch; }
             set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
@@ -143,12 +143,12 @@ namespace EdlDRO
             get { return _coldtype; }
             set { _coldtype = value; RaisePropertyChanged("ColdType"); }
         }
-        public bool LargeVolumes
+        public bool? LargeVolumes
         {
             get { return _largevolumes; }
             set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
-        public bool FixCarrier
+        public bool? FixCarrier
         {
             get { return _fixcarrier; }
             set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
