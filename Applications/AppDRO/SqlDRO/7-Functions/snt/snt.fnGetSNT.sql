@@ -1,10 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[snt].[ufnGetSNTInf]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [snt].[ufnGetSNTInf]
-GO
-
-Create Function [snt].[ufnGetSNTInf]
+﻿Create or Alter Function [snt].[uspGetTransacInf]
 (
 	@DateIni char(8),@DateEnd char(8),@Doc char(2)
 )
@@ -21,14 +15,13 @@ Return
 		Left Outer Join [pro].[ProdSerials] b On a.SerialID=b.SerialID
 		Left Outer Join [pro].[Products] c On b.ProductID=c.ProductID
 		Left Outer Join [pro].[Batchs] d On b.BatchID=d.BatchID
-		Left Outer Join [snt].[TransacInf] x On a.DocTyp=x.Doc
-			and a.DocTypID=x.DocID and a.SerialID=x.SerialID
-			and x.State<>'A'
+		Left Outer Join [snt].[TransacInf] z On a.DocTyp=z.Doc 
+			and a.DocTypID=z.DocID 
+			and a.SerialID=z.SerialID
 		Where a.UpdDate>=@DateIni and a.UpdDate<DATEADD(dd,1,@DateEnd)
 			and a.DocTyp=@Doc
 			and a.SerialID>0
-			and b.SNTInf=1
-			and a.TransNum=0 
-			and x.DocID is null
+			and a.SNTInf=1
+			and z.DocID is null
 )
 GO

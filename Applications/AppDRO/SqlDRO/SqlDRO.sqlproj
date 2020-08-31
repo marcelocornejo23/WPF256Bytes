@@ -185,7 +185,6 @@
     <None Include="8-Stored Procedures\sal\sal.spErrAddInvoices.sql" />
     <None Include="0-Data Base\LinkedServer.sql" />
     <None Include="2-Tables\snt\snt.tbTransacAnn.sql" />
-    <None Include="7-Functions\snt\snt\snt.fnGetSNT.sql" />
     <None Include="8-Stored Procedures\snt\snt.spRepTransacInf.sql" />
     <None Include="6-Views\snt\erp\erp.vTransacErrSum.sql" />
     <None Include="8-Stored Procedures\snt\erp\erp.spProdSerials.sql" />
@@ -905,5 +904,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\pla\log.spOrdSchedulingDetail.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="7-Functions\snt\snt.fnGetSNT.sql" />
   </ItemGroup>
 </Project>
