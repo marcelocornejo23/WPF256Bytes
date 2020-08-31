@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdFromErpReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdFromErpReceivings]
-GO
-
-Create Procedure [pur].[uspUpdFromErpReceivings]
+﻿Create Or Alter Procedure [pur].[uspUpdFromErpReceivings]
 (
 	@UserLog varchar(20)
 )
@@ -121,12 +116,12 @@ Begin
 			Insert Into [256DRO].[pur].[ReceivingsDetail]
 				(DocID,ProductID,BatchID,WarehID,QtyRem,QtyIng,SNTInf,Serialized)
 				Select a.DocNo,b.ProductID,b.BatchID,
-					WarehID=case when c.ProductID is not null then 3 
+					WarehID=case when c.Anmat is not null then 3 
 						when d.Serialized=0 then 7 else 3 end,
 					b.QtyRem,b.QtyIng,
-					SNTInf=isnull(case when c.ProductID is not null then 1 
+					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0),
-					Serialized=isnull(case when c.ProductID is not null then 1 
+					Serialized=isnull(case when c.Anmat is not null then 1 
 						else d.Serialized end,0)
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] b On a.DocID=b.DocID
@@ -137,7 +132,7 @@ Begin
 						and b.ProductID=z.ProductID and b.BatchID=z.BatchID
 					Where z.DocID is null
 					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,
-						c.ProductID,d.SNTInf,d.Serialized,a.upddate
+						c.Anmat,d.SNTInf,d.Serialized,a.upddate
 
 			Update [256DRO].[pur].[ReceivingsDetail]
 				Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1,Retained=z.Retained

@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspUpdFromErpStoLosses]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspUpdFromErpStoLosses]
-GO
-
-Create Procedure [sto].[uspUpdFromErpStoLosses]
+﻿Create or Alter Procedure [sto].[uspUpdFromErpStoLosses]
 (
 	@UserLog varchar(20)
 )
@@ -32,7 +27,7 @@ Begin
 					a.BatchID,b.StockID,WarehID=[256SRV].[erp].[ufnGetWarehID](b.SDepID),
 					SerialID=isnull(c.ItemID,0),
 					QtyPos=case when c.ItemID Is null then a.Quantity else 1 end,
-					SNTInf=isnull(case when c.ItemID is not null then 1 
+					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)
 					From [ERPBosch].[Products].[StockPerdDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockPerd] b On a.DocID=b.DocID
@@ -46,7 +41,7 @@ Begin
 						and isnull(c.ItemID,0)=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,
-						b.SDepID,c.ItemID,a.Quantity,d.SNTInf
+						b.SDepID,c.ItemID,c.Anmat,a.Quantity,d.SNTInf
 			Update [256DRO].[sto].[Losses]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sto].[Losses] y,

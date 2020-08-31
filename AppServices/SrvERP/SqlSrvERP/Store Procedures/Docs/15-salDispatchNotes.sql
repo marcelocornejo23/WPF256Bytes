@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspUpdFromErpDispatchNotes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspUpdFromErpDispatchNotes]
-GO
-
-Create Procedure [sal].[uspUpdFromErpDispatchNotes]
+﻿Create Or Alter Procedure [sal].[uspUpdFromErpDispatchNotes]
 (
 	@UserLog varchar(20)
 )
@@ -37,10 +32,10 @@ Begin
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.BatchID,SerialID=a.ItemID,WarehID=7,
 					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,LastCost=0,
-					SNTInf=isnull(case when c.ItemID is not null then 1 
+					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)
 					From [ERPBosch].[Sales].[RemitDetails] a
-					Left Outer Join [ERPBosch].[Products].[StockItems] c On c.Doc='RV'
+					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='RV'
 						and a.DocID=c.DocID and a.ItemID=c.ItemID
 					Left Outer Join [256DRO].[pro].[Products] d On a.ProductID=d.ProductID
 					Left Outer Join [256DRO].[sal].[DispatchNotesDetail] z On a.DocID=z.DocID

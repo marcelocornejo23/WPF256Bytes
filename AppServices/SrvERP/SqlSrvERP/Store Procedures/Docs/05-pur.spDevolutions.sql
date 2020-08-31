@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdFromErpPurDevolutions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdFromErpPurDevolutions]
-GO
-
-Create Procedure [pur].[uspUpdFromErpPurDevolutions]
+﻿Create Or Alter Procedure [pur].[uspUpdFromErpPurDevolutions]
 (
 	@UserLog varchar(20)
 )
@@ -41,7 +36,7 @@ Begin
 				Select DocID=b.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.BatchID,WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),PackID=0,
 					SerialID=a.ItemID,b.StockID,CostID=0,Quantity=a.QtyDev,
-					SNTInf=isnull(case when c.ProductID is not null then 1 
+					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0),
 					OrdID=isnull(e.OrdID,0)
 					From [ERPBosch].[Purchasing].[DevolutionDetails] a
@@ -58,7 +53,7 @@ Begin
 						and a.BatchID=z.BatchID	and a.ItemID=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,a.SDepID,a.ItemID,b.StockID,
-						a.QtyDev,c.productid,d.SNTInf,b.UpdDate,e.OrdID
+						a.QtyDev,c.Anmat,d.SNTInf,b.UpdDate,e.OrdID
 			Update [256DRO].[pur].[Devolutions]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[pur].[Devolutions] y,

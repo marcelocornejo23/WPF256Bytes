@@ -1,8 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspUpdFromErpInventories]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspUpdFromErpInventories]
-GO
-Create Procedure [sto].[uspUpdFromErpInventories]
+﻿Create Or Alter Procedure [sto].[uspUpdFromErpInventories]
 (
 	@UserLog varchar(20)
 )
@@ -53,7 +49,7 @@ Begin
 					PPrice=isnull(b.UnitPrice,0),PPriceDate=b.DateValidity,
 					LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 					CreUser=b.UpdUser,CreDate=b.UpdDate
-					From [ERPBosch].[Purchasing].[ReceivingDetails] a
+					From [ERPBosch].[Products].[StockInvDetails] a
 					Left Outer Join [ERPBosch].[Products].[Products] b On a.ProductID=b.ProductID
 					Left Outer Join [256SRV].[erp].[Products] y On a.ProductID=y.ERPProductID
 					Left Outer Join [256DRO].[pro].[Products] z On a.ProductID=z.ProductID

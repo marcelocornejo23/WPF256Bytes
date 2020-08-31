@@ -69,6 +69,7 @@
     <Folder Include="Docs" />
     <Folder Include="Helpers" />
     <Folder Include="History" />
+    <Folder Include="Testing\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />

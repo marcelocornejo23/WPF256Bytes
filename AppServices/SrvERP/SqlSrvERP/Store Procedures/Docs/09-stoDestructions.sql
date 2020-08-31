@@ -41,7 +41,7 @@ Begin
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.BatchID,b.StockID,WarehID=12,SerialID=isnull(c.ItemID,0),
 					Quantity=case when c.ItemID Is null then a.Quantity else 1 end,
-					SNTInf=isnull(case when c.ProductID is not null then 1 
+					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)
 					From [ERPBosch].[Products].[StockDestDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockDest] b On a.DocID=b.DocID
@@ -55,7 +55,7 @@ Begin
 						and isnull(c.ItemID,0)=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,
-						c.ItemID,c.ProductID,a.Quantity,d.SNTInf,b.UpdDate
+						c.ItemID,c.Anmat,a.Quantity,d.SNTInf,b.UpdDate
 			Update [256DRO].[sto].[Destructions]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sto].[Destructions] y,
