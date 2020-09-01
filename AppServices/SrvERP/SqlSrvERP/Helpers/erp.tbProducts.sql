@@ -27,4 +27,13 @@ Insert Into [256SRV].[erp].[Products]
 	(ERPProductID,ProductID) Values (98803,50933)
 GO
 
-
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID)
+	Select ERPProductID=a.ProductID,b.productid
+	From [ERPBosch].[Products].[Products] a
+	Left Outer Join [256DRO].[pro].[Products] b On a.BarCode=b.BarCode and a.BarCode<>'' and b.BarCode<>''
+	Left Outer Join [256SRV].[erp].[Products] c On a.ProductID=c.ERPProductID
+	Where a.ProductID<>b.ProductID and b.ProductID is not null
+		and a.productid>60000 
+		and c.ERPProductID is null
+GO
