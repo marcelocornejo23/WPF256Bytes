@@ -131,6 +131,8 @@
     <None Include="Procesar\5-Verificar Trazabilidad.sql" />
     <None Include="Procesar\0-Verificar Productos.sql" />
     <None Include="Procesar\9-Productos Clipper.sql" />
+    <None Include="Procesar\81-ProductosAlfaBeta.sql" />
+    <None Include="Procesar\82-ProductosRelacionados.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
