@@ -373,7 +373,7 @@ namespace AppDRO
             string Remito = "";
             if (dtgParent.SelectedIndex > -1)
             {
-                if (obj.Detail[dtgParent.SelectedIndex].RemNum != 0)
+                if (obj.Detail.Count>0 && obj.Detail[dtgParent.SelectedIndex].RemNum != 0)
                 {
                     Remito = Wpf256.BaseHelper.StrZero(obj.Detail[dtgParent.SelectedIndex].RemPto, 2) + "-" +
                         Wpf256.BaseHelper.StrZero(obj.Detail[dtgParent.SelectedIndex].RemNum, 8) + " " +

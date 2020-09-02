@@ -392,6 +392,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
 				Set Gtin=b.Gtin,Serialized=1,SNTInf=1,
+					BarCode=substring(b.Gtin,2,13),
 					AlfUser=@UserLog,AlfDate=GETDATE()
 				From [pro].[Products] a,
 				(Select AlfaBetaID=a.AlfaBetaID,Gtin=case when z.AlfaBetaID is not null then '' else a.Gtin end
