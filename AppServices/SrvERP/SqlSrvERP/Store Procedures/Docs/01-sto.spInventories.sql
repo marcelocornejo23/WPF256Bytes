@@ -65,7 +65,9 @@ Begin
 			Insert Into [256DRO].[pro].[Batchs]
 				(BatchID,Batch,Active,ProductID,Gtin,BarCode,Troquel,
 					VtoDate,CreUser,CreDate)
-				Select a.BatchID,b.Batch,b.Active,b.ProductID,b.GTIN,b.BarCode,
+				Select a.BatchID,b.Batch,b.Active,
+					ProductID=[256SRV].[erp].[ufnGetProductID](b.ProductID),
+					b.GTIN,b.BarCode,
 					b.Troquel,b.VtoDate,b.CreUser,b.CreDate
 				From [ERPBosch].[Products].[StockInvDetails] a
 				Left Outer Join [256SRV].[pro].[vproBatchs] b On a.BatchID=b.BatchID
@@ -77,7 +79,8 @@ Begin
 
 			Insert Into [256DRO].[sto].[InventoriesDetail]
 				(DocID,ProductID,BatchID,WarehID,QtyInv,QtySer,SNTInf,Serialized)
-				Select DocID=b.DocNo,a.ProductID,a.BatchID,@WarehIDC,a.Quantity,0,1,1
+				Select DocID=b.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,@WarehIDC,a.Quantity,0,1,1
 					From [ERPBosch].[Products].[StockInvDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockInv] b On a.DocID=b.DocID
 					Left Outer Join [256DRO].[pro].[Products] c On a.ProductID=c.ProductID

@@ -104,8 +104,9 @@ Begin
 			Insert Into [256DRO].[pro].[Batchs]
 				(BatchID,Batch,Active,ProductID,Gtin,BarCode,Troquel,
 					VtoDate,CreUser,CreDate)
-				Select a.BatchID,b.Batch,b.Active,b.ProductID,b.GTIN,b.BarCode,
-					b.Troquel,b.VtoDate,b.CreUser,b.CreDate
+				Select a.BatchID,b.Batch,b.Active,
+					ProductID=[256SRV].[erp].[ufnGetProductID](b.ProductID),
+					b.GTIN,b.BarCode,b.Troquel,b.VtoDate,b.CreUser,b.CreDate
 				From [ERPBosch].[Purchasing].[ReceivingDetails] a
 				Left Outer Join [256SRV].[pro].[vproBatchs] b On a.BatchID=b.BatchID
 				Left Outer Join [256DRO].[pro].[Batchs] z On a.BatchID=z.BatchID
@@ -116,7 +117,8 @@ Begin
 
 			Insert Into [256DRO].[pur].[ReceivingsDetail]
 				(DocID,ProductID,BatchID,WarehID,QtyRem,QtyIng,SNTInf,Serialized)
-				Select a.DocNo,b.ProductID,b.BatchID,
+				Select a.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](b.ProductID),
+					b.BatchID,
 					WarehID=case when c.Anmat is not null then 3 
 						when d.Serialized=0 then 7 else 3 end,
 					b.QtyRem,b.QtyIng,

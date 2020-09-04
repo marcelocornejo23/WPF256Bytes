@@ -1,4 +1,4 @@
-﻿--603
+﻿--601 
 Select a.ProductID,a.Name,a.Detail,a.BarCode,Gtin=isnull(b.Gtin,''),
 	ProdIDByGtin=isnull(c.ProductID,0),
 	ProdIDByBarCode=isnull(d.ProductID,0)

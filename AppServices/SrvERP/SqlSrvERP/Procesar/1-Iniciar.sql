@@ -46,7 +46,9 @@ Delete From sto.Transfers
 Delete From sto.DesOrders
 Delete From sto.Destructions
 Delete From sto.Inventories
------Delete From sal.DispatchNotes
+--Delete From sal.DispatchNotes
+Delete From sal.WorkOrders
+Delete From sal.Orders
 Delete From sal.DevOrders
 Delete From sal.DevReceivings
 Delete From sal.Devolutions
