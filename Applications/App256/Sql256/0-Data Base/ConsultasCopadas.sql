@@ -1,4 +1,8 @@
-﻿--busca en stored procedures and function
+﻿-- crea otra tabla
+select * into [tmp].[Products] from pro.Products
+
+
+--busca en stored procedures and function
 SELECT ROUTINE_NAME, ROUTINE_DEFINITION,ROUTINE_TYPE
     FROM INFORMATION_SCHEMA.ROUTINES 
     WHERE ROUTINE_DEFINITION LIKE '%ExpDate%' 
