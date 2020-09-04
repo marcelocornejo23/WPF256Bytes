@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'DispatchNotesDetail' AND TABLE_SCHEMA = 'pur')
 	BEGIN
 		ALTER TABLE [pur].[DispatchNotesDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[DispatchNotesDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DispatchNotes' AND TABLE_SCHEMA = 'pur')
 	BEGIN
 		ALTER TABLE [pur].[DispatchNotes] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[DispatchNotes]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -24,6 +22,13 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'purDispatchNotes' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[purDispatchNotes]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DispatchNotesDetail' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[DispatchNotesDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DispatchNotes' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[DispatchNotes]
 GO
 
 CREATE TABLE [pur].[DispatchNotes](
@@ -65,21 +70,6 @@ ALTER TABLE [pur].[DispatchNotes] ADD CONSTRAINT [DF_DispatchNotes_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[DispatchNotes]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [pur].[DispatchNotes]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purDispatchNotes))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_purDispatchNotes_ID_PERIOD_COLUMNS   
-   ON his.purDispatchNotes (ValidFrom, ValidTo, DocID);   
-GO
-
 CREATE TABLE [pur].[DispatchNotesDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[IngID] [gen].[DocID] NOT NULL,
@@ -101,6 +91,23 @@ GO
 
 Alter TABLE [pur].[DispatchNotesDetail] ADD CONSTRAINT [DF_DispatchNotesDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+
+--HISTORY
+ALTER TABLE [pur].[DispatchNotes]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [pur].[DispatchNotes]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purDispatchNotes))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_purDispatchNotes_ID_PERIOD_COLUMNS   
+   ON his.purDispatchNotes (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [pur].[DispatchNotesDetail]

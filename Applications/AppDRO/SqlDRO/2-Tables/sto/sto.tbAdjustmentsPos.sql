@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AdjustmentsPosDetail' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[AdjustmentsPosDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[AdjustmentsPosDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'AdjustmentsPos' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[AdjustmentsPos] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[AdjustmentsPos]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -24,6 +22,14 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'stoAdjustmentsPos' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[stoAdjustmentsPos]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'AdjustmentsPosDetail' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[AdjustmentsPosDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'AdjustmentsPos' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[AdjustmentsPos]
 GO
 
 CREATE TABLE [sto].[AdjustmentsPos](
@@ -58,20 +64,6 @@ ALTER TABLE [sto].[AdjustmentsPos] ADD CONSTRAINT [DF_AdjustmentsPos_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[AdjustmentsPos]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[AdjustmentsPos]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoAdjustmentsPos))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoAdjustmentsPos_ID_PERIOD_COLUMNS   
-   ON his.stoAdjustmentsPos (ValidFrom, ValidTo, DocID);   
-GO 
 
 CREATE TABLE [sto].[AdjustmentsPosDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -98,6 +90,21 @@ GO
 Alter TABLE [sto].[AdjustmentsPosDetail] ADD CONSTRAINT [DF_AdjustmentsPosDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
+
+ALTER TABLE [sto].[AdjustmentsPos]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[AdjustmentsPos]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoAdjustmentsPos))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoAdjustmentsPos_ID_PERIOD_COLUMNS   
+   ON his.stoAdjustmentsPos (ValidFrom, ValidTo, DocID);   
+GO 
 
 ALTER TABLE [sto].[AdjustmentsPosDetail]
    ADD   

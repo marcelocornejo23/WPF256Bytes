@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'LossesDetail' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[LossesDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[LossesDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Losses' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[Losses] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[Losses]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -24,6 +22,13 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'stoLosses' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[stoLosses]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'LossesDetail' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[LossesDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Losses' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[Losses]
 GO
 
 CREATE TABLE [sto].[Losses](
@@ -58,21 +63,6 @@ ALTER TABLE [sto].[Losses] ADD CONSTRAINT [DF_Losses_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[Losses]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[Losses]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoLosses))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoLosses_ID_PERIOD_COLUMNS   
-   ON his.stoLosses (ValidFrom, ValidTo, DocID);   
-GO
-
 CREATE TABLE [sto].[LossesDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
@@ -98,6 +88,22 @@ GO
 
 Alter TABLE [sto].[LossesDetail] ADD CONSTRAINT [DF_LossesDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+--HISTORY
+ALTER TABLE [sto].[Losses]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[Losses]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoLosses))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoLosses_ID_PERIOD_COLUMNS   
+   ON his.stoLosses (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [sto].[LossesDetail]

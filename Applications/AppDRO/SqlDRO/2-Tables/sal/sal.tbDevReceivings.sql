@@ -67,21 +67,6 @@ ALTER TABLE [sal].[DevReceivings] ADD CONSTRAINT [DF_DevReceivings_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sal].[DevReceivings]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sal].[DevReceivings]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevReceivings))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_salDevReceivings_ID_PERIOD_COLUMNS   
-   ON his.salDevReceivings (ValidFrom, ValidTo, DocID);   
-GO
-
 
 CREATE TABLE [sal].[DevReceivingsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -111,6 +96,21 @@ Alter TABLE [sal].[DevReceivingsDetail] ADD CONSTRAINT [DF_DevReceivingsDetail_r
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
+
+ALTER TABLE [sal].[DevReceivings]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sal].[DevReceivings]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevReceivings))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_salDevReceivings_ID_PERIOD_COLUMNS   
+   ON his.salDevReceivings (ValidFrom, ValidTo, DocID);   
+GO
 
 ALTER TABLE [sal].[DevReceivingsDetail]
    ADD   

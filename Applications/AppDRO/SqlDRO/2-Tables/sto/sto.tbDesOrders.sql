@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'DesOrdersDetail' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[DesOrdersDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[DesOrdersDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DesOrders' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[DesOrders] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[DesOrders]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -25,6 +23,15 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'stoDesOrders' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[stoDesOrders]
 GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DesOrdersDetail' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[DesOrdersDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DesOrders' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[DesOrders]
+GO
+
 
 CREATE TABLE [sto].[DesOrders](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
@@ -59,21 +66,6 @@ ALTER TABLE [sto].[DesOrders] ADD CONSTRAINT [DF_DesOrders_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[DesOrders]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[DesOrders]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoDesOrders))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoDesOrders_ID_PERIOD_COLUMNS   
-   ON his.stoDesOrders (ValidFrom, ValidTo, DocID);   
-GO
-
 CREATE TABLE [sto].[DesOrdersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
@@ -100,6 +92,22 @@ GO
 
 Alter TABLE [sto].[DesOrdersDetail] ADD CONSTRAINT [DF_DesOrdersDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+
+ALTER TABLE [sto].[DesOrders]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[DesOrders]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoDesOrders))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoDesOrders_ID_PERIOD_COLUMNS   
+   ON his.stoDesOrders (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [sto].[DesOrdersDetail]

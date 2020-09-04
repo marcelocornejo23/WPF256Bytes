@@ -12,19 +12,16 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AdjustmentsNegCancel' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[AdjustmentsNegCancel] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[AdjustmentsNegCancel]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'AdjustmentsNegDetail' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[AdjustmentsNegDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[AdjustmentsNegDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'AdjustmentsNeg' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[AdjustmentsNeg] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[AdjustmentsNeg]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -36,6 +33,17 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'stoAdjustmentsNeg' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[stoAdjustmentsNeg]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'AdjustmentsNegCancel' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[AdjustmentsNegCancel]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'AdjustmentsNegDetail' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[AdjustmentsNegDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'AdjustmentsNeg' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[AdjustmentsNeg]
 GO
 
 CREATE TABLE [sto].[AdjustmentsNeg](
@@ -70,21 +78,6 @@ ALTER TABLE [sto].[AdjustmentsNeg] ADD CONSTRAINT [DF_AdjustmentsNeg_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[AdjustmentsNeg]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[AdjustmentsNeg]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoAdjustmentsNeg))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoAdjustmentsNeg_ID_PERIOD_COLUMNS   
-   ON his.stoAdjustmentsNeg (ValidFrom, ValidTo, DocID);   
-GO 
-
 CREATE TABLE [sto].[AdjustmentsNegDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
@@ -112,20 +105,6 @@ Alter TABLE [sto].[AdjustmentsNegDetail] ADD CONSTRAINT [DF_AdjustmentsNegDetail
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[AdjustmentsNegDetail]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[AdjustmentsNegDetail]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoAdjustmentsNegDetail))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoAdjustmentsNegDetail_ID_PERIOD_COLUMNS   
-   ON his.stoAdjustmentsNegDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
-GO 
 
 CREATE TABLE [sto].[AdjustmentsNegCancel](
 	[OrdID] [gen].[DocID] NOT NULL,
@@ -151,6 +130,38 @@ GO
 
 Alter TABLE [sto].[AdjustmentsNegCancel] ADD CONSTRAINT [DF_AdjustmentsNegCancel_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+
+--HISTORY
+ALTER TABLE [sto].[AdjustmentsNeg]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[AdjustmentsNeg]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoAdjustmentsNeg))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoAdjustmentsNeg_ID_PERIOD_COLUMNS   
+   ON his.stoAdjustmentsNeg (ValidFrom, ValidTo, DocID);   
+GO 
+
+ALTER TABLE [sto].[AdjustmentsNegDetail]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[AdjustmentsNegDetail]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoAdjustmentsNegDetail))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoAdjustmentsNegDetail_ID_PERIOD_COLUMNS   
+   ON his.stoAdjustmentsNegDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
 GO
 
 ALTER TABLE [sto].[AdjustmentsNegCancel]

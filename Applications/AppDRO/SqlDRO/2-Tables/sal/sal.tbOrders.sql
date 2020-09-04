@@ -15,13 +15,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'OrdersDetail' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[OrdersDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[OrdersDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Orders' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[Orders] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[Orders]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -31,6 +29,14 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'salOrders' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[salOrders]
 GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'OrdersDetail' AND TABLE_SCHEMA = 'sal')
+    DROP TABLE  [sal].[OrdersDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Orders' AND TABLE_SCHEMA = 'sal')
+    DROP TABLE  [sal].[Orders]
+GO
+
 
 CREATE TABLE [sal].[Orders](
 	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
@@ -94,20 +100,6 @@ ALTER TABLE [sal].[Orders] ADD CONSTRAINT [DF_Orders_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sal].[Orders]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sal].[Orders]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salOrders))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_salOrders_ID_PERIOD_COLUMNS   
-   ON his.salOrders (ValidFrom, ValidTo, DocID);   
-GO
 
 CREATE TABLE [sal].[OrdersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -141,20 +133,6 @@ Alter TABLE [sal].[OrdersDetail] ADD CONSTRAINT [DF_OrdersDetail_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sal].[OrdersDetail]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sal].[OrdersDetail]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salOrdersDetail))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_salOrdersDetail_ID_PERIOD_COLUMNS   
-   ON his.salOrdersDetail (ValidFrom, ValidTo, DocID, ProductID);   
-GO
 
 CREATE TABLE [sal].[OrdersReserve](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -197,4 +175,36 @@ GO
 
 Alter TABLE [sal].[OrdersProcess] ADD CONSTRAINT [DF_OrdersProcess_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+
+--HISTORY
+ALTER TABLE [sal].[Orders]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sal].[Orders]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salOrders))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_salOrders_ID_PERIOD_COLUMNS   
+   ON his.salOrders (ValidFrom, ValidTo, DocID);   
+GO
+
+ALTER TABLE [sal].[OrdersDetail]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sal].[OrdersDetail]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salOrdersDetail))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_salOrdersDetail_ID_PERIOD_COLUMNS   
+   ON his.salOrdersDetail (ValidFrom, ValidTo, DocID, ProductID);   
 GO

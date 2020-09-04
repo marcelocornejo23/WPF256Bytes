@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'ReceivingsDetail' AND TABLE_SCHEMA = 'pur')
 	BEGIN
 		ALTER TABLE [pur].[ReceivingsDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[ReceivingsDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Receivings' AND TABLE_SCHEMA = 'pur')
 	BEGIN
 		ALTER TABLE [pur].[Receivings] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[Receivings]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -24,6 +22,13 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'purReceivings' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[purReceivings]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'ReceivingsDetail' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[ReceivingsDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Receivings' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[Receivings]
 GO
 
 CREATE TABLE [pur].[Receivings](
@@ -73,21 +78,6 @@ ALTER TABLE [pur].[Receivings] ADD CONSTRAINT [DF_Receivings_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[Receivings]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [pur].[Receivings]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purReceivings))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_purReceivings_ID_PERIOD_COLUMNS   
-   ON his.purReceivings (ValidFrom, ValidTo, DocID);   
-GO
-
 CREATE TABLE [pur].[ReceivingsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
@@ -120,6 +110,23 @@ GO
 
 Alter TABLE [pur].[ReceivingsDetail] ADD CONSTRAINT [DF_ReceivingsDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+
+--HISTORY
+ALTER TABLE [pur].[Receivings]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [pur].[Receivings]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purReceivings))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_purReceivings_ID_PERIOD_COLUMNS   
+   ON his.purReceivings (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [pur].[ReceivingsDetail]

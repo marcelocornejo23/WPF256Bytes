@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'TransfersDetail' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[TransfersDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[TransfersDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Transfers' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[Transfers] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[Transfers]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -24,6 +22,13 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'stoTransfers' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[stoTransfers]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'TransfersDetail' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[TransfersDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Transfers' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[Transfers]
 GO
 
 CREATE TABLE [sto].[Transfers](
@@ -58,20 +63,6 @@ ALTER TABLE [sto].[Transfers] ADD CONSTRAINT [DF_Transfers_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[Transfers]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[Transfers]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoTransfers))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoTransfers_ID_PERIOD_COLUMNS   
-   ON his.stoTransfers (ValidFrom, ValidTo, DocID);   
-GO
 
 CREATE TABLE [sto].[TransfersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -97,6 +88,22 @@ GO
 
 Alter TABLE [sto].[TransfersDetail] ADD CONSTRAINT [DF_TransfersDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+--HISTORY
+ALTER TABLE [sto].[Transfers]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[Transfers]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoTransfers))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoTransfers_ID_PERIOD_COLUMNS   
+   ON his.stoTransfers (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [sto].[TransfersDetail]

@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'DestructionsDetail' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[DestructionsDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[DestructionsDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Destructions' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[Destructions] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[Destructions]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -24,6 +22,13 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'stoDestructions' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[stoDestructions]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DestructionsDetail' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[DestructionsDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Destructions' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[Destructions]
 GO
 
 CREATE TABLE [sto].[Destructions](
@@ -76,20 +81,6 @@ ALTER TABLE [sto].[Destructions] ADD CONSTRAINT [DF_Destructions_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[Destructions]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[Destructions]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoDestructions))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoDestructions_ID_PERIOD_COLUMNS   
-   ON his.stoDestructions (ValidFrom, ValidTo, DocID);   
-GO 
 
 CREATE TABLE [sto].[DestructionsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -117,6 +108,22 @@ GO
 Alter TABLE [sto].[DestructionsDetail] ADD CONSTRAINT [DF_DestructionsDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
+
+--HISTORY
+ALTER TABLE [sto].[Destructions]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[Destructions]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoDestructions))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoDestructions_ID_PERIOD_COLUMNS   
+   ON his.stoDestructions (ValidFrom, ValidTo, DocID);   
+GO 
 
 ALTER TABLE [sto].[DestructionsDetail]
    ADD   

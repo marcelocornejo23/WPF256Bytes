@@ -84,20 +84,6 @@ ALTER TABLE [sal].[DevRejected] ADD CONSTRAINT [DF_DevRejected_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sal].[DevRejected]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sal].[DevRejected]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevRejected))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_salDevRejected_ID_PERIOD_COLUMNS   
-   ON his.salDevRejected (ValidFrom, ValidTo, DocID);   
-GO
 
 CREATE TABLE [sal].[DevRejectedDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -121,6 +107,22 @@ GO
 
 Alter TABLE [sal].[DevRejectedDetail] ADD CONSTRAINT [DF_DevRejectedDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+--HISTORY
+ALTER TABLE [sal].[DevRejected]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sal].[DevRejected]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevRejected))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_salDevRejected_ID_PERIOD_COLUMNS   
+   ON his.salDevRejected (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [sal].[DevRejectedDetail]

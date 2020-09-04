@@ -9,14 +9,19 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'DevolutionsDetail' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[DevolutionsDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[DevolutionsDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Devolutions' AND TABLE_SCHEMA = 'sal')
 	BEGIN
 		ALTER TABLE [sal].[Devolutions] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sal].[Devolutions]
 	END
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DevolutionsDetail' AND TABLE_SCHEMA = 'sal')
+    DROP TABLE  [sal].[DevolutionsDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Devolutions' AND TABLE_SCHEMA = 'sal')
+    DROP TABLE  [sal].[Devolutions]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DevolutionsDetail' AND TABLE_SCHEMA = 'sal')
@@ -62,20 +67,6 @@ ALTER TABLE [sal].[Devolutions] ADD CONSTRAINT [DF_Devolutions_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sal].[Devolutions]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sal].[Devolutions]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevolutions))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_salDevolutions_ID_PERIOD_COLUMNS   
-   ON his.salDevolutions (ValidFrom, ValidTo, DocID);   
-GO
 
 CREATE TABLE [sal].[DevolutionsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -103,6 +94,23 @@ GO
 
 Alter TABLE [sal].[DevolutionsDetail] ADD CONSTRAINT [DF_DevolutionsDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+
+--HISTORY
+ALTER TABLE [sal].[Devolutions]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sal].[Devolutions]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevolutions))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_salDevolutions_ID_PERIOD_COLUMNS   
+   ON his.salDevolutions (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [sal].[DevolutionsDetail]

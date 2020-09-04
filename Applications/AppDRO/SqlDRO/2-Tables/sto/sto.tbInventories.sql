@@ -9,13 +9,11 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'InventoriesDetail' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[InventoriesDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[InventoriesDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'Inventories' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[Inventories] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[Inventories]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -24,6 +22,13 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'stoInventories' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[stoInventories]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'InventoriesDetail' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[InventoriesDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'Inventories' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[Inventories]
 GO
 
 CREATE TABLE [sto].[Inventories](
@@ -57,21 +62,6 @@ ALTER TABLE [sto].[Inventories] ADD CONSTRAINT [DF_Inventories_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sto].[Inventories]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sto].[Inventories]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoInventories))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_stoInventories_ID_PERIOD_COLUMNS   
-   ON his.stoInventories (ValidFrom, ValidTo, DocID);   
-GO 
-
 CREATE TABLE [sto].[InventoriesDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
@@ -103,6 +93,23 @@ GO
 Alter TABLE [sto].[InventoriesDetail] ADD CONSTRAINT [DF_InventoriesDetail_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
+
+
+--HISTORY
+ALTER TABLE [sto].[Inventories]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sto].[Inventories]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoInventories))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_stoInventories_ID_PERIOD_COLUMNS   
+   ON his.stoInventories (ValidFrom, ValidTo, DocID);   
+GO 
 
 ALTER TABLE [sto].[InventoriesDetail]
    ADD   

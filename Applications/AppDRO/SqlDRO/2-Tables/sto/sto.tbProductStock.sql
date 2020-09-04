@@ -6,7 +6,6 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'ProductStock' AND TABLE_SCHEMA = 'sto')
 	BEGIN
 		ALTER TABLE [sto].[ProductStock] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [sto].[ProductStock]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 

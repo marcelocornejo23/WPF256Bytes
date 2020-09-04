@@ -12,19 +12,16 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'DevOrdersCancel' AND TABLE_SCHEMA = 'pur')
 	BEGIN
 		ALTER TABLE [pur].[DevOrdersCancel] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[DevOrdersCancel]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DevOrdersDetail' AND TABLE_SCHEMA = 'pur')
 	BEGIN
 		ALTER TABLE [pur].[DevOrdersDetail] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[DevOrdersDetail]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'DevOrders' AND TABLE_SCHEMA = 'pur')
 	BEGIN
 		ALTER TABLE [pur].[DevOrders] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[DevOrders]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -36,6 +33,16 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'purDevOrders' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[purDevOrders]
+GO
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DevOrdersCancel' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[DevOrdersCancel]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DevOrdersDetail' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[DevOrdersDetail]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'DevOrders' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[DevOrders]
 GO
 
 CREATE TABLE [pur].[DevOrders](
@@ -75,21 +82,6 @@ ALTER TABLE [pur].[DevOrders] ADD CONSTRAINT [DF_DevOrders_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[DevOrders]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [pur].[DevOrders]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purDevOrders))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_purDevOrders_ID_PERIOD_COLUMNS   
-   ON his.purDevOrders (ValidFrom, ValidTo, DocID);   
-GO
-
 CREATE TABLE [pur].[DevOrdersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
@@ -117,21 +109,6 @@ Alter TABLE [pur].[DevOrdersDetail] ADD CONSTRAINT [DF_DevOrdersDetail_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[DevOrdersDetail]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [pur].[DevOrdersDetail]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purDevOrdersDetail))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_purDevOrdersDetail_ID_PERIOD_COLUMNS   
-   ON his.purDevOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
-GO
-
 CREATE TABLE [pur].[DevOrdersCancel](
 	[OrdID] [gen].[DocID] NOT NULL,
 	[Doc] [gen].[Doc] NOT NULL,
@@ -155,6 +132,38 @@ GO
 
 Alter TABLE [pur].[DevOrdersCancel] ADD CONSTRAINT [DF_DevOrdersCancel_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+
+--HISTORY
+ALTER TABLE [pur].[DevOrders]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [pur].[DevOrders]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purDevOrders))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_purDevOrders_ID_PERIOD_COLUMNS   
+   ON his.purDevOrders (ValidFrom, ValidTo, DocID);   
+GO
+
+ALTER TABLE [pur].[DevOrdersDetail]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [pur].[DevOrdersDetail]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purDevOrdersDetail))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_purDevOrdersDetail_ID_PERIOD_COLUMNS   
+   ON his.purDevOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
 GO
 
 ALTER TABLE [pur].[DevOrdersCancel]

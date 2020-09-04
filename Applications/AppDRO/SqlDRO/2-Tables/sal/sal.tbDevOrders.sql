@@ -85,21 +85,6 @@ ALTER TABLE [sal].[DevOrders] ADD CONSTRAINT [DF_DevOrders_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sal].[DevOrders]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sal].[DevOrders]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevOrders))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_salDevOrders_ID_PERIOD_COLUMNS   
-   ON his.salDevOrders (ValidFrom, ValidTo, DocID);   
-GO
-
 
 CREATE TABLE [sal].[DevOrdersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
@@ -128,21 +113,6 @@ Alter TABLE [sal].[DevOrdersDetail] ADD CONSTRAINT [DF_DevOrdersDetail_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [sal].[DevOrdersDetail]
-   ADD   
-    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
-   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
-   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
-GO
-  
-ALTER TABLE [sal].[DevOrdersDetail]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevOrdersDetail))   
-GO
-
-CREATE NONCLUSTERED INDEX IX_salDevOrdersDetail_ID_PERIOD_COLUMNS   
-   ON his.salDevOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, SerialID);   
-GO
-
 CREATE TABLE [sal].[DevOrdersCancel](
 	[OrdID] [gen].[DocID] NOT NULL,
 	[Doc] [gen].[Doc] NOT NULL,
@@ -168,6 +138,37 @@ GO
 
 Alter TABLE [sal].[DevOrdersCancel] ADD CONSTRAINT [DF_DevOrdersCancel_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
+GO
+
+--HISTORY
+ALTER TABLE [sal].[DevOrdersDetail]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sal].[DevOrdersDetail]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevOrdersDetail))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_salDevOrdersDetail_ID_PERIOD_COLUMNS   
+   ON his.salDevOrdersDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, SerialID);   
+GO
+
+ALTER TABLE [sal].[DevOrders]
+   ADD   
+    [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
+   ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
+   ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
+GO
+  
+ALTER TABLE [sal].[DevOrders]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.salDevOrders))   
+GO
+
+CREATE NONCLUSTERED INDEX IX_salDevOrders_ID_PERIOD_COLUMNS   
+   ON his.salDevOrders (ValidFrom, ValidTo, DocID);   
 GO
 
 ALTER TABLE [sal].[DevOrdersCancel]
