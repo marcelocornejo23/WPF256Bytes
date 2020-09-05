@@ -9,11 +9,11 @@ As
 		Gtin=case when SUBSTRING(b.TraceCode,1,2)='01' then SUBSTRING(b.TraceCode,3,14) else d.gtin end,
 		SerialNum=case when substring(b.TraceCode,1,3)='414' then 
 				substring(b.TraceCode,4,13)+SUBSTRING(b.TraceCode,19,7) else SUBSTRING(b.TraceCode,19,20) end,z.TransNo
-		From [sto].[Transactions] a
-		Left Outer Join [pro].[ProdSerials] b On a.SerialID=b.SerialID
-		Left Outer Join [pro].[Products] c On b.ProductID=c.ProductID
-		Left Outer Join [pro].[Batchs] d On b.BatchID=d.BatchID
-		Left Outer Join [erp].[vAnmatTransc] z On 
+		From [256DRO].[sto].[Transactions] a
+		Left Outer Join [256DRO].[pro].[ProdSerials] b On a.SerialID=b.SerialID
+		Left Outer Join [256DRO].[pro].[Products] c On b.ProductID=c.ProductID
+		Left Outer Join [256DRO].[pro].[Batchs] d On b.BatchID=d.BatchID
+		Left Outer Join [256SRV].[erp].[vAnmatTransc] z On 
 			a.DocTyp=z.Doc and a.DocTypID=z.DocTypID 
 			and a.SerialID=z.ItemID
 			and z.State<>'A' 

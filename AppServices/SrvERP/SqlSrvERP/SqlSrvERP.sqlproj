@@ -130,10 +130,10 @@
     <None Include="Helpers\snt.spGetTransacInf.sql" />
     <None Include="Procesar\5-Verificar Trazabilidad.sql" />
     <None Include="Procesar\0-Verificar Productos.sql" />
-    <None Include="Procesar\9-Productos Clipper.sql" />
+    <None Include="Procesar\84-Productos Clipper.sql" />
     <None Include="Procesar\81-ProductosAlfaBeta.sql" />
     <None Include="Procesar\82-ProductosRelacionados.sql" />
-    <None Include="Procesar\83-DosaseForms-Certificates.sql" />
+    <None Include="Procesar\89-DosaseForms-Certificates.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
@@ -162,5 +162,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Helpers\pro.vproBatchs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\83-ProductosFox NO AlfaBeta .sql" />
   </ItemGroup>
 </Project>

@@ -1,4 +1,4 @@
-﻿Create View [erp].[vAnmatTransc]
+﻿Create or Alter View [erp].[vAnmatTransc]
 AS
 	Select DocTypID=b.DocNo,a.*
 		From [MTSBosch].[Trace].[AnmatTransc] a
@@ -22,5 +22,12 @@ AS
 	Union
 	Select DocTypID=a.DocID,a.*
 		From [MTSBosch].[Trace].[AnmatTransc] a
-		Where a.Doc In ('DV','RV','FV')
+		Where a.Doc In ('DV','FV')
+	Union
+	Select DocTypID=c.DocID,a.*
+		From [MTSBosch].[Trace].[AnmatTransc] a
+		Left Outer Join [ERPBosch].[Sales].[Remits] b On a.DocID=b.DocID
+		Left Outer Join [256DRO].[sal].[DispatchNotes] c On b.SucNo=c.DocPto
+			and b.DocNo=c.DocNum
+		Where a.Doc='RV'
 GO

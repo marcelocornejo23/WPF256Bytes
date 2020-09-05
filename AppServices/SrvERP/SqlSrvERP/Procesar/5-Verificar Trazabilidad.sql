@@ -1,10 +1,10 @@
-﻿Exec [256SRV].[snt].[uspGetTransacInf] 'IC'	--21
+﻿Exec [256SRV].[snt].[uspGetTransacInf] 'IC'	--23
 Exec [256SRV].[snt].[uspGetTransacInf] 'IN'
 Exec [256SRV].[snt].[uspGetTransacInf] 'DC'	--5
 Exec [256SRV].[snt].[uspGetTransacInf] 'DE'	--207
 Exec [256SRV].[snt].[uspGetTransacInf] 'ID'
 Exec [256SRV].[snt].[uspGetTransacInf] 'DV'
-Exec [256SRV].[snt].[uspGetTransacInf] 'RV'	--873/895
+Exec [256SRV].[snt].[uspGetTransacInf] 'RV'	--842
 GO
 
 GO
