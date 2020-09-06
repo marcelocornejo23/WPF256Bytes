@@ -37,3 +37,6 @@ Insert Into [256SRV].[erp].[Products]
 		and a.productid>60000 
 		and c.ERPProductID is null
 GO
+
+Delete From [256SRV].[erp].[Products]
+Where ERPProductID=98203

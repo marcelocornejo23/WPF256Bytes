@@ -26,3 +26,32 @@ Left Outer Join [256DRO].[alf].[SizeTypes] l On a.ZTypeID=l.ZTypeID
 Left Outer Join [256DRO].[alf].[TherapeuticClass] m On a.TClassID=m.TClassID
 Left Outer Join [256DRO].[pro].[SaleTypes] n On a.HTypeID=n.HTypeID
 Where a.AlfaBetaID=0
+
+
+Select a.ProductID,a.Name,a.Detail,a.Troquel,a.Certificate,a.BarCode,a.Gtin,a.SNTInf,
+	HTypeID=0,TipoVenta=isnull(n.Name,''),
+	a.CTempID,Temperatura=isnull(b.Name,''),
+	a.LaboratoryID,Laboratorio=isnull(d.Name,''),
+	a.DrugID,Droga=isnull(e.Name,''),
+	a.Power,a.MUnitID,UnidadMedida=isnull(f.Name,''),
+	a.Units,a.UTypeID,TipoUnidades=isnull(g.Name,''),
+	a.DosageID,Presentacion=isnull(h.Name,''),
+	a.AMethID,ViaAdministracion=isnull(i.Name,''),
+	a.CTypeID,TipoControl=isnull(j.Name,''),
+	a.STypeID,TipoVenta=isnull(k.Name,''),
+	a.ZTypeID,Tamaño=isnull(l.Name,''),
+	a.TClassID,AccionTerapeutica=isnull(m.Name,'')
+From [256DRO].[pro].[Products] a
+Left Outer Join [256DRO].[pro].[ConservationTemps] b On a.CTempID=b.CTempID
+Left Outer Join [ERPBosch].[AlfaBeta].[Laboratories] d On a.LaboratoryID=d.LaboratoryID
+Left Outer Join [ERPBosch].[AlfaBeta].[Drugs] e On a.DrugID=e.DrugID
+Left Outer Join [ERPBosch].[AlfaBeta].[PowerUnits] f On a.MUnitID=f.PUnitID
+Left Outer Join [ERPBosch].[AlfaBeta].[UnitTypes] g On a.UTypeID=g.UTypeID
+Left Outer Join [ERPBosch].[AlfaBeta].[PharmaceuticalShapes] h On a.DosageID=h.PShapeID
+Left Outer Join [ERPBosch].[AlfaBeta].[AdministrationWays] i On a.AMethID=i.AwayID
+Left Outer Join [256DRO].[alf].[ControlTypes] j On a.CTypeID=j.CTypeID
+Left Outer Join [ERPBosch].[AlfaBeta].[SaleTypes] k On a.STypeID=k.STypeID
+Left Outer Join [ERPBosch].[AlfaBeta].[SizeTypes] l On a.ZTypeID=l.ZTypeID
+Left Outer Join [ERPBosch].[AlfaBeta].[PharmacologicalAct] m On a.TClassID=m.PActID
+Left Outer Join [256DRO].[pro].[SaleTypes] n On 0=n.HTypeID
+Where a.AlfaBetaID=0
