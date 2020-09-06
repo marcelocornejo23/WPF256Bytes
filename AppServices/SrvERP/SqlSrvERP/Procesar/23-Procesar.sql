@@ -1,0 +1,10 @@
+﻿Exec [256SRV].[log].[uspUpdFromErpCarriers] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpCarrierZones] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpDeliveryPerson] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpCarrierCoverage] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpCarrierDelivery] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpPackages] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpShipments] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpReEntries] 'MC'
+Exec [256SRV].[log].[uspUpdFromErpDeliveryNotes] 'MC'
+GO

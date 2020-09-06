@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdFromErpReEntries]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdFromErpReEntries]
-GO
-
-Create Procedure [log].[uspUpdFromErpReEntries]
+﻿Create OR Alter Procedure [log].[uspUpdFromErpReEntries]
 (
 	@UserLog varchar(20)
 )

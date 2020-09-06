@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdFromErpCarriers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdFromErpCarriers]
-GO
-
-Create Procedure [log].[uspUpdFromErpCarriers]
+﻿Create Or Alter Procedure [log].[uspUpdFromErpCarriers]
 (
 	@UserLog varchar(20)
 )
@@ -20,7 +15,7 @@ Begin
 					CityID,PostalCode,Email,Phone,Fax,Contact,Schedule,Note,PickupTime,PickupRequest,
 					ShipFileEmail,ShipFileEsp,ShipFileTxt,DCarrierZoneID,
 					ShipFileXls,ShipFilePdf,UpdUser,UpdDate,CreUser,CreDate)
-				Select CarrierID=case when a.CarrierID=2 then 999 when a.CarrierID=3 then 998 else a.CarrierID end,
+				Select CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
 					Name=case when a.CarrierID=2 then '[RETIRO EN DROGUERIA]' when a.CarrierID=3 then '[TRANSPORTE SIN ASIGNAR]' else a.name end,
 					ShortName=case when Acronym in ('INDIRECTO','DIRECTO') then '' else acronym end,
 					Active=case when a.CarrierID in (2,3) then 0 else a.Active end,OwnCarrier=case when a.CarrierID=1 then 1 else 0 end,
@@ -37,7 +32,7 @@ Begin
 					FileEmail,FileEsp,FileTxt,FileXls,FilePdf,DCarrierZoneID=0,
 					a.UpdUser,a.UpdDate,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Logistics].[Carriers] a
-					Left Outer Join [256DRO].[log].[Carriers] b On case when a.CarrierID=2 then 999 when a.CarrierID=3 then 998 else a.CarrierID end=b.CarrierID
+					Left Outer Join [256DRO].[log].[Carriers] b On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=b.CarrierID
 					Where a.CarrierID Not In (5,58,65) and 
 						(a.Active=1 or a.CarrierID In (Select SCarrierID From [ERPBosch].[Sales].[JobOrders] Group By SCarrierID))	
 						and b.CarrierID is null
@@ -60,7 +55,7 @@ Begin
 							when substring(z.Name,len(rtrim(z.name))-6,7)='EXPRESO' then replace(z.Name,'EXPRESO','') 
 							else substring(z.Name,1,20) end
 				From [256DRO].[log].[Carriers] y,
-				(Select CarrierID=case when a.CarrierID=2 then 999 when a.CarrierID=3 then 998 else a.CarrierID end,
+				(Select CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
 					Name=case when a.CarrierID=2 then '[RETIRO EN DROGUERIA]' when a.CarrierID=3 then '[TRANSPORTE SIN ASIGNAR]' else a.name end,
 					ShortName=case when Acronym in ('INDIRECTO','DIRECTO') then '' else acronym end,
 					Active=case when a.CarrierID in (2,3) then 0 else a.Active end,OwnCarrier=case when a.CarrierID=1 then 1 else 0 end,
@@ -75,7 +70,7 @@ Begin
 					PickupRequest=case when PATINDEX('%contactar%',DelHour)>0 then 1 else 0 end,
 					FileEmail,FileEsp,FileTxt,FileXls,FilePdf,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Logistics].[Carriers] a
-					Left Outer Join [256DRO].[log].[Carriers] b On a.CarrierID=b.CarrierID
+					Left Outer Join [256DRO].[log].[Carriers] b On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=b.CarrierID
 					Where a.CarrierID Not In (5,58,65) and 
 						(a.Active=1 or a.CarrierID In (Select SCarrierID From [ERPBosch].[Sales].[JobOrders] Group By SCarrierID))) z
 				Where y.CarrierID=z.CarrierID

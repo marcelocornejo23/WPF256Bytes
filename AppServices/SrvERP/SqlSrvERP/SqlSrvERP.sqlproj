@@ -123,17 +123,22 @@
     <None Include="Helpers\erp.ufnGetProductID.sql" />
     <None Include="Helpers\erp.tbProducts.sql" />
     <None Include="Helpers\dbo.Themes.sql" />
-    <None Include="Procesar\1-Iniciar.sql" />
-    <None Include="Procesar\2-Procesar.sql" />
-    <None Include="Procesar\3-Verficar Carga.sql" />
-    <None Include="Procesar\4-Verificar Productos.sql" />
+    <None Include="Procesar\01-Iniciar Comprobantes.sql" />
+    <None Include="Procesar\03-Procesar.sql" />
+    <None Include="Procesar\04-Verficar Carga.sql" />
+    <None Include="Procesar\05-Verificar Productos.sql" />
     <None Include="Helpers\snt.spGetTransacInf.sql" />
-    <None Include="Procesar\5-Verificar Trazabilidad.sql" />
-    <None Include="Procesar\0-Verificar Productos.sql" />
+    <None Include="Procesar\06-Verificar Trazabilidad.sql" />
+    <None Include="Procesar\02-Verificar Productos.sql" />
     <None Include="Procesar\84-Productos Clipper.sql" />
     <None Include="Procesar\81-ProductosAlfaBeta.sql" />
     <None Include="Procesar\82-ProductosRelacionados.sql" />
     <None Include="Procesar\89-DosaseForms-Certificates.sql" />
+    <None Include="Procesar\21-Iniciar Logistica.sql" />
+    <None Include="Helpers\fox.Comprobantes.sql" />
+    <None Include="Procesar\22-Verificar Tablas.sql" />
+    <None Include="Procesar\23-Procesar.sql" />
+    <None Include="Store Procedures\Docs\13-salOrders.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

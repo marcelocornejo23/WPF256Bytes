@@ -17,15 +17,16 @@ Begin
 			Insert Into [256DRO].[log].[CarrierCoverage]
 				(CarrierID,CarrierZoneID,EntityType,EntityID,DeliveryHour,DMon,DTue,DWed,DThu,DFri,DSat,
 					CDay,CFri,CSat,DeliveryPayment,LargeVolumes,HighValue,Fragile,DevOrders,Documents,IsCustom,UpdUser,UpdDate)
-				Select CarrierID=a.SCarrierID,CarrierZoneID=c.CarrierZoneID,EntiType='C',EntityID=a.CityID,
+				Select CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					CarrierZoneID=c.CarrierZoneID,EntiType='C',EntityID=a.CityID,
 					DeliveryHour=a.HourDel,c.DMon,c.DTue,c.DWed,c.DThu,c.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 					c.DeliveryPayment,c.LargeVolumes,c.HighValue,c.Fragile,c.DevOrders,c.Documents,
 					IsCustom=case when a.DSat<>c.DSat or a.CDay<>c.CDay or a.CFri<>c.CFri or a.CSat<>c.CSat then 1 else 0 end,
 					a.UpdUser,a.UpdDate
 					From [ERPBosch].[Logistics].[ShipRoutes] a
-					Left Outer Join [256DRO].[log].[CarrierCoverage] b On a.SCarrierID=b.CarrierID
+					Left Outer Join [256DRO].[log].[CarrierCoverage] b On [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
 						and b.EntityType='C' and a.CityID=b.EntityID
-					Left Outer Join [256DRO].[log].[CarrierZones] c On a.SCarrierID=c.CarrierID
+					Left Outer Join [256DRO].[log].[CarrierZones] c On [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=c.CarrierID
 					Where a.SCarrierID not in (29)
 						and c.CarrierZoneID is not null
 						and b.CarrierZoneID is null
@@ -44,15 +45,16 @@ Begin
 					CDay=z.CDay,CFri=z.CFri,CSat=z.CSat,DeliveryPayment=z.DeliveryPayment,LargeVolumes=z.LargeVolumes,
 					HighValue=z.HighValue,DevOrders=z.DevOrders,Documents=z.Documents,UpdUser=z.UpdUser,UpdDate=z.UpdDate
 				From [256DRO].[log].[CarrierCoverage] y,
-				(Select CarrierID=a.SCarrierID,CarrierZoneID=c.CarrierZoneID,EntiType='C',EntityID=a.CityID,
+				(Select CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					CarrierZoneID=c.CarrierZoneID,EntiType='C',EntityID=a.CityID,
 					DeliveryHour=a.HourDel,c.DMon,c.DTue,c.DWed,c.DThu,c.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 					c.DeliveryPayment,c.LargeVolumes,c.HighValue,c.Fragile,c.DevOrders,c.Documents,
 					IsCustom=case when a.DSat<>c.DSat or a.CDay<>c.CDay or a.CFri<>c.CFri or a.CSat<>c.CSat then 1 else 0 end,
 					a.UpdUser,a.UpdDate
 					From [ERPBosch].[Logistics].[ShipRoutes] a
-					Left Outer Join [256DRO].[log].[CarrierCoverage] b On a.SCarrierID=b.CarrierID
+					Left Outer Join [256DRO].[log].[CarrierCoverage] b On [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
 						and b.EntityType='C' and a.CityID=b.EntityID
-					Left Outer Join [256DRO].[log].[CarrierZones] c On a.SCarrierID=c.CarrierID
+					Left Outer Join [256DRO].[log].[CarrierZones] c On [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=c.CarrierID
 					Where a.SCarrierID not in (29)
 						and c.CarrierZoneID is not null) z
 				Where y.CarrierZoneID=z.CarrierZoneID

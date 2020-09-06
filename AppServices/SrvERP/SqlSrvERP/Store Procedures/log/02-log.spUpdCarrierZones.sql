@@ -22,7 +22,7 @@ Begin
 			(Select b.CarrierZoneID,DeliveryHour=a.HourDel,PickupTime=a.HourMax,
 				DeliveryPayment=a.ConReem,a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat
 				From [ERPBosch].[Logistics].[Carriers] a
-				Left Outer Join [256DRO].[log].[CarrierZones] b On a.CarrierID=b.CarrierID
+				Left Outer Join [256DRO].[log].[CarrierZones] b On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=b.CarrierID
 				Where a.CarrierID Not In (5,58,65) and 
 					(a.Active=1 or a.CarrierID In (Select SCarrierID From [ERPBosch].[Sales].[JobOrders] Group By SCarrierID))
 					and b.CarrierZoneID is not null) z

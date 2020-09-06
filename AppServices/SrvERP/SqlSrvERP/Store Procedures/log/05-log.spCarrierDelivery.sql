@@ -18,7 +18,7 @@ Begin
 				(CarrierID,EntityType,EntityID,OrdNum,Active,UpdUser,UpdDate)
 				Select a.CarrierID,EntityType='C',a.EntityID,OrdNum=0,Active=1,a.UpdUser,a.UpdDate
 					From (
-							Select CarrierID=SCarrierID,EntityID=CityID,UpdUser,UpdDate,
+							Select CarrierID=[256SRV].[erp].[ufnGetCarrierID](SCarrierID),EntityID=CityID,UpdUser,UpdDate,
 								row_number() over (partition by scarrierid,cityid order by upddate desc) as rn
 								From [ERPBosch].[Logistics].[ShipRoutes] as z)
 					as a

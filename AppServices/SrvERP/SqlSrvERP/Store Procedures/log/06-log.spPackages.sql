@@ -37,9 +37,7 @@ Begin
 				Left Outer Join [256DRO].[log].[ServiceTypes] c On CONVERT(int,SUBSTRING(packid,1,1))=c.ShipTypeID
 					and case when Cold=0 then 1 else 2 end=c.ColdType
 					and case when Cold=1 then 1 when a.Priority<3 then 1 else 0 end=c.Urgent
-				Left Outer Join [256DRO].[log].[Carriers] d On case when a.CarrierID=5 then 64
-					when a.CarrierID in (2,58) then 999 when a.CarrierID=3 then 998
-					else a.CarrierID end=d.CarrierID
+				Left Outer Join [256DRO].[log].[Carriers] d On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=d.CarrierID
 				Left Outer Join [256DRO].[log].[Packages] z On a.SPackID=z.PackID
 				Where d.CarrierID is not null 
 					and a.SPackID not in (13544,23886,51731) 
