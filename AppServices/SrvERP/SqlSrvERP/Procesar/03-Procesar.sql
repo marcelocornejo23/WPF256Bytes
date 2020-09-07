@@ -25,6 +25,8 @@ Exec [sto].[uspUpdFromErpStoLosses] 'MC'
 
 Exec [sal].[uspUpdFromErpDevOrders] 'MC'
 
+Exec [sal].[uspUpdFromErpOrders] 'MC'
+
 Exec [sal].[uspUpdFromErpDispatchNotes] 'MC'
 GO
 

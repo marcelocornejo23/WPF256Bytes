@@ -28,16 +28,66 @@ Begin
 					Where z.DocID Is Null 
 			Set Identity_Insert [256DRO].[sal].[Orders] Off
 			Insert Into [256DRO].[sal].[OrdersDetail]
-				(DocID,ProductID,ExpDate,Item,QtyOrd,QtyRes,QtyPro,QtyInv,
+				(DocID,ProductID,ExpDate,Item,QtyOrd,
 					FixPrice,UnitPrice,Disc1,Disc2,AverageCost,LastCost)
 				Select a.DocID,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.ExpDate,Item=a.linno,
-					a.QtyOrd,a.QtyRes,a.QtyPro,a.QtyInv,FixPrice=a.setprice,
+					a.ExpDate,Item=a.linno,a.QtyOrd,FixPrice=a.setprice,
 					a.UnitPrice,a.Disc1,a.Disc2,AverageCost=a.acost,LastCost=a.lcost
 					From [ERPBosch].[Sales].[OrderDetails] a
+					Left Outer Join [ERPBosch].[Sales].[Orders] y On a.DocID=y.DocID
 					Left Outer Join [256DRO].[sal].[OrdersDetail] z On a.DocID=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
-					Where z.DocID is null
+					Where z.DocID is null and y.DocID is not null
+			Update [256DRO].[sal].[OrdersDetail]
+				Set QtyOrd=z.QtyOrd
+				From [256DRO].[sal].[OrdersDetail] y,
+				(Select a.DocID,c.ProductID,a.QtyOrd
+					From [ERPBosch].[Sales].[OrderDetails] a
+					Left Outer Join [ERPBosch].[Sales].[Orders] b On a.DocID=b.DocID	
+					Left Outer Join [256DRO].[sal].[OrdersDetail] c On a.DocID=c.DocID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=c.ProductID
+					Where a.QtyOrd<>c.QtyOrd) z
+					Where y.DocID=z.DocID
+			Delete From [256DRO].[sal].[OrdersDetail] 
+				From [256DRO].[sal].[OrdersDetail] y,
+				(Select a.DocID,a.ProductID
+					From [256DRO].[sal].[OrdersDetail] a
+					Left Outer Join [ERPBosch].[Sales].[OrderDetails] b On a.DocID=b.DocID
+						and [256SRV].[erp].[ufnGetProductID](b.ProductID)=a.ProductID 
+					Where b.DocID is null) z
+				Where y.DocID=z.DocID and y.ProductID=z.DocID
+			Insert [256DRO].[sal].[OrdersReserve]
+				(DocID,ProductID,ExpDate,Quantity)
+				Select a.DocID,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.ExpDate,a.Quantity
+					From [ERPBosch].[Sales].[OrderReserve] a
+					Left Outer Join [256DRO].[sal].[OrdersReserve] b On a.DocID=b.DocID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=b.ProductID 
+					Where b.DocID is null
+			Delete From [256DRO].[sal].[OrdersReserve]
+				From [256DRO].[sal].[OrdersReserve] y,
+				(Select a.DocID,a.ProductID
+					From [256DRO].[sal].[OrdersReserve] a
+					Left Outer Join [ERPBosch].[Sales].[OrderReserve] b On a.DocID=b.DocID
+						and [256SRV].[erp].[ufnGetProductID](b.ProductID)=a.ProductID
+					Where b.DocID Is Null) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+			Insert [256DRO].[sal].[OrdersProcess]
+				(DocID,ProductID,ExpDate,Quantity)
+				Select a.DocID,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.ExpDate,a.Quantity
+					From [ERPBosch].[Sales].[OrderProduc] a
+					Left Outer Join [256DRO].[sal].[OrdersProcess] b On a.DocID=b.DocID
+						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=b.ProductID 
+					Where b.DocID is null
+			Delete From [256DRO].[sal].[OrdersProcess]
+				From [256DRO].[sal].[OrdersProcess] y,
+				(Select a.DocID,a.ProductID
+					From [256DRO].[sal].[OrdersProcess] a
+					Left Outer Join [ERPBosch].[Sales].[OrderProduc] b On a.DocID=b.DocID
+						and [256SRV].[erp].[ufnGetProductID](b.ProductID)=a.ProductID
+					Where b.DocID Is Null) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 			Update [256DRO].[sal].[Orders]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sal].[Orders] y,

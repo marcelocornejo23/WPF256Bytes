@@ -139,6 +139,8 @@
     <None Include="Procesar\22-Verificar Tablas.sql" />
     <None Include="Procesar\23-Procesar.sql" />
     <None Include="Store Procedures\Docs\13-salOrders.sql" />
+    <None Include="Store Procedures\Docs\16-salInvoices.sql" />
+    <None Include="Store Procedures\Docs\Script1.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

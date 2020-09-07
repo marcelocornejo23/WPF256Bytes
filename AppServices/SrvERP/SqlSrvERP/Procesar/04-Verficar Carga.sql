@@ -38,6 +38,16 @@ Select * From sal.DevOrdersDetail
 Select StdID,Count(DocID) From sal.Devolutions Group By StdID
 Select * From sal.DevolutionsDetail
 
+select StdID,DocTypeID,PEDIDOS=Count(DocID) 
+	from [256DRO].[sal].[Orders] 
+	Group By StdID,DocTypeID Order By DocTypeID
+select State,DocType,PEDIDOS=Count(DocID) 
+	from [ERPBosch].[sales].[Orders] 
+	Group By State,DocType Order By DocType
+select * from [256DRO].[sal].[OrdersDetail] Where QtyInv>0
+select * from [256DRO].[sal].[OrdersReserve]
+select * from [256DRO].[sal].[OrdersProcess]
+
 Select StdID,Count(DocID) From sal.DispatchNotes Group By StdID
 Select * From sal.DispatchNotesDetail
 
