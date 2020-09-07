@@ -104,6 +104,43 @@ Begin
 End
 GO
 
+Create Or Alter Trigger [sal].[fuOrdersDetail] On [sal].[OrdersDetail] For Update As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		If Update(QtyInv)
+			Begin
+				Update [sto].[ProductStock] 
+					Set QtySOrd=QtySOrd-z.QtyInv
+					From [sto].[ProductStock] y,
+					(Select a.StockID,i.ProductID,QtyInv=sum(i.QtyInv-d.QtyInv)
+						From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID 
+							and i.ProductID=d.ProductID
+						Left Outer Join [256DRO].[sal].[Orders] a On i.DocID=a.DocID
+						Group By a.StockID,i.ProductID) z
+					Where y.StockID=z.StockID and y.ProductID=z.ProductID
+				Update [sal].[Orders]
+					Set StdID=z.StdID,UpdUser=z.UpdUser,UpdDate=z.UpdDate
+					From [sal].[Orders] y,
+					(Select i.DocID,a.UpdUser,a.UpdDate,
+						StdID=case when sum(i.QtyOrd)=sum(i.QtyInv) then 'X' else '' end
+						From Inserted i
+						Left Outer Join [256DRO].[sal].[Orders] a On i.DocID=a.DocID
+						Group By i.DocID,a.StdID,a.UpdUser,a.UpdDate
+						Having a.StdID<>case when sum(i.QtyOrd)=sum(i.QtyInv) then 'X' else '' end) z
+					Where y.DocID=z.DocID
+			End
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
 Create Or Alter Trigger [sal].[fdOrdersDetail] On [sal].[OrdersDetail] For Delete As
 Begin
 	Set Xact_Abort, NoCount On

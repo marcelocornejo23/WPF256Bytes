@@ -6,7 +6,7 @@ Begin
 		Insert Into [log].[CarrierZones]
 			(Name,Active,ZonDefault,CarrierID,UpdUser,UpdDate)
 			Select 'GENERAL',1,1,CarrierID,CreUser,CreDate
-				From Inserted
+				From Inserted Order By CarrierID
 				Where CarrierID<998
 	End Try
 	Begin Catch
