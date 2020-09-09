@@ -13,25 +13,66 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Insert Into [256DRO].[sal].[Invoices]
-				(DocDate,InvTypeID,FacTypeID,FacItemID,DocTypeID,Doc,DocPto,DocNum,Trans,
-					CustomerID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
-					EventTypeID,LogAgentID,Cai,CaiExp,
-					Note,Copies,SignInvoices,CreUser,CreDate,FromERP)
+			Insert Into [256DRO].[gen].[Documents]
+				(YDocDate,EntityID,CbteTipo,Doc)
 				Select Distinct
-					a.DocDate,a.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=a.DocType,
-					a.Doc,DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,a.CustomerID,
-					a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
-					EventTypeID=1,a.LogAgentID,a.Cai,a.CaiExp,a.Note,Copies=a.InvCop,
-					SignInvoices=0,CreUser=a.UpdUser,
-					CreDate=case when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end,
+					YDocDate=substring(convert(char(4),datepart(year,b.DocDate)),3,2),
+					EntityID=0,CbteTipo=11,
+					Doc='FCC'+Right('00000'+Convert(varchar(5),b.SucNo),5)+
+						Right('00000000'+Convert(varchar(8),b.DocNo),8)
+					From [MTSBosch].[Trace].[AnmatTransc] a
+					Left Outer Join [ERPBosch].[Sales].[Invoices] b On a.DocID=b.DocID
+					Left Outer Join [256DRO].[sal].[Invoices] c On b.Doc=c.Doc
+						and b.SucNo=c.DocPto and b.DocNo=c.DocPto
+					Left Outer Join [ERPBosch].[Sales].[InvoiceDetails] d On b.DocID=d.DocID
+					Left Outer Join [256DBF].[dbf].[cliCtcBOS] e On e.COM='FC'
+						and b.docno=e.nro and b.CustomerID=e.cod
+						and year(b.DocDate)=year(e.fec) 
+					Where a.Doc='FV' and a.DocID=b.DocID
+						and c.DocID is null and d.DocID is not null 
+						and e.nro is not null and e.nro>0
+			Insert Into [256DRO].[sal].[Invoices]
+				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,
+					WorkID,StockID,EventTypeID,LogAgentID,
+					DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
+					CustomerID,CustPayID,DocDate,DueDate,FinDate,
+					DiscDue,DiscFin,PayTypeID,PayMethID,DaysVal,
+					SPersonID,PerSale,PerPaid,Concepto,
+					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
+					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,
+					AmountIFac,DiscountG,DiscFinc,Cai,CaiExp,
+					Note,NoteHeader,NoteFooter,
+					Copies,CreUser,CreDate,FromERP)
+				Select Distinct --304
+					z.DocID,b.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=b.DocType,
+					WorkID=b.JobID,b.StockID,EventTypeID=1,b.LogAgentID,
+					DocLet='C',b.Doc,DocPto=b.SucNo,DocNum=b.DocNo,CbteTipo=11,b.Trans,
+					b.CustomerID,b.CustPayID,b.DocDate,DueDate=b.DocDate,FinDate=b.DocDate,
+					DiscDue=0,DiscFin=0,b.PayTypeID,PayMethID=1,DaysVal=0,
+					SPersonID=b.SalesPersonID,PerSale=0,PerPaid=0,Concepto=1,
+					b.Amount,b.AmountGrav,AmountNGra=0,b.AmountIva,IvaTasas=0,
+					b.AmountPIva,AmountPIBr=0,b.AmountPMun,b.AmountIInt,AmountOtri=0,
+					AmountIFac=0,DiscountG=0,DiscFinc=0,b.Cai,b.CaiExp,
+					Note='INFORMADO AL SNT',NoteHeader='',NoteFooter='',
+					Copies=b.InvCop,CreUser=b.UpdUser,
+					CreDate=case when b.DocDate<b.UpdDate then b.DocDate else b.UpdDate end,
 					FromERP=1
-					From [ERPBosch].[Sales].[Invoices] a
-					Left Outer Join [256DRO].[sal].[Invoices] z On  a.Doc=z.Doc
-						and a.SucNo=z.DocPto and a.DocNo=z.DocNum
-					Left Outer Join [MTSBosch].[Trace].[AnmatTransc] y On y.Doc='FV'
-						and a.DocID=y.DocID
-					Where z.DocID is null and y.DocID is not null
+					From [MTSBosch].[Trace].[AnmatTransc] a
+					Left Outer Join [ERPBosch].[Sales].[Invoices] b On a.DocID=b.DocID
+					Left Outer Join [256DRO].[sal].[Invoices] c On b.Doc=c.Doc
+						and b.SucNo=c.DocPto and b.DocNo=c.DocPto
+					Left Outer Join [ERPBosch].[Sales].[InvoiceDetails] d On b.DocID=d.DocID
+					Left Outer Join [256DBF].[dbf].[cliCtcBOS] e On e.COM='FC'
+						and b.docno=e.nro and b.CustomerID=e.cod
+						and year(b.DocDate)=year(e.fec) 
+					Left Outer Join [256DRO].[gen].[Documents] z On z.Doc=
+						'FCC'+Right('00000'+Convert(varchar(5),b.SucNo),5)+
+							Right('00000000'+Convert(varchar(8),b.DocNo),8)
+						and substring(convert(char(4),datepart(year,b.DocDate)),3,2)=z.YDocDate
+						and z.EntityID=0 and z.CbteTipo=11
+					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
+						and c.DocID is null and d.DocID is not null 
+						and e.nro is not null and e.nro>0
 			Insert Into [256DRO].[sal].[InvoicesDetail]
 				(DocID,OrdID,DisID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
 					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)
@@ -66,6 +107,11 @@ Begin
 						and a.DocNo=b.DocNum
 					Where b.StdID<>a.State and a.State='A') z
 				Where y.DocID=z.DocID and y.FromERP=1
+			Update [256DRO].[sal].[Accounts]
+				Set AmountPan=AmountDoc-AmountPay
+				From [256DRO].[sal].[Accounts]
+				Where DocID In (Select DocID From [256DRO].[sal].[Invoices]
+					Where FromERP=1 and Note='INFORMADO AL SNT')
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -78,4 +124,11 @@ Begin
 End
 Return @Flag
 GO
+
+
+
+
+
+
+
 

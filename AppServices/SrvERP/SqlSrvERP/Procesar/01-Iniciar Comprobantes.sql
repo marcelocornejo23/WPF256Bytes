@@ -47,6 +47,7 @@ Delete From sto.DesOrders
 Delete From sto.Destructions
 Delete From sto.Inventories
 Delete From sal.DispatchNotes Where FromERP=1
+Delete From sal.Invoices Where FromERP=1
 Delete From sal.WorkOrders
 Delete From sal.Orders
 Delete From sal.DevOrders

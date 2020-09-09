@@ -70,6 +70,7 @@
     <Folder Include="Helpers" />
     <Folder Include="History" />
     <Folder Include="Testing\" />
+    <Folder Include="0-ERPBosch" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -141,6 +142,9 @@
     <None Include="Store Procedures\Docs\13-salOrders.sql" />
     <None Include="Store Procedures\Docs\16-salInvoices.sql" />
     <None Include="Store Procedures\Docs\Script1.sql" />
+    <None Include="Store Procedures\Docs\17-salDispatchInvoices.sql" />
+    <None Include="Procesar\04-Verificar-2.sql" />
+    <None Include="0-ERPBosch\01-Correcciones.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
