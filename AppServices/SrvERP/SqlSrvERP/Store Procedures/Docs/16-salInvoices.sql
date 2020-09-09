@@ -28,7 +28,7 @@ Begin
 					Left Outer Join [256DBF].[dbf].[cliCtcBOS] e On e.COM='FC'
 						and b.docno=e.nro and b.CustomerID=e.cod
 						and year(b.DocDate)=year(e.fec) 
-					Where a.Doc='FV' and a.DocID=b.DocID
+					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
 						and c.DocID is null and d.DocID is not null 
 						and e.nro is not null and e.nro>0
 			Insert Into [256DRO].[sal].[Invoices]
@@ -124,11 +124,3 @@ Begin
 End
 Return @Flag
 GO
-
-
-
-
-
-
-
-

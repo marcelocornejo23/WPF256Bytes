@@ -14,7 +14,7 @@ Begin
 					CustomerID,CustInvID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
 					EventTypeID,LogAgentID,Cai,CaiExp,
 					Note,Copies,SignDispatchNotes,CreUser,CreDate,FromERP)
-				Select Distinct --31
+				Select Distinct --20
 					b.DocDate,b.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=b.DocType,
 					DocPto=b.SucNo,DocNum=b.DocNo,b.Trans,b.CustomerID,
 					b.CustomerID,b.CustPayID,b.PayTypeID,PayMethID=1,WorkID=b.JobID,b.StockID,
@@ -30,7 +30,6 @@ Begin
 					Left Outer Join [ERPBosch].[Sales].[InvoiceDetails] d On b.DocID=d.DocID
 					Left Outer Join [256DBF].[dbf].[cliCtcBOS] e On e.COM='FC'
 						and b.docno=e.nro and b.CustomerID=e.cod
-						and year(b.DocDate)=year(e.fec) 
 					Left Outer Join [256DRO].[sal].[DispatchNotes] f On b.sucno=f.DocPto
 						and b.DocNo=f.DocNum 
 					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''

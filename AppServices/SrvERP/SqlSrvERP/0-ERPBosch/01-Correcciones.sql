@@ -1,5 +1,10 @@
 ﻿Declare @OrdID int=15281,@RemPto int=2,@RemNum int=15631
 Declare @SPackID int=14079,@NewJobID int=78913,@NewOrdID int
+Update ERPBosch.Sales.Orders Set State='X'
+	From ERPBosch.Sales.Orders Where DocID=@OrdID
+Update ERPBosch.Sales.OrderDetails 
+	Set QtyInv=QtyOrd
+	From ERPBosch.Sales.OrderDetails Where DocID=@OrdID
 Insert Into ERPBosch.Sales.JobOrders 
 	(CustomerID,InvType,ResID,ResUser,ResDate,ShipType,ShipEntityID,ShipAddress,
 		ShipCityID,ShipRouID,SCarrierID,DCarrierid,RemConf,Priority,ConReem,RetCust,
