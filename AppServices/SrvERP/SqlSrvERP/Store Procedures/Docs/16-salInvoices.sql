@@ -65,7 +65,7 @@ Begin
 					From [MTSBosch].[Trace].[AnmatTransc] a
 					Left Outer Join [ERPBosch].[Sales].[Invoices] b On a.DocID=b.DocID
 					Left Outer Join [256DRO].[sal].[Invoices] c On b.Doc=c.Doc
-						and b.SucNo=c.DocPto and b.DocNo=c.DocPto
+						and b.SucNo=c.DocPto and b.DocNo=c.DocNum
 					Left Outer Join [ERPBosch].[Sales].[InvoiceDetails] d On b.DocID=d.DocID
 					Left Outer Join [256DBF].[dbf].[cliCtcBOS] e On e.COM='FC'
 						and b.docno=e.nro and b.CustomerID=e.cod
