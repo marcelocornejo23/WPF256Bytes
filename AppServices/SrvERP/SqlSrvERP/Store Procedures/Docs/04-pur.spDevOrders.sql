@@ -16,9 +16,10 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[pur].[DevOrders] On
 			Insert Into [256DRO].[pur].[DevOrders]
-				(DocID,StockID,SupplierID,DocDate,DOrdTypeID,DocCauseID,
+				(DocID,StockID,DocDate,SupplierID,DOrdTypeID,DocCauseID,
 					IngDoc,IngID,Priority,Note,CreUser,CreDate)
-				Select DocID=a.DocNo,a.StockID,a.SupplierID,a.DocDate,
+				Select DocID=a.DocNo,a.StockID,a.DocDate,
+					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					a.DOrdTypeID,DocCauseID=a.CauseID,IngDoc=a.Doc,a.IngID,
 					Priority=3,a.Note,CreUser=a.UpdUser,CreDate=a.UpdDate
 					From [ERPBosch].[Purchasing].[DevOrders] a

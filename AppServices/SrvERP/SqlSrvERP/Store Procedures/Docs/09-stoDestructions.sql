@@ -20,7 +20,8 @@ Begin
 					LogAgentID,Priority,NotDispatch,EventTypeID,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,Note,CreUser,CreDate)
-				Select DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,a.DocDate,a.SupplierID,
+				Select DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,a.DocDate,
+					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					LogAgentID=0,Priority=3,
 					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
 					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),

@@ -16,12 +16,15 @@ Begin
 			Insert Into [256DRO].[pur].[Receivings]
 				(DocID,RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,StockID,InvTypeID,
 					FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,LaboratoryID,
-					Priority,CarrierID,LogAgentID,EventTypeID,DocCauseID,Note,StdID,
+					Priority,CarrierID,EventTypeID,LogAgentID,DocCauseID,Note,StdID,
 					StdCauseID,StdNote,UpdUser,UpdDate,CreUser,CreDate)
 				--ingresos con productos de diferentes laboratorios
 				Select a.DocNo,RemLet='R',a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
-					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,a.SupplierID,a.SuppInvID,
-					LaboratoryID=0,Priority=3,CarrierID=0,a.LogAgentID,EventTypeID=2,
+					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,
+					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
+					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
+					LaboratoryID=0,Priority=3,CarrierID=0,EventTypeID=2,
+					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
 					DocCauseID=0,a.Note,StdID=a.State,SdtCauseID=a.AnnCauseID,SdtNote=a.AnnNote,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
@@ -41,8 +44,11 @@ Begin
 				Union
 				--ingresos con productos de un unico laboratorio
 				Select a.DocNo,RemLet='R',a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
-					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,a.SupplierID,a.SuppInvID,
-					c.LaboratoryID,Priority=3,CarrierID=0,a.LogAgentID,EventTypeID=2,
+					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,
+					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
+					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
+					c.LaboratoryID,Priority=3,CarrierID=0,EventTypeID=2,
+					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
 					DocCauseID=0,a.Note,StdID=a.State,SdtCauseID=a.AnnCauseID,SdtNote=a.AnnNote,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,

@@ -26,12 +26,17 @@ Begin
 					a.CustInvID,a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
 					EventTypeID=1,a.LogAgentID,a.Cai,a.CaiExp,a.Note,Copies=a.RemCop,
 					SignDispatchNotes=0,CreUser=a.UpdUser,
-					CreDate=case when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end,
-					FromERP=1
+					CreDate=case when w.UpdDate is null or w.UpdDate<a.DocDate 
+						then a.DocDate else w.UpdDate end,FromERP=1
 					From [ERPBosch].[Sales].[Remits] a
 					Left Outer Join [256DRO].[sal].[DispatchNotes] z On a.SucNo=z.DocPto
 						and a.DocNo=z.DocNum
+					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+						over (partition by DocID Order By a.DocID,a.UpdDate Desc) as rn
+						From [ERPBosch].[Products].[StockItems] a Where a.Doc='RV') as w 
+							On a.DocID=w.DocID
 					Where z.DocID is null
+						and (w.rn=1 or w.rn is null)
 			Insert Into [256DRO].[sal].[DispatchNotesDetail]
 				(DocID,OrdID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
 					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)

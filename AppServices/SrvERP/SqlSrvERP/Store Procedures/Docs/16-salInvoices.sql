@@ -28,9 +28,14 @@ Begin
 					Left Outer Join [256DBF].[dbf].[cliCtcBOS] e On e.COM='FC'
 						and b.docno=e.nro and b.CustomerID=e.cod
 						and year(b.DocDate)=year(e.fec) 
+					Left Outer Join [256DRO].[gen].[Documents] z On EntityID=0
+						and z.YDocDate=substring(convert(char(4),datepart(year,b.DocDate)),3,2)
+						and z.Doc='FCC'+Right('00000'+Convert(varchar(5),b.SucNo),5)+
+						Right('00000000'+Convert(varchar(8),b.DocNo),8)
 					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
 						and c.DocID is null and d.DocID is not null 
 						and e.nro is not null and e.nro>0
+						and z.DocID is null
 			Insert Into [256DRO].[sal].[Invoices]
 				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,
 					WorkID,StockID,EventTypeID,LogAgentID,
@@ -55,8 +60,8 @@ Begin
 					AmountIFac=0,DiscountG=0,DiscFinc=0,b.Cai,b.CaiExp,
 					Note='INFORMADO AL SNT',NoteHeader='',NoteFooter='',
 					Copies=b.InvCop,CreUser=b.UpdUser,
-					CreDate=case when b.DocDate<b.UpdDate then b.DocDate else b.UpdDate end,
-					FromERP=1
+					CreDate=case when w.UpdDate is null or w.UpdDate<b.DocDate 
+						then b.DocDate else w.UpdDate end,FromERP=1
 					From [MTSBosch].[Trace].[AnmatTransc] a
 					Left Outer Join [ERPBosch].[Sales].[Invoices] b On a.DocID=b.DocID
 					Left Outer Join [256DRO].[sal].[Invoices] c On b.Doc=c.Doc
@@ -70,9 +75,14 @@ Begin
 							Right('00000000'+Convert(varchar(8),b.DocNo),8)
 						and substring(convert(char(4),datepart(year,b.DocDate)),3,2)=z.YDocDate
 						and z.EntityID=0 and z.CbteTipo=11
+					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+						over (partition by DocID Order By a.DocID,a.UpdDate Desc) as rn
+						From [ERPBosch].[Products].[StockItems] a Where a.Doc='FV') as w 
+							On a.DocID=w.DocID
 					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
 						and c.DocID is null and d.DocID is not null 
 						and e.nro is not null and e.nro>0
+						and (w.rn=1 or w.rn is null)
 			Insert Into [256DRO].[sal].[InvoicesDetail]
 				(DocID,OrdID,DisID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
 					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)

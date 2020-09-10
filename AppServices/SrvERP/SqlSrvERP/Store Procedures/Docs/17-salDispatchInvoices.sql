@@ -21,8 +21,8 @@ Begin
 					EventTypeID=1,b.LogAgentID,b.Cai,b.CaiExp,
 					Note='INFORMADO AL SNT',Copies=b.InvCop,
 					SignDispatchNotes=0,CreUser=b.UpdUser,
-					CreDate=case when b.DocDate<b.UpdDate then b.DocDate else b.UpdDate end,
-					FromERP=1
+					CreDate=case when w.UpdDate is null or w.UpdDate<b.DocDate 
+						then b.DocDate else w.UpdDate end,FromERP=1
 					From [MTSBosch].[Trace].[AnmatTransc] a
 					Left Outer Join [ERPBosch].[Sales].[Invoices] b On a.DocID=b.DocID
 					Left Outer Join [256DRO].[sal].[Invoices] c On b.Doc=c.Doc
@@ -32,9 +32,14 @@ Begin
 						and b.docno=e.nro and b.CustomerID=e.cod
 					Left Outer Join [256DRO].[sal].[DispatchNotes] f On b.sucno=f.DocPto
 						and b.DocNo=f.DocNum 
+					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+						over (partition by DocID Order By a.DocID,a.UpdDate Desc) as rn
+						From [ERPBosch].[Products].[StockItems] a Where a.Doc='FV') as w 
+							On a.DocID=w.DocID
 					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
 						and c.DocID is null and d.DocID is not null 
 						and e.nro is null and f.DocID is null
+						and (w.rn=1 or w.rn is null)
 			Insert Into [256DRO].[sal].[DispatchNotesDetail]
 				(DocID,OrdID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
 					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)
