@@ -29,9 +29,14 @@ Begin
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					CreUser=a.UpdUser,
-					CreDate=case when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
+					CreDate=case when w.UpdDate<a.DocDate then w.UpdDate
+						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [256DRO].[pur].[Receivings] z On a.DocNo=z.DocID
+					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
+						From [ERPBosch].[Products].[StockItems] a Where a.Doc='IC') as w 
+							On a.DocID=w.DocID
 					Where z.DocID is null and a.DocID In (select z.docid
 								from (Select a.DocID,c.LaboratoryID
 											From [ERPBosch].[Purchasing].[Receivings] a
@@ -41,6 +46,7 @@ Begin
 									) z
 						group by z.docid 
 						having count(z.docid)>1)
+						and (w.rn=1 or w.rn is null)
 				Union
 				--ingresos con productos de un unico laboratorio
 				Select a.DocNo,RemLet='R',a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
@@ -53,10 +59,15 @@ Begin
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					CreUser=a.UpdUser,
-					CreDate=case when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
+					CreDate=case when w.UpdDate<a.DocDate then w.UpdDate 
+						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[Products] c On b.ProductID=c.ProductID
+					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
+						From [ERPBosch].[Products].[StockItems] a Where a.Doc='IC') as w 
+							On a.DocID=w.DocID
 					Left Outer Join [256DRO].[pur].[Receivings] z On a.DocNo=z.DocID
 					Where z.DocID is null and a.DocID not In (select z.docid
 								from (Select a.DocID,c.LaboratoryID
@@ -67,11 +78,12 @@ Begin
 									) z
 						group by z.docid 
 						having count(z.docid)>1)
+						and (w.rn=1 or w.rn is null)
 					Group By a.DocNo,a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
 						a.StockID,a.DocDate,a.SupplierID,a.SuppInvID,
 						c.LaboratoryID,a.LogAgentID,a.EventID,
 						a.Note,a.State,a.AnnCauseID,a.AnnNote,a.AnnUser,a.AnnDate,
-						a.AppUser,a.AppDate,a.UpdDate,a.UpdUser,a.UpdDate,a.UpdUser
+						a.AppUser,a.AppDate,a.UpdDate,a.UpdUser,a.UpdDate,a.UpdUser,w.UpdDate
 			Set Identity_Insert [256DRO].[pur].[Receivings] Off
 
 			Set Identity_Insert [256DRO].[pro].[Products] On

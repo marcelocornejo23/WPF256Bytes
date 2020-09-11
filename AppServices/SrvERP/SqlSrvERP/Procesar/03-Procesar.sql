@@ -1,9 +1,6 @@
 ﻿Use [256SRV]
 GO
 
-delete from [256DRO].gen.Documents where doc='FCC0000100129712'
-go
-
 Exec [sto].[uspUpdFromErpInventories] 'MC'
 
 Exec [pur].[uspUpdFromErpReceivings] 'MC'
