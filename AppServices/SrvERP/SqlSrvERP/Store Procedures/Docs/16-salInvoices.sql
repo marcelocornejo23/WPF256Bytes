@@ -13,6 +13,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			--303 FACTURAS
 			Insert Into [256DRO].[gen].[Documents]
 				(YDocDate,EntityID,CbteTipo,Doc)
 				Select Distinct
@@ -33,6 +34,7 @@ Begin
 						and z.Doc='FCC'+Right('00000'+Convert(varchar(5),b.SucNo),5)+
 						Right('00000000'+Convert(varchar(8),b.DocNo),8)
 					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
+						and b.DocID is not null
 						and c.DocID is null and d.DocID is not null 
 						and e.nro is not null and e.nro>0
 						and z.DocID is null
@@ -80,6 +82,7 @@ Begin
 						From [ERPBosch].[Products].[StockItems] a Where a.Doc='FV') as w 
 							On a.DocID=w.DocID
 					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
+						and b.DocID is not null
 						and c.DocID is null and d.DocID is not null 
 						and e.nro is not null and e.nro>0
 						and (w.rn=1 or w.rn is null)

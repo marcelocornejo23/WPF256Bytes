@@ -150,6 +150,7 @@
     <None Include="Helpers\erp.ufnGetSupplierID.sql" />
     <None Include="0-ERPBosch\00-Theme.sql" />
     <None Include="Procesar\04-Verificar-3 Series.sql" />
+    <None Include="Helpers\erp.Facturas.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

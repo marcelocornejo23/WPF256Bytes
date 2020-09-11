@@ -32,11 +32,9 @@ Exec [sal].[uspUpdFromErpOrders] 'MC'
 
 Exec [sal].[uspUpdFromErpDispatchNotes] 'MC'
 
---VERIFICAR-2
-
 Exec [sal].[uspUpdFromErpInvoices] 'MC'
 
---Exec [sal].[uspUpdFromErpDispatchInvoices] 'MC'
+Exec [sal].[uspUpdFromErpDispatchInvoices] 'MC'
 GO
 
 
