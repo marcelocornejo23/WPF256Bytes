@@ -81,6 +81,7 @@ Begin
 				a.CreDate,i.Quantity*-1
 				From Inserted i
 				Left Outer Join [sal].[Invoices] a On i.DocID=a.DocID
+				Where a.Doc='FC' and i.DisID=0
 		Update [sal].[OrdersDetail] Set QtyInv=y.QtyInv+z.QtyInv
 			From [sal].[OrdersDetail] y,
 			(Select i.OrdID,i.ProductID,QtyInv=sum(i.Quantity)
