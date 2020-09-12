@@ -6,12 +6,12 @@ select State,DocType,PEDIDOS=Count(DocID)
 	Group By State,DocType Order By DocType
 GO
 
-Select count(a.ItemID) as Series -- 609400
+Select count(a.ItemID) as Series -- 609902
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active=b.Active
 
-Select count(a.ItemID) as Series -- 661
+Select count(a.ItemID) as Series -- 159
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active<>b.Active
