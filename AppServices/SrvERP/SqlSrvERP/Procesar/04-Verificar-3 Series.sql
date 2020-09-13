@@ -6,12 +6,12 @@ select State,DocType,PEDIDOS=Count(DocID)
 	Group By State,DocType Order By DocType
 GO
 
-Select count(a.ItemID) as Series -- 609902
+Select count(a.ItemID) as Series -- 610049
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active=b.Active
 
-Select count(a.ItemID) as Series -- 159
+Select count(a.ItemID) as Series -- 12
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active<>b.Active
@@ -49,4 +49,15 @@ Select distinct b.ingid
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active<>b.Active
+GO
+
+
+
+Select a.ItemID,Act=sum(case when a.doc in ('IC','IN','DV') then 1 else -1 end),b.Active,c.Active
+From ERPBosch.Products.StockItems a
+Left Outer Join ERPBosch.Products.proditems b on a.itemid=b.itemid
+Left Outer Join [256DRO].[pro].[ProdSerials] c On a.itemid=c.SerialID
+Where a.doc not in ('AN','AP','OD','TR','TP')
+	and b.active<>c.Active
+Group By a.itemid,b.active,c.Active
 GO

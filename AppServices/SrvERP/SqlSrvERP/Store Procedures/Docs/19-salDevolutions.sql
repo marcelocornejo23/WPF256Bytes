@@ -17,17 +17,18 @@ Begin
 				Select a.DocID,a.OrdID,a.StockID,a.UpdDate,
 					a.CustomerID,a.LogAgentID,b.DOrdTypeID,
 					[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
-					DocCauseID=a.CauseID,a.Note,a.UpdUser,a.UpdDate
+					DocCauseID=a.CauseID,a.Note,a.UpdUser,DateAdd(s,1,a.UpdDate)
 					From [ERPBosch].[Sales].[Devolutions] a
 					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
 					Left Outer Join [256DRO].[sal].[Devolutions] z On a.DocID=z.DocID
 					Where z.DocID Is Null
 			Set Identity_Insert [256DRO].[sal].[Devolutions] Off
 			Insert Into [256DRO].[sal].[DevolutionsDetail]
-				(DocID,PackID,ProductID,BatchID,SerialID,QtyDev,QtyApp,QtyRev,QtyRdv)
+				(DocID,PackID,ProductID,BatchID,SerialID,QtyDis,QtyDes,QtyRev,QtyRdv)
 				Select a.DocID,PackID=0,
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,a.SerialID,
+					a.BatchID,a.ItemID,QtyDis=a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli,
+					a.QtyDes,a.QtySeg,QtyRdv=0
 					From [ERPBosch].[Sales].[DevolutionDetails] a
 					Left Outer Join [256DRO].[sal].[DevolutionsDetail] z On a.DocID=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 

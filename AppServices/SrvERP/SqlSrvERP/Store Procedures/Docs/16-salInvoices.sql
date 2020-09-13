@@ -89,7 +89,7 @@ Begin
 			Insert Into [256DRO].[sal].[InvoicesDetail]
 				(DocID,OrdID,DisID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
 					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)
-				Select y.DocID,a.OrdID,DisID=0,DesID=0,PackID=0,
+				Select y.DocID,a.OrdID,DisID=a.RemID,DesID=0,PackID=0,
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.BatchID,SerialID=a.ItemID,WarehID=7,
 					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,LastCost=0,

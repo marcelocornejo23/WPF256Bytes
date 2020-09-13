@@ -20,18 +20,19 @@ Begin
 					DocCauseID=a.CauseID,a.Note,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Sales].[Devolutions] a
 					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
-					Left Outer Join [256DRO].[sal].[Devolutions] z On a.DocID=z.DocID
+					Left Outer Join [256DRO].[sal].[DevReceivings] z On a.DocID=z.DocID
 					Where z.DocID Is Null
-			Set Identity_Insert [256DRO].[sal].[Devolutions] Off
+			Set Identity_Insert [256DRO].[sal].[DevReceivings] Off
 			Insert Into [256DRO].[sal].[DevReceivingsDetail]
-				(DocID,PackID,ProductID,BatchID,SerialID,WarehID,QtyIng,QtyRdv,QtySnv,QtyDev,SerialPD)
+				(DocID,PackID,ProductID,BatchID,SerialID,QtyRdv,QtySnv,SerialPD,QtyDev)
 				Select a.DocID,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,a.SerialID,
+					a.BatchID,a.ItemID,QtyRdv=0,QtySnv=0,a.ItemID,
+					QtyDev=a.QtySeg+a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli
 					From [ERPBosch].[Sales].[DevolutionDetails] a
 					Left Outer Join [256DRO].[sal].[DevReceivingsDetail] z On a.DocID=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
 					Where z.DocID is null
-			Update [256DRO].[sal].[Devolutions]
+			Update [256DRO].[sal].[DevReceivings]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sal].[Devolutions] y,
 				(Select b.DocID,StdID=a.State,
@@ -39,7 +40,7 @@ Begin
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end
 					From [ERPBosch].[Sales].[Devolutions] a
-					Left Outer Join [256DRO].[sal].[Devolutions] b On a.DocID=b.DocID
+					Left Outer Join [256DRO].[sal].[DevReceivings] b On a.DocID=b.DocID
 					Where b.StdID<>a.State and a.State='A') z
 				Where y.DocID=z.DocID
 		Commit Transaction

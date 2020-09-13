@@ -23,17 +23,12 @@ Begin
 					b.Doc,b.IngID,SerieLength=len(rtrim(substring(a.TraceCode,19,len(a.TraceCode)-18))),
 					a.TraceCode,case when a.LabelCode='' then a.TraceCode else a.LabelCode end,a.PackID,
 					SNTInf=a.Anmat,CreUser=a.printuser,
-					--CreDate=case when d.upddate<a.printdate then d.upddate else a.printdate end
-					CreDate=case when w.upddate<a.printdate then dateadd(ss,-1,w.upddate) else a.printdate end
+					CreDate=case when w.upddate<a.printdate then dateadd(ss,-2,w.upddate) else a.printdate end
 					From [ERPBosch].[Products].[ProdItems] a
 					Left Outer Join [256SRV].[pro].[vProdItemsIng] b On a.ItemID=b.ItemID
 					Left Outer Join [256DRO].[pur].[ReceivingsDetail] c On b.IngID=c.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=c.ProductID 
 						and a.BatchID=c.BatchID
-
-					--Left Outer Join [ERPBosch].[Products].[StockItems] d On d.Doc='IC'
-					--	and a.itemid=d.itemid
-
 					Left Outer Join (Select a.ItemID,a.UpdDate,row_number()
 						over (partition by ItemID Order By a.ItemID,a.UpdDate) as rn
 						From [ERPBosch].[Products].[StockItems] a) as w 

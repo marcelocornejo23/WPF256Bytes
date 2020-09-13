@@ -23,8 +23,6 @@ Exec [sto].[uspUpdFromErpStoTransfers] 'MC'
 
 Exec [sto].[uspUpdFromErpStoLosses] 'MC'
 
-Exec [sal].[uspUpdFromErpDevOrders] 'MC'
-
 Exec [sal].[uspUpdFromErpOrders] 'MC'
 
 Exec [sal].[uspUpdFromErpDispatchNotes] 'MC'
@@ -32,6 +30,12 @@ Exec [sal].[uspUpdFromErpDispatchNotes] 'MC'
 Exec [sal].[uspUpdFromErpInvoices] 'MC'
 
 Exec [sal].[uspUpdFromErpDispatchInvoices] 'MC'
+
+--Exec [sal].[uspUpdFromErpDevOrders] 'MC'
+
+--Exec [sal].[uspUpdFromErpDevRecivings] 'MC'
+
+--Exec [sal].[uspUpdFromErpDevolutions] 'MC'
 GO
 
 
