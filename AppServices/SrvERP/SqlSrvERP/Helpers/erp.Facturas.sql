@@ -1,4 +1,5 @@
 ﻿Delete From [erp].[Facturas]
+--32
 Insert Into [erp].[Facturas]
 	(DocPto,DocNum,DocID,DocDate,Doc,SucNo,DocNo,CustomerID,LogAgentID)
 	Select Distinct DocPto=Convert(int,substring(Convert(char(4),

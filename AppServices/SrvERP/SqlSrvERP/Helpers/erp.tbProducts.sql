@@ -1,11 +1,4 @@
-﻿Create Table [erp].[Products]
-(
-	ERPProductID int not null,
-	ProductID int not null
-)
-GO
-
-Insert Into [256SRV].[erp].[Products]
+﻿Insert Into [256SRV].[erp].[Products]
 	(ERPProductID,ProductID)
 	Select ERPProductID=a.ProductID,c.ProductID
 	From [256DRO].[pro].[Products] a

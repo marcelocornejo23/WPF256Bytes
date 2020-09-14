@@ -1,10 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[erp].[ufnGetCarrierID]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [erp].[ufnGetCarrierID]
-GO
-
-Create Function [erp].[ufnGetCarrierID](@CarrierID int)
+﻿Create or Alter Function [erp].[ufnGetCarrierID](@CarrierID int)
 Returns Int
 As
 Begin

@@ -1,10 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[erp].[ufnGetEventTypeID]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [erp].[ufnGetEventTypeID]
-GO
-
-Create Function [erp].[ufnGetEventTypeID](@EventID int)
+﻿Create Or Alter Function [erp].[ufnGetEventTypeID](@EventID int)
 Returns Int
 As
 Begin

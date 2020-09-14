@@ -1,9 +1,4 @@
-﻿Create Schema pro
-GO
-Create Schema sto
-GO
-
-Create or Alter View [pro].[vproBatchs]
+﻿Create or Alter View [pro].[vproBatchs]
 As
 	Select a.BatchID,a.ProductID,b.Active,b.Batch,
 		Troquel=case when c.Troquel=0 then '' else convert(char(7),c.Troquel) end,
@@ -45,12 +40,8 @@ As
 		Where z.BatchID is null
 GO
 
-
-IF EXISTS(SELECT 1 from sys.views where name='vProdItemsIng' and type='v')
-	DROP VIEW [pro].[vProdItemsIng]
-GO
 -- esta vista muestra el primer movimiento de una serie
-Create View [pro].[vProdItemsIng]
+Create or Alter View [pro].[vProdItemsIng]
 As
 Select z.ItemID,z.Doc,IngID=case when z.Doc='IN' then a.DocNo else b.DocNo end
 From
@@ -61,7 +52,7 @@ From
 		Left Outer Join [ERPBosch].[Products].[ProdItems]  b On a.ItemID=b.ItemID
 		Where a.doc in ('IC','IN')
 ) z
-Left Outer Join WS02.ERPBosch.Products.StockInv a On z.DocID=a.DocID
-Left Outer Join WS02.ERPBosch.Purchasing.Receivings b On z.DocID=b.DocID
+Left Outer Join ERPBosch.Products.StockInv a On z.DocID=a.DocID
+Left Outer Join ERPBosch.Purchasing.Receivings b On z.DocID=b.DocID
 Where y=1
 GO

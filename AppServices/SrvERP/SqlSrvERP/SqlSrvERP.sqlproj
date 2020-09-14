@@ -71,6 +71,7 @@
     <Folder Include="History" />
     <Folder Include="Testing\" />
     <Folder Include="0-ERPBosch" />
+    <Folder Include="1-SRV" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -123,7 +124,6 @@
     <None Include="Testing\his.Sales.sql" />
     <None Include="Helpers\erp.ufnGetProductID.sql" />
     <None Include="Helpers\erp.tbProducts.sql" />
-    <None Include="Helpers\dbo.Themes.sql" />
     <None Include="Procesar\01-Iniciar Comprobantes.sql" />
     <None Include="Procesar\03-Procesar.sql" />
     <None Include="Procesar\04-Verficar Carga.sql" />
@@ -145,7 +145,7 @@
     <None Include="Store Procedures\Docs\17-salDispatchInvoices.sql" />
     <None Include="Procesar\04-Verificar-2.sql" />
     <None Include="0-ERPBosch\01-Correcciones.sql" />
-    <None Include="0-ERPBosch\02-CheckGLN Customers.sql" />
+    <None Include="0-ERPBosch\03-CheckGLN Customers.sql" />
     <None Include="0-ERPBosch\03-CheckGLN-Suppliers.sql" />
     <None Include="Helpers\erp.ufnGetSupplierID.sql" />
     <None Include="0-ERPBosch\00-Theme.sql" />
@@ -153,6 +153,10 @@
     <None Include="Helpers\erp.Facturas.sql" />
     <None Include="Helpers\erp.Series.sql" />
     <None Include="Procesar\02-CorregirSeries.sql" />
+    <None Include="1-SRV\0-Schemas.sql" />
+    <None Include="1-SRV\1-Tables.sql" />
+    <None Include="0-ERPBosch\02-Correcciones.sql" />
+    <None Include="1-SRV\2-Functions.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
