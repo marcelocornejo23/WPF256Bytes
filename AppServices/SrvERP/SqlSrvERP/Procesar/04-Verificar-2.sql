@@ -68,22 +68,7 @@ Where a.Doc='FV' and a.DocID=b.DocID
 	and e.cod is not null
 Order By b.DocDate
 
-Create Table [erp].[Facturas]
-(
-	DocTyp char(2) default('RV'),
-	DocPto int not null,
-	DocNum int not null,
-	DocID int not null,
-	DocDate datetime not null,
-	Doc char(2) not null,
-	SucNo int not null,
-	DocNo int not null,
-	CustomerID int not null,
-	LogAgentID int not null,
-	Constraint [PK_erp.Facturas] Primary Key Clustered 
-	(DocPto ASC, DocNum ASC)
-)
-GO
+
 
 Delete From [erp].[Facturas]
 Insert Into [erp].[Facturas]

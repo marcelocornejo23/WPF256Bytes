@@ -90,11 +90,7 @@
     <None Include="Scripts\03-stoInventories.sql" />
     <None Include="Scripts\04-purReceivings.sql" />
     <None Include="Scripts\05-purDevOrders.sql" />
-    <None Include="Scripts\00-CorreccionesERP.sql" />
     <None Include="Scripts\03-proProdSerial.sql" />
-    <None Include="Helpers\erp.ufnGetWarehID.sql" />
-    <None Include="Helpers\erp.ufnGetCarrierID.sql" />
-    <None Include="Helpers\erp.ufnGetEventTypeID.sql" />
     <None Include="Store Procedures\Docs\05-pur.spDevolutions.sql" />
     <None Include="Scripts\06-purDevolutions.sql" />
     <None Include="Store Procedures\Docs\06-stoAdjustmentsNeg.sql" />
@@ -118,17 +114,14 @@
     <None Include="Store Procedures\Docs\15-salDispatchNotes.sql" />
     <None Include="Scripts\17-salDispatchNotes.sql" />
     <None Include="Scripts\20-snt.sql" />
-    <None Include="Helpers\erp.vAnmatTransc.sql" />
     <None Include="Testing\his.Stock.sql" />
     <None Include="History\his.Purchasing.sql" />
     <None Include="Testing\his.Sales.sql" />
-    <None Include="Helpers\erp.ufnGetProductID.sql" />
     <None Include="Helpers\erp.tbProducts.sql" />
     <None Include="Procesar\01-Iniciar Comprobantes.sql" />
     <None Include="Procesar\03-Procesar.sql" />
     <None Include="Procesar\04-Verficar Carga.sql" />
     <None Include="Procesar\05-Verificar Productos.sql" />
-    <None Include="Helpers\snt.spGetTransacInf.sql" />
     <None Include="Procesar\06-Verificar Trazabilidad.sql" />
     <None Include="Procesar\02-Verificar Productos.sql" />
     <None Include="Procesar\84-Productos Clipper.sql" />
@@ -147,10 +140,8 @@
     <None Include="0-ERPBosch\01-Correcciones.sql" />
     <None Include="0-ERPBosch\03-CheckGLN Customers.sql" />
     <None Include="0-ERPBosch\03-CheckGLN-Suppliers.sql" />
-    <None Include="Helpers\erp.ufnGetSupplierID.sql" />
     <None Include="0-ERPBosch\00-Theme.sql" />
     <None Include="Procesar\04-Verificar-3 Series.sql" />
-    <None Include="Helpers\erp.Facturas.sql" />
     <None Include="Helpers\erp.Series.sql" />
     <None Include="Procesar\02-CorregirSeries.sql" />
     <None Include="1-SRV\0-Schemas.sql" />
@@ -184,9 +175,15 @@
     <None Include="Store Procedures\Docs\12-salDevOrders.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Helpers\pro.vproBatchs.sql" />
+    <None Include="Procesar\83-ProductosFox NO AlfaBeta .sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Procesar\83-ProductosFox NO AlfaBeta .sql" />
+    <None Include="1-SRV\3-erp.vAnmatTransc.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-SRV\3-pro.vproBatchs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="1-SRV\4-snt.spGetTransacInf.sql" />
   </ItemGroup>
 </Project>

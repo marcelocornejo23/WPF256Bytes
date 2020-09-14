@@ -1,11 +1,4 @@
-﻿Alter Table [256DRO].[sal].[DispatchNotes]
-	Add PayMethID int not null default(0)
-GO
-Alter Table [256DRO].[sal].[DispatchNotes]
-	Add FromERP bit not null default(0)
-GO
-
-Create Or Alter Procedure [sal].[uspUpdFromErpDispatchNotes]
+﻿Create Or Alter Procedure [sal].[uspUpdFromErpDispatchNotes]
 (
 	@UserLog varchar(20)
 )

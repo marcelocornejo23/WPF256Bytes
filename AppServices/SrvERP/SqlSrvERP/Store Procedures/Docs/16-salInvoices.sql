@@ -1,8 +1,4 @@
-﻿Alter Table [256DRO].[sal].[Invoices]
-	Add FromERP bit not null default(0)
-GO
-
-Create Or Alter Procedure [sal].[uspUpdFromErpInvoices]
+﻿Create Or Alter Procedure [sal].[uspUpdFromErpInvoices]
 (
 	@UserLog varchar(20)
 )
