@@ -20,13 +20,12 @@ Create Or Alter Trigger [sal].[fuDevOrdersDetail] On [sal].[DevOrdersDetail] For
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		If Update(QtyRdv) Or Update(QtySnv) or Update(QtyDev) or Update(QtyApp)
+		If Update(QtyIng)
 			Begin
 				Update [sal].[DevOrders] 
 					Set StdID=z.StdID
 					From [sal].[DevOrders] y,
-					(Select DocID,StdID=case when sum(QtyOrd)>sum(QtyRdv+QtySnv+QtyDev+QtyApp) then ' ' 
-						when sum(QtyOrd)=sum(QtyRdv+QtySnv+QtyDev) then 'T'
+					(Select DocID,StdID=case when sum(QtyOrd)>sum(QtyIng) then ' ' 
 						else 'X' end
 						From [sal].[DevOrdersDetail] 
 						Where DocID In (Select DocID From Inserted Group By DocID)
@@ -48,8 +47,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Update [sal].[DevOrdersDetail]
-			Set QtyRdv=y.QtyRdv+z.QtyRdv,QtySnv=y.QtySnv+z.QtySnv,
-				QtyDev=y.QtyDev+z.QtyDev,QtyApp=y.QtyApp+z.QtyApp
+			Set QtyIng=y.QtyIng+z.Quantity
 			From [sal].[DevOrdersDetail] y,Inserted z
 			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID and y.SerialID=z.SerialID
@@ -68,8 +66,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Update [sal].[DevOrdersDetail]
-			Set QtyRdv=y.QtyRdv-z.QtyRdv,QtySnv=y.QtySnv-z.QtySnv,
-				QtyDev=y.QtyDev-z.QtyDev,QtyApp=y.QtyApp-z.QtyApp
+			Set QtyIng=y.QtyIng-z.Quantity
 			From [sal].[DevOrdersDetail] y,Deleted z
 			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID and y.SerialID=z.SerialID

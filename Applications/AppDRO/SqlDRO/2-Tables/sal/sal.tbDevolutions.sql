@@ -74,12 +74,10 @@ CREATE TABLE [sal].[DevolutionsDetail](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[QtyDev] [int] NOT NULL,
-	[QtyApp] [int] NOT NULL,
+	[QtyDis] [int] NOT NULL,
 	[QtyRev] [int] NOT NULL,
+	[QtyDes] [int] NOT NULL,
 	[QtyRdv] [int] NOT NULL,
-	[SerialPD] [pro].[SerialID] NOT NULL,
-	[SNTInf] [bit] NOT NULL default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevolutionsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)

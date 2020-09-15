@@ -372,6 +372,18 @@ namespace EdlERP.Contabilidad
                 FileTypeName = "RETENCIONES GANANCIAS",
                 Process = false
             });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 5,
+                FileTypeName = "IVA VENTAS DIGITAL",
+                Process = false
+            });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 6,
+                FileTypeName = "IVA COMPRAS DIGITAL",
+                Process = false
+            });
         }
         #endregion
 

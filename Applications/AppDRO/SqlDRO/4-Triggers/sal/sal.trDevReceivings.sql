@@ -43,7 +43,7 @@ Begin
 		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')
 		-- productos trazados que deben ser transmitidos por el proveedor
 		Declare @WRetSnvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetSnv')
-		-- prodictos rechazados que posteriormente se devolveran al cliente
+		-- productos rechazados que posteriormente se devolveran al cliente
 		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
@@ -64,9 +64,9 @@ Begin
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
 				Where i.QtySnv>0
 		Insert Into [sal].[DevOrdersCancel] 
-			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,QtyRdv,QtySnv,QtyDev)
+			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)
 			Select a.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialPD,
-				i.QtyRdv,i.QtySnv,i.QtyDev
+				i.QtyRdv+i.QtySnv+i.QtyDev
 				From Inserted i
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
 	End Try

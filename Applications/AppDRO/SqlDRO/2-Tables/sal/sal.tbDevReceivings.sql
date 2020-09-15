@@ -67,19 +67,17 @@ ALTER TABLE [sal].[DevReceivings] ADD CONSTRAINT [DF_DevReceivings_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-
 CREATE TABLE [sal].[DevReceivingsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[WarehID] [sto].[WarehID] NOT NULL,
-	[QtyIng] [int] NOT NULL,
 	[QtyRdv] [int] NOT NULL,
 	[QtySnv] [int] NOT NULL,
 	[QtyDev] [int] NOT NULL,
 	[SerialPD] [pro].[SerialID] NOT NULL,
+	[SNTInf] [bit] NOT NULL default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevReceivingsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)

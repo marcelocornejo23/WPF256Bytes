@@ -61,40 +61,40 @@ namespace BrlERP.Deudores
                     switch (i)
                     {
                         case 1:
-                            oComparativa.FlagENE = obj.Facturas[0].ENE + obj.Pagos[0].ENE == 0 ? "white" : oPagos.ENE <= oPlazos.ENE ? "green" : oPagos.ENE - obj.LimCredDay <= oPlazos.ENE ? "yellow" : "red";
+                            oComparativa.FlagENE = obj.Pagos[0].ENE == 0 ? "white" : oPagos.ENE <= oPlazos.ENE ? "green" : oPagos.ENE - obj.LimCredDay <= oPlazos.ENE ? "yellow" : "red";
                             break;
                         case 2:
-                            oComparativa.FlagFEB = obj.Facturas[0].FEB + obj.Pagos[0].FEB == 0 ? "white" : oPagos.FEB <= oPlazos.FEB ? "green" : oPagos.FEB - obj.LimCredDay <= oPlazos.FEB ? "yellow" : "red";
+                            oComparativa.FlagFEB = obj.Pagos[0].FEB == 0 ? "white" : oPagos.FEB <= oPlazos.FEB ? "green" : oPagos.FEB - obj.LimCredDay <= oPlazos.FEB ? "yellow" : "red";
                             break;
                         case 3:
-                            oComparativa.FlagMAR = obj.Facturas[0].MAR + obj.Pagos[0].MAR == 0 ? "white" : oPagos.MAR <= oPlazos.MAR ? "green" : oPagos.MAR - obj.LimCredDay <= oPlazos.MAR ? "yellow" : "red";
+                            oComparativa.FlagMAR = obj.Pagos[0].MAR == 0 ? "white" : oPagos.MAR <= oPlazos.MAR ? "green" : oPagos.MAR - obj.LimCredDay <= oPlazos.MAR ? "yellow" : "red";
                             break;
                         case 4:
-                            oComparativa.FlagABR = obj.Facturas[0].ABR + obj.Pagos[0].ABR == 0 ? "white" : oPagos.ABR <= oPlazos.ABR ? "green" : oPagos.ABR - obj.LimCredDay <= oPlazos.ABR ? "yellow" : "red";
+                            oComparativa.FlagABR = obj.Pagos[0].ABR == 0 ? "white" : oPagos.ABR <= oPlazos.ABR ? "green" : oPagos.ABR - obj.LimCredDay <= oPlazos.ABR ? "yellow" : "red";
                             break;
                         case 5:
-                            oComparativa.FlagMAY = obj.Facturas[0].MAY + obj.Pagos[0].MAY == 0 ? "white" : oPagos.MAY <= oPlazos.MAY ? "green" : oPagos.MAY - obj.LimCredDay <= oPlazos.MAY ? "yellow" : "red";
+                            oComparativa.FlagMAY = obj.Pagos[0].MAY == 0 ? "white" : oPagos.MAY <= oPlazos.MAY ? "green" : oPagos.MAY - obj.LimCredDay <= oPlazos.MAY ? "yellow" : "red";
                             break;
                         case 6:
-                            oComparativa.FlagJUN = obj.Facturas[0].JUN + obj.Pagos[0].JUN == 0 ? "white" : oPagos.JUN <= oPlazos.JUN ? "green" : oPagos.JUN - obj.LimCredDay <= oPlazos.JUN ? "yellow" : "red";
+                            oComparativa.FlagJUN = obj.Pagos[0].JUN == 0 ? "white" : oPagos.JUN <= oPlazos.JUN ? "green" : oPagos.JUN - obj.LimCredDay <= oPlazos.JUN ? "yellow" : "red";
                             break;
                         case 7:
-                            oComparativa.FlagJUL = obj.Facturas[0].JUL + obj.Pagos[0].JUL == 0 ? "white" : oPagos.JUL <= oPlazos.JUL ? "green" : oPagos.JUL - obj.LimCredDay <= oPlazos.JUL ? "yellow" : "red";
+                            oComparativa.FlagJUL = obj.Pagos[0].JUL == 0 ? "white" : oPagos.JUL <= oPlazos.JUL ? "green" : oPagos.JUL - obj.LimCredDay <= oPlazos.JUL ? "yellow" : "red";
                             break;
                         case 8:
-                            oComparativa.FlagAGO = obj.Facturas[0].AGO + obj.Pagos[0].AGO == 0 ? "white" : oPagos.AGO <= oPlazos.AGO ? "green" : oPagos.AGO - obj.LimCredDay <= oPlazos.AGO ? "yellow" : "red";
+                            oComparativa.FlagAGO = obj.Pagos[0].AGO == 0 ? "white" : oPagos.AGO <= oPlazos.AGO ? "green" : oPagos.AGO - obj.LimCredDay <= oPlazos.AGO ? "yellow" : "red";
                             break;
                         case 9:
-                            oComparativa.FlagSEP = obj.Facturas[0].SEP + obj.Pagos[0].SEP == 0 ? "white" : oPagos.SEP <= oPlazos.SEP ? "green" : oPagos.SEP - obj.LimCredDay <= oPlazos.SEP ? "yellow" : "red";
+                            oComparativa.FlagSEP = obj.Pagos[0].SEP == 0 ? "white" : oPagos.SEP <= oPlazos.SEP ? "green" : oPagos.SEP - obj.LimCredDay <= oPlazos.SEP ? "yellow" : "red";
                             break;
                         case 10:
-                            oComparativa.FlagOCT = obj.Facturas[0].OCT + obj.Pagos[0].OCT == 0 ? "white" : oPagos.OCT <= oPlazos.OCT ? "green" : oPagos.OCT - obj.LimCredDay <= oPlazos.OCT ? "yellow" : "red";
+                            oComparativa.FlagOCT = obj.Pagos[0].OCT == 0 ? "white" : oPagos.OCT <= oPlazos.OCT ? "green" : oPagos.OCT - obj.LimCredDay <= oPlazos.OCT ? "yellow" : "red";
                             break;
                         case 11:
-                            oComparativa.FlagNOV = obj.Facturas[0].NOV + obj.Pagos[0].NOV == 0 ? "white" : oPagos.NOV <= oPlazos.NOV ? "green" : oPagos.NOV - obj.LimCredDay <= oPlazos.NOV ? "yellow" : "red";
+                            oComparativa.FlagNOV = obj.Pagos[0].NOV == 0 ? "white" : oPagos.NOV <= oPlazos.NOV ? "green" : oPagos.NOV - obj.LimCredDay <= oPlazos.NOV ? "yellow" : "red";
                             break;
                         case 12:
-                            oComparativa.FlagDIC = obj.Facturas[0].DIC + obj.Pagos[0].DIC == 0 ? "white" : oPagos.DIC <= oPlazos.DIC ? "green" : oPagos.DIC - obj.LimCredDay <= oPlazos.DIC ? "yellow" : "red";
+                            oComparativa.FlagDIC = obj.Pagos[0].DIC == 0 ? "white" : oPagos.DIC <= oPlazos.DIC ? "green" : oPagos.DIC - obj.LimCredDay <= oPlazos.DIC ? "yellow" : "red";
                             break;
                         case 13:
                             oComparativa.FlagTOT = "white";
@@ -104,58 +104,7 @@ namespace BrlERP.Deudores
                             break;
                     }
                 }
-                //for (int i = 1; i < 15; i++)
-                //{
-                //    switch (i)
-                //    {
-                //        case 1:
-                //            oComparativa.FlagENE = oPlazos.ENE + oPagos.ENE == 0 ? "white" : oPagos.ENE <= oPlazos.ENE ? "green" : oPagos.ENE - obj.LimCredDay <= oPlazos.ENE ? "yellow" : "red";
-                //            break;
-                //        case 2:
-                //            oComparativa.FlagFEB = oPlazos.FEB + oPagos.FEB == 0 ? "white" : oPagos.FEB <= oPlazos.FEB ? "green" : oPagos.FEB - obj.LimCredDay <= oPlazos.FEB ? "yellow" : "red";
-                //            break;
-                //        case 3:
-                //            oComparativa.FlagMAR = oPlazos.MAR + oPagos.MAR == 0 ? "white" : oPagos.MAR <= oPlazos.MAR ? "green" : oPagos.MAR - obj.LimCredDay <= oPlazos.MAR ? "yellow" : "red";
-                //            break;
-                //        case 4:
-                //            oComparativa.FlagABR = oPlazos.ABR + oPagos.ABR == 0 ? "white" : oPagos.ABR <= oPlazos.ABR ? "green" : oPagos.ABR - obj.LimCredDay <= oPlazos.ABR ? "yellow" : "red";
-                //            break;
-                //        case 5:
-                //            oComparativa.FlagMAY = oPlazos.MAY + oPagos.MAY == 0 ? "white" : oPagos.MAY <= oPlazos.MAY ? "green" : oPagos.MAY - obj.LimCredDay <= oPlazos.MAY ? "yellow" : "red";
-                //            break;
-                //        case 6:
-                //            oComparativa.FlagJUN = oPlazos.JUN + oPagos.JUN == 0 ? "white" : oPagos.JUN <= oPlazos.JUN ? "green" : oPagos.JUN - obj.LimCredDay <= oPlazos.JUN ? "yellow" : "red";
-                //            break;
-                //        case 7:
-                //            oComparativa.FlagJUL = oPlazos.JUL + oPagos.JUL == 0 ? "white" : oPagos.JUL <= oPlazos.JUL ? "green" : oPagos.JUL - obj.LimCredDay <= oPlazos.JUL ? "yellow" : "red";
-                //            break;
-                //        case 8:
-                //            oComparativa.FlagAGO = oPlazos.AGO + oPagos.AGO == 0 ? "white" : oPagos.AGO <= oPlazos.AGO ? "green" : oPagos.AGO - obj.LimCredDay <= oPlazos.AGO ? "yellow" : "red";
-                //            break;
-                //        case 9:
-                //            oComparativa.FlagSEP = oPlazos.SEP + oPagos.SEP == 0 ? "white" : oPagos.SEP <= oPlazos.SEP ? "green" : oPagos.SEP - obj.LimCredDay <= oPlazos.SEP ? "yellow" : "red";
-                //            break;
-                //        case 10:
-                //            oComparativa.FlagOCT = oPlazos.OCT + oPagos.OCT == 0 ? "white" : oPagos.OCT <= oPlazos.OCT ? "green" : oPagos.OCT - obj.LimCredDay <= oPlazos.OCT ? "yellow" : "red";
-                //            break;
-                //        case 11:
-                //            oComparativa.FlagNOV = oPlazos.NOV + oPagos.NOV == 0 ? "white" : oPagos.NOV <= oPlazos.NOV ? "green" : oPagos.NOV - obj.LimCredDay <= oPlazos.NOV ? "yellow" : "red";
-                //            break;
-                //        case 12:
-                //            oComparativa.FlagDIC = oPlazos.DIC + oPagos.DIC == 0 ? "white" : oPagos.DIC <= oPlazos.DIC ? "green" : oPagos.DIC - obj.LimCredDay <= oPlazos.DIC ? "yellow" : "red";
-                //            break;
-                //        case 13:
-                //            oComparativa.FlagTOT = "white";
-                //            break;
-                //        case 14:
-                //            oComparativa.FlagPRO = oPlazos.PRO + oPagos.PRO == 0 ? "white" : oPagos.PRO <= oPlazos.PRO ? "green" : oPagos.PRO - obj.LimCredDay <= oPlazos.PRO ? "yellow" : "red";
-                //            break;
-                //    }
-                //}
                 obj.Comparativa.Add(oComparativa);
-
-                //var result = obj.Imputaciones.GroupBy(x => x.PayDate.Month, (key, values) => new { Mes = key, Plazo = values.Sum(x => x.DaysVal) / values.Count() }).ToList();
-
             }
             catch (Exception ex)
             {

@@ -173,7 +173,7 @@
                     valBinding="True" ToolTip="Periodo Hasta"
                     Style="{DynamicResource wpfDateStyle}"/>
 
-                <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
+                <cc:ccLblTextBox Grid.Row="3" x:Name="NoteHeader" 
                     cntTabOrder="7" valBinding="True" lblWidth="75"
                     valWidth="300" txtHeight="25"            
                     Style="{DynamicResource genNoteStyle}"/>

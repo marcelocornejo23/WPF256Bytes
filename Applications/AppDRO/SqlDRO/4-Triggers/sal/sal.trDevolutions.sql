@@ -42,35 +42,34 @@ Begin
 		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')
 		Declare @WStoManID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan')
 		Declare @WStoRevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoRev')
+		Declare @WStoDesID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDes')
 		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,@WRetDevID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.QtyDev*-1 From Inserted i 
+				a.CreDate,(i.QtyDis+i.QtyRev+i.QtyDes+i.QtyRdv)*-1 From Inserted i 
 				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID
-				Where i.QtyApp>0
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,@WStoManID,i.ProductID,i.BatchID,i.SerialID,
-				DateAdd(s,1,a.CreDate),i.QtyApp From Inserted i 
+				DateAdd(s,1,a.CreDate),i.QtyDis From Inserted i 
 				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID
-				Where i.QtyApp>0
+				Where i.QtyDis>0
 			Union
 			Select a.DocTyp,i.DocID,a.StockID,@WStoRevID,i.ProductID,i.BatchID,i.SerialID,
 				DateAdd(s,1,a.CreDate),i.QtyRev	From Inserted i 
 				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID
 				Where i.QtyRev>0
 			Union
+			Select a.DocTyp,i.DocID,a.StockID,@WStoDesID,i.ProductID,i.BatchID,i.SerialID,
+				DateAdd(s,1,a.CreDate),i.QtyDes	From Inserted i 
+				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID
+				Where i.QtyDes>0
+			Union
 			Select a.DocTyp,i.DocID,a.StockID,@WRetRdvID,i.ProductID,i.BatchID,i.SerialID,
 				DateAdd(s,1,a.CreDate),i.QtyRdv	From Inserted i 
 				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID
 				Where i.QtyRdv>0
-		Insert Into [sal].[DevOrdersCancel] 
-			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,QtyRdv,QtyApp,QtyDev)
-			Select a.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialPD,
-				i.QtyRdv,i.QtyApp+i.QtyRev,(i.QtyRdv+i.QtyApp+i.QtyRev)*-1
-				From Inserted i
-				Left Outer Join [sal].[Devolutions] a On i.DocID=a.DocID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -93,15 +92,6 @@ Begin
 				and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID 
 				and y.SerialID=z.SerialID
-		Delete From [sal].[DevOrdersCancel] 
-			From [sal].[DevOrdersCancel] y,
-			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialPD
-				From Deleted d
-				Group By d.DocID,d.ProductID,d.BatchID,d.SerialPD) z
-			Where y.Doc='DV' and y.DocID=z.DocID 
-				and y.ProductID=z.ProductID	
-				and y.BatchID=z.BatchID 
-				and y.SerialID=z.SerialPD
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

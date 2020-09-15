@@ -93,10 +93,7 @@ CREATE TABLE [sal].[DevOrdersDetail](
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[QtyOrd] [int] NOT NULL,
-	[QtyRdv] [int] NOT NULL Default(0),
-	[QtySnv] [int] NOT NULL Default(0),
-	[QtyDev] [int] NOT NULL Default(0),
-	[QtyApp] [int] NOT NULL Default(0),
+	[QtyIng] [int] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevOrdersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
@@ -120,10 +117,7 @@ CREATE TABLE [sal].[DevOrdersCancel](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[QtyRdv] [int] NOT NULL Default(0),
-	[QtySnv] [int] NOT NULL Default(0),
-	[QtyDev] [int] NOT NULL Default(0),
-	[QtyApp] [int] NOT NULL Default(0),
+	[Quantity] [int] NOT NULL ,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevOrdersCancel] PRIMARY KEY CLUSTERED 
 	([OrdID] ASC, [Doc] ASC, [DocID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)

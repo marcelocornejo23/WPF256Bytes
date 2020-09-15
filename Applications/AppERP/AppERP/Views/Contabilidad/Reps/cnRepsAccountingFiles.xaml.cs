@@ -31,6 +31,8 @@ namespace AppERP
             ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES IB ACTIVO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES IB PASIVO" });
             ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES DE GANANCIAS" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS IVA VENTAS DIGITAL" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS IVA COMPRAS DIGITAL" });
             InitializeComponent();
         }
 

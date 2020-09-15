@@ -17,7 +17,15 @@ As
 		a.amountotri,a.amountifac,a.discountg,a.discfinc,
 		a.cbtetipo,fce=case when a.cbtetipo>200 then 1 else 0 end,
 		a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,
-		a.stddocid,a.note,a.noteheader,
+		a.stddocid,a.note,
+		NoteHeader=case 
+			when substring(a.Note,1,4)='98  ' and len(rtrim(a.Note))>4 then 'ORDEN DE COMPRA '+substring(a.Note,5,len(a.Note)-4)
+			when substring(a.Note,1,3)='98 ' and len(rtrim(a.Note))>3 then 'ORDEN DE COMPRA '+substring(a.Note,4,len(a.Note)-3)
+			when substring(a.Note,1,2)='98' and len(rtrim(a.Note))>2 then 'ORDEN DE COMPRA '+substring(a.Note,3,len(a.Note)-2)
+			when substring(a.Note,1,2)='00' and  len(rtrim(a.Note))=2 then ''
+			when substring(a.Note,1,2)='00' and len(rtrim(a.Note))>2 then substring(a.Note,3,len(a.Note)-2)
+			when substring(a.Note,1,2)='97' and len(rtrim(a.Note))>2 then substring(a.Note,3,len(a.Note)-2)
+			else a.Note end,
 		a.notefooter,a.copies,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed,
 		b.cuit,ivaname=isnull(d.Name,''),

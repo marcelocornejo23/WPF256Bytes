@@ -264,12 +264,36 @@ namespace EdlERP.General
                   JUL + AGO + SEP + OCT + NOV + DIC;
             }
         }
-        public decimal PRO
+
+        public decimal PRX
         {
             get
             {
                 return (ENE + FEB + MAR + ABR + MAY + JUN +
                   JUL + AGO + SEP + OCT + NOV + DIC) / 12;
+            }
+        }
+        public decimal PRO
+        {
+            get
+            {
+                decimal RetVal = 0;
+                int meses = 0;
+                if (ENE > 0) meses += 1;
+                if (FEB > 0) meses += 1;
+                if (MAR > 0) meses += 1;
+                if (ABR > 0) meses += 1;
+                if (MAY > 0) meses += 1;
+                if (JUN > 0) meses += 1;
+                if (JUL > 0) meses += 1;
+                if (AGO > 0) meses += 1;
+                if (SEP > 0) meses += 1;
+                if (OCT > 0) meses += 1;
+                if (NOV > 0) meses += 1;
+                if (DIC > 0) meses += 1;
+                RetVal = (ENE + FEB + MAR + ABR + MAY + JUN +
+                  JUL + AGO + SEP + OCT + NOV + DIC) / meses;
+                return RetVal;
             }
         }
         #endregion
