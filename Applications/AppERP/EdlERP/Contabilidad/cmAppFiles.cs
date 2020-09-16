@@ -330,12 +330,281 @@ namespace EdlERP.Contabilidad
         }
     }
     #endregion
+
+    #region cmIvaDigital
+    public class cmIvaDigital : Edl256.cmBaseINPC
+    {
+        private string _filetypename;
+
+        private DateTime _docdate;
+        private DateTime _duedate;
+        private DateTime _regdate;
+        private int _cbtetipo;
+        private string _doc;
+        private string _doclet;
+        private int _docpto;
+        private int _docnum;
+
+        private int _codigodocumento;
+        private string _cuit;
+        private string _razonsocial;
+
+        private decimal _amount;
+        private decimal _amountgrav;
+        private decimal _amountngra;
+        private decimal _amountiva;
+        private int _ivatasas;
+        private decimal _amountpiva;
+        private decimal _amountpibr;
+        private decimal _amountpmun;
+        private decimal _amountiint;
+        private decimal _amountotri;
+
+        private string _codigomoneda;
+        private decimal _tipocambio;
+        private string _codigooperacion;
+
+        private int _codigodocumentoemisor;
+        private string _cuitemisor;
+        public string FileTypeName
+        {
+            get { return _filetypename; }
+            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public DateTime DueDate
+        {
+            get { return _duedate; }
+            set { _duedate = value; RaisePropertyChanged("DueDate"); }
+        }
+        public DateTime RegDate
+        {
+            get { return _regdate; }
+            set
+            {
+                _regdate = value;
+                RaisePropertyChanged("RegDate");
+                RaisePropertyChanged("Periodo");
+            }
+        }
+        public string Periodo
+        {
+            get
+            {
+                string RetVal = Edl256.Helper.DateToYYYYMMDD(RegDate);
+                RetVal = RetVal.Substring(0, 6);
+                return RetVal;
+            }
+        }
+        public int CbteTipo
+        {
+            get { return _cbtetipo; }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set { _doc = value; RaisePropertyChanged("Doc"); }
+        }
+        public string DocLet
+        {
+            get { return _doclet; }
+            set { _doclet = value; RaisePropertyChanged("DocLet"); }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum"); }
+        }
+
+        public int CodigoDocumento
+        {
+            get { return _codigodocumento; }
+            set { _codigodocumento = value; RaisePropertyChanged("CodigoDocumento"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public string RazonSocial
+        {
+            get { return _razonsocial; }
+            set { _razonsocial = value; RaisePropertyChanged("RazonSocial"); }
+        }
+        public decimal Amount
+        {
+            get { return _amount; }
+            set { _amount = value; RaisePropertyChanged("Amount"); }
+        }
+        public decimal AmountGrav
+        {
+            get { return _amountgrav; }
+            set { _amountgrav = value; RaisePropertyChanged("AmountGrav"); }
+        }
+        public decimal AmountNGra
+        {
+            get { return _amountngra; }
+            set { _amountngra = value; RaisePropertyChanged("AmountNGra"); }
+        }
+        public decimal AmountIva
+        {
+            get { return _amountiva; }
+            set { _amountiva = value; RaisePropertyChanged("AmountIva"); }
+        }
+        public int IvaTasas
+        {
+            get { return _ivatasas; }
+            set { _ivatasas = value; RaisePropertyChanged("IvaTasas"); }
+        }
+        public decimal AmountPIva
+        {
+            get { return _amountpiva; }
+            set { _amountpiva = value; RaisePropertyChanged("AmountPIva"); }
+        }
+        public decimal AmountPIbr
+        {
+            get { return _amountpibr; }
+            set { _amountpibr = value; RaisePropertyChanged("AmountPIbr"); }
+        }
+        public decimal AmountIInt
+        {
+            get { return _amountiint; }
+            set { _amountiint = value; RaisePropertyChanged("AmountIInt"); }
+        }
+        public decimal AmountOTri
+        {
+            get { return _amountotri; }
+            set { _amountotri = value; RaisePropertyChanged("AmountOTri"); }
+        }
+        public string CodigoMoneda
+        {
+            get { return _codigomoneda; }
+            set { _codigomoneda = value; RaisePropertyChanged("CodigoMoneda"); }
+        }
+        public decimal TipoCambio
+        {
+            get { return _tipocambio; }
+            set { _tipocambio = value; RaisePropertyChanged("TipoCambio"); }
+        }
+        public string CodigoOperacion
+        {
+            get { return _codigooperacion; }
+            set { _codigooperacion = value; RaisePropertyChanged("CodigoOperacion"); }
+        }
+        public int CodigoDocumentoEmisor
+        {
+            get { return _codigodocumentomisor; }
+            set { _codigodocumentoemisor = value; RaisePropertyChanged("CodigoDocumentoEmisor"); }
+        }
+        public string CuitEmisor
+        {
+            get { return _cuitemisor; }
+            set { _cuitemisor = value; RaisePropertyChanged("CuitEmisor"); }
+        }
+    }
+    #endregion
+
+    #region cmIvaDigitalAlicuotas
+    public class cmIvaDigitalAlicuotas : Edl256.cmBaseINPC
+    {
+        private string _filetypename;
+
+        private DateTime _regdate;
+        private int _cbtetipo;
+        private int _docpto;
+        private int _docnum;
+        private int _codigodocumento;
+        private string _cuit;
+        private decimal _amountgrav;
+        private decimal _tasaiva;
+        private decimal _amountiva;
+
+        public string FileTypeName
+        {
+            get { return _filetypename; }
+            set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+
+        public DateTime RegDate
+        {
+            get { return _regdate; }
+            set
+            {
+                _regdate = value;
+                RaisePropertyChanged("RegDate");
+                RaisePropertyChanged("Periodo");
+            }
+        }
+        public string Periodo
+        {
+            get
+            {
+                string RetVal = Edl256.Helper.DateToYYYYMMDD(RegDate);
+                RetVal = RetVal.Substring(0, 6);
+                return RetVal;
+            }
+        }
+        public int CbteTipo
+        {
+            get { return _cbtetipo; }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum"); }
+        }
+        public int CodigoDocumento
+        {
+            get { return _codigodocumento; }
+            set { _codigodocumento = value; RaisePropertyChanged("CodigoDocumento"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public decimal AmountGrav
+        {
+            get { return _amountgrav; }
+            set { _amountgrav = value; RaisePropertyChanged("AmountGrav"); }
+        }
+        public decimal TasaIva
+        {
+            get { return _tasaiva; }
+            set { _ = value; RaisePropertyChanged("TasaIva"); }
+        }
+        public decimal AmountIva
+        {
+            get { return _amountiva; }
+            set { _amountiva = value; RaisePropertyChanged("AmountIva"); }
+        }
+    }
+    #endregion
     public class cmAppFile : Edl256.cmProc
     {
         #region Collections
         public Edl256.FullObservableCollection<dgFileTypes> FileTypes = new Edl256.FullObservableCollection<dgFileTypes>();
         public Edl256.FullObservableCollection<dgFiles> Files = new Edl256.FullObservableCollection<dgFiles>();
         public List<cmPerRetenciones> PerRetenciones = new List<cmPerRetenciones>();
+        public List<cmIvaDigital> IvaDigital = new List<cmIvaDigital>();
+        public List<cmIvaDigitalAlicuotas> IvaDigitalAlicuotas = new List<cmIvaDigitalAlicuotas>();
         #endregion
 
         #region Constructor
@@ -418,6 +687,8 @@ namespace EdlERP.Contabilidad
         {
             if (Files != null) Files.Clear();
             if (PerRetenciones != null) PerRetenciones.Clear();
+            if (IvaDigital != null) IvaDigital.Clear();
+            if (IvaDigitalAlicuotas != null) IvaDigitalAlicuotas.Clear();
         }
         #endregion
     }
@@ -665,6 +936,107 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteRetencion", MaxLength = 14, DecimalPrecision=2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PorcentajeExclusion", MaxLength = 6, DecimalPrecision=2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoTipo", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+        }
+    }
+    #endregion
+
+    #region ffIvaDigitalVentas
+    public class ffIvaDigitalVentas : Edl256.dtFileFormat
+    {
+        public ffIvaDigitalVentas()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = "";
+            Separator = "";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaComprobante", MaxLength = 10, Format = "yyyyMMdd" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PuntoVenta", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteHasta", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoDocumentoComprador", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoComprador", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteTotal", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteNoGrav", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerNca", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteExento", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerIva", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerIBr", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerMun", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteImpInt", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoCambio", MaxLength = 10, DecimalPrecision = 6, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CantidadAlicuotas", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteOtrTri", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaVencimiento", MaxLength = 10, Format = "yyyyMMdd" });
+        }
+    }
+    #endregion
+
+    #region ffIvaDigitalAlicuotasVentas
+    public class ffIvaDigitalAlicuotasVentas : Edl256.dtFileFormat
+    {
+        public ffIvaDigitalAlicuotasVentas()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = "";
+            Separator = "";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PuntoVenta", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteGravado", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 4, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImpuestoLiquidado", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+        }
+    }
+    #endregion
+
+    #region ffIvaDigitalCompras
+    public class ffIvaDigitalCompras : Edl256.dtFileFormat
+    {
+        public ffIvaDigitalCompras()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = "";
+            Separator = "";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "FechaComprobante", MaxLength = 10, Format = "yyyyMMdd" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PuntoVenta", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteHasta", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoDocumentoVendedor", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoVendedor", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteTotal", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteNoGrav", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerNca", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteExento", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerIva", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerIBr", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerMun", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteImpInt", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "TipoCambio", MaxLength = 10, DecimalPrecision = 6, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CantidadAlicuotas", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteCreFis", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteOtrTri", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteIvaCom", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+        }
+    }
+    #endregion
+
+    #region ffIvaDigitalAlicuotasCompras
+    public class ffIvaDigitalAlicuotasCompras : Edl256.dtFileFormat
+    {
+        public ffIvaDigitalAlicuotasCompras()
+        {
+            DateFolderType = "M";
+            DecimalSeparator = "";
+            Separator = "";
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteTipo", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "PuntoVenta", MaxLength = 5, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteNumero", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoDocumentoVendedor", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoVendedor", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteGravado", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "Alicuota", MaxLength = 4, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImpuestoLiquidado", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
         }
     }
     #endregion

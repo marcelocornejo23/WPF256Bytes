@@ -48,6 +48,14 @@ namespace AppERP.Reports.Contabilidad {
         
         private dtSicoreDataTable tabledtSicore;
         
+        private dtIvaDigitalVentasDataTable tabledtIvaDigitalVentas;
+        
+        private dtIvaDigitalAlicuotasVentasDataTable tabledtIvaDigitalAlicuotasVentas;
+        
+        private dtIvaDigitalComprasDataTable tabledtIvaDigitalCompras;
+        
+        private dtIvaDigitalAlicuotasComprasDataTable tabledtIvaDigitalAlicuotasCompras;
+        
         private global::System.Data.SchemaSerializationMode _schemaSerializationMode = global::System.Data.SchemaSerializationMode.IncludeSchema;
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -111,6 +119,18 @@ namespace AppERP.Reports.Contabilidad {
                 }
                 if ((ds.Tables["dtSicore"] != null)) {
                     base.Tables.Add(new dtSicoreDataTable(ds.Tables["dtSicore"]));
+                }
+                if ((ds.Tables["dtIvaDigitalVentas"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalVentasDataTable(ds.Tables["dtIvaDigitalVentas"]));
+                }
+                if ((ds.Tables["dtIvaDigitalAlicuotasVentas"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalAlicuotasVentasDataTable(ds.Tables["dtIvaDigitalAlicuotasVentas"]));
+                }
+                if ((ds.Tables["dtIvaDigitalCompras"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalComprasDataTable(ds.Tables["dtIvaDigitalCompras"]));
+                }
+                if ((ds.Tables["dtIvaDigitalAlicuotasCompras"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalAlicuotasComprasDataTable(ds.Tables["dtIvaDigitalAlicuotasCompras"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -252,6 +272,46 @@ namespace AppERP.Reports.Contabilidad {
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public dtIvaDigitalVentasDataTable dtIvaDigitalVentas {
+            get {
+                return this.tabledtIvaDigitalVentas;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public dtIvaDigitalAlicuotasVentasDataTable dtIvaDigitalAlicuotasVentas {
+            get {
+                return this.tabledtIvaDigitalAlicuotasVentas;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public dtIvaDigitalComprasDataTable dtIvaDigitalCompras {
+            get {
+                return this.tabledtIvaDigitalCompras;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        [global::System.ComponentModel.Browsable(false)]
+        [global::System.ComponentModel.DesignerSerializationVisibility(global::System.ComponentModel.DesignerSerializationVisibility.Content)]
+        public dtIvaDigitalAlicuotasComprasDataTable dtIvaDigitalAlicuotasCompras {
+            get {
+                return this.tabledtIvaDigitalAlicuotasCompras;
+            }
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
         [global::System.ComponentModel.BrowsableAttribute(true)]
         [global::System.ComponentModel.DesignerSerializationVisibilityAttribute(global::System.ComponentModel.DesignerSerializationVisibility.Visible)]
         public override global::System.Data.SchemaSerializationMode SchemaSerializationMode {
@@ -352,6 +412,18 @@ namespace AppERP.Reports.Contabilidad {
                 }
                 if ((ds.Tables["dtSicore"] != null)) {
                     base.Tables.Add(new dtSicoreDataTable(ds.Tables["dtSicore"]));
+                }
+                if ((ds.Tables["dtIvaDigitalVentas"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalVentasDataTable(ds.Tables["dtIvaDigitalVentas"]));
+                }
+                if ((ds.Tables["dtIvaDigitalAlicuotasVentas"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalAlicuotasVentasDataTable(ds.Tables["dtIvaDigitalAlicuotasVentas"]));
+                }
+                if ((ds.Tables["dtIvaDigitalCompras"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalComprasDataTable(ds.Tables["dtIvaDigitalCompras"]));
+                }
+                if ((ds.Tables["dtIvaDigitalAlicuotasCompras"] != null)) {
+                    base.Tables.Add(new dtIvaDigitalAlicuotasComprasDataTable(ds.Tables["dtIvaDigitalAlicuotasCompras"]));
                 }
                 this.DataSetName = ds.DataSetName;
                 this.Prefix = ds.Prefix;
@@ -458,6 +530,30 @@ namespace AppERP.Reports.Contabilidad {
                     this.tabledtSicore.InitVars();
                 }
             }
+            this.tabledtIvaDigitalVentas = ((dtIvaDigitalVentasDataTable)(base.Tables["dtIvaDigitalVentas"]));
+            if ((initTable == true)) {
+                if ((this.tabledtIvaDigitalVentas != null)) {
+                    this.tabledtIvaDigitalVentas.InitVars();
+                }
+            }
+            this.tabledtIvaDigitalAlicuotasVentas = ((dtIvaDigitalAlicuotasVentasDataTable)(base.Tables["dtIvaDigitalAlicuotasVentas"]));
+            if ((initTable == true)) {
+                if ((this.tabledtIvaDigitalAlicuotasVentas != null)) {
+                    this.tabledtIvaDigitalAlicuotasVentas.InitVars();
+                }
+            }
+            this.tabledtIvaDigitalCompras = ((dtIvaDigitalComprasDataTable)(base.Tables["dtIvaDigitalCompras"]));
+            if ((initTable == true)) {
+                if ((this.tabledtIvaDigitalCompras != null)) {
+                    this.tabledtIvaDigitalCompras.InitVars();
+                }
+            }
+            this.tabledtIvaDigitalAlicuotasCompras = ((dtIvaDigitalAlicuotasComprasDataTable)(base.Tables["dtIvaDigitalAlicuotasCompras"]));
+            if ((initTable == true)) {
+                if ((this.tabledtIvaDigitalAlicuotasCompras != null)) {
+                    this.tabledtIvaDigitalAlicuotasCompras.InitVars();
+                }
+            }
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -492,6 +588,14 @@ namespace AppERP.Reports.Contabilidad {
             base.Tables.Add(this.tabledtReporte);
             this.tabledtSicore = new dtSicoreDataTable();
             base.Tables.Add(this.tabledtSicore);
+            this.tabledtIvaDigitalVentas = new dtIvaDigitalVentasDataTable();
+            base.Tables.Add(this.tabledtIvaDigitalVentas);
+            this.tabledtIvaDigitalAlicuotasVentas = new dtIvaDigitalAlicuotasVentasDataTable();
+            base.Tables.Add(this.tabledtIvaDigitalAlicuotasVentas);
+            this.tabledtIvaDigitalCompras = new dtIvaDigitalComprasDataTable();
+            base.Tables.Add(this.tabledtIvaDigitalCompras);
+            this.tabledtIvaDigitalAlicuotasCompras = new dtIvaDigitalAlicuotasComprasDataTable();
+            base.Tables.Add(this.tabledtIvaDigitalAlicuotasCompras);
         }
         
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -563,6 +667,30 @@ namespace AppERP.Reports.Contabilidad {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
         private bool ShouldSerializedtSicore() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        private bool ShouldSerializedtIvaDigitalVentas() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        private bool ShouldSerializedtIvaDigitalAlicuotasVentas() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        private bool ShouldSerializedtIvaDigitalCompras() {
+            return false;
+        }
+        
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        private bool ShouldSerializedtIvaDigitalAlicuotasCompras() {
             return false;
         }
         
@@ -656,6 +784,18 @@ namespace AppERP.Reports.Contabilidad {
         
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
         public delegate void dtSicoreRowChangeEventHandler(object sender, dtSicoreRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public delegate void dtIvaDigitalVentasRowChangeEventHandler(object sender, dtIvaDigitalVentasRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public delegate void dtIvaDigitalAlicuotasVentasRowChangeEventHandler(object sender, dtIvaDigitalAlicuotasVentasRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public delegate void dtIvaDigitalComprasRowChangeEventHandler(object sender, dtIvaDigitalComprasRowChangeEvent e);
+        
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public delegate void dtIvaDigitalAlicuotasComprasRowChangeEventHandler(object sender, dtIvaDigitalAlicuotasComprasRowChangeEvent e);
         
         /// <summary>
         ///Represents the strongly named DataTable class.
@@ -5782,6 +5922,1850 @@ namespace AppERP.Reports.Contabilidad {
         }
         
         /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class dtIvaDigitalVentasDataTable : global::System.Data.TypedTableBase<dtIvaDigitalVentasRow> {
+            
+            private global::System.Data.DataColumn columnFechaComprobante;
+            
+            private global::System.Data.DataColumn columnComprobanteTipo;
+            
+            private global::System.Data.DataColumn columnPuntoVenta;
+            
+            private global::System.Data.DataColumn columnComprobanteNumero;
+            
+            private global::System.Data.DataColumn columnComprobanteHasta;
+            
+            private global::System.Data.DataColumn columnCodigoDocumentoComprador;
+            
+            private global::System.Data.DataColumn columnDocumentoComprador;
+            
+            private global::System.Data.DataColumn columnDenominacionComprador;
+            
+            private global::System.Data.DataColumn columnImporteTotal;
+            
+            private global::System.Data.DataColumn columnImporteNoGrav;
+            
+            private global::System.Data.DataColumn columnImportePerNca;
+            
+            private global::System.Data.DataColumn columnImporteExento;
+            
+            private global::System.Data.DataColumn columnImportePerNac;
+            
+            private global::System.Data.DataColumn columnImportePerIBr;
+            
+            private global::System.Data.DataColumn columnImportePerMun;
+            
+            private global::System.Data.DataColumn columnImporteImpInt;
+            
+            private global::System.Data.DataColumn columnCodigoMoneda;
+            
+            private global::System.Data.DataColumn columnTipoCambio;
+            
+            private global::System.Data.DataColumn columnCantidadAlicuotas;
+            
+            private global::System.Data.DataColumn columnCodigoOperacion;
+            
+            private global::System.Data.DataColumn columnImporteOtrTri;
+            
+            private global::System.Data.DataColumn columnFechaVencimiento;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalVentasDataTable() {
+                this.TableName = "dtIvaDigitalVentas";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalVentasDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected dtIvaDigitalVentasDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn FechaComprobanteColumn {
+                get {
+                    return this.columnFechaComprobante;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteTipoColumn {
+                get {
+                    return this.columnComprobanteTipo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn PuntoVentaColumn {
+                get {
+                    return this.columnPuntoVenta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteNumeroColumn {
+                get {
+                    return this.columnComprobanteNumero;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteHastaColumn {
+                get {
+                    return this.columnComprobanteHasta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CodigoDocumentoCompradorColumn {
+                get {
+                    return this.columnCodigoDocumentoComprador;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn DocumentoCompradorColumn {
+                get {
+                    return this.columnDocumentoComprador;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn DenominacionCompradorColumn {
+                get {
+                    return this.columnDenominacionComprador;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteTotalColumn {
+                get {
+                    return this.columnImporteTotal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteNoGravColumn {
+                get {
+                    return this.columnImporteNoGrav;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerNcaColumn {
+                get {
+                    return this.columnImportePerNca;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteExentoColumn {
+                get {
+                    return this.columnImporteExento;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerNacColumn {
+                get {
+                    return this.columnImportePerNac;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerIBrColumn {
+                get {
+                    return this.columnImportePerIBr;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerMunColumn {
+                get {
+                    return this.columnImportePerMun;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteImpIntColumn {
+                get {
+                    return this.columnImporteImpInt;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CodigoMonedaColumn {
+                get {
+                    return this.columnCodigoMoneda;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn TipoCambioColumn {
+                get {
+                    return this.columnTipoCambio;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CantidadAlicuotasColumn {
+                get {
+                    return this.columnCantidadAlicuotas;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CodigoOperacionColumn {
+                get {
+                    return this.columnCodigoOperacion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteOtrTriColumn {
+                get {
+                    return this.columnImporteOtrTri;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn FechaVencimientoColumn {
+                get {
+                    return this.columnFechaVencimiento;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalVentasRow this[int index] {
+                get {
+                    return ((dtIvaDigitalVentasRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalVentasRowChangeEventHandler dtIvaDigitalVentasRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalVentasRowChangeEventHandler dtIvaDigitalVentasRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalVentasRowChangeEventHandler dtIvaDigitalVentasRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalVentasRowChangeEventHandler dtIvaDigitalVentasRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void AdddtIvaDigitalVentasRow(dtIvaDigitalVentasRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalVentasRow AdddtIvaDigitalVentasRow(
+                        System.DateTime FechaComprobante, 
+                        int ComprobanteTipo, 
+                        int PuntoVenta, 
+                        int ComprobanteNumero, 
+                        int ComprobanteHasta, 
+                        int CodigoDocumentoComprador, 
+                        long DocumentoComprador, 
+                        string DenominacionComprador, 
+                        decimal ImporteTotal, 
+                        decimal ImporteNoGrav, 
+                        decimal ImportePerNca, 
+                        decimal ImporteExento, 
+                        decimal ImportePerNac, 
+                        decimal ImportePerIBr, 
+                        decimal ImportePerMun, 
+                        decimal ImporteImpInt, 
+                        string CodigoMoneda, 
+                        decimal TipoCambio, 
+                        int CantidadAlicuotas, 
+                        string CodigoOperacion, 
+                        decimal ImporteOtrTri, 
+                        System.DateTime FechaVencimiento) {
+                dtIvaDigitalVentasRow rowdtIvaDigitalVentasRow = ((dtIvaDigitalVentasRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        FechaComprobante,
+                        ComprobanteTipo,
+                        PuntoVenta,
+                        ComprobanteNumero,
+                        ComprobanteHasta,
+                        CodigoDocumentoComprador,
+                        DocumentoComprador,
+                        DenominacionComprador,
+                        ImporteTotal,
+                        ImporteNoGrav,
+                        ImportePerNca,
+                        ImporteExento,
+                        ImportePerNac,
+                        ImportePerIBr,
+                        ImportePerMun,
+                        ImporteImpInt,
+                        CodigoMoneda,
+                        TipoCambio,
+                        CantidadAlicuotas,
+                        CodigoOperacion,
+                        ImporteOtrTri,
+                        FechaVencimiento};
+                rowdtIvaDigitalVentasRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtIvaDigitalVentasRow);
+                return rowdtIvaDigitalVentasRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                dtIvaDigitalVentasDataTable cln = ((dtIvaDigitalVentasDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new dtIvaDigitalVentasDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal void InitVars() {
+                this.columnFechaComprobante = base.Columns["FechaComprobante"];
+                this.columnComprobanteTipo = base.Columns["ComprobanteTipo"];
+                this.columnPuntoVenta = base.Columns["PuntoVenta"];
+                this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
+                this.columnComprobanteHasta = base.Columns["ComprobanteHasta"];
+                this.columnCodigoDocumentoComprador = base.Columns["CodigoDocumentoComprador"];
+                this.columnDocumentoComprador = base.Columns["DocumentoComprador"];
+                this.columnDenominacionComprador = base.Columns["DenominacionComprador"];
+                this.columnImporteTotal = base.Columns["ImporteTotal"];
+                this.columnImporteNoGrav = base.Columns["ImporteNoGrav"];
+                this.columnImportePerNca = base.Columns["ImportePerNca"];
+                this.columnImporteExento = base.Columns["ImporteExento"];
+                this.columnImportePerNac = base.Columns["ImportePerNac"];
+                this.columnImportePerIBr = base.Columns["ImportePerIBr"];
+                this.columnImportePerMun = base.Columns["ImportePerMun"];
+                this.columnImporteImpInt = base.Columns["ImporteImpInt"];
+                this.columnCodigoMoneda = base.Columns["CodigoMoneda"];
+                this.columnTipoCambio = base.Columns["TipoCambio"];
+                this.columnCantidadAlicuotas = base.Columns["CantidadAlicuotas"];
+                this.columnCodigoOperacion = base.Columns["CodigoOperacion"];
+                this.columnImporteOtrTri = base.Columns["ImporteOtrTri"];
+                this.columnFechaVencimiento = base.Columns["FechaVencimiento"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            private void InitClass() {
+                this.columnFechaComprobante = new global::System.Data.DataColumn("FechaComprobante", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaComprobante);
+                this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteTipo);
+                this.columnPuntoVenta = new global::System.Data.DataColumn("PuntoVenta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPuntoVenta);
+                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteNumero);
+                this.columnComprobanteHasta = new global::System.Data.DataColumn("ComprobanteHasta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteHasta);
+                this.columnCodigoDocumentoComprador = new global::System.Data.DataColumn("CodigoDocumentoComprador", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoDocumentoComprador);
+                this.columnDocumentoComprador = new global::System.Data.DataColumn("DocumentoComprador", typeof(long), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDocumentoComprador);
+                this.columnDenominacionComprador = new global::System.Data.DataColumn("DenominacionComprador", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDenominacionComprador);
+                this.columnImporteTotal = new global::System.Data.DataColumn("ImporteTotal", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteTotal);
+                this.columnImporteNoGrav = new global::System.Data.DataColumn("ImporteNoGrav", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteNoGrav);
+                this.columnImportePerNca = new global::System.Data.DataColumn("ImportePerNca", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerNca);
+                this.columnImporteExento = new global::System.Data.DataColumn("ImporteExento", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteExento);
+                this.columnImportePerNac = new global::System.Data.DataColumn("ImportePerNac", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerNac);
+                this.columnImportePerIBr = new global::System.Data.DataColumn("ImportePerIBr", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerIBr);
+                this.columnImportePerMun = new global::System.Data.DataColumn("ImportePerMun", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerMun);
+                this.columnImporteImpInt = new global::System.Data.DataColumn("ImporteImpInt", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteImpInt);
+                this.columnCodigoMoneda = new global::System.Data.DataColumn("CodigoMoneda", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoMoneda);
+                this.columnTipoCambio = new global::System.Data.DataColumn("TipoCambio", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTipoCambio);
+                this.columnCantidadAlicuotas = new global::System.Data.DataColumn("CantidadAlicuotas", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCantidadAlicuotas);
+                this.columnCodigoOperacion = new global::System.Data.DataColumn("CodigoOperacion", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoOperacion);
+                this.columnImporteOtrTri = new global::System.Data.DataColumn("ImporteOtrTri", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteOtrTri);
+                this.columnFechaVencimiento = new global::System.Data.DataColumn("FechaVencimiento", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaVencimiento);
+                this.columnDenominacionComprador.MaxLength = 30;
+                this.columnCodigoMoneda.MaxLength = 3;
+                this.columnCodigoOperacion.MaxLength = 1;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalVentasRow NewdtIvaDigitalVentasRow() {
+                return ((dtIvaDigitalVentasRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new dtIvaDigitalVentasRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(dtIvaDigitalVentasRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.dtIvaDigitalVentasRowChanged != null)) {
+                    this.dtIvaDigitalVentasRowChanged(this, new dtIvaDigitalVentasRowChangeEvent(((dtIvaDigitalVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.dtIvaDigitalVentasRowChanging != null)) {
+                    this.dtIvaDigitalVentasRowChanging(this, new dtIvaDigitalVentasRowChangeEvent(((dtIvaDigitalVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.dtIvaDigitalVentasRowDeleted != null)) {
+                    this.dtIvaDigitalVentasRowDeleted(this, new dtIvaDigitalVentasRowChangeEvent(((dtIvaDigitalVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.dtIvaDigitalVentasRowDeleting != null)) {
+                    this.dtIvaDigitalVentasRowDeleting(this, new dtIvaDigitalVentasRowChangeEvent(((dtIvaDigitalVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void RemovedtIvaDigitalVentasRow(dtIvaDigitalVentasRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                dsArcContabilidad ds = new dsArcContabilidad();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "dtIvaDigitalVentasDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class dtIvaDigitalAlicuotasVentasDataTable : global::System.Data.TypedTableBase<dtIvaDigitalAlicuotasVentasRow> {
+            
+            private global::System.Data.DataColumn columnComprobanteTipo;
+            
+            private global::System.Data.DataColumn columnPuntoVenta;
+            
+            private global::System.Data.DataColumn columnComprobanteNumero;
+            
+            private global::System.Data.DataColumn columnImporteGravado;
+            
+            private global::System.Data.DataColumn columnAlicuota;
+            
+            private global::System.Data.DataColumn columnImpuestoLiquidado;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasVentasDataTable() {
+                this.TableName = "dtIvaDigitalAlicuotasVentas";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalAlicuotasVentasDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected dtIvaDigitalAlicuotasVentasDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteTipoColumn {
+                get {
+                    return this.columnComprobanteTipo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn PuntoVentaColumn {
+                get {
+                    return this.columnPuntoVenta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteNumeroColumn {
+                get {
+                    return this.columnComprobanteNumero;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteGravadoColumn {
+                get {
+                    return this.columnImporteGravado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn AlicuotaColumn {
+                get {
+                    return this.columnAlicuota;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImpuestoLiquidadoColumn {
+                get {
+                    return this.columnImpuestoLiquidado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasVentasRow this[int index] {
+                get {
+                    return ((dtIvaDigitalAlicuotasVentasRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasVentasRowChangeEventHandler dtIvaDigitalAlicuotasVentasRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasVentasRowChangeEventHandler dtIvaDigitalAlicuotasVentasRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasVentasRowChangeEventHandler dtIvaDigitalAlicuotasVentasRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasVentasRowChangeEventHandler dtIvaDigitalAlicuotasVentasRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void AdddtIvaDigitalAlicuotasVentasRow(dtIvaDigitalAlicuotasVentasRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasVentasRow AdddtIvaDigitalAlicuotasVentasRow(int ComprobanteTipo, int PuntoVenta, int ComprobanteNumero, decimal ImporteGravado, decimal Alicuota, decimal ImpuestoLiquidado) {
+                dtIvaDigitalAlicuotasVentasRow rowdtIvaDigitalAlicuotasVentasRow = ((dtIvaDigitalAlicuotasVentasRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        ComprobanteTipo,
+                        PuntoVenta,
+                        ComprobanteNumero,
+                        ImporteGravado,
+                        Alicuota,
+                        ImpuestoLiquidado};
+                rowdtIvaDigitalAlicuotasVentasRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtIvaDigitalAlicuotasVentasRow);
+                return rowdtIvaDigitalAlicuotasVentasRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                dtIvaDigitalAlicuotasVentasDataTable cln = ((dtIvaDigitalAlicuotasVentasDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new dtIvaDigitalAlicuotasVentasDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal void InitVars() {
+                this.columnComprobanteTipo = base.Columns["ComprobanteTipo"];
+                this.columnPuntoVenta = base.Columns["PuntoVenta"];
+                this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
+                this.columnImporteGravado = base.Columns["ImporteGravado"];
+                this.columnAlicuota = base.Columns["Alicuota"];
+                this.columnImpuestoLiquidado = base.Columns["ImpuestoLiquidado"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            private void InitClass() {
+                this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteTipo);
+                this.columnPuntoVenta = new global::System.Data.DataColumn("PuntoVenta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPuntoVenta);
+                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteNumero);
+                this.columnImporteGravado = new global::System.Data.DataColumn("ImporteGravado", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteGravado);
+                this.columnAlicuota = new global::System.Data.DataColumn("Alicuota", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAlicuota);
+                this.columnImpuestoLiquidado = new global::System.Data.DataColumn("ImpuestoLiquidado", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImpuestoLiquidado);
+                this.columnImpuestoLiquidado.Caption = "ImporteLiquidado";
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasVentasRow NewdtIvaDigitalAlicuotasVentasRow() {
+                return ((dtIvaDigitalAlicuotasVentasRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new dtIvaDigitalAlicuotasVentasRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(dtIvaDigitalAlicuotasVentasRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.dtIvaDigitalAlicuotasVentasRowChanged != null)) {
+                    this.dtIvaDigitalAlicuotasVentasRowChanged(this, new dtIvaDigitalAlicuotasVentasRowChangeEvent(((dtIvaDigitalAlicuotasVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.dtIvaDigitalAlicuotasVentasRowChanging != null)) {
+                    this.dtIvaDigitalAlicuotasVentasRowChanging(this, new dtIvaDigitalAlicuotasVentasRowChangeEvent(((dtIvaDigitalAlicuotasVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.dtIvaDigitalAlicuotasVentasRowDeleted != null)) {
+                    this.dtIvaDigitalAlicuotasVentasRowDeleted(this, new dtIvaDigitalAlicuotasVentasRowChangeEvent(((dtIvaDigitalAlicuotasVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.dtIvaDigitalAlicuotasVentasRowDeleting != null)) {
+                    this.dtIvaDigitalAlicuotasVentasRowDeleting(this, new dtIvaDigitalAlicuotasVentasRowChangeEvent(((dtIvaDigitalAlicuotasVentasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void RemovedtIvaDigitalAlicuotasVentasRow(dtIvaDigitalAlicuotasVentasRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                dsArcContabilidad ds = new dsArcContabilidad();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "dtIvaDigitalAlicuotasVentasDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class dtIvaDigitalComprasDataTable : global::System.Data.TypedTableBase<dtIvaDigitalComprasRow> {
+            
+            private global::System.Data.DataColumn columnFechaComprobante;
+            
+            private global::System.Data.DataColumn columnComprobanteTipo;
+            
+            private global::System.Data.DataColumn columnPuntoVenta;
+            
+            private global::System.Data.DataColumn columnComprobanteNumero;
+            
+            private global::System.Data.DataColumn columnDespachoImportacion;
+            
+            private global::System.Data.DataColumn columnCodigoDocumentoVendedor;
+            
+            private global::System.Data.DataColumn columnDocumentoVendedor;
+            
+            private global::System.Data.DataColumn columnDenominacionVendedor;
+            
+            private global::System.Data.DataColumn columnImporteTotal;
+            
+            private global::System.Data.DataColumn columnImporteNoGrav;
+            
+            private global::System.Data.DataColumn columnImporteExento;
+            
+            private global::System.Data.DataColumn columnImportePerIva;
+            
+            private global::System.Data.DataColumn columnImportePerNac;
+            
+            private global::System.Data.DataColumn columnImportePerIBr;
+            
+            private global::System.Data.DataColumn columnImportePerMun;
+            
+            private global::System.Data.DataColumn columnImporteImpInt;
+            
+            private global::System.Data.DataColumn columnCodigoMoneda;
+            
+            private global::System.Data.DataColumn columnTipoCambio;
+            
+            private global::System.Data.DataColumn columnCantidadAlicuotas;
+            
+            private global::System.Data.DataColumn columnCodigoOperacion;
+            
+            private global::System.Data.DataColumn columnImporteCreFis;
+            
+            private global::System.Data.DataColumn columnImporteOtrTri;
+            
+            private global::System.Data.DataColumn columnCuitEmisor;
+            
+            private global::System.Data.DataColumn columnDenominacionEmisor;
+            
+            private global::System.Data.DataColumn columnImporteIvaCom;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalComprasDataTable() {
+                this.TableName = "dtIvaDigitalCompras";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalComprasDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected dtIvaDigitalComprasDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn FechaComprobanteColumn {
+                get {
+                    return this.columnFechaComprobante;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteTipoColumn {
+                get {
+                    return this.columnComprobanteTipo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn PuntoVentaColumn {
+                get {
+                    return this.columnPuntoVenta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteNumeroColumn {
+                get {
+                    return this.columnComprobanteNumero;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn DespachoImportacionColumn {
+                get {
+                    return this.columnDespachoImportacion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CodigoDocumentoVendedorColumn {
+                get {
+                    return this.columnCodigoDocumentoVendedor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn DocumentoVendedorColumn {
+                get {
+                    return this.columnDocumentoVendedor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn DenominacionVendedorColumn {
+                get {
+                    return this.columnDenominacionVendedor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteTotalColumn {
+                get {
+                    return this.columnImporteTotal;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteNoGravColumn {
+                get {
+                    return this.columnImporteNoGrav;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteExentoColumn {
+                get {
+                    return this.columnImporteExento;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerIvaColumn {
+                get {
+                    return this.columnImportePerIva;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerNacColumn {
+                get {
+                    return this.columnImportePerNac;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerIBrColumn {
+                get {
+                    return this.columnImportePerIBr;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImportePerMunColumn {
+                get {
+                    return this.columnImportePerMun;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteImpIntColumn {
+                get {
+                    return this.columnImporteImpInt;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CodigoMonedaColumn {
+                get {
+                    return this.columnCodigoMoneda;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn TipoCambioColumn {
+                get {
+                    return this.columnTipoCambio;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CantidadAlicuotasColumn {
+                get {
+                    return this.columnCantidadAlicuotas;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CodigoOperacionColumn {
+                get {
+                    return this.columnCodigoOperacion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteCreFisColumn {
+                get {
+                    return this.columnImporteCreFis;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteOtrTriColumn {
+                get {
+                    return this.columnImporteOtrTri;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CuitEmisorColumn {
+                get {
+                    return this.columnCuitEmisor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn DenominacionEmisorColumn {
+                get {
+                    return this.columnDenominacionEmisor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteIvaComColumn {
+                get {
+                    return this.columnImporteIvaCom;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalComprasRow this[int index] {
+                get {
+                    return ((dtIvaDigitalComprasRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalComprasRowChangeEventHandler dtIvaDigitalComprasRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalComprasRowChangeEventHandler dtIvaDigitalComprasRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalComprasRowChangeEventHandler dtIvaDigitalComprasRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalComprasRowChangeEventHandler dtIvaDigitalComprasRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void AdddtIvaDigitalComprasRow(dtIvaDigitalComprasRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalComprasRow AdddtIvaDigitalComprasRow(
+                        System.DateTime FechaComprobante, 
+                        int ComprobanteTipo, 
+                        int PuntoVenta, 
+                        int ComprobanteNumero, 
+                        string DespachoImportacion, 
+                        int CodigoDocumentoVendedor, 
+                        long DocumentoVendedor, 
+                        string DenominacionVendedor, 
+                        decimal ImporteTotal, 
+                        decimal ImporteNoGrav, 
+                        decimal ImporteExento, 
+                        decimal ImportePerIva, 
+                        decimal ImportePerNac, 
+                        decimal ImportePerIBr, 
+                        decimal ImportePerMun, 
+                        decimal ImporteImpInt, 
+                        string CodigoMoneda, 
+                        decimal TipoCambio, 
+                        int CantidadAlicuotas, 
+                        string CodigoOperacion, 
+                        decimal ImporteCreFis, 
+                        decimal ImporteOtrTri, 
+                        string CuitEmisor, 
+                        string DenominacionEmisor, 
+                        decimal ImporteIvaCom) {
+                dtIvaDigitalComprasRow rowdtIvaDigitalComprasRow = ((dtIvaDigitalComprasRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        FechaComprobante,
+                        ComprobanteTipo,
+                        PuntoVenta,
+                        ComprobanteNumero,
+                        DespachoImportacion,
+                        CodigoDocumentoVendedor,
+                        DocumentoVendedor,
+                        DenominacionVendedor,
+                        ImporteTotal,
+                        ImporteNoGrav,
+                        ImporteExento,
+                        ImportePerIva,
+                        ImportePerNac,
+                        ImportePerIBr,
+                        ImportePerMun,
+                        ImporteImpInt,
+                        CodigoMoneda,
+                        TipoCambio,
+                        CantidadAlicuotas,
+                        CodigoOperacion,
+                        ImporteCreFis,
+                        ImporteOtrTri,
+                        CuitEmisor,
+                        DenominacionEmisor,
+                        ImporteIvaCom};
+                rowdtIvaDigitalComprasRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtIvaDigitalComprasRow);
+                return rowdtIvaDigitalComprasRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                dtIvaDigitalComprasDataTable cln = ((dtIvaDigitalComprasDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new dtIvaDigitalComprasDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal void InitVars() {
+                this.columnFechaComprobante = base.Columns["FechaComprobante"];
+                this.columnComprobanteTipo = base.Columns["ComprobanteTipo"];
+                this.columnPuntoVenta = base.Columns["PuntoVenta"];
+                this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
+                this.columnDespachoImportacion = base.Columns["DespachoImportacion"];
+                this.columnCodigoDocumentoVendedor = base.Columns["CodigoDocumentoVendedor"];
+                this.columnDocumentoVendedor = base.Columns["DocumentoVendedor"];
+                this.columnDenominacionVendedor = base.Columns["DenominacionVendedor"];
+                this.columnImporteTotal = base.Columns["ImporteTotal"];
+                this.columnImporteNoGrav = base.Columns["ImporteNoGrav"];
+                this.columnImporteExento = base.Columns["ImporteExento"];
+                this.columnImportePerIva = base.Columns["ImportePerIva"];
+                this.columnImportePerNac = base.Columns["ImportePerNac"];
+                this.columnImportePerIBr = base.Columns["ImportePerIBr"];
+                this.columnImportePerMun = base.Columns["ImportePerMun"];
+                this.columnImporteImpInt = base.Columns["ImporteImpInt"];
+                this.columnCodigoMoneda = base.Columns["CodigoMoneda"];
+                this.columnTipoCambio = base.Columns["TipoCambio"];
+                this.columnCantidadAlicuotas = base.Columns["CantidadAlicuotas"];
+                this.columnCodigoOperacion = base.Columns["CodigoOperacion"];
+                this.columnImporteCreFis = base.Columns["ImporteCreFis"];
+                this.columnImporteOtrTri = base.Columns["ImporteOtrTri"];
+                this.columnCuitEmisor = base.Columns["CuitEmisor"];
+                this.columnDenominacionEmisor = base.Columns["DenominacionEmisor"];
+                this.columnImporteIvaCom = base.Columns["ImporteIvaCom"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            private void InitClass() {
+                this.columnFechaComprobante = new global::System.Data.DataColumn("FechaComprobante", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnFechaComprobante);
+                this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteTipo);
+                this.columnPuntoVenta = new global::System.Data.DataColumn("PuntoVenta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPuntoVenta);
+                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteNumero);
+                this.columnDespachoImportacion = new global::System.Data.DataColumn("DespachoImportacion", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDespachoImportacion);
+                this.columnCodigoDocumentoVendedor = new global::System.Data.DataColumn("CodigoDocumentoVendedor", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoDocumentoVendedor);
+                this.columnDocumentoVendedor = new global::System.Data.DataColumn("DocumentoVendedor", typeof(long), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDocumentoVendedor);
+                this.columnDenominacionVendedor = new global::System.Data.DataColumn("DenominacionVendedor", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDenominacionVendedor);
+                this.columnImporteTotal = new global::System.Data.DataColumn("ImporteTotal", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteTotal);
+                this.columnImporteNoGrav = new global::System.Data.DataColumn("ImporteNoGrav", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteNoGrav);
+                this.columnImporteExento = new global::System.Data.DataColumn("ImporteExento", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteExento);
+                this.columnImportePerIva = new global::System.Data.DataColumn("ImportePerIva", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerIva);
+                this.columnImportePerNac = new global::System.Data.DataColumn("ImportePerNac", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerNac);
+                this.columnImportePerIBr = new global::System.Data.DataColumn("ImportePerIBr", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerIBr);
+                this.columnImportePerMun = new global::System.Data.DataColumn("ImportePerMun", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImportePerMun);
+                this.columnImporteImpInt = new global::System.Data.DataColumn("ImporteImpInt", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteImpInt);
+                this.columnCodigoMoneda = new global::System.Data.DataColumn("CodigoMoneda", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoMoneda);
+                this.columnTipoCambio = new global::System.Data.DataColumn("TipoCambio", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnTipoCambio);
+                this.columnCantidadAlicuotas = new global::System.Data.DataColumn("CantidadAlicuotas", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCantidadAlicuotas);
+                this.columnCodigoOperacion = new global::System.Data.DataColumn("CodigoOperacion", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoOperacion);
+                this.columnImporteCreFis = new global::System.Data.DataColumn("ImporteCreFis", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteCreFis);
+                this.columnImporteOtrTri = new global::System.Data.DataColumn("ImporteOtrTri", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteOtrTri);
+                this.columnCuitEmisor = new global::System.Data.DataColumn("CuitEmisor", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCuitEmisor);
+                this.columnDenominacionEmisor = new global::System.Data.DataColumn("DenominacionEmisor", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDenominacionEmisor);
+                this.columnImporteIvaCom = new global::System.Data.DataColumn("ImporteIvaCom", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteIvaCom);
+                this.columnDespachoImportacion.MaxLength = 16;
+                this.columnDenominacionVendedor.MaxLength = 30;
+                this.columnCodigoMoneda.MaxLength = 3;
+                this.columnCodigoOperacion.MaxLength = 1;
+                this.columnCuitEmisor.MaxLength = 11;
+                this.columnDenominacionEmisor.MaxLength = 30;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalComprasRow NewdtIvaDigitalComprasRow() {
+                return ((dtIvaDigitalComprasRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new dtIvaDigitalComprasRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(dtIvaDigitalComprasRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.dtIvaDigitalComprasRowChanged != null)) {
+                    this.dtIvaDigitalComprasRowChanged(this, new dtIvaDigitalComprasRowChangeEvent(((dtIvaDigitalComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.dtIvaDigitalComprasRowChanging != null)) {
+                    this.dtIvaDigitalComprasRowChanging(this, new dtIvaDigitalComprasRowChangeEvent(((dtIvaDigitalComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.dtIvaDigitalComprasRowDeleted != null)) {
+                    this.dtIvaDigitalComprasRowDeleted(this, new dtIvaDigitalComprasRowChangeEvent(((dtIvaDigitalComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.dtIvaDigitalComprasRowDeleting != null)) {
+                    this.dtIvaDigitalComprasRowDeleting(this, new dtIvaDigitalComprasRowChangeEvent(((dtIvaDigitalComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void RemovedtIvaDigitalComprasRow(dtIvaDigitalComprasRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                dsArcContabilidad ds = new dsArcContabilidad();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "dtIvaDigitalComprasDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
+        ///Represents the strongly named DataTable class.
+        ///</summary>
+        [global::System.Serializable()]
+        [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
+        public partial class dtIvaDigitalAlicuotasComprasDataTable : global::System.Data.TypedTableBase<dtIvaDigitalAlicuotasComprasRow> {
+            
+            private global::System.Data.DataColumn columnComprobanteTipo;
+            
+            private global::System.Data.DataColumn columnPuntoVenta;
+            
+            private global::System.Data.DataColumn columnComprobanteNumero;
+            
+            private global::System.Data.DataColumn columnCodigoDocumentoVendedor;
+            
+            private global::System.Data.DataColumn columnDocumentoVendedor;
+            
+            private global::System.Data.DataColumn columnImporteGravado;
+            
+            private global::System.Data.DataColumn columnAlicuota;
+            
+            private global::System.Data.DataColumn columnImpuestoLiquidado;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasComprasDataTable() {
+                this.TableName = "dtIvaDigitalAlicuotasCompras";
+                this.BeginInit();
+                this.InitClass();
+                this.EndInit();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalAlicuotasComprasDataTable(global::System.Data.DataTable table) {
+                this.TableName = table.TableName;
+                if ((table.CaseSensitive != table.DataSet.CaseSensitive)) {
+                    this.CaseSensitive = table.CaseSensitive;
+                }
+                if ((table.Locale.ToString() != table.DataSet.Locale.ToString())) {
+                    this.Locale = table.Locale;
+                }
+                if ((table.Namespace != table.DataSet.Namespace)) {
+                    this.Namespace = table.Namespace;
+                }
+                this.Prefix = table.Prefix;
+                this.MinimumCapacity = table.MinimumCapacity;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected dtIvaDigitalAlicuotasComprasDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
+                    base(info, context) {
+                this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteTipoColumn {
+                get {
+                    return this.columnComprobanteTipo;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn PuntoVentaColumn {
+                get {
+                    return this.columnPuntoVenta;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ComprobanteNumeroColumn {
+                get {
+                    return this.columnComprobanteNumero;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CodigoDocumentoVendedorColumn {
+                get {
+                    return this.columnCodigoDocumentoVendedor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn DocumentoVendedorColumn {
+                get {
+                    return this.columnDocumentoVendedor;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImporteGravadoColumn {
+                get {
+                    return this.columnImporteGravado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn AlicuotaColumn {
+                get {
+                    return this.columnAlicuota;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn ImpuestoLiquidadoColumn {
+                get {
+                    return this.columnImpuestoLiquidado;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            [global::System.ComponentModel.Browsable(false)]
+            public int Count {
+                get {
+                    return this.Rows.Count;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasComprasRow this[int index] {
+                get {
+                    return ((dtIvaDigitalAlicuotasComprasRow)(this.Rows[index]));
+                }
+            }
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasComprasRowChangeEventHandler dtIvaDigitalAlicuotasComprasRowChanging;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasComprasRowChangeEventHandler dtIvaDigitalAlicuotasComprasRowChanged;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasComprasRowChangeEventHandler dtIvaDigitalAlicuotasComprasRowDeleting;
+            
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public event dtIvaDigitalAlicuotasComprasRowChangeEventHandler dtIvaDigitalAlicuotasComprasRowDeleted;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void AdddtIvaDigitalAlicuotasComprasRow(dtIvaDigitalAlicuotasComprasRow row) {
+                this.Rows.Add(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasComprasRow AdddtIvaDigitalAlicuotasComprasRow(int ComprobanteTipo, int PuntoVenta, int ComprobanteNumero, int CodigoDocumentoVendedor, long DocumentoVendedor, decimal ImporteGravado, decimal Alicuota, decimal ImpuestoLiquidado) {
+                dtIvaDigitalAlicuotasComprasRow rowdtIvaDigitalAlicuotasComprasRow = ((dtIvaDigitalAlicuotasComprasRow)(this.NewRow()));
+                object[] columnValuesArray = new object[] {
+                        ComprobanteTipo,
+                        PuntoVenta,
+                        ComprobanteNumero,
+                        CodigoDocumentoVendedor,
+                        DocumentoVendedor,
+                        ImporteGravado,
+                        Alicuota,
+                        ImpuestoLiquidado};
+                rowdtIvaDigitalAlicuotasComprasRow.ItemArray = columnValuesArray;
+                this.Rows.Add(rowdtIvaDigitalAlicuotasComprasRow);
+                return rowdtIvaDigitalAlicuotasComprasRow;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public override global::System.Data.DataTable Clone() {
+                dtIvaDigitalAlicuotasComprasDataTable cln = ((dtIvaDigitalAlicuotasComprasDataTable)(base.Clone()));
+                cln.InitVars();
+                return cln;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataTable CreateInstance() {
+                return new dtIvaDigitalAlicuotasComprasDataTable();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal void InitVars() {
+                this.columnComprobanteTipo = base.Columns["ComprobanteTipo"];
+                this.columnPuntoVenta = base.Columns["PuntoVenta"];
+                this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
+                this.columnCodigoDocumentoVendedor = base.Columns["CodigoDocumentoVendedor"];
+                this.columnDocumentoVendedor = base.Columns["DocumentoVendedor"];
+                this.columnImporteGravado = base.Columns["ImporteGravado"];
+                this.columnAlicuota = base.Columns["Alicuota"];
+                this.columnImpuestoLiquidado = base.Columns["ImpuestoLiquidado"];
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            private void InitClass() {
+                this.columnComprobanteTipo = new global::System.Data.DataColumn("ComprobanteTipo", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteTipo);
+                this.columnPuntoVenta = new global::System.Data.DataColumn("PuntoVenta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnPuntoVenta);
+                this.columnComprobanteNumero = new global::System.Data.DataColumn("ComprobanteNumero", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnComprobanteNumero);
+                this.columnCodigoDocumentoVendedor = new global::System.Data.DataColumn("CodigoDocumentoVendedor", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoDocumentoVendedor);
+                this.columnDocumentoVendedor = new global::System.Data.DataColumn("DocumentoVendedor", typeof(long), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDocumentoVendedor);
+                this.columnImporteGravado = new global::System.Data.DataColumn("ImporteGravado", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImporteGravado);
+                this.columnAlicuota = new global::System.Data.DataColumn("Alicuota", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAlicuota);
+                this.columnImpuestoLiquidado = new global::System.Data.DataColumn("ImpuestoLiquidado", typeof(decimal), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnImpuestoLiquidado);
+                this.columnImpuestoLiquidado.Caption = "ImporteLiquidado";
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasComprasRow NewdtIvaDigitalAlicuotasComprasRow() {
+                return ((dtIvaDigitalAlicuotasComprasRow)(this.NewRow()));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Data.DataRow NewRowFromBuilder(global::System.Data.DataRowBuilder builder) {
+                return new dtIvaDigitalAlicuotasComprasRow(builder);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override global::System.Type GetRowType() {
+                return typeof(dtIvaDigitalAlicuotasComprasRow);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanged(e);
+                if ((this.dtIvaDigitalAlicuotasComprasRowChanged != null)) {
+                    this.dtIvaDigitalAlicuotasComprasRowChanged(this, new dtIvaDigitalAlicuotasComprasRowChangeEvent(((dtIvaDigitalAlicuotasComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowChanging(e);
+                if ((this.dtIvaDigitalAlicuotasComprasRowChanging != null)) {
+                    this.dtIvaDigitalAlicuotasComprasRowChanging(this, new dtIvaDigitalAlicuotasComprasRowChangeEvent(((dtIvaDigitalAlicuotasComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleted(e);
+                if ((this.dtIvaDigitalAlicuotasComprasRowDeleted != null)) {
+                    this.dtIvaDigitalAlicuotasComprasRowDeleted(this, new dtIvaDigitalAlicuotasComprasRowChangeEvent(((dtIvaDigitalAlicuotasComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e) {
+                base.OnRowDeleting(e);
+                if ((this.dtIvaDigitalAlicuotasComprasRowDeleting != null)) {
+                    this.dtIvaDigitalAlicuotasComprasRowDeleting(this, new dtIvaDigitalAlicuotasComprasRowChangeEvent(((dtIvaDigitalAlicuotasComprasRow)(e.Row)), e.Action));
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void RemovedtIvaDigitalAlicuotasComprasRow(dtIvaDigitalAlicuotasComprasRow row) {
+                this.Rows.Remove(row);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(global::System.Xml.Schema.XmlSchemaSet xs) {
+                global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
+                global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
+                dsArcContabilidad ds = new dsArcContabilidad();
+                global::System.Xml.Schema.XmlSchemaAny any1 = new global::System.Xml.Schema.XmlSchemaAny();
+                any1.Namespace = "http://www.w3.org/2001/XMLSchema";
+                any1.MinOccurs = new decimal(0);
+                any1.MaxOccurs = decimal.MaxValue;
+                any1.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any1);
+                global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
+                any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
+                any2.MinOccurs = new decimal(1);
+                any2.ProcessContents = global::System.Xml.Schema.XmlSchemaContentProcessing.Lax;
+                sequence.Items.Add(any2);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute1.Name = "namespace";
+                attribute1.FixedValue = ds.Namespace;
+                type.Attributes.Add(attribute1);
+                global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
+                attribute2.Name = "tableTypeName";
+                attribute2.FixedValue = "dtIvaDigitalAlicuotasComprasDataTable";
+                type.Attributes.Add(attribute2);
+                type.Particle = sequence;
+                global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
+                if (xs.Contains(dsSchema.TargetNamespace)) {
+                    global::System.IO.MemoryStream s1 = new global::System.IO.MemoryStream();
+                    global::System.IO.MemoryStream s2 = new global::System.IO.MemoryStream();
+                    try {
+                        global::System.Xml.Schema.XmlSchema schema = null;
+                        dsSchema.Write(s1);
+                        for (global::System.Collections.IEnumerator schemas = xs.Schemas(dsSchema.TargetNamespace).GetEnumerator(); schemas.MoveNext(); ) {
+                            schema = ((global::System.Xml.Schema.XmlSchema)(schemas.Current));
+                            s2.SetLength(0);
+                            schema.Write(s2);
+                            if ((s1.Length == s2.Length)) {
+                                s1.Position = 0;
+                                s2.Position = 0;
+                                for (; ((s1.Position != s1.Length) 
+                                            && (s1.ReadByte() == s2.ReadByte())); ) {
+                                    ;
+                                }
+                                if ((s1.Position == s1.Length)) {
+                                    return type;
+                                }
+                            }
+                        }
+                    }
+                    finally {
+                        if ((s1 != null)) {
+                            s1.Close();
+                        }
+                        if ((s2 != null)) {
+                            s2.Close();
+                        }
+                    }
+                }
+                xs.Add(dsSchema);
+                return type;
+            }
+        }
+        
+        /// <summary>
         ///Represents strongly named DataRow class.
         ///</summary>
         public partial class dtSircar1PerRow : global::System.Data.DataRow {
@@ -10386,6 +12370,1801 @@ namespace AppERP.Reports.Contabilidad {
         }
         
         /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class dtIvaDigitalVentasRow : global::System.Data.DataRow {
+            
+            private dtIvaDigitalVentasDataTable tabledtIvaDigitalVentas;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalVentasRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tabledtIvaDigitalVentas = ((dtIvaDigitalVentasDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public System.DateTime FechaComprobante {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtIvaDigitalVentas.FechaComprobanteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaComprobante\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.FechaComprobanteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteTipo {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalVentas.ComprobanteTipoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteTipo\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ComprobanteTipoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int PuntoVenta {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalVentas.PuntoVentaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PuntoVenta\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.PuntoVentaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteNumero {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalVentas.ComprobanteNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteNumero\' in table \'dtIvaDigitalVentas\' is DBNull." +
+                                "", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ComprobanteNumeroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteHasta {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalVentas.ComprobanteHastaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteHasta\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ComprobanteHastaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int CodigoDocumentoComprador {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalVentas.CodigoDocumentoCompradorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoDocumentoComprador\' in table \'dtIvaDigitalVentas\' is " +
+                                "DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.CodigoDocumentoCompradorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public long DocumentoComprador {
+                get {
+                    try {
+                        return ((long)(this[this.tabledtIvaDigitalVentas.DocumentoCompradorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DocumentoComprador\' in table \'dtIvaDigitalVentas\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.DocumentoCompradorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string DenominacionComprador {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalVentas.DenominacionCompradorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DenominacionComprador\' in table \'dtIvaDigitalVentas\' is DBN" +
+                                "ull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.DenominacionCompradorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteTotal {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImporteTotalColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteTotal\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImporteTotalColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteNoGrav {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImporteNoGravColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteNoGrav\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImporteNoGravColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerNca {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImportePerNcaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerNca\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImportePerNcaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteExento {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImporteExentoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteExento\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImporteExentoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerNac {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImportePerNacColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerNac\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImportePerNacColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerIBr {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImportePerIBrColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerIBr\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImportePerIBrColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerMun {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImportePerMunColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerMun\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImportePerMunColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteImpInt {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImporteImpIntColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteImpInt\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImporteImpIntColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string CodigoMoneda {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalVentas.CodigoMonedaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoMoneda\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.CodigoMonedaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal TipoCambio {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.TipoCambioColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TipoCambio\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.TipoCambioColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int CantidadAlicuotas {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalVentas.CantidadAlicuotasColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CantidadAlicuotas\' in table \'dtIvaDigitalVentas\' is DBNull." +
+                                "", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.CantidadAlicuotasColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string CodigoOperacion {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalVentas.CodigoOperacionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoOperacion\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.CodigoOperacionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteOtrTri {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalVentas.ImporteOtrTriColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteOtrTri\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.ImporteOtrTriColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public System.DateTime FechaVencimiento {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtIvaDigitalVentas.FechaVencimientoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaVencimiento\' in table \'dtIvaDigitalVentas\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalVentas.FechaVencimientoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsFechaComprobanteNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.FechaComprobanteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetFechaComprobanteNull() {
+                this[this.tabledtIvaDigitalVentas.FechaComprobanteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteTipoNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ComprobanteTipoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteTipoNull() {
+                this[this.tabledtIvaDigitalVentas.ComprobanteTipoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsPuntoVentaNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.PuntoVentaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetPuntoVentaNull() {
+                this[this.tabledtIvaDigitalVentas.PuntoVentaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteNumeroNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ComprobanteNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteNumeroNull() {
+                this[this.tabledtIvaDigitalVentas.ComprobanteNumeroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteHastaNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ComprobanteHastaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteHastaNull() {
+                this[this.tabledtIvaDigitalVentas.ComprobanteHastaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCodigoDocumentoCompradorNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.CodigoDocumentoCompradorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCodigoDocumentoCompradorNull() {
+                this[this.tabledtIvaDigitalVentas.CodigoDocumentoCompradorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsDocumentoCompradorNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.DocumentoCompradorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetDocumentoCompradorNull() {
+                this[this.tabledtIvaDigitalVentas.DocumentoCompradorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsDenominacionCompradorNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.DenominacionCompradorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetDenominacionCompradorNull() {
+                this[this.tabledtIvaDigitalVentas.DenominacionCompradorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteTotalNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImporteTotalColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteTotalNull() {
+                this[this.tabledtIvaDigitalVentas.ImporteTotalColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteNoGravNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImporteNoGravColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteNoGravNull() {
+                this[this.tabledtIvaDigitalVentas.ImporteNoGravColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerNcaNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImportePerNcaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerNcaNull() {
+                this[this.tabledtIvaDigitalVentas.ImportePerNcaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteExentoNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImporteExentoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteExentoNull() {
+                this[this.tabledtIvaDigitalVentas.ImporteExentoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerNacNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImportePerNacColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerNacNull() {
+                this[this.tabledtIvaDigitalVentas.ImportePerNacColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerIBrNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImportePerIBrColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerIBrNull() {
+                this[this.tabledtIvaDigitalVentas.ImportePerIBrColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerMunNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImportePerMunColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerMunNull() {
+                this[this.tabledtIvaDigitalVentas.ImportePerMunColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteImpIntNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImporteImpIntColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteImpIntNull() {
+                this[this.tabledtIvaDigitalVentas.ImporteImpIntColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCodigoMonedaNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.CodigoMonedaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCodigoMonedaNull() {
+                this[this.tabledtIvaDigitalVentas.CodigoMonedaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsTipoCambioNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.TipoCambioColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetTipoCambioNull() {
+                this[this.tabledtIvaDigitalVentas.TipoCambioColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCantidadAlicuotasNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.CantidadAlicuotasColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCantidadAlicuotasNull() {
+                this[this.tabledtIvaDigitalVentas.CantidadAlicuotasColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCodigoOperacionNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.CodigoOperacionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCodigoOperacionNull() {
+                this[this.tabledtIvaDigitalVentas.CodigoOperacionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteOtrTriNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.ImporteOtrTriColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteOtrTriNull() {
+                this[this.tabledtIvaDigitalVentas.ImporteOtrTriColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsFechaVencimientoNull() {
+                return this.IsNull(this.tabledtIvaDigitalVentas.FechaVencimientoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetFechaVencimientoNull() {
+                this[this.tabledtIvaDigitalVentas.FechaVencimientoColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class dtIvaDigitalAlicuotasVentasRow : global::System.Data.DataRow {
+            
+            private dtIvaDigitalAlicuotasVentasDataTable tabledtIvaDigitalAlicuotasVentas;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalAlicuotasVentasRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tabledtIvaDigitalAlicuotasVentas = ((dtIvaDigitalAlicuotasVentasDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteTipo {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasVentas.ComprobanteTipoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteTipo\' in table \'dtIvaDigitalAlicuotasVentas\' is " +
+                                "DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasVentas.ComprobanteTipoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int PuntoVenta {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasVentas.PuntoVentaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PuntoVenta\' in table \'dtIvaDigitalAlicuotasVentas\' is DBNul" +
+                                "l.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasVentas.PuntoVentaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteNumero {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasVentas.ComprobanteNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteNumero\' in table \'dtIvaDigitalAlicuotasVentas\' i" +
+                                "s DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasVentas.ComprobanteNumeroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteGravado {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasVentas.ImporteGravadoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteGravado\' in table \'dtIvaDigitalAlicuotasVentas\' is D" +
+                                "BNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasVentas.ImporteGravadoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal Alicuota {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Alicuota\' in table \'dtIvaDigitalAlicuotasVentas\' is DBNull." +
+                                "", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImpuestoLiquidado {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasVentas.ImpuestoLiquidadoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImpuestoLiquidado\' in table \'dtIvaDigitalAlicuotasVentas\' i" +
+                                "s DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasVentas.ImpuestoLiquidadoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteTipoNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.ComprobanteTipoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteTipoNull() {
+                this[this.tabledtIvaDigitalAlicuotasVentas.ComprobanteTipoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsPuntoVentaNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.PuntoVentaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetPuntoVentaNull() {
+                this[this.tabledtIvaDigitalAlicuotasVentas.PuntoVentaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteNumeroNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.ComprobanteNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteNumeroNull() {
+                this[this.tabledtIvaDigitalAlicuotasVentas.ComprobanteNumeroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteGravadoNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.ImporteGravadoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteGravadoNull() {
+                this[this.tabledtIvaDigitalAlicuotasVentas.ImporteGravadoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsAlicuotaNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetAlicuotaNull() {
+                this[this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImpuestoLiquidadoNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.ImpuestoLiquidadoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImpuestoLiquidadoNull() {
+                this[this.tabledtIvaDigitalAlicuotasVentas.ImpuestoLiquidadoColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class dtIvaDigitalComprasRow : global::System.Data.DataRow {
+            
+            private dtIvaDigitalComprasDataTable tabledtIvaDigitalCompras;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalComprasRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tabledtIvaDigitalCompras = ((dtIvaDigitalComprasDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public System.DateTime FechaComprobante {
+                get {
+                    try {
+                        return ((global::System.DateTime)(this[this.tabledtIvaDigitalCompras.FechaComprobanteColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'FechaComprobante\' in table \'dtIvaDigitalCompras\' is DBNull." +
+                                "", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.FechaComprobanteColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteTipo {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalCompras.ComprobanteTipoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteTipo\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ComprobanteTipoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int PuntoVenta {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalCompras.PuntoVentaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PuntoVenta\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.PuntoVentaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteNumero {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalCompras.ComprobanteNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteNumero\' in table \'dtIvaDigitalCompras\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ComprobanteNumeroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string DespachoImportacion {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalCompras.DespachoImportacionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DespachoImportacion\' in table \'dtIvaDigitalCompras\' is DBNu" +
+                                "ll.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.DespachoImportacionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int CodigoDocumentoVendedor {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalCompras.CodigoDocumentoVendedorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoDocumentoVendedor\' in table \'dtIvaDigitalCompras\' is " +
+                                "DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.CodigoDocumentoVendedorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public long DocumentoVendedor {
+                get {
+                    try {
+                        return ((long)(this[this.tabledtIvaDigitalCompras.DocumentoVendedorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DocumentoVendedor\' in table \'dtIvaDigitalCompras\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.DocumentoVendedorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string DenominacionVendedor {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalCompras.DenominacionVendedorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DenominacionVendedor\' in table \'dtIvaDigitalCompras\' is DBN" +
+                                "ull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.DenominacionVendedorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteTotal {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImporteTotalColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteTotal\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImporteTotalColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteNoGrav {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImporteNoGravColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteNoGrav\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImporteNoGravColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteExento {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImporteExentoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteExento\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImporteExentoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerIva {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImportePerIvaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerIva\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImportePerIvaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerNac {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImportePerNacColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerNac\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImportePerNacColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerIBr {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImportePerIBrColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerIBr\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImportePerIBrColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImportePerMun {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImportePerMunColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImportePerMun\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImportePerMunColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteImpInt {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImporteImpIntColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteImpInt\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImporteImpIntColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string CodigoMoneda {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalCompras.CodigoMonedaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoMoneda\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.CodigoMonedaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal TipoCambio {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.TipoCambioColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'TipoCambio\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.TipoCambioColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int CantidadAlicuotas {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalCompras.CantidadAlicuotasColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CantidadAlicuotas\' in table \'dtIvaDigitalCompras\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.CantidadAlicuotasColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string CodigoOperacion {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalCompras.CodigoOperacionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoOperacion\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.CodigoOperacionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteCreFis {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImporteCreFisColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteCreFis\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImporteCreFisColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteOtrTri {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImporteOtrTriColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteOtrTri\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImporteOtrTriColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string CuitEmisor {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalCompras.CuitEmisorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CuitEmisor\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.CuitEmisorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public string DenominacionEmisor {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtIvaDigitalCompras.DenominacionEmisorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DenominacionEmisor\' in table \'dtIvaDigitalCompras\' is DBNul" +
+                                "l.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.DenominacionEmisorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteIvaCom {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalCompras.ImporteIvaComColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteIvaCom\' in table \'dtIvaDigitalCompras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalCompras.ImporteIvaComColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsFechaComprobanteNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.FechaComprobanteColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetFechaComprobanteNull() {
+                this[this.tabledtIvaDigitalCompras.FechaComprobanteColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteTipoNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ComprobanteTipoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteTipoNull() {
+                this[this.tabledtIvaDigitalCompras.ComprobanteTipoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsPuntoVentaNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.PuntoVentaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetPuntoVentaNull() {
+                this[this.tabledtIvaDigitalCompras.PuntoVentaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteNumeroNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ComprobanteNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteNumeroNull() {
+                this[this.tabledtIvaDigitalCompras.ComprobanteNumeroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsDespachoImportacionNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.DespachoImportacionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetDespachoImportacionNull() {
+                this[this.tabledtIvaDigitalCompras.DespachoImportacionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCodigoDocumentoVendedorNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.CodigoDocumentoVendedorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCodigoDocumentoVendedorNull() {
+                this[this.tabledtIvaDigitalCompras.CodigoDocumentoVendedorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsDocumentoVendedorNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.DocumentoVendedorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetDocumentoVendedorNull() {
+                this[this.tabledtIvaDigitalCompras.DocumentoVendedorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsDenominacionVendedorNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.DenominacionVendedorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetDenominacionVendedorNull() {
+                this[this.tabledtIvaDigitalCompras.DenominacionVendedorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteTotalNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImporteTotalColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteTotalNull() {
+                this[this.tabledtIvaDigitalCompras.ImporteTotalColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteNoGravNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImporteNoGravColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteNoGravNull() {
+                this[this.tabledtIvaDigitalCompras.ImporteNoGravColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteExentoNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImporteExentoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteExentoNull() {
+                this[this.tabledtIvaDigitalCompras.ImporteExentoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerIvaNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImportePerIvaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerIvaNull() {
+                this[this.tabledtIvaDigitalCompras.ImportePerIvaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerNacNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImportePerNacColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerNacNull() {
+                this[this.tabledtIvaDigitalCompras.ImportePerNacColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerIBrNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImportePerIBrColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerIBrNull() {
+                this[this.tabledtIvaDigitalCompras.ImportePerIBrColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImportePerMunNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImportePerMunColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImportePerMunNull() {
+                this[this.tabledtIvaDigitalCompras.ImportePerMunColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteImpIntNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImporteImpIntColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteImpIntNull() {
+                this[this.tabledtIvaDigitalCompras.ImporteImpIntColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCodigoMonedaNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.CodigoMonedaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCodigoMonedaNull() {
+                this[this.tabledtIvaDigitalCompras.CodigoMonedaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsTipoCambioNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.TipoCambioColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetTipoCambioNull() {
+                this[this.tabledtIvaDigitalCompras.TipoCambioColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCantidadAlicuotasNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.CantidadAlicuotasColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCantidadAlicuotasNull() {
+                this[this.tabledtIvaDigitalCompras.CantidadAlicuotasColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCodigoOperacionNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.CodigoOperacionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCodigoOperacionNull() {
+                this[this.tabledtIvaDigitalCompras.CodigoOperacionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteCreFisNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImporteCreFisColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteCreFisNull() {
+                this[this.tabledtIvaDigitalCompras.ImporteCreFisColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteOtrTriNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImporteOtrTriColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteOtrTriNull() {
+                this[this.tabledtIvaDigitalCompras.ImporteOtrTriColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCuitEmisorNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.CuitEmisorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCuitEmisorNull() {
+                this[this.tabledtIvaDigitalCompras.CuitEmisorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsDenominacionEmisorNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.DenominacionEmisorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetDenominacionEmisorNull() {
+                this[this.tabledtIvaDigitalCompras.DenominacionEmisorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteIvaComNull() {
+                return this.IsNull(this.tabledtIvaDigitalCompras.ImporteIvaComColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteIvaComNull() {
+                this[this.tabledtIvaDigitalCompras.ImporteIvaComColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
+        ///Represents strongly named DataRow class.
+        ///</summary>
+        public partial class dtIvaDigitalAlicuotasComprasRow : global::System.Data.DataRow {
+            
+            private dtIvaDigitalAlicuotasComprasDataTable tabledtIvaDigitalAlicuotasCompras;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            internal dtIvaDigitalAlicuotasComprasRow(global::System.Data.DataRowBuilder rb) : 
+                    base(rb) {
+                this.tabledtIvaDigitalAlicuotasCompras = ((dtIvaDigitalAlicuotasComprasDataTable)(this.Table));
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteTipo {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasCompras.ComprobanteTipoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteTipo\' in table \'dtIvaDigitalAlicuotasCompras\' is" +
+                                " DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.ComprobanteTipoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int PuntoVenta {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasCompras.PuntoVentaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'PuntoVenta\' in table \'dtIvaDigitalAlicuotasCompras\' is DBNu" +
+                                "ll.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.PuntoVentaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int ComprobanteNumero {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasCompras.ComprobanteNumeroColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ComprobanteNumero\' in table \'dtIvaDigitalAlicuotasCompras\' " +
+                                "is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.ComprobanteNumeroColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public int CodigoDocumentoVendedor {
+                get {
+                    try {
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasCompras.CodigoDocumentoVendedorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoDocumentoVendedor\' in table \'dtIvaDigitalAlicuotasCom" +
+                                "pras\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.CodigoDocumentoVendedorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public long DocumentoVendedor {
+                get {
+                    try {
+                        return ((long)(this[this.tabledtIvaDigitalAlicuotasCompras.DocumentoVendedorColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'DocumentoVendedor\' in table \'dtIvaDigitalAlicuotasCompras\' " +
+                                "is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.DocumentoVendedorColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImporteGravado {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasCompras.ImporteGravadoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImporteGravado\' in table \'dtIvaDigitalAlicuotasCompras\' is " +
+                                "DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.ImporteGravadoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal Alicuota {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Alicuota\' in table \'dtIvaDigitalAlicuotasCompras\' is DBNull" +
+                                ".", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public decimal ImpuestoLiquidado {
+                get {
+                    try {
+                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasCompras.ImpuestoLiquidadoColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'ImpuestoLiquidado\' in table \'dtIvaDigitalAlicuotasCompras\' " +
+                                "is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtIvaDigitalAlicuotasCompras.ImpuestoLiquidadoColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteTipoNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.ComprobanteTipoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteTipoNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.ComprobanteTipoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsPuntoVentaNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.PuntoVentaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetPuntoVentaNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.PuntoVentaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsComprobanteNumeroNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.ComprobanteNumeroColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetComprobanteNumeroNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.ComprobanteNumeroColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCodigoDocumentoVendedorNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.CodigoDocumentoVendedorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCodigoDocumentoVendedorNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.CodigoDocumentoVendedorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsDocumentoVendedorNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.DocumentoVendedorColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetDocumentoVendedorNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.DocumentoVendedorColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImporteGravadoNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.ImporteGravadoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImporteGravadoNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.ImporteGravadoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsAlicuotaNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetAlicuotaNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsImpuestoLiquidadoNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.ImpuestoLiquidadoColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetImpuestoLiquidadoNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.ImpuestoLiquidadoColumn] = global::System.Convert.DBNull;
+            }
+        }
+        
+        /// <summary>
         ///Row event argument class
         ///</summary>
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
@@ -10779,6 +14558,142 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public dtSicoreRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public class dtIvaDigitalVentasRowChangeEvent : global::System.EventArgs {
+            
+            private dtIvaDigitalVentasRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalVentasRowChangeEvent(dtIvaDigitalVentasRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalVentasRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public class dtIvaDigitalAlicuotasVentasRowChangeEvent : global::System.EventArgs {
+            
+            private dtIvaDigitalAlicuotasVentasRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasVentasRowChangeEvent(dtIvaDigitalAlicuotasVentasRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasVentasRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public class dtIvaDigitalComprasRowChangeEvent : global::System.EventArgs {
+            
+            private dtIvaDigitalComprasRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalComprasRowChangeEvent(dtIvaDigitalComprasRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalComprasRow Row {
+                get {
+                    return this.eventRow;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataRowAction Action {
+                get {
+                    return this.eventAction;
+                }
+            }
+        }
+        
+        /// <summary>
+        ///Row event argument class
+        ///</summary>
+        [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+        public class dtIvaDigitalAlicuotasComprasRowChangeEvent : global::System.EventArgs {
+            
+            private dtIvaDigitalAlicuotasComprasRow eventRow;
+            
+            private global::System.Data.DataRowAction eventAction;
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasComprasRowChangeEvent(dtIvaDigitalAlicuotasComprasRow row, global::System.Data.DataRowAction action) {
+                this.eventRow = row;
+                this.eventAction = action;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public dtIvaDigitalAlicuotasComprasRow Row {
                 get {
                     return this.eventRow;
                 }

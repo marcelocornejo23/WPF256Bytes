@@ -34,6 +34,12 @@ namespace DalERP.Contabilidad
                     case 4:
                         SpName = "[acc].[uspRepRetencionesGcias]";
                         break;
+                    case 5:
+                        SpName = "[acc].[uspRepIvaDigitalVentas]";
+                        break;
+                    case 6:
+                        SpName = "[acc].[uspRepIvaDigitalCompras]";
+                        break;
                 }
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
                 SqlCommand oCmd = new SqlCommand(SpName, oCon);
@@ -41,7 +47,7 @@ namespace DalERP.Contabilidad
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
-                if (Report != 4)
+                if (Report < 4)
                     oCmd.Parameters.Add("@ProvinceID", SqlDbType.Int).Value = ProvinceID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
