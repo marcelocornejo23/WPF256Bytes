@@ -504,7 +504,7 @@ namespace EdlERP.Contabilidad
         }
         public int CodigoDocumentoEmisor
         {
-            get { return _codigodocumentomisor; }
+            get { return _codigodocumentoemisor; }
             set { _codigodocumentoemisor = value; RaisePropertyChanged("CodigoDocumentoEmisor"); }
         }
         public string CuitEmisor

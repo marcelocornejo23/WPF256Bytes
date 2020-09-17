@@ -291,7 +291,7 @@ namespace EdlERP.General
                 if (OCT > 0) meses += 1;
                 if (NOV > 0) meses += 1;
                 if (DIC > 0) meses += 1;
-                RetVal = (ENE + FEB + MAR + ABR + MAY + JUN +
+                RetVal = meses == 0 ? 0 : (ENE + FEB + MAR + ABR + MAY + JUN +
                   JUL + AGO + SEP + OCT + NOV + DIC) / meses;
                 return RetVal;
             }

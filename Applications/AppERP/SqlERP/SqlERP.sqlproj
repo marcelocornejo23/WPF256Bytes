@@ -8,7 +8,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectVersion>4.1</ProjectVersion>
     <ProjectGuid>{cd0c67ec-37c7-42b1-aa16-688a10fae4c9}</ProjectGuid>
-    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql110DatabaseSchemaProvider</DSP>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
     <RootPath>
     </RootPath>
@@ -325,6 +325,7 @@
     <None Include="7-Functions\acc.ufnRegEntriesDetail.sql" />
     <None Include="6-Views\sal\sal.vLimCredDocs.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepCtrlLimCred.sql" />
+    <None Include="8-Stored Procedures\acc\acc.spRepIvaDigital.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />
