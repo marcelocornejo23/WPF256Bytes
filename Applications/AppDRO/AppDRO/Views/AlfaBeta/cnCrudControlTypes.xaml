@@ -10,14 +10,14 @@
              cntPrimaryKey="CTypeID" cntEvalEnable="False"
              cntQueryOrder="Name" cntEmptyCondition="CTypeID NOT IN (999)"
              d:DesignHeight="300" d:DesignWidth="300">
-    <Grid x:Name="grdChildForm"
+    <Grid x:Name="grdChildForm" 
         Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CTypeID" 
-                    cntTabOrder="1"
+                    cntTabOrder="1" 
                     valWidth="25" txtMaxLength="2"
                     txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
