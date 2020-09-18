@@ -1,21 +1,4 @@
-﻿Select DocLet,Doc,CbteTipo,Docs=count(DocID)
-From [pur].[Invoices]
-Group By DocLet,Doc,CbteTipo
-
-
-Alter Table [pur].[Invoices]
-	Add CbteTipo int Not Null Default(0)
-GO
-Update [pur].[Invoices]
-	Set CbteTipo=case 
-		when DocLet='A' then case when Doc='FC' then 1 when Doc='ND' then 2 when Doc='NC' then 3 end 
-		when DocLet='B' then case when Doc='FC' then 6 when Doc='ND' then 7 when Doc='NC' then 8 end 
-		when DocLet='C' then case when Doc='FC' then 11 when Doc='ND' then 12 when Doc='NC' then 13 end 
-		end
-	From [pur].[Invoices]
-GO
-
-Create or Alter Procedure [acc].[uspRepIvaDigitalVentas]
+﻿Create or Alter Procedure [acc].[uspRepIvaDigitalVentas]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)

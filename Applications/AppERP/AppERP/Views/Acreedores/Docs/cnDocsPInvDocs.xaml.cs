@@ -309,6 +309,23 @@ namespace AppERP
         }
         #endregion
 
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            try
+            {
+                EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;
+                BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                obj.CbteTipo = oBrl.GetCbteTipo(obj.FCE == null ? false : (bool)obj.FCE, obj.DocLet, obj.Doc);
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
         public override void Debug()
         {
             EdlERP.Acreedores.cmDocInvDocs obj = (EdlERP.Acreedores.cmDocInvDocs)_oEntContext;

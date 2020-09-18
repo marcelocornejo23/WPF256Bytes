@@ -143,7 +143,7 @@ namespace AppERP
             EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                if(!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
+                if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
                     obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
                     obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
@@ -151,7 +151,7 @@ namespace AppERP
                     obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
                     obj.GciaTypeID = FacTipoID.oEntity.GciaTypeID;
 
-                    obj.DiscountG =FacTipoID.oEntity.DiscountG;
+                    obj.DiscountG = FacTipoID.oEntity.DiscountG;
                     obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
                     obj.PayMethID = FacTipoID.oEntity.PayMethID;
                     obj.DaysVal = FacTipoID.oEntity.DaysVal;
@@ -191,7 +191,7 @@ namespace AppERP
             if (_IvaTasas.Count > 0)
             {
                 obj.IvaTaxID = par.IvaTaxIDPur;
-                 int Item = 0;
+                int Item = 0;
                 for (int i = 0; i < obj.Detail.Count; i++)
                 {
                     Item++;
@@ -250,6 +250,24 @@ namespace AppERP
             {
                 obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
+        }
+        #endregion
+
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            try
+            {
+                EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
+                BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                obj.CbteTipo = oBrl.GetCbteTipo(obj.FCE == null ? false : (bool)obj.FCE, obj.DocLet, obj.Doc);
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
         }
         #endregion
 
