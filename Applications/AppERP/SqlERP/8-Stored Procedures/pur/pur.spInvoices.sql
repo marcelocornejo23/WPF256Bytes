@@ -22,7 +22,7 @@ Begin
 			amountpiva,amountpibr,amountpmun,amountiint,amountotri,amountifac,
 			discountg,discfinc,amountdiscf,dociddiscf,docdiscf,
 			purchaseorder,cai,caiexp,note,gciatypeid,
-			detourid,detour,complaintid,complaint,ticketid,ticket,
+			detourid,detour,complaintid,complaint,ticketid,ticket,cbtetipo,fce,
 			stdid,stdcauseid,stdnote,stdwflowid,closed,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
@@ -69,21 +69,21 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int,@DocLet char(1),@Doc char(2),
-				@DocPto int,@DocNum int,@CbteTipo int=0,@EntityID int
+				@DocPto int,@DocNum int,@CbteTipo int,@EntityID int
 			Select Top 1 @DocLet=DocLet,@Doc=Doc,@DocPto=DocPto,@DocNum=DocNum,
-				@EntityID=SupplierID
+				@CbteTipo=CbteTipo,@EntityID=SupplierID
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (DocLet char(1),Doc char(2),DocPto int,DocNum int,SupplierID int)
+				With (DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,SupplierID int)
 			Exec [gen].[uspAddDocuments] @Doc,@DocLet,@DocPto,@DocNum,@CbteTipo,@EntityID,@DocID output
 			Insert Into [pur].[Invoices]
-				(DocID,InvTypeID,FacTypeID,FacItemID,DocLet,Doc,DocPto,DocNum,Trans,
+				(DocID,InvTypeID,FacTypeID,FacItemID,DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
 					SupplierID,SuppPayID,DocDate,DueDate,FinDate,RegDate,RecDate,
 					PayTypeID,PayMethID,DaysVal,DiscDue,DiscFin,
 					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,GciaTypeID,
 					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,AmountOtri,AmountIFac,
 					DiscountG,DiscFinc,AmountDiscf,DocIDDiscf,
 					PurchaseOrder,Cai,CaiExp,Note,CreUser)
-				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocLet,Doc,DocPto,DocNum,Trans,
+				Select @DocID,InvTypeID,FacTypeID,FacItemID,DocLet,Doc,DocPto,DocNum,CbteTipo int,Trans,
 					SupplierID,SuppPayID,DocDate,DueDate,FinDate,
 					RegDate=case when RegDate is null or RegDate<DocDate then DocDate else RegDate end,
 					RecDate=case when RecDate is null or RecDate<DocDate then DocDate else RecDate end,
@@ -94,7 +94,7 @@ Begin
 					PurchaseOrder,Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,
-						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
+						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						RegDate smalldatetime,RecDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
@@ -147,7 +147,7 @@ Begin
 					With (DocID int))
 			Update [pur].[Invoices]
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
-					DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,
+					DocLet=x.DocLet,Doc=x.Doc,DocPto=x.DocPto,DocNum=x.DocNum,CbteTipo=x.CbteTipo,
 					RegDate=case when x.RegDate is null or x.RegDate<x.DocDate then x.DocDate else x.RegDate end,
 					RecDate=case when x.RecDate is null or x.RecDate<x.DocDate then x.DocDate else x.RecDate end,
 					Trans=x.Trans,SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
@@ -165,7 +165,7 @@ Begin
 				From [pur].[Invoices] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID int,
-						DocLet char(1),Doc char(2),DocPto int,DocNum int,Trans int,
+						DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,Trans int,
 						DocDate smalldatetime,DueDate smalldatetime,FinDate smalldatetime,
 						RegDate smalldatetime,RecDate smalldatetime,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,

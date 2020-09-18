@@ -94,13 +94,14 @@ Create Trigger [pur].[fuInvoices] On [pur].[Invoices] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		If Update(DocLet) OR Update(Doc) OR Update(DocPto) OR Update(DocNum) OR Update(SupplierID)		
-			OR Update(DocDate) OR Update(DueDate) 
+		If Update(DocLet) OR Update(Doc) OR Update(DocPto) OR Update(DocNum) OR Update(CbteTipo)
+			OR Update(SupplierID) OR Update(DocDate) OR Update(DueDate) 
 			Begin
 				Update [gen].[Documents]
 					Set Doc=i.Doc+i.DocLet+Right('00000'+Convert(varchar(5),i.DocPto),5)+
 						Right('00000000'+Convert(varchar(8),i.DocNum),8),
-						YDocDate=substring(convert(char(4),datepart(year,i.DocDate)),3,2)
+						YDocDate=substring(convert(char(4),datepart(year,i.DocDate)),3,2),
+						CbteTipo=i.CbteTipo
 					From [gen].[Documents] a, Inserted i
 					Where a.DocID=i.DocID
 				Update [pur].[Accounts]

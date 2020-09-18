@@ -36,6 +36,8 @@ namespace EdlERP.Acreedores
         private string _doclet;
         private string _doc;
         private int _docpto;
+        private int _cbtetipo;
+        private bool? _fce;
         private int _trans;
         private DateTime _docdate;
         private DateTime _duedate;
@@ -135,6 +137,17 @@ namespace EdlERP.Acreedores
         {
             get { return _docpto; }
             set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public int CbteTipo
+        {
+            get { return _cbtetipo; }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
+        }
+
+        public bool? FCE
+        {
+            get { return _fce; }
+            set { _fce = value; RaisePropertyChanged("FCE"); }
         }
         public int Trans
         {

@@ -41,5 +41,5 @@
     <Color x:Key="GradientLightColor">#FFDFDFDE</Color>
     <Color x:Key="GradientMediumColor">#FF013565</Color>
     <Color x:Key="GradientDarkColor">#FF727164</Color>
-
+    
 </ResourceDictionary>    

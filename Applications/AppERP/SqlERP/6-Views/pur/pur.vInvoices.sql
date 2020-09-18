@@ -8,6 +8,7 @@ Create View [pur].[vInvoices]
 As
 	Select a.docid,a.doctyp,a.invtypeid,a.factypeid,a.facitemid,
 		a.doclet,a.doc,a.docpto,a.docnum,a.trans,
+		a.cbtetipo,fce=case when a.cbtetipo>200 then 1 else 0 end,
 		a.docdate,a.duedate,a.findate,a.regdate,a.recdate,
 		a.Supplierid,a.SuppPayid,a.GciaTypeID,
 		a.paytypeid,a.paymethid,a.daysval,a.discdue,a.discfin,
