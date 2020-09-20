@@ -9,8 +9,8 @@ namespace BrlERP.Contabilidad
 {
     public class brAppFiles
     {
-        #region RepData
-        public List<EdlERP.Contabilidad.cmPerRetenciones> RepData(int Report, int ProvinceID,
+        #region RepDataPerRet
+        public List<EdlERP.Contabilidad.cmPerRetenciones> RepDataPerRet(int Report, int ProvinceID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
@@ -240,6 +240,93 @@ namespace BrlERP.Contabilidad
                     oEntity.Aplicativo = dr["Aplicativo"].ToString().Trim();
                     oEntity.CerPto = Bdl256.fnHelper.ConvertToInt32(dr["CerPto"]);
                     oEntity.CerNum = Bdl256.fnHelper.ConvertToInt32(dr["CerNum"]).ToString();
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
+        #region RepIvaDigital
+        public List<EdlERP.Contabilidad.cmIvaDigital> RepIvaDigital(int Report, string FileTypeName, 
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.Contabilidad.cmIvaDigital> oCollection = new List<EdlERP.Contabilidad.cmIvaDigital>();
+            try
+            {
+                DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
+                DataTable dt = oDal.RepData(Report, 0,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Contabilidad.cmIvaDigital oEntity = new EdlERP.Contabilidad.cmIvaDigital();
+                    oEntity.FileTypeName = FileTypeName;
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
+                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
+                    oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
+                    oEntity.AmountIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIva"]);
+                    oEntity.AmountExe = Bdl256.fnHelper.ConvertToDecimal(dr["AmountExe"]);
+                    oEntity.AmountOTri = Bdl256.fnHelper.ConvertToDecimal(dr["AmountOTri"]);
+                    oEntity.AmountIInt = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIInt"]);
+                    oEntity.AmountNGra = Bdl256.fnHelper.ConvertToDecimal(dr["AmountNGra"]);
+                    oEntity.AmountPMun = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPMun"]);
+                    oEntity.AmountPIBr = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIBr"]);
+                    oEntity.AmountPIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIva"]);
+                    oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.CodigoDocumento = 80;
+                    oEntity.CodigoMoneda = "PES";
+                    oEntity.TipoCambio = 1;
+                    oEntity.CodigoOperacion = " ";
+                    oEntity.CodigoDocumentoEmisor = 80;
+                    oEntity.CuitEmisor = System.Configuration.ConfigurationManager.AppSettings.Get("EmpresaCUIT");
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+
+        #region RepIvaDigitalAlicuotas
+        public List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> RepIvaDigitalAlicuotas(int Report, string FileTypeName, 
+            DateTime DateIni, DateTime DateEnd, string UserLog)
+        {
+            List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection = new List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas>();
+            try
+            {
+                DalERP.Contabilidad.daAppFiles oDal = new DalERP.Contabilidad.daAppFiles();
+                DataTable dt = oDal.RepData(Report, 0,
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
+                    Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.Contabilidad.cmIvaDigitalAlicuotas oEntity = new EdlERP.Contabilidad.cmIvaDigitalAlicuotas();
+                    oEntity.FileTypeName = FileTypeName;
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
+                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaCodigo = dr["IvaCodigo"].ToString().Trim();
+                    oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
+                    oEntity.AmountIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
+                    oEntity.CodigoDocumento = 80;
                     oCollection.Add(oEntity);
                 }
             }

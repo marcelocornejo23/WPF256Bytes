@@ -40,6 +40,12 @@ namespace DalERP.Contabilidad
                     case 6:
                         SpName = "[acc].[uspRepIvaDigitalCompras]";
                         break;
+                    case 7:
+                        SpName = "[acc].[uspRepIvaDigitalVentasAlicuotas]";
+                        break;
+                    case 8:
+                        SpName = "[acc].[uspRepIvaDigitalComprasAlicuotas]";
+                        break;
                 }
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
                 SqlCommand oCmd = new SqlCommand(SpName, oCon);

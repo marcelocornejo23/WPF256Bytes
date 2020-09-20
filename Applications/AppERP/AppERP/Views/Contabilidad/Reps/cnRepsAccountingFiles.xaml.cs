@@ -43,27 +43,36 @@ namespace AppERP
             {
                 EdlERP.Contabilidad.rpAppFiles obj = (EdlERP.Contabilidad.rpAppFiles)_oEntContext;
                 BrlERP.Contabilidad.brAppFiles oBiz = new BrlERP.Contabilidad.brAppFiles();
-                List<EdlERP.Contabilidad.cmPerRetenciones> oCol = oBiz.RepData(obj.Report,
-                    obj.ProvinceID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                var SortedList = oCol.OrderBy(x => x.Aplicativo).ThenBy(x => x.Periodo).ThenBy(x => x.DocDate);
-                Reports.Contabilidad.dsArcContabilidad.dtReporteDataTable dt = new Reports.Contabilidad.dsArcContabilidad.dtReporteDataTable();
-                string Periodo = "";
-                int Index = 0;
-                foreach (EdlERP.Contabilidad.cmPerRetenciones item in SortedList)
+                switch (obj.Report)
                 {
-                    if (Periodo != item.Periodo)
-                    {
-                        Index = 0;
-                        Periodo = item.Periodo;
-                    }
-                    Index++;
-                    dt.AdddtReporteRow(Index, item.Aplicativo.ToUpper(), item.Periodo, item.AfipCode, item.DocDate,
-                        item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
-                        item.Cuit, Wpf256.BaseHelper.StrZero(item.CerPto, 4, true) + item.CerNum,
-                        item.AsoDoc + item.AsoLet + Wpf256.BaseHelper.StrZero(item.AsoPto, 4, true) + Wpf256.BaseHelper.StrZero(item.AsoNum, 8, true),
-                        item.AmountGrav, item.Tasa, item.AmountTax);
+                    case 5:
+                        break;
+                    case 6:
+                        break;
+                    default:
+                        List<EdlERP.Contabilidad.cmPerRetenciones> oCol = oBiz.RepDataPerRet(obj.Report,
+                            obj.ProvinceID, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList = oCol.OrderBy(x => x.Aplicativo).ThenBy(x => x.Periodo).ThenBy(x => x.DocDate);
+                        Reports.Contabilidad.dsArcContabilidad.dtReporteDataTable dt = new Reports.Contabilidad.dsArcContabilidad.dtReporteDataTable();
+                        string Periodo = "";
+                        int Index = 0;
+                        foreach (EdlERP.Contabilidad.cmPerRetenciones item in SortedList)
+                        {
+                            if (Periodo != item.Periodo)
+                            {
+                                Index = 0;
+                                Periodo = item.Periodo;
+                            }
+                            Index++;
+                            dt.AdddtReporteRow(Index, item.Aplicativo.ToUpper(), item.Periodo, item.AfipCode, item.DocDate,
+                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 4) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.Cuit, Wpf256.BaseHelper.StrZero(item.CerPto, 4, true) + item.CerNum,
+                                item.AsoDoc + item.AsoLet + Wpf256.BaseHelper.StrZero(item.AsoPto, 4, true) + Wpf256.BaseHelper.StrZero(item.AsoNum, 8, true),
+                                item.AmountGrav, item.Tasa, item.AmountTax);
+                        }
+                        FormRep.BuildReport(new Reports.Contabilidad.rpAppArchivos(), dt, oCF);
+                        break;
                 }
-                FormRep.BuildReport(new Reports.Contabilidad.rpAppArchivos(), dt, oCF);
             }
             catch (Exception exCmd)
             {

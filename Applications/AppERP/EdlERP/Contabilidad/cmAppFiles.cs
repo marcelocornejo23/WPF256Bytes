@@ -335,6 +335,7 @@ namespace EdlERP.Contabilidad
     public class cmIvaDigital : Edl256.cmBaseINPC
     {
         private string _filetypename;
+        private string _aplicativo;
 
         private DateTime _docdate;
         private DateTime _duedate;
@@ -347,7 +348,7 @@ namespace EdlERP.Contabilidad
 
         private int _codigodocumento;
         private string _cuit;
-        private string _razonsocial;
+        private string _taxname;
 
         private decimal _amount;
         private decimal _amountgrav;
@@ -359,6 +360,7 @@ namespace EdlERP.Contabilidad
         private decimal _amountpmun;
         private decimal _amountiint;
         private decimal _amountotri;
+        private decimal _amountexe;
 
         private string _codigomoneda;
         private decimal _tipocambio;
@@ -370,6 +372,11 @@ namespace EdlERP.Contabilidad
         {
             get { return _filetypename; }
             set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
+        }
+        public string Aplicativo
+        {
+            get { return _aplicativo; }
+            set { _aplicativo = value; RaisePropertyChanged("Aplicativo"); }
         }
 
         public DateTime DocDate
@@ -437,10 +444,10 @@ namespace EdlERP.Contabilidad
             get { return _cuit; }
             set { _cuit = value; RaisePropertyChanged("Cuit"); }
         }
-        public string RazonSocial
+        public string TaxName
         {
-            get { return _razonsocial; }
-            set { _razonsocial = value; RaisePropertyChanged("RazonSocial"); }
+            get { return _taxname; }
+            set { _taxname = value; RaisePropertyChanged("TaxName"); }
         }
         public decimal Amount
         {
@@ -472,10 +479,15 @@ namespace EdlERP.Contabilidad
             get { return _amountpiva; }
             set { _amountpiva = value; RaisePropertyChanged("AmountPIva"); }
         }
-        public decimal AmountPIbr
+        public decimal AmountPIBr
         {
             get { return _amountpibr; }
-            set { _amountpibr = value; RaisePropertyChanged("AmountPIbr"); }
+            set { _amountpibr = value; RaisePropertyChanged("AmountPIBr"); }
+        }
+        public decimal AmountPMun
+        {
+            get { return _amountpmun; }
+            set { _amountpmun = value; RaisePropertyChanged("AmountPMun"); }
         }
         public decimal AmountIInt
         {
@@ -486,6 +498,11 @@ namespace EdlERP.Contabilidad
         {
             get { return _amountotri; }
             set { _amountotri = value; RaisePropertyChanged("AmountOTri"); }
+        }
+        public decimal AmountExe
+        {
+            get { return _amountexe; }
+            set { _amountexe = value; RaisePropertyChanged("AmountExe"); }
         }
         public string CodigoMoneda
         {
@@ -519,7 +536,7 @@ namespace EdlERP.Contabilidad
     public class cmIvaDigitalAlicuotas : Edl256.cmBaseINPC
     {
         private string _filetypename;
-
+        private string _aplicativo;
         private DateTime _regdate;
         private int _cbtetipo;
         private int _docpto;
@@ -527,7 +544,7 @@ namespace EdlERP.Contabilidad
         private int _codigodocumento;
         private string _cuit;
         private decimal _amountgrav;
-        private decimal _tasaiva;
+        private string _ivacodigo;
         private decimal _amountiva;
 
         public string FileTypeName
@@ -535,7 +552,11 @@ namespace EdlERP.Contabilidad
             get { return _filetypename; }
             set { _filetypename = value; RaisePropertyChanged("FileTypeName"); }
         }
-
+        public string Aplicativo
+        {
+            get { return _aplicativo; }
+            set { _aplicativo = value; RaisePropertyChanged("Aplicativo"); }
+        }
         public DateTime RegDate
         {
             get { return _regdate; }
@@ -585,10 +606,10 @@ namespace EdlERP.Contabilidad
             get { return _amountgrav; }
             set { _amountgrav = value; RaisePropertyChanged("AmountGrav"); }
         }
-        public decimal TasaIva
+        public string IvaCodigo
         {
-            get { return _tasaiva; }
-            set { _ = value; RaisePropertyChanged("TasaIva"); }
+            get { return _ivacodigo; }
+            set { _ivacodigo = value; RaisePropertyChanged("IvaCodigo"); }
         }
         public decimal AmountIva
         {
@@ -653,6 +674,18 @@ namespace EdlERP.Contabilidad
                 FileTypeName = "IVA COMPRAS DIGITAL",
                 Process = false
             });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 7,
+                FileTypeName = "IVA VENTAS DIGITAL ALICUOTAS",
+                Process = false
+            });
+            FileTypes.Add(new dgFileTypes()
+            {
+                FileTypeID = 8,
+                FileTypeName = "IVA COMPRAS DIGITAL ALICUOTAS",
+                Process = false
+            });
         }
         #endregion
 
@@ -672,6 +705,22 @@ namespace EdlERP.Contabilidad
         {
             Files.Clear();
             Files.AddRange(from p in PerRetenciones
+                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
+                           select new dgFiles()
+                           {
+                               FileTypeName = grupo.Key.FileTypeName,
+                               Aplicativo = grupo.Key.Aplicativo,
+                               Periodo = grupo.Key.Periodo
+                           });
+            Files.AddRange(from p in IvaDigital
+                           group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
+                           select new dgFiles()
+                           {
+                               FileTypeName = grupo.Key.FileTypeName,
+                               Aplicativo = grupo.Key.Aplicativo,
+                               Periodo = grupo.Key.Periodo
+                           });
+            Files.AddRange(from p in IvaDigitalAlicuotas
                            group p by new { p.FileTypeName, p.Aplicativo, p.Periodo } into grupo
                            select new dgFiles()
                            {

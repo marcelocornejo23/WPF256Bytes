@@ -66,6 +66,8 @@ namespace AppERP
                 EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
                 BrlERP.Contabilidad.brAppFiles oBrl = new BrlERP.Contabilidad.brAppFiles();
                 List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = new List<EdlERP.Contabilidad.cmPerRetenciones>();
+                List<EdlERP.Contabilidad.cmIvaDigital> oColIvaDigital = new List<EdlERP.Contabilidad.cmIvaDigital>();
+                List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oColIvaAlicuotas = new List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas>();
                 foreach (EdlERP.Contabilidad.dgFileTypes item in obj.FileTypes)
                 {
                     oCollection.Clear();
@@ -93,10 +95,20 @@ namespace AppERP
                                 oCollection = oBrl.RepRetencionesGcias(item.FileTypeID, item.FileTypeName, 0, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                                 obj.PerRetenciones.AddRange(oCollection.OrderBy(x => x.DocDate));
                                 break;
+                            case 5:
+                            case 6:
+                                oColIvaDigital = oBrl.RepIvaDigital(item.FileTypeID, item.FileTypeName,  obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                obj.IvaDigital.AddRange(oColIvaDigital.OrderBy(x => x.RegDate).ThenBy(x=>x.CbteTipo).ThenBy(x=>x.DocPto).ThenBy(x=>x.DocNum));
+                                break;
+                            case 7:
+                            case 8:
+                                oColIvaAlicuotas = oBrl.RepIvaDigitalAlicuotas(item.FileTypeID, item.FileTypeName, obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                                obj.IvaDigitalAlicuotas.AddRange(oColIvaAlicuotas.OrderBy(x => x.RegDate).ThenBy(x => x.CbteTipo).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum));
+                                break;
                         }
                     }
                 }
-                if (obj.PerRetenciones.Count == 0)
+                if (obj.PerRetenciones.Count == 0 || obj.IvaDigital.Count == 0 || obj.IvaDigitalAlicuotas.Count == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN DATOS EN ESTE PERIODO");
                 }
@@ -200,6 +212,7 @@ namespace AppERP
             {
                 string PathFolder = Wpf256.BaseHelper.UpperCaseFirstLettter(Folder + "\\");
                 string FileName = item.FileName.Replace(".TXT", "");
+
                 List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
                     x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
                 pgpBegin(oCollection.Count + 10);
