@@ -266,6 +266,7 @@ namespace BrlERP.Contabilidad
                 {
                     EdlERP.Contabilidad.cmIvaDigital oEntity = new EdlERP.Contabilidad.cmIvaDigital();
                     oEntity.FileTypeName = FileTypeName;
+                    oEntity.Aplicativo = Report == 5 ? "IvaDigitalLibroVentas" : "IvaDigitalLibroCompras";
                     oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
@@ -286,12 +287,9 @@ namespace BrlERP.Contabilidad
                     oEntity.AmountPIBr = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIBr"]);
                     oEntity.AmountPIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIva"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
-                    oEntity.CodigoDocumento = 80;
                     oEntity.CodigoMoneda = "PES";
                     oEntity.TipoCambio = 1;
                     oEntity.CodigoOperacion = " ";
-                    oEntity.CodigoDocumentoEmisor = 80;
-                    oEntity.CuitEmisor = System.Configuration.ConfigurationManager.AppSettings.Get("EmpresaCUIT");
                     oCollection.Add(oEntity);
                 }
             }
@@ -318,15 +316,15 @@ namespace BrlERP.Contabilidad
                 {
                     EdlERP.Contabilidad.cmIvaDigitalAlicuotas oEntity = new EdlERP.Contabilidad.cmIvaDigitalAlicuotas();
                     oEntity.FileTypeName = FileTypeName;
+                    oEntity.Aplicativo = Report == 7 ? "IvaDigitalAlicuotasVentas" : "IvaDigitalAlicuotasCompras";
                     oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.IvaCodigo = dr["IvaCodigo"].ToString().Trim();
+                    oEntity.IvaCodigo = Bdl256.fnHelper.ConvertToInt32(dr["IvaCodigo"]);
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.AmountIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
-                    oEntity.CodigoDocumento = 80;
                     oCollection.Add(oEntity);
                 }
             }

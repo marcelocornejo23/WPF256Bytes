@@ -212,42 +212,65 @@ namespace AppERP
             {
                 string PathFolder = Wpf256.BaseHelper.UpperCaseFirstLettter(Folder + "\\");
                 string FileName = item.FileName.Replace(".TXT", "");
-
-                List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
-                    x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
-                pgpBegin(oCollection.Count + 10);
-                string filedesign = item.Aplicativo;
-                if (!item.Aplicativo.Contains("Arciba") & !item.Aplicativo.Contains("Sicore"))
-                    filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
-                switch (filedesign)
+                if (item.Aplicativo.Contains("IvaDigitalLibro"))
                 {
-                    case "Sircar1Per":
-                        Sircar1Per(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1PerDataTable());
-                        break;
-                    case "Sircar2Per":
-                        Sircar2Per(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable());
-                        break;
-                    case "Sircar1Ret":
-                        Sircar1Ret(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1RetDataTable());
-                        break;
-                    case "Sircar2Ret":
-                        Sircar2Ret(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable());
-                        break;
-                    case "SiferePer":
-                        SiferePer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable());
-                        break;
-                    case "SifereRet":
-                        SifereRet(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSifereRetDataTable());
-                        break;
-                    case "SiagerPer":
-                        SiagerPer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
-                        break;
-                    case "SiagerRet":
-                        SiagerRet(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
-                        break;
-                    case "Sicore":
-                        Sicore(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable());
-                        break;
+                    List<EdlERP.Contabilidad.cmIvaDigital> oCollection = obj.IvaDigital.Where(x => x.Periodo == item.Periodo).ToList();
+                    pgpBegin(oCollection.Count + 10);
+                    if (item.Aplicativo == "IvaDigitalLibroVentas")
+                        IvaDigitalVentas(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalVentasDataTable());
+                    else
+                        IvaDigitalCompras(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalComprasDataTable());
+                }
+                else
+                {
+                    if (item.Aplicativo.Contains("IvaDigitalAlicuotas"))
+                    {
+                        List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection = obj.IvaDigitalAlicuotas.Where(x => x.Periodo == item.Periodo).ToList();
+                        pgpBegin(oCollection.Count + 10);
+                        if (item.Aplicativo == "IvaDigitalAlicuotasVentas")
+                            IvaDigitalAlicuotasVentas(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalAlicuotasVentasDataTable());
+                        else
+                            IvaDigitalAlicuotasCompras(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalAlicuotasComprasDataTable());
+                    }
+                    else
+                    {
+                        List<EdlERP.Contabilidad.cmPerRetenciones> oCollection = obj.PerRetenciones.Where(x => x.FileTypeName == item.FileTypeName &
+                        x.Aplicativo == item.Aplicativo & x.Periodo == item.Periodo).ToList();
+                        pgpBegin(oCollection.Count + 10);
+                        string filedesign = item.Aplicativo;
+                        if (!item.Aplicativo.Contains("Arciba") & !item.Aplicativo.Contains("Sicore"))
+                            filedesign = item.Aplicativo + item.FileTypeName.Substring(0, 1) + item.FileTypeName.Substring(1, 2).ToLower();
+                        switch (filedesign)
+                        {
+                            case "Sircar1Per":
+                                Sircar1Per(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1PerDataTable());
+                                break;
+                            case "Sircar2Per":
+                                Sircar2Per(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2PerDataTable());
+                                break;
+                            case "Sircar1Ret":
+                                Sircar1Ret(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar1RetDataTable());
+                                break;
+                            case "Sircar2Ret":
+                                Sircar2Ret(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSircar2RetDataTable());
+                                break;
+                            case "SiferePer":
+                                SiferePer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiferePerDataTable());
+                                break;
+                            case "SifereRet":
+                                SifereRet(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSifereRetDataTable());
+                                break;
+                            case "SiagerPer":
+                                SiagerPer(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerPerDataTable());
+                                break;
+                            case "SiagerRet":
+                                SiagerRet(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSiagerRetDataTable());
+                                break;
+                            case "Sicore":
+                                Sicore(PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtSicoreDataTable());
+                                break;
+                        }
+                    }
                 }
             }
             catch (Exception ex)
@@ -679,6 +702,175 @@ namespace AppERP
                     pgpUpdate(Index);
                 }
                 EdlERP.Contabilidad.ffSicore oFile = new EdlERP.Contabilidad.ffSicore();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region IvaDigitalVentas
+        private void IvaDigitalVentas(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmIvaDigital> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalVentasDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmIvaDigital item in oCollection)
+                {
+                    int DocumentoTipo = 80;
+                    string DocumentoNumero = "000000000" + item.Cuit;
+                    decimal ImportePerNca = 0;
+                    decimal ImportePerNac = 0;
+                    dt.AdddtIvaDigitalVentasRow(item.RegDate, item.CbteTipo, 
+                        item.DocPto, item.DocNum, item.DocNum,
+                        DocumentoTipo, DocumentoNumero, 
+                        item.TaxName.Substring(0,30),
+                        item.Amount, 
+                        item.AmountNGra, 
+                        ImportePerNca,
+                        item.AmountExe, 
+                        ImportePerNac, 
+                        item.AmountPIBr,
+                        item.AmountPMun, 
+                        item.AmountIInt,
+                        item.CodigoMoneda, item.TipoCambio,
+                        item.IvaTasas, item.CodigoOperacion,
+                        item.AmountOTri, item.DueDate);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                EdlERP.Contabilidad.ffIvaDigitalVentas oFile = new EdlERP.Contabilidad.ffIvaDigitalVentas();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region IvaDigitalCompras
+        private void IvaDigitalCompras(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmIvaDigital> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalComprasDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmIvaDigital item in oCollection)
+                {
+                    string CuitEmisor= System.Configuration.ConfigurationManager.AppSettings.Get("EmpresaCUIT");
+                    string DenominacionEmisor= System.Configuration.ConfigurationManager.AppSettings.Get("EmpresaRazonSocial");
+                    int DocumentoTipo = 80;
+                    string DocumentoNumero = "000000000" + item.Cuit;
+                    string DespachoImportacion = "                ";
+                    decimal ImporteIvaComision = 0;
+                    decimal ImportePerNac = 0;
+                    dt.AdddtIvaDigitalComprasRow(item.RegDate, item.CbteTipo,
+                        item.DocPto, item.DocNum, DespachoImportacion,
+                        DocumentoTipo, DocumentoNumero,
+                        item.TaxName.Substring(0, 30),
+                        item.Amount, 
+                        item.AmountNGra, 
+                        item.AmountExe, 
+                        item.AmountPIva,
+                        ImportePerNac, 
+                        item.AmountPIBr,
+                        item.AmountPMun, 
+                        item.AmountIInt,
+                        item.CodigoMoneda, item.TipoCambio,
+                        item.IvaTasas, item.CodigoOperacion,
+                        item.AmountIva,
+                        item.AmountOTri,
+                        CuitEmisor, DenominacionEmisor,
+                        ImporteIvaComision);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                EdlERP.Contabilidad.ffIvaDigitalCompras oFile = new EdlERP.Contabilidad.ffIvaDigitalCompras();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region IvaDigitalAlicuotasVentas
+        private void IvaDigitalAlicuotasVentas(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalAlicuotasVentasDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmIvaDigitalAlicuotas item in oCollection)
+                {
+                    dt.AdddtIvaDigitalAlicuotasVentasRow(item.CbteTipo,
+                        item.DocPto, item.DocNum, 
+                        item.AmountGrav,
+                        item.IvaCodigo,
+                        item.AmountIva);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                EdlERP.Contabilidad.ffIvaDigitalAlicuotasVentas oFile = new EdlERP.Contabilidad.ffIvaDigitalAlicuotasVentas();
+                string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
+                    oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
+                    oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,
+                    oFile.Separator, oFile.DecimalSeparator, DateFolder);
+                pgpUpdate(Index + 10);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region IvaDigitalAlicuotasCompras
+        private void IvaDigitalAlicuotasCompras(string PathFolder, string FileName,
+            List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection,
+            Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalAlicuotasComprasDataTable dt)
+        {
+            try
+            {
+                string DateFolder = Edl256.Helper.DateToYYYYMMDD(oCollection[0].RegDate);
+                int Index = 0;
+                foreach (EdlERP.Contabilidad.cmIvaDigitalAlicuotas item in oCollection)
+                {
+                    int DocumentoTipo = 80;
+                    string DocumentoNumero = "000000000" + item.Cuit;
+                    dt.AdddtIvaDigitalAlicuotasComprasRow(item.CbteTipo,
+                        item.DocPto, item.DocNum,
+                        DocumentoTipo,DocumentoNumero,
+                        item.AmountGrav,
+                        item.IvaCodigo,
+                        item.AmountIva);
+                    Index++;
+                    pgpUpdate(Index);
+                }
+                EdlERP.Contabilidad.ffIvaDigitalAlicuotasCompras oFile = new EdlERP.Contabilidad.ffIvaDigitalAlicuotasCompras();
                 string[] TxtFile = Wpf256.TxtFileHelper.WriteDataTableToTXT(dt, oFile.ColumnsFormat, PathFolder, FileName,
                     oFile.Extension, oFile.DateFolderType, oFile.DateFileType,
                     oFile.WriteHeader, oFile.WriteSchema, oFile.FixColumnWidth,

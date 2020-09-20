@@ -6225,7 +6225,7 @@ namespace AppERP.Reports.Contabilidad {
                         int ComprobanteNumero, 
                         int ComprobanteHasta, 
                         int CodigoDocumentoComprador, 
-                        long DocumentoComprador, 
+                        string DocumentoComprador, 
                         string DenominacionComprador, 
                         decimal ImporteTotal, 
                         decimal ImporteNoGrav, 
@@ -6326,7 +6326,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnComprobanteHasta);
                 this.columnCodigoDocumentoComprador = new global::System.Data.DataColumn("CodigoDocumentoComprador", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodigoDocumentoComprador);
-                this.columnDocumentoComprador = new global::System.Data.DataColumn("DocumentoComprador", typeof(long), null, global::System.Data.MappingType.Element);
+                this.columnDocumentoComprador = new global::System.Data.DataColumn("DocumentoComprador", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocumentoComprador);
                 this.columnDenominacionComprador = new global::System.Data.DataColumn("DenominacionComprador", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDenominacionComprador);
@@ -6358,6 +6358,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnImporteOtrTri);
                 this.columnFechaVencimiento = new global::System.Data.DataColumn("FechaVencimiento", typeof(global::System.DateTime), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnFechaVencimiento);
+                this.columnDocumentoComprador.MaxLength = 20;
                 this.columnDenominacionComprador.MaxLength = 30;
                 this.columnCodigoMoneda.MaxLength = 3;
                 this.columnCodigoOperacion.MaxLength = 1;
@@ -6502,7 +6503,7 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnImporteGravado;
             
-            private global::System.Data.DataColumn columnAlicuota;
+            private global::System.Data.DataColumn columnCodigoAlicouta;
             
             private global::System.Data.DataColumn columnImpuestoLiquidado;
             
@@ -6573,9 +6574,9 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public global::System.Data.DataColumn AlicuotaColumn {
+            public global::System.Data.DataColumn CodigoAlicoutaColumn {
                 get {
-                    return this.columnAlicuota;
+                    return this.columnCodigoAlicouta;
                 }
             }
             
@@ -6624,14 +6625,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public dtIvaDigitalAlicuotasVentasRow AdddtIvaDigitalAlicuotasVentasRow(int ComprobanteTipo, int PuntoVenta, int ComprobanteNumero, decimal ImporteGravado, decimal Alicuota, decimal ImpuestoLiquidado) {
+            public dtIvaDigitalAlicuotasVentasRow AdddtIvaDigitalAlicuotasVentasRow(int ComprobanteTipo, int PuntoVenta, int ComprobanteNumero, decimal ImporteGravado, int CodigoAlicouta, decimal ImpuestoLiquidado) {
                 dtIvaDigitalAlicuotasVentasRow rowdtIvaDigitalAlicuotasVentasRow = ((dtIvaDigitalAlicuotasVentasRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ComprobanteTipo,
                         PuntoVenta,
                         ComprobanteNumero,
                         ImporteGravado,
-                        Alicuota,
+                        CodigoAlicouta,
                         ImpuestoLiquidado};
                 rowdtIvaDigitalAlicuotasVentasRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtIvaDigitalAlicuotasVentasRow);
@@ -6659,7 +6660,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnPuntoVenta = base.Columns["PuntoVenta"];
                 this.columnComprobanteNumero = base.Columns["ComprobanteNumero"];
                 this.columnImporteGravado = base.Columns["ImporteGravado"];
-                this.columnAlicuota = base.Columns["Alicuota"];
+                this.columnCodigoAlicouta = base.Columns["CodigoAlicouta"];
                 this.columnImpuestoLiquidado = base.Columns["ImpuestoLiquidado"];
             }
             
@@ -6674,8 +6675,8 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnComprobanteNumero);
                 this.columnImporteGravado = new global::System.Data.DataColumn("ImporteGravado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteGravado);
-                this.columnAlicuota = new global::System.Data.DataColumn("Alicuota", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnAlicuota);
+                this.columnCodigoAlicouta = new global::System.Data.DataColumn("CodigoAlicouta", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoAlicouta);
                 this.columnImpuestoLiquidado = new global::System.Data.DataColumn("ImpuestoLiquidado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImpuestoLiquidado);
                 this.columnImpuestoLiquidado.Caption = "ImporteLiquidado";
@@ -7139,7 +7140,7 @@ namespace AppERP.Reports.Contabilidad {
                         int ComprobanteNumero, 
                         string DespachoImportacion, 
                         int CodigoDocumentoVendedor, 
-                        long DocumentoVendedor, 
+                        string DocumentoVendedor, 
                         string DenominacionVendedor, 
                         decimal ImporteTotal, 
                         decimal ImporteNoGrav, 
@@ -7249,7 +7250,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnDespachoImportacion);
                 this.columnCodigoDocumentoVendedor = new global::System.Data.DataColumn("CodigoDocumentoVendedor", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodigoDocumentoVendedor);
-                this.columnDocumentoVendedor = new global::System.Data.DataColumn("DocumentoVendedor", typeof(long), null, global::System.Data.MappingType.Element);
+                this.columnDocumentoVendedor = new global::System.Data.DataColumn("DocumentoVendedor", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocumentoVendedor);
                 this.columnDenominacionVendedor = new global::System.Data.DataColumn("DenominacionVendedor", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDenominacionVendedor);
@@ -7288,6 +7289,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnImporteIvaCom = new global::System.Data.DataColumn("ImporteIvaCom", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteIvaCom);
                 this.columnDespachoImportacion.MaxLength = 16;
+                this.columnDocumentoVendedor.MaxLength = 20;
                 this.columnDenominacionVendedor.MaxLength = 30;
                 this.columnCodigoMoneda.MaxLength = 3;
                 this.columnCodigoOperacion.MaxLength = 1;
@@ -7438,7 +7440,7 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnImporteGravado;
             
-            private global::System.Data.DataColumn columnAlicuota;
+            private global::System.Data.DataColumn columnCodigoAlicuota;
             
             private global::System.Data.DataColumn columnImpuestoLiquidado;
             
@@ -7525,9 +7527,9 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public global::System.Data.DataColumn AlicuotaColumn {
+            public global::System.Data.DataColumn CodigoAlicuotaColumn {
                 get {
-                    return this.columnAlicuota;
+                    return this.columnCodigoAlicuota;
                 }
             }
             
@@ -7576,7 +7578,7 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public dtIvaDigitalAlicuotasComprasRow AdddtIvaDigitalAlicuotasComprasRow(int ComprobanteTipo, int PuntoVenta, int ComprobanteNumero, int CodigoDocumentoVendedor, long DocumentoVendedor, decimal ImporteGravado, decimal Alicuota, decimal ImpuestoLiquidado) {
+            public dtIvaDigitalAlicuotasComprasRow AdddtIvaDigitalAlicuotasComprasRow(int ComprobanteTipo, int PuntoVenta, int ComprobanteNumero, int CodigoDocumentoVendedor, string DocumentoVendedor, decimal ImporteGravado, int CodigoAlicuota, decimal ImpuestoLiquidado) {
                 dtIvaDigitalAlicuotasComprasRow rowdtIvaDigitalAlicuotasComprasRow = ((dtIvaDigitalAlicuotasComprasRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         ComprobanteTipo,
@@ -7585,7 +7587,7 @@ namespace AppERP.Reports.Contabilidad {
                         CodigoDocumentoVendedor,
                         DocumentoVendedor,
                         ImporteGravado,
-                        Alicuota,
+                        CodigoAlicuota,
                         ImpuestoLiquidado};
                 rowdtIvaDigitalAlicuotasComprasRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtIvaDigitalAlicuotasComprasRow);
@@ -7615,7 +7617,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnCodigoDocumentoVendedor = base.Columns["CodigoDocumentoVendedor"];
                 this.columnDocumentoVendedor = base.Columns["DocumentoVendedor"];
                 this.columnImporteGravado = base.Columns["ImporteGravado"];
-                this.columnAlicuota = base.Columns["Alicuota"];
+                this.columnCodigoAlicuota = base.Columns["CodigoAlicuota"];
                 this.columnImpuestoLiquidado = base.Columns["ImpuestoLiquidado"];
             }
             
@@ -7630,14 +7632,15 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnComprobanteNumero);
                 this.columnCodigoDocumentoVendedor = new global::System.Data.DataColumn("CodigoDocumentoVendedor", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodigoDocumentoVendedor);
-                this.columnDocumentoVendedor = new global::System.Data.DataColumn("DocumentoVendedor", typeof(long), null, global::System.Data.MappingType.Element);
+                this.columnDocumentoVendedor = new global::System.Data.DataColumn("DocumentoVendedor", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocumentoVendedor);
                 this.columnImporteGravado = new global::System.Data.DataColumn("ImporteGravado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImporteGravado);
-                this.columnAlicuota = new global::System.Data.DataColumn("Alicuota", typeof(decimal), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnAlicuota);
+                this.columnCodigoAlicuota = new global::System.Data.DataColumn("CodigoAlicuota", typeof(int), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCodigoAlicuota);
                 this.columnImpuestoLiquidado = new global::System.Data.DataColumn("ImpuestoLiquidado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImpuestoLiquidado);
+                this.columnDocumentoVendedor.MaxLength = 20;
                 this.columnImpuestoLiquidado.Caption = "ImporteLiquidado";
             }
             
@@ -12483,10 +12486,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public long DocumentoComprador {
+            public string DocumentoComprador {
                 get {
                     try {
-                        return ((long)(this[this.tabledtIvaDigitalVentas.DocumentoCompradorColumn]));
+                        return ((string)(this[this.tabledtIvaDigitalVentas.DocumentoCompradorColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'DocumentoComprador\' in table \'dtIvaDigitalVentas\' is DBNull" +
@@ -13089,18 +13092,18 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public decimal Alicuota {
+            public int CodigoAlicouta {
                 get {
                     try {
-                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn]));
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasVentas.CodigoAlicoutaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Alicuota\' in table \'dtIvaDigitalAlicuotasVentas\' is DBNull." +
-                                "", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoAlicouta\' in table \'dtIvaDigitalAlicuotasVentas\' is D" +
+                                "BNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn] = value;
+                    this[this.tabledtIvaDigitalAlicuotasVentas.CodigoAlicoutaColumn] = value;
                 }
             }
             
@@ -13171,14 +13174,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public bool IsAlicuotaNull() {
-                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn);
+            public bool IsCodigoAlicoutaNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasVentas.CodigoAlicoutaColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public void SetAlicuotaNull() {
-                this[this.tabledtIvaDigitalAlicuotasVentas.AlicuotaColumn] = global::System.Convert.DBNull;
+            public void SetCodigoAlicoutaNull() {
+                this[this.tabledtIvaDigitalAlicuotasVentas.CodigoAlicoutaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -13310,10 +13313,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public long DocumentoVendedor {
+            public string DocumentoVendedor {
                 get {
                     try {
-                        return ((long)(this[this.tabledtIvaDigitalCompras.DocumentoVendedorColumn]));
+                        return ((string)(this[this.tabledtIvaDigitalCompras.DocumentoVendedorColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'DocumentoVendedor\' in table \'dtIvaDigitalCompras\' is DBNull" +
@@ -14001,10 +14004,10 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public long DocumentoVendedor {
+            public string DocumentoVendedor {
                 get {
                     try {
-                        return ((long)(this[this.tabledtIvaDigitalAlicuotasCompras.DocumentoVendedorColumn]));
+                        return ((string)(this[this.tabledtIvaDigitalAlicuotasCompras.DocumentoVendedorColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
                         throw new global::System.Data.StrongTypingException("The value for column \'DocumentoVendedor\' in table \'dtIvaDigitalAlicuotasCompras\' " +
@@ -14035,18 +14038,18 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public decimal Alicuota {
+            public int CodigoAlicuota {
                 get {
                     try {
-                        return ((decimal)(this[this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn]));
+                        return ((int)(this[this.tabledtIvaDigitalAlicuotasCompras.CodigoAlicuotaColumn]));
                     }
                     catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Alicuota\' in table \'dtIvaDigitalAlicuotasCompras\' is DBNull" +
-                                ".", e);
+                        throw new global::System.Data.StrongTypingException("The value for column \'CodigoAlicuota\' in table \'dtIvaDigitalAlicuotasCompras\' is " +
+                                "DBNull.", e);
                     }
                 }
                 set {
-                    this[this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn] = value;
+                    this[this.tabledtIvaDigitalAlicuotasCompras.CodigoAlicuotaColumn] = value;
                 }
             }
             
@@ -14141,14 +14144,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public bool IsAlicuotaNull() {
-                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn);
+            public bool IsCodigoAlicuotaNull() {
+                return this.IsNull(this.tabledtIvaDigitalAlicuotasCompras.CodigoAlicuotaColumn);
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public void SetAlicuotaNull() {
-                this[this.tabledtIvaDigitalAlicuotasCompras.AlicuotaColumn] = global::System.Convert.DBNull;
+            public void SetCodigoAlicuotaNull() {
+                this[this.tabledtIvaDigitalAlicuotasCompras.CodigoAlicuotaColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

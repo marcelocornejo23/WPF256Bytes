@@ -36,7 +36,7 @@ As
 Begin
 	Begin Try
 		Select a.CbteTipo,a.DocPto,a.DocNum,b.AmountGrav,b.AmountTax,
-			IvaCodigo=isnull(z.ID,''),Cuit=isnull(d.Cuit,''),
+			IvaCodigo=isnull(z.ID,0),Cuit=isnull(d.Cuit,''),
 			RegDate=a.DocDate
 		From [sal].[Invoices] a
 		Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID
@@ -94,7 +94,7 @@ As
 Begin
 	Begin Try
 		Select a.CbteTipo,a.DocPto,a.DocNum,b.AmountGrav,b.AmountTax,
-			IvaCodigo=isnull(z.ID,''),Cuit=isnull(d.Cuit,''),a.RegDate
+			IvaCodigo=isnull(z.ID,0),Cuit=isnull(d.Cuit,''),a.RegDate
 		From [pur].[Invoices] a
 		Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID
 		Left Outer Join [acc].[Taxes] c On b.TaxID=c.TaxID

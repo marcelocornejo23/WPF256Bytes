@@ -346,7 +346,6 @@ namespace EdlERP.Contabilidad
         private int _docpto;
         private int _docnum;
 
-        private int _codigodocumento;
         private string _cuit;
         private string _taxname;
 
@@ -365,9 +364,6 @@ namespace EdlERP.Contabilidad
         private string _codigomoneda;
         private decimal _tipocambio;
         private string _codigooperacion;
-
-        private int _codigodocumentoemisor;
-        private string _cuitemisor;
         public string FileTypeName
         {
             get { return _filetypename; }
@@ -434,11 +430,6 @@ namespace EdlERP.Contabilidad
             set { _docnum = value; RaisePropertyChanged("DocNum"); }
         }
 
-        public int CodigoDocumento
-        {
-            get { return _codigodocumento; }
-            set { _codigodocumento = value; RaisePropertyChanged("CodigoDocumento"); }
-        }
         public string Cuit
         {
             get { return _cuit; }
@@ -519,16 +510,6 @@ namespace EdlERP.Contabilidad
             get { return _codigooperacion; }
             set { _codigooperacion = value; RaisePropertyChanged("CodigoOperacion"); }
         }
-        public int CodigoDocumentoEmisor
-        {
-            get { return _codigodocumentoemisor; }
-            set { _codigodocumentoemisor = value; RaisePropertyChanged("CodigoDocumentoEmisor"); }
-        }
-        public string CuitEmisor
-        {
-            get { return _cuitemisor; }
-            set { _cuitemisor = value; RaisePropertyChanged("CuitEmisor"); }
-        }
     }
     #endregion
 
@@ -541,10 +522,9 @@ namespace EdlERP.Contabilidad
         private int _cbtetipo;
         private int _docpto;
         private int _docnum;
-        private int _codigodocumento;
         private string _cuit;
         private decimal _amountgrav;
-        private string _ivacodigo;
+        private int _ivacodigo;
         private decimal _amountiva;
 
         public string FileTypeName
@@ -591,11 +571,6 @@ namespace EdlERP.Contabilidad
             get { return _docnum; }
             set { _docnum = value; RaisePropertyChanged("DocNum"); }
         }
-        public int CodigoDocumento
-        {
-            get { return _codigodocumento; }
-            set { _codigodocumento = value; RaisePropertyChanged("CodigoDocumento"); }
-        }
         public string Cuit
         {
             get { return _cuit; }
@@ -606,7 +581,7 @@ namespace EdlERP.Contabilidad
             get { return _amountgrav; }
             set { _amountgrav = value; RaisePropertyChanged("AmountGrav"); }
         }
-        public string IvaCodigo
+        public int IvaCodigo
         {
             get { return _ivacodigo; }
             set { _ivacodigo = value; RaisePropertyChanged("IvaCodigo"); }
