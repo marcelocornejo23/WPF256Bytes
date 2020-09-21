@@ -60,6 +60,10 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
 
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="WriteSchema" 
+            Key="Generar Diseño de Archivo:" lblWidth="130" 
+            valBinding="True" cntMargin="0,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="QtyFiles" 
             valWidth="40" cntMargin="290,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             

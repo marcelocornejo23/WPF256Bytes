@@ -6679,7 +6679,7 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnCodigoAlicouta);
                 this.columnImpuestoLiquidado = new global::System.Data.DataColumn("ImpuestoLiquidado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImpuestoLiquidado);
-                this.columnImpuestoLiquidado.Caption = "ImporteLiquidado";
+                this.columnCodigoAlicouta.Caption = "CodigoAlicuota";
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -7641,7 +7641,6 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnImpuestoLiquidado = new global::System.Data.DataColumn("ImpuestoLiquidado", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnImpuestoLiquidado);
                 this.columnDocumentoVendedor.MaxLength = 20;
-                this.columnImpuestoLiquidado.Caption = "ImporteLiquidado";
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

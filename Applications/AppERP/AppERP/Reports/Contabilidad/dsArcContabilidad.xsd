@@ -757,8 +757,8 @@
               <xs:element name="PuntoVenta" msprop:Generator_ColumnVarNameInTable="columnPuntoVenta" msprop:Generator_ColumnPropNameInRow="PuntoVenta" msprop:Generator_ColumnPropNameInTable="PuntoVentaColumn" msprop:Generator_UserColumnName="PuntoVenta" type="xs:int" minOccurs="0" />
               <xs:element name="ComprobanteNumero" msprop:Generator_ColumnVarNameInTable="columnComprobanteNumero" msprop:Generator_ColumnPropNameInRow="ComprobanteNumero" msprop:Generator_ColumnPropNameInTable="ComprobanteNumeroColumn" msprop:Generator_UserColumnName="ComprobanteNumero" type="xs:int" minOccurs="0" />
               <xs:element name="ImporteGravado" msprop:Generator_ColumnVarNameInTable="columnImporteGravado" msprop:Generator_ColumnPropNameInRow="ImporteGravado" msprop:Generator_ColumnPropNameInTable="ImporteGravadoColumn" msprop:Generator_UserColumnName="ImporteGravado" type="xs:decimal" minOccurs="0" />
-              <xs:element name="CodigoAlicouta" msprop:Generator_ColumnVarNameInTable="columnCodigoAlicouta" msprop:Generator_ColumnPropNameInRow="CodigoAlicouta" msprop:Generator_ColumnPropNameInTable="CodigoAlicoutaColumn" msprop:Generator_UserColumnName="CodigoAlicouta" type="xs:int" minOccurs="0" />
-              <xs:element name="ImpuestoLiquidado" msdata:Caption="ImporteLiquidado" msprop:Generator_ColumnVarNameInTable="columnImpuestoLiquidado" msprop:Generator_ColumnPropNameInRow="ImpuestoLiquidado" msprop:Generator_ColumnPropNameInTable="ImpuestoLiquidadoColumn" msprop:Generator_UserColumnName="ImpuestoLiquidado" type="xs:decimal" minOccurs="0" />
+              <xs:element name="CodigoAlicouta" msdata:Caption="CodigoAlicuota" msprop:Generator_ColumnVarNameInTable="columnCodigoAlicouta" msprop:Generator_ColumnPropNameInRow="CodigoAlicouta" msprop:Generator_ColumnPropNameInTable="CodigoAlicoutaColumn" msprop:Generator_UserColumnName="CodigoAlicouta" type="xs:int" minOccurs="0" />
+              <xs:element name="ImpuestoLiquidado" msprop:Generator_ColumnVarNameInTable="columnImpuestoLiquidado" msprop:Generator_ColumnPropNameInRow="ImpuestoLiquidado" msprop:Generator_ColumnPropNameInTable="ImpuestoLiquidadoColumn" msprop:Generator_UserColumnName="ImpuestoLiquidado" type="xs:decimal" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>
@@ -851,7 +851,7 @@
               </xs:element>
               <xs:element name="ImporteGravado" msprop:Generator_ColumnVarNameInTable="columnImporteGravado" msprop:Generator_ColumnPropNameInRow="ImporteGravado" msprop:Generator_ColumnPropNameInTable="ImporteGravadoColumn" msprop:Generator_UserColumnName="ImporteGravado" type="xs:decimal" minOccurs="0" />
               <xs:element name="CodigoAlicuota" msprop:Generator_ColumnVarNameInTable="columnCodigoAlicuota" msprop:Generator_ColumnPropNameInRow="CodigoAlicuota" msprop:Generator_ColumnPropNameInTable="CodigoAlicuotaColumn" msprop:Generator_UserColumnName="CodigoAlicuota" type="xs:int" minOccurs="0" />
-              <xs:element name="ImpuestoLiquidado" msdata:Caption="ImporteLiquidado" msprop:Generator_ColumnVarNameInTable="columnImpuestoLiquidado" msprop:Generator_ColumnPropNameInRow="ImpuestoLiquidado" msprop:Generator_ColumnPropNameInTable="ImpuestoLiquidadoColumn" msprop:Generator_UserColumnName="ImpuestoLiquidado" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ImpuestoLiquidado" msprop:Generator_ColumnVarNameInTable="columnImpuestoLiquidado" msprop:Generator_ColumnPropNameInRow="ImpuestoLiquidado" msprop:Generator_ColumnPropNameInTable="ImpuestoLiquidadoColumn" msprop:Generator_UserColumnName="ImpuestoLiquidado" type="xs:decimal" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

@@ -266,7 +266,7 @@ namespace BrlERP.Contabilidad
                 {
                     EdlERP.Contabilidad.cmIvaDigital oEntity = new EdlERP.Contabilidad.cmIvaDigital();
                     oEntity.FileTypeName = FileTypeName;
-                    oEntity.Aplicativo = Report == 5 ? "IvaDigitalLibroVentas" : "IvaDigitalLibroCompras";
+                    oEntity.Aplicativo = Report == 5 ? "LibroVentas" : "LibroCompras";
                     oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
@@ -316,7 +316,7 @@ namespace BrlERP.Contabilidad
                 {
                     EdlERP.Contabilidad.cmIvaDigitalAlicuotas oEntity = new EdlERP.Contabilidad.cmIvaDigitalAlicuotas();
                     oEntity.FileTypeName = FileTypeName;
-                    oEntity.Aplicativo = Report == 7 ? "IvaDigitalAlicuotasVentas" : "IvaDigitalAlicuotasCompras";
+                    oEntity.Aplicativo = Report == 7 ? "AlicuotasVentas" : "AlicuotasCompras";
                     oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
                     oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);

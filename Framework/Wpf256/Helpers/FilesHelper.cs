@@ -385,9 +385,17 @@ namespace Wpf256
                             switch (format)
                             {
                                 case "N":
+                                case "Z":
                                     if (precision != 0)
                                     {
                                         Format = precision == 1 ? "1 DECIMAL" : precision.ToString().Trim() + " DECIMALES";
+                                        if(String.IsNullOrEmpty(Note))
+                                        {
+                                            if (String.IsNullOrEmpty(DecimalSeparator))
+                                                Note = "SIN SEPARADOR DECIMAL";
+                                            else
+                                                Note = "SEPARADOR DECIMAL (" + DecimalSeparator + ")";
+                                        }
                                     }
                                     break;
                                 case "D":
@@ -395,6 +403,9 @@ namespace Wpf256
                                     break;
                                 case "T":
                                     Format = "DD/MM/AA hh:mm:ss";
+                                    break;
+                                default:
+                                    Format = format.Length > 1 ? format : "";
                                     break;
                             }
                             string line = "│" + BaseHelper.RSpace(ColumnName, 25) + "│" +
@@ -472,8 +483,8 @@ namespace Wpf256
                                     {
                                         int partent = Convert.ToInt32(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
                                         int partdec = Convert.ToInt32(ColumnValue.Substring(ColumnValue.IndexOf(",") + 1, Precision));
-                                        string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - 2) :
-                                            BaseHelper.StrZero(partent, MaxLength - Precision - 1);
+                                        string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - (DecimalSeparator.Length-1)) :
+                                            BaseHelper.StrZero(partent, MaxLength - Precision - DecimalSeparator.Length);
                                         string partDec = BaseHelper.StrZero(partdec, Precision);
                                         ColumnValue = partEnt + DecimalSeparator + partDec;
                                     }
@@ -503,6 +514,14 @@ namespace Wpf256
                                     if (ColumnValue.Length < MaxLength)
                                     {
                                         ColumnValue = ColumnValue.Substring(0, 2) + "/" + ColumnValue.Substring(2, 2) + "/" + ColumnValue.Substring(4, 4);
+                                    }
+                                    break;
+                                case "yyyyMMdd":
+                                    DateTime Fecha2 = Convert.ToDateTime(ColumnValue);
+                                    ColumnValue = Fecha2.ToString(Format);
+                                    if (ColumnValue.Length < MaxLength)
+                                    {
+                                        ColumnValue = ColumnValue.Substring(4, 4) + "/" + ColumnValue.Substring(2, 2) + "/" + ColumnValue.Substring(0, 2);
                                     }
                                     break;
                             }
