@@ -214,7 +214,8 @@ namespace AppERP
                 string FileName = item.FileName.Replace(".TXT", "");
                 if (item.Aplicativo.Contains("Libro"))
                 {
-                    List<EdlERP.Contabilidad.cmIvaDigital> oCollection = obj.IvaDigital.Where(x => x.Periodo == item.Periodo).ToList();
+                    List<EdlERP.Contabilidad.cmIvaDigital> oCollection = obj.IvaDigital.Where(x => x.FileTypeName == item.FileTypeName & 
+                        x.Periodo == item.Periodo).ToList();
                     pgpBegin(oCollection.Count + 10);
                     if (item.Aplicativo == "LibroVentas")
                         IvaDigitalVentas(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalVentasDataTable());
@@ -225,7 +226,8 @@ namespace AppERP
                 {
                     if (item.Aplicativo.Contains("Alicuotas"))
                     {
-                        List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection = obj.IvaDigitalAlicuotas.Where(x => x.Periodo == item.Periodo).ToList();
+                        List<EdlERP.Contabilidad.cmIvaDigitalAlicuotas> oCollection = obj.IvaDigitalAlicuotas.Where(x => x.FileTypeName == item.FileTypeName & 
+                            x.Periodo == item.Periodo).ToList();
                         pgpBegin(oCollection.Count + 10);
                         if (item.Aplicativo == "AlicuotasVentas")
                             IvaDigitalAlicuotasVentas(obj.WriteSchema, PathFolder, FileName, oCollection, new Reports.Contabilidad.dsArcContabilidad.dtIvaDigitalAlicuotasVentasDataTable());
@@ -728,8 +730,8 @@ namespace AppERP
                 {
                     int DocumentoTipo = 80;
                     string DocumentoNumero = "000000000" + item.Cuit;
-                    decimal ImportePerNca = (decimal)0.00;
-                    decimal ImportePerNac = (decimal)0.00;
+                    decimal ImportePerNca = 0;
+                    decimal ImportePerNac = 0;
                     dt.AdddtIvaDigitalVentasRow(item.RegDate, item.CbteTipo, 
                         item.DocPto, item.DocNum, item.DocNum,
                         DocumentoTipo, DocumentoNumero, 
@@ -778,8 +780,8 @@ namespace AppERP
                     int DocumentoTipo = 80;
                     string DocumentoNumero = "000000000" + item.Cuit;
                     string DespachoImportacion = "                ";
-                    decimal ImporteIvaComision = (decimal)0.00;
-                    decimal ImportePerNac = (decimal)0.00;
+                    decimal ImporteIvaComision = 0;
+                    decimal ImportePerNac = 0;
                     dt.AdddtIvaDigitalComprasRow(item.RegDate, item.CbteTipo,
                         item.DocPto, item.DocNum, DespachoImportacion,
                         DocumentoTipo, DocumentoNumero,

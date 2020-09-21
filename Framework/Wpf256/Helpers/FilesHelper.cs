@@ -389,7 +389,7 @@ namespace Wpf256
                                     if (precision != 0)
                                     {
                                         Format = precision == 1 ? "1 DECIMAL" : precision.ToString().Trim() + " DECIMALES";
-                                        if(String.IsNullOrEmpty(Note))
+                                        if (String.IsNullOrEmpty(Note))
                                         {
                                             if (String.IsNullOrEmpty(DecimalSeparator))
                                                 Note = "SIN SEPARADOR DECIMAL";
@@ -479,11 +479,13 @@ namespace Wpf256
                                     break;
                                 case "Z":
                                 case "C":
-                                    if (ColumnValue.Contains(","))
+                                    if (ColumnValue.Contains(",") || Precision > 0)
                                     {
+                                        if (!ColumnValue.Contains(","))
+                                            ColumnValue = ColumnValue + "," + BaseHelper.StrZero(0, Precision);
                                         int partent = Convert.ToInt32(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
                                         int partdec = Convert.ToInt32(ColumnValue.Substring(ColumnValue.IndexOf(",") + 1, Precision));
-                                        string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - (DecimalSeparator.Length-1)) :
+                                        string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - (DecimalSeparator.Length - 1)) :
                                             BaseHelper.StrZero(partent, MaxLength - Precision - DecimalSeparator.Length);
                                         string partDec = BaseHelper.StrZero(partdec, Precision);
                                         ColumnValue = partEnt + DecimalSeparator + partDec;
