@@ -26,13 +26,13 @@ namespace AppERP
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Contabilidad.rpAppFiles();
-            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS PERCEPCIONES IB ACTIVO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS PERCEPCIONES IB PASIVO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES IB ACTIVO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES IB PASIVO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES DE GANANCIAS" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS IVA VENTAS DIGITAL" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS IVA COMPRAS DIGITAL" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS PERCEPCIONES IB ACTIVO", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS PERCEPCIONES IB PASIVO", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES IB ACTIVO", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES IB PASIVO", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS RETENCIONES DE GANANCIAS", VerticalOrientation = true });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS IVA VENTAS DIGITAL", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS IVA COMPRAS DIGITAL", VerticalOrientation = false });
             InitializeComponent();
         }
 
@@ -46,8 +46,28 @@ namespace AppERP
                 switch (obj.Report)
                 {
                     case 5:
-                        break;
                     case 6:
+                        List<EdlERP.Contabilidad.cmIvaDigital> oCol0 = oBiz.RepIvaDigital(obj.Report, "",
+                            obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
+                        var SortedList0 = oCol0.OrderBy(x => x.Periodo).ThenBy(x => x.RegDate).ThenBy(x => Edl256.Helper.DateToYYYYMMDD(x.DocDate)).ThenBy(x => x.DocNum);
+                        Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable dt0 = new Reports.Contabilidad.dsRepContabilidad.dtIvaDetDataTable();
+                        foreach (EdlERP.Contabilidad.cmIvaDigital item in SortedList0)
+                        {
+                            dt0.AdddtIvaDetRow(item.Periodo, item.RegDate, item.DocDate,
+                                item.Doc + item.DocLet + Wpf256.BaseHelper.StrZero(item.DocPto, 5) + Wpf256.BaseHelper.StrZero(item.DocNum, 8),
+                                item.Cuit, item.TaxName,
+                                item.Doc == "NC" ? item.AmountGrav * -1 : item.AmountGrav,
+                                item.Doc == "NC" ? item.AmountIva * -1 : item.AmountIva,
+                                item.Doc == "NC" ? item.AmountExe * -1 : item.AmountExe,
+                                item.Doc == "NC" ? item.AmountOTri * -1 : item.AmountOTri,
+                                item.Doc == "NC" ? item.AmountIInt * -1 : item.AmountIInt,
+                                item.Doc == "NC" ? item.AmountNGra * -1 : item.AmountNGra,
+                                item.Doc == "NC" ? item.AmountPMun * -1 : item.AmountPMun,
+                                item.Doc == "NC" ? item.AmountPIBr * -1 : item.AmountPIBr,
+                                item.Doc == "NC" ? item.AmountPIva * -1 : item.AmountPIva,
+                                item.Doc == "NC" ? item.Amount * -1 : item.Amount);
+                        }
+                        FormRep.BuildReport(new Reports.Contabilidad.rpIvaLib(), dt0, oCF);
                         break;
                     default:
                         List<EdlERP.Contabilidad.cmPerRetenciones> oCol = oBiz.RepDataPerRet(obj.Report,
