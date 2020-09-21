@@ -122,7 +122,7 @@ namespace WslAfipFElect
                         item.FchServDesde = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServDesde);
                         item.FchServHasta = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServHasta);
                     }
-                    if (item.Concepto > 1 || Facturas.Cab.FCE)
+                    if (item.Concepto > 1 || (Facturas.Cab.FCE & Facturas.Cab.Comprobante != "NC"))
                     {
                         item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
                     }
@@ -199,7 +199,7 @@ namespace WslAfipFElect
                     }
                     FECAERequest.FeDetReq[i] = item;
                 }
-                GetWsCae(FECAERequest,RetVal);
+                GetWsCae(FECAERequest, RetVal);
             }
             catch (Exception ex)
             {
@@ -264,7 +264,7 @@ namespace WslAfipFElect
                             {
                                 RetVal.Observaciones.Add(new enRespuestaObs()
                                 {
-                                    Obs= objRetVal.FeDetResp[i].Observaciones[j].Msg.ToString()
+                                    Obs = objRetVal.FeDetResp[i].Observaciones[j].Msg.ToString()
                                 });
                             }
                         }
@@ -274,7 +274,7 @@ namespace WslAfipFElect
             catch (Exception ex)
             {
                 RetVal.WSError = true;
-                RetVal.Errores.Add(new enRespuestaError() { Code="99", Msg=ex.Message});
+                RetVal.Errores.Add(new enRespuestaError() { Code = "99", Msg = ex.Message });
             }
         }
         #endregion
@@ -377,7 +377,7 @@ namespace WslAfipFElect
                             RetVal = 20;
                             break;
                         case "NC":
-                            RetVal =  21;
+                            RetVal = 21;
                             break;
                     }
                     break;

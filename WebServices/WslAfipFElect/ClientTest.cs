@@ -118,7 +118,7 @@ namespace WslAfipFElect
                         item.FchServDesde = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServDesde);
                         item.FchServHasta = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServHasta);
                     }
-                    if (item.Concepto > 1 || Facturas.Cab.FCE)
+                    if (item.Concepto > 1 || (Facturas.Cab.FCE & Facturas.Cab.Comprobante != "NC"))
                     {
                         item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
                     }
