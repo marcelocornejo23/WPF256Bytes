@@ -148,10 +148,6 @@
                     cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="true"
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="FCE" 
-                    Key="FacCred:" valBinding="True"  
-                    cntMargin="170,0,10,0" lblWidth="55"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>                
                 <cc:ccLblDatePicker Grid.Row="1" x:Name="RegDate" 
                     Key="Fecha de Registro:" lblWidth="100"
                     cntTabOrder="6" cntMargin="224,0,0,0"
@@ -187,6 +183,10 @@
                             Key="Descuento:" lblWidth="75" 
                             cntTabOrder="8" valBinding="True"  
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
+                        <cc:ccLblCheckBox Grid.Row="1" x:Name="FCE" 
+                            Key="FacCred:" valBinding="True"  
+                            lblWidth="55"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
                     </Grid>
                     <cc:ccPopupExpander Margin="65,0,0,0" Grid.Column="1"
                         CntMain="AppERP.cnStdDocStd,AppERP"  
