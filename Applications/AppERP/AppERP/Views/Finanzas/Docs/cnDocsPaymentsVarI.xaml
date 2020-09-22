@@ -112,7 +112,7 @@
                     Style="{DynamicResource genNoteHStyle}"/>
                     <cc:ccPopupExpander Grid.Column="1" Margin="15,0,0,0"   
                         IsEntity="False" Height="110"
-                        Param1="60" Param2="100"
+                        Param1="60" Param2="100" x:Name="PopCash"
                         BarTitle="    E F E C T I V O"   
                         CntMain="AppERP.cnValCashsReg,AppERP"     
                         CntChild="AppERP.cnValCashsReg,AppERP"           

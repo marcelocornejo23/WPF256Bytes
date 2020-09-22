@@ -70,6 +70,7 @@ namespace AppERP
                     EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
                     BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(obj.CashsBook.Count);
                 }
             }
             catch (Exception ex)
@@ -121,6 +122,7 @@ namespace AppERP
                     oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(obj.CashsBook.Count);
                     obj.SetTotal();
                 }
                 catch (Exception exCmd)

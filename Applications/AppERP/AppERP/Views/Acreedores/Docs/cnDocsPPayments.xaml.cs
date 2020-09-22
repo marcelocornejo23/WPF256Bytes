@@ -91,6 +91,7 @@ namespace AppERP
                 {
                     BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(obj.CashsBook.Count);
                 }
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
                 obj.ValDateMin = par.ValDateMin;
@@ -187,6 +188,7 @@ namespace AppERP
                     oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(obj.CashsBook.Count);
                     oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
                     GetRetenciones(obj);
                     obj.SetTotal();

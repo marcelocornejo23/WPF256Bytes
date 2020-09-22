@@ -36,7 +36,7 @@ namespace BrlERP.Finanzas
                     oEntity.DocTyp = DocTyp;
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.OrdNum).ThenBy(x=>x.CashID));
+                oCollection.AddRange(oEntities.OrderByDescending(x=>x.Amount).ThenBy(x => x.OrdNum).ThenBy(x=>x.CashID));
             }
             catch (Exception ex)
             {

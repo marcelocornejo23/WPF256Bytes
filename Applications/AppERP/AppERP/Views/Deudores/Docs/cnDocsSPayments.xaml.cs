@@ -82,6 +82,7 @@ namespace AppERP
                     EdlERP.Deudores.cmDocPayments obj = (EdlERP.Deudores.cmDocPayments)_oEntContext;
                     BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(obj.CashsBook.Count);
                 }
             }
             catch (Exception ex)
@@ -178,6 +179,7 @@ namespace AppERP
                     oBrl.GetTaxes(obj.TaxesBook, obj.CustomerID, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetRetenciones(obj.Retenciones, obj.DocID, Wpf256.bcApplication._UserLog);
                     oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(obj.CashsBook.Count);
                     oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
                     obj.SetRetencionesOtrosConceptos();
                     obj.SetTotal();

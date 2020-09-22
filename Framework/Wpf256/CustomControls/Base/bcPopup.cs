@@ -224,6 +224,21 @@ namespace Wpf256.CustomControls
             catch { }
         }
         #endregion
+
+        #region SetParam2
+        public void SetParam2(int Param2)
+        {
+            int RowHeight = 20;
+            try
+            {
+                foreach (ucPopEnt ctrl in ControlsHelper.FindLogicalChildren<ucPopEnt>(this))
+                {
+                    ctrl.Param2 = BaseHelper.ConvertToInt32(ctrl.Param2) > Param2 * RowHeight ? ctrl.Param2 : (Param2 * RowHeight).ToString();
+                }
+            }
+            catch { }
+        }
+        #endregion
     }
 }
 
