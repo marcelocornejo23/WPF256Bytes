@@ -71,7 +71,7 @@ Begin
 			a.Amount,a.AmountGrav,a.AmountIva,
 			a.AmountOTri,a.AmountIInt,
 			a.AmountPIBr,a.AmountPIva,a.AmountPMun,
-			AmountNGrav=case when a.DocLet='A' then a.AmountNGra
+			AmountNGra=case when a.DocLet='A' then a.AmountNGra
 				else a.Amount-a.AmountOTri-a.AmountIInt-
 				a.AmountPMun-a.AmountPIBr-a.AmountPIva-
 				a.AmountNGra-a.AmountGrav-a.AmountIva end,
