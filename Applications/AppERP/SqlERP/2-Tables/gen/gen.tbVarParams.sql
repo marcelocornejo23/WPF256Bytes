@@ -53,13 +53,22 @@ Insert Into [gen].[VarParams]
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
 	Values ('WsAfip','PtoVta',EncryptByPassPhrase(@ClaveEncriptacion,'3'))
+--Insert Into [gen].[VarParams]
+--	(ParamGroup,ParamName,ParamValue)
+--	Values ('WsAfip','CertificatePath',EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256Bytes2018\256bytes.pfx'))
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
-	Values ('WsAfip','CertificatePath',EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256Bytes\256bytes.pfx'))
+	Values ('WsAfip','CertificatePath',EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256Bytes2020\256bytes2020.pfx'))
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
 	Values ('WsAfip','CertificatePathTest',EncryptByPassPhrase(@ClaveEncriptacion,'C:\256Bytes\Certificates\256BytesTesting\256bytes.pfx'))
 Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
 	Values ('WsAfip','FCE',EncryptByPassPhrase(@ClaveEncriptacion,'0'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','FCECBU',EncryptByPassPhrase(@ClaveEncriptacion,'0150506101000116365179'))
+Insert Into [gen].[VarParams]
+	(ParamGroup,ParamName,ParamValue)
+	Values ('WsAfip','FCECBUAlias',EncryptByPassPhrase(@ClaveEncriptacion,''))
 GO
