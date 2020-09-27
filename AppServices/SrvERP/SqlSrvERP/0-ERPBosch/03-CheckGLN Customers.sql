@@ -38,7 +38,7 @@ Insert Into [256DRO].[sal].[LogAgentCust]
 GO
 
 
--- 4 CLIENTES NO VINCULADOS POR GLN
+-- 6 CLIENTES NO VINCULADOS POR GLN
 Select a.CustomerID,a.Name,a.Cuit,a.GLN,b.Name,b.Cuit,b.GLN
 From (
 Select a.CustomerID,a.Name,

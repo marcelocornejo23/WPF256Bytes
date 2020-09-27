@@ -31,11 +31,12 @@ Exec [sal].[uspUpdFromErpInvoices] 'MC'
 
 Exec [sal].[uspUpdFromErpDispatchInvoices] 'MC'
 
---Exec [sal].[uspUpdFromErpDevOrders] 'MC'
+Exec [sal].[uspUpdFromErpDevOrders] 'MC'
 
---Exec [sal].[uspUpdFromErpDevRecivings] 'MC'
+Exec [sal].[uspUpdFromErpDevReceivings] 'MC'
 
---Exec [sal].[uspUpdFromErpDevolutions] 'MC'
+Exec [sal].[uspUpdFromErpDevolutions] 'MC'
 GO
+
 
 

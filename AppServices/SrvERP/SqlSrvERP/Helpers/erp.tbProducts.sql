@@ -12,6 +12,7 @@
 	Group By a.ProductID,c.ProductID
 GO
 
+
 Insert Into [256SRV].[erp].[Products]
 	(ERPProductID,ProductID) Values (84406,25603)
 Insert Into [256SRV].[erp].[Products]
@@ -19,6 +20,35 @@ Insert Into [256SRV].[erp].[Products]
 Insert Into [256SRV].[erp].[Products]
 	(ERPProductID,ProductID) Values (98803,50933)
 GO
+
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (90001,51532)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (90002,51533)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98000,13518)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98622,52340)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98623,52339)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98673,52284)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98720,49343)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98800,52309)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98813,50449)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98864,52152)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98939,31833)
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (99035,32647)
+GO
+
+
+
 
 Insert Into [256SRV].[erp].[Products]
 	(ERPProductID,ProductID)
@@ -33,3 +63,5 @@ GO
 
 Delete From [256SRV].[erp].[Products]
 Where ERPProductID=98203
+
+ 

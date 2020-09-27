@@ -32,3 +32,9 @@ Update MTSBosch.Trace.AnmatTransc
 	From MTSBosch.Trace.AnmatTransc
 	Where ProductID=54285 and BatchID=11431
 GO
+
+Update [ERPBosch].[Products].[Products]
+	Set PShapeID=0
+	From [ERPBosch].[Products].[Products]
+	Where PShapeID=9999
+GO
