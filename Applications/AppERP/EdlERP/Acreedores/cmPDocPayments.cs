@@ -24,6 +24,7 @@ namespace EdlERP.Acreedores
         private string _suppliername;
         private int _supppayid;
         private string _supppayname;
+        private bool? _retmanual;
         #endregion
 
         #region Properties
@@ -46,6 +47,11 @@ namespace EdlERP.Acreedores
         {
             get { return _supppayname; }
             set { _supppayname = value; RaisePropertyChanged("SuppPayName"); }
+        }
+        public bool? RetManual
+        {
+            get { return _retmanual; }
+            set { _retmanual = value; RaisePropertyChanged("RetManual"); }
         }
         #endregion
 
@@ -107,94 +113,97 @@ namespace EdlERP.Acreedores
         #region SetRetGanancias
         private void SetRetGanancias()
         {
-            RetGanancias.Clear();
-            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
-            AmountRetGcia = 0;
-            decimal AmountGrav = 0;
-            decimal Tasa = 0;
-            if (oSupplier.GciaInscID != GciaInscIDExento)
+            if ((bool)!RetManual)
             {
-                DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
-                DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcEnd);
-                decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.GciaExcPer : 0;
-                if (ExcPer != 100)
+                RetGanancias.Clear();
+                EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
+                AmountRetGcia = 0;
+                decimal AmountGrav = 0;
+                decimal Tasa = 0;
+                if (oSupplier.GciaInscID != GciaInscIDExento)
                 {
-                    decimal AmountPayInv = 0;
-                    foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
+                    DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
+                    DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcEnd);
+                    decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.GciaExcPer : 0;
+                    if (ExcPer != 100)
                     {
-                        if (item.AmountPag != 0 & item.Doc.Substring(2, 1) != "X")
+                        decimal AmountPayInv = 0;
+                        foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
                         {
-                            decimal PerPag = item.AmountPag * 100 / item.AmountDoc;
-                            decimal AmountTax = (item.AmountTax + item.AmountIvc) * PerPag / 100;
-                            AmountPayInv += item.AmountPag - AmountTax;
-                        }
-                    }
-                    if (oSupplier.GciaComm > 0) AmountPayInv = Math.Round(AmountPayInv * oSupplier.GciaComm / 100, 2);
-                    if (AmountPayInv > 0)
-                    {
-                        enParGanancias ParGcias = new enParGanancias();
-                        foreach (enParGanancias item in ParGanancias.Where(x => x.GciaTypeID == oSupplier.GciaTypeID & x.GciaInscID == oSupplier.GciaInscID))
-                        {
-                            if (oSupplier.GciaTypeID != GciaTypeIDHonorarios)
+                            if (item.AmountPag != 0 & item.Doc.Substring(2, 1) != "X")
                             {
-                                ParGcias = item;
-                                break;
+                                decimal PerPag = item.AmountPag * 100 / item.AmountDoc;
+                                decimal AmountTax = (item.AmountTax + item.AmountIvc) * PerPag / 100;
+                                AmountPayInv += item.AmountPag - AmountTax;
                             }
-                            else
+                        }
+                        if (oSupplier.GciaComm > 0) AmountPayInv = Math.Round(AmountPayInv * oSupplier.GciaComm / 100, 2);
+                        if (AmountPayInv > 0)
+                        {
+                            enParGanancias ParGcias = new enParGanancias();
+                            foreach (enParGanancias item in ParGanancias.Where(x => x.GciaTypeID == oSupplier.GciaTypeID & x.GciaInscID == oSupplier.GciaInscID))
                             {
-                                if (AmountPayInv - item.MinimoNoImponible >= item.EscalaMinimo & AmountPayInv - item.MinimoNoImponible <= item.EscalaMaximo)
+                                if (oSupplier.GciaTypeID != GciaTypeIDHonorarios)
                                 {
                                     ParGcias = item;
                                     break;
                                 }
-                            }
-                        }
-                        Tasa = ParGcias.Tasa;
-                        // aplica si el pago actual + los pagos acumulados del mes superan el minimo imponible
-                        if (AmountPayInv + ParGcias.AmountPayM >= ParGcias.MinimoNoImponible)
-                        {
-                            AmountRetGcia = Math.Round((ParGcias.AmountPayM + AmountPayInv - ParGcias.MinimoNoImponible -
-                                ParGcias.EscalaMinimo) * ParGcias.Tasa / 100, 2) - ParGcias.AmountRetM + ParGcias.EscalaMontoFijo;
-
-                            if (ExcPer > 0) AmountRetGcia = Math.Round(AmountRetGcia * ExcPer / 100, 2);
-                            if (AmountRetGcia < 0 || AmountRetGcia < ParGcias.MinimoRetencion) AmountRetGcia = 0;
-
-                            AmountGrav = AmountRetGcia == 0 ? 0 : Math.Round(AmountRetGcia * 100 / ParGcias.Tasa, 2);
-                            int DocNumRetGcia = 0;
-                            foreach (enRetDocNum iret in RetDocNums)
-                            {
-                                if (iret.TaxID == 0)
+                                else
                                 {
-                                    DocNumRetGcia = iret.DocNum;
-                                    break;
+                                    if (AmountPayInv - item.MinimoNoImponible >= item.EscalaMinimo & AmountPayInv - item.MinimoNoImponible <= item.EscalaMaximo)
+                                    {
+                                        ParGcias = item;
+                                        break;
+                                    }
                                 }
                             }
-                            if (AmountRetGcia > 0)
+                            Tasa = ParGcias.Tasa;
+                            // aplica si el pago actual + los pagos acumulados del mes superan el minimo imponible
+                            if (AmountPayInv + ParGcias.AmountPayM >= ParGcias.MinimoNoImponible)
                             {
-                                RetGanancias.Add(new cmRetPasGanancias()
+                                AmountRetGcia = Math.Round((ParGcias.AmountPayM + AmountPayInv - ParGcias.MinimoNoImponible -
+                                    ParGcias.EscalaMinimo) * ParGcias.Tasa / 100, 2) - ParGcias.AmountRetM + ParGcias.EscalaMontoFijo;
+
+                                if (ExcPer > 0) AmountRetGcia = Math.Round(AmountRetGcia * ExcPer / 100, 2);
+                                if (AmountRetGcia < 0 || AmountRetGcia < ParGcias.MinimoRetencion) AmountRetGcia = 0;
+
+                                AmountGrav = AmountRetGcia == 0 ? 0 : Math.Round(AmountRetGcia * 100 / ParGcias.Tasa, 2);
+                                int DocNumRetGcia = 0;
+                                foreach (enRetDocNum iret in RetDocNums)
                                 {
-                                    DocPto = DocPtoRetGcia,
-                                    DocNum = DocNumRetGcia,
-                                    GciaTypeID = ParGcias.GciaTypeID,
-                                    GciaInscID = ParGcias.GciaInscID,
-                                    GciaComm = oSupplier.GciaComm,
-                                    Tasa = ParGcias.Tasa,
-                                    MinimoNoImponible = ParGcias.MinimoNoImponible,
-                                    EscalaMinimo = ParGcias.EscalaMinimo,
-                                    EscalaMaximo = ParGcias.EscalaMaximo,
-                                    EscalaMontoFijo = ParGcias.EscalaMontoFijo,
-                                    AmountPayM = ParGcias.AmountPayM,
-                                    AmountRetM = ParGcias.AmountRetM,
-                                    AmountPay = AmountPayInv,
-                                    AmountRet = AmountRetGcia
-                                });
+                                    if (iret.TaxID == 0)
+                                    {
+                                        DocNumRetGcia = iret.DocNum;
+                                        break;
+                                    }
+                                }
+                                if (AmountRetGcia > 0)
+                                {
+                                    RetGanancias.Add(new cmRetPasGanancias()
+                                    {
+                                        DocPto = DocPtoRetGcia,
+                                        DocNum = DocNumRetGcia,
+                                        GciaTypeID = ParGcias.GciaTypeID,
+                                        GciaInscID = ParGcias.GciaInscID,
+                                        GciaComm = oSupplier.GciaComm,
+                                        Tasa = ParGcias.Tasa,
+                                        MinimoNoImponible = ParGcias.MinimoNoImponible,
+                                        EscalaMinimo = ParGcias.EscalaMinimo,
+                                        EscalaMaximo = ParGcias.EscalaMaximo,
+                                        EscalaMontoFijo = ParGcias.EscalaMontoFijo,
+                                        AmountPayM = ParGcias.AmountPayM,
+                                        AmountRetM = ParGcias.AmountRetM,
+                                        AmountPay = AmountPayInv,
+                                        AmountRet = AmountRetGcia
+                                    });
+                                }
                             }
                         }
+                        TaxesBook.Where(x => x.TaxTypeID == TaxTypeGciaID)
+                            .Update(x => x.AmountGrav = AmountGrav)
+                            .Update(x => x.Tasa = Tasa)
+                            .Update(x => x.Amount = AmountRetGcia);
                     }
-                    TaxesBook.Where(x => x.TaxTypeID == TaxTypeGciaID)
-                        .Update(x => x.AmountGrav = AmountGrav)
-                        .Update(x => x.Tasa = Tasa)
-                        .Update(x => x.Amount = AmountRetGcia);
                 }
             }
         }
@@ -203,78 +212,81 @@ namespace EdlERP.Acreedores
         #region SetRetIngBrutos
         private void SetRetIngBrutos()
         {
-            RetIngBrutos.Clear();
-            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
-            AmountRetIngB = 0;
-            if (oSupplier.IngBTypeID != 3 & oSupplier.IngBTypeID != 6)
+            if ((bool)!RetManual)
             {
-                DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.IngBExcIni);
-                DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.IngBExcEnd);
-                decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.IngBExcPer : 0;
-                if (ExcPer != 100)
+                RetIngBrutos.Clear();
+                EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)Entity;
+                AmountRetIngB = 0;
+                if (oSupplier.IngBTypeID != 3 & oSupplier.IngBTypeID != 6)
                 {
-                    decimal AmountPayInv = 0;
-                    foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
+                    DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.IngBExcIni);
+                    DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.IngBExcEnd);
+                    decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.IngBExcPer : 0;
+                    if (ExcPer != 100)
                     {
-                        if (item.AmountPag != 0 & item.Doc.Substring(2, 1) != "X")
+                        decimal AmountPayInv = 0;
+                        foreach (EdlERP.Finanzas.dgInvoices item in Invoices)
                         {
-                            decimal PerPag = item.AmountPag * 100 / item.AmountDoc;
-                            decimal AmountTax = item.AmountTax * PerPag / 100;
-                            AmountPayInv += item.AmountPag - AmountTax;
+                            if (item.AmountPag != 0 & item.Doc.Substring(2, 1) != "X")
+                            {
+                                decimal PerPag = item.AmountPag * 100 / item.AmountDoc;
+                                decimal AmountTax = item.AmountTax * PerPag / 100;
+                                AmountPayInv += item.AmountPag - AmountTax;
+                            }
                         }
-                    }
-                    foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook)
-                    {
-                        if (item.TaxTypeID == TaxTypeIngBID)
-                        {
-                            item.AmountGrav = 0;
-                            item.Amount = 0;
-                        }
-                    }
-                    if (AmountPayInv > 0)
-                    {
-                        int RetIngBIndex = 0;
                         foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook)
                         {
-                            if (item.TaxTypeID == TaxTypeIngBID & item.Tasa > 0)
+                            if (item.TaxTypeID == TaxTypeIngBID)
                             {
-                                // la retencion de ib se aplica si se supera el minimo
-                                // pero el minimo no se resta del monto gravado
-                                int TaxID = item.TaxID;
-                                decimal AmountGrav = AmountPayInv;
-                                decimal AmountTax = 0;
-                                decimal AmountMin = ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.IMin1Ret).First();
-                                if (AmountGrav >= AmountMin)
+                                item.AmountGrav = 0;
+                                item.Amount = 0;
+                            }
+                        }
+                        if (AmountPayInv > 0)
+                        {
+                            int RetIngBIndex = 0;
+                            foreach (EdlERP.Finanzas.dgTaxesBook item in TaxesBook)
+                            {
+                                if (item.TaxTypeID == TaxTypeIngBID & item.Tasa > 0)
                                 {
-                                    AmountTax = Math.Round(AmountGrav * item.Tasa / 100, 2, MidpointRounding.AwayFromZero);
-                                }
-                                item.AmountGrav = AmountGrav;
-                                item.Amount = AmountTax;
-                                int DocNumRetIngB = 0;
-                                foreach (enRetDocNum iret in RetDocNums)
-                                {
-                                    if (item.TaxID == iret.TaxID)
+                                    // la retencion de ib se aplica si se supera el minimo
+                                    // pero el minimo no se resta del monto gravado
+                                    int TaxID = item.TaxID;
+                                    decimal AmountGrav = AmountPayInv;
+                                    decimal AmountTax = 0;
+                                    decimal AmountMin = ParIngBrutos.Where(x => x.TaxID == TaxID).Select(x => x.IMin1Ret).First();
+                                    if (AmountGrav >= AmountMin)
                                     {
-                                        DocNumRetIngB = iret.DocNum;
-                                        break;
+                                        AmountTax = Math.Round(AmountGrav * item.Tasa / 100, 2, MidpointRounding.AwayFromZero);
                                     }
-                                }
-                                if (AmountTax > 0)
-                                {
-                                    RetIngBIndex += 1;
-                                    RetIngBrutos.Add(new cmRetPasIngBrutos()
+                                    item.AmountGrav = AmountGrav;
+                                    item.Amount = AmountTax;
+                                    int DocNumRetIngB = 0;
+                                    foreach (enRetDocNum iret in RetDocNums)
                                     {
-                                        DocPto = DocPtoRetIngB,
-                                        DocNum = DocNumRetIngB,
-                                        Item = RetIngBIndex,
-                                        IngBTypeID = oSupplier.IngBTypeID,
-                                        TaxID = item.TaxID,
-                                        Tasa = item.Tasa,
-                                        Coeficiente = item.Coeficiente,
-                                        Minimo = AmountMin,
-                                        AmountPay = AmountGrav,
-                                        AmountRet = AmountTax
-                                    });
+                                        if (item.TaxID == iret.TaxID)
+                                        {
+                                            DocNumRetIngB = iret.DocNum;
+                                            break;
+                                        }
+                                    }
+                                    if (AmountTax > 0)
+                                    {
+                                        RetIngBIndex += 1;
+                                        RetIngBrutos.Add(new cmRetPasIngBrutos()
+                                        {
+                                            DocPto = DocPtoRetIngB,
+                                            DocNum = DocNumRetIngB,
+                                            Item = RetIngBIndex,
+                                            IngBTypeID = oSupplier.IngBTypeID,
+                                            TaxID = item.TaxID,
+                                            Tasa = item.Tasa,
+                                            Coeficiente = item.Coeficiente,
+                                            Minimo = AmountMin,
+                                            AmountPay = AmountGrav,
+                                            AmountRet = AmountTax
+                                        });
+                                    }
                                 }
                             }
                         }

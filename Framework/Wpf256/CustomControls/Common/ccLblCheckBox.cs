@@ -74,5 +74,16 @@ namespace Wpf256.CustomControls
             RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }
         #endregion
+
+        #region SetCtrEnabled
+        public void SetCtrEnabled(bool IsEnabled)
+        {
+            bcCheckBox val = this.Template.FindName("chk", this) as bcCheckBox;
+            if (val != null)
+            {
+                val.IsEnabled = IsEnabled;
+            }
+        }
+        #endregion
     }
 }

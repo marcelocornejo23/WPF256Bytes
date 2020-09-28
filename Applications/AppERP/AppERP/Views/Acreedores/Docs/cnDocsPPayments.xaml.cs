@@ -66,6 +66,7 @@ namespace AppERP
             obj.DocPtoRetIngB = 1;
             obj.DateIni = new DateTime(2001, 01, 01);
             obj.DateEnd = new DateTime(2001, 01, 01);
+            RetManual.SetCtrEnabled(false);
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 obj.DateIni = new DateTime(2001, 01, 01);
@@ -76,9 +77,7 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 ParEntity((EdlERP.cmSupplier)obj.Entity);
-            }
-            if (FormAction == Wpf256.Forms.Action.Update)
-            {
+                RetManual.SetCtrEnabled(true);
                 btnSetDate.IsEnabled = true;
             }
         }
@@ -97,6 +96,7 @@ namespace AppERP
                 obj.ValDateMin = par.ValDateMin;
                 obj.ValDateMax = par.ValDateMax;
                 btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
+                obj.RetManual = false;
             }
             catch (Exception ex)
             {
@@ -430,6 +430,7 @@ namespace AppERP
                 obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
                 GetRetenciones(obj);
             }
+            RetManual.SetCtrEnabled(false);
         }
         #endregion
 

@@ -186,7 +186,7 @@
                         <cc:ccLblCheckBox Grid.Row="1" x:Name="FCE" 
                             Key="FacCred:" valBinding="True"  
                             lblWidth="55"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
+                            Style="{DynamicResource LblCheckBoxStyle}"/>
                     </Grid>
                     <cc:ccPopupExpander Margin="65,0,0,0" Grid.Column="1"
                         CntMain="AppERP.cnStdDocStd,AppERP"  
