@@ -48,7 +48,9 @@ Insert Into [256SRV].[erp].[Products]
 GO
 
 
-
+Insert Into [256SRV].[erp].[Products]
+	(ERPProductID,ProductID) Values (98916,14043)
+GO
 
 Insert Into [256SRV].[erp].[Products]
 	(ERPProductID,ProductID)
