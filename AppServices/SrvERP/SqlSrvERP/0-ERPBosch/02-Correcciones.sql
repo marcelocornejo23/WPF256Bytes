@@ -31,6 +31,11 @@ Update MTSBosch.Trace.AnmatTransc
 	Set ProductID=39616
 	From MTSBosch.Trace.AnmatTransc
 	Where ProductID=54285 and BatchID=11431
+Update [ERPBosch].[Sales].[OrderDetails] 
+	Set ProductID=39616
+	From [ERPBosch].[Sales].[OrderDetails]
+	Where DocID In (38512,38641,38737,39275,39569,39694,39872,40088,40234)
+		and ProductID=54285
 GO
 
 Update [ERPBosch].[Products].[Products]

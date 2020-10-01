@@ -42,7 +42,7 @@ Left Outer Join [256DRO].[sal].[Invoices] y On f.SucNo=y.DocPto
 Left Outer Join [256DRO].[sal].[Orders] z On a.DocID=z.DocID
 Where a.State='X' and z.StdID<>'X'
 
---334 FACTURAS INFORMADAS AL SNT
+--335 FACTURAS INFORMADAS AL SNT
 Select Distinct b.DocID,b.Doc,b.SucNo,b.DocNo
 From [MTSBosch].[Trace].[AnmatTransc] a
 Left Outer Join [ERPBosch].[Sales].[Invoices] b On a.DocID=b.DocID

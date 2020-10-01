@@ -48,7 +48,7 @@ Insert Into [256DRO].[pur].[LogAgentSupp]
 GO
 
 
--- 6 PROVEEDORES NO VINCULADOS POR GLN (RESUELTO 10040)
+-- 9 PROVEEDORES NO VINCULADOS POR GLN (RESUELTO 10040)
 Select a.SupplierID,a.Name,a.Cuit,a.GLN,b.Name,b.Cuit,b.GLN
 From (
 Select a.SupplierID,a.Name,
