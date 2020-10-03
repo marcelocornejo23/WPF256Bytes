@@ -20,6 +20,7 @@ namespace DrinkAndGo.Controllers
             _categoryRepository = categoryRepository;
         }
 
+        #region List
         public ViewResult List(string category)
         {
             string _category = category;
@@ -47,7 +48,9 @@ namespace DrinkAndGo.Controllers
                 CurrentCategory = currentCategory
             });
         }
+        #endregion
 
+        #region Search
         public ViewResult Search(string searchString)
         {
             string _searchString = searchString;
@@ -65,7 +68,9 @@ namespace DrinkAndGo.Controllers
 
             return View("~/Views/Drink/List.cshtml", new DrinksListViewModel { Drinks = drinks, CurrentCategory = "All drinks" });
         }
+        #endregion
 
+        #region Details
         public ViewResult Details(int drinkId)
         {
             var drink = _drinkRepository.Drinks.FirstOrDefault(d => d.DrinkId == drinkId);
@@ -75,5 +80,6 @@ namespace DrinkAndGo.Controllers
             }
             return View(drink);
         }
+        #endregion
     }
 }

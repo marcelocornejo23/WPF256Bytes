@@ -31,23 +31,29 @@ namespace DrinkAndGo
         }
 
         public IConfiguration Configuration { get; }
+
+        #region ConfigureServices
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddDbContext<ApplicationDbContext>(options =>
+            services.AddDbContext<AppDbContext>(options =>
                             options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
 
             services.AddIdentity<ApplicationUser, IdentityRole>()
-                .AddEntityFrameworkStores<ApplicationDbContext>()
+                .AddEntityFrameworkStores<AppDbContext>()
                 .AddDefaultTokenProviders();
 
-            // Add application services.
+            #region application services.
             services.AddTransient<IEmailSender, EmailSender>();
-
             services.AddTransient<IDrinkRepository, MockDrinkRepository > ();
             services.AddTransient<ICategoryRepository, MockCategoryRepository>();
+            services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
             services.AddMvc();
+            services.AddMemoryCache();
+            #endregion
         }
+        #endregion
 
+        #region Configure
         public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
         {
             if (env.IsDevelopment())
@@ -86,7 +92,11 @@ namespace DrinkAndGo
             //app.UseStatusCodePages();
             //app.UseStaticFiles();
             //app.UseMvcWithDefaultRoute();
+            
+            
+            //DbInitializer.Seed(app);
         }
+        #endregion
     }
     public class StartupZ
     {
@@ -100,11 +110,11 @@ namespace DrinkAndGo
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddDbContext<ApplicationDbContext>(options =>
+            services.AddDbContext<AppDbContext>(options =>
                 options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
 
             services.AddIdentity<ApplicationUser, IdentityRole>()
-                .AddEntityFrameworkStores<ApplicationDbContext>()
+                .AddEntityFrameworkStores<AppDbContext>()
                 .AddDefaultTokenProviders();
 
             // Add application services.
