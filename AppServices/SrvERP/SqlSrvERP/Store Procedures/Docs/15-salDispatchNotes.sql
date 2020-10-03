@@ -30,6 +30,25 @@ Begin
 							On a.DocID=w.DocID
 					Where z.DocID is null
 						and (w.rn=1 or w.rn is null)
+
+			Update [256DRO].[sal].[DispatchNotes]
+				Set CreDate=z.CreDate
+				From [256DRO].[sal].[DispatchNotes] y,
+				(Select Distinct a.DocID,
+					CreDate=case when w.UpdDate is null or w.UpdDate<b.DocDate 
+						then b.DocDate else w.UpdDate end
+				From [256DRO].[sal].[DispatchNotes] a
+				Left Outer Join [ERPBosch].[Sales].[Remits] b On a.DocPto=b.SucNo
+					and a.DocNum=b.DocNo
+				Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+					over (partition by DocID Order By a.DocID,a.UpdDate Desc) as rn
+					From [ERPBosch].[Products].[StockItems] a Where a.Doc='RV') as w 
+					On b.DocID=w.DocID
+				Where a.FromERP=0 
+					and a.CreDate<case when w.UpdDate is null or w.UpdDate<b.DocDate 
+						then b.DocDate else w.UpdDate end) z
+				Where y.DocID=z.DocID
+
 			Insert Into [256DRO].[sal].[DispatchNotesDetail]
 				(DocID,OrdID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
 					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)

@@ -63,12 +63,13 @@ Where a.ProductID<>b.ProductID and b.ProductID is not null
 and a.productid>60000 and c.ERPProductID is null
 order by a.name 
 
--- ver troqueles cortos en rosfar, ver sntinf en products y gtin en blanco
+-- 330 ver troqueles cortos en rosfar, ver sntinf en products y gtin en blanco
 Select a.ProductID,a.Name,a.Detail,a.BarCode,a.Gtin,a.troquel,a.SNTInf,b.BarCode,b.Gtin,b.troquel,b.name,b.detail,b.InfAnmat 
 From [256DRO].[pro].[Products] a
 Left Outer Join [ERPRosfar].[Products].[Products] b On a.ProductID=b.ProductID
 Where a.gtin='' and b.gtin<>'' and a.barcode=''
 
+--114
 Select a.ProductID,a.Name,a.Detail,a.BarCode,a.Gtin,a.troquel,a.SNTInf,b.BarCode,b.Gtin,b.troquel,b.name,b.detail,b.InfAnmat 
 From [256DRO].[pro].[Products] a
 Left Outer Join [ERPRosfar].[Products].[Products] b On a.ProductID=b.ProductID

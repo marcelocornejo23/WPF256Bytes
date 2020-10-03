@@ -187,7 +187,7 @@
     <None Include="1-SRV\4-snt.spGetTransacInf.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="0-ERPBosch\04-erp.Series.sql" />
-    <Build Include="0-ERPBosch\05-erp.tbProducts.sql" />
+    <None Include="0-ERPBosch\04-erp.Series.sql" />
+    <None Include="0-ERPBosch\05-erp.tbProducts.sql" />
   </ItemGroup>
 </Project>

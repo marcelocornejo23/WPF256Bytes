@@ -12,7 +12,7 @@ Left Outer Join [ERPBosch].[Sales].[Invoices] b On a.DocID=b.DocID
 Where a.Doc='FV' and a.State<>'A' and a.ErrMsg=''
 	and b.docid is null
 
---0 PEDIDOS FACTURADOS SIN REMITO O FACTURA
+--1 PEDIDOS FACTURADOS SIN REMITO O FACTURA
 Select a.DocID,a.CreDate,a.DocType,b.*
 From [ERPBosch].[Sales].[Orders] a
 Left Outer Join [ERPBosch].[Sales].[OrderDetails] b On a.DocID=b.DocID
@@ -22,7 +22,7 @@ Where a.State='X'
 	and case when a.DocType>2 and c.DocID is null then 1 
 		when a.DocType<3 and d.DocID is null then 1 else 0 end=1
 
---2 PEDIDOS SIN CANCELAR INVOICES DOCID 141 Y 311
+--4 PEDIDOS SIN CANCELAR INVOICES DOCID 141 Y 311
 Select Distinct a.DocID,a.CreDate,a.DocType,g.DocID,y.DocID,
 	b.ProductID,b.QtyOrd,b.QtyInv,
 	Doc=case when a.DocType<3 then 'FC' else 'RV' end,
