@@ -21,8 +21,25 @@ namespace DrinkAndGo.Controllers
         }
 
         #region List
+        public ViewResult Listversion0()
+        {
+            ViewBag.Name = "AGUANTE LA LEPRA";
+            var drinks = _drinkRepository.Drinks;
+            return View(drinks);
+        }
+
+        public ViewResult ListVersion1()
+        {
+            ViewBag.Name = "AGUANTE LA LEPRA";
+            DrinksListViewModel vm = new DrinksListViewModel();
+            vm.Drinks = _drinkRepository.Drinks;
+            vm.CurrentCategory = "DrinkCategory";
+            return View(vm);
+        }
+
         public ViewResult List(string category)
         {
+            ViewBag.Name = "AGUANTE LA LEPRA";
             string _category = category;
             IEnumerable<Drink> drinks;
             string currentCategory = string.Empty;

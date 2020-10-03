@@ -28,7 +28,6 @@
   <ItemGroup>
     <Folder Include="Data\Mocks\" />
     <Folder Include="TagHelpers\" />
-    <Folder Include="Views\Drink\" />
     <Folder Include="Views\About\" />
     <Folder Include="Views\Shared\Components\CategoryMenu\" />
     <Folder Include="Views\Shared\Components\ShoppingCartSummary\" />
