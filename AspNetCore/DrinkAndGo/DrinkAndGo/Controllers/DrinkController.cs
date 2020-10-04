@@ -47,7 +47,7 @@ namespace DrinkAndGo.Controllers
             if (string.IsNullOrEmpty(category))
             {
                 drinks = _drinkRepository.Drinks.OrderBy(p => p.DrinkId);
-                currentCategory = "All drinks";
+                currentCategory = "DrinkCategory";
             }
             else
             {
