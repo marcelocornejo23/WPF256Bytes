@@ -54,3 +54,23 @@ Update gen.VarParams
 	From gen.VarParams
 	Where ParamName='RunClipper'
 GO
+
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Select ParamGroup,ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncriptacion,ParamValue))
+	From gen.VarParams
+	Where ParamName='CertificatePath'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Update gen.VarParams
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'Z:\WSRV\Certificado\DrogBosch2020.pfx')
+	From gen.VarParams
+	Where ParamName='CertificatePath'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Select ParamGroup,ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncriptacion,ParamValue))
+	From gen.VarParams
+	Where ParamName='CertificatePath'
+GO
