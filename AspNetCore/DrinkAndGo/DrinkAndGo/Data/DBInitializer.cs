@@ -17,7 +17,6 @@ namespace DrinkAndGo.Data
 {
     public class DbInitializer
     {
-
         public static void Seed(IApplicationBuilder app)
         {
             using (var serviceScope = app.ApplicationServices.CreateScope())

@@ -43,9 +43,6 @@ namespace DrinkAndGo
 
             #region application services.
             services.AddTransient<IEmailSender, EmailSender>();
-            //reemplazo los simuladores de datos por las tablas en sql
-            //services.AddTransient<IDrinkRepository, MockDrinkRepository > ();
-            //services.AddTransient<ICategoryRepository, MockCategoryRepository>();
             services.AddTransient<IDrinkRepository, DrinkRepository>();
             services.AddTransient<ICategoryRepository, CategoryRepository>();
 
@@ -62,6 +59,7 @@ namespace DrinkAndGo
         #region Configure
         public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
         {
+            #region
             if (env.IsDevelopment())
             {
                 app.UseBrowserLink();
@@ -93,6 +91,7 @@ namespace DrinkAndGo
                     name: "default",
                     template: "{controller=Home}/{action=Index}/{id?}");
             });
+            #endregion
 
             loggerFactory.AddConsole();
             app.UseDeveloperExceptionPage();
