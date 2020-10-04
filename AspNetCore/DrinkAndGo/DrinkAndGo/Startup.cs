@@ -29,7 +29,6 @@ namespace DrinkAndGo
         {
             Configuration = configuration;
         }
-
         public IConfiguration Configuration { get; }
 
         #region ConfigureServices
@@ -44,8 +43,10 @@ namespace DrinkAndGo
 
             #region application services.
             services.AddTransient<IEmailSender, EmailSender>();
-            services.AddTransient<IDrinkRepository, MockDrinkRepository > ();
-            services.AddTransient<ICategoryRepository, MockCategoryRepository>();
+            //services.AddTransient<IDrinkRepository, MockDrinkRepository > ();
+            //services.AddTransient<ICategoryRepository, MockCategoryRepository>();
+            services.AddTransient<IDrinkRepository, DrinkRepository>();
+            services.AddTransient<ICategoryRepository, CategoryRepository>();
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
             services.AddMvc();
             services.AddMemoryCache();

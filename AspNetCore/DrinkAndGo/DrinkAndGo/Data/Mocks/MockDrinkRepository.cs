@@ -24,7 +24,7 @@ namespace DrinkAndGo.Data.Mocks
                         ImageUrl = "http://imgh.us/beerL_2.jpg",
                         InStock = true,
                         IsPreferredDrink = true,
-                        ImageThumbnailUrl = "http://imgh.us/beerS_1.jpeg"
+                        ImageThumbnailUrl = "~/Images/beerS_1.jpg"
                     },
                     new Drink {
                         Name = "Rum & Coke",
@@ -34,7 +34,7 @@ namespace DrinkAndGo.Data.Mocks
                         ImageUrl = "http://imgh.us/rumCokeL.jpg",
                         InStock = true,
                         IsPreferredDrink = false,
-                        ImageThumbnailUrl = "http://imgh.us/rumAndCokeS.jpg"
+                        ImageThumbnailUrl = "~/Images/rumAndCokeS.jpg"
                     },
                     new Drink {
                         Name = "Tequila ",
@@ -44,7 +44,7 @@ namespace DrinkAndGo.Data.Mocks
                         ImageUrl = "http://imgh.us/tequilaL.jpg",
                         InStock = true,
                         IsPreferredDrink = false,
-                        ImageThumbnailUrl = "http://imgh.us/tequilaS.jpg"
+                        ImageThumbnailUrl = "~/Images/tequilaS.jpg"
                     },
                     new Drink
                     {
@@ -56,7 +56,7 @@ namespace DrinkAndGo.Data.Mocks
                         ImageUrl = "http://imgh.us/juiceL.jpg",
                         InStock = true,
                         IsPreferredDrink = false,
-                        ImageThumbnailUrl = "http://imgh.us/juiceS.jpg"
+                        ImageThumbnailUrl = "~/Images/juiceS.jpg"
                     }
                 };
             }
