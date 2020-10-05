@@ -6,12 +6,12 @@ select State,DocType,PEDIDOS=Count(DocID)
 	Group By State,DocType Order By DocType
 GO
 
-Select count(a.ItemID) as Series -- 613118
+Select count(a.ItemID) as Series -- 613141
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active=b.Active
 
-Select count(a.ItemID) as Series -- 52
+Select count(a.ItemID) as Series -- 29
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active<>b.Active
@@ -21,15 +21,27 @@ From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where b.SerialID is null
 
---52
+--29
 Select a.ItemID,a.Active,b.Active
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active<>b.Active
 GO
 
-Select * From ERPBosch.Products.StockItems Where ItemID=100620282 Order By UpdDate
-Select * From [256DRO].[sto].[Transactions] Where SerialID=100620282 Order By UpdDate
+--29
+Select a.productid,a.ItemID,a.Active,b.Active,a.TraceCode,c.doc,c.docid,c.UpdDate,d.doc,d.docid,d.UpdDate
+From [ERPBosch].[Products].[ProdItems] a
+Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
+Left Outer Join ERPBosch.Products.StockItems c on a.ItemID=c.ItemID
+Left Outer Join [256DRO].[sto].[Transactions] d on 
+	b.SerialID=d.SerialID and
+	case when c.doc='IC' then 'OS' else c.doc end=d.doc
+Where a.Active<>b.Active
+Order by a.ProductID,a.ItemID,c.UpdDate
+GO
+
+Select * From ERPBosch.Products.StockItems Where ItemID=100010566 Order By UpdDate
+Select * From [256DRO].[sto].[Transactions] Where SerialID=100010566 Order By UpdDate
 Select * From [256DRO].[sal].[DispatchNotes] Where DocID=630892
 Select * From ERPBosch.Sales.Remits Where SucNo=2 and DocNo=102164
 GO

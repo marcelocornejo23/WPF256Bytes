@@ -148,6 +148,7 @@
     <None Include="1-SRV\1-Tables.sql" />
     <None Include="0-ERPBosch\02-Correcciones.sql" />
     <None Include="1-SRV\2-Functions.sql" />
+    <None Include="0-ERPBosch\03-Correcciones.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
