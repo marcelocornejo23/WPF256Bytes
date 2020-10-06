@@ -40,8 +40,17 @@ Where a.Active<>b.Active
 Order by a.ProductID,a.ItemID,c.UpdDate
 GO
 
-Select * From ERPBosch.Products.StockItems Where ItemID=100010566 Order By UpdDate
-Select * From [256DRO].[sto].[Transactions] Where SerialID=100010566 Order By UpdDate
+
+
+Select b.name,a.*
+From ERPBosch.Products.StockItems a
+Left Outer Join ERPBosch.Products.StockDep b On a.SDepID=b.SDepID
+Where a.ItemID=100010566 Order By a.UpdDate
+Select b.name,a.*
+From [256DRO].[sto].[Transactions] a
+Left Outer Join [256DRO].[sto].[WareHouses] b On a.WarehID=b.WareHID
+Where a.SerialID=100010566 Order By a.UpdDate
+
 Select * From [256DRO].[sal].[DispatchNotes] Where DocID=630892
 Select * From ERPBosch.Sales.Remits Where SucNo=2 and DocNo=102164
 GO

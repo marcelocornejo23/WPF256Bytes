@@ -17,11 +17,16 @@ Begin
 				Select a.DocID,a.OrdID,a.StockID,a.UpdDate,
 					a.CustomerID,a.LogAgentID,b.DOrdTypeID,
 					[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
-					DocCauseID=a.CauseID,a.Note,a.UpdUser,DateAdd(s,1,a.UpdDate)
+					DocCauseID=a.CauseID,a.Note,a.UpdUser,
+					CreDate=case when w.UpdDate<a.UpdDate then DateAdd(s,1,w.UpdDate) else DateAdd(s,1,a.UpdDate) end
 					From [ERPBosch].[Sales].[Devolutions] a
 					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
 					Left Outer Join [256DRO].[sal].[Devolutions] z On a.DocID=z.DocID
-					Where z.DocID Is Null
+					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
+						From [ERPBosch].[Products].[StockItems] a Where a.Doc='DV') as w 
+							On a.DocID=w.DocID
+					Where z.DocID Is Null and (w.rn=1 or w.rn is null)
 			Set Identity_Insert [256DRO].[sal].[Devolutions] Off
 			Insert Into [256DRO].[sal].[DevolutionsDetail]
 				(DocID,PackID,ProductID,BatchID,SerialID,QtyDis,QtyDes,QtyRev,QtyRdv)
