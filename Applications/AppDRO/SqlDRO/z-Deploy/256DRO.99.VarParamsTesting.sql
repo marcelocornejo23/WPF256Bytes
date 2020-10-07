@@ -74,3 +74,22 @@ Select ParamGroup,ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(
 	From gen.VarParams
 	Where ParamName='CertificatePath'
 GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Select ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncriptacion,ParamValue))
+	From srv.ServiceParams
+	Where ParamName='CertificatePath'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Update srv.ServiceParams
+	Set ParamValue=EncryptByPassPhrase(@ClaveEncriptacion,'Z:\WSRV\Certificado\DrogBosch2020.pfx')
+	From srv.ServiceParams
+	Where ParamName='CertificatePath'
+GO
+
+Declare @ClaveEncriptacion varchar(250)='Xochiyáoyotl, Guerra Florida'
+Select ParamName,ParamValue=Convert(varchar(200),DecryptByPassPhrase(@ClaveEncriptacion,ParamValue))
+	From srv.ServiceParams
+	Where ParamName='CertificatePath'
+GO

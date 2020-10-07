@@ -88,7 +88,7 @@ Begin
 				a.CreDate,i.Quantity*-1,i.SNTInf,a.DocTyp,i.DocID
 				From Inserted i
 				Left Outer Join [sal].[DispatchNotes] a On i.DocID=a.DocID
-				Where i.PackID=0
+				Where i.PackID=0 and a.StdID<>'A'
 			Union
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,b.SerialID,
 				a.CreDate,c.UnitItem*-1,i.SNTInf,a.DocTyp,i.DocID
@@ -96,7 +96,7 @@ Begin
 				Left Outer Join [sal].[DispatchNotes] a On i.DocID=a.DocID
 				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
 				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
-				Where i.PackID<>0
+				Where i.PackID<>0 and a.StdID<>'A'
 		Update [sal].[OrdersDetail] Set QtyInv=y.QtyInv+z.QtyInv
 			From [sal].[OrdersDetail] y,
 			(Select OrdID,ProductID,QtyInv=sum(Quantity)
