@@ -58,6 +58,7 @@ Delete From sal.Devolutions
 Delete From sal.DevRejected
 Delete From snt.TransacInf
 Delete From snt.TransacErr
+Delete From snt.TransacAnn
 GO
 
 Delete From sto.ProductBatchs

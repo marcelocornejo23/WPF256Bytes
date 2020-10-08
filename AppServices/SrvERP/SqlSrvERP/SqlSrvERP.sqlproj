@@ -144,6 +144,8 @@
     <None Include="1-SRV\0-Schemas.sql" />
     <None Include="1-SRV\1-Tables.sql" />
     <None Include="1-SRV\2-Functions.sql" />
+    <None Include="0-ERPBosch\Procesado\06-snt.vNoGrabarTransacs.sql" />
+    <None Include="Store Procedures\Docs\20-sntTransactions.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
@@ -205,5 +207,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="0-ERPBosch\Procesado\03-CheckGLN-Suppliers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\06-snt.Triggers.sql" />
   </ItemGroup>
 </Project>
