@@ -38,3 +38,15 @@ Insert Into ERPBosch.Products.StockItems
 		Where a.doc='FC' and a.DocType<3  and a.State<>'A' 
 			and b.ItemID>0 and c.ItemID is null
 GO
+
+Update ERPBosch.Products.proditems
+	Set Active=0
+	From ERPBosch.Products.proditems
+	Where ItemID in (100502324,100502418,100502414,100502353,100502399,100502403,100502356,100502419)
+		and Active=1
+GO
+Update Erpbosch.sales.InvoiceDetails 
+	Set RemID=0
+	From erpbosch.sales.InvoiceDetails 
+	Where docid=94 and itemid=100010703
+GO

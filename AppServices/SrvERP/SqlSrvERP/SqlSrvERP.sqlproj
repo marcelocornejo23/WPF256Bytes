@@ -72,6 +72,7 @@
     <Folder Include="Testing\" />
     <Folder Include="0-ERPBosch" />
     <Folder Include="1-SRV" />
+    <Folder Include="0-ERPBosch\Procesado" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -136,17 +137,13 @@
     <None Include="Store Procedures\Docs\Script1.sql" />
     <None Include="Store Procedures\Docs\17-salDispatchInvoices.sql" />
     <None Include="Procesar\04-Verificar-2.sql" />
-    <None Include="0-ERPBosch\01-Correcciones.sql" />
     <None Include="0-ERPBosch\03-CheckGLN Customers.sql" />
     <None Include="0-ERPBosch\03-CheckGLN-Suppliers.sql" />
-    <None Include="0-ERPBosch\00-Theme.sql" />
     <None Include="Procesar\04-Verificar-3 Series.sql" />
     <None Include="Procesar\02-CorregirSeries.sql" />
     <None Include="1-SRV\0-Schemas.sql" />
     <None Include="1-SRV\1-Tables.sql" />
-    <None Include="0-ERPBosch\02-Correcciones.sql" />
     <None Include="1-SRV\2-Functions.sql" />
-    <None Include="0-ERPBosch\03-Correcciones.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
@@ -186,7 +183,27 @@
     <None Include="1-SRV\4-snt.spGetTransacInf.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="0-ERPBosch\04-erp.Series.sql" />
-    <None Include="0-ERPBosch\05-erp.tbProducts.sql" />
+    <None Include="0-ERPBosch\Procesado\00-Theme.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\01-Correcciones.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\02-Correcciones.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\03-Correcciones.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\04-erp.Series.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\05-erp.tbProducts.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\03-CheckGLN Customers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-ERPBosch\Procesado\03-CheckGLN-Suppliers.sql" />
   </ItemGroup>
 </Project>
