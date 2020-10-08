@@ -6,12 +6,12 @@ select State,DocType,PEDIDOS=Count(DocID)
 	Group By State,DocType Order By DocType
 GO
 
-Select count(a.ItemID) as Series -- 613141
+Select count(a.ItemID) as Series -- 613139
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active=b.Active
 
-Select count(a.ItemID) as Series -- 29
+Select count(a.ItemID) as Series -- 31
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active<>b.Active
@@ -21,14 +21,14 @@ From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where b.SerialID is null
 
---29
+--31
 Select a.ItemID,a.Active,b.Active
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
 Where a.Active<>b.Active
 GO
 
---29
+--31
 Select a.productid,a.ItemID,a.Active,b.Active,a.TraceCode,c.doc,c.docid,c.UpdDate,d.doc,d.docid,d.UpdDate
 From [ERPBosch].[Products].[ProdItems] a
 Left Outer Join [256DRO].[pro].[ProdSerials] b On a.ItemID=b.SerialID
@@ -40,16 +40,15 @@ Where a.Active<>b.Active
 Order by a.ProductID,a.ItemID,c.UpdDate
 GO
 
-
-
+--SOLO VALIDO REMITO 2018-11-02 14:46:22.390
 Select b.name,a.*
 From ERPBosch.Products.StockItems a
 Left Outer Join ERPBosch.Products.StockDep b On a.SDepID=b.SDepID
-Where a.ItemID=100010566 Order By a.UpdDate
+Where a.ItemID=100500404 Order By a.UpdDate
 Select b.name,a.*
 From [256DRO].[sto].[Transactions] a
 Left Outer Join [256DRO].[sto].[WareHouses] b On a.WarehID=b.WareHID
-Where a.SerialID=100010566 Order By a.UpdDate
+Where a.SerialID=100500404 Order By a.UpdDate
 
 Select * From [256DRO].[sal].[DispatchNotes] Where DocID=630892
 Select * From ERPBosch.Sales.Remits Where SucNo=2 and DocNo=102164

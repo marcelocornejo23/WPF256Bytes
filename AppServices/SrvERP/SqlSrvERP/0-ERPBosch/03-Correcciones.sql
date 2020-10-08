@@ -7,3 +7,34 @@
 		100571422,100571424,100571425,100571426,100571428,100571431,100571432,100571433,100571434,100571435,100571437,100434463)
 		and Active=1
 GO
+
+Insert Into ERPBosch.Products.StockItems
+	(StockID,ItemID,Doc,DocID,UpdDate,SDepID,InfAnmat)
+	Select a.StockID,b.ItemID,Doc='RV',a.DocID,a.UpdDate,SDepID=3,
+		InfAnmat=case when e.itemid is null then 0 else 1 end
+		From ERPBosch.Sales.Remits a
+		Left Outer Join ERPBosch.Sales.RemitDetails b On a.docid=b.DocID
+		Left Outer Join ERPBosch.Products.StockItems c On c.Doc='RV'
+			and b.DocID=c.DocID and b.ItemID=c.ItemID
+		Left Outer Join ERPBosch.Products.ProdItems d On b.ItemID=d.ItemID
+		Left Outer Join MTSBosch.Trace.AnmatTransc e On e.Doc='RV'
+			and b.DocID=e.DocID and b.ItemID=e.ItemID 
+			and e.TransNo>0 and e.ErrMsg=''
+		Where a.State<>'A' and b.ItemID>0 and c.ItemID is null
+GO
+
+Insert Into ERPBosch.Products.StockItems
+	(StockID,ItemID,Doc,DocID,UpdDate,SDepID,InfAnmat)
+	Select a.StockID,b.ItemID,Doc='FV',a.DocID,a.UpdDate,SDepID=3,
+		InfAnmat=case when e.itemid is null then 0 else 1 end
+		From ERPBosch.Sales.Invoices a
+		Left Outer Join ERPBosch.Sales.InvoiceDetails b On a.docid=b.DocID
+		Left Outer Join ERPBosch.Products.StockItems c On c.Doc='FV'
+			and b.DocID=c.DocID and b.ItemID=c.ItemID
+		Left Outer Join ERPBosch.Products.ProdItems d On b.ItemID=d.ItemID
+		Left Outer Join MTSBosch.Trace.AnmatTransc e On e.Doc='FV'
+			and b.DocID=e.DocID and b.ItemID=e.ItemID 
+			and e.TransNo>0 and e.ErrMsg=''
+		Where a.doc='FC' and a.DocType<3  and a.State<>'A' 
+			and b.ItemID>0 and c.ItemID is null
+GO

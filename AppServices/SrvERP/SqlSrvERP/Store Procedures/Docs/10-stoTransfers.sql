@@ -22,7 +22,7 @@ Begin
 					a.Note,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Products].[StockTransf] a
 					Left Outer Join [256DRO].[sto].[Transfers] z On a.DocNo=z.DocID
-					Where z.DocID is null and
+					Where z.DocID is null and a.SDepID2<>1 and a.SDepID1<>6 and
 						[256SRV].[erp].[ufnGetWarehID](a.SDepID1)<>
 						[256SRV].[erp].[ufnGetWarehID](a.SDepID2)
 			Set Identity_Insert [256DRO].[sto].[Transfers] Off

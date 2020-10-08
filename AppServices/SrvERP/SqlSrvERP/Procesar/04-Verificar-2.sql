@@ -1,4 +1,10 @@
-﻿--2 REMITOS NO GRABADOS 2-13697 17/02/16 Y 2-37541 06/04/17
+﻿--REMITOS ANULADOS NO TIENEN QUE TENER MOVIMIENTO DE STOCK
+Select distinct a.docid,a.docpto,a.docnum,a.stdid,a.docdate,a.FromERP
+From [256DRO].sal.DispatchNotes a
+Left outer join [256DRO].[sto].[Transactions] b On a.docid=b.docid
+where stdid='A' and b.docid is not null
+
+--2 REMITOS NO GRABADOS 2-13697 17/02/16 Y 2-37541 06/04/17
 Select a.*
 From [MTSBosch].[Trace].[AnmatTransc] a
 Left Outer Join [ERPBosch].[Sales].[Remits] b On a.DocID=b.DocID
