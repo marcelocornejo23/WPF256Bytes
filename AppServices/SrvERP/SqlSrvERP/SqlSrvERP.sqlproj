@@ -146,6 +146,7 @@
     <None Include="1-SRV\2-Functions.sql" />
     <None Include="0-ERPBosch\Procesado\06-snt.vNoGrabarTransacs.sql" />
     <None Include="Store Procedures\Docs\20-sntTransactions.sql" />
+    <None Include="1-SRV\5-erp.fnGetDocDocID.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
