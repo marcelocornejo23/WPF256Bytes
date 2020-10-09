@@ -56,7 +56,7 @@ Begin
 					and a.DocID=z.DocID and a.ItemID=z.SerialID and a.TransNo=z.TransNum
 				Where a.AnnTransNo>0
 					and z.SerialID is null
-				Group By a.Doc,a.DocID,a.ItemID,a.AnnDate,a.AnnUser,a.TransNo,a.AnnTransNo,a.AnnMsg
+				Group By a.Doc,x.DocID,a.ItemID,a.AnnDate,a.AnnUser,a.TransNo,a.AnnTransNo,a.AnnMsg
 		Commit Transaction
 	End Try
 	Begin Catch
