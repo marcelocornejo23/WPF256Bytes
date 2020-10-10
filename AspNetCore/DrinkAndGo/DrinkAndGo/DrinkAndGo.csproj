@@ -37,6 +37,7 @@
     <Folder Include="Views\Shared\Components\CategoryMenu\" />
     <Folder Include="Views\Shared\Components\ShoppingCartSummary\" />
     <Folder Include="wwwroot\images\whiskys\American\" />
+    <Folder Include="wwwroot\images\whiskys\ScotchBlend\" />
     <Folder Include="wwwroot\images\whiskys\ScotchSingleMalt\" />
   </ItemGroup>
 
