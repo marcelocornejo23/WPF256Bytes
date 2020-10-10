@@ -64,6 +64,24 @@ namespace DrinkAndGo.Data.Migrations
                     b.ToTable("Drinks");
                 });
 
+            modelBuilder.Entity("DrinkAndGo.Data.Models.ShoppingCartItem", b =>
+                {
+                    b.Property<int>("ShoppingCartItemId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<int>("Amount");
+
+                    b.Property<int?>("DrinkId");
+
+                    b.Property<string>("ShoppingCartId");
+
+                    b.HasKey("ShoppingCartItemId");
+
+                    b.HasIndex("DrinkId");
+
+                    b.ToTable("ShoppingCartItems");
+                });
+
             modelBuilder.Entity("DrinkAndGo.Models.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
@@ -229,6 +247,13 @@ namespace DrinkAndGo.Data.Migrations
                         .WithMany("Drinks")
                         .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("DrinkAndGo.Data.Models.ShoppingCartItem", b =>
+                {
+                    b.HasOne("DrinkAndGo.Data.Models.Drink", "Drink")
+                        .WithMany()
+                        .HasForeignKey("DrinkId");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

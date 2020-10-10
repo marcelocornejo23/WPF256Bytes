@@ -34,6 +34,9 @@
     <Folder Include="Data\Mocks\" />
     <Folder Include="TagHelpers\" />
     <Folder Include="Views\About\" />
+    <Folder Include="Views\Error\" />
+    <Folder Include="Views\Order\" />
+    <Folder Include="Views\ShoppingCart\" />
     <Folder Include="Views\Shared\Components\CategoryMenu\" />
     <Folder Include="Views\Shared\Components\ShoppingCartSummary\" />
     <Folder Include="wwwroot\images\whiskys\American\" />

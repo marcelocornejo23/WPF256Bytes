@@ -1,0 +1,26 @@
+﻿@model DrinksListViewModel
+
+<div>
+    <h2>All drinks are show here</h2>
+</div>
+
+<h2>@Model.CurrentCategory</h2>
+
+
+
+<div class="row marginTop">
+    @foreach (var drink in Model.Drinks)
+    {
+        <div class="col-sm-1 col-lg-2 col-md-1">
+            <div class="thumbnail">
+                <img src="~/@drink.ImageThumbnailUrl" alt="">
+                <div>
+                    <h3>
+                        <a>@drink.Name</a>
+                    </h3>
+                    <p>@drink.ShortDescription</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
