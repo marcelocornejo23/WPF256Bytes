@@ -42,7 +42,7 @@ namespace DrinkAndGo.Data
                             ImageUrl = "http://imgh.us/beerL_2.jpg",
                             InStock = true,
                             IsPreferredDrink = true,
-                            ImageThumbnailUrl = "~/ Images / beerS_1.jpg"
+                            ImageThumbnailUrl = "Images/beerS_1.jpg"
                         },
                         new Drink
                         {
@@ -54,7 +54,7 @@ namespace DrinkAndGo.Data
                             ImageUrl = "http://imgh.us/rumCokeL.jpg",
                             InStock = true,
                             IsPreferredDrink = false,
-                            ImageThumbnailUrl = "~/Images/rumAndCokeS.jpg"
+                            ImageThumbnailUrl = "Images/rumAndCokeS.jpg"
                         },
                         new Drink
                         {
@@ -66,7 +66,7 @@ namespace DrinkAndGo.Data
                             ImageUrl = "http://imgh.us/tequilaL.jpg",
                             InStock = true,
                             IsPreferredDrink = false,
-                            ImageThumbnailUrl = "~/Images/tequilaS.jpg"
+                            ImageThumbnailUrl = "Images/tequilaS.jpg"
                         },
                         new Drink
                         {
@@ -258,7 +258,7 @@ namespace DrinkAndGo.Data
                             ImageUrl = "http://imgh.us/juiceL.jpg",
                             InStock = true,
                             IsPreferredDrink = false,
-                            ImageThumbnailUrl = "~/Images/tequilaS.jpg"
+                            ImageThumbnailUrl = "Images/juiceS.jpg"
                         }
                     );
                 }

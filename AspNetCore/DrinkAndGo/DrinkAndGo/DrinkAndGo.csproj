@@ -12,6 +12,10 @@
     <UserSecretsId>aspnet-DrinkAndGo-04FE5385-0A12-4945-A12B-E26E0E60BE66</UserSecretsId>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Remove="wwwroot\images\whiskys\ScotchSingleMalt\MacallanDoubleCask12.png" />
+  </ItemGroup>
+
 
   <ItemGroup>
     <PackageReference Include="bootstrap" Version="4.5.2" />
@@ -32,7 +36,8 @@
     <Folder Include="Views\About\" />
     <Folder Include="Views\Shared\Components\CategoryMenu\" />
     <Folder Include="Views\Shared\Components\ShoppingCartSummary\" />
-    <Folder Include="wwwroot\images\" />
+    <Folder Include="wwwroot\images\whiskys\American\" />
+    <Folder Include="wwwroot\images\whiskys\ScotchSingleMalt\" />
   </ItemGroup>
 
 </Project>

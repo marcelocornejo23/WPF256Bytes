@@ -6,16 +6,15 @@
 
 <h2>@Model.CurrentCategory</h2>
 
+
+
 <div class="row marginTop">
     @foreach (var drink in Model.Drinks)
     {
-        <div class="col-sm-4 col-lg-4 col-md-4">
+        <div class="col-sm-1 col-lg-2 col-md-1">
             <div class="thumbnail">
-                <img scr="@drink.ImageThumbnailUrl" alt="" />
+                <img src="~/@drink.ImageThumbnailUrl" alt="">
                 <div>
-                    <h3 class="pull-right">
-                        @drink.Price.ToString("c")
-                    </h3>
                     <h3>
                         <a>@drink.Name</a>
                     </h3>
