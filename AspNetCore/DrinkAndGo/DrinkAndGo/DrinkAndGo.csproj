@@ -38,10 +38,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Data\Migration_AspNetCoreBase\" />
     <Folder Include="Data\Mocks\" />
     <Folder Include="Components\" />
-    <Folder Include="Models\AccountViewModels\" />
-    <Folder Include="Models\ManageViewModels\" />
     <Folder Include="TagHelpers\" />
     <Folder Include="Views\About\" />
     <Folder Include="Views\Error\" />
