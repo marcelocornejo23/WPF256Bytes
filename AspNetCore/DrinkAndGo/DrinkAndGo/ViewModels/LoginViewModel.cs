@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace DrinkAndGo.ViewModels
 {
-    public class LoginViewModelXXXX
+    public class LoginViewModelxxxxxxx
     {
         [Required]
         [Display(Name = "User name")]
