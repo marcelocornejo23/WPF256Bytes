@@ -19,7 +19,7 @@ namespace DrinkAndGo.Data.Repositories
             _shoppingCart = shoppingCart;
         }
 
-
+        #region CreateOrder
         public void CreateOrder(Order order)
         {
             order.OrderPlaced = DateTime.Now;
@@ -43,6 +43,7 @@ namespace DrinkAndGo.Data.Repositories
 
             _appDbContext.SaveChanges();
         }
+        #endregion
     }
 
 }
