@@ -20,7 +20,7 @@ namespace DrinkAndGo.Controllers
             _categoryRepository = categoryRepository;
         }
 
-        #region List
+        #region ListVersiones
         public ViewResult Listversion0()
         {
             ViewBag.Name = "AGUANTE LA LEPRA";
@@ -36,10 +36,12 @@ namespace DrinkAndGo.Controllers
             vm.CurrentCategory = "DrinkCategory";
             return View(vm);
         }
+        #endregion
 
+        #region List
         public ViewResult List(string category)
         {
-            ViewBag.Name = "AGUANTE LA LEPRA";
+            ViewBag.Name = "DotNet, How?";
             string _category = category;
             IEnumerable<Drink> drinks;
             string currentCategory = string.Empty;

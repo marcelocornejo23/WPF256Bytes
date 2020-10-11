@@ -48,7 +48,6 @@ namespace DrinkAndGo
             services.AddTransient<ICategoryRepository, CategoryRepository>();
 
             services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
-            //services.AddScoped<AppDbContext>();
             services.AddScoped(sp => ShoppingCart.GetCart(sp));
             services.AddTransient<IOrderRepository, OrderRepository>();
 
@@ -64,52 +63,6 @@ namespace DrinkAndGo
         #region Configure
         public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
         {
-            #region
-            //    if (env.IsDevelopment())
-            //    {
-            //        app.UseBrowserLink();
-            //        app.UseDeveloperExceptionPage();
-            //        app.UseDatabaseErrorPage();
-            //    }
-            //    else
-            //    {
-            //        app.UseExceptionHandler("/Home/Error");
-            //    }
-
-            //    app.UseStaticFiles();
-
-            //    app.UseAuthentication();
-
-            //    app.UseMvc(routes =>
-            //    {
-            //        routes.MapRoute(
-            //           name: "drinkdetails",
-            //           template: "Drink/Details/{drinkId?}",
-            //           defaults: new { Controller = "Drink", action = "Details" });
-
-            //        routes.MapRoute(
-            //            name: "categoryfilter",
-            //            template: "Drink/{action}/{category?}",
-            //            defaults: new { Controller = "Drink", action = "List" });
-
-            //        routes.MapRoute(
-            //            name: "default",
-            //            template: "{controller=Home}/{action=Index}/{id?}");
-            //    });
-            //    #endregion
-
-            //    loggerFactory.AddConsole();
-            //    app.UseDeveloperExceptionPage();
-            //    app.UseStatusCodePages();
-            //    app.UseStaticFiles();
-
-            //    app.UseSession();
-
-            //    app.UseMvcWithDefaultRoute();
-
-            //    DbInitializer.Seed(app);
-            #endregion
-
             app.UseDeveloperExceptionPage();
             app.UseStatusCodePages();
             app.UseStaticFiles();
@@ -135,6 +88,6 @@ namespace DrinkAndGo
 
             DbInitializer.Seed(app);
         }
+        #endregion
     }
-    #endregion
 }

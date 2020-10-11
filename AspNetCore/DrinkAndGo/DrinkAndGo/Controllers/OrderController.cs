@@ -24,8 +24,9 @@ namespace DrinkAndGo.Controllers
         public IActionResult Checkout()
         {
             return View();
-        } 
+        }
 
+        #region Checkout
         [HttpPost]
         [Authorize]
         public IActionResult Checkout(Order order)
@@ -46,11 +47,14 @@ namespace DrinkAndGo.Controllers
 
             return View(order);
         }
+        #endregion
 
+        #region CheckoutComplete
         public IActionResult CheckoutComplete()
         {
             ViewBag.CheckoutCompleteMessage = "Thanks for your order! :) ";
             return View();
         }
+        #endregion
     }
 }
