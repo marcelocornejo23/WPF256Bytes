@@ -40,6 +40,7 @@ namespace DrinkAndGo.Controllers
         [TempData]
         public string ErrorMessage { get; set; }
 
+        #region Login
         [HttpGet]
         [AllowAnonymous]
         public async Task<IActionResult> Login(string returnUrl = null)
@@ -142,7 +143,9 @@ namespace DrinkAndGo.Controllers
                 return View();
             }
         }
+        #endregion
 
+        #region LoginWithRecoveryCode
         [HttpGet]
         [AllowAnonymous]
         public async Task<IActionResult> LoginWithRecoveryCode(string returnUrl = null)
@@ -196,14 +199,18 @@ namespace DrinkAndGo.Controllers
                 return View();
             }
         }
+        #endregion
 
+        #region Lockout
         [HttpGet]
         [AllowAnonymous]
         public IActionResult Lockout()
         {
             return View();
         }
+        #endregion
 
+        #region Register
         [HttpGet]
         [AllowAnonymous]
         public IActionResult Register(string returnUrl = null)
@@ -240,7 +247,9 @@ namespace DrinkAndGo.Controllers
             // If we got this far, something failed, redisplay form
             return View(model);
         }
+        #endregion
 
+        #region Logout
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
@@ -249,7 +258,9 @@ namespace DrinkAndGo.Controllers
             _logger.LogInformation("User logged out.");
             return RedirectToAction(nameof(HomeController.Index), "Home");
         }
+        #endregion
 
+        #region ExternalLogin
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -296,7 +307,9 @@ namespace DrinkAndGo.Controllers
                 return View("ExternalLogin", new ExternalLoginViewModel { Email = email });
             }
         }
+        #endregion
 
+        #region ExternalLoginConfirmation
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -345,7 +358,9 @@ namespace DrinkAndGo.Controllers
             var result = await _userManager.ConfirmEmailAsync(user, code);
             return View(result.Succeeded ? "ConfirmEmail" : "Error");
         }
+        #endregion
 
+        #region ForgotPassword
         [HttpGet]
         [AllowAnonymous]
         public IActionResult ForgotPassword()
@@ -386,7 +401,9 @@ namespace DrinkAndGo.Controllers
         {
             return View();
         }
+        #endregion
 
+        #region ResetPassword
         [HttpGet]
         [AllowAnonymous]
         public IActionResult ResetPassword(string code = null)
@@ -429,13 +446,15 @@ namespace DrinkAndGo.Controllers
         {
             return View();
         }
+        #endregion
 
-
+        #region AccessDenied
         [HttpGet]
         public IActionResult AccessDenied()
         {
             return View();
         }
+        #endregion
 
         #region Helpers
 
