@@ -6,8 +6,8 @@ using WebShop.Data.Models;
 
 namespace WebShop.Data.Interfaces
 {
-    public interface ICompanyRepository
+    public interface IParameterRepository
     {
-        IEnumerable<Company> Company { get; }
+        IEnumerable<Parameter> Parameters { get; }
     }
 }

@@ -7,13 +7,13 @@ using WebShop.Data.Interfaces;
 
 namespace WebShop.Data.Repositories
 {
-    public class CompanyRepository : ICompanyRepository
+    public class ParameterRepository : IParameterRepository
     {
         private readonly ApplicationDbContext _appDbContext;
-        public CompanyRepository(ApplicationDbContext appDbContext)
+        public ParameterRepository(ApplicationDbContext appDbContext)
         {
             _appDbContext = appDbContext;
         }
-        public IEnumerable<Company> Company => _appDbContext.Company;
+        public IEnumerable<Parameter> Parameters => _appDbContext.Parameters;
     }
 }
