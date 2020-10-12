@@ -137,6 +137,18 @@ namespace DrinkAndGo.Data.Migrations
                     b.ToTable("OrderDetails");
                 });
 
+            modelBuilder.Entity("DrinkAndGo.Data.Models.Product", b =>
+                {
+                    b.Property<int>("ProductId")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("Name");
+
+                    b.HasKey("ProductId");
+
+                    b.ToTable("Products");
+                });
+
             modelBuilder.Entity("DrinkAndGo.Data.Models.ShoppingCartItem", b =>
                 {
                     b.Property<int>("ShoppingCartItemId")
