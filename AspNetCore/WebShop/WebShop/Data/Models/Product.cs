@@ -15,7 +15,7 @@ namespace WebShop.Data.Models
         public string ImageUrl { get; set; }
         public string ImageThumbnailUrl { get; set; }
         public bool OnSale { get; set; }
-        public bool Highlight { get; set; }
+        public bool HighLight { get; set; }
         public int Stock { get; set; }
         public int CategoryId { get; set; }
         public virtual Category Category { get; set; }
