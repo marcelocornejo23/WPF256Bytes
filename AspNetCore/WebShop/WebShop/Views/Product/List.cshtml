@@ -1,0 +1,16 @@
+﻿@model ProductsListViewModel
+
+<div>
+    <h2>All products are show here</h2>
+</div>
+
+<h2>@Model.CurrentCategory</h2>
+
+
+
+<div class="row marginTop">
+    @foreach (Product product in Model.Products)
+    {
+        @Html.Partial("ProductsSummary", product)
+    }
+</div>

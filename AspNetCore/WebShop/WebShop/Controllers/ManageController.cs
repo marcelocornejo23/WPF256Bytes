@@ -46,6 +46,7 @@ namespace WebShop.Controllers
         [TempData]
         public string StatusMessage { get; set; }
 
+        #region Index
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -105,7 +106,9 @@ namespace WebShop.Controllers
             StatusMessage = "Your profile has been updated";
             return RedirectToAction(nameof(Index));
         }
+        #endregion
 
+        #region SendVerificationEmail
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SendVerificationEmail(IndexViewModel model)
@@ -129,7 +132,9 @@ namespace WebShop.Controllers
             StatusMessage = "Verification email sent. Please check your email.";
             return RedirectToAction(nameof(Index));
         }
+        #endregion
 
+        #region ChangePassword
         [HttpGet]
         public async Task<IActionResult> ChangePassword()
         {
@@ -177,7 +182,9 @@ namespace WebShop.Controllers
 
             return RedirectToAction(nameof(ChangePassword));
         }
+        #endregion
 
+        #region SetPassword
         [HttpGet]
         public async Task<IActionResult> SetPassword()
         {
@@ -225,7 +232,9 @@ namespace WebShop.Controllers
 
             return RedirectToAction(nameof(SetPassword));
         }
+        #endregion
 
+        #region ExternalLogin
         [HttpGet]
         public async Task<IActionResult> ExternalLogins()
         {
@@ -244,7 +253,9 @@ namespace WebShop.Controllers
 
             return View(model);
         }
+        #endregion
 
+        #region LinkLogin
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> LinkLogin(string provider)
@@ -285,7 +296,9 @@ namespace WebShop.Controllers
             StatusMessage = "The external login was added.";
             return RedirectToAction(nameof(ExternalLogins));
         }
+        #endregion
 
+        #region RemoveLogin
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RemoveLogin(RemoveLoginViewModel model)
@@ -362,7 +375,9 @@ namespace WebShop.Controllers
             _logger.LogInformation("User with ID {UserId} has disabled 2fa.", user.Id);
             return RedirectToAction(nameof(TwoFactorAuthentication));
         }
+        #endregion
 
+        #region EnableAuthenticator
         [HttpGet]
         public async Task<IActionResult> EnableAuthenticator()
         {
@@ -414,7 +429,9 @@ namespace WebShop.Controllers
 
             return RedirectToAction(nameof(ShowRecoveryCodes));
         }
+        #endregion
 
+        #region ShowRecoveryCode
         [HttpGet]
         public IActionResult ShowRecoveryCodes()
         {
@@ -427,7 +444,9 @@ namespace WebShop.Controllers
             var model = new ShowRecoveryCodesViewModel { RecoveryCodes = recoveryCodes };
             return View(model);
         }
+        #endregion
 
+        #region ResetAuthenticator
         [HttpGet]
         public IActionResult ResetAuthenticatorWarning()
         {
@@ -450,6 +469,9 @@ namespace WebShop.Controllers
 
             return RedirectToAction(nameof(EnableAuthenticator));
         }
+        #endregion
+
+        #region GenerateRecoveryCodes
 
         [HttpGet]
         public async Task<IActionResult> GenerateRecoveryCodesWarning()
@@ -490,6 +512,7 @@ namespace WebShop.Controllers
 
             return View(nameof(ShowRecoveryCodes), model);
         }
+        #endregion
 
         #region Helpers
 
