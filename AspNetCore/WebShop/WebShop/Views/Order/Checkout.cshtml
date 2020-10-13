@@ -1,7 +1,7 @@
 ﻿@model Order
 
 <div class="row orderForm ">
-    <h3 class="text-center">You are just one step away from ordering your drinks.</h3>
+    <h3 class="text-center">You are just one step away from ordering your whiskys.</h3>
 
     <form asp-action="Checkout" method="post" class="form-horizontal" role="form">
         <div class="form-group">
@@ -54,7 +54,7 @@
         <div class="form-group">
             <label asp-for="Province" class="col-md-2 control-label"></label>
             <div class="col-md-5">
-                <input asp-for="State" class="form-control" />
+                <input asp-for="Province" class="form-control" />
                 <span asp-validation-for="Province" class="text-danger"></span>
             </div>
         </div>

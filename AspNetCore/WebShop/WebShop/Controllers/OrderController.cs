@@ -35,7 +35,7 @@ namespace WebShop.Controllers
             _shoppingCart.ShoppingCartItems = items;
             if (_shoppingCart.ShoppingCartItems.Count == 0)
             {
-                ModelState.AddModelError("", "Your card is empty, add some drinks first");
+                ModelState.AddModelError("", "Your card is empty, add some whisky first");
             }
 
             if (ModelState.IsValid)

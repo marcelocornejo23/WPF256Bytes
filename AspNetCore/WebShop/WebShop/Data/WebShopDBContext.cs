@@ -19,10 +19,8 @@ namespace WebShop.Data
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            builder.HasDefaultSchema("wsh");
             base.OnModelCreating(builder);
-            builder.ApplyConfiguration(new CategoryEntityConfiguration("wsh"));
-            builder.ApplyConfiguration(new ProductEntityConfiguration("wsh"));
+            builder.HasDefaultSchema("wsh");
         }
 
         public DbSet<Product> Products { get; set; }
@@ -31,40 +29,5 @@ namespace WebShop.Data
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public DbSet<Parameter> Parameters { get; set; }
-    }
-
-    public class ProductEntityConfiguration : IEntityTypeConfiguration<Product>
-    {
-        private readonly string _schema;
-
-        public ProductEntityConfiguration(string schema)
-        {
-            _schema = schema;
-        }
-
-        public void Configure(EntityTypeBuilder<Product> builder)
-        {
-            if (!String.IsNullOrWhiteSpace(_schema))
-                builder.ToTable(nameof(WebShopDbContext.Products), _schema);
-
-            builder.HasKey(product => product.ProductId);
-        }
-    }
-    public class CategoryEntityConfiguration : IEntityTypeConfiguration<Category>
-    {
-        private readonly string _schema;
-
-        public CategoryEntityConfiguration(string schema)
-        {
-            _schema = schema;
-        }
-
-        public void Configure(EntityTypeBuilder<Category> builder)
-        {
-            if (!String.IsNullOrWhiteSpace(_schema))
-                builder.ToTable(nameof(WebShopDbContext.Categories), _schema);
-
-            builder.HasKey(category => category.CategoryId);
-        }
     }
 }

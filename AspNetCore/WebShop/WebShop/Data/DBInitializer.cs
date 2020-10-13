@@ -25,6 +25,35 @@ namespace WebShop.Data
             {
                 var context = serviceScope.ServiceProvider.GetService<WebShopDbContext>();
 
+                if (!context.Parameters.Any())
+                {
+                    context.AddRange
+                    (
+                    #region Parameter
+                        new Parameter
+                        {
+                            ApplicationName="WhiskyShop",
+                            CompanyName="WhiskyShop",
+                            CompanyEmail="marcelo.cornejo@256bytes.com.ar",
+                            CompanyFacebook="WhiskyShop",
+                            CompanyInstagram="@WhiskyShop",
+                            CompanyTwitter= "@WhiskyShop",
+                            CompanyWhatsApp = "3412637692",
+                            CompanyPhone ="3412637692",
+                            CompanyLogoUrl="Images/Company/LogoWebShop.png",
+                            DevelopmentName = "256Bytes.com.ar",
+                            DevelopmentEmail = "marcelo.cornejo@256bytes.com.ar",
+                            DevelopmentFacebook = "256BytesAR",
+                            DevelopmentInstagram = "@256BytesAR",
+                            DevelopmentTwitter = "@256BytesAR",
+                            DevelopmentWhatsApp = "3412637693",
+                            DevelopmentPhone = "3412637693",
+                            DevelopmentLogoUrl = "Images/Development/Logo256Bytes.png",
+                        }
+                    #endregion
+                    );
+                }
+
                 if (!context.Categories.Any())
                 {
                     context.Categories.AddRange(Categories.Select(c => c.Value));
@@ -290,10 +319,10 @@ namespace WebShop.Data
                 {
                     var genresList = new Category[]
                     {
-                        new Category { CategoryName = "Scotch Single Malt", Description="Scotch Single Malt" },
-                        new Category { CategoryName = "Scotch Blended", Description="Scotch Blended" },
-                        new Category { CategoryName = "Irish Whiskeys", Description="Irish Whiskeys" },
-                        new Category { CategoryName = "American Whiskeys", Description="American Whiskeys" }
+                        new Category { CategoryName = "Scotch Single Malt", Description="Scotch Single Malt", ImageCarousellUrl="Images/ScotchSingleMalt.jpg" },
+                        new Category { CategoryName = "Scotch Blended", Description="Scotch Blended", ImageCarousellUrl="Images/ScotchBlended.jpg" },
+                        new Category { CategoryName = "Irish Whiskeys", Description="Irish Whiskeys", ImageCarousellUrl="Images/IrishWhiskeys.jpg" },
+                        new Category { CategoryName = "American Whiskeys", Description="American Whiskeys", ImageCarousellUrl="Images/AmericanWhiskey.jpg" }
                     };
 
                     categories = new Dictionary<string, Category>();
