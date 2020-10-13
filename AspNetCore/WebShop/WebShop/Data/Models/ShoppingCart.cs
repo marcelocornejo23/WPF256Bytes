@@ -10,8 +10,8 @@ namespace WebShop.Data.Models
 {
     public class ShoppingCart
     {
-        private readonly ApplicationDbContext _appDbContext;
-        private ShoppingCart(ApplicationDbContext appDbContext)
+        private readonly WebShopDbContext _appDbContext;
+        private ShoppingCart(WebShopDbContext appDbContext)
         {
             _appDbContext = appDbContext;
         }
@@ -26,7 +26,7 @@ namespace WebShop.Data.Models
             ISession session = services.GetRequiredService<IHttpContextAccessor>()?
                 .HttpContext.Session;
 
-            var context = services.GetService<ApplicationDbContext>();
+            var context = services.GetService<WebShopDbContext>();
             string cartId = session.GetString("CartId") ?? Guid.NewGuid().ToString();
 
             session.SetString("CartId", cartId);

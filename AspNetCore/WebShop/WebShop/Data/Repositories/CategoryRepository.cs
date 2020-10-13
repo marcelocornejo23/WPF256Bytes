@@ -9,8 +9,8 @@ namespace WebShop.Data.Repositories
 {
     public class CategoryRepository : ICategoryRepository
     {
-        private readonly ApplicationDbContext _appDbContext;
-        public CategoryRepository(ApplicationDbContext appDbContext)
+        private readonly WebShopDbContext _appDbContext;
+        public CategoryRepository(WebShopDbContext appDbContext)
         {
             _appDbContext = appDbContext;
         }

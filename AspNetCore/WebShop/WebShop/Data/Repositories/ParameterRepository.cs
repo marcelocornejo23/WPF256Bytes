@@ -9,8 +9,8 @@ namespace WebShop.Data.Repositories
 {
     public class ParameterRepository : IParameterRepository
     {
-        private readonly ApplicationDbContext _appDbContext;
-        public ParameterRepository(ApplicationDbContext appDbContext)
+        private readonly WebShopDbContext _appDbContext;
+        public ParameterRepository(WebShopDbContext appDbContext)
         {
             _appDbContext = appDbContext;
         }

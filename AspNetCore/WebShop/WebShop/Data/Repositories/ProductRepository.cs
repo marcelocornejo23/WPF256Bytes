@@ -10,8 +10,8 @@ namespace WebShop.Data.Repositories
 {
     public class ProductRepository : IProductRepository
     {
-        private readonly ApplicationDbContext _appDbContext;
-        public ProductRepository(ApplicationDbContext appDbContext)
+        private readonly WebShopDbContext _appDbContext;
+        public ProductRepository(WebShopDbContext appDbContext)
         {
             _appDbContext = appDbContext;
         }
