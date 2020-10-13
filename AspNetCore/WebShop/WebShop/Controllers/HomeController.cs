@@ -21,7 +21,8 @@ namespace WebShop.Controllers
         {
             var homeViewModel = new HomeViewModel
             {
-                OnSaleProducts = _productRepository.OnSaleProducts
+                OnSaleProducts = _productRepository.OnSaleProducts,
+                HighLightProducts = _productRepository.HighLightProducts
             };
             return View(homeViewModel);
         }

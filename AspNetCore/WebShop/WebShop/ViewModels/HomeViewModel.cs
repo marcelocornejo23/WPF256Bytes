@@ -9,5 +9,6 @@ namespace WebShop.ViewModels
     public class HomeViewModel
     {
         public IEnumerable<Product> OnSaleProducts { get; set; }
+        public IEnumerable<Product> HighLightProducts { get; set; }
     }
 }
