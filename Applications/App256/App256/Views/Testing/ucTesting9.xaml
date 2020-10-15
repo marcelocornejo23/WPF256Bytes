@@ -22,11 +22,12 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Button Grid.Row="2" x:Name="btnCOT" Margin="0,-5,0,10"
-            Width="150" Height="20" Content="COT" 
-            Click="btnCOT_Click" />
-        <Button Grid.Row="3" x:Name="btnTask" Margin="0,-5,0,10"
-            Width="150" Height="20" Content="TASK" 
-            Click="btnTask_Click" />        
+        <cc:ccLblTextBox Grid.Row="8" x:Name="TransNum" 
+            Key="Transaccion:" valWidth="100" valBinding="True"
+            txtTextAlignment="Center" txtMaxLength="12"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <Button Grid.Row="9" x:Name="btnSNTser" Margin="200,0,0,5"
+            Width="150" Height="20" Content="SNT ServiceReference" 
+            Click="btnSNTser_Click" />
     </Grid>
 </ui:bcChildWindow>

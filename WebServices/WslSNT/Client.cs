@@ -10,13 +10,14 @@ using System.ServiceModel.Security.Tokens;
 using System.Net;
 using Microsoft.Web.Services3.Security.Tokens;
 using System.Net.Security;
+using WslSNT.WebReference;
 
 namespace WslSNT
 {
     public class Client
     {
         #region Constructor
-        private WebReference.IWebService ws;
+        private WebReference.IWebService client;
         private string WsUrl = "";
         private string WsUser = "";
         private string WsPass = "";
@@ -43,8 +44,8 @@ namespace WslSNT
         #region SetClient
         private void SetClient()
         {
-            ws = new WebReference.IWebService();
-            ws.Url = this.WsUrl;
+            client = new WebReference.IWebService();
+            client.Url = this.WsUrl;
             UsernameToken token = new UsernameToken(this.WsUser, this.WsPass, PasswordOption.SendPlainText);
             //ws.SetClientCredential<UsernameToken>(token);
             //ws.SetPolicy(new Helpers.UsernameTokenPolicy());
@@ -53,33 +54,6 @@ namespace WslSNT
         private bool ValidateServerCertificate(object sender, X509Certificate certificate, X509Chain chain, SslPolicyErrors sslPolicyErrors)
         {
             return true;
-        }
-        #endregion
-
-        #region CancelTransac
-        public string CancelTransac(long idTransaccion)
-        {
-            //wsSNT.Client client = new wsSNT.Client(
-            //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
-            //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
-            //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
-            //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-            //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
-            //MessageBox.Show(client.CancelTransac(idTransaccion));
-
-            string RetVal = "";
-            try
-            {
-                WebReference.webServiceResult Result = ws.sendCancelacTransacc(idTransaccion, true, this.User, this.Pass);
-                string strRespuesta = Result.errores != null ? Result.errores[0]._d_error : "Transaccion Aprobada Nº: " + Result.codigoTransaccion.ToString();
-                RetVal = "ME CONECTE RE BIEN AL SISTEMA NACIONAL DE TRAZABILIDAD" + Environment.NewLine + Environment.NewLine +
-                    "WEBREFERENCE" + Environment.NewLine + Environment.NewLine + strRespuesta;
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return RetVal;
         }
         #endregion
     }

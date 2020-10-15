@@ -138,6 +138,9 @@
     <Compile Include="Views\Graphics\ucGraphic1.xaml.cs">
       <DependentUpon>ucGraphic1.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Varios\ucTestingE.xaml.cs">
+      <DependentUpon>ucTestingE.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Testing\ucTesting9.xaml.cs">
       <DependentUpon>ucTesting9.xaml</DependentUpon>
     </Compile>
@@ -274,6 +277,10 @@
     <Page Include="Views\Testing\ucTesting6.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Varios\ucTestingE.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Varios\ucTestingA.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -496,6 +503,9 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\MapArgentina.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Views\SNT\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

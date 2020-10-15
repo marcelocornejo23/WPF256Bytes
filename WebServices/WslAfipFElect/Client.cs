@@ -122,9 +122,12 @@ namespace WslAfipFElect
                         item.FchServDesde = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServDesde);
                         item.FchServHasta = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchServHasta);
                     }
-                    if (item.Concepto > 1 || (Facturas.Cab.FCE & Facturas.Cab.Comprobante != "NC"))
+                    if (item.Concepto > 1 || Facturas.Cab.FCE)
                     {
-                        item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
+                        if ((Facturas.Cab.FCE & Facturas.Cab.Comprobante == "NC"))
+                            item.FchVtoPago = null;
+                        else
+                            item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
                     }
                     item.MonId = Facturas.Det[i].MonId;
                     item.MonCotiz = WslAfipLogin.BaseHelper.ConvertDecimalToDouble(Facturas.Det[i].MonCotiz, 10, 6);

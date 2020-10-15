@@ -35,49 +35,6 @@ namespace App256
         }
         #endregion
 
-        #region btnSNTweb
-        private void btnSNTweb_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                App256.cmTesting5 obj = (App256.cmTesting5)DataContext;
-                long idTransaccion = Convert.ToInt64(obj.TransNum);
-                WslSNT.Client client = new WslSNT.Client(
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
-                MessageBox.Show(client.CancelTransac(idTransaccion));
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-        }
-        #endregion
-
-        #region btnSNTser
-        private void btnSNTser_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                App256.cmTesting5 obj = (App256.cmTesting5)DataContext;
-                long idTransaccion = Convert.ToInt64(obj.TransNum);
-                WslSNT.Service client = new WslSNT.Service(
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
-                MessageBox.Show(client.CancelTransac(idTransaccion));
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-        }
-        #endregion
     }
 
     #region cmTesting5

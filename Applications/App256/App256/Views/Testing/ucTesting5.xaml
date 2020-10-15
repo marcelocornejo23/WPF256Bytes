@@ -28,16 +28,5 @@
                 valBinding="True"      
                 Style="{DynamicResource wpfActiveStyle}"/>
 
-        <cc:ccLblTextBox Grid.Row="8" x:Name="TransNum" 
-            Key="Transaccion:" valWidth="100" valBinding="True"
-            txtTextAlignment="Center" txtMaxLength="12"
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <Button Grid.Row="8" x:Name="btnSNTweb" Margin="200,-5,0,0"
-            Width="150" Height="20" Content="SNT WebReference" 
-            Click="btnSNTweb_Click" />
-        <Button Grid.Row="9" x:Name="btnSNTser" Margin="200,0,0,5"
-            Width="150" Height="20" Content="SNT ServiceReference" 
-            Click="btnSNTser_Click" />
-
     </Grid>
 </ui:bcChildWindow>
