@@ -29,7 +29,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>3</ApplicationRevision>
+    <ApplicationRevision>4</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
@@ -414,6 +414,10 @@
       <Project>{26f2a65f-48fb-4e4d-b7b1-3eb8764bf6b9}</Project>
       <Name>Wpf256</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\WebServices\WsConnector\WsConnector.csproj">
+      <Project>{0fc1b135-6c08-4ff6-91c6-563f110a7545}</Project>
+      <Name>WsConnector</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\WebServices\WslAfipCdCae\WslAfipCdCae.csproj">
       <Project>{a7d326cd-7ecc-4120-add7-58660de9ad7e}</Project>
       <Name>WslAfipCdCae</Name>
@@ -425,10 +429,6 @@
     <ProjectReference Include="..\..\..\WebServices\WslAfipPCuit\WslAfipPCuit.csproj">
       <Project>{63d65b5a-aa54-42d8-9a6e-db913a2cc364}</Project>
       <Name>WslAfipPCuit</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\WebServices\WslSNT\WslSNT.csproj">
-      <Project>{14a02959-4986-40f5-b533-043e418f739b}</Project>
-      <Name>WslSNT</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

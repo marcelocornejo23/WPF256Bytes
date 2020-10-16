@@ -18,7 +18,8 @@ using System.Windows.Shapes;
 using System.Xml;
 using System.Xml.Serialization;
 using Microsoft.Win32.TaskScheduler;
-using WslSNT.ServiceReference;
+//using WslSNT.ServiceReference;
+using WsConnector.ServiceReference;
 
 namespace App256
 {
