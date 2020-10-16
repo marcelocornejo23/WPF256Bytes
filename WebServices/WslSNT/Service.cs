@@ -253,10 +253,14 @@ namespace WslSNT
             string GLNInformador, string GLNOrigen, string GLNDestino, string GTIN, long idEvento,
             string FechaOpeDesde, string FechaOpeHasta, string FechaTranDesde, string FechaTranHasta,
             string FechaVencimientoDesde, string FechaVencimientoHasta, string nroRemito, string nroFactura,
-            long NumeroPagina = -1, long RenglonesPorPagina = -1)
+            long NumeroPagina = 1, long RenglonesPorPagina = 100)
         {
             try
             {
+                idTransaccion = -1;
+                idEvento = -1;
+                NumeroPagina = 1;
+                RenglonesPorPagina = 100;
                 getEnviosPropiosAlertados request = new getEnviosPropiosAlertados(this.User, this.Pass, idTransaccion,
                     GLNInformador, GLNOrigen, GLNDestino, GTIN, idEvento,
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
@@ -273,13 +277,15 @@ namespace WslSNT
 
         #region 11-GetTransaccionesWS
         public getTransaccionesWSResponse GetTransaccionesWS(long idTransaccion,
-            string GLNInformador, string GLNOrigen, string GLNDestino, string GTIN, long idEvento,
+            string GLNOrigen, string GLNDestino, string GTIN, long idEvento,
             string FechaOpeDesde, string FechaOpeHasta, string FechaTranDesde, string FechaTranHasta,
             string FechaVencimientoDesde, string FechaVencimientoHasta, string nroRemito, string nroFactura,
-            long estadoTransaccion, long NumeroPagina = -1, long idPrograma = -1)
+            long estadoTransaccion, long NumeroPagina = 1, long idPrograma = 0)
         {
             try
             {
+                estadoTransaccion = 0;
+                NumeroPagina = 0;
                 getTransaccionesWS request = new getTransaccionesWS(this.User, this.Pass, idTransaccion,
                     GLNOrigen, GLNDestino, GTIN, idEvento,
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
@@ -297,7 +303,7 @@ namespace WslSNT
         #region 12-GetCatalogoElectronicoByGLN
         public getCatalogoElectronicoByGLNResponse GetCatalogoElectronicoByGLN(string GLN, string CUIT, 
             string Descripcion, long idProvincia, long idTipoAgente,
-            long NumeroPagina = -1, long RenglonesPorPagina = -1, string arg9="")
+            long NumeroPagina = 1, long RenglonesPorPagina = 100, string arg9="")
         {
             try//(string arg0, string arg1, string arg2, string arg3, string arg4, long arg5, long arg6, long arg7, long arg8, string arg9)
             {
@@ -317,7 +323,7 @@ namespace WslSNT
         #region 13-GetCatalogoElectronicoByGTIN
         public getCatalogoElectronicoByGTINResponse GetCatalogoElectronicoByGTIN(string CUIT, string GTIN, 
             string Descripcion, string idMonodroga,
-            long NumeroPagina = -1, long RenglonesPorPagina = -1)
+            long NumeroPagina = 1, long RenglonesPorPagina = 100)
         {
             try
             {
