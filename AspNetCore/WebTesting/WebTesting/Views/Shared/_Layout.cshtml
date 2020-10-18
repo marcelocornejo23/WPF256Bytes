@@ -7,11 +7,25 @@
     <environment include="Development">
         <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
         <link rel="stylesheet" href="~/css/site.css" />
-        <link rel="stylesheet" href="~/css/topbar.css" />
-        <link rel="stylesheet" href="~/css/menu.css" />
-        <link rel="stylesheet" href="~/css/carousel.css" />
-        <link rel="stylesheet" href="~/css/footer.css" />
+
+        <link rel="stylesheet" href="~/css/about.css" />
         <link rel="stylesheet" href="~/css/backtotop.css" />
+        <link rel="stylesheet" href="~/css/blog.css" />
+        <link rel="stylesheet" href="~/css/breadcrumbs.css" />
+        <link rel="stylesheet" href="~/css/clients.css" />
+        <link rel="stylesheet" href="~/css/contact.css" />
+        <link rel="stylesheet" href="~/css/counts.css" />
+        <link rel="stylesheet" href="~/css/featured.css" />
+        <link rel="stylesheet" href="~/css/footer.css" />
+        <link rel="stylesheet" href="~/css/header.css" />
+        <link rel="stylesheet" href="~/css/portfolio.css" />
+        <link rel="stylesheet" href="~/css/pricing.css" />
+
+        <link rel="stylesheet" href="~/css/services.css" />
+        <link rel="stylesheet" href="~/css/skills.css" />
+        <link rel="stylesheet" href="~/css/team.css" />
+        <link rel="stylesheet" href="~/css/testimonials.css" />
+        <link rel="stylesheet" href="~/css/topbar.css" />
     </environment>
     <environment exclude="Development">
         <link rel="stylesheet" href="https://ajax.aspnetcdn.com/ajax/bootstrap/3.3.7/css/bootstrap.min.css"
@@ -41,7 +55,7 @@
     </environment>
 </head>
 <body>
-    <nav class="navbar navbar-inverse navbar-fixed-top">
+    <nav id="nav_bar" class="navbar navbar-inverse navbar-fixed-top">
         @await Html.PartialAsync("TopBar")
         <div class="container">
             <div class="navbar-header">
@@ -56,7 +70,7 @@
                 <ul class="nav navbar-nav">
                     <li class="logo mr-auto">
                         <h1 class="text-light"><a href="index.html"><span>Eterna</span></a></h1>
-                         <a href="index.html"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>
+                        <a href="index.html"><img src="assets/img/logo.png" alt="" class="img-fluid"></a>
                     </li>
                     <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
                     <li><a asp-area="" asp-controller="Home" asp-action="About">About</a></li>
@@ -69,6 +83,8 @@
             </div>
         </div>
     </nav>
+
+    @await Html.PartialAsync("Carousel")
 
     <div class="container body-content">
         @RenderBody()
