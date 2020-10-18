@@ -1,37 +1,44 @@
-﻿.topbar {
+﻿#topbar {
     background: #545454;
     padding: 10px 0;
     font-size: 14px;
 }
-    .topbar .contact-info {
+
+    #topbar .contact-info {
         color: #fff;
     }
-        .topbar .contact-info a {
+
+        #topbar .contact-info a {
             line-height: 1;
             color: #fff;
             transition: 0.3s;
         }
-            .topbar .contact-info a:hover {
+
+            #topbar .contact-info a:hover {
                 color: #e96b56;
             }
-        .topbar .contact-info i {
+
+        #topbar .contact-info i {
             color: #e96b56;
             padding: 4px;
         }
-        .topbar .contact-info .icofont-phone {
+
+        #topbar .contact-info .icofont-phone {
             padding-left: 20px;
         }
 
-    .topbar .social-links a {
+    #topbar .social-links a {
         color: #fff;
         padding: 4px 0 4px 16px;
         display: inline-block;
         line-height: 1px;
         transition: 0.3s;
     }
-        .topbar .social-links a:hover {
+
+        #topbar .social-links a:hover {
             color: #e96b56;
         }
-        .topbar .social-links a:first-child {
+
+        #topbar .social-links a:first-child {
             border-left: 0;
         }
