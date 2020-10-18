@@ -1,11 +1,11 @@
-﻿.clients .owl-item {
+﻿clients.owl-item {
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 0 20px;
 }
 
-    .clients .owl-item img {
+    .clients.owl-item img {
         opacity: 0.5;
         width: 80%;
         transition: 0.3s;
@@ -13,18 +13,18 @@
         filter: grayscale(100);
     }
 
-        .clients .owl-item img:hover {
+        .clients.owl-item img:hover {
             -webkit-filter: none;
             filter: none;
             opacity: 1;
         }
 
-.clients .owl-nav, .clients .owl-dots {
+.clients.owl-nav, .clients.owl-dots {
     margin-top: 5px;
     text-align: center;
 }
 
-.clients .owl-dot {
+.clients.owl-dot {
     display: inline-block;
     margin: 0 5px;
     width: 12px;
@@ -33,6 +33,6 @@
     background-color: #ddd !important;
 }
 
-    .clients .owl-dot.active {
+    .clients.owl-dot.active {
         background-color: #e96b56 !important;
     }

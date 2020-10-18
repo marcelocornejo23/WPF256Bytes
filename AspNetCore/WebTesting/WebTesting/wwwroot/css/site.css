@@ -14,11 +14,11 @@ body {
 }
 
 a {
-    color: #e96b56;
+    color: #94c045;
 }
 
     a:hover {
-        color: #e6573f;
+        color: #aacd6b;
         text-decoration: none;
     }
 
@@ -26,7 +26,6 @@ h1, h2, h3, h4, h5, h6 {
     font-family: "Raleway", sans-serif;
 }
 
-#nav_bar {
-    background-color: white;
-    border-color: white;
+.navbar {
+    background-color: #39870C;
 }
