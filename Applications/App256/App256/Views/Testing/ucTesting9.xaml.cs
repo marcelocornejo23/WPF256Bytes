@@ -18,8 +18,8 @@ using System.Windows.Shapes;
 using System.Xml;
 using System.Xml.Serialization;
 using Microsoft.Win32.TaskScheduler;
-//using WslSNT.ServiceReference;
-using WsConnector.ServiceReference;
+using WslSNT.ServiceReference;
+//using WsConnector.ServiceReference;
 
 namespace App256
 {
@@ -53,12 +53,15 @@ namespace App256
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
                 pgbProcess07.Update(10);
-                getTransaccionesNoConfirmadasResponse response = client.GetTransaccionesNoConfirmadas(obj.idTransaccion07,
-                    obj.GLNInformador07, obj.GLNOrigen07, obj.GLNDestino07, obj.GTIN07, obj.idEvento07,
+                long idtransaccion = string.IsNullOrEmpty(obj.idTransaccion07) ? -1 : Convert.ToInt64(obj.idTransaccion07);
+                long idevento= string.IsNullOrEmpty(obj.idEvento07) ? -1 : Convert.ToInt64(obj.idEvento07);
+                long idestado = string.IsNullOrEmpty(obj.idEstado07) ? -1 : Convert.ToInt64(obj.idEstado07);
+                getTransaccionesNoConfirmadasResponse response = client.GetTransaccionesNoConfirmadas(idtransaccion,
+                    obj.GLNInformador07, obj.GLNOrigen07, obj.GLNDestino07, obj.GTIN07, idevento,
                     obj.FechaOperacionDesde07, obj.FechaOperacionHasta07,
                     obj.FechaTransaccionDesde07, obj.FechaTransaccionHasta07,
                     obj.FechaVencimientoDesde07, obj.FechaVencimientoHasta07,
-                    obj.Remito07, obj.Factura07, obj.idEstado07, obj.Lote07, obj.Serie07,
+                    obj.Remito07, obj.Factura07, idestado, obj.Lote07, obj.Serie07,
                     obj.Pagina07, obj.Renglones07);
                 pgbProcess07.End();
                 if (response.@return.errores != null)
@@ -101,8 +104,11 @@ namespace App256
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
                 pgbProcess08.Update(10);
+                long cantidadunidades = string.IsNullOrEmpty(obj.CantidadUnidades08) ? -1 : Convert.ToInt64(obj.CantidadUnidades08);
+                obj.Pagina08 = 100;
+                obj.Renglones08 = 100;
                 getConsultaStockResponse response = client.GetConsultaStock(obj.GTIN08,
-                    obj.GLN08, obj.NombreMedicamento08, obj.CantidadUnidades08, obj.PresentacionMedicamento08,
+                    obj.GLN08, obj.NombreMedicamento08, cantidadunidades, obj.PresentacionMedicamento08,
                     obj.Lote08, obj.Serie08, obj.Pagina08, obj.Renglones08);
                 pgbProcess08.End();
                 if (response.@return.errores != null)
@@ -145,8 +151,10 @@ namespace App256
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
                 pgbProcess10.Update(10);
-                getEnviosPropiosAlertadosResponse response = client.GetEnviosPropiosAlertados(obj.idTransaccion10,
-                    obj.GLNInformador10, obj.GLNOrigen10, obj.GLNDestino10, obj.GTIN10, obj.idEvento10,
+                long idtransaccion = string.IsNullOrEmpty(obj.idTransaccion10) ? -1 : Convert.ToInt64(obj.idTransaccion10);
+                long idevento = string.IsNullOrEmpty(obj.idEvento10) ? -1 : Convert.ToInt64(obj.idEvento10);
+                getEnviosPropiosAlertadosResponse response = client.GetEnviosPropiosAlertados(idtransaccion,
+                    obj.GLNInformador10, obj.GLNOrigen10, obj.GLNDestino10, obj.GTIN10, idevento,
                     obj.FechaOperacionDesde10, obj.FechaOperacionHasta10,
                     obj.FechaTransaccionDesde10, obj.FechaTransaccionHasta10,
                     obj.FechaVencimientoDesde10, obj.FechaVencimientoHasta10,
@@ -192,12 +200,15 @@ namespace App256
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
                 pgbProcess11.Update(10);
-                getTransaccionesWSResponse response = client.GetTransaccionesWS(obj.idTransaccion11,
-                    obj.GLNOrigen11, obj.GLNDestino11, obj.GTIN11, obj.idEvento11,
+                long idtransaccion = string.IsNullOrEmpty(obj.idTransaccion11) ? -1 : Convert.ToInt64(obj.idTransaccion11);
+                long idevento = string.IsNullOrEmpty(obj.idEvento11) ? -1 : Convert.ToInt64(obj.idEvento11);
+                long idestado = string.IsNullOrEmpty(obj.idEstado11) ? -1 : Convert.ToInt64(obj.idEstado11);
+                getTransaccionesWSResponse response = client.GetTransaccionesWS(idtransaccion,
+                    obj.GLNOrigen11, obj.GLNDestino11, obj.GTIN11, idevento,
                     obj.FechaOperacionDesde11, obj.FechaOperacionHasta11,
                     obj.FechaTransaccionDesde11, obj.FechaTransaccionHasta11,
                     obj.FechaVencimientoDesde11, obj.FechaVencimientoHasta11,
-                    obj.Remito11, obj.Factura11, obj.idEstado11, obj.Pagina11, obj.idPrograma11);
+                    obj.Remito11, obj.Factura11, idestado, obj.Pagina11, obj.idPrograma11);
                 pgbProcess11.End();
                 if (response.@return.errores != null)
                 {
@@ -239,8 +250,10 @@ namespace App256
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
                 pgbProcess12.Update(10);
+                long idprovincia = string.IsNullOrEmpty(obj.idProvincia12) ? -1 : Convert.ToInt64(obj.idProvincia12);
+                long idtipoagente = string.IsNullOrEmpty(obj.idTipoAgente12) ? -1 : Convert.ToInt64(obj.idTipoAgente12);
                 getCatalogoElectronicoByGLNResponse response = client.GetCatalogoElectronicoByGLN(obj.GLNN12, obj.CUIT12,
-                    obj.Descripcion12, obj.idProvincia12, obj.idTipoAgente12, obj.Pagina12, obj.Renglones12);
+                    obj.Descripcion12, idprovincia, idtipoagente, obj.Pagina12, obj.Renglones12);
                 pgbProcess12.End();
                 if (response.@return.errores != null)
                 {
@@ -317,12 +330,12 @@ namespace App256
     public class cmSnt : Edl256.cmBaseINPC
     {
         #region 07
-        private long _idtransaccion07;
+        private string _idtransaccion07 = "";
         private string _glninformador07 = "";
         private string _glnorigen07 = "";
         private string _glndestino07 = "";
         private string _gtin07 = "";
-        private long _idevento07;
+        private string _idevento07 = "";
         private string _fechaoperaciondesde07 = "";
         private string _fechaoperacionhasta07 = "";
         private string _fechatransacciondesde07 = "";
@@ -331,12 +344,12 @@ namespace App256
         private string _fechavencimientohasta07 = "";
         private string _remito07 = "";
         private string _factura07 = "";
-        private long _idestado07;
+        private string _idestado07;
         private string _lote07 = "";
         private string _serie07 = "";
         private long _pagina07 = 1;
-        private long _renglones07 = 10;
-        public long idTransaccion07
+        private long _renglones07 = 100;
+        public string idTransaccion07
         {
             get { return _idtransaccion07; }
             set { _idtransaccion07 = value; RaisePropertyChanged("idTransaccion07"); }
@@ -361,7 +374,7 @@ namespace App256
             get { return _gtin07; }
             set { _gtin07 = value; RaisePropertyChanged("GTIN07"); }
         }
-        public long idEvento07
+        public string idEvento07
         {
             get { return _idevento07; }
             set { _idevento07 = value; RaisePropertyChanged("idEvento07"); }
@@ -406,7 +419,7 @@ namespace App256
             get { return _factura07; }
             set { _factura07 = value; RaisePropertyChanged("Factura07"); }
         }
-        public long idEstado07
+        public string idEstado07
         {
             get { return _idestado07; }
             set { _idestado07 = value; RaisePropertyChanged("idEstado07"); }
@@ -437,12 +450,12 @@ namespace App256
         private string _gtin08 = "";
         private string _gln08 = "";
         private string _nombremedicamento08 = "";
-        private long _cantidadunidades08;
+        private string _cantidadunidades08 = "";
         private string _presentacionmedicamento08 = "";
         private string _lote08 = "";
         private string _serie08 = "";
         private long _pagina08 = 1;
-        private long _renglones08 = 10;
+        private long _renglones08 = 100;
         public string GTIN08
         {
             get { return _gtin08; }
@@ -458,7 +471,7 @@ namespace App256
             get { return _nombremedicamento08; }
             set { _nombremedicamento08 = value; RaisePropertyChanged("NombreMedicamento08"); }
         }
-        public long CantidadUnidades08
+        public string CantidadUnidades08
         {
             get { return _cantidadunidades08; }
             set { _cantidadunidades08 = value; RaisePropertyChanged("CantidadUnidades08"); }
@@ -491,12 +504,12 @@ namespace App256
         #endregion
 
         #region 10
-        private long _idtransaccion10;
+        private string _idtransaccion10 = "";
         private string _glninformador10 = "";
         private string _glnorigen10 = "";
         private string _glndestino10 = "";
         private string _gtin10 = "";
-        private long _idevento10;
+        private string _idevento10 = "";
         private string _fechaoperaciondesde10 = "";
         private string _fechaoperacionhasta10 = "";
         private string _fechatransacciondesde10 = "";
@@ -506,8 +519,8 @@ namespace App256
         private string _remito10 = "";
         private string _factura10 = "";
         private long _pagina10 = 1;
-        private long _renglones10 = 10;
-        public long idTransaccion10
+        private long _renglones10 = 100;
+        public string idTransaccion10
         {
             get { return _idtransaccion10; }
             set { _idtransaccion10 = value; RaisePropertyChanged("idTransaccion10"); }
@@ -532,7 +545,7 @@ namespace App256
             get { return _gtin10; }
             set { _gtin10 = value; RaisePropertyChanged("GTIN10"); }
         }
-        public long idEvento10
+        public string idEvento10
         {
             get { return _idevento10; }
             set { _idevento10 = value; RaisePropertyChanged("idEvento10"); }
@@ -590,11 +603,11 @@ namespace App256
         #endregion
 
         #region 11
-        private long _idtransaccion11;
+        private string _idtransaccion11 = "";
         private string _glnorigen11 = "";
         private string _glndestino11="9992026300008";
         private string _gtin11 = "";
-        private long _idevento11;
+        private string _idevento11 = "";
         private string _fechaoperaciondesde11 = "15/10/2020";
         private string _fechaoperacionhasta11 = "15/10/2020";
         private string _fechatransacciondesde11 = "";
@@ -603,10 +616,10 @@ namespace App256
         private string _fechavencimientohasta11 = "";
         private string _remito11 = "";
         private string _factura11 = "";
-        private long _idestado11;
+        private string _idestado11 = "";
         private long _pagina11 = 1;
-        private long _idprograma11= 10;
-        public long idTransaccion11
+        private long _idprograma11= 100;
+        public string idTransaccion11
         {
             get { return _idtransaccion11; }
             set { _idtransaccion11 = value; RaisePropertyChanged("idTransaccion11"); }
@@ -626,7 +639,7 @@ namespace App256
             get { return _gtin11; }
             set { _gtin11 = value; RaisePropertyChanged("GTIN11"); }
         }
-        public long idEvento11
+        public string idEvento11
         {
             get { return _idevento11; }
             set { _idevento11 = value; RaisePropertyChanged("idEvento11"); }
@@ -671,7 +684,7 @@ namespace App256
             get { return _factura11; }
             set { _factura11 = value; RaisePropertyChanged("Factura11"); }
         }
-        public long idEstado11
+        public string idEstado11
         {
             get { return _idestado11; }
             set { _idestado11 = value; RaisePropertyChanged("idEstado11"); }
@@ -692,10 +705,10 @@ namespace App256
         private string _gln12 = "";
         private string _cuit12 = "";
         private string _descripcion12 = "";
-        private long _idprovincia12=11;
-        private long _idtipoagente12=4;
+        private string _idprovincia12 = "";
+        private string _idtipoagente12 = "";
         private long _pagina12=1;
-        private long _renglones12=10;
+        private long _renglones12=100;
         public string GLNN12
         {
             get { return _gln12; }
@@ -711,12 +724,12 @@ namespace App256
             get { return _descripcion12; }
             set { _descripcion12 = value; RaisePropertyChanged("Descripcion12"); }
         }
-        public long idProvincia12
+        public string idProvincia12
         {
             get { return _idprovincia12; }
             set { _idprovincia12 = value; RaisePropertyChanged("idProvincia12"); }
         }
-        public long idTipoAgente12
+        public string idTipoAgente12
         {
             get { return _idtipoagente12; }
             set { _idtipoagente12 = value; RaisePropertyChanged("idTipoAgente12"); }
@@ -739,7 +752,7 @@ namespace App256
         private string _descripcion13 = "";
         private string _idmonodroga13 = "";
         private long _pagina13 = 1;
-        private long _renglones13 = 10;
+        private long _renglones13 = 100;
         public string CUIT13
         {
             get { return _cuit13; }
