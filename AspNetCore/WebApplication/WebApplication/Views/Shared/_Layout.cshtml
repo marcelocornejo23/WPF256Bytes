@@ -7,7 +7,11 @@
 
     <environment include="Development">
         <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+        <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
+
         <link rel="stylesheet" href="~/css/site.css" />
+        <link rel="stylesheet" href="~/css/topbar.css" />
         <link rel="stylesheet" href="~/css/footer.css" />
         <link rel="stylesheet" href="~/css/backtotop.css" />
         <link rel="stylesheet" href="~/css/home.css" />
@@ -40,40 +44,16 @@
     </environment>
 </head>
 <body>
-    <nav class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <a asp-area="" asp-controller="Home" asp-action="Index" class="navbar-brand">WebApplication</a>
-            </div>
-            <div class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">
-                    <li><a asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
-                    <li><a asp-area="" asp-controller="Home" asp-action="About">About</a></li>
-                    <li><a asp-area="" asp-controller="Home" asp-action="Contact">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
+    @await Html.PartialAsync("NavBar")
     @await Html.PartialAsync("Carousel")
-
     <div class="container body-content">
         @RenderBody()
         <hr />
     </div>
-
+    @RenderSection("Scripts", required: false)
     <footer>
         @await Html.PartialAsync("Footer")
     </footer>
-
     <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
-
-    @RenderSection("Scripts", required: false)
 </body>
 </html>
