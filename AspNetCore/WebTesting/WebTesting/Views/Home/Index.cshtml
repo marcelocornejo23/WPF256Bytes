@@ -2,7 +2,16 @@
     ViewData["Title"] = "Home Page";
 }
 
+<style>
+    figure {
+        margin: 0px 0px !important;
+    }
 
+    .img-fluid {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
 
 <main id="main">
     <!-- ======= Featured Section ======= -->
@@ -37,10 +46,11 @@
     <!-- ======= About Section ======= -->
     <section id="about" class="about">
         <div class="container">
-
             <div class="row">
                 <div class="col-lg-6">
-                    <img src="~/Images/about.jpg" class="img-fluid" alt="">
+                    <figure>
+                        <img src="~/Images/about.jpg" class="img-fluid" alt="">
+                    </figure>
                 </div>
                 <div class="col-lg-6 pt-4 pt-lg-0 content">
                     <h3>Voluptatem dignissimos provident quasi corporis voluptates sit assumenda.</h3>
@@ -60,7 +70,6 @@
                     </p>
                 </div>
             </div>
-
         </div>
     </section><!-- End About Section -->
     <!-- ======= Services Section ======= -->
