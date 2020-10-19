@@ -1,0 +1,26 @@
+﻿html, body {
+    height: 100%
+}
+
+body {
+    display: grid; /* generates a block-level grid */
+    align-content: space-between; /* places an even amount of space between each grid item, with no space at the far ends */
+    margin: 0;
+}
+
+.content {
+    background: lightgreen;
+    /* demo / for default snippet window */
+    height: 1em;
+    animation: height 2.5s linear alternate infinite;
+}
+
+footer {
+    background: lightblue
+}
+
+@keyframes height {
+    to {
+        height: 250px
+    }
+}

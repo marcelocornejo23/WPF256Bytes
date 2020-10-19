@@ -24,10 +24,12 @@
         @RenderBody()
         <hr />
     </div>
-    @RenderSection("Scripts", required: false)
-    <footer>
+    <footer class="footer">
         @await Html.PartialAsync("Footer")
     </footer>
+
+
+    @RenderSection("Scripts", required: false)
     <a href="#" class="back-to-top"><i class="icofont-simple-up"></i></a>
 </body>
 </html>
