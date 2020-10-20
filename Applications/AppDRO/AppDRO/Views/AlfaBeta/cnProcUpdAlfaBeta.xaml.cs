@@ -165,7 +165,8 @@ namespace AppDRO
                 FileName.Contains("MONODRO.TXT") || 
                 FileName.Contains("NUEVADRO.TXT") || FileName.Contains("REGNUEVA.TXT") ||
                 FileName.Contains("TAMANOS.TXT") || FileName.Contains("TIPOUNID") ||
-                FileName.Contains("UPOTENCI.TXT") || FileName.Contains("VIAS.TXT"))
+                FileName.Contains("UPOTENCI.TXT") || FileName.Contains("VIAS.TXT") ||
+                FileName.Contains("LABORATORIOS.TXT") || FileName.Contains("MANUAL_NUEVO.DAT"))
                 RetVal = true;
             return RetVal;
         }
@@ -178,6 +179,15 @@ namespace AppDRO
             try
             {
                 pgbBegin(oProcRun.Count);
+                bool flag = false;
+                for (int i = 0; i < oProcRun.Count; i++)
+                {
+                    if(oProcRun[i].ProcessName.ToUpper().Contains("MANUAL_NUEVO.DAT"))
+                    {
+                        flag = true;
+                        break;
+                    }
+                }
                 for (int i = 0; i < oProcRun.Count; i++)
                 {
                     string SourFile = oProcRun[i].SourceFile;
@@ -189,7 +199,11 @@ namespace AppDRO
                     switchAction.AddCase("BAREXTRA.TXT", delegate () { FileProcess(i, FilePath, "BAREXTRA.TXT", SourFile); });
                     switchAction.AddCase("GTIN1.TXT", delegate () { FileProcess(i, FilePath, "GTIN1.TXT", SourFile); });
                     switchAction.AddCase("MANEXTRA.TXT", delegate () { FileProcess(i, FilePath, "MANEXTRA.TXT", SourFile); });
-                    switchAction.AddCase("MANUAL.DAT", delegate () { FileProcess(i, FilePath, "MANUAL.DAT",SourFile); });
+                    if (!flag)  // si existe MANUAL_NUEVO.DAT no se procesa MANUAL.DAT
+                    {
+                        switchAction.AddCase("MANUAL.DAT", delegate () { FileProcess(i, FilePath, "MANUAL.DAT", SourFile); });
+                    }
+                    switchAction.AddCase("MANUAL_NUEVO.DAT", delegate () { FileProcess(i, FilePath, "MANUAL_NUEVO.DAT", SourFile); });
                     switchAction.AddCase("FORMAS.TXT", delegate () { FileProcess(i, FilePath, "FORMAS.TXT", 5, 50); });
                     switchAction.AddCase("MONODRO.TXT", delegate () { FileProcess(i, FilePath, "MONODRO.TXT", 5, 32); });
                     switchAction.AddCase("NUEVADRO.TXT", delegate () { FileProcess(i, FilePath, "NUEVADRO.TXT", 5, 36); });
@@ -198,6 +212,7 @@ namespace AppDRO
                     switchAction.AddCase("TIPOUNID.TXT", delegate () { FileProcess(i, FilePath, "TIPOUNID.TXT", 5, 50); });
                     switchAction.AddCase("UPOTENCI.TXT", delegate () { FileProcess(i, FilePath, "UPOTENCI.TXT", 5, 50); });
                     switchAction.AddCase("VIAS.TXT", delegate () { FileProcess(i, FilePath, "VIAS.TXT", 5, 50); });
+                    switchAction.AddCase("LABORATORIOS.TXT", delegate () { FileProcess(i, FilePath, "LABORATORIOS.TXT", 5, 50); });
                     switchAction.Perform(FileName);
                     dtgUpdate(i);
                 }
@@ -257,6 +272,9 @@ namespace AppDRO
                         break;
                     case "VIAS.TXT":
                         oBiz.AddAdministrationMethods(oCols, App._UserLog);
+                        break;
+                    case "LABORATORIOS.TXT":
+                        oBiz.AddLaboratories(oCols, App._UserLog);
                         break;
                 }
                 oBiz = null;
@@ -336,6 +354,7 @@ namespace AppDRO
                         oBiz.UpdManextra(oCol3s, App._UserLog);
                         break;
                     case "MANUAL.DAT":
+                    case "MANUAL_NUEVO.DAT":
                         List<EdlDRO.AlfaBeta.enAlfaBetaManualDat> oCol4s = new List<EdlDRO.AlfaBeta.enAlfaBetaManualDat>();
                         while ((line = file.ReadLine()) != null)
                         {
@@ -347,8 +366,16 @@ namespace AppDRO
                             oCol.IomaMontoFijo = Convert.ToDecimal(line.Substring(75, 8)) / 100;
                             oCol.IomaUso = line.Substring(83, 1);
                             oCol.IomaCobertura = line.Substring(84, 1) == "S" ? true : false;
-                            oCol.LaboratoryName = line.Substring(85, 16).ToUpper();
-                            oCol.PPrice = Convert.ToDecimal(line.Substring(101, 9)) / 100;
+                            if(FileName== "MANUAL_NUEVO.DAT")
+                            {
+                                oCol.LaboratoryName = line.Substring(85, 15).ToUpper();
+                                oCol.PPrice = Convert.ToDecimal(line.Substring(100, 10)) / 100;
+                            }
+                            else
+                            {
+                                oCol.LaboratoryName = line.Substring(85, 16).ToUpper();
+                                oCol.PPrice = Convert.ToDecimal(line.Substring(101, 9)) / 100;
+                            }
                             oCol.PPriceDate = DateTime.ParseExact(line.Substring(110, 8), "yyyyMMdd", null);
                             switch(line.Substring(118, 1))
                             {
@@ -433,4 +460,5 @@ namespace AppDRO
         #endregion
     }
 }
+
 

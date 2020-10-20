@@ -161,6 +161,25 @@ namespace BrlDRO.AlfaBeta
         }
         #endregion
 
+        #region AddLaboratories LABORATOIOS.TXT
+        public int AddLaboratories(List<EdlDRO.AlfaBeta.enAlfaBetaCommon> oCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnAlfaBetaCommon/enAlfaBetaCommon";
+                DalDRO.AlfaBeta.daUpdAlfaBeta oDal = new DalDRO.AlfaBeta.daUpdAlfaBeta();
+                Flag = oDal.AddLaboratories(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
+
         #region UpdBarCode BAREXTRA.TXT
         public int UpdBarCode(List<EdlDRO.AlfaBeta.enAlfaBetaBarextra> oCollection, string UserLog)
         {

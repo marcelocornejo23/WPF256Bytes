@@ -346,6 +346,48 @@ namespace DalDRO.AlfaBeta
         }
         #endregion
 
+        #region AddLaboratories LABORATORIOS.TXT
+        public int AddLaboratories(string XmlPath, string XmlCollection, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[alf].[uspAddProcLaboratories]", oCon);
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
+                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
+        }
+        #endregion
+
         #region UpdBaCode BAREXTRA.TXT
         public int UpdBarCode(string XmlPath, string XmlCollection, string UserLog)
         {

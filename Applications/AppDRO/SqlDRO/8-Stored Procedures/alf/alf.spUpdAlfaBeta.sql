@@ -336,6 +336,46 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [alf].[uspAddProcLaboratories]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Set Identity_Insert [alf].[Laboratories] On
+			Insert Into [alf].[Laboratories]
+				(LaboratoryID,Name,CreUser)
+				Select Code,Description,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Code int,Description varchar(50))	a
+					Left Outer Join [alf].[Laboratories] b On a.Code=b.LaboratoryID
+					Where b.LaboratoryID is null
+			Set @Flag=@@Rowcount
+			Set Identity_Insert [alf].[AdministrationMethods] Off
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [alf].[uspUpdProcBarCode]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -508,7 +548,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [alf].[uspAddProcManualDat]
+Create Or ALTER Procedure [alf].[uspAddProcManualDat]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -532,7 +572,7 @@ Begin
 					With (AlfaBetaID int,PPrice money,PPriceDate date,FileName varchar(50)) a
 					Left Outer Join [alf].[UpdPrices] b 
 						On a.AlfaBetaID=b.AlfaBetaID and a.PPriceDate=b.PPriceDate
-					Where b.AlfaBetaID Is Null
+					Where b.AlfaBetaID Is Null and a.PPrice>0
 			Update [pro].[Products]
 				Set Troquel=case when RTRIM(a.Troquel)='' then b.Troquel else b.Troquel end,
 					BarCode=case when RTRIM(a.BarCode)='' then b.BarCode else a.BarCode end,
@@ -561,7 +601,7 @@ Begin
 						BarCode char(13),Units int,ZTypeID int,Cold bit) a
 					Left Outer Join [pro].[Products] x On rtrim(a.BarCode)<>'' and a.BarCode=x.BarCode and a.AlfaBetaID<>x.AlfaBetaID
 					Left Outer Join [pro].[Products] y On rtrim(a.Troquel)<>'' and a.Troquel=y.Troquel and a.AlfaBetaID<>y.AlfaBetaID) b
-				Where a.AlfaBetaID=b.AlfaBetaID			
+				Where a.AlfaBetaID=b.AlfaBetaID	and b.PPrice>0		
 			
 			--LO USO PARA CORREGIR LOS ACENTOS PROCESANDO MANUALSINACENTOS.DAT
 			--Update [pro].[Products]
@@ -635,5 +675,6 @@ Begin
 End
 Return @Flag
 GO
+
 
 
