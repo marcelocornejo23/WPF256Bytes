@@ -42,6 +42,7 @@ Begin
 					and a.UpdDate=z.CreDate
 				Where a.TRANSNO NOT IN (144090814,1636215467)
 					and case when a.ErrMsg='' and w.rn>1 then 0 else 1 end=1
+					and x.DocID is not null
 					and y.transno is null
 					and z.SerialID is null
 
@@ -55,6 +56,7 @@ Begin
 				Left Outer Join [256DRO].[snt].[TransacAnn] z On a.Doc=z.Doc
 					and a.DocID=z.DocID and a.ItemID=z.SerialID and a.TransNo=z.TransNum
 				Where a.AnnTransNo>0
+					and x.DocID is not null
 					and z.SerialID is null
 				Group By a.Doc,x.DocID,a.ItemID,a.AnnDate,a.AnnUser,a.TransNo,a.AnnTransNo,a.AnnMsg
 		Commit Transaction

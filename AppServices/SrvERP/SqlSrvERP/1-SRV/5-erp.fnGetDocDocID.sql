@@ -1,4 +1,4 @@
-﻿Create View [erp].[vDocDocID]
+﻿Create OR Alter View [erp].[vDocDocID]
 As
 		Select Doc='IN',DocID=a.DocNo,ERPDocID=a.DocID
 			From [ERPBosch].[Products].[StockInv] a
@@ -38,7 +38,7 @@ As
 			Left Outer Join [256DRO].[sal].[DispatchNotes] z On a.SucNo=z.DocPto
 					and a.DocNo=z.DocNum
 	Union
-		Select Doc='FC',DocID=isnull(z.DocID,0),ERPDocID=a.DocID
+		Select Doc='FV',DocID=isnull(z.DocID,0),ERPDocID=a.DocID
 			From [ERPBosch].[Sales].[Invoices] a
 			Left Outer Join [256DRO].[sal].[Invoices] z On z.Doc='FC'
 					and a.SucNo=z.DocPto
