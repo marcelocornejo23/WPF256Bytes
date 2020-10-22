@@ -38,7 +38,7 @@ Begin
 			From [sto].[Transactions] y,
 			(Select i.Doc,i.DocID,i.SerialID,i.TransNum
 				From Inserted i
-				Where i.TransNum>0 and i.ErrMsg='') z
+				Where i.TransNum>0 and i.ErrMsg='' and i.State='') z
 			Where y.Doc=z.Doc and y.DocID=z.DocID
 				and y.SerialID=z.SerialID
 	End Try
@@ -50,6 +50,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Or Alter Trigger [snt].[fuTransacInf] On [snt].[TransacInf] For Update As
 Begin

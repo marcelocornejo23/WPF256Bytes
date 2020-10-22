@@ -147,6 +147,8 @@
     <None Include="0-ERPBosch\Procesado\06-snt.vNoGrabarTransacs.sql" />
     <None Include="Store Procedures\Docs\20-sntTransactions.sql" />
     <None Include="1-SRV\5-erp.fnGetDocDocID.sql" />
+    <None Include="Procesar\11-ProcesarSNT.sql" />
+    <None Include="Procesar\12-TrazaControl-RV.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
@@ -211,5 +213,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="0-ERPBosch\Procesado\06-snt.Triggers.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <PostDeploy Include="1-SRV\6-snt.vSeriesMalAnuladas.sql" />
   </ItemGroup>
 </Project>
