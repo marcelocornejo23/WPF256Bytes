@@ -76,9 +76,9 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sto].[Transactions]
-			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity,SNTInf,DocTyp,DocTypID)
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.Quantity*-1
+				a.CreDate,i.Quantity*-1,i.SNTInf,a.DocTyp,i.DocID
 				From Inserted i
 				Left Outer Join [sal].[Invoices] a On i.DocID=a.DocID
 				Where a.Doc='FC' and i.DisID=0 and a.StdID<>'A'
