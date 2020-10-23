@@ -1,6 +1,7 @@
 ﻿Create or Alter View snt.SeriesMalInformadas
 As--1192
-	Select Distinct a.UpdDate,a.Doc,f.ERPDocID,f.DocID,a.ItemID,c.Active,
+	Select Distinct a.UpdDate,Doc=case when a.Doc='DV' then 'ID' else a.Doc end,
+		f.ERPDocID,f.DocID,a.ItemID,c.Active,
 		c.ProductID,ProductName=d.Name,Presentacion=d.Detail,
 		Gtin=case when e.gtin is not null then e.gtin else d.gtin end,
 		Serie=isnull(e.numero_serial,''),REMITO=isnull(e.n_remito,''),
@@ -19,7 +20,8 @@ GO
 
 Create or Alter View snt.SeriesBienInformadas
 As
-	Select Distinct a.UpdDate,a.Doc,f.ERPDocID,f.DocID,a.ItemID,c.Active,
+	Select Distinct a.UpdDate,Doc=case when a.Doc='DV' then 'ID' else a.Doc end,
+		f.ERPDocID,f.DocID,a.ItemID,c.Active,
 		c.ProductID,ProductName=d.Name,Presentacion=d.Detail,
 		Gtin=case when e.gtin is not null then e.gtin else d.gtin end,
 		Serie=isnull(e.numero_serial,''),REMITO=isnull(e.n_remito,''),
@@ -38,7 +40,8 @@ GO
 
 Create or Alter View snt.SeriesPendInformadas
 As
-	Select Distinct a.UpdDate,a.Doc,f.ERPDocID,f.DocID,a.ItemID,c.Active,
+	Select Distinct a.UpdDate,Doc=case when a.Doc='DV' then 'ID' else a.Doc end,
+		f.ERPDocID,f.DocID,a.ItemID,c.Active,
 		c.ProductID,ProductName=d.Name,Presentacion=d.Detail,d.gtin,
 		c.TraceCode
 	From [ERPBosch].[Products].[StockItems] a
@@ -52,7 +55,8 @@ GO
 
 Create or Alter View snt.SeriesNPenInformadas
 As
-	Select Distinct a.UpdDate,a.Doc,f.ERPDocID,f.DocID,a.ItemID,c.Active,
+	Select Distinct a.UpdDate,Doc=case when a.Doc='DV' then 'ID' else a.Doc end,
+		f.ERPDocID,f.DocID,a.ItemID,c.Active,
 		c.ProductID,ProductName=d.Name,Presentacion=d.Detail,d.gtin,
 		c.TraceCode
 	From [ERPBosch].[Products].[StockItems] a

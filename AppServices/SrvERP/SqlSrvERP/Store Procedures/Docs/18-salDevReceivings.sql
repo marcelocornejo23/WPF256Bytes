@@ -29,11 +29,13 @@ Begin
 					Where z.DocID Is Null and (w.rn=1 or w.rn is null)
 			Set Identity_Insert [256DRO].[sal].[DevReceivings] Off
 			Insert Into [256DRO].[sal].[DevReceivingsDetail]
-				(DocID,PackID,ProductID,BatchID,SerialID,QtyRdv,QtySnv,SerialPD,QtyDev)
+				(DocID,PackID,ProductID,BatchID,SerialID,SerialPD,QtyRdv,QtySnv,QtyDev)
 				Select a.DocID,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,a.ItemID,QtyRdv=0,QtySnv=0,a.ItemID,
-					QtyDev=a.QtySeg+a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli
+					a.BatchID,a.ItemID,a.ItemID,QtyRdv=0,
+					QtySnv=case when b.Anmat=0 then 0 else a.QtySeg+a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli end,
+					QtyDev=case when b.Anmat=1 then 0 else a.QtySeg+a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli end
 					From [ERPBosch].[Sales].[DevolutionDetails] a
+					Left Outer Join [ERPBosch].[Products].[ProdItems] b On a.ItemID=b.ItemID
 					Left Outer Join [256DRO].[sal].[DevReceivingsDetail] z On a.DocID=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
 					Where z.DocID is null

@@ -149,6 +149,7 @@
     <None Include="1-SRV\5-erp.fnGetDocDocID.sql" />
     <None Include="Procesar\11-ProcesarSNT.sql" />
     <None Include="Procesar\12-TrazaControl-RV.sql" />
+    <None Include="Procesar\12-TrazaControl.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

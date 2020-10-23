@@ -15,7 +15,7 @@ Begin
 					gln_origen,cuit_origen,gln_destino,cuit_destino,
 					n_remito,n_factura,vencimiento,lote,id_evento,
 					ErrMsg,State,UpdUser,UpdDate)
-				Select a.Doc,x.DocID,
+				Select Doc=case when a.Doc='DV' then 'ID' else a.Doc end,x.DocID,
 					a.ItemID,a.UpdDate,a.UpdUser,a.TransNo,
 					a.gtin,a.numero_serial,a.f_evento,a.h_evento,
 					a.gln_origen,a.cuit_origen,a.gln_destino,a.cuit_destino,
@@ -33,11 +33,13 @@ Begin
 							and a.UpdDate=w.UpdDate
 				Left Outer Join [256SRV].[erp].[vDocDocID] x On a.Doc=x.Doc 
 					and a.DocID=x.ERPDocID
-				Left Outer Join [256SRV].[snt].[NoGrabarTransacs] y On a.Doc=y.Doc
+				Left Outer Join [256SRV].[snt].[NoGrabarTransacs] y On 
+					case when a.Doc='DV' then 'ID' else a.Doc end=y.Doc
 					and a.DocID=y.DocID and a.ItemID=y.ItemID
 					and a.TransNo=y.TransNo and a.ErrMsg=y.ErrMsg
 					and a.UpdUser=y.UpdUser
-				Left Outer Join [256DRO].[snt].[TransacInf] z On a.Doc=z.Doc
+				Left Outer Join [256DRO].[snt].[TransacInf] z On 
+					case when a.Doc='DV' then 'ID' else a.Doc end=z.Doc
 					and a.DocID=z.DocID and a.ItemID=z.SerialID
 					and a.UpdDate=z.CreDate
 				Where a.TRANSNO NOT IN (144090814,1636215467)
@@ -48,12 +50,13 @@ Begin
 
 			Insert Into [256DRO].[snt].[TransacAnn]
 				(Doc,DocID,SerialID,CreDate,CreUser,TransNum,AnnTransNum,ErrMsg)
-				Select a.Doc,x.DocID,
+				Select Doc=case when a.Doc='DV' then 'ID' else a.Doc end,x.DocID,
 					a.ItemID,a.AnnDate,a.AnnUser,a.TransNo,a.AnnTransNo,a.AnnMsg
 				From [MTSBOSCH].[TRACE].[ANMATTRANSC] a
 				Left Outer Join [256SRV].[erp].[vDocDocID] x On a.Doc=x.Doc 
 					and a.DocID=x.ERPDocID
-				Left Outer Join [256DRO].[snt].[TransacAnn] z On a.Doc=z.Doc
+				Left Outer Join [256DRO].[snt].[TransacAnn] z On 
+					case when a.Doc='DV' then 'ID' else a.Doc end=z.Doc
 					and a.DocID=z.DocID and a.ItemID=z.SerialID and a.TransNo=z.TransNum
 				Where a.AnnTransNo>0
 					and x.DocID is not null
