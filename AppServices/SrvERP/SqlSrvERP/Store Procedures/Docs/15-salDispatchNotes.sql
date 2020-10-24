@@ -62,6 +62,7 @@ Begin
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='RV'
 						and a.DocID=c.DocID and a.ItemID=c.ItemID
 					Left Outer Join [256DRO].[pro].[Products] d On a.ProductID=d.ProductID
+					Left Outer Join [ERPBosch].[Products].[ProdItems] e On a.ItemID=e.ItemID
 					Left Outer Join [ERPBosch].[Sales].[Remits] x On a.DocID=x.DocID
 					Left Outer Join [256DRO].[sal].[DispatchNotes] y On x.SucNo=y.DocPto
 						and x.DocNo=y.DocNum
@@ -70,7 +71,7 @@ Begin
 						and a.BatchID=z.BatchID
 						and a.ItemID=z.SerialID and a.UnitPrice=z.UnitPrice
 						and a.Disc1=z.Disc1 and a.Disc2=z.Disc2
-					Where z.DocID Is null
+					Where z.DocID Is null and e.ItemID is not null
 			Update [256DRO].[sal].[DispatchNotes]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sal].[DispatchNotes] y,

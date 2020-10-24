@@ -150,6 +150,8 @@
     <None Include="Procesar\11-ProcesarSNT.sql" />
     <None Include="Procesar\12-TrazaControl-RV.sql" />
     <None Include="Procesar\12-TrazaControl.sql" />
+    <None Include="Procesar\12-TrazaControl2.sql" />
+    <None Include="Procesar\12-TrazaControl3.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
