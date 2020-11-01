@@ -40,6 +40,7 @@ namespace WebApplication.Controllers
         [TempData]
         public string ErrorMessage { get; set; }
 
+        #region Login
         [HttpGet]
         [AllowAnonymous]
         public async Task<IActionResult> Login(string returnUrl = null)
@@ -142,6 +143,7 @@ namespace WebApplication.Controllers
                 return View();
             }
         }
+        #endregion
 
         [HttpGet]
         [AllowAnonymous]

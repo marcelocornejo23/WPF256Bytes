@@ -25,9 +25,7 @@
   <ItemGroup>
     <Folder Include="Models\AccountViewModels\" />
     <Folder Include="Models\ManageViewModels\" />
-    <Folder Include="Data\" />
     <Folder Include="Extensions\" />
-    <Folder Include="Services\" />
     <Folder Include="Views\Account\" />
     <Folder Include="Views\Manage\" />
     <Folder Include="wwwroot\images\slide\" />
