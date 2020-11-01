@@ -177,6 +177,17 @@ namespace WebApplication.Data
             return Task.FromResult(0);
         }
 
+        public Task SetFirstNameAsync(ApplicationUser user, string firstName, CancellationToken cancellationToken)
+        {
+            user.FirstName = firstName;
+            return Task.FromResult(0);
+        }
+        public Task SetLastNameAsync(ApplicationUser user, string lastName, CancellationToken cancellationToken)
+        {
+            user.LastName = lastName;
+            return Task.FromResult(0);
+        }
+
         public Task<string> GetPhoneNumberAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.PhoneNumber);

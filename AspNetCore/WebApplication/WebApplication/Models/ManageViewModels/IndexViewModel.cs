@@ -8,6 +8,13 @@ namespace WebApplication.Models.ManageViewModels
 {
     public class IndexViewModel
     {
+        [Required]
+        [Display(Name = "First Name")]
+        public string FirstName { get; set; }
+
+        [Required]
+        [Display(Name = "Last Name")]
+        public string LastName { get; set; }
         public string Username { get; set; }
 
         public bool IsEmailConfirmed { get; set; }
@@ -21,5 +28,8 @@ namespace WebApplication.Models.ManageViewModels
         public string PhoneNumber { get; set; }
 
         public string StatusMessage { get; set; }
+
+        [Display(Name = "Profile Picture")]
+        public byte[] ProfilePicture { get; set; }
     }
 }
