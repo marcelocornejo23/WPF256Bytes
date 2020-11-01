@@ -109,21 +109,15 @@ namespace WebApplication.Controllers
             var firstName = user.FirstName;
             if (model.FirstName != firstName)
             {
-                var setFirstNameResult = await _userManager.SetFirstNameAsync(user, model.FirstName);
-                if (!setFirstNameResult.Succeeded)
-                {
-                    throw new ApplicationException($"Unexpected error occurred setting phone number for user with ID '{user.Id}'.");
-                }
+                user.FirstName = model.FirstName;
+                var setFistNameResult =await _userManager.UpdateAsync(user);
             }
 
             var lastName = user.LastName;
             if (model.LastName != lastName)
             {
-                var setLastNameResult = await _userManager.SetLastNameAsync(user, model.FirstName);
-                if (!setLastNameResult.Succeeded)
-                {
-                    throw new ApplicationException($"Unexpected error occurred setting phone number for user with ID '{user.Id}'.");
-                }
+                user.LastName = model.LastName;
+                var setLastNameResult = await _userManager.UpdateAsync(user);
             }
 
             if (Request.Form.Files.Count > 0)
@@ -136,7 +130,7 @@ namespace WebApplication.Controllers
                 }
                 await _userManager.UpdateAsync(user);
             }
-
+            await _signInManager.RefreshSignInAsync(user);
             StatusMessage = "Your profile has been updated";
             return RedirectToAction(nameof(Index));
         }
