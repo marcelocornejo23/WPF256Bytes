@@ -47,6 +47,7 @@ namespace WebApplication.Controllers
         [TempData]
         public string StatusMessage { get; set; }
 
+        #region Index
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -135,7 +136,9 @@ namespace WebApplication.Controllers
             StatusMessage = "Your profile has been updated";
             return RedirectToAction(nameof(Index));
         }
+        #endregion
 
+        #region SendVerificationEmail
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SendVerificationEmail(IndexViewModel model)
@@ -159,7 +162,9 @@ namespace WebApplication.Controllers
             StatusMessage = "Verification email sent. Please check your email.";
             return RedirectToAction(nameof(Index));
         }
+        #endregion
 
+        #region ChangePassword
         [HttpGet]
         public async Task<IActionResult> ChangePassword()
         {
@@ -207,7 +212,9 @@ namespace WebApplication.Controllers
 
             return RedirectToAction(nameof(ChangePassword));
         }
+        #endregion
 
+        #region SetPassword
         [HttpGet]
         public async Task<IActionResult> SetPassword()
         {
@@ -255,7 +262,9 @@ namespace WebApplication.Controllers
 
             return RedirectToAction(nameof(SetPassword));
         }
+        #endregion
 
+        #region ExternalLogins
         [HttpGet]
         public async Task<IActionResult> ExternalLogins()
         {
@@ -274,7 +283,9 @@ namespace WebApplication.Controllers
 
             return View(model);
         }
+        #endregion
 
+        #region LinkLogin
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> LinkLogin(string provider)
@@ -315,7 +326,9 @@ namespace WebApplication.Controllers
             StatusMessage = "The external login was added.";
             return RedirectToAction(nameof(ExternalLogins));
         }
+        #endregion
 
+        #region RemoveLogin
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RemoveLogin(RemoveLoginViewModel model)
@@ -336,7 +349,9 @@ namespace WebApplication.Controllers
             StatusMessage = "The external login was removed.";
             return RedirectToAction(nameof(ExternalLogins));
         }
+        #endregion
 
+        #region TwoFactorAuthentication
         [HttpGet]
         public async Task<IActionResult> TwoFactorAuthentication()
         {
@@ -355,7 +370,9 @@ namespace WebApplication.Controllers
 
             return View(model);
         }
+        #endregion
 
+        #region Disable2faWarning
         [HttpGet]
         public async Task<IActionResult> Disable2faWarning()
         {
@@ -372,7 +389,9 @@ namespace WebApplication.Controllers
 
             return View(nameof(Disable2fa));
         }
+        #endregion
 
+        #region Disable2fa
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Disable2fa()
@@ -392,7 +411,9 @@ namespace WebApplication.Controllers
             _logger.LogInformation("User with ID {UserId} has disabled 2fa.", user.Id);
             return RedirectToAction(nameof(TwoFactorAuthentication));
         }
+        #endregion
 
+        #region EnableAuthnticator
         [HttpGet]
         public async Task<IActionResult> EnableAuthenticator()
         {
@@ -449,7 +470,9 @@ namespace WebApplication.Controllers
             _logger.LogInformation("User with ID {UserId} has enabled 2FA with an authenticator app.", user.Id);
             return RedirectToAction(nameof(GenerateRecoveryCodes));
         }
+        #endregion
 
+        #region ResetAuthenticatorWarning
         [HttpGet]
         public IActionResult ResetAuthenticatorWarning()
         {
@@ -472,7 +495,9 @@ namespace WebApplication.Controllers
 
             return RedirectToAction(nameof(EnableAuthenticator));
         }
+        #endregion
 
+        #region GenerateRecoveryCodes
         [HttpGet]
         public async Task<IActionResult> GenerateRecoveryCodes()
         {
@@ -494,6 +519,7 @@ namespace WebApplication.Controllers
 
             return View(model);
         }
+        #endregion
 
         #region Helpers
 
