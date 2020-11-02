@@ -21,6 +21,7 @@ namespace WebApplication.Data
             _connectionString = configuration.GetConnectionString("DefaultConnection");
         }
 
+        #region CreateAsync
         public async Task<IdentityResult> CreateAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -38,7 +39,9 @@ namespace WebApplication.Data
 
             return IdentityResult.Success;
         }
+        #endregion
 
+        #region DeleteAsync
         public async Task<IdentityResult> DeleteAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -51,7 +54,9 @@ namespace WebApplication.Data
 
             return IdentityResult.Success;
         }
+        #endregion
 
+        #region FindByIdAsync
         public async Task<ApplicationUser> FindByIdAsync(string userId, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -63,7 +68,9 @@ namespace WebApplication.Data
                     WHERE [Id] = @{nameof(userId)}", new { userId });
             }
         }
+        #endregion
 
+        #region FindByNameAsync
         public async Task<ApplicationUser> FindByNameAsync(string normalizedUserName, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -75,34 +82,46 @@ namespace WebApplication.Data
                     WHERE [NormalizedUserName] = @{nameof(normalizedUserName)}", new { normalizedUserName });
             }
         }
+        #endregion
 
+        #region GetNormalizeUserNameAsync
         public Task<string> GetNormalizedUserNameAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.NormalizedUserName);
         }
+        #endregion
 
+        #region GetUserIdAsync
         public Task<string> GetUserIdAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.Id.ToString());
         }
+        #endregion
 
+        #region GetUserNameAsync
         public Task<string> GetUserNameAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.UserName);
         }
+        #endregion
 
+        #region SetNormalizeUserNameAsync
         public Task SetNormalizedUserNameAsync(ApplicationUser user, string normalizedName, CancellationToken cancellationToken)
         {
             user.NormalizedUserName = normalizedName;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region SetUserNameAsync
         public Task SetUserNameAsync(ApplicationUser user, string userName, CancellationToken cancellationToken)
         {
             user.UserName = userName;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region UpdateAsync
         public async Task<IdentityResult> UpdateAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -111,6 +130,9 @@ namespace WebApplication.Data
             {
                 await connection.OpenAsync(cancellationToken);
                 await connection.ExecuteAsync($@"UPDATE [ApplicationUser] SET
+                    [FirstName] = @{nameof(ApplicationUser.FirstName)},
+                    [LastName] = @{nameof(ApplicationUser.LastName)},
+                    [ProfilePicture] = @{nameof(ApplicationUser.ProfilePicture)},
                     [UserName] = @{nameof(ApplicationUser.UserName)},
                     [NormalizedUserName] = @{nameof(ApplicationUser.NormalizedUserName)},
                     [Email] = @{nameof(ApplicationUser.Email)},
@@ -125,29 +147,39 @@ namespace WebApplication.Data
 
             return IdentityResult.Success;
         }
+        #endregion
 
+        #region SetEmailAsync
         public Task SetEmailAsync(ApplicationUser user, string email, CancellationToken cancellationToken)
         {
             user.Email = email;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region GetEmailAsync
         public Task<string> GetEmailAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.Email);
         }
+        #endregion
 
+        #region GetEmailConfirmdAsync
         public Task<bool> GetEmailConfirmedAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.EmailConfirmed);
         }
+        #endregion
 
+        #region SetEmailConfirmedAsync
         public Task SetEmailConfirmedAsync(ApplicationUser user, bool confirmed, CancellationToken cancellationToken)
         {
             user.EmailConfirmed = confirmed;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region FindByEmailAsync
         public async Task<ApplicationUser> FindByEmailAsync(string normalizedEmail, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -159,67 +191,91 @@ namespace WebApplication.Data
                     WHERE [NormalizedEmail] = @{nameof(normalizedEmail)}", new { normalizedEmail });
             }
         }
+        #endregion
 
+        #region GetNormalizedEmailAsync
         public Task<string> GetNormalizedEmailAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.NormalizedEmail);
         }
+        #endregion
 
+        #region SetNormalizedEmailAsyn
         public Task SetNormalizedEmailAsync(ApplicationUser user, string normalizedEmail, CancellationToken cancellationToken)
         {
             user.NormalizedEmail = normalizedEmail;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region SetPhoneNumberAsync
         public Task SetPhoneNumberAsync(ApplicationUser user, string phoneNumber, CancellationToken cancellationToken)
         {
             user.PhoneNumber = phoneNumber;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region GetPhoneNumbrAsync
         public Task<string> GetPhoneNumberAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.PhoneNumber);
         }
+        #endregion
 
+        #region GetPhoneNumbrConfirmedAsync
         public Task<bool> GetPhoneNumberConfirmedAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.PhoneNumberConfirmed);
         }
+        #endregion
 
+        #region SetPhoneNumberConfirmedAsync
         public Task SetPhoneNumberConfirmedAsync(ApplicationUser user, bool confirmed, CancellationToken cancellationToken)
         {
             user.PhoneNumberConfirmed = confirmed;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region SetTwoFactorEnabledAsync
         public Task SetTwoFactorEnabledAsync(ApplicationUser user, bool enabled, CancellationToken cancellationToken)
         {
             user.TwoFactorEnabled = enabled;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region GetTwoFactorEnabledAsync
         public Task<bool> GetTwoFactorEnabledAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.TwoFactorEnabled);
         }
+        #endregion
 
+        #region SetPasswordHashAsync
         public Task SetPasswordHashAsync(ApplicationUser user, string passwordHash, CancellationToken cancellationToken)
         {
             user.PasswordHash = passwordHash;
             return Task.FromResult(0);
         }
+        #endregion
 
+        #region GetPasswordHashAsync
         public Task<string> GetPasswordHashAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.PasswordHash);
         }
+        #endregion
 
+        #region HasPasswordAsync
         public Task<bool> HasPasswordAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             return Task.FromResult(user.PasswordHash != null);
         }
+        #endregion
 
+        #region AddToRolAsync
         public async Task AddToRoleAsync(ApplicationUser user, string roleName, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -238,7 +294,9 @@ namespace WebApplication.Data
                     new { userId = user.Id, roleId });
             }
         }
+        #endregion
 
+        #region RemoveFromRoleAsync
         public async Task RemoveFromRoleAsync(ApplicationUser user, string roleName, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -251,7 +309,9 @@ namespace WebApplication.Data
                     await connection.ExecuteAsync($"DELETE FROM [ApplicationUserRole] WHERE [UserId] = @userId AND [RoleId] = @{nameof(roleId)}", new { userId = user.Id, roleId });
             }
         }
+        #endregion
 
+        #region GetRoleAsync
         public async Task<IList<string>> GetRolesAsync(ApplicationUser user, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -265,7 +325,9 @@ namespace WebApplication.Data
                 return queryResults.ToList();
             }
         }
+        #endregion
 
+        #region IsInRoleAsync
         public async Task<bool> IsInRoleAsync(ApplicationUser user, string roleName, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -280,7 +342,9 @@ namespace WebApplication.Data
                 return matchingRoles > 0;
             }
         }
+        #endregion
 
+        #region GetUsersInRoleAsync
         public async Task<IList<ApplicationUser>> GetUsersInRoleAsync(string roleName, CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -294,10 +358,13 @@ namespace WebApplication.Data
                 return queryResults.ToList();
             }
         }
+        #endregion
 
+        #region Dispose
         public void Dispose()
         {
             // Nothing to dispose.
         }
+        #endregion
     }
 }

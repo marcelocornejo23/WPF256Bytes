@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WebApplication.Models.ManageViewModels
 {
-    public class IndexViewModel
+    public class IndexViewModel 
     {
         [Required]
         [Display(Name = "First Name")]
