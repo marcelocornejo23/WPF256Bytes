@@ -42,6 +42,7 @@ namespace BrlERP.Deudores
                 Facturas.Cab.ComprobanteLetra = Invoice.DocLet;
                 Facturas.Cab.Comprobante = Invoice.Doc;
                 Invoice.FCE = Invoice.FCE == null ? false : Invoice.FCE;
+                Facturas.Cab.FCE = (bool)Invoice.FCE;
                 Facturas.Cab.CbteTipo = GetCbteTipo((bool)Invoice.FCE, Invoice.DocLet, Invoice.Doc);
 
                 WslAfipFElect.enFacturaDet Det = new WslAfipFElect.enFacturaDet();

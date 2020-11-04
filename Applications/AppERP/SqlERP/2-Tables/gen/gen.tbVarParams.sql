@@ -69,6 +69,6 @@ Insert Into [gen].[VarParams]
 	(ParamGroup,ParamName,ParamValue)
 	Values ('WsAfip','FCECBU',EncryptByPassPhrase(@ClaveEncriptacion,'0150506101000116365179'))
 Insert Into [gen].[VarParams]
-	(ParamGroup,ParamName,ParamValue)
-	Values ('WsAfip','FCECBUAlias',EncryptByPassPhrase(@ClaveEncriptacion,''))
+	(ParamGroup,ParamName,ParamValue)                                      
+	Values ('WsAfip','FCECBUAlias',EncryptByPassPhrase(@ClaveEncriptacion,'CORNEJO0150506101000'))
 GO
