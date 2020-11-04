@@ -1,4 +1,8 @@
-﻿-- 1.237.828
+﻿--esto esta mal
+Select * From sto.ProdExpBatchs where wstoser>0
+Select * From sto.ProdExpBatchs where wstosnt>0
+
+-- 1.237.828
 Select a.UpdDate,a.DocTyp,a.DocTypID,a.Doc,a.DocID,a.ItemID,a.Gtin,
 	a.ProductID,a.ProductName,a.Presentacion,a.TraceCode,
 	a.TransNo

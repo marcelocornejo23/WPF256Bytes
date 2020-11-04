@@ -1,4 +1,9 @@
-﻿Update [ERPBosch].[Products].[ProdItems]
+﻿Update [ERPBosch].[Purchasing].[ReceivingDetails]
+	Set ConDate=printdate,conuser=printuser,control=1
+	From [ERPBosch].[Purchasing].[ReceivingDetails]
+	Where Control=0 and Printed=1
+GO
+Update [ERPBosch].[Products].[ProdItems]
 	Set Active=0
 	From [ERPBosch].[Products].[ProdItems]
 	Where ItemID in (100458610,100458611,100458612,100458613,100571420,100571436,100458574,100571416,100571423,100335984,

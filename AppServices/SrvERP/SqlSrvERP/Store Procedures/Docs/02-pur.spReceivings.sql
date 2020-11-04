@@ -11,13 +11,15 @@ Begin
 		Begin Transaction
 			Declare @WarehIDS tinyint=3 -- SERIALIZACION
 			Declare @WarehIDD tinyint=7 -- DISTRIBUCION
+			Declare @TopDate datetime=(Select Top 1 UpdDate From [ERPBosch].[Products].[StockBatchs] 
+				Where UpdDate<=getdate() Order By UpdDate Desc)
+			Set @TopDate=dateadd(dd,-15,@TopDate)
 
 			Set Identity_Insert [256DRO].[pur].[Receivings] On
 			Insert Into [256DRO].[pur].[Receivings]
 				(DocID,RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,StockID,InvTypeID,
 					FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,LaboratoryID,
-					Priority,CarrierID,EventTypeID,LogAgentID,DocCauseID,Note,StdID,
-					StdCauseID,StdNote,UpdUser,UpdDate,CreUser,CreDate)
+					Priority,CarrierID,EventTypeID,LogAgentID,DocCauseID,Note,CreUser,CreDate)
 				--ingresos con productos de diferentes laboratorios
 				Select a.DocNo,RemLet='R',a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
 					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,
@@ -25,11 +27,8 @@ Begin
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					LaboratoryID=0,Priority=3,CarrierID=0,EventTypeID=2,
 					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
-					DocCauseID=0,a.Note,StdID=a.State,SdtCauseID=a.AnnCauseID,SdtNote=a.AnnNote,
-					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
-					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
-					CreUser=a.UpdUser,
-					CreDate=case when w.UpdDate<a.DocDate then w.UpdDate
+					DocCauseID=0,a.Note,CreUser=a.UpdUser,
+					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-4,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [256DRO].[pur].[Receivings] z On a.DocNo=z.DocID
@@ -55,11 +54,8 @@ Begin
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					c.LaboratoryID,Priority=3,CarrierID=0,EventTypeID=2,
 					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
-					DocCauseID=0,a.Note,StdID=a.State,SdtCauseID=a.AnnCauseID,SdtNote=a.AnnNote,
-					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
-					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
-					CreUser=a.UpdUser,
-					CreDate=case when w.UpdDate<a.DocDate then w.UpdDate 
+					DocCauseID=0,a.Note,CreUser=a.UpdUser,
+					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-4,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] b On a.DocID=b.DocID
@@ -138,30 +134,38 @@ Begin
 				Select a.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](b.ProductID),
 					b.BatchID,
 					WarehID=case when c.Anmat is not null then 3 
-						when d.Serialized=0 then 7 else 3 end,
+						when d.InfAnmat=0 then 7 else 3 end,
 					b.QtyRem,b.QtyIng,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
-						else d.SNTInf end,0),
+						when a.upddate<@TopDate then b.printed
+						else d.InfAnmat end,0),
 					Serialized=isnull(case when c.Anmat is not null then 1 
-						else d.Serialized end,0)
+						when a.upddate<@TopDate then b.printed
+						else d.InfAnmat end,0)
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='IC'
 						and a.DocID=c.DocID and b.ProductID=c.ProductID and b.BatchID=c.BatchID
-					Left Outer Join [256DRO].[pro].[Products] d On b.ProductID=d.ProductID
+					Left Outer Join [ERPBosch].[Products].[Products] d On b.ProductID=d.ProductID
 					Left Outer Join [256DRO].[pur].[ReceivingsDetail] z On a.DocNo=z.DocID
 						and b.ProductID=z.ProductID and b.BatchID=z.BatchID
 					Where z.DocID is null
-					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,
-						c.Anmat,d.SNTInf,d.Serialized,a.upddate
+					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,b.Printed,
+						c.Anmat,d.InfAnmat,a.upddate
 
 			Update [256DRO].[pur].[ReceivingsDetail]
 				Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1,Retained=z.Retained
 				From [256DRO].[pur].[ReceivingsDetail] y,
-				(Select DocID=b.DocNo,a.ProductID,a.BatchID,Retained=a.ConRet,
-					a.ConUser,ConDate=SUBSTRING(CONVERT(varchar,a.ConDate,121),1,17)+'00.000'
+				(Select Distinct DocID=b.DocNo,a.ProductID,a.BatchID,Retained=a.ConRet,
+					a.ConUser,ConDate=case when w.UpdDate is not null and w.UpdDate<a.ConDate 
+						then dateadd(ss,-3,w.upddate) 
+						else SUBSTRING(CONVERT(varchar,a.ConDate,121),1,17)+'00.000' end
 					From [ERPBosch].[Purchasing].[ReceivingDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[Receivings] b On a.DocID=b.DocID
+					Left Outer Join (Select a.Doc,a.DocID,a.ProductID,a.BatchID,a.UpdDate,row_number()
+						over (partition by ItemID Order By a.Doc,a.DocID,a.ProductID,a.BatchID,a.UpdDate) as rn
+						From [ERPBosch].[Products].[vStockItems] a) as w 
+							On w.Doc='IC' and a.DocID=w.DocID and a.ProductID=w.ProductID and a.BatchID=w.BatchID
 					Where Control=1) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
 					and y.Controlled=0
@@ -175,6 +179,17 @@ Begin
 					Where b.EntityID is null
 					Group By a.SupplierID,a.FacTypeID,a.FacItemID
 
+			Update [256DRO].[pur].[Receivings]
+				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				From [256DRO].[pur].[Receivings] y,
+				(Select b.DocID,StdID=a.State,
+					StdNote=case when a.State='A' then a.AnnNote else '' end,
+					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
+					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end
+					From [ERPBosch].[Purchasing].[Receivings] a
+					Left Outer Join [256DRO].[pur].[Receivings] b On a.DocNo=b.DocID
+					Where b.StdID<>a.State and a.State='A') z
+				Where y.DocID=z.DocID
 		Commit Transaction
 	End Try
 	Begin Catch
