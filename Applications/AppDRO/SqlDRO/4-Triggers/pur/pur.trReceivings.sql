@@ -44,6 +44,10 @@ Begin
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
+				Delete From [sto].[Transactions] Where DocTyp='IC' and DocID In
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.StdID='A' and d.StdID<>'A')
 			End
 		If Update(RemPto) or Update(RemNum) or Update(SupplierID)
 			Update [pur].[DispatchNotes]

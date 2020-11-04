@@ -229,6 +229,66 @@ Begin
 			End
 		If Update(WareHID)
 			Begin
+				Update [sto].[ProductBatchs]
+					Set WStoCon=y.WStoCon+z.WStoCon,
+						WStoEti=y.WStoEti+z.WStoEti,WStoSer=y.WStoSer+z.WStoSer,
+						WStoSnt=y.WStoSnt+z.WStoSnt,WStoRep=y.WStoRep+z.WStoRep,
+						WStoRev=y.WStoRev+z.WStoRev,WStoAut=y.WStoAut+z.WStoAut,
+						WRetDev=y.WRetDev+z.WRetDev,WRetSnv=y.WRetSnv+z.WRetSnv,
+						WRetDec=y.WRetDec+z.WRetDec,WRetDes=y.WRetDes+z.WRetDes,
+						WRetFal=y.WRetFal+z.WRetFal,WRetIng=y.WRetIng+z.WRetIng,
+						WRetRdv=y.WRetRdv+z.WRetRdv,WRetSnt=y.WRetSnt+z.WRetSnt
+					From [sto].[ProductBatchs] y,
+					(Select StockID,ProductID,BatchID,WStoCon=sum(WStoCon),
+						WStoEti=sum(WStoEti),WStoSer=sum(WStoSer),
+						WStoSnt=sum(WStoSnt),WStoRep=sum(WStoRep),
+						WStoRev=sum(WStoRev),WStoAut=sum(WStoAut),
+						WRetDev=sum(WRetDev),WRetSnv=sum(WRetSnv),
+						WRetDec=sum(WRetDec),WRetDes=sum(WRetDes),
+						WRetFal=sum(WRetFal),WRetIng=sum(WRetIng),
+						WRetRdv=sum(WRetRdv),WRetSnt=sum(WRetSnt)
+						From (Select i.StockID,i.ProductID,i.BatchID,
+							WStoCon=case when i.WarehID=01 then sum(i.Quantity) else 0 end,
+							WStoEti=case when i.WarehID=02 then sum(i.Quantity) else 0 end,
+							WStoSer=case when i.WarehID=03 then sum(i.Quantity) else 0 end,
+							WStoSnt=case when i.WarehID=04 then sum(i.Quantity) else 0 end,
+							WStoRep=case when i.WarehID=05 then sum(i.Quantity) else 0 end,
+							WStoRev=case when i.WarehID=06 then sum(i.Quantity) else 0 end,
+							WStoAut=case when i.WarehID=08 then sum(i.Quantity) else 0 end,
+							WRetDev=case when i.WarehID=09 then sum(i.Quantity) else 0 end,
+							WRetSnv=case when i.WarehID=10 then sum(i.Quantity) else 0 end,
+							WRetDec=case when i.WarehID=11 then sum(i.Quantity) else 0 end,
+							WRetDes=case when i.WarehID=12 then sum(i.Quantity) else 0 end,
+							WRetFal=case when i.WarehID=13 then sum(i.Quantity) else 0 end,
+							WRetIng=case when i.WarehID=14 then sum(i.Quantity) else 0 end,
+							WRetRdv=case when i.WarehID=15 then sum(i.Quantity) else 0 end,
+							WRetSnt=case when i.WarehID=16 then sum(i.Quantity) else 0 end
+							From Inserted i
+							Group By i.StockID,i.WarehID,i.ProductID,i.BatchID
+							Union
+							Select d.StockID,d.ProductID,d.BatchID,
+							WStoCon=case when d.WarehID=01 then sum(d.Quantity)*-1 else 0 end,
+							WStoEti=case when d.WarehID=02 then sum(d.Quantity)*-1 else 0 end,
+							WStoSer=case when d.WarehID=03 then sum(d.Quantity)*-1 else 0 end,
+							WStoSnt=case when d.WarehID=04 then sum(d.Quantity)*-1 else 0 end,
+							WStoRep=case when d.WarehID=05 then sum(d.Quantity)*-1 else 0 end,
+							WStoRev=case when d.WarehID=06 then sum(d.Quantity)*-1 else 0 end,
+							WStoAut=case when d.WarehID=08 then sum(d.Quantity)*-1 else 0 end,
+							WRetDev=case when d.WarehID=09 then sum(d.Quantity)*-1 else 0 end,
+							WRetSnv=case when d.WarehID=10 then sum(d.Quantity)*-1 else 0 end,
+							WRetDec=case when d.WarehID=11 then sum(d.Quantity)*-1 else 0 end,
+							WRetDes=case when d.WarehID=12 then sum(d.Quantity)*-1 else 0 end,
+							WRetFal=case when d.WarehID=13 then sum(d.Quantity)*-1 else 0 end,
+							WRetIng=case when d.WarehID=14 then sum(d.Quantity)*-1 else 0 end,
+							WRetRdv=case when d.WarehID=15 then sum(d.Quantity)*-1 else 0 end,
+							WRetSnt=case when d.WarehID=16 then sum(d.Quantity)*-1 else 0 end
+							From Deleted d
+							Group By d.StockID,d.WarehID,d.ProductID,d.BatchID) x
+						Group By StockID,ProductID,BatchID) z
+					Where y.StockID=z.StockID and y.ProductID=z.ProductID		
+						and y.BatchID=z.BatchID
+
+
 				Update [pro].[ProdSerials]
 					Set WarehID=z.WarehID,Active=z.Active
 					From [pro].[ProdSerials] y,
@@ -252,3 +312,4 @@ Begin
 	End Catch
 End
 GO
+

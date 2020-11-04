@@ -24,6 +24,10 @@ Begin
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
+				Delete From [sto].[Transactions] Where DocTyp='ID' and DocID In
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.StdID='A' and d.StdID<>'A')
 			End
 	End Try
 	Begin Catch
