@@ -28,7 +28,7 @@ Begin
 					LaboratoryID=0,Priority=3,CarrierID=0,EventTypeID=2,
 					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
-					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-4,w.upddate)
+					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [256DRO].[pur].[Receivings] z On a.DocNo=z.DocID
@@ -55,7 +55,7 @@ Begin
 					c.LaboratoryID,Priority=3,CarrierID=0,EventTypeID=2,
 					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
-					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-4,w.upddate)
+					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] b On a.DocID=b.DocID
@@ -158,7 +158,7 @@ Begin
 				From [256DRO].[pur].[ReceivingsDetail] y,
 				(Select Distinct DocID=b.DocNo,a.ProductID,a.BatchID,Retained=a.ConRet,
 					a.ConUser,ConDate=case when w.UpdDate is not null and w.UpdDate<a.ConDate 
-						then dateadd(ss,-3,w.upddate) 
+						then dateadd(ss,-4,w.upddate) 
 						else SUBSTRING(CONVERT(varchar,a.ConDate,121),1,17)+'00.000' end
 					From [ERPBosch].[Purchasing].[ReceivingDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[Receivings] b On a.DocID=b.DocID
