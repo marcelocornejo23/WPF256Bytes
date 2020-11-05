@@ -582,7 +582,7 @@ Begin
 						when b.ZTypeID=9 then 11 else b.ZTypeID end else a.ZTypeID end,
 					HTypeID=case when a.HTypeID=0 then case when b.ZTypeID=11 then 2 
 						when b.ZTypeID=9 then 2 else 1 end else a.HTypeID end,
-					PPrice=case when a.PPriceDate<b.PPriceDate then b.PPrice else a.PPrice end,
+					PPrice=case when a.PPriceDate<=b.PPriceDate then b.PPrice else a.PPrice end,
 					PPriceDate=case when a.PPriceDate<b.PPriceDate then b.PPriceDate else a.PPriceDate end,
 					Imported=b.Imported,AlfUser=@UserLog,AlfDate=@AlfDate
 				From [pro].[Products] a,
