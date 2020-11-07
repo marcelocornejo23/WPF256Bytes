@@ -865,7 +865,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboPLogAgents x:Name="cbo" Style="{DynamicResource sntdgLogAgentStyle}"/>
+                                        <dro:dgCboSLogAgents x:Name="cbo" Style="{DynamicResource sntdgLogAgentStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

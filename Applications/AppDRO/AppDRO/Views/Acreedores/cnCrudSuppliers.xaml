@@ -435,7 +435,7 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <dro:dgCboLaboratories Style="{DynamicResource ComboBoxGridStyle}"  
-                                            cboParentName="LaboratoryName"
+                                            cboParentName="LaboratoryName" cboIsPreLoaded="False"
                                             SelectedValue="{Binding Path=LaboratoryID, Mode=TwoWay, 
                                             UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>

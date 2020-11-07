@@ -121,7 +121,7 @@
                         <DataTemplate>
                             <dro:dgCboLaboratories x:Name="cbo" dtgRowReset="True"
                                 Style="{DynamicResource ComboBoxGridStyle}"  
-                                cboParentName="EntityName" 
+                                cboParentName="EntityName" cboIsPreLoaded="False"
                                 SelectedValue="{Binding Path=EntityID, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
@@ -160,7 +160,7 @@
                         <DataTemplate>
                             <dro:dgCboDrugGroups x:Name="cbo" dtgRowReset="True"
                                 Style="{DynamicResource ComboBoxGridStyle}"  
-                                cboParentName="EntityName" 
+                                cboParentName="EntityName" cboIsPreLoaded="False"
                                 SelectedValue="{Binding Path=EntityID, Mode=TwoWay, 
                                 UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
