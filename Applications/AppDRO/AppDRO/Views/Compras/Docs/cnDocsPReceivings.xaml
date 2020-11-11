@@ -397,7 +397,7 @@
                                     Header="Nº" Width="30"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="283" 
+                                    Header="PRODUCTO" Width="280" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding Detail}"
                                     Header="PRESENTACION" Width="170"
@@ -593,7 +593,7 @@
                                 Style="{DynamicResource DataGridStyle}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                                    Header="PRODUCTO" Width="188" IsReadOnly="True"
+                                    Header="PRODUCTO" Width="185" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding TraceGS1}"
                                     Header="SERIE" Width="280" IsReadOnly="True"
@@ -624,7 +624,7 @@
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSNT" 
-                            valWidth="4" cntMargin="685,0,0,0" valBinding="True"
+                            cntMargin="685,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagSNTStyle}"/>                        
                     </Grid>
                 </StackPanel>

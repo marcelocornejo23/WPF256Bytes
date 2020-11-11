@@ -375,7 +375,7 @@
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSNT" 
-                            valWidth="7" cntMargin="1023,0,0,0" valBinding="True"
+                            cntMargin="1023,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagSNTStyle}"/>
                 </Grid>
             </StackPanel>

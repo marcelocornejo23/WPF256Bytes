@@ -152,7 +152,7 @@
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>                
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagOrd" 
-                    valWidth="7" cntMargin="430,0,0,0" valBinding="True"
+                    cntMargin="430,0,0,0" valBinding="True"
                     Style="{DynamicResource LbvDGFlagOrdStyle}"/>
             </Grid>
         </Grid>

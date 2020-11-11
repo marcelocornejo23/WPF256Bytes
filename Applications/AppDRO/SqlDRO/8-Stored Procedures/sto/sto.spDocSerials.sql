@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetDocsSerialsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetDocsSerialsDetail]
-GO
-
-Create Or Alter Procedure [sto].[uspGetDocsSerialsDetail]
+﻿Create Or Alter Procedure [sto].[uspGetDocsSerialsDetail]
 	(
 		@Doc char(2),@DocID int,@UserLog varchar(20)
 	)
@@ -12,7 +7,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		If @Doc='IC' or @Doc='IN'
+		If @Doc='IC' or @Doc='IN' or @Doc='ID'
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
 				a.WarehID,WarehName=isnull(b.Name,''),
 				a.ProductID,c.ProductName,c.Detail,
@@ -26,7 +21,7 @@ Begin
 				Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 				Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
 				Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
-				Where a.Ing=@Doc and a.IngID=@DocID and a.SerialID<>0
+				Where a.DocTyp=@Doc and a.DocTypID=@DocID and a.SerialID<>0
 		Else
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
 				a.WarehID,WarehName=isnull(b.Name,''),

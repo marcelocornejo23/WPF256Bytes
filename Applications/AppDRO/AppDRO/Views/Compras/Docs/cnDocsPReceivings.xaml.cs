@@ -228,6 +228,11 @@ namespace AppDRO
             return RetVal;
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
+        }
     }
 }
 

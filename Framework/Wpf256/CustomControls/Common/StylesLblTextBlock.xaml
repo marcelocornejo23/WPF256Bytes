@@ -498,6 +498,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="valWidth" Value="7"/>
         <Setter Property="lblBackground" Value="#FF688CAF"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -662,6 +663,7 @@
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="valWidth" Value="7"/>
         <Setter Property="lblBackground" Value="#FF688CAF"/>
         <Setter Property="Template">
             <Setter.Value>
