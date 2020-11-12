@@ -1438,6 +1438,7 @@
       <LastGenOutput>rpBase.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="AppDRO_TemporaryKey.pfx" />
+    <None Include="Docs\256DROErrores.docx" />
     <None Include="Properties\app.manifest" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
