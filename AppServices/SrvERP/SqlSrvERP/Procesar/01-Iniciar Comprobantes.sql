@@ -70,6 +70,19 @@ Delete From pro.Batchs
 Delete From pro.Products Where AlfaBetaID=0
 GO
 
+Update pur.Invoices Set FacItemID=1
+From pur.Invoices where FacItemID=0
+GO
+Update sal.Invoices Set FacItemID=1
+From sal.Invoices where FacItemID=0
+GO
+Update pur.FacTypesEnt set FacItemID=1 
+Where FacItemID=0
+GO
+Update sal.FacTypesEnt set FacItemID=1 
+Where FacItemID=0
+GO
+
 Update [pro].[Products]
 	Set Active=0,Serialized=0,Labelled=0
 	From [pro].[Products]
