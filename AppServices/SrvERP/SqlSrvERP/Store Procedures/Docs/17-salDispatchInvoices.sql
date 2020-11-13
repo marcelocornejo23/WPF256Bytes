@@ -18,7 +18,8 @@ Begin
 					b.DocDate,b.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=b.DocType,
 					a.DocPto,a.DocNum,b.Trans,b.CustomerID,
 					b.CustomerID,b.CustPayID,b.PayTypeID,PayMethID=1,WorkID=b.JobID,b.StockID,
-					EventTypeID=1,b.LogAgentID,b.Cai,b.CaiExp,
+					EventTypeID=1,LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](b.LogAgentID),
+					b.Cai,b.CaiExp,
 					Note='INFORMADO AL SNT FC '+Right('00'+Convert(varchar(2),b.SucNo),2)+
 						'-'+Right('00000000'+Convert(varchar(8),b.DocNo),8),
 					Copies=b.InvCop,SignDispatchNotes=0,CreUser=b.UpdUser,

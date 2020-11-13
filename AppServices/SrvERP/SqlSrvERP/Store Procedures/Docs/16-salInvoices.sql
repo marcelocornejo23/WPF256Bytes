@@ -48,7 +48,8 @@ Begin
 					Copies,CreUser,CreDate,FromERP)
 				Select Distinct --304
 					z.DocID,b.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=b.DocType,
-					WorkID=b.JobID,b.StockID,EventTypeID=1,b.LogAgentID,
+					WorkID=b.JobID,b.StockID,EventTypeID=1,
+					LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](b.LogAgentID),
 					DocLet='C',b.Doc,DocPto=b.SucNo,DocNum=b.DocNo,CbteTipo=11,b.Trans,
 					b.CustomerID,b.CustPayID,b.DocDate,DueDate=b.DocDate,FinDate=b.DocDate,
 					DiscDue=0,DiscFin=0,b.PayTypeID,PayMethID=1,DaysVal=0,

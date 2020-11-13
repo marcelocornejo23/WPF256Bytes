@@ -17,7 +17,8 @@ Begin
 				Select a.DocDate,a.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=a.DocType,
 					DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,a.CustomerID,
 					a.CustInvID,a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
-					EventTypeID=1,a.LogAgentID,a.Cai,a.CaiExp,a.Note,Copies=a.RemCop,
+					EventTypeID=1,LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](a.LogAgentID),
+					a.Cai,a.CaiExp,a.Note,Copies=a.RemCop,
 					SignDispatchNotes=0,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate is null or w.UpdDate<a.DocDate 
 						then a.DocDate else w.UpdDate end,FromERP=1

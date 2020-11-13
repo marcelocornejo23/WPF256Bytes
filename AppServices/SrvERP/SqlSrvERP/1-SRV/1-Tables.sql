@@ -30,3 +30,16 @@ Create Table [erp].[Facturas]
 	(DocPto ASC, DocNum ASC)
 )
 GO
+
+Create Table [sal].[GLN]
+(
+	ERPLogAgentID int not null,
+	LogAgentID int not null
+)
+GO
+Create Table [pur].[GLN]
+(
+	ERPLogAgentID int not null,
+	LogAgentID int not null
+)
+GO

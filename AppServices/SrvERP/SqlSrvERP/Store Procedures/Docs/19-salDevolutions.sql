@@ -15,8 +15,8 @@ Begin
 					DOrdTypeID,EventTypeID,DocCauseID,
 					Note,CreUser,CreDate)
 				Select a.DocID,a.OrdID,a.StockID,a.UpdDate,
-					a.CustomerID,a.LogAgentID,b.DOrdTypeID,
-					[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
+					a.CustomerID,LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](a.LogAgentID),
+					b.DOrdTypeID,[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
 					DocCauseID=a.CauseID,a.Note,a.UpdUser,
 					CreDate=case when w.UpdDate<a.UpdDate then DateAdd(s,1,w.UpdDate) else DateAdd(s,1,a.UpdDate) end
 					From [ERPBosch].[Sales].[Devolutions] a

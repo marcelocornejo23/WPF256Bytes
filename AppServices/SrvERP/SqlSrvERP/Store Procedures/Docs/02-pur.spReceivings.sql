@@ -26,7 +26,7 @@ Begin
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					LaboratoryID=0,Priority=3,CarrierID=0,EventTypeID=2,
-					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
+					LogAgentID=[256SRV].[pur].[ufnGetLogAgentID](a.LogAgentID),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
@@ -53,7 +53,7 @@ Begin
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					c.LaboratoryID,Priority=3,CarrierID=0,EventTypeID=2,
-					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
+					LogAgentID=[256SRV].[pur].[ufnGetLogAgentID](a.LogAgentID),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end

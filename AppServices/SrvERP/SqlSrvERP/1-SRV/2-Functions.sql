@@ -70,3 +70,24 @@ Begin
 End
 GO
 
+Create Or Alter Function [pur].[ufnGetLogAgentID](@ERPLogAgentID int)
+Returns Int
+As
+Begin
+	Declare @RetVal int
+	Select @RetVal=LogAgentID From [pur].[GLN] 
+		Where ERPLogAgentID=@ERPLogAgentID
+	Return isnull(@RetVal,@ERPLogAgentID) 
+End
+GO
+
+Create Or Alter Function [sal].[ufnGetLogAgentID](@ERPLogAgentID int)
+Returns Int
+As
+Begin
+	Declare @RetVal int
+	Select @RetVal=LogAgentID From [sal].[GLN] 
+		Where ERPLogAgentID=@ERPLogAgentID
+	Return isnull(@RetVal,@ERPLogAgentID) 
+End
+GO

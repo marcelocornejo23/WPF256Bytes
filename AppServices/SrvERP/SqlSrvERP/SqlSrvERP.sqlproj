@@ -155,6 +155,9 @@
     <None Include="Procesar\00-VERIFICAR.sql" />
     <None Include="Procesar\90-ProductosClaudia.sql" />
     <None Include="Procesar\91-ProdClaudiaEnviado1113.sql" />
+    <None Include="Procesar\99-GLNRepetidos.sql" />
+    <None Include="Procesar\99-GLNClientes.sql" />
+    <None Include="Procesar\99-GLNProveedores.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />

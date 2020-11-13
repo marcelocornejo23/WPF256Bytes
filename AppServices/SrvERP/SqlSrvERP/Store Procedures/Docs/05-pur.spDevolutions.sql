@@ -19,7 +19,7 @@ Begin
 					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),a.DocDate,
 					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
-					LogAgentID=[256SRV].[erp].[ufnGetSupplierID](a.LogAgentID),
+					LogAgentID=[256SRV].[pur].[ufnGetLogAgentID](a.LogAgentID),
 					Priority=3,
 					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
 					ColdType=case when a.Cold=0 then 1 else 2 end,LargeVolumes=0,

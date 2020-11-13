@@ -18,7 +18,8 @@ Begin
 					PrepType,PrepMan,ResID,WorkID,CreDate,CreUser)
 				Select a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
 					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
-					a.LogAgentID,a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
+					LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](a.LogAgentID),
+					a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
