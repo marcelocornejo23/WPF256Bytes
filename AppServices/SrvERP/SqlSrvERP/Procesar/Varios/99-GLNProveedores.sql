@@ -45,3 +45,78 @@ Insert Into [256SRV].[pur].[GLN]
 Insert Into [256SRV].[pur].[GLN]
 	(ERPLogAgentID,LogAgentID) Values (388,10009)
 GO
+
+--Select * From [pur].[LogAgentSupp] Where SupplierID=254
+--Select * From [pur].[LogAgentSupp] Where SupplierID=264
+--Select * From [pur].[LogAgentSupp] Where SupplierID=388
+--Select * From [pur].[LogAgentSupp] Where SupplierID=403
+--Select * From [pur].[LogAgentSupp] Where SupplierID=457
+--Delete From [pur].[LogAgentSupp] Where SupplierID=254 and LogAgentID=10004
+--Delete From [pur].[LogAgentSupp] Where SupplierID=264 and LogAgentID=10004
+--Delete From [pur].[LogAgentSupp] Where SupplierID=388 and LogAgentID=10009
+--Delete From [pur].[LogAgentSupp] Where SupplierID=403 and LogAgentID=10004
+--Delete From [pur].[LogAgentSupp] Where SupplierID=414 and LogAgentID=10008
+--Delete From [pur].[LogAgentSupp] Where SupplierID=449 and LogAgentID=10008
+--Delete From [pur].[LogAgentSupp] Where SupplierID=457 and LogAgentID=10007
+--GO
+
+Update [pur].[LogAgentSupp]
+	Set LogAgentID=z.LogAgentID
+	From [pur].[LogAgentSupp]y,
+	(Select ERPLogAgentID,LogAgentID
+		From [256SRV].[pur].[GLN]) z
+	Where y.LogAgentID=z.ERPLogAgentID
+GO
+
+Update [pur].[Suppliers] Set GLN='',ATypeID=0
+	Where SupplierID In (Select ERPLogAgentID From [256SRV].[pur].[GLN])
+GO
+
+Update [pur].[Suppliers]
+	Set GLN=z.GLN
+	From [pur].[Suppliers] y,
+	(Select a.SupplierID,b.GLN
+		From [pur].[Suppliers] a
+		Left Outer Join [ERPBosch].[Purchasing].[Suppliers] b On a.SupplierID=b.SupplierID
+		Where a.GLN='' and a.SupplierID in
+		(Select LogAgentID From [pur].[LogAgentSupp])
+		and isnull(b.GLN,'')<>'' AND substring(b.gln,1,3)<>'111' and len(rtrim(b.gln))=13) z
+	Where y.SupplierID=z.SupplierID
+GO
+
+Update [pur].[Suppliers]
+	Set ATypeID=z.ATypeID
+	From [pur].[Suppliers] y,
+	(Select a.SupplierID,ATypeID=b.AgentID
+		From [pur].[Suppliers] a
+		Left Outer Join [ERPBosch].[Purchasing].[Suppliers] b On a.SupplierID=b.SupplierID
+			and a.GLN=b.GLN
+		Where a.GLN<>'' and a.ATypeID=0 and a.SupplierID in
+		(Select LogAgentID From [pur].[LogAgentSupp])
+		and isnull(b.AgentID,0)<>0) z
+	Where y.SupplierID=z.SupplierID
+GO
+
+Update [pur].[Suppliers] Set GLN='',ATypeID=0 Where SupplierID In
+	(Select Distinct a.SupplierID
+	From [pur].[Suppliers] a
+	Left Outer Join [pur].[Receivings] b On a.SupplierID=b.LogAgentID
+	Where (a.GLN='' OR a.ATypeID=0) AND a.SupplierID in
+	(Select LogAgentID From [pur].[LogAgentSupp])
+	and b.LogAgentID is null)
+GO	
+Delete From [pur].[LogAgentSupp]Where LogAgentID In
+	(Select Distinct a.SupplierID
+	From [pur].[Suppliers] a
+	Left Outer Join [pur].[Receivings] b On a.SupplierID=b.LogAgentID
+	Where (a.GLN='' OR a.ATypeID=0) AND a.SupplierID in
+	(Select LogAgentID From [pur].[LogAgentSupp])
+	and b.LogAgentID is null)
+GO
+
+--0 AGENTES LOGISTICOS SIN GLN
+Select SupplierID,Name,GLN,ATypeID
+	From [pur].[Suppliers]
+	Where (GLN='' OR ATypeID=0) AND SupplierID in
+	(Select LogAgentID From [pur].[LogAgentSupp])
+GO

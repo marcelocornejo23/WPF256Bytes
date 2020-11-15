@@ -245,4 +245,7 @@
   <ItemGroup>
     <None Include="Procesar\Varios\99-GLNRepetidos.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\11-VerificarGLN.sql" />
+  </ItemGroup>
 </Project>
