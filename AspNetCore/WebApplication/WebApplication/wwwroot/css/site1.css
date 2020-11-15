@@ -34,11 +34,21 @@
     }
 }
 
-/*.navbar {
-    background-color: #39870C;
-}*/
 
+/*Bootstrap 3*/
 .navbar {
-    background-color: #ffffff;
-    vertical-align: middle;
+    background-color: white;
+    color: black
 }
+
+    .navbar .navbar-nav > li > a,
+    .navbar .navbar-nav > .active > a {
+        color: black;
+    }
+
+        .navbar .navbar-nav > li > a:hover,
+        .navbar .navbar-nav > li > a:focus,
+        .navbar .navbar-nav > .active > a:hover,
+        .navbar .navbar-nav > .active > a:focus {
+            color: orange;
+        }
