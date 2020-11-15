@@ -73,6 +73,7 @@
     <Folder Include="0-ERPBosch" />
     <Folder Include="1-SRV" />
     <Folder Include="0-ERPBosch\Procesado" />
+    <Folder Include="Procesar\Varios" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\01-log.spUpdCarriers.sql" />
@@ -124,10 +125,6 @@
     <None Include="Procesar\05-Verificar Productos.sql" />
     <None Include="Procesar\06-Verificar Trazabilidad.sql" />
     <None Include="Procesar\02-Verificar Productos.sql" />
-    <None Include="Procesar\84-Productos Clipper.sql" />
-    <None Include="Procesar\81-ProductosAlfaBeta.sql" />
-    <None Include="Procesar\82-ProductosRelacionados.sql" />
-    <None Include="Procesar\89-DosaseForms-Certificates.sql" />
     <None Include="Procesar\21-Iniciar Logistica.sql" />
     <None Include="Helpers\fox.Comprobantes.sql" />
     <None Include="Procesar\22-Verificar Tablas.sql" />
@@ -153,11 +150,6 @@
     <None Include="Procesar\12-TrazaControl2.sql" />
     <None Include="Procesar\12-TrazaControl3.sql" />
     <None Include="Procesar\00-VERIFICAR.sql" />
-    <None Include="Procesar\90-ProductosClaudia.sql" />
-    <None Include="Procesar\91-ProdClaudiaEnviado1113.sql" />
-    <None Include="Procesar\99-GLNRepetidos.sql" />
-    <None Include="Procesar\99-GLNClientes.sql" />
-    <None Include="Procesar\99-GLNProveedores.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
@@ -183,9 +175,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\Docs\12-salDevOrders.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Procesar\83-ProductosFox NO AlfaBeta .sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-SRV\3-erp.vAnmatTransc.sql" />
@@ -225,5 +214,35 @@
   </ItemGroup>
   <ItemGroup>
     <PostDeploy Include="1-SRV\6-snt.vSeriesMalAnuladas.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\81-ProductosAlfaBeta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\82-ProductosRelacionados.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\83-ProductosFox NO AlfaBeta .sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\84-Productos Clipper.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\89-DosaseForms-Certificates.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\90-ProductosClaudia.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\91-ProdClaudiaEnviado1113.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\99-GLNClientes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\99-GLNProveedores.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Procesar\Varios\99-GLNRepetidos.sql" />
   </ItemGroup>
 </Project>
