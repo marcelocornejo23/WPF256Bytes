@@ -83,4 +83,54 @@ Insert Into [256SRV].[sal].[GLN]
 	(ERPLogAgentID,LogAgentID) Values (1902,1850)
 Insert Into [256SRV].[sal].[GLN]
 	(ERPLogAgentID,LogAgentID) Values (2713,2985)
+Insert Into [256SRV].[sal].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (3083,454)
+Insert Into [256SRV].[sal].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (3025,454)
+Insert Into [256SRV].[sal].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (3031,454)
+Insert Into [256SRV].[sal].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (3079,2899)
+Insert Into [256SRV].[sal].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (1819,2931)
+Insert Into [256SRV].[sal].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (2622,2863)
+GO
+
+
+Set Identity_Insert [256DRO].[sal].[Customers] On
+Insert Into [256DRO].[sal].[Customers]
+	(CustomerID,Name,TaxName,AddressStreet,IvaID,Cuit,CustTypeID,CityID,PayTypeID,GLN,ATypeID)
+	Select Distinct 
+		a.CustomerID,a.Name,a.TaxName,a.Address,a.IvaID,a.Cuit,a.CustTypeID,a.CityID,a.PayTypeID,a.GLN,a.AgentID
+		From [ERPBosch].[Sales].[Customers] a
+		Left Outer Join [MTSBosch].[Trace].[AnmatTransc] b On a.GLN=b.gln_destino
+		Left Outer Join [256DRO].[sal].[Customers] z On a.CustomerID=z.CustomerID
+	Where z.CustomerID Is Null and a.gln<>'' and substring(a.gln,1,3)<>'111'
+		and a.CustomerID Not in (3083,3025,3031,3079)
+Set Identity_Insert [256DRO].[sal].[Customers] Off
+GO
+
+
+Select * From [256DRO].[sal].[Customers] Where GLN<>'' and ATypeID=0
+Update [256DRO].[sal].[Customers]
+	Set ATypeID=z.ATypeID
+	From [256DRO].[sal].[Customers] y,
+	(Select a.CustomerID,ATypeID=b.AgentID
+		From [256DRO].[sal].[Customers] a
+		Left Outer Join [ERPBosch].[Sales].[Customers] b On a.CustomerID=b.CustomerID
+		Where a.Gln<>'' and a.ATypeID=0 and b.AgentID>0) z
+	Where y.CustomerID=z.CustomerID
+GO
+
+Update [256DRO].[sal].[DispatchNotes] 
+	Set LogAgentID=z.LogAgentID
+	From [256DRO].[sal].[DispatchNotes] y,
+	(Select ERPLogAgentID,LogAgentID
+		From [256SRV].[sal].[GLN]) z
+	Where y.LogAgentID=z.ERPLogAgentID
+GO
+
+Update [256DRO].[sal].[Customers] Set GLN='9992195600275',ATypeID=8 Where CustomerID=2188
+Update [256DRO].[sal].[Customers] Set GLN='9992195600213',ATypeID=8 Where CustomerID=2365
 GO

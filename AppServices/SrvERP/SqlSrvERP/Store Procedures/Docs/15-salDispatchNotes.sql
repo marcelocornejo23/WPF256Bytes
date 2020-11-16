@@ -14,7 +14,7 @@ Begin
 					CustomerID,CustInvID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
 					EventTypeID,LogAgentID,Cai,CaiExp,
 					Note,Copies,SignDispatchNotes,CreUser,CreDate,FromERP)
-				Select a.DocDate,a.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=a.DocType,
+				Select a.DocDate,b.InvTypeID,b.FacTypeID,FacItemID=1,DocTypeID=a.DocType,
 					DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,a.CustomerID,
 					a.CustInvID,a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
 					EventTypeID=1,LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](a.LogAgentID),
@@ -23,6 +23,7 @@ Begin
 					CreDate=case when w.UpdDate is null or w.UpdDate<a.DocDate 
 						then a.DocDate else w.UpdDate end,FromERP=1
 					From [ERPBosch].[Sales].[Remits] a
+					Left Outer Join [256DRO].[sal].[vCustomersBase] b On a.CustomerID=b.Customerid
 					Left Outer Join [256DRO].[sal].[DispatchNotes] z On a.SucNo=z.DocPto
 						and a.DocNo=z.DocNum
 					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
@@ -85,6 +86,23 @@ Begin
 						and a.DocNo=b.DocNum
 					Where b.StdID<>a.State and a.State='A') z
 				Where y.DocID=z.DocID
+
+			Update [256DRO].[sal].[DispatchNotes]
+				Set LogAgentID=z.LogAgentID
+				From [256DRO].[sal].[DispatchNotes] y,
+				(Select ERPLogAgentID,LogAgentID
+					From [256SRV].[sal].[GLN]) z
+				Where y.LogAgentID=z.ERPLogAgentID
+
+			Update [256DRO].[sal].[DispatchNotes]
+				Set LogAgentID=z.LogAgentID
+				From [256DRO].[sal].[DispatchNotes] y,
+				(Select b.DocID,
+					LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](a.LogAgentID)
+					From [ERPBosch].[Sales].[Remits] a
+					Left Outer Join [256DRO].[sal].[DispatchNotes] b On a.SucNo=b.DocPto
+						and a.DocNo=b.DocNum) z
+				Where y.DocID=z.DocID and y.LogAgentID<>z.LogAgentID
 		Commit Transaction
 	End Try
 	Begin Catch

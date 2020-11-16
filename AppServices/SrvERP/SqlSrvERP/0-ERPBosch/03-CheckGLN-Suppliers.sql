@@ -43,4 +43,77 @@ Insert Into [256SRV].[pur].[GLN]
 	(ERPLogAgentID,LogAgentID) Values (8014,8013)
 Insert Into [256SRV].[pur].[GLN]
 	(ERPLogAgentID,LogAgentID) Values (388,10009)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (231,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (232,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (235,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (237,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (352,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (402,10008)	
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (415,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (419,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (239,10007)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (245,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (251,10008)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (33,10026)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (43,10028)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (133,10012)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (186,10029)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (264,451)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (265,10014)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (305,10015)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (358,10007)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (239,10040)
+Insert Into [256SRV].[pur].[GLN]
+	(ERPLogAgentID,LogAgentID) Values (420,10009)
 GO
+
+Set Identity_Insert [256DRO].[pur].[Suppliers] On
+Insert Into [256DRO].[pur].[Suppliers]
+	(SupplierID,Name,TaxName,AddressStreet,IvaID,Cuit,SuppTypeID,CityID,GLN,ATypeID,BankID)
+	Select Distinct 
+		a.SupplierID,a.Name,a.TaxName,a.Address,a.IvaID,a.Cuit,a.SuppTypeID,a.CityID,a.GLN,a.AgentID,BankID=0
+		From [ERPBosch].[Purchasing].[Suppliers] a
+		Left Outer Join [MTSBosch].[Trace].[AnmatTransc] b On a.GLN=b.gln_destino
+		Left Outer Join [256DRO].[pur].[Suppliers] z On a.SupplierID=z.SupplierID
+	Where z.SupplierID Is Null and a.gln<>'' and substring(a.gln,1,3)<>'111'
+Set Identity_Insert [256DRO].[pur].[Suppliers] Off
+GO
+
+Update [256DRO].[pur].[Suppliers]
+	Set ATypeID=z.ATypeID
+	From [256DRO].[pur].[Suppliers] y,
+	(Select a.SupplierID,ATypeID=b.AgentID
+		From [256DRO].[pur].[Suppliers] a
+		Left Outer Join [ERPBosch].[Purchasing].[Suppliers] b On a.SupplierID=b.SupplierID
+		Where a.Gln<>'' and a.ATypeID=0 and b.AgentID>0) z
+	Where y.SupplierID=z.SupplierID
+GO
+
+Update [256DRO].[pur].[Receivings]
+	Set LogAgentID=z.LogAgentID
+	From [256DRO].[pur].[Receivings] y,
+	(Select ERPLogAgentID,LogAgentID
+		From [256SRV].[pur].[GLN]) z
+	Where y.LogAgentID=z.ERPLogAgentID
+GO
+
