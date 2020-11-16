@@ -134,3 +134,26 @@ GO
 Update [256DRO].[sal].[Customers] Set GLN='9992195600275',ATypeID=8 Where CustomerID=2188
 Update [256DRO].[sal].[Customers] Set GLN='9992195600213',ATypeID=8 Where CustomerID=2365
 GO
+
+
+
+Insert Into [256SRV].[sal].[GLN] (ERPLogAgentID,LogAgentID) Values (2570,1126)
+Insert Into [256SRV].[sal].[GLN] (ERPLogAgentID,LogAgentID) Values (2895,2896)
+Insert Into [256SRV].[sal].[GLN] (ERPLogAgentID,LogAgentID) Values (3094,1091)
+Update [256DRO].[sal].[Customers] Set Gln='9991277000002',ATypeID=3 Where CustomerID=2273
+Update [256DRO].[sal].[Customers] Set Gln='9990440790016',ATypeID=3 Where CustomerID=2857
+Update [256DRO].[sal].[Customers] Set Gln='9990535580003',ATypeID=3 Where CustomerID=3096
+Update [256DRO].[sal].[Customers] Set Gln='',ATypeID=0 Where CustomerID=2895
+Update [256DRO].[sal].[Customers] Set Gln='9990520010003',ATypeID=3 Where CustomerID=2903
+Update [256DRO].[sal].[Customers] Set Gln='9990400780002',ATypeID=3 Where CustomerID=3040
+Update [256DRO].[sal].[Customers] Set Gln='',ATypeID=0 Where CustomerID=3094  
+Update [256DRO].[sal].[Customers] Set Gln='',ATypeID=99 Where CustomerID In (3011,2871,2922,2939,3029,3043,3051,3052,3056,3085,1247,1634,2263,2326,2684,2715,2729,2783,2866,2805)
+GO
+
+Update [256DRO].[sal].[DispatchNotes]
+	Set LogAgentID=z.LogAgentID
+	From [256DRO].[sal].[DispatchNotes] y,
+	(Select ERPLogAgentID,LogAgentID
+		From [256SRV].[sal].[GLN]) z
+	Where y.LogAgentID=z.ERPLogAgentID
+GO
