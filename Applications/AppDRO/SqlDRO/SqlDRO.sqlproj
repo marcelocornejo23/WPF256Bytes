@@ -240,6 +240,8 @@
     <None Include="8-Stored Procedures\log\log.spCarriersDest.sql" />
     <None Include="0-Data Base\256DRO.Diagrams.sql" />
     <None Include="4-Triggers\snt\snt.trTransacInf.sql" />
+    <None Include="2-Tables\snt\snt.tbAgents.sql" />
+    <None Include="6-Views\snt\snt.vAgents.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

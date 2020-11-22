@@ -1,23 +1,6 @@
 ﻿Create Or Alter View [pur].[vLogAgents]
 As
-	Select LogAgentID=a.Supplierid,LogAgentName=a.name,a.active,a.enabled,
-		a.AddressStreet,a.AddressNumber,a.AddressFloor,
-		Address=rtrim(a.AddressStreet)+
-			case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+
-			case when a.AddressFloor=0 then '' else ' Piso '+
-			Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
-		a.AddressNote,a.CityID,a.PostalCode,
-		ProvCode=isnull(b.ProvCode,''),
-		ProvinceName=isnull(b.ProvinceName,''),
-		CityName=isnull(b.name,''),
-		CityPostalCode=isnull(b.PostalCode,''),
-		Vacations=case when VacationsDateIni is not null and VacationsDateEnd is not null
-			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),VacationsDateIni,112)
-			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),VacationsDateEnd,112)
-			then 1 else 0 end,a.Cuit,a.IvaID,
-			a.ATypeID,a.Gln,a.GlnActive,ATypeName=isnull(c.Name,'')
-		From [pur].[Suppliers] a
-		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
-		Left Outer Join [snt].[AgentTypes] c On a.ATypeID=c.ATypeID
-		Where a.ATypeID<>0
+	Select *
+		From [snt].[vAgents] a
+		Where a.Compras=1
 GO
