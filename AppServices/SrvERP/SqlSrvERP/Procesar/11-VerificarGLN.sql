@@ -63,17 +63,37 @@ Order By a.LogAgentID
 
 --VERIFICACION GLN COMPROBANTES INGRESOS
 Select Distinct a.DocID,a.LogAgentID,b.cuit,b.Gln,b.LogAgentName,c.gln_origen,c.cuit_origen,
-		d.LogAgentID,d.LogAgentName,e.SupplierID,e.Name,f.LogAgentID
-		,[256SRV].[pur].[ufnGetLogAgentID](f.LogAgentID)
+		d.LogAgentID,d.LogAgentName,d.gln
 From [256DRO].[pur].[Receivings] a
 Left Outer Join [256DRO].[pur].[vLogAgents] b On a.LogAgentID=b.LogAgentID
 Left Outer Join [256DRO].[snt].[TransacInf] c On a.DocTyp=c.Doc
 	and a.DocID=c.DocID and c.State='' and c.ErrMsg=''
 Left Outer Join [256DRO].[pur].[vLogAgents] d On c.gln_origen=d.gln
-Left Outer Join [ERPBosch].[Purchasing].[Suppliers] e On c.gln_origen=e.gln
-Left Outer Join [ERPBosch].[Purchasing].[Receivings] f On a.DocID=f.DocNo
 Where c.DocID is not null and a.docid<>1662
 	and b.gln<>c.gln_origen
+Order By b.gln
+GO
+
+Update [256DRO].[pur].[Receivings] Set LogAgentID=884 Where LogAgentID<>884 
+	and DocID in (1805,2183,1981,1963,1772,1803,1829,1860,1909,2128,1932,2265)
+Update [256DRO].[pur].[Receivings] Set LogAgentID=882 Where LogAgentID<>882 
+	and DocID in (2054,1138,1967,1267,1176,1907,2165,1959,2306,1425,2116,1820,2223,940,1974,2202,1747,1289,1423,1734,2201,2090,1906,827,345,1672)
+Update [256DRO].[pur].[Receivings] Set LogAgentID=881 Where LogAgentID<>881 and DocID in (1718)
+Update [256DRO].[pur].[Receivings] Set LogAgentID=883 Where LogAgentID<>883 and DocID in (2027,2041,2282,2091,1913,2237)
+Update [256DRO].[pur].[Receivings] Set LogAgentID=805 Where LogAgentID<>805 and DocID in (2124)
+Update [256DRO].[pur].[Receivings] Set LogAgentID=858 Where LogAgentID<>858 and DocID in (111,137,113,102)
+GO
+
+--VERIFICACION GLN COMPROBANTES REMITOS
+Select Distinct a.DocID,a.LogAgentID,b.cuit,b.Gln,b.LogAgentName,c.gln_destino,c.cuit_destino,
+		d.LogAgentID,d.LogAgentName,d.gln
+From [256DRO].[sal].[DispatchNotes] a
+Left Outer Join [256DRO].[sal].[vLogAgents] b On a.LogAgentID=b.LogAgentID
+Left Outer Join [256DRO].[snt].[TransacInf] c On a.DocTyp=c.Doc
+	and a.DocID=c.DocID and c.State='' and c.ErrMsg=''
+Left Outer Join [256DRO].[sal].[vLogAgents] d On c.gln_destino=d.gln
+Where c.DocID is not null 
+	and b.gln<>c.gln_destino
 Order By b.gln
 GO
 

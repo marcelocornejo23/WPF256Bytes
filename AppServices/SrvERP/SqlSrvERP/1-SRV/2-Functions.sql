@@ -70,24 +70,56 @@ Begin
 End
 GO
 
-Create Or Alter Function [pur].[ufnGetLogAgentID](@ERPLogAgentID int)
-Returns Int
+Create Or Alter Function [pur].[ufnGetLogAgent]
+(
+	@Doc char(2)
+)
+Returns Table
 As
-Begin
-	Declare @RetVal int
-	Select @RetVal=LogAgentID From [pur].[GLN] 
-		Where ERPLogAgentID=@ERPLogAgentID
-	Return isnull(@RetVal,@ERPLogAgentID) 
-End
+Return
+(
+	Select a.DocID,LogAgentID=isnull(q.AgentID,case when a.LogAgentID=0 then 0 else 99999 end)
+		From [ERPBosch].[Purchasing].[Receivings] a
+		Left Outer Join [256SRV].[pur].[GLN] w On a.LogAgentID=w.ERPLogAgentID
+		Left Outer Join [ERPBosch].[Purchasing].[Suppliers] b On 
+			isnull(w.LogAgentID,a.LogAgentID)=b.SupplierID
+		Left Outer Join (Select Distinct Doc,DocID,GLN=case when Doc in ('IC','DV') 
+			then Gln_Origen else GLN_Destino end From [MTSBosch].[Trace].[AnmatTransc] 
+			Where State='' and ErrMsg='' and TransNo>0) c On c.Doc=@Doc and a.DocID=c.DocID
+		Left Outer Join [256DRO].[snt].[Agents] x On case when c.gln is not null 
+			then c.gln when b.gln<>'' then b.gln else 'XX' end=x.gln
+		Left Outer Join (Select Cuit,AgentID,row_number() over 
+			(partition by Cuit order by cuit,agentid) as rn From [256DRO].[snt].[Agents]) as y 
+			On b.cuit=y.cuit and (b.gln='' or substring(b.gln,1,2)='11')
+		Left Outer Join [256DRO].[snt].[Agents] q On q.agentid=
+			case when x.agentid is not null then x.agentid else y.agentid end
+		Where (y.rn is null or y.rn=1)
+)
 GO
 
-Create Or Alter Function [sal].[ufnGetLogAgentID](@ERPLogAgentID int)
-Returns Int
+Create Or Alter Function [sal].[ufnGetLogAgent]
+(
+	@Doc char(2)
+)
+Returns Table
 As
-Begin
-	Declare @RetVal int
-	Select @RetVal=LogAgentID From [sal].[GLN] 
-		Where ERPLogAgentID=@ERPLogAgentID
-	Return isnull(@RetVal,@ERPLogAgentID) 
-End
+Return
+(
+	Select a.DocID,LogAgentID=isnull(q.AgentID,case when a.LogAgentID=0 then 0 else 99999 end)
+		From [ERPBosch].[Sales].[Remits] a
+		Left Outer Join [256SRV].[sal].[GLN] w On a.LogAgentID=w.ERPLogAgentID
+		Left Outer Join [ERPBosch].[Sales].[Customers] b On 
+			isnull(w.LogAgentID,a.LogAgentID)=b.CustomerID
+		Left Outer Join (Select Distinct Doc,DocID,GLN=case when Doc in ('IC','DV') 
+			then Gln_Origen else GLN_Destino end From [MTSBosch].[Trace].[AnmatTransc] 
+			Where State='' and ErrMsg='' and TransNo>0) c On c.Doc=@Doc and a.DocID=c.DocID
+		Left Outer Join [256DRO].[snt].[Agents] x On case when c.gln is not null 
+			then c.gln else b.gln end=x.gln
+		Left Outer Join (Select Cuit,AgentID,row_number() over 
+			(partition by Cuit order by cuit,agentid) as rn From [256DRO].[snt].[Agents]) as y 
+			On b.cuit=y.cuit and (b.gln='' or substring(b.gln,1,2)='11')
+		Left Outer Join [256DRO].[snt].[Agents] q On q.agentid=
+			case when x.agentid is not null then x.agentid else y.agentid end
+		Where (y.rn is null or y.rn=1)
+)
 GO

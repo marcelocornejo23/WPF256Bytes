@@ -1,4 +1,7 @@
-﻿Create Or Alter Procedure [sal].[uspUpdFromErpOrders]
+﻿Use [256SRV]
+GO
+
+Create Or Alter Procedure [sal].[uspUpdFromErpOrders]
 (
 	@UserLog varchar(20)
 )
@@ -16,17 +19,58 @@ Begin
 					Note,PurchaseOrder,DeliveryPayment,DesID,
 					PayTypeID,DaysDue,PayMethID,Priority,ColdType,CarrierID,
 					PrepType,PrepMan,ResID,WorkID,CreDate,CreUser)
-				Select a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
+				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
 					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
-					LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](a.LogAgentID),
+					LogAgentID=isnull(y.LogAgentID,88888),
 					a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
 					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser
 					From [ERPBosch].[Sales].[Orders] a
+					Left Outer Join (Select OrdID,DocID,row_number() over 
+						(partition by OrdID order by OrdID,DocID) as rn 
+						From [ERPBosch].[Sales].[RemitDetails]) as b 
+						 On a.DocID=b.OrdID and b.rn=1
+					Left Outer Join [256SRV].[sal].[vLogAgentRV] y On b.DocID=y.DocID
 					Left Outer Join [256DRO].[sal].[Orders] z On a.DocID=z.DocID
-					Where z.DocID Is Null 
+					Where b.DocID is not null and z.DocID Is Null 
+				Union
+				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
+					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
+					LogAgentID=isnull(y.LogAgentID,88888),
+					a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
+					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
+					ColdType=a.coltype,
+					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser
+					From [ERPBosch].[Sales].[Orders] a
+					Left Outer Join (Select OrdID,DocID,row_number() over 
+						(partition by OrdID order by OrdID,DocID) as rn 
+						From [ERPBosch].[Sales].[RemitDetails]) as b 
+						 On a.DocID=b.OrdID and b.rn=1
+					Left Outer Join (Select OrdID,DocID,row_number() over 
+						(partition by OrdID order by OrdID,DocID) as rn 
+						From [ERPBosch].[Sales].[InvoiceDetails]) as c 
+						 On a.DocID=c.OrdID and c.rn=1
+					Left Outer Join [256SRV].[sal].[vLogAgentFV] y On c.DocID=y.DocID
+					Left Outer Join [256DRO].[sal].[Orders] z On a.DocID=z.DocID
+					Where b.DocID is null and c.DocID is not null and z.DocID Is Null 
+				Union
+				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
+					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
+					LogAgentID=isnull(y.LogAgentID,88888),
+					a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
+					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
+					ColdType=a.coltype,
+					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser
+					From [ERPBosch].[Sales].[Orders] a
+					Left Outer Join [ERPBosch].[Sales].[RemitDetails] b On a.DocID=b.OrdID
+					Left Outer Join [ERPBosch].[Sales].[InvoiceDetails] c On a.DocID=c.OrdID
+					Left Outer Join [256SRV].[sal].[vLogAgentPV] y On a.DocID=y.DocID
+					Left Outer Join [256DRO].[sal].[Orders] z On a.DocID=z.DocID
+					Where b.DocID is null and c.DocID is null and z.DocID Is Null 
 			Set Identity_Insert [256DRO].[sal].[Orders] Off
 			Insert Into [256DRO].[sal].[OrdersDetail]
 				(DocID,ProductID,ExpDate,Item,QtyOrd,

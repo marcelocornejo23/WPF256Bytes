@@ -1,4 +1,7 @@
-﻿Create Or Alter Procedure [sal].[uspUpdFromErpDispatchInvoices]
+﻿Use [256SRV]
+GO
+
+Create Or Alter Procedure [sal].[uspUpdFromErpDispatchInvoices]
 (
 	@UserLog varchar(20)
 )
@@ -18,7 +21,7 @@ Begin
 					b.DocDate,b.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=b.DocType,
 					a.DocPto,a.DocNum,b.Trans,b.CustomerID,
 					b.CustomerID,b.CustPayID,b.PayTypeID,PayMethID=1,WorkID=b.JobID,b.StockID,
-					EventTypeID=1,LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](b.LogAgentID),
+					EventTypeID=1,LogAgentID=isnull(y.LogAgentID,88888),
 					b.Cai,b.CaiExp,
 					Note='INFORMADO AL SNT FC '+Right('00'+Convert(varchar(2),b.SucNo),2)+
 						'-'+Right('00000000'+Convert(varchar(8),b.DocNo),8),
@@ -31,6 +34,7 @@ Begin
 						over (partition by DocID Order By a.DocID,a.UpdDate Desc) as rn
 						From [ERPBosch].[Products].[StockItems] a Where a.Doc='FV') as w 
 							On b.DocID=w.DocID
+					Left Outer Join [256SRV].[sal].[vLogAgentFV] y On b.DocID=y.DocID
 					Left Outer Join [256DRO].[sal].[DispatchNotes] z On a.DocPto=z.DocPto
 						and a.DocNum=z.DocNum 
 					Where z.DocID is null

@@ -26,11 +26,12 @@ Begin
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					LaboratoryID=0,Priority=3,CarrierID=0,EventTypeID=2,
-					LogAgentID=[256SRV].[pur].[ufnGetLogAgentID](a.LogAgentID),
+					LogAgentID=isnull(y.LogAgentID,88888),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
 					From [ERPBosch].[Purchasing].[Receivings] a
+					Left Outer Join [256SRV].[pur].[vLogAgentIC] y On a.DocID=y.DocID
 					Left Outer Join [256DRO].[pur].[Receivings] z On a.DocNo=z.DocID
 					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
 						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
@@ -53,7 +54,7 @@ Begin
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					c.LaboratoryID,Priority=3,CarrierID=0,EventTypeID=2,
-					LogAgentID=[256SRV].[pur].[ufnGetLogAgentID](a.LogAgentID),
+					LogAgentID=isnull(y.LogAgentID,88888),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
@@ -64,6 +65,7 @@ Begin
 						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
 						From [ERPBosch].[Products].[StockItems] a Where a.Doc='IC') as w 
 							On a.DocID=w.DocID
+					Left Outer Join [256SRV].[pur].[vLogAgentIC] y On a.DocID=y.DocID
 					Left Outer Join [256DRO].[pur].[Receivings] z On a.DocNo=z.DocID
 					Where z.DocID is null and a.DocID not In (select z.docid
 								from (Select a.DocID,c.LaboratoryID
@@ -77,7 +79,7 @@ Begin
 						and (w.rn=1 or w.rn is null)
 					Group By a.DocNo,a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
 						a.StockID,a.DocDate,a.SupplierID,a.SuppInvID,
-						c.LaboratoryID,a.LogAgentID,a.EventID,
+						c.LaboratoryID,y.LogAgentID,a.EventID,
 						a.Note,a.State,a.AnnCauseID,a.AnnNote,a.AnnUser,a.AnnDate,
 						a.AppUser,a.AppDate,a.UpdDate,a.UpdUser,a.UpdDate,a.UpdUser,w.UpdDate
 			Set Identity_Insert [256DRO].[pur].[Receivings] Off
@@ -148,7 +150,7 @@ Begin
 						and a.DocID=c.DocID and b.ProductID=c.ProductID and b.BatchID=c.BatchID
 					Left Outer Join [ERPBosch].[Products].[Products] d On b.ProductID=d.ProductID
 					Left Outer Join [256DRO].[pur].[ReceivingsDetail] z On a.DocNo=z.DocID
-						and b.ProductID=z.ProductID and b.BatchID=z.BatchID
+						and [256SRV].[erp].[ufnGetProductID](b.ProductID)=z.ProductID and b.BatchID=z.BatchID
 					Where z.DocID is null
 					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,b.Printed,
 						c.Anmat,d.InfAnmat,a.upddate
@@ -202,6 +204,3 @@ Begin
 End
 Return @Flag
 GO
-
-
-

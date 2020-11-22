@@ -1,4 +1,7 @@
-﻿Create Or Alter Procedure [pur].[uspUpdFromErpPurDevolutions]
+﻿Use [256SRV]
+GO
+
+Create Or Alter Procedure [pur].[uspUpdFromErpPurDevolutions]
 (
 	@UserLog varchar(20)
 )
@@ -15,11 +18,11 @@ Begin
 					SupplierID,LogAgentID,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,
 					ShipID,ShipDate,Cai,Note,CreUser,CreDate)
-				Select DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,
+				Select Distinct DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,
 					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),a.DocDate,
 					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
-					LogAgentID=[256SRV].[pur].[ufnGetLogAgentID](a.LogAgentID),
+					LogAgentID=isnull(y.LogAgentID,88888),
 					Priority=3,
 					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
 					ColdType=case when a.Cold=0 then 1 else 2 end,LargeVolumes=0,
@@ -29,6 +32,7 @@ Begin
 					From [ERPBosch].[Purchasing].[Devolutions] a
 					Left Outer Join [256DRO].[log].[Shipments] b On a.ShipID=b.ERPShipID
 						and [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
+					Left Outer Join [256SRV].[pur].[vLogAgentDC] y On a.DocID=y.DocID
 					Left Outer Join [256DRO].[pur].[Devolutions] z On a.DocNo=z.DocID
 					Where z.DocID is null
 			Set Identity_Insert [256DRO].[pur].[Devolutions] Off

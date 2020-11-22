@@ -1,4 +1,7 @@
-﻿Create Or Alter Procedure [sal].[uspUpdFromErpInvoices]
+﻿Use [256SRV]
+GO
+
+Create Or Alter Procedure [sal].[uspUpdFromErpInvoices]
 (
 	@UserLog varchar(20)
 )
@@ -49,7 +52,7 @@ Begin
 				Select Distinct --304
 					z.DocID,b.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=b.DocType,
 					WorkID=b.JobID,b.StockID,EventTypeID=1,
-					LogAgentID=[256SRV].[sal].[ufnGetLogAgentID](b.LogAgentID),
+					LogAgentID=isnull(y.LogAgentID,88888),
 					DocLet='C',b.Doc,DocPto=b.SucNo,DocNum=b.DocNo,CbteTipo=11,b.Trans,
 					b.CustomerID,b.CustPayID,b.DocDate,DueDate=b.DocDate,FinDate=b.DocDate,
 					DiscDue=0,DiscFin=0,b.PayTypeID,PayMethID=1,DaysVal=0,
@@ -78,6 +81,7 @@ Begin
 						over (partition by DocID Order By a.DocID,a.UpdDate Desc) as rn
 						From [ERPBosch].[Products].[StockItems] a Where a.Doc='FV') as w 
 							On a.DocID=w.DocID
+					Left Outer Join [256SRV].[sal].[vLogAgentFV] y On a.DocID=y.DocID
 					Where a.Doc='FV' and a.DocID=b.DocID and a.State<>'A' and a.ErrMsg=''
 						and b.DocID is not null
 						and c.DocID is null and d.DocID is not null 

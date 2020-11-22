@@ -39,7 +39,7 @@ namespace SrvERP
                 #endregion
 
                 Errors += UpdLogistica();
-
+                                
 
                 #region Notificar Log Sin Novedades
                 SrvLog.Msg = String.IsNullOrEmpty(Errors) ? Result : "PROCESO EJECUTADO CON ERRORES" + Environment.NewLine + Environment.NewLine + Errors;
