@@ -103,7 +103,6 @@
     <Folder Include="6-Views\snt\snt" />
     <Folder Include="6-Views\snt\erp" />
     <Folder Include="7-Functions\snt\erp" />
-    <Folder Include="8-Stored Procedures\snt\snt" />
     <Folder Include="8-Stored Procedures\snt\erp" />
     <Folder Include="7-Functions\sal" />
     <Folder Include="7-Functions\pro" />
@@ -277,7 +276,6 @@
     <None Include="8-Stored Procedures\pur\pur.spOrders.sql" />
     <None Include="8-Stored Procedures\pur\pur.spFacTypes.sql" />
     <None Include="8-Stored Procedures\pur\pur.spLaboratoriesSupp.sql" />
-    <None Include="8-Stored Procedures\pur\pur.spLogAgentSupp.sql" />
     <None Include="8-Stored Procedures\pur\pur.spSuppliers.sql" />
     <None Include="2-Tables\pur\pur.tbDevOrderTypes.sql" />
     <None Include="2-Tables\pur\pur.tbFacTypes.sql" />
@@ -415,9 +413,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sal\sal.spFacTypes.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="8-Stored Procedures\sal\sal.spLogAgentCust.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sal\sal.spSalesManagers.sql" />
@@ -908,5 +903,14 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="7-Functions\snt\snt.fnGetSNT.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\snt\snt.spAgents.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\sal\sal.spAgentsCust.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pur\pur.spAgentsSupp.sql" />
   </ItemGroup>
 </Project>
