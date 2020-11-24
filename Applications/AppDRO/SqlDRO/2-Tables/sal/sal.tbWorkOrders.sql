@@ -9,7 +9,7 @@ CREATE TABLE [sal].[WorkOrders](
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
 	[FacItemID] [gen].[FacItemID] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
-    [LogAgentID] [sal].[CustomerID] NOT NULL,	
+    [AgentID] [snt].[AgentID] NOT NULL ,	
 	[PrepType] [gen].[PrepType] NOT NULL,
 	[Fragile] [pro].[Fragile] NOT NULL,
 	[ShipTypeID] [log].[ShipTypeID] NOT NULL DEFAULT(1),

@@ -74,7 +74,7 @@ namespace AppDRO
             //                {
             //                    if (PackCode == obj.PackagesBoxCod[i].PackCode.ToString())
             //                    {
-            //                        string LogAgentName = obj.PackagesBoxCod[i].LogAgentName;
+            //                        string AgentName = obj.PackagesBoxCod[i].AgentName;
             //                        obj.PackagesBoxCod.RemoveAt(i);
             //                        for (int j = 0; j < obj.PackagesDetail.Count; j++)
             //                        {
@@ -86,7 +86,7 @@ namespace AppDRO
             //                            }
             //                        }
             //                        dtgPackagesReEnt.ValidErrorMsg = "";
-            //                        obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].LogAgentName = LogAgentName;
+            //                        obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].AgentName = AgentName;
             //                        obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].IsLocked = true;
             //                        break;
             //                    }
@@ -120,7 +120,7 @@ namespace AppDRO
             //                    {
             //                        if (PackCode == obj.PackagesBoxCod[i].PackCode.ToString())
             //                        {
-            //                            string LogAgentName = obj.PackagesBoxCod[i].LogAgentName;
+            //                            string AgentName = obj.PackagesBoxCod[i].AgentName;
             //                            obj.PackagesBoxCod.RemoveAt(i);
             //                            for (int j = 0; j < obj.PackagesDetail.Count; j++)
             //                            {
@@ -132,7 +132,7 @@ namespace AppDRO
             //                                }
             //                            }
             //                            dtgPackagesReEnt.ValidErrorMsg = "";
-            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].LogAgentName = LogAgentName;
+            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].AgentName = AgentName;
             //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].IsLocked = true;
             //                            break;
             //                        }
@@ -164,7 +164,7 @@ namespace AppDRO
             //                    {
             //                        if (PackCode == obj.PackagesBoxCod[i].PackCode.ToString())
             //                        {
-            //                            string LogAgentName = obj.PackagesBoxCod[i].LogAgentName;
+            //                            string AgentName = obj.PackagesBoxCod[i].AgentName;
             //                            obj.PackagesBoxCod.RemoveAt(i);
             //                            for (int j = 0; j < obj.PackagesDetail.Count; j++)
             //                            {
@@ -176,7 +176,7 @@ namespace AppDRO
             //                                }
             //                            }
             //                            dtgPackagesReEnt.ValidErrorMsg = "";
-            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].LogAgentName = LogAgentName;
+            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].AgentName = AgentName;
             //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].IsLocked = true;
             //                            break;
             //                        }

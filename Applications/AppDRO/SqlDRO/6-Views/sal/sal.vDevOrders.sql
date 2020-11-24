@@ -10,7 +10,7 @@ As
 		CityName=isnull(c.name,''),	DocLet=a.DevLet,
 		DocPto=case when a.DevLet='R' then d.DocPto else e.DocPto end,
 		DocNum=case when a.DevLet='R' then d.DocPto else e.DocNum end,
-		LogAgentID=case when a.DevLet='R' then d.LogAgentID else e.LogAgentID end
+		AgentID=case when a.DevLet='R' then d.AgentID else e.AgentID end
 		From [sal].[DevOrders] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID

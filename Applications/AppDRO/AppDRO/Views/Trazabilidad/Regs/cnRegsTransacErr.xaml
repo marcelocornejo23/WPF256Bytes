@@ -67,10 +67,10 @@
                         <DataGridTextColumn Binding="{Binding n_factura}" 
                             Header="FACTURA" Width="80" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <DataGridTextColumn Binding="{Binding LogAgentID, StringFormat={}{0:00000}}" 
+                        <DataGridTextColumn Binding="{Binding AgentID, StringFormat={}{0:00000}}" 
                             Header="ID" Width="40"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <DataGridTextColumn Binding="{Binding LogAgentName}" 
+                        <DataGridTextColumn Binding="{Binding AgentName}" 
                             Header="AGENTE LOGISTICO" Width="215" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
                     </DataGrid.Columns>
@@ -107,15 +107,15 @@
             <cc:ccPopupExpander Grid.Column="0" x:Name="Customers" 
                 IsEntity="True" Height="75" InitEnabled="True" 
                 BarTitle="    A G E N T E  L O G I S T I C O  V E N T A S"   
-                CntMain="AppDRO.cnEntSLogAgentReg,AppDRO"     
-                CntChild="AppDRO.cnEntSLogAgentDet,AppDRO"   
+                CntMain="AppDRO.cnEntSAgentReg,AppDRO"     
+                CntChild="AppDRO.cnEntSAgentDet,AppDRO"   
                 Visibility="Visible"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander Grid.Column="0" x:Name="Suppliers" 
                 IsEntity="True" Height="75" InitEnabled="True" 
                 BarTitle="    A G E N T E  L O G I S T I C O  C O M P R A S"   
-                CntMain="AppDRO.cnEntPLogAgentReg,AppDRO"     
-                CntChild="AppDRO.cnEntPLogAgentDet,AppDRO" 
+                CntMain="AppDRO.cnEntPAgentReg,AppDRO"     
+                CntChild="AppDRO.cnEntPAgentDet,AppDRO" 
                 Visibility="Collapsed"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander Grid.Column="0" x:Name="Products" 

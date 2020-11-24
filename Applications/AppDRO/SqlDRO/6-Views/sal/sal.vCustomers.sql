@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [sal].[vCustomersBase]
 As
-	Select a.Customerid,a.Name,a.Active,a.CustTypeid,a.ATypeID,
+	Select a.Customerid,a.Name,a.Active,a.CustTypeid,
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		InvTypeID=isnull(z.InvTypeID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysDue=isnull(z.DaysDue,0),
@@ -30,16 +30,11 @@ As
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
-		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,a.OwnChecks,a.FCE,
+		a.email,a.phone,a.fax,a.contact,a.note,a.OwnChecks,a.FCE,
 		a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,GenDaysTol=e.DaysTol,
 		a.upduser,a.upddate,a.creuser,a.credate,
-		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
-			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),a.VacationsDateIni,112)
-			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),a.VacationsDateEnd,112)
-			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
 		a.NoteInv,a.CustPayID,CustPayName=isnull(c.Name,''),
-		a.InvProd,a.NoteDel,
-		a.ATypeID,a.Gln,a.GlnActive,a.SManagerID,a.AManagerID,
+		a.InvProd,a.SManagerID,a.AManagerID,
 		InvTypeID=isnull(z.InvTypeID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),
@@ -66,3 +61,4 @@ As
 		Left Outer Join [sal].[vFacTypesEnt] z On y.EntityID=z.EntityID 
 			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
 GO
+

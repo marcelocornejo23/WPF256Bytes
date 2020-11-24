@@ -1,7 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vStockMovProdB' and type='v')
-	DROP VIEW [sto].[vStockMovProdB]
-GO
-Create Or Alter View [sto].[vStockMovProdB]
+﻿Create Or Alter View [sto].[vStockMovProdB]
 As
 	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
@@ -61,25 +58,25 @@ As
 		when a.Doc='ID' then dm.EntityName
 		when a.Doc='RD' then dn.EntityName
 		else '' end,
-	LogAgentID=case 
-		when a.Doc='IC' then dk.LogAgentID
-		when a.Doc='RV' then do.LogAgentID
-		when a.Doc='FV' then dp.LogAgentID
-		when a.Doc='DC' then di.LogAgentID
-		when a.Doc='OD' then dj.LogAgentID
-		when a.Doc='DV' then dl.LogAgentID
-		when a.Doc='ID' then dm.LogAgentID
-		when a.Doc='RD' then dn.LogAgentID
+	AgentID=case 
+		when a.Doc='IC' then dk.AgentID
+		when a.Doc='RV' then do.AgentID
+		when a.Doc='FV' then dp.AgentID
+		when a.Doc='DC' then di.AgentID
+		when a.Doc='OD' then dj.AgentID
+		when a.Doc='DV' then dl.AgentID
+		when a.Doc='ID' then dm.AgentID
+		when a.Doc='RD' then dn.AgentID
 		else 0 end,
-	LogAgentName=case 
-		when a.Doc='IC' then dk.LogAgentName
-		when a.Doc='RV' then do.LogAgentName
-		when a.Doc='FV' then dp.LogAgentName
-		when a.Doc='DC' then di.LogAgentName
-		when a.Doc='OD' then dj.LogAgentName
-		when a.Doc='DV' then dl.LogAgentName
-		when a.Doc='ID' then dm.LogAgentName
-		when a.Doc='RD' then dn.LogAgentName
+	AgentName=case 
+		when a.Doc='IC' then dk.AgentName
+		when a.Doc='RV' then do.AgentName
+		when a.Doc='FV' then dp.AgentName
+		when a.Doc='DC' then di.AgentName
+		when a.Doc='OD' then dj.AgentName
+		when a.Doc='DV' then dl.AgentName
+		when a.Doc='ID' then dm.AgentName
+		when a.Doc='RD' then dn.AgentName
 		else '' end,
 	UpdUser=case 
 		when a.Doc='IC' then dk.UpdUser
@@ -130,20 +127,15 @@ As
 			dl.EntityID,dm.EntityID,dn.EntityID,
 		dk.EntityName,do.EntityName,dp.EntityName,di.EntityName,
 			dj.EntityName,dl.EntityName,dm.EntityName,dn.EntityName,
-		dk.LogAgentID,do.LogAgentID,dp.LogAgentID,di.LogAgentID,dj.LogAgentID,
-			dl.LogAgentID,dm.LogAgentID,dn.LogAgentID,
-		dk.LogAgentName,do.LogAgentName,dp.LogAgentName,di.LogAgentName,
-			dj.LogAgentName,dl.LogAgentName,dm.LogAgentName,dn.LogAgentName,
+		dk.AgentID,do.AgentID,dp.AgentID,di.AgentID,dj.AgentID,
+			dl.AgentID,dm.AgentID,dn.AgentID,
+		dk.AgentName,do.AgentName,dp.AgentName,di.AgentName,
+			dj.AgentName,dl.AgentName,dm.AgentName,dn.AgentName,
 		dk.UpdUser,do.UpdUser,dp.UpdUser,di.UpdUser,dj.UpdUser,dl.UpdUser,
 		dm.UpdUser,dn.UpdUser,da.UpdUser,db.UpdUser,dc.UpdUser,dd.UpdUser,
 		de.UpdUser,df.UpdUser,dg.UpdUser,dh.UpdUser
 GO
 
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspRepStockMovProdB]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspRepStockMovProdB]
-GO
 Create Or Alter Procedure [sto].[uspRepStockMovProdB]
 (
 	@ProductID int,@BatchID int,@StockID int,
@@ -158,7 +150,7 @@ Begin
 		Select UpdDate,Doc,DocID,StockID,WarehID,StockName,WarehName,
 			ProductID,BatchID,ProductName,Detail,BatchName,ExpDate,
 			Quantity,DocLet,DocTip,DocPto,DocNum,
-			EntityID,EntityName,LogAgentID,LogAgentName,UpdUser
+			EntityID,EntityName,AgentID,AgentName,UpdUser
 			From [sto].[vStockMovProdB]
 			Where StockID=@StockID
 				and UpdDate>=@DateIni and UpdDate<dateadd(dd,1,@DateEnd)

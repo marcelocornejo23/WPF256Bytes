@@ -71,7 +71,7 @@ namespace AppDRO
             for (int i = 0; i < obj.PackagesDetail.Count; i++)
             {
                 if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                    RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                    RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].AgentName + Environment.NewLine;
             }
             if (RetVal != "")
                 RetVal = "LOS SIGUIENTES ENVIOS TIENEN REINGRESOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
@@ -120,7 +120,7 @@ namespace AppDRO
                     }
                     else
                     {
-                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].LogAgentName = PackBox.LogAgentName;
+                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].AgentName = PackBox.AgentName;
                         obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].IsLocked = true;
                         if (PackBox.ShipID==0)
                         {
@@ -152,7 +152,7 @@ namespace AppDRO
                                     BoxDes = PackBox.BoxDes,
                                     ColdType = PackBox.ColdType,
                                     EntityName = PackBox.EntityName,
-                                    LogAgentName = PackBox.LogAgentName,
+                                    AgentName = PackBox.AgentName,
                                     ProvCode = PackBox.ProvCode,
                                     CityName = PackBox.CityName,
                                     Priority = PackBox.Priority,
@@ -170,7 +170,7 @@ namespace AppDRO
                         obj.PackagesReEnt.Add(new EdlDRO.dgPackRen()
                         {
                             PackCode = PackCode,
-                            LogAgentName = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
+                            AgentName = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
                             Note = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, "")
                         });
                     }

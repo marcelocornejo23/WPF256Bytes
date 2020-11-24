@@ -7,21 +7,21 @@ using System.Data.SqlClient;
 
 namespace BrlDRO
 {
-    public class brSLogAgents
+    public class brSAgents
     {
         #region GetList
-        public List<EdlDRO.enSLogAgent> GetList(string SearchText, bool SearchByID, string UserLog)
+        public List<EdlDRO.enSAgent> GetList(string SearchText, bool SearchByID, string UserLog)
         {
-            List<EdlDRO.enSLogAgent> oEntities = new List<EdlDRO.enSLogAgent>();
+            List<EdlDRO.enSAgent> oEntities = new List<EdlDRO.enSAgent>();
             try
             {
-                DalDRO.daSLogAgents oDal = new DalDRO.daSLogAgents();
+                DalDRO.daSAgents oDal = new DalDRO.daSAgents();
                 DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enSLogAgent oEntity = new EdlDRO.enSLogAgent();
-                    oEntity.LogAgentID = Convert.ToInt32(dr["LogAgentID"].ToString());
-                    oEntity.Name = dr["LogAgentName"].ToString().Trim();
+                    EdlDRO.enSAgent oEntity = new EdlDRO.enSAgent();
+                    oEntity.AgentID = Convert.ToInt32(dr["AgentID"].ToString());
+                    oEntity.Name = dr["AgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
@@ -46,21 +46,21 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brLogAgentCust
+    public class brAgentsCust
     {
         #region GetList
-        public List<EdlDRO.enSLogAgent> GetList(int EntityID, string UserLog)
+        public List<EdlDRO.enSAgent> GetList(int EntityID, string UserLog)
         {
-            List<EdlDRO.enSLogAgent> oEntities = new List<EdlDRO.enSLogAgent>();
+            List<EdlDRO.enSAgent> oEntities = new List<EdlDRO.enSAgent>();
             try
             {
-                DalDRO.daLogAgentCust oDal = new DalDRO.daLogAgentCust();
+                DalDRO.daAgentsCust oDal = new DalDRO.daAgentsCust();
                 DataTable dt = oDal.GetList(EntityID,UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enSLogAgent oEntity = new EdlDRO.enSLogAgent();
-                    oEntity.LogAgentID = Convert.ToInt32(dr["LogAgentID"].ToString());
-                    oEntity.Name = dr["LogAgentName"].ToString().Trim();
+                    EdlDRO.enSAgent oEntity = new EdlDRO.enSAgent();
+                    oEntity.AgentID = Convert.ToInt32(dr["AgentID"].ToString());
+                    oEntity.Name = dr["AgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
@@ -84,26 +84,26 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brDocSLogAgents: Brl256.brDocEnt
+    public class brDocSAgents: Brl256.brDocEnt
     {
-        public brDocSLogAgents()
+        public brDocSAgents()
         {
-            _oDal = new DalDRO.daDocSLogAgents();
+            _oDal = new DalDRO.daDocSAgents();
         }
 
         #region GetData
         public override Edl256.cmBaseINPC GetData(string Id, string UserLog)
         {
-            EdlDRO.cmSLogAgent oEntity = new EdlDRO.cmSLogAgent();
+            EdlDRO.cmSAgent oEntity = new EdlDRO.cmSAgent();
             try
             {
-                string Condition = "LogAgentID=" + Id;
+                string Condition = "AgentID=" + Id;
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 DataRow dr = dt.Rows[0];
                 if (dr != null)
                 {
-                    oEntity.LogAgentID = Convert.ToInt32(dr["LogAgentID"].ToString());
-                    oEntity.Name = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentID = Convert.ToInt32(dr["AgentID"].ToString());
+                    oEntity.Name = dr["AgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();

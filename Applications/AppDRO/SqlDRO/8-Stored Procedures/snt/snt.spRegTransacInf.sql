@@ -10,7 +10,7 @@ Begin
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'IC') a
 			Left Outer Join [snt].[vReceivings] b On a.DocTypID=b.DocID
@@ -35,7 +35,7 @@ Begin
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'RV') a
 			Left Outer Join [snt].[vDispatchNotes] b On a.DocTypID=b.DocID
@@ -60,7 +60,7 @@ Begin
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'FV') a
 			Left Outer Join [snt].[vInvoices] b On a.DocTypID=b.DocID
@@ -85,7 +85,7 @@ Begin
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DC') a
 			Left Outer Join [snt].[vPDevolutions] b On a.DocTypID=b.DocID
@@ -110,7 +110,7 @@ Begin
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'ID') a
 			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
@@ -135,7 +135,7 @@ Begin
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DE') a
 			Left Outer Join [snt].[vDestructions] b On a.DocTypID=b.DocID
@@ -160,7 +160,7 @@ Begin
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
 			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.LogAgentID,b.LogAgentName,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'PE') a
 			Left Outer Join [snt].[vLosses] b On a.DocTypID=b.DocID

@@ -1,16 +1,8 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetTransacErr]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetTransacErr]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspUpdTransacErr]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspUpdTransacErr]
-GO
-
-Create Or Alter Procedure [snt].[uspGetTransacErr]
+﻿Create Or Alter Procedure [snt].[uspGetTransacErr]
 (
 	@State char(1),
 	@Doc char(2),@DocPto int,@DocNum int,
-	@SLogAgentID int,@PLogAgentID int,
+	@SAgentID int,@PAgentID int,
 	@ProductID int,@SerialID int,
 	@TransNum bigint,@ErrorID int,
 	@UserLog varchar(20)
@@ -24,8 +16,8 @@ Begin
 				and (@Doc='  ' or Doc=@Doc)
 				and (@DocPto=0 or DocPto=@DocPto)
 				and (@DocNum=0 or DocNum=@DocNum)
-				and (@SLogAgentID=0 or (OperadorID=@SLogAgentID and Doc In ('RV','FV','ID')))
-				and (@PLogAgentID=0 or (OperadorID=@PLogAgentID and Doc In ('IC','DC')))
+				and (@SAgentID=0 or (OperadorID=@SAgentID and Doc In ('RV','FV','ID')))
+				and (@PAgentID=0 or (OperadorID=@PAgentID and Doc In ('IC','DC')))
 				and (@ProductID=0 or ProductID=@ProductID)
 				and (@SerialID=0 or SerialID=@SerialID)
 				and (@TransNum=0 or TransNum=@TransNum)

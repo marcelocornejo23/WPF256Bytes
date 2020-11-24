@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepSuppliersGen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepSuppliersGen]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepSuppliersCom]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepSuppliersCom]
-GO
-
-Create Or Alter Procedure [pur].[uspRepSuppliersCom]
+﻿Create Or Alter Procedure [pur].[uspRepSuppliersCom]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID tinyint,
@@ -77,7 +69,6 @@ Create Or Alter Procedure [pur].[uspRepSuppliersGen]
 	@InvTypeID tinyint,@GroupID tinyint,
 	@SuppTypeID tinyint,
 	@ProvinceID tinyint,@CityID int,
-	@ATypeID tinyint,
 	@UserLog varchar(20)
 )
 As
@@ -85,8 +76,7 @@ Begin
 	Begin Try
 		Select a.SupplierID,a.Name,a.Active,a.AdmDoc,a.TaxName,
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
-			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
-			a.VacationsDateIni,a.VacationsDateEnd,a.NoteInv,
+			a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.NoteInv,
 			a.SuppTypeID,SuppTypeName=isnull(b.Name,''),a.PostalCode,
 			a.CityID,a.CityName,a.CityPostalCode,
 			a.ProvCode,a.ProvinceName,
@@ -96,7 +86,7 @@ Begin
 			a.GciaComm,a.GciaIvaE,a.GciaIvaM,
 			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
 			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer,			
-			a.InvProd,a.InvTypeID,a.ATypeID,ATypeName=isnull(z.Name,''),a.Gln,a.GlnActive,
+			a.InvProd,a.InvTypeID,
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
 			a.DaysDue,a.DiscDue,a.DaysFin,a.DiscFin,
 			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
@@ -108,7 +98,6 @@ Begin
 			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
 			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
 			Left Outer Join [pur].[InvTypes] y On a.InvTypeID=y.InvTypeID
-			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
@@ -116,7 +105,6 @@ Begin
 					(Select EntityID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
 					 or (@InvTypeID=100 and y.Name Is Null))
 				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
-				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
 				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
 				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
@@ -131,14 +119,6 @@ Begin
 End	
 GO
 
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetCrudSuppliers]
-GO
 
 Create Or Alter Procedure [pur].[uspGetSuppliers]
 	(
@@ -209,9 +189,8 @@ Begin
 			accdeuid,accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
-			schedule,note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
-			vacations,VacationsDateIni,VacationsDateEnd,
-			invprod,invtypeid,atypeid,gln,glnactive,
+			note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
+			invprod,invtypeid,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			gciatypeid,accdeuid,accdeuname,accacrid,accacrname'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
@@ -228,24 +207,13 @@ End
 Return @Flag
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsSuppliers]
-GO
-
 Create Or Alter Procedure [pur].[uspAddCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
 	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
-	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
+	@XmlPathAgents varchar(100),@XmlPathLaboratories varchar(100),
 	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
@@ -267,10 +235,8 @@ Begin
 					IngBExcIni,IngBExcEnd,IngBExcPer,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
-					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,NoteInv,SuppPayID,
-					ATypeID,Gln,GlnActive,InvProd,
-					VacationsDateIni,VacationsDateEnd,CreUser)
+					PostalCode,Email,Phone,Fax,Contact,
+					Note,NoteInv,SuppPayID,InvProd,CreUser)
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,
 					GciaIvaE,GciaIvaM,
@@ -279,10 +245,8 @@ Begin
 					IngBExcIni,IngBExcEnd,IngBExcPer,
 					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
-					PostalCode,Email,Phone,Fax,Contact,Schedule,
-					Note,NoteInv,SuppPayID,
-					ATypeID,Gln,GlnActive,InvProd,
-					VacationsDateIni,VacationsDateEnd,@UserLog
+					PostalCode,Email,Phone,Fax,Contact,
+					Note,NoteInv,SuppPayID,InvProd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,SuppTypeID tinyint,
 						TaxName varchar(50),Cuit char(11),IvaID tinyint,
@@ -301,8 +265,7 @@ Begin
 						Phone varchar(200),Fax varchar(200),
 						Contact varchar(200),Schedule varchar(200),
 						VacationsDateIni date,VacationsDateEnd date,
-						InvProd bit,ATypeID int,
-						Gln char(13),GlnActive bit)
+						InvProd bit)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -312,7 +275,7 @@ Begin
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
-			Exec [pur].[uspUpdCrudLogAgentSupp] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudAgentsSupp] @XmlPathAgents,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudLaboratoriesSupp] @XmlPathLaboratories,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
@@ -337,7 +300,7 @@ Create Or Alter Procedure [pur].[uspUpdCrudSuppliers]
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
 	@XmlPathFacTypes varchar(100),@XmlPathRetencionesIB varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
-	@XmlPathLogAgents varchar(100),@XmlPathLaboratories varchar(100),
+	@XmlPathAgents varchar(100),@XmlPathLaboratories varchar(100),
 	@UserLog varchar(20)
 )
 As
@@ -369,11 +332,7 @@ Begin
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
-					Schedule=x.Schedule,Note=x.Note,
-					VacationsDateIni=x.VacationsDateIni,
-					VacationsDateEnd=x.VacationsDateEnd,
-					InvProd=x.InvProd,ATypeID=x.ATypeID,
-					Gln=x.Gln,GlnActive=x.GlnActive,
+					Note=x.Note,InvProd=x.InvProd,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -394,9 +353,7 @@ Begin
 						AddressNote varchar(200),CityID int,SuppPayID int,
 						PostalCode char(8),Email varchar(200),
 						Phone varchar(200),Fax varchar(200),
-						Contact varchar(200),Schedule varchar(200),
-						VacationsDateIni date,VacationsDateEnd date,
-						InvProd bit,ATypeID int,Gln char(13),GlnActive bit) x
+						Contact varchar(200),InvProd bit) x
 				Where a.SupplierID=x.SupplierID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select SupplierID 
@@ -408,7 +365,7 @@ Begin
 			Exec [acc].[uspUpdCrudRetencionesIBSupp] @XmlPathRetencionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesSupp] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsSupp] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
-			Exec [pur].[uspUpdCrudLogAgentSupp] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
+			Exec [pur].[uspUpdCrudAgentsSupp] @XmlPathAgents,@XmlEntity,@EntityID,@UserLog
 			Exec [pur].[uspUpdCrudLaboratoriesSupp] @XmlPathLaboratories,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
@@ -457,11 +414,8 @@ Begin
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
 					AddressFloor=x.AddressFloor,
 					CityID=x.CityID,PostalCode=x.PostalCode,
-					VacationsDateIni=x.VacationsDateIni,
-					VacationsDateEnd=x.VacationsDateEnd,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
-					InvProd=x.InvProd,ATypeID=x.ATypeID,
-					Gln=x.Gln,GlnActive=x.GlnActive
+					InvProd=x.InvProd
 				From [pur].[Suppliers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,Name varchar(50),Active bit,
@@ -480,9 +434,7 @@ Begin
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Phone varchar(200),
-						VacationsDateIni date,VacationsDateEnd date,
-						InvProd bit,ATypeID int,
-						Gln char(13),GlnActive bit) x
+						InvProd bit) x
 				Where a.SupplierID=x.SupplierID	
 			Set @Flag=@@Rowcount
 		Commit Transaction
@@ -502,13 +454,6 @@ End
 Return @Flag
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActCrudSuppliers]
-GO
 
 Create Or Alter Procedure [pur].[uspDelCrudSuppliers] 
 	(

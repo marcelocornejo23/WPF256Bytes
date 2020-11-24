@@ -138,16 +138,16 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[Devolutions]
 				(DocLet,DocPto,DocNum,StockID,WarehID,DocDate,SupplierID,EventTypeID,
-					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
+					AgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,CreUser)
 				Select DocLet,DocPto,DocNum,StockID,WarehID,DocDate,SupplierID,EventTypeID,
-					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
+					AgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocLet char(1),DocPto int,DocNum int,StockID int,WarehID int,
-						DocDate smalldatetime,SupplierID int,EventTypeID int,LogAgentID int,
+						DocDate smalldatetime,SupplierID int,EventTypeID int,AgentID int,
 						ShipTypeID int,SignDispatchNotes bit,Priority int,NotDispatch bit,
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PackID int,ShipID int,ShipDate datetime,Cai char(14),CaiExp date,

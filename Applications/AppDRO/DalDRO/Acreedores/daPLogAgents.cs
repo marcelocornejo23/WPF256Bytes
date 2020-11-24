@@ -7,7 +7,7 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
-    public class daPLogAgents
+    public class daPAgents
     {
         #region GetList
         public DataTable GetList(string SearchText, bool SearchByID, string UserLog)
@@ -16,7 +16,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetLogAgents]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetAgents]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
@@ -48,7 +48,7 @@ namespace DalDRO
         }
         #endregion
     }
-    public class daLogAgentSupp
+    public class daAgentsSupp
     {
         #region GetList
         public DataTable GetList(int EntityID, string UserLog)
@@ -57,7 +57,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetLogAgentSupp]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetAgentsSupp]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;
@@ -128,12 +128,12 @@ namespace DalDRO
         }
         #endregion
     }
-    public class daDocPLogAgents : Bdl256.bdDocEnt
+    public class daDocPAgents : Bdl256.bdDocEnt
     {
-        public daDocPLogAgents()
+        public daDocPAgents()
         {
-            spGetData = "[pur].[uspGetDocsLogAgents]";
-            spUpdData = "[pur].[uspUpdDocsLogAgents]";
+            spGetData = "[pur].[uspGetDocsAgents]";
+            spUpdData = "[snt].[uspUpdDocsAgents]";
         }
     }
 }

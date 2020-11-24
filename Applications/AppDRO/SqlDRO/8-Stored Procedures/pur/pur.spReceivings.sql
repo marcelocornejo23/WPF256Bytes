@@ -112,18 +112,18 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[Receivings]
 				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,LogAgentID,CarrierID,EventTypeID,DocDate,
+					LaboratoryID,AgentID,CarrierID,EventTypeID,DocDate,
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,Priority,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,LogAgentID,CarrierID,EventTypeID,DocDate,
+					LaboratoryID,AgentID,CarrierID,EventTypeID,DocDate,
 					RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,
 					StdID,StdCauseID,StdNote,
 					Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID int,SupplierID int,
-						SuppPayID int,LaboratoryID int,LogAgentID int,CarrierID int,
+						SuppPayID int,LaboratoryID int,AgentID int,CarrierID int,
 						EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,
 						InvLet char(1),InvPto int,InvNum int,Note varchar(250),
@@ -171,7 +171,7 @@ Begin
 				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
 					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
-					LaboratoryID=x.LaboratoryID,LogAgentID=x.LogAgentID,
+					LaboratoryID=x.LaboratoryID,AgentID=x.AgentID,
 					EventTypeID=x.EventTypeID,Priority=x.Priority,DocDate=x.DocDate,
 					RemLet=x.RemLet,RemPto=x.RemPto,RemNum=x.RemNum,
 					InvLet=x.InvLet,InvPto=x.InvPto,InvNum=x.InvNum,
@@ -182,7 +182,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,StockID int,WarehID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID tinyint,
-						SupplierID int,SuppPayID int,LaboratoryID int,LogAgentID int,
+						SupplierID int,SuppPayID int,LaboratoryID int,AgentID int,
 						CarrierID int,EventTypeID int,DocDate smalldatetime,Priority int,
 						RemLet char(1),RemPto int,RemNum int,
 						InvLet char(1),InvPto int,InvNum int,

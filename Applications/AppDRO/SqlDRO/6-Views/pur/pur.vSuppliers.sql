@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [pur].[vSuppliersBase]
 As
-	Select a.Supplierid,a.Name,a.SuppTypeID,a.Active,a.ATypeID,
+	Select a.Supplierid,a.Name,a.SuppTypeID,a.Active,
 		GciaTypeID=isnull(z.GciaTypeID,0),
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		InvTypeID=isnull(z.InvTypeID,0),
@@ -30,14 +30,9 @@ As
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
-		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,
+		a.email,a.phone,a.fax,a.contact,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,
-		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
-			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),a.VacationsDateIni,112)
-			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),a.VacationsDateEnd,112)
-			then 1 else 0 end,a.VacationsDateIni,a.VacationsDateEnd,
-		a.NoteInv,a.SuppPayID,SuppPayName=isnull(c.Name,''),
-		a.InvProd,a.ATypeID,a.Gln,a.GlnActive,
+		a.NoteInv,a.SuppPayID,SuppPayName=isnull(c.Name,''),a.InvProd,
 		InvTypeID=isnull(z.InvTypeID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		PayTypeID=isnull(z.PayTypeID,0),PayTypeName=isnull(z.PayTypeName,''),

@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnEntSLogAgentDet : Wpf256.ucDocDet
+    public partial class cnEntSAgentDet : Wpf256.ucDocDet
     {
-        public cnEntSLogAgentDet()
+        public cnEntSAgentDet()
         {
             InitializeComponent();
             Loaded += OnLoaded;
@@ -27,8 +27,8 @@ namespace AppDRO
         {
             try
             {
-                oEntity = (EdlDRO.cmSLogAgent)DataContext;
-                oBiz = new BrlDRO.brDocSLogAgents();
+                oEntity = (EdlDRO.cmSAgent)DataContext;
+                oBiz = new BrlDRO.brDocSAgents();
             }
             catch { }
         }

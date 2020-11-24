@@ -76,10 +76,10 @@
                         valBinding="true" cntIsRequired="true" 
                         Key="Cliente:" cntMargin="-10,0,0,0"
                         Style="{DynamicResource regCustomerStyle}"/>
-                    <dro:ccCboSWorAgents Grid.Row="2" x:Name="LogAgentID" 
+                    <dro:ccCboSWorAgents Grid.Row="2" x:Name="AgentID" 
                         valBinding="true" 
                         cntIsRequired="true" cntMargin="-10,0,0,0"
-                        Style="{DynamicResource worLogAgentStyle}"/>
+                        Style="{DynamicResource worAgentStyle}"/>
                     <dro:ccCboCarriers Grid.Row="3" x:Name="CarrierID" 
                         Key="Transporte:" lblWidth="70"
                         valBinding="true" valWidth="270" 

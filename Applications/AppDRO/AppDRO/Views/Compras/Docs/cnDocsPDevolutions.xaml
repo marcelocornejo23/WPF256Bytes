@@ -79,10 +79,10 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <dro:ccCboPLogAgentSupp Grid.Row="0" x:Name="LogAgentID" 
+                <dro:ccCboPAgentSupp Grid.Row="0" x:Name="AgentID" 
                     cntTabOrder="4"  valBinding="true" Key="Agente:"
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
-                    Style="{DynamicResource sntLogAgentStyle}"/>
+                    Style="{DynamicResource sntAgentStyle}"/>
                 <dro:ccCboColdTypes Grid.Row="1" x:Name="ColdType" 
                     Key="Cadena Frio:" 
                     lblWidth="80" cntMargin="-25,0,0,0"

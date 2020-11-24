@@ -3,13 +3,13 @@ As
 	Select a.DocID,a.DocDate,a.RemLet,a.RemPto,a.RemNum,
 		a.InvLet,a.InvPto,a.InvNum,
 		EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
-		a.LogAgentID,LogAgentName=isnull(c.Name,''),
+		a.AgentID,AgentName=isnull(c.Name,''),
 		Gln=isnull(c.Gln,''),Cuit=isnull(c.Cuit,''),
 		EventID=isnull(d.EventID,0),
 		EventName=isnull(d.EventName,''),EventType=isnull(d.EventType,'')
 		From [pur].[Receivings] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-		Left Outer Join [pur].[Suppliers] c On a.LogAgentID=c.SupplierID
+		Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
 			and d.ATypeTID=1 and d.ATypeSID=c.ATypeID
 GO
@@ -20,13 +20,13 @@ As
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-		a.LogAgentID,LogAgentName=isnull(c.Name,''),
+		a.AgentID,AgentName=isnull(c.Name,''),
 		Gln=isnull(c.Gln,''),Cuit=isnull(c.Cuit,''),
 		EventID=isnull(d.EventID,0),
 		EventName=isnull(d.EventName,''),EventType=isnull(d.EventType,'')
 		From [sal].[DispatchNotes] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-		Left Outer Join [sal].[Customers] c On a.LogAgentID=c.CustomerID
+		Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
 			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
 GO
@@ -37,13 +37,13 @@ As
 		RemLet='',RemPto=0,RemNum=0,
 		InvLet=a.DocLet,InvPto=a.DocPto,InvNum=a.DocNum,
 		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-		a.LogAgentID,LogAgentName=isnull(c.Name,''),
+		a.AgentID,AgentName=isnull(c.Name,''),
 		Gln=isnull(c.Gln,''),Cuit=isnull(c.Cuit,''),
 		EventID=isnull(d.EventID,0),
 		EventName=isnull(d.EventName,''),EventType=isnull(d.EventType,'')
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-		Left Outer Join [sal].[Customers] c On a.LogAgentID=c.CustomerID
+		Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
 			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
 GO
@@ -54,13 +54,13 @@ As
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
-		a.LogAgentID,LogAgentName=isnull(c.Name,''),
+		a.AgentID,AgentName=isnull(c.Name,''),
 		Gln=isnull(c.Gln,''),Cuit=isnull(c.Cuit,''),
 		EventID=isnull(d.EventID,0),
 		EventName=isnull(d.EventName,''),EventType=isnull(d.EventType,'')
 		From [pur].[Devolutions] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-		Left Outer Join [pur].[Suppliers] c On a.LogAgentID=c.SupplierID
+		Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
 			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
 GO
@@ -75,14 +75,14 @@ As
 		InvPto=case when c.DocLet='R' then 0 else c.DocPto end,
 		InvNum=case when c.DocLet='R' then 0 else c.DocNum end,
 		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-		c.LogAgentID,LogAgentName=isnull(d.Name,''),
+		c.AgentID,AgentName=isnull(d.Name,''),
 		Gln=isnull(d.Gln,''),Cuit=isnull(d.Cuit,''),
 		EventID=isnull(z.EventID,0),
 		EventName=isnull(z.EventName,''),EventType=isnull(z.EventType,'')
 		From [sal].[DevReceivings] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [sal].[vDevOrders] c On a.OrdID=c.DocID
-		Left Outer Join [sal].[Customers] d On c.LogAgentID=d.CustomerID
+		Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID
 		Left Outer Join [snt].[vEvents] z On c.EventTypeID=z.EventTypeID
 			and z.ATypeTID=1 and z.ATypeSID=d.ATypeID
 GO
@@ -93,7 +93,7 @@ As
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=0,EntityName='',
-		LogAgentID=0,LogAgentName='',
+		AgentID=0,AgentName='',
 		Gln='',Cuit='',
 		EventID=isnull(d.EventID,0),
 		EventName=isnull(d.EventName,''),EventType=isnull(d.EventType,'')
@@ -107,7 +107,7 @@ As
 		RemLet='',RemPto=0,RemNum=0,
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=0,EntityName='',
-		LogAgentID=0,LogAgentName='',
+		AgentID=0,AgentName='',
 		Gln='',Cuit='',
 		EventID=isnull(d.EventID,0),
 		EventName=isnull(d.EventName,''),EventType=isnull(d.EventType,'')

@@ -20,8 +20,8 @@ namespace EdlDRO
         private int _boxes;
         private bool _boxgeneric;
         private string _entityname;
-        private int _logagentid;
-        private string _logagentname;
+        private int _agentid;
+        private string _agentname;
         private string _address;
         private string _postalcode;
         private int _cityid;
@@ -88,15 +88,15 @@ namespace EdlDRO
             get { return _entityname; }
             set { _entityname = value; RaisePropertyChanged("EntityName"); }
         }
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
-        public string LogAgentName
+        public string AgentName
         {
-            get { return _logagentname; }
-            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
         public string Address
         {
@@ -267,7 +267,7 @@ namespace EdlDRO
     {
         private int _sendid;
         private int _entityid;
-        private int _logagentid;
+        private int _agentid;
         private string _description;
 
         #region Properties
@@ -286,10 +286,10 @@ namespace EdlDRO
             get { return _entityid; }
             set { _entityid = value; RaisePropertyChanged("EntityID"); }
         }
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
         public String Description
         {
@@ -350,7 +350,7 @@ namespace EdlDRO
         private int _coldtype;
         private string _carriername;
         private string _entityname;
-        private string _logagentname;
+        private string _agentname;
         private string _cityname;
         private string _provcode;
         private int _priority;
@@ -445,10 +445,10 @@ namespace EdlDRO
             get { return _entityname; }
             set { _entityname = value; RaisePropertyChanged("EntityName"); }
         }
-        public string LogAgentName
+        public string AgentName
         {
-            get { return _logagentname; }
-            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
         public string CityName
         {
@@ -563,7 +563,7 @@ namespace EdlDRO
     public class dgPackCod : Edl256.dgRowCrud
     {
         private string _packcode;
-        private string _logagentname;
+        private string _agentname;
         private int _shipid;
 
         #region Properties
@@ -579,8 +579,8 @@ namespace EdlDRO
                 RaisePropertyChanged("BoxNum");
                 if(String.IsNullOrEmpty(_packcode))
                 {
-                    _logagentname = "";
-                    RaisePropertyChanged("LogAgentName");
+                    _agentname = "";
+                    RaisePropertyChanged("AgentName");
                 }
             }
         }
@@ -616,10 +616,10 @@ namespace EdlDRO
                 return retval;
             }
         }
-        public string LogAgentName
+        public string AgentName
         {
-            get { return _logagentname; }
-            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
         public int ShipID
         {
@@ -668,7 +668,7 @@ namespace EdlDRO
     public class dgPackRen : Edl256.dgRowCrud
     {
         private string _packcode;
-        private string _logagentname;
+        private string _agentname;
         private int _packid;
         private string _note="";
 
@@ -684,8 +684,8 @@ namespace EdlDRO
                 RaisePropertyChanged("UniqueID");
                 if (String.IsNullOrEmpty(_packcode))
                 {
-                    _logagentname = "";
-                    RaisePropertyChanged("LogAgentName");
+                    _agentname = "";
+                    RaisePropertyChanged("AgentName");
                 }
             }
         }
@@ -712,10 +712,10 @@ namespace EdlDRO
                 _packid = retval;
             }
         }
-        public string LogAgentName
+        public string AgentName
         {
-            get { return _logagentname; }
-            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
         public string Note
         {

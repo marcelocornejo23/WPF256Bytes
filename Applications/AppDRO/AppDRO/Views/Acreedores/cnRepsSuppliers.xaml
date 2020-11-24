@@ -44,10 +44,6 @@
         <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
            valBinding="true" valWidth="185" cboUnClassifiedID="100000"
            Style="{DynamicResource genCities1Style}"/>
-        <dro:ccCboAgentTypesSupp Grid.Row="9" x:Name="ATypeID" 
-            Key="Agente Logistico:" 
-            valWidth="250" valBinding="true" 
-            Style="{DynamicResource genActGeneralStyle}"/>
 
 
         <erp:ccCboPFacTypesEntCommercials Grid.Row="5" 

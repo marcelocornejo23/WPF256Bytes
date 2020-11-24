@@ -4,33 +4,33 @@
 GO
 
 Create Or Alter Procedure [log].[uspGetPackCarrierZone]
-	(
-		@CarrierID int,
-		@ProvCode char(2),@CityID int,
-		@LogType char(1),@LogAgentID int
-	)
+(
+	@CarrierID int,
+	@ProvCode char(2),@CityID int,
+	@AgentType char(1),@AgentID int
+)
 As
 Begin
 	Declare @ProvinceID int=(Select ProvinceID From [gen].[Provinces] Where ProvCode=@ProvCode)
 	Declare @CarrierZoneID int=(Select a.CarrierZoneID
 		From [log].[CarrierZonesDetail]  a
 		Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-		Where a.LogType=@LogType
-			and a.LogAgentID=@LogAgentID
+		Where a.AgetType=@AgentType
+			and a.AgentID=@AgentID
 			and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
 	If @CarrierZoneID is null
 		Begin
 			Set @CarrierZoneID=(Select a.CarrierZoneID
 				From [log].[CarrierZonesDetail]  a
 				Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-				Where a.CityID=@CityID and a.CityID<>0 and a.LogAgentID=0
+				Where a.CityID=@CityID and a.CityID<>0 and a.AgentID=0
 					and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
 			If @CarrierZoneID is null
 				Begin
 					Set @CarrierZoneID=(Select a.CarrierZoneID
 						From [log].[CarrierZonesDetail]  a
 						Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-						Where a.ProvinceID=@ProvinceID and a.ProvinceID<>0 and a.LogAgentID=0
+						Where a.ProvinceID=@ProvinceID and a.ProvinceID<>0 and a.AgentID=0
 							and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
 					If @CarrierZoneID is null
 						Set @CarrierZoneID=(Select Top 1 CarrierZoneID

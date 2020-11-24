@@ -44,7 +44,7 @@ namespace AppDRO
             if (ShipTypeID.IsEnabled)
             {
                 bool enabled = obj.ShipTypeID == 5 ? true : false;
-                LogAgentName.IsEnabled = enabled;
+                AgentName.IsEnabled = enabled;
                 EntityName.IsEnabled = enabled;
                 Address.IsEnabled = enabled;
                 AddressNote.IsEnabled = enabled;

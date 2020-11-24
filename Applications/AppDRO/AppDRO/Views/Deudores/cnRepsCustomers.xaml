@@ -62,12 +62,7 @@
             Key="Agente de Cuenta:" 
             valWidth="250" valBinding="true" 
             Style="{DynamicResource genActGeneralStyle}"/>                                
-        <dro:ccCboAgentTypesCust Grid.Row="9" x:Name="ATypeID" 
-            Key="Agente Logistico:" 
-            valWidth="250" valBinding="true" 
-            Style="{DynamicResource genActGeneralStyle}"/>                             
-
-        
+                       
 
         <dro:ccCboSFacTypesEntCommercials Grid.Row="5" 
            x:Name="FilComID" Key="CondicionComercial:" 

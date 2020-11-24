@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdCarrierCoverage]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdCarrierCoverage]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetCarrierCoverage]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetCarrierCoverage]
-GO
-
-Create Or Alter Procedure [log].[uspGetCarrierCoverage]
+﻿Create Or Alter Procedure [log].[uspGetCarrierCoverage]
 (
 	@CarrierID int,@CarrierZoneID int,
 	@ProvinceID int,@CityID int,
@@ -17,7 +9,7 @@ Begin
 	Begin Try
 		If @SearchType=1
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
-				CityName=a.Name,LogAgentName='',
+				CityName=a.Name,AgentName='',
 				Active=case when z.CarrierZoneID is null then 0 else 1 end,
 				DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -37,7 +29,7 @@ Begin
 					and (a.CityID=@CityID or @CityID=0)
 		If @SearchType=2
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
-				CityName=isnull(b.Name,''),LogAgentName=a.Name,
+				CityName=isnull(b.Name,''),AgentName=a.Name,
 				Active=case when z.CarrierZoneID is null then 0 else 1 end,
 				DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -59,7 +51,7 @@ Begin
 					and (b.CityID=@CityID or @CityID=0)
 		If @SearchType=3
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
-				CityName='',LogAgentName='',
+				CityName='',AgentName='',
 				Active=case when z.CarrierZoneID is null then 0 else 1 end,
 				DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -76,7 +68,7 @@ Begin
 					and a.ProvinceID=z.EntityID
 		If @SearchType=4
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(b.Name,''),
-				CityName='',LogAgentName='',
+				CityName='',AgentName='',
 				Active=1,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
@@ -87,7 +79,7 @@ Begin
 					and a.EntityType='P'
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(c.Name,''),
-				CityName=isnull(b.Name,''),LogAgentName='',
+				CityName=isnull(b.Name,''),AgentName='',
 				Active=1,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
@@ -99,7 +91,7 @@ Begin
 					and a.EntityType='C'
 			Union
 			Select a.EntityType,a.EntityID,ProvinceName=isnull(d.Name,''),
-				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
+				CityName=isnull(c.Name,''),AgentName=isnull(b.Name,''),
 				Active=1,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,

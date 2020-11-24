@@ -5,14 +5,14 @@ As
 	--	Right('000'+Convert(varchar(3),a.Boxes),3),
 	Select
 		a.PackID,a.Boxes,a.BoxGeneric,a.Note,a.StdID,a.ReEntry,
-		a.ColdType,a.LargeVolumes,a.Priority,c.Urgent,
+		a.ColdType,a.LargeVolumes,a.Priority,Urgent=isnull(c.Urgent,0),
 		a.CarrierID,CarrierName=b.Name,
 		a.ServiceTypeID,ServiceTypeName=c.Name,
 		ServiceCode=case when d.ServiceCode is not null 
 			then d.ServiceCode else c.ServiceCode end,
 		a.ShipTypeID,ShipTypeName=e.Name,
 		b.DCarrierZoneID,DCarrierName=isnull(h.Name,''),
-		a.EntityName,a.LogAgentID,a.LogAgentName,
+		a.EntityName,a.AgentID,a.AgentName,
 		f.ProvinceID,f.ProvCode,f.ProvinceName,CityName=f.Name,
 		a.Address,a.PostalCode,a.AddressNote,
 		a.DeliveryPayment,a.NotDispatch,

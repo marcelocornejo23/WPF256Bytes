@@ -9,10 +9,6 @@ namespace EdlDRO
     public class cdCustomer : EdlERP.cmCustomer
     {
         #region Fields
-        private string _notedel;
-        private int _atypeid;
-        private string _gln;
-        private bool? _glnactive;
         private bool? _invprod;
         private int _invtypeid;
         private int _smanagerid;
@@ -20,26 +16,6 @@ namespace EdlDRO
         #endregion
 
         #region Properties
-        public string NoteDel
-        {
-            get { return _notedel; }
-            set { _notedel = value; RaisePropertyChanged("NoteDel"); }
-        }
-        public int ATypeID
-        {
-            get { return _atypeid; }
-            set { _atypeid = value; RaisePropertyChanged("AtypeID"); }
-        }
-        public string Gln
-        {
-            get { return _gln; }
-            set { _gln = value; RaisePropertyChanged("Gln"); }
-        }
-        public bool? GlnActive
-        {
-            get { return _glnactive; }
-            set { _glnactive = value; RaisePropertyChanged("GlnActive"); }
-        }
         public bool? InvProd
         {
             get { return _invprod; }
@@ -86,7 +62,7 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<EdlERP.dgAdmDocCust> AdmDocs = new Edl256.FullObservableCollection<EdlERP.dgAdmDocCust>();
         public Edl256.FullObservableCollection<EdlERP.dgPercepcionesIBCust> PercepcionesIB = new Edl256.FullObservableCollection<EdlERP.dgPercepcionesIBCust>();
         public Edl256.FullObservableCollection<EdlERP.dgTaxes> Taxes = new Edl256.FullObservableCollection<EdlERP.dgTaxes>();
-        public Edl256.FullObservableCollection<EdlDRO.dgLogAgentCust> LogAgents = new Edl256.FullObservableCollection<EdlDRO.dgLogAgentCust>();
+        public Edl256.FullObservableCollection<EdlDRO.dgAgentsCust> Agents = new Edl256.FullObservableCollection<EdlDRO.dgAgentsCust>();
         public Edl256.FullObservableCollection<EdlDRO.dgBusinessAgentCust> BusinessAgents = new Edl256.FullObservableCollection<EdlDRO.dgBusinessAgentCust>();
         public Edl256.FullObservableCollection<EdlERP.dgEntityContact> Notifications = new Edl256.FullObservableCollection<EdlERP.dgEntityContact>();
         public List<EdlERP.enEmailNotification> Emails = new List<EdlERP.enEmailNotification>();
@@ -125,7 +101,7 @@ namespace EdlDRO
             if (Taxes != null) Taxes.Clear();
             if (Notifications != null) Notifications.Clear();
             if (Emails != null) Emails.Clear();
-            if (LogAgents != null) LogAgents.Clear();
+            if (Agents != null) Agents.Clear();
             if (BusinessAgents != null) BusinessAgents.Clear();
         }
         #endregion
@@ -201,13 +177,13 @@ namespace EdlDRO
             }
             SetEmails();
             dgRow.Clear();
-            dgRow.AddRange(LogAgents.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
+            dgRow.AddRange(Agents.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
             j = 0;
             for (int i = 0; i < dgRow.Count; i++)
             {
                 if (dgRow[i].RowInvalid)
                 {
-                    LogAgents.RemoveAt(j);
+                    Agents.RemoveAt(j);
                     j--;
                 }
                 j++;
@@ -248,8 +224,8 @@ namespace EdlDRO
                 case "dgTaxes":
                     Taxes.RemoveAt(currIndex);
                     break;
-                case "dgLogAgentCust":
-                    LogAgents.RemoveAt(currIndex);
+                case "dgAgentsCust":
+                    Agents.RemoveAt(currIndex);
                     break;
                 case "dgBusinessAgentCust":
                     BusinessAgents.RemoveAt(currIndex);
@@ -295,7 +271,6 @@ namespace EdlDRO
         public int InvTypeID { get; set; }
         public int SManagerID { get; set; }
         public int AManagerID { get; set; }
-        public int ATypeID { get; set; }
         public int PListID { get; set; }
     }
     #endregion
@@ -316,7 +291,6 @@ namespace EdlDRO
         public string PListName;
         public string SManagerName;
         public string AManagerName;
-        public string ATypeName;
 
         #region FacCommercials
         public int DaysVal;

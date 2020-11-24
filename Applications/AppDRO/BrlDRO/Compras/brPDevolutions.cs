@@ -32,7 +32,7 @@ namespace BrlDRO.Compras
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["LogAgentID"]);
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
 
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();

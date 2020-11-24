@@ -31,10 +31,10 @@
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding lote}" Header="LOTE" Width="140"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                        <DataGridTextColumn Binding="{Binding LogAgentID, StringFormat={}{0:00000}}" 
+                        <DataGridTextColumn Binding="{Binding AgentID, StringFormat={}{0:00000}}" 
                             Header="ID" Width="40"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <DataGridTextColumn Binding="{Binding LogAgentName}" 
+                        <DataGridTextColumn Binding="{Binding AgentName}" 
                             Header="AGENTE LOGISTICO" Width="245" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     </DataGrid.Columns>

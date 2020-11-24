@@ -43,7 +43,7 @@ namespace BrlDRO
                             oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                             oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                             oEntity.CityName = dr["CityName"].ToString().Trim();
-                            oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                            oEntity.AgentName = dr["AgentName"].ToString().Trim();
                             oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                             oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                             oEntity.LevNum = Bdl256.fnHelper.ConvertToInt32(dr["LevNum"]);
@@ -67,7 +67,7 @@ namespace BrlDRO
                             oEntity.Documents = Bdl256.fnHelper.ConvertToBool(dr["Documents"]);
                             oEntities.Add(oEntity);
                         }
-                        oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName));
+                        oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.AgentName));
                     }
                 }
                 catch (Exception ex)

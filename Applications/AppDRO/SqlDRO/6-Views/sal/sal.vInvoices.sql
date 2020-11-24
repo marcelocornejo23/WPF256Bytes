@@ -40,8 +40,7 @@ As
 		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
 		AsocCbteTipo=isnull(g.CbteTipo,0),AsocCbteFch=g.DocDate,
 		a.SPersonID,a.PerSale,a.PerPaid,a.WorkID,a.StockID,a.TemplateID,
-		a.LogAgentID,a.EventTypeID,
-		GLN=case when substring(b.Gln,1,3)='111' then '' else b.GLN end,
+		a.AgentID,a.EventTypeID,Gln=isnull(h.Gln,''),
 		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum,a.AmountCost
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
@@ -50,7 +49,7 @@ As
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
 		Left Outer Join [sal].[Invoices] g On a.AsocDocID=g.DocID
-		Left Outer Join [sal].[Customers] h On a.LogAgentID=h.CustomerID
+		Left Outer Join [snt].[Agents] h On a.AgentID=h.AgentID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
@@ -70,5 +69,3 @@ As
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 		Left Outer Join [sal].[Invoices] w On a.StdDocID=w.DocID
 GO
-
-

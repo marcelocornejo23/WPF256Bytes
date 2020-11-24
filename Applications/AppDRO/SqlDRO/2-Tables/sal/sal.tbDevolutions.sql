@@ -39,8 +39,6 @@ CREATE TABLE [sal].[Devolutions](
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[DOrdTypeID] [sal].[DOrdTypeID] NOT NULL,
-	[EventTypeID] [snt].[EventTypeID] NOT NULL,
-	[LogAgentID] [sal].[CustomerID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],

@@ -5,10 +5,10 @@ using System.Text;
 
 namespace EdlDRO
 {
-    #region enSLogAgent
-    public class enSLogAgent
+    #region enSAgent
+    public class enSAgent
     {
-        public int LogAgentID { get; set; }
+        public int AgentID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
         public bool GlnActive { get; set; }
@@ -26,20 +26,20 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgLogAgentCust
-    public class dgLogAgentCust : Edl256.dgRowCrud
+    #region dgAgentsCust
+    public class dgAgentsCust : Edl256.dgRowCrud
     {
-        private int _logagentid;
-        private string _logagentname;
+        private int _agentid;
+        private string _agentname;
         private string _gln;
         private string _city;
         private bool _active;
 
         #region Properties
-        public string LogAgentName
+        public string AgentName
         {
-            get { return _logagentname; }
-            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
         public string Gln
         {
@@ -59,13 +59,13 @@ namespace EdlDRO
         #endregion
 
         #region Validation Unique
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
+            get { return _agentid; }
             set
             {
-                _logagentid = value;
-                RaisePropertyChanged("LogAgentID");
+                _agentid = value;
+                RaisePropertyChanged("AgentID");
                 RaisePropertyChanged("UniqueID");
             }
         }
@@ -73,7 +73,7 @@ namespace EdlDRO
         {
             get
             {
-                return LogAgentID.ToString();
+                return AgentID.ToString();
             }
         }
         #endregion
@@ -84,8 +84,8 @@ namespace EdlDRO
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "LogAgentID":
-                    if (LogAgentID == 0)
+                case "AgentID":
+                    if (AgentID == 0)
                         ErrorMsg = "DEBE SELECCIONAR EL AGENTE LOGISTICO";
                     break;
             }
@@ -95,10 +95,10 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmSLogAgent
-    public class cmSLogAgent : Edl256.cmCRUD
+    #region cmSAgent
+    public class cmSAgent : Edl256.cmCRUD
     {
-        private int _logagentid;
+        private int _agentid;
         private string _name;
         private bool? _active;
         private string _cuit;
@@ -117,10 +117,10 @@ namespace EdlDRO
         private string _addressnote;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
         public string Name
         {

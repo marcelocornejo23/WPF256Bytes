@@ -1,7 +1,4 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vCarrierCoverage' and type='v')
-	DROP VIEW [log].[vCarrierCoverage]
-GO
-Create Or Alter View [log].[vCarrierCoverage]
+﻿Create Or Alter View [log].[vCarrierCoverage]
 As
 	Select a.CarrierID,a.CarrierZoneID,CarrierZoneName=a.Name,
 		Active=case when c.Active is not null then c.Active 
@@ -17,27 +14,6 @@ As
 		Left Outer Join [log].[Carriers] d On a.CarrierID=d.CarrierID
 GO
 
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspRepReEntries]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspRepReEntries]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspRepShipments]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspRepShipments]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdReEntries]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdReEntries]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdShipments]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdShipments]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetPenDispatchs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetPenDispatchs]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetPackageBox]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetPackageBox]
-GO
-
 Create Or Alter Procedure [log].[uspGetPackageBox]
 (
 	@PackID int,@BoxNum int
@@ -45,7 +21,7 @@ Create Or Alter Procedure [log].[uspGetPackageBox]
 As
 Begin
 	Select b.ShipTypeID,b.PackID,b.Boxes,BoxDes=1,a.ShipID,
-		b.ColdType,b.EntityName,b.LogAgentName,
+		b.ColdType,b.EntityName,b.AgentName,
 		ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.Name,''),
 		b.Priority,b.DeliveryPayment,b.NotDispatch,b.LargeVolumes,b.ReEntry
 		From [log].[PackagesBoxes] a
@@ -69,7 +45,7 @@ Begin
 			a.CarrierID,CarrierName=isnull(f.Name,''),
 			BoxDes=sum(case when b.ShipID=0 then 0 else 1 end),
 			a.ColdType,a.EntityName,
-			LogAgentName=case when a.LogAgentName='' then a.EntityName else a.LogAgentName end,
+			AgentName=case when a.AgentName='' then a.EntityName else a.AgentName end,
 			ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.Name,''),
 			a.Priority,a.DeliveryPayment,a.NotDispatch,a.LargeVolumes,a.ReEntry,
 			RouteOrd=isnull(d.OrdNum,0),
@@ -78,7 +54,7 @@ Begin
 			CarrierZoneName=isnull(g.Name,''),
 			LogType=case when a.ShipTypeID=1 or a.ShipTypeID=4 then 'C'
 				when a.ShipTypeID=2 or a.ShipTypeID=3 then 'P'
-				when a.ShipTypeID=9 then 'T' else ' ' end,a.LogAgentID
+				when a.ShipTypeID=9 then 'T' else ' ' end,a.AgentID
 			From [log].[Packages] a
 			Left Outer Join [log].[PackagesBoxes] b On a.PackID=b.PackID
 			Left Outer Join [gen].[Cities] c On a.CityID=c.CityID
@@ -86,7 +62,7 @@ Begin
 				and ((case when a.ShipTypeID=1 or a.ShipTypeID=4 then 'A'
 						when a.ShipTypeID=2 or a.ShipTypeID=3 then 'X'
 						when a.ShipTypeID=9 then 'X' else ' ' end=d.EntityType
-					and a.LogAgentID=d.EntityID) or
+					and a.AgentID=d.EntityID) or
 					(a.CityID=d.EntityID and d.EntityType='C') or
 					(c.ProvinceID=d.EntityID and d.EntityType='P'))
 			Left Outer Join [log].[CarrierZones] e On a.CarrierID=e.CarrierID
@@ -101,7 +77,7 @@ Begin
 				and (a.StdID=' ' or a.StdID='P'))
 				and (@ReEntries=0 or a.ReEntry>0)
 			Group By a.ShipTypeID,a.PackID,a.UpdDate,a.Boxes,a.CarrierID,
-				a.ColdType,a.EntityName,a.LogAgentName,a.LogAgentID,
+				a.ColdType,a.EntityName,a.AgentName,a.AgentID,
 				c.ProvCode,c.Name,a.Priority,a.DeliveryPayment,
 				a.NotDispatch,a.LargeVolumes,a.ReEntry,
 				d.OrdNum,d.CarrierZoneID,e.CarrierZoneID,
@@ -114,7 +90,6 @@ Begin
 	End Catch
 End	
 GO
-
 
 Create Or Alter Procedure [log].[uspUpdShipments]
 (
@@ -137,17 +112,17 @@ Begin
 				Begin
 					Insert Into [log].[Packages]
 						(CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
-							LogAgentID,LogAgentName,Address,CityID,PostalCode,AddressNote,
+							AgentID,AgentName,Address,CityID,PostalCode,AddressNote,
 							Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolumes,
 							Note,UpdUser)
 						Select CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
-							LogAgentID,LogAgentName,Address,CityID,PostalCode,isnull(AddressNote,''),
+							AgentID,AgentName,Address,CityID,PostalCode,isnull(AddressNote,''),
 							Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolumes,
 							isnull(Note,''),@UserLog
 							From OpenXml (@iDoc,@XmlPathPackage,2) 
 							With (CarrierID int,ServiceTypeID int,
 								ShipTypeID int,Boxes int,EntityName varchar(60),
-								LogAgentID int,LogAgentName varchar(60),Address varchar(100),
+								AgentID int,AgentName varchar(60),Address varchar(100),
 								CityID int,PostalCode varchar(8),AddressNote varchar(200),
 								Priority int,DeliveryPayment bit,NotDispatch bit,
 								ColdType int,LargeVolumes bit,Note varchar(250))

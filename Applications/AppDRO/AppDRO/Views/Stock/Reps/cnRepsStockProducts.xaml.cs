@@ -156,7 +156,7 @@ namespace AppDRO
                                 oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate,
                                 oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                 Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
-                                Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
+                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5), oEnt.AgentName,
                                 oEnt.UpdUser);
                         }
                         //FormRep.BuildReport(new Reports.Stock.rpStockMovProB(), dt10, oCF);

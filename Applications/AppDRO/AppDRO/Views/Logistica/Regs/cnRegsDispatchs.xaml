@@ -92,7 +92,7 @@
                         Binding="{Binding EntityName}"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Header="DESTINO" Width="182"
-                        Binding="{Binding LogAgentName}"
+                        Binding="{Binding AgentName}"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Header="PCIA" Width="25"
                         Binding="{Binding ProvCode}"
@@ -225,7 +225,7 @@
                                 </DataGridTextColumn.EditingElementStyle>
                             </DataGridTextColumn>
                             <DataGridTextColumn Header="DESTINO" Width="200" 
-                            Binding="{Binding LogAgentName}" IsReadOnly="True"
+                            Binding="{Binding AgentName}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>

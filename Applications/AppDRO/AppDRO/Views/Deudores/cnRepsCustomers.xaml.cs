@@ -27,7 +27,7 @@ namespace AppDRO
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfCustomer();
             ReportTypes.Add(new Edl256.edReportType { Name = "CONDICIONES COMERCIALES", VerticalOrientation = false });
-            ReportTypes.Add(new Edl256.edReportType { Name = "DATOS GENERALES", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "DATOS GENERALES", VerticalOrientation = true });
             ReportOrders = "CONDICION COMERCIAL";
             ReportFilter = "ACTIVOS,INACTIVOS,TODOS";
             InitializeComponent();
@@ -40,7 +40,6 @@ namespace AppDRO
 
             SManagerID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
             AManagerID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
-            ATypeID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
             ProvinceID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
             CityID.Visibility = obj.Report == 0 ? Visibility.Collapsed : Visibility.Visible;
 
@@ -59,7 +58,7 @@ namespace AppDRO
                     break;
                 default:
                     ReportOrders = "RAZON SOCIAL,TIPO DE VENTA,REPRESENTANTE COMERCIAL,TIPO DE CLIENTE," +
-                        "CODIGO,CUIT,PROVINCIA,AGENTE DE VENTA, AGENTE DE CUENTA,AGENTE LOGISTICO";
+                        "CODIGO,CUIT,PROVINCIA,AGENTE DE VENTA, AGENTE DE CUENTA";
                     break;
             }
 
@@ -184,7 +183,7 @@ namespace AppDRO
                         List<EdlDRO.rpCustomer> oCol1 = oBiz.RepDataGen(obj.Filter,
                             obj.InvTypeID, obj.GroupID, obj.SPersonID, obj.CustTypeID,
                             obj.ProvinceID, obj.CityID, 
-                            obj.SManagerID, obj.AManagerID, obj.ATypeID,
+                            obj.SManagerID, obj.AManagerID, 
                             Wpf256.bcApplication._UserLog);
 
                         #region Orders
@@ -215,9 +214,6 @@ namespace AppDRO
                             case 8:
                                 SortedList1 = oCol1.OrderBy(x => x.AManagerName).ThenBy(x => x.Name);
                                 break;
-                            case 9:
-                                SortedList1 = oCol1.OrderBy(x => x.ATypeName).ThenBy(x => x.Name);
-                                break;
                         }
                         #endregion
 
@@ -246,9 +242,6 @@ namespace AppDRO
                                 case 8:
                                     Grupo = oEnt.AManagerName;
                                     break;
-                                case 9:
-                                    Grupo = oEnt.ATypeName;
-                                    break;
                             }
                             dt1.AdddtCustomersRow(Wpf256.BaseHelper.StrZero(oEnt.CustomerID, 5),
                                 oEnt.Name,
@@ -257,10 +250,7 @@ namespace AppDRO
                                 oEnt.Cuit, oEnt.IvaName,
                                 oEnt.IngBInsc, oEnt.IngBTypeName,
                                 oEnt.GciaInsc, oEnt.GciaTypeName,
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc),
-                                oEnt.Gln,
-                                Wpf256.BaseHelper.BoolToString((bool)oEnt.GlnActive),
-                                oEnt.ATypeName, Grupo);
+                                Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), Grupo);
                         }
                         #endregion
 
@@ -284,7 +274,6 @@ namespace AppDRO
 
             SManagerID.UpdList();
             AManagerID.UpdList();
-            ATypeID.UpdList();
             ProvinceID.UpdList();
 
             FilComID.UpdList();

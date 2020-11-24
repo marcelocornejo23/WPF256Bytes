@@ -16,8 +16,8 @@ namespace EdlDRO.Trazabilidad
         private int _docpto;
         private int _docnum;
         private long _transnum;
-        private int _slogagentid;
-        private int _plogagentid;
+        private int _sagentid;
+        private int _pagentid;
         private string _cuit;
         private string _gln;
         private int _atypeid;
@@ -63,15 +63,15 @@ namespace EdlDRO.Trazabilidad
             get { return _transnum; }
             set { _transnum = value; RaisePropertyChanged("TransNum"); }
         }
-        public int SLogAgentID
+        public int SAgentID
         {
-            get { return _slogagentid; }
-            set { _slogagentid = value; RaisePropertyChanged("SLogAgentID"); }
+            get { return _sagentid; }
+            set { _sagentid = value; RaisePropertyChanged("SAgentID"); }
         }
-        public int PLogAgentID
+        public int PAgentID
         {
-            get { return _plogagentid; }
-            set { _plogagentid = value; RaisePropertyChanged("PLogAgentID"); }
+            get { return _pagentid; }
+            set { _pagentid = value; RaisePropertyChanged("PAgentID"); }
         }
         public string Cuit
         {

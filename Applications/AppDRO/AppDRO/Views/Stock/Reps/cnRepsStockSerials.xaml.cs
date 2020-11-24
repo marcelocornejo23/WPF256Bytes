@@ -174,7 +174,7 @@ namespace AppDRO
                                 oEnt.BatchName, oEnt.VtoDate,
                                 oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                 Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
-                                Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
+                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5), oEnt.AgentName,
                                 oEnt.UpdUser);
                         }
                         //FormRep.BuildReport(new Reports.Products.rpStockSerialsTra(), dt1, oCF);
@@ -193,7 +193,7 @@ namespace AppDRO
                                oEnt.BatchName, oEnt.VtoDate,
                                oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
-                               Wpf256.BaseHelper.StrZero(oEnt.LogAgentID, 5), oEnt.LogAgentName,
+                               Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5), oEnt.AgentName,
                                oEnt.UpdUser);
                         }
                         //FormRep.BuildReport(new Reports.Productos.rpStockSerialsPro(), dt2, oCF);

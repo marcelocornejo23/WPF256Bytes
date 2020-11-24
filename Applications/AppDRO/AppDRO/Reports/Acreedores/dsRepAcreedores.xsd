@@ -12,7 +12,7 @@
   <xs:element name="dsRepAcreedores" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsRepAcreedores" msprop:Generator_UserDSName="dsRepAcreedores">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="dtSuppliers" msprop:Generator_TableClassName="dtSuppliersDataTable" msprop:Generator_TableVarName="tabledtSuppliers" msprop:Generator_RowChangedName="dtSuppliersRowChanged" msprop:Generator_TablePropName="dtSuppliers" msprop:Generator_RowDeletingName="dtSuppliersRowDeleting" msprop:Generator_RowChangingName="dtSuppliersRowChanging" msprop:Generator_RowEvHandlerName="dtSuppliersRowChangeEventHandler" msprop:Generator_RowDeletedName="dtSuppliersRowDeleted" msprop:Generator_RowClassName="dtSuppliersRow" msprop:Generator_UserTableName="dtSuppliers" msprop:Generator_RowEvArgName="dtSuppliersRowChangeEvent">
+        <xs:element name="dtSuppliers" msprop:Generator_TableClassName="dtSuppliersDataTable" msprop:Generator_TableVarName="tabledtSuppliers" msprop:Generator_TablePropName="dtSuppliers" msprop:Generator_RowDeletingName="dtSuppliersRowDeleting" msprop:Generator_RowChangingName="dtSuppliersRowChanging" msprop:Generator_RowEvHandlerName="dtSuppliersRowChangeEventHandler" msprop:Generator_RowDeletedName="dtSuppliersRowDeleted" msprop:Generator_UserTableName="dtSuppliers" msprop:Generator_RowChangedName="dtSuppliersRowChanged" msprop:Generator_RowEvArgName="dtSuppliersRowChangeEvent" msprop:Generator_RowClassName="dtSuppliersRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="Codigo" msprop:Generator_ColumnVarNameInTable="columnCodigo" msprop:Generator_ColumnPropNameInRow="Codigo" msprop:Generator_ColumnPropNameInTable="CodigoColumn" msprop:Generator_UserColumnName="Codigo" minOccurs="0">
@@ -96,27 +96,6 @@
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="Gln" msprop:Generator_ColumnVarNameInTable="columnGln" msprop:Generator_ColumnPropNameInRow="Gln" msprop:Generator_ColumnPropNameInTable="GlnColumn" msprop:Generator_UserColumnName="Gln" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="13" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="GlnActivo" msprop:Generator_ColumnVarNameInTable="columnGlnActivo" msprop:Generator_ColumnPropNameInRow="GlnActivo" msprop:Generator_ColumnPropNameInTable="GlnActivoColumn" msprop:Generator_UserColumnName="GlnActivo" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="TipoAgente" msprop:Generator_ColumnVarNameInTable="columnTipoAgente" msprop:Generator_ColumnPropNameInRow="TipoAgente" msprop:Generator_ColumnPropNameInTable="TipoAgenteColumn" msprop:Generator_UserColumnName="TipoAgente" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="30" />
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>

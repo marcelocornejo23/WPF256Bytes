@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="AppDRO.cnEntSLogAgentReg"
+﻿<UserControl x:Class="AppDRO.cnEntSAgentReg"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -15,10 +15,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <local:ccCboRegSLogAgents Grid.Row="1" x:Name="LogAgentID" 
+        <local:ccCboRegSAgents Grid.Row="1" x:Name="AgentID" 
             cntTabOrder="1"
             valBinding="true" cntIsRequired="true" cntIsGridQuery="true" 
             valWidth="330" cntMargin="0,0,10,0" 
-            Style="{DynamicResource genLogAgentStyle}"/>
+            Style="{DynamicResource genAgentStyle}"/>
     </Grid>
 </UserControl>

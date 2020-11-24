@@ -91,7 +91,7 @@ Begin
 	Begin Try
 		If @SearchType=1
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
-				CityName=a.Name,LogAgentName='',
+				CityName=a.Name,AgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -117,7 +117,7 @@ Begin
 					and (@CarrierID=0 or W.CityID is not null)
 			Union
 			Select EntityType='C',EntityID=a.CityID,ProvinceName=isnull(b.Name,''),
-				CityName=a.Name,LogAgentName='',
+				CityName=a.Name,AgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -146,7 +146,7 @@ Begin
 					and x.EntityID Is Null
 		If @SearchType=2
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
-				CityName=isnull(b.Name,''),LogAgentName=a.Name,
+				CityName=isnull(b.Name,''),AgentName=a.Name,
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -172,7 +172,7 @@ Begin
 					From [log].[ufnGetCarrierCoverageA](@CarrierID)))
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
-				CityName=isnull(b.Name,''),LogAgentName=a.Name,
+				CityName=isnull(b.Name,''),AgentName=a.Name,
 				LevNum=1,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -201,7 +201,7 @@ Begin
 					and x.EntityID Is Null
 			Union
 			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
-				CityName=isnull(b.Name,''),LogAgentName=a.Name,
+				CityName=isnull(b.Name,''),AgentName=a.Name,
 				LevNum=1,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -230,7 +230,7 @@ Begin
 					and x.EntityID Is Null
 		If @SearchType=3
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
-				CityName='',LogAgentName='',
+				CityName='',AgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -253,7 +253,7 @@ Begin
 						Where EntityType='P' and CarrierID=@CarrierID))
 		If @SearchType=4
 			Select EntityType='P',EntityID=b.ProvinceID,ProvinceName=b.Name,
-				CityName='',LogAgentName='',
+				CityName='',AgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -274,7 +274,7 @@ Begin
 				Where a.CarrierID=@CarrierID and a.EntityType='P'
 			Union
 			Select EntityType='C',EntityID=b.CityID,ProvinceName=isnull(c.Name,''),
-				CityName=isnull(b.Name,''),LogAgentName='',
+				CityName=isnull(b.Name,''),AgentName='',
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),
@@ -297,7 +297,7 @@ Begin
 					and (b.ProvinceID=@ProvinceID or @ProvinceID=0)
 			Union
 			Select EntityType='A',EntityID=b.CityID,ProvinceName=isnull(d.Name,''),
-				CityName=isnull(c.Name,''),LogAgentName=isnull(b.Name,''),
+				CityName=isnull(c.Name,''),AgentName=isnull(b.Name,''),
 				LevNum=0,OrdNum=isnull(v.OrdNum,99),
 				Active=case when isnull(y.Active,0)=0 then 0 else isnull(v.Active,1) end,
 				CarrierID=isnull(z.CarrierID,0),CarrierName=isnull(y.Name,''),

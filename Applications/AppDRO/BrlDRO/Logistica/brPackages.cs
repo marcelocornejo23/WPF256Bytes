@@ -11,13 +11,13 @@ namespace BrlDRO
     {
         #region GetCarrierZone
         public EdlDRO.enCarrierZone GetCarrierZone(int CarrierID,
-            string ProvCode, int CityID, string LogType, int LogAgentID)
+            string ProvCode, int CityID, string LogType, int AgentID)
         {
             EdlDRO.enCarrierZone oEntity = new EdlDRO.enCarrierZone();
             try
             {
                 DalDRO.daPackages oDal = new DalDRO.daPackages();
-                DataTable dt = oDal.GetCarrierZone(CarrierID, ProvCode, CityID, LogType, LogAgentID);
+                DataTable dt = oDal.GetCarrierZone(CarrierID, ProvCode, CityID, LogType, AgentID);
                 if (dt.Rows.Count > 0)
                 {
                     DataRow dr = dt.Rows[0];
@@ -85,8 +85,8 @@ namespace BrlDRO
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
                     oEntity.BoxGeneric = Bdl256.fnHelper.ConvertToBool(dr["BoxGeneric"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["LogAgentID"]);
-                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
                     oEntity.CityID = Bdl256.fnHelper.ConvertToInt32(dr["CityID"]);

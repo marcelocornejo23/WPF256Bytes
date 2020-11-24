@@ -144,7 +144,7 @@
                     Binding="{Binding CityName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="AGENTE SANITARIO" Width="230"
-                    Binding="{Binding LogAgentName}" IsReadOnly="True"
+                    Binding="{Binding AgentName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="HOR" Width="40" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>

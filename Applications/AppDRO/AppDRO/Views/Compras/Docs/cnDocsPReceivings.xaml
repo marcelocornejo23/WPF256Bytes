@@ -95,10 +95,10 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <dro:ccCboPLogAgentSupp Grid.Row="0" x:Name="LogAgentID" 
+                        <dro:ccCboPAgentSupp Grid.Row="0" x:Name="AgentID" 
                             cntTabOrder="4"  valBinding="true" 
                             cntIsRequired="true" cntMargin="10,0,0,0" 
-                            Style="{DynamicResource sntLogAgentStyle}"/>
+                            Style="{DynamicResource sntAgentStyle}"/>
                         <erp:ccCboSuppPay Grid.Row="1" x:Name="SuppPayID" 
                             Key="Cuenta Corriente:" lblWidth="90" 
                             valBinding="true" cntIsRequired="True" 

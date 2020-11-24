@@ -29,7 +29,7 @@ namespace BrlDRO
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
@@ -40,9 +40,9 @@ namespace BrlDRO
                     oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
                     oEntities.Add(oEntity);
                 }
-                //oCollection.AddRange(oEntities.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName));
+                //oCollection.AddRange(oEntities.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvinceID).ThenBy(x => x.CityName).ThenBy(x => x.AgentName));
                 //usar el orden anterior para imprimir la planilla
-                oCollection.AddRange(oEntities.OrderByDescending(x=>x.ReEntry).ThenBy(x => x.LogAgentName));
+                oCollection.AddRange(oEntities.OrderByDescending(x=>x.ReEntry).ThenBy(x => x.AgentName));
             }
             catch (Exception ex)
             {
@@ -97,7 +97,7 @@ namespace BrlDRO
                     oEntity.BoxDes = Bdl256.fnHelper.ConvertToInt32(dr["BoxDes"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
@@ -167,7 +167,7 @@ namespace BrlDRO
                     oEntity.BoxDes = Bdl256.fnHelper.ConvertToInt32(dr["BoxDes"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
@@ -216,7 +216,7 @@ namespace BrlDRO
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
@@ -276,7 +276,7 @@ namespace BrlDRO
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();

@@ -12,7 +12,7 @@ namespace EdlDRO
     {
         public string ProvinceName { get; set; }
         public string CityName { get; set; }
-        public string LogAgentName { get; set; }
+        public string AgentName { get; set; }
 
         #region Validation Unique
         private string _entitytype;

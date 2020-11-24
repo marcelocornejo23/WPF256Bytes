@@ -1,4 +1,4 @@
-﻿<ui:ucDocDet x:Class="AppDRO.cnEntSLogAgentDet"
+﻿<ui:ucDocDet x:Class="AppDRO.cnEntSAgentDet"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -19,7 +19,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="LogAgentID" 
+        <cc:ccLblTextBox Grid.Row="1" x:Name="AgentID" 
             cntTabOrder="1" cntMargin="50,0,0,0"
             valWidth="45" txtMaxLength="5"
             txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     

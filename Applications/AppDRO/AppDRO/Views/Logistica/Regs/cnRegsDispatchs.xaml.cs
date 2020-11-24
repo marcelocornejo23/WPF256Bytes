@@ -92,7 +92,7 @@ namespace AppDRO
                     for (int i = 0; i < obj.PackagesDetail.Count; i++)
                     {
                         if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].AgentName + Environment.NewLine;
                     }
                     if (RetVal != "")
                         RetVal = "LOS SIGUIENTES ENVIOS TIENEN DESPACHOS PARCIALES" + Environment.NewLine + Environment.NewLine + RetVal;
@@ -125,7 +125,7 @@ namespace AppDRO
                                     for (int i = 0; i < obj.PackagesDetail.Count; i++)
                                     {
                                         if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
-                                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].LogAgentName + Environment.NewLine;
+                                            RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].AgentName + Environment.NewLine;
                                         if (obj.PackagesDetail[i].LargeVolumes) ColdType1 = true;
                                         if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
                                         if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
@@ -136,7 +136,7 @@ namespace AppDRO
                                     obj.Package.Priority = Priority;
                                     obj.Package.Urgent = Priority == 1 ? true : false;
                                     BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
-                                    EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(obj.Package.CarrierID, obj.Package.ProvCode, obj.Package.CityID, obj.Package.LogType, obj.Package.LogAgentID);
+                                    EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(obj.Package.CarrierID, obj.Package.ProvCode, obj.Package.CityID, obj.Package.LogType, obj.Package.AgentID);
                                     obj.Package.CarrierZoneID = oZon.CarrierZoneID;
                                     obj.Package.CarrierZoneName = oZon.Name;
                                     EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,
@@ -198,7 +198,7 @@ namespace AppDRO
                 obj.DCarrierZoneID = CarrierID.oEntity.DCarrierZoneID;
                 obj.DCarrierName = CarrierID.oEntity.DCarrierName;
                 DCarrierZoneID.SetIndex(obj.DCarrierZoneID);
-                SCarrierZoneID.UpdList(obj.Package.LogAgentID, true);
+                SCarrierZoneID.UpdList(obj.Package.AgentID, true);
                 SCarrierZoneID.IsEnabled = true;
             }
             if (obj.SCarrierID > 997)
@@ -243,8 +243,8 @@ namespace AppDRO
                 obj.Package.ShipTypeID = 9; // predespacho a comisionistas
                 obj.Package.CarrierID = CarrierID.oEntity.DCarrierZoneID;
                 obj.Package.CarrierName = CarrierID.oEntity.DCarrierName;
-                obj.Package.LogAgentID = CarrierID.oEntity.CarrierID;
-                obj.Package.LogAgentName = CarrierID.oEntity.Name;
+                obj.Package.AgentID = CarrierID.oEntity.CarrierID;
+                obj.Package.AgentName = CarrierID.oEntity.Name;
                 obj.Package.EntityName = CarrierID.oEntity.Name;
                 obj.Package.Address = CarrierID.oEntity.Address;
                 obj.Package.PostalCode = CarrierID.oEntity.PostalCode;
@@ -252,7 +252,7 @@ namespace AppDRO
                 obj.Package.CityName = CarrierID.oEntity.CityName;
                 obj.Package.ProvCode = CarrierID.oEntity.ProvCode;
             }
-            CarrierZoneID.UpdList(obj.Package.LogAgentID, true);
+            CarrierZoneID.UpdList(obj.Package.AgentID, true);
             CarrierZoneID.IsEnabled = true;
             obj.OwnCarrier = CarrierID.oEntity.OwnCarrier;
             obj.PreDispatch = CarrierID.oEntity.PreDispatch;
@@ -363,7 +363,7 @@ namespace AppDRO
                             }
                             dtgPackagesBoxCod.ValidErrorMsg = "";
                         }
-                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].LogAgentName = obj.PackagesDetail[i].LogAgentName;
+                        obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].AgentName = obj.PackagesDetail[i].AgentName;
                         obj.PackagesBoxCod[obj.PackagesBoxCod.Count - 1].IsLocked = true;
                         break;
                     }
@@ -374,7 +374,7 @@ namespace AppDRO
                     obj.PackagesReEnt.Add(new EdlDRO.dgPackRen()
                     {
                         PackCode = PackCode,
-                        LogAgentName = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
+                        AgentName = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, ""),
                         Note = dtgPackagesBoxCod.ValidErrorMsg.Replace(PackCode, "")
                     });
                 }
@@ -417,7 +417,7 @@ namespace AppDRO
                         DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
                     var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
                         ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
-                        ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
+                        ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
                     Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
                     foreach (EdlDRO.rpPackage oEnt in SortedList0)
                     {
@@ -428,7 +428,7 @@ namespace AppDRO
                             oEnt.CarrierZoneName,
                             oEnt.PackCode,
                             oEnt.UpdDate,
-                            oEnt.LogAgentName,
+                            oEnt.AgentName,
                             oEnt.EntityName,
                             oEnt.ProvCode,
                             oEnt.CityName,

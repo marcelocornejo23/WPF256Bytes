@@ -34,12 +34,12 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int LogAgentID, int CityID, bool UpdList)
+        public void UpdList(int AgentID, int CityID, bool UpdList)
         {
             BrlDRO.brCarriersDest oBrl = new BrlDRO.brCarriersDest();
             try
             {
-                oEntities = oBrl.GetList(LogAgentID, CityID, Wpf256.bcApplication._UserLog);
+                oEntities = oBrl.GetList(AgentID, CityID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {

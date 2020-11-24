@@ -12,7 +12,7 @@ namespace DalDRO.Trazabilidad
         #region GetData
         public DataTable GetData(string State, 
             string Doc, int DocPto, int DocNum,
-            int SLogAgentID, int PLogAgentID, 
+            int SAgentID, int PAgentID, 
             int ProductID, int SerialID, 
             long TransNum, int ErrorID, string UserLog)
         {
@@ -27,8 +27,8 @@ namespace DalDRO.Trazabilidad
                 oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
                 oCmd.Parameters.Add("@DocPto", SqlDbType.Int).Value = DocPto;
                 oCmd.Parameters.Add("@DocNum", SqlDbType.Int).Value = DocNum;
-                oCmd.Parameters.Add("@SLogAgentID", SqlDbType.Int).Value = SLogAgentID;
-                oCmd.Parameters.Add("@PLogAgentID", SqlDbType.Int).Value = PLogAgentID;
+                oCmd.Parameters.Add("@SAgentID", SqlDbType.Int).Value = SAgentID;
+                oCmd.Parameters.Add("@PAgentID", SqlDbType.Int).Value = PAgentID;
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@SerialID", SqlDbType.Int).Value = SerialID;
                 oCmd.Parameters.Add("@TransNum", SqlDbType.BigInt).Value = TransNum;

@@ -303,12 +303,6 @@ namespace AppDRO.Reports.Acreedores {
             
             private global::System.Data.DataColumn columnDocumentacion;
             
-            private global::System.Data.DataColumn columnGln;
-            
-            private global::System.Data.DataColumn columnGlnActivo;
-            
-            private global::System.Data.DataColumn columnTipoAgente;
-            
             private global::System.Data.DataColumn columnGrupo;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -442,30 +436,6 @@ namespace AppDRO.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public global::System.Data.DataColumn GlnColumn {
-                get {
-                    return this.columnGln;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public global::System.Data.DataColumn GlnActivoColumn {
-                get {
-                    return this.columnGlnActivo;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public global::System.Data.DataColumn TipoAgenteColumn {
-                get {
-                    return this.columnTipoAgente;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public global::System.Data.DataColumn GrupoColumn {
                 get {
                     return this.columnGrupo;
@@ -509,23 +479,7 @@ namespace AppDRO.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public dtSuppliersRow AdddtSuppliersRow(
-                        string Codigo, 
-                        string Nombre, 
-                        string Activo, 
-                        string Provincia, 
-                        string Localidad, 
-                        string Cuit, 
-                        string CondicionIva, 
-                        string NroInscIngBrutos, 
-                        string CondicionIngBrutos, 
-                        string NroInscGcia, 
-                        string CondicionGcia, 
-                        string Documentacion, 
-                        string Gln, 
-                        string GlnActivo, 
-                        string TipoAgente, 
-                        string Grupo) {
+            public dtSuppliersRow AdddtSuppliersRow(string Codigo, string Nombre, string Activo, string Provincia, string Localidad, string Cuit, string CondicionIva, string NroInscIngBrutos, string CondicionIngBrutos, string NroInscGcia, string CondicionGcia, string Documentacion, string Grupo) {
                 dtSuppliersRow rowdtSuppliersRow = ((dtSuppliersRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -540,9 +494,6 @@ namespace AppDRO.Reports.Acreedores {
                         NroInscGcia,
                         CondicionGcia,
                         Documentacion,
-                        Gln,
-                        GlnActivo,
-                        TipoAgente,
                         Grupo};
                 rowdtSuppliersRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtSuppliersRow);
@@ -578,9 +529,6 @@ namespace AppDRO.Reports.Acreedores {
                 this.columnNroInscGcia = base.Columns["NroInscGcia"];
                 this.columnCondicionGcia = base.Columns["CondicionGcia"];
                 this.columnDocumentacion = base.Columns["Documentacion"];
-                this.columnGln = base.Columns["Gln"];
-                this.columnGlnActivo = base.Columns["GlnActivo"];
-                this.columnTipoAgente = base.Columns["TipoAgente"];
                 this.columnGrupo = base.Columns["Grupo"];
             }
             
@@ -611,12 +559,6 @@ namespace AppDRO.Reports.Acreedores {
                 base.Columns.Add(this.columnCondicionGcia);
                 this.columnDocumentacion = new global::System.Data.DataColumn("Documentacion", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocumentacion);
-                this.columnGln = new global::System.Data.DataColumn("Gln", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnGln);
-                this.columnGlnActivo = new global::System.Data.DataColumn("GlnActivo", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnGlnActivo);
-                this.columnTipoAgente = new global::System.Data.DataColumn("TipoAgente", typeof(string), null, global::System.Data.MappingType.Element);
-                base.Columns.Add(this.columnTipoAgente);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
                 this.columnCodigo.MaxLength = 5;
@@ -631,9 +573,6 @@ namespace AppDRO.Reports.Acreedores {
                 this.columnNroInscGcia.MaxLength = 10;
                 this.columnCondicionGcia.MaxLength = 30;
                 this.columnDocumentacion.MaxLength = 1;
-                this.columnGln.MaxLength = 13;
-                this.columnGlnActivo.MaxLength = 1;
-                this.columnTipoAgente.MaxLength = 30;
                 this.columnGrupo.MaxLength = 50;
             }
             
@@ -969,54 +908,6 @@ namespace AppDRO.Reports.Acreedores {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public string Gln {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtSuppliers.GlnColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'Gln\' in table \'dtSuppliers\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtSuppliers.GlnColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public string GlnActivo {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtSuppliers.GlnActivoColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'GlnActivo\' in table \'dtSuppliers\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtSuppliers.GlnActivoColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public string TipoAgente {
-                get {
-                    try {
-                        return ((string)(this[this.tabledtSuppliers.TipoAgenteColumn]));
-                    }
-                    catch (global::System.InvalidCastException e) {
-                        throw new global::System.Data.StrongTypingException("The value for column \'TipoAgente\' in table \'dtSuppliers\' is DBNull.", e);
-                    }
-                }
-                set {
-                    this[this.tabledtSuppliers.TipoAgenteColumn] = value;
-                }
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public string Grupo {
                 get {
                     try {
@@ -1173,42 +1064,6 @@ namespace AppDRO.Reports.Acreedores {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public void SetDocumentacionNull() {
                 this[this.tabledtSuppliers.DocumentacionColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public bool IsGlnNull() {
-                return this.IsNull(this.tabledtSuppliers.GlnColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public void SetGlnNull() {
-                this[this.tabledtSuppliers.GlnColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public bool IsGlnActivoNull() {
-                return this.IsNull(this.tabledtSuppliers.GlnActivoColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public void SetGlnActivoNull() {
-                this[this.tabledtSuppliers.GlnActivoColumn] = global::System.Convert.DBNull;
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public bool IsTipoAgenteNull() {
-                return this.IsNull(this.tabledtSuppliers.TipoAgenteColumn);
-            }
-            
-            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
-            public void SetTipoAgenteNull() {
-                this[this.tabledtSuppliers.TipoAgenteColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

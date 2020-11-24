@@ -27,7 +27,7 @@ namespace EdlDRO.Ventas
         private int _factypeid;
         private int _doctypeid;
         private int _customerid;
-        private int _logagentid;
+        private int _agentid;
         private int _pretype;
         private int _priority;
         private int _coldtype;
@@ -71,10 +71,10 @@ namespace EdlDRO.Ventas
             get { return _customerid; }
             set { _customerid = value; RaisePropertyChanged("CustomerID"); }
         }
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
         public int Priority
         {
@@ -258,7 +258,7 @@ namespace EdlDRO.Ventas
         public string CusCuit;
         public string CusIvaName;
 
-        public string LogAgentName;
+        public string AgentName;
         public string LogCityName;
         public string LogAddress;
         public string LogPostalCode;
@@ -746,7 +746,7 @@ namespace EdlDRO.Ventas
                 CusPostalCode = WorkOrders[0].CusPostalCode;
                 CusCuit = WorkOrders[0].CusCuit;
                 CusIvaName = WorkOrders[0].CusIvaName;
-                LogAgentName = WorkOrders[0].LogAgentName;
+                AgentName = WorkOrders[0].AgentName;
                 LogAddress = WorkOrders[0].LogAddress;
                 LogCityName = WorkOrders[0].LogCityName;
                 LogPostalCode = WorkOrders[0].LogPostalCode;

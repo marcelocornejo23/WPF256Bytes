@@ -45,7 +45,7 @@ CREATE TABLE [sal].[BudGets](
 	[PurchaseOrder] [varchar](20) NOT NULL Default(''), 	
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
 	[DesID] [sal].[DesID] NOT NULL Default(0),
-	[LogAgentID] [sal].[CustomerID] NOT NULL,
+	[AgentID] [snt].[AgentID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(0),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL Default(0),
 	[DaysDue] [int] NOT NULL Default(0),

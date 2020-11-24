@@ -274,23 +274,6 @@
                         valBinding="True"   
                         txtMaxLength="200"
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="11" x:Name="Schedule" 
-                        Key="Horario Comercial:" cntTabOrder="14"
-                        valWidth="320" valBinding="True"
-                        txtMaxLength="200" 
-                        Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="12" x:Name="Vacations" 
-                        cntTabOrder="15" Key="Vacaciones:" 
-                        valBinding="True"     
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="12" x:Name="VacationsDateIni" 
-                        Key="Desde:" lblWidth="50" cntMargin="120,0,0,0"
-                        cntTabOrder="16" valBinding="True"
-                        Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="12" x:Name="VacationsDateEnd" 
-                        Key="Hasta:" lblWidth="50" cntMargin="250,0,0,0"
-                        cntTabOrder="17" valBinding="True"
-                        Style="{DynamicResource wpfDateStyle}"/>
                     <cc:ccLblTextBox Grid.Row="13" x:Name="Note" 
                         cntTabOrder="18" 
                         valBinding="true" 
@@ -740,18 +723,7 @@
                         Key="Nombre:" valWidth="270"
                         valBinding="True" 
                         Style="{DynamicResource LbvTextBlockStyle}"/>
-                    <dro:ccCboAgentTypes Grid.Row="2" x:Name="ATypeID" 
-                        Key="Tipo de Agente:" cntTabOrder="1"
-                        valBinding="true" valWidth="200"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="3" x:Name="Gln" 
-                        cntTabOrder="2" valBinding="true" 
-                        Style="{DynamicResource proGlnStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="3" x:Name="GlnActive" 
-                        Key="Activo:" cntTabOrder="3" 
-                        valBinding="True" cntMargin="185,0,0,0"     
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ceDataGrid x:Name="dtgLogAgents" Grid.Row="5" 
+                    <cc:ceDataGrid x:Name="dtgAgents" Grid.Row="5" 
                             Margin="10,10,10,10" cntIsRequired="False"
                             Width="440" Height="100" 
                             UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS AGENTES LOGISTICOS"  
@@ -760,12 +732,12 @@
                             <cc:dgTemplateColumn Header="AGENTES LOGISTICOS" Width="170" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding LogAgentName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                        <TextBlock Text="{Binding AgentName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboPLogAgents x:Name="cbo" Style="{DynamicResource sntdgLogAgentStyle}"/>
+                                        <dro:dgCboPAgents x:Name="cbo" Style="{DynamicResource sntdgAgentStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

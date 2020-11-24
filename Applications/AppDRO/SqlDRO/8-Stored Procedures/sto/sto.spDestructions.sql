@@ -1,27 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspUpdDocsDestructionsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspUpdDocsDestructionsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetDocsDestructionsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetDocsDestructionsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspAddDocsDestructions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspAddDocsDestructions]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspDelDocsDestructions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspDelDocsDestructions]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspActDocsDestructions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspActDocsDestructions]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetDocsDestructions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetDocsDestructions]
-GO
-
-Create Or Alter Procedure [sto].[uspGetDocsDestructionsDetail]
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+﻿Create Or Alter Procedure [sto].[uspGetDocsDestructionsDetail]
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -139,16 +119,16 @@ Begin
 			Declare @DocID int
 			Insert Into [sto].[Destructions]
 				(DocLet,DocPto,DocNum,StockID,DocDate,SupplierID,EventTypeID,
-					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
+					AgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,CreUser)
 				Select DocLet,DocPto,DocNum,StockID,DocDate,SupplierID,EventTypeID,
-					LogAgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
+					AgentID,ShipTypeID,SignDispatchNotes,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,CaiExp,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocLet char(1),DocPto int,DocNum int,StockID int,
-						DocDate smalldatetime,SupplierID int,EventTypeID int,LogAgentID int,
+						DocDate smalldatetime,SupplierID int,EventTypeID int,AgentID int,
 						ShipTypeID int,SignDispatchNotes bit,Priority int,NotDispatch bit,
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PackID int,ShipID int,ShipDate datetime,Cai char(14),CaiExp date,

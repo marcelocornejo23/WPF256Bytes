@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [snt].[vAgents]
 As
-	Select LogAgentID=a.AgentID,LogAgentName=a.name,a.active,a.enabled,
+	Select a.AgentID,a.name,a.active,a.enabled,
 		a.AddressStreet,a.AddressNumber,a.AddressFloor,
 		Address=rtrim(a.AddressStreet)+
 			case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+
@@ -11,6 +11,7 @@ As
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
+		a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
 		Vacations=case when VacationsDateIni is not null and VacationsDateEnd is not null
 			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),VacationsDateIni,112)
 			and Convert(varchar(8),GetDate(),112)<=Convert(varchar(8),VacationsDateEnd,112)
@@ -26,16 +27,3 @@ As
 		Left Outer Join [snt].[AgentTypes] c On a.ATypeID=c.ATypeID
 GO
 
-Create Or Alter View [pur].[vLogAgents]
-As
-	Select *
-		From [snt].[vAgents] a
-		Where a.Compras=1
-GO
-
-Create Or Alter View [sal].[vLogAgents]
-As
-	Select *
-		From [snt].[vAgents] a
-		Where a.Ventas=1
-GO

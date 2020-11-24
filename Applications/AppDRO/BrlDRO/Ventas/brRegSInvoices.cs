@@ -12,7 +12,7 @@ namespace BrlDRO
     {
         #region GetWorkOrders
         public void GetWorkOrders(EdlDRO.Ventas.cmRegWorkOrder oCollection,
-            string WorkNum, int InvTypeID, int CustomerID, int LogAgentID, int CarrierID, string UserLog)
+            string WorkNum, int InvTypeID, int CustomerID, int AgentID, int CarrierID, string UserLog)
         {
             int WorkID = 0;
             if(!String.IsNullOrWhiteSpace(WorkNum))
@@ -23,7 +23,7 @@ namespace BrlDRO
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder> oEntities = new Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder>();
-                DataTable dt = oDal.GetWorkOrders(WorkID, InvTypeID, CustomerID, LogAgentID, CarrierID, UserLog);
+                DataTable dt = oDal.GetWorkOrders(WorkID, InvTypeID, CustomerID, AgentID, CarrierID, UserLog);
                 int FlagWorkID = 0;
                 int FlagOrderID = 0;
                 EdlDRO.Ventas.cmWorkOrder oWorkOrder = new EdlDRO.Ventas.cmWorkOrder();
@@ -53,8 +53,8 @@ namespace BrlDRO
                         oWorkOrder.CusPostalCode = dr["CusPostalCode"].ToString().Trim();
                         oWorkOrder.CusCuit = dr["CusCuit"].ToString().Trim();
                         oWorkOrder.CusIvaName = dr["CusIvaName"].ToString().Trim();
-                        oWorkOrder.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["LogAgentID"]);
-                        oWorkOrder.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                        oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                        oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
                         oWorkOrder.LogCityName = dr["LogCityName"].ToString().Trim();
                         oWorkOrder.LogAddress = dr["LogAddress"].ToString().Trim();
                         oWorkOrder.LogPostalCode = dr["LogPostalCode"].ToString().Trim();
@@ -101,8 +101,8 @@ namespace BrlDRO
                         oOrder.CusPostalCode = dr["CusPostalCode"].ToString().Trim();
                         oOrder.CusCuit = dr["CusCuit"].ToString().Trim();
                         oOrder.CusIvaName = dr["CusIvaName"].ToString().Trim();
-                        oOrder.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["LogAgentID"]);
-                        oOrder.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                        oOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                        oOrder.AgentName = dr["AgentName"].ToString().Trim();
                         oOrder.LogCityName = dr["LogCityName"].ToString().Trim();
                         oOrder.LogAddress = dr["LogAddress"].ToString().Trim();
                         oOrder.LogPostalCode = dr["LogPostalCode"].ToString().Trim();
@@ -147,7 +147,7 @@ namespace BrlDRO
                     oCollection.InvTypeID = oCollection.WorkOrders[0].InvTypeID;
                     oCollection.WorkNum = Bdl256.fnHelper.StrZero(oCollection.InvTypeID, 3) + Bdl256.fnHelper.StrZero(oCollection.WorkID, 10);
                     oCollection.CustomerID = oCollection.WorkOrders[0].CustomerID;
-                    oCollection.LogAgentID = oCollection.WorkOrders[0].LogAgentID;
+                    oCollection.AgentID = oCollection.WorkOrders[0].AgentID;
                     oCollection.CarrierID = oCollection.WorkOrders[0].CarrierID;
                     oCollection.StockID = oCollection.WorkOrders[0].StockID;
                     oCollection.DocTyp = "FV";

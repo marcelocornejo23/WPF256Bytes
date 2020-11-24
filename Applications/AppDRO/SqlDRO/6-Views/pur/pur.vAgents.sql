@@ -1,4 +1,4 @@
-﻿Create Or Alter View [pur].[vLogAgents]
+﻿Create Or Alter View [pur].[vAgents]
 As
 	Select *
 		From [snt].[vAgents] a

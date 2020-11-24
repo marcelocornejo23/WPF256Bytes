@@ -37,7 +37,7 @@ namespace EdlDRO.Compras
         private int _supppayid;
         private int _carrierid;
         private int _priority;
-        private int _logagentid;
+        private int _agentid;
         private string _remlet;
         private int _rempto;
         private int _remnum;
@@ -144,10 +144,10 @@ namespace EdlDRO.Compras
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
         public string RemLet
         {

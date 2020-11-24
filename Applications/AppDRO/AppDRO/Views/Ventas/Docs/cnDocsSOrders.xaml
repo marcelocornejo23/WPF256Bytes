@@ -96,11 +96,11 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <dro:ccCboSLogAgentCust Grid.Row="0" x:Name="LogAgentID" 
+                        <dro:ccCboSAgentCust Grid.Row="0" x:Name="AgentID" 
                             cntTabOrder="4"  valBinding="true" 
                             cntIsRequired="true" cntMargin="0,0,0,0" 
-                            RaiseValueChanged="LogAgentID_RaiseValueChanged"
-                            Style="{DynamicResource snvLogAgentStyle}"/>
+                            RaiseValueChanged="AgentID_RaiseValueChanged"
+                            Style="{DynamicResource snvAgentStyle}"/>
                         <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
                             Key="Transporte:" lblWidth="55"
                             valBinding="true" cntMargin="0,5,0,0" 

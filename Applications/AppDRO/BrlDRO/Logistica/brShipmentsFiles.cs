@@ -87,7 +87,7 @@ namespace BrlDRO
                         oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
                         oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                         oEntity.EntityName = dr["EntityName"].ToString().Trim();
-                        oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                        oEntity.AgentName = dr["AgentName"].ToString().Trim();
                         oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                         oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                         oEntity.CityName = dr["CityName"].ToString().Trim();

@@ -1,4 +1,5 @@
-﻿CREATE TYPE [snt].[TransNum] FROM [bigint] NOT NULL
+﻿CREATE TYPE [snt].[AGentID] FROM [int] NOT NULL
+CREATE TYPE [snt].[TransNum] FROM [bigint] NOT NULL
 CREATE TYPE [snt].[ATypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [snt].[ITypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [snt].[AnexoID] FROM [tinyint] NOT NULL

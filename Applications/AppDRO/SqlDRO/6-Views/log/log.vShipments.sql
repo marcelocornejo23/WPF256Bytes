@@ -12,18 +12,17 @@ Select a.ShipID,ShipDate=a.UpdDate,
 	c.ShipTypeID,c.PackID,c.UpdDate,
 	c.CarrierID,c.CarrierName,
 	a.CarrierZoneID,CarrierZoneName=isnull(f.Name,''),
-	c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
+	c.NotDispatch,c.AgentName,c.EntityName,c.ReEntry,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.AddressNote,c.Note,b.Boxes,c.ColdType,c.Urgent,c.Priority,
 	c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode,
-	RouteOrd=ISNULL(e.RouteOrd,0)
+	RouteOrd=0
 	From [log].[Shipments] a
 	Left Outer Join [log].[vShipmentsDetail] b On a.ShipID=b.ShipID
 	Left Outer Join [log].[vPackages] c On b.PackID=c.PackID
 	Left Outer Join [log].[DeliveryPerson] d On a.DPersonID=d.DPersonID
-	Left Outer Join [log].[CarrierZonesDetail] e On a.CarrierZoneID=e.CarrierZoneID
 	Left Outer Join [log].[CarrierZones] f On a.CarrierZoneID=f.CarrierZoneID
-		--and c.LogAgentID=e.LogAgentID
+		--and c.AgentID=e.AgentID
 GO
 
 Create Or Alter View [log].[vReEntries]
@@ -33,7 +32,7 @@ Select a.REntID,RenDate=a.UpdDate,
 	c.ShipTypeID,c.PackID,c.UpdDate,
 	c.CarrierID,c.CarrierName,
 	d.CarrierZoneID,CarrierZoneName=isnull(f.Name,''),
-	c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
+	c.NotDispatch,c.AgentName,c.EntityName,c.ReEntry,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.AddressNote,c.Note,c.Boxes,c.ColdType,c.Urgent,c.Priority,
 	c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode
@@ -47,7 +46,7 @@ Select a.REntID,RenDate=a.UpdDate,
 		c.ShipTypeID,c.PackID,c.UpdDate,
 		c.CarrierID,c.CarrierName,
 		d.CarrierZoneID,f.Name,
-		c.NotDispatch,c.LogAgentName,c.EntityName,c.ReEntry,
+		c.NotDispatch,c.AgentName,c.EntityName,c.ReEntry,
 		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 		c.AddressNote,c.Note,c.Boxes,c.ColdType,c.Urgent,c.Priority,
 		c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode

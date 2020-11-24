@@ -230,7 +230,7 @@
                     Binding="{Binding CityName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="AGENTE SANITARIO" Width="230"
-                    Binding="{Binding LogAgentName}"
+                    Binding="{Binding AgentName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 
                 <cc:dgTemplateColumn Header="HOR" Width="40">

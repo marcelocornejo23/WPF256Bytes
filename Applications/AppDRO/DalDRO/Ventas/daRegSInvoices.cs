@@ -11,7 +11,7 @@ namespace DalDRO
     {
         #region GetWorkOrders
         public DataTable GetWorkOrders(int WorkID, int InvTypeID, int CustomerID, 
-            int LogAgentID, int CarrierID, string UserLog)
+            int AgentID, int CarrierID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -23,7 +23,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("WorkID", SqlDbType.Int).Value = WorkID;
                 oCmd.Parameters.Add("InvTypeID", SqlDbType.Int).Value = InvTypeID;
                 oCmd.Parameters.Add("CustomerID", SqlDbType.Int).Value = CustomerID;
-                oCmd.Parameters.Add("LogAgentID", SqlDbType.Int).Value = LogAgentID;
+                oCmd.Parameters.Add("AgentID", SqlDbType.Int).Value = AgentID;
                 oCmd.Parameters.Add("CarrierID", SqlDbType.Int).Value = CarrierID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

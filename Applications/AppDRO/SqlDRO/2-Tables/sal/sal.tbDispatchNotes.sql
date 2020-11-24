@@ -48,7 +48,7 @@ CREATE TABLE [sal].[DispatchNotes](
 	[WorkID] [gen].[WorkID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL Default(1),
 	[EventTypeID] [snt].[EventTypeID] NOT NULL default(1),
-	[LogAgentID] [sal].[CustomerID] NOT NULL,
+	[AgentID] [snt].[AgentID] NOT NULL,
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
 	[FixPrice] [tinyint] NOT NULL Default(1),
 	[DecPrice] [tinyint] NOT NULL Default(2),

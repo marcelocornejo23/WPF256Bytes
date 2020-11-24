@@ -4,7 +4,7 @@ As
 		a.Supplierid,SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
-		a.eventtypeid,a.logagentid,
+		a.eventtypeid,a.agentid,
 		a.doclet,a.docpto,a.docnum,a.cai,a.caiexp,
 		a.shiptypeid,a.signdispatchnotes,a.deliverypayment,
 		a.priority,a.notdispatch,a.coldtype,a.LargeVolumes,

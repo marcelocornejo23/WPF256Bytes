@@ -81,7 +81,7 @@ CREATE TABLE [sal].[Invoices](
 	[WorkID] [gen].[WorkID] NOT NULL Default(0),
 	[StockID] [sto].[StockID] NOT NULL Default(0),
 	[EventTypeID] [snt].[EventTypeID] NOT NULL Default(0),
-	[LogAgentID] [sal].[CustomerID] NOT NULL Default(0),
+	[AgentID] [snt].[AgentID] NOT NULL Default(0),
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
 	[SignInvoices] [bit] NOT NULL DEFAULT(0),
 	[Printed] [bit] NOT NULL DEFAULT(0),

@@ -31,8 +31,8 @@ namespace SntDRO
         private int _serialid;
         private int _entityid;
         private string _entityname;
-        private int _logagentid;
-        private string _logagentname;
+        private int _agentid;
+        private string _agentname;
         private string _productname;
         private string _detail;
 
@@ -120,15 +120,15 @@ namespace SntDRO
             get { return _entityname; }
             set { _entityname = value; RaisePropertyChanged("EntityName"); }
         }
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
-        public string LogAgentName
+        public string AgentName
         {
-            get { return _logagentname; }
-            set { _logagentname = value; RaisePropertyChanged("LogAgentName"); }
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
         public string ProductName
         {

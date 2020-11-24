@@ -161,7 +161,7 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            if (obj.Doc == "  " & obj.DocNum == 0 & obj.SLogAgentID == 0 & obj.PLogAgentID == 0 &
+            if (obj.Doc == "  " & obj.DocNum == 0 & obj.SAgentID == 0 & obj.PAgentID == 0 &
                 obj.ProductID == 0 & obj.SerialID == 0 & obj.TransNum == 0 & obj.ErrorID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("NO SE HA ESPECIFICADO NINGUN PARAMETRO DE BUSQUEDA");
@@ -293,18 +293,18 @@ namespace AppDRO
             switch (obj.FiltType)
             {
                 case 2:
-                    EdlDRO.cmPLogAgent oPLogAgent = (EdlDRO.cmPLogAgent)oEntity;
-                    if (oPLogAgent.Name != null)
+                    EdlDRO.cmPAgent oPAgent = (EdlDRO.cmPAgent)oEntity;
+                    if (oPAgent.Name != null)
                     {
-                        obj.PLogAgentID = oPLogAgent.LogAgentID;
-                        obj.Cuit = oPLogAgent.Cuit;
-                        obj.Gln = oPLogAgent.Gln;
-                        obj.ATypeID = oPLogAgent.ATypeID;
+                        obj.PAgentID = oPAgent.AgentID;
+                        obj.Cuit = oPAgent.Cuit;
+                        obj.Gln = oPAgent.Gln;
+                        obj.ATypeID = oPAgent.ATypeID;
                     }
                     else
                     {
-                        obj.SLogAgentID = 0;
-                        obj.PLogAgentID = 0;
+                        obj.SAgentID = 0;
+                        obj.PAgentID = 0;
                     }
                     break;
                 case 3:
@@ -321,18 +321,18 @@ namespace AppDRO
                 case 4:
                     break;
                 default:
-                    EdlDRO.cmSLogAgent oSLogAgent = (EdlDRO.cmSLogAgent)oEntity;
-                    if (oSLogAgent.Name != null)
+                    EdlDRO.cmSAgent oSAgent = (EdlDRO.cmSAgent)oEntity;
+                    if (oSAgent.Name != null)
                     {
-                        obj.SLogAgentID = oSLogAgent.LogAgentID;
-                        obj.Cuit = oSLogAgent.Cuit;
-                        obj.Gln = oSLogAgent.Gln;
-                        obj.ATypeID = oSLogAgent.ATypeID;
+                        obj.SAgentID = oSAgent.AgentID;
+                        obj.Cuit = oSAgent.Cuit;
+                        obj.Gln = oSAgent.Gln;
+                        obj.ATypeID = oSAgent.ATypeID;
                     }
                     else
                     {
-                        obj.SLogAgentID = 0;
-                        obj.PLogAgentID = 0;
+                        obj.SAgentID = 0;
+                        obj.PAgentID = 0;
                     }
                     break;
             }

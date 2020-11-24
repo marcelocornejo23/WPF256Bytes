@@ -63,17 +63,14 @@ namespace BrlDRO
         #region RepDataGen
         public List<EdlDRO.rpSupplier> RepDataGen(int Filter,
              int InvTypeID, int GroupID, int SuppTypeID,
-             int ProvinceID, int CityID,
-             int ATypeID, string UserLog)
+             int ProvinceID, int CityID, string UserLog)
         {
             List<EdlDRO.rpSupplier> oEntities = new List<EdlDRO.rpSupplier>();
             try
             {
                 DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
                 DataTable dt = oDal.RepDataGen(Filter, InvTypeID, GroupID,
-                    SuppTypeID, ProvinceID, CityID,
-                    ATypeID,
-                    UserLog);
+                    SuppTypeID, ProvinceID, CityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.rpSupplier oEntity = new EdlDRO.rpSupplier();
@@ -103,18 +100,11 @@ namespace BrlDRO
                     oEntity.Phone = dr["Phone"].ToString().Trim();
                     oEntity.Fax = dr["Fax"].ToString().Trim();
                     oEntity.Contact = dr["Contact"].ToString().Trim();
-                    oEntity.Schedule = dr["Schedule"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.NoteInv = dr["NoteInv"].ToString().Trim();
-                    oEntity.VacationsDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateIni"]);
-                    oEntity.VacationsDateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateEnd"]);
                     oEntity.SuppTypeName = dr["SuppTypeName"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.IngBTypeName = dr["IngBTypeName"].ToString().Trim();
-                    oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
-                    oEntity.Gln = dr["Gln"].ToString().Trim();
-                    oEntity.GlnActive = Bdl256.fnHelper.ConvertToBoolean(dr["GlnActive"]);
-                    oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
 
                     #region FacCommercial
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
@@ -214,23 +204,16 @@ namespace BrlDRO
                     oEntity.Phone = dr["Phone"].ToString().Trim();
                     oEntity.Fax = dr["Fax"].ToString().Trim();
                     oEntity.Contact = dr["Contact"].ToString().Trim();
-                    oEntity.Schedule = dr["Schedule"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.NoteInv = dr["NoteInv"].ToString().Trim();
                     oEntity.SuppPayID = Bdl256.fnHelper.ConvertToInt32(dr["SuppPayID"]);
                     oEntity.SuppPayName = dr["SuppPayName"].ToString().Trim();
-                    oEntity.Vacations = Bdl256.fnHelper.ConvertToBoolean(dr["Vacations"]);
-                    oEntity.VacationsDateIni = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateIni"]);
-                    oEntity.VacationsDateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["VacationsDateEnd"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
                     oEntity.InvProd = Bdl256.fnHelper.ConvertToBoolean(dr["InvProd"]);
                     oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
-                    oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
-                    oEntity.Gln = dr["Gln"].ToString().Trim();
-                    oEntity.GlnActive = Bdl256.fnHelper.ConvertToBoolean(dr["GlnActive"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -468,20 +451,20 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetLogAgents
-        public void GetLogAgents(Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp> oCollection, int EntityID, string UserLog)
+        #region GetAgents
+        public void GetAgents(Edl256.FullObservableCollection<EdlDRO.dgAgentsSupp> oCollection, int EntityID, string UserLog)
         {
             DalDRO.daSuppliers oDal = new DalDRO.daSuppliers();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgLogAgentSupp>();
-                DataTable dt = oDal.GetLogAgents(EntityID, UserLog);
+                Edl256.FullObservableCollection<EdlDRO.dgAgentsSupp> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgAgentsSupp>();
+                DataTable dt = oDal.GetAgents(EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.dgLogAgentSupp oEntity = new EdlDRO.dgLogAgentSupp();
+                    EdlDRO.dgAgentsSupp oEntity = new EdlDRO.dgAgentsSupp();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oEntity.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["LogAgentID"]);
-                    oEntity.LogAgentName = dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.City = dr["City"].ToString().Trim();
                     oEntity.Gln = dr["Gln"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
@@ -542,13 +525,13 @@ namespace BrlDRO
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
-                string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentSupp";
+                string XmlPathAgents = XmlPath + "/Agents/dgAgentsSupp";
                 string XmlPathLaboratories = XmlPath + "/Laboratories/dgLaboratoriesSupp";
                 RetVal = oDal.AddData(XmlPath, XmlEntity,
                     XmlPathSubAccounts, XmlPathAdmDocs,
                     XmlPathFacTypes, XmlPathRetencionesIB,
                     XmlPathTaxes, XmlPathEmails,
-                    XmlPathLogAgents, XmlPathLaboratories, UserLog);
+                    XmlPathAgents, XmlPathLaboratories, UserLog);
             }
             catch (Exception ex)
             {
@@ -575,13 +558,13 @@ namespace BrlDRO
                 string XmlPathRetencionesIB = XmlPath + "/RetencionesIB/dgRetencionesIBSupp";
                 string XmlPathTaxes = XmlPath + "/Taxes/dgTaxes";
                 string XmlPathEmails = XmlPath + "/Emails/enEmailNotification";
-                string XmlPathLogAgents = XmlPath + "/LogAgents/dgLogAgentSupp";
+                string XmlPathAgents = XmlPath + "/Agents/dgAgentsSupp";
                 string XmlPathLaboratories = XmlPath + "/Laboratories/dgLaboratoriesSupp";
                 Flag = oDal.UpdData(XmlPath, XmlEntity,
                     XmlPathSubAccounts, XmlPathAdmDocs,
                     XmlPathFacTypes, XmlPathRetencionesIB,
                     XmlPathTaxes, XmlPathEmails,
-                    XmlPathLogAgents, XmlPathLaboratories, UserLog);
+                    XmlPathAgents, XmlPathLaboratories, UserLog);
             }
             catch (Exception ex)
             {

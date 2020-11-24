@@ -11,7 +11,7 @@ namespace DalDRO
     public class daCarriersDest
     {
         #region GetList
-        public DataTable GetList(int LogAgentID, int CityID, string UserLog)
+        public DataTable GetList(int AgentID, int CityID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -20,7 +20,7 @@ namespace DalDRO
                 SqlCommand oCmd = new SqlCommand("[log].[uspGetCarriersDest]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@LogAgentID", SqlDbType.Int).Value = LogAgentID;
+                oCmd.Parameters.Add("@AgentID", SqlDbType.Int).Value = AgentID;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

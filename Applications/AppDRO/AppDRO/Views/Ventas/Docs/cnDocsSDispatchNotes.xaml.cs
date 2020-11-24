@@ -72,9 +72,9 @@ namespace AppDRO
                     obj.FacTypeID = 0;
                     obj.PayTypeID = 0;
                 }
-                LogAgentID.IsEnabled = obj.CustomerID == 0 ? false : true;
+                AgentID.IsEnabled = obj.CustomerID == 0 ? false : true;
                 FacTipoID.UpdList(obj.CustomerID, true, true);
-                LogAgentID.UpdList(obj.CustomerID, true);
+                AgentID.UpdList(obj.CustomerID, true);
             }
         }
         #endregion
@@ -115,10 +115,10 @@ namespace AppDRO
                 obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
             }
         }
-        private void LogAgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.cmDocOrder obj = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
-            CarrierID.UpdList(LogAgentID.oEntity.LogAgentID, LogAgentID.oEntity.CityID, true);
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, true);
         }
         #endregion
 

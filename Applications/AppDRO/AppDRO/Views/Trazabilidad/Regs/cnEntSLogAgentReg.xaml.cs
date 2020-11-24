@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnEntSLogAgentReg : UserControl
+    public partial class cnEntSAgentReg : UserControl
     {
-        public cnEntSLogAgentReg()
+        public cnEntSAgentReg()
         {
             InitializeComponent();
         }

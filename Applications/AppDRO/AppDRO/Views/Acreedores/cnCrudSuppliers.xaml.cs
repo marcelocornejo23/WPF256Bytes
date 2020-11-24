@@ -40,7 +40,7 @@ namespace AppDRO
             dtgRetencionesIB.ItemsSource = obj.RetencionesIB;
             dtgAdmDocs.ItemsSource = obj.AdmDocs;
             dtgTaxes.ItemsSource = obj.Taxes;
-            dtgLogAgents.ItemsSource = obj.LogAgents;
+            dtgAgents.ItemsSource = obj.Agents;
             dtgLaboratories.ItemsSource = obj.Laboratories;
             dtgNotifications.ItemsSource = obj.Notifications;
         }
@@ -130,7 +130,7 @@ namespace AppDRO
                     if (!Tab5Refresh)
                     {
                         Tab5Refresh = true;
-                        oBrl.GetLogAgents(obj.LogAgents, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetAgents(obj.Agents, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     if (!Tab5Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
                         oBrl.GetAdmDocs(obj.AdmDocs, obj.SupplierID, obj.SuppTypeID, Wpf256.bcApplication._UserLog);

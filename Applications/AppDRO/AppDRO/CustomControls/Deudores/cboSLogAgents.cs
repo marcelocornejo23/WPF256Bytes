@@ -16,7 +16,7 @@ namespace AppDRO
         #region UpdList
         public void UpdList(int EntityID)
         {
-            BrlDRO.brSLogAgents oBrl = new BrlDRO.brSLogAgents();
+            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try
             {
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
@@ -25,10 +25,10 @@ namespace AppDRO
                     val.SearchText = EntityID.ToString();
                     val.SearchByID = true;
                     val._oItems.Clear();
-                    List<EdlDRO.enSLogAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                     val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
                     {
-                        IdInt = y.LogAgentID,
+                        IdInt = y.AgentID,
                         Name = y.Name.ToString(),
                         Active = y.Active == false ? false : y.GlnActive,
                         ValStr0 = y.Name.ToString(),
@@ -59,7 +59,7 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brSLogAgents oBrl = new BrlDRO.brSLogAgents();
+            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try
             {
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
@@ -67,12 +67,12 @@ namespace AppDRO
                 {
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        List<EdlDRO.enSLogAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlDRO.enSLogAgent oEntity in oEntities.OrderBy(x => x.Name))
+                        List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.enSAgent oEntity in oEntities.OrderBy(x => x.Name))
                         {
                             val._oItems.Add(new Edl256.edComboBox()
                             {
-                                IdInt = oEntity.LogAgentID,
+                                IdInt = oEntity.AgentID,
                                 Name = oEntity.Name.ToString(),
                                 Active = oEntity.Active == false ? false : oEntity.GlnActive,
                                 ValStr0 = oEntity.Name.ToString(),
@@ -99,12 +99,12 @@ namespace AppDRO
         #endregion
     }
 
-    public class ccCboSLogAgents : Wpf256.CustomControls.ccLblComboMul
+    public class ccCboSAgents : Wpf256.CustomControls.ccLblComboMul
     {
         #region UpdList
         public void UpdList(int EntityID)
         {
-            BrlDRO.brSLogAgents oBrl = new BrlDRO.brSLogAgents();
+            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try
             {
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
@@ -113,13 +113,13 @@ namespace AppDRO
                     val.SearchText = EntityID.ToString();
                     val.SearchByID = true;
                     val._oItems.Clear();
-                    List<EdlDRO.enSLogAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                     val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
                     {
-                        IdInt = y.LogAgentID,
+                        IdInt = y.AgentID,
                         Name = y.Name.ToString(),
                         Active = y.Active == false ? false : y.GlnActive,
-                        ValStr0 = Wpf256.BaseHelper.StrZero(y.LogAgentID, 5),
+                        ValStr0 = Wpf256.BaseHelper.StrZero(y.AgentID, 5),
                         ValStr1 = y.Name.ToString(),
                         ValStr2 = y.ProvCode.ToString(),
                         ValStr3 = y.CityName.ToString(),
@@ -148,7 +148,7 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brSLogAgents oBrl = new BrlDRO.brSLogAgents();
+            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try
             {
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
@@ -156,15 +156,15 @@ namespace AppDRO
                 {
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        List<EdlDRO.enSLogAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlDRO.enSLogAgent oEntity in oEntities.OrderBy(x => x.Name))
+                        List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.enSAgent oEntity in oEntities.OrderBy(x => x.Name))
                         {
                             val._oItems.Add(new Edl256.edComboBox()
                             {
-                                IdInt = oEntity.LogAgentID,
+                                IdInt = oEntity.AgentID,
                                 Name = oEntity.Name.ToString(),
                                 Active = oEntity.Active == false ? false : oEntity.GlnActive,
-                                ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.LogAgentID, 5),
+                                ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.AgentID, 5),
                                 ValStr1 = oEntity.Name.ToString(),
                                 ValStr2 = oEntity.ProvCode.ToString(),
                                 ValStr3 = oEntity.CityName.ToString(),
@@ -188,21 +188,21 @@ namespace AppDRO
         }
         #endregion
     }
-    public class dgCboSLogAgents : Wpf256.CustomControls.dgComboMul
+    public class dgCboSAgents : Wpf256.CustomControls.dgComboMul
     {
         #region GetList
         public override void GetList()
         {
-            BrlDRO.brSLogAgents oBrl = new BrlDRO.brSLogAgents();
+            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try
             {
-                List<EdlDRO.enSLogAgent> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                List<EdlDRO.enSAgent> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                foreach (EdlDRO.enSLogAgent oEntity in SortedList)
+                foreach (EdlDRO.enSAgent oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
-                        IdInt = oEntity.LogAgentID,
+                        IdInt = oEntity.AgentID,
                         Name = oEntity.Name.ToString(),
                         Active = oEntity.Active == false ? false : oEntity.GlnActive,
                         ValStr0 = oEntity.Name.ToString(),
@@ -227,8 +227,8 @@ namespace AppDRO
         #region ValueChanged
         public override void ValueChanged()
         {
-            EdlDRO.dgLogAgentCust obj = (EdlDRO.dgLogAgentCust)dgParent.Items[dgParent.SelectedIndex];
-            obj.LogAgentName = oEntity.Name;
+            EdlDRO.dgAgentsCust obj = (EdlDRO.dgAgentsCust)dgParent.Items[dgParent.SelectedIndex];
+            obj.AgentName = oEntity.Name;
             obj.Gln = oEntity.ValStr1;
             obj.City = oEntity.ValStr3 + ' ' + oEntity.ValStr2;
             obj.Active = (bool)oEntity.Active;
@@ -236,14 +236,14 @@ namespace AppDRO
         #endregion
     }
 
-    public class ccCboSLogAgentCust : Wpf256.CustomControls.ccLblComboMul
+    public class ccCboSAgentCust : Wpf256.CustomControls.ccLblComboMul
     {
-        List<EdlDRO.enSLogAgent> oEntities;
-        public EdlDRO.enSLogAgent oEntity = new EdlDRO.enSLogAgent();
+        List<EdlDRO.enSAgent> oEntities;
+        public EdlDRO.enSAgent oEntity = new EdlDRO.enSAgent();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ccCboSLogAgentCust));
+            typeof(RoutedEventHandler), typeof(ccCboSAgentCust));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -255,9 +255,9 @@ namespace AppDRO
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
             if (EntityID == 0)
-                oEntity = new EdlDRO.enSLogAgent();
+                oEntity = new EdlDRO.enSAgent();
             else
-                oEntity = oEntities.Where(x => x.LogAgentID == EntityID).Single();
+                oEntity = oEntities.Where(x => x.AgentID == EntityID).Single();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -265,7 +265,7 @@ namespace AppDRO
         #region UpdList
         public void UpdList(int EntityID, bool UpdList)
         {
-            BrlDRO.brLogAgentCust oBrl = new BrlDRO.brLogAgentCust();
+            BrlDRO.brAgentsCust oBrl = new BrlDRO.brAgentsCust();
             try
             {
                 oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
@@ -273,11 +273,11 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.enSLogAgent oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlDRO.enSAgent oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.LogAgentID,
+                            IdInt = oEntity.AgentID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
                             ValStr0 = oEntity.Name.ToString(),
@@ -317,7 +317,7 @@ namespace AppDRO
         #endregion
     }
 
-    public class ccCboRegSLogAgents : ccCboSLogAgents
+    public class ccCboRegSAgents : ccCboSAgents
     {
         #region ValueChanged
         public override void ValueChanged(object sender, RoutedEventArgs e)
@@ -325,17 +325,17 @@ namespace AppDRO
             Wpf256.cnRegs ucParent = Wpf256.ControlsHelper.FindParentcnRegs(this);
             if (ucParent != null)
             {
-                EdlDRO.cmSLogAgent oEntity = new EdlDRO.cmSLogAgent();
-                BrlDRO.brDocSLogAgents oBrl = new BrlDRO.brDocSLogAgents();
+                EdlDRO.cmSAgent oEntity = new EdlDRO.cmSAgent();
+                BrlDRO.brDocSAgents oBrl = new BrlDRO.brDocSAgents();
                 try
                 {
                     Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                     string value = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
                     value = value == "0" || value == "Edl256.edComboBox" ? "" : value.Trim();
                     if (value != "")
-                        oEntity = (EdlDRO.cmSLogAgent)oBrl.GetData(value, Wpf256.bcApplication._UserLog);
+                        oEntity = (EdlDRO.cmSAgent)oBrl.GetData(value, Wpf256.bcApplication._UserLog);
                     else
-                        oEntity = new EdlDRO.cmSLogAgent();
+                        oEntity = new EdlDRO.cmSAgent();
                     Wpf256.CustomControls.ccPopupExpander pop = Wpf256.ControlsHelper.FindParentccPopupExpander(this);
                     if (pop != null)
                     {

@@ -363,7 +363,7 @@ namespace EdlDRO
         #region Properties
         public string ProvinceName { get; set; }
         public string CityName { get; set; }
-        public string LogAgentName { get; set; }
+        public string AgentName { get; set; }
         public bool Apply
         {
             get { return _apply; }
@@ -559,7 +559,7 @@ namespace EdlDRO
     {
         public string ProvinceName { get; set; }
         public string CityName { get; set; }
-        public string LogAgentName { get; set; }
+        public string AgentName { get; set; }
         public string CarrierName { get; set; }
         public int LevNum { get; set; }
 
@@ -777,7 +777,7 @@ namespace EdlDRO
             string EntityType = "";
             int EntityID = 0;
             int Index = 0;
-            foreach (dgDeliveryCoverage item in Coverage.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName)
+            foreach (dgDeliveryCoverage item in Coverage.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.AgentName)
                 .ThenBy(x => x.EntityType).ThenBy(x => x.EntityID)
                 .ThenBy(x => x.OrdNum).ThenBy(x => x.LevNum).ThenBy(x => x.CarrierName))
             {
@@ -792,7 +792,7 @@ namespace EdlDRO
                         EntityID = item.EntityID,
                         ProvinceName = item.ProvinceName,
                         CityName = item.CityName,
-                        LogAgentName = item.LogAgentName,
+                        AgentName = item.AgentName,
                         DeliveryHour = item.DeliveryHour
                     });
                 }

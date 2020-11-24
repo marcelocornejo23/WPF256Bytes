@@ -59,7 +59,7 @@ namespace AppDRO
                 btnExit.IsEnabled = true;
                 InvTypeID.IsEnabled = true;
                 CustomerID.IsEnabled = true;
-                LogAgentID.IsEnabled = true;
+                AgentID.IsEnabled = true;
                 CarrierID.IsEnabled = true;
                 btnPanel.IsEnabled = false;
                 WorkNum.Focus();
@@ -148,7 +148,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetWorkOrders(obj, obj.WorkNum,
-                        obj.InvTypeID, obj.CustomerID, obj.LogAgentID, obj.CarrierID, Wpf256.bcApplication._UserLog);
+                        obj.InvTypeID, obj.CustomerID, obj.AgentID, obj.CarrierID, Wpf256.bcApplication._UserLog);
                     if (obj.WorkOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");
@@ -160,13 +160,13 @@ namespace AppDRO
                         obj.InvPto = _InvPto;
                         obj.RemPto = _RemPto;
                         CustomerID.UpdList(obj.CustomerID);
-                        LogAgentID.UpdList(obj.LogAgentID);
+                        AgentID.UpdList(obj.AgentID);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
                         InvTypeID.IsEnabled = false;
                         CustomerID.IsEnabled = false;
-                        LogAgentID.IsEnabled = false;
+                        AgentID.IsEnabled = false;
                         CarrierID.IsEnabled = false;
                         btnPanel.IsEnabled = true;
                         BeginWorkOrder();

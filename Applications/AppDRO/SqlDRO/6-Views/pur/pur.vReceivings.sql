@@ -2,7 +2,7 @@
 As
 	Select a.DocID,a.DocTyp,a.StockID,a.InvTypeID,a.FacTypeID,a.FacItemID,a.DocDate,
 		a.RemLet,a.RemPto,a.RemNum,a.InvLet,a.InvPto,a.InvNum,
-		a.Supplierid,a.SuppPayID,a.LaboratoryID,a.LogAgentID,
+		a.Supplierid,a.SuppPayID,a.LaboratoryID,a.AgentID,
 		a.CarrierID,a.EventTypeID,a.Priority,
 		SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),

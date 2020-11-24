@@ -125,8 +125,8 @@
                         <TextBlock Grid.Row="0" Text="{Binding EntityID, StringFormat={}{0:00000}}" Margin="70,0,0,0"/>
                         <TextBlock Grid.Row="0" Text="{Binding EntityName}" Margin="110,0,0,0" />
                         <TextBlock Grid.Row="0" Text="AGENTE:" Margin="365,0,0,0"/>
-                        <TextBlock Grid.Row="0" Text="{Binding LogAgentID, StringFormat={}{0:00000}}" Margin="420,0,0,0"/>
-                        <TextBlock Grid.Row="0" Text="{Binding LogAgentName}" Margin="460,0,0,0" />
+                        <TextBlock Grid.Row="0" Text="{Binding AgentID, StringFormat={}{0:00000}}" Margin="420,0,0,0"/>
+                        <TextBlock Grid.Row="0" Text="{Binding AgentName}" Margin="460,0,0,0" />
                         <TextBlock Grid.Row="0" Text="PRODUCTO:" Margin="715,0,0,0"/>
                         <TextBlock Grid.Row="0" Text="{Binding ProductID, StringFormat={}{0:00000}}" Margin="780,0,0,0"/>
                         <TextBlock Grid.Row="0" Text="{Binding ProdDesc}" Margin="820,0,0,0" />

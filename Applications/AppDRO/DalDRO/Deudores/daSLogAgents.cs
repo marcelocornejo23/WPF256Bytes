@@ -7,7 +7,7 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
-    public class daSLogAgents
+    public class daSAgents
     {
         #region GetList
         public DataTable GetList(string SearchText, bool SearchByID, string UserLog)
@@ -16,7 +16,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetLogAgents]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetAgents]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
@@ -48,7 +48,7 @@ namespace DalDRO
         }
         #endregion
     }
-    public class daLogAgentCust
+    public class daAgentsCust
     {
         #region GetList
         public DataTable GetList(int EntityID, string UserLog)
@@ -57,7 +57,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetLogAgentCust]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetAgentsCust]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;
@@ -89,12 +89,12 @@ namespace DalDRO
         #endregion
     }
 
-    public class daDocSLogAgents : Bdl256.bdDocEnt
+    public class daDocSAgents : Bdl256.bdDocEnt
     {
-        public daDocSLogAgents()
+        public daDocSAgents()
         {
-            spGetData = "[sal].[uspGetDocsLogAgents]";
-            spUpdData = "[sal].[uspUpdDocsLogAgents]";
+            spGetData = "[sal].[uspGetDocsAgents]";
+            spUpdData = "[snt].[uspUpdDocsAgents]";
         }
     }
 }

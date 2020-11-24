@@ -288,14 +288,14 @@ namespace DalDRO
         }
         #endregion
 
-        #region GetLogAgents
-        public DataTable GetLogAgents(int EntityID, string UserLog)
+        #region GetAgents
+        public DataTable GetAgents(int EntityID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetCrudLogAgentCust]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetCrudAgentsCust]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
@@ -333,7 +333,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetCrudBusinessAgentCust]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetCrudBusinessAgentsCust]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
@@ -369,7 +369,7 @@ namespace DalDRO
             string XmlPathSubAccounts, string XmlPathAdmDocs,
             string XmlPathFacTypes, string XmlPathPercepcionesIB, 
             string XmlPathTaxes, string XmlPathEmails,
-            string XmlPathLogAgents,string XmlPathBusinessAgents,
+            string XmlPathAgents,string XmlPathBusinessAgents,
             string UserLog)
         {
             string RetVal = "";
@@ -388,7 +388,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@XmlPathPercepcionesIB", SqlDbType.VarChar).Value = XmlPathPercepcionesIB;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathEmails", SqlDbType.VarChar).Value = XmlPathEmails;
-                oCmd.Parameters.Add("@XmlPathLogAgents", SqlDbType.VarChar).Value = XmlPathLogAgents;
+                oCmd.Parameters.Add("@XmlPathAgents", SqlDbType.VarChar).Value = XmlPathAgents;
                 oCmd.Parameters.Add("@XmlPathBusinessAgents", SqlDbType.VarChar).Value = XmlPathBusinessAgents;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
@@ -429,7 +429,7 @@ namespace DalDRO
             string XmlPathSubAccounts, string XmlPathAdmDocs,
             string XmlPathFacTypes, string XmlPathPercepcionesIB, 
             string XmlPathTaxes, string XmlPathEmails,
-            string XmlPathLogAgents, string XmlPathBusinessAgents,
+            string XmlPathAgents, string XmlPathBusinessAgents,
             string UserLog)
         {
             int Flag = -1;
@@ -447,7 +447,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@XmlPathPercepcionesIB", SqlDbType.VarChar).Value = XmlPathPercepcionesIB;
                 oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlPathEmails", SqlDbType.VarChar).Value = XmlPathEmails;
-                oCmd.Parameters.Add("@XmlPathLogAgents", SqlDbType.VarChar).Value = XmlPathLogAgents;
+                oCmd.Parameters.Add("@XmlPathAgents", SqlDbType.VarChar).Value = XmlPathAgents;
                 oCmd.Parameters.Add("@XmlPathBusinessAgents", SqlDbType.VarChar).Value = XmlPathBusinessAgents;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
@@ -482,7 +482,7 @@ namespace DalDRO
         #region RepDataGen
         public DataTable RepDataGen(int Filter, int InvTypeID, int GroupID,
             int SPersonID, int CustTypeID, int ProvinceID, int CityID,
-            int SManagerID, int AManagerID, int ATypeID, string UserLog)
+            int SManagerID, int AManagerID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -500,7 +500,6 @@ namespace DalDRO
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
                 oCmd.Parameters.Add("@SManagerID", SqlDbType.TinyInt).Value = SManagerID;
                 oCmd.Parameters.Add("@AManagerID", SqlDbType.TinyInt).Value = AManagerID;
-                oCmd.Parameters.Add("@ATypeID", SqlDbType.TinyInt).Value = ATypeID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

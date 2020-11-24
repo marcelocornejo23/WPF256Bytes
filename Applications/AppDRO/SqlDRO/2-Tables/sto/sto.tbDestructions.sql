@@ -40,7 +40,7 @@ CREATE TABLE [sto].[Destructions](
 	[StockID] [sto].[StockID] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
-	[LogAgentID] [pur].[SupplierID] NOT NULL,
+	[AgentID] [snt].[AgentID] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[ShipTypeID] [log].[ShipTypeID] NOT NULL DEFAULT(3),
 	[SignDispatchNotes] [bit] NOT NULL DEFAULT(0),

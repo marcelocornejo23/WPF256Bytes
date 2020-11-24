@@ -50,7 +50,7 @@ CREATE TABLE [sal].[Orders](
 	[CustPayID] [sal].[CustomerID] NOT NULL,	
 	[StockID] [sto].[StockID] NOT NULL default(1),
 	[EventTypeID] [snt].[EventTypeID] NOT NULL default(1),
-	[LogAgentID] [sal].[CustomerID] NOT NULL,
+	[AgentID] [snt].[AgentID] NOT NULL, 
 	[PurchaseOrder] [varchar](20) NOT NULL Default(''), 
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
 	[DesID] [sal].[DesID] NOT NULL Default(0),

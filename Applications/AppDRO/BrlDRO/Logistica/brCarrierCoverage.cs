@@ -28,7 +28,7 @@ namespace BrlDRO
                     oEntity.EntityID= Bdl256.fnHelper.ConvertToInt32(dr["EntityID"]);
                     oEntity.ProvinceName= dr["ProvinceName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.LogAgentName= dr["LogAgentName"].ToString().Trim();
+                    oEntity.AgentName= dr["AgentName"].ToString().Trim();
                     oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
                     oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
@@ -48,7 +48,7 @@ namespace BrlDRO
                     oEntity.IsCustom = Bdl256.fnHelper.ConvertToBool(dr["IsCustom"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName));
+                oCollection.AddRange(oEntities.OrderBy(x => x.ProvinceName).ThenBy(x => x.CityName).ThenBy(x => x.AgentName));
             }
             catch (Exception ex)
             {

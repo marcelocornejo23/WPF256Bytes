@@ -30,7 +30,7 @@ namespace AppDRO.Reports.Logistica
                 string sBarCode = obj.PackCode + Edl256.Helper.StrZero(CopNum, 3);
                 string sPrioridad = Edl256.Helper.StrZero(obj.Priority, 1);
                 string sGuia = obj.PackCode;
-                string sDestino = obj.LogAgentName;
+                string sDestino = obj.AgentName;
                 string sDomicilio = obj.Address;
                 string sLocalidad = obj.ProvCode + " " + obj.CityName.Trim() + (String.IsNullOrEmpty(obj.PostalCode) ? "" : " (CP: " + obj.PostalCode + ")");
                 string sOperativa = obj.ServiceCode;

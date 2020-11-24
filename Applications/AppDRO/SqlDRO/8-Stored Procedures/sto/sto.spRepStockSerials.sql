@@ -1,41 +1,32 @@
-﻿IF EXISTS(SELECT 1 from sys.views where name='vDevolutionsSto' and type='v')
-	DROP VIEW [pur].[vDevolutionsSto]
-GO
-Create Or Alter View [pur].[vDevolutionsSto]
+﻿Create Or Alter View [pur].[vDevolutionsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
-	a.LogAgentID,LogAgentName=isnull(c.Name,'')
+	a.AgentID,AgentName=isnull(c.Name,'')
 	From [pur].[Devolutions] a
 	Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-	Left Outer Join [pur].[Suppliers] c On a.LogAgentID=c.SupplierID
+	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vDevOrdersSto' and type='v')
-	DROP VIEW [pur].[vDevOrdersSto]
-GO
+
 Create Or Alter View [pur].[vDevOrdersSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
-	LogAgentID=0,LogAgentName=''
+	AgentID=0,AgentName=''
 	From [pur].[DevOrders] a
 	Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vReceivingsSto' and type='v')
-	DROP VIEW [pur].[vReceivingsSto]
-GO
+
 Create Or Alter View [pur].[vReceivingsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='R',DocTip='RC',DocPto=a.RemPto,DocNum=a.RemNum,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
-	a.LogAgentID,LogAgentName=isnull(c.Name,'')
+	a.AgentID,AgentName=isnull(c.Name,'')
 	From [pur].[Receivings] a
 	Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-	Left Outer Join [pur].[Suppliers] c On a.LogAgentID=c.SupplierID
+	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vDevolutionsSto' and type='v')
-	DROP VIEW [sal].[vDevolutionsSto]
-GO
+
 Create Or Alter View [sal].[vDevolutionsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
@@ -43,17 +34,14 @@ Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
 	DocPto=case when d.DevLet='R' then e.DocPto else f.DocPto end,
 	DocNum=case when d.DevLet='R' then e.DocNum else f.DocNum end,
 	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-	a.LogAgentID,LogAgentName=isnull(c.Name,'')
+	AgentID=0,AgentName=''
 	From [sal].[Devolutions] a
 	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [sal].[Customers] c On a.LogAgentID=c.CustomerID
 	Left Outer Join [sal].[DevOrders] d On a.OrdID=d.DocID
 	Left Outer Join [sal].[DispatchNotes] e On d.DevLet='R' and d.DevID=e.DocID
 	Left Outer Join [sal].[Invoices] f On d.DevLet<>'R' and d.DevID=f.DocID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vDevRejectedSto' and type='v')
-	DROP VIEW [sal].[vDevRejectedSto]
-GO
+
 Create Or Alter View [sal].[vDevRejectedSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
@@ -61,17 +49,15 @@ Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
 	DocPto=case when d.DevLet='R' then e.DocPto else f.DocPto end,
 	DocNum=case when d.DevLet='R' then e.DocNum else f.DocNum end,
 	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-	a.LogAgentID,LogAgentName=isnull(c.Name,'')
+	a.AgentID,AgentName=isnull(c.Name,'')
 	From [sal].[DevRejected] a
 	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [sal].[Customers] c On a.LogAgentID=c.CustomerID
+	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 	Left Outer Join [sal].[DevOrders] d On a.OrdID=d.DocID
 	Left Outer Join [sal].[DispatchNotes] e On d.DevLet='R' and d.DevID=e.DocID
 	Left Outer Join [sal].[Invoices] f On d.DevLet<>'R' and d.DevID=f.DocID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vDevReceivingsSto' and type='v')
-	DROP VIEW [sal].[vDevReceivingsSto]
-GO
+
 Create Or Alter View [sal].[vDevReceivingsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
@@ -79,43 +65,37 @@ Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
 	DocPto=case when d.DevLet='R' then e.DocPto else f.DocPto end,
 	DocNum=case when d.DevLet='R' then e.DocNum else f.DocNum end,
 	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-	a.LogAgentID,LogAgentName=isnull(c.Name,'')
+	a.AgentID,AgentName=isnull(c.Name,'')
 	From [sal].[DevReceivings] a
 	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [sal].[Customers] c On a.LogAgentID=c.CustomerID
+	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 	Left Outer Join [sal].[DevOrders] d On a.OrdID=d.DocID
 	Left Outer Join [sal].[DispatchNotes] e On d.DevLet='R' and d.DevID=e.DocID
 	Left Outer Join [sal].[Invoices] f On d.DevLet<>'R' and d.DevID=f.DocID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vDispatchNotesSto' and type='v')
-	DROP VIEW [sal].[vDispatchNotesSto]
-GO
+
 Create Or Alter View [sal].[vDispatchNotesSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='R',
 	DocTip='RV',DocPto=a.DocPto,DocNum=a.DocNum,
 	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-	a.LogAgentID,LogAgentName=isnull(c.Name,'')
+	a.AgentID,AgentName=isnull(c.Name,'')
 	From [sal].[DispatchNotes] a
 	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [sal].[Customers] c On a.LogAgentID=c.CustomerID
+	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vInvoicesSto' and type='v')
-	DROP VIEW [sal].[vInvoicesSto]
-GO
+
 Create Or Alter View [sal].[vInvoicesSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet=a.DocLet,
 	DocTip='FV',DocPto=a.DocPto,DocNum=a.DocNum,
 	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-	a.LogAgentID,LogAgentName=isnull(c.Name,'')
+	a.AgentID,AgentName=isnull(c.Name,'')
 	From [sal].[Invoices] a
 	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [sal].[Customers] c On a.LogAgentID=c.CustomerID
+	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 GO
-IF EXISTS(SELECT 1 from sys.views where name='vStockSerialsMov' and type='v')
-	DROP VIEW [sto].[vStockSerialsMov]
-GO
+
 Create Or Alter View [sto].[vStockSerialsMov]
 As
 	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,a.SerialID,
@@ -175,25 +155,21 @@ As
 		when a.Doc='ID' then dm.EntityName
 		when a.Doc='RD' then dn.EntityName
 		else '' end,
-	LogAgentID=case 
-		when a.Doc='IC' then dk.LogAgentID
-		when a.Doc='RV' then do.LogAgentID
-		when a.Doc='FV' then dp.LogAgentID
-		when a.Doc='DC' then di.LogAgentID
-		when a.Doc='OD' then dj.LogAgentID
-		when a.Doc='DV' then dl.LogAgentID
-		when a.Doc='ID' then dm.LogAgentID
-		when a.Doc='RD' then dn.LogAgentID
+	AgentID=case 
+		when a.Doc='IC' then dk.AgentID
+		when a.Doc='RV' then do.AgentID
+		when a.Doc='FV' then dp.AgentID
+		when a.Doc='DC' then di.AgentID
+		when a.Doc='ID' then dm.AgentID
+		when a.Doc='RD' then dn.AgentID
 		else 0 end,
-	LogAgentName=case 
-		when a.Doc='IC' then dk.LogAgentName
-		when a.Doc='RV' then do.LogAgentName
-		when a.Doc='FV' then dp.LogAgentName
-		when a.Doc='DC' then di.LogAgentName
-		when a.Doc='OD' then dj.LogAgentName
-		when a.Doc='DV' then dl.LogAgentName
-		when a.Doc='ID' then dm.LogAgentName
-		when a.Doc='RD' then dn.LogAgentName
+	AgentName=case 
+		when a.Doc='IC' then dk.AgentName
+		when a.Doc='RV' then do.AgentName
+		when a.Doc='FV' then dp.AgentName
+		when a.Doc='DC' then di.AgentName
+		when a.Doc='ID' then dm.AgentName
+		when a.Doc='RD' then dn.AgentName
 		else '' end,
 	UpdUser=case 
 		when a.Doc='IC' then dk.UpdUser
@@ -237,10 +213,6 @@ As
 	Left Outer Join [sal].[vInvoicesSto] dp On a.Doc='ID' and a.DocID=dp.DocID
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspRepStockSerialsTra]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspRepStockSerialsTra]
-GO
 Create Or Alter Procedure [sto].[uspRepStockSerialsTra]
 (
 	@SerialID int,
@@ -261,10 +233,6 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspRepStockSerialsPro]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspRepStockSerialsPro]
-GO
 Create Or Alter Procedure [sto].[uspRepStockSerialsPro]
 (
 	@ProductID int,@BatchID int,@StockID int,
@@ -288,11 +256,6 @@ Begin
 End	
 GO
 
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspRepStockSerialsAct]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspRepStockSerialsAct]
-GO
 Create Or Alter Procedure [sto].[uspRepStockSerialsAct]
 (
 	@ProductID int,@BatchID int,

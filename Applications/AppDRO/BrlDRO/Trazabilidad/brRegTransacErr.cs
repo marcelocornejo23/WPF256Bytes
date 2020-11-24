@@ -17,7 +17,7 @@ namespace BrlDRO.Trazabilidad
             {
                 DalDRO.Trazabilidad.daRegTransacErr oDal = new DalDRO.Trazabilidad.daRegTransacErr();
                 DataTable dt = oDal.GetData(obj.FindType, obj.Doc, obj.DocPto, obj.DocNum,
-                    obj.SLogAgentID, obj.PLogAgentID, obj.ProductID, obj.SerialID, 
+                    obj.SAgentID, obj.PAgentID, obj.ProductID, obj.SerialID, 
                     obj.TransNum, obj.ErrorID, UserLog);
                 Edl256.FullObservableCollection<SntDRO.dgTransmission> oEntities = new Edl256.FullObservableCollection<SntDRO.dgTransmission>();
                 foreach (DataRow dr in dt.Rows)
@@ -39,8 +39,8 @@ namespace BrlDRO.Trazabilidad
                     oEntity.State = dr["State"].ToString().Trim();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntidadID"]);
                     oEntity.EntityName = dr["Entidad"].ToString().Trim();
-                    oEntity.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["OperadorID"]);
-                    oEntity.LogAgentName = dr["Operador"].ToString().Trim();
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["OperadorID"]);
+                    oEntity.AgentName = dr["Operador"].ToString().Trim();
                     if (oEntity.Doc == "IC" || oEntity.Doc == "DV")
                     {
                         oEntity.gln_origen = dr["GLN"].ToString().Trim();

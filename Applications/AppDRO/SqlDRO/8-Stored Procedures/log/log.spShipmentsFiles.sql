@@ -1,16 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetShipmentsFilesSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetShipmentsFilesSum]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetShipmentsFilesDet]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetShipmentsFilesDet]
-IF EXISTS(SELECT 1 from sys.views where name='vShipmentsFilesDet' and type='v')
-	DROP VIEW [log].[vShipmentsFilesDet]
-IF EXISTS(SELECT 1 from sys.views where name='vShipmentsFilesSum' and type='v')
-	DROP VIEW [log].[vShipmentsFilesSum]
-GO
-
-Create Or Alter View [log].[vShipmentsFilesSum]
+﻿Create Or Alter View [log].[vShipmentsFilesSum]
 As
 Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	a.ShipID,a.UpdDate,c.CarrierID,c.CarrierName,a.FilDate
@@ -46,7 +34,7 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	a.ShipID,ShipDate=a.UpdDate,
 	c.CarrierID,c.CarrierName,CarrierZoneName=isnull(d.Name,''),
 	c.ShipTypeID,c.PackID,c.UpdDate,
-	c.LogAgentID,c.LogAgentName,c.EntityName,
+	c.AgentID,c.AgentName,c.EntityName,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolumes,
 	c.NotDispatch,c.ServiceCode,c.ServiceTypeName,
@@ -58,7 +46,7 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	Where b.ShipTypeID<>9
 	Group By a.ShipID,a.UpdDate,c.ShipTypeID,c.PackID,c.UpdDate,
 		c.CarrierID,c.CarrierName,d.Name,c.ReEntry,
-		c.LogAgentID,c.LogAgentName,c.EntityName,
+		c.AgentID,c.AgentName,c.EntityName,
 		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 		c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolumes,
 		c.NotDispatch,c.ServiceCode,c.ServiceTypeName

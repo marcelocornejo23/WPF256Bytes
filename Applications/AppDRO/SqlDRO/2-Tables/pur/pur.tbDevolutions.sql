@@ -42,7 +42,7 @@ CREATE TABLE [pur].[Devolutions](
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
-	[LogAgentID] [pur].[SupplierID] NOT NULL,
+	[AgentID] [snt].[AgentID] NOT NULL,
 	[ShipTypeID] [log].[ShipTypeID] NOT NULL DEFAULT(2),
 	[SignDispatchNotes] [bit] NOT NULL DEFAULT(0),
 	[DeliveryPayment] [bit] NOT NULL DEFAULT(0),

@@ -36,8 +36,8 @@ namespace BrlDRO.Trazabilidad
                     oEntity.EventName = dr["evento"].ToString().Trim();
                     oEntity.ErrMsg = dr["ErrMsg"].ToString().Trim();
                     oEntity.State = dr["State"].ToString().Trim();
-                    oEntity.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["OperadorID"]);
-                    oEntity.LogAgentName = dr["Operador"].ToString().Trim();
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["OperadorID"]);
+                    oEntity.AgentName = dr["Operador"].ToString().Trim();
                     oEntity.gln_origen = dr["GLN"].ToString().Trim();
                     oEntity.cuit_origen = dr["CUIT"].ToString().Trim();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["EntidadID"]);

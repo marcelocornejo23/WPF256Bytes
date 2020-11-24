@@ -44,7 +44,7 @@ CREATE TABLE [sal].[DevRejected](
 	[DOrdTypeID] [sal].[DOrdTypeID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
-	[LogAgentID] [sal].[CustomerID] NOT NULL,
+	[AgentID] [snt].[AgentID] NOT NULL,
 	[ShipTypeID] [log].[ShipTypeID] NOT NULL DEFAULT(4),
 	[SignDispatchNotes] [bit] NOT NULL DEFAULT(0),
 	[DeliveryPayment] [bit] NOT NULL DEFAULT(0),

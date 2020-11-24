@@ -28,7 +28,7 @@ namespace EdlDRO.Ventas
         private int _customerid;
         private int _custinvid;
         private int _custpayid;
-        private int _logagentid;
+        private int _agentid;
         private int _paytypeid;
         private int _daysdue;
         private int _priority;
@@ -70,10 +70,10 @@ namespace EdlDRO.Ventas
             get { return _custpayid; }
             set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
         }
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
         public int PayTypeID
         {
@@ -164,7 +164,7 @@ namespace EdlDRO.Ventas
         public string CusCuit;
         public string CusIvaName;
 
-        public string LogAgentName;
+        public string AgentName;
         public string LogCityName;
         public string LogAddress;
         public string LogPostalCode;

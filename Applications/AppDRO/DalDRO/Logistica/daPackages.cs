@@ -21,7 +21,7 @@ namespace DalDRO
 
         #region GetCarrierZone
         public DataTable GetCarrierZone(int CarrierID, string ProvCode, int CityID,
-            string LogType, int LogAgentID)
+            string LogType, int AgentID)
         {
             DataTable dt = new DataTable();
             try
@@ -34,7 +34,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@ProvCode", SqlDbType.Char, 2).Value = ProvCode;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
                 oCmd.Parameters.Add("@LogType", SqlDbType.Char, 1).Value = LogType;
-                oCmd.Parameters.Add("@LogAgentID", SqlDbType.Int).Value = LogAgentID;
+                oCmd.Parameters.Add("@AgentID", SqlDbType.Int).Value = AgentID;
                 try
                 {
                     oCon.Open();

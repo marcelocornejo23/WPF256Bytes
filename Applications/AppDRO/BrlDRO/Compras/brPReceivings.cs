@@ -40,7 +40,7 @@ namespace BrlDRO.Compras
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
-                    oEntity.LogAgentID = Bdl256.fnHelper.ConvertToInt32(dr["LogAgentID"]);
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     //oEntity.OrdID = Bdl256.fnHelper.ConvertToInt32(dr["OrdID"]);
                     oEntity.RemLet = dr["RemLet"].ToString().Trim();
                     oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);

@@ -46,7 +46,7 @@ namespace AppDRO
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
                             ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
-                            ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
+                            ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
                         Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
                         foreach (EdlDRO.rpPackage oEnt in SortedList0)
                         {
@@ -57,7 +57,7 @@ namespace AppDRO
                                 oEnt.CarrierZoneName,
                                 oEnt.PackCode,
                                 oEnt.UpdDate,
-                                oEnt.LogAgentName,
+                                oEnt.AgentName,
                                 oEnt.EntityName,
                                 oEnt.ProvCode,
                                 oEnt.CityName,
@@ -89,7 +89,7 @@ namespace AppDRO
                         List<EdlDRO.rpPackage> oCol1 = oBiz.RepPenDispatchs(obj.CarrierID, obj.CarrierZoneID, true,
                             Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
-                            ThenBy(x => x.CityName).ThenBy(x => x.LogAgentName);
+                            ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
                         Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable dt1 = new Reports.Logistica.dsRepLogistica.dtPenDispatchsDataTable();
                         foreach (EdlDRO.rpPackage oEnt in SortedList1)
                         {
@@ -98,7 +98,7 @@ namespace AppDRO
                                 oEnt.CarrierZoneName,
                                 oEnt.PackCode,
                                 oEnt.UpdDate,
-                                oEnt.LogAgentName,
+                                oEnt.AgentName,
                                 oEnt.EntityName,
                                 oEnt.ProvCode,
                                 oEnt.CityName,

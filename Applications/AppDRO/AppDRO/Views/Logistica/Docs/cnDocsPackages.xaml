@@ -83,7 +83,7 @@
                     HorizontalAlignment="Left" VerticalAlignment="Top" 
                     FontSize="7" FontWeight="Bold"/>
             </Grid>
-            <cc:ccLblTextBox Grid.Row="1" x:Name="LogAgentName" 
+            <cc:ccLblTextBox Grid.Row="1" x:Name="AgentName" 
                 Key="Destino:" cntTabOrder="4" 
                 txtMaxLength="40" txtCharacterCasing="Upper"    
                 valWidth="320" lblWidth="60"

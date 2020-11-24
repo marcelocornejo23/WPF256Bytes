@@ -29,7 +29,7 @@ namespace EdlDRO.Compras
         private string _suppliername;
         private string _provcode;
         private string _cityname;
-        private int _logagentid;
+        private int _agentid;
 
         public int EventTypeID
         {
@@ -68,10 +68,10 @@ namespace EdlDRO.Compras
             set { _cityname = value; RaisePropertyChanged("CityName"); }
         }
 
-        public int LogAgentID
+        public int AgentID
         {
-            get { return _logagentid; }
-            set { _logagentid = value; RaisePropertyChanged("LogAgentID"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
 
         #region DispatchNote

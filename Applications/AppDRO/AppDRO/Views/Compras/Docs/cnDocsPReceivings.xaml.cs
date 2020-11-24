@@ -76,7 +76,7 @@ namespace AppDRO
                 }
                 FacTipoID.IsEnabled = obj.SupplierID == 0 ? false : true;
                 LaboratoryID.IsEnabled = obj.SupplierID == 0 ? false : true;
-                LogAgentID.IsEnabled = obj.SupplierID == 0 ? false : true;
+                AgentID.IsEnabled = obj.SupplierID == 0 ? false : true;
             }
             if (obj.SupplierID == 0)
             {
@@ -84,11 +84,11 @@ namespace AppDRO
                 obj.FacTypeID = 0;
                 obj.InvTypeID = 0;
                 obj.LaboratoryID = 0;
-                obj.LogAgentID = 0;
+                obj.AgentID = 0;
             }
             FacTipoID.UpdList(obj.SupplierID, true, true);
             LaboratoryID.UpdList(obj.SupplierID, true);
-            LogAgentID.UpdList(obj.SupplierID, true);
+            AgentID.UpdList(obj.SupplierID, true);
         }
         #endregion
 

@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepCustomersGen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepCustomersGen]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepCustomersCom]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepCustomersCom]
-GO
-
-Create Or Alter Procedure [sal].[uspRepCustomersCom]
+﻿Create Or Alter Procedure [sal].[uspRepCustomersCom]
 (
 	@Filter int,
 	@InvTypeID tinyint,@GroupID tinyint,
@@ -99,7 +91,6 @@ Create Or Alter Procedure [sal].[uspRepCustomersGen]
 	@SPersonID int,@CustTypeID tinyint,
 	@ProvinceID int,@CityID int,
 	@SManagerID int,@AManagerID int,
-	@ATypeID tinyint,
 	@UserLog varchar(20)
 )
 As
@@ -107,8 +98,7 @@ Begin
 	Begin Try
 		Select a.CustomerID,a.Name,a.Active,a.AdmDoc,a.TaxName,
 			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
-			a.Email,a.Phone,a.Fax,a.Contact,a.Schedule,a.Note,
-			a.VacationsDateIni,a.VacationsDateEnd,a.NoteInv,
+			a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.NoteInv,
 			a.LimCredCtr,a.LimCredInv,a.LimCredVal,a.LimCredDay,a.OwnChecks,a.FCE,
 			a.CustTypeID,CustTypeName=isnull(b.Name,''),a.PostalCode,
 			a.CityID,a.CityName,a.CityPostalCode,
@@ -116,7 +106,6 @@ Begin
 			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
 			a.GciaInsc,a.GciaTypeID,GciaTypeName=isnull(g.Name,''),
-			a.Gln,a.GlnActive,a.ATypeID,ATypeName=isnull(z.Name,''),
 			a.SManagerID,SManagerName=isnull(w.UserName,''),
 			a.AManagerID,AManagerName=isnull(x.UserName,''),
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
@@ -135,7 +124,6 @@ Begin
 			Left Outer Join [dbo].[Users] x On a.AManagerID=x.UserID
 			Left Outer Join [sal].[PriceList] y On a.PListID=y.PListID
 			Left Outer Join [sal].[InvTypes] h On a.InvTypeID=h.InvTypeID
-			Left Outer Join [snt].[AgentTypes] z On a.ATypeID=z.ATypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1
 				when @Filter=2 then 1 else 0 end=1
@@ -144,7 +132,6 @@ Begin
 					 or (@InvTypeID=100 and h.Name Is Null))
 				and (@CustTypeID=0 or @CustTypeID=a.CustTypeID or (@CustTypeID=100 and b.Name Is Null))
 				and (@SPersonID=0 or @SPersonID=a.SPersonID or (@SPersonID=100 and c.Name Is Null))
-				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and z.Name Is Null))
 				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
 				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -159,13 +146,6 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetCustomers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetCrudCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetCrudCustomers]
-GO
 
 Create Or Alter Procedure [sal].[uspGetCustomers]
 	(
@@ -233,10 +213,10 @@ Begin
 			taxname,cuit,ivaid,gciatypeid,gciainsc,ingbtypeid,ingbinsc,
 			addressstreet,addressnumber,addressfloor,addressnote,
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
-			phone,fax,contact,schedule,note,upduser,upddate,creuser,credate,ownchecks,fce,
-			vacations,vacationsdateini,vacationsdateend,noteinv,custpayid,custpayname,
+			phone,fax,contact,note,upduser,upddate,creuser,credate,ownchecks,fce,
+			noteinv,custpayid,custpayname,
 			limcredctr,limcredinv,limcredval,limcredday,gendaytol,ivaname,paytypename,paymethname,
-			invprod,invtypeid,notedel,smanagerid,amanagerid,atypeid,gln,glnactive,
+			invprod,invtypeid,smanagerid,amanagerid,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
 			spersonid,persale,perpaid'			
@@ -254,25 +234,13 @@ End
 Return @Flag
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspAddCrudCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspAddCrudCustomers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspUpdCrudCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspUpdCrudCustomers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspUpdDocsCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspUpdDocsCustomers]
-GO
-
-
 Create Or Alter Procedure [sal].[uspAddCrudCustomers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
 	@XmlPathFacTypes varchar(100),@XmlPathPercepcionesIB varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
-	@XmlPathLogAgents varchar(100),@XmlPathBusinessAgents varchar(100),
+	@XmlPathAgents varchar(100),@XmlPathBusinessAgents varchar(100),
 	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
@@ -290,20 +258,16 @@ Begin
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
-					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					VacationsDateIni,VacationsDateEnd,CustPayID,
+					PostalCode,Email,Phone,Fax,Contact,Note,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
-					SManagerID,AManagerID,CreUser,PayTypeID)
+					NoteInv,SManagerID,AManagerID,CreUser,PayTypeID)
 				Select Name,Active,AdmDoc,CustTypeID,OwnChecks,FCE,
 					TaxName,Cuit,IvaID,GciaTypeID,GciaInsc,
 					IngBTypeID,IngBInsc,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
-					PostalCode,Email,Phone,Fax,Contact,Schedule,Note,
-					VacationsDateIni,VacationsDateEnd,CustPayID,
+					PostalCode,Email,Phone,Fax,Contact,Note,CustPayID,
 					LimCredCtr,LimCredInv,LimCredVal,LimCredDay,InvProd,
-					NoteInv,NoteDel,ATypeID,Gln,GlnActive,
-					SManagerID,AManagerID,@UserLog,0
+					NoteInv,SManagerID,AManagerID,@UserLog,0
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Active bit,AdmDoc bit,
 						CustTypeID tinyint,TaxName varchar(50),
@@ -316,13 +280,10 @@ Begin
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Email varchar(200),
-						Phone varchar(200),Fax varchar(200),InvProd bit,
-						Contact varchar(200),Schedule varchar(200),
-						VacationsDateIni date,VacationsDateEnd date,
+						Phone varchar(200),Fax varchar(200),
+						InvProd bit,Contact varchar(200),
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						NoteInv varchar(250),NoteDel varchar(250),
-						ATypeID int,Gln char(13),GlnActive bit,
-						SManagerID int,AManagerID int)
+						NoteInv varchar(250),SManagerID int,AManagerID int)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -332,7 +293,7 @@ Begin
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesCust] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsCust] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
-			Exec [sal].[uspUpdCrudLogAgentCust] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
+			Exec [sal].[uspUpdCrudAgentsCust] @XmlPathAgents,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudBusinessAgentCust] @XmlPathBusinessAgents,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
@@ -357,7 +318,7 @@ Create Or Alter Procedure [sal].[uspUpdCrudCustomers]
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
 	@XmlPathFacTypes varchar(100),@XmlPathPercepcionesIB varchar(100),
 	@XmlPathTaxes varchar(100),@XmlPathEmails varchar(100),
-	@XmlPathLogAgents varchar(100),@XmlPathBusinessAgents varchar(100),
+	@XmlPathAgents varchar(100),@XmlPathBusinessAgents varchar(100),
 		@UserLog varchar(20)
 )
 As
@@ -382,14 +343,10 @@ Begin
 					AddressFloor=x.AddressFloor,
 					CityID=x.CityID,PostalCode=x.PostalCode,
 					Phone=x.Phone,Fax=x.Fax,Contact=x.Contact,
-					Schedule=x.Schedule,Note=x.Note,
-					OwnChecks=x.OwnChecks,FCE=x.FCE,
-					VacationsDateIni=x.VacationsDateIni,
-					VacationsDateEnd=x.VacationsDateEnd,
+					Note=x.Note,OwnChecks=x.OwnChecks,FCE=x.FCE,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
-					NoteInv=x.NoteInv,NoteDel=x.NoteDel,
-					ATypeID=x.ATypeID,Gln=x.Gln,GlnActive=x.GlnActive,
+					NoteInv=x.NoteInv,
 					SManagerID=x.SManagerID,AManagerID=x.AManagerID,
 					CustPayID=x.CustPayID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -406,13 +363,9 @@ Begin
 						AddressNote varchar(200),CityID int,
 						OwnChecks bit,FCE bit,
 						PostalCode char(8),Email varchar(200),CustPayID int,
-						Phone varchar(200),Fax varchar(200),
-						Contact varchar(200),Schedule varchar(200),
-						VacationsDateIni date,VacationsDateEnd date,
+						Phone varchar(200),Fax varchar(200),Contact varchar(200),
 						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						NoteInv varchar(250),NoteDel varchar(250),
-						ATypeID int,Gln char(13),GlnActive bit,
-						SManagerID int,AManagerID int) x
+						NoteInv varchar(250),SManagerID int,AManagerID int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select CustomerID 
@@ -424,7 +377,7 @@ Begin
 			Exec [acc].[uspUpdCrudPercepcionesIBCust] @XmlPathPercepcionesIB,@XmlEntity,@EntityID,@UserLog
 			Exec [acc].[uspUpdCrudTaxesCust] @XmlPathTaxes,@XmlEntity,@EntityID,@UserLog
 			Exec [gen].[uspUpdCrudEmailsCust] @XmlPathEmails,@XmlEntity,@EntityID,@UserLog
-			Exec [sal].[uspUpdCrudLogAgentCust] @XmlPathLogAgents,@XmlEntity,@EntityID,@UserLog
+			Exec [sal].[uspUpdCrudAgentsCust] @XmlPathAgents,@XmlEntity,@EntityID,@UserLog
 			Exec [sal].[uspUpdCrudBusinessAgentCust] @XmlPathBusinessAgents,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
@@ -469,13 +422,9 @@ Begin
 					AddressNumber=x.AddressNumber,
 					AddressFloor=x.AddressFloor,Phone=x.Phone,
 					CityID=x.CityID,PostalCode=x.PostalCode,
-					VacationsDateIni=x.VacationsDateIni,
-					VacationsDateEnd=x.VacationsDateEnd,
 					LimCredCtr=x.LimCredInv,LimCredInv=x.LimCredInv,
 					LimCredVal=x.LimCredVal,LimCredDay=x.LimCredDay,
-					CustPayID=x.CustPayID,UpdUser=@UserLog,UpdDate=GETDATE(),
-					NoteDel=x.NoteDel,ATypeID=x.ATypeID,
-					Gln=x.Gln,GlnActive=x.GlnActive
+					CustPayID=x.CustPayID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Customers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (CustomerID int,Name varchar(50),Active bit,
@@ -487,9 +436,7 @@ Begin
 						AddressFloor tinyint,Note varchar(250),
 						AddressNote varchar(200),CityID int,
 						PostalCode char(8),Phone varchar(200),
-						VacationsDateIni date,VacationsDateEnd date,
-						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int,
-						NoteDel varchar(250),ATypeID int,Gln char(13),GlnActive bit) x
+						LimCredCtr bit,LimCredInv money,LimCredVal money,LimCredDay int) x
 				Where a.CustomerID=x.CustomerID	
 			Set @Flag=@@Rowcount
 		Commit Transaction
@@ -507,15 +454,6 @@ Begin
 	End Catch
 End
 Return @Flag
-GO
-
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspDelCrudCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspDelCrudCustomers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspActCrudCustomers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspActCrudCustomers]
 GO
 
 Create Or Alter Procedure [sal].[uspDelCrudCustomers] 
