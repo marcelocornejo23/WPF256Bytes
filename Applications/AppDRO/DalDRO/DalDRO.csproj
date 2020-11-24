@@ -126,6 +126,8 @@
     <Compile Include="Stock\daStockProducts.cs" />
     <Compile Include="Stock\daStocks.cs" />
     <Compile Include="Stock\daStockSerials.cs" />
+    <Compile Include="Trazabilidad\daAdmDocTypes.cs" />
+    <Compile Include="Trazabilidad\daAgents.cs" />
     <Compile Include="Trazabilidad\daAgentTypes.cs" />
     <Compile Include="Trazabilidad\daAnexos.cs" />
     <Compile Include="Trazabilidad\daErrorTypes.cs" />
