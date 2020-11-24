@@ -13,10 +13,10 @@
                             <ColumnDefinition Name="col1"/>
                             <ColumnDefinition Name="col2"/>
                         </Grid.ColumnDefinitions>
-                        <cc:bcTextBlock Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,5,0" 
                            Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcCheckBox Name="chk" Grid.Column="1" HorizontalAlignment="Left"
+                        <cc:bcCheckBox x:Name="chk" Grid.Column="1" HorizontalAlignment="Left"
                             IsChecked="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
                             UpdateSourceTrigger=PropertyChanged}" 
                             Style="{DynamicResource CheckBoxBaseStyle}" 

@@ -15,18 +15,28 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ATypeID" 
-                    cntTabOrder="1"
-                    valWidth="25" txtMaxLength="2"
-                    txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            cntTabOrder="1"
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
-                    Key="Nombre:" cntTabOrder="2"
-                    cntIsGridQuery="true"     
-                    valWidth="200" txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
-                    valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxStyle}"/>
+            Key="Nombre:" cntTabOrder="2"
+            cntIsGridQuery="true"     
+            valWidth="200" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="Compras" 
+            Key="Operaciones de Compra" lblWidth="120"
+            cntMargin="105,0,0,0" valBinding="True"
+            Style="{DynamicResource LbrCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="Ventas" 
+            Key="Operaciones de Venta" lblWidth="120"
+            cntMargin="105,0,0,0" valBinding="True"
+            Style="{DynamicResource LbrCheckBoxStyle}"/>        
     </Grid>
 </ui:cnCRUD>

@@ -9,12 +9,16 @@ namespace EdlDRO
     {
         public int ATypeID { get; set; }
         public string Name { get; set; }
+        public bool Compras { get; set; }
+        public bool Ventas { get; set; }
     }
 
     public class cmAgentType : Edl256.cmCRUD
     {
         private int _atypeid;
         private string _name;
+        private bool? _compras;
+        private bool? _ventas;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int ATypeID
@@ -26,6 +30,16 @@ namespace EdlDRO
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public bool? Compras
+        {
+            get { return _compras; }
+            set { _compras = value; RaisePropertyChanged("Compras"); }
+        }
+        public bool? Ventas
+        {
+            get { return _ventas; }
+            set { _ventas = value; RaisePropertyChanged("Ventas"); }
         }
     }
 }

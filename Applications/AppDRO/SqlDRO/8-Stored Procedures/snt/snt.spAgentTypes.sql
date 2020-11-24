@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetAgentTypesCust]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetAgentTypesCust]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetAgentTypesSupp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetAgentTypesSupp]
-GO
-
-Create Or Alter Procedure [snt].[uspGetAgentTypesCust]
+﻿Create Or Alter Procedure [snt].[uspGetAgentTypesCust]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -16,15 +8,15 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select ATypeID=isnull(a.ATypeID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
-			Items=count(z.CustomerID)
-			From [sal].[vCustomersBase] z 
+			Items=count(z.AgentID)
+			From [sal].[vAgents] z 
 			Left Outer Join [snt].[AgentTypes] a On a.ATypeID=z.ATypeID
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
 			Group By a.ATypeID,a.Name
-			Having count(z.CustomerID)>0
+			Having count(z.AgentID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -45,15 +37,15 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select ATypeID=isnull(a.ATypeID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
-			Items=count(z.SupplierID)
-			From [pur].[vSuppliersBase] z 
+			Items=count(z.AgentID)
+			From [pur].[vAgents] z 
 			Left Outer Join [snt].[AgentTypes] a On a.ATypeID=z.ATypeID
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
 					when @Filter=2 then 1 else 0 end=1
 			Group By a.ATypeID,a.Name
-			Having count(z.SupplierID)>0
+			Having count(z.AgentID)>0
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -63,27 +55,6 @@ Begin
 	End Catch
 End	
 GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetAgentTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetAgentTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspAddCrudAgentTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspAddCrudAgentTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspUpdCrudAgentTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspUpdCrudAgentTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspDelCrudAgentTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspDelCrudAgentTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspActCrudAgentTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspActCrudAgentTypes]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspGetCrudAgentTypes]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspGetCrudAgentTypes]
-GO
-
 Create Or Alter Procedure [snt].[uspGetAgentTypes]
 (
 	@UserLog varchar(20)
@@ -93,7 +64,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select ATypeID,Name
+		Select ATypeID,Name,Compras,Ventas
 			From [snt].[AgentTypes]
 	End Try
 	Begin Catch
@@ -122,10 +93,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [snt].[AgentTypes]
-				(Name,CreUser)
-				Select Name,@UserLog
+				(Name,Compras,Ventas,CreUser)
+				Select Name,Compras,Ventas,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50))
+					With (Name varchar(50),Compras bit,Ventas bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -158,11 +129,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [snt].[AgentTypes]
-				Set Name=x.Name,
+				Set Name=x.Name,Compras=x.Compras,Ventas=x.Ventas,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [snt].[AgentTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (ATypeID int,Name varchar(50)) x
+					With (ATypeID int,Name varchar(50),
+						Compras bit,Ventas bit) x
 				Where a.ATypeID=x.ATypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -223,7 +195,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[snt].[AgentTypes]'
-		Set @Columns='ATypeID,name,
+		Set @Columns='ATypeID,name,compras,ventas,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

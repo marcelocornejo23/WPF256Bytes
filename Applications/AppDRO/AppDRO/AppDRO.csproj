@@ -404,6 +404,9 @@
     <Compile Include="Views\Productos\Regs\cnRegsProdGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsProdGroupsProfAcc.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Trazabilidad\Crud\cnCrudAgents.xaml.cs">
+      <DependentUpon>cnCrudAgents.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnEntProdSerialDet.xaml.cs">
       <DependentUpon>cnEntProdSerialDet.xaml</DependentUpon>
     </Compile>
@@ -427,6 +430,9 @@
     </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnEntSLogAgentReg.xaml.cs">
       <DependentUpon>cnEntSLogAgentReg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsAdmDocTypes.xaml.cs">
+      <DependentUpon>cnRegsAdmDocTypes.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsTransacAnn.xaml.cs">
       <DependentUpon>cnRegsTransacAnn.xaml</DependentUpon>
@@ -905,6 +911,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Trazabilidad\Crud\cnCrudAgents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Trazabilidad\Regs\cnEntProdSerialDet.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -934,6 +944,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Trazabilidad\Regs\cnEntSLogAgentReg.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Regs\cnRegsAdmDocTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

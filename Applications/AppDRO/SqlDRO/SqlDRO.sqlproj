@@ -245,6 +245,7 @@
     <None Include="2-Tables\snt\snt.tbAdmDocs.sql" />
     <None Include="6-Views\snt\snt.vAdmDocTypes.sql" />
     <None Include="8-Stored Procedures\snt\snt.spAdmDocs.sql" />
+    <None Include="8-Stored Procedures\snt\snt.spAdmDocTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -284,7 +285,6 @@
     <None Include="2-Tables\pur\pur.tbDevOrderTypes.sql" />
     <None Include="2-Tables\pur\pur.tbFacTypes.sql" />
     <None Include="2-Tables\pur\pur.tbLaboratoriesSupp.sql" />
-    <None Include="2-Tables\pur\pur.tbLogAgentSupp.sql" />
     <None Include="2-Tables\pur\pur.tbOrders.sql" />
     <None Include="2-Tables\pur\pur.tbPriceList.sql" />
     <None Include="2-Tables\pur\pur.tbPricesList.sql" />
@@ -400,9 +400,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\pro\pro.spProductTypes.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="2-Tables\sal\sal.tbLogAgentCust.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sal\sal.spAccountsManagers.sql" />
@@ -916,7 +913,9 @@
     <None Include="8-Stored Procedures\pur\pur.spAgentsSupp.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="6-Views\sal\sal.vAgents.sql" />
-    <Build Include="6-Views\pur\pur.vAgents.sql" />
+    <None Include="6-Views\sal\sal.vAgents.sql" />
+    <None Include="6-Views\pur\pur.vAgents.sql" />
+    <None Include="2-Tables\pur\pur.tbAgentsSupp.sql" />
+    <None Include="2-Tables\sal\sal.tbAgentsCust.sql" />
   </ItemGroup>
 </Project>

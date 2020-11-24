@@ -1,0 +1,185 @@
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudAgents"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"            
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             cntPrimaryKey="SupplierID"
+             cntQueryOrder="Name"
+             cntAllowBtnState="True" cntAllowBtnAudit="True"
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildForm" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <TabControl x:Name="tabChildForm" Background="Transparent">
+            <cc:bcTabItem x:Name="Tab0" Header="Principales"
+                Style="{DynamicResource TamItemFormStyle}">
+                <Grid x:Name="grdChildForm0" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="SupplierID" 
+                        cntTabOrder="1"
+                        valWidth="45" txtMaxLength="5"
+                        txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
+                        Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" HorizontalAlignment="Left"
+                        cntTabOrder="2" 
+                        cntMargin="310,0,10,0"
+                        valBinding="True"      
+                        cntIsGridQuery="true"      
+                        Style="{DynamicResource wpfActiveStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
+                        Key="Nombre:" cntTabOrder="3" 
+                        cntIsGridQuery="true" txtMaxLength="40"    
+                        valWidth="270" txtCharacterCasing="Upper" 
+                        cntIsRequired="true"     
+                        valBinding="True"      
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    
+                    <dro:ccCboAgentTypes Grid.Row="3" x:Name="ATypeID" 
+                        Key="Tipo de Agente:" cntTabOrder="4" 
+                        valBinding="true" 
+                        valWidth="175"
+                        cntIsRequired="true" cboMaxItemsCollection="100"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                    
+                    
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="AddressStreet" 
+                        cntTabOrder="5"
+                        valBinding="true" 
+                        Style="{DynamicResource genAddressStreetStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="AddressNumber" 
+                        cntMargin="280,0,10,0"
+                        cntTabOrder="6"
+                        valBinding="true" 
+                        Style="{DynamicResource genAddressNumberStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="AddressFloor" 
+                        cntMargin="375,0,10,0"
+                        cntTabOrder="7"
+                        valBinding="true" 
+                        Style="{DynamicResource genAddressFloorStyle}"/>
+                    <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
+                        cntTabOrder="9"
+                        valBinding="true" 
+                        cntIsRequired="true"
+                        cntIsGridQuery="true"       
+                        Style="{DynamicResource genCities1Style}"/>
+                    <cc:ccLblMaskedTextBox Grid.Row="6" x:Name="AddressPostalCode" 
+                        cntMargin="345,0,10,0"
+                        cntTabOrder="8"
+                        valBinding="true" 
+                        Style="{DynamicResource genPostalCode2Style}"/>
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="Email" 
+                        cntTabOrder="10"
+                        valBinding="true" 
+                        Style="{DynamicResource genEmailStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Phone" 
+                        cntTabOrder="11"
+                        valBinding="true" 
+                        Style="{DynamicResource genPhoneStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="Fax" 
+                        Key="Fax:"
+                        cntTabOrder="12"
+                        valBinding="true" 
+                        Style="{DynamicResource genPhoneStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="Contact" 
+                        Key="Contacto:" 
+                        cntTabOrder="13"
+                        valWidth="320" 
+                        valBinding="True"   
+                        txtMaxLength="200"
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="13" x:Name="Note" 
+                        cntTabOrder="18" 
+                        valBinding="true" 
+                        Style="{DynamicResource genNoteHStyle}"/>
+                </Grid>
+            </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab1" Header="Documentacion"
+                Style="{DynamicResource TamItemFormStyle}">
+                <Grid x:Name="grdChildForm1" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10px"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="TaxName" 
+                        Key="Razon Social:" 
+                        cntTabOrder="1"
+                        txtMaxLength="40"    
+                        valWidth="270" txtCharacterCasing="Upper" 
+                        cntIsRequired="true"     
+                        valBinding="True"      
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="2" x:Name="Cuit" 
+                        cntTabOrder="2"
+                        cntIsRequired="true"  
+                        valBinding="True"     
+                        Style="{DynamicResource accCuitStyle}"/>
+                    <erp:ccCboIva Grid.Row="2" x:Name="IvaID" 
+                        cntMargin="195,0,10,0"
+                        cntTabOrder="3"
+                        valBinding="true" 
+                        cntIsRequired="true"
+                        Style="{DynamicResource accIvaStyle}"/>
+
+                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="10" Margin="10,10,10,10" 
+                            CanUserAddRows="False" CanUserDeleteRows="False"
+                            Width="440" Height="80" cntIsRequired="False"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding AdmDocName}" 
+                                Header="DOCUMENTACION" Width="318" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgDatePickerColumn Header="VTO" Width="55">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{DynamicResource TextBlockDueDateStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                                SelectedDate="{Binding Path=DueDate, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgDatePickerColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
+                                Header="INC" Width="30"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+                </Grid>
+            </cc:bcTabItem>
+        </TabControl>
+    </Grid>
+</ui:cnCRUD>

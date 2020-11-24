@@ -22,6 +22,8 @@ namespace BrlDRO
                     EdlDRO.enAgentType oEntity = new EdlDRO.enAgentType();
                     oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Compras = Bdl256.fnHelper.ConvertToBool(dr["Compras"]);
+                    oEntity.Ventas = Bdl256.fnHelper.ConvertToBool(dr["Ventas"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -107,6 +109,8 @@ namespace BrlDRO
                     EdlDRO.cmAgentType oEntity = new EdlDRO.cmAgentType();
                     oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Compras = Bdl256.fnHelper.ConvertToBoolean(dr["Compras"]);
+                    oEntity.Ventas = Bdl256.fnHelper.ConvertToBoolean(dr["Ventas"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

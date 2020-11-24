@@ -45,6 +45,37 @@ namespace AppDRO
         #endregion
     }
 
+    public class dgCboAgentTypes : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.brAgentTypes oBrl = new BrlDRO.brAgentTypes();
+            try
+            {
+                List<EdlDRO.enAgentType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.ATypeID).ToList();
+                foreach (EdlDRO.enAgentType oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.ATypeID,
+                        Name = oEntity.Name.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+
     public class ccCboAgentTypesCust : Wpf256.CustomControls.ccLblComboMul
     {
         #region GetList
