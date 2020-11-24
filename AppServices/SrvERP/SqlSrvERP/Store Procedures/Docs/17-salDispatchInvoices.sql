@@ -15,13 +15,13 @@ Begin
 			Insert Into [256DRO].[sal].[DispatchNotes]
 				(DocDate,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocPto,DocNum,Trans,
 					CustomerID,CustInvID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
-					EventTypeID,LogAgentID,Cai,CaiExp,
+					EventTypeID,AgentID,Cai,CaiExp,
 					Note,Copies,SignDispatchNotes,CreUser,CreDate,FromERP)
 				Select Distinct --32
 					b.DocDate,b.InvTypeID,FacTypeID=1,FacItemID=1,DocTypeID=b.DocType,
 					a.DocPto,a.DocNum,b.Trans,b.CustomerID,
 					b.CustomerID,b.CustPayID,b.PayTypeID,PayMethID=1,WorkID=b.JobID,b.StockID,
-					EventTypeID=1,LogAgentID=isnull(y.LogAgentID,88888),
+					EventTypeID=1,AgentID=isnull(y.LogAgentID,88888),
 					b.Cai,b.CaiExp,
 					Note='INFORMADO AL SNT FC '+Right('00'+Convert(varchar(2),b.SucNo),2)+
 						'-'+Right('00000000'+Convert(varchar(8),b.DocNo),8),

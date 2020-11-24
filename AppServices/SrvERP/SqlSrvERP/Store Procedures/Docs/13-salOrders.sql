@@ -15,13 +15,13 @@ Begin
 			Set Identity_Insert [256DRO].[sal].[Orders] On
 			Insert Into [256DRO].[sal].[Orders]
 				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,StockID,
-					CustomerID,CustInvID,CustPayID,LogAgentID,
+					CustomerID,CustInvID,CustPayID,AgentID,
 					Note,PurchaseOrder,DeliveryPayment,DesID,
 					PayTypeID,DaysDue,PayMethID,Priority,ColdType,CarrierID,
 					PrepType,PrepMan,ResID,WorkID,CreDate,CreUser)
 				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
 					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
-					LogAgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,88888),
 					a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
@@ -38,7 +38,7 @@ Begin
 				Union
 				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
 					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
-					LogAgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,88888),
 					a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
@@ -59,7 +59,7 @@ Begin
 				Union
 				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
 					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
-					LogAgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,88888),
 					a.Note,PurchaseOrder=a.POrder,DeliveryPayment=a.ConReem,
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,

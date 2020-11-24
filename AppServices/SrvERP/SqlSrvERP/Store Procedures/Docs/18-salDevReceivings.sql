@@ -14,11 +14,11 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[sal].[DevReceivings] On
 			Insert Into [256DRO].[sal].[DevReceivings]
-				(DocID,OrdID,StockID,DocDate,CustomerID,LogAgentID,
+				(DocID,OrdID,StockID,DocDate,CustomerID,AgentID,
 					DOrdTypeID,EventTypeID,DocCauseID,
 					Note,CreUser,CreDate)
 				Select a.DocID,a.OrdID,a.StockID,a.UpdDate,
-					a.CustomerID,LogAgentID=isnull(y.LogAgentID,88888),
+					a.CustomerID,AgentID=isnull(y.LogAgentID,88888),
 					b.DOrdTypeID,[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
 					DocCauseID=a.CauseID,a.Note,a.UpdUser,
 					CreDate=case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end

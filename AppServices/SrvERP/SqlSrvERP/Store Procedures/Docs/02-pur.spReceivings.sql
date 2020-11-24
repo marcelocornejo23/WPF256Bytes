@@ -19,14 +19,14 @@ Begin
 			Insert Into [256DRO].[pur].[Receivings]
 				(DocID,RemLet,RemPto,RemNum,InvLet,InvPto,InvNum,StockID,InvTypeID,
 					FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,LaboratoryID,
-					Priority,CarrierID,EventTypeID,LogAgentID,DocCauseID,Note,CreUser,CreDate)
+					Priority,CarrierID,EventTypeID,AgentID,DocCauseID,Note,CreUser,CreDate)
 				--ingresos con productos de diferentes laboratorios
 				Select a.DocNo,RemLet='R',a.RemSucNo,a.RemNo,a.InvL,a.InvSucNo,a.InvNo,
 					a.StockID,InvTypeID=1,FacTypeID=1,FacItemID=1,a.DocDate,
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					LaboratoryID=0,Priority=3,CarrierID=0,EventTypeID=2,
-					LogAgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,88888),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
@@ -54,7 +54,7 @@ Begin
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					c.LaboratoryID,Priority=3,CarrierID=0,EventTypeID=2,
-					LogAgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,88888),
 					DocCauseID=0,a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end

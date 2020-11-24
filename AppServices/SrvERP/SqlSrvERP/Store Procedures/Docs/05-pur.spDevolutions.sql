@@ -15,14 +15,14 @@ Begin
 			Set Identity_Insert [256DRO].[pur].[Devolutions] On
 			Insert Into [256DRO].[pur].[Devolutions]
 				(DocID,DocPto,DocNum,StockID,WarehID,DocDate,EventTypeID,
-					SupplierID,LogAgentID,Priority,NotDispatch,
+					SupplierID,AgentID,Priority,NotDispatch,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,
 					ShipID,ShipDate,Cai,Note,CreUser,CreDate)
 				Select Distinct DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,
 					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),a.DocDate,
 					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
-					LogAgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,88888),
 					Priority=3,
 					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
 					ColdType=case when a.Cold=0 then 1 else 2 end,LargeVolumes=0,

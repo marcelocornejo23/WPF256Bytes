@@ -11,17 +11,14 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[sal].[Devolutions] On
 			Insert Into [256DRO].[sal].[Devolutions]
-				(DocID,OrdID,StockID,DocDate,CustomerID,LogAgentID,
-					DOrdTypeID,EventTypeID,DocCauseID,
-					Note,CreUser,CreDate)
+				(DocID,OrdID,StockID,DocDate,CustomerID,
+					DOrdTypeID,DocCauseID,Note,CreUser,CreDate)
 				Select a.DocID,a.OrdID,a.StockID,a.UpdDate,
-					a.CustomerID,LogAgentID=isnull(y.LogAgentID,88888),
-					b.DOrdTypeID,[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
+					a.CustomerID,b.DOrdTypeID,
 					DocCauseID=a.CauseID,a.Note,a.UpdUser,
 					CreDate=case when w.UpdDate<a.UpdDate then DateAdd(s,1,w.UpdDate) else DateAdd(s,1,a.UpdDate) end
 					From [ERPBosch].[Sales].[Devolutions] a
 					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
-					Left Outer Join [256SRV].[sal].[vLogAgentDV] y On a.DocID=y.DocID
 					Left Outer Join [256DRO].[sal].[Devolutions] z On a.DocID=z.DocID
 					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
 						over (partition by DocID Order By a.DocID,a.UpdDate) as rn

@@ -12,15 +12,39 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Update [256DRO].[sal].[DispatchNotes]
+				Set AgentID=z.AgentID
+				From [256DRO].[sal].[DispatchNotes] y,
+				(Select a.DocID,AgentID=isnull(y.LogAgentID,0)
+					From [256DRO].[sal].[DispatchNotes] a
+					Left Outer Join [ERPBosch].[Sales].[Remits] b On a.docpto=b.sucno and a.DocNum=b.docno
+					Left Outer Join [256SRV].[sal].[vLogAgentRV] y On b.DocID=y.DocID
+					Where b.DocID is not null
+				Union	
+				Select a.DocID,AgentID=isnull(x.AgentID,isnull(y.AgentID,0))
+					From [256DRO].[sal].[DispatchNotes] a
+					Left Outer Join [ERPBosch].[Sales].[Remits] b On a.docpto=b.sucno and a.DocNum=b.docno
+					Left Outer Join [256SRV].[sal].[GLN] w On b.LogAgentID=w.ERPLogAgentID
+					Left Outer Join [ERPBosch].[Sales].[Customers] c On 
+						isnull(w.LogAgentID,b.LogAgentID)=c.CustomerID
+					Left Outer Join [ERPBosch].[Sales].[Customers] d On c.CustomerID=d.CustomerID
+					Left Outer Join [256DRO].[snt].[Agents] x On 
+						x.Cuit=case when c.gln='' then d.cuit else c.cuit end
+						and x.Gln=case when c.gln='' then d.gln else c.gln end
+					Left Outer Join [256DRO].[snt].[Agents] y On c.cuit=y.cuit and y.gln=''
+					Where b.DocID is null) z
+				Where y.DocID=z.DocID and y.AgentID<>z.AgentID
+
+
 			Insert Into [256DRO].[sal].[DispatchNotes]
 				(DocDate,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocPto,DocNum,Trans,
 					CustomerID,CustInvID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
-					EventTypeID,LogAgentID,Cai,CaiExp,
+					EventTypeID,AgentID,Cai,CaiExp,
 					Note,Copies,SignDispatchNotes,CreUser,CreDate,FromERP)
 				Select Distinct a.DocDate,b.InvTypeID,b.FacTypeID,FacItemID=1,DocTypeID=a.DocType,
 					DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,a.CustomerID,
 					a.CustInvID,a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
-					EventTypeID=1,LogAgentID=isnull(y.LogAgentID,88888),
+					EventTypeID=1,AgentID=isnull(y.LogAgentID,88888),
 					a.Cai,a.CaiExp,a.Note,Copies=a.RemCop,
 					SignDispatchNotes=0,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate is null or w.UpdDate<a.DocDate 
