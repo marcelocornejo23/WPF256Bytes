@@ -50,8 +50,7 @@ namespace BrlDRO
 
         #region RepData
         public List<EdlDRO.rpAgent> RepData(int Filter,
-             int GroupID, int ATypeID,
-             int ProvinceID, int CityID,
+             int ATypeID, int ProvinceID, int CityID,
              string UserLog)
         {
             List<EdlDRO.rpAgent> oEntities = new List<EdlDRO.rpAgent>();
@@ -67,7 +66,6 @@ namespace BrlDRO
                     oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
-                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.AdmDoc = Bdl256.fnHelper.ConvertToBoolean(dr["AdmDoc"]);
                     oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
                     oEntity.Gln = dr["Gln"].ToString().Trim();

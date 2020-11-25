@@ -62,9 +62,13 @@ As
 Begin
 	Begin Try
 		Select a.AgentID,a.Name,a.Active,a.AdmDoc,a.TaxName,
-			a.Address,a.AddressNote,a.Email,a.Phone,a.Fax,a.Contact,a.Note,
-			a.ATypeID,ATypeName,a.PostalCode,a.CityID,a.CityName,a.CityPostalCode,
-			a.ProvCode,a.ProvinceName,a.IvaID,a.IvaName,a.Cuit
+			a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.Schedule,
+			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
+			a.ATypeID,ATypeName,a.Gln,a.PostalCode,a.CityID,a.CityName,a.CityPostalCode,
+			a.ProvCode,a.ProvinceName,a.IvaID,a.IvaName,a.Cuit,
+			a.Vacations,a.VacationsDateIni,a.VacationsDateEnd,
+			a.ExcepCompras,a.ExcepVentas,a.Compras,a.Ventas,
+			a.SNTDateAlta,a.SNTDateModi,a.SNTDateBaja
 			From [snt].[vAgents] a
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1

@@ -269,6 +269,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepTrazabilidad.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Trazabilidad\rpAgents.cs">
+      <DependentUpon>rpAgents.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Trazabilidad\rpTransacErrDet.cs">
       <DependentUpon>rpTransacErrDet.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -640,6 +646,9 @@
     </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsTransacInf.xaml.cs">
       <DependentUpon>cnRegsTransacInf.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Trazabilidad\Reps\cnRepsAgents.xaml.cs">
+      <DependentUpon>cnRepsAgents.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Trazabilidad\Reps\cnRepsTransacAnn.xaml.cs">
       <DependentUpon>cnRepsTransacAnn.xaml</DependentUpon>
@@ -1227,6 +1236,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\Trazabilidad\Reps\cnRepsAgents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Trazabilidad\Reps\cnRepsTransacAnn.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1525,6 +1538,10 @@
     <None Include="Reports\Trazabilidad\dsRepTrazabilidad.xss">
       <DependentUpon>dsRepTrazabilidad.xsd</DependentUpon>
     </None>
+    <EmbeddedResource Include="Reports\Trazabilidad\rpAgents.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpAgents.cs</LastGenOutput>
+    </EmbeddedResource>
     <None Include="Reports\Vendedores\dsRepVendedores.xsc">
       <DependentUpon>dsRepVendedores.xsd</DependentUpon>
     </None>

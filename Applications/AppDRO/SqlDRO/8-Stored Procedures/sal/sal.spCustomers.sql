@@ -198,9 +198,9 @@ End
 GO
 
 Create Or Alter Procedure [sal].[uspGetCrudCustomers] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -215,7 +215,7 @@ Begin
 			postalcode,cityid,cityname,citypostalcode,provcode,provincename,email,
 			phone,fax,contact,note,upduser,upddate,creuser,credate,ownchecks,fce,
 			noteinv,custpayid,custpayname,
-			limcredctr,limcredinv,limcredval,limcredday,gendaytol,ivaname,paytypename,paymethname,
+			limcredctr,limcredinv,limcredval,limcredday,gendaystol,ivaname,paytypename,paymethname,
 			invprod,invtypeid,smanagerid,amanagerid,
 			paytypeid,paytypename,paymethid,paymethname,daysdue,
 			accdeuid,accdeuname,accacrid,accacrname,
