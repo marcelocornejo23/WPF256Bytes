@@ -106,7 +106,7 @@ namespace AppDRO
                         oEnt.ProvCode, oEnt.CityName,
                         oEnt.Cuit, oEnt.IvaName,
                         oEnt.Gln, oEnt.ATypeName,
-                        Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc));
+                        Wpf256.BaseHelper.BoolToString((bool)oEnt.AdmDoc), Grupo);
                 }
                 #endregion
 
