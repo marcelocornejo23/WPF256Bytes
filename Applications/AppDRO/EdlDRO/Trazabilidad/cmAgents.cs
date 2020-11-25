@@ -32,6 +32,7 @@ namespace EdlDRO
         private int _agentid;
         private string _name;
         private int _atypeid;
+        private string _atypename;
         private string _gln;
         private bool? _active;
         private bool? _enabled;
@@ -85,6 +86,11 @@ namespace EdlDRO
         {
             get { return _atypeid; }
             set { _atypeid = value; RaisePropertyChanged("ATypeID"); }
+        }
+        public string ATypeName
+        {
+            get { return _atypename; }
+            set { _atypename = value; RaisePropertyChanged("ATypeName"); }
         }
         public string Gln   
         {
@@ -388,7 +394,6 @@ namespace EdlDRO
     #region rpAgent
     public class rpAgent : cmAgent
     {
-        public string ATypeName;
         public int ProvinceID;
     }
     #endregion

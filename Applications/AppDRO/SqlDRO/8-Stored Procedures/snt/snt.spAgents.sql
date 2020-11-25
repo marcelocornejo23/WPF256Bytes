@@ -133,9 +133,9 @@ End
 GO
 
 Create Or Alter Procedure [snt].[uspGetCrudAgents] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -143,13 +143,13 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(800),@Sql varchar(3000)
 		Set @Source='[snt].[vAgents]'
-		Set @Columns='AgentID,name,active,enabled,admdoc,atypeid,a.gln,
-			taxname,cuit,ivaid,	email,phone,fax,contact,a.schedule,
+		Set @Columns='AgentID,name,active,enabled,admdoc,atypeid,gln,
+			taxname,cuit,ivaid,email,phone,fax,contact,schedule,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			glnactive,vacations,vacationsdateini,vacationsdateend,
 			excepcompras,excepventas,compras,ventas,
-			sntdatealta,sntdatemodi,sntdatebaja,
+			sntdatealta,sntdatemodi,sntdatebaja,atypename,ivaname,
 			note,upduser,upddate,creuser,credate'			
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

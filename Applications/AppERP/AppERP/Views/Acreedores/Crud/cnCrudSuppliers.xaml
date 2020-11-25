@@ -196,7 +196,7 @@
                          Style="{DynamicResource wpfActiveStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
                         Key="Nombre:" cntTabOrder="3" 
-                        cntIsGridQuery="true" txtMaxLength="40"    
+                        cntIsGridQuery="true" txtMaxLength="50"    
                         valWidth="270" txtCharacterCasing="Upper" 
                         cntIsRequired="true"     
                         valBinding="True"      
@@ -432,7 +432,7 @@
                     <cc:ccLblTextBox Grid.Row="1" x:Name="TaxName" 
                         Key="Razon Social:" 
                         cntTabOrder="1"
-                        txtMaxLength="40"    
+                        txtMaxLength="50"    
                         valWidth="270" txtCharacterCasing="Upper" 
                         cntIsRequired="true"     
                         valBinding="True"      

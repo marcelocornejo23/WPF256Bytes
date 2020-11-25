@@ -12,7 +12,37 @@
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
     </ResourceDictionary.MergedDictionaries>
- 
+
+    <Style x:Key="sntAgentTypeStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="Key" Value="Tipo de Agente:"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="lblWidth" Value="100"/>
+        <Setter Property="valWidth" Value="320"/>
+        <Setter Property="Key1" Value="Operaciones de Compras:"/>
+        <Setter Property="val1Path" Value="ValStr2"/>
+        <Setter Property="lbl1Width" Value="225"/>
+        <Setter Property="val1Width" Value="20"/>
+        <Setter Property="val1HorizontalAlignment" Value="Center"/>
+        <Setter Property="Key2" Value="Operaciones de Ventas:"/>
+        <Setter Property="val2Path" Value="ValStr3"/>
+        <Setter Property="lbl2Width" Value="155"/>
+        <Setter Property="val2Width" Value="20"/>
+        <Setter Property="val2HorizontalAlignment" Value="Center"/>        
+        <Setter Property="col0Header" Value="id"/>
+        <Setter Property="col1Header" Value="tipo de agente"/>
+        <Setter Property="col2Header" Value="com"/>
+        <Setter Property="col3Header" Value="vta"/>
+        <Setter Property="col0Width" Value="25"/>
+        <Setter Property="col1Width" Value="240"/>
+        <Setter Property="col2Width" Value="35"/>
+        <Setter Property="col3Width" Value="35"/>
+        <Setter Property="value0Path" Value="atypeid"/>
+        <Setter Property="value1Path" Value="name"/>
+        <Setter Property="value2Path" Value="opercompras"/>
+        <Setter Property="value3Path" Value="operventas"/>
+    </Style>
+
     <Style x:Key="sntEventMH1Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
         <Setter Property="Key" Value="Evento:"/>

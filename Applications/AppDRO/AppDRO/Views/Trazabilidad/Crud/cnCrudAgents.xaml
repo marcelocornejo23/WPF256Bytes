@@ -33,83 +33,112 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
-                    <cc:ccLblTextBox Grid.Row="1" x:Name="SupplierID" 
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="AgentID" 
                         cntTabOrder="1"
                         valWidth="45" txtMaxLength="5"
                         txtStringFormatEnabled="#####" txtStringFormatDisabled="00000;;#####"     
                         Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" HorizontalAlignment="Left"
-                        cntTabOrder="2" 
-                        cntMargin="310,0,10,0"
-                        valBinding="True"      
-                        cntIsGridQuery="true"      
+                        cntTabOrder="2"  cntMargin="360,0,10,0"
+                        valBinding="True" cntIsGridQuery="true"      
                         Style="{DynamicResource wpfActiveStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
-                        Key="Nombre:" cntTabOrder="3" 
-                        cntIsGridQuery="true" txtMaxLength="40"    
-                        valWidth="270" txtCharacterCasing="Upper" 
+                        Key="Nombre:" cntTabOrder="2" 
+                        cntIsGridQuery="true" txtMaxLength="50"    
+                        valWidth="320" txtCharacterCasing="Upper" 
                         cntIsRequired="true"     
                         valBinding="True"      
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-                    
-                    <dro:ccCboAgentTypes Grid.Row="3" x:Name="ATypeID" 
-                        Key="Tipo de Agente:" cntTabOrder="4" 
-                        valBinding="true" 
-                        valWidth="175"
-                        cntIsRequired="true" cboMaxItemsCollection="100"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    
-                    
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="AddressStreet" 
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="Gln" 
+                        cntTabOrder="3" valBinding="true" 
+                        cntIsRequired="true" cntIsGridQuery="True"
+                        Style="{DynamicResource proGlnStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="3" x:Name="GlnActive" 
+                        Key="Activo:" cntTabOrder="3" 
+                        valBinding="True" cntMargin="150,0,0,0"     
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <dro:ccCboAgentTypesCrud Grid.Row="4" x:Name="ATypeID" 
+                        cntTabOrder="4"
+                        valBinding="true" valQueryWidth="160"
+                        cntIsRequired="true" cntIsGridQuery="True"
+                        Style="{DynamicResource sntAgentTypeStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="5" x:Name="ExcepCompras" 
+                        Key="Excepcion Compras:" lblWidth="100"
+                        valBinding="True" cntMargin="127,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="5" x:Name="ExcepVentas" 
+                        Key="Excepcion Ventas:" lblWidth="100"
+                        cntMargin="305,0,0,0" valBinding="True"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
+
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressStreet" 
                         cntTabOrder="5"
                         valBinding="true" 
                         Style="{DynamicResource genAddressStreetStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="AddressNumber" 
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressNumber" 
                         cntMargin="280,0,10,0"
                         cntTabOrder="6"
                         valBinding="true" 
                         Style="{DynamicResource genAddressNumberStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="AddressFloor" 
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="AddressFloor" 
                         cntMargin="375,0,10,0"
                         cntTabOrder="7"
                         valBinding="true" 
                         Style="{DynamicResource genAddressFloorStyle}"/>
-                    <erp:ccCboCities Grid.Row="6" x:Name="CityID" 
+                    <erp:ccCboCities Grid.Row="7" x:Name="CityID" 
                         cntTabOrder="9"
                         valBinding="true" 
                         cntIsRequired="true"
                         cntIsGridQuery="true"       
                         Style="{DynamicResource genCities1Style}"/>
-                    <cc:ccLblMaskedTextBox Grid.Row="6" x:Name="AddressPostalCode" 
+                    <cc:ccLblMaskedTextBox Grid.Row="7" x:Name="AddressPostalCode" 
                         cntMargin="345,0,10,0"
                         cntTabOrder="8"
                         valBinding="true" 
                         Style="{DynamicResource genPostalCode2Style}"/>
-                    <cc:ccLblTextBox Grid.Row="7" x:Name="Email" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Email" 
                         cntTabOrder="10"
                         valBinding="true" 
                         Style="{DynamicResource genEmailStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="Phone" 
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="Phone" 
                         cntTabOrder="11"
                         valBinding="true" 
                         Style="{DynamicResource genPhoneStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="Fax" 
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="Fax" 
                         Key="Fax:"
                         cntTabOrder="12"
                         valBinding="true" 
                         Style="{DynamicResource genPhoneStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="10" x:Name="Contact" 
+                    <cc:ccLblTextBox Grid.Row="11" x:Name="Contact" 
                         Key="Contacto:" 
                         cntTabOrder="13"
                         valWidth="320" 
                         valBinding="True"   
                         txtMaxLength="200"
                         Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="13" x:Name="Note" 
+                    <cc:ccLblTextBox Grid.Row="12" x:Name="Schedule" 
+                        Key="Horario Comercial:" cntTabOrder="14"
+                        valWidth="320" valBinding="True"
+                        txtMaxLength="200" 
+                        Style="{DynamicResource LbvTextBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="13" x:Name="Vacations" 
+                        cntTabOrder="15" Key="Vacaciones:" 
+                        valBinding="True"     
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="13" x:Name="VacationsDateIni" 
+                        Key="Desde:" lblWidth="50" cntMargin="120,0,0,0"
+                        cntTabOrder="16" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="13" x:Name="VacationsDateEnd" 
+                        Key="Hasta:" lblWidth="50" cntMargin="250,0,0,0"
+                        cntTabOrder="17" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="14" x:Name="Note" 
                         cntTabOrder="18" 
                         valBinding="true" 
-                        Style="{DynamicResource genNoteHStyle}"/>
+                        Style="{DynamicResource genNoteStyle}"/>
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab1" Header="Documentacion"
@@ -135,8 +164,8 @@
                     <cc:ccLblTextBox Grid.Row="1" x:Name="TaxName" 
                         Key="Razon Social:" 
                         cntTabOrder="1"
-                        txtMaxLength="40"    
-                        valWidth="270" txtCharacterCasing="Upper" 
+                        txtMaxLength="50"    
+                        valWidth="335" txtCharacterCasing="Upper" 
                         cntIsRequired="true"     
                         valBinding="True"      
                         Style="{DynamicResource LbvTextBoxStyle}"/>
@@ -147,12 +176,23 @@
                         Style="{DynamicResource accCuitStyle}"/>
                     <erp:ccCboIva Grid.Row="2" x:Name="IvaID" 
                         cntMargin="195,0,10,0"
-                        cntTabOrder="3"
+                        cntTabOrder="3" valWidth="210"
                         valBinding="true" 
                         cntIsRequired="true"
                         Style="{DynamicResource accIvaStyle}"/>
-
-                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="10" Margin="10,10,10,10" 
+                    <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateAlta" 
+                        Key="Fecha de Alta:" lblWidth="100"
+                        valBinding="True" 
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateModi" 
+                        Key="Modificacion:" lblWidth="80" cntMargin="170,0,0,0"
+                        cntTabOrder="17" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateBaja" 
+                        Key="Baja:" lblWidth="40" cntMargin="320,0,0,0"
+                        cntTabOrder="17" valBinding="True"
+                        Style="{DynamicResource wpfDateStyle}"/>                    
+                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="5" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="440" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
