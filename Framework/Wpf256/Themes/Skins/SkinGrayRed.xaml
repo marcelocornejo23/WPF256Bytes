@@ -41,6 +41,6 @@
     <!--Gradient-->
     <Color x:Key="GradientLightColor">#FFDFDFDE</Color>
     <Color x:Key="GradientMediumColor">Red</Color>
-    <Color x:Key="GradientDarkColor">#FF727164</Color>    
+    <Color x:Key="GradientDarkColor">#FF727164</Color>
 
 </ResourceDictionary>

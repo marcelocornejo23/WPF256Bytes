@@ -160,15 +160,15 @@ namespace Wpf256
                 TextBlock txt = (TextBlock)window.Template.FindName("TitleWindow", window);
                 txt.Margin = new Thickness(35, 5, 0, 0);
                 Button btn = (Button)window.Template.FindName("btnLoc", window);
-                btn.Visibility = Visibility.Collapsed;
+                if(btn!=null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnMin", window);
-                btn.Visibility = Visibility.Collapsed;
+                if (btn != null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnMax", window);
-                btn.Visibility = Visibility.Collapsed;
+                if (btn != null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnKeys", window);
-                btn.Visibility = Visibility.Collapsed;
+                if (btn != null) btn.Visibility = Visibility.Collapsed;
                 btn = (Button)window.Template.FindName("btnClo", window);
-                btn.Visibility = window.Title == "Combinaciones de Teclas" ? Visibility.Visible: Visibility.Collapsed;
+                if (btn != null) btn.Visibility = window.Title == "Combinaciones de Teclas" ? Visibility.Visible: Visibility.Collapsed;
             }
             // Update constraints.
             UpdateWindowConstraints(window);

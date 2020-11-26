@@ -25,8 +25,8 @@
     <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
     <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>
     <!--Dialog-->
-    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="RoyalBlue"/>
-    <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="Red"/>
+    <SolidColorBrush x:Key="DialogForegroundBrush" Color="White"/>
     <!--Controls-->
     <Color x:Key="FocusedBackgroundColor">RoyalBlue</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>

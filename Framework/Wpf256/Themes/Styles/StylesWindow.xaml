@@ -430,4 +430,84 @@
         <Setter Property="Template" Value="{StaticResource WindowBaseTemplate}" />
     </Style>
 
+
+    <Style x:Key="LoginWindowTitleBarBackgroundBorder" TargetType="Border">
+        <Setter Property="Height" Value="30" />
+        <Setter Property="CornerRadius" Value="{StaticResource TitleCorderRadius}" />
+        <Setter Property="Background" Value="{DynamicResource DialogBackgroundBrush}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=WindowState}" Value="Maximized">
+                <Setter Property="CornerRadius" Value="0"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- LoginWindow Template -->
+    <ControlTemplate x:Key="LoginWindowTemplate" TargetType="{x:Type Window}">
+        <ControlTemplate.Resources>
+            <GridLength x:Key="BorderWidth">7</GridLength>
+        </ControlTemplate.Resources>
+        <Grid x:Name="WindowRoot" Style="{DynamicResource WindowRoot}" 
+              SizeChanged="OnWindowSizeChanged" Loaded="OnWindowLoaded">
+            <Border x:Name="WindowFrame" Style="{DynamicResource WindowBorder}">
+                <Grid x:Name="WindowLayout">
+
+                    <!-- The title bar. -->
+                    <Grid Margin="0" VerticalAlignment="Top">
+                        <Border Style="{DynamicResource LoginWindowTitleBarBackgroundBorder}" 
+                                MouseLeftButtonDown="MoveWindow" MouseMove="OnBorderMouseMove" />
+                        <Button Click="btnIcon_Click" Style="{DynamicResource btnIconStyle}">
+                            <Image x:Name="IconApp" Style="{DynamicResource imgIconStyle}"/>
+                        </Button>
+                        <TextBlock x:Name="TitleWindow" Text="{TemplateBinding Title}" 
+                            Foreground="{DynamicResource WindowBarTitleForegroundBrush}" 
+                            Margin="40,7,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" 
+                            FontWeight="Bold" MouseLeftButtonDown="MoveWindow"/>
+
+                        <!-- Window state buttons -->
+                        <StackPanel Margin="0,5,0,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+                            <Button Style="{DynamicResource btnIconStyle}" Height="24" Width="24">
+                                <Image x:Name="IconCompany" Style="{DynamicResource imgIconStyle}"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- The window content. -->
+                    <Border x:Name="WindowContent" Margin="0,30,0,0">
+                        <AdornerDecorator>
+                            <ContentPresenter />
+                        </AdornerDecorator>
+                    </Border>
+
+                    <!-- Grips -->
+                    <!-- Sides -->
+                    <Rectangle x:Name="leftSizeGrip" Style="{StaticResource RectBorderStyle}" Width="7" HorizontalAlignment="Left"/>
+                    <Rectangle x:Name="rightSizeGrip" Style="{StaticResource RectBorderStyle}" Width="7" HorizontalAlignment="Right"/>
+                    <Rectangle x:Name="topSizeGrip" Style="{StaticResource RectBorderStyle}" Height="7" VerticalAlignment="Top"/>
+                    <Rectangle x:Name="bottomSizeGrip" Style="{StaticResource RectBorderStyle}" Height="7" VerticalAlignment="Bottom"/>
+                    <!--Corners -->
+                    <Rectangle Name="topLeftSizeGrip" Style="{StaticResource RectBorderStyle}" Width="7" Height="7" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <Rectangle Name="bottomRightSizeGrip" Style="{StaticResource RectBorderStyle}"  Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                    <Rectangle Name="topRightSizeGrip" Style="{StaticResource RectBorderStyle}"  Width="7" Height="7" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <Rectangle Name="bottomLeftSizeGrip" Style="{StaticResource RectBorderStyle}"  Width="7" Height="7" HorizontalAlignment="Left" VerticalAlignment="Bottom"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </ControlTemplate>
+    <!-- LoginWindow Style -->
+    <Style x:Key="SkinLoginWindowStyle" TargetType="Window">
+        <Setter Property="WindowStyle" Value="None" />
+        <Setter Property="AllowsTransparency" Value="True" />
+        <Setter Property="ResizeMode" Value="CanResize" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="MinHeight" Value="150"/>
+        <Setter Property="MinWidth" Value="250"/>
+        <Setter Property="Opacity" Value="1.0" />
+        <Setter Property="Template" Value="{StaticResource LoginWindowTemplate}" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding WindowState}" Value="Maximized">
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
 </ResourceDictionary>

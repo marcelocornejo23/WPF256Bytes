@@ -195,7 +195,7 @@
                                     <cc:bcMenuBtn x:Name="IconMnu" Grid.Column="0"
                                         Margin="0,0,5,0" VerticalAlignment="Top"
                                         Style="{DynamicResource iconMenuVieStyle}"/>
-                                    <TextBlock Name="Header" Margin="0,0,10,0" 
+                                    <TextBlock Name="Header" Margin="0,0,10,0" FontWeight="Bold"
                                         Foreground="{DynamicResource ViewBarTitleForegroundBrush}" 
                                         TextTrimming="CharacterEllipsis" Grid.Column="1"
                                         TextWrapping="NoWrap" Text="{TemplateBinding Title}"/>
@@ -303,7 +303,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Name="Header" Grid.Column="1" Margin="0,0,0,0" TextTrimming="CharacterEllipsis" 
-                                       TextWrapping="NoWrap" Text="{TemplateBinding Title}" />
+                                       TextWrapping="NoWrap" Text="{TemplateBinding Title}" FontWeight="Bold"/>
                             </Grid>
                             <Border Name="ContentBorder" Margin="1,30,1,1" Background="{TemplateBinding Background}" 
                                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
@@ -334,7 +334,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Name="Header" Grid.Column="1" Margin="0,0,0,0" TextTrimming="CharacterEllipsis" 
-                                       TextWrapping="NoWrap" Text="{TemplateBinding Title}" />
+                                       TextWrapping="NoWrap" Text="{TemplateBinding Title}" FontWeight="Bold"/>
                             </Grid>
                             <StackPanel Name="ButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,2"  VerticalAlignment="Top">
                                 <cc:bcBtnPath x:Name="CloseButton" Style="{DynamicResource winToolBarStyle}" 
@@ -369,7 +369,7 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Name="Header" Grid.Column="1" Margin="0,0,0,0" TextTrimming="CharacterEllipsis" 
-                                       TextWrapping="NoWrap" Text="{TemplateBinding Title}" />
+                                       TextWrapping="NoWrap" Text="{TemplateBinding Title}" FontWeight="Bold"/>
                             </Grid>
                             <StackPanel Name="ButtonsPanel" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,2"  VerticalAlignment="Top">
                                 <cc:bcBtnPath x:Name="CloseButton" Style="{DynamicResource winToolBarStyle}" 

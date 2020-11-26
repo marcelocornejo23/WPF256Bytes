@@ -25,7 +25,7 @@
     <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
     <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>
     <!--Dialog-->
-    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="FireBrick"/>
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="SeaGreen"/>
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
     <!--Controls-->
     <Color x:Key="FocusedBackgroundColor">FireBrick</Color>

@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterOwner"
         Title="Login" 
         WindowStyle="None" 
-        Style="{DynamicResource SkinWindowStyle}" 
+        Style="{DynamicResource SkinLoginWindowStyle}" 
         AllowsTransparency="True"
         Background="Transparent"
         ShowInTaskbar="False"
