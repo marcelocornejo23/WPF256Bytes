@@ -48,7 +48,7 @@ Begin
 						x.Cuit=case when m.gln='' then n.cuit else m.cuit end
 						and x.Gln=case when m.gln='' then n.gln else m.gln end
 					Left Outer Join [256DRO].[snt].[Agents] y On m.cuit=y.cuit and y.gln=''
-					Where a.ShipType=1 
+					Where a.EntityType='C'
 						and d.CarrierID is not null 
 						and a.SPackID not in (13544,23886,51731) 
 						and z.PackID is null
@@ -81,7 +81,7 @@ Begin
 						x.Cuit=case when m.gln='' then n.cuit else m.cuit end
 						and x.Gln=case when m.gln='' then n.gln else m.gln end
 					Left Outer Join [256DRO].[snt].[Agents] y On m.cuit=y.cuit and y.gln=''
-					Where a.ShipType=2
+					Where a.EntityType='P'
 						and d.CarrierID is not null 
 						and a.SPackID not in (13544,23886,51731) 
 						and z.PackID is null
@@ -106,7 +106,7 @@ Begin
 						and case when Cold=1 then 1 when a.Priority<3 then 1 else 0 end=c.Urgent
 					Left Outer Join [256DRO].[log].[Carriers] d On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=d.CarrierID
 					Left Outer Join [256DRO].[log].[Packages] z On a.SPackID=z.PackID
-					Where a.ShipType>2
+					Where a.EntityType Not In ('C','P')
 						and d.CarrierID is not null 
 						and a.SPackID not in (13544,23886,51731) 
 						and z.PackID is null

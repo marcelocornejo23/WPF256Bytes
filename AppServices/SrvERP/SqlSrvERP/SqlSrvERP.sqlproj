@@ -81,41 +81,21 @@
     <None Include="Store Procedures\log\03-log.spDeliveryPerson.sql" />
     <None Include="Store Procedures\log\04-log.spCarrierCoverage.sql" />
     <None Include="Store Procedures\log\05-log.spCarrierDelivery.sql" />
-    <None Include="Scripts\00-InicializarLogistica.sql" />
-    <None Include="Scripts\99-InicializarComprobantes.sql" />
     <None Include="Store Procedures\Docs\01-sto.spInventories.sql" />
     <None Include="Store Procedures\Docs\02-pur.spReceivings.sql" />
     <None Include="Store Procedures\Docs\03-sto.spProdSerials.sql" />
     <None Include="Docs\ERPComprobantesStock.docx" />
     <None Include="Store Procedures\Docs\04-pur.spDevOrders.sql" />
-    <None Include="Scripts\02-stoTransactions.sql" />
-    <None Include="Scripts\03-stoInventories.sql" />
-    <None Include="Scripts\04-purReceivings.sql" />
-    <None Include="Scripts\05-purDevOrders.sql" />
-    <None Include="Scripts\03-proProdSerial.sql" />
     <None Include="Store Procedures\Docs\05-pur.spDevolutions.sql" />
-    <None Include="Scripts\06-purDevolutions.sql" />
     <None Include="Store Procedures\Docs\06-stoAdjustmentsNeg.sql" />
-    <None Include="Scripts\07-stoAdjustmentsNeg.sql" />
-    <None Include="Scripts\08-stoAdjustmentsPos.sql" />
     <None Include="Store Procedures\Docs\07-stoAdjustmentsPos.sql" />
-    <None Include="Scripts\09-stoDesOrders.sql" />
     <None Include="Store Procedures\Docs\08-stoDesOrders.sql" />
     <None Include="Store Procedures\Docs\09-stoDestructions.sql" />
-    <None Include="Scripts\10-stoDestructions.sql" />
-    <None Include="Scripts\11-stoTransfers.sql" />
     <None Include="Store Procedures\Docs\10-stoTransfers.sql" />
-    <None Include="Scripts\12-stoLosses.sql" />
     <None Include="Store Procedures\Docs\11-stoLosses.sql" />
-    <None Include="Scripts\13-salDevOrders.sql" />
-    <None Include="Scripts\15-salDevolutions.sql" />
-    <None Include="Scripts\14-salDevReceivings.sql" />
-    <None Include="Scripts\16-salDevRejected.sql" />
     <None Include="Store Procedures\Docs\19-salDevolutions.sql" />
     <None Include="Store Procedures\Docs\18-salDevReceivings.sql" />
     <None Include="Store Procedures\Docs\15-salDispatchNotes.sql" />
-    <None Include="Scripts\17-salDispatchNotes.sql" />
-    <None Include="Scripts\20-snt.sql" />
     <None Include="Testing\his.Stock.sql" />
     <None Include="History\his.Purchasing.sql" />
     <None Include="Testing\his.Sales.sql" />
@@ -166,12 +146,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\08-log.spReEntries.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Scripts\01-stoWarehouses.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Scripts\91-views y sp.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\Docs\12-salDevOrders.sql" />
