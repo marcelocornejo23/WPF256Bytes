@@ -16,11 +16,12 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[log].[Packages] On
 			Insert Into [256DRO].[log].[Packages]
-				(PackID,CarrierID,ServiceTypeID,ShipTypeID,Boxes,
-					EntityName,LogAgentID,LogAgentName,Address,CityID,PostalCode,
+				(PackID,AgentID,AgentName,CarrierID,ServiceTypeID,ShipTypeID,
+					Boxes,EntityName,Address,CityID,PostalCode,
 					AddressNote,Priority,DeliveryPayment,NotDispatch,ColdType,
-					LargeVolumes,Note,StdID,ReEntry,UpdDate,UpdUser)		
+					LargeVolumes,Note,StdID,ReEntry,UpdDate,UpdUser)	
 				Select PackID=a.SPackID,
+					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),AgentName=a.LogAgentName,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
 					ServiceTypeID=isnull(c.ServiceTypeID,0),
 					ShipTypeID=case when SUBSTRING(a.packid,1,1)='1' then 1
@@ -28,20 +29,87 @@ Begin
 						when SUBSTRING(a.packid,1,1)='3' then 3
 						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
 						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
-					a.EntityName,a.LogAgentID,a.LogAgentName,Address=ShipAddress,
+					a.EntityName,Address=ShipAddress,
 					CityID=ShipCityID,PostalCode=isnull(ShipPostalCode,''),AddressNote='',
 					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,NotDispatch=0,
 					ColdType=case when Cold=0 then 1 else 2 end,LargeVolumes=0,
 					Note=isnull(ShipNote,''),State=' ',ReEntry=a.ReInBox,a.UpdDate,a.UpdUser
-				From [ERPBosch].[Logistics].[vShipPack] a
-				Left Outer Join [256DRO].[log].[ServiceTypes] c On CONVERT(int,SUBSTRING(packid,1,1))=c.ShipTypeID
-					and case when Cold=0 then 1 else 2 end=c.ColdType
-					and case when Cold=1 then 1 when a.Priority<3 then 1 else 0 end=c.Urgent
-				Left Outer Join [256DRO].[log].[Carriers] d On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=d.CarrierID
-				Left Outer Join [256DRO].[log].[Packages] z On a.SPackID=z.PackID
-				Where d.CarrierID is not null 
-					and a.SPackID not in (13544,23886,51731) 
-					and z.PackID is null
+					From [ERPBosch].[Logistics].[vShipPack] a
+					Left Outer Join [256DRO].[log].[ServiceTypes] c On CONVERT(int,SUBSTRING(packid,1,1))=c.ShipTypeID
+						and case when Cold=0 then 1 else 2 end=c.ColdType
+						and case when Cold=1 then 1 when a.Priority<3 then 1 else 0 end=c.Urgent
+					Left Outer Join [256DRO].[log].[Carriers] d On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=d.CarrierID
+					Left Outer Join [256DRO].[log].[Packages] z On a.SPackID=z.PackID
+					Left Outer Join [256SRV].[sal].[GLN] w On a.LogAgentID=w.ERPLogAgentID
+					Left Outer Join [ERPBosch].[Sales].[Customers] m On 
+						isnull(w.LogAgentID,a.LogAgentID)=m.CustomerID
+					Left Outer Join [ERPBosch].[Sales].[Customers] n On m.CustomerID=n.CustomerID
+					Left Outer Join [256DRO].[snt].[Agents] x On 
+						x.Cuit=case when m.gln='' then n.cuit else m.cuit end
+						and x.Gln=case when m.gln='' then n.gln else m.gln end
+					Left Outer Join [256DRO].[snt].[Agents] y On m.cuit=y.cuit and y.gln=''
+					Where a.ShipType=1 
+						and d.CarrierID is not null 
+						and a.SPackID not in (13544,23886,51731) 
+						and z.PackID is null
+				UNION
+				Select PackID=a.SPackID,
+					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),AgentName=a.LogAgentName,
+					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
+					ServiceTypeID=isnull(c.ServiceTypeID,0),
+					ShipTypeID=case when SUBSTRING(a.packid,1,1)='1' then 1
+						when SUBSTRING(a.packid,1,1)='2' then 2
+						when SUBSTRING(a.packid,1,1)='3' then 3
+						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
+						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
+					a.EntityName,Address=a.ShipAddress,
+					CityID=a.ShipCityID,PostalCode=isnull(a.ShipPostalCode,''),AddressNote='',
+					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,NotDispatch=0,
+					ColdType=case when Cold=0 then 1 else 2 end,LargeVolumes=0,
+					Note=isnull(ShipNote,''),State=' ',ReEntry=a.ReInBox,a.UpdDate,a.UpdUser
+					From [ERPBosch].[Logistics].[vShipPack] a
+					Left Outer Join [256DRO].[log].[ServiceTypes] c On CONVERT(int,SUBSTRING(packid,1,1))=c.ShipTypeID
+						and case when Cold=0 then 1 else 2 end=c.ColdType
+						and case when Cold=1 then 1 when a.Priority<3 then 1 else 0 end=c.Urgent
+					Left Outer Join [256DRO].[log].[Carriers] d On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=d.CarrierID
+					Left Outer Join [256DRO].[log].[Packages] z On a.SPackID=z.PackID
+					Left Outer Join [256SRV].[pur].[GLN] w On a.LogAgentID=w.ERPLogAgentID
+					Left Outer Join [ERPBosch].[Purchasing].[Suppliers] m On 
+						isnull(w.LogAgentID,a.LogAgentID)=m.SupplierID
+					Left Outer Join [ERPBosch].[Purchasing].[Suppliers] n On m.SupplierID=n.SupplierID
+					Left Outer Join [256DRO].[snt].[Agents] x On 
+						x.Cuit=case when m.gln='' then n.cuit else m.cuit end
+						and x.Gln=case when m.gln='' then n.gln else m.gln end
+					Left Outer Join [256DRO].[snt].[Agents] y On m.cuit=y.cuit and y.gln=''
+					Where a.ShipType=2
+						and d.CarrierID is not null 
+						and a.SPackID not in (13544,23886,51731) 
+						and z.PackID is null
+				UNION
+				Select PackID=a.SPackID,
+					AgentID=0,AgentName=a.LogAgentName,
+					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
+					ServiceTypeID=isnull(c.ServiceTypeID,0),
+					ShipTypeID=case when SUBSTRING(a.packid,1,1)='1' then 1
+						when SUBSTRING(a.packid,1,1)='2' then 2
+						when SUBSTRING(a.packid,1,1)='3' then 3
+						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
+						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
+					a.EntityName,Address=ShipAddress,
+					CityID=ShipCityID,PostalCode=isnull(ShipPostalCode,''),AddressNote='',
+					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,NotDispatch=0,
+					ColdType=case when Cold=0 then 1 else 2 end,LargeVolumes=0,
+					Note=isnull(ShipNote,''),State=' ',ReEntry=a.ReInBox,a.UpdDate,a.UpdUser
+					From [ERPBosch].[Logistics].[vShipPack] a
+					Left Outer Join [256DRO].[log].[ServiceTypes] c On CONVERT(int,SUBSTRING(packid,1,1))=c.ShipTypeID
+						and case when Cold=0 then 1 else 2 end=c.ColdType
+						and case when Cold=1 then 1 when a.Priority<3 then 1 else 0 end=c.Urgent
+					Left Outer Join [256DRO].[log].[Carriers] d On [256SRV].[erp].[ufnGetCarrierID](a.CarrierID)=d.CarrierID
+					Left Outer Join [256DRO].[log].[Packages] z On a.SPackID=z.PackID
+					Where a.ShipType>2
+						and d.CarrierID is not null 
+						and a.SPackID not in (13544,23886,51731) 
+						and z.PackID is null
 			Set Identity_Insert [256DRO].[log].[Packages] Off
 			Insert Into [256DRO].[log].[PackagesDetail]
 				(PackID,SendID)
