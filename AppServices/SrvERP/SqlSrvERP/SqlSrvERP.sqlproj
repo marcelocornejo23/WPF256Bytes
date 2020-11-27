@@ -63,7 +63,6 @@
     <Folder Include="Store Procedures" />
     <Folder Include="Store Procedures\log" />
     <Folder Include="Store Procedures\pur" />
-    <Folder Include="Scripts" />
     <Folder Include="Procesar" />
     <Folder Include="Store Procedures\Docs" />
     <Folder Include="Docs" />
