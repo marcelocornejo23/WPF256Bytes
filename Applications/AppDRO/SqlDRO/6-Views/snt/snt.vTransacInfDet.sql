@@ -1,4 +1,4 @@
-﻿Create Or Alter View [erp].[vTransacInfDet]
+﻿Create Or Alter View [snt].[vTransacInfDet]
 As
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	DocPto=0,DocNum=b.DocID,b.UpdDate as DocDate,

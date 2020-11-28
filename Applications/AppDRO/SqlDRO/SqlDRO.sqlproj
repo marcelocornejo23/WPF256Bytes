@@ -186,7 +186,6 @@
     <None Include="8-Stored Procedures\snt\snt.spRepTransacInf.sql" />
     <None Include="6-Views\snt\erp\erp.vTransacErrSum.sql" />
     <None Include="8-Stored Procedures\snt\erp\erp.spProdSerials.sql" />
-    <None Include="6-Views\snt\snt\snt.vTransacInfDet.sql" />
     <None Include="8-Stored Procedures\snt\snt.spRegTransacErr.sql" />
     <None Include="5-Indexes\snt.inTransacInf.sql" />
     <None Include="2-Tables\snt\snt.tbTransacErr.sql" />
@@ -246,6 +245,10 @@
     <None Include="6-Views\snt\snt.vAdmDocTypes.sql" />
     <None Include="8-Stored Procedures\snt\snt.spAdmDocs.sql" />
     <None Include="8-Stored Procedures\snt\snt.spAdmDocTypes.sql" />
+    <None Include="6-Views\snt\snt.vTransacInfDet.sql" />
+    <None Include="6-Views\snt\snt.vTransacPenDet.sql" />
+    <None Include="6-Views\snt\snt.vTransacInfSum.sql" />
+    <None Include="6-Views\snt\snt.vTransacErrSum.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -613,9 +616,6 @@
     <None Include="8-Stored Procedures\sto\sto.spSerOrders.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="6-Views\snt\snt\snt.vDocuments.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="6-Views\snt\erp\erp.vDocuments.sql" />
   </ItemGroup>
   <ItemGroup>
@@ -917,5 +917,11 @@
     <None Include="6-Views\pur\pur.vAgents.sql" />
     <None Include="2-Tables\pur\pur.tbAgentsSupp.sql" />
     <None Include="2-Tables\sal\sal.tbAgentsCust.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-zBorrar\01-Data\logData.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\snt\snt.vDocuments.sql" />
   </ItemGroup>
 </Project>
