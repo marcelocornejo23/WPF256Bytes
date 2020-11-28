@@ -17,7 +17,7 @@ Begin
 			Set Identity_Insert [256DRO].[sto].[Destructions] On
 			Insert Into [256DRO].[sto].[Destructions]
 				(DocID,DocPto,DocNum,StockID,DocDate,SupplierID,
-					LogAgentID,Priority,NotDispatch,EventTypeID,
+					AgentID,Priority,NotDispatch,EventTypeID,
 					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
 					Cai,Note,CreUser,CreDate)
 				Select DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,a.DocDate,

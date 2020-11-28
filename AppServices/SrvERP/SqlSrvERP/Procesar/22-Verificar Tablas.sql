@@ -1,4 +1,13 @@
-﻿Select * From log.Carriers
+﻿Select b.name,a.AgentID,a.AgentName,a.EntityName,count(a.packid)
+From log.Packages a
+Left Outer Join snt.Agents b on a.AgentID=b.AgentID
+where a.ShipTypeID=1
+group by b.name,a.AgentID,a.AgentName,a.EntityName
+order by a.EntityName
+GO
+
+
+Select * From log.Carriers
 Select * From log.CarrierZones
 Select * From log.DeliveryPerson
 Select * From log.CarrierCoverage
