@@ -105,8 +105,6 @@ namespace App256
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
                 pgbProcess08.Update(10);
                 long cantidadunidades = string.IsNullOrEmpty(obj.CantidadUnidades08) ? -1 : Convert.ToInt64(obj.CantidadUnidades08);
-                obj.Pagina08 = 100;
-                obj.Renglones08 = 100;
                 getConsultaStockResponse response = client.GetConsultaStock(obj.GTIN08,
                     obj.GLN08, obj.NombreMedicamento08, cantidadunidades, obj.PresentacionMedicamento08,
                     obj.Lote08, obj.Serie08, obj.Pagina08, obj.Renglones08);
@@ -398,7 +396,7 @@ namespace App256
                                     }
                                     else
                                     {
-                                        if(ex.Message.Contains("timed out"))
+                                        if (ex.Message.Contains("timed out"))
                                         {
                                             intentos++;
                                             if (intentos > 5) throw ex;
@@ -517,6 +515,120 @@ namespace App256
             }
         }
         #endregion
+
+        #region btnNoConf
+        private void btnNoConf_Click(object sender, RoutedEventArgs e)
+        {
+            int paginas = 1000;
+            int maxrenglones = 80;
+            int totalagentes = 20000;
+            long idtransaccion = -1;
+            string glninformador = "";
+            string glnorigen = "";
+            string glndestino = "7798168090003";
+            string gtin = "";
+            string fechaoperaciondesde = "";
+            string fechaoperacionhasta = "";
+            string fechatransacciondesde = "";
+            string fechatranasaccionhasta = "";
+            string fechavencimientodesde = "";
+            string fechavencimientohasta = "";
+            string remito = "";
+            string factura = "";
+            long idestado = -1;
+            string lote = "";
+            string serie = "";
+            int totaleventos = 30;
+            pgbProcessNoConf.Begin(totalagentes);
+            List<transacpendiente> TransacPendientes = new List<transacpendiente>();
+            try
+            {
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                bool processpag = true;
+                for (int i = 1; i <= totaleventos; i++)
+                {
+                    int idevento = i;
+                    for (int z = 1; z <= paginas; z++)
+                    {
+                        int renglones = maxrenglones;
+                        int intentos = 1;
+                        bool process = true;
+                        while (process)
+                        {
+                            try
+                            {
+                                int pagina = z;
+                                getTransaccionesNoConfirmadasResponse response = client.GetTransaccionesNoConfirmadas(idtransaccion,
+                                    glninformador, glnorigen, glndestino, gtin, idevento,
+                                    fechaoperaciondesde, fechaoperacionhasta,
+                                    fechatransacciondesde, fechatranasaccionhasta,
+                                    fechavencimientodesde, fechavencimientohasta,
+                                    remito, factura, idestado, lote, serie,
+                                    pagina, renglones);
+                                if (response.@return.errores != null)
+                                {
+                                    Wpf256.CustomControls.TaskDialog.Show("FALLO LA CONEXION AL SNT",
+                                        response.@return.errores[0]._d_error.ToString(), Wpf256.CustomControls.TaskDialogIcon.Error);
+                                }
+                                else
+                                {
+                                    if (response.@return.list != null)
+                                    {
+                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                                        TransacPendientes Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacPendientes>(XmlCollection);
+                                        TransacPendientes.AddRange(Catalogo.transacpendientes);
+                                        obj.NoConfRegistros = TransacPendientes.Count.ToString();
+                                        pgbProcessNoConf.Update(TransacPendientes.Count);
+                                    }
+                                    else
+                                    {
+                                        processpag = false;
+                                        break;
+                                    }
+                                }
+                                process = false;
+                            }
+                            catch (Exception ex)
+                            {
+                                if (ex.Message.Contains("maximum"))
+                                {
+                                    renglones -= 10;
+                                    if (renglones <= 0)
+                                        break;
+                                }
+                                else
+                                {
+                                    if (ex.Message.Contains("timed out"))
+                                    {
+                                        intentos++;
+                                        if (intentos > 5) throw ex;
+                                    }
+                                    else throw ex;
+                                }
+                            }
+                        }
+                        if (!processpag) break;
+                    }
+                }
+                string Msg = "REGISTROS OBTENIDOS: " + TransacPendientes.Count.ToString();
+                Wpf256.CustomControls.TaskDialog.Show("LA CONEXION AL SNT FUE EXITOSA", Msg,
+                    Wpf256.CustomControls.TaskDialogIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+            }
+            finally
+            {
+                pgbProcessNoConf.End();
+            }
+        }
+        #endregion
     }
 
     #region cmSnt
@@ -526,9 +638,9 @@ namespace App256
         private string _idtransaccion07 = "";
         private string _glninformador07 = "";
         private string _glnorigen07 = "";
-        private string _glndestino07 = "";
+        private string _glndestino07 = "7798168090003";
         private string _gtin07 = "";
-        private string _idevento07 = "";
+        private string _idevento07 = "1";
         private string _fechaoperaciondesde07 = "";
         private string _fechaoperacionhasta07 = "";
         private string _fechatransacciondesde07 = "";
@@ -541,7 +653,7 @@ namespace App256
         private string _lote07 = "";
         private string _serie07 = "";
         private long _pagina07 = 1;
-        private long _renglones07 = 100;
+        private long _renglones07 = 70;
         public string idTransaccion07
         {
             get { return _idtransaccion07; }
@@ -648,7 +760,7 @@ namespace App256
         private string _lote08 = "";
         private string _serie08 = "";
         private long _pagina08 = 1;
-        private long _renglones08 = 100;
+        private long _renglones08 = 10;
         public string GTIN08
         {
             get { return _gtin08; }
@@ -698,7 +810,7 @@ namespace App256
 
         #region 10
         private string _idtransaccion10 = "";
-        private string _glninformador10 = "";
+        private string _glninformador10 = "7798168090003";
         private string _glnorigen10 = "";
         private string _glndestino10 = "";
         private string _gtin10 = "";
@@ -712,7 +824,7 @@ namespace App256
         private string _remito10 = "";
         private string _factura10 = "";
         private long _pagina10 = 1;
-        private long _renglones10 = 100;
+        private long _renglones10 = 10;
         public string idTransaccion10
         {
             get { return _idtransaccion10; }
@@ -811,7 +923,7 @@ namespace App256
         private string _factura11 = "";
         private string _idestado11 = "";
         private long _pagina11 = 1;
-        private long _idprograma11 = 100;
+        private long _idprograma11 = 10;
         public string idTransaccion11
         {
             get { return _idtransaccion11; }
@@ -978,6 +1090,28 @@ namespace App256
         }
         #endregion
 
+
+        private string _noconfregistros;
+        public string NoConfRegistros
+        {
+            get { return _noconfregistros; }
+            set { _noconfregistros = value; RaisePropertyChanged("NoConfRegistros"); }
+        }
+
+        private string _stockregistros;
+        public string StockRegistros
+        {
+            get { return _stockregistros; }
+            set { _stockregistros = value; RaisePropertyChanged("StockRegistros"); }
+        }
+
+        private string _alertadosregistros;
+        public string AlertadosRegistros
+        {
+            get { return _alertadosregistros; }
+            set { _alertadosregistros = value; RaisePropertyChanged("AlertadosRegistros"); }
+        }
+
         private string _glnregistros;
         public string GLNRegistros
         {
@@ -999,7 +1133,7 @@ namespace App256
     public class Medicamentos
     {
         [XmlElement("medicamentoPlain")]
-        public List<medicamento> medicamentos { get; set; }
+        public medicamento[] medicamentos { get; set; }
     }
 
     [Serializable()]
@@ -1024,17 +1158,18 @@ namespace App256
         public string forma { get; set; }
         [XmlElement("gln")]
         public string gln { get; set; }
-        [XmlElementAttribute("gtin")]
+        [XmlElement("gtin")]
         public string gtin { get; set; }
-        //[XmlElement("monodrogas")]
-        //public List<monodroga> monodrogas { get; set; }
-        [XmlElementAttribute("monodrogas")]
+
+        [XmlArray("monodrogas")]
+        [XmlArrayItem("monodroga", typeof(monodroga))]
         public monodroga[] monodrogas { get; set; }
+
         [XmlElement("presentacion")]
         public string presentacion { get; set; }
         [XmlElement("unidades")]
         public string unidades { get; set; }
-}
+    }
     #endregion
 
     #region Agente
@@ -1082,6 +1217,50 @@ namespace App256
         public string razon_social { get; set; }
         [XmlElement("telefono")]
         public string telefono { get; set; }
+    }
+    #endregion
+
+    #region TransacPendiente
+    [XmlRoot("ArrayOfTransaccionPlainWS")]
+    public class TransacPendientes
+    {
+        [XmlElement("transaccionPlainWS")]
+        public transacpendiente[] transacpendientes { get; set; }
+    }
+    public class transacpendiente
+    {
+        [XmlElement("_d_evento")]
+        public string _d_evento { get; set; }
+        [XmlElement("_f_evento")]
+        public string _f_evento { get; set; }
+        [XmlElement("_f_transaccion")]
+        public string _f_transaccion { get; set; }
+        [XmlElement("_gln_destino")]
+        public string _gln_destino { get; set; }
+        [XmlElement("_gln_origen")]
+        public string _gln_origen { get; set; }
+        [XmlElement("_gtin")]
+        public string _gtin { get; set; }
+        [XmlElement("_id_evento")]
+        public string _id_evento { get; set; }
+        [XmlElement("_id_transaccion")]
+        public string _id_transaccion { get; set; }
+        [XmlElement("_id_transaccion_global")]
+        public string _id_transaccion_global { get; set; }
+        [XmlElement("_lote")]
+        public string _lote { get; set; }
+        [XmlElement("_n_remito")]
+        public string _n_remito { get; set; }
+        [XmlElement("_nombre")]
+        public string _nombre { get; set; }
+        [XmlElement("_numero_serial")]
+        public string _numero_serial { get; set; }
+        [XmlElement("_razon_social_destino")]
+        public string _razon_social_destino { get; set; }
+        [XmlElement("_razon_social_origen")]
+        public string _razon_social_origen { get; set; }
+        [XmlElement("_vencimiento")]
+        public string _vencimiento { get; set; }
     }
     #endregion
 }

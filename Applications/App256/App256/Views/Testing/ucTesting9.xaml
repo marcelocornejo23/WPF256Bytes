@@ -28,6 +28,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <Label Grid.Row="0" Content="GetTransaccionesNoConfirmadas" 
                         Margin="0,10,0,10" FontWeight="Bold" FontSize="12"/>
@@ -100,10 +102,20 @@
                         Key="Serie:" valWidth="200" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="255"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <Button Grid.Row="12" x:Name="btnSNT07" Content="PROCESAR" 
+
+                    <cc:ccLblTextBox Grid.Row="12" x:Name="Pagina07" 
+                        Key="Pagina:" valWidth="40" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="11"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="13" x:Name="Renglones07" 
+                        Key="Renglones:" valWidth="40" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="11"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
+                    
+                    <Button Grid.Row="14" x:Name="btnSNT07" Content="PROCESAR" 
                         Width="80" Height="20" Margin="0,10,0,10" 
                         Click="btnSNT07_Click" />
-                    <cc:ccProgressBar Grid.Row="13" x:Name="pgbProcess07" 
+                    <cc:ccProgressBar Grid.Row="15" x:Name="pgbProcess07" 
                         Width="335" Margin="10,0,10,10"
                         Style="{DynamicResource ProgressBarCollapsedStyle}"/>
                 </Grid>
@@ -185,6 +197,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <Label Grid.Row="0" Content="GetEnviosPropiosAlertados" 
                         Margin="0,10,0,10" FontWeight="Bold" FontSize="12"/>
@@ -241,10 +255,19 @@
                         txtTextAlignment="Center" txtMaxLength="20"
                         cntMargin="200,0,0,0"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <Button Grid.Row="8" x:Name="btnSNT10" Content="PROCESAR" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Pagina10" 
+                        Key="Pagina:" valWidth="40" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="11"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="Renglones10" 
+                        Key="Renglones:" valWidth="40" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="11"
+                        cntMargin="200,0,0,0"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
+                    <Button Grid.Row="10" x:Name="btnSNT10" Content="PROCESAR" 
                         Width="80" Height="20" Margin="0,10,0,10" 
                         Click="btnSNT10_Click" />
-                    <cc:ccProgressBar Grid.Row="9" x:Name="pgbProcess10" 
+                    <cc:ccProgressBar Grid.Row="11" x:Name="pgbProcess10" 
                         Width="335" Margin="10,0,10,10"
                         Style="{DynamicResource ProgressBarCollapsedStyle}"/>                    
                 </Grid>                
@@ -263,6 +286,8 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <Label Grid.Row="0" Content="GetTransaccionesWS" 
                         Margin="0,10,0,10" FontWeight="Bold" FontSize="12"/>
@@ -319,10 +344,19 @@
                         Key="idEstado:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="13"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <Button Grid.Row="8" x:Name="btnSNT11" Content="PROCESAR" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Pagina11" 
+                        Key="Pagina:" valWidth="40" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="11"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="9" x:Name="Renglones11" 
+                        Key="Renglones:" valWidth="40" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="11"
+                        cntMargin="200,0,0,0"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <Button Grid.Row="10" x:Name="btnSNT11" Content="PROCESAR" 
                         Width="80" Height="20" Margin="0,10,0,10" 
                         Click="btnSNT11_Click" />
-                    <cc:ccProgressBar Grid.Row="9" x:Name="pgbProcess11" 
+                    <cc:ccProgressBar Grid.Row="11" x:Name="pgbProcess11" 
                         Width="335" Margin="10,0,10,10"
                         Style="{DynamicResource ProgressBarCollapsedStyle}"/>
                 </Grid>
@@ -483,6 +517,33 @@
                         Style="{DynamicResource ProgressBarCollapsedStyle}"/>
                 </Grid>
             </cc:bcTabItem>
+            <cc:bcTabItem x:Name="Tab8" Header="TRANSACNOCONF"
+                Style="{DynamicResource TamItemRepsStyle}">
+                <Grid x:Name="grdChildForm8" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="NoConfRegistros" 
+                        Key="Registros:" valWidth="50" valBinding="True"
+                        txtTextAlignment="Center" cntIsReadOnly="True"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <Button Grid.Row="8" x:Name="btnNoConf" Content="PROCESAR" 
+                        Width="80" Height="20" Margin="0,10,0,10" 
+                        Click="btnNoConf_Click" />
+                    <cc:ccProgressBar Grid.Row="9" x:Name="pgbProcessNoConf" 
+                        Width="335" Margin="10,0,10,10"
+                        Style="{DynamicResource ProgressBarCollapsedStyle}"/>
+                </Grid>
+            </cc:bcTabItem>            
         </TabControl>
     </Grid>
 </ui:bcChildWindow>
