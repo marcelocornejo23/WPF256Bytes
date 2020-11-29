@@ -540,7 +540,7 @@ namespace App256
             string serie = "";
             int totaleventos = 30;
             pgbProcessNoConf.Begin(totalagentes);
-            List<transacpendiente> TransacPendientes = new List<transacpendiente>();
+            List<transacnoconfirmada> TransacNoConfirmadas = new List<transacnoconfirmada>();
             try
             {
                 WslSNT.Service client = new WslSNT.Service(
@@ -580,10 +580,10 @@ namespace App256
                                     if (response.@return.list != null)
                                     {
                                         string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
-                                        TransacPendientes Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacPendientes>(XmlCollection);
-                                        TransacPendientes.AddRange(Catalogo.transacpendientes);
-                                        obj.NoConfRegistros = TransacPendientes.Count.ToString();
-                                        pgbProcessNoConf.Update(TransacPendientes.Count);
+                                        TransacNoConfirmadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacNoConfirmadas>(XmlCollection);
+                                        TransacNoConfirmadas.AddRange(Catalogo.transacnoconfirmadas);
+                                        obj.NoConfRegistros = TransacNoConfirmadas.Count.ToString();
+                                        pgbProcessNoConf.Update(TransacNoConfirmadas.Count);
                                     }
                                     else
                                     {
@@ -615,7 +615,7 @@ namespace App256
                         if (!processpag) break;
                     }
                 }
-                string Msg = "REGISTROS OBTENIDOS: " + TransacPendientes.Count.ToString();
+                string Msg = "REGISTROS OBTENIDOS: " + TransacNoConfirmadas.Count.ToString();
                 Wpf256.CustomControls.TaskDialog.Show("LA CONEXION AL SNT FUE EXITOSA", Msg,
                     Wpf256.CustomControls.TaskDialogIcon.Information);
             }
@@ -626,6 +626,107 @@ namespace App256
             finally
             {
                 pgbProcessNoConf.End();
+            }
+        }
+        #endregion
+
+        #region btnStock
+        private void btnStock_Click(object sender, RoutedEventArgs e)
+        {
+            int paginas = 1000;
+            int maxrenglones = 100;
+            string gln = "";
+            string nombremedicamento = "";
+            string presentacionmedicamento = "";
+            long cantidadunidades = -1;
+            string lote = "";
+            string serie = "";
+            int totalseries = 100000;
+            pgbProcessStock.Begin(totalseries);
+            List<GTIN> GTINS = new List<GTIN>();
+            //TENGO QUE CARGAR ESTA COLECCION CON TODOS LOS GTIN DE ANMAT
+            GTINS.Add(new GTIN { gtin = "07798098720032" });
+            List<stock> Stocks = new List<stock>();
+            try
+            {
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                foreach (GTIN item in GTINS)
+                {
+                    bool processpag = true;
+                    for (int z = 1; z <= paginas; z++)
+                    {
+                        int renglones = maxrenglones;
+                        int intentos = 1;
+                        bool process = true;
+                        while (process)
+                        {
+                            try
+                            {
+                                int pagina = z;
+                                getConsultaStockResponse response = client.GetConsultaStock(item.gtin,
+                                    gln, nombremedicamento, cantidadunidades, presentacionmedicamento,
+                                    lote, serie, pagina, renglones);
+                                if (response.@return.errores != null)
+                                {
+                                    Wpf256.CustomControls.TaskDialog.Show("FALLO LA CONEXION AL SNT",
+                                        response.@return.errores[0]._d_error.ToString(), Wpf256.CustomControls.TaskDialogIcon.Error);
+                                }
+                                else
+                                {
+                                    if (response.@return.list != null)
+                                    {
+                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                                        Stocks Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<Stocks>(XmlCollection);
+                                        Stocks.AddRange(Catalogo.stocks);
+                                        obj.StockRegistros = Stocks.Count.ToString();
+                                        pgbProcessNoConf.Update(Stocks.Count);
+                                    }
+                                    else
+                                    {
+                                        processpag = false;
+                                        break;
+                                    }
+                                }
+                                process = false;
+                            }
+                            catch (Exception ex)
+                            {
+                                if (ex.Message.Contains("maximum"))
+                                {
+                                    renglones -= 10;
+                                    if (renglones <= 0)
+                                        break;
+                                }
+                                else
+                                {
+                                    if (ex.Message.Contains("timed out"))
+                                    {
+                                        intentos++;
+                                        if (intentos > 5) throw ex;
+                                    }
+                                    else throw ex;
+                                }
+                            }
+                        }
+                        if (!processpag) break;
+                    }
+                }
+                string Msg = "REGISTROS OBTENIDOS: " + Stocks.Count.ToString();
+                Wpf256.CustomControls.TaskDialog.Show("LA CONEXION AL SNT FUE EXITOSA", Msg,
+                    Wpf256.CustomControls.TaskDialogIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+            }
+            finally
+            {
+                pgbProcessStock.End();
             }
         }
         #endregion
@@ -752,7 +853,7 @@ namespace App256
         #endregion
 
         #region 08
-        private string _gtin08 = "";
+        private string _gtin08 = "07798098720032";
         private string _gln08 = "";
         private string _nombremedicamento08 = "";
         private string _cantidadunidades08 = "";
@@ -760,7 +861,7 @@ namespace App256
         private string _lote08 = "";
         private string _serie08 = "";
         private long _pagina08 = 1;
-        private long _renglones08 = 10;
+        private long _renglones08 = 100;
         public string GTIN08
         {
             get { return _gtin08; }
@@ -1129,6 +1230,11 @@ namespace App256
     #endregion
 
     #region Medicamento
+    public class GTIN
+    {
+        public string gtin { get; set; }
+    }
+
     [XmlRoot("ArrayOfMedicamentoPlain")]
     public class Medicamentos
     {
@@ -1220,14 +1326,14 @@ namespace App256
     }
     #endregion
 
-    #region TransacPendiente
+    #region TransacNoConfirmadas
     [XmlRoot("ArrayOfTransaccionPlainWS")]
-    public class TransacPendientes
+    public class TransacNoConfirmadas
     {
         [XmlElement("transaccionPlainWS")]
-        public transacpendiente[] transacpendientes { get; set; }
+        public transacnoconfirmada[] transacnoconfirmadas { get; set; }
     }
-    public class transacpendiente
+    public class transacnoconfirmada
     {
         [XmlElement("_d_evento")]
         public string _d_evento { get; set; }
@@ -1261,6 +1367,32 @@ namespace App256
         public string _razon_social_origen { get; set; }
         [XmlElement("_vencimiento")]
         public string _vencimiento { get; set; }
+    }
+    #endregion
+
+    #region Stock
+    [XmlRoot("ArrayOfConsultaStockMedicamentoWS")]
+    public class Stocks
+    {
+        [XmlElement("consultaStockMedicamentoWS")]
+        public stock[] stocks { get; set; }
+    }
+    public class stock
+    {
+        [XmlElement("forma")]
+        public string forma { get; set; }
+        [XmlElement("gln")]
+        public string gln { get; set; }
+        [XmlElement("gtin")]
+        public string gtin { get; set; }
+        [XmlElement("nombre")]
+        public string nombre { get; set; }
+        [XmlElement("p_unidades")]
+        public string p_unidades { get; set; }
+        [XmlElement("presentacion")]
+        public string presentacion { get; set; }
+        [XmlElement("serie")]
+        public string serie { get; set; }
     }
     #endregion
 }
