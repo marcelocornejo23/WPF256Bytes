@@ -57,9 +57,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="DLL\WsConnector.dll" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">
       <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
       <Name>Bdl256</Name>
@@ -72,6 +69,9 @@
       <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
       <Name>Edl256</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DLL\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
