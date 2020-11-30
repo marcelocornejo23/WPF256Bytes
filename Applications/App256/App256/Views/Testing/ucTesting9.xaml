@@ -37,6 +37,11 @@
                         Key="GLNInformador:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="13"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="idTransaccion07" 
+                        Key="Transaccion:" valWidth="100" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="20"
+                        cntMargin="200,0,0,0"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="GLNOrigen07" 
                         Key="GLNOrigen:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="13"
@@ -141,44 +146,43 @@
                         Key="GTIN:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="14"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="1" x:Name="GLN08" 
+                    <cc:ccLblTextBox Grid.Row="2" x:Name="GLN08" 
                         Key="GLN:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="13"
-                        cntMargin="200,0,0,0"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
-                    <cc:ccLblTextBox Grid.Row="2" x:Name="NombreMedicamento08" 
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="NombreMedicamento08" 
                         Key="Descripcion:" valWidth="200" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="255"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="3" x:Name="CantidadUnidades08" 
+                    <cc:ccLblTextBox Grid.Row="4" x:Name="CantidadUnidades08" 
                         Key="Unidades:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="13"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="PresentacionMedicamento08" 
+                    <cc:ccLblTextBox Grid.Row="5" x:Name="PresentacionMedicamento08" 
                         Key="Presentacion:" valWidth="200" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="255"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="Lote08" 
+                    <cc:ccLblTextBox Grid.Row="6" x:Name="Lote08" 
                         Key="Lote:" valWidth="200" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="255"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="6" x:Name="Serie08" 
+                    <cc:ccLblTextBox Grid.Row="7" x:Name="Serie08" 
                         Key="Serie:" valWidth="200" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="255"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="7" x:Name="Pagina08" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Pagina08" 
                         Key="Pagina:" valWidth="40" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="11"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="7" x:Name="Renglones08" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Renglones08" 
                         Key="Renglones:" valWidth="40" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="11"
-                        cntMargin="200,0,0,0"
+                        cntMargin="160,0,0,0"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <Button Grid.Row="8" x:Name="btnSNT08" Content="PROCESAR" 
+                    <Button Grid.Row="9" x:Name="btnSNT08" Content="PROCESAR" 
                         Width="80" Height="20" Margin="0,10,0,10" 
                         Click="btnSNT08_Click" />
-                    <cc:ccProgressBar Grid.Row="9" x:Name="pgbProcess08" 
+                    <cc:ccProgressBar Grid.Row="10" x:Name="pgbProcess08" 
                         Width="335" Margin="10,0,10,10"
                         Style="{DynamicResource ProgressBarCollapsedStyle}"/>
                 </Grid>
@@ -198,14 +202,21 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>                        
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <Label Grid.Row="0" Content="GetEnviosPropiosAlertados" 
                         Margin="0,10,0,10" FontWeight="Bold" FontSize="12"/>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="GLNInformador10" 
                         Key="GLNInformador:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="13"
-                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="idTransaccion10" 
+                        Key="Transaccion:" valWidth="100" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="20"
+                        cntMargin="200,0,0,0"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblTextBox Grid.Row="2" x:Name="GLNOrigen10" 
                         Key="GLNOrigen:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="13"
@@ -255,19 +266,23 @@
                         txtTextAlignment="Center" txtMaxLength="20"
                         cntMargin="200,0,0,0"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="8" x:Name="Pagina10" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="idEvento10" 
+                        Key="Evento:" valWidth="100" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="13"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="Pagina10" 
                         Key="Pagina:" valWidth="40" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="11"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="Renglones10" 
+                    <cc:ccLblTextBox Grid.Row="10" x:Name="Renglones10" 
                         Key="Renglones:" valWidth="40" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="11"
                         cntMargin="200,0,0,0"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
-                    <Button Grid.Row="10" x:Name="btnSNT10" Content="PROCESAR" 
+                    <Button Grid.Row="12" x:Name="btnSNT10" Content="PROCESAR" 
                         Width="80" Height="20" Margin="0,10,0,10" 
                         Click="btnSNT10_Click" />
-                    <cc:ccProgressBar Grid.Row="11" x:Name="pgbProcess10" 
+                    <cc:ccProgressBar Grid.Row="13" x:Name="pgbProcess10" 
                         Width="335" Margin="10,0,10,10"
                         Style="{DynamicResource ProgressBarCollapsedStyle}"/>                    
                 </Grid>                
@@ -304,6 +319,11 @@
                         Key="GTIN:" valWidth="100" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="14"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                    <cc:ccLblTextBox Grid.Row="2" x:Name="idTransaccion11" 
+                        Key="Transaccion:" valWidth="100" valBinding="True"
+                        txtTextAlignment="Center" txtMaxLength="20"
+                        cntMargin="200,0,0,0"
+                        Style="{DynamicResource LbvTextBoxIntegerStyle}"/>                    
                     <cc:ccLblTextBox Grid.Row="3" x:Name="FechaOperacionDesde11" 
                         Key="FechaOpeDesde:" valWidth="80" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="10"
@@ -348,7 +368,7 @@
                         Key="Pagina:" valWidth="40" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="11"
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="9" x:Name="Renglones11" 
+                    <cc:ccLblTextBox Grid.Row="8" x:Name="Renglones11" 
                         Key="Renglones:" valWidth="40" valBinding="True"
                         txtTextAlignment="Center" txtMaxLength="11"
                         cntMargin="200,0,0,0"

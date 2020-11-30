@@ -257,13 +257,9 @@ namespace WslSNT
         {
             try
             {
-                idTransaccion = -1;
-                idEvento = -1;
-                NumeroPagina = 1;
-                RenglonesPorPagina = 100;
                 getEnviosPropiosAlertados request = new getEnviosPropiosAlertados(this.User, this.Pass, idTransaccion,
                     GLNInformador, GLNOrigen, GLNDestino, GTIN, idEvento,
-                    FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
+                    FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta, 
                     NumeroPagina, RenglonesPorPagina);
                 getEnviosPropiosAlertadosResponse response = client.getEnviosPropiosAlertados(request);
                 return response;

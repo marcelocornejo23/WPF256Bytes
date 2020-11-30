@@ -137,10 +137,13 @@ namespace Wpf256.CustomControls
         {
             try
             {
-                TextBlock lbl = this.Template.FindName("lbl", this) as TextBlock;
-                if (lbl != null)
+                if (Template != null)
                 {
-                    lbl.Foreground = Color;
+                    TextBlock lbl = Template.FindName("lbl", this) as TextBlock;
+                    if (lbl != null)
+                    {
+                        lbl.Foreground = Color;
+                    }
                 }
             }
             catch (Exception exCmd)

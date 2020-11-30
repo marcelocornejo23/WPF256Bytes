@@ -19,7 +19,6 @@ using System.Xml;
 using System.Xml.Serialization;
 using Microsoft.Win32.TaskScheduler;
 using WslSNT.ServiceReference;
-//using WsConnector.ServiceReference;
 
 namespace App256
 {
@@ -911,11 +910,11 @@ namespace App256
 
         #region 10
         private string _idtransaccion10 = "";
-        private string _glninformador10 = "7798168090003";
-        private string _glnorigen10 = "";
+        private string _glninformador10 = "";
+        private string _glnorigen10 = "7798168090003";
         private string _glndestino10 = "";
         private string _gtin10 = "";
-        private string _idevento10 = "";
+        private string _idevento10 = "1";
         private string _fechaoperaciondesde10 = "";
         private string _fechaoperacionhasta10 = "";
         private string _fechatransacciondesde10 = "";
