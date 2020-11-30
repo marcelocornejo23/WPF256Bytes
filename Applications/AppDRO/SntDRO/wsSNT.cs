@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using WsConnector;
-using WsConnector.ServiceReference;
+using WslSNT;
+using WslSNT.ServiceReference;
 
 namespace SntDRO
 {
@@ -21,14 +21,13 @@ namespace SntDRO
                 edParameter oParameter = brTransHelper.GetParameters();
                 if (System.Configuration.ConfigurationManager.AppSettings["SntTesting"] == "False")
                 {
-                    WsConnector.ServiceClient client = new ServiceClient(
-                    System.Configuration.ConfigurationManager.AppSettings["EndPointAddr"],
-                    System.Configuration.ConfigurationManager.AppSettings["WsUser"],
-                    System.Configuration.ConfigurationManager.AppSettings["WsPass"]);
-
-                    sendMedicamentosResponse respuesta = client.SendMedicamentos(parametros,
-                        System.Configuration.ConfigurationManager.AppSettings["SntUser"], oParameter.SNTPassword);
-
+                    WslSNT.Service client = new WslSNT.Service(
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    sendMedicamentosResponse respuesta = client.SendMedicamentos(parametros);
                     webServiceResult wsResult = respuesta.@return;
                     string Resultado = wsResult.resultado.ToString();
                     if (wsResult.codigoTransaccion != null)
@@ -68,14 +67,13 @@ namespace SntDRO
                 edParameter oParameter = brTransHelper.GetParameters();
                 if (System.Configuration.ConfigurationManager.AppSettings["SntTesting"] == "False")
                 {
-                    WsConnector.ServiceClient client = new ServiceClient(
-                        System.Configuration.ConfigurationManager.AppSettings["EndPointAddr"],
-                        System.Configuration.ConfigurationManager.AppSettings["WsUser"],
-                        System.Configuration.ConfigurationManager.AppSettings["WsPass"]);
-
-                    sendCancelacTransaccResponse respuesta = client.SendCancelacTransac(TransNum,
-                      System.Configuration.ConfigurationManager.AppSettings["SntUser"], oParameter.SNTPassword);
-
+                    WslSNT.Service client = new WslSNT.Service(
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    sendCancelacTransaccResponse respuesta = client.SendCancelacTransacc(TransNum);
                     webServiceResult wsResult = respuesta.@return;
                     string Resultado = wsResult.resultado.ToString();
                     if (wsResult.codigoTransaccion != null)

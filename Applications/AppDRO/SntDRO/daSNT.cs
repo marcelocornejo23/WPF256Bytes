@@ -74,13 +74,13 @@ namespace SntDRO
         }
         #endregion
 
-        #region GetPendInfDV
-        public DataTable GetPendInfDV(string DateIni, string DateEnd, string UserLog)
+        #region GetPendInfID
+        public DataTable GetPendInfID(string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
-                dt = daTransHelper.GetPendTransmissions("[snt].[uspGetPendInfDV]", DateIni, DateEnd, UserLog);
+                dt = daTransHelper.GetPendTransmissions("[snt].[uspGetPendInfID]", DateIni, DateEnd, UserLog);
             }
             catch (Exception exCmd)
             {

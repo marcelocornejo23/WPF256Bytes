@@ -4,8 +4,8 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using WsConnector;
-using WsConnector.ServiceReference;
+using WslSNT;
+using WslSNT.ServiceReference;
 
 namespace SntDRO
 {
@@ -32,7 +32,7 @@ namespace SntDRO
                         brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfDE(dateIni, dateEnd, UserLog));
                         break;
                     case 3:
-                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfDV(dateIni, dateEnd, UserLog));
+                        brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfID(dateIni, dateEnd, UserLog));
                         break;
                     case 4:
                         brTransHelper.GetTransCollection(oCollection, oDal.GetPendInfPE(dateIni, dateEnd, UserLog));
