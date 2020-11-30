@@ -33,6 +33,8 @@ Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlAfip", "..\..\WebService
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WsConnector", "..\..\WebServices\WsConnector\WsConnector.csproj", "{0FC1B135-6C08-4FF6-91C6-563F110A7545}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "wsAlfaBeta", "..\..\WebServices\wsAlfaBeta\wsAlfaBeta.csproj", "{8F48B104-B78B-4F42-9E7A-9CC8FF415146}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -103,6 +105,10 @@ Global
 		{0FC1B135-6C08-4FF6-91C6-563F110A7545}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0FC1B135-6C08-4FF6-91C6-563F110A7545}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0FC1B135-6C08-4FF6-91C6-563F110A7545}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F48B104-B78B-4F42-9E7A-9CC8FF415146}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F48B104-B78B-4F42-9E7A-9CC8FF415146}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F48B104-B78B-4F42-9E7A-9CC8FF415146}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F48B104-B78B-4F42-9E7A-9CC8FF415146}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -111,7 +117,7 @@ Global
 		SolutionGuid = {5ECE689F-BD2C-4DBA-9E90-B01CAEACAAB5}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 16
+		SccNumberOfProjects = 17
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -160,5 +166,8 @@ Global
 		SccProjectUniqueName15 = ..\\..\\WebServices\\WsConnector\\WsConnector.csproj
 		SccProjectName15 = ../../WebServices/WsConnector
 		SccLocalPath15 = ..\\..\\WebServices\\WsConnector
+		SccProjectUniqueName16 = ..\\..\\WebServices\\wsAlfaBeta\\wsAlfaBeta.csproj
+		SccProjectName16 = ../../WebServices/wsAlfaBeta
+		SccLocalPath16 = ..\\..\\WebServices\\wsAlfaBeta
 	EndGlobalSection
 EndGlobal

@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="wsAlfaBeta.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="wsAlfaBeta_WebReference_abWsDescargas" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://abws.alfabeta.net:80/alfabeta-webservice/abWsDescargas</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
