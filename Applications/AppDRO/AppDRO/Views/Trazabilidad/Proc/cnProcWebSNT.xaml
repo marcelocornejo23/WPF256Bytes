@@ -26,7 +26,7 @@
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="TIPO DE PROCESO" Width="308"
-                    Binding="{Binding ProcessTypeName}" IsReadOnly="True"
+                    Binding="{Binding ProcTypeName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn 
                     Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
@@ -38,9 +38,17 @@
             CanUserAddRows="False" CanUserSortColumns="False"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="PROCESO" Width="329"
-                    Binding="{Binding ProcessTypeName}" IsReadOnly="True"
+                <DataGridTextColumn Header="PROCESO" Width="269"
+                    Binding="{Binding ProcTypeName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="REGISTROS" Width="60" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Registros, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding Flag}" 
                     Header="E" Width="10"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
@@ -48,7 +56,7 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="QtyRegistros" 
-            valWidth="40" cntMargin="290,0,0,0" valBinding="True"
+            valWidth="60" cntMargin="270,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"             
             Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
