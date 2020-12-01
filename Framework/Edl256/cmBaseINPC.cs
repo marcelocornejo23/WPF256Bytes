@@ -537,6 +537,62 @@ namespace Edl256
     }
     #endregion
 
+    #region dgProcess
+    public class dgProcess : Edl256.dgRow
+    {
+        private int _proctypeid;
+        private string _proctypename;
+        private bool _process;
+        private int _registros;
+        public int ProcTypeID
+        {
+            get { return _proctypeid; }
+            set { _proctypeid = value; RaisePropertyChanged("ProcTypeID"); }
+        }
+        public string ProcTypeName
+        {
+            get { return _proctypename; }
+            set { _proctypename = value; RaisePropertyChanged("ProcTypeName"); }
+        }
+        public int Registros
+        {
+            get { return _registros; }
+            set { _registros = value; RaisePropertyChanged("Registros"); }
+        }
+        public bool Process
+        {
+            get { return _process; }
+            set { _process = value; RaisePropertyChanged("Process"); }
+        }
+        public string Flag { get; set; }
+        public string ErrorMsg { get; set; }
+    }
+    #endregion
+
+    #region dgProcTypes
+    public class dgProcTypes : Edl256.dgRow
+    {
+        private int _proctypeid;
+        private string _proctypename;
+        private bool _process;
+        public int ProcTypeID
+        {
+            get { return _proctypeid; }
+            set { _proctypeid = value; RaisePropertyChanged("ProcTypeID"); }
+        }
+        public string ProcTypeName
+        {
+            get { return _proctypename; }
+            set { _proctypename = value; RaisePropertyChanged("ProcTypeName"); }
+        }
+        public bool Process
+        {
+            get { return _process; }
+            set { _process = value; RaisePropertyChanged("Process"); }
+        }
+    }
+    #endregion
+
     #region cmReps
     public class cmReps : cmBaseINPC
     {

@@ -183,6 +183,10 @@ namespace Wpf256
                 pgp.Update(Value);
             });
         }
+        public void pgpEnd()
+        {
+            if (pgp != null) pgp.End();
+        }
         #endregion
     }
 }

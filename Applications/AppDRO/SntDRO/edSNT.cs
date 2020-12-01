@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 
 namespace SntDRO
 {
@@ -293,6 +294,173 @@ namespace SntDRO
             set { _note = value; RaisePropertyChanged("Note"); }
         }
         #endregion
+    }
+    #endregion
+
+    #region Medicamento
+    public class GTIN
+    {
+        public string gtin { get; set; }
+    }
+
+    [XmlRoot("ArrayOfMedicamentoPlain")]
+    public class Medicamentos
+    {
+        [XmlElement("medicamentoPlain")]
+        public medicamento[] medicamentos { get; set; }
+    }
+
+    [Serializable()]
+    public class monodroga
+    {
+        [XmlElement("_c_monodroga")]
+        public string _c_monodroga { get; set; }
+        [XmlElement("_d_monodroga")]
+        public string _d_monodroga { get; set; }
+    }
+    public class medicamento
+    {
+        [XmlElement("descripcion")]
+        public string descripcion { get; set; }
+        [XmlElement("disposicion_trazabilidad")]
+        public string disposicion_trazabilidad { get; set; }
+        [XmlElement("fecha_alta")]
+        public string fecha_alta { get; set; }
+        [XmlElement("fecha_ult_modificacion")]
+        public string fecha_ult_modificacion { get; set; }
+        [XmlElement("forma")]
+        public string forma { get; set; }
+        [XmlElement("gln")]
+        public string gln { get; set; }
+        [XmlElement("gtin")]
+        public string gtin { get; set; }
+
+        [XmlArray("monodrogas")]
+        [XmlArrayItem("monodroga", typeof(monodroga))]
+        public monodroga[] monodrogas { get; set; }
+
+        [XmlElement("presentacion")]
+        public string presentacion { get; set; }
+        [XmlElement("unidades")]
+        public string unidades { get; set; }
+    }
+    #endregion
+
+    #region Agente
+    [XmlRoot("ArrayOfAgentePlain")]
+    public class Agentes
+    {
+        [XmlElement("agentePlain")]
+        public List<agente> agentes { get; set; }
+    }
+    public class agente
+    {
+        [XmlElement("codigo_postal")]
+        public string codigo_postal { get; set; }
+        [XmlElement("cuit")]
+        public string cuit { get; set; }
+        [XmlElement("direccion")]
+        public string direccion { get; set; }
+        [XmlElement("email")]
+        public string email { get; set; }
+        [XmlElement("entre_calle_1")]
+        public string entre_calle_1 { get; set; }
+        [XmlElement("entre_calle_2")]
+        public string entre_calle_2 { get; set; }
+        [XmlElement("fecha_alta")]
+        public string fecha_alta { get; set; }
+        [XmlElement("fecha_ult_modificacion")]
+        public string fecha_ult_modificacion { get; set; }
+        [XmlElement("gln")]
+        public string gln { get; set; }
+        [XmlElement("id_localidad")]
+        public string id_localidad { get; set; }
+        [XmlElement("id_provincia")]
+        public string id_provincia { get; set; }
+        [XmlElement("id_tipo_agente")]
+        public string id_tipo_agente { get; set; }
+        [XmlElement("nombre_localidad")]
+        public string nombre_localidad { get; set; }
+        [XmlElement("nombre_provincia")]
+        public string nombre_provincia { get; set; }
+        [XmlElement("nombre_tipo_agente")]
+        public string nombre_tipo_agente { get; set; }
+        [XmlElement("numero")]
+        public string numero { get; set; }
+        [XmlElement("razon_social")]
+        public string razon_social { get; set; }
+        [XmlElement("telefono")]
+        public string telefono { get; set; }
+    }
+    #endregion
+
+    #region TransacNoConfirmadas
+    [XmlRoot("ArrayOfTransaccionPlainWS")]
+    public class TransacNoConfirmadas
+    {
+        [XmlElement("transaccionPlainWS")]
+        public transacnoconfirmada[] transacnoconfirmadas { get; set; }
+    }
+    public class transacnoconfirmada
+    {
+        [XmlElement("_d_evento")]
+        public string _d_evento { get; set; }
+        [XmlElement("_f_evento")]
+        public string _f_evento { get; set; }
+        [XmlElement("_f_transaccion")]
+        public string _f_transaccion { get; set; }
+        [XmlElement("_gln_destino")]
+        public string _gln_destino { get; set; }
+        [XmlElement("_gln_origen")]
+        public string _gln_origen { get; set; }
+        [XmlElement("_gtin")]
+        public string _gtin { get; set; }
+        [XmlElement("_id_evento")]
+        public string _id_evento { get; set; }
+        [XmlElement("_id_transaccion")]
+        public string _id_transaccion { get; set; }
+        [XmlElement("_id_transaccion_global")]
+        public string _id_transaccion_global { get; set; }
+        [XmlElement("_lote")]
+        public string _lote { get; set; }
+        [XmlElement("_n_remito")]
+        public string _n_remito { get; set; }
+        [XmlElement("_nombre")]
+        public string _nombre { get; set; }
+        [XmlElement("_numero_serial")]
+        public string _numero_serial { get; set; }
+        [XmlElement("_razon_social_destino")]
+        public string _razon_social_destino { get; set; }
+        [XmlElement("_razon_social_origen")]
+        public string _razon_social_origen { get; set; }
+        [XmlElement("_vencimiento")]
+        public string _vencimiento { get; set; }
+    }
+    #endregion
+
+    #region Stock
+    [XmlRoot("ArrayOfConsultaStockMedicamentoWS")]
+    public class Stocks
+    {
+        [XmlElement("consultaStockMedicamentoWS")]
+        public stock[] stocks { get; set; }
+    }
+    public class stock
+    {
+        [XmlElement("forma")]
+        public string forma { get; set; }
+        [XmlElement("gln")]
+        public string gln { get; set; }
+        [XmlElement("gtin")]
+        public string gtin { get; set; }
+        [XmlElement("nombre")]
+        public string nombre { get; set; }
+        [XmlElement("p_unidades")]
+        public string p_unidades { get; set; }
+        [XmlElement("presentacion")]
+        public string presentacion { get; set; }
+        [XmlElement("serie")]
+        public string serie { get; set; }
     }
     #endregion
 }
