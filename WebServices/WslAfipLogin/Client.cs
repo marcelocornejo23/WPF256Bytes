@@ -53,7 +53,7 @@ namespace WslAfipLogin
             XmlNode xmlNodoExpirationTime = default(XmlNode);
             XmlNode xmlNodoService = default(XmlNode);
             #endregion
-
+            System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
             enTicket enTA = new enTicket();
 
             try

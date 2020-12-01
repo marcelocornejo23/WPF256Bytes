@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Net;
 using System.Security;
 using System.Text;
 using System.Xml;
@@ -38,6 +39,7 @@ namespace WslAfipFElect
                 this.proxy = Proxy;
                 this.proxyuser = ProxyUser;
                 this.proxypass = ProxyPass;
+                System.Net.ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 ws = new WebReference.Service();
                 WebReference.DummyResponse dummy = new WebReference.DummyResponse();
                 dummy = ws.FEDummy();
