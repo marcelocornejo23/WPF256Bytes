@@ -1,0 +1,46 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--Window-->
+    <Color x:Key="WindowBackgroudGradient1Color">WhiteSmoke</Color>
+    <Color x:Key="WindowBackgroudGradient2Color">White</Color>
+    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="Red"/>
+    <SolidColorBrush x:Key="WindowBarTitleForegroundBrush" Color="Gold"/>
+    <!--Menu-->
+    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="White"/>
+    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="Black"/>
+    <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="Red"/>
+    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="Gold"/>
+    <SolidColorBrush x:Key="MenuIcon2" Color="Red"/>
+    <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
+    <!--PanelSet-->
+    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="Gold"/>
+    <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="Black"/>
+    <!--View-->
+    <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="Gold"/>
+    <SolidColorBrush x:Key="ViewBarTitleForegroundBrush" Color="Black"/>
+    <Color x:Key="ViewBackgroudGradient1Color">White</Color>
+    <Color x:Key="ViewBackgroudGradient2Color">WhiteSmoke</Color>
+    <!--Entity-->
+    <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
+    <Color x:Key="EntityBackgroudGradient2Color">Gold</Color>
+    <!--Dialog-->
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="Gold"/>
+    <SolidColorBrush x:Key="DialogForegroundBrush" Color="Red"/>
+    <!--Controls-->
+    <Color x:Key="FocusedBackgroundColor">Red</Color>
+    <Color x:Key="FocusedForegroundColor">White</Color>
+    <Color x:Key="SelectedBackgroundColor">DarkGray</Color>
+    <Color x:Key="SelectedForegroundColor">White</Color>
+    <Color x:Key="PressedBackgroundColor">Red</Color>
+    <Color x:Key="PressedForegroundColor">White</Color>
+    <Color x:Key="MouseOverBackgroundColor">Black</Color>
+    <Color x:Key="MouseOverForegroundColor">White</Color>
+    <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>
+    <Color x:Key="DisabledForegroundColor">Black</Color>
+    <!--Gradient-->
+    <Color x:Key="GradientLightColor">Gold</Color>
+    <Color x:Key="GradientMediumColor">Red</Color>
+    <Color x:Key="GradientDarkColor">#FF727164</Color>    
+
+</ResourceDictionary>

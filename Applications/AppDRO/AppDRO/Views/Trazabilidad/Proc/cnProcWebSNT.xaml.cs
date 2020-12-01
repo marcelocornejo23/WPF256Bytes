@@ -22,24 +22,61 @@ namespace AppDRO
 {
     public partial class cnProcWebSNT : Wpf256.cnProm
     {
+        private Edl256.cmProcess obj;
         public cnProcWebSNT()
         {
-            EdlDRO.cmWebSNT def = new EdlDRO.cmWebSNT();
-            Wpf256.InpcHelper.ResetProperties(def);
-            _oEntContext = new EdlDRO.cmWebSNT();
+            DataContext = new Edl256.cmProcess();
             string[] Process = { "WEBSERVICE TRAZABILIDAD" };
             _oProcess = Process;
             InitializeComponent();
-            EdlDRO.cmWebSNT obj = (EdlDRO.cmWebSNT)_oEntContext;
+            Loaded += OnLoaded;
+        }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            obj = (Edl256.cmProcess)DataContext;
+            obj.ProcTypes.Add(new Edl256.dgProcTypes()
+            {
+                ProcTypeID = 0,
+                ProcTypeName = "CATALOGO AGENTES GLN",
+                Process = false
+            });
+            obj.ProcTypes.Add(new Edl256.dgProcTypes()
+            {
+                ProcTypeID = 1,
+                ProcTypeName = "CATALOGO MEDICAMENTOS GTIN",
+                Process = false
+            });
+            obj.ProcTypes.Add(new Edl256.dgProcTypes()
+            {
+                ProcTypeID = 2,
+                ProcTypeName = "ACTUALIZACION DE STOCK",
+                Process = false
+            });
+            obj.ProcTypes.Add(new Edl256.dgProcTypes()
+            {
+                ProcTypeID = 3,
+                ProcTypeName = "ENVIOS PROPIOS ALERTADOS",
+                Process = false
+            });
+            obj.ProcTypes.Add(new Edl256.dgProcTypes()
+            {
+                ProcTypeID = 4,
+                ProcTypeName = "TRANSACCIONES NO CONFIRMADAS",
+                Process = false
+            });
             dtgProcTypes.ItemsSource = obj.ProcTypes;
             dtgProcess.ItemsSource = obj.Process;
         }
+        #endregion
 
         #region Init
         public override void Init()
         {
             base.Init();
             dtgProcTypes.IsEnabled = true;
+            ucParent.btnEnabled(true);
         }
         #endregion
 
@@ -58,7 +95,6 @@ namespace AppDRO
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (columnHeader.Content.ToString() == "PRO")
                 {
-                    EdlDRO.cmWebSNT obj = (EdlDRO.cmWebSNT)_oEntContext;
                     obj.ProcTypes.Update(x => x.Process = !x.Process);
                 }
             }
@@ -71,13 +107,20 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                EdlDRO.cmWebSNT obj = (EdlDRO.cmWebSNT)_oEntContext;
+                obj.Process.Clear();
+                foreach (Edl256.dgProcTypes item in obj.ProcTypes.Where(x=>x.Process))
+                {
+                    obj.Process.Add(new Edl256.dgProcess() { 
+                        ProcTypeID=item.ProcTypeID,
+                        ProcTypeName=item.ProcTypeName
+                    });
+                }
                 oProcRun.Clear();
                 pgbBegin(obj.Process.Count());
                 int Index = 0;
                 foreach (Edl256.dgProcess item in obj.Process)
                 {
-                    RunProcess(obj, item);
+                    RunProcess(item.ProcTypeID);
                     string flag = String.IsNullOrEmpty(item.ErrorMsg) ? "green" : "red";
                     obj.Process.Where(x => x.ProcTypeID == item.ProcTypeID).Update(x => x.Flag = flag);
                     Index++;
@@ -110,117 +153,19 @@ namespace AppDRO
         #endregion
 
         #region RunProcess
-        private void RunProcess(EdlDRO.cmWebSNT obj, Edl256.dgProcess item)
+        private void RunProcess(int ProcTypeID)
         {
-            switch(item.ProcTypeID)
+            string[] Result = new string[2];
+            switch (ProcTypeID)
             {
                 case 0:
+                    Result = SntDRO.brWebservice.UpdCatalogoElectronicoByGLN();
                     break;
             }
+            obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.Registros = Edl256.Helper.ConvertToInt32(Result[0].ToString()));
+            obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.ErrorMsg = Result[1].ToString());
         }
         #endregion
-
-        #region RunGLN
-        private void RunGLN(EdlDRO.cmWebSNT obj, int ProcTypeID)
-        {
-            int provincias = 24;
-            int tiposagentes = 10;
-            int paginas = 1000;
-            int maxrenglones = 90;
-            int totalagentes = 30000;
-            string gln = "";
-            string cuit = "";
-            string description = "";
-            pgpBegin(totalagentes);
-            List<SntDRO.agente> Agentes = new List<SntDRO.agente>();
-            try
-            {
-                //WslSNT.Service client = new WslSNT.Service(
-                //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
-                //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
-                //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
-                //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                //    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
-                //for (int x = 1; x <= provincias; x++)
-                //{
-                //    for (int y = 1; y <= tiposagentes; y++)
-                //    {
-                //        int renglones = maxrenglones;
-                //        bool processpag = true;
-                //        for (int z = 1; z <= paginas; z++)
-                //        {
-                //            int intentos = 1;
-                //            bool process = true;
-                //            while (process)
-                //            {
-                //                try
-                //                {
-                //                    int idprovincia = x;
-                //                    int idtipoagente = y;
-                //                    int pagina = z;
-                //                    getCatalogoElectronicoByGLNResponse response = client.GetCatalogoElectronicoByGLN(gln, cuit,
-                //                        description, idprovincia, idtipoagente, pagina, renglones);
-                //                    if (response.@return.errores != null)
-                //                    {
-                //                        Wpf256.CustomControls.TaskDialog.Show("FALLO LA CONEXION AL SNT",
-                //                            response.@return.errores[0]._d_error.ToString(), Wpf256.CustomControls.TaskDialogIcon.Error);
-                //                    }
-                //                    else
-                //                    {
-                //                        if (response.@return.list != null)
-                //                        {
-                //                            string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
-                //                            Agentes Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<Agentes>(XmlCollection);
-                //                            Agentes.AddRange(Catalogo.agentes);
-                //                            obj.Process.Where(q => q.ProcTypeID == ProcTypeID).Update(q => q.Registros = Agentes.Count);
-                //                            pgpUpdate(Agentes.Count);
-                //                        }
-                //                        else
-                //                        {
-                //                            processpag = false;
-                //                            break;
-                //                        }
-                //                    }
-                //                    process = false;
-                //                }
-                //                catch (Exception ex)
-                //                {
-                //                    if (ex.Message.Contains("maximum"))
-                //                    {
-                //                        renglones -= 10;
-                //                        if (renglones <= 0)
-                //                            break;
-                //                    }
-                //                    else
-                //                    {
-                //                        if (ex.Message.Contains("timed out"))
-                //                        {
-                //                            intentos++;
-                //                            if (intentos > 5) throw ex;
-                //                        }
-                //                        else throw ex;
-                //                    }
-                //                }
-                //            }
-                //            if (!processpag) break;
-                //        }
-                //    }
-                //}
-                string Msg = "REGISTROS OBTENIDOS: " + Agentes.Count.ToString();
-                Wpf256.CustomControls.TaskDialog.Show("LA CONEXION AL SNT FUE EXITOSA", Msg,
-                    Wpf256.CustomControls.TaskDialogIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(ex);
-            }
-            finally
-            {
-                pgpEnd();
-            }
-        }
-        #endregion
-
     }
 }
 

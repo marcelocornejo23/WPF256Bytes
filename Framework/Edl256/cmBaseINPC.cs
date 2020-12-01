@@ -537,6 +537,41 @@ namespace Edl256
     }
     #endregion
 
+    #region cmProcess
+    public class cmProcess : Edl256.cmProc
+    {
+        #region Collections
+        public Edl256.FullObservableCollection<Edl256.dgProcTypes> ProcTypes = new Edl256.FullObservableCollection<Edl256.dgProcTypes>();
+        public Edl256.FullObservableCollection<Edl256.dgProcess> Process = new Edl256.FullObservableCollection<Edl256.dgProcess>();
+        #endregion
+
+        #region Constructor
+        public cmProcess()
+        {
+            Process.CollectionChanged += Process_CollectionChanged;
+        }
+        #endregion
+
+        #region Totales
+        private void Process_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("QtyRegistros");
+        }
+        public int QtyRegistros
+        {
+            get { return Process.Sum(x => x.Registros); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Process != null) Process.Clear();
+        }
+        #endregion
+    }
+    #endregion
+
     #region dgProcess
     public class dgProcess : Edl256.dgRow
     {

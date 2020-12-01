@@ -102,14 +102,11 @@ namespace SntDRO
         }
         #endregion
 
-        #region GetCatalogoElectronicoByGLN
-        public static string[] GetCatalogoElectronicoByGLN(Edl256.cmProc obj, int ID,
-            string GLN, string CUIT,
-            string Descripcion, long idProvincia, long idTipoAgente,
-            long NumeroPagina, long RenglonesPorPagina, string arg9 = "")
+        #region UpdCatalogoElectronicoByGLN
+        public static string[] UpdCatalogoElectronicoByGLN()
         {
             string[] Result = new string[2];
-            string RunOK = "";
+            string Registros = "";
             string ErrMsg = "";
             try
             {
@@ -159,7 +156,6 @@ namespace SntDRO
                                             string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
                                             Agentes Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<Agentes>(XmlCollection);
                                             Agentes.AddRange(Catalogo.agentes);
-                                            //obj.Process.Where(q => q.ProcTypeID == ProcTypeID).Update(q => q.Registros = Agentes.Count);
                                         }
                                         else
                                         {
@@ -189,17 +185,23 @@ namespace SntDRO
                                 }
                             }
                             if (!processpag) break;
+                            //BORRAR
+                            break;
                         }
+                        //BORRAR
+                        break;
                     }
+                    //BORRAR
+                    break;
                 }
             }
             catch (Exception exCon)
             {
-                throw (exCon);
+                ErrMsg = exCon.Message;
             }
             finally
             {
-                Result[0] = RunOK;
+                Result[0] = Registros;
                 Result[1] = ErrMsg;
             }
             return Result;
