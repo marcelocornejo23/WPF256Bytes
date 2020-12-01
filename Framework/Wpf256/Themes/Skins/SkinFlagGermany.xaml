@@ -17,7 +17,7 @@
     <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="Gold"/>
     <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="Black"/>
     <!--View-->
-    <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="Yellow"/>
+    <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="Gold"/>
     <SolidColorBrush x:Key="ViewBarTitleForegroundBrush" Color="Black"/>
     <Color x:Key="ViewBackgroudGradient1Color">White</Color>
     <Color x:Key="ViewBackgroudGradient2Color">WhiteSmoke</Color>

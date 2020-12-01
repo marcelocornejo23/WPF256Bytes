@@ -42,4 +42,38 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (35,87,'Inclusion SNT','AppDRO','ucCrud','cnCrudIncludeTypes','Crud','Varios')
+
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,11,'Alertar Transacciones','AppDRO','ucRegs','cnRegsTransacAle','Document2','')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,12,'Control de Stock','AppDRO','ucRegs','cnRegsStockControl','Document2','')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,13,'Catalogo GLN Agentes','AppDRO','ucCrud','cnCrudGLN','Laboratory','')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,14,'Catalogo GTIN Medicamentos','AppDRO','ucCrud','cnCrudGTIN','Pills','')
+
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,19,'WebServices SNT','AppDRO','ucProm','cnProcWebSNT','Web','')
+
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,61,'Catalogo GLN','AppDRO','ucRegs','cnRegsWebGLN','Process','SNT Web Consultas')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,62,'Catalogo GTIN','AppDRO','ucRegs','cnRegsWebGTIN','Process','SNT Web Consultas')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,63,'Transacciones No Confirmadas','AppDRO','ucRegs','cnRegsWebNoConf','Process','SNT Web Consultas')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,64,'Transacciones Informadas','AppDRO','ucRegs','cnRegsWebInformados','Process','SNT Web Consultas')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (35,65,'Envios Propios Alertados','AppDRO','ucRegs','cnRegsWebAlertados','Process','SNT Web Consultas')
+GO
 GO

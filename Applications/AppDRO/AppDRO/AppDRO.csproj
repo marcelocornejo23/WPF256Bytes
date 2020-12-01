@@ -413,6 +413,9 @@
     <Compile Include="Views\Trazabilidad\Crud\cnCrudAgents.xaml.cs">
       <DependentUpon>cnCrudAgents.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Trazabilidad\Proc\cnProcWebSNT.xaml.cs">
+      <DependentUpon>cnProcWebSNT.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnEntProdSerialDet.xaml.cs">
       <DependentUpon>cnEntProdSerialDet.xaml</DependentUpon>
     </Compile>
@@ -921,6 +924,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Trazabilidad\Crud\cnCrudAgents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Proc\cnProcWebSNT.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -137,6 +137,7 @@
     <Compile Include="Trazabilidad\cmEvents.cs" />
     <Compile Include="Trazabilidad\cmIncludeTypes.cs" />
     <Compile Include="Trazabilidad\cmTransmissions.cs" />
+    <Compile Include="Trazabilidad\cmWebSNT.cs" />
     <Compile Include="Trazabilidad\erTransmissions.cs" />
     <Compile Include="Trazabilidad\rpTransacInf.cs" />
     <Compile Include="Vendedores\cmBusinessAgents.cs" />

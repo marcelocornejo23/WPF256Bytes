@@ -105,7 +105,7 @@ namespace SntDRO
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     oEntity.f_evento = Bdl256.fnHelper.ConvertToDD_MM_YYYY(dr["DocDate"]);
                     oEntity.h_evento = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]).ToString("hh:mm");
-                    if (oEntity.Doc == "IC" || oEntity.Doc == "DV")
+                    if (oEntity.Doc == "IC" || oEntity.Doc == "ID")
                     {
                         oEntity.gln_origen = dr["Gln"].ToString().Trim();
                         oEntity.cuit_origen = dr["Cuit"].ToString().Trim();
@@ -128,9 +128,8 @@ namespace SntDRO
                         Bdl256.fnHelper.StrZero(Bdl256.fnHelper.ConvertToInt32(dr["InvNum"]), 8);
                     oEntity.gtin = dr["Gtin"].ToString().Trim();
                     oEntity.numero_serial = dr["SerialNum"].ToString().Trim();
-                    oEntity.vencimiento = dr["VtoDate"].ToString().Trim().Substring(4, 2) + "/" +
-                        dr["VtoDate"].ToString().Trim().Substring(2, 2) + "/20" +
-                        dr["VtoDate"].ToString().Trim().Substring(0, 2);
+                    DateTime VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
+                    oEntity.vencimiento = Bdl256.fnHelper.ConvertToDD_MM_YYYY(VtoDate);
                     oEntity.lote = dr["Batch"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
