@@ -39,32 +39,27 @@ namespace AppDRO
             obj.ProcTypes.Add(new Edl256.dgProcTypes()
             {
                 ProcTypeID = 0,
-                ProcTypeName = "CATALOGO AGENTES GLN",
-                Process = false
+                ProcTypeName = "CATALOGO AGENTES GLN"
             });
             obj.ProcTypes.Add(new Edl256.dgProcTypes()
             {
                 ProcTypeID = 1,
-                ProcTypeName = "CATALOGO MEDICAMENTOS GTIN",
-                Process = false
+                ProcTypeName = "CATALOGO MEDICAMENTOS GTIN"
             });
             obj.ProcTypes.Add(new Edl256.dgProcTypes()
             {
                 ProcTypeID = 2,
-                ProcTypeName = "ACTUALIZACION DE STOCK",
-                Process = false
+                ProcTypeName = "ACTUALIZACION DE STOCK"
             });
             obj.ProcTypes.Add(new Edl256.dgProcTypes()
             {
                 ProcTypeID = 3,
-                ProcTypeName = "ENVIOS PROPIOS ALERTADOS",
-                Process = false
+                ProcTypeName = "ENVIOS PROPIOS ALERTADOS"
             });
             obj.ProcTypes.Add(new Edl256.dgProcTypes()
             {
                 ProcTypeID = 4,
-                ProcTypeName = "TRANSACCIONES NO CONFIRMADAS",
-                Process = false
+                ProcTypeName = "TRANSACCIONES NO CONFIRMADAS"
             });
             dtgProcTypes.ItemsSource = obj.ProcTypes;
             dtgProcess.ItemsSource = obj.Process;
@@ -75,6 +70,12 @@ namespace AppDRO
         public override void Init()
         {
             base.Init();
+            if (obj != null)
+            {
+                obj.ProcTypes.Update(x => x.Process = false);
+                obj.Process.Clear();
+                ucParent.btnInitEnabled = true;
+            }
             dtgProcTypes.IsEnabled = true;
             ucParent.btnEnabled(true);
         }
@@ -98,6 +99,7 @@ namespace AppDRO
                     obj.ProcTypes.Update(x => x.Process = !x.Process);
                 }
             }
+            obj.SetCollection();
         }
         #endregion
 
@@ -107,14 +109,6 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                obj.Process.Clear();
-                foreach (Edl256.dgProcTypes item in obj.ProcTypes.Where(x=>x.Process))
-                {
-                    obj.Process.Add(new Edl256.dgProcess() { 
-                        ProcTypeID=item.ProcTypeID,
-                        ProcTypeName=item.ProcTypeName
-                    });
-                }
                 oProcRun.Clear();
                 pgbBegin(obj.Process.Count());
                 int Index = 0;
@@ -162,8 +156,8 @@ namespace AppDRO
                     Result = SntDRO.brWebservice.UpdCatalogoElectronicoByGLN();
                     break;
             }
-            obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.Registros = Edl256.Helper.ConvertToInt32(Result[0].ToString()));
-            obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.ErrorMsg = Result[1].ToString());
+            obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.Registros = Edl256.Helper.ConvertToInt32(Result[0]));
+            obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.ErrorMsg = Result[1]);
         }
         #endregion
     }

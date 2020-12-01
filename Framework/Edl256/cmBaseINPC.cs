@@ -563,6 +563,21 @@ namespace Edl256
         }
         #endregion
 
+        #region SetCollection
+        public void SetCollection()
+        {
+            Process.Clear();
+            foreach (Edl256.dgProcTypes item in ProcTypes.Where(x => x.Process))
+            {
+                Process.Add(new Edl256.dgProcess()
+                {
+                    ProcTypeID = item.ProcTypeID,
+                    ProcTypeName = item.ProcTypeName
+                });
+            }
+        }
+        #endregion
+
         #region ResetList
         public override void ResetList()
         {

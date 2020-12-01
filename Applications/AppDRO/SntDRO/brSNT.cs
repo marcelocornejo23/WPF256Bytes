@@ -256,20 +256,13 @@ namespace SntDRO
         public static string[] UpdCatalogoElectronicoByGLN()
         {
             string[] Result = new string[2];
-            string Registros = "";
-            string ErrMsg = "";
             try
             {
                 Result = WsSNTHelper.UpdCatalogoElectronicoByGLN();
             }
             catch (Exception ex)
             {
-                ErrMsg = ex.Message;
-            }
-            finally
-            {
-                Result[0] = Registros;
-                Result[1] = ErrMsg;
+                Result[1] = ex.Message;
             }
             return Result;
         }

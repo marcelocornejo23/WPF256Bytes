@@ -89,7 +89,9 @@ namespace Wpf256
                     if (oProcRun.Count == 1)
                         pgbEnd();
                     else
-                        pgp.End();
+                    {
+                        if (pgp != null) pgp.End();
+                    }
                 });
             }
             catch (Exception exCmd)

@@ -106,8 +106,8 @@ namespace SntDRO
         public static string[] UpdCatalogoElectronicoByGLN()
         {
             string[] Result = new string[2];
-            string Registros = "";
             string ErrMsg = "";
+            List<agente> Agentes = new List<agente>();
             try
             {
                 WslSNT.Service client = new WslSNT.Service(
@@ -124,7 +124,6 @@ namespace SntDRO
                 string gln = "";
                 string cuit = "";
                 string description = "";
-                List<agente> Agentes = new List<agente>();
                 for (int x = 1; x <= provincias; x++)
                 {
                     for (int y = 1; y <= tiposagentes; y++)
@@ -201,7 +200,7 @@ namespace SntDRO
             }
             finally
             {
-                Result[0] = Registros;
+                Result[0] = Agentes.Count.ToString();
                 Result[1] = ErrMsg;
             }
             return Result;

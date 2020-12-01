@@ -11,10 +11,10 @@
     <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="Red"/>
     <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
     <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="Red"/>
-    <SolidColorBrush x:Key="MenuIcon2" Color="RoyalBlue"/>
+    <SolidColorBrush x:Key="MenuIcon2" Color="#FF002391"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--PanelSet-->
-    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="#FF002391"/>
+    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="red"/>
     <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="White"/>
     <!--View-->
     <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="#ABABAB"/>
