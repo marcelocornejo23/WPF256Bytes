@@ -252,13 +252,27 @@ namespace SntDRO
 
     public class brWebservice
     {
-        #region UpdCatalogoElectronicoByGLN
-        public static string[] UpdCatalogoElectronicoByGLN()
+        #region UpdData
+        public static string[] UpdData(int ProcTypeID)
         {
             string[] Result = new string[2];
             try
             {
-                Result = WsSNTHelper.UpdCatalogoElectronicoByGLN();
+                switch (ProcTypeID)
+                {
+                    case 0:
+                        Result = WsSNTHelper.UpdCatalogoElectronicoByGLN();
+                        break;
+                    case 1:
+                        Result = WsSNTHelper.UpdCatalogoElectronicoByGTIN();
+                        break;
+                    case 2:
+                        Result = WsSNTHelper.UpdConsultaStock();
+                        break;
+                    case 4:
+                        Result = WsSNTHelper.UpdTransaccionesNoConfirmadas();
+                        break;
+                }
             }
             catch (Exception ex)
             {

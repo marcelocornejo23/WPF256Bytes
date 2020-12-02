@@ -534,6 +534,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Themes\Skins\SkinFlagEgypt.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Themes\Skins\SkinFlagPortugal.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

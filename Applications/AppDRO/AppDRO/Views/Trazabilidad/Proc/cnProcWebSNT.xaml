@@ -28,9 +28,14 @@
                 <DataGridTextColumn Header="TIPO DE PROCESO" Width="308"
                     Binding="{Binding ProcTypeName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn 
-                    Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="PRO" Width="30"/>
+                <DataGridCheckBoxColumn Header="PRO" Width="30" IsReadOnly="False"
+                     Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>                
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ceDataGrid x:Name="dtgProcess" Grid.Row="2" 

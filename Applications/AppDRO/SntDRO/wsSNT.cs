@@ -206,5 +206,317 @@ namespace SntDRO
             return Result;
         }
         #endregion
+
+        #region UpdCatalogoElectronicoByGTIN
+        public static string[] UpdCatalogoElectronicoByGTIN()
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<medicamento> Medicamentos = new List<medicamento>();
+            try
+            {
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+
+                int paginas = 1000;
+                int maxrenglones = 90;
+                string gtin = "";
+                string cuit = "";
+                string description = "";
+                string idmonodroga = "";
+                bool processpag = true;
+                for (int z = 1; z <= paginas; z++)
+                {
+                    int renglones = maxrenglones;
+                    int intentos = 1;
+                    bool process = true;
+                    while (process)
+                    {
+                        try
+                        {
+                            int pagina = z;
+                            getCatalogoElectronicoByGTINResponse response = client.GetCatalogoElectronicoByGTIN(cuit, gtin,
+                                description, idmonodroga, pagina, renglones);
+                            if (response.@return.errores != null)
+                            {
+                                foreach (var error in response.@return.errores)
+                                    ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
+                            }
+                            else
+                            {
+                                if (response.@return.list != null)
+                                {
+                                    string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                                    Medicamentos Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<Medicamentos>(XmlCollection);
+                                    Medicamentos.AddRange(Catalogo.medicamentos);
+                                }
+                                else
+                                {
+                                    processpag = false;
+                                    break;
+                                }
+                            }
+                            process = false;
+                        }
+                        catch (Exception ex)
+                        {
+                            if (ex.Message.Contains("maximum"))
+                            {
+                                renglones -= 10;
+                                if (renglones <= 0)
+                                    break;
+                            }
+                            else
+                            {
+                                if (ex.Message.Contains("timed out"))
+                                {
+                                    intentos++;
+                                    if (intentos > 5) throw ex;
+                                }
+                                else throw ex;
+                            }
+                        }
+                    }
+                    if (!processpag) break;
+                    //BORRAR
+                    break;
+                }
+            }
+            catch (Exception exCon)
+            {
+                ErrMsg = exCon.Message;
+            }
+            finally
+            {
+                Result[0] = Medicamentos.Count.ToString();
+                Result[1] = ErrMsg;
+            }
+            return Result;
+        }
+        #endregion
+
+        #region UpdConsultaStock
+        public static string[] UpdConsultaStock()
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<stock> Stocks = new List<stock>();
+            try
+            {
+                List<GTIN> GTINS = new List<GTIN>();
+                //TENGO QUE CARGAR ESTA COLECCION CON TODOS LOS GTIN DE ANMAT
+                GTINS.Add(new GTIN { gtin = "07798098720032" });
+
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+
+                int paginas = 1000;
+                int maxrenglones = 100;
+                string gln = "";
+                string nombremedicamento = "";
+                string presentacionmedicamento = "";
+                long cantidadunidades = -1;
+                string lote = "";
+                string serie = "";
+                foreach (GTIN item in GTINS)
+                {
+                    int renglones = maxrenglones;
+                    bool processpag = true;
+                    for (int z = 1; z <= paginas; z++)
+                    {
+                        int intentos = 1;
+                        bool process = true;
+                        while (process)
+                        {
+                            try
+                            {
+                                int pagina = z;
+                                getConsultaStockResponse response = client.GetConsultaStock(item.gtin,
+                                    gln, nombremedicamento, cantidadunidades, presentacionmedicamento,
+                                    lote, serie, pagina, renglones);
+                                if (response.@return.errores != null)
+                                {
+                                    foreach (var error in response.@return.errores)
+                                        ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    if (response.@return.list != null)
+                                    {
+                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                                        Stocks Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<Stocks>(XmlCollection);
+                                        Stocks.AddRange(Catalogo.stocks);
+                                    }
+                                    else
+                                    {
+                                        processpag = false;
+                                        break;
+                                    }
+                                }
+                                process = false;
+                            }
+                            catch (Exception ex)
+                            {
+                                if (ex.Message.Contains("maximum"))
+                                {
+                                    renglones -= 10;
+                                    if (renglones <= 0)
+                                        break;
+                                }
+                                else
+                                {
+                                    if (ex.Message.Contains("timed out"))
+                                    {
+                                        intentos++;
+                                        if (intentos > 5) throw ex;
+                                    }
+                                    else throw ex;
+                                }
+                            }
+                        }
+                        if (!processpag) break;
+                        //BORRAR
+                        break;
+                    }
+                    //BORRAR
+                    break;
+                }
+            }
+            catch (Exception exCon)
+            {
+                ErrMsg = exCon.Message;
+            }
+            finally
+            {
+                Result[0] = Stocks.Count.ToString();
+                Result[1] = ErrMsg;
+            }
+            return Result;
+        }
+        #endregion
+
+        #region UpdTransaccionesNoConfirmadas
+        public static string[] UpdTransaccionesNoConfirmadas()
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<transacnoconfirmada> TransacNoConfirmadas = new List<transacnoconfirmada>();
+            try
+            {
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+
+                int paginas = 1000;
+                int maxrenglones = 80;
+                long idtransaccion = -1;
+                string glninformador = "";
+                string glnorigen = "";
+                string glndestino = "7798168090003";
+                string gtin = "";
+                string fechaoperaciondesde = "";
+                string fechaoperacionhasta = "";
+                string fechatransacciondesde = "";
+                string fechatranasaccionhasta = "";
+                string fechavencimientodesde = "";
+                string fechavencimientohasta = "";
+                string remito = "";
+                string factura = "";
+                long idestado = -1;
+                string lote = "";
+                string serie = "";
+                int totaleventos = 30;
+                for (int i = 1; i <= totaleventos; i++)
+                {
+                    int idevento = i;
+                    int renglones = maxrenglones;
+                    bool processpag = true;
+                    for (int z = 1; z <= paginas; z++)
+                    {
+                        int intentos = 1;
+                        bool process = true;
+                        while (process)
+                        {
+                            try
+                            {
+                                int pagina = z;
+                                getTransaccionesNoConfirmadasResponse response = client.GetTransaccionesNoConfirmadas(idtransaccion,
+                                    glninformador, glnorigen, glndestino, gtin, idevento,
+                                    fechaoperaciondesde, fechaoperacionhasta,
+                                    fechatransacciondesde, fechatranasaccionhasta,
+                                    fechavencimientodesde, fechavencimientohasta,
+                                    remito, factura, idestado, lote, serie,
+                                    pagina, renglones);
+                                if (response.@return.errores != null)
+                                {
+                                    foreach (var error in response.@return.errores)
+                                        ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    if (response.@return.list != null)
+                                    {
+                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                                        TransacNoConfirmadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacNoConfirmadas>(XmlCollection);
+                                        TransacNoConfirmadas.AddRange(Catalogo.transacnoconfirmadas);
+                                    }
+                                    else
+                                    {
+                                        processpag = false;
+                                        break;
+                                    }
+                                }
+                                process = false;
+                            }
+                            catch (Exception ex)
+                            {
+                                if (ex.Message.Contains("maximum"))
+                                {
+                                    renglones -= 10;
+                                    if (renglones <= 0)
+                                        break;
+                                }
+                                else
+                                {
+                                    if (ex.Message.Contains("timed out"))
+                                    {
+                                        intentos++;
+                                        if (intentos > 5) throw ex;
+                                    }
+                                    else throw ex;
+                                }
+                            }
+                        }
+                        if (!processpag) break;
+                        //BORRAR
+                        break;
+                    }
+                    //BORRAR
+                    break;
+                }
+            }
+            catch (Exception exCon)
+            {
+                ErrMsg = exCon.Message;
+            }
+            finally
+            {
+                Result[0] = TransacNoConfirmadas.Count.ToString();
+                Result[1] = ErrMsg;
+            }
+            return Result;
+        }
+        #endregion
     }
 }

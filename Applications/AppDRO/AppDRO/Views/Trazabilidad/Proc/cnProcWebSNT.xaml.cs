@@ -74,14 +74,17 @@ namespace AppDRO
             {
                 obj.ProcTypes.Update(x => x.Process = false);
                 obj.Process.Clear();
-                ucParent.btnInitEnabled = true;
             }
             dtgProcTypes.IsEnabled = true;
-            ucParent.btnEnabled(true);
         }
         #endregion
 
         #region MouseDoubleClick
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            obj.SetCollection();
+            ucParent.btnEnabled(obj.Process.Count > 0 ? true : false);
+        }
         private void dtgProcTypes_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             DependencyObject dep = (DependencyObject)e.OriginalSource;
@@ -100,6 +103,7 @@ namespace AppDRO
                 }
             }
             obj.SetCollection();
+            ucParent.btnEnabled(obj.Process.Count > 0 ? true : false);
         }
         #endregion
 
@@ -150,12 +154,7 @@ namespace AppDRO
         private void RunProcess(int ProcTypeID)
         {
             string[] Result = new string[2];
-            switch (ProcTypeID)
-            {
-                case 0:
-                    Result = SntDRO.brWebservice.UpdCatalogoElectronicoByGLN();
-                    break;
-            }
+            Result = SntDRO.brWebservice.UpdData(ProcTypeID);
             obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.Registros = Edl256.Helper.ConvertToInt32(Result[0]));
             obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.ErrorMsg = Result[1]);
         }

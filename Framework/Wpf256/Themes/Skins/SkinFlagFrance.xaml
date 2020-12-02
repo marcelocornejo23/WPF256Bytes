@@ -11,7 +11,7 @@
     <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="Red"/>
     <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
     <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="Red"/>
-    <SolidColorBrush x:Key="MenuIcon2" Color="#FF002391"/>
+    <SolidColorBrush x:Key="MenuIcon2" Color="Red"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--PanelSet-->
     <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="red"/>
@@ -23,7 +23,7 @@
     <Color x:Key="ViewBackgroudGradient2Color">WhiteSmoke</Color>
     <!--Entity-->
     <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
-    <Color x:Key="EntityBackgroudGradient2Color">#FF002391</Color>
+    <Color x:Key="EntityBackgroudGradient2Color">Red</Color>
     <!--Dialog-->
     <SolidColorBrush x:Key="DialogBackgroundBrush" Color="Red"/>
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="White"/>

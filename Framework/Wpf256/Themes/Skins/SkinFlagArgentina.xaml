@@ -7,7 +7,7 @@
     <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="DodgerBlue"/>
     <SolidColorBrush x:Key="WindowBarTitleForegroundBrush" Color="White"/>
     <!--Menu-->
-    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="LightGray"/>
+    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="White"/>
     <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="DodgerBlue"/>
     <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
     <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="DodgerBlue"/>
