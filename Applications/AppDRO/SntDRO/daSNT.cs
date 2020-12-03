@@ -179,7 +179,7 @@ namespace SntDRO
         #endregion
     }
 
-     public class daTransHelper
+    public class daTransHelper
     {
         #region GetPendTransmissions
         public static DataTable GetPendTransmissions(string Sp, string DateIni, string DateEnd, string UserLog)
@@ -217,6 +217,68 @@ namespace SntDRO
                 throw ex;
             }
             return dt;
+        }
+        #endregion
+    }
+
+    public class daWebService
+    {
+        #region UpdData
+        public string UpdData(int ProcTypeID, string XmlPath, string XmlCollection, string UserLog)
+        {
+            string RetVal = "";
+            int Flag = -1;
+            try
+            {
+                string spName = "";
+                switch (ProcTypeID)
+                {
+                    case 0:
+                        spName = "[snt].[uspUpdAnmatAgentes]";
+                        break;
+                    case 1:
+                        spName = "[snt].[uspUpdAnmatMedicamentos]";
+                        break;
+                    case 2:
+                        spName = "[snt].[uspUpdAnmatStock]";
+                        break;
+                    case 4:
+                        spName = "[snt].[uspUpdAnmatTransaccionesNoConfirmadas]";
+                        break;
+                }
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand(spName, oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
+                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                RetVal = "Error Base de Datos: " + ex.Message;
+            }
+            return RetVal;
         }
         #endregion
     }

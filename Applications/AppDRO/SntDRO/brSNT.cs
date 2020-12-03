@@ -253,7 +253,7 @@ namespace SntDRO
     public class brWebservice
     {
         #region UpdData
-        public static string[] UpdData(int ProcTypeID)
+        public static string[] UpdData(int ProcTypeID, string UserLog)
         {
             string[] Result = new string[2];
             try
@@ -261,16 +261,16 @@ namespace SntDRO
                 switch (ProcTypeID)
                 {
                     case 0:
-                        Result = WsSNTHelper.UpdCatalogoElectronicoByGLN();
+                        Result = WsSNTHelper.UpdCatalogoElectronicoByGLN(ProcTypeID, UserLog);
                         break;
                     case 1:
-                        Result = WsSNTHelper.UpdCatalogoElectronicoByGTIN();
+                        Result = WsSNTHelper.UpdCatalogoElectronicoByGTIN(ProcTypeID, UserLog);
                         break;
                     case 2:
-                        Result = WsSNTHelper.UpdConsultaStock();
+                        Result = WsSNTHelper.UpdConsultaStock(ProcTypeID, UserLog);
                         break;
                     case 4:
-                        Result = WsSNTHelper.UpdTransaccionesNoConfirmadas();
+                        Result = WsSNTHelper.UpdTransaccionesNoConfirmadas(ProcTypeID, UserLog);
                         break;
                 }
             }

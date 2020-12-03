@@ -124,6 +124,7 @@ GO
 CREATE TABLE [snt].[AnmatLocalidades](
 	[LocalidadID] [int] NOT NULL,
 	[Nombre] [nvarchar](250) NOT NULL,
+	[CodigoPostal] [nvarchar](250) NOT NULL,
 	[ProvinceID] [gen].[ProvinceID] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

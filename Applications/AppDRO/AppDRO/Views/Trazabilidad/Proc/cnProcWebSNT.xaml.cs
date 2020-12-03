@@ -114,8 +114,9 @@ namespace AppDRO
             try
             {
                 oProcRun.Clear();
-                pgbBegin(obj.Process.Count());
-                int Index = 0;
+                pgbBegin(obj.Process.Count()+1);
+                int Index = 1;
+                pgbUpdate(Index);
                 foreach (Edl256.dgProcess item in obj.Process)
                 {
                     RunProcess(item.ProcTypeID);
@@ -154,7 +155,7 @@ namespace AppDRO
         private void RunProcess(int ProcTypeID)
         {
             string[] Result = new string[2];
-            Result = SntDRO.brWebservice.UpdData(ProcTypeID);
+            Result = SntDRO.brWebservice.UpdData(ProcTypeID, Wpf256.bcApplication._UserLog);
             obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.Registros = Edl256.Helper.ConvertToInt32(Result[0]));
             obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.ErrorMsg = Result[1]);
         }

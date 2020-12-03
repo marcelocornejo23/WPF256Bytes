@@ -103,7 +103,7 @@ namespace SntDRO
         #endregion
 
         #region UpdCatalogoElectronicoByGLN
-        public static string[] UpdCatalogoElectronicoByGLN()
+        public static string[] UpdCatalogoElectronicoByGLN(int ProcTypeID, string UserLog)
         {
             string[] Result = new string[2];
             string ErrMsg = "";
@@ -184,15 +184,13 @@ namespace SntDRO
                                 }
                             }
                             if (!processpag) break;
-                            //BORRAR
-                            break;
                         }
-                        //BORRAR
-                        break;
                     }
-                    //BORRAR
-                    break;
                 }
+
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(Agentes);
+                string XmlPath = "ArrayOfAgente/agente";
+                ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
             }
             catch (Exception exCon)
             {
@@ -208,7 +206,7 @@ namespace SntDRO
         #endregion
 
         #region UpdCatalogoElectronicoByGTIN
-        public static string[] UpdCatalogoElectronicoByGTIN()
+        public static string[] UpdCatalogoElectronicoByGTIN(int ProcTypeID, string UserLog)
         {
             string[] Result = new string[2];
             string ErrMsg = "";
@@ -285,6 +283,10 @@ namespace SntDRO
                     //BORRAR
                     break;
                 }
+
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(Medicamentos);
+                string XmlPath = "ArrayOfMedicamento/medicamento";
+                ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
             }
             catch (Exception exCon)
             {
@@ -300,7 +302,7 @@ namespace SntDRO
         #endregion
 
         #region UpdConsultaStock
-        public static string[] UpdConsultaStock()
+        public static string[] UpdConsultaStock(int ProcTypeID, string UserLog)
         {
             string[] Result = new string[2];
             string ErrMsg = "";
@@ -404,7 +406,7 @@ namespace SntDRO
         #endregion
 
         #region UpdTransaccionesNoConfirmadas
-        public static string[] UpdTransaccionesNoConfirmadas()
+        public static string[] UpdTransaccionesNoConfirmadas(int ProcTypeID, string UserLog)
         {
             string[] Result = new string[2];
             string ErrMsg = "";
@@ -516,6 +518,39 @@ namespace SntDRO
                 Result[1] = ErrMsg;
             }
             return Result;
+        }
+        #endregion
+
+        #region UpdWebService
+        private static string UpdWebService(int ProcTypeID, string XmlPath, string XmlCollection, string UserLog)
+        {
+            string RetVal = "";
+            daWebService oDal = new daWebService();
+            try
+            {
+                RetVal = "";
+                while (true)
+                {
+                    try
+                    {
+                        RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
+                        break;
+                    }
+                    catch (Exception x)
+                    {
+                        string error = x.Message;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
         }
         #endregion
     }
