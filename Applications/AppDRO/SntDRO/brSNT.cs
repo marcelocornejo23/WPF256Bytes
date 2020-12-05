@@ -281,5 +281,28 @@ namespace SntDRO
             return Result;
         }
         #endregion
+
+        #region GetGtinPropios
+        public List<GTIN> GetGtinPropios(string UserLog)
+        {
+            List<GTIN> oEntities = new List<GTIN>();
+            try
+            {
+                daWebService oDal = new daWebService();
+                DataTable dt = oDal.GetGtinPropios(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    GTIN oEntity = new GTIN();
+                    oEntity.gtin = dr["GTIN"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }

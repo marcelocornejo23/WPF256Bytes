@@ -36,6 +36,7 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             obj = (Edl256.cmProcess)DataContext;
+            obj.ProcTypes.Clear();
             obj.ProcTypes.Add(new Edl256.dgProcTypes()
             {
                 ProcTypeID = 0,

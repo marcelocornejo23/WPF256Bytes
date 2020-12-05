@@ -1,22 +1,4 @@
 ﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
-	WHERE TABLE_NAME = 'AnmatLaboratorios' AND TABLE_SCHEMA = 'snt')
-    DROP TABLE  [snt].[AnmatLaboratorios]
-GO
-CREATE TABLE [snt].[AnmatLaboratorios](
-	[GLN] [snt].[GLN] NOT NULL,
-	[Descripcion] [nvarchar](250) NOT NULL,
-	[UpdUser] [dbo].[UpdUser],
-	[UpdDate] [dbo].[UpdDate],
-	[CreUser] [dbo].[CreUser],
-	[CreDate] [dbo].[CreDate],
- CONSTRAINT [PK_snt.AnmatLaboratorios] PRIMARY KEY CLUSTERED 
-([GLN] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatMonodrogas' AND TABLE_SCHEMA = 'snt')
     DROP TABLE  [snt].[AnmatMonodrogas]
 GO
@@ -99,7 +81,7 @@ GO
 CREATE TABLE [snt].[AnmatMedicamentos](
 	[GTIN] [pro].[GTIN] NOT NULL,
 	[Descripcion] [nvarchar](250) NOT NULL,
-	[Presentcion] [nvarchar](250) NOT NULL,
+	[Presentacion] [nvarchar](250) NOT NULL,
 	[GLN] [snt].[GLN] NOT NULL,
 	[DisposicionID] [int] NOT NULL,
 	[FormaID] [int] NOT NULL,
@@ -175,8 +157,8 @@ GO
 CREATE TABLE [snt].[AnmatStock](
 	[GTIN] [pro].[GTIN] NOT NULL,
 	[NumeroSerial] [varchar](20) NOT NULL,
-	[UpdUser] [dbo].[UpdUser],
-	[UpdDate] [dbo].[UpdDate],
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
  CONSTRAINT [PK_snt.AnmatStock] PRIMARY KEY CLUSTERED 
 ([GTIN] ASC, [NumeroSerial] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
@@ -205,8 +187,8 @@ CREATE TABLE [snt].[AnmatTransaccionesNoConfirmadas](
 	[f_evento] [nvarchar](250) NOT NULL,
 	[n_remito] [char](20) NOT NULL,
 	[n_factura] [char](20) NOT NULL,
-	[UpdUser] [dbo].[UpdUser],
-	[UpdDate] [dbo].[UpdDate],
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
  CONSTRAINT [PK_snt.AnmatTransaccionesNoConfirmadas] PRIMARY KEY CLUSTERED 
 ([TransNum] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

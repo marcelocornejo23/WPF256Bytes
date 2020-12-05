@@ -280,8 +280,6 @@ namespace SntDRO
                         }
                     }
                     if (!processpag) break;
-                    //BORRAR
-                    break;
                 }
 
                 string XmlCols = Brl256.brHelper.SerializeObjectToXML(Medicamentos);
@@ -309,17 +307,14 @@ namespace SntDRO
             List<stock> Stocks = new List<stock>();
             try
             {
-                List<GTIN> GTINS = new List<GTIN>();
-                //TENGO QUE CARGAR ESTA COLECCION CON TODOS LOS GTIN DE ANMAT
-                GTINS.Add(new GTIN { gtin = "07798098720032" });
-
+                brWebservice oBiz = new brWebservice();
+                List<GTIN> GTINS = oBiz.GetGtinPropios(UserLog);
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
-
                 int paginas = 1000;
                 int maxrenglones = 100;
                 string gln = "";
@@ -378,19 +373,21 @@ namespace SntDRO
                                     if (ex.Message.Contains("timed out"))
                                     {
                                         intentos++;
-                                        if (intentos > 5) throw ex;
+                                        if (intentos > 20)
+                                        {
+                                            throw ex;
+                                        }
                                     }
                                     else throw ex;
                                 }
                             }
                         }
                         if (!processpag) break;
-                        //BORRAR
-                        break;
                     }
-                    //BORRAR
-                    break;
                 }
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(Stocks);
+                string XmlPath = "ArrayOfStock/stock";
+                ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
             }
             catch (Exception exCon)
             {
@@ -501,12 +498,11 @@ namespace SntDRO
                             }
                         }
                         if (!processpag) break;
-                        //BORRAR
-                        break;
                     }
-                    //BORRAR
-                    break;
                 }
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(TransacNoConfirmadas);
+                string XmlPath = "ArrayOfTransacnoconfirmada/transacnoconfirmada";
+                ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
             }
             catch (Exception exCon)
             {
@@ -528,13 +524,15 @@ namespace SntDRO
             daWebService oDal = new daWebService();
             try
             {
+                //RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
                 RetVal = "";
                 while (true)
                 {
                     try
                     {
                         RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
-                        break;
+                        if (RetVal == "")
+                            break;
                     }
                     catch (Exception x)
                     {
