@@ -373,7 +373,7 @@ namespace SntDRO
                                     if (ex.Message.Contains("timed out"))
                                     {
                                         intentos++;
-                                        if (intentos > 20)
+                                        if (intentos > 5)
                                         {
                                             throw ex;
                                         }

@@ -41,8 +41,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Edl256", "..\..\Framework\E
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wpf256", "..\..\Framework\Wpf256\Wpf256.csproj", "{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslSNT", "..\..\WebServices\WslSNT\WslSNT.csproj", "{14A02959-4986-40F5-B533-043E418F739B}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -127,10 +125,6 @@ Global
 		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.Build.0 = Release|Any CPU
-		{14A02959-4986-40F5-B533-043E418F739B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{14A02959-4986-40F5-B533-043E418F739B}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{14A02959-4986-40F5-B533-043E418F739B}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{14A02959-4986-40F5-B533-043E418F739B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -139,7 +133,7 @@ Global
 		SolutionGuid = {4A4471C8-2070-4752-8B4D-E32D29E41C8F}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 21
+		SccNumberOfProjects = 20
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -200,8 +194,5 @@ Global
 		SccProjectUniqueName19 = SqlDRO\\SqlDRO.sqlproj
 		SccProjectName19 = SqlDRO
 		SccLocalPath19 = SqlDRO
-		SccProjectUniqueName20 = ..\\..\\WebServices\\WslSNT\\WslSNT.csproj
-		SccProjectName20 = ../../WebServices/WslSNT
-		SccLocalPath20 = ..\\..\\WebServices\\WslSNT
 	EndGlobalSection
 EndGlobal
