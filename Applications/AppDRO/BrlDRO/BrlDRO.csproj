@@ -130,6 +130,7 @@
     <Compile Include="Trazabilidad\brAgents.cs" />
     <Compile Include="Trazabilidad\brAgentTypes.cs" />
     <Compile Include="Trazabilidad\brAnexos.cs" />
+    <Compile Include="Trazabilidad\brAnmat.cs" />
     <Compile Include="Trazabilidad\brErrorTypes.cs" />
     <Compile Include="Trazabilidad\brEventGroups.cs" />
     <Compile Include="Trazabilidad\brEventTypes.cs" />

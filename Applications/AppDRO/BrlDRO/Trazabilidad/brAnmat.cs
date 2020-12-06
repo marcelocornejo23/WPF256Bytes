@@ -1,0 +1,267 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BrlDRO
+{
+    public class brAnmatLocalidades
+    {
+        #region GetList
+        public List<EdlDRO.enAnmatLocalidades> GetList(string SearchText, bool SearchByID, string UserLog)
+        {
+            List<EdlDRO.enAnmatLocalidades> oEntities = new List<EdlDRO.enAnmatLocalidades>();
+            try
+            {
+                DalDRO.daAnmatLocalidades oDal = new DalDRO.daAnmatLocalidades();
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAnmatLocalidades oEntity = new EdlDRO.enAnmatLocalidades();
+                    oEntity.LocalidadID = Bdl256.fnHelper.ConvertToInt32(dr["LocalidadID"]);
+                    oEntity.Nombre = dr["Nombre"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString();
+                    oEntity.CodigoPostal = dr["CodigoPostal"].ToString();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+    public class brAnmatLaboratorios
+    {
+        #region GetList
+        public List<EdlDRO.enAnmatLaboratorios> GetList(string UserLog)
+        {
+            List<EdlDRO.enAnmatLaboratorios> oEntities = new List<EdlDRO.enAnmatLaboratorios>();
+            try
+            {
+                DalDRO.daAnmatLaboratorios oDal = new DalDRO.daAnmatLaboratorios();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAnmatLaboratorios oEntity = new EdlDRO.enAnmatLaboratorios();
+                    oEntity.GLN = dr["Gln"].ToString().Trim();
+                    oEntity.Laboratorio = dr["Laboratorio"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brAnmatMonodrogas
+    {
+        #region GetList
+        public List<EdlDRO.enAnmatMonodrogas> GetList(string UserLog)
+        {
+            List<EdlDRO.enAnmatMonodrogas> oEntities = new List<EdlDRO.enAnmatMonodrogas>();
+            try
+            {
+                DalDRO.daAnmatMonodrogas oDal = new DalDRO.daAnmatMonodrogas();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAnmatMonodrogas oEntity = new EdlDRO.enAnmatMonodrogas();
+                    oEntity.MonodrogaID = Bdl256.fnHelper.ConvertToInt32(dr["MonodrogaID"]);
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brAnmatFormasFarmaceuticas
+    {
+        #region GetList
+        public List<EdlDRO.enAnmatFormasFarmaceuticas> GetList(string UserLog)
+        {
+            List<EdlDRO.enAnmatFormasFarmaceuticas> oEntities = new List<EdlDRO.enAnmatFormasFarmaceuticas>();
+            try
+            {
+                DalDRO.daAnmatFormasFarmaceuticas oDal = new DalDRO.daAnmatFormasFarmaceuticas();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAnmatFormasFarmaceuticas oEntity = new EdlDRO.enAnmatFormasFarmaceuticas();
+                    oEntity.FormaID = Bdl256.fnHelper.ConvertToInt32(dr["FormaID"]);
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+
+    public class brAnmatDisposiciones
+    {
+        #region GetList
+        public List<EdlDRO.enAnmatDisposiciones> GetList(string UserLog)
+        {
+            List<EdlDRO.enAnmatDisposiciones> oEntities = new List<EdlDRO.enAnmatDisposiciones>();
+            try
+            {
+                DalDRO.daAnmatDisposiciones oDal = new DalDRO.daAnmatDisposiciones();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAnmatDisposiciones oEntity = new EdlDRO.enAnmatDisposiciones();
+                    oEntity.DisposicionID = Bdl256.fnHelper.ConvertToInt32(dr["DisposicionID"]);
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
+    public class brCrudAnmatAgentes : Brl256.brINPC
+    {
+        public brCrudAnmatAgentes()
+        {
+            _oDal = new DalDRO.daAnmatAgentes();
+        }
+
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.cmAnmatAgentes oEntity = new EdlDRO.cmAnmatAgentes();
+                    oEntity.Gln = dr["Gln"].ToString().Trim();
+                    oEntity.Nombre = dr["Nombre"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Agente = Bdl256.fnHelper.ConvertToBoolean(dr["Agente"]);
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.Direccion = dr["Direccion"].ToString().Trim();
+                    oEntity.Numero = dr["Numero"].ToString().Trim();
+                    oEntity.EntreCalle1 = dr["EntreCalle1"].ToString().Trim();
+                    oEntity.EntreCalle2 = dr["EntreCalle2"].ToString().Trim();
+                    oEntity.LocalidadID = Bdl256.fnHelper.ConvertToInt32(dr["LocalidadID"]);
+                    oEntity.Localidad = dr["Localidad"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.CodigoPostal = dr["CodigoPostal"].ToString().Trim();
+                    oEntity.Email = dr["Email"].ToString().Trim();
+                    oEntity.Telefono = dr["Telefono"].ToString().Trim();
+                    oEntity.FechaAlta = dr["FechaAlta"].ToString().Trim();
+                    oEntity.FechaBaja = dr["FechaBaja"].ToString().Trim();
+                    oEntity.FechaModi = dr["FechaModi"].ToString().Trim();
+                    oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
+                    oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+    }
+
+    public class brCrudAnmatMedicamentos : Brl256.brINPC
+    {
+        public brCrudAnmatMedicamentos()
+        {
+            _oDal = new DalDRO.daAnmatMedicamentos();
+        }
+
+        #region GetData
+        public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
+        {
+            try
+            {
+                DataTable dt = _oDal.GetData(Condition, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.cmAnmatMedicamentos oEntity = new EdlDRO.cmAnmatMedicamentos();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
+                    oEntity.Presentacion = dr["Presentacion"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
+                    oEntity.Gln = dr["Gln"].ToString().Trim();
+                    oEntity.Laboratorio = dr["Laboratorio"].ToString().Trim();
+                    oEntity.DisposicionID = Bdl256.fnHelper.ConvertToInt32(dr["DisposicionID"]);
+                    oEntity.Disposicion = dr["Disposicion"].ToString().Trim();
+                    oEntity.FormaID = Bdl256.fnHelper.ConvertToInt32(dr["FormaID"]);
+                    oEntity.FormaFarmaceutica = dr["FormaFarmaceutica"].ToString().Trim();
+                    oEntity.Unidades = Bdl256.fnHelper.ConvertToInt32(dr["Unidades"]);
+                    oEntity.FechaAlta = dr["FechaAlta"].ToString().Trim();
+                    oEntity.FechaModi = dr["FechaModi"].ToString().Trim();
+                    oEntity.CreUser = dr["CreUser"].ToString().Trim();
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities.Count;
+        }
+        #endregion
+
+        #region GetMonodrogas
+        public void GetMonodrogas(Edl256.FullObservableCollection<EdlDRO.dgAnmatMonodrogas> oCollection, string GTIN, string UserLog)
+        {
+            DalDRO.daAnmatMedicamentos oDal = new DalDRO.daAnmatMedicamentos();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgAnmatMonodrogas> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgAnmatMonodrogas>();
+                DataTable dt = oDal.GetMonodrogas(GTIN, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgAnmatMonodrogas oEntity = new EdlDRO.dgAnmatMonodrogas();
+                    oEntity.MonodrogaID = Bdl256.fnHelper.ConvertToInt32(dr["MonodrogaID"]);
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.Descripcion));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+    }
+}

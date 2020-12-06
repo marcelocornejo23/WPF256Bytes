@@ -88,6 +88,7 @@ CREATE TABLE [snt].[AnmatMedicamentos](
 	[Unidades] [int] NOT NULL,
 	[FechaAlta] [nvarchar](250) NOT NULL,
 	[FechaModi] [nvarchar](250) NOT NULL,
+	[Active] [bit] NOT NULL DEFAULT(1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
@@ -139,6 +140,8 @@ CREATE TABLE [snt].[AnmatAgentes](
 	[FechaAlta] [nvarchar](250) NOT NULL,
 	[FechaModi] [nvarchar](250) NOT NULL,
 	[FechaBaja] [nvarchar](250) NOT NULL,
+	[Active] [bit] NOT NULL DEFAULT(1),
+	[Agente] [bit] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
@@ -196,3 +199,62 @@ CREATE TABLE [snt].[AnmatTransaccionesNoConfirmadas](
 ) ON [PRIMARY]
 GO
 
+Create Or Alter Trigger [snt].[fiAnmatAgentes] On [snt].[AnmatAgentes] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Update [snt].[AnmatAgentes]	
+			Set Agente=1
+			From [snt].[AnmatAgentes] y,
+			(Select i.GLN
+				From Inserted i
+				Left Outer Join [snt].[Agents] b On i.Gln=b.Gln
+				Where b.GLN is not null) z
+			Where y.GLN=z.GLN
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [snt].[fuAnmatAgentes] On [snt].[AnmatAgentes] For Update As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Insert Into [snt].[Agents]
+			(Name,Active,ATypeID,Gln,TaxName,Cuit,
+				Email,Phone,AddressNote,CityID,CreUser)
+			Select i.Nombre,i.Active,i.ATypeID,i.Gln,i.Nombre,i.Cuit,
+				Email=case when len(rtrim(i.Email))>200 
+					then substring(i.Email,1,200) else i.Email end,
+				Phone=case when len(rtrim(i.Telefono))>200 
+					then substring(i.Telefono,1,200) else i.Telefono end,
+				AddressNote=case when 
+					len(rtrim(i.Direccion)+' '+rtrim(i.Numero)+' '+
+					rtrim(isnull(b.Nombre,''))+' '+isnull(c.ProvCode,'')+' '+
+					rtrim(i.EntreCalle1)+' '+rtrim(i.EntreCalle2))>200 then
+					substring(rtrim(i.Direccion)+' '+rtrim(i.Numero)+' '+
+					rtrim(isnull(b.Nombre,''))+' '+isnull(c.ProvCode,'')+' '+
+					rtrim(i.EntreCalle1)+' '+rtrim(i.EntreCalle2),1,200) else
+					rtrim(i.Direccion)+' '+rtrim(i.Numero)+' '+
+					rtrim(isnull(b.Nombre,''))+' '+isnull(c.ProvCode,'')+' '+
+					rtrim(i.EntreCalle1)+' '+rtrim(i.EntreCalle2) end,
+					CityID=0,i.CreUser
+				From Inserted i
+				Left Outer Join [snt].[AnmatLocalidades] b On i.LocalidadID=b.LocalidadID
+				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+				Left Outer Join [snt].[Agents] z On i.GLN=z.GLN
+				Where i.Agente=1 and z.AgentID is null
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO

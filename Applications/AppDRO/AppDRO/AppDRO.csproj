@@ -150,6 +150,7 @@
     <Compile Include="CustomControls\Logistica\cboServiceTypes.cs" />
     <Compile Include="CustomControls\Productos\cboProdSerials.cs" />
     <Compile Include="CustomControls\Productos\cboProductGroups.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboAnmat.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboErpProdSerials.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboSNTDocs.cs" />
     <Compile Include="CustomControls\Ventas\cboSProductsDrg.cs" />
@@ -409,6 +410,12 @@
     </Compile>
     <Compile Include="Views\Productos\Regs\cnRegsProdGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsProdGroupsProfAcc.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Trazabilidad\Crud\cnCrudAnmatMedicamentos.xaml.cs">
+      <DependentUpon>cnCrudAnmatMedicamentos.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Trazabilidad\Crud\cnCrudAnmatAgentes.xaml.cs">
+      <DependentUpon>cnCrudAnmatAgentes.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Trazabilidad\Crud\cnCrudAgents.xaml.cs">
       <DependentUpon>cnCrudAgents.xaml</DependentUpon>
@@ -920,6 +927,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Productos\Regs\cnRegsProdGroupsProfAcc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Crud\cnCrudAnmatMedicamentos.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Crud\cnCrudAnmatAgentes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1663,12 +1678,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>
