@@ -25,6 +25,7 @@ namespace BrlDRO
                     oEntity.ProvCode = dr["ProvCode"].ToString();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString();
                     oEntity.CodigoPostal = dr["CodigoPostal"].ToString();
+                    oEntity.LocalidadName = dr["Nombre"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

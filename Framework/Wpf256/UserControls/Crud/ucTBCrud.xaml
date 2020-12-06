@@ -21,7 +21,7 @@
                 <my:ccBtnToolBar x:Name="tbLast"
                     ToolTip="Ultimo Registro [Ctrl+Flecha Abajo]" IconName="iconArrowLast"                
                     Style="{DynamicResource btnToolBarStyle}"/>
-                <Separator Margin="3,0,3,0"/>
+                <Separator x:Name="spSave" Margin="3,0,3,0"/>
                 <my:ccBtnToolBar x:Name="tbEdit" 
                     ToolTip="Editar [Ctrl+Insertar]" IconName="iconEdit"                
                     Style="{DynamicResource btnToolBarStyle}"/>

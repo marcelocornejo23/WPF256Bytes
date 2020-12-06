@@ -96,14 +96,18 @@ namespace Wpf256
             Visibility btnVisibilityApprove = Visibility.Visible;
             Visibility btnVisibilityFinalize = Visibility.Visible;
             Visibility btnVisibilityQueryAll = Visibility.Visible;
+            Visibility sepVisibilitySave = Visibility.Visible;
             UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
             if (ucParentToolBar != null)
             {
                 bcChildWindow ucParentChildWindow = ControlsHelper.FindParentChildWindow(ucParentToolBar);
                 if (ucParentChildWindow != null)
                 {
-                    if (ucParentChildWindow._oPermission.IsEnabledI == false & ucParentChildWindow._oPermission.IsEnabledU == false)
+                    if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) || 
+                        (ucParentChildWindow._oPermission.IsEnabledI == false & ucParentChildWindow._oPermission.IsEnabledU == false))
                         btnVisibilitySave = Visibility.Collapsed;
+                    if (!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit)
+                        sepVisibilitySave = Visibility.Collapsed;
                     if (ucParentChildWindow._oPermission.IsEnabledS == false)
                         btnVisibilityState = Visibility.Collapsed;
                     if (ucParentChildWindow._oPermission.IsEnabledD == false)
@@ -133,6 +137,15 @@ namespace Wpf256
                         if (String.IsNullOrEmpty(cnChild.cntEmptyCondition))
                             btnVisibilityQueryAll = Visibility.Collapsed;
                     }
+                }
+            }
+            foreach (Separator tbSep in ControlsHelper.FindVisualChildren<Separator>(this))
+            {
+                switch (tbSep.Name)
+                {
+                    case "spSave":
+                        tbSep.Visibility = sepVisibilitySave;
+                        break;
                 }
             }
             foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(this))

@@ -13,6 +13,7 @@ namespace EdlDRO
         public string CodigoPostal { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
+        public string LocalidadName { get; set; }
     }
     #endregion
 
@@ -88,6 +89,7 @@ namespace EdlDRO
         private int _atypeid;
         private string _atypename;
         private bool? _active;
+        private bool? _enabled = true;
         private bool? _agente;
         private string _cuit;
         private int _localidadid;
@@ -135,6 +137,11 @@ namespace EdlDRO
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
         }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
         public bool? Agente
         {
             get { return _agente; }
@@ -159,6 +166,12 @@ namespace EdlDRO
             get { return _localidad; }
             set { _localidad = value; RaisePropertyChanged("Localidad"); }
         }
+        public string LocalidadName
+        {
+            get { return _localidad; }
+            set { _localidad = value; RaisePropertyChanged("LocalidadName"); }
+        }
+
         public string Cuit
         {
             get { return _cuit; }
@@ -260,6 +273,7 @@ namespace EdlDRO
         private string _formafarmaceutica;
         private int _unidades;
         private bool? _active;
+        private bool? _enabled = true;
         private string _fechaalta;
         private string _fechamodi;
         #endregion
@@ -307,6 +321,11 @@ namespace EdlDRO
         {
             get { return _active; }
             set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
         }
         public string Flag
         {

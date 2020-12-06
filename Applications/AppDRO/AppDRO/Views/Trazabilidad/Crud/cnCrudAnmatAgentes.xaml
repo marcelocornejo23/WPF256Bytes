@@ -9,8 +9,9 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="GLN"
-             cntQueryOrder="Name"
-             cntAllowBtnState="True" cntAllowBtnAudit="True"
+             cntQueryOrder="Nombre" 
+             cntAllowBtnDelete="False" cntAllowBtnNew="False" cntAllowBtnEdit="False"
+             cntAllowBtnState="True" cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -33,21 +34,69 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Gln" 
-            cntTabOrder="3" valBinding="true" 
+            cntTabOrder="1" valBinding="true" 
             cntIsRequired="true" cntIsGridQuery="True"
             Style="{DynamicResource proGlnStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Agente" 
             Key="Agente:" cntTabOrder="3" 
-            valBinding="True" cntMargin="150,0,0,0"     
+            valBinding="True" cntMargin="215,0,0,0"     
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" HorizontalAlignment="Left"
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
+            HorizontalAlignment="Left"
             cntTabOrder="2"  cntMargin="360,0,10,0"
             valBinding="True" cntIsGridQuery="true"      
             Style="{DynamicResource wpfActiveStyle}"/>
-        <dro:ccCboAgentTypesCrud Grid.Row="2" x:Name="ATypeID" 
-            cntTabOrder="4"
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Nombre" 
+            Key="Nombre:" cntTabOrder="2"
+            valWidth="320" valQueryWidth="200"
+            valBinding="true" cntIsGridQuery="true"
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <dro:ccCboAgentTypes Grid.Row="3" x:Name="ATypeID" 
+            Key="Tipo de Agente:" valWidth="230"
             valBinding="true" valQueryWidth="160"
+            cntTabOrder="8"
             cntIsRequired="true" cntIsGridQuery="True"
-            Style="{DynamicResource sntAgentTypeStyle}"/>
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="Direccion" 
+            Key="Direccion:" valWidth="230"
+            valBinding="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="Numero" 
+            cntMargin="335,0,10,0"
+            valBinding="true" 
+            Style="{DynamicResource genAddressNumberStyle}"/>
+        <cc:ccLblTextBox Grid.Row="5" x:Name="EntreCalle1" 
+            Key="Entre Calle:" valWidth="320"
+            valBinding="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="6" x:Name="EntreCalle2" 
+            Key="Entre Calle:" valWidth="320"
+            valBinding="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <dro:ccCboAnmatLocalidades Grid.Row="7" x:Name="LocalidadID" 
+            valBinding="true" cntIsRequired="true"
+            cntIsGridQuery="true" cntTabOrder="9"     
+            Style="{DynamicResource sntLocalidadesStyle}"/>
+        <cc:ccLblMaskedTextBox Grid.Row="7" x:Name="CodigoPostal" 
+            cntMargin="345,0,10,0" valBinding="true" 
+            Style="{DynamicResource genPostalCode2Style}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="FechaAlta" 
+            Key="Fecha Alta:" valWidth="70"
+            valBinding="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="FechaModi" 
+            Key="Modificacion:" lblWidth="80" valWidth="70"
+            valBinding="true" cntMargin="165,0,0,0"
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="FechaBaja" 
+            Key="Baja:" lblWidth="40" valWidth="70"
+            valBinding="true" cntMargin="310,0,0,0"
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <cc:ccLblTextBox Grid.Row="9" x:Name="Email" 
+            valBinding="true" 
+            Style="{DynamicResource genEmailStyle}"/>
+        <cc:ccLblTextBox Grid.Row="10" x:Name="Telefono" 
+            valBinding="true" 
+            Style="{DynamicResource genPhoneStyle}"/>
     </Grid>
 </ui:cnCRUD>

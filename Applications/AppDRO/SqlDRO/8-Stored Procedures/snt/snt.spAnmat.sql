@@ -116,25 +116,11 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [snt].[uspGetAnmatLaboratorios]
-(
-	@UserLog varchar(20)
-)
+Create Or Alter View [snt].[vAnmatLaboratorios]
 As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select GLN,Laboratorio
-			From [snt].[vAnmatLaboratorios]
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
+	Select a.GLN,Laboratorio=a.Nombre
+		From [snt].[AnmatAgentes] a
+		Where a.GLN in (Select Distinct GLN From [snt].[AnmatMedicamentos])
 GO
 
 Create Or Alter Procedure [snt].[uspGetAnmatMonodrogas]

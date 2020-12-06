@@ -925,4 +925,7 @@
   <ItemGroup>
     <None Include="6-Views\snt\snt.vDocuments.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\snt\snt.spAnmat.sql" />
+  </ItemGroup>
 </Project>
