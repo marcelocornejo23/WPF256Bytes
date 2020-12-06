@@ -281,7 +281,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.MonodrogaID,Monodroga=isnull(b.Descripcion,'')
+		Select a.MonodrogaID,Descripcion=isnull(b.Descripcion,'')
 			From [snt].[AnmatGtinMonodrogas] a
 			Left Outer Join [snt].[AnmatMonodrogas] b On a.MonodrogaID=b.MonodrogaID
 			Where a.GTIN=@GTIN

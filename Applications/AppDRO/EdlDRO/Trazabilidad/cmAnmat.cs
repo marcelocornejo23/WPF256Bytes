@@ -301,20 +301,31 @@ namespace EdlDRO
             get { return _gln; }
             set { _gln = value; RaisePropertyChanged("Gln"); }
         }
-        public string Laboratorio
-        {
-            get { return _laboratorio; }
-            set { _laboratorio = value; RaisePropertyChanged("Laboratorio"); }
-        }
         public int DisposicionID
         {
             get { return _disposicionid; }
             set { _disposicionid = value; RaisePropertyChanged("DisposicionID"); }
         }
+
+        public string Laboratorio
+        {
+            get { return _laboratorio; }
+            set { _laboratorio = value; RaisePropertyChanged("Laboratorio"); }
+        }
+        public string GlnName
+        {
+            get { return _laboratorio; }
+            set { _laboratorio = value; RaisePropertyChanged("GlnName"); }
+        }
         public string Disposicion
         {
             get { return _disposicion; }
             set { _disposicion = value; RaisePropertyChanged("Disposicion"); }
+        }
+        public string DisposicionName
+        {
+            get { return _disposicion; }
+            set { _disposicion = value; RaisePropertyChanged("DisposicionName"); }
         }
 
         public bool? Active
@@ -346,6 +357,11 @@ namespace EdlDRO
             get { return _formafarmaceutica; }
             set { _formafarmaceutica = value; RaisePropertyChanged("FormaFarmaceutica"); }
         }
+        public string FormaName
+        {
+            get { return _formafarmaceutica; }
+            set { _formafarmaceutica = value; RaisePropertyChanged("FormaName"); }
+        }
         public int Unidades
         {
             get { return _unidades; }
@@ -366,7 +382,7 @@ namespace EdlDRO
     #endregion
 
     #region cmCrudAnmatMedicamentos
-    public class cmCrudAnmatAgentes : cmAnmatMedicamentos
+    public class cmCrudAnmatMedicamentos : cmAnmatMedicamentos
     {
         public Edl256.FullObservableCollection<dgAnmatMonodrogas> Monodrogas = new Edl256.FullObservableCollection<dgAnmatMonodrogas>();
 

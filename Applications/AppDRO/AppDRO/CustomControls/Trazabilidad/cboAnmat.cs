@@ -75,6 +75,8 @@ namespace AppDRO
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val.SelectedValuePath = "IdStr";
+                    val.DisplayMemberPath = "Name";
                     foreach (EdlDRO.enAnmatLaboratorios oEntity in oEntities.OrderBy(x => x.Laboratorio))
                     {
                         val._oItems.Add(new Edl256.edComboBox()

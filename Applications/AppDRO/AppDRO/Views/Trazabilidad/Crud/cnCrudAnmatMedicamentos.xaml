@@ -34,7 +34,7 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Gtin" 
-            cntTabOrder="1"
+            cntTabOrder="1" cntIsGridQuery="true"    
             valBinding="true" 
             Style="{DynamicResource proGtinStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
@@ -69,14 +69,14 @@
             Key="Mod:" lblWidth="30" valWidth="70"
             valBinding="true" cntMargin="270,0,0,0"
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <dro:ccCboAnmatLaboratorios Grid.Row="5" x:Name="GLN" 
+        <dro:ccCboAnmatLaboratorios Grid.Row="5" x:Name="Gln" 
             Key="Laboratorio:" cntTabOrder="5" 
             valBinding="true" valWidth="270"
-            cntIsGridQuery="true" valQueryWidth="100"
+            cntIsGridQuery="true" valQueryWidth="150"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboAnmatFormasFarmaceuticas Grid.Row="6" x:Name="FormaID" 
-            Key="Forma:" cntTabOrder="5" 
-            valBinding="true" valWidth="270"
+            Key="Forma:" cntTabOrder="5" cboIsPreLoaded="True"
+            valBinding="true" valWidth="270" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboAnmatDisposiciones Grid.Row="7" x:Name="DisposicionID" 
             Key="Disposicion:" cntTabOrder="5" 
@@ -89,7 +89,7 @@
             cntDescription="Monodrogas"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding Monodroga}" 
+                <DataGridTextColumn Binding="{Binding Descripcion}" 
                     Header="MONODROGA" Width="373" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
             </DataGrid.Columns>
