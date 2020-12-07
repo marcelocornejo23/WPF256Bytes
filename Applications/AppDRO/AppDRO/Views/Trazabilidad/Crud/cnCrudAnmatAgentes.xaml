@@ -37,10 +37,9 @@
             cntTabOrder="1" valBinding="true" 
             cntIsRequired="true" cntIsGridQuery="True"
             Style="{DynamicResource proGlnStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="Agente" 
-            Key="Agente:" cntTabOrder="3" 
-            valBinding="True" cntMargin="215,0,0,0"     
-            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Cuit" 
+            valBinding="True" cntMargin="210,0,0,0"  
+            Style="{DynamicResource accCuitStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
             HorizontalAlignment="Left"
             cntTabOrder="2"  cntMargin="360,0,10,0"
@@ -57,6 +56,10 @@
             cntTabOrder="8"
             cntIsRequired="true" cntIsGridQuery="True"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="Agente" 
+            Key="Agente:" cntTabOrder="3" 
+            valBinding="True" cntMargin="305,0,0,0"     
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="4" x:Name="Direccion" 
             Key="Direccion:" valWidth="230"
             valBinding="true" 

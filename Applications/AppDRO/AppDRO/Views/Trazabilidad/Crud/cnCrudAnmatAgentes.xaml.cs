@@ -20,19 +20,19 @@ namespace AppDRO
     {
         public cnCrudAnmatAgentes()
         {
-            EdlDRO.cmAnmatAgentes def = new EdlDRO.cmAnmatAgentes();
+            EdlDRO.cmCrudAnmatAgentes def = new EdlDRO.cmCrudAnmatAgentes();
             Wpf256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
-            _oEntContext = new EdlDRO.cmAnmatAgentes();
+            _oEntContext = new EdlDRO.cmCrudAnmatAgentes();
             _oBrl = new BrlDRO.brCrudAnmatAgentes();
             InitializeComponent();
-            EdlDRO.cmAnmatAgentes obj = (EdlDRO.cmAnmatAgentes)_oEntContext;
+            EdlDRO.cmCrudAnmatAgentes obj = (EdlDRO.cmCrudAnmatAgentes)_oEntContext;
         }
 
         public override void Debug()
         {
-            EdlDRO.cmAnmatAgentes obj = (EdlDRO.cmAnmatAgentes)_oEntContext;
+            EdlDRO.cmCrudAnmatAgentes obj = (EdlDRO.cmCrudAnmatAgentes)_oEntContext;
         }
     }
 }

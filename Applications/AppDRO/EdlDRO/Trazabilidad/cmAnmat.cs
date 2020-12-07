@@ -87,8 +87,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmAnmatAgentes
-    public class cmAnmatAgentes : Edl256.cmCRUD
+    #region cmCrudAnmatAgentes
+    public class cmCrudAnmatAgentes : Edl256.cmCRUD
     {
         #region Fields
         private string _gln;
@@ -253,7 +253,7 @@ namespace EdlDRO
     #endregion
 
     #region rpAnmatAgentes
-    public class rpAnmatAgentes : cmAnmatAgentes
+    public class rpAnmatAgentes : cmCrudAnmatAgentes
     {
         public int ProvinceID;
     }
@@ -396,6 +396,204 @@ namespace EdlDRO
     public class rpAnmatMedicamentos : cmAnmatMedicamentos
     {
         public int MonodrogaID;
+    }
+    #endregion
+
+    #region dgAnmatAgentes
+    public class dgAnmatAgentes: Edl256.dgRow
+    {
+        #region Fields
+        private string _gln;
+        private string _nombre;
+        private int _atypeid;
+        private string _atypename;
+        private bool? _active;
+        private bool? _enabled = true;
+        private bool? _agente;
+        private string _cuit;
+        private int _localidadid;
+        private string _codigopostal;
+        private string _provincia;
+        private string _localidad;
+        private string _direccion;
+        private string _numero;
+        private string _entrecalle1;
+        private string _entrecalle2;
+        private string _email;
+        private string _telefono;
+        private string _fechaalta;
+        private string _fechabaja;
+        private string _fechamodi;
+        #endregion
+
+        #region Properties
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public string Gln
+        {
+            get { return _gln; }
+            set { _gln = value; RaisePropertyChanged("Gln"); }
+        }
+        public string Nombre
+        {
+            get { return _nombre; }
+            set { _nombre = value; RaisePropertyChanged("Nombre"); }
+        }
+        public int ATypeID
+        {
+            get { return _atypeid; }
+            set { _atypeid = value; RaisePropertyChanged("ATypeID"); }
+        }
+        public string ATypeName
+        {
+            get { return _atypename; }
+            set { _atypename = value; RaisePropertyChanged("ATypeName"); }
+        }
+
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public bool? Agente
+        {
+            get { return _agente; }
+            set { _agente = value; RaisePropertyChanged("Agente"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (_active != true) retval = "gray";
+                return retval;
+            }
+        }
+        public int LocalidadID
+        {
+            get { return _localidadid; }
+            set { _localidadid = value; RaisePropertyChanged("LocalidadID"); }
+        }
+        public string Localidad
+        {
+            get { return _localidad; }
+            set { _localidad = value; RaisePropertyChanged("Localidad"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public string Direccion
+        {
+            get { return _direccion; }
+            set { _direccion = value; RaisePropertyChanged("Direccion"); }
+        }
+        public string CodigoPostal
+        {
+            get { return _codigopostal; }
+            set { _codigopostal = value; RaisePropertyChanged("CodigoPostal"); }
+        }
+        public string Provincia
+        {
+            get { return _provincia; }
+            set { _provincia = value; RaisePropertyChanged("Provincia"); }
+        }
+        public string Email
+        {
+            get { return _email; }
+            set { _email = value; RaisePropertyChanged("Email"); }
+        }
+        public string Telefono
+        {
+            get { return _telefono; }
+            set { _telefono = value; RaisePropertyChanged("Telefono"); }
+        }
+        public string EntreCalle1
+        {
+            get { return _entrecalle1; }
+            set { _entrecalle1 = value; RaisePropertyChanged("EntreCalle1"); }
+        }
+        public string EntreCalle2
+        {
+            get { return _entrecalle2; }
+            set { _entrecalle2 = value; RaisePropertyChanged("EntreCalle2"); }
+        }
+        public string Numero
+        {
+            get { return _numero; }
+            set { _numero = value; RaisePropertyChanged("Numero"); }
+        }
+        public string FechaAlta
+        {
+            get { return _fechaalta; }
+            set { _fechaalta = value; RaisePropertyChanged("FechaAlta"); }
+        }
+        public string FechaBaja
+        {
+            get { return _fechabaja; }
+            set { _fechabaja = value; RaisePropertyChanged("FechaBaja"); }
+        }
+        public string FechaModi
+        {
+            get { return _fechamodi; }
+            set { _fechamodi = value; RaisePropertyChanged("FechaModi"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region rgAnmatAgentes
+    public class rgAnmatAgentes : Edl256.cmBaseINPC
+    {
+        #region Fields
+        private string _gln;
+        private string _cuit;
+        private string _descripcion;
+        private int _atypeid;
+        private int _localidadid;
+        private int _provinciaid;
+        #endregion
+
+        #region Properties
+        public string Gln
+        {
+            get { return _gln; }
+            set { _gln = value; RaisePropertyChanged("Gln"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public string Descripcion
+        {
+            get { return _descripcion; }
+            set { _descripcion = value; RaisePropertyChanged("Descripcion"); }
+        }
+        public int ATypeID
+        {
+            get { return _atypeid; }
+            set { _atypeid = value; RaisePropertyChanged("ATypeID"); }
+        }
+        public int LocalidadID
+        {
+            get { return _localidadid; }
+            set { _localidadid = value; RaisePropertyChanged("LocalidadID"); }
+        }
+        public int ProvinciaID
+        {
+            get { return _provinciaid; }
+            set { _provinciaid = value; RaisePropertyChanged("ProvinciaID"); }
+        }
+        #endregion
+
+        public Edl256.FullObservableCollection<dgAnmatAgentes> Detail = new Edl256.FullObservableCollection<dgAnmatAgentes>();
     }
     #endregion
 }

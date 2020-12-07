@@ -250,7 +250,7 @@ namespace SntDRO
         #endregion
     }
 
-    public class brWebservice
+    public class brWebService
     {
         #region UpdData
         public static string[] UpdData(int ProcTypeID, string UserLog)

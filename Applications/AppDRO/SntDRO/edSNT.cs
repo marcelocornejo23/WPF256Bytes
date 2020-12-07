@@ -371,6 +371,8 @@ namespace SntDRO
         public string fecha_alta { get; set; }
         [XmlElement("fecha_ult_modificacion")]
         public string fecha_ult_modificacion { get; set; }
+        [XmlElement("fecha_baja")]
+        public string fecha_baja { get; set; }
         [XmlElement("gln")]
         public string gln { get; set; }
         [XmlElement("id_localidad")]

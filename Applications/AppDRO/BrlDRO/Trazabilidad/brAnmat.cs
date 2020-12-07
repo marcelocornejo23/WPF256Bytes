@@ -184,7 +184,7 @@ namespace BrlDRO
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.cmAnmatAgentes oEntity = new EdlDRO.cmAnmatAgentes();
+                    EdlDRO.cmCrudAnmatAgentes oEntity = new EdlDRO.cmCrudAnmatAgentes();
                     oEntity.Gln = dr["Gln"].ToString().Trim();
                     oEntity.Nombre = dr["Nombre"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);

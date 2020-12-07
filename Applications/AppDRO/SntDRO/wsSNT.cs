@@ -307,7 +307,7 @@ namespace SntDRO
             List<stock> Stocks = new List<stock>();
             try
             {
-                brWebservice oBiz = new brWebservice();
+                brWebService oBiz = new brWebService();
                 List<GTIN> GTINS = oBiz.GetGtinPropios(UserLog);
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),

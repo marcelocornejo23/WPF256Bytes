@@ -156,7 +156,7 @@ namespace AppDRO
         private void RunProcess(int ProcTypeID)
         {
             string[] Result = new string[2];
-            Result = SntDRO.brWebservice.UpdData(ProcTypeID, Wpf256.bcApplication._UserLog);
+            Result = SntDRO.brWebService.UpdData(ProcTypeID, Wpf256.bcApplication._UserLog);
             obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.Registros = Edl256.Helper.ConvertToInt32(Result[0]));
             obj.Process.Where(x => x.ProcTypeID == ProcTypeID).Update(x => x.ErrorMsg = Result[1]);
         }
