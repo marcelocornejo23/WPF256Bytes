@@ -101,6 +101,23 @@ CREATE TABLE [snt].[AnmatMedicamentos](
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatTiposAgentes' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatTiposAgentes]
+GO
+CREATE TABLE [snt].[AnmatTiposAgentes](
+	[TipoAgenteID] [int] NOT NULL,
+	[Nombre] [nvarchar](30) NOT NULL,
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatTiposAgentes] PRIMARY KEY CLUSTERED 
+([TipoAgenteID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatProvincias' AND TABLE_SCHEMA = 'snt')
     DROP TABLE  [snt].[AnmatProvincias]
 GO
@@ -124,7 +141,7 @@ CREATE TABLE [snt].[AnmatLocalidades](
 	[LocalidadID] [int] NOT NULL,
 	[Nombre] [nvarchar](250) NOT NULL,
 	[CodigoPostal] [nvarchar](250) NOT NULL,
-	[ProvinceID] [gen].[ProvinceID] NOT NULL,
+	[ProvinciaID] [int] NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
@@ -146,6 +163,7 @@ CREATE TABLE [snt].[AnmatAgentes](
 	[ATypeID] [snt].[ATypeID] NOT NULL,
 	[Cuit] [acc].[Cuit] NOT NULL,
 	[LocalidadID] [int] NOT NULL,
+	[ProvinciaID] [int] NOT NULL,
 	[Direccion] [nvarchar](250) NOT NULL,
 	[Numero] [nvarchar](250) NOT NULL,
 	[EntreCalle1] [nvarchar](250) NOT NULL,
@@ -251,18 +269,19 @@ Begin
 					then substring(i.Telefono,1,200) else i.Telefono end,
 				AddressNote=case when 
 					len(rtrim(i.Direccion)+' '+rtrim(i.Numero)+' '+
-					rtrim(isnull(b.Nombre,''))+' '+isnull(c.ProvCode,'')+' '+
+					rtrim(isnull(b.Nombre,''))+' '+isnull(d.ProvCode,'')+' '+
 					rtrim(i.EntreCalle1)+' '+rtrim(i.EntreCalle2))>200 then
 					substring(rtrim(i.Direccion)+' '+rtrim(i.Numero)+' '+
-					rtrim(isnull(b.Nombre,''))+' '+isnull(c.ProvCode,'')+' '+
+					rtrim(isnull(b.Nombre,''))+' '+isnull(d.ProvCode,'')+' '+
 					rtrim(i.EntreCalle1)+' '+rtrim(i.EntreCalle2),1,200) else
 					rtrim(i.Direccion)+' '+rtrim(i.Numero)+' '+
-					rtrim(isnull(b.Nombre,''))+' '+isnull(c.ProvCode,'')+' '+
+					rtrim(isnull(b.Nombre,''))+' '+isnull(d.ProvCode,'')+' '+
 					rtrim(i.EntreCalle1)+' '+rtrim(i.EntreCalle2) end,
 					CityID=0,i.CreUser
 				From Inserted i
 				Left Outer Join [snt].[AnmatLocalidades] b On i.LocalidadID=b.LocalidadID
-				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+				Left Outer Join [snt].[AnmatProvincias] c On i.ProvinciaID=c.ProvinciaID
+				Left Outer Join [gen].[Provinces] d On rtrim(c.Nombre)=rtrim(d.Name)
 				Left Outer Join [snt].[Agents] z On i.GLN=z.GLN
 				Where i.Agente=1 and z.AgentID is null
 	End Try
@@ -274,3 +293,4 @@ Begin
 	End Catch
 End
 GO
+

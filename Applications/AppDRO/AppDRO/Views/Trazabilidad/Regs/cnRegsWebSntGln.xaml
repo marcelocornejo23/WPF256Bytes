@@ -47,19 +47,19 @@
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding Gln}" Header="GLN" Width="85"
+                <DataGridTextColumn Binding="{Binding gln}" Header="GLN" Width="85"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding Cuit}" Header="CUIT" Width="75"
+                <DataGridTextColumn Binding="{Binding cuit}" Header="CUIT" Width="75"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding AtypeName}" Header="TIPO DE AGENTE" Width="200"
+                <DataGridTextColumn Binding="{Binding nombre_tipo_agente}" Header="TIPO DE AGENTE" Width="200"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding Nombre}" Header="DESCRIPCION" Width="450"
+                <DataGridTextColumn Binding="{Binding razon_social}" Header="DESCRIPCION" Width="450"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding FechaAlta}" Header="FECHA ALT" Width="70"
+                <DataGridTextColumn Binding="{Binding fecha_alta}" Header="FECHA ALT" Width="70"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding FechaModi}" Header="FECHA MOD" Width="70"
+                <DataGridTextColumn Binding="{Binding fecha_ult_modificacion}" Header="FECHA MOD" Width="70"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding FechaBaja}" Header="FECHA BAJ" Width="70"
+                <DataGridTextColumn Binding="{Binding fecha_baja}" Header="FECHA BAJ" Width="70"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"
                     Binding="{Binding Flag}" 
@@ -73,21 +73,21 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0" Text="LOCALIDAD:" Margin="15,0,0,0"/>
-                        <TextBlock Grid.Row="0" Text="{Binding Localidad}" Margin="70,0,0,0" />
+                        <TextBlock Grid.Row="0" Text="{Binding nombre_localidad}" Margin="70,0,0,0" />
                         <TextBlock Grid.Row="0" Text="PROVINCIA:" Margin="365,0,0,0"/>
-                        <TextBlock Grid.Row="0" Text="{Binding Provincia}" Margin="460,0,0,0" />
+                        <TextBlock Grid.Row="0" Text="{Binding nombre_provincia}" Margin="460,0,0,0" />
                         <TextBlock Grid.Row="0" Text="DIRECCION:" Margin="715,0,0,0"/>
-                        <TextBlock Grid.Row="0" Text="{Binding Direccion}" Margin="820,0,0,0" />
+                        <TextBlock Grid.Row="0" Text="{Binding direccion}" Margin="820,0,0,0" />
                         <TextBlock Grid.Row="0" Text="NUMERO:" Margin="715,0,0,0"/>
-                        <TextBlock Grid.Row="0" Text="{Binding Numero}" Margin="820,0,0,0" />
+                        <TextBlock Grid.Row="0" Text="{Binding numero}" Margin="820,0,0,0" />
 
                         <TextBlock Grid.Row="1" Text="ENTRE CALLES:" Margin="15,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding EntreCalle1}" Margin="70,0,0,0" />
-                        <TextBlock Grid.Row="1" Text="{Binding EntreCalle2}" Margin="460,0,0,0" />
+                        <TextBlock Grid.Row="1" Text="{Binding entre_calle_1}" Margin="70,0,0,0" />
+                        <TextBlock Grid.Row="1" Text="{Binding entre_calle_2}" Margin="460,0,0,0" />
                         <TextBlock Grid.Row="1" Text="EMAIL:" Margin="715,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding Email}" Margin="820,0,0,0" />
+                        <TextBlock Grid.Row="1" Text="{Binding email}" Margin="820,0,0,0" />
                         <TextBlock Grid.Row="1" Text="TELEFONO:" Margin="715,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding Telefono}" Margin="820,0,0,0" />
+                        <TextBlock Grid.Row="1" Text="{Binding telefono}" Margin="820,0,0,0" />
                     </Grid>                    
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>

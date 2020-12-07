@@ -62,8 +62,8 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
-            if (string.IsNullOrEmpty(obj.Gln) & string.IsNullOrEmpty(obj.Cuit) & 
-                string.IsNullOrEmpty(obj.Descripcion) & obj.ProvinciaID==0 &  obj.LocalidadID==0)
+            if (string.IsNullOrEmpty(obj.Gln) & string.IsNullOrEmpty(obj.Cuit) &
+                string.IsNullOrEmpty(obj.Descripcion) & obj.ProvinciaID == 0 & obj.LocalidadID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
             }
@@ -78,16 +78,16 @@ namespace AppDRO
                     ProvinciaID.IsEnabled = false;
                     LocalidadID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
-                    //SntDRO.brTransInf oBrl = new SntDRO.brTransInf();
-                    //oBrl.GetPendTransmissions(obj.Detail, obj.DateIni, obj.DateEnd,
-                    //    obj.EventGroupID, obj.TransTypeID,
-                    //    Wpf256.bcApplication._UserLog);
+                    obj.Detail = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(obj.Gln, obj.Cuit, obj.Descripcion,
+                        obj.ATypeID, obj.ProvinciaID, obj.LocalidadID, Wpf256.bcApplication._UserLog);
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
                         Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                         ucr.btnEnabled(true, true);
                     }
+                    if (obj.Detail.Count == 0)
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON DATOS");
                 }
                 catch (Exception exCmd)
                 {
@@ -115,78 +115,18 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                string idprev = "";
-                string idcurr = "";
-                int series = 0;
                 EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
                 pgbBegin(obj.Detail.Count);
-                //for (int i = 0; i < obj.Detail.Count; i++)
-                //{
-                //    idcurr = obj.Detail[i].Doc + obj.Detail[i].DocID.ToString().Trim();
-                //    if (obj.TransTypeID < 3)
-                //    {
-                //        idcurr = idcurr + obj.Detail[i].ProductID.ToString().Trim() +
-                //            obj.Detail[i].BatchID.ToString().Trim();
-                //        if (obj.TransTypeID == 1)
-                //            idcurr = idcurr + obj.Detail[i].SerialID.ToString().Trim();
-                //    }
-                //    if (idprev != idcurr || series > obj.MaxTransmits)
-                //    {
-                //        series = 0;
-                //        Transmission(i);
-                //        objTrans.Clear();
-                //    }
-                //    idprev = idcurr;
-                //    objTrans.Add(obj.Detail[i]);
-                //    series++;
-                //}
-                //Transmission(obj.Detail.Count);
-                //ErrMsg= obj.SumQtyErr > 0? "ERRORES":"";
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(obj.Detail);
+                string XmlPath = "ArrayOfAgente/agente";
+                int ProcTypeID = 1;
+                ErrMsg = SntDRO.WsSNTHelper.UpdWebService(ProcTypeID, XmlPath, XmlCols, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
                 throw (exCmd);
             }
             return RetVal;
-        }
-        #endregion
-
-        #region Transmission
-        private void Transmission(int Index)
-        {
-            try
-            {
-                dtgUpdate(Index, Index + 1);
-            }
-            catch (Exception exCmd)
-            {
-                throw (exCmd);
-            }
-        }
-        #endregion
-
-        #region DtgUpdate
-        private void dtgUpdate(int Index, int Proc)
-        {
-            EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
-            Dispatcher.Invoke(() =>
-            {
-                //Wpf256.CustomControls.bcTextBlox val = SumQtyPro.Template.FindName("txt", SumQtyPro) as Wpf256.CustomControls.bcTextBlox;
-                //val.Text = obj.SumQtyPro.ToString();
-                //val = SumQtyErr.Template.FindName("txt", SumQtyErr) as Wpf256.CustomControls.bcTextBlox;
-                //val.Text = obj.SumQtyErr.ToString();
-                //val = SumQtyFal.Template.FindName("txt", SumQtyFal) as Wpf256.CustomControls.bcTextBlox;
-                //val.Text = obj.SumQtyFal!=0?obj.SumQtyFal.ToString():obj.SumQtyEok.ToString();
-                //Wpf256.CustomControls.bcTextBlock lbl = SumQtyFal.Template.FindName("lbl", SumQtyFal) as Wpf256.CustomControls.bcTextBlock;
-                //lbl.Text = obj.SumQtyFal != 0 ? "PENDIENTES" : "SIN ERRORES";
-
-
-                //dtgDetail.Items.Refresh();
-                //dtgDetail.SelectedIndex = Index;
-                //if (dtgDetail.SelectedItem != null)
-                    //dtgDetail.ScrollIntoView(dtgDetail.SelectedItem);
-                    pgbUpdate(Proc);
-            });
         }
         #endregion
     }

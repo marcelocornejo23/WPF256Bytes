@@ -353,7 +353,7 @@ namespace SntDRO
         [XmlElement("agentePlain")]
         public List<agente> agentes { get; set; }
     }
-    public class agente
+    public class agente: Edl256.dgRow
     {
         [XmlElement("codigo_postal")]
         public string codigo_postal { get; set; }
@@ -393,6 +393,22 @@ namespace SntDRO
         public string razon_social { get; set; }
         [XmlElement("telefono")]
         public string telefono { get; set; }
+
+        private bool _active;
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (_active != true) retval = "gray";
+                return retval;
+            }
+        }
     }
     #endregion
 

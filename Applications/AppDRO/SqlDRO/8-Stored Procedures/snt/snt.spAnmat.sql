@@ -28,16 +28,16 @@ As
 Begin
 	Begin Try
 		If IsNumeric(@SearchText)=0
-			Select LocalidadID,Nombre,ProvCode,ProvinceName,CodigoPostal
+			Select LocalidadID,Nombre,ProvCode,Provincia,CodigoPostal
 			From [snt].[vAnmatLocalidades]
 			Where Substring(Nombre,1,len(@SearchText))=@SearchText
 		Else
 			If @SearchByID=1
-				Select LocalidadID,Nombre,ProvCode,ProvinceName,CodigoPostal
+				Select LocalidadID,Nombre,ProvCode,Provincia,CodigoPostal
 				From [snt].[vAnmatLocalidades]
 				Where Convert(int,@SearchText)=LocalidadID
 			Else
-				Select LocalidadID,Nombre,ProvCode,ProvinceName,CodigoPostal
+				Select LocalidadID,Nombre,ProvCode,Provincia,CodigoPostal
 				From [snt].[vAnmatLocalidades]
 				Where len(@SearchText)=4 and
 					Substring(CodigoPostal,1,len(@SearchText))=@SearchText
@@ -51,29 +51,18 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [snt].[uspRepAnmatAgentes]
-(
-	@Filter int,@ATypeID tinyint,
-	@ProvinceID tinyint,@LocalidadID int,
-	@UserLog varchar(20)
-)
+Create Or Alter View [snt].[vAnmatAgentes]
 As
-Begin
-	Begin Try
-		Select a.* From [snt].[vAnmatAgentes] a
-			Where case when @Filter=0 and a.Active=1 then 1
-				when @Filter=1 and a.Active=0 then 1
-				when @Filter=2 then 1 else 0 end=1
-				and (@ATypeID=0 or @ATypeID=a.ATypeID or (@ATypeID=100 and a.ATypeName=''))
-				and (@LocalidadID=0 or @LocalidadID=a.LocalidadID or (@LocalidadID=100000 and a.Localidad=''))
-				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
+	Select a.GLN,a.Nombre,a.ATypeID,ATypeName=isnull(c.Name,''),
+		a.Cuit,a.LocalidadID,Localidad=isnull(b.Nombre,''),
+		ProvCode=isnull(b.ProvCode,''),a.CodigoPostal,
+		Provincia=isnull(b.Provincia,''),a.ProvinciaID,
+		a.Direccion,a.Numero,a.EntreCalle1,a.EntreCalle2,
+		a.Telefono,a.Email,a.FechaAlta,a.FechaBaja,a.FechaModi,
+		a.Active,a.Agente,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
+		From [snt].[AnmatAgentes] a
+		Left Outer Join [snt].[vAnmatLocalidades] b On a.LocalidadID=b.LocalidadID
+		Left Outer Join [snt].[AgentTypes] c On a.ATypeID=c.ATypeID
 GO
 
 Create Or Alter Procedure [snt].[uspGetCrudAnmatAgentes] 

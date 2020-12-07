@@ -13,14 +13,18 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Insert Into [snt].[AnmatTiposAgentes]
+				(TipoAgenteID,Nombre)
+				Select Distinct id_tipo_agente,nombre_tipo_agente
+					From OpenXml (@iDoc,@XmlPath,2)
+					With (id_tipo_agente int,nombre_tipo_agente varchar(250))
 			Insert Into [snt].[AgentTypes]
 				(Name) Select Distinct x.nombre_tipo_agente
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (nombre_tipo_agente nvarchar(250)) x
 					Left Outer Join [snt].[AgentTypes] z On upper(x.nombre_tipo_agente)=rtrim(z.name)
 					Where z.ATypeID is null
-			Insert Into [snt].[AnmatProvincias]
-				(ProvinciaID,Nombre)
+			Insert Into [snt].[AnmatProvincias] (ProvinciaID,Nombre)
 				Select Distinct x.id_provincia,
 					case when substring(upper(x.nombre_provincia),4,5)='RDOBA' 
 					then 'CORDOBA' else upper(x.nombre_provincia) end
@@ -30,70 +34,61 @@ Begin
 						case when substring(upper(x.nombre_provincia),4,5)='RDOBA' then 'CORDOBA' 
 							else upper(x.nombre_provincia) end=rtrim(z.nombre)
 					Where z.ProvinciaID is null
-			Insert Into [snt].[AnmatLocalidades]
-				(LocalidadID,Nombre,ProvinceID,CodigoPostal)
-				Select Distinct id_localidad,nombre_localidad,isnull(y.provinceid,0),''
+			Update [snt].[AnmatLocalidades]
+				Set CodigoPostal=z.CodigoPostal,ProvinciaID=z.ProvinciaID
+				From [snt].[AnmatLocalidades] y,
+				(Select Distinct LocalidadID=id_localidad,
+					CodigoPostal=isnull(codigo_postal,''),ProvinciaID=id_provincia
 					From OpenXml (@iDoc,@XmlPath,2)
-					With (id_localidad int,nombre_localidad nvarchar(250),
-						nombre_provincia nvarchar(250)) x
-					Left Outer Join [gen].[Provinces] y On 
-						case when substring(upper(x.nombre_provincia),4,5)='RDOBA' then 'CORDOBA' 
-							else upper(x.nombre_provincia) end=rtrim(y.name)
+					With (id_localidad int,codigo_postal nvarchar(250),id_provincia int)) z
+				Where y.LocalidadID=z.LocalidadID
+			Insert Into [snt].[AnmatLocalidades]
+				(LocalidadID,Nombre,ProvinciaID,CodigoPostal)
+				Select Distinct id_localidad,nombre_localidad,id_provincia,''
+					From OpenXml (@iDoc,@XmlPath,2)
+					With (id_localidad int,nombre_localidad nvarchar(250),id_provincia int) x
 					Left Outer Join [snt].[AnmatLocalidades] z On x.id_localidad=z.LocalidadID
 					Where z.LocalidadID is null
-			Update [snt].[AnmatLocalidades]
-				Set CodigoPostal=z.CodigoPostal,ProvinceID=z.ProvinciaID
-				From [snt].[AnmatLocalidades] y,
-				(Select Distinct LocalidadID=x.id_localidad,CodigoPostal=isnull(x.codigo_postal,''),
-					ProvinciaID=isnull(y.provinceid,0)
-					From OpenXml (@iDoc,@XmlPath,2)
-					With (id_localidad int,codigo_postal nvarchar(250),
-						nombre_provincia nvarchar(250)) x
-					Left Outer Join [gen].[Provinces] y On 
-						case when substring(upper(x.nombre_provincia),4,5)='RDOBA' then 'CORDOBA' 
-							else upper(x.nombre_provincia) end=rtrim(y.name)) z
-				Where y.LocalidadID=z.LocalidadID
 			Update [snt].[AnmatAgentes]
 				Set Nombre=z.Nombre,ATypeID=z.ATypeID,Cuit=z.Cuit,LocalidadID=z.LocalidadID,
 					Direccion=z.Direccion,Numero=z.Numero,EntreCalle1=z.EntreCalle1,
-					EntreCalle2=z.EntreCalle2,CodigoPostal=z.CodigoPostal,
+					EntreCalle2=z.EntreCalle2,CodigoPostal=z.CodigoPostal,ProvinciaID=z.ProvinciaID,
 					Telefono=z.Telefono,Email=z.Email,FechaAlta=z.FechaAlta,
 					FechaModi=z.FechaModi,FechaBaja=z.FechaBaja,UpdUser=@UserLog,UpdDate=getdate()
 				From [snt].[AnmatAgentes] y,
-				(Select Distinct GLN=x.gln,Nombre=isnull(x.razon_social,''),ATypeID=isnull(y.ATypeID,0),
-					Cuit=x.cuit,LocalidadID=x.id_localidad,Direccion=isnull(x.direccion,''),
-					EntreCalle1=isnull(x.entre_calle_1,''),EntreCalle2=isnull(x.entre_calle_2,''),
-					Numero=isnull(x.numero,''),CodigoPostal=isnull(x.codigo_postal,''),
-					Telefono=isnull(x.telefono,''),Email=isnull(x.email,''),
-					FechaAlta=isnull(x.fecha_alta,''),FechaBaja='',
-					FechaModi=isnull(x.fecha_ult_modificacion,'')
+				(Select Distinct GLN=gln,Nombre=isnull(razon_social,''),ATypeID=id_tipo_agente,
+					Cuit=cuit,LocalidadID=id_localidad,ProvinciaID=id_provincia,
+					Direccion=isnull(direccion,''),
+					EntreCalle1=isnull(entre_calle_1,''),EntreCalle2=isnull(entre_calle_2,''),
+					Numero=isnull(numero,''),CodigoPostal=isnull(codigo_postal,''),
+					Telefono=isnull(telefono,''),Email=isnull(email,''),
+					FechaAlta=isnull(fecha_alta,''),FechaBaja='',
+					FechaModi=isnull(fecha_ult_modificacion,'')
 					From OpenXml (@iDoc,@XmlPath,2)
-					With (codigo_postal nvarchar(250),cuit nvarchar(250),
-						direccion nvarchar(250),email nvarchar(250),
+					With (codigo_postal nvarchar(250),cuit nvarchar(250),id_tipo_agente int,
+						direccion nvarchar(250),email nvarchar(250),id_provincia int,
 						entre_calle_1 nvarchar(250),entre_calle_2 nvarchar(250),
 						fecha_alta nvarchar(250),fecha_ult_modificacion nvarchar(250),
 						gln nvarchar(250),id_localidad int,nombre_tipo_agente nvarchar(250),
-						numero nvarchar(250),razon_social nvarchar(250),telefono nvarchar(250)) x
-					Left Outer Join [snt].[AgentTypes] y On x.nombre_tipo_agente=rtrim(y.name)) z
+						numero nvarchar(250),razon_social nvarchar(250),telefono nvarchar(250))) z
 				Where y.GLN=z.GLN
 			Insert Into [snt].[AnmatAgentes]
-				(GLN,Nombre,ATypeID,Cuit,LocalidadID,Direccion,EntreCalle1,EntreCalle2,
+				(GLN,Nombre,ATypeID,Cuit,LocalidadID,ProvinciaID,Direccion,EntreCalle1,EntreCalle2,
 					Numero,CodigoPostal,Telefono,Email,FechaAlta,FechaBaja,FechaModi,CreUser)
-				Select Distinct GLN=x.gln,Nombre=isnull(x.razon_social,''),ATypeID=isnull(y.ATypeID,0),
-					Cuit=x.cuit,LocalidadID=x.id_localidad,Direccion=isnull(x.direccion,''),
+				Select Distinct GLN=x.gln,Nombre=isnull(x.razon_social,''),ATypeID=x.id_tipo_agente,
+					Cuit=x.cuit,LocalidadID=x.id_localidad,x.id_provincia,Direccion=isnull(x.direccion,''),
 					EntreCalle1=isnull(x.entre_calle_1,''),EntreCalle2=isnull(x.entre_calle_2,''),
 					Numero=isnull(x.numero,''),CodigoPostal=isnull(x.codigo_postal,''),
 					Telefono=isnull(x.telefono,''),Email=isnull(x.email,''),
 					FechaAlta=isnull(x.fecha_alta,''),FechaBaja='',
 					FechaModi=isnull(x.fecha_ult_modificacion,''),@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)
-					With (codigo_postal nvarchar(250),cuit nvarchar(250),
-						direccion nvarchar(250),email nvarchar(250),
+					With (codigo_postal nvarchar(250),cuit nvarchar(250),id_tipo_agente int,
+						direccion nvarchar(250),email nvarchar(250),id_provincia int,
 						entre_calle_1 nvarchar(250),entre_calle_2 nvarchar(250),
 						fecha_alta nvarchar(250),fecha_ult_modificacion nvarchar(250),
 						gln nvarchar(250),id_localidad int,nombre_tipo_agente nvarchar(250),
 						numero nvarchar(250),razon_social nvarchar(250),telefono nvarchar(250)) x
-					Left Outer Join [snt].[AgentTypes] y On upper(x.nombre_tipo_agente)=rtrim(y.name)
 					Left Outer Join [snt].[AnmatAgentes] z On x.gln=z.GLN
 					Where z.GLN is null
 			Set @Flag=@@Rowcount

@@ -283,7 +283,7 @@
         <Setter Property="value0Path" Value="Localidad"/>
         <Setter Property="value1Path" Value="ProvCode"/>
         <Setter Property="value2Path" Value="CodigoPostal"/>
-        <Setter Property="value3Path" Value="ProvinceName"/>
+        <Setter Property="value3Path" Value="Provincia"/>
         <Setter Property="ValQuery" Value="01XX"/>
     </Style>
 

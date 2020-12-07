@@ -1,9 +1,11 @@
 ﻿Create Or Alter View [snt].[vAnmatLocalidades]
 As
-Select a.LocalidadID,a.Nombre,a.ProvinceID,b.ProvCode,ProvinceName=b.name,
+Select a.LocalidadID,a.Nombre,a.ProvinciaID,
+	Provincia=isnull(b.Nombre,''),ProvCode=isnull(c.ProvCode,''),
 	a.CodigoPostal,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
 	From [snt].[AnmatLocalidades] a
-	Left Outer Join [gen].[Provinces] b On a.ProvinceID=b.ProvinceID
+	Left Outer Join [snt].[AnmatProvincias] b On a.ProvinciaID=b.ProvinciaID
+	Left Outer Join [gen].[Provinces] c On rtrim(b.Nombre)=rtrim(c.Name)
 GO
 
 Create Or Alter View [snt].[vAnmatAgentes]
@@ -11,8 +13,7 @@ As
 	Select a.GLN,a.Nombre,a.ATypeID,ATypeName=isnull(c.Name,''),
 		a.Cuit,a.LocalidadID,Localidad=isnull(b.Nombre,''),
 		ProvCode=isnull(b.ProvCode,''),a.CodigoPostal,
-		ProvinceName=isnull(b.ProvinceName,''),
-		ProvinceID=isnull(b.ProvinceID,0),
+		Provincia=isnull(b.Provincia,''),a.ProvinciaID,
 		a.Direccion,a.Numero,a.EntreCalle1,a.EntreCalle2,
 		a.Telefono,a.Email,a.FechaAlta,a.FechaBaja,a.FechaModi,
 		a.Active,a.Agente,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate

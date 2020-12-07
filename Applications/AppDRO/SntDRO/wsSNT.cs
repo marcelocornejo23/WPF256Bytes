@@ -102,10 +102,10 @@ namespace SntDRO
         }
         #endregion
 
-        #region UpdCatalogoElectronicoByGLN
-        public static string[] UpdCatalogoElectronicoByGLN(int ProcTypeID, string UserLog)
+        #region GetCatalogoElectronicoByGLN
+        public static List<agente> GetCatalogoElectronicoByGLN(string Gln, string Cuit, 
+            string Descripcion, int TipoAgentID, int ProvinciaID, int LocalidadID, string UserLog)
         {
-            string[] Result = new string[2];
             string ErrMsg = "";
             List<agente> Agentes = new List<agente>();
             try
@@ -117,16 +117,18 @@ namespace SntDRO
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
 
-                int provincias = 24;
-                int tiposagentes = 10;
+                int provinciaini = ProvinciaID == 0 ? 1 : ProvinciaID;
+                int provinciaend = ProvinciaID == 0 ? 24 : ProvinciaID;
+                int tiposagenteini = TipoAgentID == 0 ? 1 : TipoAgentID;
+                int tiposagenteend = TipoAgentID == 0 ? 10 : TipoAgentID;
                 int paginas = 1000;
                 int maxrenglones = 90;
-                string gln = "";
-                string cuit = "";
-                string description = "";
-                for (int x = 1; x <= provincias; x++)
+                string gln = Gln;
+                string cuit = Cuit;
+                string description = Descripcion;
+                for (int x = provinciaini; x <= provinciaend; x++)
                 {
-                    for (int y = 1; y <= tiposagentes; y++)
+                    for (int y = tiposagenteini; y <= tiposagenteend; y++)
                     {
                         int renglones = maxrenglones;
                         bool processpag = true;
@@ -187,7 +189,24 @@ namespace SntDRO
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
+            return Agentes;
+        }
+        #endregion
 
+        #region UpdCatalogoElectronicoByGLN
+        public static string[] UpdCatalogoElectronicoByGLN(int ProcTypeID, string UserLog)
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<agente> Agentes = new List<agente>();
+            try
+            {
+                Agentes = GetCatalogoElectronicoByGLN("", "", "", 0, 0, 0, UserLog);
                 string XmlCols = Brl256.brHelper.SerializeObjectToXML(Agentes);
                 string XmlPath = "ArrayOfAgente/agente";
                 ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
@@ -518,7 +537,7 @@ namespace SntDRO
         #endregion
 
         #region UpdWebService
-        private static string UpdWebService(int ProcTypeID, string XmlPath, string XmlCollection, string UserLog)
+        public static string UpdWebService(int ProcTypeID, string XmlPath, string XmlCollection, string UserLog)
         {
             string RetVal = "";
             daWebService oDal = new daWebService();
