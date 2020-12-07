@@ -122,32 +122,39 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            try
+            EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
+            if (obj.EventGroupID == 0)
             {
-                DateIni.IsEnabled = false;
-                DateEnd.IsEnabled = false;
-                EventGroupID.IsEnabled = false;
-                TransTypeID.IsEnabled = false;
-                MaxTransmits.IsEnabled = false;
-                btnSearch.IsEnabled = false;
-                EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-                eventgroupid = obj.EventGroupID;
-                transtypeid = obj.TransTypeID;
-                SntDRO.brTransInf oBrl = new SntDRO.brTransInf();
-                oBrl.GetPendTransmissions(obj.Detail, obj.DateIni, obj.DateEnd,
-                    obj.EventGroupID, obj.TransTypeID,
-                    Wpf256.bcApplication._UserLog);
-                Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-                if (chw != null)
-                {
-                    Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                    ucr.btnEnabled(true, true);
-                }
+                Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL TIPO DE EVENTO");
             }
-            catch (Exception exCmd)
+            else
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                Init();
+                try
+                {
+                    DateIni.IsEnabled = false;
+                    DateEnd.IsEnabled = false;
+                    EventGroupID.IsEnabled = false;
+                    TransTypeID.IsEnabled = false;
+                    MaxTransmits.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                    eventgroupid = obj.EventGroupID;
+                    transtypeid = obj.TransTypeID;
+                    SntDRO.brTransInf oBrl = new SntDRO.brTransInf();
+                    oBrl.GetPendTransmissions(obj.Detail, obj.DateIni, obj.DateEnd,
+                        obj.EventGroupID, obj.TransTypeID,
+                        Wpf256.bcApplication._UserLog);
+                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                    if (chw != null)
+                    {
+                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                        ucr.btnEnabled(true, true);
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                    Init();
+                }
             }
         }
         #endregion

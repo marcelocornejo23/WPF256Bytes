@@ -7,6 +7,32 @@ using System.Threading.Tasks;
 
 namespace BrlDRO
 {
+    public class brAnmatProvincias
+    {
+        #region GetList
+        public List<EdlDRO.enAnmatProvincias> GetList(string UserLog)
+        {
+            List<EdlDRO.enAnmatProvincias> oEntities = new List<EdlDRO.enAnmatProvincias>();
+            try
+            {
+                DalDRO.daAnmatProvincias oDal = new DalDRO.daAnmatProvincias();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAnmatProvincias oEntity = new EdlDRO.enAnmatProvincias();
+                    oEntity.ProvinciaID = Bdl256.fnHelper.ConvertToInt32(dr["ProvinciaID"]);
+                    oEntity.Nombre = dr["Nombre"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brAnmatLocalidades
     {
         #region GetList
@@ -25,7 +51,6 @@ namespace BrlDRO
                     oEntity.ProvCode = dr["ProvCode"].ToString();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString();
                     oEntity.CodigoPostal = dr["CodigoPostal"].ToString();
-                    oEntity.LocalidadName = dr["Nombre"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

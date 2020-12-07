@@ -654,6 +654,9 @@
     <Compile Include="Views\Trazabilidad\Crud\cnCrudIncludeTypes.xaml.cs">
       <DependentUpon>cnCrudIncludeTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntGln.xaml.cs">
+      <DependentUpon>cnRegsWebSntGln.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsTransacInf.xaml.cs">
       <DependentUpon>cnRegsTransacInf.xaml</DependentUpon>
     </Compile>
@@ -1254,6 +1257,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Trazabilidad\Regs\cnRegsWebSntGln.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Trazabilidad\Regs\cnRegsTransacInf.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1678,12 +1685,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>

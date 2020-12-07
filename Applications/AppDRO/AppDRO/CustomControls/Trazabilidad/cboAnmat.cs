@@ -7,6 +7,39 @@ using System.Windows;
 
 namespace AppDRO
 {
+    public class ccCboAnmatProvincias : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.brAnmatProvincias oBrl = new BrlDRO.brAnmatProvincias();
+            try
+            {
+                List<EdlDRO.enAnmatProvincias> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlDRO.enAnmatProvincias oEntity in oEntities.OrderBy(x => x.Nombre))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.ProvinciaID,
+                            Name = oEntity.Nombre.ToString(),
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
     public class ccCboAnmatLocalidades : Wpf256.CustomControls.ccLblComboMul
     {
         #region ValueChanged

@@ -19,6 +19,17 @@ Begin
 					With (nombre_tipo_agente nvarchar(250)) x
 					Left Outer Join [snt].[AgentTypes] z On upper(x.nombre_tipo_agente)=rtrim(z.name)
 					Where z.ATypeID is null
+			Insert Into [snt].[AnmatProvincias]
+				(ProvinciaID,Nombre)
+				Select Distinct x.id_provincia,
+					case when substring(upper(x.nombre_provincia),4,5)='RDOBA' 
+					then 'CORDOBA' else upper(x.nombre_provincia) end
+					From OpenXml (@iDoc,@XmlPath,2)
+					With (id_provincia int,nombre_provincia nvarchar(250)) x
+					Left Outer Join [snt].[AnmatProvincias] z On 
+						case when substring(upper(x.nombre_provincia),4,5)='RDOBA' then 'CORDOBA' 
+							else upper(x.nombre_provincia) end=rtrim(z.nombre)
+					Where z.ProvinciaID is null
 			Insert Into [snt].[AnmatLocalidades]
 				(LocalidadID,Nombre,ProvinceID,CodigoPostal)
 				Select Distinct id_localidad,nombre_localidad,isnull(y.provinceid,0),''

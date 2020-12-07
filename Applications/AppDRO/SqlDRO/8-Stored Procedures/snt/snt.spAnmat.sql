@@ -1,4 +1,25 @@
-﻿Create or Alter Procedure [snt].[uspGetAnmatLocalidades]
+﻿Create Or Alter Procedure [snt].[uspGetAnmatProvincias]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select ProvinciaID,Nombre
+			From [snt].[AnmatProvincias]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create or Alter Procedure [snt].[uspGetAnmatLocalidades]
 (
 	@SearchText varchar(100),@SearchByID bit,
 	@UserLog varchar(20)

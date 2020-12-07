@@ -5,6 +5,14 @@ using System.Text;
 
 namespace EdlDRO
 {
+    #region enAnmatProvincias
+    public class enAnmatProvincias
+    {
+        public int ProvinciaID { get; set; }
+        public string Nombre { get; set; }
+    }
+    #endregion
+
     #region enAnmatLocalidades
     public class enAnmatLocalidades
     {
@@ -13,7 +21,6 @@ namespace EdlDRO
         public string CodigoPostal { get; set; }
         public string ProvCode { get; set; }
         public string ProvinceName { get; set; }
-        public string LocalidadName { get; set; }
     }
     #endregion
 

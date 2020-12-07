@@ -62,18 +62,18 @@ Insert Into dbo.Menu
 
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (35,61,'Catalogo GLN','AppDRO','ucRegs','cnRegsWebGLN','Process','SNT Web Consultas')
+	Values (35,61,'Catalogo GLN','AppDRO','ucRegs','cnRegsWebSntGln','Process','SNT Web Consultas')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (35,62,'Catalogo GTIN','AppDRO','ucRegs','cnRegsWebGTIN','Process','SNT Web Consultas')
+	Values (35,62,'Catalogo GTIN','AppDRO','ucRegs','cnRegsWebSntGtin','Process','SNT Web Consultas')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (35,63,'Transacciones No Confirmadas','AppDRO','ucRegs','cnRegsWebNoConf','Process','SNT Web Consultas')
+	Values (35,63,'Transacciones No Confirmadas','AppDRO','ucRegs','cnRegsWebSntNoConf','Process','SNT Web Consultas')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (35,64,'Transacciones Informadas','AppDRO','ucRegs','cnRegsWebInformados','Process','SNT Web Consultas')
+	Values (35,64,'Transacciones Informadas','AppDRO','ucRegs','cnRegsWebSntInformados','Process','SNT Web Consultas')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (35,65,'Envios Propios Alertados','AppDRO','ucRegs','cnRegsWebAlertados','Process','SNT Web Consultas')
+	Values (35,65,'Envios Propios Alertados','AppDRO','ucRegs','cnRegsWebSntAlertados','Process','SNT Web Consultas')
 GO
 GO

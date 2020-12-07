@@ -101,6 +101,22 @@ CREATE TABLE [snt].[AnmatMedicamentos](
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatProvincias' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatProvincias]
+GO
+CREATE TABLE [snt].[AnmatProvincias](
+	[ProvinciaID] [int] NOT NULL,
+	[Nombre] [nvarchar](30) NOT NULL,
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatProvincias] PRIMARY KEY CLUSTERED 
+([ProvinciaID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatLocalidades' AND TABLE_SCHEMA = 'snt')
     DROP TABLE  [snt].[AnmatLocalidades]
 GO
