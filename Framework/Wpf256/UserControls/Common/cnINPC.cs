@@ -74,7 +74,7 @@ namespace Wpf256
                 }
                 bool windowRefresh = false;
                 bool itemActive = true;
-                if (cntAllowBtnState & _ItemActive != itemActive)
+                if ((cntAllowBtnState || cntAllowState) & _ItemActive != itemActive)
                 {
                     _ItemActive = itemActive;
                     windowRefresh = true;
@@ -135,7 +135,7 @@ namespace Wpf256
             }
             bool windowRefresh = false;
             bool itemActive = true;
-            if (cntAllowBtnState & _ItemActive != itemActive)
+            if ((cntAllowBtnState || cntAllowState) & _ItemActive != itemActive)
             {
                 _ItemActive = itemActive;
                 tbStateRefresh();
@@ -222,7 +222,7 @@ namespace Wpf256
                     }
                     bool windowRefresh = false;
                     // actualiza el boton tbState si cambio el valor de Active 
-                    if (cntAllowBtnState)
+                    if (cntAllowBtnState || cntAllowState)
                     {
                         bool itemActive = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Active");
                         if (_ItemActive != itemActive)

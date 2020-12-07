@@ -9,7 +9,7 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="GTIN"
-             cntQueryOrder="Descripcion"
+             cntQueryOrder="Descripcion" cntAllowState="True"
              cntAllowBtnDelete="False" cntAllowBtnNew="False" cntAllowBtnEdit="False"
              cntAllowBtnState="False" cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"
              d:DesignHeight="300" d:DesignWidth="300">

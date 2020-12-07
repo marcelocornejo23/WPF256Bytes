@@ -97,6 +97,7 @@ namespace Wpf256
             Visibility btnVisibilityFinalize = Visibility.Visible;
             Visibility btnVisibilityQueryAll = Visibility.Visible;
             Visibility sepVisibilitySave = Visibility.Visible;
+            Visibility sepVisibilityState = Visibility.Visible;
             UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
             if (ucParentToolBar != null)
             {
@@ -108,6 +109,8 @@ namespace Wpf256
                         btnVisibilitySave = Visibility.Collapsed;
                     if (!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit)
                         sepVisibilitySave = Visibility.Collapsed;
+                    if (!cnChild.cntAllowBtnDelete & !cnChild.cntAllowBtnState)
+                        sepVisibilityState = Visibility.Collapsed;
                     if (ucParentChildWindow._oPermission.IsEnabledS == false)
                         btnVisibilityState = Visibility.Collapsed;
                     if (ucParentChildWindow._oPermission.IsEnabledD == false)
@@ -145,6 +148,9 @@ namespace Wpf256
                 {
                     case "spSave":
                         tbSep.Visibility = sepVisibilitySave;
+                        break;
+                    case "spState":
+                        tbSep.Visibility = sepVisibilityState;
                         break;
                 }
             }

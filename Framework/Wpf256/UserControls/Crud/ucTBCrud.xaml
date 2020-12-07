@@ -40,7 +40,7 @@
                 <my:ccBtnToolBar x:Name="tbCancel" 
                     ToolTip="Cancelar [Ctrl+Q]" IconName="iconCancel"                
                     Style="{DynamicResource btnToolBarStyle}"/>
-                <Separator Margin="3,0,3,0"/>
+                <Separator x:Name="spState" Margin="3,0,3,0"/>
                 <my:ccBtnToolBar x:Name="tbEnable"  
                     Style="{DynamicResource btnToolBarEnableStyle}"/>                
                 <my:ccBtnToolBar x:Name="tbState"  

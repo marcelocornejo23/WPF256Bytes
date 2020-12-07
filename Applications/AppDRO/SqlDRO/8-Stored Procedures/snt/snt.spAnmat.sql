@@ -100,7 +100,7 @@ Begin
 			From [snt].[AnmatAgentes]
 			Where GLN In (Select GLN From 
 				OpenXml (@iDoc,@XmlPath,2) 
-				With (GLN char(13)))
+				With (Gln char(13)))
 		Set @Flag=@@Rowcount
 		Exec sp_xml_removedocument @iDoc
 	End Try

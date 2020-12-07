@@ -91,6 +91,14 @@ namespace Wpf256
             set { SetValue(cntAllowBtnStateProperty, value); }
         }
 
+        public static DependencyProperty cntAllowStateProperty =
+            DependencyProperty.Register("cntAllowState", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(false));
+        public bool cntAllowState
+        {
+            get { return (bool)base.GetValue(cntAllowStateProperty); }
+            set { SetValue(cntAllowStateProperty, value); }
+        }
+
         public static DependencyProperty cntAllowBtnDeleteProperty =
             DependencyProperty.Register("cntAllowBtnDelete", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(true));
         public bool cntAllowBtnDelete
