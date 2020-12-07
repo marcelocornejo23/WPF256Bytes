@@ -50,7 +50,10 @@ namespace Wpf256
                     Wpf256.ControlsHelper.SetCtrEnabled(FormAction, ctrlsEnabled, ctrl, ctrEn);
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                string msg = ex.Message;
+            }
         }
         #endregion
 

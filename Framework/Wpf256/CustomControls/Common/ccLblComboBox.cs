@@ -41,6 +41,15 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(cboDisplayMemberPathProperty); }
             set { SetValue(cboDisplayMemberPathProperty, value); }
         }
+
+        public static DependencyProperty cboEntityNameProperty =
+            DependencyProperty.Register("cboEntityName", typeof(string), typeof(ccLblComboBox), new UIPropertyMetadata(""));
+        public string cboEntityName
+        {
+            get { return (string)base.GetValue(cboEntityNameProperty); }
+            set { SetValue(cboEntityNameProperty, value); }
+        }
+
         public static DependencyProperty cboIsPreLoadedProperty =
             DependencyProperty.Register("cboIsPreLoaded", typeof(bool), typeof(ccLblComboBox), new PropertyMetadata(true));
         /// <summary>
@@ -278,6 +287,7 @@ namespace Wpf256.CustomControls
             {
                 val.cboSelectedValuePath = cboSelectedValuePath;
                 val.cboDisplayMemberPath = cboDisplayMemberPath;
+                val.cboEntityName = cboEntityName;
                 val.IsPreLoaded = cboIsPreLoaded;
                 val.StringCollection = cboStringCollection;
                 val.IsEnabledDoubleClickClearText = cboIsEnabledDoubleClickClearText;

@@ -22,7 +22,6 @@ namespace Wpf256.CustomControls
         public double OriginalFont = 0;
         private bool IsAllowUpdateTarget = true;
         private bool FlagTargetUpdate = false;
-        //private ccLblBase cnParent;
         private bool IsLoadData = false;
         public int FirstItem = 0;
         private cnChildToolBar _ucParent;

@@ -166,12 +166,6 @@ namespace EdlDRO
             get { return _localidad; }
             set { _localidad = value; RaisePropertyChanged("Localidad"); }
         }
-        public string LocalidadName
-        {
-            get { return _localidad; }
-            set { _localidad = value; RaisePropertyChanged("LocalidadName"); }
-        }
-
         public string Cuit
         {
             get { return _cuit; }
@@ -312,20 +306,11 @@ namespace EdlDRO
             get { return _laboratorio; }
             set { _laboratorio = value; RaisePropertyChanged("Laboratorio"); }
         }
-        public string GlnName
-        {
-            get { return _laboratorio; }
-            set { _laboratorio = value; RaisePropertyChanged("GlnName"); }
-        }
+
         public string Disposicion
         {
             get { return _disposicion; }
             set { _disposicion = value; RaisePropertyChanged("Disposicion"); }
-        }
-        public string DisposicionName
-        {
-            get { return _disposicion; }
-            set { _disposicion = value; RaisePropertyChanged("DisposicionName"); }
         }
 
         public bool? Active
@@ -356,11 +341,6 @@ namespace EdlDRO
         {
             get { return _formafarmaceutica; }
             set { _formafarmaceutica = value; RaisePropertyChanged("FormaFarmaceutica"); }
-        }
-        public string FormaName
-        {
-            get { return _formafarmaceutica; }
-            set { _formafarmaceutica = value; RaisePropertyChanged("FormaName"); }
         }
         public int Unidades
         {

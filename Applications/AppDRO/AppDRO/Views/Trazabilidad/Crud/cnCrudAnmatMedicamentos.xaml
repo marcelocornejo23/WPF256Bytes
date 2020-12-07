@@ -71,15 +71,19 @@
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <dro:ccCboAnmatLaboratorios Grid.Row="5" x:Name="Gln" 
             Key="Laboratorio:" cntTabOrder="5" 
-            valBinding="true" valWidth="270"
+            cboSelectedValuePath="IdStr" cboDisplayMemberPath="Name"
+            cboEntityName="Laboratorio"
+            valBinding="true" valWidth="270" cboIsPreLoaded="False"
             cntIsGridQuery="true" valQueryWidth="150"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboAnmatFormasFarmaceuticas Grid.Row="6" x:Name="FormaID" 
-            Key="Forma:" cntTabOrder="5" cboIsPreLoaded="True"
+            Key="Forma:" cntTabOrder="5" cboIsPreLoaded="False"
+            cboEntityName="FormaFarmaceutica"
             valBinding="true" valWidth="270" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboAnmatDisposiciones Grid.Row="7" x:Name="DisposicionID" 
-            Key="Disposicion:" cntTabOrder="5" 
+            Key="Disposicion:" cntTabOrder="5" cboIsPreLoaded="False"
+            cboEntityName="Disposicion"
             valBinding="true" valWidth="270"
             Style="{DynamicResource LbvComboBoxStyle}"/>
 

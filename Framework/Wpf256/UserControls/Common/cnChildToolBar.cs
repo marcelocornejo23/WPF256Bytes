@@ -356,11 +356,13 @@ namespace Wpf256
                         string classname = ctr.GetType().ToString();
                         if (classname.ToLower().Contains("cccbo"))
                         {
+                            string cboEntityName = "";
                             if (ctr is CustomControls.ccLblComboMul)
                             {
                                 CustomControls.ccLblComboMul cbo = (CustomControls.ccLblComboMul)ctr;
                                 if (!String.IsNullOrEmpty(cbo.ValQuery))
                                 {
+                                    cboEntityName = cbo.cboEntityName;
                                     ComboMulQuery(cbo.ValQuery.Substring(0, 1), cbo);
                                     ComboMulQuery(cbo.ValQuery.Substring(1, 1), cbo);
                                     ComboMulQuery(cbo.ValQuery.Substring(2, 1), cbo);
@@ -368,7 +370,15 @@ namespace Wpf256
                                     AddColumn = false;
                                 }
                             }
-                            obj.name = ctr.Name.Replace("ID", "Name");
+                            else
+                            {
+                                if (ctr is CustomControls.ccLblComboBox)
+                                {
+                                    CustomControls.ccLblComboBox cbo = (CustomControls.ccLblComboBox)ctr;
+                                    cboEntityName = cbo.cboEntityName;
+                                }
+                            }
+                            obj.name = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctr.Name.Replace("ID", "Name");
                         }
                         else obj.name = ctr.Name;
                         if (AddColumn)
@@ -395,26 +405,27 @@ namespace Wpf256
             int colOrder = cbo.cntTabOrder;
             double cntValWidth = cbo.valQueryWidth == 0 ? cbo.valWidth : cbo.valQueryWidth;
             string classname = cbo.GetType().ToString();
+            string entityname = !String.IsNullOrEmpty(cbo.cboEntityName) ? cbo.cboEntityName : cbo.Name.Replace("ID", "Name");
             switch (valQuery)
             {
                 case "0":
                     colHeader = cbo.col0Header;
-                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value0Path.ToLower() ? cntValWidth : cbo.valWidth;
+                    colWidth = entityname.ToLower() == cbo.value0Path.ToLower() ? cntValWidth : cbo.valWidth;
                     colName = cbo.value0Path;
                     break;
                 case "1":
                     colHeader = cbo.col1Header;
-                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value1Path.ToLower() ? cntValWidth : cbo.val1Width;
+                    colWidth = entityname.ToLower() == cbo.value1Path.ToLower() ? cntValWidth : cbo.val1Width;
                     colName = cbo.value1Path;
                     break;
                 case "2":
                     colHeader = cbo.col2Header;
-                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value2Path.ToLower() ? cntValWidth : cbo.val2Width;
+                    colWidth = entityname.ToLower() == cbo.value2Path.ToLower() ? cntValWidth : cbo.val2Width;
                     colName = cbo.value2Path;
                     break;
                 case "3":
                     colHeader = cbo.col3Header;
-                    colWidth = cbo.Name.Replace("ID", "Name").ToLower() == cbo.value3Path.ToLower() ? cntValWidth : cbo.val3Width;
+                    colWidth = entityname.ToLower() == cbo.value3Path.ToLower() ? cntValWidth : cbo.val3Width;
                     colName = cbo.value3Path;
                     break;
             }

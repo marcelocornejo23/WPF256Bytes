@@ -28,6 +28,7 @@ namespace Wpf256.CustomControls
         private ccLblBase cnParent;
         public string cboSelectedValuePath = "";
         public string cboDisplayMemberPath = "";
+        public string cboEntityName = "";
         public bool IsPreLoaded = true;
         public string StringCollection = "";
         public bool IsEnabledDoubleClickClearText = true;
@@ -166,7 +167,7 @@ namespace Wpf256.CustomControls
                             //MODIFICADO
                             if (Items.Count == 0)
                             {
-                                string entityname = ctrlName.Replace("ID", "Name");
+                                string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                                 //MODIFICADO
                                 //string valuename = InpcHelper.GetValueProperty(ucForm._oEntContext, entityname);
                                 string valuename = InpcHelper.GetValueProperty(objDataContext, entityname);
@@ -908,7 +909,7 @@ namespace Wpf256.CustomControls
                     {
                         if (!IsPreLoaded & _ucParent._oEntCollection.Count > _ucParent.IndexQ & !IsTargetUpdateByID)
                         {
-                            string entityname = ctrlName.Replace("ID", "Name");
+                            string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                             string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
                             TargetUpdateByName(id, valuename);
                         }
@@ -974,7 +975,7 @@ namespace Wpf256.CustomControls
                             {
                                 if (!IsPreLoaded & !IsTargetUpdateByID)
                                 {
-                                    string entityname = ctrlName.Replace("ID", "Name");
+                                    string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                                     //MODIFICADO
                                     //string valuename = InpcHelper.GetValueProperty(_ucPopup._oEntContext, entityname);
                                     string valuename = InpcHelper.GetValueProperty(objDataContext, entityname);
@@ -1033,7 +1034,8 @@ namespace Wpf256.CustomControls
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
-                        IdInt = Convert.ToInt32(id),
+                        IdInt = id.Length > 10 ? 0 : Convert.ToInt32(id),   //evita el error de convertir un numero mayor de 2.147.483.647, limite de Int32
+                        IdStr = id,
                         Name = valuename,
                     });
                 }
@@ -1414,7 +1416,7 @@ namespace Wpf256.CustomControls
                             RaiseValueChanged = false;
                             Items.Add(oEnt);
                             SetSelectedItems(Items.Count - 1);
-                            string entityname = ctrlName.Replace("ID", "Name");
+                            string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                             string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
                             Text = valuename;
                             RaiseValueChanged = true;
@@ -1428,7 +1430,7 @@ namespace Wpf256.CustomControls
                     {
                         if (_ucParent._oEntCollection.Count > _ucParent.IndexQ & !IsTargetUpdateByID)
                         {
-                            string entityname = ctrlName.Replace("ID", "Name");
+                            string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                             string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
                             string value0 = "";
                             string value1 = "";
@@ -1504,7 +1506,7 @@ namespace Wpf256.CustomControls
                             idPreview = id;
                             if (id != "0" & id != "" & !IsTargetUpdateByID)
                             {
-                                string entityname = ctrlName.Replace("ID", "Name");
+                                string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                                 string valuename = InpcHelper.GetValueProperty(_ucPopup._oEntContext, entityname);
                                 string value0 = "";
                                 string value1 = "";
