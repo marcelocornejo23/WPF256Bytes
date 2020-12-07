@@ -237,41 +237,6 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [snt].[uspActCrudAnmatMedicamentos] 
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@Active bit,@Enabled bit,@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Update [snt].[AnmatMedicamentos]
-			Set Active=case when @Active is null then Active else @Active end,
-			UpdUser=@UserLog,UpdDate=getdate() 
-			From [snt].[AnmatMedicamentos]
-			Where GTIN In (Select GTIN From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (GTIN char(14)))
-		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		IF @@trancount > 0 ROLLBACK TRANSACTION
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
 Create Or Alter Procedure [snt].[uspGetCrudMonodrogasMed] 
 (
 	@GTIN char(14),@UserLog varchar(20)

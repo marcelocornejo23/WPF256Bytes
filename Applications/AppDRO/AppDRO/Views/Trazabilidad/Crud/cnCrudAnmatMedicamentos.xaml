@@ -11,7 +11,7 @@
              cntPrimaryKey="GTIN"
              cntQueryOrder="Descripcion"
              cntAllowBtnDelete="False" cntAllowBtnNew="False" cntAllowBtnEdit="False"
-             cntAllowBtnState="True" cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"
+             cntAllowBtnState="False" cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
