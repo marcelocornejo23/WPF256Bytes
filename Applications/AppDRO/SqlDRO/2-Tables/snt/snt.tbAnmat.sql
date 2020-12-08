@@ -101,23 +101,6 @@ CREATE TABLE [snt].[AnmatMedicamentos](
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
-	WHERE TABLE_NAME = 'AnmatTiposAgentes' AND TABLE_SCHEMA = 'snt')
-    DROP TABLE  [snt].[AnmatTiposAgentes]
-GO
-CREATE TABLE [snt].[AnmatTiposAgentes](
-	[TipoAgenteID] [int] NOT NULL,
-	[Nombre] [nvarchar](30) NOT NULL,
-	[UpdUser] [dbo].[CreUser],
-	[UpdDate] [dbo].[CreDate],
- CONSTRAINT [PK_snt.AnmatTiposAgentes] PRIMARY KEY CLUSTERED 
-([TipoAgenteID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-
-
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatProvincias' AND TABLE_SCHEMA = 'snt')
     DROP TABLE  [snt].[AnmatProvincias]
 GO
@@ -233,6 +216,7 @@ CREATE TABLE [snt].[AnmatTransaccionesNoConfirmadas](
 ) ON [PRIMARY]
 GO
 
+
 Create Or Alter Trigger [snt].[fiAnmatAgentes] On [snt].[AnmatAgentes] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
@@ -245,6 +229,11 @@ Begin
 				Left Outer Join [snt].[Agents] b On i.Gln=b.Gln
 				Where b.GLN is not null) z
 			Where y.GLN=z.GLN
+		Update [snt].[Agents]
+			Set ATypeID=z.ATypeID
+			From [snt].[Agents] y,
+			(Select Gln,ATypeID From Inserted) z
+			Where y.Gln=z.Gln
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -284,6 +273,11 @@ Begin
 				Left Outer Join [gen].[Provinces] d On rtrim(c.Nombre)=rtrim(d.Name)
 				Left Outer Join [snt].[Agents] z On i.GLN=z.GLN
 				Where i.Agente=1 and z.AgentID is null
+		Update [snt].[Agents]
+			Set ATypeID=z.ATypeID
+			From [snt].[Agents] y,
+			(Select Gln,ATypeID From Inserted) z
+			Where y.Gln=z.Gln and y.ATypeID<>z.ATypeID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -293,4 +287,6 @@ Begin
 	End Catch
 End
 GO
+
+
 

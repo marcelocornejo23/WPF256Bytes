@@ -5,7 +5,7 @@ GO
 
 
 CREATE TABLE [snt].[AgentTypes](
-	[ATypeID] [snt].[ATypeID] IDENTITY(1,1) NOT NULL,
+	[ATypeID] [snt].[ATypeID] NOT NULL,
 	[Name] [varchar](50) NOT NULL,
 	[Compras] [bit] NOT NULL DEFAULT(0),
 	[Ventas] [bit] NOT NULL DEFAULT(0),
@@ -33,11 +33,4 @@ ALTER TABLE [snt].[AgentTypes] ADD CONSTRAINT [DF_AgentTypes_rowguid]
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-Update snt.AgentTypes
-	Set Compras=case when ATypeID in (2,5,6,7) then 1 else 0 end,
-		Ventas=case when ATypeID in (3,4,8,9) then 1 else 0 end
-GO
 
---Select * From snt.AgentTypes
---order by case when compras=1 then 1 when ventas=1 then 2 else 3 end
---GO

@@ -13,16 +13,12 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [snt].[AnmatTiposAgentes]
-				(TipoAgenteID,Nombre)
-				Select Distinct id_tipo_agente,nombre_tipo_agente
-					From OpenXml (@iDoc,@XmlPath,2)
-					With (id_tipo_agente int,nombre_tipo_agente varchar(250))
 			Insert Into [snt].[AgentTypes]
-				(Name) Select Distinct x.nombre_tipo_agente
+				(ATypeID,Name)
+				Select Distinct x.id_tipo_agente,x.nombre_tipo_agente
 					From OpenXml (@iDoc,@XmlPath,2)
-					With (nombre_tipo_agente nvarchar(250)) x
-					Left Outer Join [snt].[AgentTypes] z On upper(x.nombre_tipo_agente)=rtrim(z.name)
+					With (id_tipo_agente int,nombre_tipo_agente varchar(50)) x
+					Left Outer Join [snt].[AgentTypes] z On x.id_tipo_agente=z.ATypeID
 					Where z.ATypeID is null
 			Insert Into [snt].[AnmatProvincias] (ProvinciaID,Nombre)
 				Select Distinct x.id_provincia,

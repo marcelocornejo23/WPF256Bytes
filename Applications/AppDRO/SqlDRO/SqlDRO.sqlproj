@@ -928,4 +928,10 @@
   <ItemGroup>
     <None Include="8-Stored Procedures\snt\snt.spAnmat.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\snt\snt.vAnmat.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\snt\snt.spAnmatWS.sql" />
+  </ItemGroup>
 </Project>
