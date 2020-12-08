@@ -137,7 +137,7 @@ namespace AppDRO
                 pgbBegin(obj.Detail.Count);
                 string XmlCols = Brl256.brHelper.SerializeObjectToXML(obj.Detail);
                 string XmlPath = "ArrayOfAgente/agente";
-                int ProcTypeID = 1;
+                int ProcTypeID = 0;
                 ErrMsg = SntDRO.WsSNTHelper.UpdWebService(ProcTypeID, XmlPath, XmlCols, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)

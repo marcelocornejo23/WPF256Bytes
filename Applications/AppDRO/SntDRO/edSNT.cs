@@ -357,6 +357,7 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
         public DateTime fechamodi
         {
@@ -371,9 +372,10 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
 
-        public bool Active
+        public bool active
         {
             get
             {
@@ -384,6 +386,7 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
         public string Flag
         {
@@ -473,7 +476,9 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
+
         public DateTime fechamodi
         {
             get
@@ -487,7 +492,9 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
+
         public DateTime fechabaja
         {
             get
@@ -501,9 +508,10 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
 
-        public bool Active
+        public bool active
         {
             get
             {
@@ -517,6 +525,7 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
         public string Flag
         {
@@ -590,6 +599,7 @@ namespace SntDRO
                 }
                 return retval;
             }
+            set { }
         }
     }
     #endregion
