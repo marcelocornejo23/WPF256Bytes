@@ -8,7 +8,8 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
-    <Grid x:Name="grdChildProc" 
+
+      <Grid x:Name="grdChildProc" 
         Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -61,11 +62,14 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding razon_social}" Header="DESCRIPCION" Width="447"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding fechaalta, StringFormat=d, ConverterCulture=es-ES}" Header="FECHA ALT" Width="70"
+                <DataGridTextColumn Header="FECHA ALT" Width="70"
+                    Binding="{Binding fechaalta, Converter={StaticResource StringDateConverter}}"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding fechamodi, StringFormat=d, ConverterCulture=es-ES}" Header="FECHA MOD" Width="70"
+                <DataGridTextColumn Header="FECHA MOD" Width="70"
+                    Binding="{Binding fechamodi, Converter={StaticResource StringDateConverter}}"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding fechabaja, StringFormat=d, ConverterCulture=es-ES}" Header="FECHA BAJ" Width="70"
+                <DataGridTextColumn Header="FECHA BAJ" Width="70"
+                    Binding="{Binding fechabaja, Converter={StaticResource StringDateConverter}}"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"
                     Binding="{Binding Flag}" 

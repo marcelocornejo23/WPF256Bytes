@@ -21,12 +21,20 @@ namespace AppDRO
 {
     public partial class cnRegsWebSntGln : Wpf256.cnRegs
     {
+        private EdlDRO.rgAnmatAgentes obj;
         public cnRegsWebSntGln()
         {
             _oEntContext = new EdlDRO.rgAnmatAgentes();
             InitializeComponent();
-            EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
+            Loaded += OnLoaded;
         }
+
+        #region Loaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
+        }
+        #endregion
 
         #region Init
         public override void Init()
@@ -34,7 +42,6 @@ namespace AppDRO
             try
             {
                 dtgDetail.ItemsSource = "";
-                EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
                 obj.SumQtyReg = 0;
                 obj.Detail.Clear();
                 dtgDetail.ItemsSource = obj.Detail;
@@ -62,7 +69,6 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
             if (string.IsNullOrEmpty(obj.Gln) & string.IsNullOrEmpty(obj.Cuit) &
                 string.IsNullOrEmpty(obj.Descripcion) & obj.ProvinciaID == 0 & obj.LocalidadID == 0)
             {
@@ -120,7 +126,6 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
             if (obj.Detail.Count == 0)
                 RetVal = "NO SE OBTUVIERON DATOS";
             return RetVal;
@@ -133,7 +138,6 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
                 pgbBegin(obj.Detail.Count);
                 string XmlCols = Brl256.brHelper.SerializeObjectToXML(obj.Detail);
                 string XmlPath = "ArrayOfAgente/agente";
