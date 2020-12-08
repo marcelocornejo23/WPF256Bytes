@@ -86,8 +86,8 @@ CREATE TABLE [snt].[AnmatMedicamentos](
 	[DisposicionID] [int] NOT NULL,
 	[FormaID] [int] NOT NULL,
 	[Unidades] [int] NOT NULL,
-	[FechaAlta] [nvarchar](250) NOT NULL,
-	[FechaModi] [nvarchar](250) NOT NULL,
+	[FechaAlta] [date] NULL,
+	[FechaModi] [date] NULL,
 	[Active] [bit] NOT NULL DEFAULT(1),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
@@ -137,40 +137,6 @@ CREATE TABLE [snt].[AnmatLocalidades](
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
-	WHERE TABLE_NAME = 'AnmatAgentes' AND TABLE_SCHEMA = 'snt')
-    DROP TABLE  [snt].[AnmatAgentes]
-GO
-CREATE TABLE [snt].[AnmatAgentes](
-	[GLN] [snt].[GLN] NOT NULL,
-	[Nombre] [nvarchar](250) NOT NULL,
-	[ATypeID] [snt].[ATypeID] NOT NULL,
-	[Cuit] [acc].[Cuit] NOT NULL,
-	[LocalidadID] [int] NOT NULL,
-	[ProvinciaID] [int] NOT NULL,
-	[Direccion] [nvarchar](250) NOT NULL,
-	[Numero] [nvarchar](250) NOT NULL,
-	[EntreCalle1] [nvarchar](250) NOT NULL,
-	[EntreCalle2] [nvarchar](250) NOT NULL,
-	[CodigoPostal] [nvarchar](250) NOT NULL,
-	[Telefono] [nvarchar](250) NOT NULL,
-	[Email] [nvarchar](250) NOT NULL,
-	[FechaAlta] [nvarchar](250) NOT NULL,
-	[FechaModi] [nvarchar](250) NOT NULL,
-	[FechaBaja] [nvarchar](250) NOT NULL,
-	[Active] [bit] NOT NULL DEFAULT(1),
-	[Agente] [bit] NOT NULL DEFAULT(0),
-	[UpdUser] [dbo].[UpdUser],
-	[UpdDate] [dbo].[UpdDate],
-	[CreUser] [dbo].[CreUser],
-	[CreDate] [dbo].[CreDate],
- CONSTRAINT [PK_snt.AnmatAgentes] PRIMARY KEY CLUSTERED 
-([GLN] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatStock' AND TABLE_SCHEMA = 'snt')
     DROP TABLE  [snt].[AnmatStock]
 GO
@@ -201,7 +167,7 @@ CREATE TABLE [snt].[AnmatTransaccionesNoConfirmadas](
 	[NumeroSerial] [varchar](20) NOT NULL,
 	[Vencimiento] [nvarchar](250) NOT NULL,
 	[Lote] [nvarchar](250) NOT NULL,
-	[FechaTransaccion] [nvarchar](250) NOT NULL,
+	[FechaTransaccion] [DateTime] NOT NULL,
 	[id_evento] [nvarchar](250) NOT NULL,
 	[d_evento] [nvarchar](250) NOT NULL,
 	[f_evento] [nvarchar](250) NOT NULL,
@@ -216,6 +182,39 @@ CREATE TABLE [snt].[AnmatTransaccionesNoConfirmadas](
 ) ON [PRIMARY]
 GO
 
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatAgentes' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatAgentes]
+GO
+CREATE TABLE [snt].[AnmatAgentes](
+	[GLN] [snt].[GLN] NOT NULL,
+	[Nombre] [nvarchar](250) NOT NULL,
+	[ATypeID] [snt].[ATypeID] NOT NULL,
+	[Cuit] [acc].[Cuit] NOT NULL,
+	[LocalidadID] [int] NOT NULL,
+	[ProvinciaID] [int] NOT NULL,
+	[Direccion] [nvarchar](250) NOT NULL,
+	[Numero] [nvarchar](250) NOT NULL,
+	[EntreCalle1] [nvarchar](250) NOT NULL,
+	[EntreCalle2] [nvarchar](250) NOT NULL,
+	[CodigoPostal] [nvarchar](250) NOT NULL,
+	[Telefono] [nvarchar](250) NOT NULL,
+	[Email] [nvarchar](250) NOT NULL,
+	[FechaAlta] [date] NULL,
+	[FechaModi] [date] NULL,
+	[FechaBaja] [date] NULL,
+	[Active] [bit] NOT NULL DEFAULT(1),
+	[Agente] [bit] NOT NULL DEFAULT(0),
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatAgentes] PRIMARY KEY CLUSTERED 
+([GLN] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
 
 Create Or Alter Trigger [snt].[fiAnmatAgentes] On [snt].[AnmatAgentes] For Insert As
 Begin
@@ -230,9 +229,10 @@ Begin
 				Where b.GLN is not null) z
 			Where y.GLN=z.GLN
 		Update [snt].[Agents]
-			Set ATypeID=z.ATypeID
+			Set ATypeID=z.ATypeID,SNTDateAlta=z.FechaAlta,
+				SNTDateModi=z.FechaModi,SNTDateBaja=z.FechaBaja
 			From [snt].[Agents] y,
-			(Select Gln,ATypeID From Inserted) z
+			(Select Gln,ATypeID,FechaAlta,FechaModi,FechaBaja From Inserted) z
 			Where y.Gln=z.Gln
 	End Try
 	Begin Catch
@@ -274,10 +274,11 @@ Begin
 				Left Outer Join [snt].[Agents] z On i.GLN=z.GLN
 				Where i.Agente=1 and z.AgentID is null
 		Update [snt].[Agents]
-			Set ATypeID=z.ATypeID
+			Set ATypeID=z.ATypeID,SNTDateAlta=z.FechaAlta,
+				SNTDateModi=z.FechaModi,SNTDateBaja=z.FechaBaja
 			From [snt].[Agents] y,
-			(Select Gln,ATypeID From Inserted) z
-			Where y.Gln=z.Gln and y.ATypeID<>z.ATypeID
+			(Select Gln,ATypeID,FechaAlta,FechaModi,FechaBaja From Inserted) z
+			Where y.Gln=z.Gln
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

@@ -41,6 +41,12 @@
         <dro:ccCboAnmatLocalidades Grid.Row="1" x:Name="LocalidadID" 
             valBinding="true" cntMargin="300,0,0,0"   
             Style="{DynamicResource sntLocalidadesStyle}"/>
+        <cc:ccLblTotBlock Grid.Row="1" x:Name="SumQtyReg" 
+            Key="REGISTROS" valWidth="70"
+            lblBackground="Black" lblForeground="White"
+            txtStringFormatDisabled="########"  
+            cntMargin="1008,5,10,0" valBinding="True"
+            Style="{DynamicResource LbtTextBlockStyle}"/>        
 
         <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="2" Margin="10,10,10,0"
             Width="1070" Height="480" CanUserAddRows="False" IsReadOnly="True"
@@ -55,11 +61,11 @@
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding razon_social}" Header="DESCRIPCION" Width="447"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding fecha_alta}" Header="FECHA ALT" Width="70"
+                <DataGridTextColumn Binding="{Binding fechaalta, StringFormat=d, ConverterCulture=es-ES}" Header="FECHA ALT" Width="70"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding fecha_ult_modificacion}" Header="FECHA MOD" Width="70"
+                <DataGridTextColumn Binding="{Binding fechamodi, StringFormat=d, ConverterCulture=es-ES}" Header="FECHA MOD" Width="70"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding fecha_baja}" Header="FECHA BAJ" Width="70"
+                <DataGridTextColumn Binding="{Binding fechabaja, StringFormat=d, ConverterCulture=es-ES}" Header="FECHA BAJ" Width="70"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"
                     Binding="{Binding Flag}" 
@@ -80,16 +86,10 @@
                         <TextBlock Grid.Row="1" Text="{Binding nombre_provincia}" Margin="445,0,0,0" />
                         <TextBlock Grid.Row="1" Text="EMAIL:" Margin="600,0,0,0"/>
                         <TextBlock Grid.Row="1" Text="{Binding email}" Margin="640,0,0,0" />
-                        <TextBlock Grid.Row="1" Text="TELEFONO:" Margin="830,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding telefono}" Margin="890,0,0,0" />                        
                         <TextBlock Grid.Row="2" Text="DIRECCION:" Margin="15,0,0,0"/>
-                        <TextBlock Grid.Row="2" Text="{Binding direccion}" Margin="80,0,0,0" />
-                        <TextBlock Grid.Row="2" Text="NUMERO:" Margin="390,0,0,0"/>
-                        <TextBlock Grid.Row="2" Text="{Binding numero}" Margin="445,0,0,0" />
-                        <TextBlock Grid.Row="2" Text="ENTRE CALLES:" Margin="600,0,0,0"/>
-                        <TextBlock Grid.Row="2" Text="{Binding entre_calle_1}" Margin="680,0,0,0" />
-                        <TextBlock Grid.Row="2" Text="{Binding entre_calle_2}" Margin="820,0,0,0" />
-
+                        <TextBlock Grid.Row="2" Text="{Binding domicilio}" Margin="80,0,0,0" />
+                        <TextBlock Grid.Row="2" Text="TELEFONO:" Margin="580,0,0,0"/>
+                        <TextBlock Grid.Row="2" Text="{Binding telefono}" Margin="640,0,0,0" />
                     </Grid>                    
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>

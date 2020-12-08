@@ -83,18 +83,18 @@
         <cc:ccLblMaskedTextBox Grid.Row="7" x:Name="CodigoPostal" 
             cntMargin="345,0,10,0" valBinding="true" 
             Style="{DynamicResource genPostalCode2Style}"/>
-        <cc:ccLblTextBox Grid.Row="8" x:Name="FechaAlta" 
-            Key="Fecha Alta:" valWidth="70"
-            valBinding="true" 
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="8" x:Name="FechaModi" 
-            Key="Modificacion:" lblWidth="80" valWidth="70"
-            valBinding="true" cntMargin="165,0,0,0"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="8" x:Name="FechaBaja" 
-            Key="Baja:" lblWidth="40" valWidth="70"
-            valBinding="true" cntMargin="310,0,0,0"
-            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <cc:ccLblDatePicker Grid.Row="8" x:Name="FechaAlta" 
+            Key="Fecha Alta:" valBinding="True" 
+            lblWidth="100"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="8" x:Name="FechaModi" 
+            Key="Mod:" valBinding="True" 
+            lblWidth="30" cntMargin="200,0,0,0"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="8" x:Name="FechaBaja" 
+            Key="Baja:" valBinding="True" 
+            lblWidth="40" cntMargin="305,0,0,0"
+            Style="{DynamicResource wpfDateStyle}"/>        
         <cc:ccLblTextBox Grid.Row="9" x:Name="Email" 
             valBinding="true" 
             Style="{DynamicResource genEmailStyle}"/>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -229,7 +230,7 @@ namespace SntDRO
         public string ErrMsg
         {
             get { return _errmsg; }
-            set { _errmsg = value; RaisePropertyChanged("ErrMsg");}
+            set { _errmsg = value; RaisePropertyChanged("ErrMsg"); }
         }
         public int DocPto
         {
@@ -318,7 +319,7 @@ namespace SntDRO
         [XmlElement("_d_monodroga")]
         public string _d_monodroga { get; set; }
     }
-    public class medicamento
+    public class medicamento : Edl256.dgRow
     {
         [XmlElement("descripcion")]
         public string descripcion { get; set; }
@@ -343,6 +344,59 @@ namespace SntDRO
         public string presentacion { get; set; }
         [XmlElement("unidades")]
         public string unidades { get; set; }
+        public DateTime fechaalta
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(fecha_alta) && fecha_alta.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = fecha_alta.Substring(0, 10);
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+        }
+        public DateTime fechamodi
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(fecha_ult_modificacion) && fecha_ult_modificacion.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = fecha_ult_modificacion.Substring(0, 10);
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+        }
+
+        public bool Active
+        {
+            get
+            {
+                bool retval = true;
+                if (!String.IsNullOrEmpty(disposicion_trazabilidad) && disposicion_trazabilidad.ToUpper() == "FUERA DE DISPOSICION")
+                {
+                    retval = false;
+                }
+                return retval;
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (!String.IsNullOrEmpty(disposicion_trazabilidad) && disposicion_trazabilidad.ToUpper() == "FUERA DE DISPOSICION")
+                {
+                    retval = "gray";
+                }
+                return retval;
+            }
+        }
     }
     #endregion
 
@@ -353,7 +407,7 @@ namespace SntDRO
         [XmlElement("agentePlain")]
         public List<agente> agentes { get; set; }
     }
-    public class agente: Edl256.dgRow
+    public class agente : Edl256.dgRow
     {
         [XmlElement("codigo_postal")]
         public string codigo_postal { get; set; }
@@ -394,18 +448,88 @@ namespace SntDRO
         [XmlElement("telefono")]
         public string telefono { get; set; }
 
-        private bool _active=true;
+        public string domicilio
+        {
+            get
+            {
+                string retval = (!String.IsNullOrEmpty(direccion) ? direccion.Trim() + " " : "") +
+                    (!String.IsNullOrEmpty(numero) ? "Nº: " + numero.Trim() + " " : "") +
+                    (!String.IsNullOrEmpty(entre_calle_1) ? "Entre Calles: " + entre_calle_1.Trim() + "" : "") +
+                    (!String.IsNullOrEmpty(entre_calle_2) ? " y " + entre_calle_2.Trim() + "" : "");
+                return retval;
+            }
+        }
+
+        public DateTime fechaalta
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(fecha_alta) && fecha_alta.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = fecha_alta.Substring(0, 10);
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+        }
+        public DateTime fechamodi
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(fecha_ult_modificacion) && fecha_ult_modificacion.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = fecha_ult_modificacion.Substring(0, 10);
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+        }
+        public DateTime fechabaja
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(fecha_baja) && fecha_baja.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = fecha_baja.Substring(0, 10);
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+        }
+
         public bool Active
         {
-            get { return _active; }
-            set { _active = value; RaisePropertyChanged("Active"); }
+            get
+            {
+                bool retval = true;
+                if (!String.IsNullOrEmpty(fecha_baja) && fecha_baja.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = fecha_baja.Substring(0, 10);
+                    DateTime date = DateTime.Parse(myDate, culture);
+                    if (date <= DateTime.Now) retval = false;
+                }
+                return retval;
+            }
         }
         public string Flag
         {
             get
             {
                 string retval = "";
-                if (_active != true) retval = "gray";
+                if (!String.IsNullOrEmpty(fecha_baja) && fecha_baja.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = fecha_baja.Substring(0, 10);
+                    DateTime date = DateTime.Parse(myDate, culture);
+                    if (date <= DateTime.Now) retval = "gray";
+                }
                 return retval;
             }
         }
@@ -419,7 +543,7 @@ namespace SntDRO
         [XmlElement("transaccionPlainWS")]
         public transacnoconfirmada[] transacnoconfirmadas { get; set; }
     }
-    public class transacnoconfirmada
+    public class transacnoconfirmada : Edl256.dgRow
     {
         [XmlElement("_d_evento")]
         public string _d_evento { get; set; }
@@ -453,6 +577,20 @@ namespace SntDRO
         public string _razon_social_origen { get; set; }
         [XmlElement("_vencimiento")]
         public string _vencimiento { get; set; }
+        public DateTime fechatransaccion
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(_f_transaccion) && _f_transaccion.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = _f_transaccion.Trim();
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+        }
     }
     #endregion
 
@@ -463,7 +601,7 @@ namespace SntDRO
         [XmlElement("consultaStockMedicamentoWS")]
         public stock[] stocks { get; set; }
     }
-    public class stock
+    public class stock : Edl256.dgRow
     {
         [XmlElement("forma")]
         public string forma { get; set; }

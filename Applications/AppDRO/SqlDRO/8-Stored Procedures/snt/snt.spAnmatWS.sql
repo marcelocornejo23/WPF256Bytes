@@ -70,40 +70,39 @@ Begin
 				Set Nombre=z.Nombre,ATypeID=z.ATypeID,Cuit=z.Cuit,LocalidadID=z.LocalidadID,
 					Direccion=z.Direccion,Numero=z.Numero,EntreCalle1=z.EntreCalle1,
 					EntreCalle2=z.EntreCalle2,CodigoPostal=z.CodigoPostal,ProvinciaID=z.ProvinciaID,
-					Telefono=z.Telefono,Email=z.Email,FechaAlta=z.FechaAlta,
-					FechaModi=z.FechaModi,FechaBaja=z.FechaBaja,UpdUser=@UserLog,UpdDate=getdate()
+					Telefono=z.Telefono,Email=z.Email,Active=z.Active,
+					FechaAlta=z.FechaAlta,FechaModi=z.FechaModi,FechaBaja=z.FechaBaja,
+					UpdUser=@UserLog,UpdDate=getdate()
 				From [snt].[AnmatAgentes] y,
 				(Select Distinct GLN=gln,Nombre=isnull(razon_social,''),ATypeID=id_tipo_agente,
 					Cuit=cuit,LocalidadID=id_localidad,ProvinciaID=id_provincia,
 					Direccion=isnull(direccion,''),
 					EntreCalle1=isnull(entre_calle_1,''),EntreCalle2=isnull(entre_calle_2,''),
 					Numero=isnull(numero,''),CodigoPostal=isnull(codigo_postal,''),
-					Telefono=isnull(telefono,''),Email=isnull(email,''),
-					FechaAlta=isnull(fecha_alta,''),FechaBaja='',
-					FechaModi=isnull(fecha_ult_modificacion,'')
+					Telefono=isnull(telefono,''),Email=isnull(email,''),Active=active,
+					FechaAlta=fechaalta,FechaBaja=fechabaja,FechaModi=fechamodi
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (codigo_postal nvarchar(250),cuit nvarchar(250),id_tipo_agente int,
 						direccion nvarchar(250),email nvarchar(250),id_provincia int,
 						entre_calle_1 nvarchar(250),entre_calle_2 nvarchar(250),
-						fecha_alta nvarchar(250),fecha_ult_modificacion nvarchar(250),
+						fechaalta datetime,fechamodi datetime,fechabaja datetime,active bit,
 						gln nvarchar(250),id_localidad int,nombre_tipo_agente nvarchar(250),
 						numero nvarchar(250),razon_social nvarchar(250),telefono nvarchar(250))) z
 				Where y.GLN=z.GLN
 			Insert Into [snt].[AnmatAgentes]
 				(GLN,Nombre,ATypeID,Cuit,LocalidadID,ProvinciaID,Direccion,EntreCalle1,EntreCalle2,
-					Numero,CodigoPostal,Telefono,Email,FechaAlta,FechaBaja,FechaModi,CreUser)
+					Numero,CodigoPostal,Telefono,Email,Active,FechaAlta,FechaBaja,FechaModi,CreUser)
 				Select Distinct GLN=x.gln,Nombre=isnull(x.razon_social,''),ATypeID=x.id_tipo_agente,
 					Cuit=x.cuit,LocalidadID=x.id_localidad,x.id_provincia,Direccion=isnull(x.direccion,''),
 					EntreCalle1=isnull(x.entre_calle_1,''),EntreCalle2=isnull(x.entre_calle_2,''),
 					Numero=isnull(x.numero,''),CodigoPostal=isnull(x.codigo_postal,''),
-					Telefono=isnull(x.telefono,''),Email=isnull(x.email,''),
-					FechaAlta=isnull(x.fecha_alta,''),FechaBaja='',
-					FechaModi=isnull(x.fecha_ult_modificacion,''),@UserLog
+					Telefono=isnull(x.telefono,''),Email=isnull(x.email,''),Active=x.active,
+					FechaAlta=x.fechaalta,FechaBaja=x.fechabaja,FechaModi=x.fechamodi,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (codigo_postal nvarchar(250),cuit nvarchar(250),id_tipo_agente int,
 						direccion nvarchar(250),email nvarchar(250),id_provincia int,
 						entre_calle_1 nvarchar(250),entre_calle_2 nvarchar(250),
-						fecha_alta nvarchar(250),fecha_ult_modificacion nvarchar(250),
+						fechaalta datetime,fechamodi datetime,fechabaja datetime,active bit,
 						gln nvarchar(250),id_localidad int,nombre_tipo_agente nvarchar(250),
 						numero nvarchar(250),razon_social nvarchar(250),telefono nvarchar(250)) x
 					Left Outer Join [snt].[AnmatAgentes] z On x.gln=z.GLN
@@ -209,14 +208,14 @@ Begin
 					GLNDestino=x._gln_destino,RazonSocialDestino=x._razon_social_destino,
 					GTIN=x._gtin,NumeroSerial=x._numero_serial,
 					Vencimiento=isnull(x._vencimiento,''),Lote=isnull(x._lote,''),
-					FechaTransaccion=isnull(x._f_transaccion,''),
+					FechaTransaccion=x.fechatransaccion,
 					id_evento=isnull(x._id_evento,''),d_evento=isnull(x._d_evento,''),
 					f_evento=isnull(x._f_evento,''),
 					n_remito=isnull(x._n_remito,''),
 					n_factura=isnull(x._n_factura,''),@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (_d_evento nvarchar(250),_f_evento nvarchar(250),
-						_f_transaccion nvarchar(250),_gln_destino char(14),
+						fechatransaccion datetime,_gln_destino char(14),
 						_gln_origen char(14),_gtin char(14),_id_evento nvarchar(250),
 						_id_transaccion bigint,_id_transaccion_global bigint,
 						_lote nvarchar(250),_n_remito nvarchar(250),_n_factura nvarchar(250),
@@ -288,16 +287,15 @@ Begin
 			Update [snt].[AnmatMedicamentos]
 				Set Descripcion=z.Descripcion,Presentacion=z.Presentacion,GLN=z.GLN,
 					DisposicionID=z.DisposicionID,FormaID=z.FormaID,Unidades=z.Unidades,
-					FechaAlta=z.FechaAlta,FechaModi=z.FechaModi,
-					Active=case when z.DisposicionID=1 then 0 else 1 end,
+					FechaAlta=z.FechaAlta,FechaModi=z.FechaModi,Active=z.Active,
 					UpdUser=@UserLog,UpdDate=getdate()
 				From [snt].[AnmatMedicamentos] y,
 				(Select GTIN=x.gtin,Descripcion=isnull(x.descripcion,''),Presentacion=isnull(x.presentacion,''),
 					GLN=x.gln,DisposicionID=isnull(a.DisposicionID,0),FormaID=isnull(b.FormaID,0),Unidades=x.unidades,
-					FechaAlta=isnull(x.fecha_alta,''),FechaModi=isnull(x.fecha_ult_modificacion,'')
+					FechaAlta=x.fechaalta,FechaModi=x.fechamodi,Active=x.active
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (descripcion nvarchar(250),disposicion_trazabilidad nvarchar(250),
-						fecha_alta nvarchar(250),fecha_ult_modificacion nvarchar(250),
+						fechaalta datetime,fechamodi datetime,active bit,
 						forma nvarchar(250),gln char(13),gtin char(14),presentacion nvarchar(250),unidades int) x
 					Left Outer Join [snt].[AnmatDisposiciones] a On upper(isnull(x.disposicion_trazabilidad,''))=a.Descripcion
 					Left Outer Join [snt].[AnmatFormasFarmaceutica] b On upper(isnull(x.forma,''))=b.Descripcion) z
@@ -306,11 +304,10 @@ Begin
 				(GTIN,Descripcion,Presentacion,GLN,DisposicionID,FormaID,Unidades,FechaAlta,FechaModi,Active,CreUser)
 				Select Distinct GTIN=x.gtin,Descripcion=isnull(x.descripcion,''),Presentacion=isnull(x.presentacion,''),
 					GLN=x.gln,DisposicionID=isnull(a.DisposicionID,0),FormaID=isnull(b.FormaID,0),Unidades=x.unidades,
-					FechaAlta=isnull(x.fecha_alta,''),FechaModi=isnull(x.fecha_ult_modificacion,''),
-					Active=case when isnull(a.DisposicionID,0)=1 then 0 else 1 end,@UserLog
+					FechaAlta=x.fechaalta,FechaModi=x.fechamodi,Active=x.active,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)
 					With (descripcion nvarchar(250),disposicion_trazabilidad nvarchar(250),
-						fecha_alta nvarchar(250),fecha_ult_modificacion nvarchar(250),
+						fechaalta datetime,fechamodi datetime,fechabaja datetime,active bit,
 						forma nvarchar(250),gln char(13),gtin char(14),presentacion nvarchar(250),unidades int) x
 					Left Outer Join [snt].[AnmatDisposiciones] a On upper(isnull(x.disposicion_trazabilidad,''))=a.Descripcion
 					Left Outer Join [snt].[AnmatFormasFarmaceutica] b On upper(isnull(x.forma,''))=b.Descripcion

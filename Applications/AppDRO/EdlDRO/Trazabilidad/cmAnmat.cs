@@ -110,9 +110,9 @@ namespace EdlDRO
         private string _entrecalle2;
         private string _email;
         private string _telefono;
-        private string _fechaalta;
-        private string _fechabaja;
-        private string _fechamodi;
+        private DateTime _fechaalta;
+        private DateTime _fechabaja;
+        private DateTime _fechamodi;
         #endregion
 
         #region Properties
@@ -224,17 +224,17 @@ namespace EdlDRO
             get { return _numero; }
             set { _numero = value; RaisePropertyChanged("Numero"); }
         }
-        public string FechaAlta
+        public DateTime FechaAlta
         {
             get { return _fechaalta; }
             set { _fechaalta = value; RaisePropertyChanged("FechaAlta"); }
         }
-        public string FechaBaja
+        public DateTime FechaBaja
         {
             get { return _fechabaja; }
             set { _fechabaja = value; RaisePropertyChanged("FechaBaja"); }
         }
-        public string FechaModi
+        public DateTime FechaModi
         {
             get { return _fechamodi; }
             set { _fechamodi = value; RaisePropertyChanged("FechaModi"); }
@@ -275,8 +275,8 @@ namespace EdlDRO
         private int _unidades;
         private bool? _active;
         private bool? _enabled = true;
-        private string _fechaalta;
-        private string _fechamodi;
+        private DateTime _fechaalta;
+        private DateTime _fechamodi;
         #endregion
 
         #region Properties
@@ -354,12 +354,12 @@ namespace EdlDRO
             get { return _unidades; }
             set { _unidades = value; RaisePropertyChanged("Unidades"); }
         }
-        public string FechaAlta
+        public DateTime FechaAlta
         {
             get { return _fechaalta; }
             set { _fechaalta = value; RaisePropertyChanged("FechaAlta"); }
         }
-        public string FechaModi
+        public DateTime FechaModi
         {
             get { return _fechamodi; }
             set { _fechamodi = value; RaisePropertyChanged("FechaModi"); }
@@ -409,6 +409,7 @@ namespace EdlDRO
         private int _atypeid;
         private int _localidadid;
         private int _provinciaid;
+        private int _sumqtyreg;
         #endregion
 
         #region Properties
@@ -441,6 +442,11 @@ namespace EdlDRO
         {
             get { return _provinciaid; }
             set { _provinciaid = value; RaisePropertyChanged("ProvinciaID"); }
+        }
+        public int SumQtyReg
+        {
+            get { return _sumqtyreg; }
+            set { _sumqtyreg = value; RaisePropertyChanged("SumQtyReg"); }
         }
         #endregion
 

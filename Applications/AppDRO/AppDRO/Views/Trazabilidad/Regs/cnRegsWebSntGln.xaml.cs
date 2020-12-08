@@ -21,8 +21,6 @@ namespace AppDRO
 {
     public partial class cnRegsWebSntGln : Wpf256.cnRegs
     {
-
-        List<SntDRO.dgTransmission> objTrans = new List<SntDRO.dgTransmission>();
         public cnRegsWebSntGln()
         {
             _oEntContext = new EdlDRO.rgAnmatAgentes();
@@ -37,6 +35,7 @@ namespace AppDRO
             {
                 dtgDetail.ItemsSource = "";
                 EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
+                obj.SumQtyReg = 0;
                 obj.Detail.Clear();
                 dtgDetail.ItemsSource = obj.Detail;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
@@ -97,6 +96,7 @@ namespace AppDRO
                     obj.Detail = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(obj.Gln, obj.Cuit, obj.Descripcion,
                         obj.ATypeID, obj.ProvinciaID, obj.LocalidadID, Wpf256.bcApplication._UserLog);
                     dtgDetail.ItemsSource = obj.Detail;
+                    obj.SumQtyReg = obj.Detail.Count();
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
@@ -147,5 +147,10 @@ namespace AppDRO
             return RetVal;
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
+        }
     }
 }

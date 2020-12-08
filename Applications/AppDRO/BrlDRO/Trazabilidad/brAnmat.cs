@@ -201,9 +201,9 @@ namespace BrlDRO
                     oEntity.CodigoPostal = dr["CodigoPostal"].ToString().Trim();
                     oEntity.Email = dr["Email"].ToString().Trim();
                     oEntity.Telefono = dr["Telefono"].ToString().Trim();
-                    oEntity.FechaAlta = dr["FechaAlta"].ToString().Trim();
-                    oEntity.FechaBaja = dr["FechaBaja"].ToString().Trim();
-                    oEntity.FechaModi = dr["FechaModi"].ToString().Trim();
+                    oEntity.FechaAlta = Bdl256.fnHelper.ConvertToDateTime(dr["FechaAlta"]);
+                    oEntity.FechaModi = Bdl256.fnHelper.ConvertToDateTime(dr["FechaModi"]);
+                    oEntity.FechaBaja = Bdl256.fnHelper.ConvertToDateTime(dr["FechaBaja"]);
                     oEntity.ATypeID = Bdl256.fnHelper.ConvertToInt32(dr["ATypeID"]);
                     oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
@@ -249,8 +249,8 @@ namespace BrlDRO
                     oEntity.FormaID = Bdl256.fnHelper.ConvertToInt32(dr["FormaID"]);
                     oEntity.FormaFarmaceutica = dr["FormaFarmaceutica"].ToString().Trim();
                     oEntity.Unidades = Bdl256.fnHelper.ConvertToInt32(dr["Unidades"]);
-                    oEntity.FechaAlta = dr["FechaAlta"].ToString().Trim();
-                    oEntity.FechaModi = dr["FechaModi"].ToString().Trim();
+                    oEntity.FechaAlta = Bdl256.fnHelper.ConvertToDateTime(dr["FechaAlta"]);
+                    oEntity.FechaModi = Bdl256.fnHelper.ConvertToDateTime(dr["FechaModi"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

@@ -39,13 +39,13 @@
             Style="{DynamicResource proGtinStyle}"/>
         <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
             HorizontalAlignment="Left"
-            cntTabOrder="2"  cntMargin="310,0,10,0"
+            cntTabOrder="2"  cntMargin="335,0,10,0"
             valBinding="True" cntIsGridQuery="true"      
             Style="{DynamicResource wpfActiveStyle}"/>        
         <cc:ccLblTextBox Grid.Row="2" x:Name="Descripcion" 
             Key="Nombre:" cntTabOrder="3" 
             cntIsGridQuery="true" txtMaxLength="50"    
-            valWidth="270" txtCharacterCasing="Upper" 
+            valWidth="295" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
             valBinding="True" 
             valQueryWidth="200"
@@ -53,7 +53,7 @@
         <cc:ccLblTextBox Grid.Row="3" x:Name="Presentacion" 
             Key="Presentacion:" cntTabOrder="4" 
             cntIsGridQuery="true" txtMaxLength="50"    
-            valWidth="270" txtCharacterCasing="Upper" 
+            valWidth="295" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
             valBinding="True" 
             valQueryWidth="150"     
@@ -61,30 +61,30 @@
         <cc:ccLblTextBox Grid.Row="4" x:Name="Unidades" 
             valBinding="true"   
             Style="{DynamicResource proUnitsStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="FechaAlta" 
-            Key="Fecha Alta:" valWidth="70"
-            valBinding="true" cntMargin="95,0,0,0"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="4" x:Name="FechaModi" 
-            Key="Mod:" lblWidth="30" valWidth="70"
-            valBinding="true" cntMargin="270,0,0,0"
-            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="FechaAlta" 
+            Key="Fecha Alta:" valBinding="True" 
+            lblWidth="70" cntMargin="130,0,0,0"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="FechaModi" 
+            Key="Mod:" valBinding="True" 
+            lblWidth="30" cntMargin="290,0,0,0"
+            Style="{DynamicResource wpfDateStyle}"/>        
         <dro:ccCboAnmatLaboratorios Grid.Row="5" x:Name="Gln" 
             Key="Laboratorio:" cntTabOrder="5" 
             cboSelectedValuePath="IdStr" cboDisplayMemberPath="Name"
             cboEntityName="Laboratorio"
-            valBinding="true" valWidth="270" cboIsPreLoaded="False"
+            valBinding="true" valWidth="295" cboIsPreLoaded="False"
             cntIsGridQuery="true" valQueryWidth="150"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboAnmatFormasFarmaceuticas Grid.Row="6" x:Name="FormaID" 
             Key="Forma:" cntTabOrder="5" cboIsPreLoaded="False"
             cboEntityName="FormaFarmaceutica"
-            valBinding="true" valWidth="270" 
+            valBinding="true" valWidth="295" 
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboAnmatDisposiciones Grid.Row="7" x:Name="DisposicionID" 
             Key="Disposicion:" cntTabOrder="5" cboIsPreLoaded="False"
             cboEntityName="Disposicion"
-            valBinding="true" valWidth="270"
+            valBinding="true" valWidth="295"
             Style="{DynamicResource LbvComboBoxStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgMonodrogas" Grid.Row="8" Margin="10,10,10,10" 
