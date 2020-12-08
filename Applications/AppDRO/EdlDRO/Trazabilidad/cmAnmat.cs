@@ -20,7 +20,7 @@ namespace EdlDRO
         public string Nombre { get; set; }
         public string CodigoPostal { get; set; }
         public string ProvCode { get; set; }
-        public string ProvinceName { get; set; }
+        public string Provincia { get; set; }
     }
     #endregion
 
@@ -102,7 +102,7 @@ namespace EdlDRO
         private int _localidadid;
         private string _codigopostal;
         private string _provcode;
-        private string _provincename;
+        private string _provincia;
         private string _localidad;
         private string _direccion;
         private string _numero;
@@ -194,10 +194,10 @@ namespace EdlDRO
             set { _provcode = value; RaisePropertyChanged("ProvCode"); }
         }
 
-        public string ProvinceName
+        public string Provincia
         {
-            get { return _provincename; }
-            set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
+            get { return _provincia; }
+            set { _provincia = value; RaisePropertyChanged("Provincia"); }
         }
         public string Email
         {

@@ -304,5 +304,41 @@ namespace SntDRO
             return oEntities;
         }
         #endregion
+
+        #region GetAnmatAgentes
+        public List<agente> GetAnmatAgentes(string Gln, string Cuit, string UserLog)
+        {
+            List<agente> oEntities = new List<agente>();
+            try
+            {
+                daWebService oDal = new daWebService();
+                DataTable dt = oDal.GetAnmatAgentes(Gln, Cuit, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    agente oEntity = new agente();
+                    oEntity.codigo_postal = dr["CodigoPostal"].ToString().Trim();
+                    oEntity.cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.direccion = dr["Direccion"].ToString().Trim();
+                    oEntity.email = dr["Email"].ToString().Trim();
+                    oEntity.entre_calle_1 = dr["EntreCalle1"].ToString().Trim();
+                    oEntity.entre_calle_2 = dr["EntreCalle2"].ToString().Trim();
+                    oEntity.fecha_alta = dr["FechaAlta"].ToString().Trim();
+                    oEntity.fecha_ult_modificacion = dr["FechaModi"].ToString().Trim();
+                    oEntity.fecha_baja = dr["FechaBaja"].ToString().Trim();
+                    oEntity.gln = dr["Gln"].ToString().Trim();
+                    oEntity.telefono = dr["Telefono"].ToString().Trim();
+                    oEntity.id_localidad = dr["LocalidadID"].ToString().Trim();
+                    oEntity.id_provincia = dr["ProvinciaID"].ToString().Trim();
+                    oEntity.id_tipo_agente = dr["ATypeID"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }

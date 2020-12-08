@@ -79,7 +79,7 @@ namespace AppDRO
                                 ValStr0 = oEntity.Nombre,
                                 ValStr1 = oEntity.ProvCode,
                                 ValStr2 = oEntity.CodigoPostal,
-                                ValStr3 = oEntity.ProvinceName,
+                                ValStr3 = oEntity.Provincia,
                             });
                         }
                     }

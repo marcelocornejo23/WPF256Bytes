@@ -394,7 +394,7 @@ namespace SntDRO
         [XmlElement("telefono")]
         public string telefono { get; set; }
 
-        private bool _active;
+        private bool _active=true;
         public bool Active
         {
             get { return _active; }

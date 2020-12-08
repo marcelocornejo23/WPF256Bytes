@@ -1,4 +1,25 @@
-﻿Create Or Alter Procedure [snt].[uspUpdAnmatAgentes]
+﻿Create Or Alter Procedure [snt].[uspGetAnmatAgentes]
+(
+	@Gln char(13),@Cuit char(11),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select * From [snt].[AnmatAgentes]
+			Where (@Gln<>'' or @Cuit<>'')
+				and (@Gln='' or Gln=@Gln)
+				and (@Cuit='' or Cuit=@Cuit)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspUpdAnmatAgentes]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)

@@ -49,7 +49,7 @@ namespace BrlDRO
                     oEntity.LocalidadID = Bdl256.fnHelper.ConvertToInt32(dr["LocalidadID"]);
                     oEntity.Nombre = dr["Nombre"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString();
-                    oEntity.ProvinceName = dr["ProvinceName"].ToString();
+                    oEntity.Provincia = dr["Provincia"].ToString();
                     oEntity.CodigoPostal = dr["CodigoPostal"].ToString();
                     oEntities.Add(oEntity);
                 }
@@ -197,7 +197,7 @@ namespace BrlDRO
                     oEntity.LocalidadID = Bdl256.fnHelper.ConvertToInt32(dr["LocalidadID"]);
                     oEntity.Localidad = dr["Localidad"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
+                    oEntity.Provincia = dr["Provincia"].ToString().Trim();
                     oEntity.CodigoPostal = dr["CodigoPostal"].ToString().Trim();
                     oEntity.Email = dr["Email"].ToString().Trim();
                     oEntity.Telefono = dr["Telefono"].ToString().Trim();

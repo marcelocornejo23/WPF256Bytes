@@ -28,7 +28,6 @@ namespace AppDRO
             _oEntContext = new EdlDRO.rgAnmatAgentes();
             InitializeComponent();
             EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
         }
 
         #region Init
@@ -36,7 +35,10 @@ namespace AppDRO
         {
             try
             {
+                dtgDetail.ItemsSource = "";
                 EdlDRO.rgAnmatAgentes obj = (EdlDRO.rgAnmatAgentes)_oEntContext;
+                obj.Detail.Clear();
+                dtgDetail.ItemsSource = obj.Detail;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -71,6 +73,8 @@ namespace AppDRO
             {
                 try
                 {
+                    pgbBegin(3);
+                    dtgDetail.ItemsSource = "";
                     Gln.IsEnabled = false;
                     Cuit.IsEnabled = false;
                     Descripcion.IsEnabled = false;
@@ -78,14 +82,28 @@ namespace AppDRO
                     ProvinciaID.IsEnabled = false;
                     LocalidadID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
+                    pgbUpdate(1);
+                    SntDRO.brWebService oBrl = new SntDRO.brWebService();
+                    List<SntDRO.agente> Agentes = oBrl.GetAnmatAgentes(obj.Gln, obj.Cuit, Wpf256.bcApplication._UserLog);
+                    if(Agentes.Count==1)
+                    {
+                        obj.Gln = Agentes[0].gln;
+                        obj.Cuit = Agentes[0].cuit;
+                        obj.LocalidadID = Edl256.Helper.ConvertToInt32(Agentes[0].id_localidad);
+                        obj.ProvinciaID = Edl256.Helper.ConvertToInt32(Agentes[0].id_provincia);
+                        obj.ATypeID = Edl256.Helper.ConvertToInt32(Agentes[0].id_tipo_agente);
+                    }
+                    pgbUpdate(2);
                     obj.Detail = SntDRO.WsSNTHelper.GetCatalogoElectronicoByGLN(obj.Gln, obj.Cuit, obj.Descripcion,
                         obj.ATypeID, obj.ProvinciaID, obj.LocalidadID, Wpf256.bcApplication._UserLog);
+                    dtgDetail.ItemsSource = obj.Detail;
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                     if (chw != null)
                     {
                         Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                         ucr.btnEnabled(true, true);
                     }
+                    pgbEnd();
                     if (obj.Detail.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON DATOS");
                 }
