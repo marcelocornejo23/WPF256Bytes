@@ -80,7 +80,7 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrEmpty(obj.Gtin) & string.IsNullOrEmpty(obj.GlnInformador) &
-                string.IsNullOrEmpty(obj.GlnOrigen) &
+                string.IsNullOrEmpty(obj.GlnOrigen) & obj.TransNum==0 &
                 string.IsNullOrEmpty(obj.Remito) & string.IsNullOrEmpty(obj.Factura) &
                 string.IsNullOrEmpty(obj.Lote) & string.IsNullOrEmpty(obj.Serie) &
                 obj.FechaOperacionDesde == new DateTime(2001, 01, 01) &

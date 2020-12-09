@@ -112,7 +112,7 @@
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding _n_factura}" Header="FACTURA" Width="100"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding _nombre}" Header="PRODUCTO" Width="200"
+                <DataGridTextColumn Binding="{Binding _nombre}" Header="PRODUCTO" Width="220"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding _gtin}" Header="GTIN" Width="90"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -131,13 +131,13 @@
                             <RowDefinition Height="10px"/>
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="1" Text="GLN ORIGEN:" Margin="15,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding _gln_origen}" Margin="80,0,0,0" />
+                        <TextBlock Grid.Row="1" Text="{Binding _gln_origen}" Margin="100,0,0,0" />
                         <TextBlock Grid.Row="1" Text="RAZON SOCIAL:" Margin="380,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding _razon_social_origen}" Margin="500,0,0,0" />
+                        <TextBlock Grid.Row="1" Text="{Binding _razon_social_origen}" Margin="470,0,0,0" />
                         <TextBlock Grid.Row="2" Text="TRANS.GLOBAL:" Margin="15,0,0,0"/>
-                        <TextBlock Grid.Row="2" Text="{Binding _id_transaccion_global}" Margin="120,0,0,0" />
-                        <TextBlock Grid.Row="2" Text="EVENTO:" Margin="380,0,0,0"/>
-                        <TextBlock Grid.Row="2" Text="{Binding _d_evento}" Margin="500,0,0,0" />
+                        <TextBlock Grid.Row="2" Text="{Binding _id_transaccion_global}" Margin="100,0,0,0" />
+                        <TextBlock Grid.Row="2" Text="EVENTO:" Margin="420,0,0,0"/>
+                        <TextBlock Grid.Row="2" Text="{Binding _d_evento}" Margin="470,0,0,0" />
                     </Grid>                    
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>
