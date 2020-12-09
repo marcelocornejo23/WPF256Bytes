@@ -629,6 +629,161 @@ namespace SntDRO
             }
             set { }
         }
+
+        private bool _alertar;
+        public bool Alertar
+        {
+            get { return _alertar; }
+            set { _alertar = value; RaisePropertyChanged("Alertar"); }
+        }
+    }
+    #endregion
+
+    #region TransacInformadas
+    [XmlRoot("ArrayOfTransaccionPlainWS")]
+    public class TransacInformadas
+    {
+        [XmlElement("transaccionPlainWS")]
+        public transacinformada[] transacinformadas { get; set; }
+    }
+    public class transacinformada : Edl256.dgRow
+    {
+        [XmlElement("_d_evento")]
+        public string _d_evento { get; set; }
+        [XmlElement("_f_evento")]
+        public string _f_evento { get; set; }
+        [XmlElement("_f_transaccion")]
+        public string _f_transaccion { get; set; }
+        [XmlElement("_gln_destino")]
+        public string _gln_destino { get; set; }
+        [XmlElement("_gln_origen")]
+        public string _gln_origen { get; set; }
+        [XmlElement("_gtin")]
+        public string _gtin { get; set; }
+        [XmlElement("_id_evento")]
+        public string _id_evento { get; set; }
+        [XmlElement("_id_transaccion")]
+        public string _id_transaccion { get; set; }
+        [XmlElement("_id_transaccion_global")]
+        public string _id_transaccion_global { get; set; }
+        [XmlElement("_lote")]
+        public string _lote { get; set; }
+        [XmlElement("_n_remito")]
+        public string _n_remito { get; set; }
+        [XmlElement("_nombre")]
+        public string _nombre { get; set; }
+        [XmlElement("_numero_serial")]
+        public string _numero_serial { get; set; }
+        [XmlElement("_razon_social_destino")]
+        public string _razon_social_destino { get; set; }
+        [XmlElement("_razon_social_origen")]
+        public string _razon_social_origen { get; set; }
+        [XmlElement("_vencimiento")]
+        public string _vencimiento { get; set; }
+        public DateTime fechatransaccion
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(_f_transaccion) && _f_transaccion.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = _f_transaccion.Trim();
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+            set { }
+        }
+        public DateTime fechaevento
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(_f_evento) && _f_evento.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = _f_evento.Trim();
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+            set { }
+        }
+    }
+    #endregion
+
+    #region TransacAlertadas
+    [XmlRoot("ArrayOfTransaccionPlainWS")]
+    public class TransacAlertadas
+    {
+        [XmlElement("transaccionPlainWS")]
+        public transacalertada[] transacalertadas { get; set; }
+    }
+    public class transacalertada : Edl256.dgRow
+    {
+        [XmlElement("_d_evento")]
+        public string _d_evento { get; set; }
+        [XmlElement("_f_evento")]
+        public string _f_evento { get; set; }
+        [XmlElement("_f_transaccion")]
+        public string _f_transaccion { get; set; }
+        [XmlElement("_gln_destino")]
+        public string _gln_destino { get; set; }
+        [XmlElement("_gln_origen")]
+        public string _gln_origen { get; set; }
+        [XmlElement("_gtin")]
+        public string _gtin { get; set; }
+        [XmlElement("_id_evento")]
+        public string _id_evento { get; set; }
+        [XmlElement("_id_transaccion")]
+        public string _id_transaccion { get; set; }
+        [XmlElement("_id_transaccion_global")]
+        public string _id_transaccion_global { get; set; }
+        [XmlElement("_lote")]
+        public string _lote { get; set; }
+        [XmlElement("_n_remito")]
+        public string _n_remito { get; set; }
+        [XmlElement("_nombre")]
+        public string _nombre { get; set; }
+        [XmlElement("_numero_serial")]
+        public string _numero_serial { get; set; }
+        [XmlElement("_razon_social_destino")]
+        public string _razon_social_destino { get; set; }
+        [XmlElement("_razon_social_origen")]
+        public string _razon_social_origen { get; set; }
+        [XmlElement("_vencimiento")]
+        public string _vencimiento { get; set; }
+        public DateTime fechatransaccion
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(_f_transaccion) && _f_transaccion.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = _f_transaccion.Trim();
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+            set { }
+        }
+        public DateTime fechaevento
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(_f_evento) && _f_evento.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = _f_evento.Trim();
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+            set { }
+        }
     }
     #endregion
 

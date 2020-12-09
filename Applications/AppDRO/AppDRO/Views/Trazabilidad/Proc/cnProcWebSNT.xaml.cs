@@ -62,6 +62,11 @@ namespace AppDRO
                 ProcTypeID = 4,
                 ProcTypeName = "TRANSACCIONES NO CONFIRMADAS"
             });
+            obj.ProcTypes.Add(new Edl256.dgProcTypes()
+            {
+                ProcTypeID = 5,
+                ProcTypeName = "TRANSACCIONES INFORMADAS"
+            });
             dtgProcTypes.ItemsSource = obj.ProcTypes;
             dtgProcess.ItemsSource = obj.Process;
         }

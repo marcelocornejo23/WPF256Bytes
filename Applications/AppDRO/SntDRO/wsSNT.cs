@@ -464,6 +464,143 @@ namespace SntDRO
         }
         #endregion
 
+        #region GetTransaccionesAlertadas
+        public static List<transacalertada> GetTransaccionesAlertadas(long TransNum,
+            string GlnOrigen, string GlnDestino, string Gtin, int IdEvento, 
+            string Remito, string Factura,
+            DateTime FechaOperacionDesde, DateTime FechaOperacionHasta,
+            DateTime FechaTransaccionDesde, DateTime FechaTransaccionHasta,
+            DateTime FechaVencimientoDesde, DateTime FechaVencimientoHasta, string UserLog)
+        {
+            string ErrMsg = "";
+            List<transacalertada> TransacAlertadas = new List<transacalertada>();
+            try
+            {
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+
+                int paginas = 1000;
+                int maxrenglones = 80;
+                long idtransaccion = TransNum == 0 ? -1 : TransNum;
+                string glninformador = System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser");
+                string glnorigen = GlnOrigen;
+                string glndestino = GlnDestino;
+                string gtin = Gtin;
+                string fechaoperaciondesde = FechaOperacionDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaOperacionDesde);
+                string fechaoperacionhasta = FechaOperacionHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaOperacionHasta);
+                string fechatransacciondesde = FechaTransaccionDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaTransaccionDesde);
+                string fechatranasaccionhasta = FechaTransaccionHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaTransaccionHasta);
+                string fechavencimientodesde = FechaVencimientoDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaVencimientoDesde);
+                string fechavencimientohasta = FechaVencimientoHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaVencimientoHasta);
+                string remito = Remito;
+                string factura = Factura;
+                int totaleventos = 30;
+                for (int i = 1; i <= totaleventos; i++)
+                {
+                    int idevento = i;
+                    int renglones = maxrenglones;
+                    bool processpag = true;
+                    for (int z = 1; z <= paginas; z++)
+                    {
+                        int intentos = 1;
+                        bool process = true;
+                        while (process)
+                        {
+                            try
+                            {
+                                int pagina = z;
+                                getEnviosPropiosAlertadosResponse response = client.GetEnviosPropiosAlertados(idtransaccion,
+                                    glninformador, glnorigen, glndestino, gtin, idevento,
+                                    fechaoperaciondesde, fechaoperacionhasta,
+                                    fechatransacciondesde, fechatranasaccionhasta,
+                                    fechavencimientodesde, fechavencimientohasta,
+                                    remito, factura, pagina, renglones);
+                                if (response.@return.errores != null)
+                                {
+                                    foreach (var error in response.@return.errores)
+                                        ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    if (response.@return.list != null)
+                                    {
+                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                                        TransacAlertadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacAlertadas>(XmlCollection);
+                                        TransacAlertadas.AddRange(Catalogo.transacalertadas);
+                                    }
+                                    else
+                                    {
+                                        processpag = false;
+                                        break;
+                                    }
+                                }
+                                process = false;
+                            }
+                            catch (Exception ex)
+                            {
+                                if (ex.Message.Contains("maximum"))
+                                {
+                                    renglones -= 10;
+                                    if (renglones <= 0)
+                                        break;
+                                }
+                                else
+                                {
+                                    if (ex.Message.Contains("timed out"))
+                                    {
+                                        intentos++;
+                                        if (intentos > 5) throw ex;
+                                    }
+                                    else throw ex;
+                                }
+                            }
+                        }
+                        if (!processpag) break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
+            return TransacAlertadas;
+        }
+        #endregion
+
+        #region UpdTransaccionesAlertadas
+        public static string[] UpdTransaccionesAlertadas(int ProcTypeID, string UserLog)
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<transacalertada> TransacAlertadas = new List<transacalertada>();
+            try
+            {
+                TransacAlertadas = GetTransaccionesAlertadas(0,
+                    "", "", "", 0, "", "",
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01),
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01),
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01), UserLog);
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(TransacAlertadas);
+                string XmlPath = "ArrayOfTransacalertada/transacalertada";
+                ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
+            }
+            catch (Exception exCon)
+            {
+                ErrMsg = exCon.Message;
+            }
+            finally
+            {
+                Result[0] = TransacAlertadas.Count.ToString();
+                Result[1] = ErrMsg;
+            }
+            return Result;
+        }
+        #endregion
+
         #region GetTransaccionesNoConfirmadas
         public static List<transacnoconfirmada> GetTransaccionesNoConfirmadas(long TransNum, 
             string GlnInformador, string GlnOrigen, string Gtin, int IdEvento, int IdEstado,
@@ -605,6 +742,144 @@ namespace SntDRO
         }
         #endregion
 
+        #region GetTransaccionesInformadas
+        public static List<transacinformada> GetTransaccionesInformadas(long TransNum,
+            string GlnOrigen, string GlnDestino, string Gtin, int IdEvento, int IdEstado,
+            string Remito, string Factura, 
+            DateTime FechaOperacionDesde, DateTime FechaOperacionHasta,
+            DateTime FechaTransaccionDesde, DateTime FechaTransaccionHasta,
+            DateTime FechaVencimientoDesde, DateTime FechaVencimientoHasta, string UserLog)
+        {
+            string ErrMsg = "";
+            List<transacinformada> TransacInformadas = new List<transacinformada>();
+            try
+            {
+                WslSNT.Service client = new WslSNT.Service(
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
+                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+
+                int paginas = 1000;
+                int maxrenglones = 80;
+                long idtransaccion = TransNum == 0 ? -1 : TransNum;
+                string glnorigen = GlnOrigen;
+                string glndestino = GlnDestino;
+                string gtin = Gtin;
+                string fechaoperaciondesde = FechaOperacionDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaOperacionDesde);
+                string fechaoperacionhasta = FechaOperacionHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaOperacionHasta);
+                string fechatransacciondesde = FechaTransaccionDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaTransaccionDesde);
+                string fechatranasaccionhasta = FechaTransaccionHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaTransaccionHasta);
+                string fechavencimientodesde = FechaVencimientoDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaVencimientoDesde);
+                string fechavencimientohasta = FechaVencimientoHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaVencimientoHasta);
+                string remito = Remito;
+                string factura = Factura;
+                long idestado = IdEstado == 0 ? -1 : IdEstado;
+                long idprograma = 0;
+                int totaleventos = 30;
+                for (int i = 1; i <= totaleventos; i++)
+                {
+                    int idevento = i;
+                    int renglones = maxrenglones;
+                    bool processpag = true;
+                    for (int z = 1; z <= paginas; z++)
+                    {
+                        int intentos = 1;
+                        bool process = true;
+                        while (process)
+                        {
+                            try
+                            {
+                                int pagina = z;
+                                getTransaccionesWSResponse response = client.GetTransaccionesWS(idtransaccion,
+                                    glnorigen, glndestino, gtin, idevento,
+                                    fechaoperaciondesde, fechaoperacionhasta,
+                                    fechatransacciondesde, fechatranasaccionhasta,
+                                    fechavencimientodesde, fechavencimientohasta,
+                                    remito, factura, idestado, pagina, idprograma);
+                                if (response.@return.errores != null)
+                                {
+                                    foreach (var error in response.@return.errores)
+                                        ErrMsg += error._c_error.ToString() + " - " + error._d_error.ToString() + Environment.NewLine;
+                                }
+                                else
+                                {
+                                    if (response.@return.list != null)
+                                    {
+                                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(response.@return.list);
+                                        TransacInformadas Catalogo = Bdl256.bdHelper.DeserializeXMLToObject<TransacInformadas>(XmlCollection);
+                                        TransacInformadas.AddRange(Catalogo.transacinformadas);
+                                    }
+                                    else
+                                    {
+                                        processpag = false;
+                                        break;
+                                    }
+                                }
+                                process = false;
+                            }
+                            catch (Exception ex)
+                            {
+                                if (ex.Message.Contains("maximum"))
+                                {
+                                    renglones -= 10;
+                                    if (renglones <= 0)
+                                        break;
+                                }
+                                else
+                                {
+                                    if (ex.Message.Contains("timed out"))
+                                    {
+                                        intentos++;
+                                        if (intentos > 5) throw ex;
+                                    }
+                                    else throw ex;
+                                }
+                            }
+                        }
+                        if (!processpag) break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
+            return TransacInformadas;
+        }
+        #endregion
+
+        #region UpdTransaccionesInformadas
+        public static string[] UpdTransaccionesInformadas(int ProcTypeID, string UserLog)
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<transacinformada> TransacInformadas = new List<transacinformada>();
+            try
+            {
+                TransacInformadas = GetTransaccionesInformadas(0,
+                    "", "", "", 0, 0, "", "", 
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01),
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01),
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01), UserLog);
+                string XmlCols = Brl256.brHelper.SerializeObjectToXML(TransacInformadas);
+                string XmlPath = "ArrayOfTransacinformada/transacinformada";
+                ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
+            }
+            catch (Exception exCon)
+            {
+                ErrMsg = exCon.Message;
+            }
+            finally
+            {
+                Result[0] = TransacInformadas.Count.ToString();
+                Result[1] = ErrMsg;
+            }
+            return Result;
+        }
+        #endregion
+
         #region UpdWebService
         public static string UpdWebService(int ProcTypeID, string XmlPath, string XmlCollection, string UserLog)
         {
@@ -612,21 +887,21 @@ namespace SntDRO
             daWebService oDal = new daWebService();
             try
             {
-                RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
-                //RetVal = "";
-                //while (true)
-                //{
-                //    try
-                //    {
-                //        RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
-                //        if (RetVal == "")
-                //            break;
-                //    }
-                //    catch (Exception x)
-                //    {
-                //        string error = x.Message;
-                //    }
-                //}
+                //RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
+                RetVal = "";
+                while (true)
+                {
+                    try
+                    {
+                        RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
+                        if (RetVal == "")
+                            break;
+                    }
+                    catch (Exception x)
+                    {
+                        string error = x.Message;
+                    }
+                }
             }
             catch (Exception ex)
             {

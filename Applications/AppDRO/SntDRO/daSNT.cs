@@ -242,8 +242,14 @@ namespace SntDRO
                     case 2:
                         spName = "[snt].[uspUpdAnmatStock]";
                         break;
+                    case 3:
+                        spName = "[snt].[uspUpdAnmatTransaccionesAlertadas]";
+                        break;
                     case 4:
                         spName = "[snt].[uspUpdAnmatTransaccionesNoConfirmadas]";
+                        break;
+                    case 5:
+                        spName = "[snt].[uspUpdAnmatTransaccionesInformadas]";
                         break;
                 }
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());

@@ -1,4 +1,4 @@
-﻿<ui:cnRegs x:Class="AppDRO.cnRegsWebSntNoConf"
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsWebSntNoConfirmadas"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -96,30 +96,46 @@
             Style="{DynamicResource wpfDateStyle}"/>
 
         <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="3" Margin="10,10,10,0"
-            Width="1070" Height="460" CanUserAddRows="False" IsReadOnly="True"
+            Width="1070" Height="460" CanUserAddRows="False" 
+            MouseDoubleClick="dtgDetail_MouseDoubleClick"
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding _id_transaccion}" Header="TRANSACCION" Width="120"
+                <DataGridTextColumn Binding="{Binding _id_transaccion}" 
+                    Header="TRANSACCION" Width="120" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Header="F_EVENTO" Width="70"
+                <DataGridTextColumn Header="F_EVENTO" Width="70" IsReadOnly="True"
                     Binding="{Binding fechaevento, Converter={StaticResource StringDateConverter}}"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Header="F_TRANSAC" Width="70"
+                <DataGridTextColumn Header="F_TRANSAC" Width="70" IsReadOnly="True"
                     Binding="{Binding fechatransaccion, Converter={StaticResource StringDateConverter}}"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding _n_remito}" Header="REMITO" Width="100"
+                <DataGridTextColumn Binding="{Binding _n_remito}" 
+                    Header="REMITO" Width="100" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding _n_factura}" Header="FACTURA" Width="100"
+                <DataGridTextColumn Binding="{Binding _n_factura}" 
+                    Header="FACTURA" Width="100" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding _nombre}" Header="PRODUCTO" Width="220"
+                <DataGridTextColumn Binding="{Binding _nombre}" 
+                    Header="PRODUCTO" Width="220" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding _gtin}" Header="GTIN" Width="90"
+                <DataGridTextColumn Binding="{Binding _gtin}" 
+                    Header="GTIN" Width="90" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding _numero_serial}" Header="SERIE" Width="140"
+                <DataGridTextColumn Binding="{Binding _numero_serial}" 
+                    Header="SERIE" Width="140" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding _lote}" Header="LOTE" Width="140"
+                <DataGridTextColumn Binding="{Binding _lote}" 
+                    Header="LOTE" Width="110" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Header="ALE" Width="30" IsReadOnly="False"
+                     Binding="{Binding Alertar, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>                
             </DataGrid.Columns>
             <DataGrid.RowDetailsTemplate>
                 <DataTemplate>

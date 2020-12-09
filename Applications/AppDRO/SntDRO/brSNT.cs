@@ -269,8 +269,14 @@ namespace SntDRO
                     case 2:
                         Result = WsSNTHelper.UpdConsultaStock(ProcTypeID, UserLog);
                         break;
+                    case 3:
+                        Result = WsSNTHelper.UpdTransaccionesAlertadas(ProcTypeID, UserLog);
+                        break;
                     case 4:
                         Result = WsSNTHelper.UpdTransaccionesNoConfirmadas(ProcTypeID, UserLog);
+                        break;
+                    case 5:
+                        Result = WsSNTHelper.UpdTransaccionesInformadas(ProcTypeID, UserLog);
                         break;
                 }
             }

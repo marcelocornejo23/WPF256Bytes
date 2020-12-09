@@ -19,10 +19,10 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnRegsWebSntNoConf : Wpf256.cnRegs
+    public partial class cnRegsWebSntNoConfirmadas : Wpf256.cnRegs
     {
         private EdlDRO.rgAnmatTransacNoConfirmadas obj;
-        public cnRegsWebSntNoConf()
+        public cnRegsWebSntNoConfirmadas()
         {
             _oEntContext = new EdlDRO.rgAnmatTransacNoConfirmadas();
             InitializeComponent();
@@ -54,7 +54,7 @@ namespace AppDRO
                 GlnInformador.IsEnabled = true;
                 GlnOrigen.IsEnabled = true;
                 IdEvento.IsEnabled = true;
-                IdEvento.IsEnabled = true;
+                IdEstado.IsEnabled = true;
                 IdTransNum.IsEnabled = true;
                 Remito.IsEnabled = true;
                 Factura.IsEnabled = true;
@@ -175,6 +175,35 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgDetail_MouseClick
+        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if(IndexCol==9)
+                {
+                    obj.Detail.Update(x => x.Alertar = !x.Alertar);
+                }
+            }
+        }
+        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        {
+            int i = dtgDetail.SelectedIndex;
+            if (i > -1)
+            {
+                obj.Detail[i].Alertar = !obj.Detail[i].Alertar;
+            }
+        }
+        #endregion
         public override void Debug()
         {
             EdlDRO.rgAnmatTransacNoConfirmadas obj = (EdlDRO.rgAnmatTransacNoConfirmadas)_oEntContext;

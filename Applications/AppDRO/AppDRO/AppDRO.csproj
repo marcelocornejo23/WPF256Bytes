@@ -654,8 +654,14 @@
     <Compile Include="Views\Trazabilidad\Crud\cnCrudIncludeTypes.xaml.cs">
       <DependentUpon>cnCrudIncludeTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntNoConf.xaml.cs">
-      <DependentUpon>cnRegsWebSntNoConf.xaml</DependentUpon>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntInformadas.xaml.cs">
+      <DependentUpon>cnRegsWebSntInformadas.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntAlertadas.xaml.cs">
+      <DependentUpon>cnRegsWebSntAlertadas.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntNoConfirmadas.xaml.cs">
+      <DependentUpon>cnRegsWebSntNoConfirmadas.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntStock.xaml.cs">
       <DependentUpon>cnRegsWebSntStock.xaml</DependentUpon>
@@ -1266,7 +1272,15 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Trazabilidad\Regs\cnRegsWebSntNoConf.xaml">
+    <Page Include="Views\Trazabilidad\Regs\cnRegsWebSntInformadas.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Regs\cnRegsWebSntAlertadas.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Regs\cnRegsWebSntNoConfirmadas.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
