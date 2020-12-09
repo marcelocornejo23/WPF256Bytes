@@ -224,10 +224,10 @@ namespace SntDRO
         }
         #endregion
 
-        #region UpdCatalogoElectronicoByGTIN
-        public static string[] UpdCatalogoElectronicoByGTIN(int ProcTypeID, string UserLog)
+        #region GetCatalogoElectronicoByGTIN
+        public static List<medicamento> GetCatalogoElectronicoByGTIN(string Gtin, string Cuit,
+            string Descripcion, int MonodrogaID, string UserLog)
         {
-            string[] Result = new string[2];
             string ErrMsg = "";
             List<medicamento> Medicamentos = new List<medicamento>();
             try
@@ -241,10 +241,10 @@ namespace SntDRO
 
                 int paginas = 1000;
                 int maxrenglones = 90;
-                string gtin = "";
-                string cuit = "";
-                string description = "";
-                string idmonodroga = "";
+                string gtin = Gtin;
+                string cuit = Cuit;
+                string description = Descripcion;
+                string idmonodroga = MonodrogaID == 0 ? "" : MonodrogaID.ToString();
                 bool processpag = true;
                 for (int z = 1; z <= paginas; z++)
                 {
@@ -300,7 +300,24 @@ namespace SntDRO
                     }
                     if (!processpag) break;
                 }
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
+            return Medicamentos;
+        }
+        #endregion
 
+        #region UpdCatalogoElectronicoByGTIN
+        public static string[] UpdCatalogoElectronicoByGTIN(int ProcTypeID, string UserLog)
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<medicamento> Medicamentos = new List<medicamento>();
+            try
+            {
+                Medicamentos = GetCatalogoElectronicoByGTIN("", "", "", 0, UserLog);
                 string XmlCols = Brl256.brHelper.SerializeObjectToXML(Medicamentos);
                 string XmlPath = "ArrayOfMedicamento/medicamento";
                 ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
@@ -318,16 +335,24 @@ namespace SntDRO
         }
         #endregion
 
-        #region UpdConsultaStock
-        public static string[] UpdConsultaStock(int ProcTypeID, string UserLog)
+        #region GetConsultaStock
+        public static List<stock> GetConsultaStock(string Gtin, string Gln, 
+            string NombreMedicamento, string PresentacionMedicamentos, int CantidadMedicamentos, string UserLog)
         {
-            string[] Result = new string[2];
             string ErrMsg = "";
             List<stock> Stocks = new List<stock>();
             try
             {
-                brWebService oBiz = new brWebService();
-                List<GTIN> GTINS = oBiz.GetGtinPropios(UserLog);
+                List<GTIN> GTINS = new List<GTIN>();
+                if (String.IsNullOrEmpty(Gtin))
+                {
+                    brWebService oBiz = new brWebService();
+                    GTINS = oBiz.GetGtinPropios(UserLog);
+                }
+                else
+                {
+                    GTINS.Add(new GTIN { gtin = Gtin });
+                }
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
@@ -336,10 +361,10 @@ namespace SntDRO
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
                 int paginas = 1000;
                 int maxrenglones = 100;
-                string gln = "";
-                string nombremedicamento = "";
-                string presentacionmedicamento = "";
-                long cantidadunidades = -1;
+                string gln = Gln;
+                string nombremedicamento = NombreMedicamento;
+                string presentacionmedicamento = PresentacionMedicamentos;
+                long cantidadunidades = CantidadMedicamentos == 0 ? -1 : CantidadMedicamentos;
                 string lote = "";
                 string serie = "";
                 foreach (GTIN item in GTINS)
@@ -404,6 +429,24 @@ namespace SntDRO
                         if (!processpag) break;
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
+            return Stocks;
+        }
+        #endregion
+
+        #region UpdConsultaStock
+        public static string[] UpdConsultaStock(int ProcTypeID, string UserLog)
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<stock> Stocks = new List<stock>();
+            try
+            {
+                Stocks = GetConsultaStock("", "", "", "", 0, UserLog);
                 string XmlCols = Brl256.brHelper.SerializeObjectToXML(Stocks);
                 string XmlPath = "ArrayOfStock/stock";
                 ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);
@@ -421,10 +464,14 @@ namespace SntDRO
         }
         #endregion
 
-        #region UpdTransaccionesNoConfirmadas
-        public static string[] UpdTransaccionesNoConfirmadas(int ProcTypeID, string UserLog)
+        #region GetTransaccionesNoConfirmadas
+        public static List<transacnoconfirmada> GetTransaccionesNoConfirmadas(long TransNum, 
+            string GlnInformador, string GlnOrigen, string Gtin, int IdEvento, int IdEstado,
+            string Remito, string Factura, string Lote, string Serie,
+            DateTime FechaOperacionDesde, DateTime FechaOperacionHasta,
+            DateTime FechaTransaccionDesde, DateTime FechaTransaccionHasta, 
+            DateTime FechaVencimientoDesde, DateTime FechaVencimientoHasta, string UserLog)
         {
-            string[] Result = new string[2];
             string ErrMsg = "";
             List<transacnoconfirmada> TransacNoConfirmadas = new List<transacnoconfirmada>();
             try
@@ -438,22 +485,22 @@ namespace SntDRO
 
                 int paginas = 1000;
                 int maxrenglones = 80;
-                long idtransaccion = -1;
-                string glninformador = "";
-                string glnorigen = "";
-                string glndestino = "7798168090003";
-                string gtin = "";
-                string fechaoperaciondesde = "";
-                string fechaoperacionhasta = "";
-                string fechatransacciondesde = "";
-                string fechatranasaccionhasta = "";
-                string fechavencimientodesde = "";
-                string fechavencimientohasta = "";
-                string remito = "";
-                string factura = "";
-                long idestado = -1;
-                string lote = "";
-                string serie = "";
+                long idtransaccion = TransNum == 0 ? -1 : TransNum;
+                string glninformador = GlnInformador;
+                string glnorigen = GlnOrigen;
+                string glndestino = System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser");
+                string gtin = Gtin;
+                string fechaoperaciondesde = FechaOperacionDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaOperacionDesde);
+                string fechaoperacionhasta = FechaOperacionHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaOperacionHasta);
+                string fechatransacciondesde = FechaTransaccionDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaTransaccionDesde);
+                string fechatranasaccionhasta = FechaTransaccionHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaTransaccionHasta);
+                string fechavencimientodesde = FechaVencimientoDesde == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaVencimientoDesde);
+                string fechavencimientohasta = FechaVencimientoHasta == new DateTime(2001, 01, 01) ? "" : Edl256.Helper.DateToDD_MM_YYYY(FechaVencimientoHasta);
+                string remito = Remito;
+                string factura = Factura;
+                long idestado = IdEstado == 0 ? -1 : IdEstado;
+                string lote = Lote;
+                string serie = Serie;
                 int totaleventos = 30;
                 for (int i = 1; i <= totaleventos; i++)
                 {
@@ -519,6 +566,28 @@ namespace SntDRO
                         if (!processpag) break;
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                throw (ex);
+            }
+            return TransacNoConfirmadas;
+        }
+        #endregion
+
+        #region UpdTransaccionesNoConfirmadas
+        public static string[] UpdTransaccionesNoConfirmadas(int ProcTypeID, string UserLog)
+        {
+            string[] Result = new string[2];
+            string ErrMsg = "";
+            List<transacnoconfirmada> TransacNoConfirmadas = new List<transacnoconfirmada>();
+            try
+            {
+                TransacNoConfirmadas = GetTransaccionesNoConfirmadas(0, 
+                    "", "", "", 0, 0, "", "", "", "",
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01),
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01),
+                    new DateTime(2001, 01, 01), new DateTime(2001, 01, 01), UserLog);
                 string XmlCols = Brl256.brHelper.SerializeObjectToXML(TransacNoConfirmadas);
                 string XmlPath = "ArrayOfTransacnoconfirmada/transacnoconfirmada";
                 ErrMsg = UpdWebService(ProcTypeID, XmlPath, XmlCols, UserLog);

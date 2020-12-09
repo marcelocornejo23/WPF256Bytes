@@ -311,6 +311,8 @@ Begin
 						forma nvarchar(250),gln char(13),gtin char(14),presentacion nvarchar(250),unidades int) x
 					Left Outer Join [snt].[AnmatDisposiciones] a On upper(isnull(x.disposicion_trazabilidad,''))=a.Descripcion
 					Left Outer Join [snt].[AnmatFormasFarmaceutica] b On upper(isnull(x.forma,''))=b.Descripcion
+					Left Outer Join [snt].[AnmatMedicamentos] z On x.gtin=z.GTIN
+					Where z.GTIN is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

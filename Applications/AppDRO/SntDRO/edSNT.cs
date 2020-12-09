@@ -340,6 +340,19 @@ namespace SntDRO
         [XmlArrayItem("monodroga", typeof(monodroga))]
         public monodroga[] monodrogas { get; set; }
 
+        public string droga
+        {
+            get
+            {
+                string retval = "";
+                for (int i = 0; i < monodrogas.Length; i++)
+                {
+                    retval += monodrogas[i]._d_monodroga.Trim() + " ";
+                }
+                return retval;
+            }
+        }
+
         [XmlElement("presentacion")]
         public string presentacion { get; set; }
         [XmlElement("unidades")]

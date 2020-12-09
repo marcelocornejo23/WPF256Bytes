@@ -453,5 +453,212 @@ namespace EdlDRO
         public List<SntDRO.agente> Detail = new List<SntDRO.agente>();
     }
     #endregion
+
+    #region rgAnmatMedicamentos
+    public class rgAnmatMedicamentos : Edl256.cmBaseINPC
+    {
+        #region Fields
+        private string _gtin;
+        private string _cuit;
+        private string _descripcion;
+        private int _monodrogaid;
+        private int _sumqtyreg;
+        #endregion
+
+        #region Properties
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        public string Descripcion
+        {
+            get { return _descripcion; }
+            set { _descripcion = value; RaisePropertyChanged("Descripcion"); }
+        }
+        public int MonodrogaID
+        {
+            get { return _monodrogaid; }
+            set { _monodrogaid = value; RaisePropertyChanged("MonodrogaID"); }
+        }
+        public int SumQtyReg
+        {
+            get { return _sumqtyreg; }
+            set { _sumqtyreg = value; RaisePropertyChanged("SumQtyReg"); }
+        }
+        #endregion
+
+        public List<SntDRO.medicamento> Detail = new List<SntDRO.medicamento>();
+    }
+    #endregion
+
+    #region rgAnmatStock
+    public class rgAnmatStock : Edl256.cmBaseINPC
+    {
+        #region Fields
+        private string _gtin;
+        private string _gln;
+        private string _nombremedicamento;
+        private string _presentacionmedicamento;
+        private int _cantidadmedicamento;
+        private int _sumqtyreg;
+        #endregion
+
+        #region Properties
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public string Gln
+        {
+            get { return _gln; }
+            set { _gln = value; RaisePropertyChanged("Gln"); }
+        }
+        public string NombreMedicamento
+        {
+            get { return _nombremedicamento; }
+            set { _nombremedicamento = value; RaisePropertyChanged("NombreMedicamento"); }
+        }
+        public string PresentacionMedicamento
+        {
+            get { return _presentacionmedicamento; }
+            set { _presentacionmedicamento = value; RaisePropertyChanged("PresentacionMedicamento"); }
+        }
+        public int CantidadMedicamento
+        {
+            get { return _cantidadmedicamento; }
+            set { _cantidadmedicamento = value; RaisePropertyChanged("CantidadMedicamento"); }
+        }
+        public int SumQtyReg
+        {
+            get { return _sumqtyreg; }
+            set { _sumqtyreg = value; RaisePropertyChanged("SumQtyReg"); }
+        }
+        #endregion
+
+        public List<SntDRO.stock> Detail = new List<SntDRO.stock>();
+    }
+    #endregion
+
+    #region rgTransacNoConfirmadas
+    public class rgTransacNoConfirmadas : Edl256.cmBaseINPC
+    {
+        #region Fields
+        private long _transnum;
+        private string _glninformador;
+        private string _glnorigen;
+        private string _gtin;
+        private int _idevento;
+        private int _idestado;
+        private string _remito;
+        private string _factura;
+        private string _lote;
+        private string _serie;
+        private DateTime _fechaoperaciondesde = new DateTime(2001, 01, 01);
+        private DateTime _fechaoperacionhasta = new DateTime(2001, 01, 01);
+        private DateTime _fechatransacciondesde = new DateTime(2001, 01, 01);
+        private DateTime _fechatransaccionhasta = new DateTime(2001, 01, 01);
+        private DateTime _fechavencimientodesde = new DateTime(2001, 01, 01);
+        private DateTime _fechavencimientohasta = new DateTime(2001, 01, 01);
+        private int _sumqtyreg;
+        #endregion
+
+        #region Properties
+        public long TransNum
+        {
+            get { return _transnum; }
+            set { _transnum = value; RaisePropertyChanged("TransNum"); }
+        }
+        public string GlnInformador
+        {
+            get { return _glninformador; }
+            set { _glninformador = value; RaisePropertyChanged("GlnInformador"); }
+        }
+        public string GlnOrigen
+        {
+            get { return _glnorigen; }
+            set { _glnorigen = value; RaisePropertyChanged("GlnOrigen"); }
+        }
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public int IdEvento
+        {
+            get { return _idevento; }
+            set { _idevento = value; RaisePropertyChanged("IdEvento"); }
+        }
+        public int IdEstado
+        {
+            get { return _idestado; }
+            set { _idestado = value; RaisePropertyChanged("IdEstado"); }
+        }
+        public string Remito
+        {
+            get { return _remito; }
+            set { _remito = value; RaisePropertyChanged("Remito"); }
+        }
+        public string Factura
+        {
+            get { return _factura; }
+            set { _factura = value; RaisePropertyChanged("Factura"); }
+        }
+        public string Lote
+        {
+            get { return _lote; }
+            set { _lote = value; RaisePropertyChanged("Lote"); }
+        }
+        public string Serie
+        {
+            get { return _serie; }
+            set { _serie = value; RaisePropertyChanged("Serie"); }
+        }
+        public DateTime FechaOperacionDesde
+        {
+            get { return _fechaoperaciondesde; }
+            set { _fechaoperaciondesde = value; RaisePropertyChanged("FechaOperacionDesde"); }
+        }
+        public DateTime FechaOperacionHasta
+        {
+            get { return _fechaoperacionhasta; }
+            set { _fechaoperacionhasta = value; RaisePropertyChanged("FechaOperacionHasta"); }
+        }
+        public DateTime FechaTransaccionDesde
+        {
+            get { return _fechatransacciondesde; }
+            set { _fechatransacciondesde = value; RaisePropertyChanged("FechaTransaccionDesde"); }
+        }
+        public DateTime FechaTransaccionHasta
+        {
+            get { return _fechatransaccionhasta; }
+            set { _fechatransaccionhasta = value; RaisePropertyChanged("FechaTransaccionHasta"); }
+        }
+        public DateTime FechaVencimintoDesde
+        {
+            get { return _fechavencimientodesde; }
+            set { _fechavencimientodesde = value; RaisePropertyChanged("FechaVencimientoDesde"); }
+        }
+        public DateTime FechaVencimientoHasta
+        {
+            get { return _fechavencimientohasta; }
+            set { _fechavencimientohasta = value; RaisePropertyChanged("FechaVencimientoHasta"); }
+        }
+        public int SumQtyReg
+        {
+            get { return _sumqtyreg; }
+            set { _sumqtyreg = value; RaisePropertyChanged("SumQtyReg"); }
+        }
+        #endregion
+
+        public List<SntDRO.transacnoconfirmada> Detail = new List<SntDRO.transacnoconfirmada>();
+    }
+    #endregion
 }
 
