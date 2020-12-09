@@ -198,11 +198,14 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Delete From [snt].[AnmatTransaccionesNoConfirmadas]
+				Where TransNum in (Select Distinct _id_transaccion
+				From OpenXml (@iDoc,@XmlPath,2)
+					With (_id_transaccion bigint))
 			Insert Into [snt].[AnmatTransaccionesNoConfirmadas]
 				(TransNum,TransNumGlobal,GLNOrigen,RazonSocialOrigen,
 					GLNDestino,RazonSocialDestino,GTIN,NumeroSerial,
 					Vencimiento,Lote,FechaTransaccion,id_evento,
-					d_evento,f_evento,n_remito,n_factura,UpdUser)
+					d_evento,FechaEvento,n_remito,n_factura,UpdUser)
 				Select TransNum=x._id_transaccion,TransNumGlobal=x._id_transaccion_global,
 					GLNOrigen=x._gln_origen,RazonSocialOrigen=x._razon_social_origen,
 					GLNDestino=x._gln_destino,RazonSocialDestino=x._razon_social_destino,
@@ -210,11 +213,10 @@ Begin
 					Vencimiento=isnull(x._vencimiento,''),Lote=isnull(x._lote,''),
 					FechaTransaccion=x.fechatransaccion,
 					id_evento=isnull(x._id_evento,''),d_evento=isnull(x._d_evento,''),
-					f_evento=isnull(x._f_evento,''),
-					n_remito=isnull(x._n_remito,''),
+					x.fechaevento,n_remito=isnull(x._n_remito,''),
 					n_factura=isnull(x._n_factura,''),@UserLog
 					From OpenXml (@iDoc,@XmlPath,2)
-					With (_d_evento nvarchar(250),_f_evento nvarchar(250),
+					With (_d_evento nvarchar(250),fechaevento datetime,
 						fechatransaccion datetime,_gln_destino char(14),
 						_gln_origen char(14),_gtin char(14),_id_evento nvarchar(250),
 						_id_transaccion bigint,_id_transaccion_global bigint,

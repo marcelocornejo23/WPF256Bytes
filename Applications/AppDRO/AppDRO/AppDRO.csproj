@@ -654,6 +654,9 @@
     <Compile Include="Views\Trazabilidad\Crud\cnCrudIncludeTypes.xaml.cs">
       <DependentUpon>cnCrudIncludeTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntNoConf.xaml.cs">
+      <DependentUpon>cnRegsWebSntNoConf.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntStock.xaml.cs">
       <DependentUpon>cnRegsWebSntStock.xaml</DependentUpon>
     </Compile>
@@ -1260,6 +1263,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Trazabilidad\Crud\cnCrudIncludeTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Regs\cnRegsWebSntNoConf.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

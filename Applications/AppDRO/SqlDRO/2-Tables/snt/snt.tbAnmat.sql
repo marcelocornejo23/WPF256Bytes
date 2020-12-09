@@ -170,7 +170,7 @@ CREATE TABLE [snt].[AnmatTransaccionesNoConfirmadas](
 	[FechaTransaccion] [DateTime] NOT NULL,
 	[id_evento] [nvarchar](250) NOT NULL,
 	[d_evento] [nvarchar](250) NOT NULL,
-	[f_evento] [nvarchar](250) NOT NULL,
+	[FechaEvento] [DateTime] NOT NULL,
 	[n_remito] [char](20) NOT NULL,
 	[n_factura] [char](20) NOT NULL,
 	[UpdUser] [dbo].[CreUser],

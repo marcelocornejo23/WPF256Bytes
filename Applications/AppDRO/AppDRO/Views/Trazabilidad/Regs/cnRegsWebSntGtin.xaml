@@ -48,7 +48,7 @@
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding gtin}" Header="Gtin" Width="90"
+                <DataGridTextColumn Binding="{Binding gtin}" Header="GTIN" Width="90"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding descripcion}" Header="PRODUCTO" Width="296"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

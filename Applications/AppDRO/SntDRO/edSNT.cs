@@ -614,6 +614,21 @@ namespace SntDRO
             }
             set { }
         }
+        public DateTime fechaevento
+        {
+            get
+            {
+                DateTime retval = new DateTime(2001, 01, 01);
+                if (!String.IsNullOrEmpty(_f_evento) && _f_evento.Length >= 10)
+                {
+                    CultureInfo culture = new CultureInfo("es-ES");
+                    String myDate = _f_evento.Trim();
+                    retval = DateTime.Parse(myDate, culture);
+                }
+                return retval;
+            }
+            set { }
+        }
     }
     #endregion
 

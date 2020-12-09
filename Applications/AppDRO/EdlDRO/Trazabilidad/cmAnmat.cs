@@ -546,11 +546,11 @@ namespace EdlDRO
     }
     #endregion
 
-    #region rgTransacNoConfirmadas
-    public class rgTransacNoConfirmadas : Edl256.cmBaseINPC
+    #region rgAnmatTransacNoConfirmadas
+    public class rgAnmatTransacNoConfirmadas : Edl256.cmBaseINPC
     {
         #region Fields
-        private long _transnum;
+        private string _idtransnum;
         private string _glninformador;
         private string _glnorigen;
         private string _gtin;
@@ -570,10 +570,25 @@ namespace EdlDRO
         #endregion
 
         #region Properties
+        public string IdTransNum
+        {
+            get { return _idtransnum; }
+            set { _idtransnum = value; 
+                RaisePropertyChanged("IDTransNum");
+                RaisePropertyChanged("TransNum");
+            }
+        }
         public long TransNum
         {
-            get { return _transnum; }
-            set { _transnum = value; RaisePropertyChanged("TransNum"); }
+            get 
+            {
+                long retval = 0;
+                if(!String.IsNullOrEmpty(IdTransNum))
+                {
+                    retval = Convert.ToInt64(IdTransNum);
+                }
+                return retval; 
+            }
         }
         public string GlnInformador
         {
@@ -640,7 +655,7 @@ namespace EdlDRO
             get { return _fechatransaccionhasta; }
             set { _fechatransaccionhasta = value; RaisePropertyChanged("FechaTransaccionHasta"); }
         }
-        public DateTime FechaVencimintoDesde
+        public DateTime FechaVencimientoDesde
         {
             get { return _fechavencimientodesde; }
             set { _fechavencimientodesde = value; RaisePropertyChanged("FechaVencimientoDesde"); }

@@ -136,6 +136,7 @@ namespace Wpf256
                 ucRegs ucr = (ucRegs)chw;
                 if (ErrMsg == "")
                 {
+                    pgbEnd();
                     if (!String.IsNullOrEmpty(RetValHeader))
                     {
                         if (ShowPass)

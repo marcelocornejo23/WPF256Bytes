@@ -229,4 +229,27 @@ namespace AppDRO
         }
         #endregion
     }
+    public class ccCboAnmatAlertaEstado : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, IdStr = "01", Name = "INFORMADA" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, IdStr = "02", Name = "ALERTADA" });
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+    }
 }
