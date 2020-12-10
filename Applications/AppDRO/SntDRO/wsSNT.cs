@@ -168,7 +168,7 @@ namespace SntDRO
                                 }
                                 catch (Exception ex)
                                 {
-                                    if (ex.Message.Contains("maximum"))
+                                    if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
                                     {
                                         renglones -= 10;
                                         if (renglones <= 0)
@@ -281,7 +281,7 @@ namespace SntDRO
                         }
                         catch (Exception ex)
                         {
-                            if (ex.Message.Contains("maximum"))
+                            if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
                             {
                                 renglones -= 10;
                                 if (renglones <= 0)
@@ -406,7 +406,7 @@ namespace SntDRO
                             }
                             catch (Exception ex)
                             {
-                                if (ex.Message.Contains("maximum"))
+                                if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
                                 {
                                     renglones -= 10;
                                     if (renglones <= 0)
@@ -542,7 +542,7 @@ namespace SntDRO
                             }
                             catch (Exception ex)
                             {
-                                if (ex.Message.Contains("maximum"))
+                                if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
                                 {
                                     renglones -= 10;
                                     if (renglones <= 0)
@@ -683,7 +683,7 @@ namespace SntDRO
                             }
                             catch (Exception ex)
                             {
-                                if (ex.Message.Contains("maximum"))
+                                if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
                                 {
                                     renglones -= 10;
                                     if (renglones <= 0)
@@ -821,7 +821,7 @@ namespace SntDRO
                             }
                             catch (Exception ex)
                             {
-                                if (ex.Message.Contains("maximum"))
+                                if (ex.Message.Contains("maximum") || ex.Message.Contains("MaxReceived"))
                                 {
                                     renglones -= 10;
                                     if (renglones <= 0)
