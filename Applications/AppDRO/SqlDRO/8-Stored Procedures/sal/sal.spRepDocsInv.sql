@@ -9,13 +9,16 @@ Begin
 			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.CbteTipo,a.StdID,
 			a.DocDate,a.DueDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
 			CustomerName=ISNULL(b.Name,''),IvaName=ISNULL(e.Name,''),
-			b.CUIT,b.GLN,Address=rtrim(RTRIM(b.AddressStreet)+' '+
+			b.CUIT,Address=rtrim(RTRIM(b.AddressStreet)+' '+
 				b.AddressNumber+' '+case when b.AddressFloor>0 
 				then Convert(char,b.AddressFloor) else '' end),
 			CityName=ISNULL(c.Name,''),ProvinceName=ISNULL(d.Name,''),
 			CodigoPostal=case when b.PostalCode<>'' then b.PostalCode
 				else c.PostalCode end,a.DaysVal,
 			PayTypeName=isnull(f.Name,''),PayMethName=isnull(g.Name,''),
+			Gln=isnull((Select Top 1 n.Gln From [256DRO].[sal].[AgentsCust] m
+				Left Outer Join [snt].[Agents] n On m.AgentID=n.AgentID
+				Where m.CustomerID=a.CustomerID Order By m.OrdNum),''),
 			NoteHeader=case 
 			when substring(a.Note,1,4)='98  ' and len(rtrim(a.Note))>4 then 'ORDEN DE COMPRA '+substring(a.Note,5,len(a.Note)-4)
 			when substring(a.Note,1,3)='98 ' and len(rtrim(a.Note))>3 then 'ORDEN DE COMPRA '+substring(a.Note,4,len(a.Note)-3)
@@ -48,7 +51,7 @@ Begin
 End	
 GO
 
-Create or Alter Procedure [sal].[uspRepDocsInvHeaders]
+Create Or Alter Procedure [sal].[uspRepDocsInvHeaders]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -64,13 +67,16 @@ Begin
 			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.CbteTipo,a.StdID,
 			a.DocDate,a.DueDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
 			CustomerName=ISNULL(b.Name,''),IvaName=ISNULL(e.Name,''),
-			b.CUIT,b.GLN,Address=rtrim(RTRIM(b.AddressStreet)+' '+
+			b.CUIT,Address=rtrim(RTRIM(b.AddressStreet)+' '+
 				b.AddressNumber+' '+case when b.AddressFloor>0 
 				then Convert(char,b.AddressFloor) else '' end),
 			CityName=ISNULL(c.Name,''),ProvinceName=ISNULL(d.Name,''),
 			CodigoPostal=case when b.PostalCode<>'' then b.PostalCode
 				else c.PostalCode end,a.DaysVal,
 			PayTypeName=isnull(f.Name,''),PayMethName=isnull(g.Name,''),
+			Gln=isnull((Select Top 1 n.Gln From [256DRO].[sal].[AgentsCust] m
+				Left Outer Join [snt].[Agents] n On m.AgentID=n.AgentID
+				Where m.CustomerID=a.CustomerID Order By m.OrdNum),''),
 			NoteHeader=case 
 			when substring(a.Note,1,4)='98  ' and len(rtrim(a.Note))>4 then 'ORDEN DE COMPRA '+substring(a.Note,5,len(a.Note)-4)
 			when substring(a.Note,1,3)='98 ' and len(rtrim(a.Note))>3 then 'ORDEN DE COMPRA '+substring(a.Note,4,len(a.Note)-3)

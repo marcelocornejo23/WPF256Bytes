@@ -1,24 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspUpdPPrnInvoices]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspUpdPPrnInvoices]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepPPrnInvDesProds]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepPPrnInvDesProds]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepPPrnInvTaxBook]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepPPrnInvTaxBook]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepPPrnInvDesDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepPPrnInvDesDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepPPrnInvDesCheck]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepPPrnInvDesCheck]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspRepPPrnInvHeaders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspRepPPrnInvHeaders]
-GO
-
-Create Or Alter Procedure [sal].[uspRepPPrnInvHeaders]
+﻿Create Or Alter Procedure [sal].[uspRepPPrnInvHeaders]
 (
 	@UserLog varchar(20)
 )
@@ -29,14 +9,25 @@ Begin
 			a.DocLet,a.Doc,a.DocPto,a.DocNum,a.CbteTipo,a.StdID,
 			a.DocDate,a.DueDate,a.PerSerIni,a.PerSerEnd,a.CustomerID,
 			CustomerName=ISNULL(b.Name,''),IvaName=ISNULL(e.Name,''),
-			b.CUIT,b.GLN,Address=rtrim(RTRIM(b.AddressStreet)+' '+
+			b.CUIT,Address=rtrim(RTRIM(b.AddressStreet)+' '+
 				b.AddressNumber+' '+case when b.AddressFloor>0 
 				then Convert(char,b.AddressFloor) else '' end),
 			CityName=ISNULL(c.Name,''),ProvinceName=ISNULL(d.Name,''),
 			CodigoPostal=case when b.PostalCode<>'' then b.PostalCode
 				else c.PostalCode end,a.DaysVal,
 			PayTypeName=isnull(f.Name,''),PayMethName=isnull(g.Name,''),
-			a.NoteHeader,a.NoteFooter,a.Cai,a.CaiExp,a.DocTypeID,a.Amount,
+			Gln=isnull((Select Top 1 n.Gln From [256DRO].[sal].[AgentsCust] m
+				Left Outer Join [snt].[Agents] n On m.AgentID=n.AgentID
+				Where m.CustomerID=a.CustomerID Order By m.OrdNum),''),
+			NoteHeader=case 
+			when substring(a.Note,1,4)='98  ' and len(rtrim(a.Note))>4 then 'ORDEN DE COMPRA '+substring(a.Note,5,len(a.Note)-4)
+			when substring(a.Note,1,3)='98 ' and len(rtrim(a.Note))>3 then 'ORDEN DE COMPRA '+substring(a.Note,4,len(a.Note)-3)
+			when substring(a.Note,1,2)='98' and len(rtrim(a.Note))>2 then 'ORDEN DE COMPRA '+substring(a.Note,3,len(a.Note)-2)
+			when substring(a.Note,1,2)='00' and  len(rtrim(a.Note))=2 then ''
+			when substring(a.Note,1,2)='00' and len(rtrim(a.Note))>2 then substring(a.Note,3,len(a.Note)-2)
+			when substring(a.Note,1,2)='97' and len(rtrim(a.Note))>2 then substring(a.Note,3,len(a.Note)-2)
+			else a.Note end,
+			a.NoteFooter,a.Cai,a.CaiExp,a.DocTypeID,a.Amount,
 			a.AmountIInt,a.AmountIva,a.AmountOTri,a.AmountPIBr,
 			a.AmountPIva,a.AmountPMun,a.DiscFinc,a.DiscountG,
 			z.ObsAdicionales1,z.ObsAdicionales2,z.ObsAdicionales3,
