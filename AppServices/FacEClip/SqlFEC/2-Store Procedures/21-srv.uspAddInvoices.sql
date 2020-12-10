@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[srv].[uspGetInvoices]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [srv].[uspGetInvoices]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[srv].[uspAddInvoices]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [srv].[uspAddInvoices]
-GO
-
-Create Procedure [srv].[uspGetInvoices] 
+﻿Create Or Alter Procedure [srv].[uspGetInvoices] 
 	(
 		@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -49,7 +41,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [srv].[uspAddInvoices]
+Create Or Alter Procedure [srv].[uspAddInvoices]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathInvoices varchar(100),@XmlPathCustomers varchar(100),
@@ -87,12 +79,12 @@ Begin
 					SPersonID=case when y.SPersonID=0 then z.SPersonID else y.SPersonID end,
 					DaysDue=z.DaysDue,FDiscount=z.FDiscount,Active=1,Enabled=1
 				From [256DRO].[sal].[Customers] y,
-				(Select CustomerID,InvTypeID,DaysDue=DATEDIFF(dd,DocDate,Duedate),
+				(Select CustomerID=x.CustomerID,InvTypeID,DaysDue=DATEDIFF(dd,DocDate,Duedate),
 					PayTypeID=case when DATEDIFF(dd,DocDate,Duedate)>0 then 1 else 2 end,
-					FDiscount=case when DiscFinc>0 then 1 else 0 end,SPersonID
+					FDiscount=case when DiscFinc>0 then 1 else 0 end,SPersonID=x.SPersonID
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (Doc char(2),InvTypeID tinyint,CustomerID int,DiscFinc money,
-						DocDate smalldatetime,DueDate smalldatetime,SPersonID int)
+						DocDate smalldatetime,DueDate smalldatetime,SPersonID int) x
 					Where Doc='FC'
 					Group By InvTypeID,CustomerID,DocDate,DueDate,DiscFinc,SPersonID) z
 				Where y.CustomerID=z.CustomerID
@@ -159,7 +151,7 @@ Begin
 			Update [256DRO].[sal].[Accounts]
 				Set AmountPay=z.AmountPay,AmountPan=z.AmountPan
 				From [256DRO].[sal].[Accounts] y,
-				(Select z.DocID,x.AmountPay,x.AmountPan
+				(Select z.DocID,AmountPay=x.AmountPay,AmountPan=x.AmountPan
 					From OpenXml (@iDoc,@XmlPathInvoices,2) 
 					With (DocLet char(1),Doc char(2),DocPto int,DocNum int,CbteTipo int,
 						DocDate smalldatetime,AmountPay money,AmountPan money) x
@@ -183,11 +175,13 @@ Begin
 
 			Insert Into [256DRO].[sal].[DispatchNotes]
 				(InvTypeID,FacTypeID,DocTypeID,DocPto,DocNum,Trans,DocDate,CustomerID,
-					CustInvID,CustPayID,LogAgentID,PayTypeID,DaysDue,DaysFin,
-					CreUser,CreDate,WorkID)
+					CustInvID,CustPayID,PayTypeID,DaysDue,DaysFin,
+					CreUser,CreDate,WorkID,AgentID)
 				Select y.InvTypeID,FacTypeID=0,DocTypeID=0,RemPto=2,x.RemNum,Trans=0,
-					x.RemDate,x.LogAgentID,x.LogAgentID,x.LogAgentID,x.LogAgentID,
-					y.PayTypeID,DaysDue=0,DaysFin=0,x.RemUser,x.RemDate,WorkID=0
+					x.RemDate,x.LogAgentID,x.LogAgentID,x.LogAgentID,
+					y.PayTypeID,DaysDue=0,DaysFin=0,x.RemUser,x.RemDate,WorkID=0,
+					AgentID=isnull((Select Top 1 AgentID From [256DRO].[sal].[AgentsCust]
+						Where CustomerID=x.LogAgentID),0)
 					From OpenXml (@iDoc,@XmlPathProdFav,2) 
 					With (CustomerID int,Doc char(2),DocPto int,DocNum int,RemPto int,RemNum int,
 						RemDate datetime,RemUser varchar(20),ProductID int,LaboratoryID int,
@@ -229,8 +223,9 @@ Begin
 					LaboratoryID=z.LaboratoryID,LaboratoryName=z.LaboratoryName,
 					DrugID=z.DrugID,DrugName=z.DrugName,Note=z.Note
 				From [256DRO].[sal].[InvDesProds] y,
-				(Select x.ProductID,x.ProdDesc,x.UnitDesc,x.LaboratoryID,x.LaboratoryName,
-					x.DrugID,DrugName='',Note=x.Note+case when isnull(w.Gtin,'')='' then '' else 'S' end
+				(Select ProductID=x.ProductID,ProdDesc=x.ProdDesc,UnitDesc=x.UnitDesc,
+					LaboratoryID=x.LaboratoryID,LaboratoryName=x.LaboratoryName,DrugID=x.DrugID,
+					DrugName='',Note=x.Note+case when isnull(w.Gtin,'')='' then '' else 'S' end
 					From  OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (ProductID int,ProdDesc varchar(100),UnitDesc varchar(100),LaboratoryID int,
 					LaboratoryName varchar(50),DrugID int,DrugName varchar(50),
@@ -321,6 +316,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 
