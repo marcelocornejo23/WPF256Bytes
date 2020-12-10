@@ -176,7 +176,7 @@ namespace SntDRO
                                     }
                                     else
                                     {
-                                        if (ex.Message.Contains("timed out"))
+                                        if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
                                         {
                                             intentos++;
                                             if (intentos > 5) throw ex;
@@ -289,7 +289,7 @@ namespace SntDRO
                             }
                             else
                             {
-                                if (ex.Message.Contains("timed out"))
+                                if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
                                 {
                                     intentos++;
                                     if (intentos > 5) throw ex;
@@ -414,7 +414,7 @@ namespace SntDRO
                                 }
                                 else
                                 {
-                                    if (ex.Message.Contains("timed out"))
+                                    if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
                                     {
                                         intentos++;
                                         if (intentos > 5)
@@ -550,7 +550,7 @@ namespace SntDRO
                                 }
                                 else
                                 {
-                                    if (ex.Message.Contains("timed out"))
+                                    if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
                                     {
                                         intentos++;
                                         if (intentos > 5) throw ex;
@@ -691,7 +691,7 @@ namespace SntDRO
                                 }
                                 else
                                 {
-                                    if (ex.Message.Contains("timed out"))
+                                    if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
                                     {
                                         intentos++;
                                         if (intentos > 5) throw ex;
@@ -829,7 +829,7 @@ namespace SntDRO
                                 }
                                 else
                                 {
-                                    if (ex.Message.Contains("timed out"))
+                                    if (ex.Message.Contains("timed out") || ex.Message.Contains("SendTimeout"))
                                     {
                                         intentos++;
                                         if (intentos > 5) throw ex;
