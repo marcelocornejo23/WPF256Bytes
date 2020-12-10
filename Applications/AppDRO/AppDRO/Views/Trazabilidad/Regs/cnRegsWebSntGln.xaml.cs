@@ -69,7 +69,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrEmpty(obj.Gln) & string.IsNullOrEmpty(obj.Cuit) &
+            if (string.IsNullOrEmpty(obj.Gln) & string.IsNullOrEmpty(obj.Cuit) & obj.ATypeID == 0 &
                 string.IsNullOrEmpty(obj.Descripcion) & obj.ProvinciaID == 0 & obj.LocalidadID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
@@ -90,7 +90,7 @@ namespace AppDRO
                     pgbUpdate(1);
                     SntDRO.brWebService oBrl = new SntDRO.brWebService();
                     List<SntDRO.agente> Agentes = oBrl.GetAnmatAgentes(obj.Gln, obj.Cuit, Wpf256.bcApplication._UserLog);
-                    if(Agentes.Count==1)
+                    if (Agentes.Count == 1)
                     {
                         obj.Gln = Agentes[0].gln;
                         obj.Cuit = Agentes[0].cuit;
