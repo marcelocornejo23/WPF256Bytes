@@ -63,7 +63,7 @@ Begin
 				Left Outer Join [256DRO].[snt].[TransacInf] z On a.DocTyp=z.Doc
 					and a.DocTypID=z.DocID and a.ItemID=z.SerialID
 					and a.UpdDate=z.CreDate
-				Where a.TRANSNO NOT IN (144090814,1636215467)
+				Where a.TRANSNO NOT IN (144090814,1636215467,2491357102)
 					and case when a.ErrMsg='' and w.rn>1 then 0 else 1 end=1
 					and y.transno is null
 					and z.SerialID is null

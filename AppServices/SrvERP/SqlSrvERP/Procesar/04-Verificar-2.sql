@@ -1,4 +1,4 @@
-﻿--REMITOS ANULADOS NO TIENEN QUE TENER MOVIMIENTO DE STOCK
+﻿--35 REMITOS ANULADOS NO TIENEN QUE TENER MOVIMIENTO DE STOCK
 Select distinct a.docid,a.docpto,a.docnum,a.stdid,a.docdate,a.FromERP
 From [256DRO].sal.DispatchNotes a
 Left outer join [256DRO].[sto].[Transactions] b On a.docid=b.docid
@@ -28,7 +28,7 @@ Where a.State='X'
 	and case when a.DocType>2 and c.DocID is null then 1 
 		when a.DocType<3 and d.DocID is null then 1 else 0 end=1
 
---4 PEDIDOS SIN CANCELAR INVOICES DOCID 141 Y 311
+--5 PEDIDOS SIN CANCELAR INVOICES DOCID 141 Y 311
 Select Distinct a.DocID,a.CreDate,a.DocType,g.DocID,y.DocID,
 	b.ProductID,b.QtyOrd,b.QtyInv,
 	Doc=case when a.DocType<3 then 'FC' else 'RV' end,
@@ -114,7 +114,7 @@ Insert Into [erp].[Facturas]
 	Where b.DocID in (141,311)
 GO
 
---32 registros
+--33 registros
 Select * From [erp].[Facturas]
 GO
 

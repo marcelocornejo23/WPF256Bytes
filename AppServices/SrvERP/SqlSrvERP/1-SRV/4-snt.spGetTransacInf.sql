@@ -14,7 +14,7 @@ As
 		Left Outer Join [256DRO].[pro].[Products] c On b.ProductID=c.ProductID
 		Left Outer Join [256DRO].[pro].[Batchs] d On b.BatchID=d.BatchID
 		Left Outer Join [256SRV].[erp].[vAnmatTransc] z On 
-			a.DocTyp=z.Doc and a.DocTypID=z.DocTypID 
+			a.DocTyp=z.DocTyp and a.DocTypID=z.DocTypID 
 			and a.SerialID=z.ItemID
 			and z.State<>'A' 
 			and z.ErrMsg=''
