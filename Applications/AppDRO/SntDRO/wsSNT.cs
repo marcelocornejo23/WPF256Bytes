@@ -887,21 +887,21 @@ namespace SntDRO
             daWebService oDal = new daWebService();
             try
             {
-                //RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
-                RetVal = "";
-                while (true)
-                {
-                    try
-                    {
-                        RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
-                        if (RetVal == "")
-                            break;
-                    }
-                    catch (Exception x)
-                    {
-                        string error = x.Message;
-                    }
-                }
+                RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
+                //RetVal = "";
+                //while (true)
+                //{
+                //    try
+                //    {
+                //        RetVal = oDal.UpdData(ProcTypeID, XmlPath, XmlCollection, UserLog);
+                //        if (RetVal == "")
+                //            break;
+                //    }
+                //    catch (Exception x)
+                //    {
+                //        string error = x.Message;
+                //    }
+                //}
             }
             catch (Exception ex)
             {

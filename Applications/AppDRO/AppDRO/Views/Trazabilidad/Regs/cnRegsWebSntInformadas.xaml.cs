@@ -133,6 +133,7 @@ namespace AppDRO
                 }
                 catch (Exception exCmd)
                 {
+                    pgbEnd();
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                     Init();
                 }
