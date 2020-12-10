@@ -25,8 +25,13 @@ Select a.SerialID,a.SerieLength,a.UnitItem,a.ProductID,
 	a.BatchID,BatchName=isnull(c.Batch,''),c.VtoDate,
 	BatchLength=len(Rtrim(c.Batch)),c.Gtin,c.BarCode,
 	a.TraceCode,a.LabelCode,a.SNTInf,a.Labelled,
-	a.Active,a.Enabled
+	a.Active,a.Enabled,NumeroSerial=case 
+		when substring(tracecode,1,3)='414' then 
+			substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) 
+		else SUBSTRING(TraceCode,19,20) end		
 	From [pro].[ProdSerials] a
 	Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 	Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 GO
+
+

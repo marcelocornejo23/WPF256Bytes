@@ -21,12 +21,12 @@ namespace Wpf256
             {
                 return "";
             }
-            return BaseHelper.ConvertToDD_MM_YYYY(value);
+            return BaseHelper.ConvertToDD_MM_YY(value);
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            return BaseHelper.ConvertToDD_MM_YYYY(value);
+            return BaseHelper.ConvertToDD_MM_YY(value);
         }
 
         //public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
