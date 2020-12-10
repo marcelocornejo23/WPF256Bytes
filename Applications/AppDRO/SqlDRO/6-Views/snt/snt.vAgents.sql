@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [snt].[vAgents]
 As
-	Select a.AgentID,a.Name,a.TaxName,a.Active,a.Enabled,a.AdmDoc,
+	Select a.AgentID,a.Name,AgentName=a.Name,a.TaxName,a.Active,a.Enabled,a.AdmDoc,
 		a.AddressStreet,a.AddressNumber,a.AddressFloor,
 		Address=rtrim(a.AddressStreet)+
 			case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+

@@ -16,17 +16,32 @@ namespace Wpf256
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            if (value != null && value is DateTime && (DateTime)value < new DateTime(2, 1, 1))
+            string toto = BaseHelper.ConvertToDD_MM_YY(value);
+            if (BaseHelper.ConvertToDD_MM_YY(value) == "")
             {
-                return string.Empty;
+                return "";
             }
-            else
-                return value;
+            return BaseHelper.ConvertToDD_MM_YYYY(value);
         }
+
         public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            throw new NotImplementedException();
+            return BaseHelper.ConvertToDD_MM_YYYY(value);
         }
+
+        //public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        //{
+        //    if (value != null && value is DateTime && (DateTime)value < new DateTime(2, 1, 1))
+        //    {
+        //        return string.Empty;
+        //    }
+        //    else
+        //        return value;
+        //}
+        //public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        //{
+        //    throw new NotImplementedException();
+        //}
     }
     #endregion
     #region CaseConverter
