@@ -289,5 +289,34 @@ Begin
 End
 GO
 
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatTransaccionesAlertadas' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatTransaccionesAlertadas]
+GO
+CREATE TABLE [snt].[AnmatTransaccionesAlertadas](
+	[TransNum] [snt].[TransNum] NOT NULL,
+	[TransNumGlobal] [snt].[TransNum] NOT NULL,
+	[GLNOrigen] [snt].[GLN] NOT NULL,
+	[RazonSocialOrigen] [nvarchar](250) NOT NULL,
+	[GLNDestino] [snt].[GLN] NOT NULL,
+	[RazonSocialDestino] [nvarchar](250) NOT NULL,
+	[GTIN] [pro].[GTIN] NOT NULL,
+	[NumeroSerial] [varchar](20) NOT NULL,
+	[Vencimiento] [nvarchar](250) NOT NULL,
+	[Lote] [nvarchar](250) NOT NULL,
+	[FechaTransaccion] [DateTime] NOT NULL,
+	[id_evento] [nvarchar](250) NOT NULL,
+	[d_evento] [nvarchar](250) NOT NULL,
+	[FechaEvento] [DateTime] NOT NULL,
+	[n_remito] [char](20) NOT NULL,
+	[n_factura] [char](20) NOT NULL,
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatTransaccionesAlertadas] PRIMARY KEY CLUSTERED 
+([TransNum] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
 
 

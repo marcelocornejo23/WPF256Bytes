@@ -28,8 +28,7 @@ Begin
 				Where (a.ProvinceID=@ProvinceID or @ProvinceID=0)
 					and (a.CityID=@CityID or @CityID=0)
 		If @SearchType=2
-			Select EntityType='A',EntityID=a.CustomerID,ProvinceName=isnull(c.Name,''),
-				CityName=isnull(b.Name,''),AgentName=a.Name,
+			Select EntityType='A',EntityID=a.AgentID,a.ProvinceName,a.CityName,AgentName=a.Name,
 				Active=case when z.CarrierZoneID is null then 0 else 1 end,
 				DeliveryHour=isnull(z.DeliveryHour,''),
 				DMon=isnull(z.DMon,0),DTue=isnull(z.DTue,0),DWed=isnull(z.DWed,0),
@@ -39,16 +38,14 @@ Begin
 				HighValue=isnull(z.HighValue,0),Fragile=isnull(z.Fragile,0),
 				DevOrders=isnull(z.DevOrders,0),Documents=isnull(z.Documents,0),
 				IsCustom=isnull(z.IsCustom,0)
-				From [sal].[Customers] a
-				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-				Left Outer Join [gen].[Provinces] c On b.ProvinceID=c.ProvinceID
+				From [sal].[vAgents] a
 				Left Outer Join [log].[CarrierCoverage] z On z.CarrierID=@CarrierID
 					and z.CarrierZoneID=@CarrierZoneID
 					and z.EntityType='A'
-					and a.CustomerID=z.EntityID
+					and a.AgentID=z.EntityID
 				Where a.ATypeID>0 and a.Active=1
-					and (b.ProvinceID=@ProvinceID or @ProvinceID=0) 
-					and (b.CityID=@CityID or @CityID=0)
+					and (a.ProvinceID=@ProvinceID or @ProvinceID=0) 
+					and (a.CityID=@CityID or @CityID=0)
 		If @SearchType=3
 			Select EntityType='P',EntityID=a.ProvinceID,ProvinceName=a.Name,
 				CityName='',AgentName='',
@@ -90,16 +87,14 @@ Begin
 				Where a.CarrierID=@CarrierID and a.CarrierZoneID=@CarrierZoneID
 					and a.EntityType='C'
 			Union
-			Select a.EntityType,a.EntityID,ProvinceName=isnull(d.Name,''),
-				CityName=isnull(c.Name,''),AgentName=isnull(b.Name,''),
+			Select a.EntityType,a.EntityID,ProvinceName=isnull(b.ProvinceName,''),
+				CityName=isnull(b.CityName,''),AgentName=isnull(b.Name,''),
 				Active=1,a.DeliveryHour,
 				a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,a.CDay,a.CFri,a.CSat,
 				a.DeliveryPayment,a.LargeVolumes,a.HighValue,a.Fragile,
 				a.DevOrders,a.Documents,a.IsCustom
 				From [log].[CarrierCoverage] a
-				Left Outer Join [sal].[Customers] b On a.EntityID=b.CustomerID
-				Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
-				Left Outer Join [gen].[Provinces] d On c.ProvinceID=d.ProvinceID
+				Left Outer Join [sal].[vAgents] b On a.EntityID=b.AgentID
 				Where a.CarrierID=@CarrierID and a.CarrierZoneID=@CarrierZoneID
 					and a.EntityType='A'
 	End Try
@@ -110,6 +105,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 Create Or Alter Procedure [log].[uspUpdCarrierCoverage]
 (
