@@ -137,22 +137,6 @@ CREATE TABLE [snt].[AnmatLocalidades](
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
-	WHERE TABLE_NAME = 'AnmatStock' AND TABLE_SCHEMA = 'snt')
-    DROP TABLE  [snt].[AnmatStock]
-GO
-CREATE TABLE [snt].[AnmatStock](
-	[GTIN] [pro].[GTIN] NOT NULL,
-	[NumeroSerial] [varchar](20) NOT NULL,
-	[UpdUser] [dbo].[CreUser],
-	[UpdDate] [dbo].[CreDate],
- CONSTRAINT [PK_snt.AnmatStock] PRIMARY KEY CLUSTERED 
-([GTIN] ASC, [NumeroSerial] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-
-IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatTransaccionesNoConfirmadas' AND TABLE_SCHEMA = 'snt')
     DROP TABLE  [snt].[AnmatTransaccionesNoConfirmadas]
 GO
@@ -320,3 +304,142 @@ CREATE TABLE [snt].[AnmatTransaccionesAlertadas](
 GO
 
 
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatStock' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatStock]
+GO
+CREATE TABLE [snt].[AnmatStock](
+	[GTIN] [pro].[GTIN] NOT NULL,
+	[NumeroSerial] [varchar](20) NOT NULL,
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatStock] PRIMARY KEY CLUSTERED 
+([GTIN] ASC, [NumeroSerial] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatEstadoStock' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatEstadoStock]
+GO
+CREATE TABLE [snt].[AnmatEstadoStock](
+	[EstadoStockID] [tinyint] NOT NULL,
+	[Descripcion] [nvarchar](250) NOT NULL,
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatEstadoStock] PRIMARY KEY CLUSTERED 
+([EstadoStockID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+Insert Into [snt].[AnmatEstadoStock]
+	(EstadoStockID,Descripcion) Values (1,'INACTIVO EN DROGUERIA')
+Insert Into [snt].[AnmatEstadoStock]
+	(EstadoStockID,Descripcion) Values (2,'ACTIVO EN DROGUERIA')
+Insert Into [snt].[AnmatEstadoStock]
+	(EstadoStockID,Descripcion) Values (3,'NO ENCUENTRADO EN DROGUERIA')
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatStockControl' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatStockControl]
+GO
+CREATE TABLE [snt].[AnmatStockControl](
+	[GTIN] [pro].[GTIN] NOT NULL,
+	[NumeroSerial] [varchar](20) NOT NULL,
+	[SerialID] [pro].[SerialID] NOT NULL,
+	[EstadoStockID] [tinyint] NOT NULL,
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatStockControl] PRIMARY KEY CLUSTERED 
+([GTIN] ASC, [NumeroSerial] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
+	WHERE TABLE_NAME = 'AnmatStockControlTransacciones' AND TABLE_SCHEMA = 'snt')
+    DROP TABLE  [snt].[AnmatStockControlTransacciones]
+GO
+CREATE TABLE [snt].[AnmatStockControlTransacciones](
+	[TransNum] [snt].[TransNum] NOT NULL,
+	[TransNumGlobal] [snt].[TransNum] NOT NULL,
+	[GLNOrigen] [snt].[GLN] NOT NULL,
+	[RazonSocialOrigen] [nvarchar](250) NOT NULL,
+	[GLNDestino] [snt].[GLN] NOT NULL,
+	[RazonSocialDestino] [nvarchar](250) NOT NULL,
+	[GTIN] [pro].[GTIN] NOT NULL,
+	[NumeroSerial] [varchar](20) NOT NULL,
+	[Vencimiento] [nvarchar](250) NOT NULL,
+	[Lote] [nvarchar](250) NOT NULL,
+	[FechaTransaccion] [DateTime] NOT NULL,
+	[id_evento] [nvarchar](250) NOT NULL,
+	[d_evento] [nvarchar](250) NOT NULL,
+	[FechaEvento] [DateTime] NOT NULL,
+	[n_remito] [char](20) NOT NULL,
+	[n_factura] [char](20) NOT NULL,
+	[UpdUser] [dbo].[CreUser],
+	[UpdDate] [dbo].[CreDate],
+ CONSTRAINT [PK_snt.AnmatStockControlTransacciones] PRIMARY KEY CLUSTERED 
+([TransNum] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+Create Or Alter Trigger [snt].[fiAnmatStock] On [snt].[AnmatStock] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Insert Into [snt].[AnmatStockControl]
+			(GTIN,NumeroSerial,SerialID,EstadoStockID)
+			Select a.GTIN,a.NumeroSerial,b.SerialID,EstadoStockID=1
+			From Inserted a
+			Left Outer Join [pro].[vProdSeries] b On a.Gtin=b.Gtin	
+				and a.NumeroSerial=b.NumeroSerial
+			Where b.NumeroSerial is not null and b.Active=0
+			--stock en drogueria activo y no presente en anmat
+			Union
+			Select a.Gtin,a.NumeroSerial,a.SerialID,EstadoStockID=2
+			From [pro].[vProdSeries] a
+			Left Outer Join Inserted b On a.Gtin=b.Gtin	
+				and a.NumeroSerial=b.NumeroSerial
+			Where a.SNTInf=1 and a.Active=1 and b.NumeroSerial is null
+			--stock anmat, productos no encontrados en drogueria
+			Union
+			Select a.GTIN,a.NumeroSerial,SerialID=0,EstadoStockID=3
+			From Inserted a
+			Left Outer Join [pro].[vProdSeries] b On a.Gtin=b.Gtin	
+				and a.NumeroSerial=b.NumeroSerial
+			Where b.NumeroSerial is null
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [snt].[fdAnmatStock] On [snt].[AnmatStock] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [snt].[AnmatStockControl]
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
