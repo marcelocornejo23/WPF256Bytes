@@ -126,6 +126,12 @@ namespace AppDRO
                         oBrl.GetEmails(obj.Notifications, obj.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
+                case "Tab4":
+                    if (!Tab4Refresh)
+                    {
+                        Tab4Refresh = true;
+                    }
+                    break;
                 case "Tab5":
                     if (!Tab5Refresh)
                     {

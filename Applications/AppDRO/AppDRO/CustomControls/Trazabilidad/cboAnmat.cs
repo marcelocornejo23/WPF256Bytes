@@ -7,6 +7,39 @@ using System.Windows;
 
 namespace AppDRO
 {
+    public class ccCboAnmatEstadoStock : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.brAnmatEstadoStock oBrl = new BrlDRO.brAnmatEstadoStock();
+            try
+            {
+                List<EdlDRO.enAnmatEstadoStock> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    foreach (EdlDRO.enAnmatEstadoStock oEntity in oEntities.OrderBy(x => x.EstadoID))
+                    {
+                        val._oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.EstadoID,
+                            Name = oEntity.Descripcion.ToString(),
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
     public class ccCboAnmatProvincias : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
@@ -241,6 +274,33 @@ namespace AppDRO
                 {
                     val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, IdStr = "01", Name = "INFORMADA" });
                     val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, IdStr = "02", Name = "ALERTADA" });
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboAnmataEstado : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, IdStr = "01", Name = "INFORMADA" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, IdStr = "02", Name = "ANULADA" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 3, IdStr = "03", Name = "CONFIRMADA" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 4, IdStr = "04", Name = "ALERTADA" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 5, IdStr = "05", Name = "CARGADA" });
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";
                 }

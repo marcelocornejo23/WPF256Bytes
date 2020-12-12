@@ -5,6 +5,113 @@ using System.Text;
 
 namespace EdlDRO
 {
+    #region enAmatEstadoStock
+    public class enAnmatEstadoStock : Edl256.dgRowCrud
+    {
+        public int EstadoID { get; set; }
+        public string Descripcion { get; set; }
+    }
+    #endregion
+
+    #region dgAnmatStockControl
+    public class dgAnmatStockControl : Edl256.dgRow
+    {
+        #region Fields
+        private string _gtin;
+        private string _numeroserial;
+        private int _serialid;
+        private int _estadoid;
+        private string _upduser;
+        private DateTime _upddate;
+        private string _estado;
+        private int _productid;
+        private string _productname;
+        private string _detail;
+        private string _laboratoryname;
+        #endregion
+
+        #region Properties
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public string NumeroSerial
+        {
+            get { return _numeroserial; }
+            set { _numeroserial = value; RaisePropertyChanged("NumeroSerial"); }
+        }
+        public int SerialID
+        {
+            get { return _serialid; }
+            set { _serialid = value; RaisePropertyChanged("SerialID"); }
+        }
+        public int EstadoID
+        {
+            get { return _estadoid; }
+            set { _estadoid = value; RaisePropertyChanged("EstadoID");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                switch(_estadoid)
+                {
+                    case 1:
+                        retval = "red";
+                        break;
+                    case 2:
+                        retval = "green";
+                        break;
+                    case 3:
+                        retval = "yellow";
+                        break;
+                }
+                return retval;
+            }
+        }
+        public string UpdUser
+        {
+            get { return _upduser; }
+            set { _upduser = value; RaisePropertyChanged("UpdUser"); }
+        }
+        public DateTime UpdDate
+        {
+            get { return _upddate; }
+            set { _upddate = value; RaisePropertyChanged("UpdDate"); }
+        }
+        public string Estado
+        {
+            get { return _estado; }
+            set { _estado = value; RaisePropertyChanged("Estado"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string ProductName
+        {
+            get { return _productname; }
+            set { _productname = value; RaisePropertyChanged("ProductName"); }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set { _detail = value; RaisePropertyChanged("Detail"); }
+        }
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        #endregion
+    }
+    #endregion
+
     #region enAnmatProvincias
     public class enAnmatProvincias
     {

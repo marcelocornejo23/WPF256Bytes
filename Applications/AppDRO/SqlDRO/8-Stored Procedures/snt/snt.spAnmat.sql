@@ -1,4 +1,52 @@
-﻿Create Or Alter Procedure [snt].[uspGetAnmatProvincias]
+﻿Create Or Alter Procedure [snt].[uspGetAnmatEstadoStock]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select EstadoID,Descripcion
+			From [snt].[AnmatEstadoStock]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspGetAnmatStockControl]
+(
+	@EstadoID tinyint,@Gtin char(14),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.GTIN,a.NumeroSerial,a.SerialID,a.UpdUser,a.UpdDate,
+			a.EstadoID,Estado=b.Descripcion,ProductID=isnull(c.ProductID,0),
+			ProductName=isnull(c.Name,''),Detail=isnull(c.Detail,''),
+			LaboratoryName=isnull(d.Name,'')
+			From [snt].[AnmatStockControl] a
+			Left Outer Join [snt].[AnmatEstadoStock] b On a.EstadoID=b.EstadoID
+			Left Outer Join [pro].[Products] c On a.Gtin=c.Gtin 
+			Left Outer Join [alf].[Laboratories] d On c.LaboratoryID=d.LaboratoryID
+			Where (@EstadoID=0 or @EstadoID=a.EstadoID)
+				and (@Gtin='' or @Gtin=a.GTIN)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspGetAnmatProvincias]
 (
 	@UserLog varchar(20)
 )

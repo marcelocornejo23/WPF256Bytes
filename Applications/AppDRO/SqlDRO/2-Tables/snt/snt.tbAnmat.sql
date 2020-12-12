@@ -325,25 +325,25 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
     DROP TABLE  [snt].[AnmatEstadoStock]
 GO
 CREATE TABLE [snt].[AnmatEstadoStock](
-	[EstadoStockID] [tinyint] NOT NULL,
+	[EstadoID] [tinyint] NOT NULL,
 	[Descripcion] [nvarchar](250) NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
  CONSTRAINT [PK_snt.AnmatEstadoStock] PRIMARY KEY CLUSTERED 
-([EstadoStockID] ASC
+([EstadoID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
 Insert Into [snt].[AnmatEstadoStock]
-	(EstadoStockID,Descripcion) Values (1,'INACTIVO EN DROGUERIA')
+	(EstadoID,Descripcion) Values (1,'INACTIVO EN DROGUERIA')
 Insert Into [snt].[AnmatEstadoStock]
-	(EstadoStockID,Descripcion) Values (2,'ACTIVO EN DROGUERIA')
+	(EstadoID,Descripcion) Values (2,'ACTIVO EN DROGUERIA')
 Insert Into [snt].[AnmatEstadoStock]
-	(EstadoStockID,Descripcion) Values (3,'NO ENCUENTRADO EN DROGUERIA')
+	(EstadoID,Descripcion) Values (3,'NO ENCUENTRADO EN DROGUERIA')
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
@@ -354,7 +354,7 @@ CREATE TABLE [snt].[AnmatStockControl](
 	[GTIN] [pro].[GTIN] NOT NULL,
 	[NumeroSerial] [varchar](20) NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[EstadoStockID] [tinyint] NOT NULL,
+	[EstadoID] [tinyint] NOT NULL,
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
  CONSTRAINT [PK_snt.AnmatStockControl] PRIMARY KEY CLUSTERED 
@@ -399,22 +399,22 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [snt].[AnmatStockControl]
-			(GTIN,NumeroSerial,SerialID,EstadoStockID)
-			Select a.GTIN,a.NumeroSerial,b.SerialID,EstadoStockID=1
+			(GTIN,NumeroSerial,SerialID,EstadoID)
+			Select a.GTIN,a.NumeroSerial,b.SerialID,EstadoID=1
 			From Inserted a
 			Left Outer Join [pro].[vProdSeries] b On a.Gtin=b.Gtin	
 				and a.NumeroSerial=b.NumeroSerial
 			Where b.NumeroSerial is not null and b.Active=0
 			--stock en drogueria activo y no presente en anmat
 			Union
-			Select a.Gtin,a.NumeroSerial,a.SerialID,EstadoStockID=2
+			Select a.Gtin,a.NumeroSerial,a.SerialID,EstadoID=2
 			From [pro].[vProdSeries] a
 			Left Outer Join Inserted b On a.Gtin=b.Gtin	
 				and a.NumeroSerial=b.NumeroSerial
 			Where a.SNTInf=1 and a.Active=1 and b.NumeroSerial is null
 			--stock anmat, productos no encontrados en drogueria
 			Union
-			Select a.GTIN,a.NumeroSerial,SerialID=0,EstadoStockID=3
+			Select a.GTIN,a.NumeroSerial,SerialID=0,EstadoID=3
 			From Inserted a
 			Left Outer Join [pro].[vProdSeries] b On a.Gtin=b.Gtin	
 				and a.NumeroSerial=b.NumeroSerial

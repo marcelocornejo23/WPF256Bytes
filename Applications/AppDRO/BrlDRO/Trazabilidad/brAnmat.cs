@@ -7,6 +7,32 @@ using System.Threading.Tasks;
 
 namespace BrlDRO
 {
+    public class brAnmatEstadoStock
+    {
+        #region GetList
+        public List<EdlDRO.enAnmatEstadoStock> GetList(string UserLog)
+        {
+            List<EdlDRO.enAnmatEstadoStock> oEntities = new List<EdlDRO.enAnmatEstadoStock>();
+            try
+            {
+                DalDRO.daAnmatEstadoStock oDal = new DalDRO.daAnmatEstadoStock();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enAnmatEstadoStock oEntity = new EdlDRO.enAnmatEstadoStock();
+                    oEntity.EstadoID = Bdl256.fnHelper.ConvertToInt32(dr["EstadoID"]);
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brAnmatProvincias
     {
         #region GetList
