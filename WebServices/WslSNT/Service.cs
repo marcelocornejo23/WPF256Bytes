@@ -276,17 +276,31 @@ namespace WslSNT
             string GLNOrigen, string GLNDestino, string GTIN, long idEvento,
             string FechaOpeDesde, string FechaOpeHasta, string FechaTranDesde, string FechaTranHasta,
             string FechaVencimientoDesde, string FechaVencimientoHasta, string nroRemito, string nroFactura,
-            long estadoTransaccion, long NumeroPagina = 1, long idPrograma = 0)
+            long estadoTransaccion, long NumeroPagina = -1, long idPrograma = -1)
         {
             try
             {
-                estadoTransaccion = 0;
-                NumeroPagina = 0;
                 getTransaccionesWS request = new getTransaccionesWS(this.User, this.Pass, idTransaccion,
                     GLNOrigen, GLNDestino, GTIN, idEvento,
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
                     nroRemito, nroFactura, estadoTransaccion, NumeroPagina, idPrograma);
                 getTransaccionesWSResponse response = client.getTransaccionesWS(request);
+
+                //string glnAgenteInformador = "";
+                //string lote = "";
+                //string serie = "";
+                //long idProvincia = -1;
+                //long pagina = -1;
+                //long offset = -1;
+                //long orderBy = -1;
+                //getTransaccionesWS request = new getTransaccionesWS(this.User, this.Pass,, idTransaccion, GLNOrigen,
+                //                                                    GLNDestino, glnAgenteInformador, GTIN, lote,
+                //                                                    serie, idEvento,
+                //                                                    FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
+                //                                                    nroRemito, nroFactura, idProvincia,
+                //                                                    estadoTransaccion, pagina, offset, orderBy);
+                //getTransaccionesWSResponse response = client.getTransaccionesWS(request);
+
                 return response;
             }
             catch (Exception ex)

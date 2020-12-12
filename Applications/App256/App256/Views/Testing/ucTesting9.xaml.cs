@@ -1013,8 +1013,10 @@ namespace App256
         private string _glndestino11 = "9992026300008";
         private string _gtin11 = "";
         private string _idevento11 = "";
-        private string _fechaoperaciondesde11 = "15/10/2020";
-        private string _fechaoperacionhasta11 = "15/10/2020";
+        //private string _fechaoperaciondesde11 = "15/10/2020";
+        //private string _fechaoperacionhasta11 = "15/10/2020";
+        private string _fechaoperaciondesde11 = "";
+        private string _fechaoperacionhasta11 = "";
         private string _fechatransacciondesde11 = "";
         private string _fechatransaccionhasta11 = "";
         private string _fechavencimientodesde11 = "";

@@ -35,6 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WsConnector", "..\..\WebSer
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "wsAlfaBeta", "..\..\WebServices\wsAlfaBeta\wsAlfaBeta.csproj", "{8F48B104-B78B-4F42-9E7A-9CC8FF415146}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslSNTProdMed", "..\..\WebServices\WslSNTProdMed\WslSNTProdMed.csproj", "{9ED634C6-EE09-465D-8678-0E6EB48A1758}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -109,6 +111,10 @@ Global
 		{8F48B104-B78B-4F42-9E7A-9CC8FF415146}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8F48B104-B78B-4F42-9E7A-9CC8FF415146}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8F48B104-B78B-4F42-9E7A-9CC8FF415146}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9ED634C6-EE09-465D-8678-0E6EB48A1758}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9ED634C6-EE09-465D-8678-0E6EB48A1758}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9ED634C6-EE09-465D-8678-0E6EB48A1758}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9ED634C6-EE09-465D-8678-0E6EB48A1758}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -117,7 +123,7 @@ Global
 		SolutionGuid = {5ECE689F-BD2C-4DBA-9E90-B01CAEACAAB5}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 17
+		SccNumberOfProjects = 18
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -169,5 +175,8 @@ Global
 		SccProjectUniqueName16 = ..\\..\\WebServices\\wsAlfaBeta\\wsAlfaBeta.csproj
 		SccProjectName16 = ../../WebServices/wsAlfaBeta
 		SccLocalPath16 = ..\\..\\WebServices\\wsAlfaBeta
+		SccProjectUniqueName17 = ..\\..\\WebServices\\WslSNTProdMed\\WslSNTProdMed.csproj
+		SccProjectName17 = ../../WebServices/WslSNTProdMed
+		SccLocalPath17 = ..\\..\\WebServices\\WslSNTProdMed
 	EndGlobalSection
 EndGlobal
