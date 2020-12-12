@@ -257,8 +257,6 @@ namespace WslSNT
         {
             try
             {
-                NumeroPagina = -1;
-                RenglonesPorPagina = -1;
                 getEnviosPropiosAlertados request = new getEnviosPropiosAlertados(this.User, this.Pass, idTransaccion,
                     GLNInformador, GLNOrigen, GLNDestino, GTIN, idEvento,
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta, 
