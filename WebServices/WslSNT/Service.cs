@@ -257,6 +257,8 @@ namespace WslSNT
         {
             try
             {
+                NumeroPagina = -1;
+                RenglonesPorPagina = -1;
                 getEnviosPropiosAlertados request = new getEnviosPropiosAlertados(this.User, this.Pass, idTransaccion,
                     GLNInformador, GLNOrigen, GLNDestino, GTIN, idEvento,
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta, 
@@ -285,22 +287,6 @@ namespace WslSNT
                     FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
                     nroRemito, nroFactura, estadoTransaccion, NumeroPagina, idPrograma);
                 getTransaccionesWSResponse response = client.getTransaccionesWS(request);
-
-                //string glnAgenteInformador = "";
-                //string lote = "";
-                //string serie = "";
-                //long idProvincia = -1;
-                //long pagina = -1;
-                //long offset = -1;
-                //long orderBy = -1;
-                //getTransaccionesWS request = new getTransaccionesWS(this.User, this.Pass,, idTransaccion, GLNOrigen,
-                //                                                    GLNDestino, glnAgenteInformador, GTIN, lote,
-                //                                                    serie, idEvento,
-                //                                                    FechaOpeDesde, FechaOpeHasta, FechaTranDesde, FechaTranHasta, FechaVencimientoDesde, FechaVencimientoHasta,
-                //                                                    nroRemito, nroFactura, idProvincia,
-                //                                                    estadoTransaccion, pagina, offset, orderBy);
-                //getTransaccionesWSResponse response = client.getTransaccionesWS(request);
-
                 return response;
             }
             catch (Exception ex)
