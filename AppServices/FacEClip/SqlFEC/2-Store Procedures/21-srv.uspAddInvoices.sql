@@ -121,9 +121,8 @@ Begin
 					PayMethID=case when x.CbteTipo>200 then 98 else w.PayMethID end,w.DaysVal,
 					DueDate=dateadd(dd,w.DaysDue,x.DocDate),
 					FinDate=dateadd(dd,w.DaysDue+case when x.Doc='NC' then 0 else isnull(x.DaysTol,0) end,x.DocDate),
-
 					x.Concepto,x.Amount,x.AmountPIBr,x.DiscFinc,x.Cai,x.CaiExp,x.AmountCost,
-					x.Note,x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
+					Note='',x.NoteHeader,x.NoteFooter,x.CreUser,CreDate=getdate(),
 					IvaTasas=0,AmountGrav=0,AmountIFac=0,AmountIInt=0,
 					AmountIva=0,AmountNGra=0,AmountOTri=0,AmountPIva=0,AmountPMun=0,
 				    x.TmpPto,x.TmpNum,
