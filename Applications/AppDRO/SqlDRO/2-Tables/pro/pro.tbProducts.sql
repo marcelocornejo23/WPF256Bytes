@@ -49,7 +49,7 @@ CREATE TABLE [pro].[Products](
 	[UnitPack] [pro].[UnitPack] NOT NULL,
 	[UnitItem] [pro].[UnitItem] NOT NULL,
 	[UnitFrac] [pro].[UnitFrac] NOT NULL,
-	[AnexoID] [snt].[AnexoID] NOT NULL DEFAULT (0),
+	[DisposicionID] [snt].[DisposicionID] NOT NULL DEFAULT (0),
 	[SNTInf] [snt].[SNTInf] NOT NULL DEFAULT (0),
 	[IvaTasaID] [tinyint] NOT NULL DEFAULT (1),
 	[PriceList] [bit] NOT NULL DEFAULT (0),

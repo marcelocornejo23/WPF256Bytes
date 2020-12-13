@@ -116,7 +116,7 @@ namespace BrlDRO
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
-                    oEntity.AnexoID = Bdl256.fnHelper.ConvertToInt32(dr["AnexoID"]);
+                    oEntity.DisposicionID = Bdl256.fnHelper.ConvertToInt32(dr["DisposicionID"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBoolean(dr["SNTInf"]);
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntity.Certificate = dr["Certificate"].ToString().Trim();
@@ -209,7 +209,7 @@ namespace BrlDRO
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
-                    oEntity.AnexoID = Bdl256.fnHelper.ConvertToInt32(dr["AnexoID"]);
+                    oEntity.DisposicionID = Bdl256.fnHelper.ConvertToInt32(dr["DisposicionID"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBoolean(dr["SNTInf"]);
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntity.Certificate = dr["Certificate"].ToString().Trim();

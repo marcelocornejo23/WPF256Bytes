@@ -33,6 +33,46 @@ namespace BrlDRO
         }
         #endregion
     }
+
+    public class brAnmatStockControl
+    {
+        #region GetList
+        public void GetList(EdlDRO.rgAnmatStockControl obj, string UserLog)
+        {
+            List<EdlDRO.dgAnmatStockControl> oEntities = new List<EdlDRO.dgAnmatStockControl>();
+            try
+            {
+                DalDRO.daAnmatStockControl oDal = new DalDRO.daAnmatStockControl();
+                DataTable dt = oDal.GetList(obj.EstadoID, obj.Gtin, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgAnmatStockControl oEntity = new EdlDRO.dgAnmatStockControl();
+                    oEntity.EstadoID = Bdl256.fnHelper.ConvertToInt32(dr["EstadoID"]);
+                    oEntity.Estado = dr["Estado"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.NumeroSerial = dr["NumeroSerial"].ToString().Trim();
+                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                    if(oEntities.Count==1)
+                    {
+                        obj.UpdUser = dr["UpdUser"].ToString().Trim();
+                        obj.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            obj.ResetList();
+            obj.Detail.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.NumeroSerial));
+        }
+        #endregion
+    }
     public class brAnmatProvincias
     {
         #region GetList
@@ -169,32 +209,6 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brAnmatDisposiciones
-    {
-        #region GetList
-        public List<EdlDRO.enAnmatDisposiciones> GetList(string UserLog)
-        {
-            List<EdlDRO.enAnmatDisposiciones> oEntities = new List<EdlDRO.enAnmatDisposiciones>();
-            try
-            {
-                DalDRO.daAnmatDisposiciones oDal = new DalDRO.daAnmatDisposiciones();
-                DataTable dt = oDal.GetList(UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enAnmatDisposiciones oEntity = new EdlDRO.enAnmatDisposiciones();
-                    oEntity.DisposicionID = Bdl256.fnHelper.ConvertToInt32(dr["DisposicionID"]);
-                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
-        #endregion
-    }
     public class brCrudAnmatAgentes : Brl256.brINPC
     {
         public brCrudAnmatAgentes()

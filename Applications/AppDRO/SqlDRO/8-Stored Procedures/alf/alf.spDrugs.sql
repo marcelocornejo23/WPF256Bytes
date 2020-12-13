@@ -46,11 +46,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [alf].[Drugs]
-				(Name,Active,ITypeID,AnexoID,CreUser)
-				Select Name,Active,ITypeID,AnexoID,@UserLog
+				(Name,Active,CreUser)
+				Select Name,Active,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50),Active bit,
-					ITypeID tinyint,AnexoID tinyint)
+					With (Name varchar(50),Active bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -84,12 +83,10 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [alf].[Drugs]
 				Set Name=x.Name,Active=x.Active,
-					ITypeID=x.ITypeID,AnexoID=x.AnexoID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [alf].[Drugs] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DrugID int,Active bit,Name varchar(50),
-					ITypeID tinyint,AnexoID tinyint) x
+					With (DrugID int,Active bit,Name varchar(50)) x
 				Where a.DrugID=x.DrugID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -186,7 +183,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[alf].[Drugs]'
-		Set @Columns='DrugID,name,active,enabled,itypeid,anexoid,
+		Set @Columns='DrugID,name,active,enabled,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

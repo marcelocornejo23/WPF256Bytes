@@ -11,24 +11,24 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class ccCboIncludeTypes : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboAnmatDisposiciones : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brIncludeTypes oBrl = new BrlDRO.brIncludeTypes();
+            BrlDRO.brAnmatDisposiciones oBrl = new BrlDRO.brAnmatDisposiciones();
             try
             {
-                List<EdlDRO.enIncludeType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlDRO.enAnmatDisposiciones> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.enIncludeType oEntity in oEntities.OrderBy(x => x.ITypeID))
+                    foreach (EdlDRO.enAnmatDisposiciones oEntity in oEntities.OrderBy(x => x.Descripcion))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.ITypeID,
-                            Name = oEntity.Name.ToString(),
+                            IdInt = oEntity.DisposicionID,
+                            Name = oEntity.Descripcion.ToString(),
                         });
                     }
                 }

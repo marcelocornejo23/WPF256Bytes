@@ -105,8 +105,8 @@
                                 valBinding="true" 
                                 cntMargin="195,0,10,0"                            
                                 Style="{DynamicResource proCertificateStyle}"/>                    
-                    <local:ccCboAnexos Grid.Row="10" x:Name="AnexoID" 
-                                Key="SNT Anexo:" cntTabOrder="6"
+                    <local:ccCboAnmatDisposiciones Grid.Row="10" x:Name="DisposicionID" 
+                                Key="SNT Disposicion:" cntTabOrder="6"
                                 valBinding="true" valWidth="220"
                                 Style="{DynamicResource LbvComboBoxStyle}"/>
                   

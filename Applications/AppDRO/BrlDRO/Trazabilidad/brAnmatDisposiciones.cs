@@ -7,21 +7,21 @@ using System.Data.SqlClient;
 
 namespace BrlDRO
 {
-    public class brIncludeTypes
+    public class brAnmatDisposiciones
     {
         #region GetList
-        public List<EdlDRO.enIncludeType> GetList(string UserLog)
+        public List<EdlDRO.enAnmatDisposiciones> GetList(string UserLog)
         {
-            List<EdlDRO.enIncludeType> oEntities = new List<EdlDRO.enIncludeType>();
+            List<EdlDRO.enAnmatDisposiciones> oEntities = new List<EdlDRO.enAnmatDisposiciones>();
             try
             {
-                DalDRO.daIncludeTypes oDal = new DalDRO.daIncludeTypes();
+                DalDRO.daAnmatDisposiciones oDal = new DalDRO.daAnmatDisposiciones();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enIncludeType oEntity = new EdlDRO.enIncludeType();
-                    oEntity.ITypeID = Bdl256.fnHelper.ConvertToInt32(dr["ITypeID"]);
-                    oEntity.Name = dr["Name"].ToString().Trim();
+                    EdlDRO.enAnmatDisposiciones oEntity = new EdlDRO.enAnmatDisposiciones();
+                    oEntity.DisposicionID = Bdl256.fnHelper.ConvertToInt32(dr["DisposicionID"]);
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }
@@ -34,11 +34,11 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brCrudIncludeTypes : Brl256.brINPC
+    public class brCrudAnmatDisposiciones : Brl256.brINPC
     {
-        public brCrudIncludeTypes()
+        public brCrudAnmatDisposiciones()
         {
-            _oDal = new DalDRO.daIncludeTypes();
+            _oDal = new DalDRO.daAnmatDisposiciones();
         }
 
         #region GetData
@@ -49,9 +49,9 @@ namespace BrlDRO
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.cmIncludeType oEntity = new EdlDRO.cmIncludeType();
-                    oEntity.ITypeID = Bdl256.fnHelper.ConvertToInt32(dr["ITypeID"]);
-                    oEntity.Name = dr["Name"].ToString().Trim();
+                    EdlDRO.cmAnmatDisposiciones oEntity = new EdlDRO.cmAnmatDisposiciones();
+                    oEntity.DisposicionID = Bdl256.fnHelper.ConvertToInt32(dr["DisposicionID"]);
+                    oEntity.Descripcion = dr["Descripcion"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

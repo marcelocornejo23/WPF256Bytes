@@ -21,8 +21,6 @@ namespace EdlDRO
         private string _numeroserial;
         private int _serialid;
         private int _estadoid;
-        private string _upduser;
-        private DateTime _upddate;
         private string _estado;
         private int _productid;
         private string _productname;
@@ -73,16 +71,6 @@ namespace EdlDRO
                 return retval;
             }
         }
-        public string UpdUser
-        {
-            get { return _upduser; }
-            set { _upduser = value; RaisePropertyChanged("UpdUser"); }
-        }
-        public DateTime UpdDate
-        {
-            get { return _upddate; }
-            set { _upddate = value; RaisePropertyChanged("UpdDate"); }
-        }
         public string Estado
         {
             get { return _estado; }
@@ -107,6 +95,66 @@ namespace EdlDRO
         {
             get { return _laboratoryname; }
             set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region rgAnmatStockControl
+    public class rgAnmatStockControl : Edl256.cmBaseINPC
+    {
+        #region Fields
+        private string _gtin;
+        private int _estadoid;
+        private string _upduser;
+        private DateTime _upddate;
+        #endregion
+
+        #region Properties
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public int EstadoID
+        {
+            get { return _estadoid; }
+            set { _estadoid = value; RaisePropertyChanged("EstadoID"); }
+        }
+        public string UpdUser
+        {
+            get { return _upduser; }
+            set { _upduser = value; RaisePropertyChanged("UpdUser"); }
+        }
+        public DateTime UpdDate
+        {
+            get { return _upddate; }
+            set { _upddate = value; RaisePropertyChanged("UpdDate"); }
+        }
+        #endregion
+
+        public Edl256.FullObservableCollection<dgAnmatStockControl> Detail = new Edl256.FullObservableCollection<dgAnmatStockControl>();
+
+        public rgAnmatStockControl()
+        {
+            Detail.CollectionChanged += Detail_CollectionChanged;
+        }
+        private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyReg");
+        }
+
+        #region SubTotales
+        public int SumQtyReg
+        {
+            get { return Detail.Count(); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Detail != null) Detail.Clear();
         }
         #endregion
     }
@@ -191,6 +239,26 @@ namespace EdlDRO
     {
         public int DisposicionID { get; set; }
         public string Descripcion { get; set; }
+    }
+    #endregion
+
+    #region cmAnmatDisposiciones
+    public class cmAnmatDisposiciones : Edl256.cmCRUD
+    {
+        private int _disposicionid;
+        private string _descripcion;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int DisposicionID
+        {
+            get { return _disposicionid; }
+            set { _disposicionid = value; RaisePropertyChanged("DisposicionID"); }
+        }
+        public string Descripcion
+        {
+            get { return _descripcion; }
+            set { _descripcion = value; RaisePropertyChanged("Descripcion"); }
+        }
     }
     #endregion
 

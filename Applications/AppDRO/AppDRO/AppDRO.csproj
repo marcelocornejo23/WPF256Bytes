@@ -636,8 +636,8 @@
     <Compile Include="Views\Trazabilidad\Crud\cnCrudAgentTypes.xaml.cs">
       <DependentUpon>cnCrudAgentTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Trazabilidad\Crud\cnCrudAnexos.xaml.cs">
-      <DependentUpon>cnCrudAnexos.xaml</DependentUpon>
+    <Compile Include="Views\Trazabilidad\Crud\cnCrudAnmatDisposiciones.xaml.cs">
+      <DependentUpon>cnCrudAnmatDisposiciones.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Trazabilidad\Crud\cnCrudErrorTypes.xaml.cs">
       <DependentUpon>cnCrudErrorTypes.xaml</DependentUpon>
@@ -651,8 +651,8 @@
     <Compile Include="Views\Trazabilidad\Crud\cnCrudEventTypes.xaml.cs">
       <DependentUpon>cnCrudEventTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Trazabilidad\Crud\cnCrudIncludeTypes.xaml.cs">
-      <DependentUpon>cnCrudIncludeTypes.xaml</DependentUpon>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntStockControl.xaml.cs">
+      <DependentUpon>cnRegsWebSntStockControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsWebSntInformadas.xaml.cs">
       <DependentUpon>cnRegsWebSntInformadas.xaml</DependentUpon>
@@ -816,11 +816,10 @@
     <Compile Include="CustomControls\Stock\cboWareHouses.cs" />
     <Compile Include="CustomControls\Stock\cboStocks.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboAgentTypes.cs" />
-    <Compile Include="CustomControls\Trazabilidad\cboAnexos.cs" />
+    <Compile Include="CustomControls\Trazabilidad\cboAnmatDisposiciones.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboErrorTypes.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboEvents.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboEventTypes.cs" />
-    <Compile Include="CustomControls\Trazabilidad\cboIncludeTypes.cs" />
     <Compile Include="CustomControls\Vendedores\cboBusinessAgents.cs" />
     <Compile Include="CustomControls\Ventas\cboTenderTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSPriceList.cs" />
@@ -1248,7 +1247,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Trazabilidad\Crud\cnCrudAnexos.xaml">
+    <Page Include="Views\Trazabilidad\Crud\cnCrudAnmatDisposiciones.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1268,7 +1267,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Trazabilidad\Crud\cnCrudIncludeTypes.xaml">
+    <Page Include="Views\Trazabilidad\Regs\cnRegsWebSntStockControl.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data;
+using System.Data.SqlClient;
+
+
+namespace DalDRO
+{
+    public class daAnmatDisposiciones : Bdl256.bdINPC
+    {
+        public daAnmatDisposiciones()
+        {
+            spGetList = "[snt].[uspGetAnmatDisposiciones]";
+            spGetData = "[snt].[uspGetCrudAnmatDisposiciones]";
+            spAddData = "";
+            spUpdData = "";
+            spDelData = "";
+            spActData = "";
+        }
+    }
+}
+

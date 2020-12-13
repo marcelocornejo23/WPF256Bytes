@@ -73,7 +73,7 @@ namespace EdlDRO
         private int _unitpack;
         private int _unititem;
         private bool? _sntinf;
-        private int _anexoid;
+        private int _disposicionid;
         private bool? _pricelist;
         private bool? _discontinued;
         private bool? _templack;
@@ -415,10 +415,10 @@ namespace EdlDRO
             get { return _sntinf; }
             set { _sntinf = value; RaisePropertyChanged("SNTInf"); }
         }
-        public int AnexoID
+        public int DisposicionID
         {
-            get { return _anexoid; }
-            set { _anexoid = value; RaisePropertyChanged("AnexoID"); }
+            get { return _disposicionid; }
+            set { _disposicionid = value; RaisePropertyChanged("DisposicionID"); }
         }
         public bool? Discontinued
         {

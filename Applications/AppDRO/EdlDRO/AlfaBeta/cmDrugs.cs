@@ -21,8 +21,6 @@ namespace EdlDRO.AlfaBeta
         private string _name;
         private bool? _active;
         private bool? _enabled;
-        private int _itypeid;
-        private int _anexoid;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int DrugID
@@ -57,16 +55,6 @@ namespace EdlDRO.AlfaBeta
                 }
                 return retval;
             }
-        }
-        public int ITypeID
-        {
-            get { return _itypeid; }
-            set { _itypeid = value; RaisePropertyChanged("ITypeID"); }
-        }
-        public int AnexoID
-        {
-            get { return _anexoid; }
-            set { _anexoid = value; RaisePropertyChanged("AnexoID"); }
         }
     }
     #endregion

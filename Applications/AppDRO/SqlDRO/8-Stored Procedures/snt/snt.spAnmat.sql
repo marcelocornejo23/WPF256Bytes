@@ -29,12 +29,14 @@ Begin
 	Begin Try
 		Select a.GTIN,a.NumeroSerial,a.SerialID,a.UpdUser,a.UpdDate,
 			a.EstadoID,Estado=b.Descripcion,ProductID=isnull(c.ProductID,0),
-			ProductName=isnull(c.Name,''),Detail=isnull(c.Detail,''),
-			LaboratoryName=isnull(d.Name,'')
+			ProductName=isnull(c.ProductName,isnull(d.Name,isnull(e.Descripcion,''))),
+			Detail=isnull(c.Detail,isnull(d.Detail,isnull(e.Presentacion,''))),
+			LaboratoryName=isnull(c.LaboratoryName,isnull(d.LaboratoryName,''))
 			From [snt].[AnmatStockControl] a
 			Left Outer Join [snt].[AnmatEstadoStock] b On a.EstadoID=b.EstadoID
-			Left Outer Join [pro].[Products] c On a.Gtin=c.Gtin 
-			Left Outer Join [alf].[Laboratories] d On c.LaboratoryID=d.LaboratoryID
+			Left Outer Join [pro].[vProdSerials] c On a.SerialID=c.SerialID 
+			Left Outer Join [pro].[vProducts] d On a.GTIN=d.Gtin
+			Left Outer Join [snt].[AnmatMedicamentos] e On a.GTIN=e.GTIN
 			Where (@EstadoID=0 or @EstadoID=a.EstadoID)
 				and (@Gtin='' or @Gtin=a.GTIN)
 	End Try
@@ -213,27 +215,6 @@ Begin
 	Begin Try
 		Select FormaID,Descripcion
 			From [snt].[AnmatFormasFarmaceutica]
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspGetAnmatDisposiciones]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select DisposicionID,Descripcion
-			From [snt].[AnmatDisposiciones]
 	End Try
 	Begin Catch
 		Set @Flag=-1

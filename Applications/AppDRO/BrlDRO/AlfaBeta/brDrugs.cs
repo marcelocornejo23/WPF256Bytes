@@ -55,8 +55,6 @@ namespace BrlDRO.AlfaBeta
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
-                    oEntity.ITypeID = Bdl256.fnHelper.ConvertToInt32(dr["ITypeID"]);
-                    oEntity.AnexoID = Bdl256.fnHelper.ConvertToInt32(dr["AnexoID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

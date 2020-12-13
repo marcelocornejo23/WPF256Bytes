@@ -130,13 +130,11 @@
     <Compile Include="Trazabilidad\cmAdmDocType.cs" />
     <Compile Include="Trazabilidad\cmAgents.cs" />
     <Compile Include="Trazabilidad\cmAgentTypes.cs" />
-    <Compile Include="Trazabilidad\cmAnexos.cs" />
     <Compile Include="Trazabilidad\cmAnmat.cs" />
     <Compile Include="Trazabilidad\cmErrorTypes.cs" />
     <Compile Include="Trazabilidad\cmEventGroups.cs" />
     <Compile Include="Trazabilidad\cmEventTypes.cs" />
     <Compile Include="Trazabilidad\cmEvents.cs" />
-    <Compile Include="Trazabilidad\cmIncludeTypes.cs" />
     <Compile Include="Trazabilidad\cmTransmissions.cs" />
     <Compile Include="Trazabilidad\erTransmissions.cs" />
     <Compile Include="Trazabilidad\rpTransacInf.cs" />

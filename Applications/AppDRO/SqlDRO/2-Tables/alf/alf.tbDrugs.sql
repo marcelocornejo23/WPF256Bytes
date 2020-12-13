@@ -8,8 +8,6 @@ CREATE TABLE [alf].[Drugs](
 	[Name] [varchar](50) NOT NULL,
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
-	[ITypeID] [snt].[ITypeID] NOT NULL DEFAULT(0),
-	[AnexoID] [snt].[AnexoID] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

@@ -15,15 +15,15 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnCrudIncludeTypes : Wpf256.cnCRUD
+    public partial class cnCrudAnmatDisposiciones : Wpf256.cnCRUD
     {
-        public cnCrudIncludeTypes()
+        public cnCrudAnmatDisposiciones()
         {
-            EdlDRO.cmIncludeType def = new EdlDRO.cmIncludeType();
+            EdlDRO.cmAnmatDisposiciones def = new EdlDRO.cmAnmatDisposiciones();
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlDRO.cmIncludeType();
-            _oBrl = new BrlDRO.brCrudIncludeTypes();
+            _oEntContext = new EdlDRO.cmAnmatDisposiciones();
+            _oBrl = new BrlDRO.brCrudAnmatDisposiciones();
             InitializeComponent();
         }
     }
