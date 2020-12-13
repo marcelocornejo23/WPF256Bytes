@@ -100,6 +100,50 @@ CREATE TABLE [snt].[AnmatMedicamentos](
 ) ON [PRIMARY]
 GO
 
+Create Or Alter Trigger [snt].[fiAnmatMedicamentos] On [snt].[AnmatMedicamentos] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Update [pro].[Products]
+			Set DisposicionID=z.DisposicionID,SNTInf=z.SNTInf
+			From [pro].[Products] y,
+			(Select Gtin,DisposicionID,
+				SNTInf=case when DisposicionID=1 then 0 else 1 end
+				From Inserted) z
+			Where y.Gtin=z.Gtin
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [snt].[fuAnmatMedicamentos] On [snt].[AnmatMedicamentos] For Update As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Update [pro].[Products]
+			Set DisposicionID=z.DisposicionID,SNTInf=z.SNTInf
+			From [pro].[Products] y,
+			(Select i.Gtin,i.DisposicionID,
+				SNTInf=case when i.DisposicionID=1 then 0 else 1 end
+				From Inserted i
+				Left Outer Join Deleted d On i.Gtin=d.Gtin
+				Where i.DisposicionID<>d.DisposicionID) z
+			Where y.Gtin=z.Gtin
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	WHERE TABLE_NAME = 'AnmatProvincias' AND TABLE_SCHEMA = 'snt')
     DROP TABLE  [snt].[AnmatProvincias]

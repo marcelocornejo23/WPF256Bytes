@@ -204,9 +204,9 @@ namespace AppERP
                     bool errordate = false;
                     foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
                     {
-                        if (item.BankDate.Year > obj.ValDateMax.Year)
+                        if (item.BankDate > obj.ValDateMax)
                         {
-                            RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (AÑO " + item.BankDate.Year.ToString() + ")";
+                            RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.BankDate.ToShortDateString() + ")";
                             errordate = true;
                             break;
                         }
@@ -272,16 +272,16 @@ namespace AppERP
             EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
             foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
             {
-                if (item.BankDate.Year != obj.ValDateMax.Year)
+                if (item.BankDate > obj.ValDateMax)
                 {
-                    item.BankDate = new DateTime(obj.ValDateMax.Year, item.BankDate.Month, item.BankDate.Day);
+                    item.BankDate = new DateTime(item.BankDate.Year - 1, item.BankDate.Month, item.BankDate.Day);
                 }
             }
             foreach (EdlERP.Finanzas.dgBankBSumm item in obj.BankBSumm)
             {
-                if (item.BankDate.Year != obj.ValDateMax.Year & item.TypeID == 3)
+                if (item.BankDate > obj.ValDateMax & item.TypeID == 3)
                 {
-                    item.BankDate = new DateTime(obj.ValDateMax.Year, item.BankDate.Month, item.BankDate.Day);
+                    item.BankDate = new DateTime(item.BankDate.Year - 1, item.BankDate.Month, item.BankDate.Day);
                 }
             }
         }
