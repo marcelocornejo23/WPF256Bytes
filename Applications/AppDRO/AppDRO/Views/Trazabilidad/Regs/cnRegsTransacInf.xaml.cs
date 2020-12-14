@@ -56,7 +56,6 @@ namespace AppDRO
                 foreach (EdlDRO.enEventGroup oEntity in oEntities)
                 {
                     string MenuParameter = this.MenuParameter;
-                    MenuParameter = MenuParameter.Replace("Desp", "Despacho");
                     MenuParameter = MenuParameter.Replace("Recp", "Recepcion");
                     if (MenuParameter.ToUpper().Trim() == oEntity.Name.ToUpper().Trim())
                     {
@@ -99,7 +98,7 @@ namespace AppDRO
                 }
                 DateIni.IsEnabled = true;
                 DateEnd.IsEnabled = true;
-                EventGroupID.IsEnabled = true;
+                EventGroupID.IsEnabled = eventgroupid == 0 ? true : false;
                 TransTypeID.IsEnabled = true;
                 MaxTransmits.IsEnabled = true;
                 btnSearch.IsEnabled = true;

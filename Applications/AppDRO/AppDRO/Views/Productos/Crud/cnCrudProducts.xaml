@@ -112,7 +112,7 @@
                         Style="{DynamicResource LbvComboBoxStyle}"/>
 
                     <cc:bcDataGrid x:Name="dtgProductStock" Grid.Row="11" 
-                        Margin="10,10,10,10" Width="442" Height="80" 
+                        Margin="10,10,10,10" Width="441" Height="80" 
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding StockName}" 
@@ -151,7 +151,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DIS" Width="50" IsReadOnly="True"
-                                HeaderStyle="{DynamicResource DatagridBlackHeaderStyle}">
+                                HeaderStyle="{DynamicResource DatagridSelectedHeaderStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding QtyDisp, StringFormat={}{0:0;;#}}" 
@@ -168,7 +168,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="VTA" Width="50" IsReadOnly="True"
-                                HeaderStyle="{DynamicResource DatagridBlackHeaderStyle}">
+                                HeaderStyle="{DynamicResource DatagridSelectedHeaderStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding CantVta, StringFormat={}{0:0;;#}}" 
@@ -424,7 +424,7 @@
                                 valBinding="True"
                                 Style="{DynamicResource genPrice2DecStyle}"/>
 
-                    <cc:bcDataGrid x:Name="dtgProductCosts" Grid.Row="8" Width="597" Height="80" 
+                    <cc:bcDataGrid x:Name="dtgProductCosts" Grid.Row="8" Width="596" Height="80" 
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding CostName}" 
