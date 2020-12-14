@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>352</ApplicationRevision>
+    <ApplicationRevision>353</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -618,8 +618,8 @@
     <Compile Include="Views\Productos\Reps\cnRepsProducts.xaml.cs">
       <DependentUpon>cnRepsProducts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Stock\Crud\cnCrudWareHouses.xaml.cs">
-      <DependentUpon>cnCrudWareHouses.xaml</DependentUpon>
+    <Compile Include="Views\Stock\Crud\cnCrudWarehouses.xaml.cs">
+      <DependentUpon>cnCrudWarehouses.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Stock\Crud\cnCrudStocks.xaml.cs">
       <DependentUpon>cnCrudStocks.xaml</DependentUpon>
@@ -1223,7 +1223,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Stock\Crud\cnCrudWareHouses.xaml">
+    <Page Include="Views\Stock\Crud\cnCrudWarehouses.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1719,12 +1719,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>

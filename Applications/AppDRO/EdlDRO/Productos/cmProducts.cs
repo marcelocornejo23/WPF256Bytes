@@ -32,6 +32,7 @@ namespace EdlDRO
     #region cmProduct
     public class cmProduct : Edl256.cmCRUD
     {
+        #region Fields
         private int _productid;
         private string _name;
         private string _detail;
@@ -101,7 +102,9 @@ namespace EdlDRO
         private decimal _tasaiva;
         private decimal _tasaimpint;
         private int _expminmonth;
+        #endregion
 
+        #region Properties
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int ProductID
         {
@@ -551,6 +554,319 @@ namespace EdlDRO
             get { return _expminmonth; }
             set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
         }
+        #endregion
+    }
+    #endregion
+
+    #region dgProductStock
+    public class dgProductStock : Edl256.dgRowCrud
+    {
+        #region Fields
+        private int _stockid;
+        private int _productid;
+        private int _units;
+        private int _wstocon;
+        private int _wstoeti;
+        private int _wstoser;
+        private int _wstosnt;
+        private int _wstorep;
+        private int _wstorev;
+        private int _wstoaut;
+        private int _wretdev;
+        private int _wretsnv;
+        private int _wretdec;
+        private int _wretdes;
+        private int _wretfal;
+        private int _wreting;
+        private int _wretrdv;
+        private int _wretsnt;
+        private int _wstoman;
+        private int _qtysres;
+        private int _qtysseg;
+        private int _qtysadj;
+        private int _qtypman;
+        private int _qtypaut;
+        private int _qtydisp;
+        private int _qtypord;
+        private int _qtysord;
+        private int _qtysmin;
+        private int _qtysfal;
+        #endregion
+
+        #region Properties
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public string StockName { get; set; }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public int Units
+        {
+            get { return _units; }
+            set { _units = value; RaisePropertyChanged("Units"); }
+        }
+        public int QtySRes
+        {
+            get { return _qtysres; }
+            set { _qtysres = value; RaisePropertyChanged("QtySRes"); }
+        }
+        public int QtySSeg
+        {
+            get { return _qtysseg; }
+            set
+            {
+                _qtysseg = value; RaisePropertyChanged("QtySSeg");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetDec
+        {
+            get { return _wretdec; }
+            set
+            {
+                _wretdec = value; RaisePropertyChanged("WRetDec");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetDes
+        {
+            get { return _wretdes; }
+            set
+            {
+                _wretdes = value; RaisePropertyChanged("WRetDes");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetDev
+        {
+            get { return _wretdev; }
+            set
+            {
+                _wretdev = value; RaisePropertyChanged("WRetDev");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetFal
+        {
+            get { return _wretfal; }
+            set
+            {
+                _wretfal = value; RaisePropertyChanged("WRetFal");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetIng
+        {
+            get { return _wreting; }
+            set
+            {
+                _wreting = value; RaisePropertyChanged("WRetIng");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetRdv
+        {
+            get { return _wretrdv; }
+            set
+            {
+                _wretrdv = value; RaisePropertyChanged("WRetRdv");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetSnt
+        {
+            get { return _wretsnt; }
+            set
+            {
+                _wretsnt = value; RaisePropertyChanged("WRetSnt");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int WRetSnv
+        {
+            get { return _wretsnv; }
+            set
+            {
+                _wretsnv = value; RaisePropertyChanged("WRetSnv");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int QtySAdj
+        {
+            get { return _qtysadj; }
+            set
+            {
+                _qtysadj = value; RaisePropertyChanged("QtySAdj");
+                RaisePropertyChanged("CantSeg");
+            }
+        }
+        public int CantSeg
+        {
+            get { return _wretdec + _wretdes + _wretdev + _wretfal + _wreting + _wretrdv + _wretsnt + _wretsnv + _qtysseg + _qtysadj; }
+        }
+        public int QtyDisp
+        {
+            get { return _qtydisp; }
+            set
+            {
+                _qtydisp = value; RaisePropertyChanged("QtyDisp");
+                RaisePropertyChanged("CantDis");
+                RaisePropertyChanged("CantVta");
+            }
+        }
+        public int CantDis
+        {
+            get { return _qtydisp; }
+        }
+
+        public int WStoMan
+        {
+            get { return _wstoman; }
+            set { _wstoman = value; RaisePropertyChanged("WStoMan"); }
+        }
+        public int WStoAut
+        {
+            get { return _wstoaut; }
+            set { _wstoaut = value; RaisePropertyChanged("WStoAut"); }
+        }
+        public int WStoCon
+        {
+            get { return _wstocon; }
+            set
+            {
+                _wstocon = value; RaisePropertyChanged("WStoCon");
+                RaisePropertyChanged("CantPre");
+                RaisePropertyChanged("CantVta");
+            }
+        }
+        public int WStoEti
+        {
+            get { return _wstoeti; }
+            set
+            {
+                _wstoeti = value; RaisePropertyChanged("WStoEti");
+                RaisePropertyChanged("CantPre");
+                RaisePropertyChanged("CantVta");
+            }
+        }
+        public int WStoSer
+        {
+            get { return _wstoser; }
+            set
+            {
+                _wstoser = value; RaisePropertyChanged("WStoSer");
+                RaisePropertyChanged("CantPre");
+                RaisePropertyChanged("CantVta");
+            }
+        }
+        public int WStoSnt
+        {
+            get { return _wstosnt; }
+            set
+            {
+                _wstosnt = value; RaisePropertyChanged("WStoSnt");
+                RaisePropertyChanged("CantPre");
+                RaisePropertyChanged("CantVta");
+            }
+        }
+        public int CantPre
+        {
+            get { return _wstocon + _wstoeti + _wstoser + _wstosnt; }
+        }
+        public int WStoRep
+        {
+            get { return _wstorep; }
+            set
+            {
+                _wstorep = value; RaisePropertyChanged("WStoRep");
+                RaisePropertyChanged("CantVta");
+            }
+        }
+        public int WStoRev
+        {
+            get { return _wstorev; }
+            set
+            {
+                _wstorev = value; RaisePropertyChanged("WStoRev");
+                RaisePropertyChanged("CantVta");
+            }
+        }
+        public int CantVta
+        {
+            get { return _qtydisp - _wstocon - _wstoeti - _wstoser - _wstosnt - _wstorep - _wstorev; }
+        }
+        public int QtyPMan
+        {
+            get { return _qtypman; }
+            set { _qtypman = value; RaisePropertyChanged("QtyPMan"); }
+        }
+        public int QtyPAut
+        {
+            get { return _qtypaut; }
+            set { _qtypaut = value; RaisePropertyChanged("QtyPAut"); }
+        }
+        public int QtyPOrd
+        {
+            get { return _qtypord; }
+            set { _qtypord = value; RaisePropertyChanged("QtyPOrd"); }
+        }
+        public int QtySOrd
+        {
+            get { return _qtysord; }
+            set { _qtysord = value; RaisePropertyChanged("QtySOrd"); }
+        }
+        public int QtySMin
+        {
+            get { return _qtysmin; }
+            set { _qtysmin = value; RaisePropertyChanged("QtySMin"); }
+        }
+        public int QtySFal
+        {
+            get { return _qtysfal; }
+            set { _qtysfal = value; RaisePropertyChanged("QtySFal"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgProductCosts
+    public class dgProductCosts : Edl256.dgRow
+    {
+        public int CostID { get; set; }
+        public string CostName { get; set; }
+        public int ProductID { get; set; }
+        public int Units { get; set; }
+        public decimal PriceLis { get; set; }
+        public decimal Disc1 { get; set; }
+        public decimal Disc2 { get; set; }
+        public decimal Disc3 { get; set; }
+        public decimal Disc4 { get; set; }
+        public int QtyIng { get; set; }
+        public int QtyPay { get; set; }
+        public decimal PriceFix { get; set; }
+        public decimal PricePur { get; set; }
+        public decimal PriceUni { get; set; }
+    }
+    #endregion
+
+    #region cmCrudProduct
+    public class cmCrudProduct : cmProduct
+    {
+        public Edl256.FullObservableCollection<dgProductStock> Stock = new Edl256.FullObservableCollection<dgProductStock>();
+        public Edl256.FullObservableCollection<dgProductCosts> Costs = new Edl256.FullObservableCollection<dgProductCosts>();
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Stock != null) Stock.Clear();
+            if (Costs != null) Costs.Clear();
+        }
+        #endregion
     }
     #endregion
 

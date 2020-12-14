@@ -4,6 +4,7 @@ using System.Text;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace BrlDRO
 {
@@ -176,6 +177,94 @@ namespace BrlDRO
                 throw ex;
             }
             return oEntities.Count;
+        }
+        #endregion
+
+        #region GetProductStock
+        public void GetProductStock(Edl256.FullObservableCollection<EdlDRO.dgProductStock> oCollection, int ProductID, string UserLog)
+        {
+            DalDRO.daProducts oDal = new DalDRO.daProducts();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgProductStock> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductStock>();
+                DataTable dt = oDal.GetProductStock(ProductID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgProductStock oEntity = new EdlDRO.dgProductStock();
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.StockName = dr["StockName"].ToString().Trim();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.WStoCon = Bdl256.fnHelper.ConvertToInt32(dr["WStoCon"]);
+                    oEntity.WStoEti = Bdl256.fnHelper.ConvertToInt32(dr["WStoEti"]);
+                    oEntity.WStoSer = Bdl256.fnHelper.ConvertToInt32(dr["WStoSer"]);
+                    oEntity.WStoSnt = Bdl256.fnHelper.ConvertToInt32(dr["WStoSnt"]);
+                    oEntity.WStoRep = Bdl256.fnHelper.ConvertToInt32(dr["WStoRep"]);
+                    oEntity.WStoRev = Bdl256.fnHelper.ConvertToInt32(dr["WStoRev"]);
+                    oEntity.WStoAut = Bdl256.fnHelper.ConvertToInt32(dr["WStoAut"]);
+                    oEntity.WStoMan = Bdl256.fnHelper.ConvertToInt32(dr["WStoMan"]);
+                    oEntity.WRetDev = Bdl256.fnHelper.ConvertToInt32(dr["WRetDev"]);
+                    oEntity.WRetSnv = Bdl256.fnHelper.ConvertToInt32(dr["WRetSnv"]);
+                    oEntity.WRetDec = Bdl256.fnHelper.ConvertToInt32(dr["WRetDec"]);
+                    oEntity.WRetDes = Bdl256.fnHelper.ConvertToInt32(dr["WRetDes"]);
+                    oEntity.WRetFal = Bdl256.fnHelper.ConvertToInt32(dr["WRetFal"]);
+                    oEntity.WRetIng = Bdl256.fnHelper.ConvertToInt32(dr["WRetIng"]);
+                    oEntity.WRetRdv = Bdl256.fnHelper.ConvertToInt32(dr["WRetRdv"]);
+                    oEntity.WRetSnt = Bdl256.fnHelper.ConvertToInt32(dr["WRetSnt"]);
+                    oEntity.QtySRes = Bdl256.fnHelper.ConvertToInt32(dr["QtySRes"]);
+                    oEntity.QtySSeg = Bdl256.fnHelper.ConvertToInt32(dr["QtySSeg"]);
+                    oEntity.QtySAdj = Bdl256.fnHelper.ConvertToInt32(dr["QtySAdj"]);
+                    oEntity.QtyPMan = Bdl256.fnHelper.ConvertToInt32(dr["QtyPMan"]);
+                    oEntity.QtyPAut = Bdl256.fnHelper.ConvertToInt32(dr["QtyPAut"]);
+                    oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
+                    oEntity.QtyPOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyPOrd"]);
+                    oEntity.QtySOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtySOrd"]);
+                    oEntity.QtySMin = Bdl256.fnHelper.ConvertToInt32(dr["QtySMin"]);
+                    oEntity.QtySFal = Bdl256.fnHelper.ConvertToInt32(dr["QtySFal"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.StockID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetProductCosts
+        public void GetProductCosts(Edl256.FullObservableCollection<EdlDRO.dgProductCosts> oCollection, int ProductID, string UserLog)
+        {
+            DalDRO.daProducts oDal = new DalDRO.daProducts();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgProductCosts> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductCosts>();
+                DataTable dt = oDal.GetProductCosts(ProductID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgProductCosts oEntity = new EdlDRO.dgProductCosts();
+                    oEntity.CostID = Bdl256.fnHelper.ConvertToInt32(dr["CostID"]);
+                    oEntity.CostName = dr["CostName"].ToString().Trim();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.PriceLis = Bdl256.fnHelper.ConvertToDecimal(dr["PriceLis"]);
+                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                    oEntity.Disc3 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc3"]);
+                    oEntity.Disc4 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc4"]);
+                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.QtyPay = Bdl256.fnHelper.ConvertToInt32(dr["QtyPay"]);
+                    oEntity.PriceFix = Bdl256.fnHelper.ConvertToDecimal(dr["PriceFix"]);
+                    oEntity.PricePur = Bdl256.fnHelper.ConvertToDecimal(dr["PricePur"]);
+                    oEntity.PriceUni = Bdl256.fnHelper.ConvertToDecimal(dr["PriceUni"]);
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities.OrderBy(x => x.CostID));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
         }
         #endregion
     }

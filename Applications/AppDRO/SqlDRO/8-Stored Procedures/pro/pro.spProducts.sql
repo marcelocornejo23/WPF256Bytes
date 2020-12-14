@@ -1,27 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspAddCrudProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspAddCrudProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspUpdCrudProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspUpdCrudProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspDelCrudProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspDelCrudProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspActCrudProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspActCrudProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetCrudProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetCrudProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspUpdDocsProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspUpdDocsProducts]
-GO
-
-Create Or Alter Procedure [pro].[uspGetProducts]
+﻿Create Or Alter Procedure [pro].[uspGetProducts]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -378,10 +355,6 @@ End
 Return @Flag
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspRepProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspRepProducts]
-GO
 Create Or Alter Procedure [pro].[uspRepProducts]
 (
 	@Filter int,
