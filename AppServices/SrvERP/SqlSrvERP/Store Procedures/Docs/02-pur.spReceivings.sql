@@ -137,7 +137,8 @@ Begin
 					b.BatchID,
 					WarehID=case when c.Anmat is not null then 3 
 						when d.InfAnmat=0 then 7 else 3 end,
-					b.QtyRem,b.QtyIng,
+					b.QtyRem,QtyIng=case when b.qtying+b.qtydev>b.qtyrem then b.qtyrem 
+						else b.qtying+b.qtydev end,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						when a.upddate<@TopDate then b.printed
 						else d.InfAnmat end,0),
@@ -152,7 +153,7 @@ Begin
 					Left Outer Join [256DRO].[pur].[ReceivingsDetail] z On a.DocNo=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](b.ProductID)=z.ProductID and b.BatchID=z.BatchID
 					Where z.DocID is null
-					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,b.Printed,
+					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,b.QtyDev,b.Printed,
 						c.Anmat,d.InfAnmat,a.upddate
 
 			Update [256DRO].[pur].[ReceivingsDetail]

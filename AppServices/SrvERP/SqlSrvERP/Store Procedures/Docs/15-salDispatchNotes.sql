@@ -114,6 +114,16 @@ Begin
 						and a.DocNo=b.DocNum
 					Where b.StdID<>a.State and a.State='A') z
 				Where y.DocID=z.DocID
+
+			Update [256DRO].[sto].[ProductStock]
+				Set QtySOrd=z.QtySOrd
+				From [256DRO].[sto].[ProductStock] y,
+				(Select a.StockID,b.ProductID,QtySOrd=sum(b.QtyOrd-b.QtyInv)
+					From [256DRO].[sal].[Orders] a
+					Left Outer Join [256DRO].[sal].[OrdersDetail] b On a.DocID=b.DocID
+					Group By a.StockID,b.ProductID) z
+				Where y.StockID=z.StockID and y.ProductID=z.ProductID
+					and y.QtySOrd<>z.QtySOrd
 		Commit Transaction
 	End Try
 	Begin Catch

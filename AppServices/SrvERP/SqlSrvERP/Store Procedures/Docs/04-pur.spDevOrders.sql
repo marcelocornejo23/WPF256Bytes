@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdFromErpPurDevOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdFromErpPurDevOrders]
-GO
-
-Create Procedure [pur].[uspUpdFromErpPurDevOrders]
+﻿Create Or Alter Procedure [pur].[uspUpdFromErpPurDevOrders]
 (
 	@UserLog varchar(20)
 )
@@ -29,7 +24,7 @@ Begin
 			Insert Into [256DRO].[pur].[DevOrdersDetail]
 				(DocID,PackID,ProductID,BatchID,StockID,WarehID,SerialID,QtyDev)
 				Select DocID=b.DocNo,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,b.StockID,WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),
+					a.BatchID,b.StockID,WarehID=[256SRV].[erp].[ufnGetWarehID](case when a.SDepID=1 then 3 else a.SDepID end),
 					SerialID=a.ItemID,a.QtyDev
 					From [ERPBosch].[Purchasing].[DevOrderDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[DevOrders] b On a.DocID=b.DocID
