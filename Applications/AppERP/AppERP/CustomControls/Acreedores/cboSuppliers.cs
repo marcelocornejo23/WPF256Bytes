@@ -219,8 +219,8 @@ namespace AppERP
     }
     public class ccCboSuppPay : Wpf256.CustomControls.ccLblComboBox
     {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
+        #region UpdList
+        public void UpdList(int EntityID, bool UpdList, bool SelItem)
         {
             BrlERP.brSuppliers oBrl = new BrlERP.brSuppliers();
             try
@@ -228,17 +228,24 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    if (!String.IsNullOrEmpty(val.SearchText))
+                    val._oItems.Clear();
+                    List<EdlERP.enSupplier> oEntities = oBrl.GetList(EntityID.ToString(), val.SearchByID, Wpf256.bcApplication._UserLog);
+                    foreach (EdlERP.enSupplier oEntity in oEntities.OrderBy(x => x.Name))
                     {
-                        List<EdlERP.enSupplier> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlERP.enSupplier oEntity in oEntities.OrderBy(x => x.Name))
+                        val._oItems.Add(new Edl256.edComboBox()
                         {
-                            val._oItems.Add(new Edl256.edComboBox()
-                            {
-                                IdInt = oEntity.SupplierID,
-                                Name = oEntity.Name.ToString(),
-                                Active = oEntity.Active,
-                            });
+                            IdInt = oEntity.SupplierID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active,
+                        });
+                    }
+                    if (UpdList)
+                    {
+                        val.UpdList();
+                        if (SelItem)
+                        {
+                            if (val._oItems.Count == 1)
+                                val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
                         }
                     }
                 }
@@ -251,6 +258,13 @@ namespace AppERP
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList(0, false, false);
         }
         #endregion
     }

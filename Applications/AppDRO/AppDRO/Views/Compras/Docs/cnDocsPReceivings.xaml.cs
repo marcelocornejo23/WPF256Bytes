@@ -74,6 +74,7 @@ namespace AppDRO
                     obj.SuppPayID = oSupplier.SupplierID;
                     btnSearch.IsEnabled = true;
                 }
+                obj.InvLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
                 FacTipoID.IsEnabled = obj.SupplierID == 0 ? false : true;
                 LaboratoryID.IsEnabled = obj.SupplierID == 0 ? false : true;
                 AgentID.IsEnabled = obj.SupplierID == 0 ? false : true;
@@ -86,6 +87,7 @@ namespace AppDRO
                 obj.LaboratoryID = 0;
                 obj.AgentID = 0;
             }
+            SuppPayID.UpdList(obj.SuppPayID, true, true);
             FacTipoID.UpdList(obj.SupplierID, true, true);
             LaboratoryID.UpdList(obj.SupplierID, true);
             AgentID.UpdList(obj.SupplierID, true);

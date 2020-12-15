@@ -68,7 +68,7 @@
         <Setter Property="value3Path" Value="atypenname"/>        
     </Style>
 
-    <Style x:Key="sntLogAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+    <Style x:Key="sntAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Agente Logistico:"/>
@@ -106,13 +106,13 @@
         <Setter Property="value3Path" Value="ProvCode"/>
     </Style>
 
-    <Style x:Key="sntdgLogAgentStyle" TargetType="{x:Type cc:dgComboMul}" 
+    <Style x:Key="sntdgAgentStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
-        <Setter Property="SelectedValue" Value="{Binding Path=LogAgentID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=AgentID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
-        <Setter Property="cboParentName" Value="LogAgentName"/>
+        <Setter Property="cboParentName" Value="AgentName"/>
         <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln, Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="col0Header" Value="agente"/>
         <Setter Property="col1Header" Value="gln"/>
@@ -124,14 +124,14 @@
         <Setter Property="col3Width" Value="25"/>
     </Style>
 
-    <Style x:Key="worLogAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+    <Style x:Key="worAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC6Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
-        <Setter Property="value0Path" Value="logagentid"/>
+        <Setter Property="value0Path" Value="agentid"/>
         <Setter Property="Key" Value="Agente:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="valWidth" Value="270"/>
@@ -174,7 +174,7 @@
         <Setter Property="value3Path" Value="ProvCode"/>
     </Style>
 
-    <Style x:Key="snvLogAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+    <Style x:Key="snvAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC8Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Agente:"/>
@@ -216,7 +216,7 @@
         <Setter Property="value3Path" Value="ProvCode"/>
     </Style>
     
-    <Style x:Key="genLogAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+    <Style x:Key="genAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
         <Setter Property="valBinding" Value="True"/>
@@ -252,7 +252,7 @@
         <Setter Property="col1Width" Value="250"/>
         <Setter Property="col2Width" Value="25"/>
         <Setter Property="col3Width" Value="200"/>
-        <Setter Property="value0Path" Value="logagentid"/>        
+        <Setter Property="value0Path" Value="agentid"/>        
         <Setter Property="value1Path" Value="name"/>
         <Setter Property="value2Path" Value="ProvCode"/>
         <Setter Property="value3Path" Value="cityname"/>
