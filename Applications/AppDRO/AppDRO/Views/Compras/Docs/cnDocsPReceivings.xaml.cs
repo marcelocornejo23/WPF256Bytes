@@ -19,6 +19,7 @@ namespace AppDRO
     public partial class cnDocsPReceivings : Wpf256.cnDocs
     {
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
+        private int WarehID=7;
         public cnDocsPReceivings()
         {
             _IsCnDocs = true;
@@ -204,6 +205,7 @@ namespace AppDRO
         private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            obj.WarehID = obj.WarehID == 0 ? WarehID : obj.WarehID;
             dtgDetail.Columns[4].IsReadOnly = obj.BatchID == 0 ? false : true;
             dtgDetail.Columns[5].IsReadOnly = obj.BatchID == 0 ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);

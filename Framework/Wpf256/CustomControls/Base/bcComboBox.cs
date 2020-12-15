@@ -1125,6 +1125,11 @@ namespace Wpf256.CustomControls
                 int j = 0;
                 foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
                 {
+                    if (cnParent != null)
+                    {
+                        oEntity.IsEnabled = (cnParent._Action == Wpf256.Forms.Action.Insert ||
+                            cnParent._Action == Wpf256.Forms.Action.Update) ? oEntity.Active : true;
+                    }
                     j++;
                     if (j > MaxItemsCollection) break;
                     if (Items.Count == 0) AddHeader();
