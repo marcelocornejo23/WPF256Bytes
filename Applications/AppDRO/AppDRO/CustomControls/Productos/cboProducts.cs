@@ -109,18 +109,21 @@ namespace AppDRO
         #region ValueChanged
         public override void ValueChanged()
         {
-            EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
-            obj.ProductName = oEntity.ValStr1;
-            obj.Detail = oEntity.ValStr2;
-            obj.LaboratoryID = oEntity.ValInt3;
-            obj.LaboratoryName = oEntity.ValStr3;
-            obj.DrugID = oEntity.ValInt4;
-            obj.DrugName = oEntity.ValStr4;
-            obj.SNTInf = oEntity.ValLog0;
-            obj.Serialized = oEntity.ValLog1;
-            obj.Labelled = oEntity.ValLog2;
-            obj.ExpMinMonth = oEntity.ValInt5;
-            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            if (dgParent.SelectedIndex >= 0)
+            {
+                EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
+                obj.ProductName = oEntity.ValStr1;
+                obj.Detail = oEntity.ValStr2;
+                obj.LaboratoryID = oEntity.ValInt3;
+                obj.LaboratoryName = oEntity.ValStr3;
+                obj.DrugID = oEntity.ValInt4;
+                obj.DrugName = oEntity.ValStr4;
+                obj.SNTInf = oEntity.ValLog0;
+                obj.Serialized = oEntity.ValLog1;
+                obj.Labelled = oEntity.ValLog2;
+                obj.ExpMinMonth = oEntity.ValInt5;
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            }
         }
         #endregion
     }

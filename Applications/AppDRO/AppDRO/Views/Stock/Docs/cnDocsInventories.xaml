@@ -113,6 +113,19 @@
                             <DataGridTextColumn Binding="{Binding Detail}"
                                 Header="PRESENTACION" Width="190" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Width="0">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Batch}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <dro:dgCboBatchs x:Name="cbo" 
+                                                Style="{DynamicResource prodgBatchStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="LOTE" Width="140">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -138,7 +151,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-
                             <cc:dgTemplateColumn Header="VTO" Width="35">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

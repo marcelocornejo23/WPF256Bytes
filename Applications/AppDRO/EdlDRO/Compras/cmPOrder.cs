@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace EdlDRO.Compras
 {
     #region enOrder
-    public class enOrder: Edl256.enDocs
+    public class enOrder : Edl256.enDocs
     {
         public int SupplierID { get; set; }
         public string SupplierName { get; set; }
@@ -204,7 +204,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                decimal RetVal = Math.Round(UnitPrice * (QtyRep+QtySeg), 2);
+                decimal RetVal = Math.Round(UnitPrice * (QtyRep + QtySeg), 2);
                 return RetVal;
             }
         }
@@ -277,7 +277,7 @@ namespace EdlDRO.Compras
         }
         public override StringBuilder CompareColumns(StringBuilder error)
         {
-            if (QtyRep+QtySeg<=0 & !NoCost)
+            if (QtyRep + QtySeg <= 0 & !NoCost)
             {
                 error.Append((error.Length != 0 ? Environment.NewLine : "") +
                     "DEBE INGRESAR LAS UNIDADES A COMPRAR");
@@ -292,7 +292,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return ProductID.ToString()+NoCost.ToString();
+                return ProductID.ToString() + NoCost.ToString();
             }
         }
         #endregion
@@ -321,23 +321,23 @@ namespace EdlDRO.Compras
         #region SubTotales
         public int SumQtyOrd
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyOrd).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
         }
         public decimal SumTotOrd
         {
             get
             {
-                Amount = Detail.Where(x => x.ProductID!=0).Select(x => x.TotOrd).Sum();
+                Amount = Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum();
                 return Amount;
             }
         }
         public int SumQtyIng
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.IngOrd).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.IngOrd).Sum(); }
         }
         public int SumQtyFal
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyOrd - x.IngOrd).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd - x.IngOrd).Sum(); }
         }
         #endregion
 

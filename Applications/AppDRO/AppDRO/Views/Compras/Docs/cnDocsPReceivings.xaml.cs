@@ -19,7 +19,7 @@ namespace AppDRO
     public partial class cnDocsPReceivings : Wpf256.cnDocs
     {
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private int WarehID=7;
+        private int WarehID=1;
         public cnDocsPReceivings()
         {
             _IsCnDocs = true;
@@ -47,16 +47,18 @@ namespace AppDRO
             {
                 EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
                 Wpf256.InpcHelper.ResetProperties(def);
+                def.LabFilter = true;
                 def.DocTyp = "IC";
                 def.EventTypeID = 2;
                 def.StockID = 1;
-                //def.WarehID = 1;
                 def.DocDate = DateTime.Now;
                 def.Priority = 3;
                 def.RemLet = "R";
                 def.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
                 def.MinExpDate = DateTime.Now;
                 _oNewContext = def;
+                EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
+                obj.LabFilter = true;
             }
         }
         #endregion
@@ -197,6 +199,22 @@ namespace AppDRO
             if (_AddRetVal.Length >= 12)
             {
                 obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            }
+        }
+        #endregion
+
+        #region dtgDetail_RaiseValueChanged
+        private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (dtgDetail.SelectedIndex >= 0)
+            {
+                EdlDRO.Compras.cmDocReceiving objDoc = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
+                EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+                //if (objDoc.LaboratoryID != 0 & objDoc.LaboratoryID != obj.LaboratoryID)
+                //{
+                //    obj.IsInvalid = true;
+                //    obj.MsgInvalid = "ESTE PRODUCTO ERTENECE AL LABORATORIO "  + obj.LaboratoryName.Trim();
+                //}
             }
         }
         #endregion

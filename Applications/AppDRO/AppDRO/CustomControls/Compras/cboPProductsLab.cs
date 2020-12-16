@@ -13,11 +13,13 @@ namespace AppDRO
 {
     public class dgCboPProductsLab : Wpf256.CustomControls.dgComboMul
     {
-        #region SetValueDisplayPath
-        public override void SetValueDisplayPath()
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboPProductsLab));
+        public event RoutedEventHandler RaiseValueChanged
         {
-            SelectedValuePath = "IdInt";
-            DisplayMemberPath = "ValStr9";
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
         }
         #endregion
 
@@ -46,7 +48,9 @@ namespace AppDRO
                         ValStr3 = oEntity.LaboratoryName.ToString(),
                         ValInt4 = oEntity.DrugID,
                         ValStr4 = oEntity.DrugName.ToString(),
-                        ValStr9 = oEntity.ProdDesc.ToString()
+                        ValLog0 = (bool)oEntity.SNTInf,
+                        ValLog1 = (bool)oEntity.Serialized,
+                        ValLog2 = (bool)oEntity.Labelled
                     });
                 }
             }
@@ -67,6 +71,9 @@ namespace AppDRO
             EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
             obj.ProductName = oEntity.ValStr1;
             obj.Detail = oEntity.ValStr2;
+            obj.SNTInf = oEntity.ValLog0;
+            obj.Serialized = oEntity.ValLog1;
+            obj.Labelled = oEntity.ValLog2;
         }
         #endregion
     }

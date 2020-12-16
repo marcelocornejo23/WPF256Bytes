@@ -1,13 +1,8 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetProductsLab]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetProductsLab]
-GO
-
-Create Or Alter Procedure [pur].[uspGetProductsLab]
-	(
-		@LaboratoryID int,@SearchText varchar(100),
-		@SearchByID bit,@UserLog varchar(20)
-	)
+﻿Create Or Alter Procedure [pur].[uspGetProductsLab]
+(
+	@LaboratoryID int,@SearchText varchar(100),
+	@SearchByID bit,@UserLog varchar(20)
+)
 As
 --exec [pro].[uspGetProducts] '671',0,'marcelo'
 --exec [pro].[uspGetProducts] '7793742009594',0,'marcelo'
