@@ -90,7 +90,7 @@
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" lblWidth="75"
-                    cntTabOrder="5" cntIsRequired="True" 
+                    cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
@@ -100,7 +100,7 @@
                     Style="{DynamicResource genPriorityStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" lblWidth="50" 
-                    cntTabOrder="4" valBinding="True" 
+                    cntTabOrder="2" valBinding="True" 
                     cntMargin="295,0,0,0" cntIsGridQuery="True"
                     Style="{DynamicResource genDocIDStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 

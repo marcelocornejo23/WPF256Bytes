@@ -87,7 +87,7 @@ namespace AppDRO
                         {
                             if (oEntities[0].QtyDisp == 0)
                             {
-                                ValidMsg = "EL PRODUCTO " + oEntities[0].ProdDesc + "NO TIENE STOCK DISPONIBLE";
+                                ValidMsg = "EL PRODUCTO " + oEntities[0].ProdDesc + " NO TIENE STOCK DISPONIBLE";
                             }
                         }
                     }

@@ -231,10 +231,6 @@ namespace EdlDRO.Compras
                         }
                     }
                     break;
-                //case "IsInvalid":
-                //    if (IsInvalid)
-                //        ErrorMsg = MsgInvalid;
-                //    break;
             }
             return ErrorMsg;
         }

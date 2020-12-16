@@ -38,6 +38,7 @@ Begin
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 						Where Convert(int,@SearchText)=a.ProductID
 							and a.Enabled=1
+							and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
 				Else
 					Select a.ProductID,a.Name,a.Detail,
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),

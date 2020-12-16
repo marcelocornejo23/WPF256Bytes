@@ -104,7 +104,7 @@
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     cntMargin="0,0,0,0"
-                    cntTabOrder="5" cntIsRequired="True" 
+                    cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 

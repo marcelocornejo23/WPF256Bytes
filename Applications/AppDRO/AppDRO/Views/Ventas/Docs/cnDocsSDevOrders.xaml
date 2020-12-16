@@ -95,12 +95,12 @@
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" valBinding="True"
-                    cntTabOrder="5" cntIsRequired="True" 
+                    cntTabOrder="1" cntIsRequired="True" 
                     cntMargin="0,0,0,0" lblWidth="40"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" 
-                    cntTabOrder="4" valBinding="True" 
+                    cntTabOrder="2" valBinding="True" 
                     cntMargin="350,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>
                 <Grid Grid.Row="1">

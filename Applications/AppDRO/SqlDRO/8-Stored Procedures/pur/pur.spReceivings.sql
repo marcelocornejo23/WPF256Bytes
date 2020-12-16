@@ -1,27 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsReceivingsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsReceivingsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsReceivingsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsReceivingsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddDocsReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddDocsReceivings]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsReceivings]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelDocsReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelDocsReceivings]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActDocsReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActDocsReceivings]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsReceivings]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsReceivings]
-GO
-
-Create Or Alter Procedure [pur].[uspGetDocsReceivingsDetail]
+﻿Create Or Alter Procedure [pur].[uspGetDocsReceivingsDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)

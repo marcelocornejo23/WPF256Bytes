@@ -206,16 +206,18 @@ namespace AppDRO
         #region dtgDetail_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (dtgDetail.SelectedIndex >= 0)
-            {
-                EdlDRO.Compras.cmDocReceiving objDoc = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-                EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-                //if (objDoc.LaboratoryID != 0 & objDoc.LaboratoryID != obj.LaboratoryID)
-                //{
-                //    obj.IsInvalid = true;
-                //    obj.MsgInvalid = "ESTE PRODUCTO ERTENECE AL LABORATORIO "  + obj.LaboratoryName.Trim();
-                //}
-            }
+            EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            obj.WarehID = obj.WarehID == 0 ? WarehID : obj.WarehID;
+            //if (dtgDetail.SelectedIndex >= 0)
+            //{
+            //    EdlDRO.Compras.cmDocReceiving objDoc = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
+            //    EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            //    //if (objDoc.LaboratoryID != 0 & objDoc.LaboratoryID != obj.LaboratoryID)
+            //    //{
+            //    //    obj.IsInvalid = true;
+            //    //    obj.MsgInvalid = "ESTE PRODUCTO ERTENECE AL LABORATORIO "  + obj.LaboratoryName.Trim();
+            //    //}
+            //}
         }
         #endregion
 
@@ -223,7 +225,6 @@ namespace AppDRO
         private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            obj.WarehID = obj.WarehID == 0 ? WarehID : obj.WarehID;
             dtgDetail.Columns[4].IsReadOnly = obj.BatchID == 0 ? false : true;
             dtgDetail.Columns[5].IsReadOnly = obj.BatchID == 0 ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);

@@ -125,13 +125,13 @@
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" valBinding="True"
-                    cntTabOrder="2" cntIsRequired="True" 
+                    cntTabOrder="1" cntIsRequired="True" 
                     cntMargin="10,0,0,0" lblWidth="45"
                     cntIsGridQuery="true"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" cntIsGridQuery="true"
-                    cntTabOrder="1" valBinding="True" 
+                    cntTabOrder="2" valBinding="True" 
                     cntMargin="130,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>
                 <erp:ccCboDocLet Grid.Row="1" x:Name="RemLet" 

@@ -21,16 +21,16 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="SupplierName" 
-            Key="Proveedor:" cntTabOrder="3" Visibility="Collapsed" 
+            Key="Proveedor:" cntTabOrder="6" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
-            Key="Pcia:" cntTabOrder="4" Visibility="Collapsed" 
+            Key="Pcia:" cntTabOrder="7" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
-            Key="Localidad:" cntTabOrder="5" Visibility="Collapsed"
+            Key="Localidad:" cntTabOrder="8" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
@@ -122,13 +122,13 @@
                         </Grid.RowDefinitions>
                         <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                             Key="Fecha:" valBinding="True"
-                            cntTabOrder="2" cntIsRequired="True" 
+                            cntTabOrder="1" cntIsRequired="True" 
                             cntMargin="0,0,0,0" lblWidth="60"
                             cntIsGridQuery="true"
                             Style="{DynamicResource wpfDateStyle}"/>
                         <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                             Key="Número:" 
-                            cntTabOrder="1" valBinding="True" 
+                            cntTabOrder="2" valBinding="True" 
                             cntMargin="230,0,0,0" lblWidth="50" 
                             cntIsGridQuery="true"
                             Style="{DynamicResource genDocIDStyle}"/>
@@ -261,23 +261,22 @@
                     valWidth="50" cntMargin="295,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0.00;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
-                    valWidth="50" cntMargin="345,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="0.00;;#"               
-                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
+                valWidth="50" cntMargin="345,0,0,0" valBinding="True"
+                txtStringFormatDisabled="0.00;;#"               
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
             <Grid Grid.Column="1" Margin="10,0,0,0">
                 <StackPanel x:Name="stkView0">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0" 
-                                DataGridColumnEdit="dtgDetail_DataGridColumnEdit"
-                                Width="710" Height="300" 
-                                UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
-                                Style="{DynamicResource DataGridEditErrorStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
+                        Width="710" Height="300" DataGridColumnEdit="dtgDetail_DataGridColumnEdit"
+                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
+                        Style="{DynamicResource DataGridEditErrorStyle}">
                             <cc:ceDataGrid.Resources>
                                 <cc:BindingProxy x:Key="TargetProxyEditing" Data="{Binding Path=cntIsEditing, ElementName=cntForm}"/>
                                 <cc:BindingProxy x:Key="SourceProxyBatch" Data="{Binding Path=Text, ElementName=dgBatch, Mode=TwoWay}"/>
@@ -294,8 +293,9 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                     <DataGridTemplateColumn.CellEditingTemplate>
                                         <DataTemplate>
-                                            <dro:dgCboProducts x:Name="cbo" dtgRowReset="True"
-                                            Style="{DynamicResource prodgProductStyle}"/>
+                                            <dro:dgCboPProductsLab x:Name="cbo" dtgRowReset="True"
+                                                RaiseValueChanged="ProductID_RaiseValueChanged"
+                                                Style="{DynamicResource prodgProductStyle}"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellEditingTemplate>
                                 </cc:dgTemplateColumn>
@@ -355,27 +355,27 @@
                                     </DataGridTemplateColumn.CellEditingTemplate>
                                 </cc:dgTemplateColumn>
                                 <cc:dgTemplateColumn Header="REMITO" Width="55">
-                                        <DataGridTemplateColumn.CellTemplate>
-                                            <DataTemplate>
-                                                <TextBlock Text="{Binding QtyRem, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            </DataTemplate>
-                                        </DataGridTemplateColumn.CellTemplate>
-                                        <DataGridTemplateColumn.CellEditingTemplate>
-                                            <DataTemplate>
-                                                <cc:dgTextBoxInteger MaxLength="6"   
-                                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                                    Text="{Binding Path=QtyRem, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                            </DataTemplate>
-                                        </DataGridTemplateColumn.CellEditingTemplate>
-                                    </cc:dgTemplateColumn>
-                                </DataGrid.Columns>
-                            </cc:ceDataGrid>
-                            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRem" 
-                                valWidth="55" cntMargin="633,0,0,0" valBinding="True"
-                                txtStringFormatDisabled="0;;#"               
-                                Style="{DynamicResource LbvDGTotRightStyle}"/>
-                        </Grid>
-                    </StackPanel>
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding QtyRem, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                    <DataGridTemplateColumn.CellEditingTemplate>
+                                        <DataTemplate>
+                                            <cc:dgTextBoxInteger MaxLength="6"   
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                            Text="{Binding Path=QtyRem, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellEditingTemplate>
+                                </cc:dgTemplateColumn>
+                            </DataGrid.Columns>
+                        </cc:ceDataGrid>
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRem" 
+                            valWidth="55" cntMargin="633,0,0,0" valBinding="True"
+                            txtStringFormatDisabled="0;;#"               
+                            Style="{DynamicResource LbvDGTotRightStyle}"/>
+                    </Grid>
+                </StackPanel>
                 <StackPanel x:Name="stkViewP" Visibility="Hidden">
                     <Grid>
                         <Grid.RowDefinitions>

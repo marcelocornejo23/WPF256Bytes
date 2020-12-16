@@ -132,7 +132,7 @@
                         </Grid.RowDefinitions>
                         <cc:ccLblDatePicker Grid.Row="0" x:Name="CreDate" 
                             Key="Fecha:" lblWidth="50" cntMargin="-10,0,0,0"
-                            cntTabOrder="5" cntIsRequired="True" 
+                            cntTabOrder="1" cntIsRequired="True" 
                             valBinding="True" cntIsGridQuery="True"
                             cntIsEnabled="False"
                             Style="{DynamicResource wpfDateStyle}"/>

@@ -74,6 +74,7 @@ namespace AppDRO
             obj.SNTInf = oEntity.ValLog0;
             obj.Serialized = oEntity.ValLog1;
             obj.Labelled = oEntity.ValLog2;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
     }
