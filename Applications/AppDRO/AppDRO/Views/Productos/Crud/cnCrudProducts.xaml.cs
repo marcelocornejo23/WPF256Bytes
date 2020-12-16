@@ -18,10 +18,7 @@ namespace AppDRO
     public partial class cnCrudProducts : Wpf256.cnCRUD
     {
         private bool Tab0Refresh = false;
-        private bool Tab1Refresh = false;
         private bool Tab2Refresh = false;
-        private bool Tab3Refresh = false;
-        private bool Tab4Refresh = false;
 
         private EdlDRO.cmCrudProduct obj;
         public cnCrudProducts()
@@ -48,7 +45,8 @@ namespace AppDRO
         #region TabFocus
         public override void TabFocus()
         {
-            ItemDetailShow();
+            if (FormAction != Wpf256.Forms.Action.Search)
+                ItemDetailShow();
         }
         #endregion
 
@@ -56,10 +54,7 @@ namespace AppDRO
         public override void ItemDetailClear()
         {
             Tab0Refresh = false;
-            Tab1Refresh = false;
             Tab2Refresh = false;
-            Tab3Refresh = false;
-            Tab4Refresh = false;
         }
         public override void ItemDetailShow()
         {
@@ -87,6 +82,21 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgProductStock_MouseDoubleClick
+        private void dtgProductStock_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) && !(dep is DataGridRow))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRow)
+            {
+                DataGridRow row = dep as DataGridRow;
+
+            }
+        }
+        #endregion
         public override void Debug()
         {
 

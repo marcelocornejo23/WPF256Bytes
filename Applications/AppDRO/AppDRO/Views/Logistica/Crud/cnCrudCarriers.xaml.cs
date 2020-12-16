@@ -141,7 +141,8 @@ namespace AppDRO
         #region TabFocus
         public override void TabFocus()
         {
-            ItemDetailShow();
+            if (FormAction != Wpf256.Forms.Action.Search)
+                ItemDetailShow();
         }
         #endregion
 

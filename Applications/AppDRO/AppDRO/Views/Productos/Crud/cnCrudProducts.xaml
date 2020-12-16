@@ -35,6 +35,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>                        
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="ProductID" 
                                 cntTabOrder="1"
@@ -112,7 +113,8 @@
                         Style="{DynamicResource LbvComboBoxStyle}"/>
 
                     <cc:bcDataGrid x:Name="dtgProductStock" Grid.Row="11" 
-                        Margin="10,10,10,10" Width="441" Height="80" 
+                        Margin="10,10,10,0" Width="441" Height="80" 
+                        MouseDoubleClick="dtgProductStock_MouseDoubleClick"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding StockName}" 
@@ -162,7 +164,7 @@
                             <cc:dgTemplateColumn Header="PRE" Width="50" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding CantPro, StringFormat={}{0:0;;#}}" 
+                                        <TextBlock Text="{Binding CantPre, StringFormat={}{0:0;;#}}" 
                                             Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -178,6 +180,14 @@
                             </cc:dgTemplateColumn>
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
+
+                    <cc:ccPopupExpander Grid.Row="12"
+                        BarTitle="  S T O C K  D E T A L L E"   
+                        CntChild="AppDRO.cnProductStock,AppDRO"         
+                        ChildTop="True" PopType="2"   
+                        Margin="10,0,10,10" Width="441"
+                        Height="20" PopPlacementMode="Top" 
+                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 </Grid>
             </cc:bcTabItem>
             <cc:bcTabItem x:Name="Tab1" Header="Datos Tecnicos"

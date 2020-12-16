@@ -405,6 +405,9 @@
     <Compile Include="Views\Productos\Crud\cnCrudProductGroups.xaml.cs">
       <DependentUpon>cnCrudProductGroups.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Productos\Crud\cnProductStock.xaml.cs">
+      <DependentUpon>cnProductStock.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Productos\Regs\cnRegsProdGroupsUserAcc.xaml.cs">
       <DependentUpon>cnRegsProdGroupsUserAcc.xaml</DependentUpon>
     </Compile>
@@ -936,6 +939,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Productos\Crud\cnCrudProductGroups.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnProductStock.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1719,12 +1726,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>

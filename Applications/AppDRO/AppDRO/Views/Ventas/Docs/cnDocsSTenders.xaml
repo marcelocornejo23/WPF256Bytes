@@ -178,7 +178,6 @@
                         DataGridCellValue="dtgViewL_DataGridCellValue" 
                         DataGridColumnEdit="dtgViewL_DataGridColumnEdit" 
                         DataGridBeginEdit="dtgViewL_DataGridBeginEdit"
-                        RowDetailsVisibilityMode="Collapsed"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
@@ -264,7 +263,6 @@
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
                         DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter" cntColAddEnterEvent="0"
-                        RowDetailsVisibilityMode="Collapsed"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
@@ -657,7 +655,6 @@
                         DataGridColumnEdit="dtgViewD_DataGridColumnEdit"
                         DataGridBeginEdit="dtgViewD_DataGridBeginEdit"  
                         DataGridPKeyEnter="dtgViewD_DataGridPKeyEnter" cntColAddEnterEvent="0"
-                        RowDetailsVisibilityMode="Collapsed"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
