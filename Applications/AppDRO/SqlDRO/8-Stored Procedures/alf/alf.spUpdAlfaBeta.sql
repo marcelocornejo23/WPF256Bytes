@@ -584,6 +584,8 @@ Begin
 						when b.ZTypeID=9 then 2 else 1 end else a.HTypeID end,
 					PPrice=case when a.PPriceDate<=b.PPriceDate then b.PPrice else a.PPrice end,
 					PPriceDate=case when a.PPriceDate<b.PPriceDate then b.PPriceDate else a.PPriceDate end,
+					UPrice=case when a.UPriceDate<=b.PPriceDate then b.PPrice else a.UPrice end,
+					UPriceDate=case when a.UPriceDate<b.PPriceDate then b.PPriceDate else a.UPriceDate end,
 					Imported=b.Imported,AlfUser=@UserLog,AlfDate=@AlfDate
 				From [pro].[Products] a,
 				(Select a.AlfaBetaID,a.Name,a.Detail,a.PPrice,a.PPriceDate,a.CTypeID,a.Imported,a.STypeID,
@@ -634,12 +636,12 @@ Begin
 			Set Identity_Insert [pro].[Products] On						
 			Insert Into [pro].[Products]
 				(ProductID,AlfaBetaID,Name,Detail,
-					PPrice,PPriceDate,CTypeID,Imported,STypeID,
+					PPrice,PPriceDate,UPrice,UPriceDate,CTypeID,Imported,STypeID,
 					IvaTasaID,LaboratoryID,Discontinued,
 					Units,ZTypeID,CTempID,Troquel,BarCode)
 				Select ProductID=a.AlfaBetaID,
 					a.AlfaBetaID,a.Name,a.Detail,
-					a.PPrice,a.PPriceDate,a.CTypeID,
+					a.PPrice,a.PPriceDate,a.PPrice,a.PPriceDate,a.CTypeID,
 					a.Imported,a.STypeID,
 					IvaTasaID=case when a.IvaFcia=0 then 1 
 						when a.Imported=1 then 3 else 2 end,

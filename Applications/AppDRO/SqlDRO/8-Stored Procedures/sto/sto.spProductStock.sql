@@ -40,6 +40,8 @@ Begin
 			From [sto].[Warehouses] a 
 			Where substring(a.ColName,1,4)='WRet'
 		Union
+		Select GroupID=1,TypeID=2,Name='AJUSTE DE STOCK',ColName='QtySAdj',OrdNum=97
+		Union
 		Select GroupID=1,TypeID=3,Name='PEDIDOS SEGREGADOS',ColName='QtySSeg',OrdNum=98
 		Union
 		Select GroupID=1,TypeID=3,Name='PEDIDOS RESERVADOS',ColName='QtySRes',OrdNum=99

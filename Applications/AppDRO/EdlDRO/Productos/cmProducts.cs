@@ -914,6 +914,9 @@ namespace EdlDRO
                     case "WRetSnv":
                         item.QtyUni = Stock[Index].WRetSnv;
                         break;
+                    case "QtySAdj":
+                        item.QtyUni = Stock[Index].QtySAdj;
+                        break;
                     case "QtySSeg":
                         item.QtyUni = Stock[Index].QtySSeg;
                         break;

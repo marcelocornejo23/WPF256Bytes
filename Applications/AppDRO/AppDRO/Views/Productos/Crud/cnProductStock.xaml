@@ -21,7 +21,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgStockDis" Grid.Row="1"
-                    Margin="10,0,10,0" Width="200" Height="240" 
+                    Margin="10,0,10,0" Width="200" Height="260" 
                     VerticalScrollBarVisibility="Hidden" IsReadOnly="True"
                     Style="{DynamicResource DataGridAlternatingTotalStyle}">
                     <DataGrid.Columns>
@@ -52,7 +52,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgStockVta" Grid.Row="1"
-                    Margin="11,0,10,0" Width="200" Height="240" 
+                    Margin="11,0,10,0" Width="200" Height="260" 
                     VerticalScrollBarVisibility="Hidden" IsReadOnly="True"
                     Style="{DynamicResource DataGridAlternatingTotalStyle}">
                     <DataGrid.Columns>
