@@ -147,7 +147,7 @@
                             cntIsGridQuery="True"    
                             Style="{DynamicResource genDocNumStyle}"/>
                         <erp:ccCboPriority Grid.Row="1" x:Name="Priority" 
-                            valBinding="true" IsTabStop="False"
+                            valBinding="true" 
                             cntIsRequired="True" cntIsReadOnly="False"
                             cntMargin="240,0,0,0" Key="Prioridad:"  
                             Style="{DynamicResource genPriorityStyle}"/>                        

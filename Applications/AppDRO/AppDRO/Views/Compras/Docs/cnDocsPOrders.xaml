@@ -70,10 +70,11 @@
                     cntIsReadOnly="True"
                     valWidth="200" cntMargin="70,0,0,0"  
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <dro:ccCboLaboratories Grid.Row="3" x:Name="LaboratoryID" 
+                <dro:ccCboLaboratoriesSupp Grid.Row="3" x:Name="LaboratoryID" 
                     Key="Laboratorio:" cntTabOrder="1" 
-                    valBinding="true" cboIsPreLoaded="False"
+                    valBinding="true" 
                     valWidth="200"  cntMargin="70,0,0,0"
+                    RaiseValueChanged="LaboratoryID_RaiseValueChanged"   
                     Style="{DynamicResource LbvComboBoxStyle}"/>
             </Grid>
             <cc:ccLblTextBlock Grid.Column="1" valWidth="100"
@@ -175,8 +176,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboProducts x:Name="cbo" dtgRowReset="True"
-                                            Style="{DynamicResource prodgProductStyle}"/>
+                                        <dro:dgCboPProductsLab x:Name="cbo" dtgRowReset="True"
+                                                Style="{DynamicResource prodgProductStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>      

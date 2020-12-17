@@ -56,6 +56,7 @@ namespace AppDRO
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
+            obj.LabFilter = true;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (oSupplier.Name != null)
@@ -70,13 +71,11 @@ namespace AppDRO
                     obj.InvTypeID = 0;
                     obj.FacTypeID = 0;
                     obj.PayTypeID = 0;
+                    obj.LaboratoryID = 0;
                 }
-                FacTipoID.UpdList(obj.SupplierID, true, true);
             }
-            else
-            {
-                FacTipoID.UpdList(obj.SupplierID, true, false);
-            }
+            FacTipoID.UpdList(obj.SupplierID, true, true);
+            LaboratoryID.UpdList(obj.SupplierID, true);
         }
         #endregion
 
@@ -109,6 +108,11 @@ namespace AppDRO
                     obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
                 }
             }
+        }
+        private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
+            obj.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & obj.SupplierID != 0 ? obj.SuppPayID : LaboratoryID.oEntity.SuppPayID;
         }
         #endregion
 

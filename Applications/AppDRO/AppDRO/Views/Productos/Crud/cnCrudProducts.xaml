@@ -417,12 +417,12 @@
                                 cntMargin="208,0,10,0"
                                 valBinding="True"  cntIsGridQuery="False"     
                                 Style="{DynamicResource wpfActiveStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="3" x:Name="UPrice" 
+                    <cc:ccLblTextBox Grid.Row="3" x:Name="x_UPrice" 
                                 Key="Precio Base:" lblWidth="80"
                                 cntTabOrder="2" 
                                 valBinding="True"
                                 Style="{DynamicResource genPrice2DecStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="3" x:Name="UPriceDate" 
+                    <cc:ccLblDatePicker Grid.Row="3" x:Name="x_UPriceDate" 
                                 Key="Fecha:" lblWidth="50"
                                 cntTabOrder="2" 
                                 valBinding="True"

@@ -129,6 +129,7 @@ namespace Wpf256.CustomControls
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            IsTabStop = true;
             KeyBindingsHelper.AddKeyBinding(this, new WriteComboBoxCommand());
             MaxDropDownHeight = MaxItemsCollection * _dropdownitemheight;
             cnParent = ControlsHelper.FindParentccLblBase(this);
@@ -727,7 +728,9 @@ namespace Wpf256.CustomControls
                     }
                     else
                     {
-                        IsDropDownOpen = Items.Count > FirstItem ? true : false;
+                        //cboPriority esta en falso para que no se despliegue el combo al recibir el foco
+                        if(IsTabStop)
+                            IsDropDownOpen = Items.Count > FirstItem ? true : false;
                     }
 
 

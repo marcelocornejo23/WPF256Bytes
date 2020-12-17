@@ -57,8 +57,8 @@ namespace AppDRO
                 def.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
                 def.MinExpDate = DateTime.Now;
                 _oNewContext = def;
-                EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-                obj.LabFilter = true;
+                //EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
+                //obj.LabFilter = true;
             }
         }
         #endregion
@@ -69,6 +69,7 @@ namespace AppDRO
             btnSearch.IsEnabled = false;
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
+            obj.LabFilter = true;
             SuppPayID.IsEnabled = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
@@ -203,21 +204,11 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgDetail_RaiseValueChanged
+        #region ProductID_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             obj.WarehID = obj.WarehID == 0 ? WarehID : obj.WarehID;
-            //if (dtgDetail.SelectedIndex >= 0)
-            //{
-            //    EdlDRO.Compras.cmDocReceiving objDoc = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            //    EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            //    //if (objDoc.LaboratoryID != 0 & objDoc.LaboratoryID != obj.LaboratoryID)
-            //    //{
-            //    //    obj.IsInvalid = true;
-            //    //    obj.MsgInvalid = "ESTE PRODUCTO ERTENECE AL LABORATORIO "  + obj.LaboratoryName.Trim();
-            //    //}
-            //}
         }
         #endregion
 
