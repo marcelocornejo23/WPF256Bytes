@@ -115,6 +115,7 @@
                     <cc:bcDataGrid x:Name="dtgProductStock" Grid.Row="11" 
                         Margin="10,10,10,0" Width="441" Height="80" 
                         MouseDoubleClick="dtgProductStock_MouseDoubleClick"
+                        SelectionChanged="dtgProductStock_SelectionChanged"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding StockName}" 
@@ -128,10 +129,18 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="RET" Width="50" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding CantRet, StringFormat={}{0:0;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="SEG" Width="50" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding CantSeg, StringFormat={}{0:0;;#}}" 
+                                        <TextBlock Text="{Binding QtySSeg, StringFormat={}{0:0;;#}}" 
                                             Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
@@ -143,15 +152,7 @@
                                             Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="RET" Width="50" IsReadOnly="True">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding WStoRev, StringFormat={}{0:0;;#}}" 
-                                            Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgTemplateColumn>
+                            </cc:dgTemplateColumn>                            
                             <cc:dgTemplateColumn Header="DIS" Width="50" IsReadOnly="True"
                                 HeaderStyle="{DynamicResource DatagridSelectedHeaderStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -185,7 +186,7 @@
                         BarTitle="  S T O C K  D E T A L L E"   
                         CntChild="AppDRO.cnProductStock,AppDRO"         
                         ChildTop="True" PopType="2"   
-                        Margin="10,0,10,10" Width="441"
+                        Margin="10,5,10,10" Width="441"
                         Height="20" PopPlacementMode="Top" 
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 </Grid>

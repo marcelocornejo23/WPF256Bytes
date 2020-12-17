@@ -558,6 +558,17 @@ namespace EdlDRO
     }
     #endregion
 
+    #region dgProductStockDetail
+    public class dgProductStockDetail : Edl256.dgRow
+    {
+        public int GroupID { get; set; }
+        public int TypeID { get; set; }
+        public string Name { get; set; }
+        public int QtyUni { get; set; }
+        public string ColName { get; set; }
+    }
+    #endregion
+
     #region dgProductStock
     public class dgProductStock : Edl256.dgRowCrud
     {
@@ -618,11 +629,7 @@ namespace EdlDRO
         public int QtySSeg
         {
             get { return _qtysseg; }
-            set
-            {
-                _qtysseg = value; RaisePropertyChanged("QtySSeg");
-                RaisePropertyChanged("CantSeg");
-            }
+            set { _qtysseg = value; RaisePropertyChanged("QtySSeg"); }
         }
         public int WRetDec
         {
@@ -630,7 +637,7 @@ namespace EdlDRO
             set
             {
                 _wretdec = value; RaisePropertyChanged("WRetDec");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int WRetDes
@@ -639,7 +646,7 @@ namespace EdlDRO
             set
             {
                 _wretdes = value; RaisePropertyChanged("WRetDes");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int WRetDev
@@ -648,7 +655,7 @@ namespace EdlDRO
             set
             {
                 _wretdev = value; RaisePropertyChanged("WRetDev");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int WRetFal
@@ -657,7 +664,7 @@ namespace EdlDRO
             set
             {
                 _wretfal = value; RaisePropertyChanged("WRetFal");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int WRetIng
@@ -666,7 +673,7 @@ namespace EdlDRO
             set
             {
                 _wreting = value; RaisePropertyChanged("WRetIng");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int WRetRdv
@@ -675,7 +682,7 @@ namespace EdlDRO
             set
             {
                 _wretrdv = value; RaisePropertyChanged("WRetRdv");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int WRetSnt
@@ -684,7 +691,7 @@ namespace EdlDRO
             set
             {
                 _wretsnt = value; RaisePropertyChanged("WRetSnt");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int WRetSnv
@@ -693,7 +700,7 @@ namespace EdlDRO
             set
             {
                 _wretsnv = value; RaisePropertyChanged("WRetSnv");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
         public int QtySAdj
@@ -702,12 +709,12 @@ namespace EdlDRO
             set
             {
                 _qtysadj = value; RaisePropertyChanged("QtySAdj");
-                RaisePropertyChanged("CantSeg");
+                RaisePropertyChanged("CantRet");
             }
         }
-        public int CantSeg
+        public int CantRet
         {
-            get { return _wretdec + _wretdes + _wretdev + _wretfal + _wreting + _wretrdv + _wretsnt + _wretsnv + _qtysseg + _qtysadj; }
+            get { return _wretdec + _wretdes + _wretdev + _wretfal + _wreting + _wretrdv + _wretsnt + _wretsnv + _qtysadj; }
         }
         public int QtyDisp
         {
@@ -774,16 +781,13 @@ namespace EdlDRO
                 RaisePropertyChanged("CantVta");
             }
         }
-        public int CantPre
-        {
-            get { return _wstocon + _wstoeti + _wstoser + _wstosnt; }
-        }
         public int WStoRep
         {
             get { return _wstorep; }
             set
             {
                 _wstorep = value; RaisePropertyChanged("WStoRep");
+                RaisePropertyChanged("CantPre");
                 RaisePropertyChanged("CantVta");
             }
         }
@@ -793,8 +797,13 @@ namespace EdlDRO
             set
             {
                 _wstorev = value; RaisePropertyChanged("WStoRev");
+                RaisePropertyChanged("CantPre");
                 RaisePropertyChanged("CantVta");
             }
+        }
+        public int CantPre
+        {
+            get { return _wstocon + _wstoeti + _wstoser + _wstosnt + _wstorep + _wstorev; }
         }
         public int CantVta
         {
@@ -859,6 +868,9 @@ namespace EdlDRO
     {
         public Edl256.FullObservableCollection<dgProductStock> Stock = new Edl256.FullObservableCollection<dgProductStock>();
         public Edl256.FullObservableCollection<dgProductCosts> Costs = new Edl256.FullObservableCollection<dgProductCosts>();
+        public Edl256.FullObservableCollection<dgProductStockDetail> StockDetail = new Edl256.FullObservableCollection<dgProductStockDetail>();
+
+        public int StockIndex = -1;
 
         #region ResetList
         public override void ResetList()
@@ -867,6 +879,93 @@ namespace EdlDRO
             if (Costs != null) Costs.Clear();
         }
         #endregion
+
+        #region SetStockDetail
+        public void SetStockDetail(int Index)
+        {
+            foreach (dgProductStockDetail item in StockDetail)
+            {
+                switch (item.ColName)
+                {
+                    case "Units":
+                        item.QtyUni = Stock[Index].Units;
+                        break;
+                    case "WRetDes":
+                        item.QtyUni = Stock[Index].WRetDes;
+                        break;
+                    case "WRetDec":
+                        item.QtyUni = Stock[Index].WRetDec;
+                        break;
+                    case "WRetDev":
+                        item.QtyUni = Stock[Index].WRetDev;
+                        break;
+                    case "WRetRdv":
+                        item.QtyUni = Stock[Index].WRetRdv;
+                        break;
+                    case "WRetFal":
+                        item.QtyUni = Stock[Index].WRetFal;
+                        break;
+                    case "WRetIng":
+                        item.QtyUni = Stock[Index].WRetIng;
+                        break;
+                    case "WRetSnt":
+                        item.QtyUni = Stock[Index].WRetSnt;
+                        break;
+                    case "WRetSnv":
+                        item.QtyUni = Stock[Index].WRetSnv;
+                        break;
+                    case "QtySSeg":
+                        item.QtyUni = Stock[Index].QtySSeg;
+                        break;
+                    case "QtySRes":
+                        item.QtyUni = Stock[Index].QtySRes;
+                        break;
+                    case "QtyDisp":
+                        item.QtyUni = Stock[Index].QtyDisp;
+                        break;
+                    case "WStoCon":
+                        item.QtyUni = Stock[Index].WStoCon;
+                        break;
+                    case "WStoEti":
+                        item.QtyUni = Stock[Index].WStoEti;
+                        break;
+                    case "WStoSer":
+                        item.QtyUni = Stock[Index].WStoSer;
+                        break;
+                    case "WStoSnt":
+                        item.QtyUni = Stock[Index].WStoSnt;
+                        break;
+                    case "WStoRep":
+                        item.QtyUni = Stock[Index].WStoRep;
+                        break;
+                    case "WStoRev":
+                        item.QtyUni = Stock[Index].WStoRev;
+                        break;
+                    case "WStoMan":
+                        item.QtyUni = Stock[Index].WStoMan;
+                        break;
+                    case "WStoAut":
+                        item.QtyUni = Stock[Index].WStoAut;
+                        break;
+                }
+            }
+            RaisePropertyChanged("SumQtyDisp");
+            RaisePropertyChanged("SumCantVta");
+        }
+        public int SumQtyDisp
+        {
+            get { return StockDetail.Where(x => x.ColName == "QtyDisp").First().QtyUni; }
+        }
+        public int SumCantVta
+        {
+            get
+            {
+                return StockDetail.Where(x => x.ColName == "QtyDisp").First().QtyUni -
+                  StockDetail.Where(x => x.GroupID == 2 & x.TypeID == 2).Sum(x => x.QtyUni);
+            }
+        }
+        #endregion
+
     }
     #endregion
 

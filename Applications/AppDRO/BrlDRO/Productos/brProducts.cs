@@ -232,6 +232,34 @@ namespace BrlDRO
         }
         #endregion
 
+        #region GetProductStockDetail
+        public void GetProductStockDetail(Edl256.FullObservableCollection<EdlDRO.dgProductStockDetail> oCollection, string UserLog)
+        {
+            DalDRO.daProducts oDal = new DalDRO.daProducts();
+            try
+            {
+                Edl256.FullObservableCollection<EdlDRO.dgProductStockDetail> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductStockDetail>();
+                DataTable dt = oDal.GetProductStockDetail(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgProductStockDetail oEntity = new EdlDRO.dgProductStockDetail();
+                    oEntity.GroupID = Bdl256.fnHelper.ConvertToInt32(dr["GroupID"]);
+                    oEntity.TypeID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.ColName = dr["ColName"].ToString().Trim();
+                    oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
+                    oEntity.AlternationIndex = oEntity.TypeID == 1 ? 6 : oEntity.TypeID == 2 ? 0 : 3;
+                    oEntities.Add(oEntity);
+                }
+                oCollection.AddRange(oEntities);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetProductCosts
         public void GetProductCosts(Edl256.FullObservableCollection<EdlDRO.dgProductCosts> oCollection, int ProductID, string UserLog)
         {

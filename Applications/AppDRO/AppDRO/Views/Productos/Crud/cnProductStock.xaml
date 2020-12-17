@@ -9,36 +9,70 @@
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid Background="{DynamicResource DocEntBackgroundBrush}">
-        <Grid.RowDefinitions>
-            <RowDefinition Height="5px"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
-        <cc:ccDataGrid x:Name="dtgEntriesDetail" Grid.Row="1" Margin="0,0,5,0" 
-                Width="465" Height="140"
-                Style="{DynamicResource DataGridAlternatingTotalStyle}">
-            <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding AccountID}" 
-                        Header="CODIGO" Width="60" 
-                        CellStyle="{DynamicResource DataGridAlignToCenterTotalDisabledCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding AccountName}" 
-                        Header="CUENTA CONTABLE" Width="200" 
-                        CellStyle="{DynamicResource DataGridAlignToLeftTotalDisabledCellStyle}"/>                
-                <DataGridTextColumn Binding="{Binding AmountDeb, StringFormat={}{0:0.00;;#}}" 
-                        Header="DEBE" Width="100" 
-                        CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding AmountHab, StringFormat={}{0:0.00;;#}}" 
-                        Header="HABER" Width="100" 
-                        CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>                
-            </DataGrid.Columns>
-        </cc:ccDataGrid>
-        <cc:ccLblTextBlock Grid.Row="2" x:Name="SumDeb" 
-                valWidth="100" cntMargin="260,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"              
-                Style="{DynamicResource LbvDGTotLeftStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="2" x:Name="SumHab" 
-                valWidth="100" cntMargin="360,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"               
-                Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5px"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgStockDis" Grid.Row="1"
+                    Margin="10,0,10,0" Width="200" Height="240" 
+                    VerticalScrollBarVisibility="Hidden" IsReadOnly="True"
+                    Style="{DynamicResource DataGridAlternatingTotalStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Name}" 
+                            Header="DESCRIPCION" Width="150" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="UNID" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyUni, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
+                <cc:ccLblTextBlock Grid.Row="2" x:Name="SumQtyDisp" 
+                    valWidth="50" cntMargin="159,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Column="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5px"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgStockVta" Grid.Row="1"
+                    Margin="11,0,10,0" Width="200" Height="240" 
+                    VerticalScrollBarVisibility="Hidden" IsReadOnly="True"
+                    Style="{DynamicResource DataGridAlternatingTotalStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Name}" 
+                            Header="DESCRIPCION" Width="150" IsReadOnly="True"/>
+                        <cc:dgTemplateColumn Header="UNID" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyUni, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
+                <cc:ccLblTextBlock Grid.Row="2" x:Name="SumCantVta" 
+                    valWidth="50" cntMargin="160,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+            </Grid>
+        </Grid>        
     </Grid>
 </ui:cnPopup>

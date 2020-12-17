@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ui="clr-namespace:Wpf256"
                     xmlns:cc="clr-namespace:Wpf256.CustomControls">
-
+    
     <Style x:Key="DatagridCellStyle" TargetType="{x:Type DataGridCell}">
         <!--<EventSetter Event="LostFocus" Handler="OnCellLostFocus"/>-->
         <Style.Triggers>

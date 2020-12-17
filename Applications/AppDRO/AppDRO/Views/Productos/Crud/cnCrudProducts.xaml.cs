@@ -19,6 +19,7 @@ namespace AppDRO
     {
         private bool Tab0Refresh = false;
         private bool Tab2Refresh = false;
+        public int dtgStockDetail = -1;
 
         private EdlDRO.cmCrudProduct obj;
         public cnCrudProducts()
@@ -39,6 +40,15 @@ namespace AppDRO
             obj = (EdlDRO.cmCrudProduct)DataContext;
             dtgProductStock.ItemsSource = obj.Stock;
             dtgProductCosts.ItemsSource = obj.Costs;
+            try
+            {
+                BrlDRO.brCrudProducts oBrl = new BrlDRO.brCrudProducts();
+                oBrl.GetProductStockDetail(obj.StockDetail, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+            }
         }
         #endregion
 
@@ -100,6 +110,11 @@ namespace AppDRO
         public override void Debug()
         {
 
+        }
+
+        private void dtgProductStock_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            obj.StockIndex = dtgProductStock.SelectedIndex;
         }
     }
 }
