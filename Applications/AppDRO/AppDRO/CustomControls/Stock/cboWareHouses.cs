@@ -71,7 +71,7 @@ namespace AppDRO
                 foreach (EdlDRO.enWarehouses oEntity in SortedList)
                 {
                     bool IsValid = true;
-                    switch(objParent.DocTyp)
+                    switch (objParent.DocTyp)
                     {
                         case "AN":
                             if (oEntity.WarehID == 13) IsValid = false;
@@ -119,5 +119,11 @@ namespace AppDRO
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
+
+        public override void GetPostSearch()
+        {
+            int toto = dgParent.SelectedIndex;
+            EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
+        }
     }
 }

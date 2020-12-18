@@ -203,7 +203,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboWarehouses x:Name="cbo" 
+                                        <dro:dgCboWarehouses x:Name="cbo" ToolTip="PERON"
                                             Style="{DynamicResource prodgWarehousestyle}"
                                             RaiseValueChanged="WarehID_RaiseValueChanged"/>
                                     </DataTemplate>

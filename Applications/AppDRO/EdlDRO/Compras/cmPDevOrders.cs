@@ -156,7 +156,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "QtyDev":
-                    if (QtyDev > QtyDisp || QtyDev < 1 || QtyDev < QtyDes)
+                    if ((QtyDev > QtyDisp || QtyDev < 1 || QtyDev < QtyDes) & ProductID != 0 & Validate)
                         ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL AL STOCK DISPONIBLE";
                     break;
             }
