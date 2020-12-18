@@ -157,7 +157,6 @@
     <None Include="2-Tables\tmp\tmp.Testing.sql" />
     <None Include="8-Stored Procedures\alf\alf.spDrugDosagePower.sql" />
     <None Include="8-Stored Procedures\pro\xpro.spProductsDrg.sql" />
-    <None Include="8-Stored Procedures\pro\xpro.spProductsAlt.sql" />
     <None Include="2-Tables\pro\pro.tbSaleTypes.sql" />
     <None Include="8-Stored Procedures\pro\pro.spSaleTypes.sql" />
     <None Include="5-Indexes\pro.inProducts.sql" />
@@ -935,5 +934,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\snt\snt.spAnmatWS.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="8-Stored Procedures\pur\pur.spProductsLab.sql" />
+    <Build Include="8-Stored Procedures\pro\pro.spProductsDrg.sql" />
+    <Build Include="8-Stored Procedures\pro\pro.spProductsFul.sql" />
+    <Build Include="8-Stored Procedures\pro\pro.spProductsInf.sql" />
+    <Build Include="8-Stored Procedures\pro\xpro.spProductsAlt.sql" />
   </ItemGroup>
 </Project>
