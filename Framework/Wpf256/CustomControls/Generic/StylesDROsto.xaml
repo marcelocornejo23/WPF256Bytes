@@ -188,6 +188,7 @@
 
     <Style x:Key="prodgBatchStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="IsReadOnly" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="False"/>
         <Setter Property="cboMinLengthToSearch" Value="0"/>
@@ -221,6 +222,7 @@
 
     <Style x:Key="prodgWarehousestyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="IsReadOnly" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="False"/>
         <Setter Property="cboMinLengthToSearch" Value="0"/>
