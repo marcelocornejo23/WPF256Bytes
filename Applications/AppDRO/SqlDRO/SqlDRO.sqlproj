@@ -153,10 +153,8 @@
     <None Include="8-Stored Procedures\sal\sal.spWorkOrders.sql" />
     <None Include="4-Triggers\log\log.trDeliveryNotes.sql" />
     <None Include="z-Deploy\256DRO.01.dbTes.sql" />
-    <None Include="8-Stored Procedures\pro\xpro.spProductsInf.sql" />
     <None Include="2-Tables\tmp\tmp.Testing.sql" />
     <None Include="8-Stored Procedures\alf\alf.spDrugDosagePower.sql" />
-    <None Include="8-Stored Procedures\pro\xpro.spProductsDrg.sql" />
     <None Include="2-Tables\pro\pro.tbSaleTypes.sql" />
     <None Include="8-Stored Procedures\pro\pro.spSaleTypes.sql" />
     <None Include="5-Indexes\pro.inProducts.sql" />
@@ -166,7 +164,6 @@
     <None Include="4-Triggers\pro\pro.trProducts.sql" />
     <None Include="8-Stored Procedures\alf\alf.spProductDrugs.sql" />
     <None Include="0-Data Base\256DRO.FileGroup.sql" />
-    <None Include="8-Stored Procedures\pro\xpro.spProductsLab.sql" />
     <None Include="2-Tables\pur\pur.tbPricesListLabProds.sql" />
     <None Include="8-Stored Procedures\pur\pur.spPricesBase.sql" />
     <None Include="2-Tables\pur\pur.tbCosts.sql" />
@@ -598,9 +595,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sto\sto.spRepStockExps.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="8-Stored Procedures\pro\xpro.spProductsFul.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\pur\pur.vDevolutions.sql" />
