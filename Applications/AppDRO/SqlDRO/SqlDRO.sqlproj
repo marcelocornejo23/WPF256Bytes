@@ -940,6 +940,5 @@
     <Build Include="8-Stored Procedures\pro\pro.spProductsDrg.sql" />
     <Build Include="8-Stored Procedures\pro\pro.spProductsFul.sql" />
     <Build Include="8-Stored Procedures\pro\pro.spProductsInf.sql" />
-    <Build Include="8-Stored Procedures\pro\xpro.spProductsAlt.sql" />
   </ItemGroup>
 </Project>
