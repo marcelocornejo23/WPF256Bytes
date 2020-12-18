@@ -65,8 +65,6 @@ namespace AppDRO
             BrlDRO.brWarehouses oBrl = new BrlDRO.brWarehouses();
             try
             {
-                string warehname = "";
-                int qtydisp = 0;
                 List<EdlDRO.enWarehouses> oEntities = oBrl.GetList(SearchText, SearchByID,
                             obj.StockID, obj.ProductID, obj.BatchID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.OrdNum).ToList();
@@ -98,16 +96,8 @@ namespace AppDRO
                             ValStr1 = oEntity.QtyDisp.ToString().PadLeft(9, ' '),
                             ValInt0 = oEntity.QtyDisp
                         });
-                        warehname = oEntity.Name;
-                        qtydisp = oEntity.QtyDisp;
                     }
                 }
-                //if(oEntities.Count==1)
-                //{
-                //    EdlDRO.dgProdStoDetail objx = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
-                //    objx.WarehName = warehname;
-                //    objx.QtyDisp = qtydisp;
-                //}
             }
             catch (Exception exCmd)
             {
