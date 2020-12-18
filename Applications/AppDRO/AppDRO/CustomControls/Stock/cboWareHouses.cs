@@ -124,6 +124,11 @@ namespace AppDRO
         {
             int toto = dgParent.SelectedIndex;
             EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
+            if(_oItems.Count==1)
+            {
+                obj.WarehName = _oItems[0].Name;
+                obj.QtyDisp = _oItems[0].ValInt0;
+            }
         }
     }
 }

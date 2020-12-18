@@ -1104,10 +1104,9 @@ namespace Wpf256.CustomControls
         private void ExecGetList()
         {
             GetList();
-            if(ToolTip!=null && ToolTip.ToString() == "PERON")
+            if (_oItems.Count == 1)
             {
-                int a = 1;
-                ValueChanged();
+                GetPostSearch();
             }
             ExcludeItems();
             InSerching = _oItems.Count > 0 ? true : false;
