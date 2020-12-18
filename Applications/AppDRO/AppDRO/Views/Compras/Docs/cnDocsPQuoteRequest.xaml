@@ -50,31 +50,61 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
+                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
                     IsEntity="True" Height="75"              
                     BarTitle="    P R O V E E D O R"   
                     CntMain="AppERP.cnEntSupplierDoc,AppERP"     
                     CntChild="AppERP.cnEntSupplierDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
-                    Style="{DynamicResource LbvTextBlockStyle}"/>                
+                    Style="{DynamicResource LbvTextBlockStyle}"/>
                 <dro:ccCboPFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
-                    Key="Tipo de Facturacion:" cntTabOrder="1"
+                    Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="200" cntMargin="70,0,0,0" 
-                    RaiseValueChanged="FacTipoID_RaiseValueChanged"                     
+                    valWidth="165" 
+                    cntMargin="0,0,0,0" lblWidth="60"
+                    cboIsEnabledDoubleClickClearText="True"
+                    RaiseValueChanged="FacTipoID_RaiseValueChanged" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
-                    Key="Tipo de Compra:" cntTabOrder="1"
+                    Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
                     cntIsReadOnly="True"
-                    valWidth="200" cntMargin="70,0,0,0"  
+                    valWidth="165" 
+                    cntMargin="0,0,0,0"  lblWidth="60"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <dro:ccCboLaboratories Grid.Row="3" x:Name="LaboratoryID" 
-                    Key="Laboratorio:" cntTabOrder="1" 
-                    valBinding="true" cboIsPreLoaded="False"
-                    valWidth="200"  cntMargin="70,0,0,0"
+                <dro:ccCboLaboratoriesSupp Grid.Row="3" x:Name="LaboratoryID" 
+                    Key="Laboratorio:" valBinding="true" 
+                    valWidth="165" lblFontSize="9"
+                    cntMargin="0,0,0,0"  lblWidth="60" 
+                    RaiseValueChanged="LaboratoryID_RaiseValueChanged"   
                     Style="{DynamicResource LbvComboBoxStyle}"/>
+                <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+                    Key="Condicion:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
+                    Key="Pago:" cntTabOrder="4"
+                    valBinding="true" 
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysDue" 
+                    Key="Vto.(Dias):" lblWidth="60"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" cntMargin="235,0,0,0"
+                    txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+                    lblWidth="100" cntMargin="330,0,0,0"
+                    Key="Entrega de Valores:"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             </Grid>
             <cc:ccLblTextBlock Grid.Column="1" valWidth="100"
                 Style="{DynamicResource SepTextBlockStyle}"/>
@@ -94,28 +124,23 @@
                 <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
                     cntTabOrder="1" valBinding="true" 
                     cntIsRequired="True" cntIsReadOnly="False"
-                    cntMargin="182,0,0,0" Key="Prioridad:"  
-                    Style="{DynamicResource genPriorityStyle}"/>                
+                    cntMargin="182,0,0,0" 
+                    Style="{DynamicResource genPriorityStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" lblWidth="50" 
                     cntTabOrder="2" valBinding="True" 
                     cntMargin="295,0,0,0" cntIsGridQuery="True"
                     Style="{DynamicResource genDocIDStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
+                <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
+                    IsEntity="False" Height="50" Margin="55,0,10,5"     
+                    BarTitle="    L I C I T A C I O N"   
+                    CntMain="AppDRO.cnTemISTenders,AppDRO"     
+                    CntChild="AppDRO.cnTemOPTenders,AppDRO"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
                     cntTabOrder="7" valBinding="True" lblWidth="75"
-                    valWidth="305" txtHeight="50"            
+                    valWidth="300" txtHeight="25"   
                     Style="{DynamicResource genNoteStyle}"/>
-                <erp:ccCboPaymentTypes Grid.Row="2" x:Name="PayTypeID" 
-                    Key="Forma de Pago:" cntTabOrder="4"
-                    valBinding="true" 
-                    valWidth="195" cntIsRequired="true"
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="2" x:Name="DaysDue" 
-                    cntTabOrder="4" Key="Vto (días):" lblWidth="60"
-                    valBinding="True" valWidth="30" txtMaxLength="3"
-                    txtStringFormatEnabled="###" cntMargin="315,0,0,0"
-                    txtStringFormatDisabled="###;;###"  
-                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                 <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -126,23 +151,22 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="DiscFinc" 
-                            Key="Dto Financiero:" lblWidth="75"    
+                        <cc:ccLblTextBox Grid.Row="0" x:Name="DiscountG" 
+                            Key="Dto. General:" lblWidth="75" 
                             cntTabOrder="8" valBinding="True"  
                             Style="{DynamicResource wpfDisc2DecStyle}"/>
-                        <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
-                            Key="Stock:" cntTabOrder="4"
-                            valBinding="true" 
-                            valWidth="110" cntIsRequired="true"
-                            Style="{DynamicResource LbvComboBoxStyle}"/>
+                        <cc:ccLblTextBox Grid.Row="1" x:Name="DiscFinc" 
+                            Key="Dto.Financiero:" lblWidth="75"    
+                            cntTabOrder="8" valBinding="True"  
+                            Style="{DynamicResource wpfDisc2DecStyle}"/>
                     </Grid>
-                    <cc:ccPopupExpander Grid.Column="1"
-                            CntMain="AppERP.cnStdDocStd,AppERP"  
-                            CntMain2="AppERP.cnStdDocSum,AppERP"     
-                            CntChild="AppERP.cnStdDocDet,AppERP"         
-                            ChildTop="False" PopType="3"          
-                            Height="50"                        
-                            HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                    <cc:ccPopupExpander Margin="65,0,0,0" Grid.Column="1"
+                        CntMain="AppERP.cnStdDocStd,AppERP"  
+                        CntMain2="AppERP.cnStdDocSum,AppERP"     
+                        CntChild="AppERP.cnStdDocDet,AppERP"         
+                        ChildTop="False" PopType="3"          
+                        Height="50"                        
+                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 </Grid>
             </Grid>
         </Grid>
@@ -169,8 +193,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboProducts x:Name="cbo" dtgRowReset="True"
-                                            Style="{DynamicResource prodgProductStyle}"/>
+                                        <dro:dgCboPProductsLab x:Name="cbo" dtgRowReset="True"
+                                                Style="{DynamicResource prodgProductStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>      

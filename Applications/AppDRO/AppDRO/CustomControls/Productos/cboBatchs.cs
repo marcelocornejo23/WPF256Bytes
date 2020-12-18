@@ -75,7 +75,7 @@ namespace AppDRO
                 bool AllowAddNew = false;
                 int StockID = objParent.StockID;
                 string Batch = SearchText;
-                string ExpDate = Edl256.Helper.DateToYYYYMM(objParent.MinExpDate);
+                string ExpDate = Edl256.Helper.DateToYYMM(objParent.MinExpDate);
                 if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC")
                 {
                     AllowAddNew = true;

@@ -171,6 +171,11 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.Compras.cmDocDevOrder obj = (EdlDRO.Compras.cmDocDevOrder)_oEntContext;
+        }
     }
 }
 

@@ -55,7 +55,8 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            EdlDRO.Compras.cmDocQuoteRequest obj = (EdlDRO.Compras.cmDocQuoteRequest)_oEntContext;
+            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
+            obj.LabFilter = true;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (oSupplier.Name != null)
@@ -70,27 +71,24 @@ namespace AppDRO
                     obj.InvTypeID = 0;
                     obj.FacTypeID = 0;
                     obj.PayTypeID = 0;
+                    obj.LaboratoryID = 0;
                 }
-                FacTipoID.UpdList(obj.SupplierID, true, true);
             }
-            else
-            {
-                FacTipoID.UpdList(obj.SupplierID, true, false);
-            }
+            FacTipoID.UpdList(obj.SupplierID, true, true);
+            LaboratoryID.UpdList(obj.SupplierID, true);
         }
         #endregion
 
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocQuoteRequest obj = (EdlDRO.Compras.cmDocQuoteRequest)_oEntContext;
+            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
                     obj.FacTypeID = FacTipoID.oEntity.FacTypeID;
                     obj.FacItemID = FacTipoID.oEntity.FacItemID;
-
                     obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
                     obj.PayMethID = FacTipoID.oEntity.PayMethID;
                     obj.DaysVal = FacTipoID.oEntity.DaysVal;
@@ -98,8 +96,6 @@ namespace AppDRO
                     obj.Discount1 = FacTipoID.oEntity.Discount1;
                     obj.Discount2 = FacTipoID.oEntity.Discount2;
                     InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
                 }
             }
             else
@@ -109,6 +105,11 @@ namespace AppDRO
                     obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
                 }
             }
+        }
+        private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
+            obj.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & obj.SupplierID != 0 ? obj.SuppPayID : LaboratoryID.oEntity.SuppPayID;
         }
         #endregion
 
@@ -157,6 +158,11 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+            EdlDRO.Compras.cmDocQuoteRequest obj = (EdlDRO.Compras.cmDocQuoteRequest)_oEntContext;
+        }
     }
 }
 
