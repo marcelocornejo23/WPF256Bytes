@@ -1,17 +1,11 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetDocsBatchs]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetDocsBatchs]
-GO
-
-Create Or Alter Procedure [pro].[uspGetDocsBatchs] 
-	(
-		@ProductID int,@Batch varchar(20),
-		@ExpDate char(4),@StockID int,
-		@UserLog varchar(20)
-	)
+﻿Create Or Alter Procedure [pro].[uspGetDocsBatchs] 
+(
+	@ProductID int,@BatchID int,
+	@ExpDate char(4),@StockID int,
+	@UserLog varchar(20)
+)
 As
---Exec pro.uspGetDocsBatchs 3195,'','2010',0,'marcelo'
---Exec pro.uspGetDocsBatchs 3195,'','',1,'marcelo'
+--Exec [pro].[uspGetDocsBatchs] 14636,11525,'0101',0,'mc'
 Begin
 	Begin Try
 		If @StockID=0
@@ -20,7 +14,7 @@ Begin
 				a.Gtin,a.BarCode,a.Troquel,QtySto=0 
 			From [pro].[vBatchs] a
 			Where a.ProductID=@ProductID
-				and (len(@Batch)=0 or Substring(a.Batch,1,len(@Batch))=@Batch)
+				and (@BatchID=0 or a.BatchID=@BatchID)
 				and a.ExpDate>=@ExpDate
 				and a.Enabled=1
 		Else
@@ -31,7 +25,7 @@ Begin
 			Left Outer Join [sto].[ProductBatchs] b On a.BatchID=b.BatchID
 				and b.StockID=@StockID
 			Where a.ProductID=@ProductID
-				and (len(@Batch)=0 or Substring(a.Batch,1,len(@Batch))=@Batch)
+				and (@BatchID=0 or a.BatchID=@BatchID)
 				and a.ExpDate>=@ExpDate
 				and isnull(b.Units,0)>0		
 	End Try

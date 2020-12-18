@@ -120,6 +120,7 @@ namespace AppDRO
         }
         #endregion
 
+        #region GetPostSearch
         public override void GetPostSearch()
         {
             int toto = dgParent.SelectedIndex;
@@ -130,5 +131,6 @@ namespace AppDRO
                 obj.QtyDisp = _oItems[0].ValInt0;
             }
         }
+        #endregion
     }
 }

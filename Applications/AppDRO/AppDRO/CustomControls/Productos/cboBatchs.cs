@@ -74,7 +74,7 @@ namespace AppDRO
                 EdlDRO.cmDroDocs objParent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
                 bool AllowAddNew = false;
                 int StockID = objParent.StockID;
-                string Batch = SearchText;
+                int BatchID = Edl256.Helper.ConvertToInt32(SearchText);
                 string ExpDate = Edl256.Helper.DateToYYMM(objParent.MinExpDate);
                 if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC")
                 {
@@ -85,7 +85,7 @@ namespace AppDRO
                     StockID = 0;
                 }
                 EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
-                List<EdlDRO.enBatch> oEntities = oBrl.GetDocsList(obj.ProductID, Batch, ExpDate, StockID,
+                List<EdlDRO.enBatch> oEntities = oBrl.GetDocsList(obj.ProductID, BatchID, ExpDate, StockID,
                      Wpf256.bcApplication._UserLog);
                 if (AllowAddNew)
                 {

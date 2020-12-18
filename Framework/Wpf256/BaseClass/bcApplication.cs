@@ -90,15 +90,17 @@ namespace Wpf256
         {
             try
             {
-                string tag = "";
+
                 TextBox txt = (TextBox)sender;
-                //if (txt.Tag != null)
-                //    tag = txt.Tag.ToString();
-                (sender as TextBox).Text = tag;
-                Binding myBinding = BindingOperations.GetBinding(txt, TextBox.TextProperty);
-                if (myBinding != null)
+                if (!txt.IsReadOnly)
                 {
-                    InpcHelper.ResetProperty((Edl256.cmBaseINPC)txt.DataContext, myBinding.Path.Path);
+                    string tag = "";
+                    (sender as TextBox).Text = tag;
+                    Binding myBinding = BindingOperations.GetBinding(txt, TextBox.TextProperty);
+                    if (myBinding != null)
+                    {
+                        InpcHelper.ResetProperty((Edl256.cmBaseINPC)txt.DataContext, myBinding.Path.Path);
+                    }
                 }
             }
             catch (Exception ex)

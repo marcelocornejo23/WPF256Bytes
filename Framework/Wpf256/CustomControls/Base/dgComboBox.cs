@@ -675,7 +675,7 @@ namespace Wpf256.CustomControls
                     {
                         if (_oItems[i].IdInt.ToString() == SelectedId || _oItems[i].IdStr == SelectedId)
                         {
-                            j = i;
+                            j = i + FirstItem;
                             break;
                         }
                     }
@@ -1040,14 +1040,17 @@ namespace Wpf256.CustomControls
         #region OnMouseDoubleClick
         private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (dtgRowReset)
+            if (!IsReadOnly)
             {
-                ceDataGrid dtg = (ceDataGrid)dgParent;
-                dtg.RowReset();
-            }
-            else
-            {
-                ResetSearch();
+                if (dtgRowReset)
+                {
+                    ceDataGrid dtg = (ceDataGrid)dgParent;
+                    dtg.RowReset();
+                }
+                else
+                {
+                    ResetSearch();
+                }
             }
         }
         #endregion
@@ -1104,10 +1107,14 @@ namespace Wpf256.CustomControls
         private void ExecGetList()
         {
             GetList();
+            //LO AGREGE PARA CBOWAREHOUSES
+            //cuando encuentra un solo deposito nunca pasa por valuechanged
+            //y no actualizaba el nombre del deposito
             if (_oItems.Count == 1)
             {
                 GetPostSearch();
             }
+            //////////////////////////////////
             ExcludeItems();
             InSerching = _oItems.Count > 0 ? true : false;
         }

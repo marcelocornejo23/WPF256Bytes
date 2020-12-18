@@ -62,7 +62,7 @@ namespace DalDRO
         #endregion
 
         #region GetDocsList
-        public DataTable GetDocsList(int ProductID, string Batch, string ExpDate, int StockID, string UserLog)
+        public DataTable GetDocsList(int ProductID, int BatchID, string ExpDate, int StockID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -72,7 +72,7 @@ namespace DalDRO
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
-                oCmd.Parameters.Add("@Batch", SqlDbType.VarChar).Value = Batch;
+                oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@ExpDate", SqlDbType.VarChar).Value = ExpDate;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
