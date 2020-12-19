@@ -912,6 +912,9 @@ namespace Wpf256.CustomControls
             Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
             if (obj != null)
             {
+                Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
+                if (var != null)
+                    var.ItemsList();
                 if (obj.IsValid)
                 {
                     RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));

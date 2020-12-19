@@ -47,19 +47,12 @@ namespace AppERP
         {
             //EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             //EdlERP.Deudores.cmDocInvDes obj = (EdlERP.Deudores.cmDocInvDes)_oEntContext;
-            //if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            //{
-            //    obj.ItemsList();
-            //}
             //if (par.IvaTasas.Count > 0)
             //{
             //    obj.IvaTaxID = par.IvaTaxIDSal;
             //    obj.Taxes = par.Taxes;
-            //    int Item = 0;
             //    for (int i = 0; i < obj.Detail.Count; i++)
             //    {
-            //        Item++;
-            //        obj.Detail[i].Item = Item;
             //        if (par.IvaTasaID != 0)
             //        {
             //            if (obj.Detail[i].IvaTasaID == 0)

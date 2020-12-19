@@ -148,7 +148,7 @@ namespace EdlERP.Deudores
             get
             {
                 return GetTotal();
-            } 
+            }
         }
         private decimal GetTotal()
         {
@@ -284,6 +284,19 @@ namespace EdlERP.Deudores
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
             Detail.RemoveAt(currIndex);
+        }
+        #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                for (int i = 0; i < Detail.Count; i++)
+                {
+                    Detail[i].Item = i + 1;
+                }
+            }
         }
         #endregion
     }

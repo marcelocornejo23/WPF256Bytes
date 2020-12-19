@@ -215,11 +215,11 @@ namespace EdlDRO.Ventas
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "BatchID":
-                    if (BatchID == 0)
+                    if (BatchID == 0 & ProductID != 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "Quantity":
-                    if (Quantity > QtyDisp || Quantity < 1)
+                    if ((Quantity > QtyDisp || Quantity < 1) & ProductID != 0)
                         ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL AL STOCK DISPONIBLE";
                     break;
             }

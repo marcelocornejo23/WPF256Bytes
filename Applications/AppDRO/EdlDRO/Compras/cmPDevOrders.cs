@@ -152,8 +152,12 @@ namespace EdlDRO.Compras
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "BatchID":
-                    if (BatchID == 0)
+                    if (BatchID == 0 & ProductID != 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "WarehID":
+                    if (WarehID == 0 & BatchID != 0)
+                        ErrorMsg = "DEBE ESPECIFICAR EL DEPOSITO";
                     break;
                 case "QtyDev":
                     if ((QtyDev > QtyDisp || QtyDev < 1 || QtyDev < QtyDes) & ProductID != 0 & Validate)

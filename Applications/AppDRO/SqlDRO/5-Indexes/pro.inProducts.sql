@@ -41,10 +41,10 @@ ON [pro].[ProdSerials] ([Active],[ProductID])
 INCLUDE ([BatchID],[StockID])
 GO
 
-IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IN_sto.ProductBatchs_Units' 
-    AND object_id = OBJECT_ID('[sto].[ProductBatchs]'))
-	DROP INDEX [IN_sto.ProductBatchs_Units] ON [sto].[ProductBatchs]
-CREATE NONCLUSTERED INDEX [IN_sto.ProductBatchs_Units]
-ON [sto].[ProductBatchs] ([StockID],[BatchID])
-INCLUDE ([Units])
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IN_pro.ProdSerials_ActivePBSWU' 
+    AND object_id = OBJECT_ID('[pro].[ProdSerials]'))
+	DROP INDEX [IN_pro.ProdSerials_ActivePBSWU] ON [pro].[ProdSerials]
+CREATE NONCLUSTERED INDEX [IN_pro.ProdSerials_ActivePBSWU]
+	ON [pro].[ProdSerials] ([Active],[BatchID])
+	INCLUDE ([ProductID],[StockID],[WarehID],[UnitItem])
 GO
