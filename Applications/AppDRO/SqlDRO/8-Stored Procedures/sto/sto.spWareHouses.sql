@@ -1,14 +1,9 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetWarehousesStock]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetWarehousesStock]
-GO
-
-Create Or Alter Procedure [sto].[uspGetWarehousesStock]
-	(
-		@SearchText varchar(100),@SearchByID bit,
-		@StockID int,@ProductID int,@BatchID int,
-		@UserLog varchar(20)
-	)
+﻿Create Or Alter Procedure [sto].[uspGetWarehousesStock]
+(
+	@SearchText varchar(100),@SearchByID bit,
+	@StockID int,@ProductID int,@BatchID int,
+	@UserLog varchar(20)
+)
 As
 -- Exec [sto].[uspGetWarehousesStock] '4',1,0,0,0,'marcelo'
 -- Exec [sto].[uspGetWarehousesStock] '',0,1,3195,2010,'marcelo'
@@ -56,11 +51,17 @@ Begin
 				when a.WarehID=14 then b.WRetIng
 				when a.WarehID=15 then b.WRetRdv
 				when a.WarehID=16 then b.WRetSnt
-				end
+				end-isnull(z.Series,0)
 				From [sto].[Warehouses] a
 				Left Outer Join [sto].[ProductBatchs] b
 					On b.StockID=@StockID and b.ProductID=@ProductID
 						and b.BatchID=@BatchID
+				Left Outer Join (Select ProductID,BatchID,StockID,
+					WarehID,Series=count(SerialID)
+					From [pro].[ProdSerials] Where Active=1
+					Group By ProductID,BatchID,StockID,WarehID) z
+					On b.ProductID=z.ProductID and b.BatchID=z.BatchID
+						and b.StockID=z.StockID and a.WareHID=z.WarehID
 				Where case 
 					when a.WarehID=01 then b.WStoCon
 					when a.WarehID=02 then b.WStoEti
@@ -78,7 +79,7 @@ Begin
 					when a.WarehID=14 then b.WRetIng
 					when a.WarehID=15 then b.WRetRdv
 					when a.WarehID=16 then b.WRetSnt
-					end>0
+					end-isnull(z.Series,0)>0
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

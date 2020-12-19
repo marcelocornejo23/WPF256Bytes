@@ -45,7 +45,8 @@ namespace BrlDRO
         #endregion
 
         #region GetDocsList
-        public List<EdlDRO.enBatch> GetDocsList(int ProductID, int BatchID, string ExpDate, int StockID, string UserLog)
+        public List<EdlDRO.enBatch> GetDocsList(int ProductID, int BatchID, string ExpDate, 
+            int StockID, string UserLog)
         {
             List<EdlDRO.enBatch> oEntities = new List<EdlDRO.enBatch>();
             try

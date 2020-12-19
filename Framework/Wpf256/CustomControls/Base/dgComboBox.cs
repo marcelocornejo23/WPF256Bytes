@@ -509,11 +509,13 @@ namespace Wpf256.CustomControls
                             oEntity = new Edl256.edComboBox();
                         dgParent.SetDataGridColumnEdit(oEntity);
                         dgParent.IsEnabledKeyEnterMoveFocus = true;
-                        //dgParent.MoveFocusNavigation(e);
-                        if (dgParent.CurrentColumn.DisplayIndex == dgParent.FirstColumnEditable &
-                            dgParent.CurrentColumn.DisplayIndex == dgParent.LastColumnEditable)
+                        if (dgParent.CurrentColumn != null)
                         {
-                            ControlsHelper.SendKey(Key.Enter);
+                            if (dgParent.CurrentColumn.DisplayIndex == dgParent.FirstColumnEditable &
+                                dgParent.CurrentColumn.DisplayIndex == dgParent.LastColumnEditable)
+                            {
+                                ControlsHelper.SendKey(Key.Enter);
+                            }
                         }
                     }
                 }
@@ -1107,7 +1109,7 @@ namespace Wpf256.CustomControls
         private void ExecGetList()
         {
             GetList();
-            //LO AGREGE PARA CBOWAREHOUSES
+            //LO AGREGE PARA CBOWAREHOUSES Y CBOBATCHS
             //cuando encuentra un solo deposito nunca pasa por valuechanged
             //y no actualizaba el nombre del deposito
             if (_oItems.Count == 1)

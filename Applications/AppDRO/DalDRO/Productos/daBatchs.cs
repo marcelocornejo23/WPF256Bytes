@@ -62,7 +62,8 @@ namespace DalDRO
         #endregion
 
         #region GetDocsList
-        public DataTable GetDocsList(int ProductID, int BatchID, string ExpDate, int StockID, string UserLog)
+        public DataTable GetDocsList(int ProductID, int BatchID, string ExpDate, 
+            int StockID, string UserLog)
         {
             DataTable dt = new DataTable();
             try

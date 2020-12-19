@@ -71,16 +71,25 @@ namespace AppDRO
             BrlDRO.brBatchs oBrl = new BrlDRO.brBatchs();
             try
             {
+                bool ModoConsulta = true;
+                if (dgParent._Action == Wpf256.Forms.Action.Insert || dgParent._Action == Wpf256.Forms.Action.Update)
+                {
+                    ModoConsulta = false;
+                }
                 EdlDRO.cmDroDocs objParent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
                 bool AllowAddNew = false;
                 int StockID = objParent.StockID;
+                if(!ModoConsulta & StockID==0)
+                {
+                    StockID = 99;   //fuerza que falle la busqueda sino especifico stock
+                }
                 int BatchID = Edl256.Helper.ConvertToInt32(SearchText);
                 string ExpDate = Edl256.Helper.DateToYYMM(objParent.MinExpDate);
                 if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC")
                 {
                     AllowAddNew = true;
                 }
-                if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC" || objParent.DocTyp == "OD")
+                if (objParent.DocTyp == "IN" || objParent.DocTyp == "IC" || objParent.DocTyp == "ID" || ModoConsulta)
                 {
                     StockID = 0;
                 }
@@ -130,5 +139,21 @@ namespace AppDRO
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
+
+        #region GetPostSearch
+        public override void GetPostSearch()
+        {
+            int toto = dgParent.SelectedIndex;
+            EdlDRO.dgProdStoDetail obj = (EdlDRO.dgProdStoDetail)dgParent.Items[dgParent.SelectedIndex];
+            if (_oItems.Count == 1)
+            {
+                obj.Batch = _oItems[0].Name;
+                obj.ExpDate = _oItems[0].ValStr1;
+                obj.VtoDate = _oItems[0].ValDte0;
+                obj.AddNewBatch = _oItems[0].ValLog0;
+            }
+        }
+        #endregion
+
     }
 }

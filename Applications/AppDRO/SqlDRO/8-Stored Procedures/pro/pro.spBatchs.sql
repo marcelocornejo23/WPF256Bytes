@@ -9,6 +9,8 @@ As
 Begin
 	Begin Try
 		If @StockID=0
+			--se usa en ID,ID,IN se puede cargar cualquier lote
+			--o en todos los comprobantes en modo busqueda
 			Select a.BatchID,a.Batch,a.VtoDate,a.ExpDate,
 				a.ProductID,a.ProductName,a.Detail,a.Active,
 				a.Gtin,a.BarCode,a.Troquel,QtySto=0 
@@ -18,16 +20,26 @@ Begin
 				and a.ExpDate>=@ExpDate
 				and a.Enabled=1
 		Else
+			-- se aplica en modo edicion
+			-- en el resto de los comprobantes solo se cargan
+			-- lotes que tengan unidades disponibles y que
+			-- no esten serializadas
 			Select a.BatchID,a.Batch,a.VtoDate,a.ExpDate,
 				a.ProductID,a.ProductName,a.Detail,a.Active,
-				a.Gtin,a.BarCode,a.Troquel,QtySto=isnull(b.Units,0)
+				a.Gtin,a.BarCode,a.Troquel,
+				QtySto=isnull(b.Units,0)-isnull(z.Series,0)
 			From [pro].[vBatchs] a
 			Left Outer Join [sto].[ProductBatchs] b On a.BatchID=b.BatchID
 				and b.StockID=@StockID
+			Left Outer Join (Select ProductID,BatchID,StockID,Series=count(SerialID)
+				From [pro].[ProdSerials] Where Active=1
+				Group By ProductID,BatchID,StockID) z
+				On a.ProductID=z.ProductID and a.BatchID=z.BatchID
+					and b.StockID=z.StockID
 			Where a.ProductID=@ProductID
 				and (@BatchID=0 or a.BatchID=@BatchID)
 				and a.ExpDate>=@ExpDate
-				and isnull(b.Units,0)>0		
+				and isnull(b.Units,0)-isnull(z.Series,0)>0		
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
