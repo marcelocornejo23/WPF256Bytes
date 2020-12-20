@@ -24,7 +24,6 @@ namespace EdlDRO.Compras
         public int EventTypeID = 0;
         public string Doc = "PC";
         private DateTime _docdate;
-        private int _supppayid;
         private int _paytypeid;
         private int _paymethid;
         private int _daysval;
@@ -52,11 +51,6 @@ namespace EdlDRO.Compras
         {
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
-        }
-        public int SuppPayID
-        {
-            get { return _supppayid; }
-            set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
 
         public int PayTypeID

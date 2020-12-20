@@ -53,8 +53,10 @@ namespace AppDRO
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
+            bool SelItem = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
+                SelItem = true;
                 EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
                 if (oCustomer.Name != null)
                 {
@@ -73,8 +75,8 @@ namespace AppDRO
                     objDoc.PayTypeID = 0;
                 }
                 AgentID.IsEnabled = objDoc.CustomerID == 0 ? false : true;
-                FacTipoID.UpdList(objDoc.CustomerID, true, true);
-                AgentID.UpdList(objDoc.CustomerID, true);
+                FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
+                AgentID.UpdList(objDoc.CustomerID, true, SelItem);
             }
         }
         #endregion

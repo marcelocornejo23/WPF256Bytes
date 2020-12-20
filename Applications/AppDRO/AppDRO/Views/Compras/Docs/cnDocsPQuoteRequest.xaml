@@ -77,7 +77,6 @@
                     Key="Laboratorio:" valBinding="true" 
                     valWidth="165" lblFontSize="9"
                     cntMargin="0,0,0,0"  lblWidth="60" 
-                    RaiseValueChanged="LaboratoryID_RaiseValueChanged"   
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                     Key="Condicion:" cntTabOrder="4"
@@ -310,7 +309,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                        Width="1000" Height="60" Visibility="Hidden"
+                        Width="1000" Height="300" Visibility="Hidden"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>

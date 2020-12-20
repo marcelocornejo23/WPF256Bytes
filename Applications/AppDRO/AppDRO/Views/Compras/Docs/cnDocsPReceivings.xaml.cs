@@ -69,8 +69,10 @@ namespace AppDRO
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             objDoc.LabFilter = true;
             SuppPayID.IsEnabled = false;
+            bool SelItem = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
+                SelItem = true;
                 if (oSupplier.Name != null)
                 {
                     objDoc.SuppPayID = oSupplier.SupplierID;
@@ -89,10 +91,10 @@ namespace AppDRO
                 objDoc.LaboratoryID = 0;
                 objDoc.AgentID = 0;
             }
-            SuppPayID.UpdList(objDoc.SuppPayID, true, true);
-            FacTipoID.UpdList(objDoc.SupplierID, true, true);
-            LaboratoryID.UpdList(objDoc.SupplierID, true);
-            AgentID.UpdList(objDoc.SupplierID, true);
+            SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
+            FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
+            LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
+            AgentID.UpdList(objDoc.SupplierID, true, SelItem);
         }
         #endregion
 

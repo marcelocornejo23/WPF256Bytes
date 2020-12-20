@@ -38,7 +38,7 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int EntityID, bool UpdList)
+        public void UpdList(int EntityID, bool UpdList, bool SelItem)
         {
             BrlDRO.brLaboratoriesSupp oBrl = new BrlDRO.brLaboratoriesSupp();
             try
@@ -62,8 +62,11 @@ namespace AppDRO
                     if (UpdList)
                     {
                         val.UpdList();
-                        if (val._oItems.Count == 1)
-                            val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
+                        if (SelItem)
+                        {
+                            if (val._oItems.Count == 1)
+                                val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
+                        }
                     }
                 }
             }
@@ -81,7 +84,7 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            UpdList(0, false);
+            UpdList(0, false, false);
         }
         #endregion
     }

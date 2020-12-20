@@ -57,12 +57,13 @@ namespace AppDRO
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             objDoc.LabFilter = true;
+            bool SelItem = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
+                SelItem = true;
                 if (oSupplier.Name != null)
                 {
                     objDoc.SupplierID = oSupplier.SupplierID;
-                    objDoc.SuppPayID = oSupplier.SupplierID;
                     objDoc.PayTypeID = oSupplier.PayTypeID;
                     objDoc.DaysDue = oSupplier.DaysDue;
                 }
@@ -74,8 +75,8 @@ namespace AppDRO
                     objDoc.LaboratoryID = 0;
                 }
             }
-            FacTipoID.UpdList(objDoc.SupplierID, true, true);
-            LaboratoryID.UpdList(objDoc.SupplierID, true);
+            FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
+            LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
         }
         #endregion
 
@@ -104,10 +105,6 @@ namespace AppDRO
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
-        }
-        private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            objDoc.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & objDoc.SupplierID != 0 ? objDoc.SuppPayID : LaboratoryID.oEntity.SuppPayID;
         }
         #endregion
 
