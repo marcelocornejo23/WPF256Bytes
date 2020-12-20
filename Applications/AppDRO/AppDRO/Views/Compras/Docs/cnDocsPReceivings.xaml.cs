@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsPReceivings : Wpf256.cnDocs
     {
+        private EdlDRO.Compras.cmDocReceiving objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
         private int WarehID=1;
         public cnDocsPReceivings()
@@ -29,12 +30,12 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Compras.cmDocReceiving();
             _oBrl = new BrlDRO.Compras.brDocsReceivings();
             InitializeComponent();
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
-            dtgDViewP.ItemsSource = obj.Pgroup;
-            dtgDViewL.ItemsSource = obj.Detail;
-            dtgDViewS.ItemsSource = obj.Series;
-            dtgOrders.ItemsSource = obj.Orders;
+            objDoc = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDViewP.ItemsSource = objDoc.Pgroup;
+            dtgDViewL.ItemsSource = objDoc.Detail;
+            dtgDViewS.ItemsSource = objDoc.Series;
+            dtgOrders.ItemsSource = objDoc.Orders;
         }
 
         #region GetParameters
@@ -57,8 +58,6 @@ namespace AppDRO
                 def.InvLet = bcApplication.IvaID == 1 ? "A" : "C";
                 def.MinExpDate = DateTime.Now;
                 _oNewContext = def;
-                //EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-                //obj.LabFilter = true;
             }
         }
         #endregion
@@ -68,74 +67,70 @@ namespace AppDRO
         {
             btnSearch.IsEnabled = false;
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            obj.LabFilter = true;
+            objDoc.LabFilter = true;
             SuppPayID.IsEnabled = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (oSupplier.Name != null)
                 {
-                    obj.SuppPayID = oSupplier.SupplierID;
+                    objDoc.SuppPayID = oSupplier.SupplierID;
                     btnSearch.IsEnabled = true;
                 }
-                obj.InvLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
-                FacTipoID.IsEnabled = obj.SupplierID == 0 ? false : true;
-                LaboratoryID.IsEnabled = obj.SupplierID == 0 ? false : true;
-                AgentID.IsEnabled = obj.SupplierID == 0 ? false : true;
+                objDoc.InvLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
+                FacTipoID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
+                LaboratoryID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
+                AgentID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
             }
-            if (obj.SupplierID == 0)
+            if (objDoc.SupplierID == 0)
             {
-                obj.SuppPayID = 0;
-                obj.FacTypeID = 0;
-                obj.InvTypeID = 0;
-                obj.LaboratoryID = 0;
-                obj.AgentID = 0;
+                objDoc.SuppPayID = 0;
+                objDoc.FacTypeID = 0;
+                objDoc.InvTypeID = 0;
+                objDoc.LaboratoryID = 0;
+                objDoc.AgentID = 0;
             }
-            SuppPayID.UpdList(obj.SuppPayID, true, true);
-            FacTipoID.UpdList(obj.SupplierID, true, true);
-            LaboratoryID.UpdList(obj.SupplierID, true);
-            AgentID.UpdList(obj.SupplierID, true);
+            SuppPayID.UpdList(objDoc.SuppPayID, true, true);
+            FacTipoID.UpdList(objDoc.SupplierID, true, true);
+            LaboratoryID.UpdList(objDoc.SupplierID, true);
+            AgentID.UpdList(objDoc.SupplierID, true);
         }
         #endregion
 
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (FacTipoID.oEntity.AccAcrID != null)
                 {
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
+                    InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.SupplierID, FacTipoID.oEntity.InvTypeID, true);
                 }
             }
             else
             {
-                if (String.IsNullOrEmpty(obj.FacTipoID))
+                if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
-                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
         }
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            obj.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & obj.SupplierID != 0 ? obj.SuppPayID : LaboratoryID.oEntity.SuppPayID;
+            objDoc.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & objDoc.SupplierID != 0 ? objDoc.SuppPayID : LaboratoryID.oEntity.SuppPayID;
         }
         #endregion
 
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
-                obj.MinExpDate = obj.CreDate;
+                objDoc.MinExpDate = objDoc.CreDate;
                 BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
                 try
                 {
-                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
-                    //oBrl.GetOrders(obj.Orders, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetOrders(objDoc.Orders, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     BGW.RunWorkerAsync();
                 }
                 catch (Exception exCmd)
@@ -146,23 +141,21 @@ namespace AppDRO
         }
         public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
             try
             {
                 oSerial.Clear();
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                sBrl.GetSeries(oSerial, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
+                sBrl.GetSeries(oSerial, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
             }
             catch { }
         }
         public override void ItemDetailView(string View)
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
             if (View == "S")
             {
-                if (obj.DocID != 0 & obj.Series.Count == 0)
+                if (objDoc.DocID != 0 & objDoc.Series.Count == 0)
                 {
-                    obj.Series.AddRange(oSerial);
+                    objDoc.Series.AddRange(oSerial);
                 }
             }
         }
@@ -171,19 +164,16 @@ namespace AppDRO
         #region GetPenOrd
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            int x = obj.EventTypeID;
             //GetPenOrd();
         }
         public void GetPenOrd()
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
                 try
                 {
-                    oBrl.GetPenOrd(obj.Orders, obj.SupplierID, obj.FacTypeID, obj.StockID);
+                    oBrl.GetPenOrd(objDoc.Orders, objDoc.SupplierID, objDoc.FacTypeID, objDoc.StockID);
                 }
                 catch (Exception exCmd)
                 {
@@ -196,10 +186,9 @@ namespace AppDRO
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion
@@ -207,22 +196,22 @@ namespace AppDRO
         #region ProductID_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            obj.WarehID = obj.WarehID == 0 ? WarehID : obj.WarehID;
+            EdlDRO.Compras.dgReceivingDetail objDet = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            objDet.WarehID = objDet.WarehID == 0 ? WarehID : objDet.WarehID;
         }
         #endregion
 
         #region dtgDetail_DataGridColumnEdit
         private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.dgReceivingDetail obj = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            dtgDetail.Columns[4].IsReadOnly = obj.BatchID == 0 ? false : true;
-            dtgDetail.Columns[5].IsReadOnly = obj.BatchID == 0 ? false : true;
+            EdlDRO.Compras.dgReceivingDetail objDet = (EdlDRO.Compras.dgReceivingDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            dtgDetail.Columns[4].IsReadOnly = objDet.BatchID == 0 ? false : true;
+            dtgDetail.Columns[5].IsReadOnly = objDet.BatchID == 0 ? false : true;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            cell.IsTabStop = obj.BatchID != 0 ? false : true;
+            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
             cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 5);
-            cell.IsTabStop = obj.BatchID != 0 ? false : true;
+            cell.IsTabStop = objDet.BatchID != 0 ? false : true;
         }
         #endregion
 
@@ -230,22 +219,12 @@ namespace AppDRO
         public override string ValidFormSave()
         {
             string RetVal = "";
-            //EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
-            //decimal amountdeb = 0;
-            //decimal amounthab = 0;
-            //foreach (EdlERP.dgEntriesDetail item in obj.Detail)
-            //{
-            //    amountdeb += item.AmountDeb;
-            //    amounthab += item.AmountHab;
-            //}
-            //if (amountdeb != amounthab) RetVal = "NO COINCIDE LA PARTIDA DOBLE";
             return RetVal;
         }
         #endregion
 
         public override void Debug()
         {
-            EdlDRO.Compras.cmDocReceiving obj = (EdlDRO.Compras.cmDocReceiving)_oEntContext;
         }
     }
 }

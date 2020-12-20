@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsPOrders : Wpf256.cnDocs
     {
+        private EdlDRO.Compras.cmDocOrder objDoc;
         public cnDocsPOrders()
         {
             _IsCnDocs = true;
@@ -27,9 +28,9 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Compras.cmDocOrder();
             _oBrl = new BrlDRO.Compras.brDocsOrders();
             InitializeComponent();
-            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
-            dtgDViewL.ItemsSource = obj.Detail;
+            objDoc = (EdlDRO.Compras.cmDocOrder)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDViewL.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters
@@ -55,74 +56,70 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
-            obj.LabFilter = true;
+            objDoc.LabFilter = true;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (oSupplier.Name != null)
                 {
-                    obj.SupplierID = oSupplier.SupplierID;
-                    obj.SuppPayID = oSupplier.SupplierID;
-                    obj.PayTypeID = oSupplier.PayTypeID;
-                    obj.DaysDue = oSupplier.DaysDue;
+                    objDoc.SupplierID = oSupplier.SupplierID;
+                    objDoc.SuppPayID = oSupplier.SupplierID;
+                    objDoc.PayTypeID = oSupplier.PayTypeID;
+                    objDoc.DaysDue = oSupplier.DaysDue;
                 }
                 else
                 {
-                    obj.InvTypeID = 0;
-                    obj.FacTypeID = 0;
-                    obj.PayTypeID = 0;
-                    obj.LaboratoryID = 0;
+                    objDoc.InvTypeID = 0;
+                    objDoc.FacTypeID = 0;
+                    objDoc.PayTypeID = 0;
+                    objDoc.LaboratoryID = 0;
                 }
             }
-            FacTipoID.UpdList(obj.SupplierID, true, true);
-            LaboratoryID.UpdList(obj.SupplierID, true);
+            FacTipoID.UpdList(objDoc.SupplierID, true, true);
+            LaboratoryID.UpdList(objDoc.SupplierID, true);
         }
         #endregion
 
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    obj.FacTypeID = FacTipoID.oEntity.FacTypeID;
-                    obj.FacItemID = FacTipoID.oEntity.FacItemID;
-                    obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
-                    obj.PayMethID = FacTipoID.oEntity.PayMethID;
-                    obj.DaysVal = FacTipoID.oEntity.DaysVal;
-                    obj.DaysDue = FacTipoID.oEntity.DaysDue;
-                    obj.Discount1 = FacTipoID.oEntity.Discount1;
-                    obj.Discount2 = FacTipoID.oEntity.Discount2;
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
+                    objDoc.FacTypeID = FacTipoID.oEntity.FacTypeID;
+                    objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
+                    objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                    objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
+                    objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
+                    objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
+                    objDoc.Discount1 = FacTipoID.oEntity.Discount1;
+                    objDoc.Discount2 = FacTipoID.oEntity.Discount2;
+                    InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.SupplierID, FacTipoID.oEntity.InvTypeID, true);
                 }
             }
             else
             {
-                if (String.IsNullOrEmpty(obj.FacTipoID))
+                if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
-                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
         }
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
-            obj.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & obj.SupplierID != 0 ? obj.SuppPayID : LaboratoryID.oEntity.SuppPayID;
+            objDoc.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & objDoc.SupplierID != 0 ? objDoc.SuppPayID : LaboratoryID.oEntity.SuppPayID;
         }
         #endregion
 
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlDRO.Compras.brDocsOrders oBrl = new BrlDRO.Compras.brDocsOrders();
                 try
                 {
-                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -150,17 +147,15 @@ namespace AppDRO
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion
 
         public override void Debug()
         {
-            EdlDRO.Compras.cmDocOrder obj = (EdlDRO.Compras.cmDocOrder)_oEntContext;
         }
     }
 }

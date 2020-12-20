@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsPDevolutions : Wpf256.cnDocs
     {
+        private EdlDRO.Compras.cmDocDevolution objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
         public cnDocsPDevolutions()
         {
@@ -29,11 +30,11 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Compras.cmDocDevolution();
             _oBrl = new BrlDRO.Compras.brDocsDevolutions();
             InitializeComponent();
-            EdlDRO.Compras.cmDocDevolution obj = (EdlDRO.Compras.cmDocDevolution)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
-            dtgDViewP.ItemsSource = obj.Pgroup;
-            dtgDViewL.ItemsSource = obj.Lgroup;
-            dtgDViewS.ItemsSource = obj.Series;
+            objDoc = (EdlDRO.Compras.cmDocDevolution)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDViewP.ItemsSource = objDoc.Pgroup;
+            dtgDViewL.ItemsSource = objDoc.Lgroup;
+            dtgDViewS.ItemsSource = objDoc.Series;
         }
 
         #region GetParameters
@@ -57,13 +58,12 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.Compras.cmDocDevolution obj = (EdlDRO.Compras.cmDocDevolution)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlDRO.Compras.brDocsDevolutions oBrl = new BrlDRO.Compras.brDocsDevolutions();
                 try
                 {
-                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -73,23 +73,21 @@ namespace AppDRO
         }
         public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
         {
-            EdlDRO.Compras.cmDocDevolution obj = (EdlDRO.Compras.cmDocDevolution)_oEntContext;
             try
             {
                 oSerial.Clear();
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                sBrl.GetSeries(oSerial, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
+                sBrl.GetSeries(oSerial, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
             }
             catch { }
         }
         public override void ItemDetailView(string View)
         {
-            EdlDRO.Compras.cmDocDevolution obj = (EdlDRO.Compras.cmDocDevolution)_oEntContext;
             if (View == "S")
             {
-                if (obj.DocID != 0 & obj.Series.Count == 0)
+                if (objDoc.DocID != 0 & objDoc.Series.Count == 0)
                 {
-                    obj.Series.AddRange(oSerial);
+                    objDoc.Series.AddRange(oSerial);
                 }
             }
         }
@@ -98,13 +96,15 @@ namespace AppDRO
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlDRO.Compras.cmDocDevolution obj = (EdlDRO.Compras.cmDocDevolution)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion
+        public override void Debug()
+        {
+        }
     }
 }
 
