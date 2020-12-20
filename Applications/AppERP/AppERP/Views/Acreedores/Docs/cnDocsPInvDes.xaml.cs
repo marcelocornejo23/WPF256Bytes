@@ -18,6 +18,7 @@ namespace AppERP
 {
     public partial class cnDocsPInvDes : Wpf256.cnDocs
     {
+        private EdlERP.Acreedores.cmDocInvDes objDoc;
         private int SubDiaID = 1;
         private int _IvaTasaID = 0;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
@@ -32,8 +33,8 @@ namespace AppERP
             _oEntContext = new EdlERP.Acreedores.cmDocInvDes();
             _oBrl = new BrlERP.Acreedores.brDocsInvDes();
             InitializeComponent();
-            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
-            dtgParent.ItemsSource = obj.Detail;
+            objDoc = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
+            dtgParent.ItemsSource = objDoc.Detail;
             if (App.IvaID != 1)
             {
                 dtgParent.Columns[2].Visibility = Visibility.Collapsed;
@@ -73,34 +74,33 @@ namespace AppERP
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (oSupplier.Name != null)
                 {
-                    obj.SupplierID = oSupplier.SupplierID;
-                    obj.SuppPayID = oSupplier.SupplierID;
-                    obj.Note = oSupplier.NoteInv;
-                    obj.Cai = oSupplier.Cai;
+                    objDoc.SupplierID = oSupplier.SupplierID;
+                    objDoc.SuppPayID = oSupplier.SupplierID;
+                    objDoc.Note = oSupplier.NoteInv;
+                    objDoc.Cai = oSupplier.Cai;
                     if (oSupplier.Cai != "")
-                        obj.CaiExp = oSupplier.CaiExp;
+                        objDoc.CaiExp = oSupplier.CaiExp;
                     else
-                        obj.CaiExp = new DateTime(2001, 01, 01);
+                        objDoc.CaiExp = new DateTime(2001, 01, 01);
                 }
                 else
                 {
-                    obj.InvTypeID = 0;
-                    obj.FacTypeID = 0;
-                    obj.FacItemID = 0;
-                    obj.PayTypeID = 0;
+                    objDoc.InvTypeID = 0;
+                    objDoc.FacTypeID = 0;
+                    objDoc.FacItemID = 0;
+                    objDoc.PayTypeID = 0;
                 }
-                FacTipoID.UpdList(obj.SupplierID, true, true);
+                FacTipoID.UpdList(objDoc.SupplierID, true, true);
                 #region Impuestos
                 /// Solo permitira los impuestos generales (ej iva) y agregando 
                 /// solo los que estan asignados en la ficha del proveedor
                 _Taxes.Clear();
                 BrlERP.brTaxesSupp oBiz = new BrlERP.brTaxesSupp();
-                _TaxSupp = oBiz.GetList(obj.SupplierID, Wpf256.bcApplication._UserLog);
+                _TaxSupp = oBiz.GetList(objDoc.SupplierID, Wpf256.bcApplication._UserLog);
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
                 for (int i = 0; i < par.Taxes.Count; i++)
                 {
@@ -127,12 +127,12 @@ namespace AppERP
             {
                 if (oSupplier.Name != null)
                 {
-                    obj.AccDeuID = oSupplier.AccDeuID;
-                    obj.AccDeuName = oSupplier.AccDeuName;
-                    obj.AccAcrID = oSupplier.AccAcrID;
-                    obj.AccAcrName = oSupplier.AccAcrName;
+                    objDoc.AccDeuID = oSupplier.AccDeuID;
+                    objDoc.AccDeuName = oSupplier.AccDeuName;
+                    objDoc.AccAcrID = oSupplier.AccAcrID;
+                    objDoc.AccAcrName = oSupplier.AccAcrName;
                 }
-                FacTipoID.UpdList(obj.SupplierID, true, false);
+                FacTipoID.UpdList(objDoc.SupplierID, true, false);
             }
         }
         #endregion
@@ -140,39 +140,38 @@ namespace AppERP
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (!String.IsNullOrEmpty(FacTipoID.oEntity.AccAcrID))
                 {
-                    obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
-                    obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
-                    obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
-                    obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
-                    obj.GciaTypeID = FacTipoID.oEntity.GciaTypeID;
+                    objDoc.AccAcrID = FacTipoID.oEntity.AccAcrID;
+                    objDoc.AccAcrName = FacTipoID.oEntity.AccAcrName;
+                    objDoc.AccDeuID = FacTipoID.oEntity.AccDeuID;
+                    objDoc.AccDeuName = FacTipoID.oEntity.AccDeuName;
+                    objDoc.GciaTypeID = FacTipoID.oEntity.GciaTypeID;
 
-                    obj.DiscountG = FacTipoID.oEntity.DiscountG;
-                    obj.PayTypeID = FacTipoID.oEntity.PayTypeID;
-                    obj.PayMethID = FacTipoID.oEntity.PayMethID;
-                    obj.DaysVal = FacTipoID.oEntity.DaysVal;
-                    obj.DaysDue = FacTipoID.oEntity.DaysDue;
-                    obj.DiscDue = FacTipoID.oEntity.DiscDue;
-                    obj.DaysFin = FacTipoID.oEntity.DaysFin;
-                    obj.DiscFin = FacTipoID.oEntity.DiscFin;
-                    obj.DueDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysDue);
-                    obj.FinDate = obj.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysDue : FacTipoID.oEntity.DaysFin);
+                    objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
+                    objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                    objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
+                    objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
+                    objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
+                    objDoc.DiscDue = FacTipoID.oEntity.DiscDue;
+                    objDoc.DaysFin = FacTipoID.oEntity.DaysFin;
+                    objDoc.DiscFin = FacTipoID.oEntity.DiscFin;
+                    objDoc.DueDate = objDoc.RecDate.AddDays(FacTipoID.oEntity.DaysDue);
+                    objDoc.FinDate = objDoc.RecDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysDue : FacTipoID.oEntity.DaysFin);
 
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.SupplierID, FacTipoID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                    PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-                    obj.UpdEntry();
+                    InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.SupplierID, FacTipoID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                    PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                    objDoc.UpdEntry();
                 }
             }
             else
             {
-                if (String.IsNullOrEmpty(obj.FacTipoID))
+                if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
-                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
         }
@@ -182,20 +181,19 @@ namespace AppERP
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
-            obj.Taxes = _Taxes;
+            objDoc.Taxes = _Taxes;
             if (_IvaTasas.Count > 0)
             {
-                obj.IvaTaxID = par.IvaTaxIDPur;
-                for (int i = 0; i < obj.Detail.Count; i++)
+                objDoc.IvaTaxID = par.IvaTaxIDPur;
+                for (int i = 0; i < objDoc.Detail.Count; i++)
                 {
                     if (_IvaTasaID != 0)
                     {
-                        if (obj.Detail[i].IvaTasaID == 0)
-                            obj.Detail[i].IvaTasaID = _IvaTasaID;
-                        obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
-                        obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
-                        obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
+                        if (objDoc.Detail[i].IvaTasaID == 0)
+                            objDoc.Detail[i].IvaTasaID = _IvaTasaID;
+                        objDoc.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
+                        objDoc.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
+                        objDoc.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.Name).Single();
                     }
                 }
             }
@@ -206,15 +204,14 @@ namespace AppERP
         public override void ItemDetailShow()
         {
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
-                obj.IvaTaxID = par.IvaTaxIDPur;
+                objDoc.IvaTaxID = par.IvaTaxIDPur;
                 BrlERP.Acreedores.brDocsInvDes oBrl = new BrlERP.Acreedores.brDocsInvDes();
                 try
                 {
-                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
-                    dtgParent.ItemsSource = obj.Detail;
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    dtgParent.ItemsSource = objDoc.Detail;
                 }
                 catch (Exception exCmd)
                 {
@@ -224,7 +221,7 @@ namespace AppERP
                 BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
                 try
                 {
-                    oBrE.GetData(obj, SubDiaID, obj.Doc);
+                    oBrE.GetData(objDoc, SubDiaID, objDoc.Doc);
                 }
                 catch (Exception exCmd)
                 {
@@ -238,10 +235,9 @@ namespace AppERP
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion
@@ -252,9 +248,8 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
                 BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
-                obj.CbteTipo = oBrl.GetCbteTipo(obj.FCE == null ? false : (bool)obj.FCE, obj.DocLet, obj.Doc);
+                objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
             }
             catch (Exception ex)
             {
@@ -266,7 +261,6 @@ namespace AppERP
 
         public override void Debug()
         {
-            EdlERP.Acreedores.cmDocInvDes obj = (EdlERP.Acreedores.cmDocInvDes)_oEntContext;
         }
     }
 }

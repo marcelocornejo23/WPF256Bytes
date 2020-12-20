@@ -17,6 +17,7 @@ namespace AppWPF
 {
     public partial class cnCrudComputers : Wpf256.cnCRUD
     {
+        private EdlWPF.cmCrudComputer objDat;
         private bool Tab0Refresh = false;
         public cnCrudComputers()
         {
@@ -28,8 +29,8 @@ namespace AppWPF
             _oEntContext = new EdlWPF.cmCrudComputer();
             _oBrl = new BrlWPF.brCrudComputers();
             InitializeComponent();
-            EdlWPF.cmCrudComputer obj = (EdlWPF.cmCrudComputer)_oEntContext;
-            dtgPrinterForms.ItemsSource = obj.PrinterForms;
+            objDat = (EdlWPF.cmCrudComputer)_oEntContext;
+            dtgPrinterForms.ItemsSource = objDat.PrinterForms;
         }
 
         #region ItemDetails
@@ -39,11 +40,10 @@ namespace AppWPF
         }
         public override void ItemDetailNew()
         {
-            EdlWPF.cmCrudComputer obj = (EdlWPF.cmCrudComputer)_oEntContext;
             BrlWPF.brCrudComputers oBrl = new BrlWPF.brCrudComputers();
             try
             {
-                oBrl.GetPrinterForms(obj.PrinterForms, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetPrinterForms(objDat.PrinterForms, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -52,8 +52,7 @@ namespace AppWPF
         }
         public override void ItemDetailShow()
         {
-            EdlWPF.cmCrudComputer obj = (EdlWPF.cmCrudComputer)_oEntContext;
-            if (obj.ComputerID != 0)
+            if (objDat.ComputerID != 0)
             {
                 BrlWPF.brCrudComputers oBrl = new BrlWPF.brCrudComputers();
                 try
@@ -64,7 +63,7 @@ namespace AppWPF
                             if (!Tab0Refresh)
                             {
                                 Tab0Refresh = true;
-                                oBrl.GetPrinterForms(obj.PrinterForms, obj.ComputerID, Wpf256.bcApplication._UserLog);
+                                oBrl.GetPrinterForms(objDat.PrinterForms, objDat.ComputerID, Wpf256.bcApplication._UserLog);
                             }
                             break;
                     }

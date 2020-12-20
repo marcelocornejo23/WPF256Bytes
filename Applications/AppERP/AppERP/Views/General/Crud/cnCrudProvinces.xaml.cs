@@ -26,12 +26,6 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudProvinces();
             InitializeComponent();
         }
-
-        //public override void AfterAddItem()
-        //{
-        //    EdlERP.cmProvince obj = (EdlERP.cmProvince)_oEntContext;
-        //    obj.ProvinceID = _AddRetVal;
-        //}
     }
 }
 

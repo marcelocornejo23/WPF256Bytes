@@ -28,12 +28,6 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudAccounts();
             InitializeComponent();
         }
-
-        //public override void AfterAddItem()
-        //{
-        //    EdlERP.cmAccount obj = (EdlERP.cmAccount)_oEntContext;
-        //    obj.AccountID = _AddRetVal;
-        //}
     }
 }
 

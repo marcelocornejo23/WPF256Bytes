@@ -17,6 +17,7 @@ namespace AppERP
 {
     public partial class cnCrudAppDocs : Wpf256.cnCRUD
     {
+        private EdlERP.cmCrudAppDoc objDat;
         public cnCrudAppDocs()
         {
             EdlERP.cmCrudAppDoc def = new EdlERP.cmCrudAppDoc();
@@ -25,20 +26,19 @@ namespace AppERP
             _oEntContext = new EdlERP.cmCrudAppDoc();
             _oBrl = new BrlERP.brCrudAppDocs();
             InitializeComponent();
-            EdlERP.cmCrudAppDoc obj = (EdlERP.cmCrudAppDoc)_oEntContext;
-            dtgStdWFlows.ItemsSource = obj.StdWFlows;
+            objDat = (EdlERP.cmCrudAppDoc)_oEntContext;
+            dtgStdWFlows.ItemsSource = objDat.StdWFlows;
         }
 
         #region ItemDetails
         public override void ItemDetailShow()
         {
-            EdlERP.cmCrudAppDoc obj = (EdlERP.cmCrudAppDoc)_oEntContext;
-            if (obj.DocTyp != "")
+            if (objDat.DocTyp != "")
             {
                 BrlERP.brCrudAppDocs oBrl = new BrlERP.brCrudAppDocs();
                 try
                 {
-                    oBrl.GetAppDocWFlows(obj.StdWFlows, obj.DocTyp, Wpf256.bcApplication._UserLog);
+                    oBrl.GetAppDocWFlows(objDat.StdWFlows, objDat.DocTyp, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

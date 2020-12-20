@@ -18,6 +18,7 @@ namespace AppERP
 {
     public partial class cnCrudCustomerGroups : Wpf256.cnCRUD
     {
+        private EdlERP.cmCrudCustomerGroup objDat;
         public List<EdlERP.dgEntityGroup> _oGrpCollection = new List<EdlERP.dgEntityGroup>();
         private ListCollectionView _collectionView;
         public cnCrudCustomerGroups()
@@ -29,19 +30,18 @@ namespace AppERP
             _oEntContext = new EdlERP.cmCrudCustomerGroup();
             _oBrl = new BrlERP.brCrudCustomerGroups();
             InitializeComponent();
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            dtgGroups.ItemsSource = obj.Groups;
+            objDat = (EdlERP.cmCrudCustomerGroup)_oEntContext;
+            dtgGroups.ItemsSource = objDat.Groups;
         }
 
         #region ItemDetails
         public override void ItemDetailNew()
         {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
             BrlERP.brCrudCustomerGroups oBrl = new BrlERP.brCrudCustomerGroups();
             try
             {
-                oBrl.GetDetail(obj, Wpf256.bcApplication._UserLog);
-                _collectionView = new ListCollectionView(obj.Groups);
+                oBrl.GetDetail(objDat, Wpf256.bcApplication._UserLog);
+                _collectionView = new ListCollectionView(objDat.Groups);
                 _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
                 dtgGroups.ItemsSource = _collectionView;
             }
@@ -52,14 +52,13 @@ namespace AppERP
         }
         public override void ItemDetailShow()
         {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
-            if (obj.GroupID != 0)
+            if (objDat.GroupID != 0)
             {
                 BrlERP.brCrudCustomerGroups oBrl = new BrlERP.brCrudCustomerGroups();
                 try
                 {
-                    oBrl.GetDetail(obj, Wpf256.bcApplication._UserLog);
-                    _collectionView = new ListCollectionView(obj.Groups);
+                    oBrl.GetDetail(objDat, Wpf256.bcApplication._UserLog);
+                    _collectionView = new ListCollectionView(objDat.Groups);
                     _collectionView.GroupDescriptions.Add(new PropertyGroupDescription("GroupName"));
                     dtgGroups.ItemsSource = _collectionView;
                 }
@@ -120,14 +119,13 @@ namespace AppERP
             }
             if (dep == null)
                 return;
-            EdlERP.cmCrudEntityGroup objEnt = (EdlERP.cmCrudEntityGroup)_oEntContext;
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ACTUALIZACION GENERAL", "DESEA QUITAR LAS INCLUSIONES DE TODOS LOS GRUPOS") == MessageBoxResult.Yes)
                 {
-                    objEnt.Groups.Update(x => x.Include = null);
-                    objEnt.Groups.Update(x => x.Exclude = null);
+                    objDat.Groups.Update(x => x.Include = null);
+                    objDat.Groups.Update(x => x.Exclude = null);
                 }
             }
             else
@@ -138,21 +136,21 @@ namespace AppERP
                     int IndexCol = Wpf256.DataGridHelper.GetColumnDisplayIndex(cell);
                     if (IndexCol == 0 || IndexCol == 1)
                     {
-                        EdlERP.dgEntityGroup obj = (EdlERP.dgEntityGroup)dtgGroups.Items[dtgGroups.SelectedIndex];
+                        EdlERP.dgEntityGroup objDet = (EdlERP.dgEntityGroup)dtgGroups.Items[dtgGroups.SelectedIndex];
                         if (IndexCol == 0)
                         {
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("GRUPO " + obj.GroupName, "DESEA QUITAR LAS INCLUSIONES DE ESTE GRUPO") == MessageBoxResult.Yes)
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("GRUPO " + objDet.GroupName, "DESEA QUITAR LAS INCLUSIONES DE ESTE GRUPO") == MessageBoxResult.Yes)
                             {
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.Include = null);
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName).Update(x => x.Exclude = null);
+                                objDat.Groups.Where(x => x.GroupName == objDet.GroupName).Update(x => x.Include = null);
+                                objDat.Groups.Where(x => x.GroupName == objDet.GroupName).Update(x => x.Exclude = null);
                             }
                         }
                         else
                         {
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.EntityName, "DESEA QUITAR LAS INCLUSIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(objDet.EntityName, "DESEA QUITAR LAS INCLUSIONES DE ESTE RENGLON") == MessageBoxResult.Yes)
                             {
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.Include = null);
-                                objEnt.Groups.Where(x => x.GroupName == obj.GroupName & x.EntityID == obj.EntityID).Update(x => x.Exclude = null);
+                                objDat.Groups.Where(x => x.GroupName == objDet.GroupName & x.EntityID == objDet.EntityID).Update(x => x.Include = null);
+                                objDat.Groups.Where(x => x.GroupName == objDet.GroupName & x.EntityID == objDet.EntityID).Update(x => x.Exclude = null);
                             }
                         }
                     }
@@ -163,7 +161,6 @@ namespace AppERP
 
         public override void Debug()
         {
-            EdlERP.cmCrudCustomerGroup obj = (EdlERP.cmCrudCustomerGroup)_oEntContext;
         }
     }
 }

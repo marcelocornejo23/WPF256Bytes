@@ -19,6 +19,7 @@ namespace AppWPF
 {
     public partial class cnCrudUsers : Wpf256.cnCRUD
     {
+        private EdlWPF.cmUser objDat;
         public cnCrudUsers()
         {
             EdlWPF.cmUser def = new EdlWPF.cmUser();
@@ -29,10 +30,10 @@ namespace AppWPF
             _oEntContext = new EdlWPF.cmUser();
             _oBrl = new BrlWPF.brCrudUsers();
             InitializeComponent();
+            objDat= (EdlWPF.cmUser)_oEntContext;
         }
         public override void Debug()
         {
-            EdlWPF.cmUser obj = (EdlWPF.cmUser)_oEntContext;
         }
     }
 }

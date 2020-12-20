@@ -22,6 +22,7 @@ namespace AppERP
 {
     public partial class cnDocsBankStatements : Wpf256.cnDocs
     {
+        private EdlERP.Finanzas.cmDocBankStatements objDoc;
         private int SubDiaID = 2;
         public cnDocsBankStatements()
         {
@@ -33,8 +34,8 @@ namespace AppERP
             _oEntContext = new EdlERP.Finanzas.cmDocBankStatements();
             _oBrl = new BrlERP.Finanzas.brBankStatements();
             InitializeComponent();
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            dtgDetail.ItemsSource = obj.BankBSumm;
+            objDoc = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.BankBSumm;
         }
 
         #region GetParameters
@@ -79,36 +80,35 @@ namespace AppERP
         public override void GetEntity(cmBaseINPC oEntity)
         {
             EdlERP.cmBankAccount oBankAccount = (EdlERP.cmBankAccount)oEntity;
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            obj.Entity = oBankAccount;
+            objDoc.Entity = oBankAccount;
             if (oBankAccount.Name != null)
             {
-                obj.AccDeuID = oBankAccount.AccountID;
-                obj.AccDeuName = oBankAccount.AccountName;
-                obj.AccPCreID = oBankAccount.AccPCreID;
-                obj.AccPCreName = oBankAccount.AccPCreName;
-                obj.AccPDebID = oBankAccount.AccPDebID;
-                obj.AccPDebName = oBankAccount.AccPDebName;
-                obj.AccPTraID = oBankAccount.AccPTraID;
-                obj.AccPTraName = oBankAccount.AccPTraName;
-                obj.AccPTreID = oBankAccount.AccPTreID;
-                obj.AccPTreName = oBankAccount.AccPTreName;
-                obj.Idc = (bool)oBankAccount.Idc;
-                obj.CurrencyID = oBankAccount.CurrencyID;
+                objDoc.AccDeuID = oBankAccount.AccountID;
+                objDoc.AccDeuName = oBankAccount.AccountName;
+                objDoc.AccPCreID = oBankAccount.AccPCreID;
+                objDoc.AccPCreName = oBankAccount.AccPCreName;
+                objDoc.AccPDebID = oBankAccount.AccPDebID;
+                objDoc.AccPDebName = oBankAccount.AccPDebName;
+                objDoc.AccPTraID = oBankAccount.AccPTraID;
+                objDoc.AccPTraName = oBankAccount.AccPTraName;
+                objDoc.AccPTreID = oBankAccount.AccPTreID;
+                objDoc.AccPTreName = oBankAccount.AccPTreName;
+                objDoc.Idc = (bool)oBankAccount.Idc;
+                objDoc.CurrencyID = oBankAccount.CurrencyID;
                 btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
                 btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-                obj.IvaTasa = par.IvaTasa;
-                obj.IdcTasa = par.IdcTasa;
-                obj.BExpCdpID = par.BExpCdpID;
-                obj.BExpCdtID = par.BExpCdtID;
-                obj.BExpIdcID = par.BExpIdcID;
-                obj.AccCheID = par.AccCheID;
-                obj.AccCheName = par.AccCheName;
-                obj.AccIbaID = par.AccIbaID;
-                obj.AccIbaName = par.AccIbaName;
-                obj.ValDateMin = par.ValDateMin;
-                obj.ValDateMax = par.ValDateMax;
+                objDoc.IvaTasa = par.IvaTasa;
+                objDoc.IdcTasa = par.IdcTasa;
+                objDoc.BExpCdpID = par.BExpCdpID;
+                objDoc.BExpCdtID = par.BExpCdtID;
+                objDoc.BExpIdcID = par.BExpIdcID;
+                objDoc.AccCheID = par.AccCheID;
+                objDoc.AccCheName = par.AccCheName;
+                objDoc.AccIbaID = par.AccIbaID;
+                objDoc.AccIbaName = par.AccIbaName;
+                objDoc.ValDateMin = par.ValDateMin;
+                objDoc.ValDateMax = par.ValDateMax;
             }
         }
         #endregion
@@ -116,42 +116,40 @@ namespace AppERP
         #region ParEntity
         private void ParEntity(EdlERP.cmBankAccount oEntity)
         {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            obj.AccDeuID = oEntity.AccountID;
-            obj.AccDeuName = oEntity.AccountName;
-            obj.AccPCreID = oEntity.AccPCreID;
-            obj.AccPCreName = oEntity.AccPCreName;
-            obj.AccPDebID = oEntity.AccPDebID;
-            obj.AccPDebName = oEntity.AccPDebName;
-            obj.AccPTraID = oEntity.AccPTraID;
-            obj.AccPTraName = oEntity.AccPTraName;
-            obj.AccPTreID = oEntity.AccPTreID;
-            obj.AccPTreName = oEntity.AccPTreName;
-            obj.Idc = (bool)oEntity.Idc;
-            obj.BankID = oEntity.BankID;
-            obj.BankName = oEntity.Name;
-            obj.CurrencyID = oEntity.CurrencyID;
+            objDoc.AccDeuID = oEntity.AccountID;
+            objDoc.AccDeuName = oEntity.AccountName;
+            objDoc.AccPCreID = oEntity.AccPCreID;
+            objDoc.AccPCreName = oEntity.AccPCreName;
+            objDoc.AccPDebID = oEntity.AccPDebID;
+            objDoc.AccPDebName = oEntity.AccPDebName;
+            objDoc.AccPTraID = oEntity.AccPTraID;
+            objDoc.AccPTraName = oEntity.AccPTraName;
+            objDoc.AccPTreID = oEntity.AccPTreID;
+            objDoc.AccPTreName = oEntity.AccPTreName;
+            objDoc.Idc = (bool)oEntity.Idc;
+            objDoc.BankID = oEntity.BankID;
+            objDoc.BankName = oEntity.Name;
+            objDoc.CurrencyID = oEntity.CurrencyID;
         }
         #endregion
 
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlERP.Finanzas.brBankStatements oBrl = new BrlERP.Finanzas.brBankStatements();
                 try
                 {
-                    oBrl.GetDocsBankBkDocID(obj.BankBSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsCashDpDocID(obj.CashsSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsExpensDocID(obj.ExpenSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsCheckTDocID(obj.ChecTSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsCheckPDocID(obj.ChecPSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsTransFDocID(obj.TranFSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsTransPDocID(obj.TranPSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsTransTDocID(obj.TranTSumm, obj.DocID, Wpf256.bcApplication._UserLog);
-                    obj.SetTotal();
+                    oBrl.GetDocsBankBkDocID(objDoc.BankBSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCashDpDocID(objDoc.CashsSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsExpensDocID(objDoc.ExpenSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCheckTDocID(objDoc.ChecTSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCheckPDocID(objDoc.ChecPSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTransFDocID(objDoc.TranFSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTransPDocID(objDoc.TranPSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTransTDocID(objDoc.TranTSumm, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.SetTotal();
                 }
                 catch (Exception exCmd)
                 {
@@ -161,7 +159,7 @@ namespace AppERP
                 BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
                 try
                 {
-                    oBrE.GetData(obj, SubDiaID, obj.DocTyp);
+                    oBrE.GetData(objDoc, SubDiaID, objDoc.DocTyp);
                 }
                 catch (Exception exCmd)
                 {
@@ -195,16 +193,15 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-                obj.SetTotal();
-                if (obj.AmountSRB == 0)
+                objDoc.SetTotal();
+                if (objDoc.AmountSRB == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
                 else
                 {
                     bool errordate = false;
-                    foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
+                    foreach (EdlERP.Finanzas.dgTranTSumm item in objDoc.TranTSumm)
                     {
-                        if (item.BankDate > obj.ValDateMax)
+                        if (item.BankDate > objDoc.ValDateMax)
                         {
                             RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.BankDate.ToShortDateString() + ")";
                             errordate = true;
@@ -230,11 +227,10 @@ namespace AppERP
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
             if (_AddRetVal.Length >= 20)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
-                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
             }
         }
         #endregion
@@ -242,21 +238,20 @@ namespace AppERP
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
             BrlERP.Finanzas.brBankStatements oBrl = new BrlERP.Finanzas.brBankStatements();
             try
             {
                 btnSearch.IsEnabled = false;
                 EntityID.SetCtrEnabled(false);
-                obj.AmountSIB = oBrl.GetAmountSIB(obj.BankID, obj.DocDate, obj.DocID, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsCashDpDate(obj.CashsSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsCheckPDate(obj.ChecPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsCheckTDate(obj.ChecTSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsTransFDate(obj.TranFSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
-                oBrl.GetDocsTransPDate(obj.TranPSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                objDoc.AmountSIB = oBrl.GetAmountSIB(objDoc.BankID, objDoc.DocDate, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCashDpDate(objDoc.CashsSumm, objDoc.BankID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCheckPDate(objDoc.ChecPSumm, objDoc.BankID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsCheckTDate(objDoc.ChecTSumm, objDoc.BankID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsTransFDate(objDoc.TranFSumm, objDoc.BankID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
+                oBrl.GetDocsTransPDate(objDoc.TranPSumm, objDoc.BankID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    oBrl.GetDocsExpensBankID(obj.ExpenSumm, obj.BankID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsExpensBankID(objDoc.ExpenSumm, objDoc.BankID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
                 }
             }
             catch (Exception exCmd)
@@ -269,17 +264,16 @@ namespace AppERP
         #region btnSetDate
         private void btnSetDate_Click(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
-            foreach (EdlERP.Finanzas.dgTranTSumm item in obj.TranTSumm)
+            foreach (EdlERP.Finanzas.dgTranTSumm item in objDoc.TranTSumm)
             {
-                if (item.BankDate > obj.ValDateMax)
+                if (item.BankDate > objDoc.ValDateMax)
                 {
                     item.BankDate = new DateTime(item.BankDate.Year - 1, item.BankDate.Month, item.BankDate.Day);
                 }
             }
-            foreach (EdlERP.Finanzas.dgBankBSumm item in obj.BankBSumm)
+            foreach (EdlERP.Finanzas.dgBankBSumm item in objDoc.BankBSumm)
             {
-                if (item.BankDate > obj.ValDateMax & item.TypeID == 3)
+                if (item.BankDate > objDoc.ValDateMax & item.TypeID == 3)
                 {
                     item.BankDate = new DateTime(item.BankDate.Year - 1, item.BankDate.Month, item.BankDate.Day);
                 }
@@ -288,7 +282,6 @@ namespace AppERP
         #endregion
         public override void Debug()
         {
-            EdlERP.Finanzas.cmDocBankStatements obj = (EdlERP.Finanzas.cmDocBankStatements)_oEntContext;
         }
     }
 }

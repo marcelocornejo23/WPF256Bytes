@@ -23,6 +23,7 @@ namespace AppERP
 {
     public partial class cnDocsPPayments : Wpf256.cnDocs
     {
+        private EdlERP.Acreedores.cmDocPayments objDoc;
         private int SubDiaID = 2;
         public cnDocsPPayments()
         {
@@ -35,8 +36,8 @@ namespace AppERP
             _oEntContext = new EdlERP.Acreedores.cmDocPayments();
             _oBrl = new BrlERP.Acreedores.brDocsPayments();
             InitializeComponent();
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            dtgInvoices.ItemsSource = obj.Invoices;
+            objDoc = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
+            dtgInvoices.ItemsSource = objDoc.Invoices;
         }
 
         #region GetParameters
@@ -59,24 +60,23 @@ namespace AppERP
             def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            obj.EnabledRetGanancias = System.Configuration.ConfigurationManager.AppSettings["RetGanancias"] == "true";
-            obj.EnabledRetIngBrutos = System.Configuration.ConfigurationManager.AppSettings["RetIngBrutos"] == "true";
-            obj.DocPtoRetGcia = 1;
-            obj.DocPtoRetIngB = 1;
-            obj.DateIni = new DateTime(2001, 01, 01);
-            obj.DateEnd = new DateTime(2001, 01, 01);
+            objDoc.EnabledRetGanancias = System.Configuration.ConfigurationManager.AppSettings["RetGanancias"] == "true";
+            objDoc.EnabledRetIngBrutos = System.Configuration.ConfigurationManager.AppSettings["RetIngBrutos"] == "true";
+            objDoc.DocPtoRetGcia = 1;
+            objDoc.DocPtoRetIngB = 1;
+            objDoc.DateIni = new DateTime(2001, 01, 01);
+            objDoc.DateEnd = new DateTime(2001, 01, 01);
             RetManual.SetCtrEnabled(false);
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                obj.DateIni = new DateTime(2001, 01, 01);
-                obj.DateEnd = DateTime.Now;
+                objDoc.DateIni = new DateTime(2001, 01, 01);
+                objDoc.DateEnd = DateTime.Now;
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
             }
             if (FormAction == Wpf256.Forms.Action.Update)
             {
-                ParEntity((EdlERP.cmSupplier)obj.Entity);
+                ParEntity((EdlERP.cmSupplier)objDoc.Entity);
                 RetManual.SetCtrEnabled(true);
                 btnSetDate.IsEnabled = true;
             }
@@ -85,18 +85,17 @@ namespace AppERP
         {
             try
             {
-                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
                     BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    PopCash.SetParam2(obj.CashsBook.Count);
+                    oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(objDoc.CashsBook.Count);
                 }
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-                obj.ValDateMin = par.ValDateMin;
-                obj.ValDateMax = par.ValDateMax;
+                objDoc.ValDateMin = par.ValDateMin;
+                objDoc.ValDateMax = par.ValDateMax;
                 btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
-                obj.RetManual = false;
+                objDoc.RetManual = false;
             }
             catch (Exception ex)
             {
@@ -109,15 +108,14 @@ namespace AppERP
         public override void GetEntity(cmBaseINPC oEntity)
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            obj.Entity = oSupplier;
+            objDoc.Entity = oSupplier;
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (oSupplier.Name != null)
             {
-                obj.AccDeuID = oSupplier.AccDeuID;
-                obj.AccDeuName = oSupplier.AccDeuName;
-                obj.AccAcrID = oSupplier.AccAcrID;
-                obj.AccAcrName = oSupplier.AccAcrName;
+                objDoc.AccDeuID = oSupplier.AccDeuID;
+                objDoc.AccDeuName = oSupplier.AccDeuName;
+                objDoc.AccAcrID = oSupplier.AccAcrID;
+                objDoc.AccAcrName = oSupplier.AccAcrName;
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
                     ParEntity(oSupplier);
@@ -127,33 +125,32 @@ namespace AppERP
             {
 
             }
-            SuppPayID.UpdList(obj.SupplierID, true, true);
+            SuppPayID.UpdList(objDoc.SupplierID, true, true);
         }
         #endregion
 
         #region ParEntity
         private void ParEntity(EdlERP.cmSupplier oEntity)
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            obj.SupplierID = oEntity.SupplierID;
-            obj.SupplierName = oEntity.Name;
-            obj.Cuit = oEntity.Cuit;
-            obj.IvaID = oEntity.IvaID;
-            obj.Address = oEntity.Address;
-            obj.CityName = oEntity.CityName;
-            obj.PostalCode = oEntity.PostalCode;
-            obj.ProvinceName = oEntity.ProvinceName;
-            obj.IvaName = oEntity.IvaName;
+            objDoc.SupplierID = oEntity.SupplierID;
+            objDoc.SupplierName = oEntity.Name;
+            objDoc.Cuit = oEntity.Cuit;
+            objDoc.IvaID = oEntity.IvaID;
+            objDoc.Address = oEntity.Address;
+            objDoc.CityName = oEntity.CityName;
+            objDoc.PostalCode = oEntity.PostalCode;
+            objDoc.ProvinceName = oEntity.ProvinceName;
+            objDoc.IvaName = oEntity.IvaName;
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-                if (obj.EnabledRetGanancias)
+                if (objDoc.EnabledRetGanancias)
                 {
-                    oBrl.GetParGanancias(obj.ParGanancias, obj.SuppPayID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                    oBrl.GetParGanancias(objDoc.ParGanancias, objDoc.SuppPayID, objDoc.DocID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
                 }
-                if (obj.EnabledRetIngBrutos)
+                if (objDoc.EnabledRetIngBrutos)
                 {
-                    oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SuppPayID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetParIngBrutos(objDoc.ParIngBrutos, objDoc.SuppPayID, Wpf256.bcApplication._UserLog);
                 }
             }
         }
@@ -164,11 +161,10 @@ namespace AppERP
         {
             if (SuppPayID.IsEnabled)
             {
-                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-                obj.SuppPayName = "";
+                objDoc.SuppPayName = "";
                 if (!string.IsNullOrEmpty(SuppPayID.DisplayValue))
                 {
-                    obj.SuppPayName = SuppPayID.DisplayValue;
+                    objDoc.SuppPayName = SuppPayID.DisplayValue;
                 }
             }
         }
@@ -177,21 +173,20 @@ namespace AppERP
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
                 try
                 {
-                    oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetTaxes(obj.TaxesBook, obj.SupplierID, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    PopCash.SetParam2(obj.CashsBook.Count);
-                    oBrl.GetAccountsDoc(obj.Invoices, obj.DocID, Wpf256.bcApplication._UserLog);
-                    GetRetenciones(obj);
-                    obj.SetTotal();
+                    oBrl.GetDocsChecP(objDoc.ChecPBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTranP(objDoc.TranPBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsChecT(objDoc.ChecTBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetTaxes(objDoc.TaxesBook, objDoc.SupplierID, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(objDoc.CashsBook.Count);
+                    oBrl.GetAccountsDoc(objDoc.Invoices, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    GetRetenciones(objDoc);
+                    objDoc.SetTotal();
                 }
                 catch (Exception exCmd)
                 {
@@ -201,7 +196,7 @@ namespace AppERP
                 BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
                 try
                 {
-                    oBrE.GetData(obj, SubDiaID, obj.DocTyp);
+                    oBrE.GetData(objDoc, SubDiaID, objDoc.DocTyp);
                 }
                 catch (Exception exCmd)
                 {
@@ -225,8 +220,7 @@ namespace AppERP
                 Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
 
                 List<EdlERP.Acreedores.cmDocPayments> objDocs = new List<EdlERP.Acreedores.cmDocPayments>();
-                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-                objDocs.Add(obj);
+                objDocs.Add(objDoc);
                 BrlERP.Acreedores.brDocOPago oBiz = new BrlERP.Acreedores.brDocOPago();
                 List<EdlERP.Acreedores.enDocOPago> Comprobantes = oBiz.GetComprobantes(objDocs);
 
@@ -324,8 +318,8 @@ namespace AppERP
                 string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRecibo"];
                 Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                FormRep.BuildReport(Report, obj.DocNum, dsSource,
-                    dsSort, obj.PrnDocCopie, true);
+                FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+                    dsSort, objDoc.PrnDocCopie, true);
             }
             catch (Exception exCmd)
             {
@@ -340,23 +334,22 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-                obj.SetTotal();
-                obj.InvoicesRaise();
+                objDoc.SetTotal();
+                objDoc.InvoicesRaise();
 
                 bool errordate = false;
-                foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
+                foreach (EdlERP.Finanzas.dgChecPBook item in objDoc.ChecPBook)
                 {
-                    if (item.CheckDate > obj.ValDateMax)
+                    if (item.CheckDate > objDoc.ValDateMax)
                     {
                         RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.CheckDate.ToShortDateString() + ")";
                         errordate = true;
                         break;
                     }
                 }
-                foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+                foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
                 {
-                    if (item.DocDate > obj.ValDateMax)
+                    if (item.DocDate > objDoc.ValDateMax)
                     {
                         RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.DocDate.ToShortDateString() + ")";
                         errordate = true;
@@ -372,21 +365,21 @@ namespace AppERP
 
                 if (string.IsNullOrWhiteSpace(RetVal))
                 {
-                    if (obj.Amount == 0 & obj.SumAmountDeb == 0)
+                    if (objDoc.Amount == 0 & objDoc.SumAmountDeb == 0)
                         RetVal = "NO HA INGRESADO NINGUN VALOR, NI CANCELADO NINGUN COMPROBANTE";
                     else
                     {
-                        if (obj.SumAmountPag > obj.Amount)
+                        if (objDoc.SumAmountPag > objDoc.Amount)
                             RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
                         else
                         {
-                            if (obj.Amount == 0 & obj.SumAmountDeb != obj.SumAmountCre)
+                            if (objDoc.Amount == 0 & objDoc.SumAmountDeb != objDoc.SumAmountCre)
                             {
                                 RetVal = "NO COINCIDE LA SUMA DE DEBITOS CON LA DE CREDITOS";
                             }
                             else
                             {
-                                if (obj.Amount == 0)
+                                if (objDoc.Amount == 0)
                                 {
                                     if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
                                         "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
@@ -396,9 +389,9 @@ namespace AppERP
                                 }
                                 else
                                 {
-                                    if (obj.Amount > obj.SumAmountPag)
+                                    if (objDoc.Amount > objDoc.SumAmountPag)
                                     {
-                                        string saldo = obj.AmountDif.ToString("0.00").Trim();
+                                        string saldo = objDoc.AmountDif.ToString("0.00").Trim();
                                         if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
                                             "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
                                             saldo) == MessageBoxResult.No)
@@ -423,12 +416,11 @@ namespace AppERP
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
             if (_AddRetVal.Length >= 20)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
-                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
-                GetRetenciones(obj);
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+                GetRetenciones(objDoc);
             }
             RetManual.SetCtrEnabled(false);
         }
@@ -437,8 +429,7 @@ namespace AppERP
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            if (obj.SuppPayID == 0)
+            if (objDoc.SuppPayID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR UNA CUENTA");
             }
@@ -449,19 +440,19 @@ namespace AppERP
                 {
                     if (FormAction == Wpf256.Forms.Action.Insert)
                     {
-                        oBrl.GetTaxes(obj.TaxesBook, obj.SuppPayID, obj.DocID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetTaxes(objDoc.TaxesBook, objDoc.SuppPayID, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     }
-                    if (obj.EnabledRetGanancias)
+                    if (objDoc.EnabledRetGanancias)
                     {
-                        oBrl.GetParGanancias(obj.ParGanancias, obj.SuppPayID, obj.DocID, obj.DocDate, Wpf256.bcApplication._UserLog);
+                        oBrl.GetParGanancias(objDoc.ParGanancias, objDoc.SuppPayID, objDoc.DocID, objDoc.DocDate, Wpf256.bcApplication._UserLog);
                     }
-                    if (obj.EnabledRetIngBrutos)
+                    if (objDoc.EnabledRetIngBrutos)
                     {
-                        oBrl.GetParIngBrutos(obj.ParIngBrutos, obj.SuppPayID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetParIngBrutos(objDoc.ParIngBrutos, objDoc.SuppPayID, Wpf256.bcApplication._UserLog);
                     }
-                    oBrl.GetAccountsPen(obj.Invoices, obj.SuppPayID, obj.DocID,
-                        obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
-                    if (obj.Invoices.Count == 0)
+                    oBrl.GetAccountsPen(objDoc.Invoices, objDoc.SuppPayID, objDoc.DocID,
+                        objDoc.DateIni, objDoc.DateEnd, Wpf256.bcApplication._UserLog);
+                    if (objDoc.Invoices.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN COMPROBANTES IMPAGOS EN ESTE PERIODO");
                     else
                     {
@@ -495,8 +486,7 @@ namespace AppERP
 
         private void dtgInvoices_MouseClick(MouseButtonEventArgs e, bool Enabled)
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            obj.SetTotal();
+            objDoc.SetTotal();
             DependencyObject dep = (DependencyObject)e.OriginalSource;
             while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
             {
@@ -512,9 +502,9 @@ namespace AppERP
                 {
                     if (Enabled)
                     {
-                        decimal amountdeb = obj.Invoices.Where(x => x.AmountSal > 0).Sum(x => x.AmountSal);
-                        decimal amountcre = obj.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
-                        decimal amountpag = obj.Amount;
+                        decimal amountdeb = objDoc.Invoices.Where(x => x.AmountSal > 0).Sum(x => x.AmountSal);
+                        decimal amountcre = objDoc.Invoices.Where(x => x.AmountSal < 0).Sum(x => x.AmountSal * -1);
+                        decimal amountpag = objDoc.Amount;
                         if (amountdeb >= amountpag + amountcre)
                             amountpag = amountpag + amountcre;
                         else
@@ -528,7 +518,7 @@ namespace AppERP
                         }
                         int index = 0;
                         decimal amountpax = amountpag;
-                        foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
+                        foreach (EdlERP.Finanzas.dgInvoices item in objDoc.Invoices)
                         {
                             decimal amountitem = 0;
                             if (item.AmountSal > 0)
@@ -538,15 +528,15 @@ namespace AppERP
                                 else
                                     amountitem = amountpax;
                                 amountpax = amountpax - amountitem;
-                                obj.Invoices[index].AmountPag = amountitem;
+                                objDoc.Invoices[index].AmountPag = amountitem;
                             }
                             if (amountpax == 0)
                                 break;
                             index++;
                         }
                         index = 0;
-                        amountpax = amountpag - obj.Amount;
-                        foreach (EdlERP.Finanzas.dgInvoices item in obj.Invoices)
+                        amountpax = amountpag - objDoc.Amount;
+                        foreach (EdlERP.Finanzas.dgInvoices item in objDoc.Invoices)
                         {
                             decimal amountitem = 0;
                             if (item.AmountSal < 0)
@@ -556,7 +546,7 @@ namespace AppERP
                                 else
                                     amountitem = amountpax * -1;
                                 amountpax = amountpax - (amountitem * -1);
-                                obj.Invoices[index].AmountPag = amountitem;
+                                objDoc.Invoices[index].AmountPag = amountitem;
                             }
                             if (amountpax == 0)
                                 break;
@@ -564,7 +554,7 @@ namespace AppERP
                         }
                     }
                     else
-                        obj.Invoices.Update(x => x.AmountPag = 0);
+                        objDoc.Invoices.Update(x => x.AmountPag = 0);
                 }
             }
             else
@@ -575,50 +565,49 @@ namespace AppERP
                     int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
                     if (dtgInvoices.CurrentColumn != null)
                     {
-                        int DocID = obj.Invoices[IndexRow].DocID;
+                        int DocID = objDoc.Invoices[IndexRow].DocID;
                         if (Enabled)
-                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
+                            objDoc.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = x.AmountSal);
                         else
-                            obj.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
+                            objDoc.Invoices.Where(x => x.DocID == DocID).Update(x => x.AmountPag = 0);
                     }
                 }
             }
-            obj.InvoicesRaise();
-            obj.SetTotal();
+            objDoc.InvoicesRaise();
+            objDoc.SetTotal();
         }
         #endregion
 
         #region dtgInvoices_DataGridCellValue
         private void dtgInvoices_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            obj.InvoicesRaise();
-            obj.SetTotal();
+            objDoc.InvoicesRaise();
+            objDoc.SetTotal();
         }
         #endregion
 
         #region GetRetenciones
-        private void GetRetenciones(EdlERP.Acreedores.cmDocPayments obj)
+        private void GetRetenciones(EdlERP.Acreedores.cmDocPayments objDoc)
         {
             BrlERP.Acreedores.brDocsPayments oBrl = new BrlERP.Acreedores.brDocsPayments();
-            if (obj.EnabledRetGanancias)
+            if (objDoc.EnabledRetGanancias)
             {
-                oBrl.GetRetGanancias(obj.RetGanancias, obj.DocID, Wpf256.bcApplication._UserLog);
-                foreach (EdlERP.cmRetPasGanancias item in obj.RetGanancias)
+                oBrl.GetRetGanancias(objDoc.RetGanancias, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                foreach (EdlERP.cmRetPasGanancias item in objDoc.RetGanancias)
                 {
-                    obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = 0, DocNum = item.DocNum });
+                    objDoc.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = 0, DocNum = item.DocNum });
                 }
             }
-            if (obj.EnabledRetIngBrutos)
+            if (objDoc.EnabledRetIngBrutos)
             {
-                oBrl.GetRetIngBrutos(obj.RetIngBrutos, obj.DocID, Wpf256.bcApplication._UserLog);
-                foreach (EdlERP.cmRetPasIngBrutos item in obj.RetIngBrutos)
+                oBrl.GetRetIngBrutos(objDoc.RetIngBrutos, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                foreach (EdlERP.cmRetPasIngBrutos item in objDoc.RetIngBrutos)
                 {
-                    obj.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = item.TaxID, DocNum = item.DocNum });
+                    objDoc.RetDocNums.Add(new EdlERP.enRetDocNum() { TaxID = item.TaxID, DocNum = item.DocNum });
                 }
             }
             _IsExistPrintOtherDocs = false;
-            if (obj.RetGanancias.Count > 0 || obj.RetIngBrutos.Count > 0)
+            if (objDoc.RetGanancias.Count > 0 || objDoc.RetIngBrutos.Count > 0)
                 _IsExistPrintOtherDocs = true;
         }
         #endregion
@@ -682,8 +671,8 @@ namespace AppERP
                 string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRetencion"];
                 Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                string PrnDocCopie = obj.PrnDocCopie;
-                FormRep.BuildReport(Report, obj.RetDocNums[0].DocNum, dsSource,
+                string PrnDocCopie = objDoc.PrnDocCopie;
+                FormRep.BuildReport(Report, objDoc.RetDocNums[0].DocNum, dsSource,
                     dsSort, String.IsNullOrEmpty(PrnDocCopie) ? "" : PrnDocCopie, true);
             }
             catch (Exception exCmd)
@@ -696,17 +685,16 @@ namespace AppERP
         #region btnSetDate
         private void btnSetDate_Click(object sender, RoutedEventArgs e)
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
-            foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
+            foreach (EdlERP.Finanzas.dgChecPBook item in objDoc.ChecPBook)
             {
-                if (item.CheckDate > obj.ValDateMax)
+                if (item.CheckDate > objDoc.ValDateMax)
                 {
                     item.CheckDate = new DateTime(item.CheckDate.Year - 1, item.CheckDate.Month, item.CheckDate.Day);
                 }
             }
-            foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+            foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
             {
-                if (item.DocDate > obj.ValDateMax)
+                if (item.DocDate > objDoc.ValDateMax)
                 {
                     item.DocDate = new DateTime(item.DocDate.Year - 1, item.DocDate.Month, item.DocDate.Day);
                 }
@@ -715,7 +703,6 @@ namespace AppERP
         #endregion
         public override void Debug()
         {
-            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)_oEntContext;
         }
     }
 }

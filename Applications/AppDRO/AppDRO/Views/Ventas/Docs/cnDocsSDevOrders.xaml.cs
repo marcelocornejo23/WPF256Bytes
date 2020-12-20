@@ -18,21 +18,21 @@ namespace AppDRO
 {
     public partial class cnDocsSDevOrders : Wpf256.cnDocs
     {
+        private EdlDRO.Ventas.cmDocDevOrder objDoc;
         public cnDocsSDevOrders()
         {
             _IsCnDocs = true;
             EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
             Wpf256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.Ventas.cmDocDevOrder();
             _oBrl = new BrlDRO.brDocsAdjustmentsNeg();
             InitializeComponent();
-            EdlDRO.Ventas.cmDocDevOrder obj = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
-            //dtgDViewP.ItemsSource = obj.Pgroup;
-            dtgDViewL.ItemsSource = obj.Detail;
-            //dtgDViewR.ItemsSource = obj.Series;
+            objDoc = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
+            //dtgDViewP.ItemsSource = objDoc.Pgroup;
+            dtgDViewL.ItemsSource = objDoc.Detail;
+            //dtgDViewR.ItemsSource = objDoc.Series;
         }
 
         #region GetParameters
@@ -57,15 +57,14 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.Ventas.cmDocDevOrder obj = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlDRO.brDocsAdjustmentsNeg oBrl = new BrlDRO.brDocsAdjustmentsNeg();
                 try
                 {
-                    //oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                    //sBrl.GetSeries(obj.Series, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
+                    //sBrl.GetSeries(objDoc.Series, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -106,46 +105,16 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-            if ((obj.CarrierID != 0 & obj.CarrierZoneID != 0) || obj.CarrierID == 999)
-            {
-                BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
-                try
-                {
-                    //oBrl.GetPenDispatchs(obj.PackagesDetail, obj.CarrierID, obj.CarrierZoneID,
-                    //    Wpf256.bcApplication._UserLog);
-                    //if (obj.PackagesDetail.Count == 0)
-                    //    Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PREDESPACHOS", "NO EXISTEN ENVIOS PENDIENTES DE DESPACHOS");
-                    //else
-                    //{
-                    //    CarrierID.IsEnabled = false;
-                    //    CarrierZoneID.IsEnabled = false;
-                    //    btnSearch.IsEnabled = false;
-                    //    dtgPackagesBoxCod.IsEnabled = true;
-                    //    dtgPackagesBoxCod.SelectedIndex = 0;
-                    //    PrintDoc.IsEnabled = true;
-                    //    PrintLabel.IsEnabled = true;
-                    //    Boxes.IsEnabled = true;
-                    //    btnPanel.IsEnabled = true;
-                    //    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, 0, 0);
-                    //    if (FirstCell != null) FirstCell.Focus();
-                    //}
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-            }
+
         }
         #endregion
 
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlDRO.Ventas.cmDocDevOrder obj = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion

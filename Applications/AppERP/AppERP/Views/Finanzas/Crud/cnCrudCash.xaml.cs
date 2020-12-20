@@ -17,6 +17,7 @@ namespace AppERP
 {
     public partial class cnCrudCash : Wpf256.cnCRUD
     {
+        private EdlERP.cmCrudCash objDat;
         public cnCrudCash()
         {
             EdlERP.cmCrudCash def = new EdlERP.cmCrudCash();
@@ -26,18 +27,17 @@ namespace AppERP
             _oEntContext = new EdlERP.cmCrudCash();
             _oBrl = new BrlERP.brCrudCash();
             InitializeComponent();
-            EdlERP.cmCrudCash obj = (EdlERP.cmCrudCash)_oEntContext;
-            dtgDocs.ItemsSource = obj.Docs;
+            objDat = (EdlERP.cmCrudCash)_oEntContext;
+            dtgDocs.ItemsSource = objDat.Docs;
         }
 
         #region ItemDetails
         public override void ItemDetailNew()
         {
-            EdlERP.cmCrudCash obj = (EdlERP.cmCrudCash)_oEntContext;
             BrlERP.brCrudCash oBrl = new BrlERP.brCrudCash();
             try
             {
-                oBrl.GetCashDocs(obj.Docs, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetCashDocs(objDat.Docs, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -46,13 +46,12 @@ namespace AppERP
         }
         public override void ItemDetailShow()
         {
-            EdlERP.cmCrudCash obj = (EdlERP.cmCrudCash)_oEntContext;
-            if (obj.CashID != 0)
+            if (objDat.CashID != 0)
             {
                 BrlERP.brCrudCash oBrl = new BrlERP.brCrudCash();
                 try
                 {
-                    oBrl.GetCashDocs(obj.Docs, obj.CashID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetCashDocs(objDat.Docs, objDat.CashID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -101,7 +100,6 @@ namespace AppERP
 
         public override void Debug()
         {
-            EdlERP.cmCrudCash obj = (EdlERP.cmCrudCash)_oEntContext;
         }
     }
 }

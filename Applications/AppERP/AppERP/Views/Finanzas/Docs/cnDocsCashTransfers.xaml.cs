@@ -22,6 +22,7 @@ namespace AppERP
 {
     public partial class cnDocsCashTransfers : Wpf256.cnDocs
     {
+        private EdlERP.Finanzas.cmDocCashTransfer objDoc;
         private int SubDiaID = 2;
         public cnDocsCashTransfers()
         {
@@ -33,7 +34,7 @@ namespace AppERP
             _oEntContext = new EdlERP.Finanzas.cmDocCashTransfer();
             _oBrl = new BrlERP.Finanzas.brDocsCashTransfers();
             InitializeComponent();
-            EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
+            objDoc = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
         }
 
         #region GetParameters
@@ -67,10 +68,9 @@ namespace AppERP
             {
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
                     BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
-                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    PopCash.SetParam2(obj.CashsBook.Count);
+                    oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(objDoc.CashsBook.Count);
                 }
             }
             catch (Exception ex)
@@ -84,16 +84,15 @@ namespace AppERP
         public override void GetEntity(cmBaseINPC oEntity)
         {
             EdlERP.cmCash oCash = (EdlERP.cmCash)oEntity;
-            EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
-            obj.Entity = oCash;
+            objDoc.Entity = oCash;
             if (oCash.Name != null)
             {
-                obj.AccDeuID = oCash.AccountID;
-                obj.AccDeuName = oCash.AccountName;
-                obj.CashName = oCash.Name;
+                objDoc.AccDeuID = oCash.AccountID;
+                objDoc.AccDeuName = oCash.AccountName;
+                objDoc.CashName = oCash.Name;
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-                obj.ValDateMin = par.ValDateMin;
-                obj.ValDateMax = par.ValDateMax;
+                objDoc.ValDateMin = par.ValDateMin;
+                objDoc.ValDateMax = par.ValDateMax;
                 btnSetDate.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             }
         }
@@ -102,28 +101,25 @@ namespace AppERP
         #region ParEntity
         private void ParEntity(EdlERP.cmCash oEntity)
         {
-
-            EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
-            obj.CashID = oEntity.CashID;
-            obj.CashName = oEntity.Name;
+            objDoc.CashID = oEntity.CashID;
+            objDoc.CashName = oEntity.Name;
         }
         #endregion
 
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlERP.Finanzas.brDocsCashTransfers oBrl = new BrlERP.Finanzas.brDocsCashTransfers();
                 try
                 {
-                    oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsChecP(obj.ChecPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsTranP(obj.TranPBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    PopCash.SetParam2(obj.CashsBook.Count);
-                    obj.SetTotal();
+                    oBrl.GetDocsChecT(objDoc.ChecTBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsChecP(objDoc.ChecPBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTranP(objDoc.TranPBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(objDoc.CashsBook.Count);
+                    objDoc.SetTotal();
                 }
                 catch (Exception exCmd)
                 {
@@ -133,7 +129,7 @@ namespace AppERP
                 BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
                 try
                 {
-                    oBrE.GetData(obj, SubDiaID, obj.DocTyp);
+                    oBrE.GetData(objDoc, SubDiaID, objDoc.DocTyp);
                 }
                 catch (Exception exCmd)
                 {
@@ -157,8 +153,7 @@ namespace AppERP
                 Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
 
                 List<EdlERP.Finanzas.cmDocCashTransfer> objDocs = new List<EdlERP.Finanzas.cmDocCashTransfer>();
-                EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
-                objDocs.Add(obj);
+                objDocs.Add(objDoc);
                 BrlERP.Finanzas.brDocTransfCaja oBiz = new BrlERP.Finanzas.brDocTransfCaja();
                 List<EdlERP.Finanzas.enDocDeposito> Comprobantes = oBiz.GetComprobantes(objDocs);
 
@@ -232,8 +227,8 @@ namespace AppERP
                 string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteDeposito"];
                 Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                FormRep.BuildReport(Report, obj.DocNum, dsSource,
-                    dsSort, obj.PrnDocCopie, true);
+                FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+                    dsSort, objDoc.PrnDocCopie, true);
             }
             catch (Exception exCmd)
             {
@@ -248,25 +243,24 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
-                obj.SetTotal();
-                if (obj.Amount == 0)
+                objDoc.SetTotal();
+                if (objDoc.Amount == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
                 else
                 {
                     bool errordate = false;
-                    foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
+                    foreach (EdlERP.Finanzas.dgChecPBook item in objDoc.ChecPBook)
                     {
-                        if (item.CheckDate > obj.ValDateMax)
+                        if (item.CheckDate > objDoc.ValDateMax)
                         {
                             RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.CheckDate.ToShortDateString() + ")";
                             errordate = true;
                             break;
                         }
                     }
-                    foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+                    foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
                     {
-                        if (item.DocDate > obj.ValDateMax)
+                        if (item.DocDate > objDoc.ValDateMax)
                         {
                             RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.DocDate.ToShortDateString() + ")";
                             errordate = true;
@@ -299,27 +293,24 @@ namespace AppERP
         #region btnSetDate
         private void btnSetDate_Click(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
-            foreach (EdlERP.Finanzas.dgChecPBook item in obj.ChecPBook)
+            foreach (EdlERP.Finanzas.dgChecPBook item in objDoc.ChecPBook)
             {
-                if (item.CheckDate > obj.ValDateMax)
+                if (item.CheckDate > objDoc.ValDateMax)
                 {
                     item.CheckDate = new DateTime(item.CheckDate.Year - 1, item.CheckDate.Month, item.CheckDate.Day);
                 }
             }
-            foreach (EdlERP.Finanzas.dgTranPBook item in obj.TranPBook)
+            foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
             {
-                if (item.DocDate > obj.ValDateMax)
+                if (item.DocDate > objDoc.ValDateMax)
                 {
                     item.DocDate = new DateTime(item.DocDate.Year - 1, item.DocDate.Month, item.DocDate.Day);
                 }
             }
         }
         #endregion
-
         public override void Debug()
         {
-            EdlERP.Finanzas.cmDocCashTransfer obj = (EdlERP.Finanzas.cmDocCashTransfer)_oEntContext;
         }
     }
 }

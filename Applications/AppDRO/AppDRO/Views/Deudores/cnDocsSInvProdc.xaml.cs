@@ -22,6 +22,7 @@ namespace AppDRO
 {
     public partial class cnDocsSInvProdc : Wpf256.cnDocs
     {
+        private EdlDRO.Deudores.cmDocInvProd objDoc;
         private int SubDiaID = 3;
         private int _IvaTasaID = 0;
         private int _CustIvaID = 0;
@@ -36,8 +37,8 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Deudores.cmDocInvProd();
             _oBrl = new BrlDRO.Ventas.brDocsInvProds();
             InitializeComponent();
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
-            dtgParent.ItemsSource = obj.Detail;
+            objDoc = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
+            dtgParent.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters
@@ -52,15 +53,14 @@ namespace AppDRO
         public override void GetEntity(cmBaseINPC oEntity)
         {
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
-            obj.Entity = oCustomer;
+            objDoc.Entity = oCustomer;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 ParEntity(oCustomer);
             }
             else
             {
-                FacTipoID.UpdList(obj.CustomerID, true, false);
+                FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
         }
         #endregion
@@ -68,50 +68,49 @@ namespace AppDRO
         #region ParEntity
         private void ParEntity(EdlERP.cmCustomer oEntity)
         {
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
             if (oEntity.Name != null)
             {
-                obj.CustomerID = oEntity.CustomerID;
-                obj.CustomerName = oEntity.Name;
-                obj.CustPayID = oEntity.CustomerID;
-                obj.AccDeuID = oEntity.AccDeuID;
-                obj.AccDeuName = oEntity.AccDeuName;
-                obj.AccAcrID = oEntity.AccAcrID;
-                obj.AccAcrName = oEntity.AccAcrName;
-                obj.Note = oEntity.NoteInv;
-                obj.Cuit = oEntity.Cuit;
-                obj.IvaID = oEntity.IvaID;
-                obj.Address = oEntity.Address;
-                obj.CityName = oEntity.CityName;
-                obj.PostalCode = oEntity.PostalCode;
-                obj.ProvinceName = oEntity.ProvinceName;
-                obj.IvaName = oEntity.IvaName;
+                objDoc.CustomerID = oEntity.CustomerID;
+                objDoc.CustomerName = oEntity.Name;
+                objDoc.CustPayID = oEntity.CustomerID;
+                objDoc.AccDeuID = oEntity.AccDeuID;
+                objDoc.AccDeuName = oEntity.AccDeuName;
+                objDoc.AccAcrID = oEntity.AccAcrID;
+                objDoc.AccAcrName = oEntity.AccAcrName;
+                objDoc.Note = oEntity.NoteInv;
+                objDoc.Cuit = oEntity.Cuit;
+                objDoc.IvaID = oEntity.IvaID;
+                objDoc.Address = oEntity.Address;
+                objDoc.CityName = oEntity.CityName;
+                objDoc.PostalCode = oEntity.PostalCode;
+                objDoc.ProvinceName = oEntity.ProvinceName;
+                objDoc.IvaName = oEntity.IvaName;
 
                 //REVISAR
-                //obj.PayTypeID = oEntity.PayTypeID;
-                //obj.PayMethID = oEntity.PayMethID;
-                //obj.DaysVal = oEntity.DaysVal;
-                //obj.DaysDue = oEntity.DaysDue;
-                //obj.DiscDue = oEntity.DiscDue;
-                //obj.DaysFin = oEntity.DaysFin;
-                //obj.DiscFin = oEntity.DiscFin;
-                //obj.DueDate = obj.DocDate.AddDays(oEntity.DaysDue);
-                //obj.FinDate = obj.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysDue : oEntity.DaysFin);
-                //obj.DiscountG = oEntity.DiscountG;
-                //obj.PayTypeName = oEntity.PayTypeName;
-                //obj.PayMethName = oEntity.PayMethName;
-                //obj.FDiscount = (bool)oEntity.FDiscount;
+                //objDoc.PayTypeID = oEntity.PayTypeID;
+                //objDoc.PayMethID = oEntity.PayMethID;
+                //objDoc.DaysVal = oEntity.DaysVal;
+                //objDoc.DaysDue = oEntity.DaysDue;
+                //objDoc.DiscDue = oEntity.DiscDue;
+                //objDoc.DaysFin = oEntity.DaysFin;
+                //objDoc.DiscFin = oEntity.DiscFin;
+                //objDoc.DueDate = objDoc.DocDate.AddDays(oEntity.DaysDue);
+                //objDoc.FinDate = objDoc.DocDate.AddDays(oEntity.DaysFin == 0 ? oEntity.DaysDue : oEntity.DaysFin);
+                //objDoc.DiscountG = oEntity.DiscountG;
+                //objDoc.PayTypeName = oEntity.PayTypeName;
+                //objDoc.PayMethName = oEntity.PayMethName;
+                //objDoc.FDiscount = (bool)oEntity.FDiscount;
                 _CustIvaID = oEntity.IvaID;
             }
             else
             {
-                obj.InvTypeID = 0;
-                obj.FacTypeID = 0;
-                obj.PayTypeID = 0;
+                objDoc.InvTypeID = 0;
+                objDoc.FacTypeID = 0;
+                objDoc.PayTypeID = 0;
             }
-            FacTipoID.UpdList(obj.CustomerID, true, true);
+            FacTipoID.UpdList(objDoc.CustomerID, true, true);
             BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
-            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, Wpf256.bcApplication._UserLog);
+            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, Wpf256.bcApplication._UserLog);
             for (int i = 0; i < _Taxes.Count; i++)
             {
                 if (_Taxes[i].TaxTypeID == 3)
@@ -123,19 +122,18 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                obj.AccAcrID = FacTipoID.oEntity.AccAcrID;
-                obj.AccAcrName = FacTipoID.oEntity.AccAcrName;
-                obj.AccDeuID = FacTipoID.oEntity.AccDeuID;
-                obj.AccDeuName = FacTipoID.oEntity.AccDeuName;
+                objDoc.AccAcrID = FacTipoID.oEntity.AccAcrID;
+                objDoc.AccAcrName = FacTipoID.oEntity.AccAcrName;
+                objDoc.AccDeuID = FacTipoID.oEntity.AccDeuID;
+                objDoc.AccDeuName = FacTipoID.oEntity.AccDeuName;
             }
             else
             {
-                if (String.IsNullOrEmpty(obj.FacTipoID))
+                if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
-                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
         }
@@ -145,20 +143,19 @@ namespace AppDRO
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
             if (_IvaTasas.Count > 0)
             {
-                obj.IvaTaxID = par.IvaTaxIDSal;
-                obj.Taxes = _Taxes;
-                for (int i = 0; i < obj.Detail.Count; i++)
+                objDoc.IvaTaxID = par.IvaTaxIDSal;
+                objDoc.Taxes = _Taxes;
+                for (int i = 0; i < objDoc.Detail.Count; i++)
                 {
                     if (_IvaTasaID != 0)
                     {
-                        if (obj.Detail[i].IvaTasaID == 0)
-                            obj.Detail[i].IvaTasaID = _IvaTasaID;
-                        obj.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
-                        obj.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
-                        obj.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == obj.Detail[i].IvaTasaID).Select(x => x.Name).Single();
+                        if (objDoc.Detail[i].IvaTasaID == 0)
+                            objDoc.Detail[i].IvaTasaID = _IvaTasaID;
+                        objDoc.Detail[i].IvaTasa = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.Tasa).Single();
+                        objDoc.Detail[i].IvaTypeID = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.IvaTypeID).Single();
+                        objDoc.Detail[i].IvaTasaName = _IvaTasas.Where(x => x.IvaTasaID == objDoc.Detail[i].IvaTasaID).Select(x => x.Name).Single();
                     }
                 }
             }
@@ -169,25 +166,24 @@ namespace AppDRO
         public override void ItemDetailShow()
         {
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
-                obj.IvaTaxID = par.IvaTaxIDPur;
+                objDoc.IvaTaxID = par.IvaTaxIDPur;
                 BrlDRO.Ventas.brDocsInvProds oBrl = new BrlDRO.Ventas.brDocsInvProds();
                 try
                 {
-                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     string Remito = "";
-                    if (obj.Detail.Count > 0)
+                    if (objDoc.Detail.Count > 0)
                     {
-                        if (obj.Detail[0].RemNum != 0)
+                        if (objDoc.Detail[0].RemNum != 0)
                         {
-                            Remito = Wpf256.BaseHelper.StrZero(obj.Detail[0].RemPto, 2) + "-" +
-                                Wpf256.BaseHelper.StrZero(obj.Detail[0].RemNum, 8) + " " +
-                                obj.Detail[0].RemDate.ToShortDateString();
+                            Remito = Wpf256.BaseHelper.StrZero(objDoc.Detail[0].RemPto, 2) + "-" +
+                                Wpf256.BaseHelper.StrZero(objDoc.Detail[0].RemNum, 8) + " " +
+                                objDoc.Detail[0].RemDate.ToShortDateString();
                         }
                     }
-                    obj.Remito = Remito;
+                    objDoc.Remito = Remito;
                 }
                 catch (Exception exCmd)
                 {
@@ -197,7 +193,7 @@ namespace AppDRO
                 BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
                 try
                 {
-                    oBrE.GetData(obj, SubDiaID, obj.Doc);
+                    oBrE.GetData(objDoc, SubDiaID, objDoc.Doc);
                 }
                 catch (Exception exCmd)
                 {
@@ -219,8 +215,7 @@ namespace AppDRO
                 Reports.Deudores.dsComFactura.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComFactura.dtComprobanteDataTable();
 
                 List<EdlDRO.Deudores.cmDocInvProd> objDocs = new List<EdlDRO.Deudores.cmDocInvProd>();
-                EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
-                objDocs.Add(obj);
+                objDocs.Add(objDoc);
                 BrlDRO.Deudores.brFactProd oBiz = new BrlDRO.Deudores.brFactProd();
                 List<EdlDRO.Deudores.enDocFactura> Comprobantes = oBiz.GetComprobantes(objDocs);
 
@@ -344,8 +339,8 @@ namespace AppDRO
                 string ReporteFactura = System.Configuration.ConfigurationManager.AppSettings["ReporteFactura"];
                 Type type = Type.GetType(ReporteFactura);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                FormRep.BuildReport(Report, obj.DocNum, dsSource,
-                    dsSort, obj.PrnDocCopie, true);
+                FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+                    dsSort, objDoc.PrnDocCopie, true);
             }
             catch (Exception exCmd)
             {
@@ -354,28 +349,26 @@ namespace AppDRO
         }
         #endregion
 
-        public override void Debug()
-        {
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
-        }
-
         #region dtgParent_SelectionChanged
         private void dtgParent_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            EdlDRO.Deudores.cmDocInvProd obj = (EdlDRO.Deudores.cmDocInvProd)_oEntContext;
             string Remito = "";
             if (dtgParent.SelectedIndex > -1)
             {
-                if (obj.Detail[dtgParent.SelectedIndex].RemNum != 0)
+                if (objDoc.Detail[dtgParent.SelectedIndex].RemNum != 0)
                 {
-                    Remito = Wpf256.BaseHelper.StrZero(obj.Detail[dtgParent.SelectedIndex].RemPto, 2) + "-" +
-                        Wpf256.BaseHelper.StrZero(obj.Detail[dtgParent.SelectedIndex].RemNum, 8) + " " +
-                        obj.Detail[dtgParent.SelectedIndex].RemDate.ToShortDateString();
+                    Remito = Wpf256.BaseHelper.StrZero(objDoc.Detail[dtgParent.SelectedIndex].RemPto, 2) + "-" +
+                        Wpf256.BaseHelper.StrZero(objDoc.Detail[dtgParent.SelectedIndex].RemNum, 8) + " " +
+                        objDoc.Detail[dtgParent.SelectedIndex].RemDate.ToShortDateString();
                 }
             }
-            obj.Remito = Remito;
+            objDoc.Remito = Remito;
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }
 

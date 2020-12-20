@@ -26,16 +26,16 @@ namespace AppDRO
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                EdlDRO.cmCrudProduct obj = (EdlDRO.cmCrudProduct)ucp.DataContext;
-                if (obj != null)
+                EdlDRO.cmCrudProduct objDat = (EdlDRO.cmCrudProduct)ucp.DataContext;
+                if (objDat != null)
                 {
-                    int Index = obj.StockIndex < 0 ? obj.Stock.Count > 0 ? 0 : -1 : obj.StockIndex;
-                    this.DataContext = obj;
+                    int Index = objDat.StockIndex < 0 ? objDat.Stock.Count > 0 ? 0 : -1 : objDat.StockIndex;
+                    this.DataContext = objDat;
                     if (Index > -1)
                     {
-                        obj.SetStockDetail(Index);
-                        dtgStockDis.ItemsSource = obj.StockDetail.Where(x => x.GroupID == 1).OrderBy(x => x.TypeID).ThenBy(x => x.OrdNum);
-                        dtgStockVta.ItemsSource = obj.StockDetail.Where(x => x.GroupID == 2).OrderBy(x => x.TypeID).ThenBy(x => x.OrdNum);
+                        objDat.SetStockDetail(Index);
+                        dtgStockDis.ItemsSource = objDat.StockDetail.Where(x => x.GroupID == 1).OrderBy(x => x.TypeID).ThenBy(x => x.OrdNum);
+                        dtgStockVta.ItemsSource = objDat.StockDetail.Where(x => x.GroupID == 2).OrderBy(x => x.TypeID).ThenBy(x => x.OrdNum);
                         dtgStockDis.SelectedIndex = -1;
                         dtgStockVta.SelectedIndex = -1;
                     }

@@ -27,12 +27,6 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmCrudAnmatAgentes();
             _oBrl = new BrlDRO.brCrudAnmatAgentes();
             InitializeComponent();
-            EdlDRO.cmCrudAnmatAgentes obj = (EdlDRO.cmCrudAnmatAgentes)_oEntContext;
-        }
-
-        public override void Debug()
-        {
-            EdlDRO.cmCrudAnmatAgentes obj = (EdlDRO.cmCrudAnmatAgentes)_oEntContext;
         }
     }
 }

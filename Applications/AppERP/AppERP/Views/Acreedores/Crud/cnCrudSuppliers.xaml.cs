@@ -18,6 +18,7 @@ namespace AppERP
 {
     public partial class cnCrudSuppliers : Wpf256.cnCRUD
     {
+        private EdlERP.cmCrudSupplier objDat;
         private bool Tab1Refresh = false;
         private bool Tab2Refresh = false;
         private bool Tab3Refresh = false;
@@ -31,13 +32,13 @@ namespace AppERP
             _oEntContext = new EdlERP.cmCrudSupplier();
             _oBrl = new BrlERP.brCrudSuppliers();
             InitializeComponent();
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
-            dtgSubAccounts.ItemsSource = obj.SubAccounts;
-            dtgFacTypes.ItemsSource = obj.FacTypes;
-            dtgRetencionesIB.ItemsSource = obj.RetencionesIB;
-            dtgAdmDocs.ItemsSource = obj.AdmDocs;
-            dtgTaxes.ItemsSource = obj.Taxes;
-            dtgNotifications.ItemsSource = obj.Notifications;
+            objDat = (EdlERP.cmCrudSupplier)_oEntContext;
+            dtgSubAccounts.ItemsSource = objDat.SubAccounts;
+            dtgFacTypes.ItemsSource = objDat.FacTypes;
+            dtgRetencionesIB.ItemsSource = objDat.RetencionesIB;
+            dtgAdmDocs.ItemsSource = objDat.AdmDocs;
+            dtgTaxes.ItemsSource = objDat.Taxes;
+            dtgNotifications.ItemsSource = objDat.Notifications;
         }
 
         #region ItemDetails
@@ -49,14 +50,13 @@ namespace AppERP
         }
         public override void ItemDetailNew()
         {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             BrlERP.brCrudSuppliers oBrl = new BrlERP.brCrudSuppliers();
             try
             {
-                oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
-                oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
-                oBrl.GetRetencionesIB(obj.RetencionesIB, 0, Wpf256.bcApplication._UserLog);
-                oBrl.GetEmails(obj.Notifications, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetSubAccounts(objDat.SubAccounts, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetAdmDocs(objDat.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetRetencionesIB(objDat.RetencionesIB, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetEmails(objDat.Notifications, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -65,21 +65,20 @@ namespace AppERP
         }
         public override void ItemDetailShow()
         {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
-            if (obj.SupplierID != 0)
+            if (objDat.SupplierID != 0)
             {
                 BrlERP.brCrudSuppliers oBrl = new BrlERP.brCrudSuppliers();
                 try
                 {
                     if (FormAction == Wpf256.Forms.Action.Update)
                     {
-                        GetDetail(obj, oBrl, "Tab1");
-                        GetDetail(obj, oBrl, "Tab2");
-                        GetDetail(obj, oBrl, "Tab3");
+                        GetDetail(oBrl, "Tab1");
+                        GetDetail(oBrl, "Tab2");
+                        GetDetail(oBrl, "Tab3");
                     }
                     else
                     {
-                        GetDetail(obj, oBrl, TabName);
+                        GetDetail(oBrl, TabName);
                     }
                 }
                 catch (Exception exCmd)
@@ -88,7 +87,7 @@ namespace AppERP
                 }
             }
         }
-        private void GetDetail (EdlERP.cmCrudSupplier obj, BrlERP.brCrudSuppliers oBrl, string TabName)
+        private void GetDetail (BrlERP.brCrudSuppliers oBrl, string TabName)
         {
             switch (TabName)
             {
@@ -96,25 +95,25 @@ namespace AppERP
                     if (!Tab1Refresh)
                     {
                         Tab1Refresh = true;
-                        oBrl.GetSubAccounts(obj.SubAccounts, obj.SupplierID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetFacTypes(obj.FacTypes, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetSubAccounts(objDat.SubAccounts, objDat.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetFacTypes(objDat.FacTypes, objDat.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab2":
-                    if (!Tab2Refresh || (obj.AdmDocs.Count == 0 & obj.SuppTypeID != 0))
-                        oBrl.GetAdmDocs(obj.AdmDocs, obj.SupplierID, obj.SuppTypeID, Wpf256.bcApplication._UserLog);
+                    if (!Tab2Refresh || (objDat.AdmDocs.Count == 0 & objDat.SuppTypeID != 0))
+                        oBrl.GetAdmDocs(objDat.AdmDocs, objDat.SupplierID, objDat.SuppTypeID, Wpf256.bcApplication._UserLog);
                     if (!Tab2Refresh)
                     {
                         Tab2Refresh = true;
-                        oBrl.GetTaxes(obj.Taxes, obj.SupplierID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetRetencionesIB(obj.RetencionesIB, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetTaxes(objDat.Taxes, objDat.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetRetencionesIB(objDat.RetencionesIB, objDat.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab3":
                     if (!Tab3Refresh)
                     {
                         Tab3Refresh = true;
-                        oBrl.GetEmails(obj.Notifications, obj.SupplierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetEmails(objDat.Notifications, objDat.SupplierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
             }
@@ -163,17 +162,16 @@ namespace AppERP
             TabIsReadOnly = false;
             if (TabName.Substring(0, 3) == "grd")
             {
-                EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
                 int Index = dtgFacTypes.SelectedIndex;
-                if (Index > -1 & Index < obj.FacTypes.Count)
+                if (Index > -1 & Index < objDat.FacTypes.Count)
                 {
                     switch (TabName)
                     {
                         case "grdTab0":
-                            TabIsReadOnly = obj.FacTypes[Index].FacComRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacComRO;
                             break;
                         case "grdTab1":
-                            TabIsReadOnly = obj.FacTypes[Index].FacAccRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacAccRO;
                             break;
                         case "grdTab2":
                             TabIsReadOnly = true;
@@ -213,20 +211,19 @@ namespace AppERP
         }
         private void dtgSetControls()
         {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             foreach (Wpf256.CustomControls.bcTabItem tab in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcTabItem>(dtgFacTypes))
             {
                 TabIsReadOnly = false;
                 int Index = dtgFacTypes.SelectedIndex;
-                if (Index > -1 & Index < obj.FacTypes.Count)
+                if (Index > -1 & Index < objDat.FacTypes.Count)
                 {
                     switch (tab.Name)
                     {
                         case "grdTab0":
-                            TabIsReadOnly = obj.FacTypes[Index].FacComRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacComRO;
                             break;
                         case "grdTab1":
-                            TabIsReadOnly = obj.FacTypes[Index].FacAccRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacAccRO;
                             break;
                         case "grdTab2":
                             TabIsReadOnly = true;
@@ -302,26 +299,25 @@ namespace AppERP
         }
         private void CheckIsDefault()
         {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             int i = dtgFacTypes.SelectedIndex;
-            if (i > -1 & i < obj.FacTypes.Count)
+            if (i > -1 & i < objDat.FacTypes.Count)
             {
-                if (obj.FacTypes[i].IsDefault)
+                if (objDat.FacTypes[i].IsDefault)
                 {
-                    obj.FacTypes[i].Active = true;
-                    for (int j = 0; j < obj.FacTypes.Count; j++)
+                    objDat.FacTypes[i].Active = true;
+                    for (int j = 0; j < objDat.FacTypes.Count; j++)
                     {
-                        if (j != i & obj.FacTypes[j].IsDefault)
+                        if (j != i & objDat.FacTypes[j].IsDefault)
                         {
-                            obj.FacTypes[j].IsDefault = false;
+                            objDat.FacTypes[j].IsDefault = false;
                             break;
                         }
                     }
                     Edl256.dgRow objItem = (Edl256.dgRow)dtgFacTypes.Items[i];
-                    obj.DropItemList(objItem, i, 0);
-                    for (int j = 0; j < obj.FacTypes.Count; j++)
+                    objDat.DropItemList(objItem, i, 0);
+                    for (int j = 0; j < objDat.FacTypes.Count; j++)
                     {
-                        obj.FacTypes[j].OrdNum = j;
+                        objDat.FacTypes[j].OrdNum = j;
                     }
                 }
             }
@@ -331,9 +327,8 @@ namespace AppERP
         #region dtgEmails_DataGridRowDelete
         private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             Wpf256.CustomControls.ceDataGrid dtg = (Wpf256.CustomControls.ceDataGrid)sender;
-            obj.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
+            objDat.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
         }
         #endregion
 
@@ -341,13 +336,12 @@ namespace AppERP
         private void dtgNotifications_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;
-            EdlERP.cmCrudSupplier obj = (EdlERP.cmCrudSupplier)_oEntContext;
             foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
             {
                 try
                 {
                     dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = obj.Notifications[dtgNotifications.SelectedIndex].Emails;
+                    dtg.ItemsSource = objDat.Notifications[dtgNotifications.SelectedIndex].Emails;
                 }
                 catch { }
             }
@@ -355,7 +349,6 @@ namespace AppERP
         #endregion
         public override void Debug()
         {
-            EdlERP.cmCrudCustomer obj = (EdlERP.cmCrudCustomer)_oEntContext;
         }
     }
 }

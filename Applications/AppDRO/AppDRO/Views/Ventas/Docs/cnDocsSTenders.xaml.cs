@@ -20,6 +20,7 @@ namespace AppDRO
 {
     public partial class cnDocsSTenders : Wpf256.cnDocs
     {
+        private EdlDRO.Ventas.cmDocTender objDoc;
         private bool UtiPrice = false;
         private bool UniPrice = false;
         public cnDocsSTenders()
@@ -31,10 +32,10 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Ventas.cmDocTender();
             //_oBrl = new BrlDRO.Ventas.brDocsOrders();
             InitializeComponent();
-            EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            dtgViewP.ItemsSource = obj.Detail;
-            dtgViewD.ItemsSource = obj.Detail;
-            dtgViewL.ItemsSource = obj.Detail;
+            objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
+            dtgViewP.ItemsSource = objDoc.Detail;
+            dtgViewD.ItemsSource = objDoc.Detail;
+            dtgViewL.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters
@@ -65,31 +66,30 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
-            EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (oCustomer.Name != null)
                 {
-                    obj.CustomerID = oCustomer.CustomerID;
-                    obj.CustPayID = oCustomer.CustomerID;
-                    //obj.Discount1 = oCustomer.Discount1;
-                    //obj.Discount2 = oCustomer.Discount2;
-                    //obj.DiscFinc = oCustomer.DiscFinc;
+                    objDoc.CustomerID = oCustomer.CustomerID;
+                    objDoc.CustPayID = oCustomer.CustomerID;
+                    //objDoc.Discount1 = oCustomer.Discount1;
+                    //objDoc.Discount2 = oCustomer.Discount2;
+                    //objDoc.DiscFinc = oCustomer.DiscFinc;
 
-                    obj.PayTypeID = oCustomer.PayTypeID;
-                    obj.DaysDue = oCustomer.DaysDue;
+                    objDoc.PayTypeID = oCustomer.PayTypeID;
+                    objDoc.DaysDue = oCustomer.DaysDue;
                 }
                 else
                 {
-                    obj.InvTypeID = 0;
-                    obj.FacTypeID = 0;
-                    obj.PayTypeID = 0;
+                    objDoc.InvTypeID = 0;
+                    objDoc.FacTypeID = 0;
+                    objDoc.PayTypeID = 0;
                 }
-                FacTipoID.UpdList(obj.CustomerID, true, true);
+                FacTipoID.UpdList(objDoc.CustomerID, true, true);
             }
             else
             {
-                FacTipoID.UpdList(obj.CustomerID, true, false);
+                FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
         }
         #endregion
@@ -100,29 +100,28 @@ namespace AppDRO
             // REVISAR //
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
                 if (FacTipoID.oEntity.AccAcrID != null)
                 {
-                    InvTypeID.UpdList(obj.FacTypeID == 0 ? 0 : obj.CustomerID, FacTipoID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                    //PayMethID.UpdList(obj.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-                    obj.DecPrice = obj.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
-                    //obj.DruPrice = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
-                    obj.UniPrice = obj.FacTypeID == 0 ? true : FacTipoID.oEntity.UniPrice;
-                    //obj.UtiPrice = obj.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
-                    //obj.EnabledPBase = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
-                    //obj.EnabledDisc1 = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
-                    //obj.EnabledDisc2 = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc2;
-                    //obj.EnabledPrice = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPrice;
-                    //obj.EnabledPCost = obj.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
-                    //obj.EnabledPUtil = obj.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
-                    obj.Detail.Update(x => x.DecPrice = obj.DecPrice);
+                    InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
+                    PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                    //PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                    objDoc.DecPrice = objDoc.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
+                    //objDoc.DruPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
+                    objDoc.UniPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UniPrice;
+                    //objDoc.UtiPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
+                    //objDoc.EnabledPBase = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
+                    //objDoc.EnabledDisc1 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
+                    //objDoc.EnabledDisc2 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc2;
+                    //objDoc.EnabledPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPrice;
+                    //objDoc.EnabledPCost = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
+                    //objDoc.EnabledPUtil = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
+                    objDoc.Detail.Update(x => x.DecPrice = objDoc.DecPrice);
                     SetdViewP();
                     SetdViewD();
                 }
-                if (String.IsNullOrEmpty(obj.FacTipoID))
+                if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
-                    obj.FacTipoID = Edl256.Helper.StrZero(obj.FacTypeID, 3) + Edl256.Helper.StrZero(obj.FacItemID, 3);
+                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
         }
@@ -131,13 +130,12 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 //BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
                 //try
                 //{
-                //    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                //    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 //}
                 //catch (Exception exCmd)
                 //{
@@ -150,10 +148,9 @@ namespace AppDRO
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion
@@ -161,9 +158,8 @@ namespace AppDRO
         #region dtgViewL_DataGridCellValue
         private void dtgViewL_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.cmDocTender objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            EdlDRO.Ventas.dgTenderDetail obj = (EdlDRO.Ventas.dgTenderDetail)dtgViewL.Items[dtgViewL.SelectedIndex];
-            obj.ProductID = 0;
+            EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewL.Items[dtgViewL.SelectedIndex];
+            objDet.ProductID = 0;
         }
         #endregion
 
@@ -179,27 +175,27 @@ namespace AppDRO
         #region dtgViewD_DataGridColumnEdit
         private void dtgViewD_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgProdInfDetail obj;
+            EdlDRO.dgProdInfDetail objDet;
             Edl256.edComboBox cbo = dtgViewD.cboEntity;
             if (cbo != null)
-                obj = new EdlDRO.dgProdInfDetail() { ProductID = (int)cbo.IdInt };
+                objDet = new EdlDRO.dgProdInfDetail() { ProductID = (int)cbo.IdInt };
             else
-                obj = (EdlDRO.dgProdInfDetail)dtgViewD.Items[dtgViewD.SelectedIndex];
-            SetDViewDColumnEdit(obj);
+                objDet = (EdlDRO.dgProdInfDetail)dtgViewD.Items[dtgViewD.SelectedIndex];
+            SetDViewDColumnEdit(objDet);
         }
 
-        private void SetDViewDColumnEdit(EdlDRO.dgProdInfDetail obj)
+        private void SetDViewDColumnEdit(EdlDRO.dgProdInfDetail objDet)
         {
             dtgViewD.Columns[1].IsReadOnly = false;
             dtgViewD.Columns[2].IsReadOnly = false;
             dtgViewD.Columns[4].IsReadOnly = false;
-            dtgViewD.Columns[2].IsReadOnly = dtgViewD.cboAlternativeSearch & obj.ProductID != 0 ? true : false;
-            dtgViewD.Columns[5].IsReadOnly = dtgViewD.cboAlternativeSearch & obj.ProductID != 0 ? true : false;
+            dtgViewD.Columns[2].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;
+            dtgViewD.Columns[5].IsReadOnly = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? true : false;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgViewD, dtgViewD.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 2);
-            cell.IsTabStop = dtgViewD.cboAlternativeSearch & obj.ProductID != 0 ? false : true;
+            cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
             cell = Wpf256.DataGridHelper.GetCell(dtgViewD, row, 5);
-            cell.IsTabStop = dtgViewD.cboAlternativeSearch & obj.ProductID != 0 ? false : true;
+            cell.IsTabStop = dtgViewD.cboAlternativeSearch & objDet.ProductID != 0 ? false : true;
         }
         #endregion
 
@@ -253,45 +249,44 @@ namespace AppDRO
         #region SetdViewP
         public void SetdViewP()
         {
-            EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            dtgViewP.SetDecimals(obj.DecPrice);
-            if (obj.UtiPrice != UtiPrice || obj.UniPrice != UniPrice)
+            dtgViewP.SetDecimals(objDoc.DecPrice);
+            if (objDoc.UtiPrice != UtiPrice || objDoc.UniPrice != UniPrice)
             {
-                //UtiPrice = obj.UtiPrice;
-                //UniPrice = obj.UniPrice;
+                //UtiPrice = objDoc.UtiPrice;
+                //UniPrice = objDoc.UniPrice;
                 foreach (DataGridColumn column in dtgViewP.Columns)
                 {
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = obj.UtiPrice ? 225 : 200;
+                            column.Width = objDoc.UtiPrice ? 225 : 200;
                             break;
                         case "DROGA":
-                            column.Width = obj.UtiPrice ? 220 : 200;
+                            column.Width = objDoc.UtiPrice ? 220 : 200;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !obj.UtiPrice & !obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !obj.UtiPrice & obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
-                            column.Visibility = obj.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
+                            column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = obj.UtiPrice & !obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = obj.UtiPrice & obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
-                            column.Visibility = obj.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
-                            column.Visibility = !obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.FINAL":
-                            column.Visibility = obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -304,28 +299,28 @@ namespace AppDRO
                 {
                     case "PRECIO PUBLICO":
                     case "PRECIO.PUBLICO":
-                        column.IsReadOnly = !obj.EnabledPBase;
+                        column.IsReadOnly = !objDoc.EnabledPBase;
                         break;
                     case "DCTO":
                         if (disc1)
-                            column.IsReadOnly = !obj.EnabledDisc1;
+                            column.IsReadOnly = !objDoc.EnabledDisc1;
                         else
-                            column.IsReadOnly = !obj.EnabledDisc2;
+                            column.IsReadOnly = !objDoc.EnabledDisc2;
                         disc1 = false;
                         break;
                     case "COSTO BASE":
                     case "COSTO.BASE":
-                        column.IsReadOnly = !obj.EnabledPCost;
+                        column.IsReadOnly = !objDoc.EnabledPCost;
                         break;
                     case "UTIL":
-                        column.IsReadOnly = !obj.EnabledPUtil;
+                        column.IsReadOnly = !objDoc.EnabledPUtil;
                         break;
                     case "PRECIO FINAL":
                     case "PRECIO.FINAL":
-                        column.IsReadOnly = !obj.EnabledPrice;
+                        column.IsReadOnly = !objDoc.EnabledPrice;
                         break;
                     case "CANTIDAD":
-                        column.IsReadOnly = !obj.UniPrice;
+                        column.IsReadOnly = !objDoc.UniPrice;
                         break;
                 }
             }
@@ -336,45 +331,44 @@ namespace AppDRO
         #region SetdViewD
         public void SetdViewD()
         {
-            EdlDRO.Ventas.cmDocTender obj = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            dtgViewD.SetDecimals(obj.DecPrice);
-            if (obj.UtiPrice != UtiPrice || obj.UniPrice != UniPrice)
+            dtgViewD.SetDecimals(objDoc.DecPrice);
+            if (objDoc.UtiPrice != UtiPrice || objDoc.UniPrice != UniPrice)
             {
-                UtiPrice = obj.UtiPrice;
-                UniPrice = obj.UniPrice;
+                UtiPrice = objDoc.UtiPrice;
+                UniPrice = objDoc.UniPrice;
                 foreach (DataGridColumn column in dtgViewD.Columns)
                 {
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = obj.UtiPrice ? 250 : 225;
+                            column.Width = objDoc.UtiPrice ? 250 : 225;
                             break;
                         case "DROGA":
-                            column.Width = obj.UtiPrice ? 240 : 220;
+                            column.Width = objDoc.UtiPrice ? 240 : 220;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !obj.UtiPrice & !obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !obj.UtiPrice & obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
-                            column.Visibility = obj.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
+                            column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = obj.UtiPrice & !obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = obj.UtiPrice & obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
-                            column.Visibility = obj.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
-                            column.Visibility = !obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.FINAL":
-                            column.Visibility = obj.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -383,36 +377,36 @@ namespace AppDRO
             bool disc1 = true;
             foreach (DataGridColumn column in dtgViewD.Columns)
             {
-                obj.DruPrice = true;
+                objDoc.DruPrice = true;
                 switch (column.Header.ToString())
                 {
                     case "PRODUCTO":
-                        column.IsReadOnly = !obj.DruPrice;
+                        column.IsReadOnly = !objDoc.DruPrice;
                         break;
                     case "PRECIO PUBLICO":
                     case "PRECIO.PUBLICO":
-                        column.IsReadOnly = obj.DruPrice ? !obj.EnabledPBase : true;
+                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPBase : true;
                         break;
                     case "DCTO":
                         if (disc1)
-                            column.IsReadOnly = obj.DruPrice ? !obj.EnabledDisc1 : true;
+                            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc1 : true;
                         else
-                            column.IsReadOnly = obj.DruPrice ? !obj.EnabledDisc2 : true;
+                            column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledDisc2 : true;
                         disc1 = false;
                         break;
                     case "COSTO BASE":
                     case "COSTO.BASE":
-                        column.IsReadOnly = obj.DruPrice ? !obj.EnabledPCost : true;
+                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPCost : true;
                         break;
                     case "UTIL":
-                        column.IsReadOnly = obj.DruPrice ? !obj.EnabledPUtil : true;
+                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPUtil : true;
                         break;
                     case "PRECIO FINAL":
                     case "PRECIO.FINAL":
-                        column.IsReadOnly = obj.DruPrice ? !obj.EnabledPrice : true;
+                        column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
                         break;
                     case "CANTIDAD":
-                        column.IsReadOnly = !obj.UniPrice;
+                        column.IsReadOnly = !objDoc.UniPrice;
                         break;
                 }
             }
@@ -444,19 +438,18 @@ namespace AppDRO
         }
         private void SetRowNum(Wpf256.CustomControls.bcDataGrid dtg)
         {
-            EdlDRO.Ventas.cmDocTender objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
             int rownum = 0;
             for (int i = 0; i < objDoc.Detail.Count; i++)
             {
-                EdlDRO.Ventas.dgTenderDetail obj = (EdlDRO.Ventas.dgTenderDetail)objDoc.Detail[i];
-                if (i == dtg.SelectedIndex & obj.RowNum == 0)
+                EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)objDoc.Detail[i];
+                if (i == dtg.SelectedIndex & objDet.RowNum == 0)
                 {
-                    obj.RowNum = rownum + 1;
+                    objDet.RowNum = rownum + 1;
                     break;
                 }
                 else
                 {
-                    rownum = obj.RowNum;
+                    rownum = objDet.RowNum;
                 }
             }
         }
@@ -479,12 +472,11 @@ namespace AppDRO
         }
         private void SetQtyTen(Wpf256.CustomControls.bcDataGrid dtg, int colQtyOrd, int colQtyTen)
         {
-            EdlDRO.Ventas.cmDocTender objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            EdlDRO.Ventas.dgTenderDetail obj = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
+            EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtg, dtg.SelectedIndex);
-            if (!objDoc.UniPrice || Edl256.Helper.IsDivisble(obj.QtyOrd, obj.Units))
+            if (!objDoc.UniPrice || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
             {
-                obj.QtyTen = obj.QtyOrd;
+                objDet.QtyTen = objDet.QtyOrd;
                 dtg.Columns[colQtyTen].IsReadOnly = true;
             }
             else
@@ -512,8 +504,8 @@ namespace AppDRO
             {
                 if (txt.LastKey == Key.Add || txt.LastKey == Key.Subtract)
                 {
-                    EdlDRO.Ventas.dgTenderDetail obj = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
-                    obj.QtyTen = Edl256.Helper.CalculateApproximate(obj.QtyOrd, obj.Units, txt.LastKey == Key.Add ? true : false);
+                    EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
+                    objDet.QtyTen = Edl256.Helper.CalculateApproximate(objDet.QtyOrd, objDet.Units, txt.LastKey == Key.Add ? true : false);
                 }
             }
         }
@@ -549,29 +541,28 @@ namespace AppDRO
                 if (dtg.CurrentColumn.DisplayIndex == 0)
                 {
                     dtg.cboExcludeItems.Clear();
-                    EdlDRO.Ventas.cmDocTender objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
                     try
                     {
-                        EdlDRO.Ventas.dgTenderDetail obj = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
-                        if (obj.RowNum != 0)
+                        EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
+                        if (objDet.RowNum != 0)
                         {
                             for (int i = 0; i < objDoc.Detail.Count; i++)
                             {
-                                if (objDoc.Detail[i].RowNum == obj.RowNum & i != dtg.SelectedIndex)
+                                if (objDoc.Detail[i].RowNum == objDet.RowNum & i != dtg.SelectedIndex)
                                 {
                                     dtg.cboExcludeItems.Add(new Edl256.edComboBox { IdInt = objDoc.Detail[i].ProductID });
                                     if (!RetVal)
                                     {
                                         RetVal = true;
-                                        obj.DrugID = objDoc.Detail[i].DrugID;
-                                        obj.DrugName = objDoc.Detail[i].DrugName;
-                                        obj.PDrugID = objDoc.Detail[i].PDrugID;
-                                        obj.Power = objDoc.Detail[i].Power;
-                                        obj.DosageID = objDoc.Detail[i].DosageID;
-                                        obj.DosageName = objDoc.Detail[i].DosageName;
-                                        obj.MUnitID = objDoc.Detail[i].MUnitID;
-                                        obj.MUnitName = objDoc.Detail[i].MUnitName;
-                                        obj.QtyOrd = objDoc.Detail[i].QtyOrd;
+                                        objDet.DrugID = objDoc.Detail[i].DrugID;
+                                        objDet.DrugName = objDoc.Detail[i].DrugName;
+                                        objDet.PDrugID = objDoc.Detail[i].PDrugID;
+                                        objDet.Power = objDoc.Detail[i].Power;
+                                        objDet.DosageID = objDoc.Detail[i].DosageID;
+                                        objDet.DosageName = objDoc.Detail[i].DosageName;
+                                        objDet.MUnitID = objDoc.Detail[i].MUnitID;
+                                        objDet.MUnitName = objDoc.Detail[i].MUnitName;
+                                        objDet.QtyOrd = objDoc.Detail[i].QtyOrd;
                                     }
                                 }
                             }
@@ -586,7 +577,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.Ventas.cmDocTender objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
         }
     }
 
@@ -632,7 +622,7 @@ namespace AppDRO
                 //{
                 //    foreach (Edl256.dgRow obj in Collection)
                 //    {
-                //        if (curValue.GetHashCode() != obj.GetHashCode() && obj.UniqueID == curValue.UniqueID)
+                //        if (curValue.GetHashCode() != objDoc.GetHashCode() && objDoc.UniqueID == curValue.UniqueID)
                 //        {
                 //            curValue.RowInvalid = true;
                 //            return new ValidationResult(false, ErrMsg);

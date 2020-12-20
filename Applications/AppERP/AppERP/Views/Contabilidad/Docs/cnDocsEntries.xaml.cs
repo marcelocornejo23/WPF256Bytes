@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppERP
 {
-    public partial class cnDocsEntries : Wpf256.cnCRUD
+    public partial class cnDocsEntries : Wpf256.cnDocs
     {
-        //private int _EntryID = -1;
+        private EdlERP.cmDocEntries objDoc;
         public cnDocsEntries()
         {
             _IsCnDocs = true;
@@ -27,10 +27,11 @@ namespace AppERP
             _oEntContext = new EdlERP.cmDocEntries();
             _oBrl = new BrlERP.brDocsEntries();
             InitializeComponent();
-            EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
-            dtgEntriesDetail.ItemsSource = obj.Detail;
+            objDoc = (EdlERP.cmDocEntries)_oEntContext;
+            dtgEntriesDetail.ItemsSource = objDoc.Detail;
         }
 
+        #region GetParameters
         public override void GetParameters()
         {
             EdlERP.cmDocEntries def = new EdlERP.cmDocEntries();
@@ -38,22 +39,24 @@ namespace AppERP
             def.EntDate = DateTime.Now;
             _oNewContext = def;
         }
+        #endregion
+
+        #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
-            obj.EntryID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            objDoc.EntryID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
         }
+        #endregion
 
         #region ItemDetails
         public override void ItemDetailShow()
         {
-            EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
-            if (obj.EntryID != 0)
+            if (objDoc.EntryID != 0)
             {
                 BrlERP.brDocsEntries oBrl = new BrlERP.brDocsEntries();
                 try
                 {
-                    oBrl.GetDetails(obj.Detail, obj.EntryID);
+                    oBrl.GetDetails(objDoc.Detail, objDoc.EntryID);
                 }
                 catch (Exception exCmd)
                 {
@@ -67,10 +70,9 @@ namespace AppERP
         public override string ValidFormSave()
         {
             string RetVal = "";
-            EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
             decimal amountdeb = 0;
             decimal amounthab = 0;
-            foreach (EdlERP.dgEntriesDetail item in obj.Detail)
+            foreach (EdlERP.dgEntriesDetail item in objDoc.Detail)
             {
                 amountdeb += item.AmountDeb;
                 amounthab += item.AmountHab;
@@ -108,7 +110,6 @@ namespace AppERP
                     {
                         int Result = oBrl.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
                         Wpf256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
-                        //AfterUpdItem();
                     }
                     Flag = true;
                 }
@@ -123,7 +124,6 @@ namespace AppERP
 
         public override void Debug()
         {
-            EdlERP.cmDocEntries obj = (EdlERP.cmDocEntries)_oEntContext;
         }
     }
 }

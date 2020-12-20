@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnCrudAnmatMedicamentos : Wpf256.cnCRUD
     {
+        private EdlDRO.cmCrudAnmatMedicamentos objDat;
         public cnCrudAnmatMedicamentos()
         {
             EdlDRO.cmCrudAnmatMedicamentos def = new EdlDRO.cmCrudAnmatMedicamentos();
@@ -27,19 +28,18 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmCrudAnmatMedicamentos();
             _oBrl = new BrlDRO.brCrudAnmatMedicamentos();
             InitializeComponent();
-            EdlDRO.cmCrudAnmatMedicamentos obj = (EdlDRO.cmCrudAnmatMedicamentos)_oEntContext;
-            dtgMonodrogas.ItemsSource = obj.Monodrogas;
+            objDat = (EdlDRO.cmCrudAnmatMedicamentos)_oEntContext;
+            dtgMonodrogas.ItemsSource = objDat.Monodrogas;
         }
 
         public override void ItemDetailShow()
         {
-            EdlDRO.cmCrudAnmatMedicamentos obj = (EdlDRO.cmCrudAnmatMedicamentos)_oEntContext;
-            if (!String.IsNullOrEmpty(obj.Gtin))
+            if (!String.IsNullOrEmpty(objDat.Gtin))
             {
                 BrlDRO.brCrudAnmatMedicamentos oBrl = new BrlDRO.brCrudAnmatMedicamentos();
                 try
                 {
-                    oBrl.GetMonodrogas(obj.Monodrogas, obj.Gtin, Wpf256.bcApplication._UserLog);
+                    oBrl.GetMonodrogas(objDat.Monodrogas, objDat.Gtin, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -50,7 +50,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.cmCrudAnmatMedicamentos obj = (EdlDRO.cmCrudAnmatMedicamentos)_oEntContext;
         }
     }
 }

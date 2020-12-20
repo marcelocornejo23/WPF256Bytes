@@ -17,6 +17,7 @@ namespace AppDRO
 {
     public partial class cnCrudPPriceList : Wpf256.cnCRUD
     {
+        private EdlDRO.cmCrudPPriceList objDat;
         public cnCrudPPriceList()
         {
             EdlDRO.cmCrudPPriceList def = new EdlDRO.cmCrudPPriceList();
@@ -26,20 +27,19 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmCrudPPriceList();
             _oBrl = new BrlDRO.brCrudPPriceList();
             InitializeComponent();
-            EdlDRO.cmCrudPPriceList obj = (EdlDRO.cmCrudPPriceList)_oEntContext;
-            dtgParent.ItemsSource = obj.Cols;
+            objDat = (EdlDRO.cmCrudPPriceList)_oEntContext;
+            dtgParent.ItemsSource = objDat.Cols;
         }
 
         #region ItemDetails
         public override void ItemDetailNew()
         {
-            EdlDRO.cmCrudPPriceList obj = (EdlDRO.cmCrudPPriceList)_oEntContext;
             try
             {
                 BrlDRO.brCrudPPriceList oBrl = new BrlDRO.brCrudPPriceList();
-                oBrl.GetPriceListColumns(obj.Cols, 0);
-                obj.Cols.Select(x => x.ColOrd = x.ColID).ToList();
-                obj.Cols.Select(x => x.AlternationIndex = 0).ToList();
+                oBrl.GetPriceListColumns(objDat.Cols, 0);
+                objDat.Cols.Select(x => x.ColOrd = x.ColID).ToList();
+                objDat.Cols.Select(x => x.AlternationIndex = 0).ToList();
                 Wpf256.DataGridHelper.SortDataGrid(dtgParent, 2, System.ComponentModel.ListSortDirection.Ascending);
             }
             catch (Exception exCmd)
@@ -49,11 +49,10 @@ namespace AppDRO
         }
         public override void ItemDetailShow()
         {
-            EdlDRO.cmCrudPPriceList obj = (EdlDRO.cmCrudPPriceList)_oEntContext;
-            if (obj.PListID != 0)
+            if (objDat.PListID != 0)
             {
                 BrlDRO.brCrudPPriceList oBrl = new BrlDRO.brCrudPPriceList();
-                oBrl.GetPriceListColumns(obj.Cols, obj.PListID);
+                oBrl.GetPriceListColumns(objDat.Cols, objDat.PListID);
                 GridSort();
             }
         }
@@ -103,19 +102,17 @@ namespace AppDRO
         }
         private void GridSort()
         {
-            EdlDRO.cmCrudPPriceList obj = (EdlDRO.cmCrudPPriceList)_oEntContext;
-            obj.Cols.Select(x => x.ColOrd = 0).ToList();
-            obj.Cols.Select(x => x.AlternationIndex = 0).ToList();
-            obj.Cols.Where(x => x.ColNro == 0).Select(x => x.ColOrd = 99).ToList();
-            obj.Cols.Where(x => x.ColNro != 0).Select(x => x.ColOrd = x.ColNro).ToList();
-            obj.Cols.Where(x => x.ColOrd == 99).Select(x => x.AlternationIndex = 1).ToList();
+            objDat.Cols.Select(x => x.ColOrd = 0).ToList();
+            objDat.Cols.Select(x => x.AlternationIndex = 0).ToList();
+            objDat.Cols.Where(x => x.ColNro == 0).Select(x => x.ColOrd = 99).ToList();
+            objDat.Cols.Where(x => x.ColNro != 0).Select(x => x.ColOrd = x.ColNro).ToList();
+            objDat.Cols.Where(x => x.ColOrd == 99).Select(x => x.AlternationIndex = 1).ToList();
             Wpf256.DataGridHelper.SortDataGrid(dtgParent, 2, System.ComponentModel.ListSortDirection.Ascending);
         }
         #endregion
 
         public override void Debug()
         {
-            EdlDRO.cmCrudPPriceList obj = (EdlDRO.cmCrudPPriceList)_oEntContext;
         }
     }
 }

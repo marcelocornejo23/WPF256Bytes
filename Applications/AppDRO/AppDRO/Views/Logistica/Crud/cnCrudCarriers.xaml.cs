@@ -18,9 +18,9 @@ namespace AppDRO
 {
     public partial class cnCrudCarriers : Wpf256.cnCRUD
     {
+        private EdlDRO.cmCrudCarrier objDat;
         private bool Tab0Refresh = false;
         private bool Tab1Refresh = false;
-
         public cnCrudCarriers()
         {
             _UpdateTabDetail = true;
@@ -31,8 +31,8 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmCrudCarrier();
             _oBrl = new BrlDRO.brCrudCarriers();
             InitializeComponent();
-            EdlDRO.cmCrudCarrier obj = (EdlDRO.cmCrudCarrier)_oEntContext;
-            dtgCarrierZones.ItemsSource = obj.CarrierZones;
+            objDat = (EdlDRO.cmCrudCarrier)_oEntContext;
+            dtgCarrierZones.ItemsSource = objDat.CarrierZones;
         }
 
         #region ItemDetails
@@ -43,11 +43,10 @@ namespace AppDRO
         }
         public override void ItemDetailNew()
         {
-            EdlDRO.cmCrudCarrier obj = (EdlDRO.cmCrudCarrier)_oEntContext;
             BrlDRO.brCrudCarriers oBrl = new BrlDRO.brCrudCarriers();
             try
             {
-                oBrl.GetCrudCarrierZones(obj.CarrierZones, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetCrudCarrierZones(objDat.CarrierZones, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -56,20 +55,19 @@ namespace AppDRO
         }
         public override void ItemDetailShow()
         {
-            EdlDRO.cmCrudCarrier obj = (EdlDRO.cmCrudCarrier)_oEntContext;
-            if (obj.CarrierID != 0)
+            if (objDat.CarrierID != 0)
             {
                 BrlDRO.brCrudCarriers oBrl = new BrlDRO.brCrudCarriers();
                 try
                 {
                     if (FormAction == Wpf256.Forms.Action.Update)
                     {
-                        GetDetail(obj, oBrl, "Tab1");
-                        GetDetail(obj, oBrl, "Tab2");
+                        GetDetail(oBrl, "Tab1");
+                        GetDetail(oBrl, "Tab2");
                     }
                     else
                     {
-                        GetDetail(obj, oBrl, TabName);
+                        GetDetail(oBrl, TabName);
                     }
                 }
                 catch (Exception exCmd)
@@ -79,7 +77,7 @@ namespace AppDRO
             }
         }
 
-        private void GetDetail(EdlDRO.cmCrudCarrier obj, BrlDRO.brCrudCarriers oBrl, string TabName)
+        private void GetDetail(BrlDRO.brCrudCarriers oBrl, string TabName)
         {
             switch (TabName)
             {
@@ -93,7 +91,7 @@ namespace AppDRO
                     if (!Tab1Refresh)
                     {
                         Tab1Refresh = true;
-                        oBrl.GetCrudCarrierZones(obj.CarrierZones, obj.CarrierID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetCrudCarrierZones(objDat.CarrierZones, objDat.CarrierID, Wpf256.bcApplication._UserLog);
                     }
                     break;
             }
@@ -109,7 +107,6 @@ namespace AppDRO
                 BrlDRO.brCrudCarriers oBrl = new BrlDRO.brCrudCarriers();
                 try
                 {
-                    EdlDRO.cmCrudCarrier objEnt = (EdlDRO.cmCrudCarrier)_oEntContext;
                     if (Index > _oEntCollection.Count - 1)
                     {
                         _AddRetVal = oBrl.AddData(_oEntContext, Wpf256.bcApplication._UserLog);
@@ -187,7 +184,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.cmCrudCarrier obj = (EdlDRO.cmCrudCarrier)_oEntContext;
         }
     }
 }

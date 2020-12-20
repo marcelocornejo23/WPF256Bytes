@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsSerOrders : Wpf256.cnDocs
     {
+        private EdlDRO.cmDocSerOrders objDoc;
         public cnDocsSerOrders()
         {
             _IsCnDocs = true;
@@ -28,8 +29,8 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmDocSerOrders();
             _oBrl = new BrlDRO.brDocsSerOrders();
             InitializeComponent();
-            EdlDRO.cmDocSerOrders obj = (EdlDRO.cmDocSerOrders)_oEntContext;
-            dtgDViewS.ItemsSource = obj.Series;
+            objDoc = (EdlDRO.cmDocSerOrders)_oEntContext;
+            dtgDViewS.ItemsSource = objDoc.Series;
         }
 
         #region GetParameters
@@ -53,13 +54,12 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.cmDocSerOrders obj = (EdlDRO.cmDocSerOrders)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
                 try
                 {
-                    sBrl.GetSeries(obj.Series, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
+                    sBrl.GetSeries(objDoc.Series, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -72,10 +72,9 @@ namespace AppDRO
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlDRO.cmDocSerOrders obj = (EdlDRO.cmDocSerOrders)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion

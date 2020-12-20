@@ -19,6 +19,7 @@ namespace AppDRO
 {
     public partial class cnCrudCustomers : Wpf256.cnCRUD
     {
+        private EdlDRO.cmCrudCustomer objDat;
         private bool Tab1Refresh = false;
         private bool Tab2Refresh = false;
         private bool Tab3Refresh = false;
@@ -36,15 +37,15 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmCrudCustomer();
             _oBrl = new BrlDRO.brCrudCustomers();
             InitializeComponent();
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
-            dtgSubAccounts.ItemsSource = obj.SubAccounts;
-            dtgFacTypes.ItemsSource = obj.FacTypes;
-            dtgPercepcionesIB.ItemsSource = obj.PercepcionesIB;
-            dtgAdmDocs.ItemsSource = obj.AdmDocs;
-            dtgTaxes.ItemsSource = obj.Taxes;
-            dtgAgents.ItemsSource = obj.Agents;
-            dtgBusinessAgents.ItemsSource = obj.BusinessAgents;
-            dtgNotifications.ItemsSource = obj.Notifications;
+            objDat = (EdlDRO.cmCrudCustomer)_oEntContext;
+            dtgSubAccounts.ItemsSource = objDat.SubAccounts;
+            dtgFacTypes.ItemsSource = objDat.FacTypes;
+            dtgPercepcionesIB.ItemsSource = objDat.PercepcionesIB;
+            dtgAdmDocs.ItemsSource = objDat.AdmDocs;
+            dtgTaxes.ItemsSource = objDat.Taxes;
+            dtgAgents.ItemsSource = objDat.Agents;
+            dtgBusinessAgents.ItemsSource = objDat.BusinessAgents;
+            dtgNotifications.ItemsSource = objDat.Notifications;
         }
 
         #region ItemDetails
@@ -58,14 +59,13 @@ namespace AppDRO
         }
         public override void ItemDetailNew()
         {
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
             BrlDRO.brCrudCustomers oBrl = new BrlDRO.brCrudCustomers();
             try
             {
-                oBrl.GetSubAccounts(obj.SubAccounts, 0, Wpf256.bcApplication._UserLog);
-                oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
-                oBrl.GetPercepcionesIB(obj.PercepcionesIB, 0, Wpf256.bcApplication._UserLog);
-                oBrl.GetEmails(obj.Notifications, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetSubAccounts(objDat.SubAccounts, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetAdmDocs(objDat.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetPercepcionesIB(objDat.PercepcionesIB, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetEmails(objDat.Notifications, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -74,23 +74,22 @@ namespace AppDRO
         }
         public override void ItemDetailShow()
         {
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
-            if (obj.CustomerID != 0)
+            if (objDat.CustomerID != 0)
             {
                 BrlDRO.brCrudCustomers oBrl = new BrlDRO.brCrudCustomers();
                 try
                 {
                     if (FormAction == Wpf256.Forms.Action.Update)
                     {
-                        GetDetail(obj, oBrl, "Tab1");
-                        GetDetail(obj, oBrl, "Tab2");
-                        GetDetail(obj, oBrl, "Tab3");
-                        GetDetail(obj, oBrl, "Tab4");
-                        GetDetail(obj, oBrl, "Tab5");
+                        GetDetail(oBrl, "Tab1");
+                        GetDetail(oBrl, "Tab2");
+                        GetDetail(oBrl, "Tab3");
+                        GetDetail(oBrl, "Tab4");
+                        GetDetail(oBrl, "Tab5");
                     }
                     else
                     {
-                        GetDetail(obj, oBrl, TabName);
+                        GetDetail(oBrl, TabName);
                     }
                 }
                 catch (Exception exCmd)
@@ -100,7 +99,7 @@ namespace AppDRO
             }
         }
 
-        private void GetDetail(EdlDRO.cmCrudCustomer obj, BrlDRO.brCrudCustomers oBrl, string TabName)
+        private void GetDetail(BrlDRO.brCrudCustomers oBrl, string TabName)
         {
             switch (TabName)
             {
@@ -108,40 +107,40 @@ namespace AppDRO
                     if (!Tab1Refresh)
                     {
                         Tab1Refresh = true;
-                        oBrl.GetSubAccounts(obj.SubAccounts, obj.CustomerID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetFacTypes(obj.FacTypes, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetSubAccounts(objDat.SubAccounts, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetFacTypes(objDat.FacTypes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab2":
                     if (!Tab2Refresh)
                     {
                         Tab2Refresh = true;
-                        oBrl.GetPercepcionesIB(obj.PercepcionesIB, obj.CustomerID, Wpf256.bcApplication._UserLog);
-                        oBrl.GetTaxes(obj.Taxes, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetPercepcionesIB(objDat.PercepcionesIB, objDat.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetTaxes(objDat.Taxes, objDat.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab3":
                     if (!Tab3Refresh)
                     {
                         Tab3Refresh = true;
-                        oBrl.GetEmails(obj.Notifications, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetEmails(objDat.Notifications, objDat.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab4":
                     if (!Tab4Refresh)
                     {
                         Tab4Refresh = true;
-                        oBrl.GetBusinessAgents(obj.BusinessAgents, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetBusinessAgents(objDat.BusinessAgents, objDat.CustomerID, Wpf256.bcApplication._UserLog);
                     }
                     break;
                 case "Tab5":
                     if (!Tab5Refresh)
                     {
                         Tab5Refresh = true;
-                        oBrl.GetAgents(obj.Agents, obj.CustomerID, Wpf256.bcApplication._UserLog);
+                        oBrl.GetAgents(objDat.Agents, objDat.CustomerID, Wpf256.bcApplication._UserLog);
                     }
-                    if (!Tab5Refresh || (obj.AdmDocs.Count == 0 & obj.CustTypeID != 0))
-                        oBrl.GetAdmDocs(obj.AdmDocs, obj.CustomerID, obj.CustTypeID, Wpf256.bcApplication._UserLog);
+                    if (!Tab5Refresh || (objDat.AdmDocs.Count == 0 & objDat.CustTypeID != 0))
+                        oBrl.GetAdmDocs(objDat.AdmDocs, objDat.CustomerID, objDat.CustTypeID, Wpf256.bcApplication._UserLog);
                     break;
             }
         }
@@ -190,23 +189,22 @@ namespace AppDRO
             TabIsReadOnly = false;
             if (TabName.Substring(0, 3) == "grd")
             {
-                EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
                 int Index = dtgFacTypes.SelectedIndex;
-                if (Index > -1 & Index < obj.FacTypes.Count)
+                if (Index > -1 & Index < objDat.FacTypes.Count)
                 {
                     switch (TabName)
                     {
                         case "grdTab0":
-                            TabIsReadOnly = obj.FacTypes[Index].FacComRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacComRO;
                             break;
                         case "grdTab1":
-                            TabIsReadOnly = obj.FacTypes[Index].FacAccRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacAccRO;
                             break;
                         case "grdTab2":
-                            TabIsReadOnly = obj.FacTypes[Index].FacDocRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacDocRO;
                             break;
                         case "grdTab3":
-                            TabIsReadOnly = obj.FacTypes[Index].FacSalRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacSalRO;
                             break;
                         case "grdTab4":
                             TabIsReadOnly = true;
@@ -246,26 +244,25 @@ namespace AppDRO
         }
         private void dtgSetControls()
         {
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
             foreach (Wpf256.CustomControls.bcTabItem tab in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcTabItem>(dtgFacTypes))
             {
                 TabIsReadOnly = false;
                 int Index = dtgFacTypes.SelectedIndex;
-                if (Index > -1 & Index < obj.FacTypes.Count)
+                if (Index > -1 & Index < objDat.FacTypes.Count)
                 {
                     switch (tab.Name)
                     {
                         case "grdTab0":
-                            TabIsReadOnly = obj.FacTypes[Index].FacComRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacComRO;
                             break;
                         case "grdTab1":
-                            TabIsReadOnly = obj.FacTypes[Index].FacAccRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacAccRO;
                             break;
                         case "grdTab2":
-                            TabIsReadOnly = obj.FacTypes[Index].FacDocRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacDocRO;
                             break;
                         case "grdTab3":
-                            TabIsReadOnly = obj.FacTypes[Index].FacSalRO;
+                            TabIsReadOnly = objDat.FacTypes[Index].FacSalRO;
                             break;
                         case "grdTab4":
                             TabIsReadOnly = true;
@@ -341,26 +338,25 @@ namespace AppDRO
         }
         private void CheckIsDefault()
         {
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
             int i = dtgFacTypes.SelectedIndex;
-            if (i > -1 & i < obj.FacTypes.Count)
+            if (i > -1 & i < objDat.FacTypes.Count)
             {
-                if (obj.FacTypes[i].IsDefault)
+                if (objDat.FacTypes[i].IsDefault)
                 {
-                    obj.FacTypes[i].Active = true;
-                    for (int j = 0; j < obj.FacTypes.Count; j++)
+                    objDat.FacTypes[i].Active = true;
+                    for (int j = 0; j < objDat.FacTypes.Count; j++)
                     {
-                        if (j != i & obj.FacTypes[j].IsDefault)
+                        if (j != i & objDat.FacTypes[j].IsDefault)
                         {
-                            obj.FacTypes[j].IsDefault = false;
+                            objDat.FacTypes[j].IsDefault = false;
                             break;
                         }
                     }
                     Edl256.dgRow objItem = (Edl256.dgRow)dtgFacTypes.Items[i];
-                    obj.DropItemList(objItem, i, 0);
-                    for (int j = 0; j < obj.FacTypes.Count; j++)
+                    objDat.DropItemList(objItem, i, 0);
+                    for (int j = 0; j < objDat.FacTypes.Count; j++)
                     {
-                        obj.FacTypes[j].OrdNum = j;
+                        objDat.FacTypes[j].OrdNum = j;
                     }
                 }
             }
@@ -370,9 +366,8 @@ namespace AppDRO
         #region dtgEmails_DataGridRowDelete
         private void dtgEmails_DataGridRowDelete(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
             Wpf256.CustomControls.ceDataGrid dtg = (Wpf256.CustomControls.ceDataGrid)sender;
-            obj.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
+            objDat.Notifications[dtgNotifications.SelectedIndex].Emails.RemoveAt(dtg.SelectedIndex);
         }
         #endregion
 
@@ -380,13 +375,12 @@ namespace AppDRO
         private void dtgNotifications_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             DataGrid dgp = (DataGrid)sender;
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
             foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
             {
                 try
                 {
                     dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = obj.Notifications[dtgNotifications.SelectedIndex].Emails;
+                    dtg.ItemsSource = objDat.Notifications[dtgNotifications.SelectedIndex].Emails;
                 }
                 catch { }
             }
@@ -394,7 +388,6 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
-            EdlDRO.cmCrudCustomer obj = (EdlDRO.cmCrudCustomer)_oEntContext;
         }
     }
 }

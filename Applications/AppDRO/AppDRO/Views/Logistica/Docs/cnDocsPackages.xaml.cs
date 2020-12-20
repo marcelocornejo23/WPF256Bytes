@@ -21,6 +21,7 @@ namespace AppDRO
 {
     public partial class cnDocsPackages : Wpf256.cnDocs
     {
+        private EdlDRO.cmDocPackage objDoc;
         public cnDocsPackages()
         {
             _IsCnDocs = true;
@@ -32,18 +33,17 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmDocPackage();
             _oBrl = new BrlERP.Acreedores.brDocsInvDes();
             InitializeComponent();
-            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
+            objDoc = (EdlDRO.cmDocPackage)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
         }
 
         #region ShipTypeID
         private void ShipTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
-            dtgDetail.Visibility = obj.ShipTypeID == 5 || obj.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
+            dtgDetail.Visibility = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
             if (ShipTypeID.IsEnabled)
             {
-                bool enabled = obj.ShipTypeID == 5 ? true : false;
+                bool enabled = objDoc.ShipTypeID == 5 ? true : false;
                 AgentName.IsEnabled = enabled;
                 EntityName.IsEnabled = enabled;
                 Address.IsEnabled = enabled;
@@ -58,7 +58,6 @@ namespace AppDRO
         }
         #endregion
 
-
         #region CityID
         private void CityID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
@@ -69,9 +68,8 @@ namespace AppDRO
         #region CarrierID
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
-            //obj.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
-            //obj.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
+            //objDoc.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
+            //objDoc.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
         }
         #endregion
 
@@ -83,7 +81,6 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
-            EdlDRO.cmDocPackage obj = (EdlDRO.cmDocPackage)_oEntContext;
         }
     }
 }

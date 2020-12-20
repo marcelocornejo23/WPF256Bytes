@@ -17,6 +17,7 @@ namespace AppERP
 {
     public partial class cnCrudStdCauses : Wpf256.cnCRUD
     {
+        private EdlERP.cmCrudStdCause objDat;
         public cnCrudStdCauses()
         {
             EdlERP.cmCrudStdCause def = new EdlERP.cmCrudStdCause();
@@ -25,18 +26,17 @@ namespace AppERP
             _oEntContext = new EdlERP.cmCrudStdCause();
             _oBrl = new BrlERP.brCrudStdCauses();
             InitializeComponent();
-            EdlERP.cmCrudStdCause obj = (EdlERP.cmCrudStdCause)_oEntContext;
-            dtgStdCauseDocs.ItemsSource = obj.StdCauseDocs;
+            objDat = (EdlERP.cmCrudStdCause)_oEntContext;
+            dtgStdCauseDocs.ItemsSource = objDat.StdCauseDocs;
         }
 
         #region ItemDetails
         public override void ItemDetailNew()
         {
-            EdlERP.cmCrudStdCause obj = (EdlERP.cmCrudStdCause)_oEntContext;
             BrlERP.brCrudStdCauses oBrl = new BrlERP.brCrudStdCauses();
             try
             {
-                oBrl.GetStdCauseDocs(obj.StdCauseDocs, obj.StdCauseID, Wpf256.bcApplication._UserLog);
+                oBrl.GetStdCauseDocs(objDat.StdCauseDocs, objDat.StdCauseID, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -45,13 +45,12 @@ namespace AppERP
         }
         public override void ItemDetailShow()
         {
-            EdlERP.cmCrudStdCause obj = (EdlERP.cmCrudStdCause)_oEntContext;
-            if (obj.StdCauseID!=0)
+            if (objDat.StdCauseID!=0)
             {
                 BrlERP.brCrudStdCauses oBrl = new BrlERP.brCrudStdCauses();
                 try
                 {
-                    oBrl.GetStdCauseDocs(obj.StdCauseDocs, obj.StdCauseID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetStdCauseDocs(objDat.StdCauseDocs, objDat.StdCauseID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

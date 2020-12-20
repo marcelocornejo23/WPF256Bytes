@@ -22,6 +22,7 @@ namespace AppERP
 {
     public partial class cnDocsPaymentsVarI : Wpf256.cnDocs
     {
+        private EdlERP.Finanzas.cmDocPaymentsVar objDoc;
         private int SubDiaID = 2;
         public cnDocsPaymentsVarI()
         {
@@ -33,8 +34,8 @@ namespace AppERP
             _oEntContext = new EdlERP.Finanzas.cmDocPaymentsVar();
             _oBrl = new BrlERP.Finanzas.brDocsPaymentsVarI();
             InitializeComponent();
-            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
-            dtgExpenses.ItemsSource = obj.Expenses;
+            objDoc = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
+            dtgExpenses.ItemsSource = objDoc.Expenses;
         }
 
         #region GetParameters
@@ -63,10 +64,9 @@ namespace AppERP
             {
                 if (FormAction == Wpf256.Forms.Action.Insert)
                 {
-                    EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
                     BrlERP.Finanzas.brFincBase oBrl = new BrlERP.Finanzas.brFincBase();
-                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    PopCash.SetParam2(obj.CashsBook.Count);
+                    oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(objDoc.CashsBook.Count);
                 }
             }
             catch (Exception ex)
@@ -79,18 +79,17 @@ namespace AppERP
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlERP.Finanzas.brDocsPaymentsVarI oBrl = new BrlERP.Finanzas.brDocsPaymentsVarI();
                 try
                 {
-                    oBrl.GetDocsChecT(obj.ChecTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsTranT(obj.TranTBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    oBrl.GetDocsCashs(obj.CashsBook, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-                    PopCash.SetParam2(obj.CashsBook.Count);
-                    oBrl.GetExpensesDoc(obj.Expenses, obj.DocID, Wpf256.bcApplication._UserLog);
-                    obj.SetTotal();
+                    oBrl.GetDocsChecT(objDoc.ChecTBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsTranT(objDoc.TranTBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    PopCash.SetParam2(objDoc.CashsBook.Count);
+                    oBrl.GetExpensesDoc(objDoc.Expenses, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.SetTotal();
                 }
                 catch (Exception exCmd)
                 {
@@ -100,7 +99,7 @@ namespace AppERP
                 BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
                 try
                 {
-                    oBrE.GetData(obj, SubDiaID, obj.DocTyp);
+                    oBrE.GetData(objDoc, SubDiaID, objDoc.DocTyp);
                 }
                 catch (Exception exCmd)
                 {
@@ -125,8 +124,7 @@ namespace AppERP
                 Reports.Deudores.dsComRecibo.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComRecibo.dtComprobanteDataTable();
 
                 List<EdlERP.Finanzas.cmDocPaymentsVar> objDocs = new List<EdlERP.Finanzas.cmDocPaymentsVar>();
-                EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
-                objDocs.Add(obj);
+                objDocs.Add(objDoc);
                 BrlERP.Finanzas.brDocOrdPago oBiz = new BrlERP.Finanzas.brDocOrdPago();
                 List<EdlERP.Finanzas.enDocOrdPago> Comprobantes = oBiz.GetComprobantes(objDocs);
 
@@ -208,8 +206,8 @@ namespace AppERP
                 string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteOrdPago"];
                 Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                FormRep.BuildReport(Report, obj.DocNum, dsSource,
-                    dsSort, obj.PrnDocCopie, true);
+                FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+                    dsSort, objDoc.PrnDocCopie, true);
             }
             catch (Exception exCmd)
             {
@@ -224,14 +222,13 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
-                obj.SetTotal();
-                obj.ExpensesRaise();
-                if (obj.Amount == 0)
+                objDoc.SetTotal();
+                objDoc.ExpensesRaise();
+                if (objDoc.Amount == 0)
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
                 else
                 {
-                    if (obj.Amount != obj.SumAmountExp)
+                    if (objDoc.Amount != objDoc.SumAmountExp)
                         RetVal = "LA SUMA DE LOS VALORES INGRESADOS DEBE SER IGUAL A LA SUMA DE LOS CONCEPTOS IMPUTADOS";
                 }
             }
@@ -246,11 +243,10 @@ namespace AppERP
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
             if (_AddRetVal.Length >= 20)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
-                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
             }
         }
         #endregion
@@ -258,13 +254,11 @@ namespace AppERP
         #region dtgExpenses_DataGridCellValue
         private void dtgExpenses_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
-            obj.ExpensesRaise();
+            objDoc.ExpensesRaise();
         }
         #endregion
         public override void Debug()
         {
-            EdlERP.Finanzas.cmDocPaymentsVar obj = (EdlERP.Finanzas.cmDocPaymentsVar)_oEntContext;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿<ui:cnCRUD x:Class="AppERP.cnDocsEntries"
+﻿<ui:cnDocs x:Class="AppERP.cnDocsEntries"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -112,4 +112,4 @@
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
     </Grid>
-</ui:cnCRUD>
+</ui:cnDocs>

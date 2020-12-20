@@ -17,6 +17,7 @@ namespace AppERP
 {
     public partial class cnDocsSAdjustmentsAcc : Wpf256.cnDocs
     {
+        private EdlERP.Deudores.cmAdjustmentsAcc objDoc;
         public cnDocsSAdjustmentsAcc()
         {
             _IsCnDocs = true;
@@ -26,6 +27,7 @@ namespace AppERP
             _oEntContext = new EdlERP.Deudores.cmAdjustmentsAcc();
             _oBrl = new BrlERP.Deudores.brDocsAdjustmentsAcc();
             InitializeComponent();
+            objDoc = (EdlERP.Deudores.cmAdjustmentsAcc)_oEntContext;
         }
 
         #region GetParameters
@@ -51,11 +53,10 @@ namespace AppERP
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlERP.Deudores.cmAdjustmentsAcc obj = (EdlERP.Deudores.cmAdjustmentsAcc)_oEntContext;
             if (_AddRetVal.Length >= 20)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
-                obj.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
             }
         }
         #endregion

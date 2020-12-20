@@ -17,6 +17,7 @@ namespace AppWPF
 {
     public partial class cnCrudUserGroups : Wpf256.cnCRUD
     {
+        private EdlWPF.cmCrudUserGroup objDat;
         public cnCrudUserGroups()
         {
             EdlWPF.cmCrudUserGroup def = new EdlWPF.cmCrudUserGroup();
@@ -26,18 +27,17 @@ namespace AppWPF
             _oEntContext = new EdlWPF.cmCrudUserGroup();
             _oBrl = new BrlWPF.brCrudUserGroups();
             InitializeComponent();
-            EdlWPF.cmCrudUserGroup obj = (EdlWPF.cmCrudUserGroup)_oEntContext;
-            dtgPrinterForms.ItemsSource = obj.PrinterForms;
+            objDat = (EdlWPF.cmCrudUserGroup)_oEntContext;
+            dtgPrinterForms.ItemsSource = objDat.PrinterForms;
         }
 
         #region ItemDetails
         public override void ItemDetailNew()
         {
-            EdlWPF.cmCrudUserGroup obj = (EdlWPF.cmCrudUserGroup)_oEntContext;
             BrlWPF.brCrudUserGroups oBrl = new BrlWPF.brCrudUserGroups();
             try
             {
-                oBrl.GetPrinterForms(obj.PrinterForms, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetPrinterForms(objDat.PrinterForms, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -46,13 +46,12 @@ namespace AppWPF
         }
         public override void ItemDetailShow()
         {
-            EdlWPF.cmCrudUserGroup obj = (EdlWPF.cmCrudUserGroup)_oEntContext;
-            if (obj.UserGroupID != 0)
+            if (objDat.UserGroupID != 0)
             {
                 BrlWPF.brCrudUserGroups oBrl = new BrlWPF.brCrudUserGroups();
                 try
                 {
-                    oBrl.GetPrinterForms(obj.PrinterForms, obj.UserGroupID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetPrinterForms(objDat.PrinterForms, objDat.UserGroupID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

@@ -18,6 +18,7 @@ namespace AppWPF
 {
     public partial class cnCrudTemplates : Wpf256.cnCRUD
     {
+        private EdlWPF.cmCrudTemplate objDat;
         public cnCrudTemplates()
         {
             EdlWPF.cmCrudTemplate def = new EdlWPF.cmCrudTemplate();
@@ -61,20 +62,19 @@ namespace AppWPF
             _oEntContext = new EdlWPF.cmCrudTemplate();
             _oBrl = new BrlWPF.brCrudTemplates();
             InitializeComponent();
-            EdlWPF.cmCrudTemplate obj = (EdlWPF.cmCrudTemplate)_oEntContext;
-            dtgParent.ItemsSource = obj.Detail;
+            objDat = (EdlWPF.cmCrudTemplate)_oEntContext;
+            dtgParent.ItemsSource = objDat.Detail;
         }
 
         #region ItemDetails
         public override void ItemDetailShow()
         {
-            EdlWPF.cmCrudTemplate obj = (EdlWPF.cmCrudTemplate)_oEntContext;
-            if (obj.TemplateID != 0)
+            if (objDat.TemplateID != 0)
             {
                 BrlWPF.brCrudTemplates oBrl = new BrlWPF.brCrudTemplates();
                 try
                 {
-                    oBrl.GetDetails(obj.Detail, obj.TemplateID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetails(objDat.Detail, objDat.TemplateID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -93,11 +93,10 @@ namespace AppWPF
                 BrlWPF.brCrudTemplates oBrl = new BrlWPF.brCrudTemplates();
                 try
                 {
-                    EdlWPF.cmCrudTemplate objEnt = (EdlWPF.cmCrudTemplate)_oEntContext;
-                    if (objEnt.Detail.Count > 0)
+                    if (objDat.Detail.Count > 0)
                     {
-                        if (objEnt.Detail[objEnt.Detail.Count - 1].OrdNum == 0)
-                            objEnt.Detail.RemoveAt(objEnt.Detail.Count - 1);
+                        if (objDat.Detail[objDat.Detail.Count - 1].OrdNum == 0)
+                            objDat.Detail.RemoveAt(objDat.Detail.Count - 1);
                     }
                     if (Index > _oEntCollection.Count - 1)
                     {

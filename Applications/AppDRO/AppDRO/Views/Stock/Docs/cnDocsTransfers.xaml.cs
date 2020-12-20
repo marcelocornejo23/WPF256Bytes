@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnDocsTransfers : Wpf256.cnDocs
     {
+        private EdlDRO.cmDocTransfers objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
         public cnDocsTransfers()
         {
@@ -29,11 +30,11 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmDocTransfers();
             _oBrl = new BrlDRO.brDocsTransfers();
             InitializeComponent();
-            EdlDRO.cmDocTransfers obj = (EdlDRO.cmDocTransfers)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
-            dtgDViewP.ItemsSource = obj.Pgroup;
-            dtgDViewL.ItemsSource = obj.Lgroup;
-            dtgDViewS.ItemsSource = obj.Series;
+            objDoc = (EdlDRO.cmDocTransfers)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDViewP.ItemsSource = objDoc.Pgroup;
+            dtgDViewL.ItemsSource = objDoc.Lgroup;
+            dtgDViewS.ItemsSource = objDoc.Series;
         }
 
         #region GetParameters
@@ -57,13 +58,12 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.cmDocTransfers obj = (EdlDRO.cmDocTransfers)_oEntContext;
-            if (obj.DocID != 0)
+            if (objDoc.DocID != 0)
             {
                 BrlDRO.brDocsTransfers oBrl = new BrlDRO.brDocsTransfers();
                 try
                 {
-                    oBrl.GetDetail(obj.Detail, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -73,23 +73,21 @@ namespace AppDRO
         }
         public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
         {
-            EdlDRO.cmDocTransfers obj = (EdlDRO.cmDocTransfers)_oEntContext;
             try
             {
                 oSerial.Clear();
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                sBrl.GetSeries(oSerial, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
+                sBrl.GetSeries(oSerial, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
             }
             catch { }
         }
         public override void ItemDetailView(string View)
         {
-            EdlDRO.cmDocTransfers obj = (EdlDRO.cmDocTransfers)_oEntContext;
             if (View == "S")
             {
-                if (obj.DocID != 0 & obj.Series.Count == 0)
+                if (objDoc.DocID != 0 & objDoc.Series.Count == 0)
                 {
-                    obj.Series.AddRange(oSerial);
+                    objDoc.Series.AddRange(oSerial);
                 }
             }
         }
@@ -98,28 +96,27 @@ namespace AppDRO
         #region dtgDetail_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmDocTransfers objDoc = (EdlDRO.cmDocTransfers)_oEntContext;
-            EdlDRO.dgTransfersDetail obj = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            obj.StockID = objDoc.StockID;
-            obj.Quantity = obj.UnitItem;
+            EdlDRO.dgTransfersDetail objDet = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            objDet.StockID = objDoc.StockID;
+            objDet.Quantity = objDet.UnitItem;
         }
 
         private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgTransfersDetail obj = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            if (obj.BatchID == 0)
+            EdlDRO.dgTransfersDetail objDet = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            if (objDet.BatchID == 0)
             {
-                obj.WarehID = 0;
-                obj.WarehName = "";
-                obj.Quantity = 0;
+                objDet.WarehID = 0;
+                objDet.WarehName = "";
+                objDet.Quantity = 0;
             }
         }
         private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgTransfersDetail obj = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            if (obj.WarehID == 0)
+            EdlDRO.dgTransfersDetail objDet = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            if (objDet.WarehID == 0)
             {
-                obj.Quantity = 0;
+                objDet.Quantity = 0;
             }
         }
         #endregion
@@ -127,46 +124,44 @@ namespace AppDRO
         #region dtgDetail_DataGridCellValid
         private void dtgDetail_DataGridCellValid(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmDocTransfers obj = (EdlDRO.cmDocTransfers)_oEntContext;
-            if (dtgDetail.CurrentColumn != null & obj.Detail.Count > dtgDetail.SelectedIndex)
-                obj.Detail[dtgDetail.SelectedIndex].Validate = dtgDetail.CurrentColumn.DisplayIndex == 1 || dtgDetail.CurrentColumn.DisplayIndex == 7 ? true : false;
+            if (dtgDetail.CurrentColumn != null & objDoc.Detail.Count > dtgDetail.SelectedIndex)
+                objDoc.Detail[dtgDetail.SelectedIndex].Validate = dtgDetail.CurrentColumn.DisplayIndex == 1 || dtgDetail.CurrentColumn.DisplayIndex == 7 ? true : false;
         }
         #endregion
 
         #region dtgDetail_DataGridColumnEdit
         private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgTransfersDetail obj;
+            EdlDRO.dgTransfersDetail objDet;
             Edl256.edComboBox cbo = dtgDetail.cboEntity;
             if (cbo != null)
-                obj = new EdlDRO.dgTransfersDetail() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
+                objDet = new EdlDRO.dgTransfersDetail() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
             else
-                obj = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
-            SetDataGridColumnEdit(obj);
+                objDet = (EdlDRO.dgTransfersDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            SetDataGridColumnEdit(objDet);
         }
 
-        private void SetDataGridColumnEdit(EdlDRO.dgTransfersDetail obj)
+        private void SetDataGridColumnEdit(EdlDRO.dgTransfersDetail objDet)
         {
-            dtgDetail.Columns[4].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            dtgDetail.Columns[6].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            dtgDetail.Columns[7].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            dtgDetail.Columns[4].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
+            dtgDetail.Columns[6].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
+            dtgDetail.Columns[7].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgDetail, dtgDetail.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 4);
-            cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+            cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
             cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 6);
-            cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+            cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
             cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 7);
-            cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+            cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
         }
         #endregion
 
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            EdlDRO.cmDocTransfers obj = (EdlDRO.cmDocTransfers)_oEntContext;
             if (_AddRetVal.Length >= 12)
             {
-                obj.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
         }
         #endregion

@@ -17,11 +17,10 @@ namespace AppDRO
 {
     public partial class cnCrudProducts : Wpf256.cnCRUD
     {
+        private EdlDRO.cmCrudProduct objDat;
         private bool Tab0Refresh = false;
         private bool Tab2Refresh = false;
         public int dtgStockDetail = -1;
-
-        private EdlDRO.cmCrudProduct obj;
         public cnCrudProducts()
         {
             EdlDRO.cmCrudProduct def = new EdlDRO.cmCrudProduct();
@@ -31,19 +30,19 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmCrudProduct();
             _oBrl = new BrlDRO.brCrudProducts();
             InitializeComponent();
+            objDat = (EdlDRO.cmCrudProduct)_oEntContext;
+            dtgProductStock.ItemsSource = objDat.Stock;
+            dtgProductCosts.ItemsSource = objDat.Costs;
             Loaded += OnLoaded;
         }
 
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            obj = (EdlDRO.cmCrudProduct)DataContext;
-            dtgProductStock.ItemsSource = obj.Stock;
-            dtgProductCosts.ItemsSource = obj.Costs;
             try
             {
                 BrlDRO.brCrudProducts oBrl = new BrlDRO.brCrudProducts();
-                oBrl.GetProductStockDetail(obj.StockDetail, Wpf256.bcApplication._UserLog);
+                oBrl.GetProductStockDetail(objDat.StockDetail, Wpf256.bcApplication._UserLog);
             }
             catch (Exception ex)
             {
@@ -68,7 +67,7 @@ namespace AppDRO
         }
         public override void ItemDetailShow()
         {
-            if (obj.ProductID != 0)
+            if (objDat.ProductID != 0)
             {
                 BrlDRO.brCrudProducts oBrl = new BrlDRO.brCrudProducts();
                 switch (TabName)
@@ -77,14 +76,14 @@ namespace AppDRO
                         if (!Tab0Refresh)
                         {
                             Tab0Refresh = true;
-                            oBrl.GetProductStock(obj.Stock, obj.ProductID, Wpf256.bcApplication._UserLog);
+                            oBrl.GetProductStock(objDat.Stock, objDat.ProductID, Wpf256.bcApplication._UserLog);
                         }
                         break;
                     case "Tab2":
                         if (!Tab2Refresh)
                         {
                             Tab2Refresh = true;
-                            oBrl.GetProductCosts(obj.Costs, obj.ProductID, Wpf256.bcApplication._UserLog);
+                            oBrl.GetProductCosts(objDat.Costs, objDat.ProductID, Wpf256.bcApplication._UserLog);
                         }
                         break;
                 }
@@ -107,14 +106,15 @@ namespace AppDRO
             }
         }
         #endregion
-        public override void Debug()
-        {
 
-        }
-
+        #region dtgProductStock_SelectionChanged
         private void dtgProductStock_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            obj.StockIndex = dtgProductStock.SelectedIndex;
+            objDat.StockIndex = dtgProductStock.SelectedIndex;
+        }
+        #endregion
+        public override void Debug()
+        {
         }
     }
 }

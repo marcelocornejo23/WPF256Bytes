@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnCrudAgents : Wpf256.cnCRUD
     {
+        private EdlDRO.cmCrudAgent objDat;
         public cnCrudAgents()
         {
             _UpdateTabDetail = true;
@@ -28,18 +29,17 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmCrudAgent();
             _oBrl = new BrlDRO.brCrudAgents();
             InitializeComponent();
-            EdlDRO.cmCrudAgent obj = (EdlDRO.cmCrudAgent)_oEntContext;
-            dtgAdmDocs.ItemsSource = obj.AdmDocs;
+            objDat = (EdlDRO.cmCrudAgent)_oEntContext;
+            dtgAdmDocs.ItemsSource = objDat.AdmDocs;
         }
 
         #region ItemDetails
         public override void ItemDetailNew()
         {
-            EdlDRO.cmCrudAgent obj = (EdlDRO.cmCrudAgent)_oEntContext;
             BrlDRO.brCrudAgents oBrl = new BrlDRO.brCrudAgents();
             try
             {
-                oBrl.GetAdmDocs(obj.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
+                oBrl.GetAdmDocs(objDat.AdmDocs, 0, 0, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
@@ -48,13 +48,12 @@ namespace AppDRO
         }
         public override void ItemDetailShow()
         {
-            EdlDRO.cmCrudAgent obj = (EdlDRO.cmCrudAgent)_oEntContext;
-            if (obj.AgentID != 0)
+            if (objDat.AgentID != 0)
             {
                 BrlDRO.brCrudAgents oBrl = new BrlDRO.brCrudAgents();
                 try
                 {
-                    oBrl.GetAdmDocs(obj.AdmDocs, obj.AgentID, obj.ATypeID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetAdmDocs(objDat.AdmDocs, objDat.AgentID, objDat.ATypeID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -103,7 +102,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-            EdlDRO.cmCrudAgent obj = (EdlDRO.cmCrudAgent)_oEntContext;
         }
     }
 }

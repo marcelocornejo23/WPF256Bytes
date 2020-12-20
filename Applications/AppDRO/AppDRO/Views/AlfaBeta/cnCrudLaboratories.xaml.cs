@@ -17,6 +17,7 @@ namespace AppDRO
 {
     public partial class cnCrudLaboratories : Wpf256.cnCRUD
     {
+        private EdlDRO.AlfaBeta.cmCrudLaboratory objDat;
         public cnCrudLaboratories()
         {
             EdlDRO.AlfaBeta.cmCrudLaboratory def = new EdlDRO.AlfaBeta.cmCrudLaboratory();
@@ -26,18 +27,17 @@ namespace AppDRO
             _oEntContext = new EdlDRO.AlfaBeta.cmCrudLaboratory();
             _oBrl = new BrlDRO.AlfaBeta.brCrudLaboratories();
             InitializeComponent();
-            EdlDRO.AlfaBeta.cmCrudLaboratory obj = (EdlDRO.AlfaBeta.cmCrudLaboratory)_oEntContext;
-            dtgParent.ItemsSource = obj.PriceList;
+            objDat = (EdlDRO.AlfaBeta.cmCrudLaboratory)_oEntContext;
+            dtgParent.ItemsSource = objDat.PriceList;
         }
 
         #region ItemDetails
         public override void ItemDetailShow()
         {
-            EdlDRO.AlfaBeta.cmCrudLaboratory obj = (EdlDRO.AlfaBeta.cmCrudLaboratory)_oEntContext;
-            if (obj.LaboratoryID != 0)
+            if (objDat.LaboratoryID != 0)
             {
                 BrlDRO.AlfaBeta.brCrudLaboratories oBrl = new BrlDRO.AlfaBeta.brCrudLaboratories();
-                oBrl.GetPriceList(obj.PriceList, obj.LaboratoryID);
+                oBrl.GetPriceList(objDat.PriceList, objDat.LaboratoryID);
             }
         }
         #endregion

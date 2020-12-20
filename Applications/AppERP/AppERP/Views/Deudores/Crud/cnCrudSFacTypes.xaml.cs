@@ -27,11 +27,6 @@ namespace AppERP
             _oBrl = new BrlERP.Deudores.brCrudFacTypes();
             InitializeComponent();
         }
-
-        public override void Debug()
-        {
-            EdlERP.Deudores.cmFacType obj = (EdlERP.Deudores.cmFacType)_oEntContext;
-        }
     }
 }
 

@@ -28,12 +28,6 @@ namespace AppERP
             _oBrl = new BrlERP.brCrudHolidays();
             InitializeComponent();
         }
-
-        //public override void AfterAddItem()
-        //{
-        //    EdlERP.cmHoliday obj = (EdlERP.cmHoliday)_oEntContext;
-        //    obj.HolidayID = Convert.ToDateTime(_AddRetVal);
-        //}
     }
 }
 
