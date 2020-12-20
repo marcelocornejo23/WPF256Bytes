@@ -146,5 +146,45 @@ namespace BrlDRO.Compras
             return oEntities;
         }
         #endregion
+
+        #region GetProdPriceStock
+        public List<EdlDRO.cmProduct> GetProdPriceStock(int ProductID, 
+            int EntityID, int FacTypeID, int FacItemID, int DesID,
+            int StockID, string ExpDate, string UserLog)
+        {
+            List<EdlDRO.cmProduct> oEntities = new List<EdlDRO.cmProduct>();
+            try
+            {
+                DalDRO.Compras.daProducts oDal = new DalDRO.Compras.daProducts();
+                DataTable dt = oDal.GetProdPriceStock(ProductID, 
+                    EntityID, FacTypeID, FacItemID, DesID, StockID, ExpDate, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.cmProduct oEntity = new EdlDRO.cmProduct();
+
+                    oEntity.PPrice = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
+
+
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }

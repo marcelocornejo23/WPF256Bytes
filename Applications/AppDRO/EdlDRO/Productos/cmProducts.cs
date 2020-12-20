@@ -29,6 +29,18 @@ namespace EdlDRO
     }
     #endregion
 
+    #region enProdPriceStock
+    public class enProdPriceStock
+    {
+        public decimal BasePrice { get; set; }
+        public decimal Disc1 { get; set; }
+        public decimal Disc2 { get; set; }
+        public decimal BasePCost { get; set; }
+        public decimal PUnit { get; set; }
+        public int StoDisp { get; set; }
+    }    
+    #endregion
+
     #region cmProduct
     public class cmProduct : Edl256.cmCRUD
     {

@@ -471,7 +471,7 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                     <DataGridTemplateColumn.CellEditingTemplate>
                                         <DataTemplate>
-                                            <dro:dgCboProducts x:Name="cbo" Style="{DynamicResource prodgProductStyle}"/>
+                                            <dro:dgCboPProductsLab x:Name="cbo" Style="{DynamicResource prodgProductStyle}"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellEditingTemplate>
                                 </cc:dgTemplateColumn>
