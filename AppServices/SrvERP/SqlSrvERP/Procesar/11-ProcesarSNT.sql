@@ -36,3 +36,12 @@ GO
 Exec [256SRV].[snt].[uspUpdFromSntTransactions] 'MC'
 GO
 
+Update pro.Products
+	Set Active=1
+	From pro.Products
+	Where Active=0 and ProductID In 
+	(Select a.ProductID
+		from pro.products a
+		left outer join sto.productstock b on a.productid=b.productid
+		where b.QtyDisp>0)
+GO
