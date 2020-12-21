@@ -1,29 +1,41 @@
 ﻿Create Or Alter Procedure [pro].[uspGetProducts]
-	(
-		@SearchText varchar(100),@SearchByID bit,
-		@UserLog varchar(20)
-	)
+(
+	@StockID int,@LaboratoryID int,
+	@SearchText varchar(100),@UserLog varchar(20)
+)
 As
---exec [pro].[uspGetProducts] '671',0,'marcelo'
---exec [pro].[uspGetProducts] '7793742009594',0,'marcelo'
---exec [pro].[uspGetProducts] '07790375000578',0,'marcelo'
---exec [pro].[uspGetProducts] 'L',0,'marcelo'
---exec [pro].[uspGetProducts] '644068',0,'marcelo'
+--exec [pro].[uspGetProducts] 1,0,'671','mc'
+--exec [pro].[uspGetProducts] 1,0,'7793742009594','mc'
+--exec [pro].[uspGetProducts] 1,0,'07790375000578','mc'
+--exec [pro].[uspGetProducts] 1,202,'L','mc'
+--exec [pro].[uspGetProducts] 1,0,'644068','mc'
 Begin
 	Begin Try
-		Set @SearchByID=IsNumeric(@SearchText)
-		If @SearchByID=0
+		If IsNumeric(@SearchText)=0
 			Select a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
 				a.BarCode,a.Troquel,a.Gtin,
-				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+				a.SNTInf,a.Serialized,a.Labelled,a.ExpMinMonth,
+				a.HTypeID,HTypeName=isnull(e.Name,''),
+				a.CTempID,CTempName=ISNULL(d.Name,''),a.CTempNote,
+				a.CTypeID,CTypeName=ISNULL(f.Name,''),
+				a.STypeID,STypeName=ISNULL(g.Name,''),
+				QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+				QtyDisp=isnull(z.QtyDisp,0)
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+				Left Outer Join [pro].[SaleTypes] e On a.HTypeID=e.HTypeID
+				Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+				Left Outer Join [alf].[ControlTypes] f On a.CTypeID=f.CTypeID
+				Left Outer Join [alf].[SaleTypes] g On a.STypeID=g.STypeID
+				Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+					and z.StockID=@StockID
 				Where (@SearchText='' 
 					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
 					and a.Enabled=1
+					and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
 		Else
 			Begin
 				If Len(@SearchText)<6
@@ -31,25 +43,51 @@ Begin
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						a.SNTInf,a.Serialized,a.Labelled,a.ExpMinMonth,
+						a.HTypeID,HTypeName=isnull(e.Name,''),
+						a.CTempID,CTempName=ISNULL(d.Name,''),a.CTempNote,
+						a.CTypeID,CTypeName=ISNULL(f.Name,''),
+						a.STypeID,STypeName=ISNULL(g.Name,''),
+						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+						Left Outer Join [pro].[SaleTypes] e On a.HTypeID=e.HTypeID
+						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Left Outer Join [alf].[ControlTypes] f On a.CTypeID=f.CTypeID
+						Left Outer Join [alf].[SaleTypes] g On a.STypeID=g.STypeID
+						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+							and z.StockID=@StockID
 						Where Convert(int,@SearchText)=a.ProductID
 							and a.Enabled=1
+							and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
 				Else
 					Select a.ProductID,a.Name,a.Detail,
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						a.SNTInf,a.Serialized,a.Labelled,a.ExpMinMonth,
+						a.HTypeID,HTypeName=isnull(e.Name,''),
+						a.CTempID,CTempName=ISNULL(d.Name,''),a.CTempNote,
+						a.CTypeID,CTypeName=ISNULL(f.Name,''),
+						a.STypeID,STypeName=ISNULL(g.Name,''),
+						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+						Left Outer Join [pro].[SaleTypes] e On a.HTypeID=e.HTypeID
+						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Left Outer Join [alf].[ControlTypes] f On a.CTypeID=f.CTypeID
+						Left Outer Join [alf].[SaleTypes] g On a.STypeID=g.STypeID
+						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+							and z.StockID=@StockID
 						Where ((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
 							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
 							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
 							and a.Enabled=1
+							and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
 			End
 	End Try
 	Begin Catch

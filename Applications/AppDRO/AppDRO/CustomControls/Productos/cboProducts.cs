@@ -121,23 +121,38 @@ namespace AppDRO
                             IdStr = oEntity.ProductID.ToString(),
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
-                            ValStr0 = oEntity.ProductID.ToString(),
+                            ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
                             ValStr1 = oEntity.Name.ToString(),
                             ValStr2 = oEntity.Detail.ToString(),
-                            ValInt3 = oEntity.LaboratoryID,
-                            ValStr3 = oEntity.LaboratoryName.ToString(),
-                            ValInt4 = oEntity.DrugID,
-                            ValStr4 = oEntity.DrugName.ToString(),
+                            ValInt3 = oEntity.HTypeID,
+                            ValStr3 = oEntity.HType.ToString(),
+                            ValInt4 = oEntity.LaboratoryID,
+                            ValStr4 = oEntity.LaboratoryName.ToString(),
+                            ValStr5 = oEntity.QtySRes.ToString("######"),
+                            ValInt5 = oEntity.QtySRes,
+                            ValStr6 = oEntity.QtySSeg.ToString("######"),
+                            ValInt6 = oEntity.QtySSeg,
+                            ValStr7 = oEntity.Note,
+                            ValStr8 = oEntity.QtyDisp.ToString("######"),
+                            ValInt8 = oEntity.QtyDisp,
+                            ValInt9 = oEntity.DrugID,
+                            ValStr9 = oEntity.DrugName.ToString(),
+                            ValInta = oEntity.CTypeID,
+                            ValStra = oEntity.CTypeName.ToString(),
+                            ValIntb = oEntity.STypeID,
+                            ValStrb = oEntity.STypeName.ToString(),
+                            ValIntc = oEntity.HTypeID,
+                            ValStrc = oEntity.HTypeName.ToString(),
+                            ValInt0 = oEntity.CTempID,
+                            ValStrd = oEntity.CTempName.ToString(),
+                            ValStre = oEntity.CTempNote.ToString(),
+                            ValStrf = oEntity.BarCode.ToString(),
+                            ValStrg = oEntity.Troquel.ToString(),
+                            ValStrh = oEntity.Gtin.ToString(),
                             ValLog0 = oEntity.SNTInf,
                             ValLog1 = oEntity.Serialized,
-                            ValLog2 = oEntity.Labelled,
-                            ValStr5 = oEntity.QtySRes.ToString().PadLeft(9, ' '),
-                            ValInt5 = oEntity.QtySRes,
-                            ValStr6 = oEntity.QtySSeg.ToString().PadLeft(9, ' '),
-                            ValInt6 = oEntity.QtySSeg,
-                            ValStr7 = oEntity.QtyDisp.ToString().PadLeft(9, ' '),
-                            ValInt7 = oEntity.QtyDisp
-                        });
+                            ValLog2 = oEntity.Labelled
+                        }); ; ;
                     }
                 }
                 catch (Exception exCmd)
@@ -239,42 +254,28 @@ namespace AppDRO
             {
                 #region Products
                 obj.ProductID = (int)oEntity.IdInt;
-                obj.ProductName = oEntity.ValStr3;
-                obj.Detail = oEntity.ValStr4;
-                obj.Units = oEntity.ValInt0;
-                obj.UTypeID = oEntity.ValIntc;
-                obj.UTypeName = oEntity.ValStrc;
-                obj.LaboratoryID = oEntity.ValInt6;
-                obj.LaboratoryName = oEntity.ValStr6;
-                obj.DrugID = oEntity.ValInt1;
-                obj.DrugName = oEntity.ValStr1;
-                obj.DosageID = oEntity.ValInt7;
-                obj.DosageName = oEntity.ValStr7;
-                obj.MUnitID = oEntity.ValInt8;
-                obj.MUnitName = oEntity.ValStr8;
-                obj.CTempID = oEntity.ValInt9;
-                obj.CTempName = oEntity.ValStr9;
-                obj.CTempNote = oEntity.ValStrh;
+                obj.ProductName = oEntity.ValStr1;
+                obj.Detail = oEntity.ValStr2;
+                obj.HTypeID = oEntity.ValInt3;
+                obj.Note = oEntity.ValStr3;
+                obj.LaboratoryID = oEntity.ValInt4;
+                obj.LaboratoryName = oEntity.ValStr4;
+                obj.DrugID = oEntity.ValInt9;
+                obj.DrugName = oEntity.ValStr9;
                 obj.CTypeID = oEntity.ValInta;
                 obj.CTypeName = oEntity.ValStra;
                 obj.STypeID = oEntity.ValIntb;
                 obj.STypeName = oEntity.ValStrb;
-                obj.Gtin = oEntity.ValStrd;
-                obj.BarCode = oEntity.ValStre;
-                obj.Troquel = oEntity.ValStrf;
-                obj.Certificate = oEntity.ValStrg;
-                obj.Power = oEntity.ValStri;
-                obj.DosageUnit = oEntity.ValStrj;
+                obj.CTempID = oEntity.ValInt0;
+                obj.CTempName = oEntity.ValStrd;
+                obj.CTempNote = oEntity.ValStre;
+                obj.BarCode = oEntity.ValStrf;
+                obj.Troquel = oEntity.ValStrg;
+                obj.Gtin = oEntity.ValStrh;
                 obj.SNTInf = oEntity.ValLog0;
                 obj.Serialized = oEntity.ValLog1;
                 obj.Labelled = oEntity.ValLog2;
-                obj.TempLack = oEntity.ValLog3;
-                obj.Fragile = oEntity.ValLog4;
-                obj.PDrugID = oEntity.ValInt5;
-
-                obj.BasePrice = (Decimal)512.80;
-                obj.Disc1 = (Decimal)20.30;
-                obj.Disc2 = (Decimal)10.00;
+                obj.QtyDisp = oEntity.ValInt9;
                 #endregion
                 if (AlternativeSearch)
                     DisplayMemberPath = "ValStr1";

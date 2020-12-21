@@ -1421,6 +1421,20 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(col17HeaderProperty); }
             set { SetValue(col17HeaderProperty, value); }
         }
+        public static DependencyProperty col18HeaderProperty =
+            DependencyProperty.Register("col18Header", typeof(string), typeof(dgComboVar), new PropertyMetadata(""));
+        public string col18Header
+        {
+            get { return (string)base.GetValue(col18HeaderProperty); }
+            set { SetValue(col18HeaderProperty, value); }
+        }
+        public static DependencyProperty col19HeaderProperty =
+            DependencyProperty.Register("col19Header", typeof(string), typeof(dgComboVar), new PropertyMetadata(""));
+        public string col19Header
+        {
+            get { return (string)base.GetValue(col19HeaderProperty); }
+            set { SetValue(col19HeaderProperty, value); }
+        }
         #endregion
 
         #region col2Header
@@ -1480,6 +1494,20 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(col27HeaderProperty); }
             set { SetValue(col27HeaderProperty, value); }
         }
+        public static DependencyProperty col28HeaderProperty =
+            DependencyProperty.Register("col28Header", typeof(string), typeof(dgComboVar), new PropertyMetadata(""));
+        public string col28Header
+        {
+            get { return (string)base.GetValue(col28HeaderProperty); }
+            set { SetValue(col28HeaderProperty, value); }
+        }
+        public static DependencyProperty col29HeaderProperty =
+            DependencyProperty.Register("col29Header", typeof(string), typeof(dgComboVar), new PropertyMetadata(""));
+        public string col29Header
+        {
+            get { return (string)base.GetValue(col29HeaderProperty); }
+            set { SetValue(col29HeaderProperty, value); }
+        }
         #endregion
 
         #region SetDropDownList
@@ -1493,6 +1521,8 @@ namespace Wpf256.CustomControls
             col5Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col15Width : col25Width;
             col6Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col16Width : col26Width;
             col7Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col17Width : col27Width;
+            col8Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col18Width : col28Width;
+            col9Width = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col19Width : col29Width;
         }
         #endregion
 
@@ -1511,6 +1541,8 @@ namespace Wpf256.CustomControls
                 ValStr5 = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col15Header.ToUpper() : col25Header.ToUpper(),
                 ValStr6 = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col16Header.ToUpper() : col26Header.ToUpper(),
                 ValStr7 = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col17Header.ToUpper() : col27Header.ToUpper(),
+                ValStr8 = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col18Header.ToUpper() : col28Header.ToUpper(),
+                ValStr9 = (!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch) ? col19Header.ToUpper() : col29Header.ToUpper(),
                 IsHeader = "true",
                 IsEnabled = false,
             });
@@ -1575,6 +1607,20 @@ namespace Wpf256.CustomControls
             get { return (double)base.GetValue(col7WidthProperty); }
             set { SetValue(col7WidthProperty, value); }
         }
+        public static DependencyProperty col8WidthProperty =
+            DependencyProperty.Register("col8Width", typeof(double), typeof(dgComboVar), new PropertyMetadata(0.0));
+        public double col8Width
+        {
+            get { return (double)base.GetValue(col8WidthProperty); }
+            set { SetValue(col8WidthProperty, value); }
+        }
+        public static DependencyProperty col9WidthProperty =
+            DependencyProperty.Register("col9Width", typeof(double), typeof(dgComboVar), new PropertyMetadata(0.0));
+        public double col9Width
+        {
+            get { return (double)base.GetValue(col9WidthProperty); }
+            set { SetValue(col9WidthProperty, value); }
+        }
         #endregion
 
         #region col1Width
@@ -1634,6 +1680,20 @@ namespace Wpf256.CustomControls
             get { return (double)base.GetValue(col17WidthProperty); }
             set { SetValue(col17WidthProperty, value); }
         }
+        public static DependencyProperty col18WidthProperty =
+            DependencyProperty.Register("col18Width", typeof(double), typeof(dgComboVar), new PropertyMetadata(0.0));
+        public double col18Width
+        {
+            get { return (double)base.GetValue(col18WidthProperty); }
+            set { SetValue(col18WidthProperty, value); }
+        }
+        public static DependencyProperty col19WidthProperty =
+            DependencyProperty.Register("col19Width", typeof(double), typeof(dgComboVar), new PropertyMetadata(0.0));
+        public double col19Width
+        {
+            get { return (double)base.GetValue(col19WidthProperty); }
+            set { SetValue(col19WidthProperty, value); }
+        }
         #endregion
 
         #region col2Width
@@ -1692,6 +1752,20 @@ namespace Wpf256.CustomControls
         {
             get { return (double)base.GetValue(col27WidthProperty); }
             set { SetValue(col27WidthProperty, value); }
+        }
+        public static DependencyProperty col28WidthProperty =
+            DependencyProperty.Register("col28Width", typeof(double), typeof(dgComboVar), new PropertyMetadata(0.0));
+        public double col28Width
+        {
+            get { return (double)base.GetValue(col28WidthProperty); }
+            set { SetValue(col28WidthProperty, value); }
+        }
+        public static DependencyProperty col29WidthProperty =
+            DependencyProperty.Register("col29Width", typeof(double), typeof(dgComboVar), new PropertyMetadata(0.0));
+        public double col29Width
+        {
+            get { return (double)base.GetValue(col29WidthProperty); }
+            set { SetValue(col29WidthProperty, value); }
         }
         #endregion
     }

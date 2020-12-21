@@ -23,9 +23,16 @@ namespace EdlDRO
         {
             get { return Name.Trim() + " " + Detail.Trim(); }
         }
-
+        public string BarCode { get; set; }
+        public string Troquel { get; set; }
+        public string Gtin { get; set; }
+        public int CTypeID { get; set; }
+        public string CTypeName { get; set; }
+        public int STypeID { get; set; }
+        public string STypeName { get; set; }
         public int HTypeID { get; set; }
-        public string SaleType
+        public string HTypeName { get; set; }
+        public string HType
         {
             get
             {
@@ -44,21 +51,43 @@ namespace EdlDRO
         }
 
         public int CTempID { get; set; }
-        public string CTempName
+        public string CTempName { get; set; }
+        public string CTempNote { get; set; }
+        public string Note
         {
             get
             {
-                string RetVal = "";
-                switch (HTypeID)
+                string Temp = "";
+                switch (CTempID)
                 {
                     case 2:
-                        RetVal = "F";
+                        Temp = "F";
                         break;
                     case 3:
-                        RetVal = "C";
+                        Temp = "C";
                         break;
                 }
-                return RetVal;
+                string Cont = "";
+                switch (CTypeID)
+                {
+                    case 2:
+                    case 3:
+                    case 4:
+                        Cont = "P";
+                        break;
+                    case 5:
+                    case 6:
+                    case 7:
+                        Cont = "E";
+                        break;
+                    case 8:
+                        Cont = "S";
+                        break;
+                    case 9:
+                        Cont = "V";
+                        break;
+                }
+                return Temp + Cont + (SNTInf ? "T" : "");
             }
         }
         public int QtySRes { get; set; }
@@ -1634,6 +1663,7 @@ namespace EdlDRO
         private int _utypeid;
         private string _utypename;
         private string _note;
+        private int _qtydisp;
         private int _rownum;
         public int EntityID
         {
@@ -1829,6 +1859,11 @@ namespace EdlDRO
         {
             get { return _note; }
             set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public int QtyDisp
+        {
+            get { return _qtydisp; }
+            set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
         }
         public int RowNum
         {

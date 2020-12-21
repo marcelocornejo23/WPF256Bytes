@@ -685,6 +685,8 @@
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
                                         <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>                                        
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Grid.Column="0" Text="{Binding ValStr0}" Width="{Binding ElementName=cbo, Path=col0Width}"/>
                                     <TextBlock Grid.Column="1" Text="{Binding ValStr1}" Width="{Binding ElementName=cbo, Path=col1Width}"/>
@@ -694,7 +696,9 @@
                                     <TextBlock Grid.Column="5" Text="{Binding ValStr5}" Width="{Binding ElementName=cbo, Path=col5Width}"/>
                                     <TextBlock Grid.Column="6" Text="{Binding ValStr6}" Width="{Binding ElementName=cbo, Path=col6Width}"/>
                                     <TextBlock Grid.Column="7" Text="{Binding ValStr7}" Width="{Binding ElementName=cbo, Path=col7Width}"/>
-                                    <TextBlock Grid.Column="8" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
+                                    <TextBlock Grid.Column="8" Text="{Binding ValStr8}" Width="{Binding ElementName=cbo, Path=col8Width}"/>
+                                    <TextBlock Grid.Column="9" Text="{Binding ValStr9}" Width="{Binding ElementName=cbo, Path=col9Width}"/>                                    
+                                    <TextBlock Grid.Column="10" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
                                 </Grid>
                             </ContentPresenter.Content>
                         </ContentPresenter>

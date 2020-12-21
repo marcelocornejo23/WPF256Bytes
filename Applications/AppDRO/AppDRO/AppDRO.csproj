@@ -131,6 +131,7 @@
     <Compile Include="CustomControls\Acreedores\cboPLaboratories.cs" />
     <Compile Include="CustomControls\Acreedores\cboPLogAgents.cs" />
     <Compile Include="CustomControls\AlfaBeta\cboDrugDosagePower.cs" />
+    <Compile Include="CustomControls\Compras\cboPProductsLab.cs" />
     <Compile Include="CustomControls\Ventas\cboSProdTenders.cs" />
     <Compile Include="CustomControls\Compras\cboCosts.cs" />
     <Compile Include="CustomControls\Compras\cboPPriceList.cs" />
@@ -155,7 +156,6 @@
     <Compile Include="CustomControls\Productos\cboProductsFul.cs" />
     <Compile Include="CustomControls\Productos\cboProductsInf.cs" />
     <Compile Include="CustomControls\Productos\cboProdSaleTypes.cs" />
-    <Compile Include="CustomControls\Compras\cboPProductsLab.cs" />
     <Compile Include="CustomControls\Stock\cboIngs.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboEventGroups.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboTransTypes.cs" />
