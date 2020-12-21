@@ -11,11 +11,11 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class dgCboDrugProducts : Wpf256.CustomControls.dgComboVar
+    public class dgCboSTenderDrugProducts : Wpf256.CustomControls.dgComboVar
     {
         #region RaiseValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(dgCboDrugProducts));
+            typeof(RoutedEventHandler), typeof(dgCboSTenderDrugProducts));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -258,11 +258,11 @@ namespace AppDRO
         }
         #endregion
     }
-    public class dgCboProductDrug : Wpf256.CustomControls.dgComboMul
+    public class dgCboSTenderProductDrug : Wpf256.CustomControls.dgComboMul
     {
         #region RaiseValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(dgCboProductDrug));
+            typeof(RoutedEventHandler), typeof(dgCboSTenderProductDrug));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -326,11 +326,11 @@ namespace AppDRO
         #endregion
     }
 
-    public class dgCboSProductsDrg : Wpf256.CustomControls.dgComboMul
+    public class dgCboSTenderProductsDrg : Wpf256.CustomControls.dgComboMul
     {
         #region RaiseValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(dgCboSProductsDrg));
+            typeof(RoutedEventHandler), typeof(dgCboSTenderProductsDrg));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }

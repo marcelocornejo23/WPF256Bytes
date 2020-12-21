@@ -1112,7 +1112,7 @@ namespace Wpf256.CustomControls
             //LO AGREGE PARA CBOWAREHOUSES Y CBOBATCHS
             //cuando encuentra un solo deposito nunca pasa por valuechanged
             //y no actualizaba el nombre del deposito
-            if (_oItems.Count == 1)
+            if (IsReadOnly & _oItems.Count == 1)
             {
                 GetPostSearch();
             }

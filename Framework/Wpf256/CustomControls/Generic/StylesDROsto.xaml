@@ -151,7 +151,7 @@
         <Setter Property="value3Path" Value="vtodate"/>
     </Style>
 
-    <Style x:Key="prodgProductStyle" TargetType="{x:Type cc:dgComboMul}" 
+    <Style x:Key="XXXprodgProductStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
@@ -168,6 +168,34 @@
         <Setter Property="col1Width" Value="200"/>
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="120"/>
+    </Style>
+
+    <Style x:Key="prodgProductStyle" TargetType="{x:Type cc:dgComboVar}" 
+        BasedOn="{StaticResource ComboVarGridStyle}">
+        <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
+        <Setter Property="cboAlternativeSecondSearch" Value="False"/>
+        <Setter Property="cboPostSearch" Value="True"/>
+        <Setter Property="ToolTip" Value="La Búsqueda Por Droga Puede Alternarse Por Producto Iniciando Con Un Asterisco"/>
+        <Setter Property="SelectedValue" Value="{Binding Path=EntityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="true"/>
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="DisplayMemberPath" Value="Name"/>
+        <Setter Property="cboParentName" Value=""/>
+        <Setter Property="col10Header" Value="codigo"/>
+        <Setter Property="col11Header" Value="monodroga"/>
+        <Setter Property="col10Width" Value="45"/>
+        <Setter Property="col11Width" Value="300"/>
+        <Setter Property="col22Header" Value="codigo"/>
+        <Setter Property="col23Header" Value="producto"/>
+        <Setter Property="col24Header" Value="presentacion"/>
+        <Setter Property="col25Header" Value="T"/>
+        <Setter Property="col26Header" Value="laboratorio"/>
+        <Setter Property="col22Width" Value="45"/>
+        <Setter Property="col23Width" Value="200"/>
+        <Setter Property="col24Width" Value="150"/>
+        <Setter Property="col25Width" Value="20"/>
+        <Setter Property="col26Width" Value="120"/>
     </Style>
 
     <Style x:Key="prodgBatchFullStyle" TargetType="{x:Type cc:dgComboMul}" 
