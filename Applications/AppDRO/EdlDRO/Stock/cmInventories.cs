@@ -20,15 +20,9 @@ namespace EdlDRO
         public int EventTypeID = 0;
         public string Doc = "IN";
 
-        private int _laboratoryid;
         private string _laboratoryname;
         private DateTime _docdate;
 
-        public int LaboratoryID
-        {
-            get { return _laboratoryid; }
-            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
-        }
         public string LaboratoryName
         {
             get { return _laboratoryname; }

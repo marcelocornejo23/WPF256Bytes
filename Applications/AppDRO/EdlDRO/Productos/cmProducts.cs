@@ -23,8 +23,47 @@ namespace EdlDRO
         {
             get { return Name.Trim() + " " + Detail.Trim(); }
         }
+
+        public int HTypeID { get; set; }
+        public string SaleType
+        {
+            get
+            {
+                string RetVal = "";
+                switch (HTypeID)
+                {
+                    case 2:
+                        RetVal = "H";
+                        break;
+                    case 3:
+                        RetVal = "I";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+
+        public int CTempID { get; set; }
+        public string CTempName
+        {
+            get
+            {
+                string RetVal = "";
+                switch (HTypeID)
+                {
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public int QtySRes { get; set; }
+        public int QtySSeg { get; set; }
         public int QtyDisp { get; set; }
-        public int DStoSeg { get; set; }
         public int ExpMinMonth { get; set; }
     }
     #endregion

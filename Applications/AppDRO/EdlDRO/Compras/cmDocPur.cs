@@ -19,9 +19,7 @@ namespace EdlDRO.Compras
         private string _provcode;
         private string _cityname;
         private int _suppsttid;
-        private int _laboratoryid;
         private string _laboratoryname;
-
         public int InvTypeID
         {
             get { return _invtypeid; }
@@ -94,16 +92,10 @@ namespace EdlDRO.Compras
             get { return _cityname; }
             set { _cityname = value; RaisePropertyChanged("CityName"); }
         }
-        public int LaboratoryID
-        {
-            get { return _laboratoryid; }
-            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
-        }
         public string LaboratoryName
         {
             get { return _laboratoryname; }
             set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
         }
-        public bool? LabFilter;
     }
 }

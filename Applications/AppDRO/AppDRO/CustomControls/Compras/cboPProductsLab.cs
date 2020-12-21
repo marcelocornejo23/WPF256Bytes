@@ -30,7 +30,7 @@ namespace AppDRO
             try
             {
                 EdlDRO.Compras.cmDocPur ent = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
-                int LaboratoryID = Edl256.Helper.ConvertToBool(ent.LabFilter) ? ent.LaboratoryID : 0;
+                int LaboratoryID = ent.LaboratoryID;
                 List<EdlDRO.cmProduct> oEntities = oBrl.GetProdsLab(LaboratoryID, SearchText, SearchByID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.cmProduct oEntity in SortedList)

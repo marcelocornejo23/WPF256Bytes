@@ -24,7 +24,9 @@ namespace AppDRO
                 {
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        List<EdlDRO.enProduct> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        int StockID = 0;
+                        int LaboratoryID = 0;
+                        List<EdlDRO.enProduct> oEntities = oBrl.GetList(StockID, LaboratoryID, val.SearchText, Wpf256.bcApplication._UserLog);
                         foreach (EdlDRO.enProduct oEntity in oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail))
                         {
                             val._oItems.Add(new Edl256.edComboBox()
@@ -103,54 +105,38 @@ namespace AppDRO
             {
                 #region Products
                 dgParent.cboAlternativeSearch = cboAlternativeSecondSearch ? true : false;
-                BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
+                BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
                 try
                 {
-                    List<EdlDRO.cmProduct> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                    EdlDRO.cmDroDocs ent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                    int StockID = ent.StockID == 0 ? 1 : ent.StockID;
+                    int LaboratoryID = ent.LaboratoryID;
+                    List<EdlDRO.enProduct> oEntities = oBrl.GetList(StockID, LaboratoryID, SearchText, Wpf256.bcApplication._UserLog);
                     var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                    foreach (EdlDRO.cmProduct oEntity in SortedList)
+                    foreach (EdlDRO.enProduct oEntity in SortedList)
                     {
                         _oItems.Add(new Edl256.edComboBox()
                         {
                             IdInt = oEntity.ProductID,
-                            IdStr = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
+                            IdStr = oEntity.ProductID.ToString(),
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
-                            ValInt0 = oEntity.Units,
-                            ValStr0 = oEntity.DrugName.ToString(),
-                            ValStr2 = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
-                            ValStr3 = oEntity.Name.ToString(),
-                            ValStr4 = oEntity.Detail.ToString(),
-                            ValStr5 = oEntity.SaleType,
-                            ValStr6 = oEntity.LaboratoryName.ToString(),
-                            ValInt6 = oEntity.LaboratoryID,
-                            ValInt1 = oEntity.DrugID,
-                            ValStr1 = oEntity.DrugName.ToString(),
-                            ValInt7 = oEntity.DosageID,
-                            ValStr7 = oEntity.DosageName,
-                            ValInt8 = oEntity.MUnitID,
-                            ValStr8 = oEntity.MUnitName,
-                            ValInt9 = oEntity.CTempID,
-                            ValStr9 = oEntity.CTempName,
-                            ValInta = oEntity.CTypeID,
-                            ValStra = oEntity.CTypeName,
-                            ValIntb = oEntity.STypeID,
-                            ValStrb = oEntity.STypeName,
-                            ValIntc = oEntity.UTypeID,
-                            ValStrc = oEntity.UTypeName,
-                            ValStrd = oEntity.Gtin,
-                            ValStre = oEntity.BarCode,
-                            ValStrf = oEntity.Troquel,
-                            ValStrg = oEntity.Certificate,
-                            ValStrh = oEntity.CTempNote,
-                            ValStri = oEntity.Power,
-                            ValStrj = oEntity.DosageUnit,
-                            ValLog0 = (bool)oEntity.SNTInf,
-                            ValLog1 = (bool)oEntity.Serialized,
-                            ValLog2 = (bool)oEntity.Labelled,
-                            ValLog3 = (bool)oEntity.TempLack,
-                            ValLog4 = (bool)oEntity.Fragile,
-                            ValInt5 = oEntity.PDrugID,
+                            ValStr0 = oEntity.ProductID.ToString(),
+                            ValStr1 = oEntity.Name.ToString(),
+                            ValStr2 = oEntity.Detail.ToString(),
+                            ValInt3 = oEntity.LaboratoryID,
+                            ValStr3 = oEntity.LaboratoryName.ToString(),
+                            ValInt4 = oEntity.DrugID,
+                            ValStr4 = oEntity.DrugName.ToString(),
+                            ValLog0 = oEntity.SNTInf,
+                            ValLog1 = oEntity.Serialized,
+                            ValLog2 = oEntity.Labelled,
+                            ValStr5 = oEntity.QtySRes.ToString().PadLeft(9, ' '),
+                            ValInt5 = oEntity.QtySRes,
+                            ValStr6 = oEntity.QtySSeg.ToString().PadLeft(9, ' '),
+                            ValInt6 = oEntity.QtySSeg,
+                            ValStr7 = oEntity.QtyDisp.ToString().PadLeft(9, ' '),
+                            ValInt7 = oEntity.QtyDisp
                         });
                     }
                 }
@@ -258,7 +244,6 @@ namespace AppDRO
                 obj.Units = oEntity.ValInt0;
                 obj.UTypeID = oEntity.ValIntc;
                 obj.UTypeName = oEntity.ValStrc;
-                //obj.SaleType = oEntity.ValStr5;
                 obj.LaboratoryID = oEntity.ValInt6;
                 obj.LaboratoryName = oEntity.ValStr6;
                 obj.DrugID = oEntity.ValInt1;
@@ -312,7 +297,9 @@ namespace AppDRO
             BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
             try
             {
-                List<EdlDRO.enProduct> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                int StockID = 0;
+                int LaboratoryID = 0;
+                List<EdlDRO.enProduct> oEntities = oBrl.GetList(StockID, LaboratoryID, SearchText, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {

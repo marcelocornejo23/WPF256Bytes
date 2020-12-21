@@ -48,7 +48,6 @@ namespace AppDRO
             {
                 EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.LabFilter = true;
                 def.DocTyp = "IC";
                 def.EventTypeID = 2;
                 def.StockID = 1;
@@ -67,7 +66,6 @@ namespace AppDRO
         {
             btnSearch.IsEnabled = false;
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            objDoc.LabFilter = true;
             SuppPayID.IsEnabled = false;
             bool SelItem = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)

@@ -192,7 +192,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboPProductsLab x:Name="cbo" dtgRowReset="True"
+                                        <dro:dgCboProducts x:Name="cbo" dtgRowReset="True"
                                             RaiseValueChanged="ProductID_RaiseValueChanged"
                                             Style="{DynamicResource prodgProductStyle}"/>
                                     </DataTemplate>

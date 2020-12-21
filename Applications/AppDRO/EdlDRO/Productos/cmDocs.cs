@@ -20,11 +20,17 @@ namespace EdlDRO
     public class cmDroDocs : Edl256.cmDocs
     {
         private int _stockid;
+        private int _laboratoryid;
         private DateTime _minexpdate = DateTime.ParseExact("20010101", "yyyyMMdd", null);
         public int StockID
         {
             get { return _stockid; }
             set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public int LaboratoryID
+        {
+            get { return _laboratoryid; }
+            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
         }
         public DateTime MinExpDate
         {

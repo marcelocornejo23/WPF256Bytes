@@ -56,7 +56,6 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            objDoc.LabFilter = true;
             bool SelItem = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {

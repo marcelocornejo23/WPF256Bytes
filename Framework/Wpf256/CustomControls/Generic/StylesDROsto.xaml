@@ -175,7 +175,7 @@
         <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
         <Setter Property="cboAlternativeSecondSearch" Value="False"/>
         <Setter Property="cboPostSearch" Value="True"/>
-        <Setter Property="ToolTip" Value="La Búsqueda Por Droga Puede Alternarse Por Producto Iniciando Con Un Asterisco"/>
+        <Setter Property="ToolTip" Value="La Búsqueda Por Droga Puede Alternarse Por Producto Iniciando Con Un Asterisco. Ingresando el Código, Troquel, Código de Barras o Gtin Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="SelectedValue" Value="{Binding Path=EntityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>

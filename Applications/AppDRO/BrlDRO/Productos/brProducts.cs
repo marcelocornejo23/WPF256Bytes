@@ -11,13 +11,13 @@ namespace BrlDRO
     public class brProducts
     {
         #region GetList
-        public List<EdlDRO.enProduct> GetList(string SearchText, bool SearchByID, string UserLog)
+        public List<EdlDRO.enProduct> GetList(int StockID, int LaboratoryID, string SearchText, string UserLog)
         {
             List<EdlDRO.enProduct> oEntities = new List<EdlDRO.enProduct>();
             try
             {
                 DalDRO.daProducts oDal = new DalDRO.daProducts();
-                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+                DataTable dt = oDal.GetList(StockID, LaboratoryID, SearchText, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enProduct oEntity = new EdlDRO.enProduct();
@@ -33,6 +33,9 @@ namespace BrlDRO
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
                     oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
+                    oEntity.QtySRes = Bdl256.fnHelper.ConvertToInt32(dr["QtySRes"]);
+                    oEntity.QtySSeg = Bdl256.fnHelper.ConvertToInt32(dr["QtySSeg"]);
+                    oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
                     oEntities.Add(oEntity);
                 }
             }

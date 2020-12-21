@@ -22,6 +22,8 @@ namespace EdlDRO.Compras
     #region cmPPricesList
     public class cmPPricesList : EdlDRO.Compras.cmDocPur
     {
+        public bool? LabFilter;
+
         public decimal TasIva;
         public decimal DiscDrog;
         private string _listnum;
