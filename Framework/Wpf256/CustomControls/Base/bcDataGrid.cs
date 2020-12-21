@@ -1245,42 +1245,50 @@ namespace Wpf256.CustomControls
         #region Expanded
         private void OnExpanded(object sender, RoutedEventArgs e)
         {
-            for (var vis = sender as Visual; vis != null; vis = VisualTreeHelper.GetParent(vis) as Visual)
-                if (vis is DataGridRow)
-                {
-                    var row = (DataGridRow)vis;
-
-                    // me aseguro que quede seleccionada la fila que se esta expandiendo
-                    DataGrid dtg = ItemsControl.ItemsControlFromItemContainer(row) as DataGrid;
-                    int index = row == null ? -1 : dtg.ItemContainerGenerator.
-                        IndexFromContainer(row);
-                    dtg.SelectedIndex = index;
-                    //
-
-                    Edl256.dgRow obj = (Edl256.dgRow)row.Item;
-                    if (obj.IsValid & String.IsNullOrWhiteSpace(obj.Error))
+            try
+            {
+                for (var vis = sender as Visual; vis != null; vis = VisualTreeHelper.GetParent(vis) as Visual)
+                    if (vis is DataGridRow)
                     {
-                        row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                        var row = (DataGridRow)vis;
+
+                        // me aseguro que quede seleccionada la fila que se esta expandiendo
+                        DataGrid dtg = ItemsControl.ItemsControlFromItemContainer(row) as DataGrid;
+                        int index = row == null ? -1 : dtg.ItemContainerGenerator.
+                            IndexFromContainer(row);
+                        dtg.SelectedIndex = index;
+                        //
+
+                        Edl256.dgRow obj = (Edl256.dgRow)row.Item;
+                        if (obj.IsValid & String.IsNullOrWhiteSpace(obj.Error))
+                        {
+                            row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                        }
+                        break;
                     }
-                    break;
-                }
+            }
+            catch { }
         }
         #endregion
 
         #region Collapsed
         private void OnCollapsed(object sender, RoutedEventArgs e)
         {
-            for (var vis = sender as Visual; vis != null; vis = VisualTreeHelper.GetParent(vis) as Visual)
-                if (vis is DataGridRow)
-                {
-                    var row = (DataGridRow)vis;
-                    Edl256.dgRow obj = (Edl256.dgRow)row.Item;
-                    if (obj.IsValid & String.IsNullOrWhiteSpace(obj.Error))
+            try
+            {
+                for (var vis = sender as Visual; vis != null; vis = VisualTreeHelper.GetParent(vis) as Visual)
+                    if (vis is DataGridRow)
                     {
-                        row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                        var row = (DataGridRow)vis;
+                        Edl256.dgRow obj = (Edl256.dgRow)row.Item;
+                        if (obj.IsValid & String.IsNullOrWhiteSpace(obj.Error))
+                        {
+                            row.DetailsVisibility = row.DetailsVisibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+                        }
+                        break;
                     }
-                    break;
-                }
+            }
+            catch { }
         }
         #endregion
     }
