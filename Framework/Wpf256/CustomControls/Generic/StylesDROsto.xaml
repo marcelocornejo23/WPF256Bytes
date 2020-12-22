@@ -153,6 +153,11 @@
 
     <Style x:Key="prodgProductStyle" TargetType="{x:Type cc:dgComboVar}" 
         BasedOn="{StaticResource ComboVarGridStyle}">
+        <Setter Property="ComboBox.ItemContainerStyle">
+            <Setter.Value>
+                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource ComboMarItemStyle}"/>
+            </Setter.Value>
+        </Setter>
         <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
         <Setter Property="cboAlternativeSecondSearch" Value="False"/>
         <Setter Property="cboPostSearch" Value="True"/>

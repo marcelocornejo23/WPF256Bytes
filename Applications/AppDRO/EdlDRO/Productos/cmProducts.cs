@@ -87,13 +87,20 @@ namespace EdlDRO
                         Cont = "V";
                         break;
                 }
-                return Temp + Cont + (SNTInf ? "T" : "");
+                return Temp + Cont;
             }
         }
         public int QtySRes { get; set; }
         public int QtySSeg { get; set; }
         public int QtyDisp { get; set; }
         public int ExpMinMonth { get; set; }
+        public string Flag
+        {
+            get
+            {
+                return CTempID > 1 ? "B" : "";
+            }
+        }
     }
     #endregion
 

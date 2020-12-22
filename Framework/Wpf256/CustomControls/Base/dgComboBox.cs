@@ -180,12 +180,16 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region Fields
+        private bool IsDoubleClickEnabled = true;
+        //se pone en falso si hago doble clik con drowopened=true para que se entienda
+        //que el doble click solo se uso para seleccionar un item del combo y no para
+        //borrar el renglon
         public bool AlternativeSearch;
         private KeyEventArgs eKey;
         private Key LastKey;
         public int contador;
         protected bool ExecSelectionChanged = true;
-        private bool InSerching = false;
+        private bool InSearching = false;
         public cnChildForm ucParent;
         public int dgParentSelectedIndex;
         public Edl256.edComboBox oEntity;
@@ -554,7 +558,7 @@ namespace Wpf256.CustomControls
         #region OnGotFocus
         private void OnGotFocus(object sender, RoutedEventArgs e)
         {
-            InSerching = false;
+            InSearching = false;
             GetValueDisplayPath();
             IsDropDownOpen = false;
             if (ucParent == null)
@@ -772,7 +776,7 @@ namespace Wpf256.CustomControls
                                 if (e.Key != System.Windows.Input.Key.Down & e.Key != System.Windows.Input.Key.Up)
                                     IsDropDownOpen = false;
                             }
-                            if ((e.Key == System.Windows.Input.Key.Enter & SearchByNumeric) || (((!InSerching & Text.ToString().Trim().Length >= cboMinLengthToSearch) || Text.ToString().Trim().Length == cboMinLengthToSearch) & HumanKeyPress & !SearchByNumeric))
+                            if ((e.Key == System.Windows.Input.Key.Enter & SearchByNumeric) || (((!InSearching & Text.ToString().Trim().Length >= cboMinLengthToSearch) || Text.ToString().Trim().Length == cboMinLengthToSearch) & HumanKeyPress & !SearchByNumeric))
                             {
                                 int lengthText = Text.ToString().Trim().Length;
                                 int lengthPreviewSearch = TextEnterSearch.Length;
@@ -993,6 +997,7 @@ namespace Wpf256.CustomControls
         /// <param name="e"></param>
         private void OnDropDownOpened(object sender, EventArgs e)
         {
+            IsDoubleClickEnabled = false;
             IsDropDownOpened = true;
             ControlsHelper.SendKey(Key.Right);
         }
@@ -1042,7 +1047,9 @@ namespace Wpf256.CustomControls
         #region OnMouseDoubleClick
         private void OnMouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            if (!IsReadOnly)
+            if (String.IsNullOrEmpty(Text))
+                IsDoubleClickEnabled = true;
+            if (!IsDropDownOpened & !IsReadOnly & IsDoubleClickEnabled)
             {
                 if (dtgRowReset)
                 {
@@ -1108,6 +1115,7 @@ namespace Wpf256.CustomControls
         #region ExecGetList
         private void ExecGetList()
         {
+            IsDoubleClickEnabled = true;
             GetList();
             //LO AGREGE PARA CBOWAREHOUSES Y CBOBATCHS
             //cuando encuentra un solo deposito nunca pasa por valuechanged
@@ -1118,7 +1126,7 @@ namespace Wpf256.CustomControls
             }
             //////////////////////////////////
             ExcludeItems();
-            InSerching = _oItems.Count > 0 ? true : false;
+            InSearching = _oItems.Count > 0 ? true : false;
         }
         #endregion
 
@@ -1189,7 +1197,7 @@ namespace Wpf256.CustomControls
                 LoadItems(_oItems, false);
                 IsDropDownOpen = true;
             }
-            InSerching = _oItems.Count > 0 ? true : false;
+            InSearching = _oItems.Count > 0 ? true : false;
             ExecSelectionChanged = true;
         }
         #endregion

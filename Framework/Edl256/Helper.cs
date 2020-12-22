@@ -559,6 +559,11 @@ namespace Edl256
                 return (false);
         }
         #endregion
+
+        public static string Right(string input, int count)
+        {
+            return input.Substring(Math.Max(input.Length - count, 0), Math.Min(count, input.Length));
+        }
     }
 
     public class InpcHelper

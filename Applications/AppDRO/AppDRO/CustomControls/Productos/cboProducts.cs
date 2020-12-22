@@ -128,12 +128,12 @@ namespace AppDRO
                             ValStr3 = oEntity.HType.ToString(),
                             ValInt4 = oEntity.LaboratoryID,
                             ValStr4 = oEntity.LaboratoryName.ToString(),
-                            ValStr5 = oEntity.QtySRes.ToString("######"),
+                            ValStr5 = Wpf256.BaseHelper.LSpace(oEntity.QtySRes.ToString("######"),6),
                             ValInt5 = oEntity.QtySRes,
-                            ValStr6 = oEntity.QtySSeg.ToString("######"),
+                            ValStr6 = Wpf256.BaseHelper.LSpace(oEntity.QtySSeg.ToString("######"),6),
                             ValInt6 = oEntity.QtySSeg,
                             ValStr7 = oEntity.Note,
-                            ValStr8 = oEntity.QtyDisp.ToString("######"),
+                            ValStr8 = Wpf256.BaseHelper.LSpace(oEntity.QtyDisp.ToString("######"),6),
                             ValInt8 = oEntity.QtyDisp,
                             ValInt9 = oEntity.DrugID,
                             ValStr9 = oEntity.DrugName.ToString(),
@@ -151,7 +151,8 @@ namespace AppDRO
                             ValStrh = oEntity.Gtin.ToString(),
                             ValLog0 = oEntity.SNTInf,
                             ValLog1 = oEntity.Serialized,
-                            ValLog2 = oEntity.Labelled
+                            ValLog2 = oEntity.Labelled,
+                            Flag = oEntity.Flag.ToString()
                         }); ; ;
                     }
                 }
