@@ -1661,8 +1661,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgProdPreDetail
-    public class dgProdPreDetail : dgProductDetail
+    #region dgProdFulDetail
+    public class dgProdFulDetail : dgProdStoDetail
     {
         #region Precio
         private int _decprice = 2;
@@ -1724,94 +1724,6 @@ namespace EdlDRO
             }
         }
         public virtual void UpdTotPrice() { }
-        #endregion
-    }
-    #endregion
-
-    #region dgProdFulDetail
-    public class dgProdFulDetail : dgProdPreDetail
-    {
-
-        #region Lote
-        public bool AddNewBatch;
-        private int _batchid;
-        private string _batch = "";
-        private DateTime _vtodate;
-        public int BatchID
-        {
-            get { return _batchid; }
-            set
-            {
-                _batchid = value;
-                RaisePropertyChanged("BatchID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public string Batch
-        {
-            get { return _batch; }
-            set
-            {
-                _batch = value;
-                RaisePropertyChanged("Batch");
-                RaisePropertyChanged("BatchLength");
-                RaisePropertyChanged("LabelGS1");
-            }
-        }
-        public int BatchLength
-        {
-            get
-            {
-                int RetVal = 0;
-                if (!String.IsNullOrEmpty(_batch))
-                {
-                    RetVal = _batch.Length;
-                }
-                return RetVal;
-            }
-        }
-        public DateTime VtoDate
-        {
-            get { return _vtodate; }
-            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
-        }
-        #endregion
-
-        #region Stock
-        private int _stockid;
-        private string _stockname;
-        private int _warehid;
-        private string _warehname;
-        public int StockID
-        {
-            get { return _stockid; }
-            set { _stockid = value; RaisePropertyChanged("StockID"); }
-        }
-        public string StockName
-        {
-            get { return _stockname; }
-            set { _stockname = value; RaisePropertyChanged("StockName"); }
-        }
-        public int WarehID
-        {
-            get { return _warehid; }
-            set { _warehid = value; RaisePropertyChanged("WarehID"); }
-        }
-        public string WarehName
-        {
-            get { return _warehname; }
-            set { _warehname = value; RaisePropertyChanged("WarehName"); }
-        }
-        #endregion
-
-        #region UpdateBarcode
-        public override void UpdateBarCode()
-        {
-            RaisePropertyChanged("Label");
-            RaisePropertyChanged("LabelGS1");
-            RaisePropertyChanged("TraceGS1");
-            RaisePropertyChanged("FlagLabel");
-        }
         #endregion
 
         #region Serie
