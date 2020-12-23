@@ -600,7 +600,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgWorkOrderProduct
-    public class dgWorkOrderProduct : EdlDRO.dgProdFulDetail
+    public class dgWorkOrderProduct : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
         private bool _approvedpro;

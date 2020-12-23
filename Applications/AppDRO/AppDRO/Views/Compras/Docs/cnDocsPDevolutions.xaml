@@ -194,8 +194,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboProductsFul x:Name="cbo" 
-                                            Style="{DynamicResource prodgProductFullStyle}"/>
+                                        <dro:dgCboProductsSer x:Name="cbo" 
+                                            Style="{DynamicResource prodgProductSerStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

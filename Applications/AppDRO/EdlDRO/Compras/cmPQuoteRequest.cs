@@ -124,7 +124,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region dgQuoteRequestDetail
-    public class dgQuoteRequestDetail : EdlDRO.dgProdInfDetail
+    public class dgQuoteRequestDetail : EdlDRO.dgProdPreDetail
     {
         private int _qtyord;
         private int _qtycot;

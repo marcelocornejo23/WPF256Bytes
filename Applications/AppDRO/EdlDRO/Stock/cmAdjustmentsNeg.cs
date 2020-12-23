@@ -41,7 +41,7 @@ namespace EdlDRO
     #endregion
 
     #region dgAdjustmentNegDetail
-    public class dgAdjustmentNegDetail : EdlDRO.dgProdFulDetail
+    public class dgAdjustmentNegDetail : EdlDRO.dgProdSerDetail
     {
         private int _qtyneg;
         private int _qtypos;

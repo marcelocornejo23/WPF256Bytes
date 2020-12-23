@@ -194,7 +194,7 @@ namespace EdlDRO
     #endregion
 
     #region dgDestructionDetail
-    public class dgDestructionDetail : EdlDRO.dgProdFulDetail
+    public class dgDestructionDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
 

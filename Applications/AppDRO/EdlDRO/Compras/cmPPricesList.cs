@@ -188,7 +188,6 @@ namespace EdlDRO.Compras
         private decimal _priceunlci;
         private decimal _iva;
         private decimal _impint;
-        private string _note;
         private string _datadic;
         private string _datvar1;
         private string _datvar2;
@@ -347,11 +346,6 @@ namespace EdlDRO.Compras
         {
             get { return _impint; }
             set { _impint = value; RaisePropertyChanged("ImpInt"); }
-        }
-        public string Note
-        {
-            get { return _note; }
-            set { _note = value; RaisePropertyChanged("Note"); }
         }
         public string DatAdic
         {

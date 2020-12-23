@@ -7,19 +7,19 @@ using System.Data.SqlClient;
 
 namespace BrlDRO
 {
-    public class brProductsFul
+    public class brProductsSer
     {
         #region GetList
-        public List<EdlDRO.dgProdFulDetail> GetList(string SearchText, bool SearchByID, int SearchSource, int StockID, string UserLog)
+        public List<EdlDRO.dgProdSerDetail> GetList(string SearchText, bool SearchByID, int SearchSource, int StockID, string UserLog)
         {
-            List<EdlDRO.dgProdFulDetail> oEntities = new List<EdlDRO.dgProdFulDetail>();
+            List<EdlDRO.dgProdSerDetail> oEntities = new List<EdlDRO.dgProdSerDetail>();
             try
             {
-                DalDRO.daProductsFul oDal = new DalDRO.daProductsFul();
+                DalDRO.daProductsSer oDal = new DalDRO.daProductsSer();
                 DataTable dt = oDal.GetList(SearchText, SearchByID, SearchSource, StockID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.dgProdFulDetail oEntity = new EdlDRO.dgProdFulDetail();
+                    EdlDRO.dgProdSerDetail oEntity = new EdlDRO.dgProdSerDetail();
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.LabelPack = dr["LabelPack"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);

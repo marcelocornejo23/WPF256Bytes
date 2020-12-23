@@ -40,7 +40,7 @@ namespace EdlDRO
     #endregion
 
     #region dgTransfersDetail
-    public class dgTransfersDetail : EdlDRO.dgProdFulDetail
+    public class dgTransfersDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
 

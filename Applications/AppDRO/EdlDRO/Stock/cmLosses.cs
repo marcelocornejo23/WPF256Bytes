@@ -40,7 +40,7 @@ namespace EdlDRO
     #endregion
 
     #region dgLossesDetail
-    public class dgLossesDetail : EdlDRO.dgProdFulDetail
+    public class dgLossesDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
 

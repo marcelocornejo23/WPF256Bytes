@@ -46,7 +46,7 @@ namespace EdlDRO
     #endregion
 
     #region dgDesOrdersDetail
-    public class dgDesOrdersDetail : EdlDRO.dgProdFulDetail
+    public class dgDesOrdersDetail : EdlDRO.dgProdSerDetail
     {
         private int _qtyret;
         private int _qtydes;

@@ -153,7 +153,7 @@
     <Compile Include="CustomControls\Trazabilidad\cboAnmat.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboErpProdSerials.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboSNTDocs.cs" />
-    <Compile Include="CustomControls\Productos\cboProductsFul.cs" />
+    <Compile Include="CustomControls\Productos\cboProductsSer.cs" />
     <Compile Include="CustomControls\Productos\cboProductsInf.cs" />
     <Compile Include="CustomControls\Productos\cboProdSaleTypes.cs" />
     <Compile Include="CustomControls\Stock\cboIngs.cs" />

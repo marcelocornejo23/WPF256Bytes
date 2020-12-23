@@ -1,33 +1,33 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetProductsFul]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetProductsFul]
+	OBJECT_ID(N'[pro].[uspGetProductsSer]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [pro].[uspGetProductsSer]
 GO
 
-Create Or Alter Procedure [pro].[uspGetProductsFul]
+Create Or Alter Procedure [pro].[uspGetProductsSer]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@SearchSource tinyint,@StockID int,
 		@UserLog varchar(20)
 	)
 As
---exec [pro].[uspGetProductsFul] '671',0,1,1,'marcelo'
---exec [pro].[uspGetProductsFul] '7793742009594',0,1,1,'marcelo'
---exec [pro].[uspGetProductsFul] '07790375000578',0,1,1,'marcelo'
---exec [pro].[uspGetProductsFul] 'L',0,1,1,'marcelo'
---exec [pro].[uspGetProductsFul] '644068',0,1,1,'marcelo'
+--exec [pro].[uspGetProductsSer] '671',0,1,1,'marcelo'
+--exec [pro].[uspGetProductsSer] '7793742009594',0,1,1,'marcelo'
+--exec [pro].[uspGetProductsSer] '07790375000578',0,1,1,'marcelo'
+--exec [pro].[uspGetProductsSer] 'L',0,1,1,'marcelo'
+--exec [pro].[uspGetProductsSer] '644068',0,1,1,'marcelo'
 
---Exec [pro].[uspGetProductsFul] '01077953830004352109227282',0,2,1,'marcelo'
---Exec [pro].[uspGetProductsFul] '0107790375000097171807101116071110BPUK21BPUK001634',0,2,1,'marcelo'
---Exec [pro].[uspGetProductsFul] '0664172648',0,2,1,'marcelo'
---Exec [pro].[uspGetProductsFul] '100051045',1,2,1,'marcelo'
+--Exec [pro].[uspGetProductsSer] '01077953830004352109227282',0,2,1,'marcelo'
+--Exec [pro].[uspGetProductsSer] '0107790375000097171807101116071110BPUK21BPUK001634',0,2,1,'marcelo'
+--Exec [pro].[uspGetProductsSer] '0664172648',0,2,1,'marcelo'
+--Exec [pro].[uspGetProductsSer] '100051045',1,2,1,'marcelo'
 
---exec [pro].[uspGetProductsFul] '671',0,0,1,'marcelo'
---exec [pro].[uspGetProductsFul] '7793742009594',0,0,1,'marcelo'
---exec [pro].[uspGetProductsFul] 'L',0,0,1,'marcelo'
---exec [pro].[uspGetProductsFul] '644068',0,0,1,'marcelo'
+--exec [pro].[uspGetProductsSer] '671',0,0,1,'marcelo'
+--exec [pro].[uspGetProductsSer] '7793742009594',0,0,1,'marcelo'
+--exec [pro].[uspGetProductsSer] 'L',0,0,1,'marcelo'
+--exec [pro].[uspGetProductsSer] '644068',0,0,1,'marcelo'
 
---Exec [pro].[uspGetProductsFul] '01077953830004352109227282',0,0,1,'marcelo'
---Exec [pro].[uspGetProductsFul] '0107790375000097171807101116071110BPUK21BPUK001634',0,0,1,'marcelo'
+--Exec [pro].[uspGetProductsSer] '01077953830004352109227282',0,0,1,'marcelo'
+--Exec [pro].[uspGetProductsSer] '0107790375000097171807101116071110BPUK21BPUK001634',0,0,1,'marcelo'
 
 Begin
 	Begin Try

@@ -8,7 +8,7 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
-    public class daProductsFul 
+    public class daProductsSer 
     {
         #region GetList
         public DataTable GetList(string SearchText, bool SearchByID, int SearchSource, int StockID, string UserLog)
@@ -17,7 +17,7 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pro].[uspGetProductsFul]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pro].[uspGetProductsSer]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;

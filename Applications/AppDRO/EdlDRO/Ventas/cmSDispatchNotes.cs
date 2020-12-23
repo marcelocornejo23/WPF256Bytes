@@ -186,7 +186,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgDispatchNoteDetail
-    public class dgDispatchNoteDetail : EdlDRO.dgProdFulDetail
+    public class dgDispatchNoteDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
         private bool _fixprice;

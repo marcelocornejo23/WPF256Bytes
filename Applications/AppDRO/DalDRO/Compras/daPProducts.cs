@@ -96,16 +96,16 @@ namespace DalDRO.Compras
         }
         #endregion
 
-        #region GetProdPriceStock
-        public DataTable GetProdPriceStock(int ProductID,
-            int EntityID, int FacTypeID, int FacItemID, int DesID,
-            int StockID, string ExpDate, string UserLog)
+        #region GetProductPrice
+        public DataTable GetProductPrice(int ProductID,
+            int EntityID, int FacTypeID, int FacItemID, 
+            int DesID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetProdPriceStock]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductPrice]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
@@ -113,8 +113,6 @@ namespace DalDRO.Compras
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
                 oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
-                oCmd.Parameters.Add("StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@ExpDate", SqlDbType.VarChar).Value = ExpDate;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

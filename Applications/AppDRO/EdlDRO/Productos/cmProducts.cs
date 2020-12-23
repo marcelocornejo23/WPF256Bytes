@@ -1062,7 +1062,7 @@ namespace EdlDRO
     #region dgProductDetail
     public class dgProductDetail : Edl256.dgDocDetail
     {
-        #region Producto
+        #region Fields
         private int _productid;
         private bool _active;
         private string _productname;
@@ -1083,6 +1083,14 @@ namespace EdlDRO
         private int _drugid;
         private string _drugname;
         private int _expminmonth;
+        private int _ctypeid;
+        private string _ctypename;
+        private int _stypeid;
+        private string _stypename;
+        private string _note;
+        private int _qtydisp;
+        private string _expdate = "";
+        #endregion
 
         #region Validation Unique
         public virtual void UpdateProductID() { }
@@ -1105,6 +1113,8 @@ namespace EdlDRO
             }
         }
         #endregion
+
+        #region Properties
         public bool Active
         {
             get { return _active; }
@@ -1310,6 +1320,87 @@ namespace EdlDRO
             get { return _expminmonth; }
             set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
         }
+        public int CTypeID
+        {
+            get { return _ctypeid; }
+            set { _ctypeid = value; RaisePropertyChanged("CTypeID"); }
+        }
+        public string CTypeName
+        {
+            get { return _ctypename; }
+            set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
+        }
+        public string PscLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 2:
+                        RetVal = "II";
+                        break;
+                    case 3:
+                        RetVal = "III";
+                        break;
+                    case 4:
+                        RetVal = "IV";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string EstLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 5:
+                        RetVal = "I";
+                        break;
+                    case 6:
+                        RetVal = "II";
+                        break;
+                    case 7:
+                        RetVal = "III";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public int STypeID
+        {
+            get { return _stypeid; }
+            set
+            {
+                _stypeid = value;
+                RaisePropertyChanged("STypeID");
+                RaisePropertyChanged("PscLet");
+                RaisePropertyChanged("EstLet");
+            }
+        }
+        public string STypeName
+        {
+            get { return _stypename; }
+            set { _stypename = value; RaisePropertyChanged("STypeName"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public int QtyDisp
+        {
+            get { return _qtydisp; }
+            set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
+        }
+        public string ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
         #endregion
     }
     #endregion
@@ -1322,7 +1413,6 @@ namespace EdlDRO
         private int _batchid;
         private string _batch = "";
         private DateTime _vtodate;
-        private string _expdate = "";
         public int BatchID
         {
             get { return _batchid; }
@@ -1361,11 +1451,6 @@ namespace EdlDRO
             get { return _vtodate; }
             set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
         }
-        public string ExpDate
-        {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
-        }
         #endregion
 
         #region Stock
@@ -1373,7 +1458,6 @@ namespace EdlDRO
         private string _stockname;
         private int _warehid;
         private string _warehname;
-        private int _qtydisp;
         public int StockID
         {
             get { return _stockid; }
@@ -1394,17 +1478,12 @@ namespace EdlDRO
             get { return _warehname; }
             set { _warehname = value; RaisePropertyChanged("WarehName"); }
         }
-        public int QtyDisp
-        {
-            get { return _qtydisp; }
-            set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
-        }
         #endregion
     }
     #endregion
 
-    #region dgProdFulDetail
-    public class dgProdFulDetail : dgProdStoDetail
+    #region dgProdSerDetail
+    public class dgProdSerDetail : dgProdStoDetail
     {
         #region UpdateBarcode
         public override void UpdateBarCode()
@@ -1579,6 +1658,25 @@ namespace EdlDRO
             }
         }
         #endregion
+    }
+    #endregion
+
+    #region dgProdPreDetail
+    public class dgProdPreDetail : dgProductDetail
+    {
+        private decimal _baseprice;
+        public decimal BasePrice
+        {
+            get { return _baseprice; }
+            set
+            {
+                _baseprice = value;
+                RaisePropertyChanged("BasePrice");
+                //RaisePropertyChanged("UnitPrice");
+                //RaisePropertyChanged("UnidPrice");
+                //UpdTotPrice();
+            }
+        }
 
         #region Precio
         private int _decprice = 2;
@@ -1644,6 +1742,258 @@ namespace EdlDRO
     }
     #endregion
 
+    #region dgProdFulDetail
+    public class dgProdFulDetail : dgProdPreDetail
+    {
+
+        #region Lote
+        public bool AddNewBatch;
+        private int _batchid;
+        private string _batch = "";
+        private DateTime _vtodate;
+        public int BatchID
+        {
+            get { return _batchid; }
+            set
+            {
+                _batchid = value;
+                RaisePropertyChanged("BatchID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string Batch
+        {
+            get { return _batch; }
+            set
+            {
+                _batch = value;
+                RaisePropertyChanged("Batch");
+                RaisePropertyChanged("BatchLength");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int BatchLength
+        {
+            get
+            {
+                int RetVal = 0;
+                if (!String.IsNullOrEmpty(_batch))
+                {
+                    RetVal = _batch.Length;
+                }
+                return RetVal;
+            }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+        }
+        #endregion
+
+        #region Stock
+        private int _stockid;
+        private string _stockname;
+        private int _warehid;
+        private string _warehname;
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public string StockName
+        {
+            get { return _stockname; }
+            set { _stockname = value; RaisePropertyChanged("StockName"); }
+        }
+        public int WarehID
+        {
+            get { return _warehid; }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
+        }
+        public string WarehName
+        {
+            get { return _warehname; }
+            set { _warehname = value; RaisePropertyChanged("WarehName"); }
+        }
+        #endregion
+
+        #region UpdateBarcode
+        public override void UpdateBarCode()
+        {
+            RaisePropertyChanged("Label");
+            RaisePropertyChanged("LabelGS1");
+            RaisePropertyChanged("TraceGS1");
+            RaisePropertyChanged("FlagLabel");
+        }
+        #endregion
+
+        #region Serie
+        private int _serialid;
+        private string _tracecode;
+        private string _labelcode;
+        private Int64 _transnum;
+        private int _serielength;
+        private int _unititem;
+        public int SerialID
+        {
+            get { return _serialid; }
+            set
+            {
+                _serialid = value;
+                RaisePropertyChanged("SerialID");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("LabelGS1");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("FlagLabel");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int SerieLength
+        {
+            get { return _serielength; }
+            set
+            {
+                _serielength = value;
+                RaisePropertyChanged("SerieLength");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int UnitItem
+        {
+            get { return _unititem; }
+            set { _unititem = value; RaisePropertyChanged("UnitItem"); }
+        }
+        public string TraceCode
+        {
+            get { return _tracecode; }
+            set
+            {
+                _tracecode = value;
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set
+            {
+                _labelcode = value;
+                RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("Label");
+            }
+        }
+
+        public string Label
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = _labelpack;
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = _labelcode;
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+
+        public string TraceGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_tracecode);
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+        public string LabelGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+
+        public int FlagLabel
+        {
+            get
+            {
+                int RetVal = 0;
+                if (PackID != 0)
+                    RetVal = 3;
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = 2;
+                    else
+                        RetVal = BarCode != "" ? 1 : 0;
+                }
+                return RetVal;
+            }
+        }
+        public Int64 TransNum
+        {
+            get { return _transnum; }
+            set { _transnum = value; RaisePropertyChanged("TransNum"); }
+        }
+        #endregion
+
+        #region Pack
+        private int _packid;
+        private string _labelpack;
+        public int PackID
+        {
+            get { return _packid; }
+            set
+            {
+                _packid = value;
+                RaisePropertyChanged("PackID");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("LabelGS1");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("FlagLabel");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string LabelPack
+        {
+            get { return _labelpack; }
+            set
+            {
+                _labelpack = value;
+                RaisePropertyChanged("LabelPack");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        #endregion
+    }
+    #endregion
+
     #region dgProdInfDetail
     public class dgProdInfDetail : dgProductDetail
     {
@@ -1653,7 +2003,6 @@ namespace EdlDRO
         #region Producto
         private int _entityid;
         private int _units;
-        private string _expdate="";
         private bool _templack;
         private bool _fragile;
         private int _dosageid;
@@ -1663,14 +2012,8 @@ namespace EdlDRO
         private int _munitid;
         private string _munitname;
         private int _pdrugid;
-        private int _ctypeid;
-        private string _ctypename;
-        private int _stypeid;
-        private string _stypename;
         private int _utypeid;
         private string _utypename;
-        private string _note;
-        private int _qtydisp;
         private int _rownum;
         public int EntityID
         {
@@ -1701,11 +2044,6 @@ namespace EdlDRO
                 if (!string.IsNullOrEmpty(_dosageunit)) retval = retval + " " + _dosageunit.TrimEnd();
                 return retval;
             }
-        }
-        public string ExpDate
-        {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
         }
         public bool TempLack
         {
@@ -1785,73 +2123,6 @@ namespace EdlDRO
                 RaisePropertyChanged("PDrugID");
             }
         }
-        public int CTypeID
-        {
-            get { return _ctypeid; }
-            set { _ctypeid = value; RaisePropertyChanged("CTypeID"); }
-        }
-        public string CTypeName
-        {
-            get { return _ctypename; }
-            set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
-        }
-        public string PscLet
-        {
-            get
-            {
-                string RetVal = "";
-                switch (_ctypeid)
-                {
-                    case 2:
-                        RetVal = "II";
-                        break;
-                    case 3:
-                        RetVal = "III";
-                        break;
-                    case 4:
-                        RetVal = "IV";
-                        break;
-                }
-                return RetVal;
-            }
-        }
-        public string EstLet
-        {
-            get
-            {
-                string RetVal = "";
-                switch (_ctypeid)
-                {
-                    case 5:
-                        RetVal = "I";
-                        break;
-                    case 6:
-                        RetVal = "II";
-                        break;
-                    case 7:
-                        RetVal = "III";
-                        break;
-                }
-                return RetVal;
-            }
-        }
-        public int STypeID
-        {
-            get { return _stypeid; }
-            set
-            {
-                _stypeid = value;
-                RaisePropertyChanged("STypeID");
-                RaisePropertyChanged("PscLet");
-                RaisePropertyChanged("EstLet");
-            }
-        }
-        public string STypeName
-        {
-            get { return _stypename; }
-            set { _stypename = value; RaisePropertyChanged("STypeName"); }
-        }
-
         public int UTypeID
         {
             get { return _utypeid; }
@@ -1861,16 +2132,6 @@ namespace EdlDRO
         {
             get { return _utypename; }
             set { _utypename = value; RaisePropertyChanged("UTypeName"); }
-        }
-        public string Note
-        {
-            get { return _note; }
-            set { _note = value; RaisePropertyChanged("Note"); }
-        }
-        public int QtyDisp
-        {
-            get { return _qtydisp; }
-            set { _qtydisp = value; RaisePropertyChanged("QtyDisp"); }
         }
         public int RowNum
         {

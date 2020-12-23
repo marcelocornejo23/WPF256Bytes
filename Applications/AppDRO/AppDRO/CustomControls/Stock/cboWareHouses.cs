@@ -61,7 +61,7 @@ namespace AppDRO
         public override void GetList()
         {
             EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
-            EdlDRO.dgProdFulDetail obj = (EdlDRO.dgProdFulDetail)dgParent.Items[dgParent.SelectedIndex];
+            EdlDRO.dgProdSerDetail obj = (EdlDRO.dgProdSerDetail)dgParent.Items[dgParent.SelectedIndex];
             BrlDRO.brWarehouses oBrl = new BrlDRO.brWarehouses();
             try
             {

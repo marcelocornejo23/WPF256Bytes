@@ -258,7 +258,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgOrderDetail
-    public class dgOrderDetail : EdlDRO.dgProdInfDetail
+    public class dgOrderDetail : EdlDRO.dgProdPreDetail
     {
         private int _qtyord;
         private int _qtyres;
@@ -372,29 +372,29 @@ namespace EdlDRO.Ventas
         public override string CheckColumns(string ColumnName)
         {
             string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "DrugID":
-                    if (DrugID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE SELECCIONAR LA DROGA";
-                    break;
-                case "Power":
-                    if (Power == "" & QtyOrd > 0)
-                        ErrorMsg = "DEBE ESPECIFICAR LA POTENCIA";
-                    break;
-                case "MUnitID":
-                    if (MUnitID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE ESPECIFICAR LA UNIDAD DE MEDIDA";
-                    break;
-                case "DosageID":
-                    if (DosageID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE SELECCIONAR LA FORMA FARAMCEUTICA";
-                    break;
-                    //case "QtyOrd":
-                    //    if (QtyOrd <= 0)
-                    //        ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
-                    //    break;
-            }
+            //switch (ColumnName)
+            //{
+            //    case "DrugID":
+            //        if (DrugID == 0 & QtyOrd > 0)
+            //            ErrorMsg = "DEBE SELECCIONAR LA DROGA";
+            //        break;
+            //    case "Power":
+            //        if (Power == "" & QtyOrd > 0)
+            //            ErrorMsg = "DEBE ESPECIFICAR LA POTENCIA";
+            //        break;
+            //    case "MUnitID":
+            //        if (MUnitID == 0 & QtyOrd > 0)
+            //            ErrorMsg = "DEBE ESPECIFICAR LA UNIDAD DE MEDIDA";
+            //        break;
+            //    case "DosageID":
+            //        if (DosageID == 0 & QtyOrd > 0)
+            //            ErrorMsg = "DEBE SELECCIONAR LA FORMA FARAMCEUTICA";
+            //        break;
+            //        //case "QtyOrd":
+            //        //    if (QtyOrd <= 0)
+            //        //        ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
+            //        //    break;
+            //}
             return ErrorMsg;
         }
         #endregion
@@ -404,9 +404,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageID.ToString() + "*" +
-                    LaboratoryID.ToString() + "*" + ProductID.ToString();
+                return ProductID.ToString();
             }
         }
         #endregion

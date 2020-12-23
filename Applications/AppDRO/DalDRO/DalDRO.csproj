@@ -102,7 +102,7 @@
     <Compile Include="Productos\daProductGroups.cs" />
     <Compile Include="Productos\daProductGroupsAccess.cs" />
     <Compile Include="Productos\daProducts.cs" />
-    <Compile Include="Productos\daProductsFul.cs" />
+    <Compile Include="Productos\daProductsSer.cs" />
     <Compile Include="Productos\daProductsInf.cs" />
     <Compile Include="Productos\daProductTypes.cs" />
     <Compile Include="AlfaBeta\daSaleTypes.cs" />

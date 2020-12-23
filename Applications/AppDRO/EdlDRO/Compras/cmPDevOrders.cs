@@ -93,7 +93,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region dgDevOrderDetail
-    public class dgDevOrderDetail : EdlDRO.dgProdFulDetail
+    public class dgDevOrderDetail : EdlDRO.dgProdSerDetail
     {
         private int _qtydev;
         private int _qtydes;

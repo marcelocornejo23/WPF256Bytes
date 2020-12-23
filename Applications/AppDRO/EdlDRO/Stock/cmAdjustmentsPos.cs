@@ -41,7 +41,7 @@ namespace EdlDRO
     #endregion
 
     #region dgAdjustmentPosDetail
-    public class dgAdjustmentPosDetail : EdlDRO.dgProdFulDetail
+    public class dgAdjustmentPosDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
 

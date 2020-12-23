@@ -224,7 +224,7 @@
         <Setter Property="col1Width" Value="35"/>
     </Style>
 
-    <Style x:Key="prodgProductFullStyle" TargetType="{x:Type cc:dgComboMul}" 
+    <Style x:Key="prodgProductSerStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>

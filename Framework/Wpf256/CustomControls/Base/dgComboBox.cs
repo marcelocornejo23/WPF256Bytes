@@ -24,7 +24,7 @@ namespace Wpf256.CustomControls
         /// <summary>
         /// Parameters
         /// </summary>
-        /// -- cboSetDataGridColumnEdit, si se establece como true (ej prodgProductFullStyle) significa que el valor de este
+        /// -- cboSetDataGridColumnEdit, si se establece como true (ej prodgProductSerStyle) significa que el valor de este
         ///     control se utilizara para ejecutar el metodo SetDataGridColumnEdit del datagrid que a su vez llamara al 
         ///     evento DataGridColumnEditEvent y determinara si la propiedad readonly en el resto de las columnas del grid
         /// -- cboIsPreLoaded, carga todos los elementos de la coleccion, recomendado para colecciones menores 1000 elementos

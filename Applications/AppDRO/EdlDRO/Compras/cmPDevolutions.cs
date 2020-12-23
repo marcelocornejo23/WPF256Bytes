@@ -200,7 +200,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region dgDevolutionDetail
-    public class dgDevolutionDetail : EdlDRO.dgProdFulDetail
+    public class dgDevolutionDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
 

@@ -114,17 +114,17 @@ namespace BrlDRO.Compras
         }
         #endregion
 
-        #region GetProdPriceStock
-        public List<EdlDRO.cmProduct> GetProdPriceStock(int ProductID, 
-            int EntityID, int FacTypeID, int FacItemID, int DesID,
-            int StockID, string ExpDate, string UserLog)
+        #region GetProductPrice
+        public List<EdlDRO.cmProduct> GetProductPrice(int ProductID, 
+            int EntityID, int FacTypeID, int FacItemID, 
+            int DesID, string UserLog)
         {
             List<EdlDRO.cmProduct> oEntities = new List<EdlDRO.cmProduct>();
             try
             {
                 DalDRO.Compras.daProducts oDal = new DalDRO.Compras.daProducts();
-                DataTable dt = oDal.GetProdPriceStock(ProductID, 
-                    EntityID, FacTypeID, FacItemID, DesID, StockID, ExpDate, UserLog);
+                DataTable dt = oDal.GetProductPrice(ProductID, 
+                    EntityID, FacTypeID, FacItemID, DesID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.cmProduct oEntity = new EdlDRO.cmProduct();

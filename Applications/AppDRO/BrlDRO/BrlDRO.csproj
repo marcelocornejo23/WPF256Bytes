@@ -107,7 +107,7 @@
     <Compile Include="Productos\brProductGroups.cs" />
     <Compile Include="Productos\brProductGroupsAccess.cs" />
     <Compile Include="Productos\brProducts.cs" />
-    <Compile Include="Productos\brProductsFul.cs" />
+    <Compile Include="Productos\brProductsSer.cs" />
     <Compile Include="Productos\brProductsInf.cs" />
     <Compile Include="Productos\brProductTypes.cs" />
     <Compile Include="Productos\brSaleTypes.cs" />
