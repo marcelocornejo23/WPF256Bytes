@@ -179,10 +179,13 @@ namespace AppDRO
         //        int XCustomerID = 0;
         //        int XFacTypeID = 0;
         //        int XDesID = 0;
+        //        string XPower = "";
+        //        int XMUnitID = 0;
+        //        int XDosageID = 0;
         //        EdlDRO.cmDroDocs ent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
         //        EdlDRO.dgProductDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
         //        List<EdlDRO.cmProduct> oEntities = oBrl.GetProdsDrg(XCustomerID, XFacTypeID, XDesID,
-        //            obj.DrugID, obj.Power, obj.MUnitID, obj.DosageID, obj.LaboratoryID, Wpf256.bcApplication._UserLog);
+        //            obj.DrugID, XPower, XMUnitID, XDosageID, obj.LaboratoryID, Wpf256.bcApplication._UserLog);
         //        var SortedList = oEntities.OrderBy(x => x.Name).ToList();
         //        _oItems.Clear();
         //        foreach (EdlDRO.cmProduct oEntity in SortedList)

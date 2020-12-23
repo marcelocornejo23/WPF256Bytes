@@ -1071,7 +1071,7 @@ namespace EdlDRO
         private string _troquel;
         private string _barcode;
         private string _gtin;
-        private string _certificate;
+        private string _certificate="";
         private bool _sntinf;
         private bool _serialized;
         private bool _labelled;
@@ -1087,7 +1087,7 @@ namespace EdlDRO
         private string _ctypename;
         private int _stypeid;
         private string _stypename;
-        private string _note;
+        private string _note="";
         private int _qtydisp;
         private string _expdate = "";
         #endregion
@@ -1664,20 +1664,6 @@ namespace EdlDRO
     #region dgProdPreDetail
     public class dgProdPreDetail : dgProductDetail
     {
-        private decimal _baseprice;
-        public decimal BasePrice
-        {
-            get { return _baseprice; }
-            set
-            {
-                _baseprice = value;
-                RaisePropertyChanged("BasePrice");
-                //RaisePropertyChanged("UnitPrice");
-                //RaisePropertyChanged("UnidPrice");
-                //UpdTotPrice();
-            }
-        }
-
         #region Precio
         private int _decprice = 2;
         private decimal _unitprice;
