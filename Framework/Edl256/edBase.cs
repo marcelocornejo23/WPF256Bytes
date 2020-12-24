@@ -44,6 +44,11 @@ namespace Edl256
         private string _valstrh;
         private string _valstri;
         private string _valstrj;
+        private string _valstrk;
+        private string _valstrl;
+        private string _valstrm;
+        private string _valstrn;
+        private string _valstro;
         private bool _vallog0;
         private bool _vallog1;
         private bool _vallog2;
@@ -74,6 +79,7 @@ namespace Edl256
         private int _valintd;
         private int _valinte;
         private int _valintf;
+        private int _valintg;
         private decimal _valdec0;
         private decimal _valdec1;
         private decimal _valdec2;
@@ -353,6 +359,61 @@ namespace Edl256
             }
             set { _valstrj = value; }
         }
+        public string ValStrk
+        {
+            get
+            {
+                string retval = _valstrk;
+                if (_valstrk == null)
+                    retval = "";
+                return retval;
+            }
+            set { _valstrk = value; }
+        }
+        public string ValStrl
+        {
+            get
+            {
+                string retval = _valstrl;
+                if (_valstrl == null)
+                    retval = "";
+                return retval;
+            }
+            set { _valstrl = value; }
+        }
+        public string ValStrm
+        {
+            get
+            {
+                string retval = _valstrm;
+                if (_valstrm == null)
+                    retval = "";
+                return retval;
+            }
+            set { _valstrm = value; }
+        }
+        public string ValStrn
+        {
+            get
+            {
+                string retval = _valstrn;
+                if (_valstrn == null)
+                    retval = "";
+                return retval;
+            }
+            set { _valstrn = value; }
+        }
+        public string ValStro
+        {
+            get
+            {
+                string retval = _valstro;
+                if (_valstro == null)
+                    retval = "";
+                return retval;
+            }
+            set { _valstro = value; }
+        }
         public bool ValLog0
         {
             get { return _vallog0;  }
@@ -542,6 +603,11 @@ namespace Edl256
         {
             get { return _valintf; }
             set { _valintf = value; }
+        }
+        public int ValIntg
+        {
+            get { return _valintg; }
+            set { _valintg = value; }
         }
         public decimal ValDec0
         {

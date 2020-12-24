@@ -192,9 +192,9 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboProducts x:Name="cbo" dtgRowReset="True"
+                                        <dro:dgCboProductsInf x:Name="cbo" dtgRowReset="True"
                                             RaiseValueChanged="ProductID_RaiseValueChanged"
-                                            Style="{DynamicResource prodgProductStyle}"/>
+                                            Style="{DynamicResource prodgProductInfStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>      
@@ -325,7 +325,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboProducts x:Name="cbo" Style="{DynamicResource prodgProductStyle}"/>
+                                        <dro:dgCboProductsInf x:Name="cbo" Style="{DynamicResource prodgProductInfStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

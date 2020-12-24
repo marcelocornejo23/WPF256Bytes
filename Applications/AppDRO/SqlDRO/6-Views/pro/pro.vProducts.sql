@@ -13,3 +13,36 @@ As
 		Left Outer Join [alf].[UnitsOfMeasurement] e On a.MUnitID=e.MUnitID
 GO
 
+Create Or Alter View [pro].[vProductsInf]
+As
+	Select a.ProductID,a.Name,a.Detail,a.Active,a.Enabled,
+		a.BarCode,a.Troquel,a.Gtin,a.Certificate,
+		a.Units,a.Power,a.ExpMinMonth,
+		a.SNTInf,a.Serialized,a.Labelled,
+		a.TempLack,a.Fragile,y.PDrugID,
+		a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+		a.DrugID,DrugName=isnull(c.name,''),
+		a.HTypeID,HTypeName=isnull(e.Name,''),
+		a.CTempID,CTempName=isnull(d.Name,''),a.CTempNote,
+		a.CTypeID,CTypeName=isnull(f.Name,''),
+		a.STypeID,STypeName=isnull(g.Name,''),
+		a.MUnitID,MUnitName=isnull(h.Name,''),
+		a.DosageID,DosageName=isnull(i.Name,''),
+		DosageUnit=case when isnull(i.singular,'')='' 
+			then isnull(d.name,'') else i.singular end,
+		a.UTypeID,UTypeName=isnull(j.Name,'')
+		From [pro].[Products] a
+		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+		Left Outer Join [pro].[SaleTypes] e On a.HTypeID=e.HTypeID
+		Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+		Left Outer Join [alf].[ControlTypes] f On a.CTypeID=f.CTypeID
+		Left Outer Join [alf].[SaleTypes] g On a.STypeID=g.STypeID
+		Left Outer Join [alf].[UnitsOfMeasurement] h On a.MUnitID=h.MUnitID
+		Left Outer Join [alf].[DosageForms] i On a.DosageID=i.DosageID
+		Left Outer Join [alf].[UnitTypes] j On a.UTypeID=j.UTypeID
+		Left Outer Join [alf].[ProductDrugs] y On a.DrugID=y.DrugID
+			and a.Power=y.Power and a.MUnitID=y.MUnitID
+			and a.DosageID=y.DosageID and a.AMethID=y.AMethID
+GO
+

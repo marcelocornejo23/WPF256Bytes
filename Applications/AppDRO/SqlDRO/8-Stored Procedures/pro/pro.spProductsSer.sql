@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetProductsSer]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetProductsSer]
-GO
-
-Create Or Alter Procedure [pro].[uspGetProductsSer]
+﻿Create Or Alter Procedure [pro].[uspGetProductsSer]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@SearchSource tinyint,@StockID int,

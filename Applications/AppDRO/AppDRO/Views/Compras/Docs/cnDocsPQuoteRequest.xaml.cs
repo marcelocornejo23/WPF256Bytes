@@ -154,7 +154,7 @@ namespace AppDRO
         #region ProductID_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgProdPreDetail objDet = (EdlDRO.dgProdPreDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            EdlDRO.dgProdInfDetail objDet = (EdlDRO.dgProdInfDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
         }
         #endregion
         public override void Debug()

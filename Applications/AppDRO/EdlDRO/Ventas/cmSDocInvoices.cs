@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace EdlDRO.Ventas
 {
     #region dgInvoicesDetail
-    public class dgInvoicesDetail : EdlDRO.dgProdInfDetail
+    public class dgInvoicesDetail : EdlDRO.dgProdDocDetail
     {
         private string _description;
         private int _ivatasaid;

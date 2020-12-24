@@ -1,73 +1,52 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetProdExpDisp]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetProdExpDisp]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetProductsInf]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetProductsInf]
-IF EXISTS(SELECT 1 from sys.views where name='vProductsInf' and type='v')
-	DROP VIEW [pro].[vProductsInf]
-GO
-
-Create Or Alter View [pro].[vProductsInf]
+﻿Create Or Alter Procedure [pro].[uspGetProductsInf]
+(
+	@StockID int,@LaboratoryID int,@DrugID int,
+	@SearchText varchar(100),@UserLog varchar(20)
+)
 As
-	Select a.ProductID,a.Name,a.Detail,a.Active,a.Enabled,
-		a.Gtin,a.BarCode,a.Troquel,a.Certificate,
-		a.LaboratoryID,LaboratoryName=ISNULL(b.Name,''),
-		a.DrugID,DrugName=ISNULL(c.Name,''),
-		a.DosageID,DosageName=ISNULL(d.Name,''),
-		DosageUnit=case when isnull(d.singular,'')='' then isnull(d.name,'') else d.singular end,
-		a.MUnitID,MUnitName=ISNULL(e.Name,''),a.Power,
-		a.Units,a.UTypeID,UTypeName=ISNULL(i.Name,''),
-		a.CTempID,CTempName=ISNULL(f.Name,''),a.CTempNote,
-		a.CTypeID,CTypeName=ISNULL(g.Name,''),
-		a.STypeID,STypeName=ISNULL(h.Name,''),
-		a.SNTInf,a.Labelled,a.Serialized,a.TempLack,a.Fragile,a.HTypeID,z.PDrugID
-	From [pro].[Products] a
-	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-	Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
-	Left Outer Join [alf].[DosageForms] d On a.DosageID=d.DosageID
-	Left Outer Join [alf].[UnitsOfMeasurement] e On a.MUnitID=e.MUnitID
-	Left Outer Join [pro].[ConservationTemps] f On a.CTempID=f.CTempID
-	Left Outer Join [alf].[ControlTypes] g On a.CTypeID=g.CTypeID
-	Left Outer Join [alf].[SaleTypes] h On a.STypeID=h.STypeID
-	Left Outer Join [alf].[UnitTypes] i On a.UTypeID=i.UTypeID
-	Left Outer Join [alf].[ProductDrugs] z On a.DrugID=z.DrugID
-		and a.Power=z.Power and a.MUnitID=z.MUnitID
-		and a.DosageID=z.DosageID and a.AMethID=z.AMethID
-GO
-
-
-Create Or Alter Procedure [pro].[uspGetProductsInf]
-	(
-		@SearchText varchar(100),@SearchByID bit,
-		@UserLog varchar(20)
-	)
-As
---exec [pro].[uspGetProductsInf] '671',0,'marcelo'
---exec [pro].[uspGetProductsInf] '7793742009594',0,'marcelo'
---exec [pro].[uspGetProductsInf] '07790375000578',0,'marcelo'
---exec [pro].[uspGetProductsInf] 'L',0,'marcelo'
---exec [pro].[uspGetProductsInf] '644068',0,'marcelo'
+--exec [pro].[uspGetProductsInf] 1,0,0,'671','mc'
+--exec [pro].[uspGetProductsInf] 1,0,0,'7793742009594','mc'
+--exec [pro].[uspGetProductsInf] 1,0,0,'07790375000578','mc'
+--exec [pro].[uspGetProductsInf] 1,202,0,'L','mc'
+--exec [pro].[uspGetProductsInf] 1,0,0,'644068','mc'
+--exec [pro].[uspGetProductsInf] 1,0,4604,'','mc'
 Begin
 	Begin Try
-		Set @SearchByID=IsNumeric(@SearchText)
-		If @SearchByID=0
-				Select * From [pro].[vProductsInf]
-				Where (@SearchText='' 
-					OR Substring(Name,1,len(@SearchText))=@SearchText)
-					and Enabled=1
+		If IsNumeric(@SearchText)=0
+			Select a.*,
+				QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+				QtyDisp=isnull(z.QtyDisp,0)
+				From [pro].[vProductsInf] a
+				Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+					and z.StockID=@StockID
+				Where (@SearchText='' OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and a.Enabled=1
+					and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
+					and (@DrugID=0 Or @DrugID=a.DrugID)
 		Else
 			Begin
 				If Len(@SearchText)<6
-						Select * From [pro].[vProductsInf]
-						Where Convert(int,@SearchText)=ProductID
-							and Enabled=1
+					Select a.*,
+						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+						QtyDisp=isnull(z.QtyDisp,0)
+						From [pro].[vProductsInf] a
+						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+							and z.StockID=@StockID
+						Where Convert(int,@SearchText)=a.ProductID
+							and a.Enabled=1
+							and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
 				Else
-						Select * From [pro].[vProductsInf]
-						Where ((Len(@SearchText)<9 and Substring(Troquel,1,len(@SearchText))=@SearchText)
-							or (Len(@SearchText)=13 and BarCode=@SearchText)
-							or (Len(@SearchText)=14 and Gtin=@SearchText))
-							and Enabled=1
+					Select a.*,
+						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+						QtyDisp=isnull(z.QtyDisp,0)
+						From [pro].[vProductsInf] a
+						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+							and z.StockID=@StockID
+						Where ((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
+							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
+							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
+							and a.Enabled=1
+							and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
 			End
 	End Try
 	Begin Catch

@@ -258,7 +258,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgDevOrderDetail
-    public class dgDevOrderDetail : EdlDRO.dgProdPreDetail
+    public class dgDevOrderDetail : EdlDRO.dgProdStoDetail
     {
         private int _qtyord;
         private int _qtyres;
@@ -325,27 +325,27 @@ namespace EdlDRO.Ventas
             get { return _lastcost; }
             set { _lastcost = value; RaisePropertyChanged("LastCost"); }
         }
-        public override void UpdTotPrice()
-        {
-            RaisePropertyChanged("TotOrd");
-            RaisePropertyChanged("TotInv");
-        }
-        public decimal TotOrd
-        {
-            get
-            {
-                decimal RetVal = Math.Round(UnitPrice * QtyOrd, DecPrice);
-                return RetVal;
-            }
-        }
-        public decimal TotInv
-        {
-            get
-            {
-                decimal RetVal = Math.Round(UnitPrice * QtyInv, DecPrice);
-                return RetVal;
-            }
-        }
+        //public override void UpdTotPrice()
+        //{
+        //    RaisePropertyChanged("TotOrd");
+        //    RaisePropertyChanged("TotInv");
+        //}
+        //public decimal TotOrd
+        //{
+        //    get
+        //    {
+        //        decimal RetVal = Math.Round(UnitPrice * QtyOrd, DecPrice);
+        //        return RetVal;
+        //    }
+        //}
+        //public decimal TotInv
+        //{
+        //    get
+        //    {
+        //        decimal RetVal = Math.Round(UnitPrice * QtyInv, DecPrice);
+        //        return RetVal;
+        //    }
+        //}
         public int QtyFal
         {
             get
@@ -378,18 +378,18 @@ namespace EdlDRO.Ventas
                     if (DrugID == 0 & QtyOrd > 0)
                         ErrorMsg = "DEBE SELECCIONAR LA DROGA";
                     break;
-                case "Power":
-                    if (Power == "" & QtyOrd > 0)
-                        ErrorMsg = "DEBE ESPECIFICAR LA POTENCIA";
-                    break;
-                case "MUnitID":
-                    if (MUnitID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE ESPECIFICAR LA UNIDAD DE MEDIDA";
-                    break;
-                case "DosageID":
-                    if (DosageID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE SELECCIONAR LA FORMA FARAMCEUTICA";
-                    break;
+                //case "Power":
+                //    if (Power == "" & QtyOrd > 0)
+                //        ErrorMsg = "DEBE ESPECIFICAR LA POTENCIA";
+                //    break;
+                //case "MUnitID":
+                //    if (MUnitID == 0 & QtyOrd > 0)
+                //        ErrorMsg = "DEBE ESPECIFICAR LA UNIDAD DE MEDIDA";
+                //    break;
+                //case "DosageID":
+                //    if (DosageID == 0 & QtyOrd > 0)
+                //        ErrorMsg = "DEBE SELECCIONAR LA FORMA FARAMCEUTICA";
+                //    break;
                     //case "QtyOrd":
                     //    if (QtyOrd <= 0)
                     //        ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
@@ -404,9 +404,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
-                    MUnitID.ToString() + "*" + DosageID.ToString() + "*" +
-                    LaboratoryID.ToString() + "*" + ProductID.ToString();
+                return ProductID.ToString();
             }
         }
         #endregion
@@ -437,10 +435,10 @@ namespace EdlDRO.Ventas
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
         }
-        public decimal SumTotOrd
-        {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum(); }
-        }
+        //public decimal SumTotOrd
+        //{
+        //    get { return Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum(); }
+        //}
         public int SumQtyRes
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRes).Sum(); }

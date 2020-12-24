@@ -187,6 +187,7 @@ namespace EdlDRO.Compras
         private decimal _priceunlsi;
         private decimal _priceunlci;
         private decimal _iva;
+        private string _note;
         private decimal _impint;
         private string _datadic;
         private string _datvar1;
@@ -342,6 +343,11 @@ namespace EdlDRO.Compras
             get { return _iva; }
             set { _iva = value; RaisePropertyChanged("Iva"); }
         }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
         public decimal ImpInt
         {
             get { return _impint; }
@@ -417,7 +423,7 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Comparativa
-        //private int _units;
+        private int _units;
         private decimal _ppricelis;
         private decimal _pdisc1;
         private decimal _pdisc2;
@@ -436,18 +442,18 @@ namespace EdlDRO.Compras
         private decimal _lpricefix;
         private bool _updprice;
 
-        //public int Units
-        //{
-        //    get { return _units; }
-        //    set
-        //    {
-        //        _units = value;
-        //        RaisePropertyChanged("Units");
-        //        RaisePropertyChanged("PPriceUni");
-        //        RaisePropertyChanged("LPriceUni");
-        //        RaisePropertyChanged("Flag2");
-        //    }
-        //}
+        public int Units
+        {
+            get { return _units; }
+            set
+            {
+                _units = value;
+                RaisePropertyChanged("Units");
+                RaisePropertyChanged("PPriceUni");
+                RaisePropertyChanged("LPriceUni");
+                RaisePropertyChanged("Flag2");
+            }
+        }
         public decimal PPriceLis
         {
             get { return _ppricelis; }

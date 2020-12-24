@@ -35,7 +35,7 @@ namespace AppDRO
                     try
                     {
                         EdlDRO.Ventas.cmTender objDoc = (EdlDRO.Ventas.cmTender)cnChild.DataContext;
-                        EdlDRO.dgProdPreDetail obj = (EdlDRO.dgProdPreDetail)ucp.DataContext;
+                        EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)ucp.DataContext;
                         if (objDoc != null & obj != null)
                         {
                             if (obj.ProdsAlt.Count == 0)

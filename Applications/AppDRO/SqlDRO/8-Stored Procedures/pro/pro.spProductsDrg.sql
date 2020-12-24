@@ -1,21 +1,9 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetProductsDrg]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetProductsDrg]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetProductsDrg]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetProductsDrg]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[pro].[ufnGetProductsDrg]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION  [pro].[ufnGetProductsDrg]
-GO
-
-Create Or Alter Function [pro].[ufnGetProductsDrg]
-	(
-		@DrugID int,@Power varchar(20),
-		@MunitID int,@DosageID int,
-		@LaboratoryID int
-	)
+﻿Create Or Alter Function [pro].[ufnGetProductsDrg]
+(
+	@DrugID int,@Power varchar(20),
+	@MunitID int,@DosageID int,
+	@LaboratoryID int
+)
 Returns Table
 As
 Return
@@ -51,12 +39,12 @@ Return
 GO
 
 Create Or Alter Procedure [sal].[uspGetProductsDrg]
-	(
-		@CustomerID int,@FacTypeID int,@DesID int,
-		@DrugID int,@Power varchar(20),
-		@MunitID int,@DosageID int,@LaboratoryID int,
-		@UserLog varchar(20)
-	)
+(
+	@CustomerID int,@FacTypeID int,@DesID int,
+	@DrugID int,@Power varchar(20),
+	@MunitID int,@DosageID int,@LaboratoryID int,
+	@UserLog varchar(20)
+)
 As
 Begin
 	Begin Try
@@ -71,12 +59,12 @@ End
 GO
 
 Create Or Alter Procedure [pur].[uspGetProductsDrg]
-	(
-		@SupplierID int,@FacTypeID int,@DesID int,
-		@DrugID int,@Power varchar(20),
-		@MunitID int,@DosageID int,@LaboratoryID int,
-		@UserLog varchar(20)
-	)
+(
+	@SupplierID int,@FacTypeID int,@DesID int,
+	@DrugID int,@Power varchar(20),
+	@MunitID int,@DosageID int,@LaboratoryID int,
+	@UserLog varchar(20)
+)
 As
 Begin
 	Begin Try

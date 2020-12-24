@@ -39,6 +39,7 @@ namespace EdlDRO.Compras
     #region dgPricesBaseProduct
     public class dgPricesBaseProduct : EdlDRO.dgProductDetail
     {
+        private int _units;
         private DateTime _upricedate;
         private decimal _uprice;
         private decimal _discount1;
@@ -56,6 +57,11 @@ namespace EdlDRO.Compras
         public override void UpdateProductID()
         {
             RaisePropertyChanged("UniqueID");
+        }
+        public int Units
+        {
+            get { return _units; }
+            set { _units = value; RaisePropertyChanged("Units"); }
         }
         public decimal UPrice
         {

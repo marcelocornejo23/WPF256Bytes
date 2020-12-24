@@ -64,9 +64,12 @@ namespace AppDRO
                 BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
                 try
                 {
-                    List<EdlDRO.cmProduct> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                    int StockID = 0;
+                    int LaboratoryID = 0;
+                    int DrugID = 0;
+                    List<EdlDRO.enProductInf> oEntities = oBrl.GetList(StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                     var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                    foreach (EdlDRO.cmProduct oEntity in SortedList)
+                    foreach (EdlDRO.enProductInf oEntity in SortedList)
                     {
                         _oItems.Add(new Edl256.edComboBox()
                         {
@@ -79,7 +82,7 @@ namespace AppDRO
                             ValStr2 = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
                             ValStr3 = oEntity.Name.ToString(),
                             ValStr4 = oEntity.Detail.ToString(),
-                            ValStr5 = oEntity.SaleType,
+                            //ValStr5 = oEntity.SaleType,
                             ValStr6 = oEntity.LaboratoryName.ToString(),
                             ValInt6 = oEntity.LaboratoryID,
                             ValInt1 = oEntity.DrugID,

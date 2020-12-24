@@ -11,7 +11,7 @@ namespace DalDRO
     public class daProductsInf : Bdl256.baINPC
     {
         #region GetList
-        public DataTable GetList(string SearchText, bool SearchByID, string UserLog)
+        public DataTable GetList(int StockID, int LaboratoryID, int DrugID, string SearchText, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -20,8 +20,10 @@ namespace DalDRO
                 SqlCommand oCmd = new SqlCommand("[pro].[uspGetProductsInf]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
+                oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
+                oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
-                oCmd.Parameters.Add("@SearchByID", SqlDbType.Bit).Value = SearchByID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

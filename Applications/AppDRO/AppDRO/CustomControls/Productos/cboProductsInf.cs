@@ -8,129 +8,241 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace AppDRO
 {
-    //public class dgCboProductsInf : Wpf256.CustomControls.dgComboMul
-    //{
-    //    #region RaiseValueChanged
-    //    public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-    //        typeof(RoutedEventHandler), typeof(dgCboProductsInf));
-    //    public event RoutedEventHandler RaiseValueChanged
-    //    {
-    //        add { AddHandler(RaiseValueChangedEvent, value); }
-    //        remove { RemoveHandler(RaiseValueChangedEvent, value); }
-    //    }
-    //    #endregion
+    public class dgCboProductsInf : Wpf256.CustomControls.dgComboVar
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboProductsInf));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
 
-    //    #region GetList
-    //    public override void GetList()
-    //    {
-    //        BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
-    //        try
-    //        {
-    //            List<EdlDRO.cmProduct> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
-    //            var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-    //            foreach (EdlDRO.cmProduct oEntity in SortedList)
-    //            {
-    //                _oItems.Add(new Edl256.edComboBox()
-    //                {
-    //                    IdInt = oEntity.ProductID,
-    //                    IdStr = oEntity.ProductID.ToString(),
-    //                    Name = oEntity.Name.ToString(),
-    //                    Active = oEntity.Active,
-    //                    ValStr0 = oEntity.ProductID.ToString(),
-    //                    ValStr1 = oEntity.Name.ToString(),
-    //                    ValStr2 = oEntity.Detail.ToString(),
-    //                    ValStrh = oEntity.Detail,
-    //                    ValInt0 = oEntity.Units,
-    //                    ValInt3 = oEntity.LaboratoryID,
-    //                    ValStr3 = oEntity.LaboratoryName.ToString(),
-    //                    ValInt4 = oEntity.DrugID,
-    //                    ValStr4 = oEntity.DrugName.ToString(),
-    //                    ValInt5 = oEntity.DosageID,
-    //                    ValStr5 = oEntity.DosageName,
-    //                    ValInt6 = oEntity.MUnitID,
-    //                    ValStr6 = oEntity.MUnitName,
-    //                    ValInt7 = oEntity.CTempID,
-    //                    ValStr7 = oEntity.CTempName,
-    //                    ValStrf = oEntity.CTempNote,
-    //                    ValInt8 = oEntity.CTypeID,
-    //                    ValStr8 = oEntity.CTypeName,
-    //                    ValInt9 = oEntity.STypeID,
-    //                    ValStr9 = oEntity.STypeName,
-    //                    ValStra = oEntity.Gtin,
-    //                    ValStrb = oEntity.BarCode,
-    //                    ValStrc = oEntity.Troquel,
-    //                    ValStrd = oEntity.Certificate,
-    //                    ValStre = oEntity.Power,
-    //                    ValInt2 = oEntity.UTypeID,
-    //                    ValStrg = oEntity.UTypeName,
-    //                    ValLog0 = (bool)oEntity.SNTInf,
-    //                    ValLog1 = (bool)oEntity.Serialized,
-    //                    ValLog2 = (bool)oEntity.Labelled,
-    //                    ValLog3 = (bool)oEntity.TempLack,
-    //                    ValLog4 = (bool)oEntity.Fragile,
-    //                });
-    //            }
-    //        }
-    //        catch (Exception exCmd)
-    //        {
-    //            Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-    //        }
-    //        finally
-    //        {
-    //            oBrl = null;
-    //        }
-    //    }
-    //    #endregion
+        #region GetList
+        public override void GetList()
+        {
+            if ((!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch))
+            {
+                #region Drugs
+                dgParent.cboAlternativeSearch = cboAlternativeSecondSearch ? false : true;
+                BrlDRO.AlfaBeta.brDrugs oBrl = new BrlDRO.AlfaBeta.brDrugs();
+                try
+                {
+                    List<EdlDRO.AlfaBeta.enDrug> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                    var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                    foreach (EdlDRO.AlfaBeta.enDrug oEntity in SortedList)
+                    {
+                        _oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.DrugID,
+                            Name = oEntity.Name.ToString(),
+                            Active = oEntity.Active == oEntity.Active,
+                            ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.DrugID, 5),
+                            ValStr1 = oEntity.Name.ToString(),
+                        });
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
+                #endregion
+            }
+            else
+            {
+                #region Products
+                dgParent.cboAlternativeSearch = cboAlternativeSecondSearch ? true : false;
+                BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
+                try
+                {
+                    EdlDRO.cmDroDocs ent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                    int StockID = ent.StockID == 0 ? 1 : ent.StockID;
+                    int LaboratoryID = ent.LaboratoryID;
+                    int DrugID = 0;
+                    List<EdlDRO.enProductInf> oEntities = oBrl.GetList(StockID, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
+                    AddItems(oEntities);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
 
-    //    #region ValueChanged
-    //    public override void ValueChanged()
-    //    {
-    //        this.contador = this.contador + 1;
-    //        //if (this.contador > 1)
-    //        //{
-    //        //    int a = 1;
-    //        //}
-    //        EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
-    //        obj.ProductName = oEntity.ValStr1;
-    //        // mostraba el titulo presentacion y despues detail
-    //        obj.Detail = oEntity.ValStrh;
-    //        obj.Units = oEntity.ValInt0;
-    //        obj.UTypeID = oEntity.ValInt2;
-    //        obj.UTypeName = oEntity.ValStrg;
-    //        obj.LaboratoryID = oEntity.ValInt3;
-    //        obj.LaboratoryName = oEntity.ValStr3;
-    //        obj.DrugID = oEntity.ValInt4;
-    //        obj.DrugName = oEntity.ValStr4;
-    //        obj.DosageID = oEntity.ValInt5;
-    //        obj.DosageName = oEntity.ValStr5;
-    //        obj.MUnitID = oEntity.ValInt6;
-    //        obj.MUnitName = oEntity.ValStr6;
-    //        obj.CTempID = oEntity.ValInt7;
-    //        obj.CTempName = oEntity.ValStr7;
-    //        obj.CTempNote = oEntity.ValStrf;
-    //        obj.CTypeID = oEntity.ValInt8;
-    //        obj.CTypeName = oEntity.ValStr8;
-    //        obj.STypeID = oEntity.ValInt9;
-    //        obj.STypeName = oEntity.ValStr9;
-    //        obj.Gtin = oEntity.ValStra;
-    //        obj.BarCode = oEntity.ValStrb;
-    //        obj.Troquel = oEntity.ValStrc;
-    //        obj.Certificate = oEntity.ValStrd;
-    //        obj.Power = oEntity.ValStre;
-    //        obj.SNTInf = oEntity.ValLog0;
-    //        obj.Serialized = oEntity.ValLog1;
-    //        obj.Labelled = oEntity.ValLog2;
-    //        obj.TempLack = oEntity.ValLog3;
-    //        obj.Fragile = oEntity.ValLog4;
+                #endregion
+            }
+        }
+        #endregion
 
-    //        obj.BasePrice = (Decimal)512.80;
-    //        obj.Disc1 = (Decimal)20.30;
-    //        obj.Disc2 = (Decimal)10.00;
-    //        RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
-    //    }
-    //    #endregion
-    //}
+        #region AddItems
+        private void AddItems(List<EdlDRO.enProductInf> oEntities)
+        {
+            var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+            foreach (EdlDRO.enProductInf oEntity in SortedList)
+            {
+                _oItems.Add(new Edl256.edComboBox()
+                {
+                    IdInt = oEntity.ProductID,
+                    IdStr = oEntity.ProductID.ToString(),
+                    Name = oEntity.Name.ToString(),
+                    Active = oEntity.Active,
+                    ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
+                    ValStr1 = oEntity.Name.ToString(),
+                    ValStr2 = oEntity.Detail.ToString(),
+                    ValStr3 = oEntity.HType.ToString(),
+                    ValStr4 = oEntity.LaboratoryName.ToString(),
+                    ValStr5 = Wpf256.BaseHelper.LSpace(oEntity.QtySRes.ToString("######"), 6),
+                    ValStr6 = Wpf256.BaseHelper.LSpace(oEntity.QtySSeg.ToString("######"), 6),
+                    ValStr7 = oEntity.Note,
+                    ValStr8 = Wpf256.BaseHelper.LSpace(oEntity.QtyDisp.ToString("######"), 6),
+
+                    ValStrh = oEntity.Detail,
+                    ValInt3 = oEntity.LaboratoryID,
+                    ValInt4 = oEntity.DrugID,
+                    ValStr9 = oEntity.DrugName.ToString(),
+                    ValInt5 = oEntity.CTempID,
+                    ValStrk = oEntity.CTempName.ToString(),
+                    ValStro = oEntity.CTempNote.ToString(),
+                    ValInt6 = oEntity.HTypeID,
+                    ValStrl = oEntity.Gtin.ToString(),
+                    ValStrm = oEntity.BarCode.ToString(),
+                    ValStrn = oEntity.Troquel.ToString(),
+                    ValLog0 = (bool)oEntity.SNTInf,
+                    ValLog1 = (bool)oEntity.Serialized,
+                    ValLog2 = (bool)oEntity.Labelled,
+                    ValStra = oEntity.HTypeName.ToString(),
+                    ValInt7 = oEntity.Units,
+                    ValStrb = oEntity.Power.ToString(),
+                    ValStrc = oEntity.Certificate.ToString(),
+                    ValInt8 = oEntity.DosageID,
+                    ValStrd = oEntity.DosageName.ToString(),
+                    ValStre = oEntity.DosageUnit.ToString(),
+                    ValInt9 = oEntity.MUnitID,
+                    ValStrf = oEntity.MUnitName.ToString(),
+                    ValInta = oEntity.CTypeID,
+                    ValStrg = oEntity.CTypeName.ToString(),
+                    ValIntb = oEntity.STypeID,
+                    ValStri = oEntity.STypeName.ToString(),
+                    ValIntc = oEntity.UTypeID,
+                    ValStrj = oEntity.UTypeName.ToString(),
+                    ValLog3 = oEntity.TempLack,
+                    ValLog4 = oEntity.Fragile,
+                    ValIntd = oEntity.PDrugID,
+                    ValInte = oEntity.QtySRes,
+                    ValIntf = oEntity.QtySSeg,
+                    ValIntg = oEntity.QtyDisp,
+                    Flag = oEntity.Flag.ToString()
+                });
+            }
+        }
+        #endregion
+
+        #region GetPostSearch
+        public override void GetPostSearch()
+        {
+            BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
+            try
+            {
+                EdlDRO.cmDroDocs ent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                int StockID = ent.StockID == 0 ? 1 : ent.StockID;
+                int LaboratoryID = ent.LaboratoryID;
+                SearchText = "";
+                EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
+                List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
+                if (KeyPostSearch == Key.Multiply)
+                    oEntities = oBrl.GetList(StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
+                _oItems.Clear();
+                AddItems(oEntities);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
+            if ((!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch))
+            {
+                #region Drugs
+                obj.DrugID = (int)oEntity.IdInt;
+                obj.DrugName = oEntity.ValStr1;
+                #endregion
+            }
+            else
+            {
+                #region Products
+                obj.ProductID = (int)oEntity.IdInt;
+                obj.ProductName = oEntity.ValStr1;
+                obj.Detail = oEntity.ValStr2;
+                obj.LaboratoryID = oEntity.ValInt3;
+                obj.LaboratoryName = oEntity.ValStr4;
+                obj.DrugID = oEntity.ValInt4;
+                obj.DrugName = oEntity.ValStr9;
+                obj.CTempID = oEntity.ValInt5;
+                obj.CTempName = oEntity.ValStrk;
+                obj.CTempNote = oEntity.ValStro;
+                obj.HTypeID = oEntity.ValInt6;
+                obj.Gtin = oEntity.ValStrl;
+                obj.BarCode = oEntity.ValStrm;
+                obj.Troquel = oEntity.ValStrn;
+                obj.SNTInf = oEntity.ValLog0;
+                obj.Serialized = oEntity.ValLog1;
+                obj.Labelled = oEntity.ValLog2;
+
+                obj.HTypeName = oEntity.ValStra;
+                obj.Units = oEntity.ValInt7;
+                obj.Power = oEntity.ValStrb;
+                obj.Certificate = oEntity.ValStrc;
+                obj.DosageID = oEntity.ValInt8;
+                obj.DosageName = oEntity.ValStrd;
+                obj.DosageUnit = oEntity.ValStre;
+                obj.MUnitID = oEntity.ValInt9;
+                obj.MUnitName = oEntity.ValStrf;
+                obj.CTypeID = oEntity.ValInta;
+                obj.CTypeName = oEntity.ValStrg;
+                obj.STypeID = oEntity.ValIntb;
+                obj.STypeName = oEntity.ValStri;
+                obj.UTypeID = oEntity.ValIntc;
+                obj.UTypeName = oEntity.ValStrj;
+                obj.TempLack = oEntity.ValLog3;
+                obj.Fragile = oEntity.ValLog4;
+                obj.PDrugID = oEntity.ValIntd;
+                obj.Note = oEntity.ValStr8;
+
+                obj.QtySRes = oEntity.ValInte;
+                obj.QtySSeg = oEntity.ValIntf;
+                obj.QtyDisp = oEntity.ValIntg;
+                #endregion
+                if (AlternativeSearch)
+                    DisplayMemberPath = "ValStr1";
+            }
+            if (!(AlternativeSearch & cboPostSearch))
+            {
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+                AlternativeSearch = false;
+                SetDropDownList();
+            }
+        }
+        #endregion
+    }
 }

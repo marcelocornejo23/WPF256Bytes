@@ -140,7 +140,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region dgOrderDetail
-    public class dgOrderDetail : EdlDRO.dgProdPreDetail
+    public class dgOrderDetail : EdlDRO.dgProdInfDetail
     {
         private int _qtyrep;
         private int _qtyseg;
