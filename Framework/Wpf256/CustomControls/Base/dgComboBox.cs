@@ -735,6 +735,7 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region OnKeyUp
+        public Key KeyPostSearch;
         private void OnKeyUp(object sender, KeyEventArgs e)
         {
             LastKey = e.Key;
@@ -749,8 +750,9 @@ namespace Wpf256.CustomControls
                 dgParent.ExecGetPostList = false;
                 return;
             }
-            if (e.Key == Key.Multiply)
+            if (e.Key == Key.Multiply || e.Key == Key.Subtract)
             {
+                KeyPostSearch = e.Key;
                 AlternativeSearch = true;
                 Text = "";
             }

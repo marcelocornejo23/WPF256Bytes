@@ -11,13 +11,13 @@ namespace BrlDRO
     public class brProducts
     {
         #region GetList
-        public List<EdlDRO.enProduct> GetList(int StockID, int LaboratoryID, string SearchText, string UserLog)
+        public List<EdlDRO.enProduct> GetList(int StockID, int LaboratoryID, int DrugID, string SearchText, string UserLog)
         {
             List<EdlDRO.enProduct> oEntities = new List<EdlDRO.enProduct>();
             try
             {
                 DalDRO.daProducts oDal = new DalDRO.daProducts();
-                DataTable dt = oDal.GetList(StockID, LaboratoryID, SearchText, UserLog);
+                DataTable dt = oDal.GetList(StockID, LaboratoryID, DrugID, SearchText, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enProduct oEntity = new EdlDRO.enProduct();
@@ -38,6 +38,10 @@ namespace BrlDRO
                     oEntity.CTypeName = dr["CTypeName"].ToString().Trim();
                     oEntity.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
                     oEntity.STypeName = dr["STypeName"].ToString().Trim();
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.Power = dr["Troquel"].ToString().Trim();
+                    oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
+                    oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     oEntity.CTempNote = dr["CTempNote"].ToString().Trim();

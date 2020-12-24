@@ -258,7 +258,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgDevOrderDetail
-    public class dgDevOrderDetail : EdlDRO.dgProdInfDetail
+    public class dgDevOrderDetail : EdlDRO.dgProdPreDetail
     {
         private int _qtyord;
         private int _qtyres;

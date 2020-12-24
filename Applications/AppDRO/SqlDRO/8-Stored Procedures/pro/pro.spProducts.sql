@@ -1,14 +1,15 @@
 ﻿Create Or Alter Procedure [pro].[uspGetProducts]
 (
-	@StockID int,@LaboratoryID int,
+	@StockID int,@LaboratoryID int,@DrugID int,
 	@SearchText varchar(100),@UserLog varchar(20)
 )
 As
---exec [pro].[uspGetProducts] 1,0,'671','mc'
---exec [pro].[uspGetProducts] 1,0,'7793742009594','mc'
---exec [pro].[uspGetProducts] 1,0,'07790375000578','mc'
---exec [pro].[uspGetProducts] 1,202,'L','mc'
---exec [pro].[uspGetProducts] 1,0,'644068','mc'
+--exec [pro].[uspGetProducts] 1,0,0,'671','mc'
+--exec [pro].[uspGetProducts] 1,0,0,'7793742009594','mc'
+--exec [pro].[uspGetProducts] 1,0,0,'07790375000578','mc'
+--exec [pro].[uspGetProducts] 1,202,0,'L','mc'
+--exec [pro].[uspGetProducts] 1,0,0,'644068','mc'
+--exec [pro].[uspGetProducts] 1,0,4604,'','mc'
 Begin
 	Begin Try
 		If IsNumeric(@SearchText)=0
@@ -21,6 +22,7 @@ Begin
 				a.CTempID,CTempName=ISNULL(d.Name,''),a.CTempNote,
 				a.CTypeID,CTypeName=ISNULL(f.Name,''),
 				a.STypeID,STypeName=ISNULL(g.Name,''),
+				a.Units,a.Power,a.MUnitID,a.DosageID,
 				QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 				QtyDisp=isnull(z.QtyDisp,0)
 				From [pro].[Products] a
@@ -32,10 +34,10 @@ Begin
 				Left Outer Join [alf].[SaleTypes] g On a.STypeID=g.STypeID
 				Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 					and z.StockID=@StockID
-				Where (@SearchText='' 
-					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+				Where (@SearchText='' OR Substring(a.Name,1,len(@SearchText))=@SearchText)
 					and a.Enabled=1
 					and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
+					and (@DrugID=0 Or @DrugID=a.DrugID)
 		Else
 			Begin
 				If Len(@SearchText)<6
@@ -48,6 +50,7 @@ Begin
 						a.CTempID,CTempName=ISNULL(d.Name,''),a.CTempNote,
 						a.CTypeID,CTypeName=ISNULL(f.Name,''),
 						a.STypeID,STypeName=ISNULL(g.Name,''),
+						a.Units,a.Power,a.MUnitID,a.DosageID,
 						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[Products] a
@@ -72,6 +75,7 @@ Begin
 						a.CTempID,CTempName=ISNULL(d.Name,''),a.CTempNote,
 						a.CTypeID,CTypeName=ISNULL(f.Name,''),
 						a.STypeID,STypeName=ISNULL(g.Name,''),
+						a.Units,a.Power,a.MUnitID,a.DosageID,
 						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
 						QtyDisp=isnull(z.QtyDisp,0)
 						From [pro].[Products] a
@@ -97,6 +101,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Or Alter Procedure [pro].[uspAddCrudProducts]
 (

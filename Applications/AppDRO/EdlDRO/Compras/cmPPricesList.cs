@@ -417,7 +417,7 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Comparativa
-        private int _units;
+        //private int _units;
         private decimal _ppricelis;
         private decimal _pdisc1;
         private decimal _pdisc2;
@@ -436,18 +436,18 @@ namespace EdlDRO.Compras
         private decimal _lpricefix;
         private bool _updprice;
 
-        public int Units
-        {
-            get { return _units; }
-            set
-            {
-                _units = value;
-                RaisePropertyChanged("Units");
-                RaisePropertyChanged("PPriceUni");
-                RaisePropertyChanged("LPriceUni");
-                RaisePropertyChanged("Flag2");
-            }
-        }
+        //public int Units
+        //{
+        //    get { return _units; }
+        //    set
+        //    {
+        //        _units = value;
+        //        RaisePropertyChanged("Units");
+        //        RaisePropertyChanged("PPriceUni");
+        //        RaisePropertyChanged("LPriceUni");
+        //        RaisePropertyChanged("Flag2");
+        //    }
+        //}
         public decimal PPriceLis
         {
             get { return _ppricelis; }

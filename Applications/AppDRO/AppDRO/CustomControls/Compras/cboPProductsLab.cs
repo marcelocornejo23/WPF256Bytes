@@ -29,7 +29,8 @@ namespace AppDRO
             {
                 EdlDRO.Compras.cmDocPPricesList ent = (EdlDRO.Compras.cmDocPPricesList)ucParent._oEntContext;
                 int LaboratoryID = Edl256.Helper.ConvertToBool(ent.LabFilter) ? ent.LaboratoryID : 0;
-                List<EdlDRO.enProduct> oEntities = oBrl.GetList(0, LaboratoryID, SearchText, Wpf256.bcApplication._UserLog);
+                int DrugID = 0;
+                List<EdlDRO.enProduct> oEntities = oBrl.GetList(0, LaboratoryID, DrugID, SearchText, Wpf256.bcApplication._UserLog);
                 if (oEntities.Count == 1)
                 {
                     for (int i = 0; i < ent.Products.Count; i++)

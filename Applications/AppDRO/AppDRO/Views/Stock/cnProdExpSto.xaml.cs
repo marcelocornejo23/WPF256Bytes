@@ -28,7 +28,7 @@ namespace AppDRO
             {
                 EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)cnChild.DataContext;
                 Wpf256.CustomControls.bcDataGrid dgParent = Wpf256.ControlsHelper.FindParentbcDataGrid(this);
-                EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
+                EdlDRO.dgProdPreDetail obj = (EdlDRO.dgProdPreDetail)dgParent.Items[dgParent.SelectedIndex];
                 BrlDRO.brProductsInf oBrl = new BrlDRO.brProductsInf();
                 try
                 {

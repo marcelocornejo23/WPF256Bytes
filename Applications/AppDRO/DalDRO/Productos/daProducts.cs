@@ -22,7 +22,7 @@ namespace DalDRO
         }
 
         #region GetList
-        public DataTable GetList(int StockID, int LaboratoryID, string SearchText, string UserLog)
+        public DataTable GetList(int StockID, int LaboratoryID, int DrugID, string SearchText, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -33,6 +33,7 @@ namespace DalDRO
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
+                oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

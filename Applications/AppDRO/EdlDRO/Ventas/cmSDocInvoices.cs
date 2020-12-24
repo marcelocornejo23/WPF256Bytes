@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace EdlDRO.Ventas
 {
     #region dgInvoicesDetail
-    public class dgInvoicesDetail : EdlDRO.dgProdFulDetail
+    public class dgInvoicesDetail : EdlDRO.dgProdInfDetail
     {
         private string _description;
         private int _ivatasaid;
@@ -45,7 +45,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(Price * Quantity, 2);
+                decimal RetVal = 0; // Math.Round(Price * Quantity, 2);
                 return RetVal;
             }
         }

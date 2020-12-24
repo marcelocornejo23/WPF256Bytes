@@ -71,6 +71,9 @@ namespace Edl256
         private int _valinta;
         private int _valintb;
         private int _valintc;
+        private int _valintd;
+        private int _valinte;
+        private int _valintf;
         private decimal _valdec0;
         private decimal _valdec1;
         private decimal _valdec2;
@@ -524,6 +527,21 @@ namespace Edl256
         {
             get { return _valintc; }
             set { _valintc = value; }
+        }
+        public int ValIntd
+        {
+            get { return _valintd; }
+            set { _valintd = value; }
+        }
+        public int ValInte
+        {
+            get { return _valinte; }
+            set { _valinte = value; }
+        }
+        public int ValIntf
+        {
+            get { return _valintf; }
+            set { _valintf = value; }
         }
         public decimal ValDec0
         {
