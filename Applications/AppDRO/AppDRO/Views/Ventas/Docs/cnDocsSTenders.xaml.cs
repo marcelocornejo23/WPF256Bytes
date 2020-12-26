@@ -30,7 +30,7 @@ namespace AppDRO
             Wpf256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Ventas.cmDocTender();
-            //_oBrl = new BrlDRO.Ventas.brDocsOrders();
+            _oBrl = new BrlDRO.Ventas.brDocsTenders();
             InitializeComponent();
             objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
             dtgViewP.ItemsSource = objDoc.Detail;

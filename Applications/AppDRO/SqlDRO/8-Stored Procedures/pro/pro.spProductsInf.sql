@@ -57,6 +57,36 @@ Begin
 End
 GO
 
+Create Or Alter Procedure [pro].[uspGetProductsDrg]
+(
+	@StockID int,
+	@DrugID int,@Power varchar(20),
+	@MunitID int,@DosageID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.*,
+			QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+			QtyDisp=isnull(z.QtyDisp,0)
+			From [pro].[vProductsInf] a
+			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+				and z.StockID=@StockID
+		Where a.DrugID=@DrugID 
+			and (a.DosageID=@DosageID or @DosageID=0)
+			and (a.MUnitID=@MUnitID or @MUnitID=0)
+			and (rtrim(a.Power)=rtrim(@Power) or @Power='')
+			and a.Enabled=1 
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
 Create Or Alter Procedure [sto].[uspGetProdExpDisp]
 	(
 		@StockID int,@ProductID int,

@@ -88,7 +88,7 @@
                 </Grid.RowDefinitions>                
                 <cc:ccPopupExpander Grid.Row="0" Width="415"
                     x:Name="PopData2" Visibility="Collapsed"
-                    IsEntity="False" Height="150" Margin="40,0,55,5"  
+                    IsEntity="False" Height="150" Margin="14,0,14,5"  
                     BarTitle="    D A T O S  A D I C I O N A L E S" 
                     CntMain="AppDRO.cnTempSTender,AppDRO" 
                     CntChild="AppDRO.cnTempSTender,AppDRO" 
@@ -195,7 +195,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="DROGA" Width="380" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="DROGA" Width="378" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding DrugName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -203,8 +203,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboSTenderDrugProducts x:Name="cbo" dtgRowReset="True"
-                                            Style="{DynamicResource prodgSTenderDrugProductStyle}"
+                                        <dro:dgCboProductsInf x:Name="cbo" dtgRowReset="True"
+                                            Style="{DynamicResource prodgDrugProdInfStyle}"
                                             RaiseValueChanged="LEntityID_RaiseValueChanged"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
@@ -219,8 +219,8 @@
                                     <DataTemplate>
                                         <!--<dro:dgCboPowerDosage x:Name="cbo" 
                                             Style="{DynamicResource prodgPowerDosageStyle}"/>-->
-                                        <dro:dgCboSTenderProductDrug x:Name="cbo" 
-                                            Style="{DynamicResource prodgSTenderProductDrugsStyle}"/>                                        
+                                        <dro:dgCboProductDrug x:Name="cbo" 
+                                            Style="{DynamicResource prodgProductDrugStyle}"/>                                        
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -258,7 +258,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewP" Grid.Row="0"
-                        Width="1340" Height="300"
+                        Width="1315" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
@@ -288,13 +288,13 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboSTenderDrugProducts x:Name="cbo" dtgRowReset="True"
-                                            Style="{DynamicResource prodgSTenderProductDrugStyle}"
+                                        <dro:dgCboProductsInf x:Name="cbo" dtgRowReset="True"
+                                            Style="{DynamicResource prodgProductInfStyle}"
                                             RaiseValueChanged="PEntityID_RaiseValueChanged"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="PRESENTACION" Width="225" IsReadOnly="True"
+                            <DataGridTextColumn Header="PRESENTACION" Width="255" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
@@ -616,12 +616,12 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}"
+                            <!--<cc:dgTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}"
                                  Width="30" IsReadOnly="True" 
                                  CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
-                            </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header=" " Width="10" IsReadOnly="True"
-                                Binding="{Binding Flag}" 
+                            </cc:dgTemplateColumn>-->
+                            <DataGridTextColumn Binding="{Binding Flag}" 
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                         <DataGrid.RowDetailsTemplate>
@@ -649,7 +649,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewD" Grid.Row="0"
-                        Width="1340" Height="300"
+                        Width="1315" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewD_DataGridAddRowVal"
                         DataGridColumnEdit="dtgViewD_DataGridColumnEdit"
@@ -680,8 +680,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboSTenderDrugProducts x:Name="cbo" dtgRowReset="True"
-                                            Style="{DynamicResource prodgSTenderDrugProductStyle}"
+                                        <dro:dgCboProductsInf x:Name="cbo" dtgRowReset="True"
+                                            Style="{DynamicResource prodgDrugProdInfStyle}"
                                             RaiseValueChanged="DEntityID_RaiseValueChanged"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
@@ -696,8 +696,8 @@
                                     <DataTemplate>
                                         <!--<dro:dgCboPowerDosage x:Name="cbo" 
                                             Style="{DynamicResource prodgPowerDosageStyle}"/>-->
-                                        <dro:dgCboSTenderProductDrug x:Name="cbo" 
-                                            Style="{DynamicResource prodgSTenderProductDrugsStyle}"/>
+                                        <dro:dgCboProductDrug x:Name="cbo" 
+                                            Style="{DynamicResource prodgProductDrugStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -726,8 +726,8 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <dro:dgCboSTenderProductsDrg x:Name="cbo" 
-                                            Style="{DynamicResource prodgProdDrgStyle}"
+                                        <dro:dgCboProductsDrg x:Name="cbo" 
+                                            Style="{DynamicResource prodgProductDrgStyle}"
                                             RaiseValueChanged="ProdDrgID_RaiseValueChanged"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
@@ -1023,12 +1023,12 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}"
+                            <!--<cc:dgTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}"
                                  Width="30" IsReadOnly="True" 
                                  CellStyle="{DynamicResource DataGridAlignToRightCellStyle}">
-                            </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header=" " Width="10" IsReadOnly="True"
-                                Binding="{Binding Flag}" 
+                            </cc:dgTemplateColumn>-->
+                            <DataGridTextColumn Binding="{Binding Flag}" 
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                         <DataGrid.RowDetailsTemplate>

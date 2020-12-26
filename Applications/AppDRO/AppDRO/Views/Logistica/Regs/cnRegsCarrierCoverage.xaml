@@ -226,7 +226,7 @@
                 <DataGridTextColumn Header="PROVINCIA" Width="130"
                     Binding="{Binding ProvinceName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="LOCALIDAD" Width="200"
+                <DataGridTextColumn Header="LOCALIDAD" Width="202"
                     Binding="{Binding CityName}"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="AGENTE SANITARIO" Width="230"
@@ -259,9 +259,9 @@
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
-                <DataGridTextColumn Header="E" Width="10"
-                        Binding="{Binding Flag}"
-                        CellStyle="{DynamicResource DataGridFlagStyle}"/>
+                <DataGridTextColumn Binding="{Binding Flag}" 
+                    Header="E" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
 

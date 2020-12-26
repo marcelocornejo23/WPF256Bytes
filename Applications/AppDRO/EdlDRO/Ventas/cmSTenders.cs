@@ -482,7 +482,7 @@ namespace EdlDRO.Ventas
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                for (int i = 0; i < Detail.Count; i++)
+                for (int i = 0; i < Detail.Where(x => x.UniqueID != "").ToList().Count; i++)
                 {
                     Detail[i].Item = i + 1;
                 }

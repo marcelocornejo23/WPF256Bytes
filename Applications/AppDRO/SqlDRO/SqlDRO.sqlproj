@@ -931,8 +931,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\pur\pur.spProductsLab.sql" />
-    <None Include="8-Stored Procedures\pro\pro.spProductsDrg.sql" />
-    <None Include="8-Stored Procedures\pro\pro.spProductsFul.sql" />
     <None Include="8-Stored Procedures\pro\pro.spProductsInf.sql" />
   </ItemGroup>
 </Project>

@@ -19,11 +19,11 @@
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding CarrierName}" 
-                    Header="TRANSPORTE" Width="200" IsReadOnly="True"
+                    Header="TRANSPORTE" Width="202" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="A" Width="10"
-                    Binding="{Binding Flag}"
-                    CellStyle="{DynamicResource DataGridFlagStyle}"/>
+                <DataGridTextColumn Binding="{Binding Flag}" 
+                    Header="A" IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccButton Grid.Row="1" x:Name="btnMark" 

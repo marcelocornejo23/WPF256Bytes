@@ -1286,6 +1286,20 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(col7HeaderProperty); }
             set { SetValue(col7HeaderProperty, value); }
         }
+        public static DependencyProperty col8HeaderProperty =
+            DependencyProperty.Register("col8Header", typeof(string), typeof(dgComboMul), new PropertyMetadata(""));
+        public string col8Header
+        {
+            get { return (string)base.GetValue(col8HeaderProperty); }
+            set { SetValue(col8HeaderProperty, value); }
+        }
+        public static DependencyProperty col9HeaderProperty =
+            DependencyProperty.Register("col9Header", typeof(string), typeof(dgComboMul), new PropertyMetadata(""));
+        public string col9Header
+        {
+            get { return (string)base.GetValue(col9HeaderProperty); }
+            set { SetValue(col9HeaderProperty, value); }
+        }
         #endregion
 
         #region colWidth
@@ -1345,6 +1359,20 @@ namespace Wpf256.CustomControls
             get { return (double)base.GetValue(col7WidthProperty); }
             set { SetValue(col7WidthProperty, value); }
         }
+        public static DependencyProperty col8WidthProperty =
+            DependencyProperty.Register("col8Width", typeof(double), typeof(dgComboMul), new PropertyMetadata(0.0));
+        public double col8Width
+        {
+            get { return (double)base.GetValue(col8WidthProperty); }
+            set { SetValue(col8WidthProperty, value); }
+        }
+        public static DependencyProperty col9WidthProperty =
+            DependencyProperty.Register("col9Width", typeof(double), typeof(dgComboMul), new PropertyMetadata(0.0));
+        public double col9Width
+        {
+            get { return (double)base.GetValue(col9WidthProperty); }
+            set { SetValue(col9WidthProperty, value); }
+        }
         #endregion
 
         #region AddHeader
@@ -1363,6 +1391,8 @@ namespace Wpf256.CustomControls
                     ValStr5 = col5Header.ToUpper(),
                     ValStr6 = col6Header.ToUpper(),
                     ValStr7 = col7Header.ToUpper(),
+                    ValStr8 = col8Header.ToUpper(),
+                    ValStr9 = col9Header.ToUpper(),
                     IsHeader = "true",
                     IsEnabled = false,
                 });

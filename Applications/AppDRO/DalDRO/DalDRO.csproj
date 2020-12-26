@@ -117,7 +117,6 @@
     <Compile Include="Stock\daDestrutions.cs" />
     <Compile Include="Stock\daDocSeries.cs" />
     <Compile Include="Stock\daLosses.cs" />
-    <Compile Include="Stock\daProducts.cs" />
     <Compile Include="Stock\daSerOrders.cs" />
     <Compile Include="Stock\daTransfers.cs" />
     <Compile Include="Stock\daWareHouses.cs" />

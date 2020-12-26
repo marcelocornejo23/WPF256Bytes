@@ -158,7 +158,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="183" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="180" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -226,7 +226,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " Width="5" IsReadOnly="True"
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
@@ -250,7 +250,7 @@
                                     Header="Nº" Width="30"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="365" 
+                                    Header="PRODUCTO" Width="362" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Detail}"
                                     Header="PRESENTACION" Width="270"
@@ -273,7 +273,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " Width="5" IsReadOnly="True"
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
@@ -303,7 +303,7 @@
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="285" 
+                                    Header="PRODUCTO" Width="282" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Detail}"
                                     Header="PRESENTACION" Width="230"
@@ -332,7 +332,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " Width="5" IsReadOnly="True"
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
@@ -380,7 +380,7 @@
                                 Header="PRESENTACION" Width="165" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                Header="CODIGO DE BARRAS / SERIE" Width="205" IsReadOnly="True"
+                                Header="CODIGO DE BARRAS / SERIE" Width="202" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="LOTE" Width="130" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -437,7 +437,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " Width="5" IsReadOnly="True"
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>

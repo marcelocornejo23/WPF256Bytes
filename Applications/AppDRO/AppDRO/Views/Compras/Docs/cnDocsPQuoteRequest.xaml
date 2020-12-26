@@ -288,8 +288,8 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header=" " Width="10" IsReadOnly="True"
-                                Binding="{Binding Flag}" 
+                            <DataGridTextColumn Binding="{Binding Flag}" 
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
@@ -428,7 +428,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " Width="10" IsReadOnly="True"
+                                Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>

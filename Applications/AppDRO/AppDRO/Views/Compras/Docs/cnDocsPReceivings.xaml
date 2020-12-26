@@ -247,10 +247,10 @@
                                     <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
-                        </cc:dgTemplateColumn>                            
+                        </cc:dgTemplateColumn>
                         <DataGridTextColumn Binding="{Binding Flag}" 
-                            Header=" " Width="10" IsReadOnly="True"
-                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                                Header=" " IsReadOnly="True"
+                                CellStyle="{StaticResource DataGridFlagStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyOrd" 
@@ -424,8 +424,8 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
                                 <DataGridTextColumn Binding="{Binding Flag}" 
-                                            Header=" " Width="7" IsReadOnly="True"
-                                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                                    Header=" " IsReadOnly="True"
+                                    CellStyle="{StaticResource DataGridFlagStyle}"/>
                             </DataGrid.Columns>
                         </cc:ccDataGrid>
                         <ui:ucDocViews x:Name="DocViewP" Grid.Row="1"
@@ -545,9 +545,9 @@
                                     Header="RET" Width="25"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding Flag}" 
-                                    Header=" " Width="7" IsReadOnly="True"
+                                    Header=" " IsReadOnly="True"
                                     CellStyle="{StaticResource DataGridFlagStyle}"/>
-                                </DataGrid.Columns>
+                            </DataGrid.Columns>
                             </cc:ceDataGrid>
                             <ui:ucDocViews x:Name="DocViewL" Grid.Row="1"
                               Margin="0,0,0,0" cntViewEdit="2" 
@@ -581,7 +581,7 @@
                                 Style="{DynamicResource DataGridStyle}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                                    Header="PRODUCTO" Width="185" IsReadOnly="True"
+                                    Header="PRODUCTO" Width="184" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding TraceGS1}"
                                     Header="SERIE" Width="280" IsReadOnly="True"
@@ -600,8 +600,8 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
                                 <DataGridTextColumn Binding="{Binding Flag}" 
-                                    Header=" " Width="7" IsReadOnly="True"
-                                    CellStyle="{StaticResource DataGridFlagStyle}"/>                                
+                                    Header=" " IsReadOnly="True"
+                                    CellStyle="{StaticResource DataGridFlagStyle}"/>
                             </DataGrid.Columns>
                         </cc:ccDataGrid>
                         <ui:ucDocViews x:Name="DocViewT" Grid.Row="1"

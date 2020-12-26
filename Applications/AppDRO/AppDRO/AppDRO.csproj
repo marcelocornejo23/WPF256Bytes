@@ -132,7 +132,6 @@
     <Compile Include="CustomControls\Acreedores\cboPLogAgents.cs" />
     <Compile Include="CustomControls\AlfaBeta\cboDrugDosagePower.cs" />
     <Compile Include="CustomControls\Compras\cboPProductsLab.cs" />
-    <Compile Include="CustomControls\Ventas\cboSProdTenders.cs" />
     <Compile Include="CustomControls\Compras\cboCosts.cs" />
     <Compile Include="CustomControls\Compras\cboPPriceList.cs" />
     <Compile Include="CustomControls\Compras\cboPTemplates.cs" />

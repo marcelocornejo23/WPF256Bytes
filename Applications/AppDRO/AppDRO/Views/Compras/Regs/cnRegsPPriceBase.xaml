@@ -179,7 +179,7 @@
                     <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
                         Header="FAL" Width="30" IsReadOnly="False"/>
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="E" Width="8" IsReadOnly="True"
+                        Header="E" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>

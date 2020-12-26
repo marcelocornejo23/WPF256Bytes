@@ -36,7 +36,7 @@
             SelectionChanged="dtgShipmentFileCar_SelectionChanged" 
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="TRANSPORTE" Width="300"
+                <DataGridTextColumn Header="TRANSPORTE" Width="302"
                     Binding="{Binding CarrierName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTemplateColumn Header="PRO" 
@@ -51,7 +51,7 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </DataGridTemplateColumn>
                 <DataGridTextColumn Binding="{Binding Flag}" 
-                    Header="E" Width="10"
+                    Header="E" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
@@ -61,7 +61,7 @@
             SelectionChanged="dtgShipmentFileSum_SelectionChanged" 
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="TRANSPORTE" Width="180"
+                <DataGridTextColumn Header="TRANSPORTE" Width="182"
                     Binding="{Binding CarrierName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="Nº ENVIO" Width="60" IsReadOnly="True"
@@ -73,7 +73,7 @@
                 <DataGridCheckBoxColumn Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
                     Header="PRO" Width="30" IsReadOnly="False"/>
                 <DataGridTextColumn Binding="{Binding Flag}" 
-                    Header="E" Width="10"
+                    Header="E" IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
                 <DataGridTextColumn Binding="{Binding ErrorMsg}" MaxWidth="0"/>
             </DataGrid.Columns>
