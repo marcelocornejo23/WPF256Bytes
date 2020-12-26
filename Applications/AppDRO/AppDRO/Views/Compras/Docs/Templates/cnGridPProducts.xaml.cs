@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnGridSTenders : UserControl
+    public partial class cnGridPProducts : UserControl
     {
-        public cnGridSTenders()
+        public cnGridPProducts()
         {
             InitializeComponent();
             Loaded += OnLoaded;
@@ -30,10 +30,10 @@ namespace AppDRO
                 Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
                 if (cnChild != null)
                 {
-                    EdlDRO.Ventas.cmDocSal obj = (EdlDRO.Ventas.cmDocSal)cnChild.DataContext;
-                    obj.CustSttID = obj.CustSttID != 0 ? obj.CustSttID : obj.CustomerID;
-                    CustSttID.DataContext= cnChild.DataContext;
-                    CustSttID.UpdList(obj.CustSttID);
+                    EdlDRO.Compras.cmDocPur obj = (EdlDRO.Compras.cmDocPur)cnChild.DataContext;
+                    obj.SuppSttID = obj.SuppSttID != 0 ? obj.SuppSttID : obj.SupplierID;
+                    SuppSttID.DataContext= cnChild.DataContext;
+                    SuppSttID.UpdList(obj.SuppSttID);
                 }
                 foreach (cnProdExpSto cnp in Wpf256.ControlsHelper.FindVisualChildren<cnProdExpSto>(this))
                 {

@@ -265,6 +265,11 @@
                         DataGridPKeyEnter="dtgViewP_DataGridPKeyEnter" cntColAddEnterEvent="0"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridSProducts/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>                        
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="RENG" Width="30">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -624,11 +629,6 @@
                                 Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
-                        <DataGrid.RowDetailsTemplate>
-                            <DataTemplate>
-                                <dro:cnGridSTenders/>
-                            </DataTemplate>
-                        </DataGrid.RowDetailsTemplate>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
                         Margin="0,0,0,0" cntViewEdit="1"/>
@@ -657,6 +657,11 @@
                         DataGridPKeyEnter="dtgViewD_DataGridPKeyEnter" cntColAddEnterEvent="0"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridSProducts/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>                        
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="RENG" Width="30">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -1031,11 +1036,6 @@
                                 Header=" " IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
-                        <DataGrid.RowDetailsTemplate>
-                            <DataTemplate>
-                                <dro:cnGridSTenders/>
-                            </DataTemplate>
-                        </DataGrid.RowDetailsTemplate>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewD" Grid.Row="1"
                         Margin="0,0,0,0" cntViewEdit="1"/>

@@ -143,31 +143,31 @@ namespace BrlDRO
             {
                 throw ex;
             }
-            var SortedList = oEntities.OrderBy(x => x.ExpDate).ToList();
+            var SortedList = oEntities.OrderByDescending(x => x.ExpDate).ToList();
             EdlDRO.dgProdExpSto oEntSto = new EdlDRO.dgProdExpSto();
             for (int i = 0; i < SortedList.Count; i++)
             {
                 switch(i)
                 {
                     case 0:
-                        oEntSto.VtoDat0 = SortedList[i].ExpDate;
-                        oEntSto.VtoQty0 = SortedList[i].QtyDisp;
+                        oEntSto.VtoDat4 = SortedList[i].ExpDate;
+                        oEntSto.VtoQty4 = SortedList[i].QtyDisp;
                         break;
                     case 1:
-                        oEntSto.VtoDat1 = SortedList[i].ExpDate;
-                        oEntSto.VtoQty1 = SortedList[i].QtyDisp;
+                        oEntSto.VtoDat3 = SortedList[i].ExpDate;
+                        oEntSto.VtoQty3 = SortedList[i].QtyDisp;
                         break;
                     case 2:
                         oEntSto.VtoDat2 = SortedList[i].ExpDate;
                         oEntSto.VtoQty2 = SortedList[i].QtyDisp;
                         break;
                     case 3:
-                        oEntSto.VtoDat3 = SortedList[i].ExpDate;
-                        oEntSto.VtoQty3 = SortedList[i].QtyDisp;
+                        oEntSto.VtoDat1 = SortedList[i].ExpDate;
+                        oEntSto.VtoQty1 = SortedList[i].QtyDisp;
                         break;
                     default:
-                        oEntSto.VtoDat4 = i + 1 > 4 ? "VARIOS" : SortedList[i].ExpDate;
-                        oEntSto.VtoQty4 = oEntSto.VtoQty4 + SortedList[i].QtyDisp;
+                        oEntSto.VtoDat0 = i + 1 > 4 ? "VARIOS" : SortedList[i].ExpDate;
+                        oEntSto.VtoQty0 = oEntSto.VtoQty0 + SortedList[i].QtyDisp;
                         break;
                 }
             }

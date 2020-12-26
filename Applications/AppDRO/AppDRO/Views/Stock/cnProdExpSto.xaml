@@ -30,7 +30,9 @@
         </Border>
         <Grid Grid.Column="1">
             <cc:ccDataGrid x:Name="dtgProdsSto" IsReadOnly="True"
-                Width="300" Height="40" VerticalScrollBarVisibility="Hidden"
+                Width="300" Height="40" 
+                VerticalScrollBarVisibility="Hidden"
+                HorizontalScrollBarVisibility="Hidden"
                 Style="{DynamicResource DataGridRowDetailTempBaseStyle}">
                 <DataGrid.Columns>
                     <cc:dgTemplateColumn Header="VTO" Width="60" IsReadOnly="True">

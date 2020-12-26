@@ -77,7 +77,7 @@
         <Setter Property="Key" Value="Proveedor:"/>
     </Style>
 
-    <Style x:Key="sttCustomerStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+    <Style x:Key="sttSupplierStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource sttEntityStyle}">
         <Setter Property="value0Path" Value="supplierid"/>
         <Setter Property="Key" Value="Proveedor:"/>
