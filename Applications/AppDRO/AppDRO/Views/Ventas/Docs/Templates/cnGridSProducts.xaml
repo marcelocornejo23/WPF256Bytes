@@ -10,7 +10,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1090" HorizontalAlignment="Left">
+        <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1055" HorizontalAlignment="Left">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>

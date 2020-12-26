@@ -106,7 +106,7 @@
                     txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             </Grid>
-            <cc:ccLblTextBlock Grid.Column="1" valWidth="195"
+            <cc:ccLblTextBlock Grid.Column="1" valWidth="200"
                 Style="{DynamicResource SepTextBlockStyle}"/>           
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
@@ -191,7 +191,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="254" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="255" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
