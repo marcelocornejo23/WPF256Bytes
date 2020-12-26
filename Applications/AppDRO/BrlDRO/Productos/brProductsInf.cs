@@ -28,6 +28,24 @@ namespace BrlDRO
         }
         #endregion
 
+        #region GetProductsPdr
+        public List<EdlDRO.enProductInf> GetProductsPdr(int StockID, int LaboratoryID, int PDrugID, string UserLog)
+        {
+            List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
+            try
+            {
+                DalDRO.daProductsInf oDal = new DalDRO.daProductsInf();
+                DataTable dt = oDal.GetProductsPdr(StockID, LaboratoryID, PDrugID, UserLog);
+                AddItems(dt, oEntities);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+
         #region GetProductsDrg
         public List<EdlDRO.enProductInf> GetProductsDrg(int StockID, int DrugID,
             string Power, int MUnitID, int DosageID, string UserLog)

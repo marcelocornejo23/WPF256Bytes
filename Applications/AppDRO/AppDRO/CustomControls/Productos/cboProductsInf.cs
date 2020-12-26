@@ -80,7 +80,6 @@ namespace AppDRO
                 {
                     oBrl = null;
                 }
-
                 #endregion
             }
         }
@@ -163,6 +162,8 @@ namespace AppDRO
                 List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
                 if (KeyPostSearch == Key.Multiply)
                     oEntities = oBrl.GetProductsInf(StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
+                else
+                    oEntities = oBrl.GetProductsPdr(StockID, LaboratoryID, obj.PDrugID, Wpf256.bcApplication._UserLog);
                 _oItems.Clear();
                 AddItems(oEntities);
             }

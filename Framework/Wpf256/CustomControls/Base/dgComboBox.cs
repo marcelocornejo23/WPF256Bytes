@@ -185,6 +185,7 @@ namespace Wpf256.CustomControls
         //que el doble click solo se uso para seleccionar un item del combo y no para
         //borrar el renglon
         public bool AlternativeSearch;
+        private bool AlternativePostSearch;
         private KeyEventArgs eKey;
         private Key LastKey;
         public int contador;
@@ -320,7 +321,7 @@ namespace Wpf256.CustomControls
                 {
                     LoadItems(_oItems, false);
                     IsDropDownOpen = true;
-                    if (AlternativeSearch & cboPostSearch & Items.Count == FirstItem + 1)
+                    if ((AlternativeSearch || AlternativePostSearch) & cboPostSearch & Items.Count == FirstItem + 1)
                     {
                         SelectedIndex = FirstItem;
                     }
@@ -528,13 +529,13 @@ namespace Wpf256.CustomControls
                     // aqui atrapo la salida del item seleccionado del dropdown
                     // luego de actualizar sus datos paso al proximo control */*
                     // no estoy seguro si solo debo aplicarlo cuando cboSetDataGridColumnEdit=true
-                    if ((!dgParent.IsEnabledKeyEnterMoveFocus & (_oItems.Count > 1 || AlternativeSearch) & cboSetDataGridColumnEdit)
+                    if ((!dgParent.IsEnabledKeyEnterMoveFocus & (_oItems.Count > 1 || AlternativeSearch || AlternativePostSearch) & cboSetDataGridColumnEdit)
                              || (dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1)
                              || (!dgParent.IsEnabledKeyEnterMoveFocus & _oItems.Count > 1 & cboIsEnterSearch))
                     {
                         if (SelectedIndex > -1)
                         {
-                            if (AlternativeSearch & cboPostSearch)
+                            if ((AlternativeSearch || AlternativePostSearch) & cboPostSearch)
                             {
                                 ValueChanged();
                                 GetPostList();
@@ -753,7 +754,8 @@ namespace Wpf256.CustomControls
             if (e.Key == Key.Multiply || e.Key == Key.Subtract)
             {
                 KeyPostSearch = e.Key;
-                AlternativeSearch = true;
+                AlternativeSearch = e.Key == Key.Multiply ? true: false;
+                AlternativePostSearch = e.Key == Key.Subtract ? true : false;
                 Text = "";
             }
             eKey = e;
@@ -1070,6 +1072,7 @@ namespace Wpf256.CustomControls
         private void ResetSearch()
         {
             AlternativeSearch = false;
+            AlternativePostSearch = false;
             try
             {
                 if (IsDropDownOpen)
@@ -1193,6 +1196,7 @@ namespace Wpf256.CustomControls
             GetPostSearch();
             ExcludeItems();
             AlternativeSearch = false;
+            AlternativePostSearch = false;
             ExecSelectionChanged = false;
             if (_oItems.Count > 0)
             {
