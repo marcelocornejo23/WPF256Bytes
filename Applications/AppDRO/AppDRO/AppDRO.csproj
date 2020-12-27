@@ -414,6 +414,9 @@
     <Compile Include="Views\Productos\Regs\cnRegsProdGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsProdGroupsProfAcc.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Stock\cnProductSto.xaml.cs">
+      <DependentUpon>cnProductSto.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Trazabilidad\Crud\cnCrudAnmatMedicamentos.xaml.cs">
       <DependentUpon>cnCrudAnmatMedicamentos.xaml</DependentUpon>
     </Compile>
@@ -612,8 +615,8 @@
     <Compile Include="Views\Stock\Docs\cnDocsTransfers.xaml.cs">
       <DependentUpon>cnDocsTransfers.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Stock\cnProdExpSto.xaml.cs">
-      <DependentUpon>cnProdExpSto.xaml</DependentUpon>
+    <Compile Include="Views\Stock\cnProductExp.xaml.cs">
+      <DependentUpon>cnProductExp.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Stock\Reps\cnRepsStockSerials.xaml.cs">
       <DependentUpon>cnRepsStockSerials.xaml</DependentUpon>
@@ -958,6 +961,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Stock\cnProductSto.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Trazabilidad\Crud\cnCrudAnmatMedicamentos.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1222,7 +1229,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Stock\cnProdExpSto.xaml">
+    <Page Include="Views\Stock\cnProductExp.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

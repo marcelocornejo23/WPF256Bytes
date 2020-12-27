@@ -163,7 +163,7 @@
                                             Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgTemplateColumn>                            
+                            </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DIS" Width="50" IsReadOnly="True"
                                 HeaderStyle="{DynamicResource DatagridSelectedHeaderStyle}">
                                 <DataGridTemplateColumn.CellTemplate>

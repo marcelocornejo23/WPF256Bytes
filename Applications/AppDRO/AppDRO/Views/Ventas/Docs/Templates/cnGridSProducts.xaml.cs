@@ -35,9 +35,9 @@ namespace AppDRO
                     CustSttID.DataContext= cnChild.DataContext;
                     CustSttID.UpdList(obj.CustSttID);
                 }
-                foreach (cnProdExpSto cnp in Wpf256.ControlsHelper.FindVisualChildren<cnProdExpSto>(this))
+                foreach (cnProductSto cnp in Wpf256.ControlsHelper.FindVisualChildren<cnProductSto>(this))
                 {
-                    cnp.GetProdExpSto();
+                    cnp.GetProductSto();
                     break;
                 }
             }

@@ -80,7 +80,7 @@ namespace EdlDRO
         public int UTypeID { get; set; }
         public string UTypeName { get; set; }
         public string HTypeName { get; set; }
-        public string Note
+        public string Obs
         {
             get
             {
@@ -675,8 +675,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgProductStock
-    public class dgProductStock : Edl256.dgRowCrud
+    #region dgProductSto
+    public class dgProductSto : Edl256.dgRowCrud
     {
         #region Fields
         private int _stockid;
@@ -717,6 +717,7 @@ namespace EdlDRO
             set { _stockid = value; RaisePropertyChanged("StockID"); }
         }
         public string StockName { get; set; }
+        public string ExpDate { get; set; }
         public int ProductID
         {
             get { return _productid; }
@@ -949,8 +950,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgProductCosts
-    public class dgProductCosts : Edl256.dgRow
+    #region dgProductCos
+    public class dgProductCos : Edl256.dgRow
     {
         public int CostID { get; set; }
         public string CostName { get; set; }
@@ -972,8 +973,8 @@ namespace EdlDRO
     #region cmCrudProduct
     public class cmCrudProduct : cmProduct
     {
-        public Edl256.FullObservableCollection<dgProductStock> Stock = new Edl256.FullObservableCollection<dgProductStock>();
-        public Edl256.FullObservableCollection<dgProductCosts> Costs = new Edl256.FullObservableCollection<dgProductCosts>();
+        public Edl256.FullObservableCollection<dgProductSto> Stock = new Edl256.FullObservableCollection<dgProductSto>();
+        public Edl256.FullObservableCollection<dgProductCos> Costs = new Edl256.FullObservableCollection<dgProductCos>();
         public Edl256.FullObservableCollection<dgProductStockDetail> StockDetail = new Edl256.FullObservableCollection<dgProductStockDetail>();
 
         public int StockIndex = -1;
@@ -1848,8 +1849,9 @@ namespace EdlDRO
     #region dgProdInfDetail
     public class dgProdInfDetail : dgProductDetail
     {
-        public Edl256.FullObservableCollection<dgProductAlt> ProdsAlt = new Edl256.FullObservableCollection<dgProductAlt>();
-        public Edl256.FullObservableCollection<dgProdExpSto> ProdsSto = new Edl256.FullObservableCollection<dgProdExpSto>();
+        public Edl256.FullObservableCollection<dgProductSto> ProdSto = new Edl256.FullObservableCollection<dgProductSto>();
+        public Edl256.FullObservableCollection<dgProductSto> ProdExp = new Edl256.FullObservableCollection<dgProductSto>();
+        public Edl256.FullObservableCollection<dgProductAlt> ProdAlt = new Edl256.FullObservableCollection<dgProductAlt>();
 
         private int _entityid;
         public int EntityID
@@ -2334,80 +2336,6 @@ namespace EdlDRO
         {
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
-        }
-    }
-    #endregion
-
-    #region enProdExpSto
-    public class enProdExpSto
-    {
-        public int StockID;
-        public int ProductID;
-        public string ExpDate;
-        public int QtyDisp;
-    }
-    public class dgProdExpSto : Edl256.dgRow
-    {
-        private string _vtodat0 = "";
-        private int _vtoqty0;
-        private string _vtodat1 = "";
-        private int _vtoqty1;
-        private string _vtodat2 = "";
-        private int _vtoqty2;
-        private string _vtodat3 = "";
-        private int _vtoqty3;
-        private string _vtodat4 = "";
-        private int _vtoqty4;
-
-        public string VtoDat0
-        {
-            get { return _vtodat0; }
-            set { _vtodat0 = value; RaisePropertyChanged("VtoDat0"); }
-        }
-        public int VtoQty0
-        {
-            get { return _vtoqty0; }
-            set { _vtoqty0 = value; RaisePropertyChanged("VtoQty0"); }
-        }
-        public string VtoDat1
-        {
-            get { return _vtodat1; }
-            set { _vtodat1 = value; RaisePropertyChanged("VtoDat1"); }
-        }
-        public int VtoQty1
-        {
-            get { return _vtoqty1; }
-            set { _vtoqty1 = value; RaisePropertyChanged("VtoQty1"); }
-        }
-        public string VtoDat2
-        {
-            get { return _vtodat2; }
-            set { _vtodat2 = value; RaisePropertyChanged("VtoDat2"); }
-        }
-        public int VtoQty2
-        {
-            get { return _vtoqty2; }
-            set { _vtoqty2 = value; RaisePropertyChanged("VtoQty2"); }
-        }
-        public string VtoDat3
-        {
-            get { return _vtodat3; }
-            set { _vtodat3 = value; RaisePropertyChanged("VtoDat3"); }
-        }
-        public int VtoQty3
-        {
-            get { return _vtoqty3; }
-            set { _vtoqty3 = value; RaisePropertyChanged("VtoQty3"); }
-        }
-        public string VtoDat4
-        {
-            get { return _vtodat4; }
-            set { _vtodat4 = value; RaisePropertyChanged("VtoDat4"); }
-        }
-        public int VtoQty4
-        {
-            get { return _vtoqty4; }
-            set { _vtoqty4 = value; RaisePropertyChanged("VtoQty4"); }
         }
     }
     #endregion

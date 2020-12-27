@@ -53,7 +53,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
+                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
                     IsEntity="True" Height="75"              
                     BarTitle="    C L I E N T E"   
                     CntMain="AppERP.cnEntCustomerDoc,AppERP"     
@@ -188,7 +188,7 @@
                 </Grid>
             </Grid>
         </Grid>
-        <Grid Grid.Row="2" Margin="10,0,10,5">
+        <Grid Grid.Row="2" Margin="10,0,0,5">
             <StackPanel x:Name="stkViewP">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -196,16 +196,20 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="1170" Height="300" 
+                        Width="1175" Height="300" 
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridSProducts/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}" Width="30" />
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="320" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="330" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -218,7 +222,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="PRESENTACION" Width="270" IsReadOnly="True"
+                            <DataGridTextColumn Header="PRESENTACION" Width="290" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="VTO" Width="35">
@@ -305,32 +309,10 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header=" " Width="10" IsReadOnly="True"
+                            <DataGridTextColumn Header=" " IsReadOnly="True"
                                 Binding="{Binding Flag}" 
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
-                        <DataGrid.RowDetailsTemplate>
-                            <DataTemplate>
-                                <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1080" HorizontalAlignment="Left">
-                                    <Grid Margin="30,5,5,5">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Rectangle Grid.Column="0" Stroke="Black" Fill="Transparent" />
-                                        <TextBlock Grid.Column="0" Text="Monodroga:" Width="80" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
-                                        <Rectangle Grid.Column="1" Stroke="Black" Fill="Gray" />
-                                        <TextBlock Grid.Column="1" Text="{Binding DrugName}" Width="220" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="White"/>
-                                        <Rectangle Grid.Column="2" Stroke="Black" Fill="Transparent" />
-                                        <TextBlock Grid.Column="2" Text="Laboratorio:" Width="80" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
-                                        <Rectangle Grid.Column="3" Stroke="Black" Fill="Gray" />
-                                        <TextBlock Grid.Column="3" Text="{Binding LaboratoryName}" Width="205" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="White"/>                                        
-                                    </Grid>
-                                </Border>
-                             </DataTemplate>
-                        </DataGrid.RowDetailsTemplate>
                     </cc:ceDataGrid>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
@@ -352,6 +334,11 @@
                         Width="1000" Height="300" Visibility="Hidden"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridSProducts/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>                        
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
@@ -488,7 +475,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " Width="10" IsReadOnly="True"
+                                Header=" "  IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>

@@ -104,7 +104,7 @@ namespace AppDRO
                     ValStr4 = oEntity.LaboratoryName.ToString(),
                     ValStr5 = Wpf256.BaseHelper.LSpace(oEntity.QtySRes.ToString("######"), 6),
                     ValStr6 = Wpf256.BaseHelper.LSpace(oEntity.QtySSeg.ToString("######"), 6),
-                    ValStr7 = oEntity.Note,
+                    ValStr7 = oEntity.Obs,
                     ValStr8 = Wpf256.BaseHelper.LSpace(oEntity.QtyDisp.ToString("######"), 6),
 
                     ValStrh = oEntity.Detail,
@@ -233,7 +233,6 @@ namespace AppDRO
                 obj.TempLack = oEntity.ValLog3;
                 obj.Fragile = oEntity.ValLog4;
                 obj.PDrugID = oEntity.ValIntd;
-                obj.Note = oEntity.ValStr8;
 
                 obj.QtySRes = oEntity.ValInte;
                 obj.QtySSeg = oEntity.ValIntf;
@@ -312,7 +311,7 @@ namespace AppDRO
                     ValStr4 = oEntity.LaboratoryName.ToString(),
                     ValStr5 = Wpf256.BaseHelper.LSpace(oEntity.QtySRes.ToString("######"), 6),
                     ValStr6 = Wpf256.BaseHelper.LSpace(oEntity.QtySSeg.ToString("######"), 6),
-                    ValStr7 = oEntity.Note,
+                    ValStr7 = oEntity.Obs,
                     ValStr8 = Wpf256.BaseHelper.LSpace(oEntity.QtyDisp.ToString("######"), 6),
 
                     ValStrh = oEntity.Detail,
@@ -401,7 +400,6 @@ namespace AppDRO
             obj.TempLack = oEntity.ValLog3;
             obj.Fragile = oEntity.ValLog4;
             obj.PDrugID = oEntity.ValIntd;
-            obj.Note = oEntity.ValStr8;
 
             obj.QtySRes = oEntity.ValInte;
             obj.QtySSeg = oEntity.ValIntf;

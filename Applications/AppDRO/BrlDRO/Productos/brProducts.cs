@@ -188,16 +188,16 @@ namespace BrlDRO
         #endregion
 
         #region GetProductStock
-        public void GetProductStock(Edl256.FullObservableCollection<EdlDRO.dgProductStock> oCollection, int ProductID, string UserLog)
+        public void GetProductStock(Edl256.FullObservableCollection<EdlDRO.dgProductSto> oCollection, int ProductID, string UserLog)
         {
             DalDRO.daProducts oDal = new DalDRO.daProducts();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.dgProductStock> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductStock>();
+                Edl256.FullObservableCollection<EdlDRO.dgProductSto> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductSto>();
                 DataTable dt = oDal.GetProductStock(ProductID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.dgProductStock oEntity = new EdlDRO.dgProductStock();
+                    EdlDRO.dgProductSto oEntity = new EdlDRO.dgProductSto();
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
@@ -268,16 +268,16 @@ namespace BrlDRO
         #endregion
 
         #region GetProductCosts
-        public void GetProductCosts(Edl256.FullObservableCollection<EdlDRO.dgProductCosts> oCollection, int ProductID, string UserLog)
+        public void GetProductCosts(Edl256.FullObservableCollection<EdlDRO.dgProductCos> oCollection, int ProductID, string UserLog)
         {
             DalDRO.daProducts oDal = new DalDRO.daProducts();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.dgProductCosts> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductCosts>();
+                Edl256.FullObservableCollection<EdlDRO.dgProductCos> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductCos>();
                 DataTable dt = oDal.GetProductCosts(ProductID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.dgProductCosts oEntity = new EdlDRO.dgProductCosts();
+                    EdlDRO.dgProductCos oEntity = new EdlDRO.dgProductCos();
                     oEntity.CostID = Bdl256.fnHelper.ConvertToInt32(dr["CostID"]);
                     oEntity.CostName = dr["CostName"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
