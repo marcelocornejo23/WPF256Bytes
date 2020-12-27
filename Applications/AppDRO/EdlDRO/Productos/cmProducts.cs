@@ -681,6 +681,7 @@ namespace EdlDRO
         #region Fields
         private int _stockid;
         private int _productid;
+        private int _unids;
         private int _units;
         private int _wstocon;
         private int _wstoeti;
@@ -717,11 +718,17 @@ namespace EdlDRO
             set { _stockid = value; RaisePropertyChanged("StockID"); }
         }
         public string StockName { get; set; }
+        public string DosageName { get; set; }
         public string ExpDate { get; set; }
         public int ProductID
         {
             get { return _productid; }
             set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public int Unids
+        {
+            get { return _unids; }
+            set { _unids = value; RaisePropertyChanged("Unids"); }
         }
         public int Units
         {

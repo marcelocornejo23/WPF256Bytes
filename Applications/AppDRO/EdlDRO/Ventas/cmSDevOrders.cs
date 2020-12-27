@@ -378,10 +378,6 @@ namespace EdlDRO.Ventas
                     if (DrugID == 0 & QtyOrd > 0)
                         ErrorMsg = "DEBE SELECCIONAR LA DROGA";
                     break;
-                //case "Power":
-                //    if (Power == "" & QtyOrd > 0)
-                //        ErrorMsg = "DEBE ESPECIFICAR LA POTENCIA";
-                //    break;
                 //case "MUnitID":
                 //    if (MUnitID == 0 & QtyOrd > 0)
                 //        ErrorMsg = "DEBE ESPECIFICAR LA UNIDAD DE MEDIDA";

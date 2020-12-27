@@ -10,7 +10,8 @@ Begin
 		Select a.CarrierID,CarrierName=b.Name,b.Active,
 			a.DeliveryHour,a.CDay,a.CFri,a.CSat,
 			b.PickupTime,b.PickupRequest,a.DeliveryPayment,
-			a.LargeVolumes,
+			a.LargeVolumes,a.HighValue,a.Fragile,
+			a.DevOrders,a.Documents,
 			a.DMon,a.DTue,a.DWed,a.DThu,a.DFri,a.DSat,
 			OrdNum=case when a.EntityType='A' then 1
 				when a.EntityType='C' then 2 else 3 end

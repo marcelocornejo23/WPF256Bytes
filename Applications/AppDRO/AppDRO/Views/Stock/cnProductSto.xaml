@@ -10,7 +10,7 @@
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
         <cc:bcDataGrid x:Name="dtgProductSto" 
-            Margin="10,0,10,0" Width="390" Height="40" 
+            Margin="10,0,10,0" Width="510" Height="40" 
             VerticalScrollBarVisibility="Hidden"
             HorizontalScrollBarVisibility="Hidden"
             Style="{DynamicResource DataGridBaseStyle}">
@@ -18,7 +18,18 @@
                 <DataGridTextColumn Binding="{Binding StockName}" 
                     Header="STOCK" Width="40" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgTemplateColumn Header="UNID" Width="50" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Unids, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Binding="{Binding DosageName}" 
+                    Header="PRESENTACION" Width="115" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="STOCK" Width="45" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" 
@@ -26,7 +37,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="RET" Width="50" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="RET" Width="45" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CantRet, StringFormat={}{0:0;;#}}" 
@@ -34,7 +45,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="SEG" Width="50" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="SEG" Width="45" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtySSeg, StringFormat={}{0:0;;#}}" 
@@ -42,7 +53,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="RES" Width="50" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="RES" Width="45" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtySRes, StringFormat={}{0:0;;#}}" 
@@ -50,7 +61,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="DIS" Width="50" IsReadOnly="True"
+                <cc:dgTemplateColumn Header="DIS" Width="45" IsReadOnly="True"
                         HeaderStyle="{DynamicResource DatagridSelectedHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
@@ -59,7 +70,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="PRE" Width="50" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="PRE" Width="45" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CantPre, StringFormat={}{0:0;;#}}" 
@@ -67,7 +78,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="VTA" Width="50" IsReadOnly="True"
+                <cc:dgTemplateColumn Header="VTA" Width="45" IsReadOnly="True"
                         HeaderStyle="{DynamicResource DatagridSelectedHeaderStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

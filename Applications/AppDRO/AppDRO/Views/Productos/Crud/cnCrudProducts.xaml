@@ -130,9 +130,9 @@
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding StockName}" 
-                                    Header="STOCK" Width="70" IsReadOnly="True"
+                                    Header="DESCRIPCION" Width="70" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Header="UNID" Width="50" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="STOCK" Width="50" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" 

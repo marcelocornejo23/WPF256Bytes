@@ -10,7 +10,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1130" HorizontalAlignment="Left">
+        <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1140" HorizontalAlignment="Left">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -83,7 +83,7 @@
                             BarTitleBackground="LightGray"
                             BarTitleForeground="Black"                                    
                             CntChild="AppDRO.cnProductExp,AppDRO"         
-                            ChildTop="False" Width="400" IsEntity="False"          
+                            ChildTop="False" Width="520" IsEntity="False"          
                             Height="15" HorizontalAlignment="Left" 
                             VerticalAlignment="Top"/>
                     </Grid>
@@ -92,21 +92,22 @@
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <TextBlock Text="  E S T A D I S T I C A S" 
-                            Background="LightGray" Foreground="Black" Height="15" 
+                        <TextBlock Text="E S T A D I S T I C A S   A L T E R N A T I V O S / V E N T A S" 
+                            Grid.Row="0" Height="15" Margin="0,0,0,0"
+                            Background="LightGray" Foreground="Black" 
                             HorizontalAlignment="Stretch" FontSize="9"/>
-                        <ui:ccBtnToolBar Grid.Row="1" x:Name="btnProdsAlt" 
-                            ToolTip="Consultar" IconName="iconQuery" 
-                            HorizontalAlignment="Left"
-                            Margin="0,3,10,0" Click="btnProdsAlt_Click"
+                        <ui:ccBtnToolBar Grid.Row="0" x:Name="btnProdsAlt" 
+                            ToolTip="Productos Alternativos" 
+                            HorizontalAlignment="Left" IconName="iconQuery" 
+                            Margin="240,3,10,0" Click="btnProdsAlt_Click"
                             Style="{DynamicResource btnToolBarStyle}"/>
                         <erp:ccCboCustomers Grid.Row="1" x:Name="CustSttID" 
-                            valBinding="true" Key="Cliente:" 
-                            cntMargin="25,5,0,0" valWidth="210"
+                            valBinding="true" Key="Cliente:" lblWidth="40"
+                            cntMargin="0,5,0,0" valWidth="210"
                             Style="{DynamicResource sttCustomerStyle}"/>
                         <ui:ccBtnToolBar Grid.Row="1" x:Name="btnProdsStt" 
-                            ToolTip="Consultar" IconName="iconQuery" 
-                            Margin="300,2,10,0" Click="btnProdsStt_Click"
+                            ToolTip="Estadistica de Ventas" IconName="iconQuery" 
+                            Margin="240,2,10,0" Click="btnProdsStt_Click"
                             Style="{DynamicResource btnToolBarStyle}"/>
                     </Grid>
                 </Grid>

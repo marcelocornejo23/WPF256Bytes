@@ -134,6 +134,8 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Unids = Bdl256.fnHelper.ConvertToInt32(dr["Unids"]);
+                    oEntity.DosageName = dr["DosageName"].ToString().Trim();
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.WStoCon = Bdl256.fnHelper.ConvertToInt32(dr["WStoCon"]);
                     oEntity.WStoEti = Bdl256.fnHelper.ConvertToInt32(dr["WStoEti"]);
@@ -187,6 +189,8 @@ namespace BrlDRO
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
+                    oEntity.Unids = Bdl256.fnHelper.ConvertToInt32(dr["Unids"]);
+                    oEntity.DosageName = dr["DosageName"].ToString().Trim();
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.WStoCon = Bdl256.fnHelper.ConvertToInt32(dr["WStoCon"]);
                     oEntity.WStoEti = Bdl256.fnHelper.ConvertToInt32(dr["WStoEti"]);
