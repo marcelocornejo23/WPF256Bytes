@@ -180,19 +180,19 @@
         <Setter Property="Key" Value="Agente:"/>
         <Setter Property="cboIsPreLoaded" Value="false"/>
         <Setter Property="lblWidth" Value="55"/>
-        <Setter Property="valWidth" Value="270"/>
+        <Setter Property="valWidth" Value="295"/>
         <Setter Property="Key1" Value="Gln:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
         <Setter Property="lbl1Width" Value="55"/>
-        <Setter Property="val1Width" Value="95"/>
+        <Setter Property="val1Width" Value="115"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr4"/>
         <Setter Property="lbl2Width" Value="1"/>
-        <Setter Property="val2Width" Value="165"/>
+        <Setter Property="val2Width" Value="170"/>
         <Setter Property="Key3" Value="Localidad:"/>
         <Setter Property="val3Path" Value="ValStr2"/>
         <Setter Property="lbl3Width" Value="55"/>
-        <Setter Property="val3Width" Value="205"/>
+        <Setter Property="val3Width" Value="230"/>
         <Setter Property="Key4" Value="Pcia:"/>
         <Setter Property="val4Path" Value="ValStr3"/>
         <Setter Property="lbl4Width" Value="30"/>
@@ -201,7 +201,7 @@
         <Setter Property="Key5" Value="Direccion:"/>
         <Setter Property="val5Path" Value="ValStr5"/>
         <Setter Property="lbl5Width" Value="55"/>
-        <Setter Property="val5Width" Value="270"/>
+        <Setter Property="val5Width" Value="295"/>
         <Setter Property="col0Header" Value="agente"/>
         <Setter Property="col1Header" Value="gln"/>
         <Setter Property="col2Header" Value="localidad"/>

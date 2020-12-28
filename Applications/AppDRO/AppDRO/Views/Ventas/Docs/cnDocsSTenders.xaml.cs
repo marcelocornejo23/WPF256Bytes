@@ -259,10 +259,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRESENTACION":
-                            column.Width = objDoc.UtiPrice ? 225 : 200;
+                            column.Width = objDoc.UtiPrice ? 210 : 185;
                             break;
                         case "DROGA":
-                            column.Width = objDoc.UtiPrice ? 220 : 200;
+                            column.Width = objDoc.UtiPrice ? 191 : 171;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
@@ -341,10 +341,10 @@ namespace AppDRO
                     switch (column.Header.ToString())
                     {
                         case "PRODUCTO":
-                            column.Width = objDoc.UtiPrice ? 250 : 225;
+                            column.Width = objDoc.UtiPrice ? 210 : 185;
                             break;
                         case "DROGA":
-                            column.Width = objDoc.UtiPrice ? 240 : 220;
+                            column.Width = objDoc.UtiPrice ? 186 : 166;
                             break;
                         case "PRECIO PUBLICO":
                             column.Visibility = !objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;

@@ -10,7 +10,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1140" HorizontalAlignment="Left">
+        <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1165" HorizontalAlignment="Left">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -55,7 +55,7 @@
                         Style="{DynamicResource GrdTextBoxStyle}"/>
                     <cc:ccLblTextBox x:Name="Note" 
                         Key="OBSERVACIONES" cntMargin="335,0,0,0"
-                        valBinding="true" valWidth="798"
+                        valBinding="true" valWidth="828"
                         Style="{DynamicResource GrdTextBoxStyle}"/>
                 </Grid>
                 <Grid Grid.Row="1">
@@ -99,15 +99,15 @@
                         <ui:ccBtnToolBar Grid.Row="0" x:Name="btnProdsAlt" 
                             ToolTip="Productos Alternativos" 
                             HorizontalAlignment="Left" IconName="iconQuery" 
-                            Margin="250,3,10,0" Click="btnProdsAlt_Click"
+                            Margin="275,3,10,0" Click="btnProdsAlt_Click"
                             Style="{DynamicResource btnToolBarStyle}"/>
                         <erp:ccCboSuppliers Grid.Row="1" x:Name="SuppSttID" 
                             valBinding="true" Key="Cta:" lblWidth="25"
-                            cntMargin="0,5,0,0" valWidth="210"
-                            Style="{DynamicResource sttCustomerStyle}"/>
+                            cntMargin="0,5,0,0" valWidth="235"
+                            Style="{DynamicResource sttSupplierStyle}"/>
                         <ui:ccBtnToolBar Grid.Row="1" x:Name="btnProdsStt" 
-                            ToolTip="Estadistica de Compras" IconName="iconQuery" 
-                            Margin="250,2,10,0" Click="btnProdsStt_Click"
+                            ToolTip="Estadistica de Ventas" IconName="iconQuery" 
+                            Margin="275,2,10,0" Click="btnProdsStt_Click"
                             Style="{DynamicResource btnToolBarStyle}"/>
                     </Grid>
                 </Grid>
@@ -116,7 +116,7 @@
                     BarTitleBackground="LightGray"
                     BarTitleForeground="Black"                                    
                     CntChild="AppDRO.cnGridProdSst,AppDRO"         
-                    ChildTop="False" Width="1136" IsEntity="False"          
+                    ChildTop="False" Width="1161" IsEntity="False"          
                     Height="15" HorizontalAlignment="Left" 
                     VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2" x:Name="popProdsAlt"

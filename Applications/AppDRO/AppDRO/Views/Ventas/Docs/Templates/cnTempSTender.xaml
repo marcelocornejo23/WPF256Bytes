@@ -37,67 +37,66 @@
         <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
             valBinding="True" cntMargin="0,0,0,0"
             lblWidth="30" Key="Obs:"
-            valWidth="280" txtHeight="50"            
+            valWidth="310" txtHeight="50"            
             Style="{DynamicResource genNoteStyle}"/>
-        <!--<cc:ccLblCheckBox Grid.Row="2" x:Name="FinPrice" 
-            Key="Precio Final" valBinding="True"   
-            Style="{DynamicResource LblCheckBoxStyle}"/>-->
-        <cc:ccLblCheckBox Grid.Row="2" x:Name="DruPrice" 
-            Key="Asignar Productos" lblWidth="120"
-            valBinding="True" cntMargin="120,0,0,0"  
-            ValueChanged="ParametersValueChanged"
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="FinPrice" 
+            Key="Precio Final:" lblWidth="100"
+            valBinding="True" cntMargin="30,0,0,0"  
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="2" x:Name="UniPrice" 
-            Key="Cotizacion por Unidad" lblWidth="120"
-            valBinding="True" cntMargin="265,0,0,0"  
-            ValueChanged="ParametersValueChanged"
-            Style="{DynamicResource LblCheckBoxStyle}"/>
-        <!--<cc:ccLblTextBox Grid.Row="3" x:Name="DecPrice" 
-            Key="Decimales:" lblWidth="30"
-            cntMargin="0,0,0,0" 
+        <cc:ccLblTextBox Grid.Row="2" x:Name="DecPrice" 
+            Key="Decimales:" lblWidth="120"
+            cntMargin="200,0,0,0" 
             valBinding="True" valWidth="20" txtMaxLength="1"
             txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>-->
-        <cc:ccLblCheckBox Grid.Row="3" x:Name="RowAutomatic" 
-            Key="Numerar Renglones" lblWidth="120"
-            valBinding="True" cntMargin="120,0,0,0"  
-            ValueChanged="ParametersValueChanged"
-            Style="{DynamicResource LblCheckBoxStyle}"/>        
-        <cc:ccLblCheckBox Grid.Row="3" x:Name="UtiPrice" 
-            Key="Cotizacion por Costo" lblWidth="120"
-            valBinding="True" cntMargin="265,0,0,0"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="DruPrice" 
+            Key="Asignar Productos:" lblWidth="100"
+            valBinding="True" cntMargin="30,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
-
-
+        <cc:ccLblCheckBox Grid.Row="3" x:Name="UniPrice" 
+            Key="Cotizacion por Unidad" lblWidth="125"
+            valBinding="True" cntMargin="200,0,0,0"  
+            ValueChanged="ParametersValueChanged"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="4" x:Name="RowAutomatic" 
+            Key="Numerar Renglones:" lblWidth="100"
+            valBinding="True" cntMargin="30,0,0,0"  
+            ValueChanged="ParametersValueChanged"
+            Style="{DynamicResource LblCheckBoxStyle}"/>        
+        <cc:ccLblCheckBox Grid.Row="4" x:Name="UtiPrice" 
+            Key="Cotizacion por Costo" lblWidth="125"
+            valBinding="True" cntMargin="200,0,0,0"  
+            ValueChanged="ParametersValueChanged"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="5" x:Name="EnabledPBase" 
-            Key="Precio Unitario" lblWidth="120"
-            valBinding="True" cntMargin="120,0,0,0"  
+            Key="Precio Unitario:" lblWidth="100"
+            valBinding="True" cntMargin="30,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="5" x:Name="EnabledPrice" 
-            Key="Precio Final" lblWidth="120"
-            valBinding="True" cntMargin="265,0,0,0"  
+            Key="Precio Final:" lblWidth="125"
+            valBinding="True" cntMargin="200,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="6" x:Name="EnabledDisc1" 
-            Key="Primer Descuento" lblWidth="120"
-            valBinding="True" cntMargin="120,0,0,0"  
+            Key="Primer Descuento:" lblWidth="100"
+            valBinding="True" cntMargin="30,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="6" x:Name="EnabledDisc2" 
-            Key="Segundo Descuento" lblWidth="120"
-            valBinding="True" cntMargin="265,0,0,0"  
+            Key="Segundo Descuento:" lblWidth="125"
+            valBinding="True" cntMargin="200,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="7" x:Name="EnabledPCost" 
-            Key="Costo de Compra" lblWidth="120"
-            valBinding="True" cntMargin="120,0,0,0"  
+            Key="Costo de Compra:" lblWidth="100"
+            valBinding="True" cntMargin="30,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="7" x:Name="EnabledPUtil" 
-            Key="Utilidad" lblWidth="120"
-            valBinding="True" cntMargin="265,0,0,0"  
+            Key="Utilidad:" lblWidth="125"
+            valBinding="True" cntMargin="200,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
     </Grid>

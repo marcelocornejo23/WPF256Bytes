@@ -115,9 +115,9 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>                
-                <cc:ccPopupExpander Grid.Row="0" Width="330" 
+                <cc:ccPopupExpander Grid.Row="0" Width="355" 
                     x:Name="PopData2" Visibility="Collapsed"
-                    IsEntity="False" Height="150" Margin="0,0,0,0"  
+                    IsEntity="False" Height="150" Margin="0,0,0,5"  
                     BarTitle="    D A T O S  A D I C I O N A L E S" 
                     CntMain="AppDRO.cnTempSTender,AppDRO" 
                     CntChild="AppDRO.cnTempSTender,AppDRO" 
@@ -192,7 +192,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewL" Grid.Row="0"
-                        Width="880" Height="300"
+                        Width="845" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LAS MISMAS DROGAS CONCENTRACION Y FORMA FARMACEUTICA"  
                         DataGridAddRowVal="dtgViewL_DataGridAddRowVal"
                         DataGridCellValue="dtgViewL_DataGridCellValue" 
@@ -215,7 +215,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="DROGA" Width="378" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="DROGA" Width="343" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding DrugName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -276,7 +276,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewP" Grid.Row="0"
-                        Width="1175" Height="300"
+                        Width="1200" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewP_DataGridAddRowVal"
                         DataGridBeginEdit="dtgViewP_DataGridBeginEdit"
@@ -303,7 +303,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="130" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="200" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -317,7 +317,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="PRESENTACION" Width="180" IsReadOnly="True"
+                            <DataGridTextColumn Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
@@ -329,7 +329,7 @@
                             <DataGridTextColumn Header="O" Width="20" IsReadOnly="True"
                                  Binding="{Binding PriceType}" 
                                  CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                            
-                            <DataGridTextColumn Header="DROGA" Width="220" IsReadOnly="True"
+                            <DataGridTextColumn Header="DROGA" Width="190" IsReadOnly="True"
                                 Binding="{Binding DrugName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="CANT PED" Width="55" IsReadOnly="False">
@@ -662,7 +662,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgViewD" Grid.Row="0"
-                        Width="1175" Height="300"
+                        Width="1200" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         DataGridAddRowVal="dtgViewD_DataGridAddRowVal"
                         DataGridColumnEdit="dtgViewD_DataGridColumnEdit"
@@ -690,7 +690,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="DROGA" Width="200" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="DROGA" Width="210" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding DrugName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -734,7 +734,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="180" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="186" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
