@@ -106,6 +106,9 @@ namespace AppDRO
                 }
             }
         }
+        #endregion
+
+        #region LaboratoryID
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             objDoc.SuppPayID = LaboratoryID.oEntity.SuppPayID == 0 & objDoc.SupplierID != 0 ? objDoc.SuppPayID : LaboratoryID.oEntity.SuppPayID;

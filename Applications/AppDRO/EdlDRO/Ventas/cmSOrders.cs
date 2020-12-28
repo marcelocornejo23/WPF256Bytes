@@ -421,6 +421,8 @@ namespace EdlDRO.Ventas
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyOrd");
+            RaisePropertyChanged("SumQtyRes");
+            RaisePropertyChanged("SumQtyPro");
             RaisePropertyChanged("SumQtyInv");
             RaisePropertyChanged("SumQtyFal");
             RaisePropertyChanged("SumTotOrd");
@@ -439,6 +441,10 @@ namespace EdlDRO.Ventas
         public int SumQtyRes
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRes).Sum(); }
+        }
+        public int SumQtyPro
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyPro).Sum(); }
         }
         public int SumQtyInv
         {

@@ -30,7 +30,6 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
-            dtgDViewL.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters
@@ -116,16 +115,6 @@ namespace AppDRO
                 //    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 //}
             }
-        }
-        #endregion
-
-        #region SetView
-        public override void SetView(Wpf256.Forms.Action Action)
-        {
-            stkViewP.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
-            dtgDetail.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
-            stkViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
-            dtgDViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
         }
         #endregion
 

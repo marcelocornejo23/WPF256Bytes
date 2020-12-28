@@ -55,7 +55,7 @@
                         Style="{DynamicResource GrdTextBoxStyle}"/>
                     <cc:ccLblTextBox x:Name="Note" 
                         Key="OBSERVACIONES" cntMargin="335,0,0,0"
-                        valBinding="true" valWidth="790"
+                        valBinding="true" valWidth="798"
                         Style="{DynamicResource GrdTextBoxStyle}"/>
                 </Grid>
                 <Grid Grid.Row="1">
@@ -102,8 +102,8 @@
                             Margin="250,3,10,0" Click="btnProdsAlt_Click"
                             Style="{DynamicResource btnToolBarStyle}"/>
                         <erp:ccCboCustomers Grid.Row="1" x:Name="CustSttID" 
-                            valBinding="true" Key="Cliente:" lblWidth="40"
-                            cntMargin="0,5,0,0" valWidth="205"
+                            valBinding="true" Key="Cta:" lblWidth="25"
+                            cntMargin="0,5,0,0" valWidth="210"
                             Style="{DynamicResource sttCustomerStyle}"/>
                         <ui:ccBtnToolBar Grid.Row="1" x:Name="btnProdsStt" 
                             ToolTip="Estadistica de Ventas" IconName="iconQuery" 
@@ -116,7 +116,7 @@
                     BarTitleBackground="LightGray"
                     BarTitleForeground="Black"                                    
                     CntChild="AppDRO.cnGridProdSst,AppDRO"         
-                    ChildTop="False" Width="1135" IsEntity="False"          
+                    ChildTop="False" Width="1136" IsEntity="False"          
                     Height="15" HorizontalAlignment="Left" 
                     VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="2" x:Name="popProdsAlt"
