@@ -126,10 +126,10 @@ namespace EdlDRO
     #region enProdPriceStock
     public class enProdPriceStock
     {
-        public decimal BasePrice { get; set; }
+        public decimal UnitPrice { get; set; }
         public decimal Disc1 { get; set; }
         public decimal Disc2 { get; set; }
-        public decimal BasePCost { get; set; }
+        public decimal UnitPCost { get; set; }
         public decimal PUnit { get; set; }
         public int StoDisp { get; set; }
     }    
@@ -1842,10 +1842,7 @@ namespace EdlDRO
         {
             get
             {
-                decimal RetVal = 0;
-                RetVal = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, DecPrice);
-                RetVal = RetVal - Math.Round(RetVal * Disc2 / 100, DecPrice);
-                return RetVal;
+                return Edl256.Helper.GetDrogueriaPrice(UnitPrice, Disc1, Disc2, DecPrice);
             }
         }
         public virtual void UpdTotPrice() { }
@@ -2113,15 +2110,15 @@ namespace EdlDRO
         private bool _utiprice;
         private bool _uniprice;
         private int _decprice;
-        private decimal _baseprice;
-        private decimal _basepunid;
-        private decimal _disc1;
-        private decimal _disc2;
-        private decimal _basepcost;
-        private decimal _unidpcost;
-        private decimal _putil;
         private decimal _unitprice;
         private decimal _unidprice;
+        private decimal _disc1;
+        private decimal _disc2;
+        private decimal _unitpcost;
+        private decimal _unidpcost;
+        private decimal _putil;
+        private decimal _price;
+        private decimal _priceunid;
 
         public bool UtiPrice
         {
@@ -2130,8 +2127,8 @@ namespace EdlDRO
             {
                 _utiprice = value;
                 RaisePropertyChanged("UtiPrice");
-                RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
             }
         }
         public bool UniPrice
@@ -2141,38 +2138,38 @@ namespace EdlDRO
             {
                 _uniprice = value;
                 RaisePropertyChanged("UniPrice");
-                RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
             }
         }
-        public decimal BasePrice
+        public decimal UnitPrice
         {
-            get { return _baseprice; }
+            get { return _unitprice; }
             set
             {
-                _baseprice = value;
-                RaisePropertyChanged("BasePrice");
+                _unitprice = value;
                 RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }
-        public decimal BasePUnid
+        public decimal UnidPrice
         {
             get
             {
                 decimal RetVal = 0;
                 if (Units > 0)
-                    RetVal = Math.Round(BasePrice / Units, DecPrice);
-                _basepunid = RetVal;
+                    RetVal = Math.Round(UnitPrice / Units, DecPrice);
+                _unidprice = RetVal;
                 return RetVal;
             }
             set
             {
-                _basepunid = value;
-                _baseprice = Math.Round(_basepunid * Units, DecPrice);
-                RaisePropertyChanged("BasePUnid");
-                RaisePropertyChanged("BasePrice");
+                _unidprice = value;
+                _unitprice = Math.Round(_unidprice * Units, DecPrice);
+                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("UnitPrice");
             }
         }
         public decimal Disc1
@@ -2182,8 +2179,8 @@ namespace EdlDRO
             {
                 _disc1 = value;
                 RaisePropertyChanged("Disc1");
-                RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }
@@ -2194,8 +2191,8 @@ namespace EdlDRO
             {
                 _disc2 = value;
                 RaisePropertyChanged("Disc2");
-                RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }
@@ -2206,20 +2203,20 @@ namespace EdlDRO
             {
                 _decprice = value;
                 RaisePropertyChanged("DecPrice");
-                RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }
-        public decimal BasePCost
+        public decimal UnitPCost
         {
-            get { return _basepcost; }
+            get { return _unitpcost; }
             set
             {
-                _basepcost = value;
-                RaisePropertyChanged("BasePCost");
-                RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                _unitpcost = value;
+                RaisePropertyChanged("UnitPCost");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("UnidPCost");
                 UpdTotPrice();
             }
@@ -2230,16 +2227,16 @@ namespace EdlDRO
             {
                 decimal RetVal = 0;
                 if (Units > 0)
-                    RetVal = Math.Round(BasePCost / Units, DecPrice);
+                    RetVal = Math.Round(UnitPCost / Units, DecPrice);
                 _unidpcost = RetVal;
                 return RetVal;
             }
             set
             {
                 _unidpcost = value;
-                _basepcost = Math.Round(_unidpcost * Units, DecPrice);
+                _unitpcost = Math.Round(_unidpcost * Units, DecPrice);
                 RaisePropertyChanged("UnidPCost");
-                RaisePropertyChanged("BasePCost");
+                RaisePropertyChanged("UnitPCost");
             }
         }
         public decimal PUtil
@@ -2249,73 +2246,69 @@ namespace EdlDRO
             {
                 _putil = value;
                 RaisePropertyChanged("PUtil");
-                RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }
-        public decimal UnitPrice
+        public decimal Price
         {
             get
             {
                 decimal RetVal = 0;
                 if (UtiPrice)
                 {
-                    RetVal = BasePCost + BasePCost * PUtil / 100;
+                    RetVal = UnitPCost + Math.Round(UnitPCost * PUtil / 100, DecPrice);
                 }
                 else
                 {
-                    RetVal = BasePrice - BasePrice * Disc1 / 100;
-                    RetVal = RetVal - (RetVal * Disc2 / 100);
+                    RetVal = Edl256.Helper.GetDrogueriaPrice(UnitPrice, Disc1, Disc2, DecPrice);
                 }
-                RetVal = Math.Round(RetVal, DecPrice);
-                _unitprice = RetVal;
+                _price = RetVal;
                 return RetVal;
             }
             set
             {
-                _unitprice = value;
-                _disc1 = BasePrice > 0 ? ((100 * _unitprice / BasePrice) - 100) * -1 : 0;
+                _price = value;
+                _disc1 = UnitPrice > 0 ? ((100 * _price / UnitPrice) - 100) * -1 : 0;
                 _disc2 = 0;
-                _unidprice = Units > 0 ? Math.Round(_unitprice / Units, DecPrice) : 0;
-                _putil = BasePCost > 0 ? (100 * _unitprice / BasePCost) - 100 : 0;
-                RaisePropertyChanged("UnitPrice");
+                _priceunid = Units > 0 ? Math.Round(_price / Units, DecPrice) : 0;
+                _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
+                RaisePropertyChanged("Price");
                 RaisePropertyChanged("Disc1");
                 RaisePropertyChanged("Disc2");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("PUtil");
             }
         }
 
-        public decimal UnidPrice
+        public decimal PriceUnid
         {
             get
             {
                 decimal RetVal = 0;
                 if (UtiPrice)
                 {
-                    RetVal = UnidPCost + UnidPCost * PUtil / 100;
+                    RetVal = UnidPCost + Math.Round(UnidPCost * PUtil / 100, DecPrice);
                 }
                 else
                 {
-                    RetVal = BasePUnid - BasePUnid * Disc1 / 100;
-                    RetVal = RetVal - (RetVal * Disc2 / 100);
+                    RetVal = Edl256.Helper.GetDrogueriaPrice(UnidPrice, Disc1, Disc2, DecPrice);
                 }
-                RetVal = Math.Round(RetVal, DecPrice);
-                _unidprice = RetVal;
+                _priceunid = RetVal;
                 return RetVal;
             }
             set
             {
-                _unidprice = value;
-                _disc1 = BasePUnid > 0 ? ((100 * _unidprice / BasePUnid) - 100) * -1 : 0;
+                _priceunid = value;
+                _disc1 = UnidPrice > 0 ? ((100 * _priceunid / UnidPrice) - 100) * -1 : 0;
                 _disc2 = 0;
-                _unitprice = Units > 0 ? Math.Round(_unidprice * Units, DecPrice) : 0;
-                _putil = BasePCost > 0 ? (100 * _unitprice / BasePCost) - 100 : 0;
-                RaisePropertyChanged("UnitPrice");
+                _price = Units > 0 ? Math.Round(_priceunid * Units, DecPrice) : 0;
+                _putil = UnitPCost > 0 ? (100 * _price / UnitPCost) - 100 : 0;
+                RaisePropertyChanged("Price");
                 RaisePropertyChanged("Disc1");
                 RaisePropertyChanged("Disc2");
-                RaisePropertyChanged("UnidPrice");
+                RaisePropertyChanged("PriceUnid");
                 RaisePropertyChanged("PUtil");
             }
         }

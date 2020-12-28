@@ -334,7 +334,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(UnitPrice * QtyOrd, DecPrice);
+                decimal RetVal = Math.Round(Price * QtyOrd, DecPrice);
                 return RetVal;
             }
         }
@@ -342,7 +342,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(UnitPrice * QtyInv, DecPrice);
+                decimal RetVal = Math.Round(Price * QtyInv, DecPrice);
                 return RetVal;
             }
         }
@@ -377,7 +377,6 @@ namespace EdlDRO.Ventas
                 case "DrugID":
                     if (DrugID == 0 & QtyOrd > 0)
                         ErrorMsg = "DEBE SELECCIONAR LA DROGA";
-                    break;
                     break;
                 case "MUnitID":
                     if (MUnitID == 0 & QtyOrd > 0)

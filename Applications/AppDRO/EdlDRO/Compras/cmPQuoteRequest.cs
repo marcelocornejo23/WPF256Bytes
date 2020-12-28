@@ -174,7 +174,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                decimal RetVal = Math.Round(UnitPrice * QtyOrd, 2);
+                decimal RetVal = Math.Round(Price * QtyOrd, 2);
                 return RetVal;
             }
         }

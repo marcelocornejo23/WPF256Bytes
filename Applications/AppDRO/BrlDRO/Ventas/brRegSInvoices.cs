@@ -126,7 +126,7 @@ namespace BrlDRO
                     oOrdDetail.ExpDate = "";
                         //dr["ExpDate"].ToString().Trim();
                     oOrdDetail.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
-                    oOrdDetail.BasePrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                    oOrdDetail.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oOrdDetail.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oOrdDetail.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oOrdDetail.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);

@@ -560,10 +560,15 @@ namespace Edl256
         }
         #endregion
 
-        public static string Right(string input, int count)
+        #region GetDrogueriaPrice
+        public static decimal GetDrogueriaPrice(decimal UnitPrice, decimal Disc1, decimal Disc2, int DecPrice)
         {
-            return input.Substring(Math.Max(input.Length - count, 0), Math.Min(count, input.Length));
+            decimal RetVal = 0;
+            RetVal = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, DecPrice);
+            RetVal = RetVal - Math.Round(RetVal * Disc2 / 100, DecPrice);
+            return RetVal;
         }
+        #endregion
     }
 
     public class InpcHelper

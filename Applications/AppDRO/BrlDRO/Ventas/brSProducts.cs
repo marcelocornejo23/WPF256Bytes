@@ -45,7 +45,7 @@ namespace BrlDRO.Ventas
                     oEntity.TempLack = Bdl256.fnHelper.ConvertToBool(dr["TempLack"]);
                     oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
 
-                    oEntity.BasePrice = (decimal)123456.12;
+                    oEntity.UnitPrice = (decimal)123456.12;
                     oEntity.Disc1 = (decimal)25.32;
                     oEntity.DecPrice = 2;
                     oEntities.Add(oEntity);

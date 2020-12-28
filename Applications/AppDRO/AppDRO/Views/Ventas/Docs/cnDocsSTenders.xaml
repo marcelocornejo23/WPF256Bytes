@@ -365,9 +365,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePrice, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePrice, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -380,10 +380,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePrice, Mode=TwoWay, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, Mode=TwoWay, 
                                                     UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePrice, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, 
                                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
@@ -400,9 +400,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePUnid, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePUnid, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -415,10 +415,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePUnid, Mode=TwoWay, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, Mode=TwoWay, 
                                                     UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePUnid, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, 
                                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
@@ -462,9 +462,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePCost, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPCost, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePCost, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPCost, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -477,10 +477,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePCost, Mode=TwoWay, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPCost, Mode=TwoWay, 
                                                     UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePCost, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPCost, 
                                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
@@ -580,9 +580,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -595,10 +595,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, 
                                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, 
                                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
@@ -766,9 +766,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePrice, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePrice, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -781,10 +781,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePrice, Mode=TwoWay, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPrice, Mode=TwoWay, 
                                                     UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePrice, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPrice, 
                                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
@@ -801,9 +801,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePUnid, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePUnid, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -816,10 +816,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePUnid, Mode=TwoWay, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, Mode=TwoWay, 
                                                     UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePUnid, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, 
                                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
@@ -863,9 +863,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePCost, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPCost, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePCost, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPCost, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -878,10 +878,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding BasePCost, Mode=TwoWay, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnitPCost, Mode=TwoWay, 
                                                     UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding BasePCost, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnitPCost, 
                                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
@@ -981,9 +981,9 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, StringFormat={}{0:0.00;;#}}" 
+                                            <TextBlock x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, StringFormat={}{0:0.000;;#.###}}" 
+                                            <TextBlock x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                         </Grid>
@@ -996,10 +996,10 @@
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
-                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding UnidPrice, 
+                                            <cc:dgTextBoxDecimal x:Name="txt2dec" Grid.Row="0" Text="{Binding PriceUnid, 
                                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}" 
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding UnidPrice, 
+                                            <cc:dgTextBoxDecimal x:Name="txt3dec" Grid.Row="1" Text="{Binding PriceUnid, 
                                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}" 
                                                 Visibility="Collapsed"
                                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>

@@ -321,7 +321,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(UnitPrice * QtyOrd, DecPrice);
+                decimal RetVal = Math.Round(Price * QtyOrd, DecPrice);
                 return RetVal;
             }
         }
@@ -329,7 +329,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(UnitPrice * QtyTen, DecPrice);
+                decimal RetVal = Math.Round(Price * QtyTen, DecPrice);
                 return RetVal;
             }
         }
