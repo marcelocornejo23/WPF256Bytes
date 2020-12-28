@@ -35,12 +35,13 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
-            valBinding="True" lblWidth="75"
-            valWidth="300" txtHeight="50"            
+            valBinding="True" cntMargin="0,0,0,0"
+            lblWidth="30" Key="Obs:"
+            valWidth="280" txtHeight="50"            
             Style="{DynamicResource genNoteStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="2" x:Name="FinPrice" 
+        <!--<cc:ccLblCheckBox Grid.Row="2" x:Name="FinPrice" 
             Key="Precio Final" valBinding="True"   
-            Style="{DynamicResource LblCheckBoxStyle}"/>
+            Style="{DynamicResource LblCheckBoxStyle}"/>-->
         <cc:ccLblCheckBox Grid.Row="2" x:Name="DruPrice" 
             Key="Asignar Productos" lblWidth="120"
             valBinding="True" cntMargin="120,0,0,0"  
@@ -51,12 +52,12 @@
             valBinding="True" cntMargin="265,0,0,0"  
             ValueChanged="ParametersValueChanged"
             Style="{DynamicResource LblCheckBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="3" x:Name="DecPrice" 
-            Key="Decimales:" 
+        <!--<cc:ccLblTextBox Grid.Row="3" x:Name="DecPrice" 
+            Key="Decimales:" lblWidth="30"
             cntMargin="0,0,0,0" 
             valBinding="True" valWidth="20" txtMaxLength="1"
             txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>-->
         <cc:ccLblCheckBox Grid.Row="3" x:Name="RowAutomatic" 
             Key="Numerar Renglones" lblWidth="120"
             valBinding="True" cntMargin="120,0,0,0"  
