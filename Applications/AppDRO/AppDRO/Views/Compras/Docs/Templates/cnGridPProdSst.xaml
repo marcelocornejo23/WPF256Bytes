@@ -1,4 +1,4 @@
-﻿<ui:cnPopup x:Class="AppDRO.cnGridProdSst"
+﻿<ui:cnPopup x:Class="AppDRO.cnGridPProdSst"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -10,7 +10,7 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid Background="{DynamicResource DocEntBackgroundBrush}">
         <cc:ccDataGrid x:Name="dtgProdsStt" Grid.Row="1"
-            Width="1053" Height="300"
+            Width="1153" Height="300"
             Style="{DynamicResource DataGridRowDetailTempBaseStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding CustomerName}"

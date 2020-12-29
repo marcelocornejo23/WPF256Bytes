@@ -155,10 +155,7 @@ namespace EdlDRO.Deudores
         {
             get
             {
-                decimal RetVal = 0;
-                RetVal = UnitPrice - Math.Round(UnitPrice * Disc1 / 100, DecPrice);
-                RetVal = RetVal - Math.Round(RetVal * Disc2 / 100, DecPrice);
-                return RetVal;
+                return Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
             }
         }
         public int Quantity

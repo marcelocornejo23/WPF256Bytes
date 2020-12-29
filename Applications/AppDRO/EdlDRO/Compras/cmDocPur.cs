@@ -13,6 +13,7 @@ namespace EdlDRO.Compras
         private int _factypeid;
         private int _facitemid;
         private string _factipoid;
+        private string _destyp="";
         private int _desid;
         private int _supplierid;
         private string _suppliername;
@@ -61,6 +62,11 @@ namespace EdlDRO.Compras
                     RaisePropertyChanged("FacItemID");
                 }
             }
+        }
+        public string DesTyp
+        {
+            get { return _destyp; }
+            set { _destyp = value; RaisePropertyChanged("DesTyp"); }
         }
         public int DesID
         {

@@ -115,7 +115,7 @@
                     BarTitle="    D A T O S  E S T A D I S T I C O S"   
                     BarTitleBackground="LightGray"
                     BarTitleForeground="Black"                                    
-                    CntChild="AppDRO.cnGridProdSst,AppDRO"         
+                    CntChild="AppDRO.cnGridSProdSst,AppDRO"         
                     ChildTop="False" Width="1161" IsEntity="False"          
                     Height="15" HorizontalAlignment="Left" 
                     VerticalAlignment="Top"/>
@@ -123,7 +123,7 @@
                     BarTitle="    P R O D U C T O S  A L T E R N A T I V O S"  
                     BarTitleBackground="LightGray" Visibility="Collapsed"
                     BarTitleForeground="Black"
-                    CntChild="AppDRO.cnGridProdAlt,AppDRO"         
+                    CntChild="AppDRO.cnGridSProdAlt,AppDRO"         
                     ChildTop="False" Width="718" IsEntity="False"          
                     Height="15" HorizontalAlignment="Left" 
                     VerticalAlignment="Top"/>

@@ -1842,7 +1842,7 @@ namespace EdlDRO
         {
             get
             {
-                return Edl256.Helper.GetDrogueriaPrice(UnitPrice, Disc1, Disc2, DecPrice);
+                return Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
             }
         }
         public virtual void UpdTotPrice() { }
@@ -2258,13 +2258,12 @@ namespace EdlDRO
                 decimal RetVal = 0;
                 if (UtiPrice)
                 {
-                    RetVal = UnitPCost + Math.Round(UnitPCost * PUtil / 100, DecPrice);
+                    RetVal = Edl256.Helper.GetDrogPriceByPUtil(UnitPCost, PUtil, DecPrice);
                 }
                 else
                 {
-                    RetVal = Edl256.Helper.GetDrogueriaPrice(UnitPrice, Disc1, Disc2, DecPrice);
+                    RetVal = Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
                 }
-                _price = RetVal;
                 return RetVal;
             }
             set
@@ -2289,11 +2288,11 @@ namespace EdlDRO
                 decimal RetVal = 0;
                 if (UtiPrice)
                 {
-                    RetVal = UnidPCost + Math.Round(UnidPCost * PUtil / 100, DecPrice);
+                    RetVal = Edl256.Helper.GetDrogPriceByPUtil(UnidPCost, PUtil, DecPrice);
                 }
                 else
                 {
-                    RetVal = Edl256.Helper.GetDrogueriaPrice(UnidPrice, Disc1, Disc2, DecPrice);
+                    RetVal = Edl256.Helper.GetDrogPriceByDiscs(UnidPrice, Disc1, Disc2, DecPrice);
                 }
                 _priceunid = RetVal;
                 return RetVal;
@@ -2318,6 +2317,13 @@ namespace EdlDRO
     }
     #endregion
 
+    #region dgProductAlt
+    public class dgProductAlt : EdlDRO.dgProdInfDetail
+    {
+
+    }
+    #endregion
+
     #region rfProduct
     public class rfProduct : Edl256.cmReps
     {
@@ -2337,13 +2343,6 @@ namespace EdlDRO
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
         }
-    }
-    #endregion
-
-    #region dgProductAlt
-    public class dgProductAlt : EdlDRO.dgProdInfDetail
-    {
-
     }
     #endregion
 }

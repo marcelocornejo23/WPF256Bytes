@@ -15,9 +15,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnGridProdAlt : Wpf256.cnPopup
+    public partial class cnGridPProdSst : Wpf256.cnPopup
     {
-        public cnGridProdAlt()
+        public cnGridPProdSst()
         {
             InitializeComponent();
             Loaded += OnLoaded;
@@ -34,23 +34,24 @@ namespace AppDRO
                 {
                     try
                     {
-                        EdlDRO.Ventas.cmTender objDoc = (EdlDRO.Ventas.cmTender)cnChild.DataContext;
+                        EdlDRO.Compras.cmDocPur objDoc = (EdlDRO.Compras.cmDocPur)cnChild.DataContext;
                         EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)ucp.DataContext;
                         if (objDoc != null & obj != null)
                         {
                             if (obj.ProdAlt.Count == 0)
                             {
-                                BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
+                                BrlDRO.Compras.brProducts oBrl = new BrlDRO.Compras.brProducts();
                                 try
                                 {
-                                    oBrl.GetProdsAlt(obj.ProdAlt, objDoc.CustomerID, objDoc.FacTypeID, objDoc.DesID, obj.ProductID, Wpf256.bcApplication._UserLog);
+                                    oBrl.GetProductsStt(obj.ProdAlt, obj.ProductID, objDoc.SupplierID,
+                                        objDoc.FacTypeID, objDoc.FacItemID, Wpf256.bcApplication._UserLog);
                                 }
                                 catch (Exception exCmd)
                                 {
                                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                                 }
                             }
-                            dtgProdsAlt.ItemsSource = obj.ProdAlt;
+                            dtgProdsStt.ItemsSource = obj.ProdAlt;
                         }
                     }
                     catch { }

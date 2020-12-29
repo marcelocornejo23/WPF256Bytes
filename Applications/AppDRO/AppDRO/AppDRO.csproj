@@ -366,6 +366,12 @@
     <Compile Include="Views\Compras\Docs\Templates\cnGridPProducts.xaml.cs">
       <DependentUpon>cnGridPProducts.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Docs\Templates\cnGridPProdAlt.xaml.cs">
+      <DependentUpon>cnGridPProdAlt.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Compras\Docs\Templates\cnGridPProdSst.xaml.cs">
+      <DependentUpon>cnGridPProdSst.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Deudores\cnDocsSInvProdc.xaml.cs">
       <DependentUpon>cnDocsSInvProdc.xaml</DependentUpon>
     </Compile>
@@ -726,14 +732,14 @@
     <Compile Include="Views\Ventas\Docs\cnDocsSBudGets.xaml.cs">
       <DependentUpon>cnDocsSBudGets.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Docs\Templates\cnGridProdAlt.xaml.cs">
-      <DependentUpon>cnGridProdAlt.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Docs\Templates\cnGridSProdAlt.xaml.cs">
+      <DependentUpon>cnGridSProdAlt.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnGridSProducts.xaml.cs">
       <DependentUpon>cnGridSProducts.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Docs\Templates\cnGridProdSst.xaml.cs">
-      <DependentUpon>cnGridProdSst.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Docs\Templates\cnGridSProdSst.xaml.cs">
+      <DependentUpon>cnGridSProdSst.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempSTender.xaml.cs">
       <DependentUpon>cnTempSTender.xaml</DependentUpon>
@@ -894,6 +900,14 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Compras\Docs\Templates\cnGridPProducts.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Docs\Templates\cnGridPProdAlt.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Docs\Templates\cnGridPProdSst.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1377,7 +1391,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Docs\Templates\cnGridProdAlt.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnGridSProdAlt.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1385,7 +1399,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\Docs\Templates\cnGridProdSst.xaml">
+    <Page Include="Views\Ventas\Docs\Templates\cnGridSProdSst.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
