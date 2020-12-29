@@ -23,7 +23,7 @@ namespace EdlDRO.Ventas
     {
         #region Properties
         private int _eventtypeid;
-        public string Doc = "PV";
+        public string Doc = "LI";
         private int _custinvid;
         private int _custpayid;
         private int _agentid;

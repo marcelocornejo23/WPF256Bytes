@@ -238,6 +238,34 @@ namespace AppDRO
                 obj.QtySSeg = oEntity.ValIntf;
                 obj.QtyDisp = oEntity.ValIntg;
                 #endregion
+
+                #region Precios
+                EdlDRO.enProdPriceStock oPrecios = new EdlDRO.enProdPriceStock();
+                EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+                switch(obj.DocTyp)
+                {
+                    case "OC":
+                    case "PC":
+                        EdlDRO.Ventas.cmDocSal objCom = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
+                        BrlDRO.Ventas.brProducts oBrlCom = new BrlDRO.Ventas.brProducts();
+                        oPrecios = oBrlCom.GetProductPrice(obj.ProductID, objCom.CustomerID,
+                            objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID, Wpf256.bcApplication._UserLog);
+                        break;
+                    case "LI":
+                    case "PR":
+                    case "PV":
+                        EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
+                        BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
+                        oPrecios = oBrlSal.GetProductPrice(obj.ProductID, objSal.CustomerID, 
+                            objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, Wpf256.bcApplication._UserLog);
+                        break;
+                }
+                obj.UnitPrice = oPrecios.UnitPrice;
+                obj.Disc1 = oPrecios.Disc1;
+                obj.Disc2 = oPrecios.Disc2;
+                obj.UnitPCost = oPrecios.UnitPCost;
+                #endregion
+
                 if (AlternativeSearch)
                     DisplayMemberPath = "ValStr1";
             }
