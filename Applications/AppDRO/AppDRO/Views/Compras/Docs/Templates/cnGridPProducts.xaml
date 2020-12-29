@@ -114,7 +114,7 @@
                 <cc:ccPopupExpander Grid.Row="2" x:Name="popProdsStt"
                     BarTitle="    D A T O S  E S T A D I S T I C O S"   
                     BarTitleBackground="LightGray"
-                    BarTitleForeground="Black"                                    
+                    BarTitleForeground="Black" Margin="0,0,0,0"                                   
                     CntChild="AppDRO.cnGridPProdSst,AppDRO"         
                     ChildTop="False" Width="1161" IsEntity="False"          
                     Height="15" HorizontalAlignment="Left" 

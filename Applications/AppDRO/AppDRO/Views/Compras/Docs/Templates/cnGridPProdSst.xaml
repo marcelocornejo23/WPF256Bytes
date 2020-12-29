@@ -10,7 +10,7 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid Background="{DynamicResource DocEntBackgroundBrush}">
         <cc:ccDataGrid x:Name="dtgProdsStt" Grid.Row="1"
-            Width="1153" Height="300"
+            Width="1151" Height="300"
             Style="{DynamicResource DataGridRowDetailTempBaseStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding CustomerName}"
@@ -20,7 +20,7 @@
                     Header="COMPROBANTE" Width="80" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding CustomerName}"
-                    Header="CLIENTE" Width="205" IsReadOnly="True"
+                    Header="PROVEEDOR" Width="303" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
                     Header="PRODUCTO" Width="303" IsReadOnly="True"
