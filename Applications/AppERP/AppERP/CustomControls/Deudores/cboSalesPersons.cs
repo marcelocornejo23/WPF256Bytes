@@ -13,8 +13,8 @@ namespace AppERP
 {
     public class ccCboSalesPersons : Wpf256.CustomControls.ccLblComboBox
     {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
+        #region UpdList
+        public void UpdList(int EntityID, bool UpdList)
         {
             BrlERP.brSalesPersons oBrl = new BrlERP.brSalesPersons();
             try
@@ -23,6 +23,7 @@ namespace AppERP
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val._oItems.Clear();
                     foreach (EdlERP.enSalesPerson oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
@@ -30,6 +31,23 @@ namespace AppERP
                             IdInt = oEntity.SPersonID,
                             Name = oEntity.Name.ToString(),
                         });
+                    }
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                    if (UpdList)
+                    {
+                        val.UpdList();
+                        if (EntityID != 0)
+                        {
+                            val.SelectedIndex = -1;
+                            for (int i = 0; i < oEntities.Count; i++)
+                            {
+                                if (oEntities[i].SPersonID == EntityID)
+                                {
+                                    val.SelectedIndex = i;
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -41,6 +59,13 @@ namespace AppERP
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList(0, false);
         }
         #endregion
     }

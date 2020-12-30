@@ -20,6 +20,13 @@ namespace EdlDRO.Ventas
         private string _provcode;
         private string _cityname;
         private int _custsttid;
+        private int _paytypeid;
+        private int _paymethid;
+        private int _daysval;
+        private int _daysdue;
+        private int _spersonid;
+        private decimal _persale;
+        private decimal _perpaid;
         public int InvTypeID
         {
             get { return _invtypeid; }
@@ -96,6 +103,41 @@ namespace EdlDRO.Ventas
         {
             get { return _custsttid; }
             set { _custsttid = value; RaisePropertyChanged("CustSttID"); }
+        }
+        public int PayTypeID
+        {
+            get { return _paytypeid; }
+            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+        }
+        public int PayMethID
+        {
+            get { return _paymethid; }
+            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+        }
+        public int DaysDue
+        {
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
+        }
+        public int DaysVal
+        {
+            get { return _daysval; }
+            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
+        }
+        public int SPersonID
+        {
+            get { return _spersonid; }
+            set { _spersonid = value; RaisePropertyChanged("SPersonID"); }
+        }
+        public decimal PerSale
+        {
+            get { return _persale; }
+            set { _persale = value; RaisePropertyChanged("PerSale"); }
+        }
+        public decimal PerPaid
+        {
+            get { return _perpaid; }
+            set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
         }
     }
 }

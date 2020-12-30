@@ -242,13 +242,13 @@ namespace AppDRO
                 #region Precios
                 EdlDRO.enProdPriceStock oPrecios = new EdlDRO.enProdPriceStock();
                 EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
-                switch(obj.DocTyp)
+                switch(objDoc.DocTyp)
                 {
                     case "OC":
                     case "PC":
-                        EdlDRO.Ventas.cmDocSal objCom = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
+                        EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlCom = new BrlDRO.Ventas.brProducts();
-                        oPrecios = oBrlCom.GetProductPrice(obj.ProductID, objCom.CustomerID,
+                        oPrecios = oBrlCom.GetProductPrice(obj.ProductID, objCom.SupplierID,
                             objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID, Wpf256.bcApplication._UserLog);
                         break;
                     case "LI":

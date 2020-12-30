@@ -119,7 +119,7 @@ namespace AppERP
                     if (UpdList)
                     {
                         val.UpdList();
-                        val.SelectedIndex = EntityID != 0 ? 0 : -1;
+                        //val.SelectedIndex = EntityID != 0 ? 0 : -1;
                         if (InvTypeID != 0)
                         {
                             val.SelectedIndex = -1;

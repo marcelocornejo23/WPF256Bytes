@@ -84,38 +84,50 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (FacTipoID.oEntity.AccAcrID != null)
+            if (FormAction == Wpf256.Forms.Action.Insert)
             {
+                objDoc.InvTypeID = FacTipoID.oEntity.InvTypeID;
+                objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
+                objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
+                objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
+                objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
+                objDoc.SPersonID = FacTipoID.oEntity.SPersonID;
                 InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
-                //PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                //PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-
-                objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
-                switch (objDoc.FacTypeID)
-                {
-                    case 1:
-                        Template.BarTitle = "    G E N E R A L";
-                        Template.CntMain = "AppDRO.cnTemISGeneral,AppDRO";
-                        Template.CntChild = "AppDRO.cnTemESGeneral,AppDRO";
-                        break;
-                    case 2:
-                        Template.BarTitle = "    P R E S U P U E S T O";
-                        Template.CntMain = "AppDRO.cnTemISBudgets,AppDRO";
-                        Template.CntChild = "AppDRO.cnTemESBudgets,AppDRO";
-                        break;
-                    case 3:
-                        Template.BarTitle = "    L I C I T A C I O N";
-                        Template.CntMain = "AppDRO.cnTemISTenders,AppDRO";
-                        Template.CntChild = "AppDRO.cnTemOSTenders,AppDRO";
-                        break;
-                }
-                Template.Setup();
+                PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+            }
+            else
+            {
                 if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
+            objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
+            switch (objDoc.FacTypeID)
+            {
+                case 2:
+                    Template.BarTitle = "    P R E S U P U E S T O";
+                    Template.CntMain = "AppDRO.cnTemISBudgets,AppDRO";
+                    Template.CntChild = "AppDRO.cnTemESBudgets,AppDRO";
+                    break;
+                case 3:
+                    Template.BarTitle = "    L I C I T A C I O N";
+                    Template.CntMain = "AppDRO.cnTemISTenders,AppDRO";
+                    Template.CntChild = "AppDRO.cnTemOSTenders,AppDRO";
+                    break;
+                default:
+                    Template.BarTitle = "    G E N E R A L";
+                    Template.CntMain = "AppDRO.cnTemISGeneral,AppDRO";
+                    Template.CntChild = "AppDRO.cnTemESGeneral,AppDRO";
+                    break;
+            }
+            Template.Setup();
         }
+        #endregion
+
+        #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, true);

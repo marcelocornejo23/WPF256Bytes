@@ -27,8 +27,7 @@ namespace EdlDRO.Ventas
         private int _custinvid;
         private int _custpayid;
         private int _agentid;
-        private int _paytypeid;
-        private int _daysdue;
+
         private int _priority;
         private string _purchaseorder;
         private int _templateid;
@@ -66,19 +65,6 @@ namespace EdlDRO.Ventas
         {
             get { return _agentid; }
             set { _agentid = value; RaisePropertyChanged("AgentID"); }
-        }
-        public int PayTypeID
-        {
-            get { return _paytypeid; }
-            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
-        }
-        public int DaysDue
-        {
-            get { return _daysdue; }
-            set
-            {
-                _daysdue = value; RaisePropertyChanged("DaysDue");
-            }
         }
         public int Priority
         {

@@ -97,7 +97,28 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            // REVISAR //
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                objDoc.InvTypeID = FacTipoID.oEntity.InvTypeID;
+                objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
+                objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
+                objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
+                objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
+                objDoc.SPersonID = FacTipoID.oEntity.SPersonID;
+                InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
+                PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+            }
+            else
+            {
+                if (String.IsNullOrEmpty(objDoc.FacTipoID))
+                {
+                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
+                }
+            }
+
+
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 if (FacTipoID.oEntity.AccAcrID != null)

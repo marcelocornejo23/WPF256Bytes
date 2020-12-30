@@ -213,29 +213,29 @@ namespace AppERP
                     objDoc.AccAcrName = FacTipoID.oEntity.AccAcrName;
                     objDoc.AccDeuID = FacTipoID.oEntity.AccDeuID;
                     objDoc.AccDeuName = FacTipoID.oEntity.AccDeuName;
-
-                    objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
-                    objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
-                    objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
-                    objDoc.PayTypeName = FacTipoID.oEntity.PayTypeName;
-                    objDoc.PayMethName = FacTipoID.oEntity.PayMethName;
-                    objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
-                    objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
-                    objDoc.DiscDue = FacTipoID.oEntity.DiscDue;
-                    objDoc.DaysFin = FacTipoID.oEntity.DaysFin;
-                    objDoc.DiscFin = FacTipoID.oEntity.DiscFin;
-                    objDoc.DueDate = objDoc.DocDate.AddDays(FacTipoID.oEntity.DaysDue);
-                    objDoc.FinDate = objDoc.DocDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysDue : FacTipoID.oEntity.DaysFin);
-                    objDoc.SPersonID = FacTipoID.oEntity.SPersonID;
-                    objDoc.PerSale = FacTipoID.oEntity.PerSale;
-                    objDoc.PerPaid = FacTipoID.oEntity.PerPaid;
-
-                    InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                    PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-                    Concepto.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.ConceptoID, true);
                     objDoc.UpdEntry();
                 }
+                objDoc.InvTypeID = FacTipoID.oEntity.InvTypeID;
+                objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
+                objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
+                objDoc.PayTypeID = FacTipoID.oEntity.PayTypeID;
+                objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
+                objDoc.PayTypeName = FacTipoID.oEntity.PayTypeName;
+                objDoc.PayMethName = FacTipoID.oEntity.PayMethName;
+                objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
+                objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
+                objDoc.DiscDue = FacTipoID.oEntity.DiscDue;
+                objDoc.DaysFin = FacTipoID.oEntity.DaysFin;
+                objDoc.DiscFin = FacTipoID.oEntity.DiscFin;
+                objDoc.DueDate = objDoc.DocDate.AddDays(FacTipoID.oEntity.DaysDue);
+                objDoc.FinDate = objDoc.DocDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysDue : FacTipoID.oEntity.DaysFin);
+                objDoc.SPersonID = FacTipoID.oEntity.SPersonID;
+                objDoc.PerSale = FacTipoID.oEntity.PerSale;
+                objDoc.PerPaid = FacTipoID.oEntity.PerPaid;
+                InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
+                PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
+                PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                Concepto.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.ConceptoID, true);
             }
             else
             {

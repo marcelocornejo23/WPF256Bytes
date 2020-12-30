@@ -160,7 +160,7 @@ namespace BrlDRO.Ventas
             EdlDRO.enProdPriceStock oEntity = new EdlDRO.enProdPriceStock();
             try
             {
-                DataTable dt = oDal.GetProductsAlt(ProductID, EntityID, FacTypeID, FacItemID,
+                DataTable dt = oDal.GetProductPrice(ProductID, EntityID, FacTypeID, FacItemID,
                     DesTyp, DesID, UserLog);
                 if (dt.Rows.Count > 0)
                 {
