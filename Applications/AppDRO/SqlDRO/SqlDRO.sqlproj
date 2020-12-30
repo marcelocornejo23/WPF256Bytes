@@ -930,7 +930,10 @@
     <None Include="8-Stored Procedures\snt\snt.spAnmatWS.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\pur\pur.spProductsLab.sql" />
     <None Include="8-Stored Procedures\pro\pro.spProductsInf.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="8-Stored Procedures\sal\sal.spProductPrice.sql" />
+    <Build Include="8-Stored Procedures\pur\pur.spProductPrice.sql" />
   </ItemGroup>
 </Project>
