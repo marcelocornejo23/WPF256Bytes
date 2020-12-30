@@ -935,5 +935,7 @@
   <ItemGroup>
     <Build Include="8-Stored Procedures\sal\sal.spProductPrice.sql" />
     <Build Include="8-Stored Procedures\pur\pur.spProductPrice.sql" />
+    <None Include="2-Tables\sal\sal.tbProductsPricesLis.sql" />
+    <None Include="2-Tables\sal\sal.tbProductsPricesEsp.sql" />
   </ItemGroup>
 </Project>
