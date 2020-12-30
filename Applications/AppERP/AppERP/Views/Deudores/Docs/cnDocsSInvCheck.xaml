@@ -86,27 +86,27 @@
 
                 <local:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                     Key="Condicion:" cntTabOrder="4"
-                    valBinding="true" 
+                    valBinding="true" cntIsReadOnly="True"
                     cntMargin="235,0,0,0" lblWidth="60"
                     valWidth="165" cntIsRequired="true"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <local:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                     Key="Pago:" cntTabOrder="4"
-                    valBinding="true" 
+                    valBinding="true" cntIsReadOnly="True"
                     cntMargin="235,0,0,0" lblWidth="60"
                     valWidth="165" cntIsRequired="true"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="DaysDue" 
-                    Key="Vto.(Dias):" lblWidth="60"
+                    Key="Vto.(Dias):" lblWidth="60" cntIsReadOnly="True"
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" cntMargin="235,0,0,0"
                     txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
                     lblWidth="100" cntMargin="330,0,0,0"
-                    Key="Entrega de Valores:"
+                    Key="Entrega de Valores:" cntIsReadOnly="True"
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>

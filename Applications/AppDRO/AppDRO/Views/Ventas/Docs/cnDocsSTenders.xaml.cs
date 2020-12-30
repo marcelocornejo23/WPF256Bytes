@@ -97,7 +97,7 @@ namespace AppDRO
         #region FacTipoID
         private void FacTipoID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (FormAction == Wpf256.Forms.Action.Insert)
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 objDoc.InvTypeID = FacTipoID.oEntity.InvTypeID;
                 objDoc.FacItemID = FacTipoID.oEntity.FacItemID;
@@ -109,37 +109,22 @@ namespace AppDRO
                 InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
                 PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
                 PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                objDoc.DecPrice = objDoc.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
+                //objDoc.DruPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
+                objDoc.UniPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UniPrice;
+                //objDoc.UtiPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
+                //objDoc.EnabledPBase = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
+                //objDoc.EnabledDisc1 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
+                //objDoc.EnabledDisc2 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc2;
+                //objDoc.EnabledPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPrice;
+                //objDoc.EnabledPCost = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
+                //objDoc.EnabledPUtil = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
+                objDoc.Detail.Update(x => x.DecPrice = objDoc.DecPrice);
+                SetdViewP();
+                SetdViewD();
             }
             else
             {
-                if (String.IsNullOrEmpty(objDoc.FacTipoID))
-                {
-                    objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
-                }
-            }
-
-
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            {
-                if (FacTipoID.oEntity.AccAcrID != null)
-                {
-                    InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
-                    PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                    //PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-                    objDoc.DecPrice = objDoc.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
-                    //objDoc.DruPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
-                    objDoc.UniPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UniPrice;
-                    //objDoc.UtiPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
-                    //objDoc.EnabledPBase = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
-                    //objDoc.EnabledDisc1 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
-                    //objDoc.EnabledDisc2 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc2;
-                    //objDoc.EnabledPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPrice;
-                    //objDoc.EnabledPCost = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPCost;
-                    //objDoc.EnabledPUtil = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.EnabledPUtil;
-                    objDoc.Detail.Update(x => x.DecPrice = objDoc.DecPrice);
-                    SetdViewP();
-                    SetdViewD();
-                }
                 if (String.IsNullOrEmpty(objDoc.FacTipoID))
                 {
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
