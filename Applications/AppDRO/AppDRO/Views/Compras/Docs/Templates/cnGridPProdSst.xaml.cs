@@ -52,7 +52,7 @@ namespace AppDRO
                                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                                 }
                             }
-                            dtgProdsStt.ItemsSource = obj.ProdAlt;
+                            dtgProdsStt.ItemsSource = obj.ProdStt;
                         }
                     }
                     catch { }

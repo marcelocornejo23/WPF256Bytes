@@ -72,7 +72,7 @@
     <Compile Include="Compras\brPPricesList.cs" />
     <Compile Include="Compras\brPQuoteRequests.cs" />
     <Compile Include="Compras\brPReceivings.cs" />
-    <Compile Include="Compras\brProducts.cs" />
+    <Compile Include="Compras\brPProducts.cs" />
     <Compile Include="Compras\brPTemplates.cs" />
     <Compile Include="Deudores\brAccountsManagers.cs" />
     <Compile Include="Deudores\brCustomers.cs" />

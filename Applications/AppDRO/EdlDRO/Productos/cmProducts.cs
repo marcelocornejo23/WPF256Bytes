@@ -1159,6 +1159,9 @@ namespace EdlDRO
                 string RetVal = "";
                 switch (_htypeid)
                 {
+                    case 1:
+                        RetVal = "E";
+                        break;
                     case 2:
                         RetVal = "H";
                         break;
@@ -2348,13 +2351,28 @@ namespace EdlDRO
     public class dgProductStt : Edl256.dgRow
     {
         #region Comprobante
-        public DateTime DocDate;
-        public int EntityID;
-        public string EntityName;
+        private DateTime _docdate;
+        private int _entityid;
+        private string _entityname;
         private string _doc;
         private string _doclet;
         private int _docpto;
         private int _docnum;
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
+        }
+        public string EntityName
+        {
+            get { return _entityname; }
+            set { _entityname = value; RaisePropertyChanged("EntityName"); }
+        }
         public string Doc
         {
             get { return _doc; }

@@ -194,7 +194,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="200" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="190" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -207,12 +207,15 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="PRESENTACION" Width="195" IsReadOnly="True"
+                            <DataGridTextColumn Header="PRESENTACION" Width="185" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="LABORATORIO" Width="140" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
+                                Binding="{Binding SaleType}" 
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="VTO" Width="35"
                                 CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -228,7 +231,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
+                            <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
@@ -360,7 +363,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="180" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="160" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -373,11 +376,14 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Detail}"
-                                Header="PRESENTACION" Width="195" IsReadOnly="True"
+                                Header="PRESENTACION" Width="175" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="LABORATORIO" Width="120" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
+                                Binding="{Binding SaleType}" 
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="VTO" Width="35"
                                 CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -393,6 +399,9 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
+                            <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
+                                Binding="{Binding PriceType}" 
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="PRECIO BASE" Width="75" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

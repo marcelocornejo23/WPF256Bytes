@@ -260,6 +260,7 @@ namespace AppDRO
                             objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, Wpf256.bcApplication._UserLog);
                         break;
                 }
+                obj.PriceType = oPrecios.PriceType;
                 obj.UnitPrice = oPrecios.UnitPrice;
                 obj.Disc1 = oPrecios.Disc1;
                 obj.Disc2 = oPrecios.Disc2;

@@ -9,18 +9,18 @@
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid Background="{DynamicResource DocEntBackgroundBrush}">
-        <cc:ccDataGrid x:Name="dtgProdsStt" Grid.Row="1"
-            Width="1151" Height="300"
+        <cc:bcDataGrid x:Name="dtgProdsStt" Grid.Row="1"
+            Width="1151" Height="300" CanUserAddRows="False"
             Style="{DynamicResource DataGridRowDetailTempBaseStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding CustomerName}"
-                    Header="FECHA" Width="50" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding CustomerName}"
-                    Header="COMPROBANTE" Width="80" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding CustomerName}"
-                    Header="CLIENTE" Width="303" IsReadOnly="True"
+                <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
+                    Header="FECHA" Width="55" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding DocDesc}"
+                    Header="COMPROBANTE" Width="90" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding EntityName}"
+                    Header="CLIENTE" Width="288" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
                     Header="PRODUCTO" Width="303" IsReadOnly="True"
@@ -63,11 +63,11 @@
                 <cc:dgTemplateColumn Header="TOTAL" Width="100" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding TotOrd, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                            <TextBlock Text="{Binding Total, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
-        </cc:ccDataGrid>
+        </cc:bcDataGrid>
     </Grid>
 </ui:cnPopup>

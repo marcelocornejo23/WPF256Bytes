@@ -55,7 +55,7 @@ namespace BrlDRO.Ventas
                 {
                     EdlDRO.dgProductAlt oEntity = new EdlDRO.dgProductAlt();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
-                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.ProductName = dr["Name"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
