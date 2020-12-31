@@ -115,8 +115,8 @@ CREATE TABLE [sal].[OrdersDetail](
 	[Disc2] [gen].[Disc2] NOT NULL DEFAULT(0),
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[FixPrice] [bit] NOT NULL Default(0),
+	[UnitPCost] [money] NOT NULL DEFAULT(0),
 	[AverageCost] [money] NOT NULL DEFAULT(0),
-	[LastCost] [money] NOT NULL DEFAULT(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.OrdersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [ProductID] ASC)

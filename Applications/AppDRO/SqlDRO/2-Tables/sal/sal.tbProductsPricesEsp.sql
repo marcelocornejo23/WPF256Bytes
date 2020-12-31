@@ -19,6 +19,7 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 CREATE TABLE [sal].[ProductsPricesEsp](
+	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[ProductID] [int] NOT NULL,
 	[Disc1] [gen].[Disc1] NOT NULL,
@@ -27,7 +28,7 @@ CREATE TABLE [sal].[ProductsPricesEsp](
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.ProductsPricesEsp] PRIMARY KEY CLUSTERED 
-	([CustomerID] ASC, [ProductID] ASC)
+	([InvTypeID] ASC, [CustomerID] ASC, [ProductID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sal.ProductsPricesEsp] UNIQUE NONCLUSTERED 

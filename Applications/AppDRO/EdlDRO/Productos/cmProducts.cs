@@ -126,6 +126,7 @@ namespace EdlDRO
     #region enProdPriceStock
     public class enProdPriceStock
     {
+        public string PriceType { get; set; }
         public decimal UnitPrice { get; set; }
         public decimal Disc1 { get; set; }
         public decimal Disc2 { get; set; }
@@ -1856,6 +1857,7 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgProductSto> ProdSto = new Edl256.FullObservableCollection<dgProductSto>();
         public Edl256.FullObservableCollection<dgProductSto> ProdExp = new Edl256.FullObservableCollection<dgProductSto>();
         public Edl256.FullObservableCollection<dgProductAlt> ProdAlt = new Edl256.FullObservableCollection<dgProductAlt>();
+        public Edl256.FullObservableCollection<dgProductStt> ProdStt = new Edl256.FullObservableCollection<dgProductStt>();
 
         private int _entityid;
         public int EntityID
@@ -2107,6 +2109,7 @@ namespace EdlDRO
         #endregion
 
         #region Precio
+        private string _pricetype="";
         private bool _utiprice;
         private bool _uniprice;
         private int _decprice;
@@ -2119,7 +2122,14 @@ namespace EdlDRO
         private decimal _putil;
         private decimal _price;
         private decimal _priceunid;
+        private decimal _averagecost;
+        private bool _pbase;
 
+        public string PriceType
+        {
+            get { return _pricetype; }
+            set { _pricetype = value; RaisePropertyChanged("PriceType"); }
+        }
         public bool UtiPrice
         {
             get { return _utiprice; }
@@ -2311,7 +2321,17 @@ namespace EdlDRO
                 RaisePropertyChanged("PUtil");
             }
         }
+        public decimal AverageCost
+        {
+            get { return _averagecost; }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+        }
 
+        public bool PBase
+        {
+            get { return _pbase; }
+            set { _pbase = value; RaisePropertyChanged("PBase"); }
+        }
         public virtual void UpdTotPrice() { }
         #endregion
     }
@@ -2321,6 +2341,241 @@ namespace EdlDRO
     public class dgProductAlt : EdlDRO.dgProdInfDetail
     {
 
+    }
+    #endregion
+
+    #region dgProductStt
+    public class dgProductStt : Edl256.dgRow
+    {
+        #region Comprobante
+        public DateTime DocDate;
+        public int EntityID;
+        public string EntityName;
+        private string _doc;
+        private string _doclet;
+        private int _docpto;
+        private int _docnum;
+        public string Doc
+        {
+            get { return _doc; }
+            set
+            {
+                _doc = value;
+                RaisePropertyChanged("Doc");
+                RaisePropertyChanged("DocDesc");
+            }
+        }
+        public string DocLet
+        {
+            get { return _doclet; }
+            set
+            {
+                _doclet = value;
+                RaisePropertyChanged("DocLet");
+                RaisePropertyChanged("DocDesc");
+            }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set
+            {
+                _docpto = value;
+                RaisePropertyChanged("DocPto");
+                RaisePropertyChanged("DocDesc");
+            }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set
+            {
+                _docnum = value;
+                RaisePropertyChanged("DocNum");
+                RaisePropertyChanged("DocDesc");
+            }
+        }
+        public string DocDesc
+        {
+            get
+            {
+                return Doc + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8);
+            }
+        }
+        #endregion
+
+        #region Producto
+        public int ProductID;
+        private string _productname;
+        private string _detail;
+        public string ProductName
+        {
+            get { return _productname; }
+            set
+            {
+                _productname = value;
+                RaisePropertyChanged("ProductName");
+                RaisePropertyChanged("ProdDesc");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string ProdDesc
+        {
+            get
+            {
+                return (!String.IsNullOrEmpty(_productname) ? _productname.Trim() : "") +
+                    (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
+            }
+        }
+        #endregion
+
+        #region Precio
+        public int Units;
+        private string _pricetype = "";
+        private int _decprice;
+        private decimal _unitprice;
+        private decimal _disc1;
+        private decimal _disc2;
+        private decimal _unitpcost;
+        private decimal _averagecost;
+        private int _quantity;
+
+        public string PriceType
+        {
+            get { return _pricetype; }
+            set { _pricetype = value; RaisePropertyChanged("PriceType"); }
+        }
+        public decimal UnitPrice
+        {
+            get { return _unitprice; }
+            set
+            {
+                _unitprice = value;
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
+            }
+        }
+        public decimal UnidPrice
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (Units > 0)
+                    RetVal = Math.Round(UnitPrice / Units, DecPrice);
+                return RetVal;
+            }
+        }
+        public decimal Disc1
+        {
+            get { return _disc1; }
+            set
+            {
+                _disc1 = value;
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
+            }
+        }
+        public decimal Disc2
+        {
+            get { return _disc2; }
+            set
+            {
+                _disc2 = value;
+                RaisePropertyChanged("Disc2");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
+            }
+        }
+        public int DecPrice
+        {
+            get { return _decprice; }
+            set
+            {
+                _decprice = value;
+                RaisePropertyChanged("DecPrice");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
+            }
+        }
+        public decimal UnitPCost
+        {
+            get { return _unitpcost; }
+            set
+            {
+                _unitpcost = value;
+                RaisePropertyChanged("UnitPCost");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
+                RaisePropertyChanged("UnidPCost");
+            }
+        }
+        public decimal UnidPCost
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (Units > 0)
+                    RetVal = Math.Round(UnitPCost / Units, DecPrice);
+                return RetVal;
+            }
+        }
+        public decimal Price
+        {
+            get
+            {
+                return Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
+            }
+        }
+        public decimal PriceUnid
+        {
+            get
+            {
+                return Edl256.Helper.GetDrogPriceByDiscs(UnidPrice, Disc1, Disc2, DecPrice);
+            }
+        }
+        public decimal AverageCost
+        {
+            get { return _averagecost; }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+        }
+        public int Quantity
+        {
+            get { return _quantity; }
+            set
+            {
+                _quantity = value;
+                RaisePropertyChanged("Quantity");
+                RaisePropertyChanged("Total");
+                RaisePropertyChanged("TotalUnid");
+            }
+        }
+        public decimal Total
+        {
+            get 
+            {
+                return Math.Round(Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice) * _quantity, 2);
+            }
+        }
+        public decimal TotalUnid
+        {
+            get
+            {
+                return Math.Round(Edl256.Helper.GetDrogPriceByDiscs(UnidPrice, Disc1, Disc2, DecPrice) * _quantity, 2);
+            }
+        }
+        #endregion
     }
     #endregion
 

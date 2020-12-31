@@ -256,8 +256,6 @@ namespace EdlDRO.Ventas
         private int _qtyord;
         private int _qtyten;
         private bool _fixprice;
-        private decimal _averagecost;
-        private decimal _lastcost;
 
         #region Properties
         public int QtyOrd
@@ -287,16 +285,6 @@ namespace EdlDRO.Ventas
         {
             get { return _fixprice; }
             set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
-        }
-        public decimal AverageCost
-        {
-            get { return _averagecost; }
-            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
-        }
-        public decimal LastCost
-        {
-            get { return _lastcost; }
-            set { _lastcost = value; RaisePropertyChanged("LastCost"); }
         }
         public override void UpdTotPrice()
         {

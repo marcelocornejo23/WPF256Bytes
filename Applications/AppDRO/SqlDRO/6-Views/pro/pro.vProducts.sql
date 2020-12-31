@@ -30,7 +30,8 @@ As
 		a.DosageID,DosageName=isnull(i.Name,''),
 		DosageUnit=case when isnull(i.singular,'')='' 
 			then isnull(d.name,'') else i.singular end,
-		a.UTypeID,UTypeName=isnull(j.Name,'')
+		a.UTypeID,UTypeName=isnull(j.Name,''),
+		a.UPrice,a.LastCost
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

@@ -106,8 +106,8 @@ CREATE TABLE [sal].[BudGetsDetail](
 	[Disc2] [gen].[Disc1] NOT NULL,
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[FixPrice] [bit] NOT NULL Default(0),
+	[UnitPCost] [money] NOT NULL,
 	[AverageCost] [money] NOT NULL,
-	[LastCost] [money] NOT NULL,
 	[Quantity] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.BudGetsDetail] PRIMARY KEY CLUSTERED 

@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"  
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="PListID" cntEmptyCondition="PListID NOT IN (999)"
@@ -15,6 +16,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="PListID" 
                     cntTabOrder="1"
@@ -34,5 +36,10 @@
                     cntIsRequired="true"     
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
+        <erp:ccCboPInvTypes Grid.Row="2" x:Name="InvTypeID" 
+            Key="Tipo de Compra:" cntTabOrder="4"
+            valBinding="true" cntIsRequired="true"
+            valWidth="200" cntMargin="50,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
     </Grid>
 </ui:cnCRUD>

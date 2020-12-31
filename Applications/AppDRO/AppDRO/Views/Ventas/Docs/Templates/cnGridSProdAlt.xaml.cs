@@ -43,9 +43,9 @@ namespace AppDRO
                                 BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
                                 try
                                 {
-                                    oBrl.GetProductsAlt(obj.ProdAlt, obj.ProductID, objDoc.CustomerID, 
+                                    oBrl.GetProductsAlt(obj.ProdAlt, obj.ProductID, obj.PBase, objDoc.CustomerID, 
                                         objDoc.FacTypeID, objDoc.FacItemID, objDoc.DesTyp, objDoc.DesID, 
-                                        Wpf256.bcApplication._UserLog);
+                                        objDoc.StockID, Wpf256.bcApplication._UserLog);
                                 }
                                 catch (Exception exCmd)
                                 {

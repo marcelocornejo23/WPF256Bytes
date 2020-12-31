@@ -9,8 +9,8 @@ namespace DalDRO.Ventas
 {
     public class daProducts
     {
-        #region GetProductsAlt
-        public DataTable GetProductsAlt(int ProductID,
+        #region GetProductPrice
+        public DataTable GetProductPrice(int ProductID, bool PBase,
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, string UserLog)
         {
@@ -18,10 +18,11 @@ namespace DalDRO.Ventas
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductsAlt]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductPrice]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("PBase", SqlDbType.Bit).Value = PBase;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
@@ -54,22 +55,27 @@ namespace DalDRO.Ventas
         }
         #endregion
 
-        #region GetProductsStt
-        public DataTable GetProductsStt(int ProductID,
+        #region GetProductsAlt
+        public DataTable GetProductsAlt(int ProductID, bool PBase,
             int EntityID, int FacTypeID, int FacItemID,
-            string UserLog)
+            string DesTyp, int DesID, 
+            int StockID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductsStt]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductsAlt]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("PBase", SqlDbType.Bit).Value = PBase;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
+                oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
+                oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
+                oCmd.Parameters.Add("StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -97,24 +103,21 @@ namespace DalDRO.Ventas
         }
         #endregion
 
-        #region GetProductPrice
-        public DataTable GetProductPrice(int ProductID,
-            int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, string UserLog)
+        #region GetProductsStt
+        public DataTable GetProductsStt(int ProductID, int CustomerID,
+            int Registros, int EntityID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductPrice]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetProductsStt]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("Registros", SqlDbType.Int).Value = Registros;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
-                oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
-                oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
-                oCmd.Parameters.Add("DesTyp", SqlDbType.Char,2).Value = DesTyp;
-                oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

@@ -18,6 +18,8 @@ namespace EdlDRO
         private string _name;
         private bool? _active;
         private bool? _enabled;
+        private int _invtypeid;
+        private bool? _applyptope;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int PListID
@@ -39,6 +41,16 @@ namespace EdlDRO
         {
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+        }
+        public bool? ApplyPTope
+        {
+            get { return _applyptope; }
+            set { _applyptope = value; RaisePropertyChanged("ApplyPTope"); }
         }
         public string Flag
         {

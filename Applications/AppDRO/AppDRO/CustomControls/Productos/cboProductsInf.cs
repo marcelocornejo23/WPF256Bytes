@@ -248,7 +248,7 @@ namespace AppDRO
                     case "PC":
                         EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlCom = new BrlDRO.Ventas.brProducts();
-                        oPrecios = oBrlCom.GetProductPrice(obj.ProductID, objCom.SupplierID,
+                        oPrecios = oBrlCom.GetProductPrice(obj.ProductID, obj.PBase, objCom.SupplierID,
                             objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID, Wpf256.bcApplication._UserLog);
                         break;
                     case "LI":
@@ -256,7 +256,7 @@ namespace AppDRO
                     case "PV":
                         EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
-                        oPrecios = oBrlSal.GetProductPrice(obj.ProductID, objSal.CustomerID, 
+                        oPrecios = oBrlSal.GetProductPrice(obj.ProductID, obj.PBase, objSal.CustomerID, 
                             objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, Wpf256.bcApplication._UserLog);
                         break;
                 }
