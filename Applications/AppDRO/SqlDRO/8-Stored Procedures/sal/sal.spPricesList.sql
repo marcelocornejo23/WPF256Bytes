@@ -91,10 +91,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[PriceList]
-				(Name,Active,CreUser)
-				Select Name,Active,@UserLog
+				(Name,Active,InvTypeID,ApplyPTope,CreUser)
+				Select Name,Active,InvTypeID,ApplyPTope,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit)
+					With (Name char(30),Active bit,InvTypeID int,ApplyPTope bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -128,10 +128,11 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[PriceList]
 				Set Name=x.Name,Active=x.Active,
+					InvTypeID=x.InvTypeID,ApplyPTope=x.ApplyPTope,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[PriceList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (PListID int,Name char(30),Active bit) x
+					With (PListID int,Name char(30),Active bit,InvTypeID int,ApplyPTope bit) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -228,7 +229,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[sal].[PriceList]'
-		Set @Columns='PListID,name,active,enabled,
+		Set @Columns='PListID,name,invtypeid,applyptope,active,enabled,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
