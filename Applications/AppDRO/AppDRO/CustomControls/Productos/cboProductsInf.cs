@@ -247,8 +247,8 @@ namespace AppDRO
                     case "OC":
                     case "PC":
                         EdlDRO.Compras.cmDocPur objCom = (EdlDRO.Compras.cmDocPur)ucParent._oEntContext;
-                        BrlDRO.Ventas.brProducts oBrlCom = new BrlDRO.Ventas.brProducts();
-                        oPrecios = oBrlCom.GetProductPrice(obj.ProductID, obj.PBase, objCom.SupplierID,
+                        BrlDRO.Compras.brProducts oBrlCom = new BrlDRO.Compras.brProducts();
+                        oPrecios = oBrlCom.GetProductPrice(obj.ProductID, objCom.SupplierID,
                             objCom.FacTypeID, objCom.FacItemID, objCom.DesTyp, objCom.DesID, Wpf256.bcApplication._UserLog);
                         break;
                     case "LI":

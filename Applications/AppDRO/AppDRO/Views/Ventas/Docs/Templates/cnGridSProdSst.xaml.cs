@@ -34,17 +34,18 @@ namespace AppDRO
                 {
                     try
                     {
+                        int Registros = 20;
                         EdlDRO.Ventas.cmDocSal objDoc = (EdlDRO.Ventas.cmDocSal)cnChild.DataContext;
                         EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)ucp.DataContext;
                         if (objDoc != null & obj != null)
                         {
-                            if (obj.ProdAlt.Count == 0)
+                            if (obj.ProdStt.Count == 0)
                             {
                                 BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
                                 try
                                 {
-                                    oBrl.GetProductsStt(obj.ProdAlt, obj.ProductID, objDoc.CustomerID,
-                                        objDoc.FacTypeID, objDoc.FacItemID, Wpf256.bcApplication._UserLog);
+                                    oBrl.GetProductsStt(obj.ProdStt, obj.ProductID, objDoc.CustSttID, Registros, 
+                                        objDoc.CustomerID, Wpf256.bcApplication._UserLog);
                                 }
                                 catch (Exception exCmd)
                                 {

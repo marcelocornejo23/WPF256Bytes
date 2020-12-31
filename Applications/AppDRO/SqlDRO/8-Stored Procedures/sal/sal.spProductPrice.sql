@@ -158,7 +158,7 @@ GO
 
 Create Or Alter Procedure [sal].[uspGetProductsStt] 
 (
-	@ProductID int,@CustomerID int,@Registros int,
+	@ProductID int,@CustSttID int,@Registros int,
 	@EntityID int,@UserLog varchar(20)
 )
 As
@@ -180,7 +180,7 @@ Begin
 			Where a.ProductID=@ProductID
 				and b.Doc='FC' and b.InvTypeID=(Select InvTypeID
 				From [sal].[vCustomersBase] Where CustomerID=@EntityID)
-				and (@CustomerID=0 or @CustomerID=b.CustomerID)
+				and (@CustSttID=0 or @CustSttID=b.CustomerID)
 			Order By b.DocDate Desc
 		Set @Flag=@@Rowcount
 	End Try
@@ -193,3 +193,4 @@ Begin
 End
 Return @Flag
 GO
+

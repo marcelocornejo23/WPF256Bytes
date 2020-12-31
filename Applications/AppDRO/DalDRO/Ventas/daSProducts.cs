@@ -104,7 +104,7 @@ namespace DalDRO.Ventas
         #endregion
 
         #region GetProductsStt
-        public DataTable GetProductsStt(int ProductID, int CustomerID,
+        public DataTable GetProductsStt(int ProductID, int CustSttID,
             int Registros, int EntityID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -115,7 +115,7 @@ namespace DalDRO.Ventas
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
-                oCmd.Parameters.Add("CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("CustSttID", SqlDbType.Int).Value = CustSttID;
                 oCmd.Parameters.Add("Registros", SqlDbType.Int).Value = Registros;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

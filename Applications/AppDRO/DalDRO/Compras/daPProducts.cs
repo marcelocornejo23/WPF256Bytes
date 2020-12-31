@@ -9,10 +9,56 @@ namespace DalDRO.Compras
 {
     public class daProducts
     {
-        #region GetProductsAlt
-        public DataTable GetProductsAlt(int ProductID,
+        #region GetProductPrice
+        public DataTable GetProductPrice(int ProductID, 
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductPrice]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
+                oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
+                oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
+                oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
+                oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
+        #region GetProductsAlt
+        public DataTable GetProductsAlt(int ProductID, 
+            int EntityID, int FacTypeID, int FacItemID,
+            string DesTyp, int DesID,
+            int StockID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -27,6 +73,7 @@ namespace DalDRO.Compras
                 oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
                 oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
                 oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
+                oCmd.Parameters.Add("StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -55,9 +102,8 @@ namespace DalDRO.Compras
         #endregion
 
         #region GetProductsStt
-        public DataTable GetProductsStt(int ProductID,
-            int EntityID, int FacTypeID, int FacItemID,
-            string UserLog)
+        public DataTable GetProductsStt(int ProductID, int SuppSttID,
+            int Registros, int EntityID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -67,54 +113,9 @@ namespace DalDRO.Compras
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("SuppSttID", SqlDbType.Int).Value = SuppSttID;
+                oCmd.Parameters.Add("Registros", SqlDbType.Int).Value = Registros;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
-                oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
-                oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return dt;
-        }
-        #endregion
-
-        #region GetProductPrice
-        public DataTable GetProductPrice(int ProductID,
-            int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, string UserLog)
-        {
-            DataTable dt = new DataTable();
-            try
-            {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductPrice]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
-                oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
-                oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
-                oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
-                oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
-                oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

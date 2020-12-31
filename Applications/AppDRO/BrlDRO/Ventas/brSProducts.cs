@@ -115,13 +115,13 @@ namespace BrlDRO.Ventas
 
         #region GetProductsStt
         public void GetProductsStt(Edl256.FullObservableCollection<EdlDRO.dgProductStt> oCollection,
-            int ProductID, int CustomerID, int Registros, int EntityID, string UserLog)
+            int ProductID, int CustSttID, int Registros, int EntityID, string UserLog)
         {
             DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.dgProductStt> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductStt>();
-                DataTable dt = oDal.GetProductsStt(ProductID, CustomerID, Registros, EntityID, UserLog);
+                DataTable dt = oDal.GetProductsStt(ProductID, CustSttID, Registros, EntityID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgProductStt oEntity = new EdlDRO.dgProductStt();
