@@ -1,0 +1,98 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30225.117
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MVVMTutorial.Android", "MVVMTutorial\MVVMTutorial.Android\MVVMTutorial.Android.csproj", "{B27FE022-75F7-42ED-852C-A6854775CBFF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MVVMTutorial.iOS", "MVVMTutorial\MVVMTutorial.iOS\MVVMTutorial.iOS.csproj", "{0C20B356-30CC-4395-8BAF-3BB685AC33DE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MVVMTutorial", "MVVMTutorial\MVVMTutorial\MVVMTutorial.csproj", "{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|iPhone = Debug|iPhone
+		Debug|iPhoneSimulator = Debug|iPhoneSimulator
+		Release|Any CPU = Release|Any CPU
+		Release|iPhone = Release|iPhone
+		Release|iPhoneSimulator = Release|iPhoneSimulator
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|iPhone.ActiveCfg = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|iPhone.Build.0 = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|iPhone.Deploy.0 = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|iPhoneSimulator.ActiveCfg = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|iPhoneSimulator.Build.0 = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Debug|iPhoneSimulator.Deploy.0 = Debug|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|iPhone.ActiveCfg = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|iPhone.Build.0 = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|iPhone.Deploy.0 = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|iPhoneSimulator.Build.0 = Release|Any CPU
+		{B27FE022-75F7-42ED-852C-A6854775CBFF}.Release|iPhoneSimulator.Deploy.0 = Release|Any CPU
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|Any CPU.ActiveCfg = Debug|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|Any CPU.Build.0 = Debug|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|Any CPU.Deploy.0 = Debug|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|iPhone.ActiveCfg = Debug|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|iPhone.Build.0 = Debug|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|iPhone.Deploy.0 = Debug|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|iPhoneSimulator.ActiveCfg = Debug|iPhoneSimulator
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|iPhoneSimulator.Build.0 = Debug|iPhoneSimulator
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Debug|iPhoneSimulator.Deploy.0 = Debug|iPhoneSimulator
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|Any CPU.ActiveCfg = Release|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|Any CPU.Build.0 = Release|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|Any CPU.Deploy.0 = Release|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|iPhone.ActiveCfg = Release|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|iPhone.Build.0 = Release|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|iPhone.Deploy.0 = Release|iPhone
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{0C20B356-30CC-4395-8BAF-3BB685AC33DE}.Release|iPhoneSimulator.Deploy.0 = Release|iPhoneSimulator
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|iPhone.ActiveCfg = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|iPhone.Build.0 = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|iPhone.Deploy.0 = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|iPhoneSimulator.ActiveCfg = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|iPhoneSimulator.Build.0 = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Debug|iPhoneSimulator.Deploy.0 = Debug|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|iPhone.ActiveCfg = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|iPhone.Build.0 = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|iPhone.Deploy.0 = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|iPhoneSimulator.Build.0 = Release|Any CPU
+		{0DCF551F-7A6A-4D77-BD19-838BDF1F5700}.Release|iPhoneSimulator.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B186ECC5-8D47-417F-BC21-5A7B33810A59}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 4
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = MVVMTutorial\\MVVMTutorial.Android\\MVVMTutorial.Android.csproj
+		SccProjectName1 = MVVMTutorial/MVVMTutorial.Android
+		SccLocalPath1 = MVVMTutorial\\MVVMTutorial.Android
+		SccProjectUniqueName2 = MVVMTutorial\\MVVMTutorial.iOS\\MVVMTutorial.iOS.csproj
+		SccProjectName2 = MVVMTutorial/MVVMTutorial.iOS
+		SccLocalPath2 = MVVMTutorial\\MVVMTutorial.iOS
+		SccProjectUniqueName3 = MVVMTutorial\\MVVMTutorial\\MVVMTutorial.csproj
+		SccProjectName3 = MVVMTutorial/MVVMTutorial
+		SccLocalPath3 = MVVMTutorial\\MVVMTutorial
+	EndGlobalSection
+EndGlobal
