@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30225.117
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MyWebApi", "MyWebApi\MyWebApi.csproj", "{563F3A4B-A323-42EA-9E0D-9D310421E949}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{563F3A4B-A323-42EA-9E0D-9D310421E949}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{563F3A4B-A323-42EA-9E0D-9D310421E949}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{563F3A4B-A323-42EA-9E0D-9D310421E949}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{563F3A4B-A323-42EA-9E0D-9D310421E949}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A5DF092E-FB6F-48ED-88B6-0E60CFEE55A1}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 2
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = MyWebApi\\MyWebApi.csproj
+		SccProjectName1 = MyWebApi
+		SccLocalPath1 = MyWebApi
+	EndGlobalSection
+EndGlobal
