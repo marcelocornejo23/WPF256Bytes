@@ -170,9 +170,10 @@ Begin
 		Select Top (@Registros) a.ProductID,Units=isnull(d.Units,1),
 			ProductName=isnull(d.Name,''),Detail=isnull(d.Detail,''),
 			b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,
-			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),a.Quantity,
+			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
 			a.UnitPrice,a.Disc1,a.Disc2,UnitPCost=a.AverageCost,
-			a.AverageCost,a.DecPrice
+			a.AverageCost,a.DecPrice,
+			Quantity=sum(a.Quantity)
 			From [sal].[InvDesProds] a
 			Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
 			Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
@@ -181,6 +182,10 @@ Begin
 				and b.Doc='FC' and b.InvTypeID=(Select InvTypeID
 				From [sal].[vCustomersBase] Where CustomerID=@EntityID)
 				and (@CustSttID=0 or @CustSttID=b.CustomerID)
+			Group By a.ProductID,d.Units,d.Name,d.Detail,
+				b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,
+				b.CustomerID,c.Name,a.UnitPrice,a.Disc1,a.Disc2,
+				a.AverageCost,a.DecPrice
 			Order By b.DocDate Desc
 		Set @Flag=@@Rowcount
 	End Try

@@ -128,9 +128,10 @@ Begin
 		Select Top (@Registros) a.ProductID,Units=isnull(d.Units,1),
 			ProductName=isnull(d.Name,''),Detail=isnull(d.Detail,''),
 			b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,
-			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),a.Quantity,
+			EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
 			a.UnitPrice,a.Disc1,a.Disc2,UnitPCost=0,
-			AverageCost=0,a.DecPrice
+			AverageCost=0,a.DecPrice,
+			Quantity=sum(a.Quantity)
 			From [pur].[InvoicesDetail] a
 			Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
 			Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
@@ -139,6 +140,10 @@ Begin
 				and b.Doc='FC' and b.InvTypeID=(Select InvTypeID
 				From [pur].[vSuppliersBase] Where SupplierID=@EntityID)
 				and (@SuppSttID=0 or @SuppSttID=b.SupplierID)
+			Group By a.ProductID,d.Units,d.Name,d.Detail,
+				b.DocDate,b.Doc,b.DocLet,b.DocPto,b.DocNum,
+				b.SupplierID,c.Name,a.UnitPrice,a.Disc1,a.Disc2,
+				a.DecPrice
 			Order By b.DocDate Desc
 		Set @Flag=@@Rowcount
 	End Try

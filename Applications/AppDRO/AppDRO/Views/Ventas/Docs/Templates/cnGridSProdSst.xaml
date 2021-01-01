@@ -17,13 +17,13 @@
                     Header="FECHA" Width="55" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocDesc}"
-                    Header="COMPROBANTE" Width="90" IsReadOnly="True"
+                    Header="COMPROBANTE" Width="110" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding EntityName}"
                     Header="CLIENTE" Width="288" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                    Header="PRODUCTO" Width="303" IsReadOnly="True"
+                    Header="PRODUCTO" Width="283" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
