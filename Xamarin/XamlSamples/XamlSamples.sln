@@ -1,0 +1,98 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30225.117
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XamlSamples.Android", "XamlSamples\XamlSamples.Android\XamlSamples.Android.csproj", "{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XamlSamples.iOS", "XamlSamples\XamlSamples.iOS\XamlSamples.iOS.csproj", "{AD2D0799-C31E-4956-885F-DB260A9D28FD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XamlSamples", "XamlSamples\XamlSamples\XamlSamples.csproj", "{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|iPhone = Debug|iPhone
+		Debug|iPhoneSimulator = Debug|iPhoneSimulator
+		Release|Any CPU = Release|Any CPU
+		Release|iPhone = Release|iPhone
+		Release|iPhoneSimulator = Release|iPhoneSimulator
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|iPhone.ActiveCfg = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|iPhone.Build.0 = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|iPhone.Deploy.0 = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|iPhoneSimulator.ActiveCfg = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|iPhoneSimulator.Build.0 = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Debug|iPhoneSimulator.Deploy.0 = Debug|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|iPhone.ActiveCfg = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|iPhone.Build.0 = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|iPhone.Deploy.0 = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|iPhoneSimulator.Build.0 = Release|Any CPU
+		{79AA3758-4C6A-45B8-AAA1-BF0837EF95CE}.Release|iPhoneSimulator.Deploy.0 = Release|Any CPU
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|Any CPU.ActiveCfg = Debug|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|Any CPU.Build.0 = Debug|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|Any CPU.Deploy.0 = Debug|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|iPhone.ActiveCfg = Debug|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|iPhone.Build.0 = Debug|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|iPhone.Deploy.0 = Debug|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|iPhoneSimulator.ActiveCfg = Debug|iPhoneSimulator
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|iPhoneSimulator.Build.0 = Debug|iPhoneSimulator
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Debug|iPhoneSimulator.Deploy.0 = Debug|iPhoneSimulator
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|Any CPU.ActiveCfg = Release|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|Any CPU.Build.0 = Release|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|Any CPU.Deploy.0 = Release|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|iPhone.ActiveCfg = Release|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|iPhone.Build.0 = Release|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|iPhone.Deploy.0 = Release|iPhone
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{AD2D0799-C31E-4956-885F-DB260A9D28FD}.Release|iPhoneSimulator.Deploy.0 = Release|iPhoneSimulator
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|iPhone.ActiveCfg = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|iPhone.Build.0 = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|iPhone.Deploy.0 = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|iPhoneSimulator.ActiveCfg = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|iPhoneSimulator.Build.0 = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Debug|iPhoneSimulator.Deploy.0 = Debug|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|iPhone.ActiveCfg = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|iPhone.Build.0 = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|iPhone.Deploy.0 = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|iPhoneSimulator.Build.0 = Release|Any CPU
+		{1763F0D6-8FAB-41B4-B273-F34BB799F1B0}.Release|iPhoneSimulator.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {2AB79904-6087-4BBF-95B9-212201A38028}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 4
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = XamlSamples\\XamlSamples.Android\\XamlSamples.Android.csproj
+		SccProjectName1 = XamlSamples/XamlSamples.Android
+		SccLocalPath1 = XamlSamples\\XamlSamples.Android
+		SccProjectUniqueName2 = XamlSamples\\XamlSamples.iOS\\XamlSamples.iOS.csproj
+		SccProjectName2 = XamlSamples/XamlSamples.iOS
+		SccLocalPath2 = XamlSamples\\XamlSamples.iOS
+		SccProjectUniqueName3 = XamlSamples\\XamlSamples\\XamlSamples.csproj
+		SccProjectName3 = XamlSamples/XamlSamples
+		SccLocalPath3 = XamlSamples\\XamlSamples
+	EndGlobalSection
+EndGlobal
