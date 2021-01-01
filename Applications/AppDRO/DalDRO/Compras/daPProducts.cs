@@ -9,6 +9,56 @@ namespace DalDRO.Compras
 {
     public class daProducts
     {
+        #region GetProductsInf
+        public DataTable GetProductsInf(
+            int EntityID, int FacTypeID, int FacItemID,
+            string DesTyp, int DesID, 
+            int StockID, int LaboratoryID, int DrugID,
+            string SearchText, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductsInf]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
+                oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
+                oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
+                oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
+                oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
+                oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
+                oCmd.Parameters.Add("@LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
+                oCmd.Parameters.Add("@DrugID", SqlDbType.Int).Value = DrugID;
+                oCmd.Parameters.Add("@SearchText", SqlDbType.VarChar).Value = SearchText;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
         #region GetProductPrice
         public DataTable GetProductPrice(int ProductID, 
             int EntityID, int FacTypeID, int FacItemID,

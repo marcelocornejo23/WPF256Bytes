@@ -177,13 +177,6 @@ namespace Wpf256.CustomControls
             get { return (bool)base.GetValue(cboDeviceKeyPressOnlyProperty); }
             set { SetValue(cboDeviceKeyPressOnlyProperty, value); }
         }
-        public static DependencyProperty cboParameterProperty =
-            DependencyProperty.Register("cboParameter", typeof(string), typeof(dgComboBox), new UIPropertyMetadata(""));
-        public string cboParameter
-        {
-            get { return (string)base.GetValue(cboParameterProperty); }
-            set { SetValue(cboParameterProperty, value); }
-        }
         #endregion
 
         #region Fields

@@ -49,6 +49,7 @@ namespace Edl256
         private string _valstrm;
         private string _valstrn;
         private string _valstro;
+        private string _valstrp;
         private bool _vallog0;
         private bool _vallog1;
         private bool _vallog2;
@@ -80,6 +81,7 @@ namespace Edl256
         private int _valinte;
         private int _valintf;
         private int _valintg;
+        private int _valinth;
         private decimal _valdec0;
         private decimal _valdec1;
         private decimal _valdec2;
@@ -414,6 +416,17 @@ namespace Edl256
             }
             set { _valstro = value; }
         }
+        public string ValStrp
+        {
+            get
+            {
+                string retval = _valstrp;
+                if (_valstrp == null)
+                    retval = "";
+                return retval;
+            }
+            set { _valstrp = value; }
+        }
         public bool ValLog0
         {
             get { return _vallog0;  }
@@ -608,6 +621,11 @@ namespace Edl256
         {
             get { return _valintg; }
             set { _valintg = value; }
+        }
+        public int ValInth
+        {
+            get { return _valinth; }
+            set { _valinth = value; }
         }
         public decimal ValDec0
         {

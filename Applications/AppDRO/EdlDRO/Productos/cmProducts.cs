@@ -6,7 +6,7 @@ using System.Text;
 namespace EdlDRO
 {
     #region enProduct
-    public class enProduct
+    public class enProduct: Edl256.cmBaseINot
     {
         public int ProductID { get; set; }
         public string Name { get; set; }
@@ -120,6 +120,67 @@ namespace EdlDRO
         public int QtySRes { get; set; }
         public int QtySSeg { get; set; }
         public int QtyDisp { get; set; }
+
+        #region Precio
+        public string PriceType;
+        private int _decprice;
+        private decimal _unitprice;
+        private decimal _disc1;
+        private decimal _disc2;
+        private decimal _unitpcost;
+        public decimal UnitPrice
+        {
+            get { return _unitprice; }
+            set
+            {
+                _unitprice = value;
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("Price");
+            }
+        }
+        public decimal Disc1
+        {
+            get { return _disc1; }
+            set
+            {
+                _disc1 = value;
+                RaisePropertyChanged("Disc1");
+                RaisePropertyChanged("Price");
+            }
+        }
+        public decimal Disc2
+        {
+            get { return _disc2; }
+            set
+            {
+                _disc2 = value;
+                RaisePropertyChanged("Disc2");
+                RaisePropertyChanged("Price");
+            }
+        }
+        public int DecPrice
+        {
+            get { return _decprice; }
+            set
+            {
+                _decprice = value;
+                RaisePropertyChanged("DecPrice");
+                RaisePropertyChanged("Price");
+            }
+        }
+        public decimal Price
+        {
+            get
+            {
+                return Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice);
+            }
+        }
+        public decimal UnitPCost
+        {
+            get { return _unitpcost; }
+            set { _unitpcost = value; RaisePropertyChanged("UnitPCost"); }
+        }
+        #endregion
     }
     #endregion
 
@@ -1180,8 +1241,8 @@ namespace EdlDRO
             {
                 _productname = value;
                 RaisePropertyChanged("ProductName");
-                RaisePropertyChanged("ProdDesc");
-                RaisePropertyChanged("ProdUnit");
+                //RaisePropertyChanged("ProdDesc");
+                //RaisePropertyChanged("ProdUnit");
             }
         }
         public string Detail
@@ -1191,7 +1252,7 @@ namespace EdlDRO
             {
                 _detail = value;
                 RaisePropertyChanged("Detail");
-                RaisePropertyChanged("ProdDesc");
+                //RaisePropertyChanged("ProdDesc");
             }
         }
         public string ProdDesc
@@ -2162,9 +2223,9 @@ namespace EdlDRO
             {
                 _unitprice = value;
                 RaisePropertyChanged("UnitPrice");
-                RaisePropertyChanged("Price");
-                RaisePropertyChanged("PriceUnid");
-                UpdTotPrice();
+                //RaisePropertyChanged("Price");
+                //RaisePropertyChanged("PriceUnid");
+                //UpdTotPrice();
             }
         }
         public decimal UnidPrice
@@ -2192,8 +2253,8 @@ namespace EdlDRO
             {
                 _disc1 = value;
                 RaisePropertyChanged("Disc1");
-                RaisePropertyChanged("Price");
-                RaisePropertyChanged("PriceUnid");
+                //RaisePropertyChanged("Price");
+                //RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }
@@ -2204,8 +2265,8 @@ namespace EdlDRO
             {
                 _disc2 = value;
                 RaisePropertyChanged("Disc2");
-                RaisePropertyChanged("Price");
-                RaisePropertyChanged("PriceUnid");
+                //RaisePropertyChanged("Price");
+                //RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
             }
         }

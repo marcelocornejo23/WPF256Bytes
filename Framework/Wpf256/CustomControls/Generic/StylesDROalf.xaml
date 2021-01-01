@@ -90,6 +90,7 @@
         <Setter Property="col26Header" Value="ret"/>
         <Setter Property="col27Header" Value="O"/>
         <Setter Property="col28Header" Value="sto"/>
+        <Setter Property="col29Header" Value="precio"/>
         <Setter Property="col20Width" Value="45"/>
         <Setter Property="col21Width" Value="200"/>
         <Setter Property="col22Width" Value="150"/>
@@ -99,6 +100,7 @@
         <Setter Property="col26Width" Value="40"/>
         <Setter Property="col27Width" Value="20"/>
         <Setter Property="col28Width" Value="40"/>
+        <Setter Property="col29Width" Value="90"/>
     </Style>
 
     <Style x:Key="prodgDrugProdInfStyle" TargetType="{x:Type cc:dgComboVar}" 
