@@ -347,22 +347,10 @@ namespace EdlDRO.Ventas
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "DrugID":
-                    if (DrugID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE SELECCIONAR LA DROGA";
+                case "QtyOrd":
+                    if (ProductID > 0 & QtyOrd <= 0)
+                        ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
                     break;
-                case "MUnitID":
-                    if (MUnitID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE ESPECIFICAR LA UNIDAD DE MEDIDA";
-                    break;
-                case "DosageID":
-                    if (DosageID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE SELECCIONAR LA FORMA FARAMCEUTICA";
-                    break;
-                    //case "QtyOrd":
-                    //    if (QtyOrd <= 0)
-                    //        ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
-                    //    break;
             }
             return ErrorMsg;
         }
@@ -483,7 +471,7 @@ namespace EdlDRO.Ventas
                 {
                     retval = "ProductID=" + Detail[i].ProductID.ToString();
                     break;
-               }
+                }
             }
             return retval;
         }

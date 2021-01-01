@@ -242,7 +242,7 @@ namespace AppDRO
                 #region Precios
                 EdlDRO.enProdPriceStock oPrecios = new EdlDRO.enProdPriceStock();
                 EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
-                switch(objDoc.DocTyp)
+                switch (objDoc.DocTyp)
                 {
                     case "OC":
                     case "PC":
@@ -256,7 +256,7 @@ namespace AppDRO
                     case "PV":
                         EdlDRO.Ventas.cmDocSal objSal = (EdlDRO.Ventas.cmDocSal)ucParent._oEntContext;
                         BrlDRO.Ventas.brProducts oBrlSal = new BrlDRO.Ventas.brProducts();
-                        oPrecios = oBrlSal.GetProductPrice(obj.ProductID, obj.PBase, objSal.CustomerID, 
+                        oPrecios = oBrlSal.GetProductPrice(obj.ProductID, obj.PBase, objSal.CustomerID,
                             objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, Wpf256.bcApplication._UserLog);
                         break;
                 }
