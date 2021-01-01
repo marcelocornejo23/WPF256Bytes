@@ -228,6 +228,7 @@ namespace Wpf256.CustomControls
         private string SelectedId;
         #endregion
 
+        public System.ComponentModel.BackgroundWorker RunProcess = new System.ComponentModel.BackgroundWorker();
         public dgComboBox()
         {
             IsEditable = true;
@@ -244,7 +245,17 @@ namespace Wpf256.CustomControls
             LostFocus += OnLostFocus;
             Loaded += OnLoaded;
             PreviewKeyDown += OnPreviewKeyDown;
+            RunProcess.DoWork += new System.ComponentModel.DoWorkEventHandler(RunProcess_DoWork);
+            RunProcess.RunWorkerCompleted += new System.ComponentModel.RunWorkerCompletedEventHandler(RunProcess_RunWorkerCompleted);
         }
+
+        #region RunProcess_DoWork
+        public virtual void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e) { }
+        #endregion
+
+        #region RunProcess_RunWorkerCompleted
+        public virtual void RunProcess_RunWorkerCompleted(object sender, System.ComponentModel.RunWorkerCompletedEventArgs e) { }
+        #endregion
 
         #region OnPreviewKeyDown
         protected override void OnPreviewKeyDown(KeyEventArgs e)

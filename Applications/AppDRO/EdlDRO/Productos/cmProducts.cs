@@ -1242,7 +1242,7 @@ namespace EdlDRO
                 _productname = value;
                 RaisePropertyChanged("ProductName");
                 //RaisePropertyChanged("ProdDesc");
-                //RaisePropertyChanged("ProdUnit");
+                RaisePropertyChanged("ProdUnit");
             }
         }
         public string Detail
@@ -1252,7 +1252,7 @@ namespace EdlDRO
             {
                 _detail = value;
                 RaisePropertyChanged("Detail");
-                //RaisePropertyChanged("ProdDesc");
+                RaisePropertyChanged("ProdDesc");
             }
         }
         public string ProdDesc
@@ -1933,6 +1933,17 @@ namespace EdlDRO
                 RaisePropertyChanged("EntityID");
             }
         }
+
+        public void RaiseProperties()
+        {
+            RaisePropertyChanged("SaleType");
+            RaisePropertyChanged("PriceType");
+            RaisePropertyChanged("UnitPrice");
+            RaisePropertyChanged("Disc1");
+            RaisePropertyChanged("Disc2");
+            RaisePropertyChanged("Price");
+        }
+
 
         #region Producto
         private string _htypename;

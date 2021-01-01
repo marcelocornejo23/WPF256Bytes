@@ -205,6 +205,8 @@ namespace AppDRO
         }
         #endregion
 
+        private EdlDRO.dgProdInfDetail obj;
+
         #region ValueChanged
         public override void ValueChanged()
         {
@@ -213,7 +215,8 @@ namespace AppDRO
             {
                 int a = 1;
             }
-            EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
+            //EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
+            obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
             if ((!AlternativeSearch & cboAlternativeSecondSearch) || (AlternativeSearch & !cboAlternativeSecondSearch))
             {
                 #region Drugs
@@ -223,59 +226,12 @@ namespace AppDRO
             }
             else
             {
-                #region Products
                 obj.ProductID = (int)oEntity.IdInt;
                 obj.ProductName = oEntity.ValStr1;
                 obj.Detail = oEntity.ValStr2;
                 obj.LaboratoryName = oEntity.ValStr4;
-                //obj.HTypeID = oEntity.ValInt6;
-                //obj.Units = oEntity.ValInt7;
-
-                //obj.LaboratoryID = oEntity.ValInt3;
-                //obj.DrugID = oEntity.ValInt4;
-                //obj.DrugName = oEntity.ValStrh;
-                //obj.CTempID = oEntity.ValInt5;
-                //obj.CTempName = oEntity.ValStrk;
-                //obj.CTempNote = oEntity.ValStro;
-                //obj.Gtin = oEntity.ValStrl;
-                //obj.BarCode = oEntity.ValStrm;
-                //obj.Troquel = oEntity.ValStrn;
-                //obj.SNTInf = oEntity.ValLog0;
-                //obj.Serialized = oEntity.ValLog1;
-                //obj.Labelled = oEntity.ValLog2;
-                //obj.HTypeName = oEntity.ValStra;
-                //obj.Power = oEntity.ValStrb;
-                //obj.Certificate = oEntity.ValStrc;
-                //obj.DosageID = oEntity.ValInt8;
-                //obj.DosageName = oEntity.ValStrd;
-                //obj.DosageUnit = oEntity.ValStre;
-                //obj.MUnitID = oEntity.ValInt9;
-                //obj.MUnitName = oEntity.ValStrf;
-                //obj.CTypeID = oEntity.ValInta;
-                //obj.CTypeName = oEntity.ValStrg;
-                //obj.STypeID = oEntity.ValIntb;
-                //obj.STypeName = oEntity.ValStri;
-                //obj.UTypeID = oEntity.ValIntc;
-                //obj.UTypeName = oEntity.ValStrj;
-                //obj.TempLack = oEntity.ValLog3;
-                //obj.Fragile = oEntity.ValLog4;
-                //obj.PDrugID = oEntity.ValIntd;
-                #endregion
-
-                #region Stock
-                //obj.QtySRes = oEntity.ValInte;
-                //obj.QtySSeg = oEntity.ValIntf;
-                //obj.QtyDisp = oEntity.ValIntg;
-                #endregion
-
-                #region Precios
-                //obj.DecPrice = oEntity.ValInth;
-                //obj.UnitPrice = oEntity.ValDec0;
-                //obj.Disc1 = oEntity.ValDec1;
-                //obj.Disc2 = oEntity.ValDec2;
-                //obj.UnitPCost = oEntity.ValDec3;
-                //obj.PriceType = oEntity.ValStrp;
-                #endregion
+                Execute(oEntity);
+                obj.RaiseProperties();
 
                 if (AlternativeSearch)
                     DisplayMemberPath = "ValStr1";
@@ -286,6 +242,65 @@ namespace AppDRO
                 AlternativeSearch = false;
                 SetDropDownList();
             }
+        }
+        #endregion
+
+        #region RunProcess_DoWork
+        public void Execute(Edl256.edComboBox oEntity)
+        {
+            RunProcess.RunWorkerAsync(oEntity);
+        }
+        public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
+        {
+            Edl256.edComboBox oEntity = (Edl256.edComboBox)e.Argument;
+
+            #region Products
+            obj.Units = oEntity.ValInt7;
+            obj.LaboratoryID = oEntity.ValInt3;
+            obj.DrugID = oEntity.ValInt4;
+            obj.DrugName = oEntity.ValStrh;
+            obj.CTempID = oEntity.ValInt5;
+            obj.CTempName = oEntity.ValStrk;
+            obj.CTempNote = oEntity.ValStro;
+            obj.Gtin = oEntity.ValStrl;
+            obj.BarCode = oEntity.ValStrm;
+            obj.Troquel = oEntity.ValStrn;
+            obj.SNTInf = oEntity.ValLog0;
+            obj.Serialized = oEntity.ValLog1;
+            obj.Labelled = oEntity.ValLog2;
+            obj.HTypeName = oEntity.ValStra;
+            obj.Power = oEntity.ValStrb;
+            obj.Certificate = oEntity.ValStrc;
+            obj.DosageID = oEntity.ValInt8;
+            obj.DosageName = oEntity.ValStrd;
+            obj.DosageUnit = oEntity.ValStre;
+            obj.MUnitID = oEntity.ValInt9;
+            obj.MUnitName = oEntity.ValStrf;
+            obj.CTypeID = oEntity.ValInta;
+            obj.CTypeName = oEntity.ValStrg;
+            obj.STypeID = oEntity.ValIntb;
+            obj.STypeName = oEntity.ValStri;
+            obj.UTypeID = oEntity.ValIntc;
+            obj.UTypeName = oEntity.ValStrj;
+            obj.TempLack = oEntity.ValLog3;
+            obj.Fragile = oEntity.ValLog4;
+            obj.PDrugID = oEntity.ValIntd;
+            #endregion
+
+            #region Stock
+            obj.QtySRes = oEntity.ValInte;
+            obj.QtySSeg = oEntity.ValIntf;
+            obj.QtyDisp = oEntity.ValIntg;
+            #endregion
+
+            #region Precios
+            obj.DecPrice = oEntity.ValInth;
+            obj.UnitPrice = oEntity.ValDec0;
+            obj.Disc1 = oEntity.ValDec1;
+            obj.Disc2 = oEntity.ValDec2;
+            obj.UnitPCost = oEntity.ValDec3;
+            obj.PriceType = oEntity.ValStrp;
+            #endregion
         }
         #endregion
     }
