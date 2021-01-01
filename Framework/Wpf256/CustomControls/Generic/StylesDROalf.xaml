@@ -60,11 +60,84 @@
         <Setter Property="col3Width" Value="120"/>
     </Style>
 
+    <Style x:Key="ComboProdInfItemStyle" TargetType="{x:Type ComboBoxItem}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="OverridesDefaultStyle" Value="True"/>
+        <Setter Property="IsEnabled" Value="{Binding IsEnabled}"/>
+        <Setter Property="Tag" Value="{Binding IsHeader}"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="TabIndex" Value="{Binding ElementName=cbo, Path=SelectedIndex, UpdateSourceTrigger=PropertyChanged}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                    <Border Name="templateBorder" Padding="2" SnapsToDevicePixels="true">
+                        <ContentPresenter>
+                            <ContentPresenter.Content>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding ValStr0}" Width="{Binding ElementName=cbo, Path=col0Width}" FontFamily="Courier New" Margin="0,0,2,0"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding ValStr1}" Width="{Binding ElementName=cbo, Path=col1Width}" FontFamily="Courier New" Margin="0,0,2,0"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding ValStr2}" Width="{Binding ElementName=cbo, Path=col2Width}" FontFamily="Courier New" Margin="0,0,2,0"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding ValStr3}" Width="{Binding ElementName=cbo, Path=col3Width}" FontFamily="Courier New" Margin="0,0,2,0"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding ValStr4}" Width="{Binding ElementName=cbo, Path=col4Width}" FontFamily="Courier New" Margin="0,0,2,0"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding ValStr5}" Width="{Binding ElementName=cbo, Path=col5Width}" FontFamily="Courier New" Margin="0,0,2,0"
+                                        TextAlignment="Right"/>
+                                    <TextBlock Grid.Column="6" Text="{Binding ValStr6}" Width="{Binding ElementName=cbo, Path=col6Width}" FontFamily="Courier New" Margin="0,0,2,0"
+                                        TextAlignment="Right"/>
+                                    <TextBlock Grid.Column="7" Text="{Binding ValStr7}" Width="{Binding ElementName=cbo, Path=col7Width}" FontFamily="Courier New" Margin="0,0,2,0"
+                                        TextAlignment="Right"/>
+                                    <TextBlock Grid.Column="8" Text="{Binding ValStr8}" Width="{Binding ElementName=cbo, Path=col8Width}" FontFamily="Courier New" Margin="5,0,0,0"/>
+                                    <TextBlock Grid.Column="9" Text="{Binding ValStr9}" Width="{Binding ElementName=cbo, Path=col9Width}" FontFamily="Courier New" Margin="0,0,2,0"
+                                        TextAlignment="Right"/>
+                                    <TextBlock Grid.Column="10" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
+                                </Grid>
+                            </ContentPresenter.Content>
+                        </ContentPresenter>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="true">
+                            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}"/>
+                            <Setter TargetName="templateBorder"  Property="Background" Value="{DynamicResource HeaderBackgroundBrush}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="True" />
+                                <Condition Property="IsHighlighted" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.HighlightTextBrushKey}}"/>
+                            <Setter TargetName="templateBorder"  Property="Background" Value="{DynamicResource {x:Static SystemColors.HighlightBrushKey}}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsEnabled" Value="false" />
+                                <Condition Property="Tag" Value="false" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="templateBorder"  Property="Background" Value="{DynamicResource DisabledComboBackgroundBrush}"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+    
     <Style x:Key="prodgProductInfStyle" TargetType="{x:Type cc:dgComboVar}" 
         BasedOn="{StaticResource ComboVarGridStyle}">
         <Setter Property="ComboBox.ItemContainerStyle">
             <Setter.Value>
-                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource ComboMarItemStyle}"/>
+                <Style TargetType="ComboBoxItem" BasedOn="{StaticResource ComboProdInfItemStyle}"/>
             </Setter.Value>
         </Setter>
         <Setter Property="cboSetDataGridColumnEdit" Value="True"/>
@@ -84,23 +157,23 @@
         <Setter Property="col20Header" Value="codigo"/>
         <Setter Property="col21Header" Value="producto"/>
         <Setter Property="col22Header" Value="presentacion"/>
-        <Setter Property="col23Header" Value="T"/>
-        <Setter Property="col24Header" Value="laboratorio"/>
+        <Setter Property="col23Header" Value="laboratorio"/>
+        <Setter Property="col24Header" Value="T"/>
         <Setter Property="col25Header" Value="res"/>
-        <Setter Property="col26Header" Value="ret"/>
-        <Setter Property="col27Header" Value="O"/>
-        <Setter Property="col28Header" Value="sto"/>
+        <Setter Property="col26Header" Value="seg"/>
+        <Setter Property="col27Header" Value="sto"/>
+        <Setter Property="col28Header" Value="P"/>        
         <Setter Property="col29Header" Value="precio"/>
         <Setter Property="col20Width" Value="45"/>
         <Setter Property="col21Width" Value="200"/>
         <Setter Property="col22Width" Value="150"/>
-        <Setter Property="col23Width" Value="20"/>
-        <Setter Property="col24Width" Value="120"/>
+        <Setter Property="col23Width" Value="120"/>
+        <Setter Property="col24Width" Value="20"/>        
         <Setter Property="col25Width" Value="40"/>
         <Setter Property="col26Width" Value="40"/>
-        <Setter Property="col27Width" Value="20"/>
-        <Setter Property="col28Width" Value="40"/>
-        <Setter Property="col29Width" Value="90"/>
+        <Setter Property="col27Width" Value="40"/>
+        <Setter Property="col28Width" Value="20"/>        
+        <Setter Property="col29Width" Value="80"/>
     </Style>
 
     <Style x:Key="prodgDrugProdInfStyle" TargetType="{x:Type cc:dgComboVar}" 

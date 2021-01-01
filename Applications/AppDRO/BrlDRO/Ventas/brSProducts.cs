@@ -93,36 +93,6 @@ namespace BrlDRO.Ventas
         }
         #endregion
 
-        #region GetProductPrice
-        public EdlDRO.enProdPriceStock GetProductPrice(int ProductID, bool PBase,
-            int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, string UserLog)
-        {
-            DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
-            EdlDRO.enProdPriceStock oEntity = new EdlDRO.enProdPriceStock();
-            try
-            {
-                DataTable dt = oDal.GetProductPrice(ProductID, PBase,
-                    EntityID, FacTypeID, FacItemID,
-                    DesTyp, DesID, UserLog);
-                if (dt.Rows.Count > 0)
-                {
-                    DataRow dr = dt.Rows[0];
-                    oEntity.PriceType = dr["PriceType"].ToString().Trim();
-                    oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
-                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
-                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
-                    oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntity;
-        }
-        #endregion
-
         #region GetProductsAlt
         public void GetProductsAlt(Edl256.FullObservableCollection<EdlDRO.dgProductAlt> oCollection,
             int ProductID, bool PBase, int EntityID, int FacTypeID, int FacItemID,

@@ -1934,17 +1934,6 @@ namespace EdlDRO
             }
         }
 
-        public void RaiseProperties()
-        {
-            RaisePropertyChanged("SaleType");
-            RaisePropertyChanged("PriceType");
-            RaisePropertyChanged("UnitPrice");
-            RaisePropertyChanged("Disc1");
-            RaisePropertyChanged("Disc2");
-            RaisePropertyChanged("Price");
-        }
-
-
         #region Producto
         private string _htypename;
         private int _units;
@@ -2408,6 +2397,19 @@ namespace EdlDRO
             set { _pbase = value; RaisePropertyChanged("PBase"); }
         }
         public virtual void UpdTotPrice() { }
+        #endregion
+
+        #region RaiseProperties
+        public void RaiseProperties()
+        {
+            //RaisePropertyChanged("LaboratoryName");
+            RaisePropertyChanged("SaleType");
+            RaisePropertyChanged("PriceType");
+            RaisePropertyChanged("UnitPrice");
+            RaisePropertyChanged("Disc1");
+            RaisePropertyChanged("Disc2");
+            RaisePropertyChanged("Price");
+        }
         #endregion
     }
     #endregion

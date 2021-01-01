@@ -1,76 +1,130 @@
-﻿Create Or Alter Procedure [sal].[uspGetProductPrice] 
+﻿Create Or Alter Function [sal].[ufnGetProductPrice] 
 (
-	@ProductID int,@PBase bit,
 	@EntityID int,@FacTypeID int,@FacItemID int,
-	@DesTyp varchar(2),@DesID int,
-	@UserLog varchar(20)
+	@DesTyp varchar(2),@DesID int,@PBase bit
+)
+Returns Table
+As
+Return
+(
+	Select a.ProductID,
+		PriceType=case 
+			when @DesTyp='LI' then case when v.ProductID is null then 'Z' else 'L' end
+			when @DesTyp='PR' then case when v.ProductID is null then 'Z' else 'P' end
+			when x.ProductID is not null then 'E'
+			when y.ProductID is not null then 'G'
+			when z.ProductID is not null then 'X'
+			else 'C' end,
+		UnitPCost=case
+			when @DesTyp='LI' then isnull(v.UnitPCost,0)
+			when @DesTyp='PR' and isnull(w.FixPrice,0)=1 then isnull(w.UnitPCost,0)				
+			else a.LastCost end,
+		UnitPrice=case 
+			when @DesTyp='LI' then isnull(v.UnitPrice,0)
+			when @DesTyp='PR' and isnull(w.FixPrice,0)=1 then isnull(w.UnitPrice,0)
+			when u.ApplyPTope=1 and @PBase=0 and isnull(z.PTope,0)>0 and z.PTope<a.UPrice then z.PTope
+			when u.ApplyPTope=1 and @PBase=1 and isnull(z.PBase,0)>0 and z.PBase<a.UPrice then z.PBase
+			else a.UPrice end,
+		Disc1=case 
+			when @DesTyp='LI' then isnull(v.Disc1,0)
+			when @DesTyp='PR' then isnull(w.Disc1,0)
+			when x.ProductID is not null then x.Disc1
+			when y.ProductID is not null then y.Disc1
+			when z.ProductID is not null then z.Disc1
+			else t.Discount1 end,
+		Disc2=case 
+			when @DesTyp='LI' then isnull(v.Disc2,0)
+			when @DesTyp='PR' then isnull(w.Disc2,0)
+			when x.ProductID is not null then x.Disc2
+			when y.ProductID is not null then y.Disc2
+			when z.ProductID is not null then z.Disc2
+			else t.Discount2 end,
+		DecPrice=isnull(s.DecPrice,2)
+		From [pro].[Products] a
+		Left Outer Join [sal].[FacTypesEnt] r On 
+			r.EntityID=@EntityID and r.FacTypeID=@FacTypeID
+				and r.FacItemID=@FacItemID
+		Left Outer Join [sal].[FacTypes] s On r.FacTypeID=s.FacTypeID
+		Left Outer Join [sal].[FacCommercials] t On r.FacComID=t.FacComID
+		Left Outer Join [sal].[PriceList] u On t.PListID=u.PListID
+		Left Outer Join [sal].[TendersDetail] v On @DesTyp='LI'
+			and a.ProductID=v.ProductID	and v.DocID=@DesID 
+		Left Outer Join [sal].[BudGetsDetail] w On @DesTyp='PR'
+			and a.ProductID=w.ProductID	and w.DocID=@DesID 
+		Left Outer Join [sal].[ProductsPricesEsp] x On a.ProductID=x.ProductID
+			and x.InvTypeID=s.InvTypeID and x.CustomerID=@EntityID
+		Left Outer Join [sal].[ProductsPricesEsp] y On a.ProductID=y.ProductID
+			and y.InvTypeID=s.InvTypeID and y.CustomerID=0
+		Left Outer Join [sal].[ProductsPricesLis] z On a.ProductID=z.ProductID
+			and z.PListID=t.PListID
+)
+GO
+
+Create Or Alter Procedure [sal].[uspGetProductsInf]
+(
+	@EntityID int,@FacTypeID int,@FacItemID int,
+	@DesTyp varchar(2),@DesID int,@PBase bit,
+	@StockID int,@LaboratoryID int,@DrugID int,
+	@SearchText varchar(100),@UserLog varchar(20)
 )
 As
---Exec [sal].[uspGetProductPrice] 17800,0,111,1,1,'',0,'MC'
+--exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'671','mc'
+--exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'7795338001227','mc'
+--exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'07795327060044','mc'
+--exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,49,0,'L','mc'
+--exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,0,'644068','mc'
+--exec [sal].[uspGetProductsInf] 111,1,1,'',0,0,1,0,4604,'','mc'
 Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
 	Begin Try
-		Select a.ProductID,
-			PriceType=case 
-				when @DesTyp='LI' then case when v.ProductID is null then 'Z' else 'L' end
-				when @DesTyp='PR' then case when v.ProductID is null then 'Z' else 'P' end
-				when x.ProductID is not null then 'E'
-				when y.ProductID is not null then 'G'
-				when z.ProductID is not null then 'X'
-				else 'C' end,
-			UnitPCost=case
-				when @DesTyp='LI' then isnull(v.UnitPCost,0)
-				when @DesTyp='PR' and isnull(w.FixPrice,0)=1 then isnull(w.UnitPCost,0)				
-				else a.LastCost end,
-			UnitPrice=case 
-				when @DesTyp='LI' then isnull(v.UnitPrice,0)
-				when @DesTyp='PR' and isnull(w.FixPrice,0)=1 then isnull(w.UnitPrice,0)
-				when u.ApplyPTope=1 and @PBase=0 and isnull(z.PTope,0)>0 and z.PTope<a.UPrice then z.PTope
-				when u.ApplyPTope=1 and @PBase=1 and isnull(z.PBase,0)>0 and z.PBase<a.UPrice then z.PBase
-				else a.UPrice end,
-			Disc1=case 
-				when @DesTyp='LI' then isnull(v.Disc1,0)
-				when @DesTyp='PR' then isnull(w.Disc1,0)
-				when x.ProductID is not null then x.Disc1
-				when y.ProductID is not null then y.Disc1
-				when z.ProductID is not null then z.Disc1
-				else t.Discount1 end,
-			Disc2=case 
-				when @DesTyp='LI' then isnull(v.Disc2,0)
-				when @DesTyp='PR' then isnull(w.Disc2,0)
-				when x.ProductID is not null then x.Disc2
-				when y.ProductID is not null then y.Disc2
-				when z.ProductID is not null then z.Disc2
-				else t.Discount2 end
-			From [pro].[Products] a
-			Left Outer Join [sal].[FacTypesEnt] r On 
-				r.EntityID=@EntityID and r.FacTypeID=@FacTypeID
-					and r.FacItemID=@FacItemID
-			Left Outer Join [sal].[FacTypes] s On r.FacTypeID=s.FacTypeID
-			Left Outer Join [sal].[FacCommercials] t On r.FacComID=t.FacComID
-			Left Outer Join [sal].[PriceList] u On t.PListID=u.PListID
-			Left Outer Join [sal].[TendersDetail] v On @DesTyp='LI'
-				and a.ProductID=v.ProductID	and v.DocID=@DesID 
-			Left Outer Join [sal].[BudGetsDetail] w On @DesTyp='PR'
-				and a.ProductID=w.ProductID	and w.DocID=@DesID 
-			Left Outer Join [sal].[ProductsPricesEsp] x On a.ProductID=x.ProductID
-				and x.InvTypeID=s.InvTypeID and x.CustomerID=@EntityID
-			Left Outer Join [sal].[ProductsPricesEsp] y On a.ProductID=y.ProductID
-				and y.InvTypeID=s.InvTypeID and y.CustomerID=0
-			Left Outer Join [sal].[ProductsPricesLis] z On a.ProductID=z.ProductID
-				and z.PListID=t.PListID
-			Where a.ProductID=@ProductID
-		Set @Flag=@@Rowcount
+		If IsNumeric(@SearchText)=0
+			Select a.*,
+				y.PriceType,y.UnitPrice,y.Disc1,y.Disc2,y.UnitPCost,y.DecPrice,
+				QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+				QtyDisp=isnull(z.QtyDisp,0)
+				From [pro].[vProductsInf] a
+				Left Outer Join [sal].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
+				Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+					and z.StockID=@StockID
+				Where (@SearchText='' OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and a.Enabled=1
+					and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
+					and (@DrugID=0 Or @DrugID=a.DrugID)
+		Else
+			Begin
+				If Len(@SearchText)<6
+					Select a.*,
+						y.PriceType,y.UnitPrice,y.Disc1,y.Disc2,y.UnitPCost,y.DecPrice,
+						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+						QtyDisp=isnull(z.QtyDisp,0)
+						From [pro].[vProductsInf] a
+						Left Outer Join [sal].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
+						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+							and z.StockID=@StockID
+						Where Convert(int,@SearchText)=a.ProductID
+							and a.Enabled=1
+							and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
+				Else
+					Select a.*,
+						y.PriceType,y.UnitPrice,y.Disc1,y.Disc2,y.UnitPCost,y.DecPrice,
+						QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+						QtyDisp=isnull(z.QtyDisp,0)
+						From [pro].[vProductsInf] a
+						Left Outer Join [sal].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
+						Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+							and z.StockID=@StockID
+						Where ((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
+							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
+							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
+							and a.Enabled=1
+							and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
+			End
 	End Try
 	Begin Catch
-		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
-Return @Flag
 GO
 
 Create Or Alter Procedure [sal].[uspGetProductsAlt] 

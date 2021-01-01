@@ -59,51 +59,6 @@ namespace DalDRO.Compras
         }
         #endregion
 
-        #region GetProductPrice
-        public DataTable GetProductPrice(int ProductID, 
-            int EntityID, int FacTypeID, int FacItemID,
-            string DesTyp, int DesID, string UserLog)
-        {
-            DataTable dt = new DataTable();
-            try
-            {
-                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductPrice]", oCon);
-                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
-                oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
-                oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
-                oCmd.Parameters.Add("FacTypeID", SqlDbType.Int).Value = FacTypeID;
-                oCmd.Parameters.Add("FacItemID", SqlDbType.Int).Value = FacItemID;
-                oCmd.Parameters.Add("DesTyp", SqlDbType.Char, 2).Value = DesTyp;
-                oCmd.Parameters.Add("DesID", SqlDbType.Int).Value = DesID;
-                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                try
-                {
-                    oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
-                }
-                catch (Exception exCmd)
-                {
-                    throw exCmd;
-                }
-                finally
-                {
-                    if (oCmd != null)
-                        oCmd = null;
-                    if (oCon != null)
-                        oCon.Close();
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return dt;
-        }
-        #endregion
-
         #region GetProductsAlt
         public DataTable GetProductsAlt(int ProductID, 
             int EntityID, int FacTypeID, int FacItemID,
