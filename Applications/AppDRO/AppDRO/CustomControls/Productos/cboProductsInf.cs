@@ -129,7 +129,7 @@ namespace AppDRO
                     ValStr5 = Wpf256.BaseHelper.LSpace(oEntity.QtySRes.ToString("######"), 6),
                     ValStr6 = Wpf256.BaseHelper.LSpace(oEntity.QtySSeg.ToString("######"), 6),
                     ValStr7 = Wpf256.BaseHelper.LSpace(oEntity.QtyDisp.ToString("######"), 6),
-                    ValStr8 = oEntity.DecPrice == 3 ? oEntity.Price.ToString("N3", CultureInfo.InvariantCulture) : oEntity.Price.ToString("N2", CultureInfo.InvariantCulture),
+                    ValStr8 = oEntity.DecPrice == 3 ? oEntity.Price.ToString("#,###,###.000;;#") : oEntity.Price.ToString("##,###,###.00;;#"),
 
                     ValInt3 = oEntity.LaboratoryID,
                     ValInt4 = oEntity.DrugID,
@@ -165,6 +165,7 @@ namespace AppDRO
                     ValInte = oEntity.QtySRes,
                     ValIntf = oEntity.QtySSeg,
                     ValIntg = oEntity.QtyDisp,
+                    ValStr9 = oEntity.PriceType,
                     ValInth = oEntity.DecPrice,
                     ValDec0 = oEntity.UnitPrice,
                     ValDec1 = oEntity.Disc1,
@@ -324,7 +325,7 @@ namespace AppDRO
             obj.Disc1 = oEntity.ValDec1;
             obj.Disc2 = oEntity.ValDec2;
             obj.UnitPCost = oEntity.ValDec3;
-            obj.PriceType = oEntity.ValStr8;
+            obj.PriceType = oEntity.ValStr9;
             #endregion
         }
         #endregion
@@ -413,7 +414,8 @@ namespace AppDRO
                     ValStr5 = Wpf256.BaseHelper.LSpace(oEntity.QtySRes.ToString("######"), 6),
                     ValStr6 = Wpf256.BaseHelper.LSpace(oEntity.QtySSeg.ToString("######"), 6),
                     ValStr7 = Wpf256.BaseHelper.LSpace(oEntity.QtyDisp.ToString("######"), 6),
-                    ValStr8 = oEntity.DecPrice == 3 ? oEntity.Price.ToString("N3", CultureInfo.InvariantCulture) : oEntity.Price.ToString("N2", CultureInfo.InvariantCulture),
+                    ValStr8 = oEntity.DecPrice == 3 ? oEntity.Price.ToString("#,###,###.000;;#") : oEntity.Price.ToString("##,###,###.00;;#"),
+
 
                     ValInt3 = oEntity.LaboratoryID,
                     ValInt4 = oEntity.DrugID,
@@ -449,6 +451,7 @@ namespace AppDRO
                     ValInte = oEntity.QtySRes,
                     ValIntf = oEntity.QtySSeg,
                     ValIntg = oEntity.QtyDisp,
+                    ValStr9 = oEntity.PriceType,
                     ValInth = oEntity.DecPrice,
                     ValDec0 = oEntity.UnitPrice,
                     ValDec1 = oEntity.Disc1,
@@ -471,24 +474,25 @@ namespace AppDRO
             EdlDRO.dgProdInfDetail obj = (EdlDRO.dgProdInfDetail)dgParent.Items[dgParent.SelectedIndex];
             obj.ProductID = (int)oEntity.IdInt;
             obj.ProductName = oEntity.ValStr1;
-            obj.Detail = oEntity.ValStrh;
+            obj.Detail = oEntity.ValStr2;
+            obj.LaboratoryName = oEntity.ValStr3;
+
+            #region Products
+            obj.Units = oEntity.ValInt7;
             obj.LaboratoryID = oEntity.ValInt3;
-            obj.LaboratoryName = oEntity.ValStr4;
             obj.DrugID = oEntity.ValInt4;
-            obj.DrugName = oEntity.ValStr9;
+            obj.DrugName = oEntity.ValStrh;
             obj.CTempID = oEntity.ValInt5;
             obj.CTempName = oEntity.ValStrk;
             obj.CTempNote = oEntity.ValStro;
-            obj.HTypeID = oEntity.ValInt6;
             obj.Gtin = oEntity.ValStrl;
             obj.BarCode = oEntity.ValStrm;
             obj.Troquel = oEntity.ValStrn;
             obj.SNTInf = oEntity.ValLog0;
             obj.Serialized = oEntity.ValLog1;
             obj.Labelled = oEntity.ValLog2;
-
+            obj.HTypeID = oEntity.ValInt6;
             obj.HTypeName = oEntity.ValStra;
-            obj.Units = oEntity.ValInt7;
             obj.Power = oEntity.ValStrb;
             obj.Certificate = oEntity.ValStrc;
             obj.DosageID = oEntity.ValInt8;
@@ -505,10 +509,22 @@ namespace AppDRO
             obj.TempLack = oEntity.ValLog3;
             obj.Fragile = oEntity.ValLog4;
             obj.PDrugID = oEntity.ValIntd;
+            #endregion
 
+            #region Stock
             obj.QtySRes = oEntity.ValInte;
             obj.QtySSeg = oEntity.ValIntf;
             obj.QtyDisp = oEntity.ValIntg;
+            #endregion
+
+            #region Precios
+            obj.DecPrice = oEntity.ValInth;
+            obj.UnitPrice = oEntity.ValDec0;
+            obj.Disc1 = oEntity.ValDec1;
+            obj.Disc2 = oEntity.ValDec2;
+            obj.UnitPCost = oEntity.ValDec3;
+            obj.PriceType = oEntity.ValStr9;
+            #endregion
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
