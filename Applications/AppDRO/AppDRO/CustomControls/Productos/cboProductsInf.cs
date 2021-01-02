@@ -215,7 +215,7 @@ namespace AppDRO
                                 StockID, LaboratoryID, obj.DrugID, SearchText, Wpf256.bcApplication._UserLog);
                         else
                             oEntities = oBrlSal.GetProductsPdr(objSal.CustomerID,
-                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase
+                                objSal.FacTypeID, objSal.FacItemID, objSal.DesTyp, objSal.DesID, PBase,
                                 StockID, LaboratoryID, obj.PDrugID, Wpf256.bcApplication._UserLog);
                         break;
                 }
