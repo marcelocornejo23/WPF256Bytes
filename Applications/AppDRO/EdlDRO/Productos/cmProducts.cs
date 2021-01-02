@@ -35,6 +35,9 @@ namespace EdlDRO
                 string RetVal = "";
                 switch (HTypeID)
                 {
+                    case 1:
+                        RetVal = "E";
+                        break;
                     case 2:
                         RetVal = "H";
                         break;
@@ -80,43 +83,6 @@ namespace EdlDRO
         public int UTypeID { get; set; }
         public string UTypeName { get; set; }
         public string HTypeName { get; set; }
-        public string Obs
-        {
-            get
-            {
-                string Temp = "";
-                switch (CTempID)
-                {
-                    case 2:
-                        Temp = "F";
-                        break;
-                    case 3:
-                        Temp = "C";
-                        break;
-                }
-                string Cont = "";
-                switch (CTypeID)
-                {
-                    case 2:
-                    case 3:
-                    case 4:
-                        Cont = "P";
-                        break;
-                    case 5:
-                    case 6:
-                    case 7:
-                        Cont = "E";
-                        break;
-                    case 8:
-                        Cont = "S";
-                        break;
-                    case 9:
-                        Cont = "V";
-                        break;
-                }
-                return Temp + Cont;
-            }
-        }
         public int QtySRes { get; set; }
         public int QtySSeg { get; set; }
         public int QtyDisp { get; set; }

@@ -108,49 +108,25 @@ GO
 
 Create Or Alter Procedure [pur].[uspGetProductsAlt] 
 (
-	@ProductID int,
 	@EntityID int,@FacTypeID int,@FacItemID int,
 	@DesTyp char(2),@DesID int,
-	@StockID int,@UserLog varchar(20)
+	@ProductID int,@StockID int,
+	@UserLog varchar(20)
 )
 As
---Exec [pur].[uspGetProductpurt] 3195,111,1,1,'',0,1,'MC'
+--Exec [pur].[uspGetProductsAlt] 111,1,1,'',0,3195,1,'MC'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
 		Select a.*,
-			QtySRes=isnull(q.QtySRes,0),QtySSeg=isnull(q.QtySSeg,0),
-			QtyDisp=isnull(q.QtyDisp,0),
-			PriceType=case 
-				when @DesTyp='OC' then case when v.ProductID is null then 'Z' else 'C' end
-				when @DesTyp='PC' then case when v.ProductID is null then 'Z' else 'O' end
-				else 'P' end,
-			UnitPCost=a.LastCost,
-			UnitPrice=case 
-				when @DesTyp='OC' then isnull(v.UnitPrice,0)
-				when @DesTyp='PC' then isnull(w.UnitPrice,0)
-				else a.UPrice end,
-			Disc1=case 
-				when @DesTyp='OC' then isnull(v.Disc1,0)
-				when @DesTyp='PC' then isnull(w.Disc1,0)
-				else t.Discount1 end,
-			Disc2=case 
-				when @DesTyp='OC' then isnull(v.Disc2,0)
-				when @DesTyp='PC' then isnull(w.Disc2,0)
-				else t.Discount2 end
+			y.PriceType,y.UnitPrice,y.Disc1,y.Disc2,y.UnitPCost,y.DecPrice,
+			QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+			QtyDisp=isnull(z.QtyDisp,0)
 			From [pro].[vProductsInf] a
-			Left Outer Join [pur].[FacTypesEnt] r On 
-				r.EntityID=@EntityID and r.FacTypeID=@FacTypeID
-					and r.FacItemID=@FacItemID
-			Left Outer Join [pur].[FacTypes] s On r.FacTypeID=s.FacTypeID
-			Left Outer Join [pur].[FacCommercials] t On r.FacComID=t.FacComID
-			Left Outer Join [pur].[QuoteRequestsDetail] v On @DesTyp='OC'
-				and a.ProductID=v.ProductID	and v.DocID=@DesID 
-			Left Outer Join [pur].[OrdersDetail] w On @DesTyp='PC'
-				and a.ProductID=w.ProductID	and w.DocID=@DesID 
-			Left Outer Join [sto].[ProductStock] q On a.ProductID=q.ProductID
-				and q.StockID=@StockID
+			Left Outer Join [pur].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
+			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+				and z.StockID=@StockID
 			Where a.ProductID in (Select y.ProductID From [pro].[Products] x
 				Left Outer Join [pro].[Products] y On x.DrugID=y.DrugID
 					and x.Power=y.Power and x.MUnitID=y.MUnitID
@@ -166,6 +142,71 @@ Begin
 	End Catch
 End
 Return @Flag
+GO
+
+Create Or Alter Procedure [pur].[uspGetProductsDrg]
+(
+	@EntityID int,@FacTypeID int,@FacItemID int,
+	@DesTyp char(2),@DesID int,
+	@StockID int,
+	@DrugID int,@Power varchar(20),
+	@MunitID int,@DosageID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.*,
+			y.PriceType,y.UnitPrice,y.Disc1,y.Disc2,y.UnitPCost,y.DecPrice,
+			QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+			QtyDisp=isnull(z.QtyDisp,0)
+			From [pro].[vProductsInf] a
+			Left Outer Join [pur].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
+			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+				and z.StockID=@StockID
+		Where a.DrugID=@DrugID 
+			and (a.DosageID=@DosageID or @DosageID=0)
+			and (a.MUnitID=@MUnitID or @MUnitID=0)
+			and (rtrim(a.Power)=rtrim(@Power) or @Power='')
+			and a.Enabled=1 
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Procedure [pur].[uspGetProductsPdr]
+(
+	@EntityID int,@FacTypeID int,@FacItemID int,
+	@DesTyp char(2),@DesID int,
+	@StockID int,@LaboratoryID int,@PDrugID int,
+	@UserLog varchar(20)
+)
+As
+--Exec [pur].[uspGetProductsPdr] 111,1,1,'',0,1,0,12543,'MC'
+Begin
+	Begin Try
+		Select a.*,
+			y.PriceType,y.UnitPrice,y.Disc1,y.Disc2,y.UnitPCost,y.DecPrice,
+			QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+			QtyDisp=isnull(z.QtyDisp,0)
+			From [pro].[vProductsInf] a
+			Left Outer Join [pur].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
+			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+				and z.StockID=@StockID
+		Where a.PDrugID=@PDrugID 
+			and a.Enabled=1 
+			and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
 GO
 
 Create Or Alter Procedure [pur].[uspGetProductsStt] 

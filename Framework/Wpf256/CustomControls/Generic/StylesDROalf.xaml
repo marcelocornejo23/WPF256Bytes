@@ -99,9 +99,9 @@
                                         TextAlignment="Right"/>
                                     <TextBlock Grid.Column="7" Text="{Binding ValStr7}" Width="{Binding ElementName=cbo, Path=col7Width}" FontFamily="Courier New" Margin="0,0,2,0"
                                         TextAlignment="Right"/>
-                                    <TextBlock Grid.Column="8" Text="{Binding ValStr8}" Width="{Binding ElementName=cbo, Path=col8Width}" FontFamily="Courier New" Margin="5,0,0,0"/>
-                                    <TextBlock Grid.Column="9" Text="{Binding ValStr9}" Width="{Binding ElementName=cbo, Path=col9Width}" FontFamily="Courier New" Margin="0,0,2,0"
+                                    <TextBlock Grid.Column="8" Text="{Binding ValStr8}" Width="{Binding ElementName=cbo, Path=col8Width}" FontFamily="Courier New" Margin="0,0,2,0"
                                         TextAlignment="Right"/>
+                                    <TextBlock Grid.Column="9" Text="{Binding ValStr9}" Width="{Binding ElementName=cbo, Path=col9Width}" FontFamily="Courier New" Margin="0,0,2,0"/>
                                     <TextBlock Grid.Column="10" Text="{Binding Flag}" Style="{StaticResource ComboMulFlagStyle}"/>
                                 </Grid>
                             </ContentPresenter.Content>
