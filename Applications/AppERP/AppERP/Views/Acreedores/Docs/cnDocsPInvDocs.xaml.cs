@@ -97,7 +97,10 @@ namespace AppERP
                 {
                     objDoc.InvTypeID = 0;
                     objDoc.FacTypeID = 0;
+                    objDoc.FacItemID = 0;
                     objDoc.PayTypeID = 0;
+                    objDoc.PayMethID = 0;
+                    objDoc.GciaTypeID = 0;
                     objDoc.Detail.Clear();
                 }
                 FacTipoID.UpdList(objDoc.SupplierID, true, true);

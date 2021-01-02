@@ -93,6 +93,8 @@ namespace AppERP
                     objDoc.FacTypeID = 0;
                     objDoc.FacItemID = 0;
                     objDoc.PayTypeID = 0;
+                    objDoc.PayMethID = 0;
+                    objDoc.GciaTypeID = 0;
                 }
                 FacTipoID.UpdList(objDoc.SupplierID, true, true);
                 #region Impuestos
