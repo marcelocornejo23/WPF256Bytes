@@ -34,7 +34,7 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int AgentID, int CityID, bool UpdList)
+        public void UpdList(int AgentID, int CityID, bool UpdList, bool SelItem)
         {
             BrlDRO.brCarriersDest oBrl = new BrlDRO.brCarriersDest();
             try
@@ -58,6 +58,10 @@ namespace AppDRO
                     if (UpdList)
                     {
                         val.UpdList();
+                        if (SelItem & val._oItems.Count>0)
+                        {
+                            val.SelectedIndex = CityID != 0 ? val.FirstItem : -1;
+                        }
                     }
                 }
             }
@@ -75,7 +79,7 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            UpdList(0, 0, false);
+            UpdList(0, 0, false, false);
         }
         #endregion
     }

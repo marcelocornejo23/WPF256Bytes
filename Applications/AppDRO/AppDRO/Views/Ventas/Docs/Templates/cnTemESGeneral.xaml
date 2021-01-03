@@ -30,17 +30,5 @@
             valBinding="True" valWidth="90"
             cntMargin="160,0,10,0" cntIsGridQuery="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>
-
-        <erp:ccCboPaymentTypes Grid.Row="9" x:Name="PayTypeID" 
-            Key="Cond.Pago:" lblWidth="60" cntMargin="0,0,0,0"
-            valBinding="true" 
-            valWidth="180" cntIsRequired="true"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="9" x:Name="DaysDue" 
-            Key="Vto (días):" lblWidth="60"
-            valBinding="True" valWidth="30" txtMaxLength="3"
-            txtStringFormatEnabled="###" cntMargin="250,0,0,0"
-            txtStringFormatDisabled="###;;###"  
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
     </Grid>
 </UserControl>

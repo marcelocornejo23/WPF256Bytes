@@ -272,3 +272,34 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sal].[uspGetProductsPro]
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@EntityID int,@FacTypeID int,@FacItemID int,
+	@DesTyp varchar(2),@DesID int,@PBase bit,
+	@StockID int,@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @iDoc int,@XmlDoc varchar(max)	
+		Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Select a.*,
+			y.PriceType,y.UnitPrice,y.Disc1,y.Disc2,y.UnitPCost,y.DecPrice,
+			QtySRes=isnull(z.QtySRes,0),QtySSeg=isnull(z.QtySSeg,0),
+			QtyDisp=isnull(z.QtyDisp,0)
+			From OpenXml (@iDoc,@XmlPath,2) 
+			With (ProductID int) a
+			Left Outer Join [sal].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID,@PBase) y On a.ProductID=y.ProductID
+			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
+				and z.StockID=@StockID
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+

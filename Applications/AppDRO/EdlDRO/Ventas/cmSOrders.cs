@@ -160,11 +160,11 @@ namespace EdlDRO.Ventas
         public string CusIvaName;
 
         public string AgentName;
-        public string LogCityName;
-        public string LogAddress;
-        public string LogPostalCode;
-        public string LogCuit;
-        public string LogGln;
+        public string AgentCityName;
+        public string AgentAddress;
+        public string AgentPostalCode;
+        public string AgentCuit;
+        public string AgentGln;
 
         public string CarrierName;
         public string NoteInv;
@@ -372,6 +372,20 @@ namespace EdlDRO.Ventas
     #region cmDocOrder
     public class cmDocOrder : cmOrder
     {
+        private bool? _reservar;
+        private bool? _facturar;
+
+        public bool? Reservar
+        {
+            get { return _reservar; }
+            set { _reservar = value; RaisePropertyChanged("Reservar"); }
+        }
+        public bool? Facturar
+        {
+            get { return _facturar; }
+            set { _facturar = value; RaisePropertyChanged("Facturar"); }
+        }
+
         #region Detail
         public Edl256.FullObservableCollection<dgOrderDetail> Detail = new Edl256.FullObservableCollection<dgOrderDetail>();
         public cmDocOrder()

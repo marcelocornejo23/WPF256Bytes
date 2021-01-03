@@ -14,7 +14,7 @@ namespace BrlDRO.Ventas
         public List<EdlDRO.enProductInf> GetProductsInf(
             int EntityID, int FacTypeID, int FacItemID,
             string DesTyp, int DesID, bool PBase,
-            int StockID, int LaboratoryID, int DrugID, 
+            int StockID, int LaboratoryID, int DrugID,
             string SearchText, string UserLog)
         {
             List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
@@ -248,6 +248,44 @@ namespace BrlDRO.Ventas
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderByDescending(x => x.DocDate).ThenByDescending(x => x.DocDesc));
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region GetProductsPro
+        public void GetProductsPro(List<EdlDRO.enProductInf> oCollection,
+            int EntityID, int FacTypeID, int FacItemID,
+            string DesTyp, int DesID, bool PBase,
+            int StockID, string UserLog)
+        {
+            List<EdlDRO.enProductInf> oEntities = new List<EdlDRO.enProductInf>();
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnProductInf/enProductInf";
+                DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
+                DataTable dt = oDal.GetProductsPro(XmlPath, XmlCollection,
+                    EntityID, FacTypeID, FacItemID,
+                    DesTyp, DesID, PBase, StockID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    int ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    foreach (EdlDRO.enProductInf item in oCollection.Where(x => x.ProductID == ProductID))
+                    {
+                        item.QtySRes = Bdl256.fnHelper.ConvertToInt32(dr["QtySRes"]);
+                        item.QtySSeg = Bdl256.fnHelper.ConvertToInt32(dr["QtySSeg"]);
+                        item.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDisp"]);
+                        item.PriceType = dr["PriceType"].ToString().Trim();
+                        item.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                        item.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                        item.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                        item.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
+                    }
+                }
             }
             catch (Exception ex)
             {

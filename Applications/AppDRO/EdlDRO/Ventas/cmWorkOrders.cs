@@ -259,11 +259,11 @@ namespace EdlDRO.Ventas
         public string CusIvaName;
 
         public string AgentName;
-        public string LogCityName;
-        public string LogAddress;
-        public string LogPostalCode;
-        public string LogCuit;
-        public string LogGln;
+        public string AgentCityName;
+        public string AgentAddress;
+        public string AgentPostalCode;
+        public string AgentCuit;
+        public string AgentGln;
 
         public string CarrierName;
     }
@@ -747,11 +747,11 @@ namespace EdlDRO.Ventas
                 CusCuit = WorkOrders[0].CusCuit;
                 CusIvaName = WorkOrders[0].CusIvaName;
                 AgentName = WorkOrders[0].AgentName;
-                LogAddress = WorkOrders[0].LogAddress;
-                LogCityName = WorkOrders[0].LogCityName;
-                LogPostalCode = WorkOrders[0].LogPostalCode;
-                LogCuit = WorkOrders[0].LogCuit;
-                LogGln = WorkOrders[0].LogGln;
+                AgentAddress = WorkOrders[0].AgentAddress;
+                AgentCityName = WorkOrders[0].AgentCityName;
+                AgentPostalCode = WorkOrders[0].AgentPostalCode;
+                AgentCuit = WorkOrders[0].AgentCuit;
+                AgentGln = WorkOrders[0].AgentGln;
                 CarrierID = WorkOrders[0].CarrierID;
                 CarrierName = WorkOrders[0].CarrierName;
             }

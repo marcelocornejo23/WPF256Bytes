@@ -59,7 +59,6 @@ namespace AppERP
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
             _wsAfipFElect = par.wsAfipFElect;
             _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
             _IvaTasas = par.IvaTasas;

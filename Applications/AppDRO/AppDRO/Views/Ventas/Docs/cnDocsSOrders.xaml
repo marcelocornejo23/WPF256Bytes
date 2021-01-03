@@ -339,6 +339,14 @@
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
                         CntChild="AppDRO.cnTempSOrder,AppDRO" 
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <cc:ccLblCheckBox Grid.Row="1" x:Name="Reservar" 
+                        Key="Reservar:" lblWidth="60" Visibility="Hidden"
+                        valBinding="True" cntMargin="840,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="1" x:Name="Facturar" 
+                        Key="Facturar:" lblWidth="60" Visibility="Hidden"
+                        valBinding="True" cntMargin="920,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -486,6 +494,19 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
+                    <cc:ccPopupExpander Grid.Row="1" Width="415"
+                        IsEntity="False" Height="15" Margin="0,0,10,0"  
+                        BarTitle="    D A T O S  A D I C I O N A L E S" 
+                        CntChild="AppDRO.cnTempSOrder,AppDRO" 
+                        HorizontalAlignment="Left" VerticalAlignment="Top"/>                    
+                    <cc:ccLblCheckBox Grid.Row="1" x:Name="x_Reservar" 
+                        Key="Reservar:" lblWidth="60" Visibility="Hidden"
+                        valBinding="True" cntMargin="740,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="1" x:Name="x_Facturar" 
+                        Key="Facturar:" lblWidth="60" Visibility="Hidden"
+                        valBinding="True" cntMargin="820,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="927,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

@@ -162,11 +162,11 @@ namespace EdlDRO.Ventas
         public string CusIvaName;
 
         public string AgentName;
-        public string LogCityName;
-        public string LogAddress;
-        public string LogPostalCode;
-        public string LogCuit;
-        public string LogGln;
+        public string AgentCityName;
+        public string AgentAddress;
+        public string AgentPostalCode;
+        public string AgentCuit;
+        public string AgentGln;
 
         public string CarrierName;
         public string NoteInv;

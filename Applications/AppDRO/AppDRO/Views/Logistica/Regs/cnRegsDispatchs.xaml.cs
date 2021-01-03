@@ -136,7 +136,7 @@ namespace AppDRO
                                     obj.Package.Priority = Priority;
                                     obj.Package.Urgent = Priority == 1 ? true : false;
                                     BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
-                                    EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(obj.Package.CarrierID, obj.Package.ProvCode, obj.Package.CityID, obj.Package.LogType, obj.Package.AgentID);
+                                    EdlDRO.enCarrierZone oZon = oBrl.GetCarrierZone(obj.Package.CarrierID, obj.Package.ProvCode, obj.Package.CityID, obj.Package.AgentType, obj.Package.AgentID);
                                     obj.Package.CarrierZoneID = oZon.CarrierZoneID;
                                     obj.Package.CarrierZoneName = oZon.Name;
                                     EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,

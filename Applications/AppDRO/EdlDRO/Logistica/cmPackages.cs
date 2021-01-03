@@ -233,7 +233,7 @@ namespace EdlDRO
                 return retval;
             }
         }
-        public string LogType
+        public string AgentType
         {
             get
             {

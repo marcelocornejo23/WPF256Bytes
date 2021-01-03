@@ -53,6 +53,7 @@ CREATE TABLE [sal].[Orders](
 	[AgentID] [snt].[AgentID] NOT NULL, 
 	[PurchaseOrder] [varchar](20) NOT NULL Default(''), 
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
+	[DesTyp] [gen].[DocTyp] NOT NULL default(''),
 	[DesID] [sal].[DesID] NOT NULL Default(0),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL Default(0),
 	[DaysDue] [int] NOT NULL Default(0),
