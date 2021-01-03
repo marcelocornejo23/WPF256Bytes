@@ -147,4 +147,14 @@ namespace DalDRO.Ventas
         }
         #endregion
     }
+
+    #region OrdersSisCauses
+    public class daOrdersSisCauses : Bdl256.bdGetCollection
+    {
+        public daOrdersSisCauses()
+        {
+            spGetList = "[sal].[uspGeOrdersSisCauses]";
+        }
+    }
+    #endregion
 }

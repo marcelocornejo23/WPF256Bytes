@@ -43,7 +43,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>                
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
@@ -153,6 +153,10 @@
                     valBinding="True" cntIsGridQuery="True"
                     cntIsEnabled="False"
                     Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccLblTextBox x:Name="WorkID" 
+                    Key="OT:" lblWidth="30"  
+                    valBinding="True" cntMargin="145,0,0,0" 
+                    Style="{DynamicResource genWorkIDStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" lblWidth="50" 
                     cntTabOrder="4" valBinding="True" 
@@ -201,7 +205,7 @@
                 </Grid>
             </Grid>
         </Grid>
-        <Grid Grid.Row="2" Margin="10,0,10,5">
+        <Grid Grid.Row="1" Margin="10,0,10,5">
             <StackPanel x:Name="stkViewP">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -334,19 +338,12 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <cc:ccPopupExpander Grid.Row="1" Width="415"
-                        IsEntity="False" Height="15" Margin="0,0,10,0"  
+                    <cc:ccPopupExpander 
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
-                        CntChild="AppDRO.cnTempSOrder,AppDRO" 
-                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                    <cc:ccLblCheckBox Grid.Row="1" x:Name="Reservar" 
-                        Key="Reservar:" lblWidth="60" Visibility="Hidden"
-                        valBinding="True" cntMargin="840,0,0,0"
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="1" x:Name="Facturar" 
-                        Key="Facturar:" lblWidth="60" Visibility="Hidden"
-                        valBinding="True" cntMargin="920,0,0,0"
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                        CntChild="AppDRO.cnTempSOrder,AppDRO"         
+                        ChildTop="True" Width="465" PopType="2"           
+                        Height="20" PopPlacementMode="Top"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -494,19 +491,12 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <cc:ccPopupExpander Grid.Row="1" Width="415"
-                        IsEntity="False" Height="15" Margin="0,0,10,0"  
+                    <cc:ccPopupExpander 
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
-                        CntChild="AppDRO.cnTempSOrder,AppDRO" 
-                        HorizontalAlignment="Left" VerticalAlignment="Top"/>                    
-                    <cc:ccLblCheckBox Grid.Row="1" x:Name="x_Reservar" 
-                        Key="Reservar:" lblWidth="60" Visibility="Hidden"
-                        valBinding="True" cntMargin="740,0,0,0"
-                        Style="{DynamicResource LblCheckBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="1" x:Name="x_Facturar" 
-                        Key="Facturar:" lblWidth="60" Visibility="Hidden"
-                        valBinding="True" cntMargin="820,0,0,0"
-                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
+                        CntChild="AppDRO.cnTempSOrder,AppDRO"         
+                        ChildTop="True" Width="465" PopType="2"           
+                        Height="20" PopPlacementMode="Top"
+                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="927,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -525,6 +515,23 @@
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </StackPanel>
+        </Grid>
+        <Grid Grid.Row="2" Margin="10,5,10,5">
+           
+            <cc:ccLblCheckBox x:Name="Reservar" 
+                Key="Reservar:" lblWidth="60" Visibility="Hidden"
+                valBinding="True" cntMargin="820,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox x:Name="Facturar" 
+                Key="Facturar:" lblWidth="60" Visibility="Hidden"
+                valBinding="True" cntMargin="900,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccPopupExpander 
+                CntMain="AppERP.cnTotSAmountDoc,AppERP"
+                CntChild="AppERP.cnTotSAmountDet,AppERP"
+                ChildTop="True" PopType="1"
+                Height="20" PopPlacementMode="Top"
+                HorizontalAlignment="Right" VerticalAlignment="Top"/>            
         </Grid>
     </Grid>
 </ui:cnDocs>

@@ -93,7 +93,6 @@ namespace AppDRO
             {
                 objDoc.CustomerID = oEntity.CustomerID;
                 objDoc.CustomerName = oEntity.Name;
-                objDoc.CustPayID = oEntity.CustomerID;
                 objDoc.CityName = oEntity.CityName;
             }
             else
@@ -138,8 +137,8 @@ namespace AppDRO
                 objDoc.DecPrice = FacTipoID.oEntity.DecPrice;
                 objDoc.FixPrice = FacTipoID.oEntity.FixPrice;
                 objDoc.UniPrice = FacTipoID.oEntity.UniPrice;
-                //objDoc.CustInvID = FacTipoID.oEntity.CustInvID > 0 ? FacTipoID.oEntity.CustInvID : objDoc.CustomerID;
-                //objDoc.CustPayID = FacTipoID.oEntity.CustPayID > 0 ? FacTipoID.oEntity.CustPayID : objDoc.CustomerID;
+                objDoc.CustInvID = FacTipoID.oEntity.CustInvID > 0 ? FacTipoID.oEntity.CustInvID : objDoc.CustomerID;
+                objDoc.CustPayID = FacTipoID.oEntity.CustPayID > 0 ? FacTipoID.oEntity.CustPayID : objDoc.CustomerID;
             }
             else
             {
@@ -239,8 +238,6 @@ namespace AppDRO
             dtgDViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             Reservar.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
             Facturar.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
-            x_Reservar.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
-            x_Facturar.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
         }
         #endregion
 

@@ -149,4 +149,32 @@ namespace BrlDRO.Ventas
         }
         #endregion
     }
+
+    public class brOrdersSisCauses
+    {
+        #region GetList
+        public List<Edl256.enCollectionItems> GetList(string UserLog)
+        {
+            List<Edl256.enCollectionItems> oEntities = new List<Edl256.enCollectionItems>();
+            try
+            {
+                DalDRO.Ventas.daOrdersSisCauses oDal = new DalDRO.Ventas.daOrdersSisCauses();
+                DataTable dt = oDal.GetList(UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    Edl256.enCollectionItems oEntity = new Edl256.enCollectionItems();
+                    oEntity.IdInt = Convert.ToInt32(dr["SisCauseID"].ToString());
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
 }

@@ -81,6 +81,8 @@ CREATE TABLE [sal].[Orders](
 	[StdNote] [gen].[Note],
 	[StdWFlowID] [gen].[StdWFlowID],
 	[Note] [gen].[Note],
+	[SisCauseID] [gen].[StdCauseID],
+	[RetCauseID] [gen].[StdCauseID],
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

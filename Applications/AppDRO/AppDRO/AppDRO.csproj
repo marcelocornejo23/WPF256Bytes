@@ -160,6 +160,7 @@
     <Compile Include="CustomControls\Trazabilidad\cboTransTypes.cs" />
     <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
+    <Compile Include="CustomControls\Ventas\cboSOrdersSisCauses.cs" />
     <Compile Include="CustomControls\Ventas\cboSTemplates.cs" />
     <Compile Include="Reports\Acreedores\dsRepAcreedores.Designer.cs">
       <AutoGen>True</AutoGen>

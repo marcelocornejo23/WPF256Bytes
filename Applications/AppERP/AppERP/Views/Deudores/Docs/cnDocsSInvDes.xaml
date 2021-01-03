@@ -342,7 +342,7 @@
                 BarTitle="  A S I E N T O   C O N T A B L E"   
                 CntChild="AppERP.cnDocsEntry,AppERP"         
                 ChildTop="True" Width="465" PopType="2"           
-                Height="20" PopPlacementMode="Top"                                    
+                Height="20" PopPlacementMode="Top"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander  
                 CntMain="AppERP.cnTotSAmountDoc,AppERP"     

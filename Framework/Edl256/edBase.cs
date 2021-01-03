@@ -15,6 +15,7 @@ namespace Edl256
         public string IdStr { get; set; }
         public string Name { get; set; }
         public int Items { get; set; }
+        public bool Active { get; set; }
     }
     #endregion
 

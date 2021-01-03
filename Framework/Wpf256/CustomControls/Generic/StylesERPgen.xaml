@@ -104,7 +104,15 @@
         <Setter Property="txtMaxLength" Value="250"/>
     </Style>
 
-
+    <Style x:Key="genWorkIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
+        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
+        <Setter Property="valWidth" Value="70"/>
+        <Setter Property="txtMaxLength" Value="10"/>
+        <Setter Property="txtStringFormatEnabled" Value="##########"/>
+        <Setter Property="txtStringFormatDisabled" Value="0000000000;;##########"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
+    </Style>
+    
     <Style x:Key="genDocIDStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
         <Setter Property="valWidth" Value="60"/>
