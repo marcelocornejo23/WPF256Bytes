@@ -40,12 +40,12 @@ Begin
 					Where z.DocID is null
 			Insert Into [256DRO].[sal].[DispatchNotesDetail]
 				(DocID,OrdID,DesID,PackID,ProductID,BatchID,SerialID,WarehID,
-					Quantity,UnitPrice,Disc1,Disc2,AverageCost,LastCost,SNTInf)
+					Quantity,UnitPrice,Disc1,Disc2,AverageCost,UnitPCost,SNTInf)
 				--119 series mas invoices docid 141 y 311
 				Select y.DocID,a.OrdID,DesID=0,PackID=0,
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.BatchID,SerialID=a.ItemID,WarehID=7,
-					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,LastCost=0,
+					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,UnitPCost=0,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)
 					From [ERPBosch].[Sales].[InvoiceDetails] a

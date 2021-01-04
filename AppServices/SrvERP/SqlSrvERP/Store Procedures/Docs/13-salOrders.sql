@@ -74,10 +74,10 @@ Begin
 			Set Identity_Insert [256DRO].[sal].[Orders] Off
 			Insert Into [256DRO].[sal].[OrdersDetail]
 				(DocID,ProductID,ExpDate,Item,QtyOrd,
-					FixPrice,UnitPrice,Disc1,Disc2,AverageCost,LastCost)
+					FixPrice,UnitPrice,Disc1,Disc2,AverageCost,UnitPCost)
 				Select a.DocID,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.ExpDate,Item=a.linno,a.QtyOrd,FixPrice=a.setprice,
-					a.UnitPrice,a.Disc1,a.Disc2,AverageCost=a.acost,LastCost=a.lcost
+					a.UnitPrice,a.Disc1,a.Disc2,AverageCost=a.acost,UnitPCost=a.lcost
 					From [ERPBosch].[Sales].[OrderDetails] a
 					Left Outer Join [ERPBosch].[Sales].[Orders] y On a.DocID=y.DocID
 					Left Outer Join [256DRO].[sal].[OrdersDetail] z On a.DocID=z.DocID
@@ -156,4 +156,5 @@ Begin
 End
 Return @Flag
 GO
+
 
