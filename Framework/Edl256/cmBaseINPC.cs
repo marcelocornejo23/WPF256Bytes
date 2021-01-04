@@ -1026,6 +1026,20 @@ namespace Edl256
             set { _msginvalid = value; RaisePropertyChanged("MsgInvalid"); }
         }
 
+        private bool _isundelete;
+        public bool IsUnDelete
+        {
+            get { return _isundelete; }
+            set { _isundelete = value; RaisePropertyChanged("IsUnDelete"); }
+        }
+
+        private string _msgundelete;
+        public string MsgUnDelete
+        {
+            get { return _msgundelete; }
+            set { _msgundelete = value; RaisePropertyChanged("MsgUnDelete"); }
+        }
+
         private bool _validate;
         public bool Validate
         {

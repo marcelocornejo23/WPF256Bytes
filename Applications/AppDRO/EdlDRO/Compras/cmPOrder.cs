@@ -146,15 +146,9 @@ namespace EdlDRO.Compras
         private int _qtyseg;
         private int _ingseg;
         private int _ingrep;
-        private bool _nocost;
         private bool _canceled;
 
         #region Properties
-        public bool NoCost
-        {
-            get { return _nocost; }
-            set { _nocost = value; RaisePropertyChanged("NoCost"); }
-        }
         public bool Canceled
         {
             get { return _canceled; }
@@ -277,22 +271,30 @@ namespace EdlDRO.Compras
         }
         public override StringBuilder CompareColumns(StringBuilder error)
         {
-            if (QtyRep + QtySeg <= 0 & !NoCost)
+            if (QtyRep + QtySeg <= 0 & ProductID != 0)
             {
                 error.Append((error.Length != 0 ? Environment.NewLine : "") +
                     "DEBE INGRESAR LAS UNIDADES A COMPRAR");
+            }
+            else
+            {
+                if (QtyRep + QtySeg < IngRep + IngSeg)
+                {
+                    error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                        "DEBE INGRESAR LAS UNIDADES A COMPRAR NO DEBEN SER MENORES A LAS YA INGRESADAS");
+                }
             }
             return error;
         }
         #endregion
 
         #region Validation Unique
-
         public override string UniqueID
         {
             get
             {
-                return ProductID.ToString() + NoCost.ToString();
+                return ProductID.ToString() + ExpDate.ToString() +
+                    UnitPrice.ToString() + Disc1.ToString() + Disc2.ToString();
             }
         }
         #endregion

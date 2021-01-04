@@ -113,7 +113,8 @@ CREATE TABLE [pur].[OrdersDetail](
 	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.OrdersDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [ProductID] ASC, [ExpDate] ASC)
+	([DocID] ASC, [ProductID] ASC, [ExpDate] ASC,
+		[UnitPrice] ASC, [Disc1] ASC, [Disc2] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.OrdersDetail] UNIQUE NONCLUSTERED 
