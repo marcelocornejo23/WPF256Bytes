@@ -123,6 +123,8 @@ namespace AppERP
                         _Taxes.Add(par.Taxes[i]);
                     }
                 }
+                objDoc.Taxes = _Taxes;
+                objDoc.IvaTaxID = par.IvaTaxIDPur;
                 #endregion
             }
             else
@@ -184,9 +186,9 @@ namespace AppERP
         {
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             objDoc.Taxes = _Taxes;
+            objDoc.IvaTaxID = par.IvaTaxIDPur;
             if (_IvaTasas.Count > 0)
             {
-                objDoc.IvaTaxID = par.IvaTaxIDPur;
                 for (int i = 0; i < objDoc.Detail.Count; i++)
                 {
                     if (_IvaTasaID != 0)

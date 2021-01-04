@@ -781,6 +781,12 @@
     <Compile Include="Views\Ventas\Docs\cnDocsSDevOrders.xaml.cs">
       <DependentUpon>cnDocsSDevOrders.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTotSOrderDoc.xaml.cs">
+      <DependentUpon>cnTotSOrderDoc.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTotSOrderDet.xaml.cs">
+      <DependentUpon>cnTotSOrderDet.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Regs\cnRegsSInvoices.xaml.cs">
       <DependentUpon>cnRegsSInvoices.xaml</DependentUpon>
     </Compile>
@@ -1455,6 +1461,14 @@
     <Page Include="Views\Ventas\Docs\cnDocsSDevOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTotSOrderDoc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTotSOrderDet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Regs\cnRegsSInvoices.xaml">
       <SubType>Designer</SubType>

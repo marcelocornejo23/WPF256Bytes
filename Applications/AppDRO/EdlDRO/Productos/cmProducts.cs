@@ -1117,6 +1117,33 @@ namespace EdlDRO
     #region dgProductDetail
     public class dgProductDetail : Edl256.dgDocDetail
     {
+        #region Iva
+        private int _ivatasaid;
+        private decimal _ivatasa;
+        private string _ivatasaname;
+        private int _ivatypeid;
+        public int IvaTasaID
+        {
+            get { return _ivatasaid; }
+            set { _ivatasaid = value; RaisePropertyChanged("IvaTasaID"); }
+        }
+        public decimal IvaTasa
+        {
+            get { return _ivatasa; }
+            set { _ivatasa = value; RaisePropertyChanged("IvaTasa"); }
+        }
+        public string IvaTasaName
+        {
+            get { return _ivatasaname; }
+            set { _ivatasaname = value; RaisePropertyChanged("IvaTasaName"); }
+        }
+        public int IvaTypeID
+        {
+            get { return _ivatypeid; }
+            set { _ivatypeid = value; RaisePropertyChanged("IvaTypeID"); }
+        }
+        #endregion
+
         #region Fields
         private int _productid;
         private bool _active;

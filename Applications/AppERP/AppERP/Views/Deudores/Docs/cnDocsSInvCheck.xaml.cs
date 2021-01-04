@@ -150,6 +150,8 @@ namespace AppERP
                 if (_Taxes[i].TaxTypeID == 3)
                     _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
             }
+            objDoc.IvaTaxID = par.IvaTaxIDSal;
+            objDoc.Taxes = _Taxes;
         }
         #endregion
 
@@ -299,11 +301,8 @@ namespace AppERP
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             if (_IvaTasas.Count > 0)
             {
-                objDoc.IvaTaxID = par.IvaTaxIDSal;
-                objDoc.Taxes = _Taxes;
                 for (int i = 0; i < objDoc.Detail.Count; i++)
                 {
                     if (_IvaTasaID != 0)

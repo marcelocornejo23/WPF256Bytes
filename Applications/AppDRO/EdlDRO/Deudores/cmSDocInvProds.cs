@@ -326,6 +326,7 @@ namespace EdlDRO.Deudores
                         List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
                         {
                             TaxID = y.TaxID,
+                            TaxTypeID = y.TaxTypeID,
                             AmountGrav = subtotal,
                             Tasa = y.Tasa,
                             AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)

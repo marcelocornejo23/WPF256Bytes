@@ -18,7 +18,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region cmDevOrder
-    public class cmDevOrder : EdlDRO.Ventas.cmDocSal
+    public class cmDevOrder : EdlDRO.cmDocsStock
     {
         #region Properties
         private int _eventtypeid;
@@ -150,31 +150,6 @@ namespace EdlDRO.Ventas
             set { _filename = value; RaisePropertyChanged("FileName"); }
         }
         #endregion
-
-        public string FacTypeName;
-
-        public string CusCityName;
-        public string CusAddress;
-        public string CusPostalCode;
-        public string CusCuit;
-        public string CusIvaName;
-
-        public string AgentName;
-        public string AgentCityName;
-        public string AgentAddress;
-        public string AgentPostalCode;
-        public string AgentCuit;
-        public string AgentGln;
-
-        public string CarrierName;
-        public string NoteInv;
-        public string NoteDoc;
-        public int RemCopies;
-        public int InvCopies;
-        public int RemCopDif;
-        public int InvCopDif;
-        public int FixPrice;
-        public bool FinPrice;
 
         #region Properties
         private int _decprice;

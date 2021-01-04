@@ -9,6 +9,7 @@ namespace EdlDRO.Ventas
 {
     public class cmDocSal : EdlDRO.cmDroDocs
     {
+        #region Fields
         private int _invtypeid;
         private int _factypeid;
         private int _facitemid;
@@ -27,6 +28,9 @@ namespace EdlDRO.Ventas
         private int _spersonid;
         private decimal _persale;
         private decimal _perpaid;
+        #endregion
+
+        #region Properties
         public int InvTypeID
         {
             get { return _invtypeid; }
@@ -139,5 +143,265 @@ namespace EdlDRO.Ventas
             get { return _perpaid; }
             set { _perpaid = value; RaisePropertyChanged("PerPaid"); }
         }
+        #endregion
+
+        public List<EdlERP.enTaxes> Taxes;
+        public List<EdlERP.enTaxBook> TaxBook;
+        public int IvaTaxID = 1;   // Iva Debito Fiscal
+
+        #region Importes
+        private decimal _amount;
+        private decimal _amountgrav;
+        private decimal _amountngra;
+        private decimal _amountiva;
+        private int _ivatasas;
+        private decimal _amountpiva;
+        private decimal _amountpibr;
+        private decimal _amountpmun;
+        private decimal _amountiint;
+        private decimal _amountotri;
+        private decimal _amountifac;
+        private decimal _discountg;
+        private decimal _discfinc;
+
+        public decimal Amount
+        {
+            get { return _amount; }
+            set
+            {
+                _amount = value;
+                RaisePropertyChanged("Amount");
+                RaisePropertyChanged("AmountExen");
+                RaisePropertyChanged("AmountFinc");
+            }
+        }
+        public decimal AmountGrav
+        {
+            get { return _amountgrav; }
+            set
+            {
+                _amountgrav = value;
+                RaisePropertyChanged("AmountGrav");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+
+        public decimal AmountNGra
+        {
+            get { return _amountngra; }
+            set
+            {
+                _amountngra = value;
+                RaisePropertyChanged("AmountNGra");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountIva
+        {
+            get { return _amountiva; }
+            set
+            {
+                _amountiva = value;
+                RaisePropertyChanged("AmountIva");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public int IvaTasas
+        {
+            get { return _ivatasas; }
+            set { _ivatasas = value; RaisePropertyChanged("IvaTasas"); }
+        }
+        public decimal AmountPIva
+        {
+            get { return _amountpiva; }
+            set
+            {
+                _amountpiva = value;
+                RaisePropertyChanged("AmountPIva");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountPIBr
+        {
+            get { return _amountpibr; }
+            set
+            {
+                _amountpibr = value;
+                RaisePropertyChanged("AmountPIBr");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountPMun
+        {
+            get { return _amountpmun; }
+            set
+            {
+                _amountpmun = value;
+                RaisePropertyChanged("AmountPMun");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+
+        public decimal AmountIInt
+        {
+            get { return _amountiint; }
+            set
+            {
+                _amountiint = value;
+                RaisePropertyChanged("AmountIInt");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountOTri
+        {
+            get { return _amountotri; }
+            set
+            {
+                _amountotri = value;
+                RaisePropertyChanged("AmountOTri");
+                RaisePropertyChanged("AmountExen");
+            }
+        }
+        public decimal AmountExen
+        {
+            get
+            {
+                decimal retval = _amount - (_amountgrav + _amountngra + _amountiva + _amountpiva + _amountpibr + _amountpmun + _amountiint + _amountotri);
+                return retval;
+            }
+        }
+        public decimal AmountIFac
+        {
+            get { return _amountifac; }
+            set { _amountifac = value; RaisePropertyChanged("AmountIFac"); }
+        }
+        public decimal DiscountG
+        {
+            get { return _discountg; }
+            set
+            { _discountg = value; RaisePropertyChanged("DiscountG"); }
+        }
+        public decimal DiscFinc
+        {
+            get { return _discfinc; }
+            set
+            {
+                _discfinc = value;
+                RaisePropertyChanged("DiscFinc");
+                RaisePropertyChanged("AmountFinc");
+            }
+        }
+        public decimal AmountDiscf
+        {
+            get
+            {
+                return Math.Round(_amount * _discfinc / 100, 2);
+            }
+        }
+        public decimal AmountFinc
+        {
+            get
+            {
+                return _amount - Math.Round(_amount * _discfinc / 100, 2);
+            }
+        }
+        #endregion
+
+        #region SubTotales
+        public decimal ZumTotal;
+        public decimal AmountDisc1;
+        public decimal AmountDisc2;
+        public decimal AmountDiscG;
+        public decimal SubTotal;
+        #endregion
+
+        #region ListImportes
+        public List<EdlERP.enInvAmount> InvAmount
+        {
+            get
+            {
+                List<EdlERP.enInvAmount> Col = new List<EdlERP.enInvAmount>();
+                Col.Add(new EdlERP.enInvAmount()
+                {
+                    AlternationIndex = 1,
+                    Description = "Subtotal",
+                    Amount = ZumTotal,
+                });
+                if (AmountDisc1 > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Descuento ",
+                        Amount = AmountDisc1,
+                    });
+                }
+                if (AmountDisc2 > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Descuento ",
+                        Amount = AmountDisc2,
+                    });
+                }
+                if (AmountDiscG > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Descuento " + (DiscountG > 0 ? DiscountG.ToString("N2", CultureInfo.InvariantCulture) + " %" : ""),
+                        Amount = AmountDiscG,
+                    });
+                }
+                if (ZumTotal != SubTotal & SubTotal != Amount)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Subtotal",
+                        Amount = SubTotal,
+                    });
+                }
+                if (TaxBook != null)
+                {
+                    List<EdlERP.enInvAmount> oTaxes = TaxBook.
+                    Select(z => new EdlERP.enInvAmount
+                    {
+                        TaxID = z.TaxID,
+                        Description = z.ShortName.Trim() + " " + (z.Tasa != 0 ? z.Tasa.ToString("N2") + " %" : ""),
+                        TaxTypeID = z.TaxTypeID,
+                        AccountID = z.AccountID,
+                        AccountName = z.AccountName,
+                        Amount = z.AmountTax,
+                        AlternationIndex = 0
+                    }).ToList();
+                    Col.AddRange(oTaxes);
+                }
+                Col.Add(new EdlERP.enInvAmount()
+                {
+                    AlternationIndex = 4,
+                    Description = "T O T A L",
+                    Amount = Amount,
+                });
+                if (DiscFinc > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 7,
+                        Description = "Dto. Financiero " + DiscFinc.ToString("N2", CultureInfo.InvariantCulture) + " %",
+                        Amount = AmountDiscf,
+                    });
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 8,
+                        Description = "TOTAL BONIFICADO ",
+                        Amount = AmountFinc,
+                    });
+                }
+                return Col;
+            }
+        }
+        #endregion
     }
 }

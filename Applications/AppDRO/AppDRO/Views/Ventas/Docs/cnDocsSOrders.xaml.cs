@@ -94,6 +94,7 @@ namespace AppDRO
                 objDoc.CustomerID = oEntity.CustomerID;
                 objDoc.CustomerName = oEntity.Name;
                 objDoc.CityName = oEntity.CityName;
+                _CustIvaID = oEntity.IvaID;
             }
             else
             {
@@ -113,6 +114,9 @@ namespace AppDRO
                 if (_Taxes[i].TaxTypeID == 3)
                     _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
             }
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            objDoc.IvaTaxID = par.IvaTaxIDSal;
+            objDoc.Taxes = _Taxes;
         }
         #endregion
 
