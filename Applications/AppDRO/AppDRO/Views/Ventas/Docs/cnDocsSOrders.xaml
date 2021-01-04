@@ -341,7 +341,7 @@
                     <cc:ccPopupExpander Grid.Row="1"
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
                         CntChild="AppDRO.cnTempSOrder,AppDRO"         
-                        ChildTop="True" Width="465" PopType="2"           
+                        ChildTop="True" Width="360" PopType="2"           
                         Height="20" PopPlacementMode="Top"
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
@@ -494,7 +494,7 @@
                     <cc:ccPopupExpander Grid.Row="1"
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
                         CntChild="AppDRO.cnTempSOrder,AppDRO"         
-                        ChildTop="True" Width="465" PopType="2"           
+                        ChildTop="True" Width="360" PopType="2"           
                         Height="20" PopPlacementMode="Top"
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 

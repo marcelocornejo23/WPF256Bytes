@@ -145,11 +145,11 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
+        #region Impuestos
         public List<EdlERP.enTaxes> Taxes;
         public List<EdlERP.enTaxBook> TaxBook;
         public int IvaTaxID = 1;   // Iva Debito Fiscal
 
-        #region Importes
         private decimal _amount;
         private decimal _amountgrav;
         private decimal _amountngra;
@@ -161,6 +161,7 @@ namespace EdlDRO.Ventas
         private decimal _amountiint;
         private decimal _amountotri;
         private decimal _amountifac;
+        private bool _fdiscount;
         private decimal _discountg;
         private decimal _discfinc;
 
@@ -278,8 +279,12 @@ namespace EdlDRO.Ventas
         public decimal DiscountG
         {
             get { return _discountg; }
-            set
-            { _discountg = value; RaisePropertyChanged("DiscountG"); }
+            set { _discountg = value; RaisePropertyChanged("DiscountG"); }
+        }
+        public bool FDiscount
+        {
+            get { return _fdiscount; }
+            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
         }
         public decimal DiscFinc
         {
@@ -309,8 +314,6 @@ namespace EdlDRO.Ventas
 
         #region SubTotales
         public decimal ZumTotal;
-        public decimal AmountDisc1;
-        public decimal AmountDisc2;
         public decimal AmountDiscG;
         public decimal SubTotal;
         #endregion
@@ -327,24 +330,6 @@ namespace EdlDRO.Ventas
                     Description = "Subtotal",
                     Amount = ZumTotal,
                 });
-                if (AmountDisc1 > 0)
-                {
-                    Col.Add(new EdlERP.enInvAmount()
-                    {
-                        AlternationIndex = 1,
-                        Description = "Descuento ",
-                        Amount = AmountDisc1,
-                    });
-                }
-                if (AmountDisc2 > 0)
-                {
-                    Col.Add(new EdlERP.enInvAmount()
-                    {
-                        AlternationIndex = 1,
-                        Description = "Descuento ",
-                        Amount = AmountDisc2,
-                    });
-                }
                 if (AmountDiscG > 0)
                 {
                     Col.Add(new EdlERP.enInvAmount()

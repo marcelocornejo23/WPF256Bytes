@@ -136,8 +136,8 @@
                                 txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                             <cc:ccLblCheckBox Grid.Row="4" x:Name="UniPrice" 
-                                Key="Precio Unitario" cntIsReadOnly="True"
-                                valBinding="True" cntMargin="215,0,0,0"
+                                Key="Cotizacion por Unidad:" cntIsReadOnly="True"
+                                valBinding="True" lblWidth="120" cntMargin="195,0,0,0"
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
                         </Grid>
                     </cc:bcTabItem>

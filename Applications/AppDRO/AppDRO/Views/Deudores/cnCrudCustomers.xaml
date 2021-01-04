@@ -223,8 +223,8 @@
                                 txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
                                 Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                             <cc:ccLblCheckBox Grid.Row="4" x:Name="UniPrice" 
-                                Key="Precio Unitario" cntIsReadOnly="True"
-                                valBinding="True" cntMargin="225,0,0,0"
+                                Key="Cotizacion por Unidad:" cntIsReadOnly="True"
+                                lblWidth="120" valBinding="True" cntMargin="205,0,0,0"
                                 Style="{DynamicResource LblCheckBoxStyle}"/>
                             <dro:ccCboFixPrices Grid.Row="5" x:Name="FixPrice" 
                                 Key="Precio Valorizado:" 

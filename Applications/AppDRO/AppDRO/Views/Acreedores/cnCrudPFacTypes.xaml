@@ -64,8 +64,8 @@
                         txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                     <cc:ccLblCheckBox Grid.Row="6" x:Name="UniPrice" 
-                        Key="Precio Unitario"
-                        valBinding="True" cntMargin="235,0,0,0"
+                        Key="Cotizacion por Unidad:" lblWidth="120"
+                        valBinding="True" cntMargin="215,0,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>                    
                 </Grid>
             </cc:bcTabItem>

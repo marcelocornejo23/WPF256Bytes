@@ -137,10 +137,10 @@ namespace AppDRO
                 InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
                 PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
                 PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-                objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
-                objDoc.DecPrice = FacTipoID.oEntity.DecPrice;
-                objDoc.FixPrice = FacTipoID.oEntity.FixPrice;
-                objDoc.UniPrice = FacTipoID.oEntity.UniPrice;
+                objDoc.FDiscount = FacTipoID.oEntity.FDiscount;
+                objDoc.DiscFinc = FacTipoID.oEntity.DiscFin;
+                objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
+                objDoc.DocTypeID = FacTipoID.oEntity.DocTypeID;
                 objDoc.CustInvID = FacTipoID.oEntity.CustInvID > 0 ? FacTipoID.oEntity.CustInvID : objDoc.CustomerID;
                 objDoc.CustPayID = FacTipoID.oEntity.CustPayID > 0 ? FacTipoID.oEntity.CustPayID : objDoc.CustomerID;
             }
@@ -171,6 +171,15 @@ namespace AppDRO
                     break;
             }
             Template.Setup();
+            objDoc.PListID = FacTipoID.oEntity.PListID;
+            objDoc.DecPrice = FacTipoID.oEntity.DecPrice;
+            objDoc.FixPrice = FacTipoID.oEntity.FixPrice;
+            objDoc.UniPrice = FacTipoID.oEntity.UniPrice;
+            objDoc.NoteDoc = FacTipoID.oEntity.NoteDoc;
+            objDoc.RemCopies = FacTipoID.oEntity.RemCopies;
+            objDoc.RemCopDif = FacTipoID.oEntity.RemCopDif;
+            objDoc.InvCopies = FacTipoID.oEntity.InvCopies;
+            objDoc.InvCopDif = FacTipoID.oEntity.InvCopDif;
         }
         #endregion
 

@@ -20,7 +20,7 @@ namespace EdlDRO.Ventas
     #region cmOrder
     public class cmOrder : EdlDRO.Ventas.cmDocSal
     {
-        #region Properties
+        #region Fields
         private int _eventtypeid;
         public string Doc = "PV";
         private int _custinvid;
@@ -42,8 +42,12 @@ namespace EdlDRO.Ventas
         private bool _pordman;
         private int _resid;
         private int _workid;
+        private int _siscauseid;
+        private int _retcauseid;
         private string _filename;
+        #endregion
 
+        #region Properties
         public int EventTypeID
         {
             get { return _eventtypeid; }
@@ -144,6 +148,16 @@ namespace EdlDRO.Ventas
             get { return _workid; }
             set { _workid = value; RaisePropertyChanged("WorkID"); }
         }
+        public int SisCauseID
+        {
+            get { return _siscauseid; }
+            set { _siscauseid = value; RaisePropertyChanged("SisCauseID"); }
+        }
+        public int RetCauseID
+        {
+            get { return _retcauseid; }
+            set { _retcauseid = value; RaisePropertyChanged("RetCauseID"); }
+        }
         public string FileName
         {
             get { return _filename; }
@@ -151,94 +165,100 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        public string FacTypeName;
+        #region DatosAdicionales
+        private int _doctypeid;
+        private int _plistid;
+        private int _decprice;
+        private bool _uniprice;
+        private int _fixprice;
+        private bool _finprice;
+        private string _notedoc;
+        private int _remcopies;
+        private int _remcopdif;
+        private int _invcopies;
+        private int _invcopdif;
 
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int DocTypeID
+        {
+            get { return _doctypeid; }
+            set { _doctypeid = value; RaisePropertyChanged("DocTypeID"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int PListID
+        {
+            get { return _plistid; }
+            set { _plistid = value; RaisePropertyChanged("PListID"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int DecPrice
+        {
+            get { return _decprice; }
+            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public bool UniPrice
+        {
+            get { return _uniprice; }
+            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int FixPrice
+        {
+            get { return _fixprice; }
+            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public bool FinPrice
+        {
+            get { return _finprice; }
+            set { _finprice = value; RaisePropertyChanged("FinPrice"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public string NoteDoc
+        {
+            get { return _notedoc; }
+            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int RemCopies
+        {
+            get { return _remcopies; }
+            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int RemCopDif
+        {
+            get { return _remcopdif; }
+            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int InvCopies
+        {
+            get { return _invcopies; }
+            set { _invcopies = value; RaisePropertyChanged("InvCopies"); }
+        }
+        [Edl256.Help(HelpText = "NoQuery")]
+        public int InvCopDif
+        {
+            get { return _invcopdif; }
+            set { _invcopdif = value; RaisePropertyChanged("InvCopDif"); }
+        }
+        #endregion
+
+        public string FacTypeName;
         public string CusCityName;
         public string CusAddress;
         public string CusPostalCode;
         public string CusCuit;
         public string CusIvaName;
-
         public string AgentName;
         public string AgentCityName;
         public string AgentAddress;
         public string AgentPostalCode;
         public string AgentCuit;
         public string AgentGln;
-
         public string CarrierName;
-        public string NoteInv;
-        public string NoteDoc;
-        public int RemCopies;
-        public int InvCopies;
-        public int RemCopDif;
-        public int InvCopDif;
-        public int FixPrice;
-        public bool FinPrice;
-
-        #region DatosAdicionales
-        private int _decprice;
-        private bool _druprice;
-        private bool _uniprice;
-        private bool _utiprice;
-        private bool _enabledpbase;
-        private bool _enableddisc1;
-        private bool _enableddisc2;
-        private bool _enabledprice;
-        private bool _enabledpcost;
-        private bool _enabledputil;
-
-        public int DecPrice
-        {
-            get { return _decprice; }
-            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
-        }
-        public bool DruPrice
-        {
-            get { return _druprice; }
-            set { _druprice = value; RaisePropertyChanged("DruPrice"); }
-        }
-        public bool UniPrice
-        {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
-        }
-        public bool UtiPrice
-        {
-            get { return _utiprice; }
-            set { _utiprice = value; RaisePropertyChanged("UtiPrice"); }
-        }
-        public bool EnabledPBase
-        {
-            get { return _enabledpbase; }
-            set { _enabledpbase = value; RaisePropertyChanged("EnabledPBase"); }
-        }
-        public bool EnabledDisc1
-        {
-            get { return _enableddisc1; }
-            set { _enableddisc1 = value; RaisePropertyChanged("EnabledDisc1"); }
-        }
-        public bool EnabledDisc2
-        {
-            get { return _enableddisc2; }
-            set { _enableddisc2 = value; RaisePropertyChanged("EnabledDisc2"); }
-        }
-        public bool EnabledPrice
-        {
-            get { return _enabledprice; }
-            set { _enabledprice = value; RaisePropertyChanged("EnabledPrice"); }
-        }
-        public bool EnabledPCost
-        {
-            get { return _enabledpcost; }
-            set { _enabledpcost = value; RaisePropertyChanged("EnabledPCost"); }
-        }
-        public bool EnabledPUtil
-        {
-            get { return _enabledputil; }
-            set { _enabledputil = value; RaisePropertyChanged("EnabledPUtil"); }
-        }
-        #endregion
     }
     #endregion
 
@@ -350,6 +370,11 @@ namespace EdlDRO.Ventas
                 case "QtyOrd":
                     if (ProductID > 0 & QtyOrd <= 0)
                         ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
+                    else
+                    {
+                        if (ProductID > 0 & QtyOrd < QtyInv)
+                            ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA DEBE SER MAYOR O IGUAL A LA CANTIDAD YA FACTURADA";
+                    }
                     break;
             }
             return ErrorMsg;
@@ -438,7 +463,7 @@ namespace EdlDRO.Ventas
         private void GetTotal()
         {
             decimal RetVal = 0;
-            subtotal = Detail.Where(x => x.ProductID!=0).Select(x => x.TotOrd - Math.Round(x.TotOrd * DiscountG / 100, 2)).Sum();
+            subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd - Math.Round(x.TotOrd * DiscountG / 100, 2)).Sum();
             AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.TotOrd - Math.Round(x.TotOrd * DiscountG / 100, 2)).Sum();
             if (AmountGrav > 0)
                 IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
@@ -529,7 +554,7 @@ namespace EdlDRO.Ventas
             {
                 if (TaxBook != null & Detail != null)
                 {
-                    List<EdlERP.enTaxBook> CalIva = Detail.Where(x => x.ProductID!=0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+                    List<EdlERP.enTaxBook> CalIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
                     Select(y => new EdlERP.enTaxBook
                     {
                         Tasa = y.First().IvaTasa,
@@ -549,7 +574,7 @@ namespace EdlDRO.Ventas
                     }
                 }
             }
-            ZumTotal = Detail.Where(x => x.ProductID!=0).Select(x => x.TotOrd).Sum();
+            ZumTotal = Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum();
             AmountDiscG = Math.Round(ZumTotal * DiscountG / 100, 2);
             SubTotal = ZumTotal - Math.Round(ZumTotal * DiscountG / 100, 2);
             RetVal = ZumTotal;

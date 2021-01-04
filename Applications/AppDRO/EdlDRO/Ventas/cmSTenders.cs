@@ -21,7 +21,7 @@ namespace EdlDRO.Ventas
     #region cmTender
     public class cmTender : EdlDRO.Ventas.cmDocSal
     {
-        #region Properties
+        #region Fields
         private int _eventtypeid;
         public string Doc = "LI";
         private int _custinvid;
@@ -45,7 +45,9 @@ namespace EdlDRO.Ventas
         private int _resid;
         private int _workid;
         private string _filename;
+        #endregion
 
+        #region Properties
         public int EventTypeID
         {
             get { return _eventtypeid; }
