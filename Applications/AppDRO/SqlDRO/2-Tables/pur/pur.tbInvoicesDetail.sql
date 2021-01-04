@@ -25,6 +25,7 @@ CREATE TABLE [pur].[InvoicesDetail](
 	[Disc2] [gen].[Disc2] NOT NULL,
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[Quantity] [int] NOT NULL,
+	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.InvoicesDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [IngID] ASC, [DisID] ASC, [ProductID] ASC, [BatchID] ASC, 

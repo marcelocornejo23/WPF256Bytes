@@ -7,16 +7,6 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region enOrder
-    public class enOrder : Edl256.enDocs
-    {
-        public int CustomerID { get; set; }
-        public string CustomerName { get; set; }
-        public string ProvCode { get; set; }
-        public string CityName { get; set; }
-    }
-    #endregion
-
     #region cmOrder
     public class cmOrder : EdlDRO.Ventas.cmDocSal
     {
@@ -246,6 +236,7 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
+        #region Varios
         public string FacTypeName;
         public string CusCityName;
         public string CusAddress;
@@ -259,6 +250,7 @@ namespace EdlDRO.Ventas
         public string AgentCuit;
         public string AgentGln;
         public string CarrierName;
+        #endregion
     }
     #endregion
 

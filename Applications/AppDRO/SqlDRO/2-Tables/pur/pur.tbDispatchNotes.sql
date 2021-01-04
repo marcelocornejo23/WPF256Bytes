@@ -77,6 +77,7 @@ CREATE TABLE [pur].[DispatchNotesDetail](
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[Quantity] [int] NOT NULL,
+	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DispatchNotesDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [IngID] ASC,[ProductID] ASC, [BatchID] ASC)

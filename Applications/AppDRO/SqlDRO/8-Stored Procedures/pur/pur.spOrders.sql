@@ -1,27 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsOrdersDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsOrdersDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsOrdersDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsOrdersDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddDocsOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddDocsOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelDocsOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelDocsOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActDocsOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActDocsOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsOrders]
-GO
-
-Create Or Alter Procedure [pur].[uspGetDocsOrdersDetail]
+﻿Create Or Alter Procedure [pur].[uspGetDocsOrdersDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -35,7 +12,7 @@ Begin
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.QtySeg,a.QtyRep,QtyOrd=a.QtySeg+a.QtyRep,
 			a.IngSeg,a.IngRep,IngOrd=a.IngSeg+a.IngRep,
-			a.NoCost,a.Canceled
+			a.NoCost,a.Canceled,a.Note
 			From [pur].[OrdersDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Where a.DocID=@DocID
@@ -66,20 +43,49 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [pur].[OrdersDetail] 
-				Where DocID=@DocID
-			Insert Into [pur].[OrdersDetail]
-				(DocID,Item,ProductID,ExpDate,UnitPrice,Disc1,Disc2,
-					DecPrice,QtySeg,QtyRep,IngSeg,IngRep,NoCost,Canceled)
-				Select @DocID,x.Item,x.ProductID,x.ExpDate,x.UnitPrice,
-					x.Disc1,x.Disc2,x.DecPrice,x.QtySeg,x.QtyRep,
-					x.IngSeg,x.IngRep,x.NoCost,x.Canceled
+			Delete a From [pur].[OrdersDetail] a
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (DocID int,ProductID int,NoCost bit) x
+					On a.DocID=x.DocID and a.ProductID=x.ProductID
+						and a.NoCost=x.NoCost
+				Where DocID=@DocID and x.ProductID is null
+			Update [pur].[OrdersDetail]
+				Set Item=z.Item,ExpDate=z.ExpDate,UnitPrice=z.UnitPrice,
+					Disc1=z.Disc1,Disc2=z.Disc2,DecPrice=z.DecPrice,
+					QtySeg=z.QtySeg,QtyRep=z.QtyRep,
+					IngSeg=z.IngSeg,IngRep=z.IngRep,
+					Canceled=z.Canceled,Note=z.Note
+				From [pur].[OrdersDetail] y,
+				(Select DocID=@DocID,Item=x.Item,ProductID=x.ProductID,
+					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
+					Disc1=x.Disc1,Disc2=x.Disc2,DecPrice=x.DecPrice,
+					QtySeg=x.QtySeg,QtyRep=x.QtyRep,
+					IngSeg=x.IngSeg,IngRep=x.IngRep,NoCost=x.NoCost,
+					Canceled=x.Canceled,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Item int,ProductID int,ExpDate char(4),
+					With (DocID int,Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						QtySeg int,QtyRep int,IngSeg int,IngRep int,
-						NoCost bit,Canceled bit) x
+						NoCost bit,Canceled bit,Note varchar(250)) x) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+					and y.NoCost=z.NoCost
+			Insert Into [pur].[OrdersDetail]
+				(DocID,Item,ProductID,ExpDate,UnitPrice,Disc1,Disc2,
+					DecPrice,QtySeg,QtyRep,IngSeg,IngRep,NoCost,Canceled,Note)
+				Select @DocID,x.Item,x.ProductID,x.ExpDate,x.UnitPrice,
+					x.Disc1,x.Disc2,x.DecPrice,x.QtySeg,x.QtyRep,
+					x.IngSeg,x.IngRep,x.NoCost,x.Canceled,x.Note
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,Item int,ProductID int,ExpDate char(4),
+						UnitPrice money,Disc1 smallmoney,
+						Disc2 smallmoney,DecPrice tinyint,
+						QtySeg int,QtyRep int,IngSeg int,IngRep int,
+						NoCost bit,Canceled bit,Note varchar(250)) x
+					Left Outer Join [pur].[OrdersDetail] y On @DocID=y.DocID
+						and x.ProductID=y.ProductID 
+						and x.NoCost=y.NoCost
+					Where y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

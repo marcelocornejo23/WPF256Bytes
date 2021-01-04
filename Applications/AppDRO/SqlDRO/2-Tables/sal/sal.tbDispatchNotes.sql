@@ -119,6 +119,7 @@ CREATE TABLE [sal].[DispatchNotesDetail](
 	[AverageCost] [money] NOT NULL,
 	[Quantity] [int] NOT NULL,
 	[SNTInf] [bit] NOT NULL default(0),
+	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DispatchNotesDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [Item] ASC, [OrdID] ASC, 

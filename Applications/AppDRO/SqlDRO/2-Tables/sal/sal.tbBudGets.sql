@@ -110,6 +110,7 @@ CREATE TABLE [sal].[BudGetsDetail](
 	[UnitPCost] [money] NOT NULL,
 	[AverageCost] [money] NOT NULL,
 	[Quantity] [int] NOT NULL,
+	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.BudGetsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [ProductID] ASC)

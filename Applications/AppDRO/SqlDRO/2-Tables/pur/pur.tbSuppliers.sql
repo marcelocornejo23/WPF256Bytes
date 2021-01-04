@@ -62,9 +62,6 @@ CREATE TABLE [pur].[Suppliers](
 	[Fax] [gen].[Fax] NOT NULL,
 	[Contact] [gen].[Contact] NOT NULL,
 	[Note] [gen].[Note] NOT NULL,
-	[Discount1] [smallmoney] NOT NULL Default(0),
-	[Discount2] [smallmoney] NOT NULL Default(0),
-	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[NoteInv] [gen].[Note] NOT NULL,
 	[SuppPayID] [pur].[SupplierID] NOT NULL Default(0),
 	[UpdUser] [dbo].[UpdUser],
@@ -73,8 +70,6 @@ CREATE TABLE [pur].[Suppliers](
 	[CreDate] [dbo].[CreDate],
 	[InvProd] [bit] NOT NULL Default(0),
 	[NoteDoc] [gen].[Note] NOT NULL,
-	[Discount3] [smallmoney] NOT NULL Default(0),
-	[Discount4] [smallmoney] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.Suppliers] PRIMARY KEY CLUSTERED 
 ([SupplierID] ASC

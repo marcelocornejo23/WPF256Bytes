@@ -31,14 +31,16 @@ Return
 			when x.ProductID is not null then x.Disc1
 			when y.ProductID is not null then y.Disc1
 			when z.ProductID is not null then z.Disc1
-			else t.Discount1 end,
+			else case when a.HTypeID>1 then t.Discount3 else t.Discount1 end
+			end,
 		Disc2=case 
 			when @DesTyp='LI' then isnull(v.Disc2,0)
 			when @DesTyp='PR' then isnull(w.Disc2,0)
 			when x.ProductID is not null then x.Disc2
 			when y.ProductID is not null then y.Disc2
 			when z.ProductID is not null then z.Disc2
-			else t.Discount2 end,
+			else case when a.HTypeID>1 then t.Discount4 else t.Discount2 end
+			end,
 		DecPrice=isnull(s.DecPrice,2)
 		From [pro].[Products] a
 		Left Outer Join [sal].[FacTypesEnt] r On 

@@ -10,23 +10,9 @@ namespace EdlDRO.Ventas
     #region dgInvoicesDetail
     public class dgInvoicesDetail : EdlDRO.dgProdDocDetail
     {
-        private string _description;
-        private int _ivatasaid;
-        private decimal _ivatasa;
-        private int _ivatypeid;
         private int _quantity;
 
         #region Properties
-        public int IvaTasaID
-        {
-            get { return _ivatasaid; }
-            set { _ivatasaid = value; RaisePropertyChanged("IvaTasaID"); }
-        }
-        public int IvaTypeID
-        {
-            get { return _ivatypeid; }
-            set { _ivatypeid = value; RaisePropertyChanged("IvaTypeID"); }
-        }
         public int Quantity
         {
             get { return _quantity; }
@@ -48,53 +34,6 @@ namespace EdlDRO.Ventas
                 decimal RetVal = 0; // Math.Round(Price * Quantity, 2);
                 return RetVal;
             }
-        }
-        #endregion
-
-        #region Validation Unique
-        public string Description
-        {
-            get { return _description; }
-            set
-            {
-                _description = value;
-                RaisePropertyChanged("Description");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-
-        public decimal IvaTasa
-        {
-            get { return _ivatasa; }
-            set
-            {
-                _ivatasa = value;
-                RaisePropertyChanged("IvaTasa");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public override string UniqueID
-        {
-            get
-            {
-                return Description + IvaTasa.ToString();
-            }
-        }
-        #endregion
-
-        #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
-
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "Description":
-                    if (string.IsNullOrEmpty(Description))
-                        ErrorMsg = "LA DESCRIPCION NO PUEDE QUEDAR VACIA";
-                    break;
-            }
-            return ErrorMsg;
         }
         #endregion
     }
@@ -128,7 +67,7 @@ namespace EdlDRO.Ventas
         #region SubTotales
         public int SumQuantity
         {
-            get { return Detail.Where(x => !String.IsNullOrWhiteSpace(x.Description)).Select(x => x.Quantity).Sum(); }
+            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
         }
         public decimal SumTotal
         {
@@ -144,7 +83,7 @@ namespace EdlDRO.Ventas
                 List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
                 if (Taxes != null)
                 {
-                    List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => !String.IsNullOrWhiteSpace(x.Description) & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+                    List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
                     Select(y => new EdlERP.enTaxBook
                     {
                         TaxID = IvaTaxID,

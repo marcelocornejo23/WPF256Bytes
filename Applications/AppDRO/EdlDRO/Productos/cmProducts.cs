@@ -1946,7 +1946,7 @@ namespace EdlDRO
         private string _stypename;
         private int _utypeid;
         private string _utypename;
-        private string _note;
+        private string _note="";
         private int _qtysres;
         private int _qtysseg;
         private int _qtydisp;
@@ -2395,7 +2395,6 @@ namespace EdlDRO
         #region RaiseProperties
         public void RaiseProperties()
         {
-            //RaisePropertyChanged("LaboratoryName");
             RaisePropertyChanged("SaleType");
             RaisePropertyChanged("PriceType");
             RaisePropertyChanged("UnitPrice");

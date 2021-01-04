@@ -96,6 +96,7 @@ CREATE TABLE [pur].[QuoteRequestsDetail](
 	[QtyCot] [int] NOT NULL default(0),
 	[NoCost] [bit] NOT NULL default(0),
 	[Canceled] [bit] NOT NULL default(0),
+	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.QuoteRequestsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [ProductID] ASC)

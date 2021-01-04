@@ -39,6 +39,7 @@ CREATE TABLE [sal].[InvoicesDetail](
 	[AverageCost] [money] NOT NULL,
 	[Quantity] [int] NOT NULL,
 	[SNTInf] [bit] NOT NULL default(0),
+	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.InvoicesDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [DisID] ASC, 

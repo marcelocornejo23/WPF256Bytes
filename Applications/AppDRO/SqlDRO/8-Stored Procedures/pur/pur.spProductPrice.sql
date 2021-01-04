@@ -20,11 +20,13 @@ Return
 		Disc1=case 
 			when @DesTyp='OC' then isnull(v.Disc1,0)
 			when @DesTyp='PC' then isnull(w.Disc1,0)
-			else t.Discount1 end,
+			else case when a.HTypeID>1 then t.Discount3 else t.Discount1 end
+			end,
 		Disc2=case 
 			when @DesTyp='OC' then isnull(v.Disc2,0)
 			when @DesTyp='PC' then isnull(w.Disc2,0)
-			else t.Discount2 end,
+			else case when a.HTypeID>1 then t.Discount4 else t.Discount2 end
+			end,
 		DecPrice=isnull(s.DecPrice,2)
 		From [pro].[Products] a
 		Left Outer Join [pur].[FacTypesEnt] r On 

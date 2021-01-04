@@ -1,27 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsQuoteRequestsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsQuoteRequestsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsQuoteRequestsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsQuoteRequestsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddDocsQuoteRequests]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddDocsQuoteRequests]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsQuoteRequests]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsQuoteRequests]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelDocsQuoteRequests]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelDocsQuoteRequests]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActDocsQuoteRequests]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActDocsQuoteRequests]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsQuoteRequests]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsQuoteRequests]
-GO
-
-Create Or Alter Procedure [pur].[uspGetDocsQuoteRequestsDetail]
+﻿Create Or Alter Procedure [pur].[uspGetDocsQuoteRequestsDetail]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -33,7 +10,7 @@ Begin
 		Select a.DocID,a.Item,a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
-			a.QtyOrd,a.QtyCot,a.NoCost,a.Canceled
+			a.QtyOrd,a.QtyCot,a.NoCost,a.Canceled,a.Note
 			From [pur].[QuoteRequestsDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Where a.DocID=@DocID
@@ -68,16 +45,16 @@ Begin
 				Where DocID=@DocID
 			Insert Into [pur].[QuoteRequestsDetail]
 				(DocID,Item,ProductID,ExpDate,UnitPrice,Disc1,Disc2,
-					DecPrice,QtyOrd,QtyCot,NoCost,Canceled)
+					DecPrice,QtyOrd,QtyCot,NoCost,Canceled,Note)
 				Select @DocID,x.Item,x.ProductID,x.ExpDate,x.UnitPrice,
 					x.Disc1,x.Disc2,x.DecPrice,x.QtyOrd,x.QtyCot,
-					x.NoCost,x.Canceled
+					x.NoCost,x.Canceled,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						QtyOrd int,QtyCot int,
-						NoCost bit,Canceled bit) x
+						NoCost bit,Canceled bit,Note varchar(250)) x
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
