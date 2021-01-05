@@ -118,6 +118,9 @@ namespace AppDRO
             cell.IsTabStop = objDet.BatchID != 0 ? false : true;
         }
         #endregion
+        public override void Debug()
+        {
+        }
     }
 }
 

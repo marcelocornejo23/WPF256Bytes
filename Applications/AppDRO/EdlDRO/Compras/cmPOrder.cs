@@ -21,6 +21,10 @@ namespace EdlDRO.Compras
     #region cmOrder
     public class cmOrder : EdlDRO.Compras.cmDocPur
     {
+        public cmOrder()
+        {
+            DocTyp = "OC";
+        }
         public int EventTypeID = 0;
         public string Doc = "OC";
 
@@ -202,7 +206,6 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("IngOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
-                RaisePropertyChanged("IsDisabled");
                 RaisePropertyChanged("IsNotRowReset");
             }
         }
@@ -216,7 +219,6 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("IngOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
-                RaisePropertyChanged("IsDisabled");
                 RaisePropertyChanged("IsNotRowReset");
             }
         }

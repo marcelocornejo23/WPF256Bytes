@@ -897,7 +897,7 @@ namespace Wpf256.CustomControls
             if (obj != null)
             {
                 obj.IsFormEditing = ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & !IsReadOnly) ? true : false;
-                if (obj.IsLocked || obj.IsDisabled) e.Cancel = true;
+                if (obj.IsLocked) e.Cancel = true;
                 obj.Index = SelectedIndex;
             }
             UpdateRowHeaderTemplate("BeginningEdit", e.Row);
@@ -952,8 +952,6 @@ namespace Wpf256.CustomControls
                 if (obj != null)
                 {
                     IsLocked = obj.IsLocked;
-                    if (!IsLocked)
-                        IsLocked = obj.IsDisabled;
                     IsValid = obj.IsValid;
                 }
             }
@@ -1106,7 +1104,7 @@ namespace Wpf256.CustomControls
                         }
                         else
                         {
-                            if (!obj.IsLocked & !obj.IsDisabled)
+                            if (!obj.IsLocked)
                             {
                                 // en DataTemplate x:Key="RowHeaderTemplateAdd" agrego el Tag="NewRow" que me indica
                                 // que tengo un renglon nuevo por lo tanto puedo borrar el renglon actual
