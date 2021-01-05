@@ -202,6 +202,7 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("IngOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
+                RaisePropertyChanged("IsDisabled");
                 RaisePropertyChanged("IsNotRowReset");
             }
         }
@@ -215,6 +216,7 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("IngOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
+                RaisePropertyChanged("IsDisabled");
                 RaisePropertyChanged("IsNotRowReset");
             }
         }

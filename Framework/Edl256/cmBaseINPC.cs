@@ -1043,6 +1043,8 @@ namespace Edl256
         {
             get { return ""; }
         }
+        // se utiliza para impedir la eliminacion de un renglon
+        // el cual no esta bloqueado porque puede editarse
         public virtual bool IsNotRowReset
         {
             get { return false; }
@@ -1051,6 +1053,9 @@ namespace Edl256
         {
             get { return ""; }
         }
+        // ejemplo un ingreso que tiene serializacion parcial
+
+        //similar a IsLocked pero se valida en la clase (dgOrderDetail)
         public virtual bool IsDisabled
         {
             get { return false; }
@@ -1059,6 +1064,7 @@ namespace Edl256
         {
             get { return ""; }
         }
+        //similar a MsgLocked pero se valida en la clase
     }
     #endregion
 
