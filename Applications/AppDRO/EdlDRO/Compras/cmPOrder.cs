@@ -306,7 +306,7 @@ namespace EdlDRO.Compras
                 bool retval = false;
                 if (Canceled || (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg))
                     retval = true;
-                RaisePropertyChanged("MsgDisabled");
+                //RaisePropertyChanged("MsgDisabled");
                 return retval;
             }
         }
@@ -318,8 +318,10 @@ namespace EdlDRO.Compras
                 if (_canceled)
                     retval = "ESTE RENGLON ESTA FINALIZADO";
                 else
+                {
                     if (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg)
-                    retval = "ESTE RENGLON YA FUE COMPLETADO";
+                        retval = "ESTE RENGLON YA FUE COMPLETADO";
+                }
                 return retval;
             }
         }
@@ -345,8 +347,10 @@ namespace EdlDRO.Compras
                 if (_canceled)
                     retval = "ESTE RENGLON ESTA FINALIZADO";
                 else
+                {
                     if (_ingrep + _ingseg > 0)
-                    retval = "ESTE RENGLON YA RECIBIO INGRESOS";
+                        retval = "ESTE RENGLON YA RECIBIO INGRESOS";
+                }
                 return retval;
             }
         }
