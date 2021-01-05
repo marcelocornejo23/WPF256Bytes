@@ -20,7 +20,7 @@ namespace EdlDRO.Deudores
         private string _obs;
         private string _note;
         private string _batch;
-        private string _expdate;
+        private string _expdate="";
         private int _ivatasaid;
         private decimal _ivatasa;
         private string _ivatasaname;

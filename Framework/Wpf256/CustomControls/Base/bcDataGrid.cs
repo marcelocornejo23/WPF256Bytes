@@ -1098,9 +1098,9 @@ namespace Wpf256.CustomControls
                     Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
                     if (obj != null)
                     {
-                        if (obj.IsUnDelete)
+                        if (obj.IsNotRowReset)
                         {
-                            CustomControls.TaskDialog.Show("ESTE RENGLON NO PUEDE ELIMINARSE", obj.MsgUnDelete);
+                            CustomControls.TaskDialog.Show("ESTE RENGLON NO PUEDE ELIMINARSE", obj.MsgNotRowReset);
                         }
                         else
                         {

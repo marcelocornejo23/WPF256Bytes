@@ -31,9 +31,7 @@ namespace EdlDRO.Compras
         private int _paymethid;
         private int _daysval;
         private int _daysdue;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discfinc;
+        private decimal _discountg;
         private int _decprice;
         private int _priority;
         private decimal _amount;
@@ -91,41 +89,28 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("AmountFinc");
             }
         }
-        public decimal Discount1
+        public decimal DiscountG
         {
-            get { return _discount1; }
-            set
-            { _discount1 = value; RaisePropertyChanged("Discount1"); }
-        }
-
-        public decimal Discount2
-        {
-            get { return _discount2; }
-            set
-            { _discount2 = value; RaisePropertyChanged("Discount2"); }
-        }
-        public decimal DiscFinc
-        {
-            get { return _discfinc; }
+            get { return _discountg; }
             set
             {
-                _discfinc = value;
-                RaisePropertyChanged("DiscFinc");
-                RaisePropertyChanged("AmountFinc");
+                _discountg = value;
+                RaisePropertyChanged("DiscountG");
+                RaisePropertyChanged("AmountDiscG");
             }
         }
-        public decimal AmountDiscf
+        public decimal AmountDiscG
         {
             get
             {
-                return Math.Round(_amount * _discfinc / 100, 2);
+                return Math.Round(_amount * _discountg / 100, 2);
             }
         }
-        public decimal AmountFinc
+        public decimal AmountBonif
         {
             get
             {
-                return _amount - Math.Round(_amount * _discfinc / 100, 2);
+                return _amount - Math.Round(_amount * _discountg / 100, 2);
             }
         }
         #endregion
@@ -152,7 +137,12 @@ namespace EdlDRO.Compras
         public bool Canceled
         {
             get { return _canceled; }
-            set { _canceled = value; RaisePropertyChanged("Canceled"); }
+            set
+            {
+                _canceled = value;
+                RaisePropertyChanged("Canceled");
+                RaisePropertyChanged("Flag");
+            }
         }
         public int QtyRep
         {
@@ -212,6 +202,7 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("IngOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
+                RaisePropertyChanged("IsNotRowReset");
             }
         }
         public int IngRep
@@ -224,6 +215,7 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("IngOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
+                RaisePropertyChanged("IsNotRowReset");
             }
         }
         public int IngOrd
@@ -247,9 +239,14 @@ namespace EdlDRO.Compras
             get
             {
                 string retval = "";
-                if (DocID > 0 & ProductID != 0 & QtyOrd > IngOrd)
+                if (Canceled)
+                    retval = "gray";
+                else
                 {
-                    if (IngOrd > 0) retval = "yellow"; else retval = "red";
+                    if (DocID > 0 & ProductID != 0 & QtyOrd > IngOrd)
+                    {
+                        if (IngOrd > 0) retval = "yellow"; else retval = "red";
+                    }
                 }
                 return retval;
             }
@@ -295,6 +292,60 @@ namespace EdlDRO.Compras
             {
                 return ProductID.ToString() + ExpDate.ToString() +
                     UnitPrice.ToString() + Disc1.ToString() + Disc2.ToString();
+            }
+        }
+        #endregion
+
+        #region IsDisabled
+        public override bool IsDisabled
+        {
+            get
+            {
+                bool retval = false;
+                if (Canceled || (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg))
+                    retval = true;
+                RaisePropertyChanged("MsgDisabled");
+                return retval;
+            }
+        }
+        public override string MsgDisabled
+        {
+            get
+            {
+                string retval = "";
+                if (_canceled)
+                    retval = "ESTE RENGLON ESTA FINALIZADO";
+                else
+                    if (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg)
+                    retval = "ESTE RENGLON YA FUE COMPLETADO";
+                return retval;
+            }
+        }
+        #endregion
+
+        #region IsNotRowReset
+        public override bool IsNotRowReset
+        {
+            get
+            {
+                bool retval = false;
+                if (_ingrep + _ingseg > 0)
+                    retval = true;
+                RaisePropertyChanged("MsgNotRowReset");
+                return retval;
+            }
+        }
+        public override string MsgNotRowReset
+        {
+            get
+            {
+                string retval = "";
+                if (_canceled)
+                    retval = "ESTE RENGLON ESTA FINALIZADO";
+                else
+                    if (_ingrep + _ingseg > 0)
+                    retval = "ESTE RENGLON YA RECIBIO INGRESOS";
+                return retval;
             }
         }
         #endregion
@@ -355,19 +406,19 @@ namespace EdlDRO.Compras
                     Description = "T O T A L",
                     Amount = Amount,
                 });
-                if (DiscFinc > 0)
+                if (DiscountG > 0)
                 {
                     Col.Add(new EdlERP.enInvAmount()
                     {
                         AlternationIndex = 7,
-                        Description = "Dto. Financiero " + DiscFinc.ToString("N2", CultureInfo.InvariantCulture) + " %",
-                        Amount = AmountDiscf,
+                        Description = "Dto. General " + DiscountG.ToString("N2", CultureInfo.InvariantCulture) + " %",
+                        Amount = AmountDiscG,
                     });
                     Col.Add(new EdlERP.enInvAmount()
                     {
                         AlternationIndex = 8,
                         Description = "TOTAL BONIFICADO ",
-                        Amount = AmountFinc,
+                        Amount = AmountBonif,
                     });
                 }
                 return Col;

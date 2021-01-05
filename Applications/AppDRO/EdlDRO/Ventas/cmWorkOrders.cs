@@ -521,7 +521,7 @@ namespace EdlDRO.Ventas
         private int _orderid;
         private int _productid;
         private string _proddesc;
-        private string _expdate;
+        private string _expdate="";
         private int _qtyord;
         private int _qtydes;
         private string _ctemplet;

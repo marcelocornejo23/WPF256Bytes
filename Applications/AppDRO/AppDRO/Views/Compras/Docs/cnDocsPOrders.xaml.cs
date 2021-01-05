@@ -93,8 +93,7 @@ namespace AppDRO
                     objDoc.PayMethID = FacTipoID.oEntity.PayMethID;
                     objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
                     objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
-                    objDoc.Discount1 = FacTipoID.oEntity.Discount1;
-                    objDoc.Discount2 = FacTipoID.oEntity.Discount2;
+                    objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
                     InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.SupplierID, FacTipoID.oEntity.InvTypeID, true);
                 }
             }

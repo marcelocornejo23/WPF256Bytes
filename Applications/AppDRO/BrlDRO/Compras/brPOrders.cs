@@ -40,9 +40,7 @@ namespace BrlDRO.Compras
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
-                    oEntity.Discount1 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount1"]);
-                    oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
-                    oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
+                    oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
@@ -95,7 +93,6 @@ namespace BrlDRO.Compras
                     oEntity.QtySeg = Bdl256.fnHelper.ConvertToInt32(dr["QtySeg"]);
                     oEntity.IngRep = Bdl256.fnHelper.ConvertToInt32(dr["IngRep"]);
                     oEntity.IngSeg = Bdl256.fnHelper.ConvertToInt32(dr["IngSeg"]);
-                    oEntity.NoCost = Bdl256.fnHelper.ConvertToBool(dr["NoCost"]);
                     oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);
                     oEntities.Add(oEntity);
                 }

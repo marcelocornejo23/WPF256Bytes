@@ -1930,7 +1930,7 @@ namespace EdlDRO
         #region Producto
         private string _htypename;
         private int _units;
-        private string _expdate;
+        private string _expdate="";
         private bool _templack;
         private bool _fragile;
         private int _dosageid;

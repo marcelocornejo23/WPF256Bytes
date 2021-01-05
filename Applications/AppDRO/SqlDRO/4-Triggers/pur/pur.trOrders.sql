@@ -132,6 +132,7 @@ Begin
 			Set IngSeg=y.IngSeg+z.IngSeg,IngRep=y.IngRep+z.IngRep
 			From [pur].[OrdersDetail] y,Inserted z
 			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
+				and y.ExpDate=z.ExpDate
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=0
@@ -149,6 +150,7 @@ Begin
 			Set IngSeg=y.IngSeg-z.IngSeg,IngRep=y.IngRep-z.IngRep
 			From [pur].[OrdersDetail] y,Deleted z
 			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
+				and y.ExpDate=z.ExpDate
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

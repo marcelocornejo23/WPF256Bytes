@@ -1026,20 +1026,6 @@ namespace Edl256
             set { _msginvalid = value; RaisePropertyChanged("MsgInvalid"); }
         }
 
-        private bool _isundelete;
-        public bool IsUnDelete
-        {
-            get { return _isundelete; }
-            set { _isundelete = value; RaisePropertyChanged("IsUnDelete"); }
-        }
-
-        private string _msgundelete;
-        public string MsgUnDelete
-        {
-            get { return _msgundelete; }
-            set { _msgundelete = value; RaisePropertyChanged("MsgUnDelete"); }
-        }
-
         private bool _validate;
         public bool Validate
         {
@@ -1054,6 +1040,22 @@ namespace Edl256
             set { _tooltip = value; RaisePropertyChanged("ToolTip"); }
         }
         public virtual string UniqueID
+        {
+            get { return ""; }
+        }
+        public virtual bool IsNotRowReset
+        {
+            get { return false; }
+        }
+        public virtual string MsgNotRowReset
+        {
+            get { return ""; }
+        }
+        public virtual bool IsDisabled
+        {
+            get { return false; }
+        }
+        public virtual string MsgDisabled
         {
             get { return ""; }
         }

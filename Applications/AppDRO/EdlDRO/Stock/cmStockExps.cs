@@ -24,7 +24,7 @@ namespace EdlDRO
         private int _productid;
         private string _productname;
         private string _detail;
-        private string _expdate;
+        private string _expdate="";
         private int _units;
         private int _stockid;
         private string _stockname;

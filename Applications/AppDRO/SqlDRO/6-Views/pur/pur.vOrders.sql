@@ -7,8 +7,7 @@ As
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		LaboratoryName=isnull(d.name,''),
-		a.discount1,a.discount2,a.discfinc,
-		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
+		a.discountg,a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [pur].[Orders] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID

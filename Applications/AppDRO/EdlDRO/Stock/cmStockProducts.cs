@@ -101,7 +101,7 @@ namespace EdlDRO
     #region rpStockUniExp
     public class rpStockUniExp: rpStockUniPro
     {
-        private string _expdate;
+        private string _expdate="";
         public string ExpDate
         {
             get { return _expdate; }
@@ -273,7 +273,7 @@ namespace EdlDRO
     #region rpStockValExp
     public class rpStockValExp : rpStockValPro
     {
-        private string _expdate;
+        private string _expdate="";
         public string ExpDate
         {
             get { return _expdate; }
@@ -306,7 +306,7 @@ namespace EdlDRO
         private string _detail;
         private int _batchid;
         private string _batchname;
-        private string _expdate;
+        private string _expdate="";
         private int _quantity;
         private int _stockid;
         private string _stockname;

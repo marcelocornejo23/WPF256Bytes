@@ -28,6 +28,9 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'purOrdersCancel' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[purOrdersCancel]
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'purOrdersDetail' AND TABLE_SCHEMA = 'his')
     DROP TABLE  [his].[purOrdersDetail]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -52,9 +55,7 @@ CREATE TABLE [pur].[Orders](
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
 	[Priority] [tinyint] NOT NULL DEFAULT(0),
-	[Discount1] [smallmoney] NOT NULL DEFAULT(0),
-	[Discount2] [smallmoney] NOT NULL DEFAULT(0),
-	[DiscFinc] [smallmoney] NOT NULL DEFAULT(0),
+	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],
@@ -147,11 +148,12 @@ CREATE TABLE [pur].[OrdersCancel](
 	[OrdID] [gen].[DocID] NOT NULL,
 	[DocID] [gen].[DocID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
+	[ExpDate] [pro].[ExpDate] NOT NULL,
 	[IngSeg] [int] NOT NULL,
 	[IngRep] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.OrdersCancel] PRIMARY KEY CLUSTERED 
-	([OrdID] ASC, [DocID] ASC, [ProductID] ASC)
+	([OrdID] ASC, [DocID] ASC, [ProductID] ASC, [ExpDate] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.OrdersCancel] UNIQUE NONCLUSTERED 
