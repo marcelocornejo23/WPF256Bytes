@@ -180,10 +180,6 @@ namespace EdlDRO
             RaisePropertyChanged("SumQtyFal");
             if (DocID != 0)
             {
-                //for (int i = 0; i < Detail.Count; i++)
-                //{
-                //    Detail[i].Item = i + 1;
-                //}
                 Pgroup.Clear();
                 Pgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail })
                         .Select(y => new dgInventoriesDetail

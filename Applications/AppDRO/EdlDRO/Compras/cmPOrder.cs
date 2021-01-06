@@ -21,6 +21,7 @@ namespace EdlDRO.Compras
     #region cmOrder
     public class cmOrder : EdlDRO.Compras.cmDocPur
     {
+        //public string FirstName { get; init; }
         public cmOrder()
         {
             DocTyp = "OC";
@@ -300,45 +301,23 @@ namespace EdlDRO.Compras
         }
         #endregion
 
-        #region IsDisabled
-        public override bool IsDisabled
-        {
-            get
-            {
-                bool retval = false;
-                if (Canceled || (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg))
-                    retval = true;
-                //RaisePropertyChanged("MsgDisabled");
-                return retval;
-            }
-        }
-        public override string MsgDisabled
-        {
-            get
-            {
-                string retval = "";
-                if (_canceled)
-                    retval = "ESTE RENGLON ESTA FINALIZADO";
-                else
-                {
-                    if (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg)
-                        retval = "ESTE RENGLON YA FUE COMPLETADO";
-                }
-                return retval;
-            }
-        }
-        #endregion
-
         #region IsNotRowReset
         public override bool IsNotRowReset
         {
             get
             {
-                bool retval = false;
-                if (_ingrep + _ingseg > 0)
-                    retval = true;
+                IsLocked = (Canceled || (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg)) ? true : false;
+                string retval = "";
+                if (_canceled)
+                    retval = "ESTE PRODUCTO ESTA FINALIZADO, SE CANCELARON LAS UNIDADES PENDIENTES";
+                else
+                {
+                    if (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg)
+                        retval = "ESTE PRODUCTO YA FUE COMPLETADO, YA INGRESARON LAS UNIDADES SOLICITADAS";
+                }
+                MsgLocked = retval;
                 RaisePropertyChanged("MsgNotRowReset");
-                return retval;
+                return _ingrep + _ingseg > 0 ? true : false;
             }
         }
         public override string MsgNotRowReset
@@ -347,11 +326,11 @@ namespace EdlDRO.Compras
             {
                 string retval = "";
                 if (_canceled)
-                    retval = "ESTE RENGLON ESTA FINALIZADO";
+                    retval = "ESTE PRODUCTO ESTA FINALIZADO, SE CANCELARON LAS UNIDADES PENDIENTES";
                 else
                 {
                     if (_ingrep + _ingseg > 0)
-                        retval = "ESTE RENGLON YA RECIBIO INGRESOS";
+                        retval = "ESTE PRODUCTO TIENE INGRESOS REGISTRADOS";
                 }
                 return retval;
             }

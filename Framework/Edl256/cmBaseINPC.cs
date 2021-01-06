@@ -1051,14 +1051,6 @@ namespace Edl256
         {
             get { return ""; }
         }
-        public virtual bool IsDisabled
-        {
-            get { return false; }
-        }
-        public virtual string MsgDisabled
-        {
-            get { return ""; }
-        }
     }
     #endregion
 
