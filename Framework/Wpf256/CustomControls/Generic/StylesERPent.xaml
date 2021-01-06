@@ -112,7 +112,8 @@
 
     <Style x:Key="genEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMCEStyle}">
-        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
+        <!--<Setter Property="cboMaxItemsCollection" Value="70"/>-->
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="lblTextAlignment" Value="Right"/>

@@ -75,7 +75,7 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboLaboratoriesSupp Grid.Row="3" x:Name="LaboratoryID" 
                     Key="Laboratorio:" valBinding="true" 
-                    valWidth="165" lblFontSize="9" cntIsReadOnly="True"
+                    valWidth="165" lblFontSize="9" 
                     cntMargin="0,0,0,0"  lblWidth="60" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 

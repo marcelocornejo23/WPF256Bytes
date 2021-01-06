@@ -75,7 +75,6 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboLaboratoriesSupp Grid.Row="3" x:Name="LaboratoryID" 
                     Key="Laboratorio:" valBinding="true" 
-                    cntIsReadOnly="True"
                     valWidth="165" lblFontSize="9"
                     cntMargin="0,0,0,0"  lblWidth="60" 
                     RaiseValueChanged="LaboratoryID_RaiseValueChanged"   
