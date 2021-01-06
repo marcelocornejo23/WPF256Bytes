@@ -46,7 +46,6 @@ namespace AppDRO
             {
                 EdlDRO.cmDocDestruction def = new EdlDRO.cmDocDestruction();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "DE";
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;
@@ -78,7 +77,7 @@ namespace AppDRO
             {
                 oSerial.Clear();
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                sBrl.GetSeries(oSerial, obj.Doc, obj.DocID, Wpf256.bcApplication._UserLog);
+                sBrl.GetSeries(oSerial, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
             }
             catch { }
         }

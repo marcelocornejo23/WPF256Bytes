@@ -48,7 +48,6 @@ namespace AppDRO
             {
                 EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "IC";
                 def.EventTypeID = 2;
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
@@ -145,7 +144,7 @@ namespace AppDRO
             {
                 oSerial.Clear();
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                sBrl.GetSeries(oSerial, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                sBrl.GetSeries(oSerial, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
             }
             catch { }
         }

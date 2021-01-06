@@ -20,9 +20,13 @@ namespace EdlDRO.Ventas
     #region cmDispatchNote
     public class cmDispatchNote : EdlDRO.cmDroDocs
     {
+        public override void Init()
+        {
+            DocTyp = "RV";
+        }
+
         #region Properties
         public int EventTypeID = 1;
-        public string Doc = "RV";
         private int _invtypeid;
         private int _factypeid;
         private int _customerid;

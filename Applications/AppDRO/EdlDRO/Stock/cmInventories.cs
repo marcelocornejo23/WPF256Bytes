@@ -17,9 +17,11 @@ namespace EdlDRO
     #region cmInventories
     public class cmInventories : EdlDRO.cmDocsStock
     {
+        public override void Init()
+        {
+            DocTyp = "IN";
+        }
         public int EventTypeID = 0;
-        public string Doc = "IN";
-
         private string _laboratoryname;
         private DateTime _docdate;
 

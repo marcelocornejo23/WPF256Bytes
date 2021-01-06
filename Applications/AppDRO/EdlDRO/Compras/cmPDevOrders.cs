@@ -20,9 +20,11 @@ namespace EdlDRO.Compras
     #region cmDevOrder
     public class cmDevOrder : EdlDRO.cmDocsStock
     {
+        public override void Init()
+        {
+            DocTyp = "OD";
+        }
         public int EventTypeID = 0;
-        public string Doc = "OD";
-
         private int _warehid;
         private DateTime _docdate;
         private int _supplierid;
@@ -117,6 +119,7 @@ namespace EdlDRO.Compras
                 _qtydes = value;
                 RaisePropertyChanged("QtyDes");
                 RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("IsNotRowReset");
             }
         }
         public int QtyFal
@@ -175,6 +178,26 @@ namespace EdlDRO.Compras
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
                     BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+            }
+        }
+        #endregion
+
+        #region IsNotRowReset
+        public override bool IsNotRowReset
+        {
+            get
+            {
+                IsLocked = QtyDev > 0 & QtyDev == QtyDes ? true : false;
+                MsgLocked = IsLocked ? "EL PRODUCTO YA FUE COMPLETADO, SE REGISTRARON LAS DEVOLUCIONES SOLICITADAS" : "";
+                RaisePropertyChanged("MsgNotRowReset");
+                return QtyDes > 0 ? true : false;
+            }
+        }
+        public override string MsgNotRowReset
+        {
+            get
+            {
+                return QtyDes > 0 ? "EL PRODUCTO TIENE DEVOLUCIONES REGISTRADAS" : "";
             }
         }
         #endregion

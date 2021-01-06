@@ -107,7 +107,7 @@ namespace EdlERP.Deudores
             }
         }
 
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public string FacTipoID
         {
             get { return _factipoid; }

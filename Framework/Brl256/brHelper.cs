@@ -29,20 +29,20 @@ namespace Brl256
             {
                 // se utiliza para salterar campos que no se usen 
                 // como parametro de las busquedas ej: cminvoices paytipoid
-                bool NoQuery = false;
+                bool NotQuery = false;
                 object[] attrs = item.GetCustomAttributes(true);
                 foreach (object attr in attrs)
                 {
                     Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
-                    if (helpAttr != null && helpAttr.HelpText=="NoQuery")
+                    if (helpAttr != null && (helpAttr.HelpText=="NotQuery" || helpAttr.HelpText == "NotReset"))
                     {
-                        NoQuery = true;
+                        NotQuery = true;
                         break;
                     }
                 }
                 ///////////////////////////////////////////////////////
 
-                if (item.GetValue(obj) != null && !NoQuery)
+                if (item.GetValue(obj) != null && !NotQuery)
                 {
                     string Value = "";
                     string Type = "";

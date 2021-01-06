@@ -24,6 +24,8 @@ namespace EdlERP.Finanzas
         #endregion
         public cmDocCashTransfer()
         {
+            DocTyp = "TC";
+            DocLet = "X";
             Entity = new EdlERP.cmCash();
         }
 

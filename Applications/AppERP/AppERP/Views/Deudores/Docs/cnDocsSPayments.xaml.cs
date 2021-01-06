@@ -57,8 +57,6 @@ namespace AppERP
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }
-            def.DocTyp = "RE";
-            def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)

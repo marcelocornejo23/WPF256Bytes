@@ -51,7 +51,6 @@ namespace AppDRO
             {
                 EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "PV";
                 def.EventTypeID = 1;
                 def.StockID = 1;
                 def.Priority = 3;

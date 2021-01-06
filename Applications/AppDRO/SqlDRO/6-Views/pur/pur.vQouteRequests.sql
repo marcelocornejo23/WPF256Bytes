@@ -2,7 +2,7 @@
 As
 	Select a.docid,a.doctyp,a.stockid,a.invtypeid,a.factypeid,a.facitemid,a.docdate,
 		a.Supplierid,a.LaboratoryID,a.Priority,
-		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,a.discfinc,a.DecPrice,
+		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,a.discountg,a.DecPrice,
 		SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),

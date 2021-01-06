@@ -16,8 +16,10 @@ namespace EdlDRO
     #region cmLosses
     public class cmLosses : EdlDRO.cmDocsStock
     {
-        public string Doc = "PE";
-
+        public override void Init()
+        {
+            DocTyp = "PE";
+        }
         private int _eventtypeid;
         private int _doccauseid;
         private DateTime _docdate;

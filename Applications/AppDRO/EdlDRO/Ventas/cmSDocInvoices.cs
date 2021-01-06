@@ -42,6 +42,10 @@ namespace EdlDRO.Ventas
     #region cmDocInvoice
     public class cmDocInvoice : EdlERP.Deudores.cmInvoice
     {
+        public override void Init()
+        {
+            DocTyp = "FV";
+        }
         public decimal AmountDisc1;
         public decimal AmountDisc2;
         public decimal ZumTotal;

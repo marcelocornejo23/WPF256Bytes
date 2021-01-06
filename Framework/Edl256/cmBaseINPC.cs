@@ -38,6 +38,12 @@ namespace Edl256
     /// </summary>
     public abstract class cmBaseINPC : INotifyPropertyChanged, ICloneable, IDataErrorInfo
     {
+        public cmBaseINPC()
+        {
+            Init();
+        }
+        public virtual void Init() { }
+
         #region Implementacion INotifyPropertyChanged
         protected void RaisePropertyChanged(string propertyName)
         {
@@ -321,6 +327,8 @@ namespace Edl256
             get { return _docnum; }
             set { _docnum = value; RaisePropertyChanged("DocNum"); }
         }
+
+        [Edl256.Help(HelpText = "NotReset")]
         public string DocTyp
         {
             get { return _doctyp; }

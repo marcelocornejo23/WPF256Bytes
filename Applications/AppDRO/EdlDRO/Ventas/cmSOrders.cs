@@ -10,9 +10,12 @@ namespace EdlDRO.Ventas
     #region cmOrder
     public class cmOrder : EdlDRO.Ventas.cmDocSal
     {
+        public override void Init()
+        {
+            DocTyp = "PV";
+        }
         #region Fields
         private int _eventtypeid;
-        public string Doc = "PV";
         private int _custinvid;
         private int _custpayid;
         private int _agentid;
@@ -168,67 +171,67 @@ namespace EdlDRO.Ventas
         private int _invcopies;
         private int _invcopdif;
 
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int DocTypeID
         {
             get { return _doctypeid; }
             set { _doctypeid = value; RaisePropertyChanged("DocTypeID"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int PListID
         {
             get { return _plistid; }
             set { _plistid = value; RaisePropertyChanged("PListID"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int DecPrice
         {
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool UniPrice
         {
             get { return _uniprice; }
             set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int FixPrice
         {
             get { return _fixprice; }
             set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool FinPrice
         {
             get { return _finprice; }
             set { _finprice = value; RaisePropertyChanged("FinPrice"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public string NoteDoc
         {
             get { return _notedoc; }
             set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int RemCopies
         {
             get { return _remcopies; }
             set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int RemCopDif
         {
             get { return _remcopdif; }
             set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int InvCopies
         {
             get { return _invcopies; }
             set { _invcopies = value; RaisePropertyChanged("InvCopies"); }
         }
-        [Edl256.Help(HelpText = "NoQuery")]
+        [Edl256.Help(HelpText = "NotQuery")]
         public int InvCopDif
         {
             get { return _invcopdif; }

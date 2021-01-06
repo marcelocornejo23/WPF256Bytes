@@ -20,8 +20,10 @@ namespace EdlDRO
     #region cmDestruction
     public class cmDestruction : EdlDRO.cmDocsStock
     {
-        public string Doc = "DE";
-
+        public override void Init()
+        {
+            DocTyp = "DE";
+        }
         private int _eventtypeid;
         private DateTime _docdate;
         private int _supplierid;

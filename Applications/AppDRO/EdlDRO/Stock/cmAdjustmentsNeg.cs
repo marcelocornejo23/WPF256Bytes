@@ -16,9 +16,11 @@ namespace EdlDRO
     #region cmAdjustmentNeg
     public class cmAdjustmentNeg : EdlDRO.cmDocsStock
     {
+        public override void Init()
+        {
+            DocTyp = "AN";
+        }
         public int EventTypeID = 0;
-        public string Doc = "AN";
-
         private int _warehid;
         private int _doccauseid;
         private DateTime _docdate;

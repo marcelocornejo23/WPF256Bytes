@@ -53,7 +53,6 @@ namespace AppERP
                 def.DocNum = par.DocNums[0].DocNum;
                 def.DocDate = DateTime.Now;
             }
-            def.DocTyp = "CB";
             def.IvaTasa = par.IvaTasa;
             def.IdcTasa = par.IdcTasa;
             def.BExpCdpID = par.BExpCdpID;

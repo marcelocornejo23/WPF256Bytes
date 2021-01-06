@@ -43,7 +43,6 @@ namespace AppDRO
             {
                 EdlDRO.cmDocSerOrders def = new EdlDRO.cmDocSerOrders();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "OS";
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;
@@ -59,7 +58,7 @@ namespace AppDRO
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
                 try
                 {
-                    sBrl.GetSeries(objDoc.Series, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    sBrl.GetSeries(objDoc.Series, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

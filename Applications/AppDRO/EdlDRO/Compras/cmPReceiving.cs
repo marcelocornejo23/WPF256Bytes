@@ -21,7 +21,10 @@ namespace EdlDRO.Compras
     #region cmReceiving
     public class cmReceiving : EdlDRO.Compras.cmDocPur
     {
-        public string Doc = "IC";
+        public override void Init()
+        {
+            DocTyp = "IC";
+        }
         private int _eventtypeid;
         private DateTime _docdate;
         private int _supppayid;
@@ -243,6 +246,26 @@ namespace EdlDRO.Compras
             get
             {
                 return ProductID.ToString() + "*" + Batch;
+            }
+        }
+        #endregion
+
+        #region IsNotRowReset
+        public override bool IsNotRowReset
+        {
+            get
+            {
+                IsLocked = QtyRem > 0 & QtyRem == QtyIng + QtyDev ? true : false;
+                MsgLocked = IsLocked ? "EL PRODUCTO YA FUE COMPLETADO, SE REGISTRARON LAS UNIDADES INGRESADAS" : "";
+                RaisePropertyChanged("MsgNotRowReset");
+                return QtyIng + QtyDev > 0 ? true : false;
+            }
+        }
+        public override string MsgNotRowReset
+        {
+            get
+            {
+                return QtyIng + QtyDev > 0 ? "EL PRODUCTO TIENE UNIDADES REGISTRADAS" : "";
             }
         }
         #endregion

@@ -22,8 +22,10 @@ namespace EdlDRO
     #region cmSerOrders
     public class cmSerOrders : EdlDRO.cmDocsStock
     {
-        public string Doc = "OS";
-
+        public override void Init()
+        {
+            DocTyp = "OS";
+        }
         private int _warehid;
         private DateTime _docdate;
         private int _productid;

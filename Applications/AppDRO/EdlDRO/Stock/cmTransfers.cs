@@ -16,8 +16,10 @@ namespace EdlDRO
     #region cmTransfers
     public class cmTransfers : EdlDRO.cmDocsStock
     {
-        public string Doc = "TR";
-
+        public override void Init()
+        {
+            DocTyp = "TR";
+        }
         private int _warehid;
         private int _doccauseid;
         private DateTime _docdate;

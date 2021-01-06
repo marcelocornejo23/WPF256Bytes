@@ -20,7 +20,10 @@ namespace EdlDRO.Compras
     #region cmDevolution
     public class cmDevolution : EdlDRO.cmDocsStock
     {
-        public string Doc = "DC";
+        public override void Init()
+        {
+            DocTyp = "DC";
+        }
 
         private int _eventtypeid;
         private int _warehid;

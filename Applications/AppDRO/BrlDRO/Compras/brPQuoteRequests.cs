@@ -39,7 +39,7 @@ namespace BrlDRO.Compras
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
-                    oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
+                    oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
@@ -90,8 +90,7 @@ namespace BrlDRO.Compras
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyCot = Bdl256.fnHelper.ConvertToInt32(dr["QtyCot"]);
-                    oEntity.NoCost = Bdl256.fnHelper.ConvertToBool(dr["NoCost"]);
-                    oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);
+                     oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

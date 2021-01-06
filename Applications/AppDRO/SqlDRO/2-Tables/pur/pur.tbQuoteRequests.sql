@@ -41,7 +41,7 @@ CREATE TABLE [pur].[QuoteRequests](
 	[DaysDue] [int] NOT NULL,
 	[PayMethID] [acc].[PayMethID] NOT NULL,
 	[DaysVal] [int] NOT NULL Default(0),
-	[DiscFinc] [smallmoney] NOT NULL DEFAULT(0),
+	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
@@ -94,12 +94,12 @@ CREATE TABLE [pur].[QuoteRequestsDetail](
 	[DecPrice] [tinyint] NOT NULL Default(2),
 	[QtyOrd] [int] NOT NULL,
 	[QtyCot] [int] NOT NULL default(0),
-	[NoCost] [bit] NOT NULL default(0),
 	[Canceled] [bit] NOT NULL default(0),
 	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.QuoteRequestsDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [ProductID] ASC)
+	([DocID] ASC, [ProductID] ASC, [ExpDate] ASC,
+		[UnitPrice] ASC, [Disc1] ASC, [Disc2] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.QuoteRequestsDetail] UNIQUE NONCLUSTERED 

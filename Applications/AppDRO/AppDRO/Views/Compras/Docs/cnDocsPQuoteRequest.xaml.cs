@@ -43,7 +43,6 @@ namespace AppDRO
             {
                 EdlDRO.Compras.cmDocQuoteRequest def = new EdlDRO.Compras.cmDocQuoteRequest();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "PC";
                 def.StockID = 1;
                 def.Priority = 3;
                 def.DocDate = DateTime.Now;

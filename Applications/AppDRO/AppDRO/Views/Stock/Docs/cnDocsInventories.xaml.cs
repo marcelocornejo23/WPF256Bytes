@@ -47,7 +47,6 @@ namespace AppDRO
             {
                 EdlDRO.cmDocInventories def = new EdlDRO.cmDocInventories();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "IN";
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
                 def.MinExpDate = DateTime.Now;
@@ -79,7 +78,7 @@ namespace AppDRO
             {
                 oSerial.Clear();
                 BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                sBrl.GetSeries(oSerial, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                sBrl.GetSeries(oSerial, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
             }
             catch { }
         }

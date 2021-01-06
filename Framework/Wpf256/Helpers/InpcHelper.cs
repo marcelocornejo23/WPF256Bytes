@@ -23,32 +23,49 @@ namespace Wpf256
                 {
                     if (item.Name.ToLower() == PropertyName.ToLower())
                     {
-                        switch (item.PropertyType.FullName)
+                        // se utiliza para salterar campos que no deben resetearse
+                        // se setean y son readonly ej: DocTyp en cmDocs
+                        bool NotReset = false;
+                        object[] attrs = item.GetCustomAttributes(true);
+                        foreach (object attr in attrs)
                         {
-                            case "System.String":
-                                item.SetValue(obj, "");
+                            Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
+                            if (helpAttr != null && helpAttr.HelpText == "NotReset")
+                            {
+                                NotReset = true;
                                 break;
-                            case "System.Boolean":
-                                item.SetValue(obj, false);
-                                break;
-                            case "System.Decimal":
-                                item.SetValue(obj, (decimal)0);
-                                break;
-                            case "System.Int16":
-                                item.SetValue(obj, 0);
-                                break;
-                            case "System.Int32":
-                                item.SetValue(obj, 0);
-                                break;
-                            case "System.Int64":
-                                item.SetValue(obj, 0);
-                                break;
-                            case "System.DateTime":
-                                item.SetValue(obj, new DateTime(2001, 01, 01));
-                                break;
-                            default:
-                                item.SetValue(obj, null);
-                                break;
+                            }
+                        }
+                        ///////////////////////////////////////////////////////
+                        if (!NotReset)
+                        {
+                            switch (item.PropertyType.FullName)
+                            {
+                                case "System.String":
+                                    item.SetValue(obj, "");
+                                    break;
+                                case "System.Boolean":
+                                    item.SetValue(obj, false);
+                                    break;
+                                case "System.Decimal":
+                                    item.SetValue(obj, (decimal)0);
+                                    break;
+                                case "System.Int16":
+                                    item.SetValue(obj, 0);
+                                    break;
+                                case "System.Int32":
+                                    item.SetValue(obj, 0);
+                                    break;
+                                case "System.Int64":
+                                    item.SetValue(obj, 0);
+                                    break;
+                                case "System.DateTime":
+                                    item.SetValue(obj, new DateTime(2001, 01, 01));
+                                    break;
+                                default:
+                                    item.SetValue(obj, null);
+                                    break;
+                            }
                         }
                         break;
                     }
@@ -70,32 +87,49 @@ namespace Wpf256
 
             foreach (PropertyInfo item in properties)
             {
-                switch (item.PropertyType.FullName)
+                // se utiliza para salterar campos que no deben resetearse
+                // se setean y son readonly ej: DocTyp en cmDocs
+                bool NotReset = false;
+                object[] attrs = item.GetCustomAttributes(true);
+                foreach (object attr in attrs)
                 {
-                    case "System.String":
-                        item.SetValue(obj, "");
+                    Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
+                    if (helpAttr != null && helpAttr.HelpText == "NotReset")
+                    {
+                        NotReset = true;
                         break;
-                    case "System.Boolean":
-                        item.SetValue(obj, false);
-                        break;
-                    case "System.Decimal":
-                        item.SetValue(obj, (decimal)0);
-                        break;
-                    case "System.Int16":
-                        item.SetValue(obj, 0);
-                        break;
-                    case "System.Int32":
-                        item.SetValue(obj, 0);
-                        break;
-                    case "System.Int64":
-                        item.SetValue(obj, 0);
-                        break;
-                    case "System.DateTime":
-                        item.SetValue(obj, new DateTime(2001, 01, 01));
-                        break;
-                    default:
-                        item.SetValue(obj, null);
-                        break;
+                    }
+                }
+                ///////////////////////////////////////////////////////
+                if (!NotReset)
+                {
+                    switch (item.PropertyType.FullName)
+                    {
+                        case "System.String":
+                            item.SetValue(obj, "");
+                            break;
+                        case "System.Boolean":
+                            item.SetValue(obj, false);
+                            break;
+                        case "System.Decimal":
+                            item.SetValue(obj, (decimal)0);
+                            break;
+                        case "System.Int16":
+                            item.SetValue(obj, 0);
+                            break;
+                        case "System.Int32":
+                            item.SetValue(obj, 0);
+                            break;
+                        case "System.Int64":
+                            item.SetValue(obj, 0);
+                            break;
+                        case "System.DateTime":
+                            item.SetValue(obj, new DateTime(2001, 01, 01));
+                            break;
+                        default:
+                            item.SetValue(obj, null);
+                            break;
+                    }
                 }
             }
         }

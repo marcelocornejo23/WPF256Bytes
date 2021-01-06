@@ -1030,6 +1030,11 @@ namespace EdlERP.Finanzas
     #endregion
     public class cmDocBankStatements : EdlERP.cmDocEntry
     {
+        public override void Init()
+        {
+            DocTyp = "CB";
+        }
+
         #region Fields
         private int _bankid;
         private string _bankname;

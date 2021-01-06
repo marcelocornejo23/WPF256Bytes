@@ -43,7 +43,6 @@ namespace AppDRO
             {
                 EdlDRO.Compras.cmDocOrder def = new EdlDRO.Compras.cmDocOrder();
                 Wpf256.InpcHelper.ResetProperties(def);
-                def.DocTyp = "OC";
                 def.StockID = 1;
                 def.Priority = 3;
                 def.DocDate = DateTime.Now;

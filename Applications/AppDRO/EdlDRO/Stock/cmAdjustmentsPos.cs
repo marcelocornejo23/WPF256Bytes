@@ -16,9 +16,11 @@ namespace EdlDRO
     #region cmAdjustmentPos
     public class cmAdjustmentPos : EdlDRO.cmDocsStock
     {
+        public override void Init()
+        {
+            DocTyp = "AP";
+        }
         public int EventTypeID = 0;
-        public string Doc = "AP";
-
         private int _warehid;
         private int _doccauseid;
         private DateTime _docdate;

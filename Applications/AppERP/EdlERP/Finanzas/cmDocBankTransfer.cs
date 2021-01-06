@@ -30,6 +30,8 @@ namespace EdlERP.Finanzas
 
         public cmDocBankTransfer()
         {
+            DocTyp = "TB";
+            DocLet = "X";
             Entity = new EdlERP.cmBankAccount();
         }
 

@@ -56,8 +56,6 @@ namespace AppERP
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }
-            def.DocTyp = "OP";
-            def.DocLet = "X";
             _oDefContext = def;
             _oNewContext = def;
             objDoc.EnabledRetGanancias = System.Configuration.ConfigurationManager.AppSettings["RetGanancias"] == "true";

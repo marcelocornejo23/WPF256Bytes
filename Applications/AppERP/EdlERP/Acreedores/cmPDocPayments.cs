@@ -62,6 +62,8 @@ namespace EdlERP.Acreedores
         public List<enRetDocNum> RetDocNums = new List<enRetDocNum>();
         public cmDocPayments()
         {
+            DocTyp = "OP";
+            DocLet = "X";
             Entity = new EdlERP.cmSupplier();
         }
 

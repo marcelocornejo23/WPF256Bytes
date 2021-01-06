@@ -1098,55 +1098,52 @@ namespace Wpf256.CustomControls
                     Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
                     if (obj != null)
                     {
-                        if (obj.IsNotRowReset)
+                        if (obj.IsLocked || obj.IsNotRowReset)
                         {
-                            CustomControls.TaskDialog.Show("ESTE RENGLON NO PUEDE ELIMINARSE", obj.MsgNotRowReset);
+                            CustomControls.TaskDialog.Show("ESTE RENGLON NO PUEDE ELIMINARSE", obj.IsLocked ? obj.MsgLocked : obj.MsgNotRowReset);
                         }
                         else
                         {
-                            if (!obj.IsLocked)
+                            // en DataTemplate x:Key="RowHeaderTemplateAdd" agrego el Tag="NewRow" que me indica
+                            // que tengo un renglon nuevo por lo tanto puedo borrar el renglon actual
+                            // sin riesgo a quedarme sin renglones en la grilla
+                            bool IsExistNewRow = false;
+                            foreach (FrameworkElement fe in ControlsHelper.FindVisualChildren<FrameworkElement>(this))
                             {
-                                // en DataTemplate x:Key="RowHeaderTemplateAdd" agrego el Tag="NewRow" que me indica
-                                // que tengo un renglon nuevo por lo tanto puedo borrar el renglon actual
-                                // sin riesgo a quedarme sin renglones en la grilla
-                                bool IsExistNewRow = false;
-                                foreach (FrameworkElement fe in ControlsHelper.FindVisualChildren<FrameworkElement>(this))
+                                if (fe.Tag != null)
                                 {
-                                    if (fe.Tag != null)
+                                    if (fe.Tag.ToString() == "NewRow" & fe.IsVisible)
                                     {
-                                        if (fe.Tag.ToString() == "NewRow" & fe.IsVisible)
-                                        {
-                                            IsExistNewRow = true;
-                                            break;
-                                        }
+                                        IsExistNewRow = true;
+                                        break;
                                     }
                                 }
-                                //sino se pueden agregar filas entonces no se blanquea la ultima y se trata en el evento ruteado
-                                //esto lo utilizo en la grilla de los archivos adjuntos
-                                if (IsExistNewRow || !CanUserAddRows)
+                            }
+                            //sino se pueden agregar filas entonces no se blanquea la ultima y se trata en el evento ruteado
+                            //esto lo utilizo en la grilla de los archivos adjuntos
+                            if (IsExistNewRow || !CanUserAddRows)
+                            {
+                                if (CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE RENGLON") == MessageBoxResult.Yes)
                                 {
-                                    if (CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE RENGLON") == MessageBoxResult.Yes)
+                                    // se ucFilesForm donde se marca para eliminar pero luego en otro poceso se borra
+                                    if (cntCustomRowDelete)
+                                        RaiseEvent(new RoutedEventArgs(DataGridRowDeleteEvent));
+                                    else
                                     {
-                                        // se ucFilesForm donde se marca para eliminar pero luego en otro poceso se borra
-                                        if (cntCustomRowDelete)
-                                            RaiseEvent(new RoutedEventArgs(DataGridRowDeleteEvent));
-                                        else
-                                        {
-                                            Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
-                                            var.DeleteItemList(obj, SelectedIndex);
-                                            var.ItemsList();
-                                        }
-                                        for (int i = 0; i < Items.Count; i++)
-                                        {
-                                            obj = (Edl256.dgRow)Items[i];
-                                            obj.OrdNum = i;
-                                        }
+                                        Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
+                                        var.DeleteItemList(obj, SelectedIndex);
+                                        var.ItemsList();
+                                    }
+                                    for (int i = 0; i < Items.Count; i++)
+                                    {
+                                        obj = (Edl256.dgRow)Items[i];
+                                        obj.OrdNum = i;
                                     }
                                 }
-                                else
-                                {
-                                    RowReset();
-                                }
+                            }
+                            else
+                            {
+                                RowReset();
                             }
                         }
                     }

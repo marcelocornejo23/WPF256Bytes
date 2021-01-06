@@ -70,6 +70,11 @@ namespace EdlERP.Deudores
     #endregion
     public class cmDocPayments : EdlERP.Finanzas.cmDocFincBInv
     {
+        public override void Init()
+        {
+            DocTyp = "RE";
+            DocLet = "X";
+        }
         #region Fields
         private int _customerid;
         private string _customername;

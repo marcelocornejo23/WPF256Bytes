@@ -21,13 +21,12 @@ namespace EdlDRO.Compras
     #region cmOrder
     public class cmOrder : EdlDRO.Compras.cmDocPur
     {
-        //public string FirstName { get; init; }
-        public cmOrder()
+        public override void Init()
         {
             DocTyp = "OC";
         }
+
         public int EventTypeID = 0;
-        public string Doc = "OC";
 
         #region Properties
         private DateTime _docdate;
@@ -91,7 +90,7 @@ namespace EdlDRO.Compras
             {
                 _amount = value;
                 RaisePropertyChanged("Amount");
-                RaisePropertyChanged("AmountFinc");
+                RaisePropertyChanged("AmountBonif");
             }
         }
         public decimal DiscountG
@@ -309,11 +308,11 @@ namespace EdlDRO.Compras
                 IsLocked = (Canceled || (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg)) ? true : false;
                 string retval = "";
                 if (_canceled)
-                    retval = "ESTE PRODUCTO ESTA FINALIZADO, SE CANCELARON LAS UNIDADES PENDIENTES";
+                    retval = "EL PRODUCTO ESTA FINALIZADO, SE CANCELARON LAS UNIDADES PENDIENTES";
                 else
                 {
                     if (_qtyrep + _qtyseg > 0 & _qtyrep + _qtyseg == _ingrep + _ingseg)
-                        retval = "ESTE PRODUCTO YA FUE COMPLETADO, YA INGRESARON LAS UNIDADES SOLICITADAS";
+                        retval = "EL PRODUCTO YA FUE COMPLETADO, SE INGRESARON LAS UNIDADES SOLICITADAS";
                 }
                 MsgLocked = retval;
                 RaisePropertyChanged("MsgNotRowReset");
@@ -326,11 +325,11 @@ namespace EdlDRO.Compras
             {
                 string retval = "";
                 if (_canceled)
-                    retval = "ESTE PRODUCTO ESTA FINALIZADO, SE CANCELARON LAS UNIDADES PENDIENTES";
+                    retval = "EL PRODUCTO ESTA FINALIZADO, SE CANCELARON LAS UNIDADES PENDIENTES";
                 else
                 {
                     if (_ingrep + _ingseg > 0)
-                        retval = "ESTE PRODUCTO TIENE INGRESOS REGISTRADOS";
+                        retval = "EL PRODUCTO TIENE INGRESOS REGISTRADOS";
                 }
                 return retval;
             }

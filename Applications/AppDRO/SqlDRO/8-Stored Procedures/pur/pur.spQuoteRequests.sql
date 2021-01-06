@@ -10,7 +10,7 @@ Begin
 		Select a.DocID,a.Item,a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
-			a.QtyOrd,a.QtyCot,a.NoCost,a.Canceled,a.Note
+			a.QtyOrd,a.QtyCot,a.Canceled,a.Note
 			From [pur].[QuoteRequestsDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Where a.DocID=@DocID
@@ -41,20 +41,57 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [pur].[QuoteRequestsDetail] 
-				Where DocID=@DocID
-			Insert Into [pur].[QuoteRequestsDetail]
-				(DocID,Item,ProductID,ExpDate,UnitPrice,Disc1,Disc2,
-					DecPrice,QtyOrd,QtyCot,NoCost,Canceled,Note)
-				Select @DocID,x.Item,x.ProductID,x.ExpDate,x.UnitPrice,
-					x.Disc1,x.Disc2,x.DecPrice,x.QtyOrd,x.QtyCot,
-					x.NoCost,x.Canceled,x.Note
+			Delete y From [pur].[QuoteRequestsDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (ProductID int,ExpDate char(4),
+					UnitPrice money,Disc1 smallmoney,Disc2 smallmoney) z
+					On y.DocID=@DocID 
+					and y.ProductID=z.ProductID
+					and y.ExpDate=z.ExpDate
+					and y.UnitPrice=z.UnitPrice
+					and y.Disc1=z.Disc1
+					and y.Disc2=z.Disc2
+				Where DocID=@DocID and z.ProductID is null
+			Update [pur].[QuoteRequestsDetail]
+				Set Item=z.Item,DecPrice=z.DecPrice,
+					QtyOrd=z.QtyOrd,QtyCot=z.QtyCot,
+					Canceled=z.Canceled,Note=z.Note
+				From [pur].[QuoteRequestsDetail] y,
+				(Select DocID=@DocID,Item=x.Item,ProductID=x.ProductID,
+					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
+					Disc1=x.Disc1,Disc2=x.Disc2,DecPrice=x.DecPrice,
+					QtyOrd=x.QtyOrd,QtyCot=x.QtyCot,
+					Canceled=x.Canceled,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						QtyOrd int,QtyCot int,
-						NoCost bit,Canceled bit,Note varchar(250)) x
+						Canceled bit,Note varchar(250)) x) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+					and y.ExpDate=z.ExpDate
+					and y.UnitPrice=z.UnitPrice
+					and y.Disc1=z.Disc1
+					and y.Disc2=z.Disc2
+			Insert Into [pur].[QuoteRequestsDetail]
+				(DocID,Item,ProductID,ExpDate,UnitPrice,Disc1,Disc2,
+					DecPrice,QtyOrd,QtyCot,Canceled,Note)
+				Select @DocID,x.Item,x.ProductID,x.ExpDate,x.UnitPrice,
+					x.Disc1,x.Disc2,x.DecPrice,x.QtyOrd,x.QtyCot,
+					x.Canceled,x.Note
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Item int,ProductID int,ExpDate char(4),
+						UnitPrice money,Disc1 smallmoney,
+						Disc2 smallmoney,DecPrice tinyint,
+						QtyOrd int,QtyCot int,
+						Canceled bit,Note varchar(250)) x
+					Left Outer Join [pur].[QuoteRequestsDetail] y On @DocID=y.DocID
+						and x.ProductID=y.ProductID 
+						and x.ExpDate=y.ExpDate
+						and x.UnitPrice=y.UnitPrice
+						and x.Disc1=y.Disc1
+						and x.Disc2=y.Disc2
+					Where y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -91,17 +128,17 @@ Begin
 			Insert Into [pur].[QuoteRequests]
 				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,
 					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysDue,DocDate,Priority,
-					DiscFinc,DecPrice,Note,CreUser)
+					DiscountG,DecPrice,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,
 					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysDue,DocDate,Priority,
-					DiscFinc,DecPrice,Note,@UserLog
+					DiscountG,DecPrice,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,InvTypeID tinyint,
 						FacTypeID int,FacItemID tinyint,
 						SupplierID int,LaboratoryID int,DecPrice tinyint,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						DocDate smalldatetime,Priority tinyint,
-						DiscFinc smallmoney,Note varchar(250))		
+						DiscountG smallmoney,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -148,7 +185,7 @@ Begin
 					LaboratoryID=x.LaboratoryID,PayTypeID=x.PayTypeID,
 					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysDue=x.DaysDue,DocDate=x.DocDate,
-					DiscFinc=x.DiscFinc,StdID=x.StdID,Note=x.Note,
+					DiscountG=x.DiscountG,StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[QuoteRequests] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -158,8 +195,7 @@ Begin
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
 						DaysDue int,DecPrice tinyint,
 						DocDate smalldatetime,Priority tinyint,
-						Discount1 smallmoney,Discount2 smallmoney,
-						DiscFinc smallmoney,Note varchar(250),StdID char(1))  x
+						DiscountG smallmoney,Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

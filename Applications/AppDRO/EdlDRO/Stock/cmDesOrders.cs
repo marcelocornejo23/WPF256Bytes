@@ -16,8 +16,10 @@ namespace EdlDRO
     #region cmDesOrders
     public class cmDesOrders : EdlDRO.cmDocsStock
     {
-        public string Doc = "OT";
-
+        public override void Init()
+        {
+            DocTyp = "OT";
+        }
         private int _eventtypeid;
         private int _warehid;
         private int _doccauseid;
