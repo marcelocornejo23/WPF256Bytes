@@ -61,7 +61,7 @@
                 <dro:ccCboPFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
                     Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="165" 
+                    valWidth="165" cntIsReadOnly="True"
                     cntMargin="0,0,0,0" lblWidth="60"
                     cboIsEnabledDoubleClickClearText="True"
                     RaiseValueChanged="FacTipoID_RaiseValueChanged" 
@@ -75,32 +75,32 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboLaboratoriesSupp Grid.Row="3" x:Name="LaboratoryID" 
                     Key="Laboratorio:" valBinding="true" 
-                    valWidth="165" lblFontSize="9"
+                    valWidth="165" lblFontSize="9" cntIsReadOnly="True"
                     cntMargin="0,0,0,0"  lblWidth="60" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                     Key="Condicion:" cntTabOrder="4"
-                    valBinding="true" 
+                    valBinding="true" cntIsReadOnly="True"
                     cntMargin="235,0,0,0" lblWidth="60"
                     valWidth="165" cntIsRequired="true"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
                     Key="Pago:" cntTabOrder="4"
-                    valBinding="true" 
+                    valBinding="true" cntIsReadOnly="True"
                     cntMargin="235,0,0,0" lblWidth="60"
                     valWidth="165" cntIsRequired="true"
                     cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="DaysDue" 
-                    Key="Vto.(Dias):" lblWidth="60"
+                    Key="Vto.(Dias):" lblWidth="60" cntIsReadOnly="True"
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" cntMargin="235,0,0,0"
                     txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
                     lblWidth="100" cntMargin="330,0,0,0"
-                    Key="Entrega de Valores:"
+                    Key="Entrega de Valores:" cntIsReadOnly="True"
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
@@ -348,7 +348,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Detail}"
-                                Header="PRESENTACION" Width="215" IsReadOnly="True"
+                                Header="PRESENTACION" Width="210" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="LABORATORIO" Width="150" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 

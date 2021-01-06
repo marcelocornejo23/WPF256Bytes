@@ -966,7 +966,7 @@ namespace Wpf256.CustomControls
                     case "LoadingRow":
                         if (dgRow.Item == CollectionView.NewItemPlaceholder)
                         {
-                            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update))
+                            if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update || _Action == Wpf256.Forms.Action.Query))
                             {
                                 RowHeaderTemplate = "RowHeaderTemplateAdd";
                             }

@@ -198,7 +198,7 @@ namespace EdlDRO.Compras
         }
         public override StringBuilder CompareColumns(StringBuilder error)
         {
-            if (QtyOrd <= 0 & !NoCost)
+            if (QtyOrd <= 0)
             {
                 error.Append((error.Length != 0 ? Environment.NewLine : "") +
                     "DEBE INGRESAR LAS UNIDADES A COTIZAR");
