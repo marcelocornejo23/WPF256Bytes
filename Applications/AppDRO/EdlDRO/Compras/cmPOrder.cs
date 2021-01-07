@@ -279,7 +279,7 @@ namespace EdlDRO.Compras
             }
             else
             {
-                if (QtyRep + QtySeg < IngRep + IngSeg)
+                if (QtyRep < IngRep || QtySeg < IngSeg)
                 {
                     error.Append((error.Length != 0 ? Environment.NewLine : "") +
                         "DEBE INGRESAR LAS UNIDADES A COMPRAR NO DEBEN SER MENORES A LAS YA INGRESADAS");

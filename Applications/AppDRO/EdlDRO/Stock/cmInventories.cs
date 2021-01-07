@@ -87,6 +87,7 @@ namespace EdlDRO
                 _qtyser = value;
                 RaisePropertyChanged("QtySer");
                 RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("IsNotRowReset");
             }
         }
         public int QtyFal
@@ -160,6 +161,26 @@ namespace EdlDRO
             }
         }
         #endregion
+
+        #region IsNotRowReset
+        public override bool IsNotRowReset
+        {
+            get
+            {
+                IsLocked = (QtyInv > 0 & QtyInv == QtySer) ? true : false;
+                MsgLocked = IsLocked ? "EL PRODUCTO ESTA FINALIZADO, SE SERIALIZARON LAS UNIDADES REGISTRADAS" : "";
+                RaisePropertyChanged("MsgNotRowReset");
+                return QtySer > 0 ? true : false;
+            }
+        }
+        public override string MsgNotRowReset
+        {
+            get
+            {
+                return IsNotRowReset ? "EL PRODUCTO TIENE UNIDADES SERIALIZADAS" : "";
+            }
+        }
+        #endregion
     }
     #endregion
 
@@ -200,15 +221,15 @@ namespace EdlDRO
         }
         public int SumQtyInv
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyInv).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyInv).Sum(); }
         }
         public int SumQtySer
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtySer).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
         }
         public int SumQtyFal
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.QtyFal).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
         }
         #endregion
 
@@ -222,15 +243,15 @@ namespace EdlDRO
         }
         public int SurQtyInv
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyInv).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyInv).Sum(); }
         }
         public int SurQtySer
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtySer).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
         }
         public int SurQtyFal
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyFal).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
         }
         #endregion
 
@@ -243,14 +264,14 @@ namespace EdlDRO
         }
         public int SubQtySer
         {
-            get { return Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
+            get { return Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
         public string FlagSNT
         {
             get
             {
                 string retval = "";
-                int totser = Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum();
+                int totser = Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum();
                 int totinf = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.SNTInf).Select(x => x.Quantity).Sum();
                 int tottra = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.TransNum > 0).Select(x => x.Quantity).Sum();
                 if (totser > 0)

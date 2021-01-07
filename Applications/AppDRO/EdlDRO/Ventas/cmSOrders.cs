@@ -305,6 +305,7 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
                 RaisePropertyChanged("TotInv");
+                RaisePropertyChanged("IsNotRowReset");
             }
         }
 
@@ -382,6 +383,26 @@ namespace EdlDRO.Ventas
             get
             {
                 return ProductID.ToString();
+            }
+        }
+        #endregion
+
+        #region IsNotRowReset
+        public override bool IsNotRowReset
+        {
+            get
+            {
+                IsLocked = (QtyOrd > 0 & QtyOrd == QtyInv) ? true : false;
+                MsgLocked = IsLocked ? "EL PRODUCTO ESTA FINALIZADO, SE FACTURARON LAS UNIDADES REGISTRADAS" : "";
+                RaisePropertyChanged("MsgNotRowReset");
+                return QtyInv > 0 ? true : false;
+            }
+        }
+        public override string MsgNotRowReset
+        {
+            get
+            {
+                return IsNotRowReset ? "EL PRODUCTO TIENE UNIDADES FACTURADAS" : "";
             }
         }
         #endregion

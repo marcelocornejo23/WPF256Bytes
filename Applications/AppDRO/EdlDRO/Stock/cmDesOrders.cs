@@ -72,6 +72,7 @@ namespace EdlDRO
                 _qtydes = value;
                 RaisePropertyChanged("QtyDes");
                 RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("IsNotRowReset");
             }
         }
         public int QtyFal
@@ -130,6 +131,26 @@ namespace EdlDRO
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
                     BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+            }
+        }
+        #endregion
+
+        #region IsNotRowReset
+        public override bool IsNotRowReset
+        {
+            get
+            {
+                IsLocked = (QtyRet> 0 & QtyRet == QtyDes) ? true : false;
+                MsgLocked = IsLocked ? "EL PRODUCTO ESTA FINALIZADO, SE REGISTRARON LAS UNIDADES PENDIENTES" : "";
+                RaisePropertyChanged("MsgNotRowReset");
+                return QtyDes > 0 ? true : false;
+            }
+        }
+        public override string MsgNotRowReset
+        {
+            get
+            {
+                return IsNotRowReset ? "EL PRODUCTO TIENE UNIDADES EN DESTRUCCION" : "";
             }
         }
         #endregion
