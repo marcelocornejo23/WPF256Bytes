@@ -881,11 +881,14 @@ namespace EdlERP.General
             RaisePropertyChanged("SumAmountPay");
             RaisePropertyChanged("SumAmountSal");
             RaisePropertyChanged("SumAmountFin");
+            UpdLimCredDis();
         }
+        public virtual void UpdLimCredDis() { }
         private void Cheques_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumChecTTot");
             RaisePropertyChanged("QtyChecTTot");
+            UpdLimCredDis();
         }
         private void ImputacionMensual_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {

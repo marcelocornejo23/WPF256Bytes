@@ -28,6 +28,18 @@ namespace EdlERP.Deudores
             get { return _limcredinv; }
             set { _limcredinv = value; RaisePropertyChanged("LimCredInv"); }
         }
+
+        public override void UpdLimCredDis()
+        {
+            RaisePropertyChanged("LimCredDis");
+        }
+        public decimal LimCredDis
+        {
+            get
+            {
+                return LimCredInv - (SumAmountSal + SumChecTTot);
+            }
+        }
         public decimal LimCredVal
         {
             get { return _limcredval; }
