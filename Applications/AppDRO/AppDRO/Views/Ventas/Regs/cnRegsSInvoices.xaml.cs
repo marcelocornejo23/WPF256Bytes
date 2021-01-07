@@ -27,7 +27,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.Ventas.cmRegWorkOrder();
             EdlDRO.Ventas.cmRegWorkOrder def = new EdlDRO.Ventas.cmRegWorkOrder();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.InvLet = "C";
             def.InvPto = 2;

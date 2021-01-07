@@ -20,7 +20,7 @@ namespace AppWPF
         public cnCrudUserLevels()
         {
             EdlWPF.cmUserLevel def = new EdlWPF.cmUserLevel();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlWPF.cmUserLevel();
             _oBrl = new BrlWPF.brCrudUserLevels();

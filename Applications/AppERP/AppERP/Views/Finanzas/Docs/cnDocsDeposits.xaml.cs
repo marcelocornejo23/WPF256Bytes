@@ -28,7 +28,7 @@ namespace AppERP
         {
             _IsCnDocs = true;
             EdlERP.Finanzas.cmDocDeposits def = new EdlERP.Finanzas.cmDocDeposits();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocDeposits();
@@ -46,7 +46,7 @@ namespace AppERP
             EdlERP.Finanzas.cmDocDeposits def = new EdlERP.Finanzas.cmDocDeposits();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.DocLet = par.DocNums[0].DocLet;
                 def.DocPto = par.DocNums[0].DocPto;
                 def.DocNum = par.DocNums[0].DocNum;

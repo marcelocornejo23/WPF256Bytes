@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsCustomers()
         {
             EdlERP.rfCustomer def = new EdlERP.rfCustomer();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.rfCustomer();
             ReportTypes.Add(new Edl256.edReportType { Name = "CONDICIONES COMERCIALES", VerticalOrientation = false });

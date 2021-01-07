@@ -23,7 +23,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.Deudores.cmRegsNCClipper();
             EdlDRO.Deudores.cmRegsNCClipper def = new EdlDRO.Deudores.cmRegsNCClipper();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.ProcID = 2;
             def.DateIni = DateTime.ParseExact("20181101", "yyyyMMdd", null);

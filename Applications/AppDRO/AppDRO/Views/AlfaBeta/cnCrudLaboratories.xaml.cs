@@ -21,7 +21,7 @@ namespace AppDRO
         public cnCrudLaboratories()
         {
             EdlDRO.AlfaBeta.cmCrudLaboratory def = new EdlDRO.AlfaBeta.cmCrudLaboratory();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmCrudLaboratory();

@@ -91,28 +91,10 @@ namespace Wpf256
                 if (_oNewContext != null)
                     Wpf256.InpcHelper.CopyObject(_oNewContext, _oEntContext);
                 else
-                    Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                    Edl256.InpcHelper.ResetProperties(_oEntContext);
                 SetParameters();
                 Flag = true;
                 ItemDetailNew();
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
-            return Flag;
-        }
-        #endregion
-
-        #region ItemDuplicate
-        public override bool ItemDuplicate()
-        {
-            ClearFilesAttachments();
-            Boolean Flag = false;
-            try
-            {
-                Wpf256.InpcHelper.ResetProperty(_oEntContext, cntPrimaryKey);
-                Flag = true;
             }
             catch (Exception exCmd)
             {
@@ -156,7 +138,7 @@ namespace Wpf256
                 if (_oDefContext != null)
                     Wpf256.InpcHelper.CopyObject(_oDefContext, _oEntContext);
                 else
-                    Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                    Edl256.InpcHelper.ResetProperties(_oEntContext);
                 Flag = true;
             }
             catch (Exception exCmd)
@@ -174,7 +156,7 @@ namespace Wpf256
             Boolean Flag = false;
             if (_IsCnDocs)
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
             }
             else
             {
@@ -194,7 +176,7 @@ namespace Wpf256
             try
             {
                 if (Index > _oEntCollection.Count - 1)
-                    Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                    Edl256.InpcHelper.ResetProperties(_oEntContext);
                 else
                     Wpf256.InpcHelper.CopyObject(_oEntCollection[Index], _oEntContext);
                 Flag = true;
@@ -719,7 +701,7 @@ namespace Wpf256
                 if (_oBrl.DelData(_oEntContext, bcApplication._UserLog) != -1)
                 {
                     _oEntCollection.RemoveAt(Index);
-                    Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                    Edl256.InpcHelper.ResetProperties(_oEntContext);
                     _oEntCollection.Clear();
                     Flag = true;
                 }
@@ -909,6 +891,24 @@ namespace Wpf256
             }
         }
         #endregion
+
+        #region ItemDuplicate
+        public override bool ItemDuplicate()
+        {
+            ClearFilesAttachments();
+            Boolean Flag = false;
+            try
+            {
+                Edl256.InpcHelper.ResetProperty(_oEntContext, cntPrimaryKey);
+                Flag = true;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            return Flag;
+        }
+        #endregion
     }
     public class cnDocs : cnINPC
     {
@@ -936,6 +936,24 @@ namespace Wpf256
         {
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             UpdFilesAttachments(obj.DocID);
+        }
+        #endregion
+
+        #region ItemDuplicate
+        public override bool ItemDuplicate()
+        {
+            ClearFilesAttachments();
+            Boolean Flag = false;
+            try
+            {
+                Edl256.InpcHelper.ResetProperty(_oEntContext, cntPrimaryKey);
+                Flag = true;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            return Flag;
         }
         #endregion
 
@@ -1272,6 +1290,40 @@ namespace Wpf256
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             if (obj.Closed !=null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
             RetVal = obj.ValidLocked();
+            return RetVal;
+        }
+        #endregion
+
+        #region ValidEdit
+        public override string ValidEdit()
+        {
+            string RetVal = "";
+            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+            if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+            switch (obj.StdID)
+            {
+                case "A":
+                    RetVal = "El Comprobante se encuentra Anulado";
+                    break;
+                case "X":
+                    RetVal = "El Comprobante no se encuentra Pendiente";
+                    break;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region ValidDuplicate
+        public override string ValidDuplicate()
+        {
+            string RetVal = "";
+            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+            switch (obj.StdID)
+            {
+                case "Ax":
+                    RetVal = "El Comprobante se encuentra Anulado";
+                    break;
+            }
             return RetVal;
         }
         #endregion

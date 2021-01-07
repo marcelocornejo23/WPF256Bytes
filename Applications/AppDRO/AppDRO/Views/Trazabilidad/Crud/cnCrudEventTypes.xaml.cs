@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudEventTypes()
         {
             EdlDRO.cmEventType def = new EdlDRO.cmEventType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmEventType();
             _oBrl = new BrlDRO.brCrudEventTypes();

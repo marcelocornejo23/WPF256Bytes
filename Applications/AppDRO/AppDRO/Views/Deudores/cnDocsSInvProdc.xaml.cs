@@ -32,7 +32,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.Deudores.cmDocInvProd def = new EdlDRO.Deudores.cmDocInvProd();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Deudores.cmDocInvProd();
             _oBrl = new BrlDRO.Ventas.brDocsInvProds();

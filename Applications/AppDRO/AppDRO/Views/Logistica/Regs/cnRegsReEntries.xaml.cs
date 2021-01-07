@@ -24,7 +24,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.cmReEntries();
             EdlDRO.cmReEntries def = new EdlDRO.cmReEntries();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.CreDate = DateTime.Now;
             _oDefContext = def;
             Loaded += OnLoaded;

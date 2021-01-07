@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudSTemplates()
         {
             EdlDRO.cmTemplate def = new EdlDRO.cmTemplate();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmTemplate();

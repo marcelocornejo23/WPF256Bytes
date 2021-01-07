@@ -50,7 +50,7 @@ namespace AppWPF
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 btnBegin.IsEnabled = true;
                 UserID.IsEnabled = true;
                 UserGroupID.IsEnabled = false;

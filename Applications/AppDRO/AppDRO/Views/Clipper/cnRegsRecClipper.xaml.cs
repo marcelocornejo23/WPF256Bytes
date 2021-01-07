@@ -23,7 +23,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.Deudores.cmRegsREClipper();
             EdlDRO.Deudores.cmRegsREClipper def = new EdlDRO.Deudores.cmRegsREClipper();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.ProcID = 3;
             Loaded += OnLoaded;

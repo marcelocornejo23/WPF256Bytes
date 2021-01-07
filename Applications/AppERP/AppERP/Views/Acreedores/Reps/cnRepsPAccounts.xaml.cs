@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsPAccounts()
         {
             EdlERP.Acreedores.rfAccount def = new EdlERP.Acreedores.rfAccount();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Acreedores.rfAccount();
             ReportTypes.Add(new Edl256.edReportType { Name = "ACREEDORES PENDIENTE FECHA DE EMISION" });

@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsSttPProducts()
         {
             EdlERP.Deudores.rfInvoice def = new EdlERP.Deudores.rfInvoice();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.rfInvoice();
             ReportTypes.Add(new Edl256.edReportType { Name = "RESUMEN", VerticalOrientation = true });

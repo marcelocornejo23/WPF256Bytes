@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudServiceTypes()
         {
             EdlDRO.cmServiceType def = new EdlDRO.cmServiceType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmServiceType();
             _oBrl = new BrlDRO.brCrudServiceTypes();

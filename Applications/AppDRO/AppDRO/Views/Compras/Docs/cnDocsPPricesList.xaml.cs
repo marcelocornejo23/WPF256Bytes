@@ -35,7 +35,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.Compras.cmDocPPricesList def = new EdlDRO.Compras.cmDocPPricesList();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.TasIva = (decimal)21;
             def.DiscDrog = (decimal)31.03;
@@ -71,7 +71,7 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.Compras.cmDocPPricesList def = new EdlDRO.Compras.cmDocPPricesList();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.LabFilter = true;
                 _oNewContext = def;
             }

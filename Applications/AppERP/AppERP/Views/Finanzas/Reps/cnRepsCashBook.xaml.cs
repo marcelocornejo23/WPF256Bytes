@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsCashBook()
         {
             EdlERP.rfCashBook def = new EdlERP.rfCashBook();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.rfCashBook();
             ReportTypes.Add(new Edl256.edReportType { Name = "CAJAS RESUMEN" });

@@ -104,7 +104,7 @@ namespace Wpf256
                 bcChildWindow ucParentChildWindow = ControlsHelper.FindParentChildWindow(ucParentToolBar);
                 if (ucParentChildWindow != null)
                 {
-                    if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) || 
+                    if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) ||
                         (ucParentChildWindow._oPermission.IsEnabledI == false & ucParentChildWindow._oPermission.IsEnabledU == false))
                         btnVisibilitySave = Visibility.Collapsed;
                     if (!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit)
@@ -467,42 +467,61 @@ namespace Wpf256
                         SetBtnEnabled(cnChild.FormAction);
                         break;
                     case "tbDuplicate":
+                        string ValidDuplicate = "";
                         if (_CtrlsEnabled == true)
                             Msg = "Desea Grabar el Registro Actual y Duplicarlo";
                         else
-                            Msg = "Desea Duplicar este Registro";
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
                         {
-                            Flag = true;
-                            if (_CtrlsEnabled == true)
-                                Flag = cnChild.ItemSave(_ItemIndex);
-                            if (Flag)
+                            Msg = "Desea Duplicar este Registro";
+                            ValidDuplicate = cnChild.ValidDuplicate();
+                        }
+                        if (ValidDuplicate != "")
+                        {
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE DUPLICARSE", ValidDuplicate);
+                        }
+                        else
+                        {
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
                             {
-                                cnChild.FormAction = Wpf256.Forms.Action.Insert;
-                                _ItemCount++;
-                                _ItemIndex = _ItemCount - 1;
-                                Flag = cnChild.ItemDuplicate();
-                                cnChild.SetEdition(true);
-                                SetCtrEnabled(cnChild.FormAction, true);
-                                SetBtnEnabled(cnChild.FormAction);
+                                Flag = true;
+                                if (_CtrlsEnabled == true)
+                                    Flag = cnChild.ItemSave(_ItemIndex);
+                                if (Flag)
+                                {
+                                    cnChild.FormAction = Wpf256.Forms.Action.Insert;
+                                    _ItemCount++;
+                                    _ItemIndex = _ItemCount - 1;
+                                    Flag = cnChild.ItemDuplicate();
+                                    cnChild.SetEdition(true);
+                                    SetCtrEnabled(cnChild.FormAction, true);
+                                    SetBtnEnabled(cnChild.FormAction);
+                                }
                             }
                         }
                         break;
                     case "tbEdit":
-                        cnChild.FormAction = Wpf256.Forms.Action.Update;
-                        cnChild.GetParameters();
-                        cnChild.SetEdition(true);
-                        SetCtrEnabled(cnChild.FormAction, true);
-                        SetBtnEnabled(cnChild.FormAction);
-                        if (_ItemIndex != _ItemDetailHide)
+                        string ValidEdit = cnChild.ValidEdit();
+                        if (ValidEdit != "")
                         {
-                            cnChild.ItemDetailHide();
-                            _ItemDetailHide = _ItemIndex;
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE EDITARSE", ValidEdit);
                         }
-                        if (cnChild._UpdateTabDetail)
+                        else
                         {
-                            //actualiza las otras ventanas del formulario TabControls
-                            cnChild.ItemDetailShow();
+                            cnChild.FormAction = Wpf256.Forms.Action.Update;
+                            cnChild.GetParameters();
+                            cnChild.SetEdition(true);
+                            SetCtrEnabled(cnChild.FormAction, true);
+                            SetBtnEnabled(cnChild.FormAction);
+                            if (_ItemIndex != _ItemDetailHide)
+                            {
+                                cnChild.ItemDetailHide();
+                                _ItemDetailHide = _ItemIndex;
+                            }
+                            if (cnChild._UpdateTabDetail)
+                            {
+                                //actualiza las otras ventanas del formulario TabControls
+                                cnChild.ItemDetailShow();
+                            }
                         }
                         break;
                     case "tbDelete":

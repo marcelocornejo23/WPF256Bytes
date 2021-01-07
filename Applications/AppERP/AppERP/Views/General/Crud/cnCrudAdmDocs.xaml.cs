@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudAdmDocs()
         {
             EdlERP.cmAdmDoc def = new EdlERP.cmAdmDoc();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmAdmDoc();
             _oBrl = new BrlERP.brCrudAdmDocs();

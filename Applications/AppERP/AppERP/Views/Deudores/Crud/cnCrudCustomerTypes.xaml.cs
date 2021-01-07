@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudCustomerTypes()
         {
             EdlERP.cmCustomerType def = new EdlERP.cmCustomerType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmCustomerType();
             _oBrl = new BrlERP.brCrudCustomerTypes();

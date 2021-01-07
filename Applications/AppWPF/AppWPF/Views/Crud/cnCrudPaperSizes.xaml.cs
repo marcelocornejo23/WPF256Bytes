@@ -20,7 +20,7 @@ namespace AppWPF
         public cnCrudPaperSizes()
         {
             EdlWPF.cmPaperSize def = new EdlWPF.cmPaperSize();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlWPF.cmPaperSize();

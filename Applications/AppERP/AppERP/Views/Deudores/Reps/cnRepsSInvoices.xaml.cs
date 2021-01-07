@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsSInvoices()
         {
             EdlERP.Deudores.rfInvoice def = new EdlERP.Deudores.rfInvoice();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.rfInvoice();
             ReportTypes.Add(new Edl256.edReportType { Name = "FACTURACION DE VENTA", VerticalOrientation = true });

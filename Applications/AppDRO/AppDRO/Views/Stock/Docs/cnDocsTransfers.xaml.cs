@@ -24,7 +24,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.cmDocTransfers def = new EdlDRO.cmDocTransfers();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
 
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocTransfers();
@@ -46,7 +46,7 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocTransfers def = new EdlDRO.cmDocTransfers();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;

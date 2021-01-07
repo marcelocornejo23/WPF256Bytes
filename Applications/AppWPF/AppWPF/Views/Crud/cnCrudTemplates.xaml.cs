@@ -22,7 +22,7 @@ namespace AppWPF
         public cnCrudTemplates()
         {
             EdlWPF.cmCrudTemplate def = new EdlWPF.cmCrudTemplate();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
 

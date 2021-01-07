@@ -31,7 +31,7 @@ namespace AppDRO
 
             SntDRO.edParameter oParameters = SntDRO.brTransHelper.GetParameters();
             EdlDRO.Trazabilidad.rgTransmission def = new EdlDRO.Trazabilidad.rgTransmission();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.MaxTransmits = oParameters.SNTMaxTransmits;
             def.DateIni = oParameters.SNTDateIni;
             def.DateEnd = DateTime.Now;

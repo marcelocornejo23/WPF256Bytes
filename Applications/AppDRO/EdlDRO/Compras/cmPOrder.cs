@@ -473,6 +473,16 @@ namespace EdlDRO.Compras
             return retval;
         }
         #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (SumQtyIng > 0)
+                RetVal += "Existen Unidades Ingresadas";
+            return RetVal;
+        }
+        #endregion
     }
     #endregion
 }

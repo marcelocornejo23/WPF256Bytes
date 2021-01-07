@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudCheckPBook()
         {
             EdlERP.cmCheckPBook def = new EdlERP.cmCheckPBook();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmCheckPBook();
             _oBrl = new BrlERP.brCrudCheckPBook();

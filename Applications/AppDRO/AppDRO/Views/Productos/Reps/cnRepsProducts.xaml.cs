@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsProducts()
         {
             EdlDRO.rfProduct def = new EdlDRO.rfProduct();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfProduct();
             ReportTypes.Add(new Edl256.edReportType { Name = "PRODUCTOS" });

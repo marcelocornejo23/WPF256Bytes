@@ -21,7 +21,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.cmOrdSchedulingQueue();
             EdlDRO.cmOrdSchedulingQueue def = new EdlDRO.cmOrdSchedulingQueue();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

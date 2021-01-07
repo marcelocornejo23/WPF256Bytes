@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudAnmatDisposiciones()
         {
             EdlDRO.cmAnmatDisposiciones def = new EdlDRO.cmAnmatDisposiciones();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmAnmatDisposiciones();
             _oBrl = new BrlDRO.brCrudAnmatDisposiciones();

@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudSDevOrderTypes()
         {
             EdlDRO.Ventas.cmDevOrderType def = new EdlDRO.Ventas.cmDevOrderType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.Ventas.cmDevOrderType();

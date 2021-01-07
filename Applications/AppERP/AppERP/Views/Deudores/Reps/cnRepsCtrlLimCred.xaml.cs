@@ -24,7 +24,7 @@ namespace AppERP
         public cnRepsCtrlLimCred()
         {
             EdlERP.Deudores.rpLimCreDocs def = new EdlERP.Deudores.rpLimCreDocs();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.rpLimCreDocs();
             EdlERP.Deudores.rpLimCreDocs obj = (EdlERP.Deudores.rpLimCreDocs)_oEntContext;

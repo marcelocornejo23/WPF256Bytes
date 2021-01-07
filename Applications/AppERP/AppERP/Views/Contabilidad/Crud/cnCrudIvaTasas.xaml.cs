@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudIvaTasas()
         {
             EdlERP.cmIvaTasa def = new EdlERP.cmIvaTasa();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmIvaTasa();
             _oBrl = new BrlERP.brCrudIvaTasas();

@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudBatchs()
         {
             EdlDRO.cmBatch def = new EdlDRO.cmBatch();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmBatch();

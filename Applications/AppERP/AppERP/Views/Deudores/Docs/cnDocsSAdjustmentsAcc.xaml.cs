@@ -22,7 +22,7 @@ namespace AppERP
         {
             _IsCnDocs = true;
             EdlERP.Deudores.cmAdjustmentsAcc def = new EdlERP.Deudores.cmAdjustmentsAcc();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.cmAdjustmentsAcc();
             _oBrl = new BrlERP.Deudores.brDocsAdjustmentsAcc();
@@ -36,7 +36,7 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlERP.Deudores.cmAdjustmentsAcc def = new EdlERP.Deudores.cmAdjustmentsAcc();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 BrlERP.brParameters oBiz = new BrlERP.brParameters();
                 _oParameters = (EdlERP.enParameters)oBiz.GetParameters("0AV");
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;

@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsEntries()
         {
             EdlERP.rfEntry def = new EdlERP.rfEntry();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.rfEntry();
             ReportTypes.Add(new Edl256.edReportType { Name = "CONTABILIDAD RESUMEN SUBDIARIO" });

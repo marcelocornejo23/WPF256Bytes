@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsPPayments()
         {
             EdlERP.Acreedores.rfPayment def = new EdlERP.Acreedores.rfPayment();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Acreedores.rfPayment();
             ReportTypes.Add(new Edl256.edReportType { Name = "PAGOS REGISTRADOS" });

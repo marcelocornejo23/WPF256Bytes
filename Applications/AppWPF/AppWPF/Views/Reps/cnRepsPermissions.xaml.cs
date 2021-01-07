@@ -23,7 +23,7 @@ namespace AppWPF
         public cnRepsPermissions()
         {
             EdlWPF.rfPermission def = new EdlWPF.rfPermission();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlWPF.rfPermission();
             ReportTypes.Add(new Edl256.edReportType { Name = "PERMISOS DE USUARIOS", VerticalOrientation = false });

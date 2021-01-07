@@ -27,7 +27,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Ventas.cmDocTender();
             _oBrl = new BrlDRO.Ventas.brDocsTenders();
@@ -44,7 +44,7 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
                 def.Priority = 3;
                 def.DecPrice = 3;

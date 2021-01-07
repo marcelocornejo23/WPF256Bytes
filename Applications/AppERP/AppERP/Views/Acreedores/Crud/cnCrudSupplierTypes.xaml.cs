@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudSupplierTypes()
         {
             EdlERP.cmSupplierType def = new EdlERP.cmSupplierType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmSupplierType();
             _oBrl = new BrlERP.brCrudSupplierTypes();

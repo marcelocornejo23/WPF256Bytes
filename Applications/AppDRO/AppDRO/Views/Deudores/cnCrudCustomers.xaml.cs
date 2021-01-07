@@ -29,7 +29,7 @@ namespace AppDRO
         {
             _UpdateTabDetail = true;
             EdlDRO.cmCrudCustomer def = new EdlDRO.cmCrudCustomer();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.OwnChecks = true;
             def.InvProd = true;

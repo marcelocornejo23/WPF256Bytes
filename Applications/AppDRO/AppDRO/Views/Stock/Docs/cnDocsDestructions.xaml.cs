@@ -23,7 +23,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.cmDocDestruction def = new EdlDRO.cmDocDestruction();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
 
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocDestruction();
@@ -45,7 +45,7 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocDestruction def = new EdlDRO.cmDocDestruction();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;

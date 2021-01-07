@@ -30,7 +30,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.Trazabilidad.rgTransacErr();
             EdlDRO.Trazabilidad.rgTransacErr def = new EdlDRO.Trazabilidad.rgTransacErr();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

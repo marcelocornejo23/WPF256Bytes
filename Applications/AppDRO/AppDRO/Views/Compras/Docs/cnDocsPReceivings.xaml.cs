@@ -25,7 +25,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Compras.cmDocReceiving();
             _oBrl = new BrlDRO.Compras.brDocsReceivings();
@@ -47,7 +47,7 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.Compras.cmDocReceiving def = new EdlDRO.Compras.cmDocReceiving();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.EventTypeID = 2;
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;

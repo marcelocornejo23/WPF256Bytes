@@ -1105,13 +1105,13 @@ namespace Wpf256.CustomControls
                     if (Text == "")
                     {
                         Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
-                        InpcHelper.ResetProperty((Edl256.cmBaseINPC)this.DataContext, myBinding.Path.Path);
+                        Edl256.InpcHelper.ResetProperty((Edl256.cmBaseINPC)this.DataContext, myBinding.Path.Path);
                         if (cboParentName != "")
                         {
                             string[] list = cboParentName.Split(',');
                             for (int i = 0; i < list.Length; i++)
                             {
-                                InpcHelper.ResetProperty((Edl256.cmBaseINPC)this.DataContext, list[i]);
+                                Edl256.InpcHelper.ResetProperty((Edl256.cmBaseINPC)this.DataContext, list[i]);
                             }
                         }
                         if (_oItems.Count > cboMaxItemsCollection || !cboIsPreLoaded)

@@ -24,7 +24,7 @@ namespace AppERP
         public cnRepsSInvDocs()
         {
             EdlERP.Deudores.rdInvoice def = new EdlERP.Deudores.rdInvoice();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.rdInvoice();
             EdlERP.Deudores.rdInvoice obj = (EdlERP.Deudores.rdInvoice)_oEntContext;

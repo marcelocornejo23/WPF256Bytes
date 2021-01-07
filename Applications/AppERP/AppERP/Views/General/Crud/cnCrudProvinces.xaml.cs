@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudProvinces()
         {
             EdlERP.cmProvince def = new EdlERP.cmProvince();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmProvince();
             _oBrl = new BrlERP.brCrudProvinces();

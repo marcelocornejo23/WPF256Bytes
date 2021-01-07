@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsChecks()
         {
             EdlERP.rfCheck def = new EdlERP.rfCheck();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.rfCheck();
             ReportTypes.Add(new Edl256.edReportType { Name = "CHEQUES EN CARTERA" });

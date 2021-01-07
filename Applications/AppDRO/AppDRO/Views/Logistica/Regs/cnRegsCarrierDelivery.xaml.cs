@@ -25,7 +25,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.cmCarrierDelivery();
             EdlDRO.cmCarrierDelivery def = new EdlDRO.cmCarrierDelivery();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.SearchType = 1;
             _oDefContext = def;
             Loaded += OnLoaded;

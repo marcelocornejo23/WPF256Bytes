@@ -45,9 +45,9 @@ namespace Wpf256
             if (_oEntContext != null)
             {
                 if (_oDefContext != null)
-                    Wpf256.InpcHelper.CopyObject(_oDefContext, _oEntContext);
+                    Edl256.InpcHelper.CopyObject(_oDefContext, _oEntContext);
                 else
-                    Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                    Edl256.InpcHelper.ResetProperties(_oEntContext);
             }
             ucParent.btnEnabled(ucParent.btnInitEnabled);
         }

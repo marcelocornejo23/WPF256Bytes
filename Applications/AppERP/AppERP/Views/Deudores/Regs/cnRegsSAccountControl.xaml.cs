@@ -69,7 +69,7 @@ namespace AppERP
             try
             {
                 btnBegin.IsEnabled = false;
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 EdlERP.Deudores.cmAccountControl obj = (EdlERP.Deudores.cmAccountControl)_oEntContext;
                 obj.DateEnd = DateTime.Now;
                 obj.DateIni = Edl256.Helper.FirstDayOfMonth(obj.DateEnd.AddMonths(-11));

@@ -43,7 +43,7 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 UserGroupID.IsEnabled = true;
                 SUserGroupID.IsEnabled = true;
                 UserProfileID.IsEnabled = true;

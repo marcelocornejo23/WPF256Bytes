@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudUnitsOfMeasurement()
         {
             EdlDRO.AlfaBeta.cmUnitOfMeasurement def = new EdlDRO.AlfaBeta.cmUnitOfMeasurement();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmUnitOfMeasurement();
             _oBrl = new BrlDRO.AlfaBeta.brCrudUnitsOfMeasurement();

@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudCurrencies()
         {
             EdlERP.cmCurrencies def = new EdlERP.cmCurrencies();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmCurrencies();
             _oBrl = new BrlERP.brCrudCurrencies();

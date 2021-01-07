@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsSttSInvoices()
         {
             EdlERP.Estadisticas.rfDeudores def = new EdlERP.Estadisticas.rfDeudores();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Estadisticas.rfDeudores();
             ReportTypes.Add(new Edl256.edReportType { Name = "RESUMEN", VerticalOrientation = true });

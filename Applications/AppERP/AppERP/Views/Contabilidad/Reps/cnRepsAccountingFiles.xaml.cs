@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsAccountingFiles()
         {
             EdlERP.Contabilidad.rpAppFiles def = new EdlERP.Contabilidad.rpAppFiles();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Contabilidad.rpAppFiles();
             ReportTypes.Add(new Edl256.edReportType { Name = "ARCHIVOS PERCEPCIONES IB ACTIVO", VerticalOrientation = true });

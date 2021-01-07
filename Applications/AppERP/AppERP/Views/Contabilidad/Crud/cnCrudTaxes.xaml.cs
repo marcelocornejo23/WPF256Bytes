@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudTaxes()
         {
             EdlERP.cmTaxes def = new EdlERP.cmTaxes();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmTaxes();
             _oBrl = new BrlERP.brCrudTaxes();

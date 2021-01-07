@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudSizeTypes()
         {
             EdlDRO.AlfaBeta.cmSizeType def = new EdlDRO.AlfaBeta.cmSizeType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmSizeType();
             _oBrl = new BrlDRO.AlfaBeta.brCrudSizeTypes();

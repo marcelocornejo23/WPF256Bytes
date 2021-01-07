@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsIva()
         {
             Edl256.cmReps def = new Edl256.cmReps();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new Edl256.cmReps();
             ReportTypes.Add(new Edl256.edReportType { Name = "LIBRO DE IVA VENTAS", VerticalOrientation = false });

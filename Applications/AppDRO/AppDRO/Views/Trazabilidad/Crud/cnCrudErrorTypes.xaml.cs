@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudErrorTypes()
         {
             EdlDRO.cmErrorType def = new EdlDRO.cmErrorType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmErrorType();
             _oBrl = new BrlDRO.brCrudErrorTypes();

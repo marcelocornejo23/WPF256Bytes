@@ -24,7 +24,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.cmDocLosses def = new EdlDRO.cmDocLosses();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
 
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocLosses();
@@ -46,7 +46,7 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocLosses def = new EdlDRO.cmDocLosses();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.EventTypeID = 9;
                 def.StockID = 1;
                 def.DocDate = DateTime.Now;

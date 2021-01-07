@@ -21,7 +21,7 @@ namespace AppERP
         public cnCrudStdCauses()
         {
             EdlERP.cmCrudStdCause def = new EdlERP.cmCrudStdCause();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmCrudStdCause();
             _oBrl = new BrlERP.brCrudStdCauses();

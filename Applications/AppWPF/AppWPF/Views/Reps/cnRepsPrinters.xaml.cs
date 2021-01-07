@@ -22,7 +22,7 @@ namespace AppWPF
         public cnRepsPrinters()
         {
             EdlWPF.rfUser def = new EdlWPF.rfUser();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlWPF.rfUser();
             ReportTypes.Add(new Edl256.edReportType { Name = "IMPRESORAS", VerticalOrientation = false });

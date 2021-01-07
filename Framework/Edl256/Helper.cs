@@ -644,12 +644,12 @@ namespace Edl256
         #endregion
 
         #region ResetProperties
-        public static void ResetProperties(INotifyPropertyChanged obj)
+        public static void ResetProperties(INotifyPropertyChanged obj, string Attribute = "NotReset")
         {
             Type type = obj.GetType();
 
             Edl256.cmBaseINPC obl = (Edl256.cmBaseINPC)obj;
-            if (obl != null) obl.ResetList();
+            if (obl != null) obl.ResetList(Attribute);
 
             PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
                 BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
@@ -662,7 +662,7 @@ namespace Edl256
                 foreach (object attr in attrs)
                 {
                     Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
-                    if (helpAttr != null && helpAttr.HelpText == "NotReset")
+                    if (helpAttr != null && helpAttr.HelpText == Attribute)
                     {
                         NotReset = true;
                         break;

@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudDosageForms()
         {
             EdlDRO.AlfaBeta.cmDosageForm def = new EdlDRO.AlfaBeta.cmDosageForm();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oDefContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmDosageForm();

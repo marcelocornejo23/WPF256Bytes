@@ -24,7 +24,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.cmDocDesOrders def = new EdlDRO.cmDocDesOrders();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocDesOrders();
             _oBrl = new BrlDRO.brDocsDesOrders();
@@ -46,7 +46,7 @@ namespace AppDRO
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.cmDocDesOrders def = new EdlDRO.cmDocDesOrders();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
                 def.WarehID = 12;
                 def.DocDate = DateTime.Now;

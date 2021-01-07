@@ -21,7 +21,7 @@ namespace AppDRO
         public cnCrudPPriceList()
         {
             EdlDRO.cmCrudPPriceList def = new EdlDRO.cmCrudPPriceList();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmCrudPPriceList();

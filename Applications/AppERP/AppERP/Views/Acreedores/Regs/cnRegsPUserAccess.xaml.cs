@@ -50,7 +50,7 @@ namespace AppERP
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 UserID.IsEnabled = true;
                 SUserID.IsEnabled = true;
                 IsCustom.IsEnabled = false;

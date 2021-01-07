@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsSttSProducts()
         {
             EdlDRO.Estadisticas.rfSProducts def = new EdlDRO.Estadisticas.rfSProducts();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Estadisticas.rfSProducts();
             ReportTypes.Add(new Edl256.edReportType { Name = "RESUMEN", VerticalOrientation = true });

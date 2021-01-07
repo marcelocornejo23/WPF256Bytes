@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudUnitTypes()
         {
             EdlDRO.AlfaBeta.cmUnitType def = new EdlDRO.AlfaBeta.cmUnitType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmUnitType();
             _oBrl = new BrlDRO.AlfaBeta.brCrudUnitTypes();

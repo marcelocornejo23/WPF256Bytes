@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudConservationTemps()
         {
             EdlDRO.cmConservationTemp def = new EdlDRO.cmConservationTemp();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmConservationTemp();
             _oBrl = new BrlDRO.brCrudConservationTemps();

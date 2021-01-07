@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudMultiDrugs()
         {
             EdlDRO.AlfaBeta.cmMultiDrug def = new EdlDRO.AlfaBeta.cmMultiDrug();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmMultiDrug();

@@ -28,7 +28,7 @@ namespace AppERP
         {
             _IsCnDocs = true;
             EdlERP.Acreedores.cmDocInvDocs def = new EdlERP.Acreedores.cmDocInvDocs();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Acreedores.cmDocInvDocs();
             _oBrl = new BrlERP.Acreedores.brDocsInvDes();
@@ -48,7 +48,7 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlERP.Acreedores.cmDocInvDocs def = new EdlERP.Acreedores.cmDocInvDocs();
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.DocLet = bcApplication.IvaID == 1 ? "A" : "C";
                 def.Doc = "FC";
                 def.DueDate = DateTime.Now;

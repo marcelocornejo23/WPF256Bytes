@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudPFacTypes()
         {
             EdlDRO.Acreedores.cdFacType def = new EdlDRO.Acreedores.cdFacType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.StockID = 1;
             def.TemplateID = 1;

@@ -22,7 +22,7 @@ namespace AppDRO
         {
             _oEntContext = new EdlDRO.Compras.cmRegsPricesBase();
             EdlDRO.Compras.cmRegsPricesBase def = new EdlDRO.Compras.cmRegsPricesBase();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

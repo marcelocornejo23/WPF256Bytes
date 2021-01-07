@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudAccounts()
         {
             EdlERP.cmAccount def = new EdlERP.cmAccount();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.Entries = true;
             _oNewContext = def;

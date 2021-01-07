@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsBankBook()
         {
             EdlERP.rfBankBook def = new EdlERP.rfBankBook();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.rfBankBook();
             ReportTypes.Add(new Edl256.edReportType { Name = "CUENTAS BANCARIAS RESUMEN" });

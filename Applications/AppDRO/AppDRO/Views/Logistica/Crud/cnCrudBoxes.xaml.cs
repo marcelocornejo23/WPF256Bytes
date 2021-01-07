@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudBoxes()
         {
             EdlDRO.cmBox def = new EdlDRO.cmBox();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmBox();

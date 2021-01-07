@@ -27,7 +27,7 @@ namespace AppERP
         public cnProcAccountingFiles()
         {
             EdlERP.Contabilidad.cmAppFile def = new EdlERP.Contabilidad.cmAppFile();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.DateIni = DateTime.Now;
             def.DateEnd = DateTime.Now;

@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudGciasRegimenes()
         {
             EdlERP.cmGciasRegimen def = new EdlERP.cmGciasRegimen();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmGciasRegimen();
             _oBrl = new BrlERP.brCrudGciasRegimenes();

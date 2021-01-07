@@ -42,7 +42,7 @@ namespace AppERP
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 EdlERP.Acreedores.cmAccountManagement obj = (EdlERP.Acreedores.cmAccountManagement)_oEntContext;
                 obj.DateIni = new DateTime(2001, 01, 01);
                 obj.DateEnd = DateTime.Now;

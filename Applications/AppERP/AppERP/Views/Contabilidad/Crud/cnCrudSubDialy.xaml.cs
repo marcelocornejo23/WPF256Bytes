@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudSubDialy()
         {
             EdlERP.cmSubDialy def = new EdlERP.cmSubDialy();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.EntryNo = 1;
             _oNewContext = def;
             _oEntContext = new EdlERP.cmSubDialy();

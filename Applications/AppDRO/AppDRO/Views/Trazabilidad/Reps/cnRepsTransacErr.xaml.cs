@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsTransacErr()
         {
             EdlDRO.Trazabilidad.rfTransacInf def = new EdlDRO.Trazabilidad.rfTransacInf();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Trazabilidad.rfTransacInf();
             EdlDRO.Trazabilidad.rfTransacInf obj = (EdlDRO.Trazabilidad.rfTransacInf)_oEntContext;

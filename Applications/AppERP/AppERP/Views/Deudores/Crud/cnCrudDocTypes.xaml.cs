@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudDocTypes()
         {
             EdlERP.cmDocType def = new EdlERP.cmDocType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmDocType();
             _oBrl = new BrlERP.brCrudDocTypes();

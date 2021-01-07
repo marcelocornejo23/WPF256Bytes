@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudControlTypes()
         {
             EdlDRO.AlfaBeta.cmControlType def = new EdlDRO.AlfaBeta.cmControlType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmControlType();
             _oBrl = new BrlDRO.AlfaBeta.brCrudControlTypes();

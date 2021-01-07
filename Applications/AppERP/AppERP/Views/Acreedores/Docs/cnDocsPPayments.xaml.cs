@@ -30,7 +30,7 @@ namespace AppERP
             _IsCnDocs = true;
             _IsPrintOtherDocs = true;
             EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlERP.Acreedores.cmDocPayments();
@@ -49,7 +49,7 @@ namespace AppERP
             EdlERP.Acreedores.cmDocPayments def = new EdlERP.Acreedores.cmDocPayments();
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.DocLet = par.DocNums[0].DocLet;
                 def.DocPto = par.DocNums[0].DocPto;
                 def.DocNum = par.DocNums[0].DocNum;

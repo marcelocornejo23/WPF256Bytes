@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudAgentTypes()
         {
             EdlDRO.cmAgentType def = new EdlDRO.cmAgentType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmAgentType();
             _oBrl = new BrlDRO.brCrudAgentTypes();

@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudSalesPersons()
         {
             EdlERP.cmSalesPerson def = new EdlERP.cmSalesPerson();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlERP.cmSalesPerson();

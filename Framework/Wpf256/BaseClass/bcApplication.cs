@@ -99,7 +99,7 @@ namespace Wpf256
                     Binding myBinding = BindingOperations.GetBinding(txt, TextBox.TextProperty);
                     if (myBinding != null)
                     {
-                        InpcHelper.ResetProperty((Edl256.cmBaseINPC)txt.DataContext, myBinding.Path.Path);
+                        Edl256.InpcHelper.ResetProperty((Edl256.cmBaseINPC)txt.DataContext, myBinding.Path.Path);
                     }
                 }
             }

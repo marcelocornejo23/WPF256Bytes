@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudEventGroups()
         {
             EdlDRO.cmEventGroup def = new EdlDRO.cmEventGroup();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmEventGroup();
             _oBrl = new BrlDRO.brCrudEventGroups();

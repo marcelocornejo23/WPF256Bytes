@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsStockExps()
         {
             EdlDRO.rfStockExp def = new EdlDRO.rfStockExp();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfStockExp();
             ReportTypes.Add(new Edl256.edReportType { Name = "VENCIMIENTO POR PRODUCTOS" });

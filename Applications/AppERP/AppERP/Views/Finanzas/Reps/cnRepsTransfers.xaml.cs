@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsTransfers()
         {
             EdlERP.rfTransfer def = new EdlERP.rfTransfer();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.rfTransfer();
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSFERENCIAS RECIBIDAS PENDIENTES" });

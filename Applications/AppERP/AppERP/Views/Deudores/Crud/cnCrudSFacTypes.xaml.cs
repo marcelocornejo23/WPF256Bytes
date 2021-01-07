@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudSFacTypes()
         {
             EdlERP.Deudores.cmFacType def = new EdlERP.Deudores.cmFacType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmFacType();

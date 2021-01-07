@@ -20,7 +20,7 @@ namespace AppWPF
         public cnCrudUserProfiles()
         {
             EdlWPF.cmUserProfile def = new EdlWPF.cmUserProfile();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlWPF.cmUserProfile();
             _oBrl = new BrlWPF.brCrudUserProfiles();

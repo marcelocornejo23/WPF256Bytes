@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudCosts()
         {
             EdlDRO.cmCost def = new EdlDRO.cmCost();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmCost();

@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudSaleTypes()
         {
             EdlDRO.AlfaBeta.cmSaleType def = new EdlDRO.AlfaBeta.cmSaleType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.AlfaBeta.cmSaleType();
             _oBrl = new BrlDRO.AlfaBeta.brCrudSaleTypes();

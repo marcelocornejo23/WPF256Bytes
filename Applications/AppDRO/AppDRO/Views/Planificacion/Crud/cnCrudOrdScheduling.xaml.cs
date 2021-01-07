@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudOrdScheduling()
         {
             EdlDRO.cmOrdScheduling def = new EdlDRO.cmOrdScheduling();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmOrdScheduling();

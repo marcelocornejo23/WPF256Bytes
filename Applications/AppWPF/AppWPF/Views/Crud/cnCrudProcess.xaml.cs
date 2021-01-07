@@ -20,7 +20,7 @@ namespace AppWPF
         public cnCrudProcess()
         {
             EdlWPF.cmProces def = new EdlWPF.cmProces();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlWPF.cmProces();
             _oBrl = new BrlWPF.brCrudProcess();

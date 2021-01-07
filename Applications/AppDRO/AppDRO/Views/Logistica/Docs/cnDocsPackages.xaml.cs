@@ -26,7 +26,7 @@ namespace AppDRO
         {
             _IsCnDocs = true;
             EdlDRO.cmDocPackage def = new EdlDRO.cmDocPackage();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.ShipTypeID = 5;
             _oDefContext = def;
             _oNewContext = def;

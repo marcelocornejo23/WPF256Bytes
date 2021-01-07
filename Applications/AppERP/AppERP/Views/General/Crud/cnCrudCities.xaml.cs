@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudCities()
         {
             EdlERP.cmCities def = new EdlERP.cmCities();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlERP.cmCities();

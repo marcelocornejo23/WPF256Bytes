@@ -23,7 +23,7 @@ namespace AppERP
         public cnRepsCtrlNumsInv()
         {
             EdlERP.Deudores.rpCtrlNumsInv def = new EdlERP.Deudores.rpCtrlNumsInv();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.rpCtrlNumsInv();
             EdlERP.Deudores.rpCtrlNumsInv obj = (EdlERP.Deudores.rpCtrlNumsInv)_oEntContext;

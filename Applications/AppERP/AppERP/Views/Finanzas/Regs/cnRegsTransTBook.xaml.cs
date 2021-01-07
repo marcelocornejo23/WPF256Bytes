@@ -41,7 +41,7 @@ namespace AppERP
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 EdlERP.rgTransTBook obj = (EdlERP.rgTransTBook)_oEntContext;
                 obj.DateEnd = DateTime.Now;
                 BankID.IsEnabled = true;

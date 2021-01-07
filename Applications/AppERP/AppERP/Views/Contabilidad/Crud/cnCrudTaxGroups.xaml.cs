@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudTaxGroups()
         {
             EdlERP.cmTaxGroup def = new EdlERP.cmTaxGroup();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmTaxGroup();
             _oBrl = new BrlERP.brCrudTaxGroups();

@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudBankAccountTypes()
         {
             EdlERP.cmBankAccountType def = new EdlERP.cmBankAccountType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmBankAccountType();
             _oBrl = new BrlERP.brCrudBankAccountTypes();

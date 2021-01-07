@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsAgents()
         {
             EdlDRO.rfAgent def = new EdlDRO.rfAgent();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfAgent();
             ReportTypes.Add(new Edl256.edReportType { Name = "AGENTES SANITARIOS"});

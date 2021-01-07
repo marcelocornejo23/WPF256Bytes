@@ -130,6 +130,7 @@ namespace Edl256
         /// Este metodo se usara para limpiar las colecciones de una entidad.
         /// </summary>
         public virtual void ResetList() { }
+        public virtual void ResetList(string Attribute = "") { }
 
         /// <summary>
         /// Se utilizara para remover items considerados invalidos.
@@ -497,6 +498,7 @@ namespace Edl256
         }
         #endregion
         public virtual string ValidLocked() { return ""; }
+
     }
     #endregion
 

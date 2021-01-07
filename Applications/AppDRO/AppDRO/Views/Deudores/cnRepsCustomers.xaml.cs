@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsCustomers()
         {
             EdlDRO.rfCustomer def = new EdlDRO.rfCustomer();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfCustomer();
             ReportTypes.Add(new Edl256.edReportType { Name = "CONDICIONES COMERCIALES", VerticalOrientation = false });

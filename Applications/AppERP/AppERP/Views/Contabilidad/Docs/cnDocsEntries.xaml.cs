@@ -22,7 +22,7 @@ namespace AppERP
         {
             _IsCnDocs = true;
             EdlERP.cmDocEntries def = new EdlERP.cmDocEntries();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmDocEntries();
             _oBrl = new BrlERP.brDocsEntries();
@@ -35,7 +35,7 @@ namespace AppERP
         public override void GetParameters()
         {
             EdlERP.cmDocEntries def = new EdlERP.cmDocEntries();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.EntDate = DateTime.Now;
             _oNewContext = def;
         }

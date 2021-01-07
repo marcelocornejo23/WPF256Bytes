@@ -23,7 +23,7 @@ namespace AppWPF
         public cnCrudUsers()
         {
             EdlWPF.cmUser def = new EdlWPF.cmUser();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.FormZoom = 100;
             _oNewContext = def;

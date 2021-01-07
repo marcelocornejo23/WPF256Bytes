@@ -27,7 +27,7 @@ namespace AppERP
         {
             _UpdateTabDetail = true;
             EdlERP.cmCrudCustomer def = new EdlERP.cmCrudCustomer();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.OwnChecks = true;
             _oNewContext = def;

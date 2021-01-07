@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudIngBrutosTypes()
         {
             EdlERP.cmIngBrutosType def = new EdlERP.cmIngBrutosType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmIngBrutosType();
             _oBrl = new BrlERP.brCrudIngBrutosTypes();

@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsStockProducts()
         {
             EdlDRO.rfStockProduct def = new EdlDRO.rfStockProduct();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfStockProduct();
             ReportTypes.Add(new Edl256.edReportType { Name = "UNIDADES EN STOCK" });

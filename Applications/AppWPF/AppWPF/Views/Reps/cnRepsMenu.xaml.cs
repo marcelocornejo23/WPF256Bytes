@@ -22,7 +22,7 @@ namespace AppWPF
         public cnRepsMenu()
         {
             EdlWPF.rfMenu def = new EdlWPF.rfMenu();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlWPF.rfMenu();
             ReportTypes.Add(new Edl256.edReportType { Name = "MENU DEL SISTEMA", VerticalOrientation = false });

@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudHolidays()
         {
             EdlERP.cmHoliday def = new EdlERP.cmHoliday();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Bank = true;
             def.Logistic = true;
             _oNewContext = def;

@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsReEntries()
         {
             EdlDRO.rfDispatch def = new EdlDRO.rfDispatch();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfDispatch();
             ReportTypes.Add(new Edl256.edReportType { Name = "REINGRESOS REGISTRADOS" });

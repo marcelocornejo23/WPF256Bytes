@@ -41,7 +41,7 @@ namespace AppWPF
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 dtgParent.CanUserAddRows = false;
                 btnBegin.IsEnabled = true;
             }

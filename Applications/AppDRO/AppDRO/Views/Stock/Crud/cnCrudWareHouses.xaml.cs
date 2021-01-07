@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudWarehouses()
         {
             EdlDRO.cmWarehouses def = new EdlDRO.cmWarehouses();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmWarehouses();
             _oBrl = new BrlDRO.brCrudWarehouses();

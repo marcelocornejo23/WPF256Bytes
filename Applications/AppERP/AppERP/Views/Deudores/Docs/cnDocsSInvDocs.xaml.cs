@@ -30,7 +30,7 @@ namespace AppERP
         {
             _IsCnDocs = true;
             EdlERP.Deudores.cmDocInvDocs def = new EdlERP.Deudores.cmDocInvDocs();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocInvDocs();
             _oBrl = new BrlERP.Deudores.brDocsInvDocs();
@@ -53,7 +53,7 @@ namespace AppERP
             def.DocTypeID = 0;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                Wpf256.InpcHelper.ResetProperties(def);
+                Edl256.InpcHelper.ResetProperties(def);
                 def.IvaTaxID = par.IvaTaxIDSal;
                 def.Doc = "FC";
                 def.DocDate = DateTime.Now;

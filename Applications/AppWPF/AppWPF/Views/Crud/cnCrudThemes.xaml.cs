@@ -20,7 +20,7 @@ namespace AppWPF
         public cnCrudThemes()
         {
             EdlWPF.cmTheme def = new EdlWPF.cmTheme();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlWPF.cmTheme();
             _oBrl = new BrlWPF.brCrudThemes();

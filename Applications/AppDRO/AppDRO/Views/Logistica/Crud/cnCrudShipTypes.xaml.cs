@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudShipTypes()
         {
             EdlDRO.cmShipType def = new EdlDRO.cmShipType();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmShipType();
             _oBrl = new BrlDRO.brCrudShipTypes();

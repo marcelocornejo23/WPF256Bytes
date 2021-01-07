@@ -25,7 +25,7 @@ namespace AppERP
         {
             _oEntContext = new EdlERP.cmRegEntries();
             EdlERP.cmRegEntries def = new EdlERP.cmRegEntries();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             //def.SubDiaID = 3;
             def.DateIni = DateTime.Now;

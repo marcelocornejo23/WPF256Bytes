@@ -11,129 +11,129 @@ namespace Wpf256
 {
     public class InpcHelper
     {
-        #region ResetProperty
-        public static void ResetProperty(INotifyPropertyChanged obj, string PropertyName)
-        {
-            if (obj != null)
-            {
-                Type type = obj.GetType();
-                PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
-                    BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
-                foreach (PropertyInfo item in properties)
-                {
-                    if (item.Name.ToLower() == PropertyName.ToLower())
-                    {
-                        // se utiliza para salterar campos que no deben resetearse
-                        // se setean y son readonly ej: DocTyp en cmDocs
-                        bool NotReset = false;
-                        object[] attrs = item.GetCustomAttributes(true);
-                        foreach (object attr in attrs)
-                        {
-                            Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
-                            if (helpAttr != null && helpAttr.HelpText == "NotReset")
-                            {
-                                NotReset = true;
-                                break;
-                            }
-                        }
-                        ///////////////////////////////////////////////////////
-                        if (!NotReset)
-                        {
-                            switch (item.PropertyType.FullName)
-                            {
-                                case "System.String":
-                                    item.SetValue(obj, "");
-                                    break;
-                                case "System.Boolean":
-                                    item.SetValue(obj, false);
-                                    break;
-                                case "System.Decimal":
-                                    item.SetValue(obj, (decimal)0);
-                                    break;
-                                case "System.Int16":
-                                    item.SetValue(obj, 0);
-                                    break;
-                                case "System.Int32":
-                                    item.SetValue(obj, 0);
-                                    break;
-                                case "System.Int64":
-                                    item.SetValue(obj, 0);
-                                    break;
-                                case "System.DateTime":
-                                    item.SetValue(obj, new DateTime(2001, 01, 01));
-                                    break;
-                                default:
-                                    item.SetValue(obj, null);
-                                    break;
-                            }
-                        }
-                        break;
-                    }
-                }
-            }
-        }
-        #endregion
+        //#region ResetProperty
+        //public static void ResetProperty(INotifyPropertyChanged obj, string PropertyName)
+        //{
+        //    if (obj != null)
+        //    {
+        //        Type type = obj.GetType();
+        //        PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+        //            BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+        //        foreach (PropertyInfo item in properties)
+        //        {
+        //            if (item.Name.ToLower() == PropertyName.ToLower())
+        //            {
+        //                // se utiliza para salterar campos que no deben resetearse
+        //                // se setean y son readonly ej: DocTyp en cmDocs
+        //                bool NotReset = false;
+        //                object[] attrs = item.GetCustomAttributes(true);
+        //                foreach (object attr in attrs)
+        //                {
+        //                    Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
+        //                    if (helpAttr != null && helpAttr.HelpText == "NotReset")
+        //                    {
+        //                        NotReset = true;
+        //                        break;
+        //                    }
+        //                }
+        //                ///////////////////////////////////////////////////////
+        //                if (!NotReset)
+        //                {
+        //                    switch (item.PropertyType.FullName)
+        //                    {
+        //                        case "System.String":
+        //                            item.SetValue(obj, "");
+        //                            break;
+        //                        case "System.Boolean":
+        //                            item.SetValue(obj, false);
+        //                            break;
+        //                        case "System.Decimal":
+        //                            item.SetValue(obj, (decimal)0);
+        //                            break;
+        //                        case "System.Int16":
+        //                            item.SetValue(obj, 0);
+        //                            break;
+        //                        case "System.Int32":
+        //                            item.SetValue(obj, 0);
+        //                            break;
+        //                        case "System.Int64":
+        //                            item.SetValue(obj, 0);
+        //                            break;
+        //                        case "System.DateTime":
+        //                            item.SetValue(obj, new DateTime(2001, 01, 01));
+        //                            break;
+        //                        default:
+        //                            item.SetValue(obj, null);
+        //                            break;
+        //                    }
+        //                }
+        //                break;
+        //            }
+        //        }
+        //    }
+        //}
+        //#endregion
 
-        #region ResetProperties
-        public static void ResetProperties(INotifyPropertyChanged obj)
-        {
-            Type type = obj.GetType();
+        //#region ResetProperties
+        //public static void ResetProperties(INotifyPropertyChanged obj)
+        //{
+        //    Type type = obj.GetType();
 
-            Edl256.cmBaseINPC obl = (Edl256.cmBaseINPC)obj;
-            if (obl != null) obl.ResetList();
+        //    Edl256.cmBaseINPC obl = (Edl256.cmBaseINPC)obj;
+        //    if (obl != null) obl.ResetList();
 
-            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
-                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+        //    PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+        //        BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
 
-            foreach (PropertyInfo item in properties)
-            {
-                // se utiliza para salterar campos que no deben resetearse
-                // se setean y son readonly ej: DocTyp en cmDocs
-                bool NotReset = false;
-                object[] attrs = item.GetCustomAttributes(true);
-                foreach (object attr in attrs)
-                {
-                    Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
-                    if (helpAttr != null && helpAttr.HelpText == "NotReset")
-                    {
-                        NotReset = true;
-                        break;
-                    }
-                }
-                ///////////////////////////////////////////////////////
-                if (!NotReset)
-                {
-                    switch (item.PropertyType.FullName)
-                    {
-                        case "System.String":
-                            item.SetValue(obj, "");
-                            break;
-                        case "System.Boolean":
-                            item.SetValue(obj, false);
-                            break;
-                        case "System.Decimal":
-                            item.SetValue(obj, (decimal)0);
-                            break;
-                        case "System.Int16":
-                            item.SetValue(obj, 0);
-                            break;
-                        case "System.Int32":
-                            item.SetValue(obj, 0);
-                            break;
-                        case "System.Int64":
-                            item.SetValue(obj, 0);
-                            break;
-                        case "System.DateTime":
-                            item.SetValue(obj, new DateTime(2001, 01, 01));
-                            break;
-                        default:
-                            item.SetValue(obj, null);
-                            break;
-                    }
-                }
-            }
-        }
-        #endregion
+        //    foreach (PropertyInfo item in properties)
+        //    {
+        //        // se utiliza para salterar campos que no deben resetearse
+        //        // se setean y son readonly ej: DocTyp en cmDocs
+        //        bool NotReset = false;
+        //        object[] attrs = item.GetCustomAttributes(true);
+        //        foreach (object attr in attrs)
+        //        {
+        //            Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
+        //            if (helpAttr != null && helpAttr.HelpText == "NotReset")
+        //            {
+        //                NotReset = true;
+        //                break;
+        //            }
+        //        }
+        //        ///////////////////////////////////////////////////////
+        //        if (!NotReset)
+        //        {
+        //            switch (item.PropertyType.FullName)
+        //            {
+        //                case "System.String":
+        //                    item.SetValue(obj, "");
+        //                    break;
+        //                case "System.Boolean":
+        //                    item.SetValue(obj, false);
+        //                    break;
+        //                case "System.Decimal":
+        //                    item.SetValue(obj, (decimal)0);
+        //                    break;
+        //                case "System.Int16":
+        //                    item.SetValue(obj, 0);
+        //                    break;
+        //                case "System.Int32":
+        //                    item.SetValue(obj, 0);
+        //                    break;
+        //                case "System.Int64":
+        //                    item.SetValue(obj, 0);
+        //                    break;
+        //                case "System.DateTime":
+        //                    item.SetValue(obj, new DateTime(2001, 01, 01));
+        //                    break;
+        //                default:
+        //                    item.SetValue(obj, null);
+        //                    break;
+        //            }
+        //        }
+        //    }
+        //}
+        //#endregion
 
         #region CopyObject
         public static void CopyObject(INotifyPropertyChanged objSource, INotifyPropertyChanged objTarget)

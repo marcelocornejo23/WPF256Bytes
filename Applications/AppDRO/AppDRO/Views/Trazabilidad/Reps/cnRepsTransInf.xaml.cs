@@ -23,7 +23,7 @@ namespace AppDRO
         public cnRepsTransacInf()
         {
             EdlDRO.Trazabilidad.rfTransacInf def = new EdlDRO.Trazabilidad.rfTransacInf();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Trazabilidad.rfTransacInf();
             ReportTypes.Add(new Edl256.edReportType { Name = "TRANSACCIONES INFORMADAS" });

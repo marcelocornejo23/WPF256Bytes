@@ -46,7 +46,7 @@ namespace Wpf256
         {
             try
             {
-                Wpf256.InpcHelper.ResetProperties(_oEntContext);
+                Edl256.InpcHelper.ResetProperties(_oEntContext);
                 Edl256.rgMenuUser obj = (Edl256.rgMenuUser)_oEntContext;
                 obj.UserID = Wpf256.bcApplication._oUserLog.UserID;
                 btnBegin.IsEnabled = true;

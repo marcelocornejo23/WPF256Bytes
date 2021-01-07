@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudBankExpenses()
         {
             EdlERP.cmBankExpense def = new EdlERP.cmBankExpense();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlERP.cmBankExpense();
             _oBrl = new BrlERP.brCrudBankExpenses();

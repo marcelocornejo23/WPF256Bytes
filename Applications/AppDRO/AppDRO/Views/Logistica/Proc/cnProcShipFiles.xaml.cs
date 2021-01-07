@@ -33,7 +33,7 @@ namespace AppDRO
         public cnProcShipFiles()
         {
             EdlDRO.cmShipmentFile def = new EdlDRO.cmShipmentFile();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.DateIni = DateTime.Now;
             def.DateEnd = DateTime.Now;

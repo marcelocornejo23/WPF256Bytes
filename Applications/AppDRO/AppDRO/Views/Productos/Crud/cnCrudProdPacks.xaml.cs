@@ -20,7 +20,7 @@ namespace AppDRO
         public cnCrudProdPacks()
         {
             EdlDRO.cmProdPack def = new EdlDRO.cmProdPack();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.Cancel = false;
             _oNewContext = def;

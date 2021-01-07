@@ -20,7 +20,7 @@ namespace AppERP
         public cnCrudPaymentMethods()
         {
             EdlERP.cmPaymentMethod def = new EdlERP.cmPaymentMethod();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             _oNewContext = def;
             _oEntContext = new EdlERP.cmPaymentMethod();
             _oBrl = new BrlERP.brCrudPaymentMethods();

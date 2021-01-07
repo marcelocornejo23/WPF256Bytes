@@ -20,7 +20,7 @@ namespace AppWPF
         public cnCrudPrintServers()
         {
             EdlWPF.cmPrintServer def = new EdlWPF.cmPrintServer();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
             _oEntContext = new EdlWPF.cmPrintServer();

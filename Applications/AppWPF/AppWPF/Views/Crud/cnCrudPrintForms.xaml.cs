@@ -20,7 +20,7 @@ namespace AppWPF
         public cnCrudPrintForms()
         {
             EdlWPF.cmPrintForm def = new EdlWPF.cmPrintForm();
-            Wpf256.InpcHelper.ResetProperties(def);
+            Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.Orientation = "VERTICAL";
             def.BothSides = "NO";
