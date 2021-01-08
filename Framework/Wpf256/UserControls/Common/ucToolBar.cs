@@ -467,35 +467,29 @@ namespace Wpf256
                         SetBtnEnabled(cnChild.FormAction);
                         break;
                     case "tbDuplicate":
-                        string ValidDuplicate = "";
                         if (_CtrlsEnabled == true)
                             Msg = "Desea Grabar el Registro Actual y Duplicarlo";
                         else
                         {
                             Msg = "Desea Duplicar este Registro";
-                            ValidDuplicate = cnChild.ValidDuplicate();
                         }
-                        if (ValidDuplicate != "")
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
                         {
-                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE DUPLICARSE", ValidDuplicate);
-                        }
-                        else
-                        {
-                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                            Flag = true;
+                            if (_CtrlsEnabled == true)
+                                Flag = cnChild.ItemSave(_ItemIndex);
+                            if (Flag)
                             {
-                                Flag = true;
-                                if (_CtrlsEnabled == true)
-                                    Flag = cnChild.ItemSave(_ItemIndex);
-                                if (Flag)
-                                {
-                                    cnChild.FormAction = Wpf256.Forms.Action.Insert;
-                                    _ItemCount++;
-                                    _ItemIndex = _ItemCount - 1;
-                                    Flag = cnChild.ItemDuplicate();
-                                    cnChild.SetEdition(true);
-                                    SetCtrEnabled(cnChild.FormAction, true);
-                                    SetBtnEnabled(cnChild.FormAction);
-                                }
+                                cnChild.FormAction = Wpf256.Forms.Action.Insert;
+                                _ItemCount++;
+                                _ItemIndex = _ItemCount - 1;
+                                Flag = cnChild.ItemDuplicate();
+                                string ValidDuplicate = cnChild.ValidDuplicate();
+                                if(!String.IsNullOrEmpty(ValidDuplicate))
+                                    Wpf256.CustomControls.TaskDialog.ShowWarning("CONTROL DE VALIDACION", ValidDuplicate);
+                                cnChild.SetEdition(true);
+                                SetCtrEnabled(cnChild.FormAction, true);
+                                SetBtnEnabled(cnChild.FormAction);
                             }
                         }
                         break;

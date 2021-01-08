@@ -50,7 +50,7 @@ namespace Wpf256
                 if (cnp._oEntContext != null)
                 {
                     if (cnp._oDefContext != null)
-                        Wpf256.InpcHelper.CopyObject(cnp._oDefContext, cnp._oEntContext);
+                        Edl256.InpcHelper.CopyObject(cnp._oDefContext, cnp._oEntContext);
                     else
                         Edl256.InpcHelper.ResetProperties(cnp._oEntContext);
                 }

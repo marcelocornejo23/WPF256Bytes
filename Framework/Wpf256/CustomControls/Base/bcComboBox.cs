@@ -163,15 +163,15 @@ namespace Wpf256.CustomControls
                         {
                             string ctrlName = myBinding.Path.Path;
                             //MODIFICADO
-                            //string id = InpcHelper.GetValueProperty(ucForm._oEntContext, ctrlName);
-                            string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                            //string id = Edl256.InpcHelper.GetValueProperty(ucForm._oEntContext, ctrlName);
+                            string id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                             //MODIFICADO
                             if (Items.Count == 0)
                             {
                                 string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                                 //MODIFICADO
-                                //string valuename = InpcHelper.GetValueProperty(ucForm._oEntContext, entityname);
-                                string valuename = InpcHelper.GetValueProperty(objDataContext, entityname);
+                                //string valuename = Edl256.InpcHelper.GetValueProperty(ucForm._oEntContext, entityname);
+                                string valuename = Edl256.InpcHelper.GetValueProperty(objDataContext, entityname);
                                 //MODIFICADO
                                 TargetUpdateByName(id, valuename, id, valuename);
                             }
@@ -235,8 +235,8 @@ namespace Wpf256.CustomControls
                         if (ctrlName != "Value")
                         {
                             //MODIFICADO
-                            //id = InpcHelper.GetValueProperty(ucParent._oEntContext, ctrlName);
-                            id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                            //id = Edl256.InpcHelper.GetValueProperty(ucParent._oEntContext, ctrlName);
+                            id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                             //MODIFICADO
                             if (id == "0" || id == "") id = null;
                         }
@@ -251,8 +251,8 @@ namespace Wpf256.CustomControls
                             Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                             ctrlName = myBinding.Path.Path;
                             //MODIFICADO
-                            //id = InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
-                            id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                            //id = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
+                            id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                             //MODIFICADO
                         }
                     }
@@ -267,8 +267,8 @@ namespace Wpf256.CustomControls
                                 {
                                     ctrlName = myBinding.Path.Path;
                                     //MODIFICADO
-                                    //id = InpcHelper.GetValueProperty(_ucRegs._oEntContext, ctrlName);
-                                    id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                                    //id = Edl256.InpcHelper.GetValueProperty(_ucRegs._oEntContext, ctrlName);
+                                    id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                                     //MODIFICADO
                                 }
                             }
@@ -525,9 +525,9 @@ namespace Wpf256.CustomControls
                 {
                     string ctrlName = myBinding.Path.Path;
                     //MODIFICADO
-                    //string id = InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
+                    //string id = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
                     Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
-                    string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                    string id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                     //MODIFICADO
                     int j = FirstItem;
                     foreach (Edl256.edComboBox oEntity in _oItems.Where(x => x.Active == true || !ActiveOnly))
@@ -861,9 +861,9 @@ namespace Wpf256.CustomControls
                         if (_ucParent != null)
                         {
                             //MODIFICADO
-                            //SearchText = InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
+                            //SearchText = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
                             Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
-                            SearchText = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                            SearchText = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                             //MODIFICADO
                             _oItems.Clear();
                             if (SearchText != "0" & SearchText != "")
@@ -901,8 +901,8 @@ namespace Wpf256.CustomControls
                 Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                 string ctrlName = myBinding.Path.Path;
                 //MODIFICADO
-                //string id = InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
-                string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                //string id = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
+                string id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                 //MODIFICADO
                 #region changePreview
                 if (id != idPreview)
@@ -913,7 +913,7 @@ namespace Wpf256.CustomControls
                         if (!IsPreLoaded & _ucParent._oEntCollection.Count > _ucParent.IndexQ & !IsTargetUpdateByID)
                         {
                             string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
-                            string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
+                            string valuename = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
                             TargetUpdateByName(id, valuename);
                         }
                         else
@@ -967,8 +967,8 @@ namespace Wpf256.CustomControls
                         Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                         string ctrlName = myBinding.Path.Path;
                         //MODIFICADO
-                        //string id = InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
-                        string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                        //string id = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
+                        string id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                         //MODIFICADO
                         #region changePreview
                         if (id != idPreview)
@@ -980,8 +980,8 @@ namespace Wpf256.CustomControls
                                 {
                                     string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
                                     //MODIFICADO
-                                    //string valuename = InpcHelper.GetValueProperty(_ucPopup._oEntContext, entityname);
-                                    string valuename = InpcHelper.GetValueProperty(objDataContext, entityname);
+                                    //string valuename = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, entityname);
+                                    string valuename = Edl256.InpcHelper.GetValueProperty(objDataContext, entityname);
                                     //MODIFICADO
                                     TargetUpdateByName(id, valuename);
                                 }
@@ -1408,9 +1408,9 @@ namespace Wpf256.CustomControls
                 Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                 string ctrlName = myBinding.Path.Path;
                 //MODIFICADO
-                //string id = InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
+                //string id = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntContext, ctrlName);
                 Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
-                string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                string id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                 //MODIFICADO
                 #region changePreview
                 if (id == idPreview)
@@ -1425,7 +1425,7 @@ namespace Wpf256.CustomControls
                             Items.Add(oEnt);
                             SetSelectedItems(Items.Count - 1);
                             string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
-                            string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
+                            string valuename = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
                             Text = valuename;
                             RaiseValueChanged = true;
                         }
@@ -1439,7 +1439,7 @@ namespace Wpf256.CustomControls
                         if (_ucParent._oEntCollection.Count > _ucParent.IndexQ & !IsTargetUpdateByID)
                         {
                             string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
-                            string valuename = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
+                            string valuename = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], entityname);
                             string value0 = "";
                             string value1 = "";
                             string value2 = "";
@@ -1450,23 +1450,23 @@ namespace Wpf256.CustomControls
                             string value7 = "";
                             string valueflag = null;
                             if (value0Path != "")
-                                value0 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value0Path, true);
+                                value0 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value0Path, true);
                             if (value1Path != "")
-                                value1 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value1Path, true);
+                                value1 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value1Path, true);
                             if (value2Path != "")
-                                value2 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value2Path, true);
+                                value2 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value2Path, true);
                             if (value3Path != "")
-                                value3 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value3Path, true);
+                                value3 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value3Path, true);
                             if (value4Path != "")
-                                value4 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value4Path, true);
+                                value4 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value4Path, true);
                             if (value5Path != "")
-                                value5 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value5Path, true);
+                                value5 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value5Path, true);
                             if (value6Path != "")
-                                value6 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value6Path, true);
+                                value6 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value6Path, true);
                             if (value7Path != "")
-                                value7 = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value7Path, true);
+                                value7 = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], value7Path, true);
                             if (flagPath != "")
-                                valueflag = InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], flagPath);
+                                valueflag = Edl256.InpcHelper.GetValueProperty(_ucParent._oEntCollection[_ucParent.IndexQ], flagPath);
                             TargetUpdateByName(id, valuename,
                                 value0, value1, value2, value3, value4, value5, value6, value7, valueflag);
                         }
@@ -1504,9 +1504,9 @@ namespace Wpf256.CustomControls
                         Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
                         string ctrlName = myBinding.Path.Path;
                         //MODIFICADO
-                        //string id = InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
+                        //string id = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, ctrlName);
                         Edl256.cmBaseINPC objDataContext = (Edl256.cmBaseINPC)DataContext;
-                        string id = InpcHelper.GetValueProperty(objDataContext, ctrlName);
+                        string id = Edl256.InpcHelper.GetValueProperty(objDataContext, ctrlName);
                         //MODIFICADO
                         #region changePreview
                         if (id != idPreview)
@@ -1515,7 +1515,7 @@ namespace Wpf256.CustomControls
                             if (id != "0" & id != "" & !IsTargetUpdateByID)
                             {
                                 string entityname = !String.IsNullOrEmpty(cboEntityName) ? cboEntityName : ctrlName.Replace("ID", "Name");
-                                string valuename = InpcHelper.GetValueProperty(_ucPopup._oEntContext, entityname);
+                                string valuename = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, entityname);
                                 string value0 = "";
                                 string value1 = "";
                                 string value2 = "";
@@ -1526,23 +1526,23 @@ namespace Wpf256.CustomControls
                                 string value7 = "";
                                 string valueflag = null;
                                 if (value0Path != "")
-                                    value0 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value0Path, true);
+                                    value0 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value0Path, true);
                                 if (value1Path != "")
-                                    value1 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value1Path, true);
+                                    value1 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value1Path, true);
                                 if (value2Path != "")
-                                    value2 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value2Path, true);
+                                    value2 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value2Path, true);
                                 if (value3Path != "")
-                                    value3 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value3Path, true);
+                                    value3 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value3Path, true);
                                 if (value4Path != "")
-                                    value4 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value4Path, true);
+                                    value4 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value4Path, true);
                                 if (value5Path != "")
-                                    value5 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value5Path, true);
+                                    value5 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value5Path, true);
                                 if (value6Path != "")
-                                    value6 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value6Path, true);
+                                    value6 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value6Path, true);
                                 if (value7Path != "")
-                                    value7 = InpcHelper.GetValueProperty(_ucPopup._oEntContext, value7Path, true);
+                                    value7 = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, value7Path, true);
                                 if (flagPath != "")
-                                    valueflag = InpcHelper.GetValueProperty(_ucPopup._oEntContext, flagPath);
+                                    valueflag = Edl256.InpcHelper.GetValueProperty(_ucPopup._oEntContext, flagPath);
                                 TargetUpdateByName(id, valuename,
                                     value0, value1, value2, value3, value4, value5, value6, value7, valueflag);
                             }

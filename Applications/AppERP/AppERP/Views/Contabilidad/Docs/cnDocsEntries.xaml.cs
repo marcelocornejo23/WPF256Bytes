@@ -103,13 +103,13 @@ namespace AppERP
                         AfterAddItem();
                         Type type = _oEntContext.GetType();
                         Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
-                        Wpf256.InpcHelper.CopyObject(_oEntContext, obj);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
                         _oEntCollection.Add(obj);
                     }
                     else
                     {
                         int Result = oBrl.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
-                        Wpf256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     }
                     Flag = true;
                 }

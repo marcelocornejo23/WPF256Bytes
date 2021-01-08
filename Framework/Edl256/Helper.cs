@@ -404,7 +404,7 @@ namespace Edl256
             bool Result = false;
             try
             {
-                if (Value!=null)
+                if (Value != null)
                     Result = Convert.ToBoolean(Value);
             }
             catch { }
@@ -592,49 +592,32 @@ namespace Edl256
                 {
                     if (item.Name.ToLower() == PropertyName.ToLower())
                     {
-                        // se utiliza para salterar campos que no deben resetearse
-                        // se setean y son readonly ej: DocTyp en cmDocs
-                        bool NotReset = false;
-                        object[] attrs = item.GetCustomAttributes(true);
-                        foreach (object attr in attrs)
+                        switch (item.PropertyType.FullName)
                         {
-                            Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
-                            if (helpAttr != null && helpAttr.HelpText == "NotReset")
-                            {
-                                NotReset = true;
+                            case "System.String":
+                                item.SetValue(obj, "");
                                 break;
-                            }
-                        }
-                        ///////////////////////////////////////////////////////
-                        if (!NotReset)
-                        {
-                            switch (item.PropertyType.FullName)
-                            {
-                                case "System.String":
-                                    item.SetValue(obj, "");
-                                    break;
-                                case "System.Boolean":
-                                    item.SetValue(obj, false);
-                                    break;
-                                case "System.Decimal":
-                                    item.SetValue(obj, 0);
-                                    break;
-                                case "System.Int16":
-                                    item.SetValue(obj, 0);
-                                    break;
-                                case "System.Int32":
-                                    item.SetValue(obj, 0);
-                                    break;
-                                case "System.Int64":
-                                    item.SetValue(obj, 0);
-                                    break;
-                                case "System.DateTime":
-                                    item.SetValue(obj, new DateTime(2001, 01, 01));
-                                    break;
-                                default:
-                                    item.SetValue(obj, null);
-                                    break;
-                            }
+                            case "System.Boolean":
+                                item.SetValue(obj, false);
+                                break;
+                            case "System.Decimal":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.Int16":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.Int32":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.Int64":
+                                item.SetValue(obj, 0);
+                                break;
+                            case "System.DateTime":
+                                item.SetValue(obj, new DateTime(2001, 01, 01));
+                                break;
+                            default:
+                                item.SetValue(obj, null);
+                                break;
                         }
                         break;
                     }
@@ -644,12 +627,12 @@ namespace Edl256
         #endregion
 
         #region ResetProperties
-        public static void ResetProperties(INotifyPropertyChanged obj, string Attribute = "NotReset")
+        public static void ResetProperties(INotifyPropertyChanged obj)
         {
             Type type = obj.GetType();
 
             Edl256.cmBaseINPC obl = (Edl256.cmBaseINPC)obj;
-            if (obl != null) obl.ResetList(Attribute);
+            if (obl != null) obl.ResetList();
 
             PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
                 BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
@@ -662,7 +645,7 @@ namespace Edl256
                 foreach (object attr in attrs)
                 {
                     Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
-                    if (helpAttr != null && helpAttr.HelpText == Attribute)
+                    if (helpAttr != null && helpAttr.HelpText == "NotReset")
                     {
                         NotReset = true;
                         break;
@@ -670,6 +653,66 @@ namespace Edl256
                 }
                 ///////////////////////////////////////////////////////
                 if (!NotReset)
+                {
+                    switch (item.PropertyType.FullName)
+                    {
+                        case "System.String":
+                            item.SetValue(obj, "");
+                            break;
+                        case "System.Boolean":
+                            item.SetValue(obj, false);
+                            break;
+                        case "System.Decimal":
+                            item.SetValue(obj, (decimal)0);
+                            break;
+                        case "System.Int16":
+                            item.SetValue(obj, 0);
+                            break;
+                        case "System.Int32":
+                            item.SetValue(obj, 0);
+                            break;
+                        case "System.Int64":
+                            item.SetValue(obj, 0);
+                            break;
+                        case "System.DateTime":
+                            item.SetValue(obj, new DateTime(2001, 01, 01));
+                            break;
+                        default:
+                            item.SetValue(obj, null);
+                            break;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region NotDuplicateProperties
+        public static void NotDuplicateProperties(INotifyPropertyChanged obj)
+        {
+            Type type = obj.GetType();
+
+            Edl256.cmBaseINPC obl = (Edl256.cmBaseINPC)obj;
+            if (obl != null) obl.DuplicateList();
+
+            PropertyInfo[] properties = type.GetProperties(BindingFlags.Instance | BindingFlags.Public |
+                BindingFlags.NonPublic).Where(p => p.GetGetMethod(true) != null && p.GetSetMethod(true) != null).ToArray();
+            foreach (PropertyInfo item in properties)
+            {
+                // se utiliza para salterar campos que no deben resetearse
+                // se setean y son readonly ej: DocTyp en cmDocs
+                bool NotDuplicate = false;
+                object[] attrs = item.GetCustomAttributes(true);
+                foreach (object attr in attrs)
+                {
+                    Edl256.HelpAttribute helpAttr = attr as Edl256.HelpAttribute;
+                    if (helpAttr != null && (helpAttr.HelpText == "NotDuplicate" || helpAttr.HelpText == "PrimaryKey"))
+                    {
+                        NotDuplicate = true;
+                        break;
+                    }
+                }
+                ///////////////////////////////////////////////////////
+                if (NotDuplicate)
                 {
                     switch (item.PropertyType.FullName)
                     {
@@ -773,7 +816,7 @@ namespace Edl256
             {
                 // tuve que excluir la propiedad item porque si duplico un registro 
                 // me da un error "ambiguos match found"
-                if (item.CanWrite && item.Name != "Item") 
+                if (item.CanWrite && item.Name != "Item")
                 {
                     objTarget.GetType().GetProperty(item.Name).SetValue(objTarget, item.GetValue(objSource, null), null);
                 }

@@ -262,6 +262,13 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region ValidDuplicate
+        public override string ValidDuplicate()
+        {
+            return "";
+        }
+        #endregion
         public override void Debug()
         {
         }

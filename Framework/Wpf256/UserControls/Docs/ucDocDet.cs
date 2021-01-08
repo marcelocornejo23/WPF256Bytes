@@ -43,7 +43,7 @@ namespace Wpf256
                     }
                     if (ctrl.cntIsRequired)
                     {
-                        if (InpcHelper.ValidEmptyProperty(oEntity, ctrl.Name.ToString()))
+                        if (Edl256.InpcHelper.ValidEmptyProperty(oEntity, ctrl.Name.ToString()))
                         {
                             MsgEmpty = MsgEmpty + ctrl.Key.Replace(":", ", ");
                         }

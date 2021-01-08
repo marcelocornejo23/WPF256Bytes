@@ -89,12 +89,30 @@ namespace Wpf256
                     ChildWindowRefresh();
                 _oEntCollection.Clear();
                 if (_oNewContext != null)
-                    Wpf256.InpcHelper.CopyObject(_oNewContext, _oEntContext);
+                    Edl256.InpcHelper.CopyObject(_oNewContext, _oEntContext);
                 else
                     Edl256.InpcHelper.ResetProperties(_oEntContext);
                 SetParameters();
                 Flag = true;
                 ItemDetailNew();
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region ItemDuplicate
+        public override bool ItemDuplicate()
+        {
+            ClearFilesAttachments();
+            Boolean Flag = false;
+            try
+            {
+                Edl256.InpcHelper.NotDuplicateProperties(_oEntContext);
+                Flag = true;
             }
             catch (Exception exCmd)
             {
@@ -136,7 +154,7 @@ namespace Wpf256
             {
                 _oEntCollection.Clear();
                 if (_oDefContext != null)
-                    Wpf256.InpcHelper.CopyObject(_oDefContext, _oEntContext);
+                    Edl256.InpcHelper.CopyObject(_oDefContext, _oEntContext);
                 else
                     Edl256.InpcHelper.ResetProperties(_oEntContext);
                 Flag = true;
@@ -178,7 +196,7 @@ namespace Wpf256
                 if (Index > _oEntCollection.Count - 1)
                     Edl256.InpcHelper.ResetProperties(_oEntContext);
                 else
-                    Wpf256.InpcHelper.CopyObject(_oEntCollection[Index], _oEntContext);
+                    Edl256.InpcHelper.CopyObject(_oEntCollection[Index], _oEntContext);
                 Flag = true;
             }
             catch (Exception exCmd)
@@ -200,13 +218,13 @@ namespace Wpf256
                 {
                     if (Copy)
                     {
-                        Wpf256.InpcHelper.CopyObject(_oEntCollection[Index], _oEntContext);
+                        Edl256.InpcHelper.CopyObject(_oEntCollection[Index], _oEntContext);
                     }
                     bool windowRefresh = false;
                     // actualiza el boton tbState si cambio el valor de Active 
                     if (cntAllowBtnState || cntAllowState)
                     {
-                        bool itemActive = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Active");
+                        bool itemActive = Edl256.InpcHelper.GetValuePropertyBool(_oEntContext, "Active");
                         if (_ItemActive != itemActive)
                         {
                             _ItemActive = itemActive;
@@ -216,7 +234,7 @@ namespace Wpf256
                     }
                     if (_IsCnDocs)
                     {
-                        bool itemClosed = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Closed");
+                        bool itemClosed = Edl256.InpcHelper.GetValuePropertyBool(_oEntContext, "Closed");
                         if (!_ItemEnable != itemClosed)
                         {
                             _ItemEnable = !itemClosed;
@@ -225,7 +243,7 @@ namespace Wpf256
                     }
                     else
                     {
-                        bool itemEnable = Wpf256.InpcHelper.GetValuePropertyBool(_oEntContext, "Enabled");
+                        bool itemEnable = Edl256.InpcHelper.GetValuePropertyBool(_oEntContext, "Enabled");
                         if (_ItemEnable != itemEnable)
                         {
                             _ItemEnable = itemEnable;
@@ -461,7 +479,7 @@ namespace Wpf256
                     }
                     if (ctrl.cntIsRequired)
                     {
-                        if (InpcHelper.ValidEmptyProperty(_oEntContext, ctrl.Name.ToString()))
+                        if (Edl256.InpcHelper.ValidEmptyProperty(_oEntContext, ctrl.Name.ToString()))
                         {
                             MsgEmpty = MsgEmpty + (String.IsNullOrEmpty(ctrl.Key) ? "" : ctrl.Key.Replace(":", ", "));
                         }
@@ -530,7 +548,7 @@ namespace Wpf256
                         }
                         Type type = _oEntContext.GetType();
                         Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
-                        InpcHelper.CopyObject(_oEntContext, obj);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         _oEntCollection.Add(obj);
                         if (_IsCnDocs && oPar.PrintAfterInsert)
@@ -544,7 +562,7 @@ namespace Wpf256
                     {
                         int Result = _oBrl.UpdData(_oEntContext, bcApplication._UserLog);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                        InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                         AfterUpdItem();
                         if (_IsCnDocs && oPar.PrintAfterUpdate)
                         {
@@ -581,9 +599,9 @@ namespace Wpf256
                 }
                 if (RetVal != -1)
                 {
-                    Wpf256.InpcHelper.SetProperty(_oEntContext, "Active", true);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Active", true);
                     // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                    InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     _ItemActive = true;
                     tbStateRefresh();
                     Flag = true;
@@ -607,9 +625,9 @@ namespace Wpf256
             {
                 if (_oBrl.ActData(_oEntContext, null, true, bcApplication._UserLog) != -1)
                 {
-                    Wpf256.InpcHelper.SetProperty(_oEntContext, "Enabled", true);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Enabled", true);
                     // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                    InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     _ItemEnable = true;
                     tbEnableRefresh();
                     Flag = true;
@@ -642,9 +660,9 @@ namespace Wpf256
                 }
                 if (RetVal != -1)
                 {
-                    Wpf256.InpcHelper.SetProperty(_oEntContext, "Active", false);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Active", false);
                     // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                    InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     _ItemActive = false;
                     tbStateRefresh();
                     Flag = true;
@@ -667,10 +685,10 @@ namespace Wpf256
             {
                 if (_oBrl.ActData(_oEntContext, false, false, bcApplication._UserLog) != -1)
                 {
-                    Wpf256.InpcHelper.SetProperty(_oEntContext, "Active", false);
-                    Wpf256.InpcHelper.SetProperty(_oEntContext, "Enabled", false);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Active", false);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Enabled", false);
                     // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                    InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     _ItemEnable = false;
                     _ItemActive = false;
                     tbStateRefresh();
@@ -891,24 +909,6 @@ namespace Wpf256
             }
         }
         #endregion
-
-        #region ItemDuplicate
-        public override bool ItemDuplicate()
-        {
-            ClearFilesAttachments();
-            Boolean Flag = false;
-            try
-            {
-                Edl256.InpcHelper.ResetProperty(_oEntContext, cntPrimaryKey);
-                Flag = true;
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
-            return Flag;
-        }
-        #endregion
     }
     public class cnDocs : cnINPC
     {
@@ -936,24 +936,6 @@ namespace Wpf256
         {
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             UpdFilesAttachments(obj.DocID);
-        }
-        #endregion
-
-        #region ItemDuplicate
-        public override bool ItemDuplicate()
-        {
-            ClearFilesAttachments();
-            Boolean Flag = false;
-            try
-            {
-                Edl256.InpcHelper.ResetProperty(_oEntContext, cntPrimaryKey);
-                Flag = true;
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
-            return Flag;
         }
         #endregion
 
@@ -1307,21 +1289,6 @@ namespace Wpf256
                     break;
                 case "X":
                     RetVal = "El Comprobante no se encuentra Pendiente";
-                    break;
-            }
-            return RetVal;
-        }
-        #endregion
-
-        #region ValidDuplicate
-        public override string ValidDuplicate()
-        {
-            string RetVal = "";
-            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
-            switch (obj.StdID)
-            {
-                case "Ax":
-                    RetVal = "El Comprobante se encuentra Anulado";
                     break;
             }
             return RetVal;

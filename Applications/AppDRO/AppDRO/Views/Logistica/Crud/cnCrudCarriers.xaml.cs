@@ -113,7 +113,7 @@ namespace AppDRO
                         AfterAddItem();
                         Type type = _oEntContext.GetType();
                         Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
-                        Wpf256.InpcHelper.CopyObject(_oEntContext, obj);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         _oEntCollection.Add(obj);
                     }
@@ -121,7 +121,7 @@ namespace AppDRO
                     {
                         int Result = oBrl.UpdData(_oEntContext, Wpf256.bcApplication._UserLog);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                        Wpf256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                         AfterUpdItem();
                     }
                     Flag = true;

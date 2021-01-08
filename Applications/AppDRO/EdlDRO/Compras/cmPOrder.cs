@@ -419,6 +419,14 @@ namespace EdlDRO.Compras
         }
         #endregion
 
+        #region DuplicateList
+        public override void DuplicateList()
+        {
+            //Detail.Update(x=>x.IngRep=0,x.i)
+            //if (Detail != null) Detail.Clear();
+        }
+        #endregion
+
         #region DeleteItemList
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {

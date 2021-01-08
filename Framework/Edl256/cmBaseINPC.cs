@@ -130,7 +130,12 @@ namespace Edl256
         /// Este metodo se usara para limpiar las colecciones de una entidad.
         /// </summary>
         public virtual void ResetList() { }
-        public virtual void ResetList(string Attribute = "") { }
+
+        /// <summary>
+        /// Este metodo se usara para resetear algunos campos en colecciones
+        /// que fueron duplicadas, ej: qtyinv en dgOrderDetails
+        /// </summary>
+        public virtual void DuplicateList() { }
 
         /// <summary>
         /// Se utilizara para remover items considerados invalidos.
@@ -165,7 +170,7 @@ namespace Edl256
         /// ejecutara este evento teniendo lista actualizada su indice OrdNum.
         /// </summary>
         /// <param name="oRow"></param>
-        public virtual void AfterDropItem(Edl256.dgRow oRow) { } 
+        public virtual void AfterDropItem(Edl256.dgRow oRow) { }
         #endregion
 
         public bool IsFormEditing;
@@ -221,6 +226,7 @@ namespace Edl256
         private string _upduser;
         private DateTime _upddate;
 
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string CreUser
         {
             get { return _creuser; }
@@ -231,6 +237,8 @@ namespace Edl256
                 RaisePropertyChanged("CreData");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime CreDate
         {
             get { return _credate; }
@@ -241,6 +249,8 @@ namespace Edl256
                 RaisePropertyChanged("CreData");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string UpdUser
         {
             get { return _upduser; }
@@ -251,6 +261,8 @@ namespace Edl256
                 RaisePropertyChanged("UpdData");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime UpdDate
         {
             get { return _upddate; }
@@ -323,6 +335,8 @@ namespace Edl256
             get { return _docid; }
             set { _docid = value; RaisePropertyChanged("DocID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int DocNum
         {
             get { return _docnum; }
@@ -335,6 +349,8 @@ namespace Edl256
             get { return _doctyp; }
             set { _doctyp = value; RaisePropertyChanged("DocTyp"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string CreUser
         {
             get { return _creuser; }
@@ -345,6 +361,8 @@ namespace Edl256
                 RaisePropertyChanged("CreData");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime CreDate
         {
             get { return _credate; }
@@ -355,6 +373,8 @@ namespace Edl256
                 RaisePropertyChanged("CreData");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string UpdUser
         {
             get { return _upduser; }
@@ -365,6 +385,8 @@ namespace Edl256
                 RaisePropertyChanged("UpdData");
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime UpdDate
         {
             get { return _upddate; }
@@ -404,61 +426,85 @@ namespace Edl256
             get { return _note; }
             set { _note = value; RaisePropertyChanged("Note"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string StdID
         {
             get { return _stdid; }
             set { _stdid = value; RaisePropertyChanged("StdID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int StdCauseID
         {
             get { return _stdcauseid; }
             set { _stdcauseid = value; RaisePropertyChanged("StdCauseID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int StdWFlowID
         {
             get { return _stdwflowid; }
             set { _stdwflowid = value; RaisePropertyChanged("StdWFlowID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string StdNote
         {
             get { return _stdnote; }
             set { _stdnote = value; RaisePropertyChanged("StdNote"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int DetourID
         {
             get { return _detourid; }
             set { _detourid = value; RaisePropertyChanged("DetourID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string Detour
         {
             get { return _detour; }
             set { _detour = value; RaisePropertyChanged("Detour"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int ComplaintID
         {
             get { return _complaintid; }
             set { _complaintid = value; RaisePropertyChanged("ComplaintID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string Complaint
         {
             get { return _complaint; }
             set { _complaint = value; RaisePropertyChanged("Complaint"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int TicketID
         {
             get { return _ticketid; }
             set { _ticketid = value; RaisePropertyChanged("TicketID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string Ticket
         {
             get { return _ticket; }
             set { _ticket = value; RaisePropertyChanged("Ticket"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int StdDocID
         {
             get { return _stddocid; }
             set { _stddocid = value; RaisePropertyChanged("StdDocID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string StdDoc
         {
             get { return _stddoc; }
@@ -472,6 +518,7 @@ namespace Edl256
         {
             get { return _stdid == "A" ? false : true; }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? Closed
         {
             get { return _closed; }
