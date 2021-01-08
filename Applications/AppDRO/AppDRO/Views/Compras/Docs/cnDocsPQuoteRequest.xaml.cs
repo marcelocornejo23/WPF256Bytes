@@ -72,6 +72,7 @@ namespace AppDRO
                     objDoc.PayTypeID = 0;
                     objDoc.LaboratoryID = 0;
                 }
+                UpdatePrices();
             }
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
@@ -153,6 +154,50 @@ namespace AppDRO
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.dgProdInfDetail objDet = (EdlDRO.dgProdInfDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+        }
+        #endregion
+
+        #region UpdatePrices
+        private void UpdatePrices()
+        {
+            if (objDoc.SupplierID > 0 & objDoc.Detail.Count > 0)
+            {
+                try
+                {
+                    List<EdlDRO.enProductInf> oCollection = new List<EdlDRO.enProductInf>();
+                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    {
+                        oCollection.Add(new EdlDRO.enProductInf { ProductID = item.ProductID });
+                    }
+                    BrlDRO.Compras.brProducts oBrl = new BrlDRO.Compras.brProducts();
+                    oBrl.GetProductsPro(oCollection, objDoc.SupplierID, objDoc.FacTypeID, objDoc.FacItemID,
+                        objDoc.DesTyp, objDoc.DesID, objDoc.StockID, Wpf256.bcApplication._UserLog);
+                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    {
+                        item.QtySRes = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySRes;
+                        item.QtySSeg = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySSeg;
+                        item.QtyDisp = oCollection.Where(x => x.ProductID == item.ProductID).First().QtyDisp;
+                        item.PriceType = oCollection.Where(x => x.ProductID == item.ProductID).First().PriceType;
+                        item.UnitPrice = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPrice;
+                        item.Disc1 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc1;
+                        item.Disc2 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc2;
+                        item.UnitPCost = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPCost;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                }
+            }
+        }
+        #endregion
+
+        #region ValidDuplicate
+        public override string ValidDuplicate()
+        {
+            objDoc.DocDate = DateTime.Now;
+            UpdatePrices();
+            return "";
         }
         #endregion
         public override void Debug()

@@ -69,14 +69,11 @@ namespace AppDRO
             objDoc.Facturar = SelItem;
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             objDoc.Entity = oCustomer;
-            if (FormAction == Wpf256.Forms.Action.Insert)
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 ParEntity(oCustomer);
                 dtgDetail.IsEnabled = objDoc.CustomerID == 0 ? false : true;
-                if (objDoc.CustomerID>0  & objDoc.Detail.Count>0)
-                {
-                    UpdatePrices();
-                }
+                UpdatePrices();
             }
             else
             {
@@ -106,16 +103,7 @@ namespace AppDRO
             }
             FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
             AgentID.UpdList(objDoc.CustomerID, true, SelItem);
-            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
-            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, Wpf256.bcApplication._UserLog);
-            for (int i = 0; i < _Taxes.Count; i++)
-            {
-                if (_Taxes[i].TaxTypeID == 3)
-                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
-            }
-            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            objDoc.IvaTaxID = par.IvaTaxIDSal;
-            objDoc.Taxes = _Taxes;
+            UpdateTaxes();
         }
         #endregion
 
@@ -190,39 +178,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region UpdatePrices
-        private void UpdatePrices()
-        {
-            try
-            {
-                List<EdlDRO.enProductInf> oCollection = new List<EdlDRO.enProductInf>();
-                foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
-                {
-                    oCollection.Add(new EdlDRO.enProductInf { ProductID = item.ProductID });
-                }
-                bool PBase = false;
-                BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
-                oBrl.GetProductsPro(oCollection, objDoc.CustomerID, objDoc.FacTypeID, objDoc.FacItemID,
-                    objDoc.DesTyp, objDoc.DesID, PBase, objDoc.StockID, Wpf256.bcApplication._UserLog);
-                foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
-                {
-                    item.QtySRes = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySRes;
-                    item.QtySSeg = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySSeg;
-                    item.QtyDisp = oCollection.Where(x => x.ProductID == item.ProductID).First().QtyDisp;
-                    item.PriceType = oCollection.Where(x => x.ProductID == item.ProductID).First().PriceType;
-                    item.UnitPrice = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPrice;
-                    item.Disc1 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc1;
-                    item.Disc2 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc2;
-                    item.UnitPCost = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPCost;
-                }
-            }
-            catch (Exception ex)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(ex);
-            }
-        }
-        #endregion
-
         #region ItemDetail
         public override void ItemDetailShow()
         {
@@ -263,9 +218,64 @@ namespace AppDRO
         }
         #endregion
 
+        #region UpdateTaxes
+        private void UpdateTaxes()
+        {
+            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, Wpf256.bcApplication._UserLog);
+            for (int i = 0; i < _Taxes.Count; i++)
+            {
+                if (_Taxes[i].TaxTypeID == 3)
+                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+            }
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            objDoc.IvaTaxID = par.IvaTaxIDSal;
+            objDoc.Taxes = _Taxes;
+        }
+        #endregion
+
+        #region UpdatePrices
+        private void UpdatePrices()
+        {
+            if (objDoc.CustomerID > 0 & objDoc.Detail.Count > 0)
+            {
+                try
+                {
+                    List<EdlDRO.enProductInf> oCollection = new List<EdlDRO.enProductInf>();
+                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    {
+                        oCollection.Add(new EdlDRO.enProductInf { ProductID = item.ProductID });
+                    }
+                    bool PBase = false;
+                    BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
+                    oBrl.GetProductsPro(oCollection, objDoc.CustomerID, objDoc.FacTypeID, objDoc.FacItemID,
+                        objDoc.DesTyp, objDoc.DesID, PBase, objDoc.StockID, Wpf256.bcApplication._UserLog);
+                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    {
+                        item.QtySRes = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySRes;
+                        item.QtySSeg = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySSeg;
+                        item.QtyDisp = oCollection.Where(x => x.ProductID == item.ProductID).First().QtyDisp;
+                        item.PriceType = oCollection.Where(x => x.ProductID == item.ProductID).First().PriceType;
+                        item.UnitPrice = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPrice;
+                        item.Disc1 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc1;
+                        item.Disc2 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc2;
+                        item.UnitPCost = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPCost;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                }
+            }
+        }
+        #endregion
+
         #region ValidDuplicate
         public override string ValidDuplicate()
         {
+            AgentID.UpdList(objDoc.CustomerID, true, SelItem);
+            UpdateTaxes();
+            UpdatePrices();
             return "";
         }
         #endregion

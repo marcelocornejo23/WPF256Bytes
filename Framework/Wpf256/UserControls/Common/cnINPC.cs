@@ -282,7 +282,7 @@ namespace Wpf256
                 {
                     Condition = cntEmptyCondition;
                 }
-                if(!String.IsNullOrEmpty(cntBaseCondition))
+                if (!String.IsNullOrEmpty(cntBaseCondition))
                 {
                     Condition += String.IsNullOrWhiteSpace(Condition) ? cntBaseCondition : " and " + cntBaseCondition;
                 }
@@ -945,7 +945,7 @@ namespace Wpf256
             _IsSetPrinter = true;
             Edl256.enDocParams par = (Edl256.enDocParams)_oParameters;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null & par!=null)
+            if (chw != null & par != null)
             {
                 foreach (Wpf256.ucTBDocs tb in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.ucTBDocs>(chw))
                 {
@@ -993,12 +993,12 @@ namespace Wpf256
         private int DocNum;
         public bool _ReportVisible = false;
         public Edl256.cmReps objRep = new Edl256.cmReps();
-        public override void ItemPrint(bool Preview, string OtherDocs=null)
+        public override void ItemPrint(bool Preview, string OtherDocs = null)
         {
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             try
             {
-                if(String.IsNullOrEmpty(OtherDocs))
+                if (String.IsNullOrEmpty(OtherDocs))
                     SetReport(this);
                 else
                     SetReportOther(this);
@@ -1265,12 +1265,14 @@ namespace Wpf256
         }
         #endregion
 
-        #region ValidDel
+        #region ValidDelete
         public override string ValidDelete()
         {
             string RetVal = "";
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
-            if (obj.Closed !=null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+            if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+            if (obj.StdID == "X")
+                return "El Comprobante no se encuentra Pendiente";
             RetVal = obj.ValidLocked();
             return RetVal;
         }

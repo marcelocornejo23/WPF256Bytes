@@ -21,6 +21,7 @@ namespace AppDRO
         private EdlDRO.Compras.cmDocReceiving objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
         private int WarehID=1;
+        private bool SelItem;
         public cnDocsPReceivings()
         {
             _IsCnDocs = true;
@@ -63,13 +64,12 @@ namespace AppDRO
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
+            SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
             btnSearch.IsEnabled = false;
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             SuppPayID.IsEnabled = false;
-            bool SelItem = false;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                SelItem = true;
                 if (oSupplier.Name != null)
                 {
                     objDoc.SuppPayID = oSupplier.SupplierID;
@@ -222,6 +222,14 @@ namespace AppDRO
         }
         #endregion
 
+        #region ValidDuplicate
+        public override string ValidDuplicate()
+        {
+            objDoc.DocDate = DateTime.Now;
+            AgentID.UpdList(objDoc.SupplierID, true, SelItem);
+            return "";
+        }
+        #endregion
         public override void Debug()
         {
         }

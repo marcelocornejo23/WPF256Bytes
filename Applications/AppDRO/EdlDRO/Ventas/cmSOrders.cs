@@ -604,6 +604,18 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
+        #region DuplicateList
+        public override void DuplicateList()
+        {
+            Detail.ToList().ForEach(x =>
+            {
+                x.QtyRes = 0;
+                x.QtyPro = 0;
+                x.QtyInv = 0;
+            });
+        }
+        #endregion
+
         #region DeleteItemList
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
@@ -655,6 +667,16 @@ namespace EdlDRO.Ventas
                 }
             }
             return retval;
+        }
+        #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (SumQtyInv > 0)
+                RetVal += "Existen Unidades Facturadas";
+            return RetVal;
         }
         #endregion
     }

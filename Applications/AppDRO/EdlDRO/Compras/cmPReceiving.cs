@@ -549,6 +549,25 @@ namespace EdlDRO.Compras
         }
         #endregion
 
+        #region DuplicateList
+        public override void DuplicateList()
+        {
+            if (Pgroup != null) Pgroup.Clear();
+            if (Series != null) Series.Clear();
+            if (Orders != null) Orders.Clear();
+            Detail.ToList().ForEach(x =>
+            {
+                x.QtyIng = 0;
+                x.QtyDev = 0;
+                x.QtySer = 0;
+                x.Retained = false;
+                x.Controlled = false;
+                x.ConUser = "";
+                x.ConDate = new DateTime(2001, 01, 01);
+            });
+        }
+        #endregion
+
         #region DeleteItemList
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
@@ -613,6 +632,16 @@ namespace EdlDRO.Compras
 
             }
             return retval;
+        }
+        #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (SumQtyIng + SumQtyDev > 0)
+                RetVal += "Existen Unidades Ingresadas";
+            return RetVal;
         }
         #endregion
     }

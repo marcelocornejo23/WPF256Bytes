@@ -336,6 +336,16 @@ namespace EdlDRO.Compras
         }
         #endregion
 
+        #region DuplicateList
+        public override void DuplicateList()
+        {
+            Detail.ToList().ForEach(x =>
+            {
+                x.QtyCot = 0;
+            });
+        }
+        #endregion
+
         #region DeleteItemList
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
@@ -388,6 +398,16 @@ namespace EdlDRO.Compras
 
             }
             return retval;
+        }
+        #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (SumQtyCot > 0)
+                RetVal += "Existen Unidades Cotizadas";
+            return RetVal;
         }
         #endregion
     }

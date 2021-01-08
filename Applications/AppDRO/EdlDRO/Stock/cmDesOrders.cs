@@ -354,6 +354,16 @@ namespace EdlDRO
             return retval;
         }
         #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (SumQtyDes > 0)
+                RetVal += "Existen Unidades en Destruccion";
+            return RetVal;
+        }
+        #endregion
     }
     #endregion
 }

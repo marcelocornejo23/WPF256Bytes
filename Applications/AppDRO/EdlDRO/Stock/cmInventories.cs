@@ -354,6 +354,16 @@ namespace EdlDRO
             return retval;
         }
         #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (SumQtySer > 0)
+                RetVal += "Existen Unidades Serializadas";
+            return RetVal;
+        }
+        #endregion
     }
     #endregion
 }

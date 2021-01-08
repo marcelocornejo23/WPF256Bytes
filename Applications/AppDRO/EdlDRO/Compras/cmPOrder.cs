@@ -422,8 +422,11 @@ namespace EdlDRO.Compras
         #region DuplicateList
         public override void DuplicateList()
         {
-            //Detail.Update(x=>x.IngRep=0,x.i)
-            //if (Detail != null) Detail.Clear();
+            Detail.ToList().ForEach(x =>
+            {
+                x.IngRep = 0;
+                x.IngSeg = 0;
+            });
         }
         #endregion
 

@@ -8,7 +8,7 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="DocID"
+             cntPrimaryKey="DocID" cntAllowBtnDuplicate="False"
              cntQueryOrder="DocDate Desc" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
