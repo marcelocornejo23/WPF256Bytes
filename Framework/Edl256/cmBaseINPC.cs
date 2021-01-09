@@ -516,7 +516,7 @@ namespace Edl256
         }
         public bool Active
         {
-            get { return _stdid == "A" ? false : true; }
+            get { return _stdid == "A" || _stdid == "F" ? false : true; }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? Closed

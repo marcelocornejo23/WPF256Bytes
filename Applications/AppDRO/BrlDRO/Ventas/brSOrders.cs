@@ -92,7 +92,7 @@ namespace BrlDRO.Ventas
                     oEntity.QtyRes = Bdl256.fnHelper.ConvertToInt32(dr["QtyRes"]);
                     oEntity.QtyPro = Bdl256.fnHelper.ConvertToInt32(dr["QtyPro"]);
                     oEntity.QtyInv = Bdl256.fnHelper.ConvertToInt32(dr["QtyInv"]);
-                    //oEntity.NoCost = Bdl256.fnHelper.ConvertToBool(dr["NoCost"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

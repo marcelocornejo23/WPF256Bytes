@@ -32,15 +32,15 @@
                 <my:ccBtnToolBar x:Name="tbSave"
                     ToolTip="Guardar [Ctrl+Fin]" IconName="iconSave"                
                     Style="{DynamicResource btnToolBarStyle}"/>
-                <my:ccBtnToolBar x:Name="tbDuplicate" 
+                <my:ccBtnToolBar x:Name="tbDuplicate"  
                     ToolTip="Duplicar [Ctrl+D]" IconName="iconDuplicate"                
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbApprove" 
                     ToolTip="Aprobar [Ctrl+P]" IconName="iconApprove"                
                     Style="{DynamicResource btnToolBarStyle}"/>
-                <my:ccBtnToolBar x:Name="tbFinalize" 
+                <my:ccBtnToolBar x:Name="tbFinalize" Tag="Finalize" 
                     ToolTip="Finalizar [Ctrl+F]" IconName="iconFinalize"                
-                    Style="{DynamicResource btnToolBarStyle}"/>
+                    Style="{DynamicResource btnToolBarFinalizeStyle}"/>
                 <my:ccBtnToolBar x:Name="tbUndo" 
                     ToolTip="Deshacer [Ctrl+Z]" IconName="iconUndo"                
                     Style="{DynamicResource btnToolBarStyle}"/>

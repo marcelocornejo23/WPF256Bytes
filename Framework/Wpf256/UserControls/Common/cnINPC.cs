@@ -135,10 +135,11 @@ namespace Wpf256
             }
             bool windowRefresh = false;
             bool itemActive = true;
-            if ((cntAllowBtnState || cntAllowState) & _ItemActive != itemActive)
+            if ((cntAllowBtnState || cntAllowState || cntAllowBtnFinalize) & _ItemActive != itemActive)
             {
                 _ItemActive = itemActive;
                 tbStateRefresh();
+
                 windowRefresh = true;
             }
             bool itemEnable = true;
@@ -222,7 +223,7 @@ namespace Wpf256
                     }
                     bool windowRefresh = false;
                     // actualiza el boton tbState si cambio el valor de Active 
-                    if (cntAllowBtnState || cntAllowState)
+                    if (cntAllowBtnState || cntAllowState || cntAllowBtnFinalize)
                     {
                         bool itemActive = Edl256.InpcHelper.GetValuePropertyBool(_oEntContext, "Active");
                         if (_ItemActive != itemActive)
@@ -591,7 +592,7 @@ namespace Wpf256
                 int RetVal = 0;
                 if (_IsCnDocs)
                 {
-                    RetVal = _oBrl.ActData(_oEntContext, true, bcApplication._UserLog);
+                    RetVal = _oBrl.ActData(_oEntContext, "", bcApplication._UserLog);
                 }
                 else
                 {
@@ -644,7 +645,7 @@ namespace Wpf256
         #endregion
 
         #region ItemDeactive
-        public override bool ItemDeactive(int Index)
+        public override bool ItemDeactive(int Index, string StdID)
         {
             Boolean Flag = false;
             try
@@ -652,7 +653,7 @@ namespace Wpf256
                 int RetVal = 0;
                 if (_IsCnDocs)
                 {
-                    RetVal = _oBrl.ActData(_oEntContext, false, bcApplication._UserLog);
+                    RetVal = _oBrl.ActData(_oEntContext, StdID, bcApplication._UserLog);
                 }
                 else
                 {
@@ -748,13 +749,15 @@ namespace Wpf256
             {
                 foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(ucParentToolBar))
                 {
-                    if (tbBtn.Name == "tbState")
+                    if (tbBtn.Name == "tbState" || tbBtn.Name == "tbFinalize")
                     {
-                        tbBtn.Tag = Tag;
+                        if (tbBtn.Name == "tbFinalize")
+                            tbBtn.Tag = Tag == "Annul" ? "Finalize" : "UnFinalize";
+                        else
+                            tbBtn.Tag = Tag;
                         tbBtn.RemovePath();
                         tbBtn.RemovePath();
                         tbBtn.SetPath("icon" + Tag, tbBtn.PathStyle);
-                        break;
                     }
                 }
             }
@@ -1271,7 +1274,19 @@ namespace Wpf256
             string RetVal = "";
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
-            if (obj.StdID == "X")
+            if (obj.StdID == "X" || obj.StdID == "F")
+                return "El Comprobante no se encuentra Pendiente";
+            RetVal = obj.ValidLocked();
+            return RetVal;
+        }
+        #endregion
+
+        #region ValidFinalize
+        public override string ValidFinalize()
+        {
+            string RetVal = "";
+            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+            if (obj.StdID == "X" || obj.StdID == "A" || obj.StdID == "F")
                 return "El Comprobante no se encuentra Pendiente";
             RetVal = obj.ValidLocked();
             return RetVal;

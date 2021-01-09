@@ -122,7 +122,8 @@ namespace Bdl256
         #region Methods
         DataTable GetList(string UserLog);
         DataTable GetData(string Condition, string UserLog);
-        int ActData(string XmlPath, string XmlEntity, bool Active, string UserLog);
+        int ActData(string XmlPath, string XmlEntity, bool? Active, bool? Enabled, string UserLog);
+        int ActData(string XmlPath, string XmlEntity, string StdID, string UserLog);
         int DelData(string XmlPath, string XmlEntity, string UserLog);
         DataTable RepData(int Report, string UserLog);
         DataTable ParData();
@@ -279,7 +280,7 @@ namespace Bdl256
         #endregion
 
         #region ActData
-        public int ActData(string XmlPath, string XmlEntity, bool Active, string UserLog)
+        public int ActData(string XmlPath, string XmlEntity, string StdID, string UserLog)
         {
             int Flag = -1;
             try
@@ -290,7 +291,7 @@ namespace Bdl256
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@Active", SqlDbType.Bit).Value = Active;
+                oCmd.Parameters.Add("@StdID", SqlDbType.Char, 1).Value = StdID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
@@ -332,7 +333,7 @@ namespace Bdl256
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@Active", SqlDbType.Bit).Value = (Active == null) ? DBNull.Value : (object)Active;
-                oCmd.Parameters.Add("@Enabled", SqlDbType.Bit).Value = (Enabled==null)? DBNull.Value: (object)Enabled;
+                oCmd.Parameters.Add("@Enabled", SqlDbType.Bit).Value = (Enabled == null) ? DBNull.Value : (object)Enabled;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
@@ -480,7 +481,7 @@ namespace Bdl256
         #endregion
     }
 
-    public class bdINPC: baINPC
+    public class bdINPC : baINPC
     {
         #region AddData
         public string AddData(string XmlPath, string XmlEntity, string UserLog)

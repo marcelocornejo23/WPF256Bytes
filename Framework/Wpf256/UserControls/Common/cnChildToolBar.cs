@@ -245,7 +245,7 @@ namespace Wpf256
         public virtual Boolean ItemDuplicate() { return false; }
         public virtual Boolean ItemSearch() { return false; }
         public virtual Boolean ItemActive(int Index) { return false; }
-        public virtual Boolean ItemDeactive(int Index) { return false; }
+        public virtual Boolean ItemDeactive(int Index, string StdID) { return false; }
         public virtual Boolean ItemDelete(int Index) { return false; }
         public virtual Boolean ItemEnable(int Index) { return false; }
         public virtual Boolean ItemDisable(int Index) { return false; }
@@ -266,6 +266,7 @@ namespace Wpf256
         public virtual Boolean ItemSave(int Index) { return false; }
         public virtual string ValidFormSave() { return ""; }
         public virtual string ValidDelete() { return ""; }
+        public virtual string ValidFinalize() { return ""; }
         public virtual string ValidEdit() { return ""; }
         public virtual string ValidDuplicate() { return ""; }
         public virtual void QueryFormRefresh(int Index) { }

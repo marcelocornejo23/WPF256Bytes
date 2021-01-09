@@ -12,7 +12,8 @@ namespace Brl256
         int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog);
         string AddData(Edl256.cmBaseINPC oEntity, string UserLog);
         int UpdData(Edl256.cmBaseINPC oEntity, string UserLog);
-        int ActData(Edl256.cmBaseINPC oEntity, bool Active, string UserLog);
+        int ActData(Edl256.cmBaseINPC oEntity, bool? Active, bool? Enabled, string UserLog);
+        int ActData(Edl256.cmBaseINPC oEntity, string StdId, string UserLog);
         int DelData(Edl256.cmBaseINPC oEntity, string UserLog);
         #endregion
     }
@@ -62,14 +63,14 @@ namespace Brl256
         #endregion
 
         #region ActData
-        public virtual int ActData(Edl256.cmBaseINPC oEntity, bool Active, string UserLog)
+        public virtual int ActData(Edl256.cmBaseINPC oEntity, string StdID, string UserLog)
         {
             int Flag = -1;
             try
             {
                 string XmlEntity = brHelper.SerializeObjectToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                Flag = _oDal.ActData(XmlPath, XmlEntity, Active, UserLog);
+                Flag = _oDal.ActData(XmlPath, XmlEntity, StdID, UserLog);
             }
             catch (Exception ex)
             {
@@ -160,7 +161,7 @@ namespace Brl256
         #endregion
 
         #region ActData
-        public override int ActData(Edl256.cmBaseINPC oEntity, bool Active, string UserLog)
+        public override int ActData(Edl256.cmBaseINPC oEntity, string StdID, string UserLog)
         {
             int Flag = -1;
             try
@@ -169,7 +170,7 @@ namespace Brl256
                 obj.Entity = null;
                 string XmlEntity = brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                Flag = _oDal.ActData(XmlPath, XmlEntity, Active, UserLog);
+                Flag = _oDal.ActData(XmlPath, XmlEntity, StdID, UserLog);
             }
             catch (Exception ex)
             {

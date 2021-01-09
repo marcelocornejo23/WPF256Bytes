@@ -113,6 +113,8 @@ namespace Wpf256
                         sepVisibilityState = Visibility.Collapsed;
                     if (ucParentChildWindow._oPermission.IsEnabledS == false)
                         btnVisibilityState = Visibility.Collapsed;
+                    if (ucParentChildWindow._oPermission.IsEnabledS == false)
+                        btnVisibilityFinalize = Visibility.Collapsed;
                     if (ucParentChildWindow._oPermission.IsEnabledD == false)
                         btnVisibilityDelete = Visibility.Collapsed;
                     if (cnChild != null)
@@ -123,6 +125,8 @@ namespace Wpf256
                             btnVisibilityEdit = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnState == false || ucParentChildWindow._oPermission.IsEnabledS == false)
                             btnVisibilityState = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnFinalize == false || ucParentChildWindow._oPermission.IsEnabledS == false)
+                            btnVisibilityFinalize = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnDelete == false || ucParentChildWindow._oPermission.IsEnabledD == false)
                             btnVisibilityDelete = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnDuplicate == false || ucParentChildWindow._oPermission.IsEnabledI == false)
@@ -135,8 +139,6 @@ namespace Wpf256
                             btnVisibilityAttachment = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnApprove == false)
                             btnVisibilityApprove = Visibility.Collapsed;
-                        if (cnChild.cntAllowBtnFinalize == false)
-                            btnVisibilityFinalize = Visibility.Collapsed;
                         if (String.IsNullOrEmpty(cnChild.cntEmptyCondition))
                             btnVisibilityQueryAll = Visibility.Collapsed;
                     }
@@ -288,6 +290,10 @@ namespace Wpf256
                             btnEnabled = true;
                         break;
                     case "tbState":
+                        if (_CtrlsEnabled == false & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbFinalize":
                         if (_CtrlsEnabled == false & _ItemCount > 0)
                             btnEnabled = true;
                         break;
@@ -603,15 +609,50 @@ namespace Wpf256
                                 switch (tbBtnTag)
                                 {
                                     case "Annul":
-                                        Flag = cnChild.ItemDeactive(_ItemIndex);
+                                        Flag = cnChild.ItemDeactive(_ItemIndex, "A");
                                         break;
                                     case "UnAnnul":
                                         Flag = cnChild.ItemActive(_ItemIndex);
                                         break;
                                     case "Deactivate":
-                                        Flag = cnChild.ItemDeactive(_ItemIndex);
+                                        Flag = cnChild.ItemDeactive(_ItemIndex, "");
                                         break;
                                     case "Activate":
+                                        Flag = cnChild.ItemActive(_ItemIndex);
+                                        break;
+                                }
+                            }
+                            SetBtnEnabled(cnChild.FormAction);
+                        }
+                        break;
+                    case "tbFinalize":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        switch (tbBtnTag)
+                        {
+                            case "Finalize":
+                                Msg = "Desea Finalizar este Comprobante";
+                                break;
+                            case "UnFinalize":
+                                Msg = "Desea Revertir la Finalizacion de este Comprobante";
+                                break;
+                        }
+                        string ValidF = "";
+                        if (tbBtnTag == "Finalize")
+                            Valid = cnChild.ValidFinalize();
+                        if (ValidF != "")
+                        {
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE COMPROBANTE NO PUEDE FINALIZARSE", ValidF);
+                        }
+                        else
+                        {
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                            {
+                                switch (tbBtnTag)
+                                {
+                                    case "Finalize":
+                                        Flag = cnChild.ItemDeactive(_ItemIndex, "F");
+                                        break;
+                                    case "UnFinalize":
                                         Flag = cnChild.ItemActive(_ItemIndex);
                                         break;
                                 }

@@ -92,7 +92,8 @@ namespace BrlDRO.Compras
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyCot = Bdl256.fnHelper.ConvertToInt32(dr["QtyCot"]);
-                     oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);
+                    oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

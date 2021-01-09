@@ -399,7 +399,7 @@ namespace EdlERP.Acreedores
         {
             BaseResetList();
             if (Detail != null) Detail.Clear();
-            Entity = new EdlERP.cmCustomer();
+            Entity = new EdlERP.cmSupplier();
         }
         #endregion
 

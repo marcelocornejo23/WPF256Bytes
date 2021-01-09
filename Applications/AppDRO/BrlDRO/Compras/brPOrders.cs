@@ -96,6 +96,7 @@ namespace BrlDRO.Compras
                     oEntity.IngRep = Bdl256.fnHelper.ConvertToInt32(dr["IngRep"]);
                     oEntity.IngSeg = Bdl256.fnHelper.ConvertToInt32(dr["IngSeg"]);
                     oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

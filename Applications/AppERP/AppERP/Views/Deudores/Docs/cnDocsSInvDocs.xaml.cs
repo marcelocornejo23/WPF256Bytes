@@ -65,7 +65,12 @@ namespace AppERP
             _oNewContext = def;
             if (FormAction == Wpf256.Forms.Action.Update)
             {
-                ParEntity((EdlERP.cmCustomer)objDoc.Entity);
+                #region Impuestos
+                if (objDoc.CustomerID != 0)
+                {
+                    SetTaxes(objDoc);
+                }
+                #endregion
             }
         }
         #endregion
