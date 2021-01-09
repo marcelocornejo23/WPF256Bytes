@@ -1,28 +1,4 @@
-﻿--Exec [stt].[uspRepSPaymentsSum] 0,0,0,0,0,0,'20190101','20191231','mc'
---Exec [stt].[uspRepSPaymentsMen] 0,0,0,0,0,0,'20190101','20191231','mc'
---Exec [stt].[uspRepSPaymentsWek] 0,0,0,0,0,0,'20190901','20190930','mc'
---Exec [stt].[uspRepSPaymentsDay] 0,0,0,0,0,0,'20190901','20190930','mc'
---Exec [stt].[uspRepSPaymentsWed] 0,0,0,0,0,0,'20190916','20190921','mc'
---GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSPaymentsSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSPaymentsSum]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSPaymentsMen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSPaymentsMen]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSPaymentsWek]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSPaymentsWek]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSPaymentsWed]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSPaymentsWed]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSPaymentsDay]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSPaymentsDay]
-GO
-
-Create Procedure [stt].[uspRepSPaymentsSum]
+﻿Create or Alter Procedure [stt].[uspRepSPaymentsSum]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -48,6 +24,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
+				and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -63,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSPaymentsMen]
+Create or Alter Procedure [stt].[uspRepSPaymentsMen]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -107,7 +84,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -126,7 +103,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSPaymentsWek]
+Create or Alter Procedure [stt].[uspRepSPaymentsWek]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -164,7 +141,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -182,7 +159,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSPaymentsWed]
+Create or Alter Procedure [stt].[uspRepSPaymentsWed]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -222,7 +199,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -240,7 +217,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSPaymentsDay]
+Create or Alter Procedure [stt].[uspRepSPaymentsDay]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -304,7 +281,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))

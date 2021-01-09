@@ -1,21 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPPaymentsSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPPaymentsSum]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPPaymentsMen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPPaymentsMen]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPPaymentsWek]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPPaymentsWek]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPPaymentsWed]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPPaymentsWed]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPPaymentsDay]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPPaymentsDay]
-GO
-
-Create Procedure [stt].[uspRepPPaymentsSum]
+﻿Create or Alter Procedure [stt].[uspRepPPaymentsSum]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -39,6 +22,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
+				and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -53,7 +37,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPPaymentsMen]
+Create or Alter Procedure [stt].[uspRepPPaymentsMen]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -95,7 +79,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -113,7 +97,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPPaymentsWek]
+Create or Alter Procedure [stt].[uspRepPPaymentsWek]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -149,7 +133,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -166,7 +150,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPPaymentsWed]
+Create or Alter Procedure [stt].[uspRepPPaymentsWed]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -204,7 +188,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -221,7 +205,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPPaymentsDay]
+Create or Alter Procedure [stt].[uspRepPPaymentsDay]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -283,7 +267,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))

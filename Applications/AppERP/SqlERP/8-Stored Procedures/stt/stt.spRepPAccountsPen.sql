@@ -1,21 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPAccountsPenSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPAccountsPenSum]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPAccountsPenMen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPAccountsPenMen]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPAccountsPenWek]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPAccountsPenWek]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPAccountsPenWed]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPAccountsPenWed]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepPAccountsPenDay]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepPAccountsPenDay]
-GO
-
-Create Procedure [stt].[uspRepPAccountsPenSum]
+﻿Create or Alter Procedure [stt].[uspRepPAccountsPenSum]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -42,6 +25,7 @@ Begin
 				and a.AmountDoc<>a.AmountPay+a.AmountPan
 				and (@SupplierID=0 or @SupplierID=a.SupplierID)
 				and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
+				and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -56,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPAccountsPenMen]
+Create or Alter Procedure [stt].[uspRepPAccountsPenMen]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -101,7 +85,7 @@ Begin
 					and a.AmountDoc<>a.AmountPay+a.AmountPan
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -119,7 +103,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPAccountsPenWek]
+Create or Alter Procedure [stt].[uspRepPAccountsPenWek]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -158,7 +142,7 @@ Begin
 					and a.AmountDoc<>a.AmountPay+a.AmountPan
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -175,7 +159,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPAccountsPenWed]
+Create or Alter Procedure [stt].[uspRepPAccountsPenWed]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -216,7 +200,7 @@ Begin
 					and a.AmountDoc<>a.AmountPay+a.AmountPan
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
@@ -233,7 +217,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepPAccountsPenDay]
+Create or Alter Procedure [stt].[uspRepPAccountsPenDay]
 (
 	@SupplierID int,@InvTypeID int,
 	@GroupID int,@SuppTypeID int,
@@ -298,7 +282,7 @@ Begin
 					and a.AmountDoc<>a.AmountPay+a.AmountPan
 				    and (@SupplierID=0 or @SupplierID=a.SupplierID)
 					and (@SuppTypeID=0 or @SuppTypeID=b.SuppTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
 					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))

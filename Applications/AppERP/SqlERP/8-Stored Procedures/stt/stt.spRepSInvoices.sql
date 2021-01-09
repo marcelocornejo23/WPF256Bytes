@@ -1,21 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSInvoicesSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSInvoicesSum]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSInvoicesMen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSInvoicesMen]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSInvoicesWek]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSInvoicesWek]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSInvoicesWed]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSInvoicesWed]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[stt].[uspRepSInvoicesDay]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [stt].[uspRepSInvoicesDay]
-GO
-
-Create Procedure [stt].[uspRepSInvoicesSum]
+﻿Create or Alter Procedure [stt].[uspRepSInvoicesSum]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -41,7 +24,7 @@ Begin
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@CustomerID=0 or @CustomerID=a.CustomerID)
 				and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-				and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+				and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 				and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 				and (@SPersonID=0 or @SPersonID=b.SPersonID)
 				and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -57,7 +40,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvoicesMen]
+Create or Alter Procedure [stt].[uspRepSInvoicesMen]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -101,7 +84,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -120,7 +103,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvoicesWek]
+Create or Alter Procedure [stt].[uspRepSInvoicesWek]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -158,7 +141,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -176,7 +159,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvoicesWed]
+Create or Alter Procedure [stt].[uspRepSInvoicesWed]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -216,7 +199,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
@@ -234,7 +217,7 @@ Begin
 End	
 GO
 
-Create Procedure [stt].[uspRepSInvoicesDay]
+Create or Alter Procedure [stt].[uspRepSInvoicesDay]
 (
 	@CustomerID int,
 	@InvTypeID int,@SPersonID int,
@@ -298,7 +281,7 @@ Begin
 				Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				    and (@CustomerID=0 or @CustomerID=a.CustomerID)
 					and (@CustTypeID=0 or @CustTypeID=b.CustTypeID)
-					and (@ProvinceID=0 or @ProvinceID=c.ProvinceID)
+					and (@ProvinceID=0 or @ProvinceID=b.ProvinceID)
 					and (@InvTypeID=0 or @InvTypeID=b.InvTypeID)
 					and (@SPersonID=0 or @SPersonID=b.SPersonID)
 					and (@GroupID=0 or a.CustomerID In (Select CustomerID From [sal].[ufnGetCustomerGroups](@GroupID)))
