@@ -172,11 +172,11 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActDocsAdjustmentsAcc] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Active bit,@UserLog varchar(20)
-	)
+Create Or Alter Procedure [pur].[uspActDocsAdjustmentsAcc] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@StdID char(1),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -186,8 +186,7 @@ Begin
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Update [pur].[AdjustmentsAcc] 
-			Set StdID=case when @Active=0 then 'A' else ' ' end,
-				UpdUser=@UserLog,UpdDate=getdate() 
+			Set StdID=@StdID,UpdUser=@UserLog,UpdDate=getdate() 
 			From [pur].[AdjustmentsAcc]
 			Where DocID In (Select DocID From 
 				OpenXml (@iDoc,@XmlPath,2) 
