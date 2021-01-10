@@ -262,7 +262,7 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int EntityID, bool UpdList, bool SelItem)
+        public void UpdList(int EntityID, bool UpdList, bool SelItem, int AgentID=0)
         {
             BrlDRO.brAgentsSupp oBrl = new BrlDRO.brAgentsSupp();
             try
@@ -295,6 +295,19 @@ namespace AppDRO
                         {
                             if (val._oItems.Count == 1)
                                 val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
+                            else
+                            {
+                                int index = val.FirstItem;
+                                foreach (Edl256.edComboBox item in val._oItems)
+                                {
+                                    if(item.IdInt==AgentID)
+                                    {
+                                        val.SelectedIndex = index;
+                                        break;
+                                    }
+                                    index++;
+                                }
+                            }
                         }
                     }
                 }

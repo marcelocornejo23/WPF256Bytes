@@ -273,7 +273,7 @@ namespace AppDRO
         #region ValidDuplicate
         public override string ValidDuplicate()
         {
-            AgentID.UpdList(objDoc.CustomerID, true, SelItem);
+            AgentID.UpdList(objDoc.CustomerID, true, true, objDoc.AgentID);
             UpdateTaxes();
             UpdatePrices();
             return "";

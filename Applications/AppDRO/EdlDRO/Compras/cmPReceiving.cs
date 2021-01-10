@@ -190,7 +190,7 @@ namespace EdlDRO.Compras
                 {
                     retval = _qtyrem != _qtying ? "E" :
                         _qtydev > 0 ? "Q" :
-                        _qtying > _qtyser ? "V" :
+                        _qtying > _qtyser & Serialized ? "V" :
                         _retained ? "D" :
                         _controlled ? " " : "P";
                 }

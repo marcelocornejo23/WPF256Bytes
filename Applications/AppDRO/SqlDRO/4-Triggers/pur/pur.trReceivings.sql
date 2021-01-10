@@ -99,7 +99,9 @@ Begin
 		Update [pur].[Receivings]
 			Set StdID=z.StdID
 			From [pur].[Receivings] y,
-			(Select a.DocID,StdID=case when sum(a.QtyIng)>sum(case 
+			(Select a.DocID,StdID=case 
+					when sum(a.QtyRem)>Sum(a.QtyIng) then ' '
+					when sum(a.QtyIng)>sum(case 
 					when b.SntInf=1 then a.QtySnt 
 					when b.Serialized=1 then a.QtySer else a.QtyIng end)
 				then ' ' else 'X' end
@@ -141,7 +143,9 @@ Begin
 		Update [pur].[Receivings]
 			Set StdID=z.StdID
 			From [pur].[Receivings] y,
-			(Select a.DocID,StdID=case when sum(a.QtyIng)>sum(case 
+			(Select a.DocID,StdID=case 
+					when sum(a.QtyRem)>Sum(a.QtyIng) then ' '
+					when sum(a.QtyIng)>sum(case 
 					when b.SntInf=1 then a.QtySnt 
 					when b.Serialized=1 then a.QtySer else a.QtyIng end)
 				then ' ' else 'X' end
@@ -213,7 +217,9 @@ Begin
 		Update [pur].[Receivings]
 			Set StdID=z.StdID
 			From [pur].[Receivings] y,
-			(Select a.DocID,StdID=case when sum(a.QtyIng)>sum(case 
+			(Select a.DocID,StdID=case 
+					when sum(a.QtyRem)>Sum(a.QtyIng) then ' '
+					when sum(a.QtyIng)>sum(case 
 					when b.SntInf=1 then a.QtySnt 
 					when b.Serialized=1 then a.QtySer else a.QtyIng end)
 				then ' ' else 'X' end

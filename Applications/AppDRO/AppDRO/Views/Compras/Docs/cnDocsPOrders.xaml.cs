@@ -46,6 +46,7 @@ namespace AppDRO
                 def.StockID = 1;
                 def.Priority = 3;
                 def.DocDate = DateTime.Now;
+                def.Copies = 0;
                 _oNewContext = def;
             }
         }

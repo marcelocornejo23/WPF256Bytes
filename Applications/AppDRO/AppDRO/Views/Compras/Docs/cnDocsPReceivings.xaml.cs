@@ -130,7 +130,7 @@ namespace AppDRO
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     //oBrl.GetOrders(objDoc.Orders, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    BGW.RunWorkerAsync();
+                    //BGW.RunWorkerAsync();
                 }
                 catch (Exception exCmd)
                 {
@@ -226,7 +226,7 @@ namespace AppDRO
         public override string ValidDuplicate()
         {
             objDoc.DocDate = DateTime.Now;
-            AgentID.UpdList(objDoc.SupplierID, true, SelItem);
+            AgentID.UpdList(objDoc.SupplierID, true, true, objDoc.AgentID);
             return "";
         }
         #endregion

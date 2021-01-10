@@ -463,7 +463,7 @@
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                                <cc:dgTemplateColumn Header="PRODUCTO" Width="228" IsReadOnly="False">
+                                <cc:dgTemplateColumn Header="PRODUCTO" Width="225" IsReadOnly="False">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
