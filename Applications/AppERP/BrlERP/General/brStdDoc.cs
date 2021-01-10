@@ -15,15 +15,15 @@ namespace BrlERP
             List<EdlERP.enStdDoc> oEntities = new List<EdlERP.enStdDoc>();
             oEntities.Add(new EdlERP.enStdDoc { StdID = "R", Name = "RETENIDO" });
             oEntities.Add(new EdlERP.enStdDoc { StdID = "P", Name = "EN PROCESO" });
-            oEntities.Add(new EdlERP.enStdDoc { StdID = "C", Name = "CANCELADO" });
+            oEntities.Add(new EdlERP.enStdDoc { StdID = "F", Name = "FINALIZADO" });
             oEntities.Add(new EdlERP.enStdDoc { StdID = "A", Name = "ANULADO" });
             switch (DocTyp)
             {
                 case "RV":
-                    oEntities.Add(new EdlERP.enStdDoc { StdID = "F", Name = "FACTURADO"});
+                    oEntities.Add(new EdlERP.enStdDoc { StdID = "X", Name = "FACTURADO"});
                     break;
                 default:
-                    oEntities.Add(new EdlERP.enStdDoc { StdID = "F", Name = "REGISTRADO" });
+                    oEntities.Add(new EdlERP.enStdDoc { StdID = "X", Name = "CUMPLIDO" });
                     break;
             }
             return oEntities;

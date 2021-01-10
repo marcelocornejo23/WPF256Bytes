@@ -431,7 +431,11 @@ namespace Edl256
         public string StdID
         {
             get { return _stdid; }
-            set { _stdid = value; RaisePropertyChanged("StdID"); }
+            set { _stdid = value; RaisePropertyChanged("StdID");
+                RaisePropertyChanged("Flag");
+                RaisePropertyChanged("Active");
+                RaisePropertyChanged("Finalize");
+            }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -516,8 +520,14 @@ namespace Edl256
         }
         public bool Active
         {
-            get { return _stdid == "A" || _stdid == "F" ? false : true; }
+            get { return _stdid == "A" ? false : true; }
         }
+
+        public bool Finalize
+        {
+            get { return _stdid == "F" ? true : false; }
+        }
+
         [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? Closed
         {

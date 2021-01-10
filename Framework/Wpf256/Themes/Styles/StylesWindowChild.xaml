@@ -49,6 +49,7 @@
                 <MultiTrigger.Conditions>
                     <Condition Property="cntItemActive" Value="True" />
                     <Condition Property="cntItemEnable" Value="True" />
+                    <Condition Property="cntItemFinalize" Value="False" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Background" Value="{DynamicResource UserControlBackgroundBrush}"/>
             </MultiTrigger>
@@ -56,9 +57,18 @@
                 <MultiTrigger.Conditions>
                     <Condition Property="cntItemActive" Value="False" />
                     <Condition Property="cntItemEnable" Value="True" />
+                    <Condition Property="cntItemFinalize" Value="False" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Background" Value="LightGray"/>
             </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="cntItemActive" Value="True" />                    
+                    <Condition Property="cntItemEnable" Value="True" />
+                    <Condition Property="cntItemFinalize" Value="True" />                    
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="WhiteSmoke"/>
+            </MultiTrigger>            
         </Style.Triggers>
     </Style>    
     

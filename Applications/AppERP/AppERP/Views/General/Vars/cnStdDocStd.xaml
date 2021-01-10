@@ -118,7 +118,7 @@
                             <MultiTrigger>
                                 <MultiTrigger.Conditions>
                                     <Condition Property="IsEnabled" Value="False" />
-                                    <Condition Property="Text" Value="CANCELADO"/>
+                                    <Condition Property="Text" Value="FINALIZADO"/>
                                 </MultiTrigger.Conditions>
                                 <Setter TargetName="Border_EditableTextBox" Property="Background" Value="DarkBlue"/>
                                 <Setter TargetName="PART_EditableTextBox" Property="Foreground" Value="White"/>

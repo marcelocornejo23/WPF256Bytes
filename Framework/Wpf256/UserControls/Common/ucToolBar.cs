@@ -544,11 +544,6 @@ namespace Wpf256
                                     _ItemIndex = 0;
                                     SetCtrEnabled(cnChild.FormAction, false);
                                     SetBtnEnabled(cnChild.FormAction);
-                                    //_ItemCount--;
-                                    //if (_ItemIndex > _ItemCount - 1)
-                                    //    _ItemIndex = _ItemCount - 1;
-                                    //if (_ItemCount > 0)
-                                    //    Flag = cnChild.ItemShow(_ItemIndex);
                                 }
                             }
                         }
@@ -600,7 +595,7 @@ namespace Wpf256
                             Valid = cnChild.ValidDelete();
                         if (Valid != "")
                         {
-                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE COMPROBANTE NO PUEDE ANULARSE", Valid);
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE ANULARSE", Valid);
                         }
                         else
                         {
@@ -638,10 +633,10 @@ namespace Wpf256
                         }
                         string ValidF = "";
                         if (tbBtnTag == "Finalize")
-                            Valid = cnChild.ValidFinalize();
+                            ValidF = cnChild.ValidFinalize();
                         if (ValidF != "")
                         {
-                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE COMPROBANTE NO PUEDE FINALIZARSE", ValidF);
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE FINALIZARSE", ValidF);
                         }
                         else
                         {
@@ -650,10 +645,10 @@ namespace Wpf256
                                 switch (tbBtnTag)
                                 {
                                     case "Finalize":
-                                        Flag = cnChild.ItemDeactive(_ItemIndex, "F");
+                                        Flag = cnChild.ItemFinalize(_ItemIndex, "F");
                                         break;
                                     case "UnFinalize":
-                                        Flag = cnChild.ItemActive(_ItemIndex);
+                                        Flag = cnChild.ItemUnFinalize(_ItemIndex);
                                         break;
                                 }
                             }

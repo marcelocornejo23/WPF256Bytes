@@ -254,10 +254,10 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [sto].[uspActDocsInventories] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@Active bit,@UserLog varchar(20)
-	)
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@StdID char(1),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -267,8 +267,7 @@ Begin
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Update [sto].[Inventories] 
-			Set StdID=case when @Active=0 then 'A' else ' ' end,
-				UpdUser=@UserLog,UpdDate=getdate() 
+			Set StdID=@StdID,UpdUser=@UserLog,UpdDate=getdate() 
 			From [sto].[Inventories]
 			Where DocID In (Select DocID From 
 				OpenXml (@iDoc,@XmlPath,2) 

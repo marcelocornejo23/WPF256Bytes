@@ -85,6 +85,12 @@ namespace Wpf256
                     _ItemEnable = itemEnable;
                     windowRefresh = true;
                 }
+                bool itemFinalize = false;
+                if ((cntAllowBtnFinalize || cntAllowState) & _ItemFinalize != itemFinalize)
+                {
+                    _ItemFinalize = itemFinalize;
+                    windowRefresh = true;
+                }
                 if (windowRefresh)
                     ChildWindowRefresh();
                 _oEntCollection.Clear();
@@ -139,13 +145,19 @@ namespace Wpf256
             {
                 _ItemActive = itemActive;
                 tbStateRefresh();
-
                 windowRefresh = true;
             }
             bool itemEnable = true;
             if (cntAllowBtnDelete & _ItemEnable != itemEnable)
             {
                 _ItemEnable = itemEnable;
+                windowRefresh = true;
+            }
+            bool itemFinalize = false;
+            if ((cntAllowBtnFinalize || cntAllowState) & _ItemFinalize != itemFinalize)
+            {
+                _ItemFinalize = itemFinalize;
+                tbFinalizeRefresh();
                 windowRefresh = true;
             }
             if (windowRefresh)
@@ -223,13 +235,24 @@ namespace Wpf256
                     }
                     bool windowRefresh = false;
                     // actualiza el boton tbState si cambio el valor de Active 
-                    if (cntAllowBtnState || cntAllowState || cntAllowBtnFinalize)
+                    if (cntAllowBtnState || cntAllowState)
                     {
                         bool itemActive = Edl256.InpcHelper.GetValuePropertyBool(_oEntContext, "Active");
                         if (_ItemActive != itemActive)
                         {
                             _ItemActive = itemActive;
                             tbStateRefresh();
+                            windowRefresh = true;
+                        }
+                    }
+                    // actualiza el boton tbFinalize si cambio el valor de Finalize
+                    if (cntAllowBtnFinalize || cntAllowState)
+                    {
+                        bool itemFinalize = Edl256.InpcHelper.GetValuePropertyBool(_oEntContext, "Finalize");
+                        if (_ItemFinalize != itemFinalize)
+                        {
+                            _ItemFinalize = itemFinalize;
+                            tbFinalizeRefresh();
                             windowRefresh = true;
                         }
                     }
@@ -601,36 +624,11 @@ namespace Wpf256
                 if (RetVal != -1)
                 {
                     Edl256.InpcHelper.SetProperty(_oEntContext, "Active", true);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "StdId", " ");
                     // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                     Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     _ItemActive = true;
                     tbStateRefresh();
-                    Flag = true;
-                    ChildWindowRefresh();
-                }
-                Flag = true;
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE ACTIVACION", exCmd);
-            }
-            return Flag;
-        }
-        #endregion
-
-        #region ItemEnable
-        public override bool ItemEnable(int Index)
-        {
-            Boolean Flag = false;
-            try
-            {
-                if (_oBrl.ActData(_oEntContext, null, true, bcApplication._UserLog) != -1)
-                {
-                    Edl256.InpcHelper.SetProperty(_oEntContext, "Enabled", true);
-                    // actualiza la coleccion de items buscados para que mantenga los datos actualizados
-                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
-                    _ItemEnable = true;
-                    tbEnableRefresh();
                     Flag = true;
                     ChildWindowRefresh();
                 }
@@ -662,6 +660,7 @@ namespace Wpf256
                 if (RetVal != -1)
                 {
                     Edl256.InpcHelper.SetProperty(_oEntContext, "Active", false);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "StdId", "A");
                     // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                     Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                     _ItemActive = false;
@@ -673,6 +672,61 @@ namespace Wpf256
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE DESACTIVACION", exCmd);
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region tbActiveRefresh
+        /// <summary>
+        /// Actualiza el boton tbState de acuerdo a si el registro esta activo o no.
+        /// Si el registro se activo, el boton se seteara para la futura accion de desactivar.
+        /// Si el registro se desactivo, el boton se seteara para la futura accion de activa.
+        /// Actualiza tooltip, imagen del icono y el parametro tag que determina la funcion.
+        /// </summary>
+        /// <param name="Active">estado actual del valor active del registro</param>
+        private void tbStateRefresh()
+        {
+            string Tag = _IsCnDocs ? _ItemActive ? "Annul" : "UnAnnul" : _ItemActive ? "Deactivate" : "Activate";
+            UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
+            if (ucParentToolBar != null)
+            {
+                foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(ucParentToolBar))
+                {
+                    if (tbBtn.Name == "tbState")
+                    {
+                        tbBtn.Tag = Tag;
+                        tbBtn.RemovePath();
+                        tbBtn.RemovePath();
+                        tbBtn.SetPath("icon" + Tag, tbBtn.PathStyle);
+                        break;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region ItemEnable
+        public override bool ItemEnable(int Index)
+        {
+            Boolean Flag = false;
+            try
+            {
+                if (_oBrl.ActData(_oEntContext, null, true, bcApplication._UserLog) != -1)
+                {
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Enabled", true);
+                    // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                    _ItemEnable = true;
+                    tbEnableRefresh();
+                    Flag = true;
+                    ChildWindowRefresh();
+                }
+                Flag = true;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE ACTIVACION", exCmd);
             }
             return Flag;
         }
@@ -706,65 +760,7 @@ namespace Wpf256
         }
         #endregion
 
-        #region ItemDelete
-        /// <summary>
-        /// Este Metodo Borrara un Registro de la Tabla
-        /// </summary>
-        /// <param name="Index">Es el numero de item en la coleccion de registros</param>
-        /// <returns></returns>
-        public override bool ItemDelete(int Index)
-        {
-            Boolean Flag = false;
-            try
-            {
-                if (_oBrl.DelData(_oEntContext, bcApplication._UserLog) != -1)
-                {
-                    _oEntCollection.RemoveAt(Index);
-                    Edl256.InpcHelper.ResetProperties(_oEntContext);
-                    _oEntCollection.Clear();
-                    Flag = true;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE ELIMINACION", exCmd);
-            }
-            return Flag;
-        }
-        #endregion
-
-        #region ActiveRefresh
-        /// <summary>
-        /// Actualiza el boton tbState de acuerdo a si el registro esta activo o no.
-        /// Si el registro se activo, el boton se seteara para la futura accion de desactivar.
-        /// Si el registro se desactivo, el boton se seteara para la futura accion de activa.
-        /// Actualiza tooltip, imagen del icono y el parametro tag que determina la funcion.
-        /// </summary>
-        /// <param name="Active">estado actual del valor active del registro</param>
-        private void tbStateRefresh()
-        {
-            string Tag = _IsCnDocs ? _ItemActive ? "Annul" : "UnAnnul" : _ItemActive ? "Deactivate" : "Activate";
-            UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
-            if (ucParentToolBar != null)
-            {
-                foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(ucParentToolBar))
-                {
-                    if (tbBtn.Name == "tbState" || tbBtn.Name == "tbFinalize")
-                    {
-                        if (tbBtn.Name == "tbFinalize")
-                            tbBtn.Tag = Tag == "Annul" ? "Finalize" : "UnFinalize";
-                        else
-                            tbBtn.Tag = Tag;
-                        tbBtn.RemovePath();
-                        tbBtn.RemovePath();
-                        tbBtn.SetPath("icon" + Tag, tbBtn.PathStyle);
-                    }
-                }
-            }
-        }
-        #endregion
-
-        #region EnableRefresh
+        #region tbEnableRefresh
         /// <summary>
         /// Actualiza el boton tbEnable de acuerdo a si el registro esta habilitado o no.
         /// Si el registro esta habilitado, el boton se seteara para la futura accion de deshabilitar.
@@ -793,6 +789,118 @@ namespace Wpf256
         }
         #endregion
 
+        #region ItemUnFinalize
+        public override bool ItemUnFinalize(int Index)
+        {
+            Boolean Flag = false;
+            try
+            {
+                int RetVal = _oBrl.ActData(_oEntContext, "", bcApplication._UserLog);
+                if (RetVal != -1)
+                {
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Finalize", false);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "StdId", " ");
+                    // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                    _ItemFinalize = false;
+                    tbFinalizeRefresh();
+                    Flag = true;
+                    ChildWindowRefresh();
+                }
+                Flag = true;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DONDE SE REVERTIA LA FINALIZACION DEL COMPROBANTE", exCmd);
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region ItemFinalize
+        public override bool ItemFinalize(int Index, string StdID)
+        {
+            Boolean Flag = false;
+            try
+            {
+                int RetVal = _oBrl.ActData(_oEntContext, StdID, bcApplication._UserLog);
+                if (RetVal != -1)
+                {
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "Finalize", true);
+                    Edl256.InpcHelper.SetProperty(_oEntContext, "StdId", "F");
+                    // actualiza la coleccion de items buscados para que mantenga los datos actualizados
+                    Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                    _ItemFinalize = true;
+                    tbFinalizeRefresh();
+                    Flag = true;
+                    ChildWindowRefresh();
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE FINALIZACION", exCmd);
+            }
+            return Flag;
+        }
+        #endregion
+
+        #region tbFinalizeRefresh
+        /// <summary>
+        /// Actualiza el boton tbFinalize de acuerdo a si el registro esta finalizado o no.
+        /// Si el registro esta finalizado, el boton se seteara para la futura accion de desfinalizar.
+        /// Si el registro no esta finalizado, el boton se seteara para la futura accion de finalizar.
+        /// Actualiza tooltip, imagen del icono y el parametro tag que determina la funcion.
+        /// </summary>
+        /// <param name="Finalize">estado actual del valor active del registro</param>
+        private void tbFinalizeRefresh()
+        {
+            string Tag = _ItemFinalize ? "UnFinalize" : "Finalize";
+            UserControl ucParentToolBar = ControlsHelper.FindParentUserControl(this);
+            if (ucParentToolBar != null)
+            {
+                foreach (ccBtnToolBar tbBtn in ControlsHelper.FindVisualChildren<ccBtnToolBar>(ucParentToolBar))
+                {
+                    if (tbBtn.Name == "tbFinalize")
+                    {
+                        tbBtn.Tag = Tag;
+                        tbBtn.RemovePath();
+                        tbBtn.RemovePath();
+                        tbBtn.ToolTip = Tag == "UnFinalize" ? "Revertir Finalizacion [Ctrl+F]" : "Finalizar [Ctrl+F]";
+                        tbBtn.SetPath("icon" + Tag, tbBtn.PathStyle);
+                        break;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region ItemDelete
+        /// <summary>
+        /// Este Metodo Borrara un Registro de la Tabla
+        /// </summary>
+        /// <param name="Index">Es el numero de item en la coleccion de registros</param>
+        /// <returns></returns>
+        public override bool ItemDelete(int Index)
+        {
+            Boolean Flag = false;
+            try
+            {
+                if (_oBrl.DelData(_oEntContext, bcApplication._UserLog) != -1)
+                {
+                    _oEntCollection.RemoveAt(Index);
+                    Edl256.InpcHelper.ResetProperties(_oEntContext);
+                    _oEntCollection.Clear();
+                    Flag = true;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE ELIMINACION", exCmd);
+            }
+            return Flag;
+        }
+        #endregion
+
         #region ChildWindowRefresh
         /// <summary>
         /// Actualiza el valor de la propiedad cntItemActive en bcChilWindow
@@ -808,6 +916,7 @@ namespace Wpf256
             {
                 ucChildWindow.cntItemActive = cntEvalEnable ? _ItemActive : true;
                 ucChildWindow.cntItemEnable = cntEvalEnable ? _ItemEnable : true;
+                ucChildWindow.cntItemFinalize = cntEvalEnable ? _ItemFinalize : false;
             }
         }
         #endregion
@@ -1288,7 +1397,6 @@ namespace Wpf256
             Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
             if (obj.StdID == "X" || obj.StdID == "A" || obj.StdID == "F")
                 return "El Comprobante no se encuentra Pendiente";
-            RetVal = obj.ValidLocked();
             return RetVal;
         }
         #endregion

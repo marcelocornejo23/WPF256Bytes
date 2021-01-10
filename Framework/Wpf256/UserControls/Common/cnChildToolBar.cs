@@ -31,6 +31,7 @@ namespace Wpf256
         public int IndexQ;
         public bool _ItemActive = true;
         public bool _ItemEnable = true;
+        public bool _ItemFinalize = false;
         public string TabName = "";
         public bool TabIsReadOnly = false;
         public bool _IsCnDocs = false;
@@ -249,6 +250,8 @@ namespace Wpf256
         public virtual Boolean ItemDelete(int Index) { return false; }
         public virtual Boolean ItemEnable(int Index) { return false; }
         public virtual Boolean ItemDisable(int Index) { return false; }
+        public virtual Boolean ItemFinalize(int Index, string StdID) { return false; }
+        public virtual Boolean ItemUnFinalize(int Index) { return false; }
         public virtual int ItemQuery() { return 0; }
         public virtual void QueryClose() { }
         public virtual void ItemReport() { }

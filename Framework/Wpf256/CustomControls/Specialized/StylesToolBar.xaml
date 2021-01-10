@@ -128,7 +128,7 @@
             </Trigger>
             <Trigger Property="Tag" Value="Finalize">
                 <Setter Property="ToolTip" Value="Finalizar [Ctrl+F]"/>
-                <Setter Property="IconName" Value="iconAnnul"/>
+                <Setter Property="IconName" Value="iconFinalize"/>
             </Trigger>
         </Style.Triggers>
     </Style>

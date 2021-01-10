@@ -71,6 +71,13 @@ namespace Wpf256
             get { return (bool)base.GetValue(cntItemEnableProperty); }
             set { SetValue(cntItemEnableProperty, value); }
         }
+        public static DependencyProperty cntItemFinalizeProperty =
+            DependencyProperty.Register("cntItemFinalize", typeof(bool), typeof(bcChildWindow), new UIPropertyMetadata(false));
+        public bool cntItemFinalize
+        {
+            get { return (bool)base.GetValue(cntItemFinalizeProperty); }
+            set { SetValue(cntItemFinalizeProperty, value); }
+        }
         #endregion
 
         #region Close
