@@ -61,7 +61,9 @@ namespace Wpf256.CustomControls
                             Active = true
                         });
                     }
-                    Index = defCopies == 0 ? (todaslascopias ? val._oItems.Count - 1 : 0) : (defCopies > 0 ? defCopies - 1 : defCopies);
+                    //Index = defCopies == 0 ? (todaslascopias ? val._oItems.Count - 1 : 0) : (defCopies > 0 ? defCopies - 1 : defCopies);
+                    //SE DEFINE EN gen.AppDocs
+                    Index = defCopies == 9 ? (todaslascopias ? val._oItems.Count - 1 : 0) : defCopies - 1 ;
                     val.SelectedValuePath = "Name";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();

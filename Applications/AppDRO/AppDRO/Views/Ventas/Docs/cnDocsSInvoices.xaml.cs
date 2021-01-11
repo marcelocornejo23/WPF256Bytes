@@ -158,6 +158,23 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region SetReport
+        public override void SetReport(Wpf256.cnDocs FormRep)
+        {
+            try
+            {
+                Wpf256.CustomControls.TaskDialog.Show("NO ESTA IMPLEMENTADA LA IMPRESION");
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+        public override void Debug()
+        {
+        }
     }
 }
 

@@ -10,8 +10,8 @@
              mc:Ignorable="d" 
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc" 
-             cntAllowBtnState="True" cntAllowBtnFinalize="True"
-             cntAllowBtnAudit="True" cntAllowBtnReport="True"
+             cntAllowBtnState="True" cntAllowBtnReport="True"
+             cntAllowBtnAudit="True" cntAllowBtnFinalize="True"
              d:DesignHeight="300" d:DesignWidth="320">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

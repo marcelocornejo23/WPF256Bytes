@@ -1,30 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsDevOrdersDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsDevOrdersDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsDevOrdersDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsDevOrdersDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddDocsDevOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddDocsDevOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsDevOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsDevOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelDocsDevOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelDocsDevOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActDocsDevOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActDocsDevOrders]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsDevOrders]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsDevOrders]
-GO
-
-Create Or Alter Procedure [pur].[uspGetDocsDevOrdersDetail]
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+﻿Create Or Alter Procedure [pur].[uspGetDocsDevOrdersDetail]
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -134,12 +111,12 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[DevOrders]
-				(StockID,SupplierID,WarehID,DocDate,DOrdTypeID,DocCauseID,
+				(StockID,SupplierID,DocDate,DOrdTypeID,DocCauseID,
 					IngDoc,IngID,Priority,Note,CreUser)
-				Select StockID,SupplierID,WarehID,DocDate,DOrdTypeID,DocCauseID,
+				Select StockID,SupplierID,DocDate,DOrdTypeID,DocCauseID,
 					IngDoc,IngID,Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (SupplierID int,StockID int,WarehID int,DocCauseID int,
+					With (SupplierID int,StockID int,DocCauseID int,
 						DOrdTypeID int,IngDoc char(2),IngID int,Priority int,
 						DocDate smalldatetime,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
@@ -182,7 +159,7 @@ Begin
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
 			Update [pur].[DevOrders]
-				Set SupplierID=x.SupplierID,StockID=x.StockID,WarehID=x.WarehID,
+				Set SupplierID=x.SupplierID,StockID=x.StockID,
 					DocDate=x.DocDate,DocCauseID=x.DocCauseID,
 					DOrdTypeID=x.DOrdTypeID,IngDoc=x.IngDoc,
 					IngID=x.IngID,Priority=x.Priority,
@@ -190,7 +167,7 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[DevOrders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,SupplierID int,StockID int,WarehID int,DocCauseID int,
+					With (DocID int,SupplierID int,StockID int,DocCauseID int,
 						DOrdTypeID int,IngDoc char(2),IngID int,Priority int,
 						DocDate smalldatetime,Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	

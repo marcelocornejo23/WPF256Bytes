@@ -9,7 +9,9 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="DocID"
-             cntQueryOrder="DocDate Desc" cntAllowBtnAudit="True"
+             cntQueryOrder="DocDate Desc" 
+             cntAllowBtnState="True" 
+             cntAllowBtnAudit="True"           
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
