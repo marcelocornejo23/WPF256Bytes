@@ -88,6 +88,7 @@ namespace EdlDRO
         public int QtyDisp { get; set; }
 
         #region Precio
+        public decimal AverageCost;
         public string PriceType;
         private int _decprice;
         private decimal _unitprice;

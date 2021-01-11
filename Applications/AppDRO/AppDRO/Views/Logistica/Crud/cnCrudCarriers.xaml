@@ -290,7 +290,6 @@
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE FACTURACION"  
                         RowDetailsTemplate="{StaticResource ZonesTemplate}" 
-                        RowDetailsVisibilityChanged="dtgCarrierZones_RowDetailsVisibilityChanged" 
                         MouseDoubleClick="dtgCarrierZones_MouseDoubleClick"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>

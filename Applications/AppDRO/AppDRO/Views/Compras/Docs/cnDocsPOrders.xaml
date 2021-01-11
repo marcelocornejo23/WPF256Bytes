@@ -186,7 +186,7 @@
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
                         Width="1200" Height="300"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
-                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
+                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS" 
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.RowDetailsTemplate>
                             <DataTemplate>
@@ -355,7 +355,7 @@
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
                         Width="1200" Height="300" Visibility="Hidden"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
-                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
+                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.RowDetailsTemplate>
                             <DataTemplate>

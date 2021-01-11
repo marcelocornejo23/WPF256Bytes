@@ -752,6 +752,27 @@ namespace Wpf256.CustomControls
         private void OnRowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             RowDetailVisible = !RowDetailVisible;
+            if (RowDetailVisible)
+            {
+                try
+                {
+                    int ctrEn = 0;
+                    foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
+                    {
+                        ctrEn++;
+                        Wpf256.ControlsHelper.SetCtrEnabled(_Action, !IsReadOnly, ctrl, ctrEn);
+                    }
+                    foreach (Wpf256.ccBtnToolBar ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.ccBtnToolBar>(e.DetailsElement))
+                    {
+                        ctrl.IsEnabled = !IsReadOnly;
+                    }
+                    foreach (Wpf256.CustomControls.ccPopupExpander ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccPopupExpander>(e.DetailsElement))
+                    {
+                        ctrl.IsEnabled = !IsReadOnly;
+                    }
+                }
+                catch { }
+            }
         }
         #endregion
 

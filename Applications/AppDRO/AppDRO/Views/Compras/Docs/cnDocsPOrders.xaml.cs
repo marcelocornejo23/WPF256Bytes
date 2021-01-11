@@ -48,6 +48,10 @@ namespace AppDRO
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;
             }
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                UpdatePrices();
+            }
         }
         #endregion
 

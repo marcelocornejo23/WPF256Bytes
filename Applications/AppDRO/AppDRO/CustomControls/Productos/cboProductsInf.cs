@@ -171,6 +171,7 @@ namespace AppDRO
                     ValDec1 = oEntity.Disc1,
                     ValDec2 = oEntity.Disc2,
                     ValDec3 = oEntity.UnitPCost,
+                    ValDec4 = oEntity.AverageCost,
                     Flag = oEntity.Flag.ToString()
                 }) ;
             }
@@ -326,6 +327,7 @@ namespace AppDRO
             obj.Disc2 = oEntity.ValDec2;
             obj.UnitPCost = oEntity.ValDec3;
             obj.PriceType = oEntity.ValStr9;
+            obj.AverageCost = oEntity.ValDec4;
             #endregion
         }
         #endregion

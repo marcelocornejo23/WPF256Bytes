@@ -143,23 +143,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgCarrierZones_RowDetailsVisibilityChanged
-        private void dtgCarrierZones_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
-        {
-            try
-            {
-                Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
-                int ctrEn = 0;
-                foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
-                {
-                    ctrEn++;
-                    Wpf256.ControlsHelper.SetCtrEnabled(FormAction, !dgp.IsReadOnly, ctrl, ctrEn);
-                }
-            }
-            catch { }
-        }
-        #endregion
-
         #region dtgCarrierZones_MouseDoubleClick
         private void dtgCarrierZones_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {

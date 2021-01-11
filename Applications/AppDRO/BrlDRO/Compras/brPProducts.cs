@@ -97,7 +97,7 @@ namespace BrlDRO.Compras
                 {
                     EdlDRO.dgProductAlt oEntity = new EdlDRO.dgProductAlt();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
-                    oEntity.ProductName = dr["Name"].ToString().Trim();
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
@@ -115,6 +115,7 @@ namespace BrlDRO.Compras
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
                     oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
+                    oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
 
                     oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
@@ -162,7 +163,7 @@ namespace BrlDRO.Compras
             {
                 EdlDRO.enProductInf oEntity = new EdlDRO.enProductInf();
                 oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
-                oEntity.Name = dr["Name"].ToString().Trim();
+                oEntity.Name = dr["ProductName"].ToString().Trim();
                 oEntity.Detail = dr["Detail"].ToString().Trim();
                 oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                 oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
@@ -180,6 +181,7 @@ namespace BrlDRO.Compras
                 oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                 oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
                 oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
+                oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
 
                 oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                 oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);

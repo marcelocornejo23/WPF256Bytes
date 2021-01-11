@@ -66,7 +66,7 @@ Begin
 				Left Outer Join [pur].[ufnGetProductPrice](@EntityID,@FacTypeID,@FacItemID,@DesTyp,@DesID) y On a.ProductID=y.ProductID
 				Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 					and z.StockID=@StockID
-				Where (@SearchText='' OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+				Where (@SearchText='' OR Substring(a.ProductName,1,len(@SearchText))=@SearchText)
 					and a.Enabled=1
 					and (@LaboratoryID=0 Or @LaboratoryID=a.LaboratoryID)
 					and (@DrugID=0 Or @DrugID=a.DrugID)

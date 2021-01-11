@@ -58,6 +58,10 @@ namespace AppDRO
                 _oNewContext = def;
                 dtgDetail.IsEnabled = false;
             }
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                UpdatePrices();
+            }
         }
         #endregion
 

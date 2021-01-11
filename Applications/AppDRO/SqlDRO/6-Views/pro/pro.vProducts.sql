@@ -15,7 +15,7 @@ GO
 
 Create Or Alter View [pro].[vProductsInf]
 As
-	Select a.ProductID,a.Name,a.Detail,a.Active,a.Enabled,
+	Select a.ProductID,ProductName=a.Name,a.Detail,a.Active,a.Enabled,
 		a.BarCode,a.Troquel,a.Gtin,a.Certificate,
 		a.Units,a.Power,a.ExpMinMonth,
 		a.SNTInf,a.Serialized,a.Labelled,
@@ -31,7 +31,7 @@ As
 		DosageUnit=case when isnull(i.singular,'')='' 
 			then isnull(d.name,'') else i.singular end,
 		a.UTypeID,UTypeName=isnull(j.Name,''),
-		a.UPrice,a.LastCost
+		a.UPrice,a.LastCost,a.AverageCost
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
