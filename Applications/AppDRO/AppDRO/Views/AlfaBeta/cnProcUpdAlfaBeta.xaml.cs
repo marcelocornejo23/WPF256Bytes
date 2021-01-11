@@ -397,7 +397,7 @@ namespace AppDRO
                             oCol.Units = Convert.ToInt32(line.Substring(145, 4));
                             //oCol.ZTypeID= Convert.ToInt32(line.Substring(149, 1)); //provoca un error 
                             oCol.ZTypeID = line.Substring(149, 1) == "A" ? 10 : Convert.ToInt32(line.Substring(149, 1));
-                            oCol.Cold = line.Substring(150, 1) == "S" ? true : false;
+                            oCol.Cold = line.Substring(150, 1) == "1" ? true : false;
                             oCol.Sifar = line.Substring(151, 1) == "S" ? true : false;
                             oCol.Gravamen = line.Substring(153, 1) == "S" ? true : false;
                             oCol4s.Add(oCol);
