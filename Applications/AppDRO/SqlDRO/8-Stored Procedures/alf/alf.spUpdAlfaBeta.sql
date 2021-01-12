@@ -586,7 +586,8 @@ Begin
 					PPriceDate=case when a.PPriceDate<b.PPriceDate then b.PPriceDate else a.PPriceDate end,
 					UPrice=case when a.UPriceDate<=b.PPriceDate then b.PPrice else a.UPrice end,
 					UPriceDate=case when a.UPriceDate<b.PPriceDate then b.PPriceDate else a.UPriceDate end,
-					CTempID=b.CTempID,Imported=b.Imported,AlfUser=@UserLog,AlfDate=@AlfDate
+					CTempID=b.CTempID,Imported=b.Imported,Discontinued=b.Discontinued,
+					AlfUser=@UserLog,AlfDate=@AlfDate
 				From [pro].[Products] a,
 				(Select a.AlfaBetaID,a.Name,a.Detail,a.PPrice,a.PPriceDate,a.CTypeID,a.Imported,a.STypeID,
 					IvaTasaID=case when a.IvaFcia=0 then 1 when a.Imported=1 then 3 else 2 end,

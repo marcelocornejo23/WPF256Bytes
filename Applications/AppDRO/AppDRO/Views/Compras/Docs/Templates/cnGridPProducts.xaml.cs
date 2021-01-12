@@ -30,15 +30,18 @@ namespace AppDRO
                 Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
                 if (cnChild != null)
                 {
-                    EdlDRO.Compras.cmDocPur obj = (EdlDRO.Compras.cmDocPur)cnChild.DataContext;
-                    obj.SuppSttID = obj.SuppSttID != 0 ? obj.SuppSttID : obj.SupplierID;
-                    SuppSttID.DataContext= cnChild.DataContext;
-                    SuppSttID.UpdList(obj.SuppSttID);
-                }
-                foreach (cnProductSto cnp in Wpf256.ControlsHelper.FindVisualChildren<cnProductSto>(this))
-                {
-                    cnp.GetProductSto();
-                    break;
+                    if (dkpEditDetail.Visibility == Visibility.Visible)
+                    {
+                        EdlDRO.Compras.cmDocPur obj = (EdlDRO.Compras.cmDocPur)cnChild.DataContext;
+                        obj.SuppSttID = obj.SuppSttID != 0 ? obj.SuppSttID : obj.SupplierID;
+                        SuppSttID.DataContext = cnChild.DataContext;
+                        SuppSttID.UpdList(obj.SuppSttID);
+                        foreach (cnProductSto cnp in Wpf256.ControlsHelper.FindVisualChildren<cnProductSto>(this))
+                        {
+                            cnp.GetProductSto();
+                            break;
+                        }
+                    }
                 }
             }
             catch { }

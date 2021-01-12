@@ -15,10 +15,6 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <cc:ccLblTextBlock x:Name="ProductID" 
@@ -58,75 +54,83 @@
                         valBinding="true" valWidth="828"
                         Style="{DynamicResource GrdTextBoxStyle}"/>
                 </Grid>
-                <Grid Grid.Row="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <cc:ccPopupExpander Grid.Column="0"
-                        IsEntity="True" Height="45"             
-                        BarTitle="    P R O D U C T O"   
-                        BarTitleBackground="LightGray"
-                        BarTitleForeground="Black"                                        
-                        CntMain="AppDRO.cnGrdProduct,AppDRO"     
-                        CntChild="AppDRO.cnGrtProduct,AppDRO"           
-                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                    <Grid Grid.Column="1">
+                <DockPanel x:Name="dkpEditDetail" Grid.Row="1">
+                    <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <dro:cnProductSto Grid.Row="0"/>
-                        <cc:ccPopupExpander Grid.Row="1" x:Name="popProdsExp"
-                            BarTitle="    S T O C K   P O R  V E N C I M I E N T O"   
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <cc:ccPopupExpander Grid.Column="0"
+                                IsEntity="True" Height="45"             
+                                BarTitle="    P R O D U C T O"   
+                                BarTitleBackground="LightGray"
+                                BarTitleForeground="Black" 
+                                CntMain="AppDRO.cnGrdProduct,AppDRO"     
+                                CntChild="AppDRO.cnGrtProduct,AppDRO"           
+                                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <dro:cnProductSto Grid.Row="0"/>
+                                <cc:ccPopupExpander Grid.Row="1" x:Name="popProdsExp"
+                                    BarTitle="    S T O C K   P O R  V E N C I M I E N T O"   
+                                    BarTitleBackground="LightGray"
+                                    BarTitleForeground="Black"  
+                                    CntChild="AppDRO.cnProductExp,AppDRO"         
+                                    ChildTop="False" Width="520" IsEntity="False"          
+                                    Height="15" HorizontalAlignment="Left" 
+                                    VerticalAlignment="Top"/>
+                            </Grid>
+                            <Grid Grid.Column="2">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="E S T A D I S T I C A S   A L T E R N A T I V O S / V E N T A S" 
+                                    Grid.Row="0" Height="15" Margin="0,0,0,0"
+                                    Background="LightGray" Foreground="Black" 
+                                    HorizontalAlignment="Stretch" FontSize="9"/>
+                                        <ui:ccBtnToolBar Grid.Row="0" x:Name="btnProdsAlt" 
+                                    ToolTip="Productos Alternativos" 
+                                    HorizontalAlignment="Left" IconName="iconQuery" 
+                                    Margin="275,3,10,0" Click="btnProdsAlt_Click"
+                                    Style="{DynamicResource btnToolBarStyle}"/>
+                                <erp:ccCboCustomers Grid.Row="1" x:Name="CustSttID" 
+                                    valBinding="true" Key="Cta:" lblWidth="25"
+                                    cntMargin="0,5,0,0" valWidth="235"
+                                    Style="{DynamicResource sttCustomerStyle}"/>
+                                <ui:ccBtnToolBar Grid.Row="1" x:Name="btnProdsStt" 
+                                    ToolTip="Estadistica de Ventas" IconName="iconQuery" 
+                                    Margin="275,2,10,0" Click="btnProdsStt_Click"
+                                    Style="{DynamicResource btnToolBarStyle}"/>
+                            </Grid>
+                        </Grid>
+                        <cc:ccPopupExpander Grid.Row="1" x:Name="popProdsStt"
+                            BarTitle="    D A T O S  E S T A D I S T I C O S"   
                             BarTitleBackground="LightGray"
                             BarTitleForeground="Black"                                    
-                            CntChild="AppDRO.cnProductExp,AppDRO"         
-                            ChildTop="False" Width="520" IsEntity="False"          
+                            CntChild="AppDRO.cnGridSProdSst,AppDRO"         
+                            ChildTop="False" Width="1161" IsEntity="False"          
+                            Height="15" HorizontalAlignment="Left" 
+                            VerticalAlignment="Top"/>
+                        <cc:ccPopupExpander Grid.Row="1" x:Name="popProdsAlt"
+                            BarTitle="    P R O D U C T O S  A L T E R N A T I V O S"  
+                            BarTitleBackground="LightGray" Visibility="Collapsed"
+                            BarTitleForeground="Black"
+                            CntChild="AppDRO.cnGridSProdAlt,AppDRO"         
+                            ChildTop="False" Width="718" IsEntity="False"          
                             Height="15" HorizontalAlignment="Left" 
                             VerticalAlignment="Top"/>
                     </Grid>
-                    <Grid Grid.Column="2">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <TextBlock Text="E S T A D I S T I C A S   A L T E R N A T I V O S / V E N T A S" 
-                            Grid.Row="0" Height="15" Margin="0,0,0,0"
-                            Background="LightGray" Foreground="Black" 
-                            HorizontalAlignment="Stretch" FontSize="9"/>
-                        <ui:ccBtnToolBar Grid.Row="0" x:Name="btnProdsAlt" 
-                            ToolTip="Productos Alternativos" 
-                            HorizontalAlignment="Left" IconName="iconQuery" 
-                            Margin="275,3,10,0" Click="btnProdsAlt_Click"
-                            Style="{DynamicResource btnToolBarStyle}"/>
-                        <erp:ccCboCustomers Grid.Row="1" x:Name="CustSttID" 
-                            valBinding="true" Key="Cta:" lblWidth="25"
-                            cntMargin="0,5,0,0" valWidth="235"
-                            Style="{DynamicResource sttCustomerStyle}"/>
-                        <ui:ccBtnToolBar Grid.Row="1" x:Name="btnProdsStt" 
-                            ToolTip="Estadistica de Ventas" IconName="iconQuery" 
-                            Margin="275,2,10,0" Click="btnProdsStt_Click"
-                            Style="{DynamicResource btnToolBarStyle}"/>
-                    </Grid>
-                </Grid>
-                <cc:ccPopupExpander Grid.Row="2" x:Name="popProdsStt"
-                    BarTitle="    D A T O S  E S T A D I S T I C O S"   
-                    BarTitleBackground="LightGray"
-                    BarTitleForeground="Black"                                    
-                    CntChild="AppDRO.cnGridSProdSst,AppDRO"         
-                    ChildTop="False" Width="1161" IsEntity="False"          
-                    Height="15" HorizontalAlignment="Left" 
-                    VerticalAlignment="Top"/>
-                <cc:ccPopupExpander Grid.Row="2" x:Name="popProdsAlt"
-                    BarTitle="    P R O D U C T O S  A L T E R N A T I V O S"  
-                    BarTitleBackground="LightGray" Visibility="Collapsed"
-                    BarTitleForeground="Black"
-                    CntChild="AppDRO.cnGridSProdAlt,AppDRO"         
-                    ChildTop="False" Width="718" IsEntity="False"          
-                    Height="15" HorizontalAlignment="Left" 
-                    VerticalAlignment="Top"/>
+                </DockPanel>
             </Grid>
         </Border>
     </Grid>

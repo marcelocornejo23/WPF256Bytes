@@ -385,14 +385,14 @@ namespace AppDRO
                                     oCol.CTypeID = 9;
                                     break;
                             }
-                            oCol.Imported = line.Substring(119, 1) == "S" ? true : false;
+                            oCol.Imported = line.Substring(119, 1) == "1" ? true : false;
                             oCol.STypeID = Convert.ToInt32(line.Substring(120, 1));
-                            oCol.IvaFcia = line.Substring(121, 1) == "S" ? true : false;
+                            oCol.IvaFcia = line.Substring(121, 1) == "1" ? true : false;
                             oCol.PamiCodigoDcto = line.Substring(122, 1);
                             oCol.LaboratoryID = Convert.ToInt32(line.Substring(123, 3));
                             oCol.AlfaBetaID = Convert.ToInt32(line.Substring(126, 5));
                             oCol.Troquel = oCol.Troquel == "99" + line.Substring(126, 5) ? "" : oCol.Troquel;
-                            oCol.Discontinued = line.Substring(131, 1) == "S" ? true : false;
+                            oCol.Discontinued = line.Substring(131, 1) == "1" ? true : false;
                             oCol.BarCode = line.Substring(132, 13);
                             oCol.Units = Convert.ToInt32(line.Substring(145, 4));
                             //oCol.ZTypeID= Convert.ToInt32(line.Substring(149, 1)); //provoca un error 

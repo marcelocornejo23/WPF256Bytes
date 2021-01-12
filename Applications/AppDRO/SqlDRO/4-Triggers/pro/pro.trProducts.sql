@@ -27,6 +27,16 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		If Update(Discontinued)
+			Update [pro].[Products]
+				Set Active=z.Active
+				From [pro].[Products] y,
+				(Select i.ProductID,Active=case when i.Active=1 and i.Discontinued=1 then 0 else i.Active end
+					From Inserted i 
+					Left Outer Join Deleted d On i.ProductID=d.ProductID
+					Where i.Discontinued=1 and d.Discontinued=0
+						and i.Active=1) z
+				Where y.ProductID=z.ProductID
 		If Update(DrugID) or Update(Power) or Update(MUnitID) or Update(DosageID) or Update(AMethID)
 			Insert Into [alf].[ProductDrugs]
 				(DrugID,Power,MUnitID,DosageID,AMethID)

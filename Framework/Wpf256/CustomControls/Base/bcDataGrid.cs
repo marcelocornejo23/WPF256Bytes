@@ -756,20 +756,28 @@ namespace Wpf256.CustomControls
             {
                 try
                 {
+                    foreach (DockPanel ctrl in Wpf256.ControlsHelper.FindLogicalChildren<DockPanel>(e.DetailsElement))
+                    {
+                        if(ctrl.Name=="dkpEditDetail")
+                        {
+                            ctrl.Visibility=_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Collapsed;
+                            break;
+                        }
+                    }
                     int ctrEn = 0;
                     foreach (Wpf256.CustomControls.ccLblBase ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(e.DetailsElement))
                     {
                         ctrEn++;
                         Wpf256.ControlsHelper.SetCtrEnabled(_Action, !IsReadOnly, ctrl, ctrEn);
                     }
-                    foreach (Wpf256.ccBtnToolBar ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.ccBtnToolBar>(e.DetailsElement))
-                    {
-                        ctrl.IsEnabled = !IsReadOnly;
-                    }
-                    foreach (Wpf256.CustomControls.ccPopupExpander ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccPopupExpander>(e.DetailsElement))
-                    {
-                        ctrl.IsEnabled = !IsReadOnly;
-                    }
+                    //foreach (Wpf256.ccBtnToolBar ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.ccBtnToolBar>(e.DetailsElement))
+                    //{
+                    //    ctrl.IsEnabled = !IsReadOnly;
+                    //}
+                    //foreach (Wpf256.CustomControls.ccPopupExpander ctrl in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccPopupExpander>(e.DetailsElement))
+                    //{
+                    //    ctrl.IsEnabled = !IsReadOnly;
+                    //}
                 }
                 catch { }
             }
