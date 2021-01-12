@@ -31,6 +31,7 @@ namespace EdlDRO.Compras
         #region Properties
         private DateTime _docdate;
         private int _supppayid;
+        private int _templateid;
         private int _paytypeid;
         private int _paymethid;
         private int _daysval;
@@ -62,7 +63,11 @@ namespace EdlDRO.Compras
             get { return _supppayid; }
             set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
-
+        public int TemplateID
+        {
+            get { return _templateid; }
+            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
+        }
         public int PayTypeID
         {
             get { return _paytypeid; }

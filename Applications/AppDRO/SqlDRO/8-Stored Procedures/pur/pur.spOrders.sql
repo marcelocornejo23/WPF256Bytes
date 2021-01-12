@@ -144,19 +144,21 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[Orders]
-				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysDue,DocDate,Priority,
-					DiscountG,DecPrice,Note,CreUser)
-				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,SuppPayID,
-					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysDue,DocDate,Priority,
-					DiscountG,DecPrice,Note,@UserLog
+				(StockID,InvTypeID,FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,
+					TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,DiscountG,DecPrice,
+					LaboratoryID,Priority,Note,CreUser)
+				Select StockID,InvTypeID,FacTypeID,FacItemID,DocDate,SupplierID,SuppPayID,
+					TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,DiscountG,DecPrice,
+					LaboratoryID,Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,InvTypeID tinyint,
-						FacTypeID int,FacItemID tinyint,
-						SupplierID int,SuppPayID int,LaboratoryID int,
+					With (StockID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
+						DocDate smalldatetime,SupplierID int,SuppPayID int,
+						TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
-						DocDate smalldatetime,Priority tinyint,
-						DiscountG smallmoney,DecPrice tinyint,Note varchar(250))		
+						DiscountG smallmoney,DecPrice tinyint,
+						LaboratoryID int,Priority tinyint,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -199,20 +201,23 @@ Begin
 			Update [pur].[Orders]
 				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
 					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
+					DocDate=x.DocDate,
 					SupplierID=x.SupplierID,SuppPayID=x.SuppPayID,
-					LaboratoryID=x.LaboratoryID,PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysDue=x.DaysDue,DocDate=x.DocDate,
-					DiscountG=x.DiscountG,StdID=x.StdID,Note=x.Note,
-					DecPrice=x.DecPrice,UpdUser=@UserLog,UpdDate=GETDATE()
+					TemplateID=x.TemplateID,DesTyp=x.DesTyp,DesID=x.DesID,
+					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,
+					DaysVal=x.DaysVal,DaysDue=x.DaysDue,
+					DiscountG=x.DiscountG,DecPrice=x.DecPrice,
+					LaboratoryID=x.LaboratoryID,Priority=x.Priority,
+					Note=x.Note,StdID=x.StdID,
+					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[Orders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,InvTypeID tinyint,
-						FacTypeID int,FacItemID tinyint,
-						SupplierID int,SuppPayID int,LaboratoryID int,
+					With (DocID int,StockID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
+						DocDate smalldatetime,SupplierID int,SuppPayID int,
+						TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
-						DocDate smalldatetime,Priority tinyint,DecPrice tinyint,
-						DiscountG smallmoney,Note varchar(250),StdID char(1))  x
+						DiscountG smallmoney,DecPrice tinyint,
+						LaboratoryID int,Priority tinyint,Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

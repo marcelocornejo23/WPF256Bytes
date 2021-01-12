@@ -27,6 +27,7 @@ namespace EdlDRO.Compras
         }
         public int EventTypeID = 0;
         private DateTime _docdate;
+        private int _templateid;
         private int _paytypeid;
         private int _paymethid;
         private int _daysval;
@@ -53,7 +54,11 @@ namespace EdlDRO.Compras
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-
+        public int TemplateID
+        {
+            get { return _templateid; }
+            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
+        }
         public int PayTypeID
         {
             get { return _paytypeid; }

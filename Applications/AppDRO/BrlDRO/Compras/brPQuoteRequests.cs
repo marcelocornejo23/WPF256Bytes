@@ -43,6 +43,9 @@ namespace BrlDRO.Compras
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                    oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
+                    oEntity.DesTyp = dr["DesTyp"].ToString().Trim();
+                    oEntity.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
@@ -94,6 +97,43 @@ namespace BrlDRO.Compras
                     oEntity.QtyCot = Bdl256.fnHelper.ConvertToInt32(dr["QtyCot"]);
                     oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
+                    oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.Certificate = dr["Certificate"].ToString().Trim();
+
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
+                    oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
+                    oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
+                    oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.Power = dr["Power"].ToString().Trim();
+                    oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
+                    oEntity.DosageName = dr["DosageName"].ToString().Trim();
+                    oEntity.DosageUnit = dr["DosageUnit"].ToString().Trim();
+                    oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
+                    oEntity.MUnitName = dr["MUnitName"].ToString().Trim();
+                    oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oEntity.CTypeName = dr["CTypeName"].ToString().Trim();
+                    oEntity.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
+                    oEntity.STypeName = dr["STypeName"].ToString().Trim();
+                    oEntity.UTypeID = Bdl256.fnHelper.ConvertToInt32(dr["UTypeID"]);
+                    oEntity.UTypeName = dr["UTypeName"].ToString().Trim();
+                    oEntity.TempLack = Bdl256.fnHelper.ConvertToBool(dr["TempLack"]);
+                    oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
+                    oEntity.PDrugID = Bdl256.fnHelper.ConvertToInt32(dr["PDrugID"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));

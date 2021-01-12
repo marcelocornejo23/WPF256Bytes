@@ -1,18 +1,32 @@
 ﻿Create Or Alter Procedure [pur].[uspGetDocsQuoteRequestsDetail]
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Item,a.ProductID,
-			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
+			b.ProductName,b.Detail,
+			b.CTempID,b.CTempName,b.CTempNote,
+			b.Troquel,b.Certificate,b.BarCode,b.Gtin,
+			b.Units,b.Power,b.ExpMinMonth,
+			b.SNTInf,b.Serialized,b.Labelled,b.TempLack,
+			b.Fragile,b.PDrugID,
+			b.LaboratoryID,b.LaboratoryName,
+			b.DrugID,b.DrugName,
+			b.HTypeID,b.HTypeName,
+			b.CTypeID,b.CTypeName,
+			b.STypeID,b.STypeName,
+			b.MUnitID,b.MUnitName,
+			b.DosageID,b.DosageName,b.DosageUnit,
+			b.UTypeID,b.UTypeName,b.AverageCost,
+
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.QtyOrd,a.QtyCot,a.Canceled,a.Note
 			From [pur].[QuoteRequestsDetail] a
-			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try
@@ -126,19 +140,21 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[QuoteRequests]
-				(StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,
-					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysDue,DocDate,Priority,
-					DiscountG,DecPrice,Note,CreUser)
-				Select StockID,InvTypeID,FacTypeID,FacItemID,SupplierID,
-					LaboratoryID,PayTypeID,PayMethID,DaysVal,DaysDue,DocDate,Priority,
-					DiscountG,DecPrice,Note,@UserLog
+				(StockID,InvTypeID,FacTypeID,FacItemID,DocDate,SupplierID,
+					TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,DiscountG,DecPrice,
+					LaboratoryID,Priority,Note,CreUser)
+				Select StockID,InvTypeID,FacTypeID,FacItemID,DocDate,SupplierID,
+					TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,DiscountG,DecPrice,
+					LaboratoryID,Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,InvTypeID tinyint,
-						FacTypeID int,FacItemID tinyint,
-						SupplierID int,LaboratoryID int,DecPrice tinyint,
+					With (StockID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
+						DocDate smalldatetime,SupplierID int,
+						TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
-						DocDate smalldatetime,Priority tinyint,
-						DiscountG smallmoney,Note varchar(250))		
+						DiscountG smallmoney,DecPrice tinyint,
+						LaboratoryID int,Priority tinyint,Note varchar(250))	
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -181,22 +197,23 @@ Begin
 			Update [pur].[QuoteRequests]
 				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
 					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
-					SupplierID=x.SupplierID,DecPrice=x.DecPrice,
-					LaboratoryID=x.LaboratoryID,PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysDue=x.DaysDue,DocDate=x.DocDate,
-					DiscountG=x.DiscountG,StdID=x.StdID,Note=x.Note,
+					DocDate=x.DocDate,SupplierID=x.SupplierID,
+					TemplateID=x.TemplateID,DesTyp=x.DesTyp,DesID=x.DesID,
+					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,
+					DaysVal=x.DaysVal,DaysDue=x.DaysDue,
+					DiscountG=x.DiscountG,DecPrice=x.DecPrice,
+					LaboratoryID=x.LaboratoryID,Priority=x.Priority,
+					Note=x.Note,StdID=x.StdID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [pur].[QuoteRequests] a,
+				From [pur].[Orders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,InvTypeID tinyint,
-						FacTypeID int,FacItemID tinyint,
-						SupplierID int,SuppPayID int,LaboratoryID int,
-						PayTypeID tinyint,PayMethID tinyint,DaysVal int,
-						DaysDue int,DecPrice tinyint,
-						DocDate smalldatetime,Priority tinyint,
-						DiscountG smallmoney,Note varchar(250),StdID char(1))  x
-				Where a.DocID=x.DocID	
+					With (DocID int,StockID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
+						DocDate smalldatetime,SupplierID int,
+						TemplateID int,DesTyp char(2),DesID int,
+						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
+						DiscountG smallmoney,DecPrice tinyint,
+						LaboratoryID int,Priority tinyint,Note varchar(250),StdID char(1))  x
+				Where a.DocID=x.DocID
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdDocsQuoteRequestsDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog

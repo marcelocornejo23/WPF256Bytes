@@ -938,4 +938,8 @@
     <None Include="2-Tables\sal\sal.tbProductsPricesLis.sql" />
     <None Include="2-Tables\sal\sal.tbProductsPricesEsp.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\sal\sal.spOrders.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spOrdersSisCauses.sql" />
+  </ItemGroup>
 </Project>

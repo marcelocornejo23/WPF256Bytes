@@ -8,13 +8,27 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.Item,a.ProductID,
-			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
+			b.ProductName,b.Detail,
+			b.CTempID,b.CTempName,b.CTempNote,
+			b.Troquel,b.Certificate,b.BarCode,b.Gtin,
+			b.Units,b.Power,b.ExpMinMonth,
+			b.SNTInf,b.Serialized,b.Labelled,b.TempLack,
+			b.Fragile,b.PDrugID,
+			b.LaboratoryID,b.LaboratoryName,
+			b.DrugID,b.DrugName,
+			b.HTypeID,b.HTypeName,
+			b.CTypeID,b.CTypeName,
+			b.STypeID,b.STypeName,
+			b.MUnitID,b.MUnitName,
+			b.DosageID,b.DosageName,b.DosageUnit,
+			b.UTypeID,b.UTypeName,b.AverageCost,
+
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
 			a.DecPrice,a.FixPrice,
 			a.AverageCost,a.UnitPCost,
 			a.QtyOrd,a.QtyRes,a.QtyPro,a.QtyInv,a.Note
 			From [sal].[OrdersDetail] a
-			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
 	End Try
@@ -139,9 +153,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sal].[Orders]
-				(StockID,InvTypeID,FacTypeID,FacItemID,CustomerID,CustPayID,
-					PayTypeID,PayMethID,DaysVal,DaysDue,Priority,
-					DecPrice,Note,CreUser)
+				(InvTypeID,FacTypeID,FacItemID,DocTypeID,
+					CustomerID,CustInvID,CustPayID,StockID,AgentID,
+					PurchaseOrder,TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,
+					FixPrice,DecPrice,FDiscount,DiscountG,
+					Fragile,DeliveryPayment,Priority,
+					NotDispatch,ColdType,LargeVolumes,FixCarrier,
+					CarrierID,PrepType,PrepMan,Note,CreUser)
 				Select StockID,InvTypeID,FacTypeID,FacItemID,CustomerID,CustPayID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,Priority,
 					DecPrice,Note,@UserLog
