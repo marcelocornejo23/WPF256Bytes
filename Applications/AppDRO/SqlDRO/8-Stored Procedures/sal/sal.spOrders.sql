@@ -59,17 +59,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Delete y From [sal].[OrdersDetail] y
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
-					With (ProductID int,ExpDate char(4),
-					UnitPrice money,Disc1 smallmoney,Disc2 smallmoney) z
+					With (ProductID int) z
 					On y.DocID=@DocID 
 					and y.ProductID=z.ProductID
-					and y.ExpDate=z.ExpDate
-					and y.UnitPrice=z.UnitPrice
-					and y.Disc1=z.Disc1
-					and y.Disc2=z.Disc2
 				Where DocID=@DocID and z.ProductID is null
 			Update [sal].[OrdersDetail]
-				Set Item=z.Item,Note=z.Note,
+				Set Item=z.Item,Note=z.Note,ExpDate=z.ExpDate,
+					UnitPrice=z.UnitPrice,Disc1=z.Disc1,Disc2=z.Disc2,
 					DecPrice=z.DecPrice,FixPrice=z.FixPrice,
 					AverageCost=z.AverageCost,UnitPCost=z.UnitPCost,
 					QtyOrd=z.QtyOrd,QtyRes=z.QtyRes,
@@ -91,10 +87,6 @@ Begin
 						QtyOrd int,QtyRes int,QtyPro int,QtyInv int,
 						FixPrice bit,Note varchar(250)) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
-					and y.ExpDate=z.ExpDate
-					and y.UnitPrice=z.UnitPrice
-					and y.Disc1=z.Disc1
-					and y.Disc2=z.Disc2
 			Insert Into [sal].[OrdersDetail]
 				(DocID,Item,ProductID,ExpDate,
 					UnitPrice,Disc1,Disc2,
@@ -113,10 +105,6 @@ Begin
 						FixPrice bit,Note varchar(250)) x
 					Left Outer Join [sal].[OrdersDetail] y On @DocID=y.DocID
 						and x.ProductID=y.ProductID 
-						and x.ExpDate=y.ExpDate
-						and x.UnitPrice=y.UnitPrice
-						and x.Disc1=y.Disc1
-						and x.Disc2=y.Disc2
 					Where y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -161,16 +149,24 @@ Begin
 					Fragile,DeliveryPayment,Priority,
 					NotDispatch,ColdType,LargeVolumes,FixCarrier,
 					CarrierID,PrepType,PrepMan,Note,CreUser)
-				Select StockID,InvTypeID,FacTypeID,FacItemID,CustomerID,CustPayID,
-					PayTypeID,PayMethID,DaysVal,DaysDue,Priority,
-					DecPrice,Note,@UserLog
+				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
+					CustomerID,CustInvID,CustPayID,StockID,AgentID,
+					PurchaseOrder,TemplateID,DesTyp,DesID,
+					PayTypeID,PayMethID,DaysVal,DaysDue,
+					FixPrice,DecPrice,FDiscount,DiscountG,
+					Fragile,DeliveryPayment,Priority,
+					NotDispatch,ColdType,LargeVolumes,FixCarrier,
+					CarrierID,PrepType,PrepMan,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,InvTypeID tinyint,
-						FacTypeID int,FacItemID tinyint,
-						CustomerID int,CustPayID int,
+					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
+						CustomerID int,CustInvID int,CustPayID int,StockID int,AgentID int,
+						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
-						Priority tinyint,
-						DiscountG smallmoney,DecPrice tinyint,Note varchar(250))		
+						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
+						Fragile bit,DeliveryPayment bit,Priority tinyint,NotDispatch bit,
+						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
+						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
+						SisCauseID int,RetCauseID int,FileName varchar(50),Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -211,21 +207,31 @@ Begin
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
 			Update [sal].[Orders]
-				Set StockID=x.StockID,InvTypeID=x.InvTypeID,
-					FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
-					CustomerID=x.CustomerID,CustPayID=x.CustPayID,
-					PayTypeID=x.PayTypeID,
-					PayMethID=x.PayMethID,DaysVal=x.DaysVal,
-					DaysDue=x.DaysDue,StdID=x.StdID,Note=x.Note,
-					DecPrice=x.DecPrice,UpdUser=@UserLog,UpdDate=GETDATE()
+				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
+					CustomerID=x.CustomerID,CustInvID=x.CustInvID,CustPayID=x.CustPayID,
+					StockID=x.StockID,AgentID=x.AgentID,PurchaseOrder=x.PurchaseOrder,
+					TemplateID=x.TemplateID,DesTyp=x.DesTyp,DesID=x.DesID,
+					PayTypeID=x.PayTypeID,	PayMethID=x.PayMethID,DaysVal=x.DaysVal,
+					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
+					FDiscount=x.FDiscount,DiscountG=x.DiscountG,
+					Fragile=x.Fragile,DeliveryPayment=x.DeliveryPayment,
+					Priority=x.Priority,NotDispatch=x.NotDispatch,ColdType=x.ColdType,
+					LargeVolumes=x.LargeVolumes,FixCarrier=x.FixCarrier,CarrierID=x.CarrierID,
+					PrepType=x.PrepType,PrepMan=x.PrepMan,POrdMan=x.POrdMan,
+					SisCauseID=x.SisCauseID,RetCauseID=x.RetCauseID,
+					StdID=x.StdID,Note=x.Note,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Orders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,InvTypeID tinyint,
-						FacTypeID int,FacItemID tinyint,
-						CustomerID int,CustPayID int,
+					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
+						CustomerID int,CustInvID int,CustPayID int,StockID int,AgentID int,
+						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
-						Priority tinyint,DecPrice tinyint,
-						DiscountG smallmoney,Note varchar(250),StdID char(1))  x
+						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
+						Fragile bit,DeliveryPayment bit,Priority tinyint,NotDispatch bit,
+						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
+						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
+						SisCauseID int,RetCauseID int,FileName varchar(50),
+						Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

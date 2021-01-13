@@ -276,16 +276,19 @@ namespace EdlDRO.Ventas
             get { return _amountifac; }
             set { _amountifac = value; RaisePropertyChanged("AmountIFac"); }
         }
+        [Edl256.Help(HelpText = "NotQuery")]
         public decimal DiscountG
         {
             get { return _discountg; }
             set { _discountg = value; RaisePropertyChanged("DiscountG"); }
         }
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool FDiscount
         {
             get { return _fdiscount; }
             set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
         }
+        [Edl256.Help(HelpText = "NotQuery")]
         public decimal DiscFinc
         {
             get { return _discfinc; }

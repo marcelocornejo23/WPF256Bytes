@@ -26,7 +26,6 @@ namespace EdlDRO.Ventas
         private int _carrierid;
         private bool _fixcarrier;
         private bool _fragile;
-        private bool _signdispatchnotes;
         private bool _deliverypayment;
         private bool _notdispatch;
         private bool _largevolumes;
@@ -71,11 +70,15 @@ namespace EdlDRO.Ventas
             get { return _purchaseorder; }
             set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int TemplateID
         {
             get { return _templateid; }
             set { _templateid = value; RaisePropertyChanged("TemplateID"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int ColdType
         {
             get { return _coldtype; }
@@ -86,51 +89,62 @@ namespace EdlDRO.Ventas
             get { return _carrierid; }
             set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
         }
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool FixCarrier
         {
             get { return _fixcarrier; }
             set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
         }
-        public bool SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
-        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool DeliveryPayment
         {
             get { return _deliverypayment; }
             set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool NotDispatch
         {
             get { return _notdispatch; }
             set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool LargeVolumes
         {
             get { return _largevolumes; }
             set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool Fragile
         {
             get { return _fragile; }
             set { _fragile = value; RaisePropertyChanged("Fragile"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int PrepType
         {
             get { return _preptype; }
             set { _preptype = value; RaisePropertyChanged("PrepType"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool PrepMan
         {
             get { return _prepman; }
             set { _prepman = value; RaisePropertyChanged("PrepMan"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool POrdMan
         {
             get { return _pordman; }
             set { _pordman = value; RaisePropertyChanged("POrdMan"); }
         }
+
         public int ResID
         {
             get { return _resid; }
@@ -417,11 +431,14 @@ namespace EdlDRO.Ventas
         private bool? _reservar;
         private bool? _facturar;
 
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool? Reservar
         {
             get { return _reservar; }
             set { _reservar = value; RaisePropertyChanged("Reservar"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public bool? Facturar
         {
             get { return _facturar; }
@@ -445,6 +462,7 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("SumTotOrd");
             if (!IsGenByCode)
             {
+                SetColdType();
                 GetTotal();
             }
         }
@@ -475,6 +493,14 @@ namespace EdlDRO.Ventas
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
         }
+
+        private void SetColdType()
+        {
+            int CTempNat = Detail.Where(x => x.ProductID != 0 & x.CTempID == 0).Select(x => x.QtyOrd).Sum();
+            int CTempCol = Detail.Where(x => x.ProductID != 0 & x.CTempID != 0).Select(x => x.QtyOrd).Sum();
+            ColdType = CTempNat == 1 & CTempCol == 1 ? 3 : (CTempNat == 0 & CTempCol == 1 ? 1 : 2);
+        }
+
         private decimal subtotal = 0;
         private void GetTotal()
         {

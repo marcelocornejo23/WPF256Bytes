@@ -42,7 +42,7 @@ namespace AppDRO
         public override void GetParameters()
         {
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
-            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1PV");
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
             _IvaTasas = par.IvaTasas;
@@ -187,15 +187,15 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                //BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
-                //try
-                //{
-                //    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                //}
-                //catch (Exception exCmd)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                //}
+                BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

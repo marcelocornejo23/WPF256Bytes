@@ -113,7 +113,6 @@ namespace BrlDRO
                         oOrder.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                         oOrder.CarrierName = dr["CarrierName"].ToString().Trim();
                         oOrder.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
-                        oOrder.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
                         oOrder.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
                         oOrder.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
                         oOrder.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
