@@ -608,7 +608,7 @@ namespace EdlDRO.Compras
         #region ItemsList
         public override void ItemsList()
         {
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            if (Edl256.Helper.ConvertToBool(InEdition) || (Detail.Count > 0 && Detail[0].Item == 0))
             {
                 for (int i = 0; i < Detail.Count; i++)
                 {

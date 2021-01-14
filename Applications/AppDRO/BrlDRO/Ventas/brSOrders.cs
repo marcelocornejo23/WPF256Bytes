@@ -80,6 +80,8 @@ namespace BrlDRO.Ventas
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

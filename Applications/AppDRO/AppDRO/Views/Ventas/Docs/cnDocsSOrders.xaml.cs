@@ -82,6 +82,7 @@ namespace AppDRO
             else
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
+                //AgentID.UpdList(objDoc.CustomerID, true, SelItem, objDoc.AgentID);
             }
         }
         #endregion
@@ -106,7 +107,7 @@ namespace AppDRO
                 objDoc.SPersonID = 0;
             }
             FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
-            AgentID.UpdList(objDoc.CustomerID, true, SelItem);
+            AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
             UpdateTaxes();
         }
         #endregion
@@ -178,7 +179,7 @@ namespace AppDRO
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             bool SelItem = FormAction == Wpf256.Forms.Action.Insert ? true : false;
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, true, SelItem);
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
         }
         #endregion
 
@@ -277,7 +278,7 @@ namespace AppDRO
         #region ValidDuplicate
         public override string ValidDuplicate()
         {
-            AgentID.UpdList(objDoc.CustomerID, true, true, objDoc.AgentID);
+            AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
             UpdateTaxes();
             UpdatePrices();
             return "";

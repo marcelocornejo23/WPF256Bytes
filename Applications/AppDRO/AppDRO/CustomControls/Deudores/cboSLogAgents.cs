@@ -263,12 +263,12 @@ namespace AppDRO
         #endregion
 
         #region UpdList
-        public void UpdList(int EntityID, bool UpdList, bool SelItem, int AgentID=0)
+        public void UpdList(int EntityID, int AgentID, bool UpdList, bool SelItem)
         {
             BrlDRO.brAgentsCust oBrl = new BrlDRO.brAgentsCust();
             try
             {
-                oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
+                oEntities = oBrl.GetList(EntityID, AgentID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
@@ -293,7 +293,7 @@ namespace AppDRO
                     if (UpdList)
                     {
                         val.UpdList();
-                        if (SelItem)
+                        if (SelItem || AgentID != 0)
                         {
                             if (val._oItems.Count == 1)
                                 val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
@@ -328,7 +328,7 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            UpdList(0, false, false);
+            UpdList(0, 0, false, false);
         }
         #endregion
     }

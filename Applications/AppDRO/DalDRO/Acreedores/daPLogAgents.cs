@@ -51,7 +51,7 @@ namespace DalDRO
     public class daAgentsSupp
     {
         #region GetList
-        public DataTable GetList(int EntityID, string UserLog)
+        public DataTable GetList(int EntityID, int AgentID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -61,6 +61,7 @@ namespace DalDRO
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@EntityID", SqlDbType.Int).Value = EntityID;
+                oCmd.Parameters.Add("@AgentID", SqlDbType.Int).Value = AgentID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

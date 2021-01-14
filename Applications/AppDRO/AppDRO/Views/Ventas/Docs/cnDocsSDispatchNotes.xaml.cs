@@ -75,7 +75,7 @@ namespace AppDRO
                 }
                 AgentID.IsEnabled = objDoc.CustomerID == 0 ? false : true;
                 FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
-                AgentID.UpdList(objDoc.CustomerID, true, SelItem);
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
             }
         }
         #endregion
@@ -117,7 +117,7 @@ namespace AppDRO
         }
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, true, true);
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true);
         }
         #endregion
 

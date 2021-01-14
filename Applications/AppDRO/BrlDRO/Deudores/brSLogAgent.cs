@@ -49,13 +49,13 @@ namespace BrlDRO
     public class brAgentsCust
     {
         #region GetList
-        public List<EdlDRO.enSAgent> GetList(int EntityID, string UserLog)
+        public List<EdlDRO.enSAgent> GetList(int EntityID, int AgentID, string UserLog)
         {
             List<EdlDRO.enSAgent> oEntities = new List<EdlDRO.enSAgent>();
             try
             {
                 DalDRO.daAgentsCust oDal = new DalDRO.daAgentsCust();
-                DataTable dt = oDal.GetList(EntityID,UserLog);
+                DataTable dt = oDal.GetList(EntityID, AgentID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enSAgent oEntity = new EdlDRO.enSAgent();

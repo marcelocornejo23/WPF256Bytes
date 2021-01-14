@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brCarriersDest
     {
         #region GetList
-        public List<EdlDRO.enCarrierDest> GetList(int AgentID, int CityID, string UserLog)
+        public List<EdlDRO.enCarrierDest> GetList(int AgentID, int CityID, int CarrierID, string UserLog)
         {
             List<EdlDRO.enCarrierDest> oEntities = new List<EdlDRO.enCarrierDest>();
             try
             {
                 DalDRO.daCarriersDest oDal = new DalDRO.daCarriersDest();
-                DataTable dt = oDal.GetList(AgentID, CityID, UserLog);
+                DataTable dt = oDal.GetList(AgentID, CityID, CarrierID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enCarrierDest oEntity = new EdlDRO.enCarrierDest();

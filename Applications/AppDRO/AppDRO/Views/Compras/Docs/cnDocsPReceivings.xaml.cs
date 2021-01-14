@@ -91,7 +91,7 @@ namespace AppDRO
             SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
             LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
-            AgentID.UpdList(objDoc.SupplierID, true, SelItem);
+            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
         }
         #endregion
 
@@ -129,6 +129,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.ItemsList();
                     //oBrl.GetOrders(objDoc.Orders, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     //BGW.RunWorkerAsync();
                 }
@@ -226,7 +227,7 @@ namespace AppDRO
         public override string ValidDuplicate()
         {
             objDoc.DocDate = DateTime.Now;
-            AgentID.UpdList(objDoc.SupplierID, true, true, objDoc.AgentID);
+            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, true);
             return "";
         }
         #endregion

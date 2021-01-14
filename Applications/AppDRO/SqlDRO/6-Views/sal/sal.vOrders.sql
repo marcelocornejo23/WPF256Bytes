@@ -14,11 +14,14 @@ As
 		CustomerName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
+		AgentName=isnull(d.name,''),CarrierName=isnull(e.name,''),
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [sal].[Orders] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+		Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID
+		Left Outer Join [log].[Carriers] e On a.CarrierID=e.CarrierID
 GO
 
 Create Or Alter View [sal].[vDocOrders]
