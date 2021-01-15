@@ -49,39 +49,40 @@ End
 GO
 
 Create Or Alter Procedure [pur].[uspGetAgentsSupp] 
-	(
-		@EntityID int,@UserLog varchar(20)
-	)
+(
+	@EntityID int,@AgentID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		If @EntityID=0
-			Select SupplierID=0,a.AgentID,a.AgentName,a.Gln,
-				a.ATypeID,a.ATypeName,a.GlnActive,
-				a.Active,OrdNum=0,a.Address,
-				CityID=isnull(a.CityID,0),
-				PostalCode=isnull(a.PostalCode,''),
-				CityName=isnull(a.CityName,''),
-				ProvCode=isnull(a.ProvCode,''),
-				ProvinceName=isnull(a.ProvinceName,''),
-				CityPostalCode=isnull(a.CityPostalCode,''),a.Vacations
-				From [pur].[vAgents] a
-		Else
-			Select a.SupplierID,a.AgentID,
-				AgentName=isnull(b.AgentName,''),
-				b.Gln,b.ATypeID,b.ATypeName,b.GlnActive,
-				a.Active,a.OrdNum,Address=isnull(b.Address,''),
-				CityID=isnull(b.CityID,0),
-				PostalCode=isnull(b.PostalCode,''),
-				CityName=isnull(b.CityName,''),
-				ProvCode=isnull(b.ProvCode,''),
-				ProvinceName=isnull(b.ProvinceName,''),
-				CityPostalCode=isnull(b.CityPostalCode,''),b.Vacations
-				From [pur].[AgentsSupp] a
-				Left Outer Join [pur].[vAgents] b On a.AgentID=b.AgentID
-				Where a.SupplierID=@EntityID
+		Select SupplierID=0,a.AgentID,a.AgentName,a.Gln,
+			a.ATypeID,a.ATypeName,a.GlnActive,
+			a.Active,OrdNum=0,a.Address,
+			CityID=isnull(a.CityID,0),
+			PostalCode=isnull(a.PostalCode,''),
+			CityName=isnull(a.CityName,''),
+			ProvCode=isnull(a.ProvCode,''),
+			ProvinceName=isnull(a.ProvinceName,''),
+			CityPostalCode=isnull(a.CityPostalCode,''),a.Vacations
+			From [pur].[vAgents] a
+			Where a.AgentID=@AgentID
+		Union
+		Select a.SupplierID,a.AgentID,
+			AgentName=isnull(b.AgentName,''),
+			b.Gln,b.ATypeID,b.ATypeName,b.GlnActive,
+			a.Active,a.OrdNum,Address=isnull(b.Address,''),
+			CityID=isnull(b.CityID,0),
+			PostalCode=isnull(b.PostalCode,''),
+			CityName=isnull(b.CityName,''),
+			ProvCode=isnull(b.ProvCode,''),
+			ProvinceName=isnull(b.ProvinceName,''),
+			CityPostalCode=isnull(b.CityPostalCode,''),b.Vacations
+			From [pur].[AgentsSupp] a
+			Left Outer Join [pur].[vAgents] b On a.AgentID=b.AgentID
+			Where a.SupplierID=@EntityID
+				and a.AgentID<>@AgentID
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

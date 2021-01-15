@@ -43,3 +43,5 @@ As
 		Left Outer Join [sal].[OrdersDetail] b On a.DocID=b.DocID
 		Group By a.DocID,b.ProductID
 GO
+
+

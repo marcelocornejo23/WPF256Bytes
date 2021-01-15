@@ -82,7 +82,7 @@ namespace AppDRO
             else
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
-                //AgentID.UpdList(objDoc.CustomerID, true, SelItem, objDoc.AgentID);
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
             }
         }
         #endregion
