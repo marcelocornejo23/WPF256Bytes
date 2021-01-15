@@ -34,8 +34,6 @@ namespace BrlDRO.Ventas
                     oEntity.CustInvID = Bdl256.fnHelper.ConvertToInt32(dr["CustInvID"]);
                     oEntity.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);
                     oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
                     oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
@@ -82,7 +80,8 @@ namespace BrlDRO.Ventas
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
 
-                    oEntity.CusCityName = dr["CusCityName"].ToString().Trim();
+                    oEntity.CityName = dr["CusCityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["CusProvCode"].ToString().Trim();
                     oEntity.CusAddress = dr["CusAddress"].ToString().Trim();
                     oEntity.CusPostalCode = dr["CusPostalCode"].ToString().Trim();
                     oEntity.CusCuit = dr["CusCuit"].ToString().Trim();
@@ -90,6 +89,7 @@ namespace BrlDRO.Ventas
                     oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oEntity.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                     oEntity.AgentAddress = dr["AgentAddress"].ToString().Trim();
                     oEntity.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
                     oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();

@@ -255,13 +255,13 @@ namespace EdlDRO.Ventas
 
         #region Varios
         public string FacTypeName;
-        public string CusCityName;
         public string CusAddress;
         public string CusPostalCode;
         public string CusCuit;
         public string CusIvaName;
         public string AgentName;
         public string AgentCityName;
+        public string AgentProvCode;
         public string AgentAddress;
         public string AgentPostalCode;
         public string AgentCuit;

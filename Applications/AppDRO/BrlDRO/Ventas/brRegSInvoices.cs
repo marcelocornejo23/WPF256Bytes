@@ -96,7 +96,7 @@ namespace BrlDRO
                         oOrder.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                         oOrder.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                         oOrder.CustomerName = dr["CustomerName"].ToString().Trim();
-                        oOrder.CusCityName = dr["CusCityName"].ToString().Trim();
+                        oOrder.CityName = dr["CusCityName"].ToString().Trim();
                         oOrder.CusAddress = dr["CusAddress"].ToString().Trim();
                         oOrder.CusPostalCode = dr["CusPostalCode"].ToString().Trim();
                         oOrder.CusCuit = dr["CusCuit"].ToString().Trim();

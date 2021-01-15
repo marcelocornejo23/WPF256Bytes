@@ -40,13 +40,13 @@
             Key="Estado:" Visibility="Collapsed" 
             valWidth="20" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        
+
         <Grid Grid.Row="0" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>                
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <Grid Grid.Column="0">
                 <Grid.RowDefinitions>
@@ -55,38 +55,133 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander Grid.Row="0" Margin="10,0,10,5"   
+                <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
                     IsEntity="True" Height="75"              
                     BarTitle="    C L I E N T E"   
                     CntMain="AppERP.cnEntCustomerDoc,AppERP"     
                     CntChild="AppERP.cnEntCustomerDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccLblTextBlock Grid.Row="0" Width="0"
-                    Style="{DynamicResource LbvTextBlockStyle}"/>                
+                    Style="{DynamicResource LbvTextBlockStyle}"/>
                 <dro:ccCboSFacTypesEnt Grid.Row="1" x:Name="FacTipoID" 
-                    Key="Tipo de Facturacion:" cntTabOrder="1"
+                    Key="Facturacion:" cntTabOrder="1"
                     valBinding="true" cntIsRequired="true"
-                    valWidth="200" cntMargin="70,0,0,0" 
-                    RaiseValueChanged="FacTipoID_RaiseValueChanged"                     
+                    valWidth="165" 
+                    cntMargin="0,0,0,0" lblWidth="60"
+                    RaiseValueChanged="FacTipoID_RaiseValueChanged"     
+                    cboIsEnabledDoubleClickClearText="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <erp:ccCboSInvTypesEnt Grid.Row="2" x:Name="InvTypeID" 
-                    Key="Tipo de Venta:" cntTabOrder="1"
+                    Key="Tipo:" cntTabOrder="2"
                     valBinding="true" cntIsRequired="true" 
-                    cntIsReadOnly="True"
-                    valWidth="200" cntMargin="70,0,0,0"  
+                    cntIsReadOnly="True" 
+                    valWidth="165" 
+                    cntMargin="0,0,0,0"  lblWidth="60"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccPopupExpander Grid.Row="3" Width="415"
-                    IsEntity="False" Height="15" Margin="10,0,10,5"  
-                    BarTitle="    D A T O S  A D I C I O N A L E S" 
-                    CntChild="AppDRO.cnTempSDispatch,AppDRO" 
-                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <erp:ccCboSalesPersons Grid.Row="3" x:Name="SPersonID" 
+                    Key="Vendedor:" 
+                    cntIsReadOnly="True" valBinding="true"
+                    valWidth="165" 
+                    cntMargin="0,0,0,0"  lblWidth="60"                                         
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <erp:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
+                    Key="Condicion:" cntTabOrder="4"
+                    valBinding="true" cntIsReadOnly="True"
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <erp:ccCboPaymentMethods Grid.Row="2" x:Name="PayMethID" 
+                    Key="Pago:" cntTabOrder="4"
+                    valBinding="true" cntIsReadOnly="True"
+                    cntMargin="235,0,0,0" lblWidth="60"
+                    valWidth="165" cntIsRequired="true"
+                    cboIsEnabledDoubleClickClearText="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysDue" 
+                    Key="Vto.(Dias):" lblWidth="60" cntIsReadOnly="True"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" cntMargin="235,0,0,0"
+                    txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="DaysVal" 
+                    lblWidth="100" cntMargin="330,0,0,0"
+                    Key="Entrega de Valores:" cntIsReadOnly="True"
+                    valBinding="True" valWidth="30" txtMaxLength="3"
+                    txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
             </Grid>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Grid Grid.Row="0">
+                <dro:ccCboSAgentCust Grid.Row="0" x:Name="AgentID" 
+                    cntTabOrder="4"  valBinding="true" 
+                    cntIsRequired="true" cntMargin="0,0,0,0" 
+                    RaiseValueChanged="AgentID_RaiseValueChanged"
+                    Style="{DynamicResource snvAgentStyle}"/>
+                <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
+                    Key="Transporte:" lblWidth="55"
+                    valBinding="true" cntMargin="0,5,0,0" 
+                    valWidth="295" cntIsRequired="true"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
+                    Key="Nº Guia:" lblWidth="55"
+                    cntMargin="0,0,0,0" 
+                    cntIsEnabled="False" valBinding="True"
+                    Style="{DynamicResource genDocPacStyle}"/>
+                <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
+                    Key="Despacho:" valBinding="True" 
+                    cntIsEnabled="False"
+                    cntMargin="140,0,0,0" lblWidth="65"
+                    Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
+                    lblWidth="0" cntMargin="285,0,0,0" 
+                    cntIsEnabled="False"
+                    Style="{DynamicResource genDocPacStyle}"/>
+            </Grid>
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
+                    Key="Fecha:" lblWidth="50" cntMargin="-10,0,0,0"
+                    cntTabOrder="1" cntIsRequired="True" 
+                    valBinding="True" cntIsGridQuery="True"
+                    cntIsEnabled="False"
+                    Style="{DynamicResource wpfDateStyle}"/>
+                <erp:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
+                    cntTabOrder="6" valBinding="True"
+                    Key="Remito:" cntIsEnabled="False"
+                    cntMargin="150,0,0,0" lblWidth="60"  
+                    Style="{DynamicResource genDocLetStyle}"/>
+                <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
+                    cntTabOrder="7" valBinding="True"
+                    cntMargin="260,0,0,0"
+                    Style="{DynamicResource genDocPtoStyle}"/>
+                <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
+                    cntTabOrder="8" valBinding="True"
+                    cntMargin="300,0,0,0" cntKeyQuery="Remito"
+                    cntIsGridQuery="True"    
+                    Style="{DynamicResource genDocNumStyle}"/>
+                <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
+                    IsEntity="False" Height="50" Margin="10,0,0,5"     
+                    BarTitle="    G E N E R A L"   
+                    CntMain="AppDRO.cnTemISGeneral,AppDRO"     
+                    CntChild="AppDRO.cnTemESGeneral,AppDRO"           
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                <cc:ccLblTextBox Grid.Row="2" x:Name="NoteHeader" 
+                    Key="Obs:" lblWidth="30" cntMargin="0,0,0,0"
+                    cntTabOrder="7" valBinding="True" 
+                    valWidth="330" txtHeight="25"   
+                    Style="{DynamicResource genNoteStyle}"/>
+                <Grid Grid.Row="3">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="Auto"/>
@@ -95,114 +190,30 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <dro:ccCboSAgentCust Grid.Row="0" x:Name="AgentID" 
-                            cntTabOrder="4"  valBinding="true" 
-                            cntIsRequired="true" cntMargin="0,0,0,0" 
-                            RaiseValueChanged="AgentID_RaiseValueChanged"
-                            Style="{DynamicResource snvAgentStyle}"/>
-                        <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
-                            Key="Transporte:" lblWidth="55"
-                            valBinding="true" cntMargin="0,5,0,0" 
-                            valWidth="270" cntIsRequired="true"
-                            Style="{DynamicResource LbvComboBoxStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
-                            Key="Nº Guia:" lblWidth="55"
+                        <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
+                            cntTabOrder="1" valBinding="true" 
+                            cntIsRequired="True" cntIsReadOnly="False"
                             cntMargin="0,0,0,0" 
-                            cntIsEnabled="False" valBinding="True"
-                            Style="{DynamicResource genDocPacStyle}"/>
-                        <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
-                            Key="Despacho:" valBinding="True" 
-                            cntIsEnabled="False"
-                            cntMargin="115,0,0,0" lblWidth="65"
-                            Style="{DynamicResource wpfDateStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
-                            lblWidth="0" cntMargin="260,0,0,0" 
-                            cntIsEnabled="False"
-                            Style="{DynamicResource genDocPacStyle}"/>
-                    </Grid>
-                    <Grid Grid.Column="1">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="Auto"/>
-                        </Grid.RowDefinitions>
-                        <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
-                            Key="Fecha:" lblWidth="50" cntMargin="-10,0,0,0"
-                            cntTabOrder="1" cntIsRequired="True" 
-                            valBinding="True" cntIsGridQuery="True"
-                            cntIsEnabled="False"
-                            Style="{DynamicResource wpfDateStyle}"/>
-
-                        <erp:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
-                            cntTabOrder="6" valBinding="True"
-                            Key="Remito:" cntIsEnabled="False"
-                            cntMargin="150,0,0,0" lblWidth="60"  
-                            Style="{DynamicResource genDocLetStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
-                            cntTabOrder="7" valBinding="True"
-                            cntMargin="260,0,0,0"
-                            Style="{DynamicResource genDocPtoStyle}"/>
-                        <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
-                            cntTabOrder="8" valBinding="True"
-                            cntMargin="300,0,0,0" cntKeyQuery="Remito"
-                            cntIsGridQuery="True"    
-                            Style="{DynamicResource genDocNumStyle}"/>
-
-
-                        <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
-                            IsEntity="False" Height="50" Margin="10,0,10,5"     
-                            BarTitle="    G E N E R A L"   
-                            CntMain="AppDRO.cnTemISGeneral,AppDRO"     
-                            CntChild="AppDRO.cnTemESGeneral,AppDRO"           
-                            HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <dro:ccCboEventTypes Grid.Row="2" x:Name="EventTypeID" 
-                            Key="Evento:" cntTabOrder="4"
-                            valBinding="true" cntIsEnabled="False"
-                            valWidth="305" cntIsRequired="true"
-                            cntMargin="0,0,0,0" lblWidth="55"  
-                            cboParameter="PV"
+                            Style="{DynamicResource genPriorityStyle}"/>
+                        <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
+                            Key="Stock:" lblWidth="55" cntIsEnabled="False"
+                            valBinding="true" cntMargin="0,0,10,0"
+                            valWidth="110" cntIsRequired="true"
                             Style="{DynamicResource LbvComboBoxStyle}"/>
-                        <Grid Grid.Row="3">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid Grid.Column="0">
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
-                                    cntTabOrder="1" valBinding="true" 
-                                    cntIsRequired="True" cntIsReadOnly="False"
-                                    cntMargin="0,0,0,0" 
-                                    Style="{DynamicResource genPriorityStyle}"/>
-                                <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
-                                    Key="Stock:" lblWidth="55" cntIsEnabled="False"
-                                    valBinding="true" cntMargin="0,0,10,0"
-                                    valWidth="110" cntIsRequired="true"
-                                    Style="{DynamicResource LbvComboBoxStyle}"/>
-                            </Grid>
-                            <cc:ccPopupExpander Grid.Column="1"
-                                CntMain="AppERP.cnStdDocStd,AppERP"  
-                                CntMain2="AppERP.cnStdDocSum,AppERP"     
-                                CntChild="AppERP.cnStdDocDet,AppERP"         
-                                ChildTop="False" PopType="3"          
-                                Height="50"                  
-                                HorizontalAlignment="Right" 
-                                VerticalAlignment="Top"/>
-                        </Grid>
-                </Grid>
+                    </Grid>
+                    <cc:ccPopupExpander Grid.Column="1"
+                        CntMain="AppERP.cnStdDocStd,AppERP"  
+                        CntMain2="AppERP.cnStdDocSum,AppERP"     
+                        CntChild="AppERP.cnStdDocDet,AppERP"         
+                        ChildTop="False" PopType="3"          
+                        Height="50"                  
+                        HorizontalAlignment="Right" 
+                        VerticalAlignment="Top"/>
                 </Grid>
             </Grid>
         </Grid>
-        <Grid Grid.Row="2" Margin="10,0,10,5">
+        <Grid Grid.Row="1" Margin="10,0,10,5">
             <StackPanel x:Name="stkViewP">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -210,7 +221,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="1170" Height="300"
+                        Width="1200" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -219,7 +230,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="310" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="240" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -232,9 +243,15 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="PRESENTACION" Width="280" IsReadOnly="True"
+                            <DataGridTextColumn Header="PRESENTACION" Width="220" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Header="LABORATORIO" Width="160" IsReadOnly="True"
+                                Binding="{Binding LaboratoryName}" 
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
+                                Binding="{Binding PriceType}" 
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="VTO" Width="35">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
@@ -249,9 +266,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
-                                Binding="{Binding PriceType}" 
-                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellStyle>
                                     <Style>
@@ -363,7 +377,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                        Width="1000" Height="300" Visibility="Hidden"
+                        Width="1200" Height="300" Visibility="Hidden"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
