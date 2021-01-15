@@ -58,9 +58,26 @@ namespace AppDRO
                     if (UpdList)
                     {
                         val.UpdList();
-                        if ((SelItem || CarrierID != 0) & val._oItems.Count>0)
+                        if (SelItem || CarrierID != 0)
                         {
-                            val.SelectedIndex = CityID != 0 ? val.FirstItem : -1;
+                            if (CarrierID != 0)
+                            {
+                                int index = val.FirstItem;
+                                foreach (Edl256.edComboBox item in val._oItems)
+                                {
+                                    if (item.IdInt == CarrierID)
+                                    {
+                                        val.SelectedIndex = index;
+                                        break;
+                                    }
+                                    index++;
+                                }
+                            }
+                            else
+                            {
+                                if (val._oItems.Count > 0)
+                                    val.SelectedIndex = CityID != 0 ? val.FirstItem : -1;
+                            }
                         }
                     }
                 }

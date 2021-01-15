@@ -82,7 +82,6 @@ namespace AppDRO
             else
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
-                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
             }
         }
         #endregion
@@ -178,8 +177,10 @@ namespace AppDRO
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            bool SelItem = FormAction == Wpf256.Forms.Action.Insert ? true : false;
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
+            }
         }
         #endregion
 
@@ -188,6 +189,8 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
                 BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
                 try
                 {

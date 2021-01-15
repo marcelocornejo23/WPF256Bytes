@@ -90,8 +90,8 @@ namespace AppDRO
             }
             SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
-            LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
-            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+            //LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
+            //AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
         }
         #endregion
 
@@ -124,6 +124,7 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
+                AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
                 objDoc.MinExpDate = objDoc.CreDate;
                 BrlDRO.Compras.brDocsReceivings oBrl = new BrlDRO.Compras.brDocsReceivings();
                 try

@@ -260,27 +260,13 @@ namespace EdlDRO.Ventas
         public string CusPostalCode;
         public string CusCuit;
         public string CusIvaName;
-        //public string AgentName;
+        public string AgentName;
         public string AgentCityName;
         public string AgentAddress;
         public string AgentPostalCode;
         public string AgentCuit;
         public string AgentGln;
-        //public string CarrierName;
-
-        private string _agentname;
-        private string _carriername;
-
-        public string AgentName
-        {
-            get { return _agentname; }
-            set { _agentname = value; RaisePropertyChanged("AgentName"); }
-        }
-        public string CarrierName
-        {
-            get { return _carriername; }
-            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
-        }
+        public string CarrierName;
         #endregion
     }
     #endregion

@@ -293,9 +293,7 @@ namespace AppDRO
                         val.UpdList();
                         if (SelItem || AgentID != 0)
                         {
-                            if (val._oItems.Count == 1)
-                                val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
-                            else
+                            if (AgentID != 0)
                             {
                                 int index = val.FirstItem;
                                 foreach (Edl256.edComboBox item in val._oItems)
@@ -307,6 +305,11 @@ namespace AppDRO
                                     }
                                     index++;
                                 }
+                            }
+                            else
+                            {
+                                if (val._oItems.Count > 0)
+                                    val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
                             }
                         }
                     }
