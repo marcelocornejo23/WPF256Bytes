@@ -48,6 +48,7 @@ CREATE TABLE [sal].[Orders](
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[CustInvID] [sal].[CustomerID] NOT NULL,	
 	[CustPayID] [sal].[CustomerID] NOT NULL,	
+	[SPersonID] [sal].[SPersonID] NOT NULL default(0),
 	[StockID] [sto].[StockID] NOT NULL default(1),
 	[EventTypeID] [snt].[EventTypeID] NOT NULL default(1),
 	[AgentID] [snt].[AgentID] NOT NULL, 

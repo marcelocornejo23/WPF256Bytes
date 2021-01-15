@@ -142,7 +142,8 @@ Begin
 			Declare @DocID int
 			Insert Into [sal].[Orders]
 				(InvTypeID,FacTypeID,FacItemID,DocTypeID,
-					CustomerID,CustInvID,CustPayID,StockID,AgentID,
+					CustomerID,CustInvID,CustPayID,
+					SPersonID,StockID,AgentID,
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
@@ -150,7 +151,8 @@ Begin
 					NotDispatch,ColdType,LargeVolumes,FixCarrier,
 					CarrierID,PrepType,PrepMan,Note,CreUser)
 				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
-					CustomerID,CustInvID,CustPayID,StockID,AgentID,
+					CustomerID,CustInvID,CustPayID,
+					SPersonID,StockID,AgentID,
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
@@ -159,7 +161,8 @@ Begin
 					CarrierID,PrepType,PrepMan,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
-						CustomerID int,CustInvID int,CustPayID int,StockID int,AgentID int,
+						CustomerID int,CustInvID int,CustPayID int,
+						SPersonID int,StockID int,AgentID int,
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
@@ -209,7 +212,8 @@ Begin
 			Update [sal].[Orders]
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					CustomerID=x.CustomerID,CustInvID=x.CustInvID,CustPayID=x.CustPayID,
-					StockID=x.StockID,AgentID=x.AgentID,PurchaseOrder=x.PurchaseOrder,
+					SPersonID=x.SPersonID,StockID=x.StockID,AgentID=x.AgentID,
+					PurchaseOrder=x.PurchaseOrder,
 					TemplateID=x.TemplateID,DesTyp=x.DesTyp,DesID=x.DesID,
 					PayTypeID=x.PayTypeID,	PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
@@ -223,7 +227,8 @@ Begin
 				From [sal].[Orders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
-						CustomerID int,CustInvID int,CustPayID int,StockID int,AgentID int,
+						CustomerID int,CustInvID int,CustPayID int,
+						SPersonID int,StockID int,AgentID int,
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,

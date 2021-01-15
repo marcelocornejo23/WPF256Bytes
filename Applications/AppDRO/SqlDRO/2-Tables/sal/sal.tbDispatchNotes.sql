@@ -41,6 +41,7 @@ CREATE TABLE [sal].[DispatchNotes](
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[CustInvID] [sal].[CustomerID] NOT NULL,	
 	[CustPayID] [sal].[CustomerID] NOT NULL,	
+	[SPersonID] [sal].[SPersonID] NOT NULL default(0),
 	[PayTypeID] [acc].[PayTypeID] NOT NULL,
 	[DaysDue] [int] NOT NULL Default(0),
 	[PayMethID] [acc].[PayMethID] NOT NULL,

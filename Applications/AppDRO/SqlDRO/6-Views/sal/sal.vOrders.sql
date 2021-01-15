@@ -2,7 +2,7 @@
 As
 	Select a.docid,a.doctyp,
 		a.invtypeid,a.factypeid,a.facitemid,a.doctypeid,
-		a.CustomerID,a.CustInvID,a.CustPayID,
+		a.CustomerID,a.CustInvID,a.CustPayID,a.SPersonID,
 		a.stockid,a.agentid,a.eventtypeid,a.purchaseorder,
 		a.templateid,a.destyp,a.desid,
 		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,
@@ -12,16 +12,30 @@ As
 		a.preptype,a.prepman,a.pordman,a.resid,a.workid,
 		a.siscauseid,a.retcauseid,a.filename,
 		CustomerName=isnull(b.Name,''),
-		ProvCode=isnull(c.ProvCode,''),
-		CityName=isnull(c.name,''),
-		AgentName=isnull(d.name,''),CarrierName=isnull(e.name,''),
+		CusAddress=isnull(b.AddressStreet,''),
+		CusProvCode=isnull(b.ProvCode,''),
+		CusCityName=isnull(b.CityName,''),
+		CusPostalCode=isnull(b.PostalCode,''),
+		CusCuit=isnull(b.cuit,''),
+		CusIvaName=isnull(b.IvaName,''),
+		PayTypeName=isnull(e.Name,''),
+		PayMethName=isnull(f.name,''),
+		AgentName=isnull(c.name,''),
+		AgentAddress=isnull(c.AddressStreet,''),
+		AgentProvCode=isnull(c.ProvCode,''),
+		AgentCityName=isnull(c.CityName,''),
+		AgentPostalCode=isnull(c.PostalCode,''),
+		AgentCuit=isnull(c.cuit,''),
+		AgentGln=isnull(c.Gln,''),
+		CarrierName=isnull(z.name,''),
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [sal].[Orders] a
-		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
-		Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID
-		Left Outer Join [log].[Carriers] e On a.CarrierID=e.CarrierID
+		Left Outer Join [sal].[vCustomers] b On a.CustomerID=b.CustomerID
+		Left Outer Join [snt].[vAgents] c On a.AgentID=c.AgentID
+		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
+		Left Outer Join [log].[Carriers] z On a.CarrierID=z.CarrierID
 GO
 
 Create Or Alter View [sal].[vDocOrders]

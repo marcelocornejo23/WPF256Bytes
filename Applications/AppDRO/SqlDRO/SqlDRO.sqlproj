@@ -942,4 +942,7 @@
     <None Include="8-Stored Procedures\sal\sal.spOrders.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrdersSisCauses.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\sal\sal.vOrders.sql" />
+  </ItemGroup>
 </Project>
