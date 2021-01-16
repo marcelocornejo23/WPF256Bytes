@@ -356,7 +356,7 @@
                                 Width="700" Height="300"  IsReadOnly="True"
                                 Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding TraceCGS1}"
+                            <DataGridTextColumn Binding="{Binding TraceGS1}"
                                     Header="SERIE" Width="280" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding ProdDesc}"
