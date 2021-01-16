@@ -1,0 +1,60 @@
+﻿Create Or Alter View [sal].[vDispatchNotes]
+As
+	Select a.docid,a.doctyp,a.doclet,a.docpto,a.docnum,
+		a.invtypeid,a.factypeid,a.facitemid,a.doctypeid,
+		a.CustomerID,a.CustInvID,a.CustPayID,a.SPersonID,
+		a.stockid,a.agentid,a.eventtypeid,a.purchaseorder,
+		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,
+		a.fixprice,a.DecPrice,a.fdiscount,a.discountg,
+		a.workid,a.cai,a.caiexp,
+		a.templateid,a.copies,a.signdispatchnotes,
+		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
+		a.upduser,a.upddate,a.creuser,a.credate,
+		CustomerName=isnull(b.Name,''),
+		CusAddress=isnull(b.AddressStreet,''),
+		CusProvCode=isnull(b.ProvCode,''),
+		CusCityName=isnull(b.CityName,''),
+		CusPostalCode=isnull(b.PostalCode,''),
+		CusCuit=isnull(b.cuit,''),
+		CusIvaName=isnull(b.IvaName,''),
+		PayTypeName=isnull(e.Name,''),
+		PayMethName=isnull(f.name,''),
+		AgentName=isnull(c.name,''),
+		AgentAddress=isnull(c.AddressStreet,''),
+		AgentProvCode=isnull(c.ProvCode,''),
+		AgentCityName=isnull(c.CityName,''),
+		AgentPostalCode=isnull(c.PostalCode,''),
+		AgentCuit=isnull(c.cuit,''),
+		AgentGln=isnull(c.Gln,''),
+		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(x.name,''),
+		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
+		ShipDate=y.UpdDate
+		From [sal].[DispatchNotes] a
+		Left Outer Join [sal].[vCustomers] b On a.CustomerID=b.CustomerID
+		Left Outer Join [snt].[vAgents] c On a.AgentID=c.AgentID
+		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
+		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
+		Left Outer Join [log].[Carriers] x On w.CarrierID=x.CarrierID
+		Left Outer Join [log].[Shipments] y On w.ShipID=y.ShipID
+GO
+
+Create Or Alter View [sal].[vDocDispatchNotes]
+As
+	Select a.*,
+		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
+		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
+		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0)
+		From [sal].[vDispatchNotes] a
+		Left Outer Join [qms].[vDetourDocs] x On a.DocTyp=x.DocTyp and a.DocID=x.DocID
+		Left Outer Join [qms].[vComplaintDocs] y On a.DocTyp=y.DocTyp and a.DocID=y.DocID
+		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
+GO
+
+Create Or Alter View [sal].[vDopDispatchNotes]
+As
+	Select a.DocID,b.ProductID
+		From [sal].[DispatchNotes] a
+		Left Outer Join [sal].[DispatchNotesDetail] b On a.DocID=b.DocID
+		Group By a.DocID,b.ProductID
+GO

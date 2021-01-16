@@ -34,6 +34,9 @@ namespace EdlDRO.Ventas
         private bool _pordman;
         private int _resid;
         private int _workid;
+        private int _packid;
+        private int _shipid;
+        private DateTime _shipdate;
         private int _siscauseid;
         private int _retcauseid;
         private string _filename;
@@ -154,6 +157,21 @@ namespace EdlDRO.Ventas
         {
             get { return _workid; }
             set { _workid = value; RaisePropertyChanged("WorkID"); }
+        }
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int ShipID
+        {
+            get { return _shipid; }
+            set { _shipid = value; RaisePropertyChanged("ShipID"); }
+        }
+        public DateTime ShipDate
+        {
+            get { return _shipdate; }
+            set { _shipdate = value; RaisePropertyChanged("ShipDate"); }
         }
         public int SisCauseID
         {

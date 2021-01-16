@@ -155,6 +155,11 @@
                             cntIsRequired="True" cntIsReadOnly="False"
                             cntMargin="0,0,0,0" 
                             Style="{DynamicResource genPriorityStyle}"/>
+                        <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
+                            Key="Stock:" lblWidth="55" cntIsEnabled="False"
+                            valBinding="true" cntMargin="0,0,10,0"
+                            valWidth="110" cntIsRequired="true"
+                            Style="{DynamicResource LbvComboBoxStyle}"/>                        
                     </Grid>
                     <cc:ccPopupExpander Grid.Column="1"
                         CntMain="AppERP.cnStdDocStd,AppERP"  

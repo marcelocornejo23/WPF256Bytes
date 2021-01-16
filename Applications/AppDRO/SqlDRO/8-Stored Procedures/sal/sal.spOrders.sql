@@ -291,15 +291,16 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [sal].[uspGetDocsOrders] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Sql varchar(1000),@Index int=0
+		Declare @Filter varchar(200)=' and CustomerID Not In (Select CustomerID From [sal].[ufnGetUserCustRestrictions]('''+@UserLog+'''))'
 		Set @Index=CharIndex('productid',Lower(@Condition))
 		if @Index>0
 			Set @Condition=substring(@Condition,1,@Index-1)+
@@ -307,7 +308,7 @@ Begin
 				'[sal].[vDopOrders] Where '+
 				substring(@Condition,@Index,len(@Condition)-@Index+1)+')'
 		Set @Source='[sal].[vDocOrders]'
-		Set @Sql='Select * From '+@Source+' Where '+@Condition
+		Set @Sql='Select * From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
 	End Try

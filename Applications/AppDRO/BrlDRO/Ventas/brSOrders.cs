@@ -95,6 +95,9 @@ namespace BrlDRO.Ventas
                     oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
                     oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
+                    oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
                     oEntities.Add(oEntity);
                 }
             }

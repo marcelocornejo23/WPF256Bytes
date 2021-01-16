@@ -40,8 +40,11 @@ As
 		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
 		AsocCbteTipo=isnull(g.CbteTipo,0),AsocCbteFch=g.DocDate,
 		a.SPersonID,a.PerSale,a.PerPaid,a.WorkID,a.StockID,a.TemplateID,
-		a.AgentID,a.EventTypeID,Gln=isnull(h.Gln,''),
-		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum,a.AmountCost
+		a.AgentID,a.EventTypeID,Gln=isnull(h.Gln,''),a.purchaseorder,
+		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum,a.AmountCost,
+		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(x.name,''),
+		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
+		ShipDate=y.UpdDate
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -50,6 +53,9 @@ As
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
 		Left Outer Join [sal].[Invoices] g On a.AsocDocID=g.DocID
 		Left Outer Join [snt].[Agents] h On a.AgentID=h.AgentID
+		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
+		Left Outer Join [log].[Carriers] x On w.CarrierID=x.CarrierID
+		Left Outer Join [log].[Shipments] y On w.ShipID=y.ShipID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 

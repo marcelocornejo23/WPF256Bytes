@@ -83,6 +83,7 @@ CREATE TABLE [sal].[Invoices](
 	[EventTypeID] [snt].[EventTypeID] NOT NULL Default(0),
 	[AgentID] [snt].[AgentID] NOT NULL Default(0),
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
+	[PurchaseOrder] [varchar](20) NOT NULL Default(''),
 	[SignInvoices] [bit] NOT NULL DEFAULT(0),
 	[Printed] [bit] NOT NULL DEFAULT(0),
 	[TmpPto] [gen].[DocPto] NOT NULL DEFAULT(0),

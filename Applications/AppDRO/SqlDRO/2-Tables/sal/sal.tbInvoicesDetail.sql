@@ -24,6 +24,7 @@ CREATE TABLE [sal].[InvoicesDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[DisID] [gen].[DocID] NOT NULL,
 	[OrdID] [gen].[DocID] NOT NULL,
+	[DesTyp] [gen].[DocTyp] NOT NULL default(''),
 	[DesID] [gen].[DocID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[PackID] [pro].[PackID] NOT NULL,

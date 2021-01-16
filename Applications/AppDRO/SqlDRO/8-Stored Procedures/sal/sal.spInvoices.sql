@@ -4,9 +4,9 @@
 GO
 
 Create Or Alter Procedure [sal].[uspGetDocsInvoices] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -30,7 +30,8 @@ Begin
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
 			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,asoccbtefch,
-			stockid,workid,eventtypeid,agentid,templateid,tmppto,tmpnum,amountcost' 
+			stockid,workid,eventtypeid,agentid,templateid,tmppto,tmpnum,amountcost,
+			carrierid,carriername,packid,shipid,shipdate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

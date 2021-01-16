@@ -7,18 +7,8 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region enDispatchNote
-    public class enDispatchNote : Edl256.enDocs
-    {
-        public int CustomerID { get; set; }
-        public string CustomerName { get; set; }
-        public string ProvCode { get; set; }
-        public string CityName { get; set; }
-    }
-    #endregion
-
     #region cmDispatchNote
-    public class cmDispatchNote : EdlDRO.cmDroDocs
+    public class cmDispatchNote : EdlDRO.Ventas.cmDocSal
     {
         public override void Init()
         {

@@ -8,9 +8,11 @@ As
 		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,
 		a.fixprice,a.DecPrice,a.fdiscount,a.discountg,
 		a.fragile,a.deliverypayment,a.Priority,a.notdispatch,
-		a.coldtype,a.largevolumes,a.fixcarrier,a.carrierid,
+		a.coldtype,a.largevolumes,a.fixcarrier,
 		a.preptype,a.prepman,a.pordman,a.resid,a.workid,
 		a.siscauseid,a.retcauseid,a.filename,
+		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
+		a.upduser,a.upddate,a.creuser,a.credate,
 		CustomerName=isnull(b.Name,''),
 		CusAddress=isnull(b.AddressStreet,''),
 		CusProvCode=isnull(b.ProvCode,''),
@@ -27,15 +29,19 @@ As
 		AgentPostalCode=isnull(c.PostalCode,''),
 		AgentCuit=isnull(c.cuit,''),
 		AgentGln=isnull(c.Gln,''),
-		CarrierName=isnull(z.name,''),
-		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
-		a.upduser,a.upddate,a.creuser,a.credate
+		CarrierID=case when w.CarrierID is not null then w.CarrierID else a.CarrierID end,
+		CarrierName=isnull(x.name,''),
+		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
+		ShipDate=y.UpdDate
 		From [sal].[Orders] a
 		Left Outer Join [sal].[vCustomers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [snt].[vAgents] c On a.AgentID=c.AgentID
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
-		Left Outer Join [log].[Carriers] z On a.CarrierID=z.CarrierID
+		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
+		Left Outer Join [log].[Carriers] x On case when w.CarrierID is not null 
+			then w.CarrierID else a.CarrierID end=x.CarrierID
+		Left Outer Join [log].[Shipments] y On w.ShipID=y.ShipID
 GO
 
 Create Or Alter View [sal].[vDocOrders]
@@ -57,5 +63,3 @@ As
 		Left Outer Join [sal].[OrdersDetail] b On a.DocID=b.DocID
 		Group By a.DocID,b.ProductID
 GO
-
-
