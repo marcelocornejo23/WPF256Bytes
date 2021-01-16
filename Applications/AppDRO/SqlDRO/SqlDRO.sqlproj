@@ -248,6 +248,7 @@
     <None Include="2-Tables\snt\snt.tbAnmat.sql" />
     <None Include="8-Stored Procedures\sto\sto.spProductStock.sql" />
     <None Include="8-Stored Procedures\pur\pur.spProductCost.sql" />
+    <None Include="6-Views\sal\sal.vBudGets.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -944,5 +945,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\sal\sal.vOrders.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="6-Views\sal\sal.vDispatchNotes.sql" />
   </ItemGroup>
 </Project>
