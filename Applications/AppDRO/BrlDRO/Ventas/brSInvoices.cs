@@ -24,7 +24,7 @@ namespace BrlDRO.Ventas
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlERP.Deudores.cmInvoice oEntity = new EdlERP.Deudores.cmInvoice();
+                    EdlDRO.Ventas.cmInvoice oEntity = new EdlDRO.Ventas.cmInvoice();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();
@@ -43,8 +43,6 @@ namespace BrlDRO.Ventas
                     oEntity.PerSerEnd = Bdl256.fnHelper.ConvertToDateTime(dr["PerSerEnd"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);
                     oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
@@ -87,13 +85,9 @@ namespace BrlDRO.Ventas
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
-                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
-                    oEntity.Address = dr["Address"].ToString().Trim();
-                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.ProvinceName = dr["ProvinceName"].ToString().Trim();
                     oEntity.ObsAdicionales1 = dr["ObsAdicionales1"].ToString().Trim();
                     oEntity.ObsAdicionales2 = dr["ObsAdicionales2"].ToString().Trim();
@@ -102,24 +96,24 @@ namespace BrlDRO.Ventas
                     oEntity.ObsAdicionales5 = dr["ObsAdicionales5"].ToString().Trim();
                     oEntity.ObsAdicionales6 = dr["ObsAdicionales6"].ToString().Trim();
 
-                    //oEntity.CityName = dr["CusCityName"].ToString().Trim();
-                    //oEntity.ProvCode = dr["CusProvCode"].ToString().Trim();
-                    //oEntity.CusAddress = dr["CusAddress"].ToString().Trim();
-                    //oEntity.CusPostalCode = dr["CusPostalCode"].ToString().Trim();
-                    //oEntity.CusCuit = dr["CusCuit"].ToString().Trim();
-                    //oEntity.CusIvaName = dr["CusIvaName"].ToString().Trim();
-                    //oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
-                    //oEntity.AgentName = dr["AgentName"].ToString().Trim();
-                    //oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
-                    //oEntity.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
-                    //oEntity.AgentAddress = dr["AgentAddress"].ToString().Trim();
-                    //oEntity.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
-                    //oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
-                    //oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
-                    //oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
-                    //oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
-                    //oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
-                    //oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Address = dr["Address"].ToString().Trim();
+                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaName = dr["IvaName"].ToString().Trim();
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oEntity.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
+                    oEntity.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                    oEntity.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
+                    oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
+                    oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
+                    oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
                     oEntities.Add(oEntity);
                 }
             }

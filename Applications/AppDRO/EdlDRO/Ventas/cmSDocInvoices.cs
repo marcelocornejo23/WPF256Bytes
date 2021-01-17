@@ -39,8 +39,61 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
+    #region cmInvoice
+    public class cmInvoice : EdlERP.Deudores.cmInvoice
+    {
+        #region Fields
+        private int _agentid;
+        private int _workid;
+        private int _packid;
+        private int _shipid;
+        private DateTime _shipdate;
+        #endregion
+
+        #region Properties
+        public int AgentID
+        {
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
+        }
+        public int WorkID
+        {
+            get { return _workid; }
+            set { _workid = value; RaisePropertyChanged("WorkID"); }
+        }
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int ShipID
+        {
+            get { return _shipid; }
+            set { _shipid = value; RaisePropertyChanged("ShipID"); }
+        }
+        public DateTime ShipDate
+        {
+            get { return _shipdate; }
+            set { _shipdate = value; RaisePropertyChanged("ShipDate"); }
+        }
+        #endregion
+
+        #region Varios
+        public string FacTypeName;
+        public string AgentName;
+        public string AgentCityName;
+        public string AgentProvCode;
+        public string AgentAddress;
+        public string AgentPostalCode;
+        public string AgentCuit;
+        public string AgentGln;
+        public string CarrierName;
+        #endregion
+    }
+    #endregion
+
     #region cmDocInvoice
-    public class cmDocInvoice : EdlERP.Deudores.cmInvoice
+    public class cmDocInvoice : cmInvoice
     {
         public override void Init()
         {

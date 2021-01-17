@@ -252,11 +252,11 @@ namespace EdlDRO.Ventas
         public string FacTypeName;
 
         public string CustomerName;
-        public string CusCityName;
-        public string CusAddress;
-        public string CusPostalCode;
-        public string CusCuit;
-        public string CusIvaName;
+        public string CityName;
+        public string Address;
+        public string PostalCode;
+        public string Cuit;
+        public string IvaName;
 
         public string AgentName;
         public string AgentCityName;
@@ -741,11 +741,11 @@ namespace EdlDRO.Ventas
             if (WorkOrders.Count > 0)
             {
                 CustomerName = WorkOrders[0].CustomerName;
-                CusAddress = WorkOrders[0].CusAddress;
-                CusCityName = WorkOrders[0].CusCityName;
-                CusPostalCode = WorkOrders[0].CusPostalCode;
-                CusCuit = WorkOrders[0].CusCuit;
-                CusIvaName = WorkOrders[0].CusIvaName;
+                Address = WorkOrders[0].Address;
+                CityName = WorkOrders[0].CityName;
+                PostalCode = WorkOrders[0].PostalCode;
+                Cuit = WorkOrders[0].Cuit;
+                IvaName = WorkOrders[0].IvaName;
                 AgentName = WorkOrders[0].AgentName;
                 AgentAddress = WorkOrders[0].AgentAddress;
                 AgentCityName = WorkOrders[0].AgentCityName;

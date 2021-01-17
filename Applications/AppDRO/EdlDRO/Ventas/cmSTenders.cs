@@ -157,11 +157,10 @@ namespace EdlDRO.Ventas
 
         public string FacTypeName;
 
-        public string CusCityName;
-        public string CusAddress;
-        public string CusPostalCode;
-        public string CusCuit;
-        public string CusIvaName;
+        public string Address;
+        public string PostalCode;
+        public string Cuit;
+        public string IvaName;
 
         public string AgentName;
         public string AgentCityName;

@@ -74,10 +74,10 @@ namespace EdlDRO.Ventas
 
         #region Varios
         public string FacTypeName;
-        public string CusAddress;
-        public string CusPostalCode;
-        public string CusCuit;
-        public string CusIvaName;
+        public string Address;
+        public string PostalCode;
+        public string Cuit;
+        public string IvaName;
         #endregion
     }
     #endregion

@@ -64,12 +64,12 @@ namespace BrlDRO.Ventas
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
 
-                    oEntity.CityName = dr["CusCityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["CusProvCode"].ToString().Trim();
-                    oEntity.CusAddress = dr["CusAddress"].ToString().Trim();
-                    oEntity.CusPostalCode = dr["CusPostalCode"].ToString().Trim();
-                    oEntity.CusCuit = dr["CusCuit"].ToString().Trim();
-                    oEntity.CusIvaName = dr["CusIvaName"].ToString().Trim();
+                    oEntity.CityName = dr["CityName"].ToString().Trim();
+                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Address = dr["Address"].ToString().Trim();
+                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
+                    oEntity.IvaName = dr["IvaName"].ToString().Trim();
                     oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntities.Add(oEntity);
                 }
