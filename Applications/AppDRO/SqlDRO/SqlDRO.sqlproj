@@ -249,6 +249,8 @@
     <None Include="8-Stored Procedures\sto\sto.spProductStock.sql" />
     <None Include="8-Stored Procedures\pur\pur.spProductCost.sql" />
     <None Include="6-Views\sal\sal.vBudGets.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spDispatchNotes.sql" />
+    <None Include="6-Views\sal\sal.vTenders.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -948,5 +950,11 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\sal\sal.vDispatchNotes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\sal\sal.spBudGets.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="8-Stored Procedures\sal\sal.spTenders.sql" />
   </ItemGroup>
 </Project>

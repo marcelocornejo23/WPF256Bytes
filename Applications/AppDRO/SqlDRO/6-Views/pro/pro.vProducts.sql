@@ -29,7 +29,7 @@ As
 		a.MUnitID,MUnitName=isnull(h.Name,''),
 		a.DosageID,DosageName=isnull(i.Name,''),
 		DosageUnit=case when isnull(i.singular,'')='' 
-			then isnull(d.name,'') else i.singular end,
+			then isnull(i.name,'') else i.singular end,
 		a.UTypeID,UTypeName=isnull(j.Name,''),
 		a.UPrice,a.LastCost,a.AverageCost
 		From [pro].[Products] a
