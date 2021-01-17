@@ -78,7 +78,6 @@ namespace BrlDRO
                     oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oEntity.Batch = dr["Batch"].ToString().Trim();
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToYYMM(oEntity.VtoDate);
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);

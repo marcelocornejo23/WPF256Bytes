@@ -7,12 +7,51 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region dgInvoicesDetail
-    public class dgInvoicesDetail : EdlDRO.dgProdDocDetail
+    #region dgInvoiceDetail
+    public class dgInvoiceDetail : EdlDRO.dgProdDocDetail
     {
+        #region Fields
+        private int _disid;
+        private int _ordid;
+        private string _destyp;
+        private int _desid;
         private int _quantity;
+        private int _disdocpto;
+        private int _disdocnum;
+        private DateTime _disdocdate;
+        #endregion
 
         #region Properties
+        public int DisID
+        {
+            get { return _disid; }
+            set 
+            { 
+                _disid = value; 
+                RaisePropertyChanged("DisID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int OrdID
+        {
+            get { return _ordid; }
+            set 
+            { 
+                _ordid = value; 
+                RaisePropertyChanged("OrdID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string DesTyp
+        {
+            get { return _destyp; }
+            set { _destyp = value; RaisePropertyChanged("DesTyp"); }
+        }
+        public int DesID
+        {
+            get { return _desid; }
+            set { _desid = value; RaisePropertyChanged("DesID"); }
+        }
         public int Quantity
         {
             get { return _quantity; }
@@ -31,8 +70,60 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = 0; // Math.Round(Price * Quantity, 2);
+                decimal RetVal = Math.Round(Price * Quantity, 2);
                 return RetVal;
+            }
+        }
+
+        public int DisDocPto
+        {
+            get { return _disdocpto; }
+            set
+            {
+                _disdocpto = value;
+                RaisePropertyChanged("DisDocPto");
+                RaisePropertyChanged("DisDocDesc");
+            }
+        }
+        public int DisDocNum
+        {
+            get { return _disdocnum; }
+            set
+            {
+                _disdocnum = value;
+                RaisePropertyChanged("DisDocNum");
+                RaisePropertyChanged("DisDocDesc");
+            }
+        }
+        public DateTime DisDocDate
+        {
+            get { return _disdocdate; }
+            set
+            {
+                _disdocdate = value;
+                RaisePropertyChanged("DisDocDate");
+                RaisePropertyChanged("DisDocDesc");
+            }
+        }
+        public string DisDocDesc
+        {
+            get 
+            {
+                string RetVal = DisDocNum == 0 ? "" : "RVX" + Edl256.Helper.StrZero(DisDocPto, 5) + Edl256.Helper.StrZero(DisDocNum, 8) + Edl256.Helper.DateToDDMMYY(DisDocDate);
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return DisID.ToString() + "*" + OrdID.ToString() + "*" + 
+                    PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + SerialID.ToString() + "*" +
+                    UnitPrice.ToString() + "*" + Disc1.ToString() + "*" + Disc2.ToString();
             }
         }
         #endregion
@@ -43,6 +134,10 @@ namespace EdlDRO.Ventas
     public class cmInvoice : EdlERP.Deudores.cmInvoice
     {
         #region Fields
+        private int _eventtypeid;
+        private int _stockid;
+        private string _purchaseorder;
+        private int _templateid;
         private int _agentid;
         private int _workid;
         private int _packid;
@@ -51,6 +146,26 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Properties
+        public int EventTypeID
+        {
+            get { return _eventtypeid; }
+            set { _eventtypeid = value; RaisePropertyChanged("EventTypID"); }
+        }
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public string PurchaseOrder
+        {
+            get { return _purchaseorder; }
+            set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
+        }
+        public int TemplateID
+        {
+            get { return _templateid; }
+            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
+        }
         public int AgentID
         {
             get { return _agentid; }
@@ -105,7 +220,7 @@ namespace EdlDRO.Ventas
         public decimal SubTotal;
 
         #region Detail
-        public Edl256.FullObservableCollection<dgInvoicesDetail> Detail = new Edl256.FullObservableCollection<dgInvoicesDetail>();
+        public Edl256.FullObservableCollection<dgInvoiceDetail> Detail = new Edl256.FullObservableCollection<dgInvoiceDetail>();
         public cmDocInvoice()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;

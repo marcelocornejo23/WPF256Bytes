@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.Globalization;
 using System.Linq;
 using System.Text;
@@ -8,245 +7,138 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region enTender
-    public class enTender : Edl256.enDocs
-    {
-        public int CustomerID { get; set; }
-        public string CustomerName { get; set; }
-        public string ProvCode { get; set; }
-        public string CityName { get; set; }
-    }
-    #endregion
-
     #region cmTender
     public class cmTender : EdlDRO.Ventas.cmDocSal
     {
-        #region Fields
-        private int _eventtypeid;
-        public string Doc = "LI";
-        private int _custinvid;
-        private int _custpayid;
-        private int _agentid;
+        public override void Init()
+        {
+            DocTyp = "LI";
+        }
 
+        #region Fields
         private int _priority;
-        private string _purchaseorder;
-        private int _templateid;
-        private int _coldtype;
-        private int _carrierid;
-        private bool _fixcarrier;
-        private bool _fragile;
-        private bool _signdispatchnotes;
-        private bool _deliverypayment;
-        private bool _notdispatch;
-        private bool _largevolumes;
-        private int _preptype;
-        private bool _prepman;
-        private bool _pordman;
-        private int _resid;
-        private int _workid;
-        private string _filename;
+        private int _tendertypeid;
+        private string _tendernum;
+        private DateTime _tendate;
+        private bool _priceunit;
+        private DateTime _opedate;
+        private string _opehour;
+        private int _daysbid;
+        private int _daysdis;
+        private string _expediente;
+        private decimal _amountgar;
+        private decimal _amountsel;
+        private decimal _amountpli;
+        private string _noteheader;
+        private string _notefooter;
+        private string _notedispatch;
+        private string _noteinvoice;
         #endregion
 
         #region Properties
-        public int EventTypeID
-        {
-            get { return _eventtypeid; }
-            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
-        }
-        public int CustInvID
-        {
-            get { return _custinvid; }
-            set { _custinvid = value; RaisePropertyChanged("CustInvID"); }
-        }
-        public int CustPayID
-        {
-            get { return _custpayid; }
-            set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
-        }
-        public int AgentID
-        {
-            get { return _agentid; }
-            set { _agentid = value; RaisePropertyChanged("AgentID"); }
-        }
         public int Priority
         {
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
-        public string PurchaseOrder
+        public int TenderTypeID
         {
-            get { return _purchaseorder; }
-            set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
+            get { return _tendertypeid; }
+            set { _tendertypeid = value; RaisePropertyChanged("TenderTypeID"); }
         }
-        public int TemplateID
+        public string TenderNum
         {
-            get { return _templateid; }
-            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
+            get { return _tendernum; }
+            set { _tendernum = value; RaisePropertyChanged("TenderNum"); }
         }
-        public int ColdType
+        public DateTime TenDate
         {
-            get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+            get { return _tendate; }
+            set { _tendate = value; RaisePropertyChanged("TenDate"); }
         }
-        public int CarrierID
+        public bool PriceUnit
         {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+            get { return _priceunit; }
+            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
-        public bool FixCarrier
+        public DateTime OpeDate
         {
-            get { return _fixcarrier; }
-            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
+            get { return _opedate; }
+            set { _opedate = value; RaisePropertyChanged("OpeDate"); }
         }
-        public bool SignDispatchNotes
+        public string OpeHour
         {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
+            get { return _opehour; }
+            set { _opehour = value; RaisePropertyChanged("OpeHour"); }
         }
-        public bool DeliveryPayment
+        public int DaysBid
         {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+            get { return _daysbid; }
+            set { _daysbid = value; RaisePropertyChanged("DaysBid"); }
         }
-        public bool NotDispatch
+        public int DaysDis
         {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+            get { return _daysdis; }
+            set { _daysdis = value; RaisePropertyChanged("DaysDis"); }
         }
-        public bool LargeVolumes
+        public string Expediente
         {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
+            get { return _expediente; }
+            set { _expediente = value; RaisePropertyChanged("Expediente"); }
         }
-        public bool Fragile
+        public decimal AmountGar
         {
-            get { return _fragile; }
-            set { _fragile = value; RaisePropertyChanged("Fragile"); }
+            get { return _amountgar; }
+            set { _amountgar = value; RaisePropertyChanged("AmountGar"); }
         }
-        public int PrepType
+        public decimal AmountSel
         {
-            get { return _preptype; }
-            set { _preptype = value; RaisePropertyChanged("PrepType"); }
+            get { return _amountsel; }
+            set { _amountsel = value; RaisePropertyChanged("AmountSel"); }
         }
-        public bool PrepMan
+        public decimal AmountPli
         {
-            get { return _prepman; }
-            set { _prepman = value; RaisePropertyChanged("PrepMan"); }
+            get { return _amountpli; }
+            set { _amountpli = value; RaisePropertyChanged("AmountPli"); }
         }
-        public bool POrdMan
+        public string NoteHeader
         {
-            get { return _pordman; }
-            set { _pordman = value; RaisePropertyChanged("POrdMan"); }
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
         }
-        public int ResID
+        public string NoteFooter
         {
-            get { return _resid; }
-            set { _resid = value; RaisePropertyChanged("ResID"); }
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
         }
-        public int WorkID
+        public string NoteDispatch
         {
-            get { return _workid; }
-            set { _workid = value; RaisePropertyChanged("WorkID"); }
+            get { return _notedispatch; }
+            set { _notedispatch = value; RaisePropertyChanged("NoteDispatch"); }
         }
-        public string FileName
+        public string NoteInvoice
         {
-            get { return _filename; }
-            set { _filename = value; RaisePropertyChanged("FileName"); }
+            get { return _noteinvoice; }
+            set { _noteinvoice = value; RaisePropertyChanged("NoteInvoice"); }
         }
         #endregion
 
+        #region Varios
         public string FacTypeName;
-
         public string Address;
         public string PostalCode;
         public string Cuit;
         public string IvaName;
 
-        public string AgentName;
-        public string AgentCityName;
-        public string AgentAddress;
-        public string AgentPostalCode;
-        public string AgentCuit;
-        public string AgentGln;
-
-        public string CarrierName;
-        public string NoteInv;
-        public string NoteDoc;
-        public int RemCopies;
-        public int InvCopies;
-        public int RemCopDif;
-        public int InvCopDif;
-        public int FixPrice;
-        public bool FinPrice;
-
-        #region Properties
-        private int _decprice;
-        private bool _rowautomatic;
-        private bool _druprice;
-        private bool _uniprice;
-        private bool _utiprice;
-        private bool _enabledpbase;
-        private bool _enableddisc1;
-        private bool _enableddisc2;
-        private bool _enabledprice;
-        private bool _enabledpcost;
-        private bool _enabledputil;
-
-        public int DecPrice
-        {
-            get { return _decprice; }
-            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
-        }
-        public bool RowAutomatic
-        {
-            get { return _rowautomatic; }
-            set { _rowautomatic = value; RaisePropertyChanged("RowAutomatic"); }
-        }
-        public bool DruPrice
-        {
-            get { return _druprice; }
-            set { _druprice = value; RaisePropertyChanged("DruPrice"); }
-        }
-        public bool UniPrice
-        {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
-        }
-        public bool UtiPrice
-        {
-            get { return _utiprice; }
-            set { _utiprice = value; RaisePropertyChanged("UtiPrice"); }
-        }
-        public bool EnabledPBase
-        {
-            get { return _enabledpbase; }
-            set { _enabledpbase = value; RaisePropertyChanged("EnabledPBase"); }
-        }
-        public bool EnabledDisc1
-        {
-            get { return _enableddisc1; }
-            set { _enableddisc1 = value; RaisePropertyChanged("EnabledDisc1"); }
-        }
-        public bool EnabledDisc2
-        {
-            get { return _enableddisc2; }
-            set { _enableddisc2 = value; RaisePropertyChanged("EnabledDisc2"); }
-        }
-        public bool EnabledPrice
-        {
-            get { return _enabledprice; }
-            set { _enabledprice = value; RaisePropertyChanged("EnabledPrice"); }
-        }
-        public bool EnabledPCost
-        {
-            get { return _enabledpcost; }
-            set { _enabledpcost = value; RaisePropertyChanged("EnabledPCost"); }
-        }
-        public bool EnabledPUtil
-        {
-            get { return _enabledputil; }
-            set { _enabledputil = value; RaisePropertyChanged("EnabledPUtil"); }
-        }
+        public bool UniPrice;
+        public bool UtiPrice;
+        public bool DruPrice;
+        public bool EnabledPUtil;
+        public bool EnabledPBase;
+        public bool EnabledDisc1;
+        public bool EnabledDisc2;
+        public bool EnabledPCost;
+        public bool EnabledPrice;
         #endregion
     }
     #endregion
@@ -254,11 +146,24 @@ namespace EdlDRO.Ventas
     #region dgTenderDetail
     public class dgTenderDetail : EdlDRO.dgProdInfDetail
     {
+        #region Fields
+        private int _subitem;
         private int _qtyord;
         private int _qtyten;
         private bool _fixprice;
+        #endregion
 
         #region Properties
+        public bool FixPrice
+        {
+            get { return _fixprice; }
+            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
+        }
+        public int SubItem
+        {
+            get { return _subitem; }
+            set { _subitem = value; RaisePropertyChanged("SubItem"); }
+        }
         public int QtyOrd
         {
             get { return _qtyord; }
@@ -282,11 +187,6 @@ namespace EdlDRO.Ventas
             }
         }
 
-        public bool FixPrice
-        {
-            get { return _fixprice; }
-            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
-        }
         public override void UpdTotPrice()
         {
             RaisePropertyChanged("TotOrd");
@@ -457,7 +357,7 @@ namespace EdlDRO.Ventas
         {
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
-                for (int i = 0; i < Detail.Where(x => x.UniqueID != "").ToList().Count; i++)
+                for (int i = 0; i < Detail.Count; i++)
                 {
                     Detail[i].Item = i + 1;
                 }
@@ -476,7 +376,6 @@ namespace EdlDRO.Ventas
                     retval = "ProductID=" + Detail[i].ProductID.ToString();
                     break;
                 }
-
             }
             return retval;
         }

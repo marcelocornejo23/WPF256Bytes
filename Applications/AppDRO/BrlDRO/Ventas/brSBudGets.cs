@@ -70,7 +70,6 @@ namespace BrlDRO.Ventas
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
-                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntities.Add(oEntity);
                 }
             }

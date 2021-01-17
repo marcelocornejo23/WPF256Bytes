@@ -50,6 +50,7 @@ namespace BrlDRO.Ventas
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
                     oEntity.DocTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]);
+                    oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountGrav = Bdl256.fnHelper.ConvertToDecimal(dr["AmountGrav"]);
                     oEntity.AmountNGra = Bdl256.fnHelper.ConvertToDecimal(dr["AmountNGra"]);
@@ -63,7 +64,6 @@ namespace BrlDRO.Ventas
                     oEntity.AmountIFac = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIFac"]);
                     oEntity.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
                     oEntity.DiscFinc = Bdl256.fnHelper.ConvertToDecimal(dr["DiscFinc"]);
-                    oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.NoteHeader = dr["NoteHeader"].ToString().Trim();
                     oEntity.NoteFooter = dr["NoteFooter"].ToString().Trim();
@@ -96,12 +96,17 @@ namespace BrlDRO.Ventas
                     oEntity.ObsAdicionales5 = dr["ObsAdicionales5"].ToString().Trim();
                     oEntity.ObsAdicionales6 = dr["ObsAdicionales6"].ToString().Trim();
 
+                    oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.IvaName = dr["IvaName"].ToString().Trim();
+
+                    oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
+                    oEntity.PurchaseOrder = dr["PurchaseOrder"].ToString().Trim();
                     oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
@@ -111,6 +116,7 @@ namespace BrlDRO.Ventas
                     oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
                     oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
                     oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
@@ -126,17 +132,21 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region GetDetail
-        public void GetDetail(Edl256.FullObservableCollection<EdlDRO.Compras.dgDevOrderDetail> oCollection, int DocID, string UserLog)
+        public void GetDetail(Edl256.FullObservableCollection<EdlDRO.Ventas.dgInvoiceDetail> oCollection, int DocID, string UserLog)
         {
-            DalDRO.Compras.daDevOrders oDal = new DalDRO.Compras.daDevOrders();
+            DalDRO.Ventas.daInvoices oDal = new DalDRO.Ventas.daInvoices();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.Compras.dgDevOrderDetail> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgDevOrderDetail>();
+                Edl256.FullObservableCollection<EdlDRO.Ventas.dgInvoiceDetail> oEntities = new Edl256.FullObservableCollection<EdlDRO.Ventas.dgInvoiceDetail>();
                 DataTable dt = oDal.GetDetail(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Compras.dgDevOrderDetail oEntity = new EdlDRO.Compras.dgDevOrderDetail();
+                    EdlDRO.Ventas.dgInvoiceDetail oEntity = new EdlDRO.Ventas.dgInvoiceDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DisID = Bdl256.fnHelper.ConvertToInt32(dr["DisID"]);
+                    oEntity.OrdID = Bdl256.fnHelper.ConvertToInt32(dr["OrdID"]);
+                    oEntity.DesTyp = dr["DesTyp"].ToString().Trim();
+                    oEntity.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.LabelPack = dr["LabelPack"].ToString().Trim();
@@ -147,7 +157,6 @@ namespace BrlDRO.Ventas
                     oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oEntity.Batch = dr["Batch"].ToString().Trim();
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
-                    oEntity.ExpDate = Bdl256.fnHelper.ConvertToYYMM(oEntity.VtoDate);
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
@@ -155,9 +164,28 @@ namespace BrlDRO.Ventas
                     oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
                     oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
-                    oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
-                    oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
-                    oEntity.QtyDes = Bdl256.fnHelper.ConvertToInt32(dr["QtyDes"]);
+                    oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
+
+                    oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                    oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                    oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
+                    oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
+
+                    oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
+                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
+                    oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.Certificate = dr["Certificate"].ToString().Trim();
+                    oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+
+                    oEntity.DisDocPto = Bdl256.fnHelper.ConvertToInt32(dr["DisDocPto"]);
+                    oEntity.DisDocNum = Bdl256.fnHelper.ConvertToInt32(dr["DisDocNum"]);
+                    oEntity.DisDocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DisDocDate"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item));

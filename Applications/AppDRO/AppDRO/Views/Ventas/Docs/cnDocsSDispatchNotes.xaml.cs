@@ -18,17 +18,17 @@ namespace AppDRO
 {
     public partial class cnDocsSDispatchNotes : Wpf256.cnDocs
     {
-        private EdlDRO.Ventas.cmDocOrder objDoc;
+        private EdlDRO.Ventas.cmDocDispatchNote objDoc;
         public cnDocsSDispatchNotes()
         {
             _IsCnDocs = true;
-            EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
+            EdlDRO.Ventas.cmDocDispatchNote def = new EdlDRO.Ventas.cmDocDispatchNote();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlDRO.Ventas.cmDocOrder();
-            //_oBrl = new BrlDRO.Ventas.brDocsOrders();
+            _oEntContext = new EdlDRO.Ventas.cmDocDispatchNote();
+            _oBrl = new BrlDRO.Ventas.brDocsDispatchNotes();
             InitializeComponent();
-            objDoc = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
+            objDoc = (EdlDRO.Ventas.cmDocDispatchNote)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
             dtgDViewL.ItemsSource = objDoc.Detail;
         }
@@ -38,11 +38,10 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
+                EdlDRO.Ventas.cmDocDispatchNote def = new EdlDRO.Ventas.cmDocDispatchNote();
                 Edl256.InpcHelper.ResetProperties(def);
                 def.EventTypeID = 1;
                 def.StockID = 1;
-                def.Priority = 3;
                 def.CreDate = DateTime.Now;
                 _oNewContext = def;
             }
@@ -126,15 +125,15 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                //BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
-                //try
-                //{
-                //    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                //}
-                //catch (Exception exCmd)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                //}
+                BrlDRO.Ventas.brDocsDispatchNotes oBrl = new BrlDRO.Ventas.brDocsDispatchNotes();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

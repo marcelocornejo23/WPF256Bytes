@@ -243,27 +243,69 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,
-			a.Item,a.ProductID,	b.ProductName,b.Detail,
-			a.BatchID,BatchName=isnull(c.Batch,''),
-			ExpDate=isnull(c.ExpDate,''),c.VtoDate,
-			a.SerialID,TraceCode=isnull(d.TraceCode,''),
-			LabelCode=isnull(d.LabelCode,''),
+		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,a.Item,
+			a.PackID,LabelPack='',
+			a.ProductID,ProductName=isnull(b.ProductName,''),
+			Detail=isnull(b.detail,''),BarCode=isnull(b.BarCode,''),
+			a.BatchID,BatchName=isnull(c.Batch,''),c.VtoDate,
+			a.SerialID,TraceCode='',LabelCode='',
+			SerieLength=0,UnitItem=0,
 			a.WarehID,a.SNTInf,
-
 			b.CTempID,b.CTempName,b.CTempNote,
 			b.Troquel,b.Certificate,
 			b.CTypeID,b.Units,
 			b.LaboratoryName,b.DrugName,
-
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
-			a.AverageCost,a.UnitPCost,
-			a.Quantity,a.Note
+			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
+			DisDocPto=isnull(r.DocPto,0),DisDocNum=isnull(r.DocNum,0),
+			DisDocDate=r.DocDate
 			From [sal].[InvoicesDetail] a
 			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
-			Left Outer Join [pro].[ProdSerials] d On a.SerialID=d.SerialID
-			Where a.DocID=@DocID
+			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
+			Where a.DocID=@DocID and a.PackID=0 and a.SerialID=0
+		Union
+		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,a.Item,
+			a.PackID,LabelPack='',
+			a.ProductID,b.ProductName,b.Detail,b.BarCode,
+			a.BatchID,b.BatchName,b.VtoDate,
+			a.SerialID,b.TraceCode,b.LabelCode,
+			b.SerieLength,b.UnitItem,
+			a.WarehID,a.SNTInf,
+			c.CTempID,c.CTempName,c.CTempNote,
+			b.Troquel,c.Certificate,
+			c.CTypeID,c.Units,
+			b.LaboratoryName,b.DrugName,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
+			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
+			DisDocPto=isnull(r.DocPto,0),DisDocNum=isnull(r.DocNum,0),
+			DisDocDate=r.DocDate
+			From [sal].[InvoicesDetail] a
+			Left Outer Join [pro].[vProdSerials] b On a.SerialID=b.SerialID
+			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
+			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
+			Where a.DocID=@DocID and a.SerialID<>0
+		Union
+		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,a.Item,
+			a.PackID,LabelPack=b.LabelCode,
+			a.ProductID,b.ProductName,b.Detail,b.BarCode,
+			a.BatchID,b.BatchName,b.VtoDate,
+			a.SerialID,TraceCode='',LabelCode='',
+			SerieLength=0,UnitItem=0,
+			a.WarehID,a.SNTInf,
+			c.CTempID,c.CTempName,c.CTempNote,
+			c.Troquel,c.Certificate,
+			c.CTypeID,c.Units,
+			c.LaboratoryName,c.DrugName,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
+			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
+			DisDocPto=isnull(r.DocPto,0),DisDocNum=isnull(r.DocNum,0),
+			DisDocDate=r.DocDate
+			From [sal].[InvoicesDetail] a
+			Left Outer Join [pro].[vProdPacks] b On a.PackID=b.PackID
+			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
+			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
+			Where a.DocID=@DocID and a.PackID<>0
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -275,4 +317,7 @@ Begin
 End
 Return @Flag
 GO
+
+
+
 

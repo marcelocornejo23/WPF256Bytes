@@ -1166,6 +1166,8 @@ namespace EdlDRO
         private int _ctempid;
         private string _ctempname;
         private string _ctempnote;
+        private int _ctypeid;
+        private int _units;
         #endregion
 
         #region Validation Unique
@@ -1374,6 +1376,62 @@ namespace EdlDRO
             get { return _ctempnote; }
             set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
         }
+        public int CTypeID
+        {
+            get { return _ctypeid; }
+            set 
+            { 
+                _ctypeid = value; 
+                RaisePropertyChanged("CTypeID");
+                RaisePropertyChanged("PscLet");
+                RaisePropertyChanged("EstLet");
+            }
+        }
+        public string PscLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 2:
+                        RetVal = "II";
+                        break;
+                    case 3:
+                        RetVal = "III";
+                        break;
+                    case 4:
+                        RetVal = "IV";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string EstLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 5:
+                        RetVal = "I";
+                        break;
+                    case 6:
+                        RetVal = "II";
+                        break;
+                    case 7:
+                        RetVal = "III";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public int Units
+        {
+            get { return _units; }
+            set { _units = value; RaisePropertyChanged("Units"); }
+        }
         public int LaboratoryID
         {
             get { return _laboratoryid; }
@@ -1448,12 +1506,28 @@ namespace EdlDRO
         public DateTime VtoDate
         {
             get { return _vtodate; }
-            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+            set
+            {
+                _vtodate = value;
+                RaisePropertyChanged("VtoDate");
+                RaisePropertyChanged("ExpDate");
+            }
         }
         public string ExpDate
         {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            get
+            {
+                if (_vtodate != null)
+                {
+                    _expdate = Edl256.Helper.DateToYYMM(_vtodate);
+                }
+                return _expdate;
+            }
+            set
+            {
+                _expdate = value;
+                RaisePropertyChanged("ExpDate");
+            }
         }
         #endregion
 
@@ -1853,6 +1927,8 @@ namespace EdlDRO
         private decimal _unitprice;
         private decimal _disc1;
         private decimal _disc2;
+        private decimal _unitpcost;
+        private decimal _averagecost;
         public decimal UnitPrice
         {
             get { return _unitprice; }
@@ -1905,6 +1981,16 @@ namespace EdlDRO
             }
         }
         public virtual void UpdTotPrice() { }
+        public decimal UnitPCost
+        {
+            get { return _unitpcost; }
+            set { _unitpcost = value; RaisePropertyChanged("UnitPCost"); }
+        }
+        public decimal AverageCost
+        {
+            get { return _averagecost; }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+        }
         #endregion
     }
     #endregion
@@ -1930,7 +2016,6 @@ namespace EdlDRO
 
         #region Producto
         private string _htypename;
-        private int _units;
         private string _expdate="";
         private bool _templack;
         private bool _fragile;
@@ -1941,7 +2026,6 @@ namespace EdlDRO
         private int _munitid;
         private string _munitname;
         private int _pdrugid;
-        private int _ctypeid;
         private string _ctypename;
         private int _stypeid;
         private string _stypename;
@@ -1953,15 +2037,6 @@ namespace EdlDRO
         private int _qtydisp;
         private int _rownum;
 
-        public int Units
-        {
-            get { return _units; }
-            set
-            {
-                _units = value;
-                RaisePropertyChanged("Units");
-            }
-        }
         public override string ProdUnit
         {
             get
@@ -2062,55 +2137,10 @@ namespace EdlDRO
                 RaisePropertyChanged("PDrugID");
             }
         }
-        public int CTypeID
-        {
-            get { return _ctypeid; }
-            set { _ctypeid = value; RaisePropertyChanged("CTypeID"); }
-        }
         public string CTypeName
         {
             get { return _ctypename; }
             set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
-        }
-        public string PscLet
-        {
-            get
-            {
-                string RetVal = "";
-                switch (_ctypeid)
-                {
-                    case 2:
-                        RetVal = "II";
-                        break;
-                    case 3:
-                        RetVal = "III";
-                        break;
-                    case 4:
-                        RetVal = "IV";
-                        break;
-                }
-                return RetVal;
-            }
-        }
-        public string EstLet
-        {
-            get
-            {
-                string RetVal = "";
-                switch (_ctypeid)
-                {
-                    case 5:
-                        RetVal = "I";
-                        break;
-                    case 6:
-                        RetVal = "II";
-                        break;
-                    case 7:
-                        RetVal = "III";
-                        break;
-                }
-                return RetVal;
-            }
         }
         public int STypeID
         {

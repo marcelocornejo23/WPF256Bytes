@@ -955,6 +955,6 @@
     <None Include="8-Stored Procedures\sal\sal.spBudGets.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="8-Stored Procedures\sal\sal.spTenders.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spTenders.sql" />
   </ItemGroup>
 </Project>

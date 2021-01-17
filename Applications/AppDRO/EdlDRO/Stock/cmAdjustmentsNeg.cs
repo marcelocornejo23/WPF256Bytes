@@ -189,7 +189,7 @@ namespace EdlDRO
                     Pgroup[i].Item = i + 1;
                 }
                 Lgroup.Clear();
-                Lgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode, x.Batch, x.ExpDate })
+                Lgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode, x.Batch, x.VtoDate })
                         .Select(y => new dgAdjustmentNegDetail
                         {
                             DocID = y.First().DocID,
@@ -198,7 +198,7 @@ namespace EdlDRO
                             Detail = y.First().Detail,
                             BarCode = y.First().BarCode,
                             Batch = y.First().Batch,
-                            ExpDate = y.First().ExpDate,
+                            VtoDate = y.First().VtoDate,
                             QtyNeg = y.Sum(z => z.QtyNeg),
                             QtyPos = y.Sum(z => z.QtyPos)
                         }).ToList());

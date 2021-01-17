@@ -18,17 +18,17 @@ namespace AppDRO
 {
     public partial class cnDocsSInvoices : Wpf256.cnDocs
     {
-        private EdlDRO.Ventas.cmDocOrder objDoc;
+        private EdlDRO.Ventas.cmDocInvoice objDoc;
         public cnDocsSInvoices()
         {
             _IsCnDocs = true;
-            EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
+            EdlDRO.Ventas.cmDocInvoice def = new EdlDRO.Ventas.cmDocInvoice();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlDRO.Ventas.cmDocOrder();
-            //_oBrl = new BrlDRO.Ventas.brDocsOrders();
+            _oEntContext = new EdlDRO.Ventas.cmDocInvoice();
+            _oBrl = new BrlDRO.Ventas.brDocsInvoices();
             InitializeComponent();
-            objDoc = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
+            objDoc = (EdlDRO.Ventas.cmDocInvoice)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
             dtgDViewL.ItemsSource = objDoc.Detail;
         }
@@ -38,11 +38,8 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
+                EdlDRO.Ventas.cmDocInvoice def = new EdlDRO.Ventas.cmDocInvoice();
                 Edl256.InpcHelper.ResetProperties(def);
-                def.EventTypeID = 1;
-                def.StockID = 1;
-                def.Priority = 3;
                 def.CreDate = DateTime.Now;
                 _oNewContext = def;
             }
@@ -117,7 +114,7 @@ namespace AppDRO
         }
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true);
+            //CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true);
         }
         #endregion
 
@@ -126,7 +123,7 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                //BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
+                //BrlDRO.Ventas.brDocsInvoices oBrl = new BrlDRO.Ventas.brDocsInvoices();
                 //try
                 //{
                 //    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);

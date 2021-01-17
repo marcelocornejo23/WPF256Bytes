@@ -14,28 +14,13 @@ namespace EdlDRO.Ventas
         {
             DocTyp = "PR";
         }
+
         #region Fields
-        private int _custinvid;
-        private int _custpayid;
         private int _agentid;
         private int _priority;
-        private string _purchaseorder;
-        private int _templateid;
-        private int _decprice;
-        private int _fixprice;
         #endregion
 
         #region Properties
-        public int CustInvID
-        {
-            get { return _custinvid; }
-            set { _custinvid = value; RaisePropertyChanged("CustInvID"); }
-        }
-        public int CustPayID
-        {
-            get { return _custpayid; }
-            set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
-        }
         public int AgentID
         {
             get { return _agentid; }
@@ -45,30 +30,6 @@ namespace EdlDRO.Ventas
         {
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
-        }
-        public string PurchaseOrder
-        {
-            get { return _purchaseorder; }
-            set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
-        }
-
-        [Edl256.Help(HelpText = "NotQuery")]
-        public int TemplateID
-        {
-            get { return _templateid; }
-            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
-        }
-        [Edl256.Help(HelpText = "NotQuery")]
-        public int DecPrice
-        {
-            get { return _decprice; }
-            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
-        }
-        [Edl256.Help(HelpText = "NotQuery")]
-        public int FixPrice
-        {
-            get { return _fixprice; }
-            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
         }
         #endregion
 
