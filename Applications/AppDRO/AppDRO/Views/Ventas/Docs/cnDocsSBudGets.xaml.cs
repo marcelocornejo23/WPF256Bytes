@@ -18,31 +18,47 @@ namespace AppDRO
 {
     public partial class cnDocsSBudGets : Wpf256.cnDocs
     {
-        private EdlDRO.Ventas.cmDocOrder objDoc;
+        private EdlDRO.Ventas.cmDocBudGet objDoc;
+        private int _IvaTasaID = 0;
+        private int _CustIvaID = 0;
+        private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
+        private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
+        private bool SelItem;
         public cnDocsSBudGets()
         {
             _IsCnDocs = true;
-            EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
+            EdlDRO.Ventas.cmDocBudGet def = new EdlDRO.Ventas.cmDocBudGet();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlDRO.Ventas.cmDocOrder();
-            _oBrl = new BrlDRO.Compras.brDocsOrders();
+            _oEntContext = new EdlDRO.Ventas.cmDocBudGet();
+            _oBrl = new BrlDRO.Ventas.brDocsBudGets();
             InitializeComponent();
-            objDoc = (EdlDRO.Ventas.cmDocOrder)_oEntContext;
+            objDoc = (EdlDRO.Ventas.cmDocBudGet)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters
         public override void GetParameters()
         {
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1PR");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
+            _IvaTasas = par.IvaTasas;
+            _Taxes = par.Taxes;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.Ventas.cmDocOrder def = new EdlDRO.Ventas.cmDocOrder();
+                EdlDRO.Ventas.cmDocBudGet def = new EdlDRO.Ventas.cmDocBudGet();
                 Edl256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
                 def.Priority = 3;
                 def.CreDate = DateTime.Now;
                 _oNewContext = def;
+                dtgDetail.IsEnabled = false;
+            }
+            if (FormAction == Wpf256.Forms.Action.Update)
+            {
+                UpdatePrices();
             }
         }
         #endregion
@@ -50,31 +66,43 @@ namespace AppDRO
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
+            SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+            objDoc.Entity = oCustomer;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                if (oCustomer.Name != null)
-                {
-                    objDoc.CustomerID = oCustomer.CustomerID;
-                    objDoc.CustPayID = oCustomer.CustomerID;
-                    //objDoc.Discount1 = oCustomer.Discount1;
-                    //objDoc.Discount2 = oCustomer.Discount2;
-                    //objDoc.DiscFinc = oCustomer.DiscFinc;
-                    objDoc.PayTypeID = oCustomer.PayTypeID;
-                    objDoc.DaysDue = oCustomer.DaysDue;
-                }
-                else
-                {
-                    objDoc.InvTypeID = 0;
-                    objDoc.FacTypeID = 0;
-                    objDoc.PayTypeID = 0;
-                }
-                FacTipoID.UpdList(objDoc.CustomerID, true, true);
+                ParEntity(oCustomer);
+                dtgDetail.IsEnabled = objDoc.CustomerID == 0 ? false : true;
+                UpdatePrices();
             }
             else
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
+        }
+        #endregion
+
+        #region ParEntity
+        private void ParEntity(EdlERP.cmCustomer oEntity)
+        {
+            if (oEntity.Name != null)
+            {
+                objDoc.CustomerID = oEntity.CustomerID;
+                objDoc.CustomerName = oEntity.Name;
+                objDoc.CityName = oEntity.CityName;
+                _CustIvaID = oEntity.IvaID;
+            }
+            else
+            {
+                objDoc.InvTypeID = 0;
+                objDoc.FacTypeID = 0;
+                objDoc.FacItemID = 0;
+                objDoc.PayTypeID = 0;
+                objDoc.PayMethID = 0;
+                objDoc.SPersonID = 0;
+            }
+            FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
+            UpdateTaxes();
         }
         #endregion
 
@@ -90,9 +118,16 @@ namespace AppDRO
                 objDoc.DaysVal = FacTipoID.oEntity.DaysVal;
                 objDoc.DaysDue = FacTipoID.oEntity.DaysDue;
                 objDoc.SPersonID = FacTipoID.oEntity.SPersonID;
+                objDoc.PerSale = FacTipoID.oEntity.PerSale;
+                objDoc.PerPaid = FacTipoID.oEntity.PerPaid;
                 InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
                 PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
                 PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
+                objDoc.FDiscount = FacTipoID.oEntity.FDiscount;
+                objDoc.DiscFinc = FacTipoID.oEntity.DiscFin;
+                objDoc.DiscountG = FacTipoID.oEntity.DiscountG;
+                objDoc.CustInvID = FacTipoID.oEntity.CustInvID > 0 ? FacTipoID.oEntity.CustInvID : objDoc.CustomerID;
+                objDoc.CustPayID = FacTipoID.oEntity.CustPayID > 0 ? FacTipoID.oEntity.CustPayID : objDoc.CustomerID;
             }
             else
             {
@@ -101,6 +136,69 @@ namespace AppDRO
                     objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
                 }
             }
+            objDoc.DecPrice = FacTipoID.oEntity.DecPrice;
+            objDoc.FixPrice = FacTipoID.oEntity.FixPrice;
+        }
+        #endregion
+
+        #region UpdateTaxes
+        private void UpdateTaxes()
+        {
+            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, Wpf256.bcApplication._UserLog);
+            for (int i = 0; i < _Taxes.Count; i++)
+            {
+                if (_Taxes[i].TaxTypeID == 3)
+                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+            }
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            objDoc.IvaTaxID = par.IvaTaxIDSal;
+            objDoc.Taxes = _Taxes;
+        }
+        #endregion
+
+        #region UpdatePrices
+        private void UpdatePrices()
+        {
+            if (objDoc.CustomerID > 0 & objDoc.Detail.Count > 0)
+            {
+                try
+                {
+                    List<EdlDRO.enProductInf> oCollection = new List<EdlDRO.enProductInf>();
+                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    {
+                        oCollection.Add(new EdlDRO.enProductInf { ProductID = item.ProductID });
+                    }
+                    bool PBase = false;
+                    BrlDRO.Ventas.brProducts oBrl = new BrlDRO.Ventas.brProducts();
+                    oBrl.GetProductsPro(oCollection, objDoc.CustomerID, objDoc.FacTypeID, objDoc.FacItemID,
+                        objDoc.DesTyp, objDoc.DesID, PBase, objDoc.StockID, Wpf256.bcApplication._UserLog);
+                    foreach (EdlDRO.dgProdInfDetail item in objDoc.Detail)
+                    {
+                        item.QtySRes = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySRes;
+                        item.QtySSeg = oCollection.Where(x => x.ProductID == item.ProductID).First().QtySSeg;
+                        item.QtyDisp = oCollection.Where(x => x.ProductID == item.ProductID).First().QtyDisp;
+                        item.PriceType = oCollection.Where(x => x.ProductID == item.ProductID).First().PriceType;
+                        item.UnitPrice = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPrice;
+                        item.Disc1 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc1;
+                        item.Disc2 = oCollection.Where(x => x.ProductID == item.ProductID).First().Disc2;
+                        item.UnitPCost = oCollection.Where(x => x.ProductID == item.ProductID).First().UnitPCost;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                }
+            }
+        }
+        #endregion
+
+        #region ValidDuplicate
+        public override string ValidDuplicate()
+        {
+            UpdateTaxes();
+            UpdatePrices();
+            return "";
         }
         #endregion
 
@@ -109,15 +207,15 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                //BrlDRO.Compras.brDocsOrders oBrl = new BrlDRO.Compras.brDocsOrders();
-                //try
-                //{
-                //    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                //}
-                //catch (Exception exCmd)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                //}
+                BrlDRO.Ventas.brDocsBudGets oBrl = new BrlDRO.Ventas.brDocsBudGets();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

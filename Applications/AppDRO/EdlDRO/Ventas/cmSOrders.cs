@@ -22,6 +22,8 @@ namespace EdlDRO.Ventas
         private int _priority;
         private string _purchaseorder;
         private int _templateid;
+        private int _decprice;
+        private int _fixprice;
         private int _coldtype;
         private int _carrierid;
         private bool _fixcarrier;
@@ -80,7 +82,18 @@ namespace EdlDRO.Ventas
             get { return _templateid; }
             set { _templateid = value; RaisePropertyChanged("TemplateID"); }
         }
-
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int DecPrice
+        {
+            get { return _decprice; }
+            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int FixPrice
+        {
+            get { return _fixprice; }
+            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
+        }
         [Edl256.Help(HelpText = "NotQuery")]
         public int ColdType
         {
@@ -193,9 +206,7 @@ namespace EdlDRO.Ventas
         #region DatosAdicionales
         private int _doctypeid;
         private int _plistid;
-        private int _decprice;
         private bool _uniprice;
-        private int _fixprice;
         private bool _finprice;
         private string _notedoc;
         private int _remcopies;
@@ -216,22 +227,10 @@ namespace EdlDRO.Ventas
             set { _plistid = value; RaisePropertyChanged("PListID"); }
         }
         [Edl256.Help(HelpText = "NotQuery")]
-        public int DecPrice
-        {
-            get { return _decprice; }
-            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
-        }
-        [Edl256.Help(HelpText = "NotQuery")]
         public bool UniPrice
         {
             get { return _uniprice; }
             set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
-        }
-        [Edl256.Help(HelpText = "NotQuery")]
-        public int FixPrice
-        {
-            get { return _fixprice; }
-            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
         }
         [Edl256.Help(HelpText = "NotQuery")]
         public bool FinPrice

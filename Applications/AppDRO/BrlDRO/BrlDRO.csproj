@@ -140,6 +140,7 @@
     <Compile Include="Trazabilidad\brRepTransacInf.cs" />
     <Compile Include="Vendedores\brBusinessAgents.cs" />
     <Compile Include="Vendedores\brBusinessAgentTypes.cs" />
+    <Compile Include="Ventas\brSBudGets.cs" />
     <Compile Include="Ventas\brSOrders.cs" />
     <Compile Include="Ventas\brRegSInvoices.cs" />
     <Compile Include="Ventas\brSDevOrderTypes.cs" />

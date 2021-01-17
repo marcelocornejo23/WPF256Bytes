@@ -280,7 +280,7 @@
                     <cc:dgTemplateColumn Header="CANTIDAD" Width="55">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -294,7 +294,7 @@
                     <cc:dgTemplateColumn Header="TOTAL" Width="100" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding TotOrd, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                <TextBlock Text="{Binding TotPre, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
@@ -303,11 +303,11 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyPre" 
                 valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotPre" 
                 valWidth="100" cntMargin="1077,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>

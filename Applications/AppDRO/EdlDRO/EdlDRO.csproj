@@ -146,6 +146,7 @@
     <Compile Include="Ventas\cmSDispatchNotes.cs" />
     <Compile Include="Ventas\cmSDocInvoices.cs" />
     <Compile Include="Deudores\cmSDocInvProds.cs" />
+    <Compile Include="Ventas\cmSBudGets.cs" />
     <Compile Include="Ventas\cmSOrders.cs" />
     <Compile Include="Ventas\cmSTenders.cs" />
     <Compile Include="General\cmTemplates.cs" />
