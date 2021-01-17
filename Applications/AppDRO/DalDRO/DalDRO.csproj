@@ -140,6 +140,7 @@
     <Compile Include="Vendedores\daBusinessAgents.cs" />
     <Compile Include="Vendedores\daBusinessAgentTypes.cs" />
     <Compile Include="Ventas\daSBudGets.cs" />
+    <Compile Include="Ventas\daSDispatchNotes.cs" />
     <Compile Include="Ventas\daSOrders.cs" />
     <Compile Include="Ventas\daRegSInvoices.cs" />
     <Compile Include="Ventas\daSInvoices.cs" />

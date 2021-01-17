@@ -39,7 +39,6 @@ CREATE TABLE [sal].[BudGets](
 	[InvTypeID] [gen].[InvTypeID] NOT NULL,
 	[FacTypeID] [gen].[FacTypeID] NOT NULL,
 	[FacItemID] [gen].[FacItemID] NOT NULL,
-	[DocDate] [gen].[DocDate] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[CustInvID] [sal].[CustomerID] NOT NULL,	
 	[CustPayID] [sal].[CustomerID] NOT NULL,

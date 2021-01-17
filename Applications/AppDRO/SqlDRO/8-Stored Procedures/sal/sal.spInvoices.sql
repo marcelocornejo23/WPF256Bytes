@@ -243,26 +243,18 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,
-			b.ProductName,b.Detail,
+		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,
+			a.Item,a.ProductID,	b.ProductName,b.Detail,
 			a.BatchID,BatchName=isnull(c.Batch,''),
 			ExpDate=isnull(c.ExpDate,''),c.VtoDate,
 			a.SerialID,TraceCode=isnull(d.TraceCode,''),
 			LabelCode=isnull(d.LabelCode,''),
+			a.WarehID,a.SNTInf,
 
 			b.CTempID,b.CTempName,b.CTempNote,
-			b.Troquel,b.Certificate,b.BarCode,b.Gtin,
-			b.Units,b.Power,b.ExpMinMonth,
-			b.SNTInf,b.Serialized,b.Labelled,b.TempLack,
-			b.Fragile,b.PDrugID,
-			b.LaboratoryID,b.LaboratoryName,
-			b.DrugID,b.DrugName,
-			b.HTypeID,b.HTypeName,
-			b.CTypeID,b.CTypeName,
-			b.STypeID,b.STypeName,
-			b.MUnitID,b.MUnitName,
-			b.DosageID,b.DosageName,b.DosageUnit,
-			b.UTypeID,b.UTypeName,b.AverageCost,
+			b.Troquel,b.Certificate,
+			b.CTypeID,b.Units,
+			b.LaboratoryName,b.DrugName,
 
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.AverageCost,a.UnitPCost,

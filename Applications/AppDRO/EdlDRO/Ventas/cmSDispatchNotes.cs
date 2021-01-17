@@ -10,49 +10,44 @@ namespace EdlDRO.Ventas
     #region cmDispatchNote
     public class cmDispatchNote : EdlDRO.Ventas.cmDocSal
     {
+        public string DocLet = "RV";
         public override void Init()
         {
             DocTyp = "RV";
         }
-
-        #region Properties
-        public int EventTypeID = 1;
-        private int _invtypeid;
-        private int _factypeid;
-        private int _customerid;
+        #region Fields
+        private int _docpto;
+        private DateTime _docdate;
+        private int _eventtypeid;
         private int _custinvid;
         private int _custpayid;
         private int _agentid;
-        private int _paytypeid;
-        private int _daysdue;
-        private int _priority;
         private string _purchaseorder;
         private int _templateid;
-        private int _desid;
-        private int _coldtype;
+        private int _decprice;
+        private int _fixprice;
         private int _carrierid;
-        private bool _fixcarrier;
-        private bool _fragile;
-        private bool _signdispatchnotes;
-        private bool _deliverypayment;
-        private bool _notdispatch;
-        private bool _largevolumes;
         private int _workid;
-        public int InvTypeID
-        {
-            get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
-        }
-        public int FacTypeID
-        {
-            get { return _factypeid; }
-            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
-        }
+        private int _packid;
+        private int _shipid;
+        private DateTime _shipdate;
+        #endregion
 
-        public int CustomerID
+        #region Properties
+        public int DocPto
         {
-            get { return _customerid; }
-            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        public int EventTypeID
+        {
+            get { return _eventtypeid; }
+            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
         public int CustInvID
         {
@@ -69,155 +64,147 @@ namespace EdlDRO.Ventas
             get { return _agentid; }
             set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
-        public int PayTypeID
-        {
-            get { return _paytypeid; }
-            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
-        }
-        public int DaysDue
-        {
-            get { return _daysdue; }
-            set
-            {
-                _daysdue = value; RaisePropertyChanged("DaysDue");
-            }
-        }
-        public int Priority
-        {
-            get { return _priority; }
-            set { _priority = value; RaisePropertyChanged("Priority"); }
-        }
         public string PurchaseOrder
         {
             get { return _purchaseorder; }
             set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
         }
+
+        [Edl256.Help(HelpText = "NotQuery")]
         public int TemplateID
         {
             get { return _templateid; }
             set { _templateid = value; RaisePropertyChanged("TemplateID"); }
         }
-        public int DesID
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int DecPrice
         {
-            get { return _desid; }
-            set { _desid = value; RaisePropertyChanged("DesID"); }
+            get { return _decprice; }
+            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public int ColdType
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int FixPrice
         {
-            get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+            get { return _fixprice; }
+            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
         }
         public int CarrierID
         {
             get { return _carrierid; }
             set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
         }
-        public bool FixCarrier
-        {
-            get { return _fixcarrier; }
-            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
-        }
-        public bool SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
-        }
-        public bool DeliveryPayment
-        {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
-        }
-        public bool NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
-        public bool LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
-        public bool Fragile
-        {
-            get { return _fragile; }
-            set { _fragile = value; RaisePropertyChanged("Fragile"); }
-        }
         public int WorkID
         {
             get { return _workid; }
             set { _workid = value; RaisePropertyChanged("WorkID"); }
         }
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int ShipID
+        {
+            get { return _shipid; }
+            set { _shipid = value; RaisePropertyChanged("ShipID"); }
+        }
+        public DateTime ShipDate
+        {
+            get { return _shipdate; }
+            set { _shipdate = value; RaisePropertyChanged("ShipDate"); }
+        }
         #endregion
 
-        public string FacTypeName;
+        #region DatosAdicionales
+        private int _doctypeid;
+        private bool _signdispatchnote;
 
-        public string CustomerName;
-        public string CusCityName;
+        [Edl256.Help(HelpText = "NotQuery")]
+        public int DocTypeID
+        {
+            get { return _doctypeid; }
+            set { _doctypeid = value; RaisePropertyChanged("DocTypeID"); }
+        }
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool SignDispatchNote
+        {
+            get { return _signdispatchnote; }
+            set { _signdispatchnote = value; RaisePropertyChanged("SignDispatchNote"); }
+        }
+        #endregion
+
+        #region Varios
+        public string FacTypeName;
         public string CusAddress;
         public string CusPostalCode;
         public string CusCuit;
         public string CusIvaName;
-
         public string AgentName;
         public string AgentCityName;
+        public string AgentProvCode;
         public string AgentAddress;
         public string AgentPostalCode;
         public string AgentCuit;
         public string AgentGln;
-
         public string CarrierName;
-
-        public string NoteInv;
-        public string NoteDoc;
-        public int RemCopies;
-        public int InvCopies;
-        public int RemCopDif;
-        public int InvCopDif;
-        public bool FinPrice;
-        public int FixPrice;
-        public int DecPrice;
+        #endregion
     }
     #endregion
 
     #region dgDispatchNoteDetail
     public class dgDispatchNoteDetail : EdlDRO.dgProdDocDetail
     {
+        #region Fields
+        private int _ordid;
+        private string _destyp;
+        private int _desid;
         private int _quantity;
         private bool _fixprice;
+        #endregion
 
         #region Properties
+        public int OrdID
+        {
+            get { return _ordid; }
+            set
+            {
+                _ordid = value;
+                RaisePropertyChanged("OrdID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string DesTyp
+        {
+            get { return _destyp; }
+            set { _destyp = value; RaisePropertyChanged("DesTyp"); }
+        }
+        public int DesID
+        {
+            get { return _desid; }
+            set { _desid = value; RaisePropertyChanged("DesID"); }
+        }
         public int Quantity
         {
             get { return _quantity; }
-            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+            set
+            {
+                _quantity = value;
+                RaisePropertyChanged("Quantity");
+                RaisePropertyChanged("Total");
+            }
         }
         public bool FixPrice
         {
             get { return _fixprice; }
             set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
         }
-        #endregion
-
-        #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
+        public decimal Total
         {
-            string ErrorMsg = "";
-            switch (ColumnName)
+            get
             {
-                case "ProductID":
-                    if (ProductID == 0)
-                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
-                    break;
-                case "BatchID":
-                    if (BatchID == 0 & ProductID != 0)
-                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
-                    break;
-                case "Quantity":
-                    if ((Quantity > QtyDisp || Quantity < 1) & ProductID != 0)
-                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO Y MENOR O IGUAL AL STOCK DISPONIBLE";
-                    break;
+                decimal RetVal = Math.Round(Price * Quantity, DecPrice);
+                return RetVal;
             }
-            return ErrorMsg;
         }
         #endregion
 
@@ -226,8 +213,9 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+                return OrdID.ToString() + "*" + PackID.ToString() + "*" + ProductID.ToString() + "*" + 
+                    BatchID.ToString() + "*" + SerialID.ToString() + "*" + 
+                    UnitPrice.ToString() + "*" + Disc1.ToString() + "*" + Disc2.ToString();
             }
         }
         #endregion
@@ -247,6 +235,11 @@ namespace EdlDRO.Ventas
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQuantity");
+            RaisePropertyChanged("SumTotal");
+            if (!IsGenByCode)
+            {
+                GetTotal();
+            }
         }
         #endregion
 
@@ -254,6 +247,131 @@ namespace EdlDRO.Ventas
         public int SumQuantity
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
+        public decimal SumTotal
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Total).Sum(); }
+        }
+
+        private decimal subtotal = 0;
+        private void GetTotal()
+        {
+            decimal RetVal = 0;
+            subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+            AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+            if (AmountGrav > 0)
+                IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
+            else IvaTasas = 0;
+            AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+            if (Edl256.Helper.ConvertToBool(InEdition))
+            {
+                List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
+                if (Taxes != null)
+                {
+                    List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+                    Select(y => new EdlERP.enTaxBook
+                    {
+                        TaxID = IvaTaxID,
+                        Tasa = y.First().IvaTasa,
+                        AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * DiscountG / 100, 2)),
+                        AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
+                    }).ToList();
+                    // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
+                    oTaxes = (from Col1 in TaxIva
+                              join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                              select new EdlERP.enTaxBook
+                              {
+                                  TaxID = Col1.TaxID,
+                                  TaxName = Col2.ShortName,
+                                  TaxTypeID = Col2.TaxTypeID,
+                                  AmountGrav = Col1.AmountGrav,
+                                  Tasa = Col1.Tasa,
+                                  AmountTax = Col1.AmountTax,
+                                  AccountID = Col2.AccountID,
+                                  AccountName = Col2.AccountName,
+                                  ShortName = Col2.ShortName
+                              }).ToList();
+                    // en altas la tasa esta en cero por eso la consulta anterior falla y se vuelve a vincular sin incluir la tasa
+                    if (oTaxes.Count == 0)
+                    {
+                        oTaxes = (from Col1 in TaxIva
+                                  join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
+                                  select new EdlERP.enTaxBook
+                                  {
+                                      TaxID = Col1.TaxID,
+                                      TaxName = Col2.ShortName,
+                                      TaxTypeID = Col2.TaxTypeID,
+                                      AmountGrav = Col1.AmountGrav,
+                                      Tasa = Col1.Tasa,
+                                      AmountTax = Col1.AmountTax,
+                                      AccountID = Col2.AccountID,
+                                      AccountName = Col2.AccountName,
+                                      ShortName = Col2.ShortName
+                                  }).ToList();
+                    }
+
+                    List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
+                    {
+                        TaxID = y.TaxID,
+                        TaxTypeID = y.TaxTypeID,
+                        AmountGrav = subtotal,
+                        Tasa = y.Tasa,
+                        AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
+                    }).ToList();
+                    oTaxes.AddRange((from Col1 in TaxVar
+                                     join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                                     select new EdlERP.enTaxBook
+                                     {
+                                         TaxID = Col1.TaxID,
+                                         TaxName = Col2.ShortName,
+                                         TaxTypeID = Col2.TaxTypeID,
+                                         AmountGrav = Col1.AmountGrav,
+                                         Tasa = Col1.Tasa,
+                                         AmountTax = Col1.AmountTax,
+                                         AccountID = Col2.AccountID,
+                                         AccountName = Col2.AccountName,
+                                         ShortName = Col2.ShortName
+                                     }).ToList());
+
+                    AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
+                    AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
+                    AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
+                    AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
+                    AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
+                    AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
+                    AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
+                }
+                TaxBook = oTaxes;
+                Amount = subtotal + AmountIva + AmountPIva + AmountPIBr + AmountPMun + AmountIInt + AmountOTri;
+            }
+            else
+            {
+                if (TaxBook != null & Detail != null)
+                {
+                    List<EdlERP.enTaxBook> CalIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+                    Select(y => new EdlERP.enTaxBook
+                    {
+                        Tasa = y.First().IvaTasa,
+                        IvaTasaID = y.First().IvaTasaID,
+                    }).ToList();
+                    for (int i = 0; i < CalIva.Count; i++)
+                    {
+                        for (int j = 0; j < TaxBook.Count; j++)
+                        {
+                            if (TaxBook[j].TaxID == IvaTaxID &
+                                CalIva[i].Tasa == TaxBook[j].Tasa)
+                            {
+                                TaxBook[j].IvaTasaID = CalIva[i].IvaTasaID;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            ZumTotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total).Sum();
+            AmountDiscG = Math.Round(ZumTotal * DiscountG / 100, 2);
+            SubTotal = ZumTotal - Math.Round(ZumTotal * DiscountG / 100, 2);
+            RetVal = ZumTotal;
         }
         #endregion
 
@@ -264,21 +382,10 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        #region RemoveInvalidItems
-        public override void RemoveInvalidItems()
+        #region DeleteItemList
+        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
-            List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
-            dgRow.AddRange(Detail.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
-            int j = 0;
-            for (int i = 0; i < dgRow.Count; i++)
-            {
-                if (dgRow[i].RowInvalid)
-                {
-                    Detail.RemoveAt(j);
-                    j--;
-                }
-                j++;
-            }
+            Detail.RemoveAt(currIndex);
         }
         #endregion
 
@@ -306,7 +413,6 @@ namespace EdlDRO.Ventas
                     retval = "ProductID=" + Detail[i].ProductID.ToString();
                     break;
                 }
-
             }
             return retval;
         }

@@ -220,11 +220,10 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
+                    <cc:bcDataGrid x:Name="dtgDetail" Grid.Row="0"
                         Width="1200" Height="300"
-                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
-                        Style="{DynamicResource DataGridEditErrorStyle}">
+                        Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}" Width="30" />
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
@@ -252,30 +251,13 @@
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="VTO" Width="35">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding ExpDate}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxInteger MaxLength="4" TextAlignment="Center"  
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
-                                            Text="{Binding Path=ExpDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
+                            <DataGridTextColumn Binding="{Binding ExpDate}" 
+                                Header="VTO" Width="35" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
-                                <DataGridTemplateColumn.CellStyle>
-                                    <Style>
-                                        <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
-                                        <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
-                                    </Style>
-                                </DataGridTemplateColumn.CellStyle>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding UnitPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding UnitPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
@@ -285,12 +267,6 @@
                                         <TextBlock Text="{Binding Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding Path=Disc1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DTO" Width="45">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -298,12 +274,6 @@
                                         <TextBlock Text="{Binding Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding Path=Disc2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="PRECIO FINAL" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -359,7 +329,7 @@
                                 </Border>
                             </DataTemplate>
                         </DataGrid.RowDetailsTemplate>
-                    </cc:ceDataGrid>
+                    </cc:bcDataGrid>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -376,10 +346,9 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
+                    <cc:bcDataGrid x:Name="dtgDViewL" Grid.Row="0"
                         Width="1200" Height="300" Visibility="Hidden"
-                        UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
-                        Style="{DynamicResource DataGridEditErrorStyle}">
+                        Style="{DynamicResource DataGridEditStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
@@ -399,21 +368,10 @@
                             <DataGridTextColumn Binding="{Binding Detail}"
                                 Header="PRESENTACION" Width="140" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Header="VTO" Width="35">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding ExpDate}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxInteger MaxLength="4" TextAlignment="Center"  
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
-                                            Text="{Binding Path=ExpDate, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="75" IsReadOnly="True">
+                            <DataGridTextColumn Binding="{Binding ExpDate}" 
+                                Header="VTO" Width="35" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding UnitPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
@@ -422,16 +380,10 @@
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DTO" Width="45">
                                 <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
+                                    <DataTemplate >
                                         <TextBlock Text="{Binding Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding Path=Disc1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="DTO" Width="45">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -439,12 +391,6 @@
                                         <TextBlock Text="{Binding Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgTextBoxDecimal Text="{Binding Path=Disc2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="PRECIO FINAL" Width="75">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -519,7 +465,7 @@
                                 Header=" " Width="10" IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
-                    </cc:ceDataGrid>
+                    </cc:bcDataGrid>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="710,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

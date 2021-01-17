@@ -96,7 +96,7 @@ namespace EdlDRO.Ventas
             {
                 _quantity = value;
                 RaisePropertyChanged("Quantity");
-                RaisePropertyChanged("TotQty");
+                RaisePropertyChanged("Total");
             }
         }
         public bool FixPrice
@@ -106,9 +106,9 @@ namespace EdlDRO.Ventas
         }
         public override void UpdTotPrice()
         {
-            RaisePropertyChanged("TotPre");
+            RaisePropertyChanged("Total");
         }
-        public decimal TotPre
+        public decimal Total
         {
             get
             {
@@ -158,7 +158,7 @@ namespace EdlDRO.Ventas
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyPre");
-            RaisePropertyChanged("SumTotPre");
+            RaisePropertyChanged("SumTotal");
             if (!IsGenByCode)
             {
                 GetTotal();
@@ -167,25 +167,25 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region SubTotales
-        public int SumQtyPre
+        public int SumQuantity
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
-        public decimal SumTotPre
+        public decimal SumTotal
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.TotPre).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Total).Sum(); }
         }
 
         private decimal subtotal = 0;
         private void GetTotal()
         {
             decimal RetVal = 0;
-            subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.TotPre - Math.Round(x.TotPre * DiscountG / 100, 2)).Sum();
-            AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.TotPre - Math.Round(x.TotPre * DiscountG / 100, 2)).Sum();
+            subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+            AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
             if (AmountGrav > 0)
                 IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
             else IvaTasas = 0;
-            AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.TotPre - Math.Round(x.TotPre * DiscountG / 100, 2)).Sum();
+            AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
             if (Edl256.Helper.ConvertToBool(InEdition))
             {
                 List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
@@ -196,8 +196,8 @@ namespace EdlDRO.Ventas
                     {
                         TaxID = IvaTaxID,
                         Tasa = y.First().IvaTasa,
-                        AmountGrav = y.Sum(z => z.TotPre - Math.Round(z.TotPre * DiscountG / 100, 2)),
-                        AmountTax = y.Sum(z => Math.Round((z.TotPre - Math.Round(z.TotPre * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
+                        AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * DiscountG / 100, 2)),
+                        AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
                     }).ToList();
                     // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
                     oTaxes = (from Col1 in TaxIva
@@ -291,7 +291,7 @@ namespace EdlDRO.Ventas
                     }
                 }
             }
-            ZumTotal = Detail.Where(x => x.ProductID != 0).Select(x => x.TotPre).Sum();
+            ZumTotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total).Sum();
             AmountDiscG = Math.Round(ZumTotal * DiscountG / 100, 2);
             SubTotal = ZumTotal - Math.Round(ZumTotal * DiscountG / 100, 2);
             RetVal = ZumTotal;
