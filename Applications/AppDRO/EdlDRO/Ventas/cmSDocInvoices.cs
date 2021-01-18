@@ -143,6 +143,7 @@ namespace EdlDRO.Ventas
         private int _packid;
         private int _shipid;
         private DateTime _shipdate;
+        private int _carrierid;
         #endregion
 
         #region Properties
@@ -190,6 +191,11 @@ namespace EdlDRO.Ventas
         {
             get { return _shipdate; }
             set { _shipdate = value; RaisePropertyChanged("ShipDate"); }
+        }
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
         }
         #endregion
 

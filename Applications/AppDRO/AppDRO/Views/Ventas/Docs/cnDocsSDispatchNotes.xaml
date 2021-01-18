@@ -224,6 +224,11 @@
                         Width="1200" Height="300"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridSProducts/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>                        
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}" Width="30" />
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
@@ -307,28 +312,6 @@
                                 Binding="{Binding Flag}" 
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
-                        <DataGrid.RowDetailsTemplate>
-                            <DataTemplate>
-                                <Border Background="#FFD3D3D0" BorderBrush="Black" Width="1080" HorizontalAlignment="Left">
-                                    <Grid Margin="30,5,5,5">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <Rectangle Grid.Column="0" Stroke="Black" Fill="Transparent" />
-                                        <TextBlock Grid.Column="0" Text="Monodroga:" Width="80" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
-                                        <Rectangle Grid.Column="1" Stroke="Black" Fill="Gray" />
-                                        <TextBlock Grid.Column="1" Text="{Binding DrugName}" Width="220" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="White"/>
-                                        <Rectangle Grid.Column="2" Stroke="Black" Fill="Transparent" />
-                                        <TextBlock Grid.Column="2" Text="Laboratorio:" Width="80" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="Black"/>
-                                        <Rectangle Grid.Column="3" Stroke="Black" Fill="Gray" />
-                                        <TextBlock Grid.Column="3" Text="{Binding LaboratoryName}" Width="205" Height="20" Margin="5,0,0,0" TextAlignment="Left" Foreground="White"/>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </DataGrid.RowDetailsTemplate>
                     </cc:bcDataGrid>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
@@ -349,6 +332,11 @@
                     <cc:bcDataGrid x:Name="dtgDViewL" Grid.Row="0"
                         Width="1200" Height="300" Visibility="Hidden"
                         Style="{DynamicResource DataGridEditStyle}">
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <dro:cnGridSProducts/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>                        
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 

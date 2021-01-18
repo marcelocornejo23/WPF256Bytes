@@ -19,6 +19,11 @@ namespace AppDRO
     public partial class cnDocsSDispatchNotes : Wpf256.cnDocs
     {
         private EdlDRO.Ventas.cmDocDispatchNote objDoc;
+        private int _IvaTasaID = 0;
+        private int _CustIvaID = 0;
+        private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
+        private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
+        private bool SelItem;
         public cnDocsSDispatchNotes()
         {
             _IsCnDocs = true;
@@ -36,15 +41,12 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.Ventas.cmDocDispatchNote def = new EdlDRO.Ventas.cmDocDispatchNote();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.EventTypeID = 1;
-                def.StockID = 1;
-                def.CreDate = DateTime.Now;
-                _oNewContext = def;
-            }
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1RV");
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
+            _IvaTasas = par.IvaTasas;
+            _Taxes = par.Taxes;
         }
         #endregion
 
@@ -52,30 +54,8 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             bool SelItem = false;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            {
-                SelItem = true;
-                EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
-                if (oCustomer.Name != null)
-                {
-                    objDoc.CustomerID = oCustomer.CustomerID;
-                    objDoc.CustPayID = oCustomer.CustomerID;
-                    //objDoc.Discount1 = oCustomer.Discount1;
-                    //objDoc.Discount2 = oCustomer.Discount2;
-                    //objDoc.DiscFinc = oCustomer.DiscFinc;
-                    objDoc.PayTypeID = oCustomer.PayTypeID;
-                    objDoc.DaysDue = oCustomer.DaysDue;
-                }
-                else
-                {
-                    objDoc.InvTypeID = 0;
-                    objDoc.FacTypeID = 0;
-                    objDoc.PayTypeID = 0;
-                }
-                AgentID.IsEnabled = objDoc.CustomerID == 0 ? false : true;
-                FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
-                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
-            }
+            FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
+            AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
         }
         #endregion
 
@@ -84,10 +64,6 @@ namespace AppDRO
         {
             if (FacTipoID.oEntity.AccAcrID != null)
             {
-                InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
-                //PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
-                //PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
-
                 objDoc.TemplateID = FacTipoID.oEntity.TemplateID;
                 switch (objDoc.FacTypeID)
                 {
