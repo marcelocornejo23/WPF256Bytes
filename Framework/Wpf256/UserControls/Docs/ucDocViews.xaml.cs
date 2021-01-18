@@ -19,10 +19,10 @@ namespace Wpf256
     {
         #region Properties
         public static DependencyProperty cntViewEditProperty =
-            DependencyProperty.Register("cntViewEdit", typeof(int), typeof(ucDocViews), new UIPropertyMetadata(3));
-        public int cntViewEdit
+            DependencyProperty.Register("cntViewEdit", typeof(string), typeof(ucDocViews), new UIPropertyMetadata(""));
+        public string cntViewEdit
         {
-            get { return (int)base.GetValue(cntViewEditProperty); }
+            get { return (string)base.GetValue(cntViewEditProperty); }
             set { SetValue(cntViewEditProperty, value); }
         }
         public static DependencyProperty cntViewRegProperty =
@@ -44,16 +44,21 @@ namespace Wpf256
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
-                if (sp0 != null) sp0.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == 0 ? Visibility.Visible : Visibility.Hidden;
-                StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
-                if (sp1 != null) sp1.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit != 1 ? Visibility.Hidden : Visibility.Visible;
-                StackPanel sp2 = (StackPanel)ucParent.FindName("stkViewL");
-                if (sp2 != null) sp2.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit != 2 ? Visibility.Hidden : Visibility.Visible;
-                StackPanel sp3 = (StackPanel)ucParent.FindName("stkViewR");
-                if (sp3 != null) sp3.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit != 3 ? Visibility.Hidden : Visibility.Visible;
-                StackPanel sp4 = (StackPanel)ucParent.FindName("stkViewS");
-                if (sp4 != null) sp4.Visibility = Visibility.Hidden;
+                string stkName = "stkViewI";
+                StackPanel stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewR";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewP";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewL";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewS";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
             }
             // en vez de .Search debe ser .Query como hice en ucDocViewsLPrice o ucDocViewsTender
             btnViewP.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
@@ -61,84 +66,58 @@ namespace Wpf256
             btnViewS.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             btnViewR.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init || !cntViewReg ? Visibility.Hidden : Visibility.Visible;
         }
+        private void SetStkVisibility(string stkView)
+        {
+            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
+            if (ucParent != null)
+            {
+                string stkName = "stkViewI";
+                StackPanel stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewR";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewP";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewL";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewS";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
+            }
+        }
         #endregion
 
         #region btnProdViewP
         private void btnProdViewP_Click(object sender, RoutedEventArgs e)
         {
-            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-            if (ucParent != null)
-            {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
-                if (sp0 != null) sp0.Visibility = Visibility.Hidden;
-                StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
-                if (sp1 != null) sp1.Visibility = Visibility.Visible;
-                StackPanel sp2 = (StackPanel)ucParent.FindName("stkViewL");
-                if (sp2 != null) sp2.Visibility = Visibility.Hidden;
-                StackPanel sp3 = (StackPanel)ucParent.FindName("stkViewR");
-                if (sp3 != null) sp3.Visibility = Visibility.Hidden;
-                StackPanel sp4 = (StackPanel)ucParent.FindName("stkViewS");
-                if (sp4 != null) sp4.Visibility = Visibility.Hidden;
-            }
+            SetStkVisibility("stkViewP");
         }
         #endregion
 
         #region btnProdViewL
         private void btnProdViewL_Click(object sender, RoutedEventArgs e)
         {
-            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-            if (ucParent != null)
-            {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
-                if (sp0 != null) sp0.Visibility = Visibility.Hidden;
-                StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
-                if (sp1 != null) sp1.Visibility = Visibility.Hidden;
-                StackPanel sp2 = (StackPanel)ucParent.FindName("stkViewL");
-                if (sp2 != null) sp2.Visibility = Visibility.Visible;
-                StackPanel sp3 = (StackPanel)ucParent.FindName("stkViewR");
-                if (sp3 != null) sp3.Visibility = Visibility.Hidden;
-                StackPanel sp4 = (StackPanel)ucParent.FindName("stkViewS");
-                if (sp4 != null) sp4.Visibility = Visibility.Hidden;
-            }
+            SetStkVisibility("stkViewL");
         }
         #endregion
 
         #region btnProdViewR
         private void btnProdViewR_Click(object sender, RoutedEventArgs e)
         {
-            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-            if (ucParent != null)
-            {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
-                if (sp0 != null) sp0.Visibility = Visibility.Visible;
-                StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
-                if (sp1 != null) sp1.Visibility = Visibility.Hidden;
-                StackPanel sp2 = (StackPanel)ucParent.FindName("stkViewL");
-                if (sp2 != null) sp2.Visibility = Visibility.Hidden;
-                StackPanel sp3 = (StackPanel)ucParent.FindName("stkViewR");
-                if (sp3 != null) sp3.Visibility = Visibility.Visible;
-                StackPanel sp4 = (StackPanel)ucParent.FindName("stkViewS");
-                if (sp4 != null) sp4.Visibility = Visibility.Hidden;
-            }
+            SetStkVisibility("stkViewR");
         }
         #endregion
 
         #region btnProdViewS
         private void btnProdViewS_Click(object sender, RoutedEventArgs e)
         {
+            SetStkVisibility("stkViewS");
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
-                if (sp0 != null) sp0.Visibility = Visibility.Hidden;
-                StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
-                if (sp1 != null) sp1.Visibility = Visibility.Hidden;
-                StackPanel sp2 = (StackPanel)ucParent.FindName("stkViewL");
-                if (sp2 != null) sp2.Visibility = Visibility.Hidden;
-                StackPanel sp3 = (StackPanel)ucParent.FindName("stkViewR");
-                if (sp3 != null) sp3.Visibility = Visibility.Hidden;
-                StackPanel sp4 = (StackPanel)ucParent.FindName("stkViewS");
-                if (sp4 != null) sp4.Visibility = Visibility.Visible;
                 ucParent.ItemDetailView("S");
             }
         }
