@@ -42,6 +42,13 @@ As
 		a.SPersonID,a.PerSale,a.PerPaid,a.WorkID,a.StockID,a.TemplateID,
 		a.AgentID,a.EventTypeID,Gln=isnull(h.Gln,''),a.purchaseorder,
 		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum,a.AmountCost,
+		AgentName=isnull(h.name,''),
+		AgentAddress=isnull(h.AddressStreet,''),
+		AgentProvCode=isnull(h.ProvCode,''),
+		AgentCityName=isnull(h.CityName,''),
+		AgentPostalCode=isnull(h.PostalCode,''),
+		AgentCuit=isnull(h.cuit,''),
+		AgentGln=isnull(h.Gln,''),
 		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(x.name,''),
 		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
 		ShipDate=y.UpdDate
@@ -52,7 +59,7 @@ As
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
 		Left Outer Join [sal].[Invoices] g On a.AsocDocID=g.DocID
-		Left Outer Join [snt].[Agents] h On a.AgentID=h.AgentID
+		Left Outer Join [snt].[vAgents] h On a.AgentID=h.AgentID
 		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
 		Left Outer Join [log].[Carriers] x On w.CarrierID=x.CarrierID
 		Left Outer Join [log].[Shipments] y On w.ShipID=y.ShipID

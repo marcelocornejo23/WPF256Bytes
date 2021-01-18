@@ -214,14 +214,14 @@
             </Grid>
         </Grid>
         <Grid Grid.Row="1" Margin="10,0,10,5">
-            <StackPanel x:Name="stkViewL">
+            <StackPanel x:Name="stkView0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:bcDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                        Width="1200" Height="300" Visibility="Hidden"
+                        Width="1200" Height="300" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.RowDetailsTemplate>
@@ -309,8 +309,8 @@
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
                     <ui:ucDocViews x:Name="DocViewL" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewEdit="2" 
-                        cntViewReg="False" cntViewSNT="True"/>
+                        Margin="0,0,0,0" cntViewEdit="0" 
+                        cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantiy" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -328,7 +328,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:bcDataGrid x:Name="dtgDViewP" Grid.Row="0"
-                        Width="1200" Height="300"
+                        Width="1200" Height="300" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.RowDetailsTemplate>
@@ -410,8 +410,8 @@
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
                     <ui:ucDocViews x:Name="DocViewP" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewEdit="2" 
-                        cntViewReg="False" cntViewSNT="True"/>
+                        Margin="0,0,0,0" cntViewEdit="0" 
+                        cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQuantiy" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -429,7 +429,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:bcDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="1200" Height="300" Visibility="Hidden"
+                        Width="1200" Height="300" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.RowDetailsTemplate>
@@ -508,8 +508,8 @@
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
                     <ui:ucDocViews x:Name="DocViewT" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewEdit="2" 
-                        cntViewReg="False" cntViewSNT="True"/>
+                        Margin="0,0,0,0" cntViewEdit="0" 
+                        cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="y_SumQuantiy" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

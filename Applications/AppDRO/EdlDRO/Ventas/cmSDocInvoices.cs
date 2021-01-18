@@ -239,6 +239,65 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("AmountDisc1");
             RaisePropertyChanged("AmountDisc2");
             RaisePropertyChanged("SubTotal");
+            if (DocID != 0)
+            {
+                Pgroup.Clear();
+                Pgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode })
+                        .Select(y => new dgInvoiceDetail
+                        {
+                            DocID = y.First().DocID,
+                            ProductID = y.First().ProductID,
+                            ProductName = y.First().ProductName,
+                            Detail = y.First().Detail,
+                            BarCode = y.First().BarCode,
+                            Quantity = y.Sum(z => z.Quantity)
+                        }).ToList());
+                for (int i = 0; i < Pgroup.Count; i++)
+                {
+                    Pgroup[i].Item = i + 1;
+                }
+                Lgroup.Clear();
+                Lgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode, x.Batch, x.VtoDate })
+                        .Select(y => new dgInvoiceDetail
+                        {
+                            DocID = y.First().DocID,
+                            ProductID = y.First().ProductID,
+                            ProductName = y.First().ProductName,
+                            Detail = y.First().Detail,
+                            BarCode = y.First().BarCode,
+                            Batch = y.First().Batch,
+                            VtoDate = y.First().VtoDate,
+                            Quantity = y.Sum(z => z.Quantity)
+                        }).ToList());
+                for (int i = 0; i < Lgroup.Count; i++)
+                {
+                    Lgroup[i].Item = i + 1;
+                }
+            }
+        }
+        #endregion
+
+        #region Pgroup
+        public Edl256.FullObservableCollection<dgInvoiceDetail> Pgroup = new Edl256.FullObservableCollection<dgInvoiceDetail>();
+        private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SupQuantity");
+        }
+        public int SupQuantity
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
+        #endregion
+
+        #region Lgroup
+        public Edl256.FullObservableCollection<dgInvoiceDetail> Lgroup = new Edl256.FullObservableCollection<dgInvoiceDetail>();
+        private void Lgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SulQuantity");
+        }
+        public int SulQuantity
+        {
+            get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
         #endregion
 

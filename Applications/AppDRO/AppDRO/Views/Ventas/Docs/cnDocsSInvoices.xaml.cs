@@ -37,7 +37,8 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.Ventas.cmDocInvoice)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
-            dtgDViewL.ItemsSource = objDoc.Detail;
+            dtgDViewP.ItemsSource = objDoc.Pgroup;
+            dtgDViewL.ItemsSource = objDoc.Lgroup;
         }
 
         #region GetParameters
@@ -103,27 +104,32 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                //BrlDRO.Ventas.brDocsInvoices oBrl = new BrlDRO.Ventas.brDocsInvoices();
-                //try
-                //{
-                //    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                //}
-                //catch (Exception exCmd)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                //}
+                BrlDRO.Ventas.brDocsInvoices oBrl = new BrlDRO.Ventas.brDocsInvoices();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion
 
         #region SetView
-        public override void SetView(Wpf256.Forms.Action Action)
-        {
-            stkViewP.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
-            dtgDetail.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
-            stkViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
-            dtgDViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
-        }
+        //public override void SetView(Wpf256.Forms.Action Action)
+        //{
+        //    stkView0.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
+        //    //dtgDViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
+
+
+        //    stkViewP.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
+        //    //dtgDViewP.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
+        //    stkViewS.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
+        //    //dtgDetail.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
+
+        //}
         #endregion
 
         #region AfterAddItem

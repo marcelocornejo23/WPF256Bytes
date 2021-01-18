@@ -235,7 +235,7 @@
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewP" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="3" cntViewSNT="False"/>
+                         Margin="0,0,0,0" cntViewEdit="3"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyNeg" 
                         valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -294,7 +294,7 @@
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewL" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="3" cntViewSNT="False"/>
+                         Margin="0,0,0,0" cntViewEdit="3"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyNeg" 
                                 valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -399,7 +399,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <ui:ucDocViews x:Name="DocViewR" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="3" cntViewSNT="False"/>
+                         Margin="0,0,0,0" cntViewEdit="3"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyNeg" 
                                 valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -453,7 +453,7 @@
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewS" Grid.Row="1"
                             Margin="0,0,0,0" cntViewEdit="3" 
-                            cntViewReg="False" cntViewSNT="False"/>
+                            cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="50" cntMargin="930,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               

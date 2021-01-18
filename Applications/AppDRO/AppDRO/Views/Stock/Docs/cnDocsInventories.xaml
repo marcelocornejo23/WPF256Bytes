@@ -227,7 +227,7 @@
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewP" Grid.Row="1"
                          Margin="0,0,0,0" cntViewEdit="2" 
-                         cntViewReg="False" cntViewSNT="True"/>
+                         cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyInv" 
                         valWidth="50" cntMargin="585,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -318,7 +318,7 @@
                     </cc:ceDataGrid>
                     <ui:ucDocViews x:Name="DocViewL" Grid.Row="1"
                          Margin="0,0,0,0" cntViewEdit="2" 
-                         cntViewReg="False" cntViewSNT="True"/>
+                         cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyInv" 
                                 valWidth="50" cntMargin="585,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -365,7 +365,7 @@
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewT" Grid.Row="1"
                             Margin="0,0,0,0" cntViewEdit="2" 
-                            cntViewReg="False" cntViewSNT="True"/>
+                            cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="80" cntMargin="603,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               

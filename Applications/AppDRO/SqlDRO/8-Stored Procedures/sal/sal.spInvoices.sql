@@ -31,7 +31,8 @@ Begin
 			obsadicionales4,obsadicionales5,obsadicionales6,
 			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,asoccbtefch,
 			stockid,workid,eventtypeid,agentid,templateid,tmppto,tmpnum,amountcost,
-			carrierid,carriername,packid,shipid,shipdate' 
+			agentname,agentaddress,agentcityname,agentprovcode,agentpostalcode,agentcuit,agentgln,
+			purchaseorder,carrierid,carriername,packid,shipid,shipdate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
