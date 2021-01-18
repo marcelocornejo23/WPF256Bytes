@@ -214,7 +214,7 @@
             </Grid>
         </Grid>
         <Grid Grid.Row="1" Margin="10,0,10,5">
-            <StackPanel x:Name="stkView0">
+            <StackPanel x:Name="stkViewL">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -309,7 +309,7 @@
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
                     <ui:ucDocViews x:Name="DocViewL" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewEdit="0" 
+                        Margin="0,0,0,0" cntViewEdit="2" 
                         cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantiy" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
@@ -410,7 +410,7 @@
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
                     <ui:ucDocViews x:Name="DocViewP" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewEdit="0" 
+                        Margin="0,0,0,0" cntViewEdit="2" 
                         cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQuantiy" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"
@@ -508,7 +508,7 @@
                         </DataGrid.Columns>
                     </cc:bcDataGrid>
                     <ui:ucDocViews x:Name="DocViewT" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewEdit="0" 
+                        Margin="0,0,0,0" cntViewEdit="2" 
                         cntViewReg="False"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="y_SumQuantiy" 
                         valWidth="55" cntMargin="1005,0,0,0" valBinding="True"

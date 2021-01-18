@@ -11,7 +11,7 @@ Begin
 			a.PackID,LabelPack='',
 			a.ProductID,ProductName=isnull(b.ProductName,''),
 			Detail=isnull(b.detail,''),BarCode=isnull(b.BarCode,''),
-			a.BatchID,BatchName=isnull(c.Batch,''),c.VtoDate,
+			a.BatchID,Batch=isnull(c.Batch,''),c.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',
 			SerieLength=0,UnitItem=0,
 			a.WarehID,a.SNTInf,
@@ -29,7 +29,7 @@ Begin
 		Select a.DocID,a.OrdID,a.DesTyp,a.DesID,a.Item,
 			a.PackID,LabelPack='',
 			a.ProductID,b.ProductName,b.Detail,b.BarCode,
-			a.BatchID,b.BatchName,b.VtoDate,
+			a.BatchID,Batch=b.BatchName,b.VtoDate,
 			a.SerialID,b.TraceCode,b.LabelCode,
 			b.SerieLength,b.UnitItem,
 			a.WarehID,a.SNTInf,
@@ -47,7 +47,7 @@ Begin
 		Select a.DocID,a.OrdID,a.DesTyp,a.DesID,a.Item,
 			a.PackID,LabelPack=b.LabelCode,
 			a.ProductID,b.ProductName,b.Detail,b.BarCode,
-			a.BatchID,b.BatchName,b.VtoDate,
+			a.BatchID,Batch=b.BatchName,b.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',
 			SerieLength=0,UnitItem=0,
 			a.WarehID,a.SNTInf,
@@ -72,7 +72,6 @@ Begin
 End
 Return @Flag
 GO
-
 Create Or Alter Procedure [sal].[uspDelDocsDispatchNotes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),

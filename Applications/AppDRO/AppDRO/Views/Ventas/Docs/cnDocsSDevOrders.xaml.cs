@@ -95,7 +95,7 @@ namespace AppDRO
         }
         public override void SetView(Wpf256.Forms.Action Action)
         {
-            stkView0.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
+            stkViewI.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
             stkViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             stkViewP.Visibility = Visibility.Hidden;
             stkViewR.Visibility = Visibility.Hidden;

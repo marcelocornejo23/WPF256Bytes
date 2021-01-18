@@ -269,7 +269,7 @@
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
             <Grid Grid.Column="1" Margin="10,0,0,0">
-                <StackPanel x:Name="stkView0">
+                <StackPanel x:Name="stkViewI">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>

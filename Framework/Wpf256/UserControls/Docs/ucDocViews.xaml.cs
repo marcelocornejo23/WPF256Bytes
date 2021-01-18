@@ -44,7 +44,7 @@ namespace Wpf256
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkView0");
+                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
                 if (sp0 != null) sp0.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == 0 ? Visibility.Visible : Visibility.Hidden;
                 StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
                 if (sp1 != null) sp1.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit != 1 ? Visibility.Hidden : Visibility.Visible;
@@ -69,7 +69,7 @@ namespace Wpf256
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkView0");
+                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
                 if (sp0 != null) sp0.Visibility = Visibility.Hidden;
                 StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
                 if (sp1 != null) sp1.Visibility = Visibility.Visible;
@@ -89,7 +89,7 @@ namespace Wpf256
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkView0");
+                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
                 if (sp0 != null) sp0.Visibility = Visibility.Hidden;
                 StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
                 if (sp1 != null) sp1.Visibility = Visibility.Hidden;
@@ -109,7 +109,7 @@ namespace Wpf256
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkView0");
+                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
                 if (sp0 != null) sp0.Visibility = Visibility.Visible;
                 StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
                 if (sp1 != null) sp1.Visibility = Visibility.Hidden;
@@ -129,7 +129,7 @@ namespace Wpf256
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                StackPanel sp0 = (StackPanel)ucParent.FindName("stkView0");
+                StackPanel sp0 = (StackPanel)ucParent.FindName("stkViewI");
                 if (sp0 != null) sp0.Visibility = Visibility.Hidden;
                 StackPanel sp1 = (StackPanel)ucParent.FindName("stkViewP");
                 if (sp1 != null) sp1.Visibility = Visibility.Hidden;
