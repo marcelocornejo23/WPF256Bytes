@@ -1517,7 +1517,7 @@ namespace EdlDRO
         {
             get
             {
-                if (_vtodate != null)
+                if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
                 {
                     _expdate = Edl256.Helper.DateToYYMM(_vtodate);
                 }

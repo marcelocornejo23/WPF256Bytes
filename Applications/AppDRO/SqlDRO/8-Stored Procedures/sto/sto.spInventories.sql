@@ -65,20 +65,47 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+		Set @Flag=1
+		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [sto].[InventoriesDetail] 
-				Where DocID=@DocID
-			Insert Into [sto].[InventoriesDetail]
-				(DocID,WarehID,Item,ProductID,BatchID,QtyInv,QtySer,
-					SNTInf,Serialized,Labelled)
-				Select @DocID,x.WarehID,x.Item,
-					x.ProductID,x.BatchID,x.QtyInv,x.QtySer,
-					x.SNTInf,x.Serialized,x.Labelled
+			Delete y From [sto].[InventoriesDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (ProductID int,BatchID int) z
+					On y.DocID=@DocID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+				Where DocID=@DocID and z.ProductID is null
+			Update [sto].[InventoriesDetail]
+				Set Item=z.Item,QtyInv=z.QtyInv,
+					SNTInf=z.SNTInf,Serialized=z.Serialized,
+					Labelled=z.Labelled,Controlled=z.Controlled
+				From [sto].[InventoriesDetail] y,
+				(Select DocID=@DocID,Item=x.Item,
+					ProductID=x.ProductID,BatchID=x.BatchID,
+					QtyInv=x.QtyInv,
+					SNTInf=x.SNTInf,Serialized=x.Serialized,
+					Labelled=x.Labelled,Controlled=x.Controlled
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (WarehID int,Item int,ProductID int,
-						BatchID int,QtyInv int,QtySer int,
+						BatchID int,QtyInv int,
+						SNTInf bit,Serialized bit,Labelled bit,
+						Controlled bit) x) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+			Insert Into [sto].[InventoriesDetail]
+				(DocID,WarehID,Item,ProductID,BatchID,QtyInv,
+					SNTInf,Serialized,Labelled)
+				Select @DocID,x.WarehID,x.Item,x.ProductID,x.BatchID,
+					x.QtyInv,x.SNTInf,x.Serialized,x.Labelled
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (WarehID int,Item int,ProductID int,
+						BatchID int,QtyInv int,
 						SNTInf bit,Serialized bit,Labelled bit) x
+					Left Outer Join [sto].[InventoriesDetail] y On @DocID=y.DocID
+						and x.ProductID=y.ProductID
+						and x.BatchID=y.BatchID
+					Where y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -94,6 +121,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [sto].[uspAddDocsInventories]
 (

@@ -308,7 +308,7 @@ namespace AppDRO
                             }
                             else
                             {
-                                if (val._oItems.Count > 0)
+                                if (val._oItems.Count == 1)
                                     val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
                             }
                         }

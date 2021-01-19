@@ -44,8 +44,31 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [pur].[ReceivingsDetail] 
-				Where DocID=@DocID
+			Delete y From [pur].[ReceivingsDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (ProductID int,BatchID int) z
+					On y.DocID=@DocID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+				Where DocID=@DocID and z.ProductID is null
+			Update [pur].[ReceivingsDetail]
+				Set Item=z.Item,QtyRem=z.QtyRem,
+					QtyIng=z.QtyIng,QtyDev=z.QtyDev,
+					SNTInf=z.SNTInf,Serialized=z.Serialized,
+					Labelled=z.Labelled,Controlled=z.Controlled
+				From [pur].[ReceivingsDetail] y,
+				(Select DocID=@DocID,Item=x.Item,
+					ProductID=x.ProductID,BatchID=x.BatchID,
+					QtyRem=x.QtyRem,QtyIng=x.QtyIng,QtyDev=x.QtyDev,
+					SNTInf=x.SNTInf,Serialized=x.Serialized,
+					Labelled=x.Labelled,Controlled=x.Controlled
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (WarehID int,Item int,ProductID int,
+						BatchID int,QtyRem int,QtyIng int,QtyDev int,
+						SNTInf bit,Serialized bit,Labelled bit,
+						Controlled bit) x) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
 			Insert Into [pur].[ReceivingsDetail]
 				(DocID,WarehID,Item,ProductID,BatchID,QtyRem,QtyIng,QtyDev,
 					SNTInf,Serialized,Labelled)
@@ -56,6 +79,10 @@ Begin
 					With (WarehID int,Item int,ProductID int,
 						BatchID int,QtyRem int,QtyIng int,QtyDev int,
 						SNTInf bit,Serialized bit,Labelled bit) x
+					Left Outer Join [pur].[ReceivingsDetail] y On @DocID=y.DocID
+						and x.ProductID=y.ProductID
+						and x.BatchID=y.BatchID
+					Where y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

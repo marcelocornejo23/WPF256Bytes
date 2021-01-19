@@ -588,8 +588,11 @@
                                 <DataGridTextColumn Binding="{Binding ProdDesc}"
                                     Header="PRODUCTO" Width="184" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                                <DataGridTextColumn Header="A" Width="7"
+                                    Binding="{Binding Flag0}" IsReadOnly="True"
+                                    CellStyle="{DynamicResource DataGridFlag0Style}"/>
                                 <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                    Header="SERIE" Width="280" IsReadOnly="True"
+                                    Header="SERIE" Width="273" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding Batch}"
                                     Header="LOTE" Width="100" IsReadOnly="True"
@@ -612,10 +615,16 @@
                         <ui:ucDocViews x:Name="DocViewS" 
                             Grid.Row="1" Margin="0,0,0,0" 
                             cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
+                        
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagACT" 
+                            cntMargin="185,0,0,0" valBinding="True"
+                            Style="{DynamicResource LbvDGFlagACTStyle}"/>
+                        
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="80" cntMargin="600,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
+                        
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSNT" 
                             cntMargin="681,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagSNTStyle}"/>                        

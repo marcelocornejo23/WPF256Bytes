@@ -27,6 +27,7 @@ namespace EdlDRO
         private Int64 _transnum;
         private int _serielength;
         private int _quantity;
+        private bool _active;
 
         #region Deposito
         public int WarehID
@@ -247,6 +248,18 @@ namespace EdlDRO
         {
             get { return _sntinf; }
             set { _sntinf = value; RaisePropertyChanged("SNTInf"); }
+        }
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active");
+                RaisePropertyChanged("Flag0");
+            }
+        }
+
+        public string Flag0
+        {
+            get { return Active ? "white" : "lightgray"; }
         }
         public Int64 TransNum
         {

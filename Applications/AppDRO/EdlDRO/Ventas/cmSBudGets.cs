@@ -85,6 +85,10 @@ namespace EdlDRO.Ventas
             string ErrorMsg = "";
             switch (ColumnName)
             {
+                case "ProductID":
+                    if (ProductID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
                 case "Quantity":
                     if (ProductID > 0 & Quantity <= 0)
                         ErrorMsg = "DEBE INGRESAR LA CANTIDAD";

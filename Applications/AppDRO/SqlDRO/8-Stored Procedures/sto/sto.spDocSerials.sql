@@ -1,7 +1,7 @@
 ﻿Create Or Alter Procedure [sto].[uspGetDocsSerialsDetail]
-	(
-		@Doc char(2),@DocID int,@UserLog varchar(20)
-	)
+(
+	@Doc char(2),@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -10,7 +10,7 @@ Begin
 		If @Doc='IC' or @Doc='IN' or @Doc='ID'
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
 				a.WarehID,WarehName=isnull(b.Name,''),
-				a.ProductID,c.ProductName,c.Detail,
+				a.ProductID,c.ProductName,c.Detail,c.Active,
 				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
 				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
 				Quantity=case when a.Quantity<0 then a.Quantity*-1 
@@ -25,7 +25,7 @@ Begin
 		Else
 			Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
 				a.WarehID,WarehName=isnull(b.Name,''),
-				a.ProductID,c.ProductName,c.Detail,
+				a.ProductID,c.ProductName,c.Detail,c.Active,
 				a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
 				a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
 				Quantity=case when a.Quantity<0 then a.Quantity*-1 

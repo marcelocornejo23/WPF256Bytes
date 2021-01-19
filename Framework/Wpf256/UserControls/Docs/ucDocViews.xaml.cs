@@ -58,18 +58,14 @@ namespace Wpf256
             btnViewP.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             btnViewL.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             btnViewS.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
-            btnViewR.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init || cntViewEdit==cntViewReg ? Visibility.Hidden : Visibility.Visible;
         }
         private void SetStkVisibility(string stkView)
         {
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
-                string stkName = "stkViewI";
+                string stkName = "stkViewR";
                 StackPanel stk = (StackPanel)ucParent.FindName(stkName);
-                if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
-                stkName = "stkViewR";
-                stk = (StackPanel)ucParent.FindName(stkName);
                 if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
                 stkName = "stkViewP";
                 stk = (StackPanel)ucParent.FindName(stkName);
@@ -78,6 +74,9 @@ namespace Wpf256
                 stk = (StackPanel)ucParent.FindName(stkName);
                 if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
                 stkName = "stkViewS";
+                stk = (StackPanel)ucParent.FindName(stkName);
+                if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
+                stkName = "stkViewD";
                 stk = (StackPanel)ucParent.FindName(stkName);
                 if (stk != null) stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
             }

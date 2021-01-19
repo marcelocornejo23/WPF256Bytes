@@ -175,7 +175,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel x:Name="stkViewI">
+            <StackPanel x:Name="stkViewR">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -223,8 +223,8 @@
                             </cc:dgTemplateColumn>                            
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <ui:ucDocViews x:Name="DocView0" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="0"/>
+                    <ui:ucDocViews x:Name="DocViewR" Grid.Row="1"
+                        Margin="0,0,0,0" cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
                         valWidth="60" cntMargin="970,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -263,7 +263,7 @@
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewP" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="0"/>
+                        Margin="0,0,0,0" cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQuantity" 
                         valWidth="60" cntMargin="970,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -308,15 +308,15 @@
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewL" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="0"/>
+                        Margin="0,0,0,0" cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyNeg" 
-                                valWidth="55" cntMargin="915,0,0,0" valBinding="True"
-                                txtStringFormatDisabled="0;;#"               
-                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        valWidth="55" cntMargin="915,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyPos"
-                                valWidth="60" cntMargin="970,0,0,0" valBinding="True"
-                                txtStringFormatDisabled="0;;#"               
-                                Style="{DynamicResource LbvDGTotRightStyle}"/>
+                        valWidth="60" cntMargin="970,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </StackPanel>
             <StackPanel x:Name="stkViewS" Visibility="Hidden">
@@ -371,14 +371,14 @@
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewS" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewEdit="0"/>
+                        Margin="0,0,0,0" cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
-                            valWidth="50" cntMargin="973,0,0,0" valBinding="True"
-                            txtStringFormatDisabled="0;;#"               
-                            Style="{DynamicResource LbvDGTotRightStyle}"/>
+                        valWidth="50" cntMargin="973,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSNT" 
-                            cntMargin="1023,0,0,0" valBinding="True"
-                            Style="{DynamicResource LbvDGFlagSNTStyle}"/>
+                        cntMargin="1023,0,0,0" valBinding="True"
+                        Style="{DynamicResource LbvDGFlagSNTStyle}"/>
                 </Grid>
             </StackPanel>
         </Grid>

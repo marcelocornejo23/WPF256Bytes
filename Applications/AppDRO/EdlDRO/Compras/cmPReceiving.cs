@@ -237,6 +237,24 @@ namespace EdlDRO.Compras
             }
             return ErrorMsg;
         }
+
+        public override StringBuilder CompareColumns(StringBuilder error)
+        {
+            if (QtyRem + QtyIng + QtyDev <= 0 & ProductID != 0)
+            {
+                error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                    "DEBE INGRESAR LAS UNIDADES");
+            }
+            else
+            {
+                if (QtyIng + QtyDev < QtySer)
+                {
+                    error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                        "LAS UNIDADES INGRESADAS NO PUEDEN SER MENORES A LAS YA SERIALIZADAS");
+                }
+            }
+            return error;
+        }
         #endregion
 
         #region Validation Unique
@@ -486,11 +504,33 @@ namespace EdlDRO.Compras
         private void Series_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SubQtySer");
+            RaisePropertyChanged("FlagACT");
             RaisePropertyChanged("FlagSNT");
         }
         public int SubQtySer
         {
             get { return Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
+
+        public string FlagACT
+        {
+            get
+            {
+                string retval = "";
+                int totser = Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum();
+                int totact = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.Active).Select(x => x.Quantity).Sum();
+                if (totser > 0)
+                {
+                    if (totact == 0)
+                        retval = "l";
+                    else
+                    {
+                        if (totact<totser)
+                            retval = "y";
+                    }
+                }
+                return retval;
+            }
         }
         public string FlagSNT
         {

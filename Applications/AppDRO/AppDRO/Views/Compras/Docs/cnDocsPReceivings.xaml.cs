@@ -90,8 +90,8 @@ namespace AppDRO
             }
             SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
             FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
-            //LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
-            //AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+            LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
+            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
         }
         #endregion
 
@@ -132,11 +132,11 @@ namespace AppDRO
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     objDoc.ItemsList();
                     //oBrl.GetOrders(objDoc.Orders, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    //BGW.RunWorkerAsync();
 
-                    oSerial.Clear();
-                    BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                    sBrl.GetSeries(oSerial, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    //NO LO UTIIZO PORQUE DA ERROR CUANDO SE CONSULTAN POR EJEMPLO
+                    //TODOS LOS INGRESOS DE UN PROVEEDOR
+                    //EL ERROR ES QUE NO SE PUEDEN EJECUTAR SIMULTANEAMENTE PROCESOS EN OTROS HILOS
+                    //BGW.RunWorkerAsync();
                 }
                 catch (Exception exCmd)
                 {
@@ -160,6 +160,9 @@ namespace AppDRO
             {
                 if (objDoc.DocID != 0 & objDoc.Series.Count == 0)
                 {
+                    oSerial.Clear();
+                    BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
+                    sBrl.GetSeries(oSerial, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     objDoc.Series.AddRange(oSerial);
                 }
             }

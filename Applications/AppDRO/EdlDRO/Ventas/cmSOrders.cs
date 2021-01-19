@@ -356,17 +356,25 @@ namespace EdlDRO.Ventas
             string ErrorMsg = "";
             switch (ColumnName)
             {
+                case "ProductID":
+                    if (ProductID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
                 case "QtyOrd":
-                    if (ProductID > 0 & QtyOrd <= 0)
-                        ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
-                    else
-                    {
-                        if (ProductID > 0 & QtyOrd < QtyInv)
-                            ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA DEBE SER MAYOR O IGUAL A LA CANTIDAD YA FACTURADA";
-                    }
+                    if (QtyOrd < QtyInv)
+                        ErrorMsg = "LA CANTIDAD PEDIDA DEBE SER MAYOR O IGUAL A LA CANTIDAD YA FACTURADA";
                     break;
             }
             return ErrorMsg;
+        }
+        public override StringBuilder CompareColumns(StringBuilder error)
+        {
+            if (QtyOrd <= 0)
+            {
+                error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                    "DEBE INGRESAR LA CANTIDAD PEDIDA");
+            }
+            return error;
         }
         #endregion
 
