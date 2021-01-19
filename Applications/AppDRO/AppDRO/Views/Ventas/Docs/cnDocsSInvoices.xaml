@@ -8,7 +8,7 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntAllowBtnDelete="False" cntAllowBtnEdit="True" cntAllowBtnNew="True"
+             cntAllowBtnDelete="False" cntAllowBtnEdit="False" cntAllowBtnNew="False"
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc" 
              cntAllowBtnState="True" cntAllowBtnReport="True"
@@ -257,7 +257,7 @@
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
-                                Binding="{Binding PriceType}" 
+                                Binding="{Binding SaleType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Batch}"
                                 Header="LOTE" Width="130" IsReadOnly="True"
@@ -363,7 +363,7 @@
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
-                                Binding="{Binding PriceType}" 
+                                Binding="{Binding SaleType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>

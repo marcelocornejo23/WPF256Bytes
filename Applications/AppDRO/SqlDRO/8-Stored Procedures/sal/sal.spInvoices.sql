@@ -258,12 +258,16 @@ Begin
 			b.LaboratoryName,b.DrugName,
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
+			TransNum=isnull(s.TransNum,0),
 			DisDocPto=isnull(r.DocPto,0),DisDocNum=isnull(r.DocNum,0),
 			DisDocDate=r.DocDate
 			From [sal].[InvoicesDetail] a
 			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
+			Left Outer Join [sto].[Transactions] s On s.DocTyp='FV'
+				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
+				and a.SerialID=s.SerialID
 			Where a.DocID=@DocID and a.PackID=0 and a.SerialID=0
 		Union
 		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,a.Item,
@@ -279,12 +283,16 @@ Begin
 			b.LaboratoryName,b.DrugName,
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
+			TransNum=isnull(s.TransNum,0),
 			DisDocPto=isnull(r.DocPto,0),DisDocNum=isnull(r.DocNum,0),
 			DisDocDate=r.DocDate
 			From [sal].[InvoicesDetail] a
 			Left Outer Join [pro].[vProdSerials] b On a.SerialID=b.SerialID
 			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
 			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
+			Left Outer Join [sto].[Transactions] s On s.DocTyp='FV'
+				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
+				and a.SerialID=s.SerialID
 			Where a.DocID=@DocID and a.SerialID<>0
 		Union
 		Select a.DocID,a.DisID,a.OrdID,a.DesTyp,a.DesID,a.Item,
@@ -300,12 +308,16 @@ Begin
 			c.LaboratoryName,c.DrugName,
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
+			TransNum=isnull(s.TransNum,0),
 			DisDocPto=isnull(r.DocPto,0),DisDocNum=isnull(r.DocNum,0),
 			DisDocDate=r.DocDate
 			From [sal].[InvoicesDetail] a
 			Left Outer Join [pro].[vProdPacks] b On a.PackID=b.PackID
 			Left Outer Join [pro].[vProductsInf] c On a.ProductID=c.ProductID
 			Left Outer Join [sal].[DispatchNotes] r On a.DisID=r.DocID
+			Left Outer Join [sto].[Transactions] s On s.DocTyp='FV'
+				and a.ProductID=s.ProductID and a.BatchID=s.BatchID
+				and a.SerialID=s.SerialID
 			Where a.DocID=@DocID and a.PackID<>0
 		Set @Flag=@@Rowcount
 	End Try
@@ -318,6 +330,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 

@@ -166,6 +166,7 @@ namespace BrlDRO.Ventas
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.TransNum = Bdl256.fnHelper.ConvertToInt32(dr["TransNum"]);
 
                     oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
