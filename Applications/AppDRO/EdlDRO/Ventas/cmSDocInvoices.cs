@@ -13,6 +13,7 @@ namespace EdlDRO.Ventas
         #region Fields
         private int _disid;
         private int _ordid;
+        private string _note;
         private string _destyp;
         private int _desid;
         private int _quantity;
@@ -41,6 +42,11 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("OrdID");
                 RaisePropertyChanged("UniqueID");
             }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
         public string DesTyp
         {
@@ -242,36 +248,72 @@ namespace EdlDRO.Ventas
             if (DocID != 0)
             {
                 Pgroup.Clear();
-                Pgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode })
+                Pgroup.AddRange(Detail.GroupBy(x => new { x.DisID, x.OrdID, x.ProductID, x.ProductName, x.Detail, x.BarCode})
                         .Select(y => new dgInvoiceDetail
                         {
                             DocID = y.First().DocID,
+                            DisID = y.First().DisID,
+                            OrdID = y.First().OrdID,
+                            Item = y.First().Item,
                             ProductID = y.First().ProductID,
                             ProductName = y.First().ProductName,
                             Detail = y.First().Detail,
+                            LaboratoryName = y.First().LaboratoryName,
                             BarCode = y.First().BarCode,
+                            UnitPrice = y.First().UnitPrice,
+                            Disc1 = y.First().Disc1,
+                            Disc2 = y.First().Disc2,
+                            Troquel = y.First().Troquel,
+                            CTempID = y.First().CTempID,
+                            CTypeID = y.First().CTypeID,
+                            Certificate = y.First().Certificate,
+                            Note = y.First().Note,
+                            DisDocDate = y.First().DisDocDate,
+                            DisDocPto = y.First().DisDocPto,
+                            DisDocNum = y.First().DisDocNum,
                             Quantity = y.Sum(z => z.Quantity)
                         }).ToList());
-                for (int i = 0; i < Pgroup.Count; i++)
+                if (Detail.Count > 0 && Detail[0].Item == 0)
                 {
-                    Pgroup[i].Item = i + 1;
+                    for (int i = 0; i < Pgroup.Count; i++)
+                    {
+                        Pgroup[i].Item = i + 1;
+                    }
                 }
                 Lgroup.Clear();
-                Lgroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BarCode, x.Batch, x.VtoDate })
+                Lgroup.AddRange(Detail.GroupBy(x => new { x.DisID, x.OrdID, x.ProductID, x.ProductName, x.Detail, x.BarCode, x.Batch, x.VtoDate })
                         .Select(y => new dgInvoiceDetail
                         {
                             DocID = y.First().DocID,
+                            DisID = y.First().DisID,
+                            OrdID = y.First().OrdID,
+                            Item = y.First().Item,
                             ProductID = y.First().ProductID,
                             ProductName = y.First().ProductName,
                             Detail = y.First().Detail,
+                            LaboratoryName = y.First().LaboratoryName,
                             BarCode = y.First().BarCode,
+                            UnitPrice = y.First().UnitPrice,
+                            Disc1 = y.First().Disc1,
+                            Disc2 = y.First().Disc2,
+                            Troquel = y.First().Troquel,
+                            CTempID = y.First().CTempID,
+                            CTypeID = y.First().CTypeID,
+                            Certificate = y.First().Certificate,
+                            Note = y.First().Note,
+                            DisDocDate = y.First().DisDocDate,
+                            DisDocPto = y.First().DisDocPto,
+                            DisDocNum = y.First().DisDocNum,
                             Batch = y.First().Batch,
                             VtoDate = y.First().VtoDate,
                             Quantity = y.Sum(z => z.Quantity)
                         }).ToList());
-                for (int i = 0; i < Lgroup.Count; i++)
+                if (Detail.Count > 0 && Detail[0].Item == 0)
                 {
-                    Lgroup[i].Item = i + 1;
+                    for (int i = 0; i < Lgroup.Count; i++)
+                    {
+                        Lgroup[i].Item = i + 1;
+                    }
                 }
             }
         }
@@ -282,10 +324,15 @@ namespace EdlDRO.Ventas
         private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SupQuantity");
+            RaisePropertyChanged("SupTotal");
         }
         public int SupQuantity
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
+        public decimal SupTotal
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Total).Sum(); }
         }
         #endregion
 
@@ -294,10 +341,15 @@ namespace EdlDRO.Ventas
         private void Lgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SulQuantity");
+            RaisePropertyChanged("SulTotal");
         }
         public int SulQuantity
         {
             get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
+        public decimal SulTotal
+        {
+            get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Total).Sum(); }
         }
         #endregion
 

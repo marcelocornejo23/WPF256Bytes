@@ -403,15 +403,13 @@ namespace Wpf256
             {
                 cnChild.SetCtrEnabled(FormAction, ctrlsEnabled);
                 cnChild.SetView(FormAction);
-                ucBasViews uc = (ucBasViews)cnChild.FindName("DocView0");
-                if (uc != null) uc.SetView(FormAction);
-                uc = (ucBasViews)cnChild.FindName("DocViewP");
+                ucBasViews uc = (ucBasViews)cnChild.FindName("DocViewP");
                 if (uc != null) uc.SetView(FormAction);
                 uc = (ucBasViews)cnChild.FindName("DocViewL");
                 if (uc != null) uc.SetView(FormAction);
                 uc = (ucBasViews)cnChild.FindName("DocViewR");
                 if (uc != null) uc.SetView(FormAction);
-                uc = (ucBasViews)cnChild.FindName("DocViewT");
+                uc = (ucBasViews)cnChild.FindName("DocViewS");
                 if (uc != null) uc.SetView(FormAction);
                 uc = (ucBasViews)cnChild.FindName("DocViewD");
                 if (uc != null) uc.SetView(FormAction);

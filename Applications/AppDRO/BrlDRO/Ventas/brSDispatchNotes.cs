@@ -132,13 +132,13 @@ namespace BrlDRO.Ventas
                     oEntity.Batch = dr["Batch"].ToString().Trim();
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
                     oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
                     oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
                     oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
+                    oEntity.Note = dr["Note"].ToString().Trim();
 
                     oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
@@ -147,6 +147,7 @@ namespace BrlDRO.Ventas
                     oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
 
+                    oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     oEntity.CTempNote = dr["CTempNote"].ToString().Trim();

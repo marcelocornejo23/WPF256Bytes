@@ -159,11 +159,11 @@
                 <erp:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
                     cntTabOrder="6" valBinding="True"
                     Key="Remito:" cntIsEnabled="False"
-                    cntMargin="150,0,0,0" lblWidth="60"  
+                    cntMargin="145,0,0,0" lblWidth="60"  
                     Style="{DynamicResource genDocLetStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
                     cntTabOrder="7" valBinding="True"
-                    cntMargin="260,0,0,0"
+                    cntMargin="255,0,0,0"
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
                     cntTabOrder="8" valBinding="True"

@@ -25,12 +25,12 @@ namespace Wpf256
             get { return (string)base.GetValue(cntViewEditProperty); }
             set { SetValue(cntViewEditProperty, value); }
         }
-        public static DependencyProperty cntViewRegProperty =
-            DependencyProperty.Register("cntViewReg", typeof(bool), typeof(ucDocViews), new UIPropertyMetadata(true));
-        public bool cntViewReg
+        public static DependencyProperty cntViewNewProperty =
+            DependencyProperty.Register("cntViewNew", typeof(string), typeof(ucDocViews), new UIPropertyMetadata(""));
+        public string cntViewNew
         {
-            get { return (bool)base.GetValue(cntViewRegProperty); }
-            set { SetValue(cntViewRegProperty, value); }
+            get { return (string)base.GetValue(cntViewNewProperty); }
+            set { SetValue(cntViewNewProperty, value); }
         }
         #endregion
         public ucDocViews()
@@ -41,30 +41,23 @@ namespace Wpf256
         #region SetView
         public override void SetView(Forms.Action Action)
         {
-            cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
-            if (ucParent != null)
+            if (String.IsNullOrEmpty(cntViewNew))
+                cntViewNew = cntViewEdit;
+            switch(Action)
             {
-                string stkName = "stkViewI";
-                StackPanel stk = (StackPanel)ucParent.FindName(stkName);
-                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
-                stkName = "stkViewR";
-                stk = (StackPanel)ucParent.FindName(stkName);
-                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
-                stkName = "stkViewP";
-                stk = (StackPanel)ucParent.FindName(stkName);
-                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
-                stkName = "stkViewL";
-                stk = (StackPanel)ucParent.FindName(stkName);
-                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
-                stkName = "stkViewS";
-                stk = (StackPanel)ucParent.FindName(stkName);
-                if (stk != null) stk.Visibility = Action == Forms.Action.Insert || Action == Forms.Action.Init || cntViewEdit == stkName ? Visibility.Visible : Visibility.Hidden;
+                case Forms.Action.Insert:
+                    SetStkVisibility(cntViewNew);
+                    break;
+                case Forms.Action.Init:
+                case Forms.Action.Update:
+                    SetStkVisibility(cntViewEdit);
+                    break;
             }
             // en vez de .Search debe ser .Query como hice en ucDocViewsLPrice o ucDocViewsTender
             btnViewP.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             btnViewL.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             btnViewS.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
-            btnViewR.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init || !cntViewReg ? Visibility.Hidden : Visibility.Visible;
+            btnViewR.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init || cntViewEdit==cntViewNew ? Visibility.Hidden : Visibility.Visible;
         }
         private void SetStkVisibility(string stkView)
         {

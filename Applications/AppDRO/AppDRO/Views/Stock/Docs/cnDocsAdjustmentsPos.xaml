@@ -310,7 +310,7 @@
                     </cc:ccDataGrid>
                     <ui:ucDocViews x:Name="DocViewS" Grid.Row="1"
                             Margin="0,0,0,0" cntViewEdit="0" 
-                            cntViewReg="False"/>
+                            />
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="50" cntMargin="930,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               

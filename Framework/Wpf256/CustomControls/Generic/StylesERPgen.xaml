@@ -169,6 +169,16 @@
         <Setter Property="cboSelectedValuePath" Value="IdStr"/>
     </Style>
 
+    <Style x:Key="genDocStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Comprobante:"/>
+        <Setter Property="cntKeyQuery" Value="Com"/>
+        <Setter Property="valQueryWidth" Value="25"/>
+        <Setter Property="lblWidth" Value="0"/>
+        <Setter Property="valWidth" Value="48"/>
+        <Setter Property="cboSelectedValuePath" Value="IdStr"/>
+    </Style>    
+    
     <Style x:Key="genDocPtoStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
         <Setter Property="Key" Value="Pto:"/>

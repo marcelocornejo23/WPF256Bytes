@@ -17,7 +17,7 @@ Begin
 			a.WarehID,a.SNTInf,
 			b.CTempID,b.CTempName,b.CTempNote,
 			b.Troquel,b.Certificate,
-			b.CTypeID,b.Units,
+			b.HTypeID,b.CTypeID,b.Units,
 			b.LaboratoryName,b.DrugName,
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note
@@ -35,7 +35,7 @@ Begin
 			a.WarehID,a.SNTInf,
 			c.CTempID,c.CTempName,c.CTempNote,
 			b.Troquel,c.Certificate,
-			c.CTypeID,c.Units,
+			c.HTypeID,c.CTypeID,c.Units,
 			b.LaboratoryName,b.DrugName,
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note
@@ -53,7 +53,7 @@ Begin
 			a.WarehID,a.SNTInf,
 			c.CTempID,c.CTempName,c.CTempNote,
 			c.Troquel,c.Certificate,
-			c.CTypeID,c.Units,
+			c.HTypeID,c.CTypeID,c.Units,
 			c.LaboratoryName,c.DrugName,
 			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note
@@ -72,6 +72,7 @@ Begin
 End
 Return @Flag
 GO
+
 Create Or Alter Procedure [sal].[uspDelDocsDispatchNotes] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),

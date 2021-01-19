@@ -127,6 +127,7 @@ namespace EdlDRO.Ventas
         private int _desid;
         private int _quantity;
         private bool _fixprice;
+        private string _note;
         #endregion
 
         #region Properties
@@ -159,6 +160,11 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Quantity");
                 RaisePropertyChanged("Total");
             }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
         }
         public bool FixPrice
         {

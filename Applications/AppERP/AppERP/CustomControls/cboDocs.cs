@@ -115,6 +115,61 @@ namespace AppERP
         #endregion
     }
 
+    public class ccCboDoc : Wpf256.CustomControls.ccLblComboBox
+    {
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val != null)
+            {
+                val.ValueChanged += Val_ValueChanged;
+            }
+        }
+        #endregion
+
+        #region val_ValueChanged
+        private void Val_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val.SelectedIndex != -1)
+            {
+                RaiseEvent(new RoutedEventArgs(HandlerValueChangedEvent));
+            }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    Edl256.edComboBox oEntity1 = new Edl256.edComboBox();
+                    oEntity1.IdStr = "FC";
+                    oEntity1.Name = " FC";
+                    val._oItems.Add(oEntity1);
+                    Edl256.edComboBox oEntity2 = new Edl256.edComboBox();
+                    oEntity2.IdStr = "NC";
+                    oEntity2.Name = " NC";
+                    val._oItems.Add(oEntity2);
+                    Edl256.edComboBox oEntity3 = new Edl256.edComboBox();
+                    oEntity3.IdStr = "ND";
+                    oEntity3.Name = " ND";
+                    val._oItems.Add(oEntity3);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+    }
+
     public class ccCboDocsAdj : Wpf256.CustomControls.ccLblComboBox
     {
         #region OnApplyTemplate
