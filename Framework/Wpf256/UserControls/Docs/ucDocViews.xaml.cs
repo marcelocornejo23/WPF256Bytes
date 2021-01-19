@@ -25,12 +25,12 @@ namespace Wpf256
             get { return (string)base.GetValue(cntViewEditProperty); }
             set { SetValue(cntViewEditProperty, value); }
         }
-        public static DependencyProperty cntViewNewProperty =
-            DependencyProperty.Register("cntViewNew", typeof(string), typeof(ucDocViews), new UIPropertyMetadata(""));
-        public string cntViewNew
+        public static DependencyProperty cntViewRegProperty =
+            DependencyProperty.Register("cntViewReg", typeof(string), typeof(ucDocViews), new UIPropertyMetadata(""));
+        public string cntViewReg
         {
-            get { return (string)base.GetValue(cntViewNewProperty); }
-            set { SetValue(cntViewNewProperty, value); }
+            get { return (string)base.GetValue(cntViewRegProperty); }
+            set { SetValue(cntViewRegProperty, value); }
         }
         #endregion
         public ucDocViews()
@@ -41,14 +41,15 @@ namespace Wpf256
         #region SetView
         public override void SetView(Forms.Action Action)
         {
-            if (String.IsNullOrEmpty(cntViewNew))
-                cntViewNew = cntViewEdit;
+            if (String.IsNullOrEmpty(cntViewReg))
+                cntViewReg = cntViewEdit;
             switch(Action)
             {
-                case Forms.Action.Insert:
-                    SetStkVisibility(cntViewNew);
-                    break;
                 case Forms.Action.Init:
+                case Forms.Action.Insert:
+                    SetStkVisibility(cntViewReg);
+                    break;
+                case Forms.Action.Query:
                 case Forms.Action.Update:
                     SetStkVisibility(cntViewEdit);
                     break;
@@ -57,7 +58,7 @@ namespace Wpf256
             btnViewP.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             btnViewL.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             btnViewS.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
-            btnViewR.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init || cntViewEdit==cntViewNew ? Visibility.Hidden : Visibility.Visible;
+            btnViewR.Visibility = Action == Forms.Action.Search || Action == Forms.Action.Insert || Action == Forms.Action.Update || Action == Forms.Action.Init || cntViewEdit==cntViewReg ? Visibility.Hidden : Visibility.Visible;
         }
         private void SetStkVisibility(string stkView)
         {

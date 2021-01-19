@@ -339,6 +339,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
+                    <ui:ucDocViews x:Name="DocViewP" Grid.Row="1" 
+                        Visibility="Collapsed" cntViewEdit="stkViewL" cntViewReg="stkViewP"/>                    
                     <cc:ccPopupExpander Grid.Row="1"
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
                         CntChild="AppDRO.cnTempSOrder,AppDRO"         
@@ -362,7 +364,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                        Width="1200" Height="300" Visibility="Hidden"
+                        Width="1200" Height="300" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -493,6 +495,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
+                    <ui:ucDocViews x:Name="DocViewL" Grid.Row="1" 
+                        Visibility="Collapsed" cntViewEdit="stkViewL" cntViewReg="stkViewP"/>
                     <cc:ccPopupExpander Grid.Row="1"
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
                         CntChild="AppDRO.cnTempSOrder,AppDRO"         
@@ -519,7 +523,6 @@
             </StackPanel>
         </Grid>
         <Grid Grid.Row="2" Margin="10,5,10,5">
-           
             <cc:ccLblCheckBox x:Name="Reservar" 
                 Key="Reservar:" lblWidth="60" Visibility="Hidden"
                 valBinding="True" cntMargin="830,0,0,0"

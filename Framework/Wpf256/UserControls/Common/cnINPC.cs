@@ -434,7 +434,8 @@ namespace Wpf256
             string MsgEGrid = "";
             foreach (Wpf256.CustomControls.ceDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(this))
             {
-                if ((ctrl.cntIsRequired || ctrl.cntValidate) & ctrl.Visibility == Visibility.Visible)
+                //if ((ctrl.cntIsRequired || ctrl.cntValidate) & ctrl.Visibility == Visibility.Visible)
+                if ((ctrl.cntIsRequired || ctrl.cntValidate) & ctrl.IsVisible == true)
                 {
                     string ValidError = "";
                     bool IsEmpty = true;

@@ -213,6 +213,103 @@ namespace EdlDRO.Ventas
             {
                 GetTotal();
             }
+            if (DocID != 0)
+            {
+                Pgroup.Clear();
+                Pgroup.AddRange(Detail.GroupBy(x => new { x.OrdID, x.ProductID, x.ProductName, x.Detail, x.BarCode })
+                        .Select(y => new dgDispatchNoteDetail
+                        {
+                            DocID = y.First().DocID,
+                            OrdID = y.First().OrdID,
+                            Item = y.First().Item,
+                            ProductID = y.First().ProductID,
+                            ProductName = y.First().ProductName,
+                            Detail = y.First().Detail,
+                            LaboratoryName = y.First().LaboratoryName,
+                            BarCode = y.First().BarCode,
+                            UnitPrice = y.First().UnitPrice,
+                            Disc1 = y.First().Disc1,
+                            Disc2 = y.First().Disc2,
+                            Troquel = y.First().Troquel,
+                            CTempID = y.First().CTempID,
+                            CTypeID = y.First().CTypeID,
+                            Certificate = y.First().Certificate,
+                            Note = y.First().Note,
+                            Quantity = y.Sum(z => z.Quantity)
+                        }).ToList());
+                if (Detail.Count > 0 && Detail[0].Item == 0)
+                {
+                    for (int i = 0; i < Pgroup.Count; i++)
+                    {
+                        Pgroup[i].Item = i + 1;
+                    }
+                }
+                Lgroup.Clear();
+                Lgroup.AddRange(Detail.GroupBy(x => new { x.OrdID, x.ProductID, x.ProductName, x.Detail, x.BarCode, x.Batch, x.VtoDate })
+                        .Select(y => new dgDispatchNoteDetail
+                        {
+                            DocID = y.First().DocID,
+                            OrdID = y.First().OrdID,
+                            Item = y.First().Item,
+                            ProductID = y.First().ProductID,
+                            ProductName = y.First().ProductName,
+                            Detail = y.First().Detail,
+                            LaboratoryName = y.First().LaboratoryName,
+                            BarCode = y.First().BarCode,
+                            UnitPrice = y.First().UnitPrice,
+                            Disc1 = y.First().Disc1,
+                            Disc2 = y.First().Disc2,
+                            Troquel = y.First().Troquel,
+                            CTempID = y.First().CTempID,
+                            CTypeID = y.First().CTypeID,
+                            Certificate = y.First().Certificate,
+                            Note = y.First().Note,
+                            Batch = y.First().Batch,
+                            VtoDate = y.First().VtoDate,
+                            Quantity = y.Sum(z => z.Quantity)
+                        }).ToList());
+                if (Detail.Count > 0 && Detail[0].Item == 0)
+                {
+                    for (int i = 0; i < Lgroup.Count; i++)
+                    {
+                        Lgroup[i].Item = i + 1;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region Pgroup
+        public Edl256.FullObservableCollection<dgDispatchNoteDetail> Pgroup = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
+        private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SupQuantity");
+            RaisePropertyChanged("SupTotal");
+        }
+        public int SupQuantity
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
+        public decimal SupTotal
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Total).Sum(); }
+        }
+        #endregion
+
+        #region Lgroup
+        public Edl256.FullObservableCollection<dgDispatchNoteDetail> Lgroup = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
+        private void Lgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SulQuantity");
+            RaisePropertyChanged("SulTotal");
+        }
+        public int SulQuantity
+        {
+            get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
+        public decimal SulTotal
+        {
+            get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Total).Sum(); }
         }
         #endregion
 

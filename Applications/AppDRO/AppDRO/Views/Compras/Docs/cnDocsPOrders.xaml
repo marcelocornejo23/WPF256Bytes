@@ -336,6 +336,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
+                    <ui:ucDocViews x:Name="DocViewP" Grid.Row="1" 
+                        Visibility="Collapsed" cntViewEdit="stkViewL" cntViewReg="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -353,7 +355,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                        Width="1200" Height="300" Visibility="Hidden"
+                        Width="1200" Height="300"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -512,6 +514,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
+                    <ui:ucDocViews x:Name="DocViewL" Grid.Row="1" 
+                        Visibility="Collapsed" cntViewEdit="stkViewL" cntViewReg="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="927,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

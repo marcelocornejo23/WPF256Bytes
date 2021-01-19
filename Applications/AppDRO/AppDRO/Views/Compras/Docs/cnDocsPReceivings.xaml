@@ -374,7 +374,7 @@
                         </cc:ceDataGrid>
                         <ui:ucDocViews x:Name="DocViewR" 
                             Grid.Row="1" Margin="0,0,0,0" 
-                            cntViewEdit="stkViewL" cntViewNew="stkViewR"/>                        
+                            cntViewEdit="stkViewL" cntViewReg="stkViewR"/>                        
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRem" 
                             valWidth="55" cntMargin="633,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
@@ -435,7 +435,7 @@
                         </cc:ccDataGrid>
                         <ui:ucDocViews x:Name="DocViewP" 
                             Grid.Row="1" Margin="0,0,0,0" 
-                            cntViewEdit="stkViewL" cntViewNew="stkViewR"/>
+                            cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SurQtyRem" 
                                 valWidth="50" cntMargin="483,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -556,7 +556,7 @@
                             </cc:ceDataGrid>
                             <ui:ucDocViews x:Name="DocViewL" 
                                 Grid.Row="1" Margin="0,0,0,0" 
-                                cntViewEdit="stkViewL" cntViewNew="stkViewR"/>
+                                cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRem" 
                                 valWidth="45" cntMargin="460,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -611,7 +611,7 @@
                         </cc:ccDataGrid>
                         <ui:ucDocViews x:Name="DocViewS" 
                             Grid.Row="1" Margin="0,0,0,0" 
-                            cntViewEdit="stkViewL" cntViewNew="stkViewR"/>
+                            cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="80" cntMargin="600,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
