@@ -6,7 +6,7 @@ As
 		a.stockid,a.agentid,a.eventtypeid,a.purchaseorder,
 		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,
 		a.fixprice,a.DecPrice,a.fdiscount,a.discountg,
-		a.workid,a.cai,a.caiexp,
+		a.workid,a.cai,a.caiexp,a.trans,a.docdate,
 		a.templateid,a.copies,a.signdispatchnotes,
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate,

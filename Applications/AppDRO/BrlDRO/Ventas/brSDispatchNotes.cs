@@ -40,8 +40,6 @@ namespace BrlDRO.Ventas
                     oEntity.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);
                     oEntity.SPersonID = Bdl256.fnHelper.ConvertToInt32(dr["SPersonID"]);
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
-                    oEntity.DesTyp = dr["DesTyp"].ToString().Trim();
-                    oEntity.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
                     oEntity.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                     oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oEntity.PayMethID = Bdl256.fnHelper.ConvertToInt32(dr["PayMethID"]);
@@ -65,7 +63,6 @@ namespace BrlDRO.Ventas
                     oEntity.ComplaintID = Bdl256.fnHelper.ConvertToInt32(dr["ComplaintID"]);
                     oEntity.Ticket = dr["Ticket"].ToString().Trim();
                     oEntity.TicketID = Bdl256.fnHelper.ConvertToInt32(dr["TicketID"]);
-                    oEntity.Closed = Bdl256.fnHelper.ConvertToBool(dr["Closed"]);
                     oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
