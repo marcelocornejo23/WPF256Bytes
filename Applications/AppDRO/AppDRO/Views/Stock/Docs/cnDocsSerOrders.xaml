@@ -168,9 +168,9 @@
                             valWidth="50" cntMargin="922,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSNT" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 
                             cntMargin="972,0,0,0" valBinding="True"
-                            Style="{DynamicResource LbvDGFlagSNTStyle}"/>
+                            Style="{DynamicResource LbvDGFlagSntStyle}"/>
                 </Grid>
             </StackPanel>
         </Grid>

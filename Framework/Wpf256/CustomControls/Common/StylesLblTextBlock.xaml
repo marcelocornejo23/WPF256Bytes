@@ -463,70 +463,6 @@
         </Setter>
     </Style>
 
-
-
-    <Style x:Key="TextFlagSNTStyle" TargetType="{x:Type TextBlock}">
-        <Style.Triggers>
-            <DataTrigger Binding="{Binding FlagSNT}" Value="w">
-                <Setter Property="Background" Value="White"/>
-                <Setter Property="Foreground" Value="White"/>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding FlagSNT}" Value="b">
-                <Setter Property="Background" Value="Blue"/>
-                <Setter Property="Foreground" Value="Blue"/>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding FlagSNT}" Value="l">
-                <Setter Property="Background" Value="LightGray"/>
-                <Setter Property="Foreground" Value="LightGray"/>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding FlagSNT}" Value="r">
-                <Setter Property="Background" Value="Red" />
-                <Setter Property="Foreground" Value="Red"/>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding FlagSNT}" Value="y">
-                <Setter Property="Background" Value="Yellow" />
-                <Setter Property="Foreground" Value="Yellow"/>
-            </DataTrigger>
-            <DataTrigger Binding="{Binding FlagSNT}" Value="g">
-                <Setter Property="Background" Value="Green"/>
-                <Setter Property="Foreground" Value="Green"/>
-            </DataTrigger>
-        </Style.Triggers>
-    </Style>
-
-    <Style x:Key="LbvDGFlagSNTStyle" TargetType="{x:Type cc:ccLblTextBlock}">
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="Key" Value=""/>
-        <Setter Property="lblWidth" Value="1"/>
-        <Setter Property="valWidth" Value="7"/>
-        <Setter Property="lblBackground" Value="#FF688CAF"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
-                    <Grid Name="grd" HorizontalAlignment="Left">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Name="col1"/>
-                            <ColumnDefinition Name="col2"/>
-                            <ColumnDefinition Name="col3"/>
-                        </Grid.ColumnDefinitions>
-                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,0,0" 
-                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
-                           TextWrapping="Wrap"        
-                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
-                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
-                            UpdateSourceTrigger=PropertyChanged}"
-                            FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
-                            Style="{DynamicResource TextFlagSNTStyle}" 
-                            VerticalAlignment="Top"/>
-                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
-                           Width="1" Background="#FF688CAF" Height="20" />
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
   
     <Style x:Key="LbvTextBlockNumericStyle" TargetType="{x:Type cc:ccLblTextBlock}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
@@ -638,6 +574,93 @@
         </Setter>
     </Style>
 
+    <Style x:Key="LbvTextBlockTitStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="valWidth" Value="0"/>
+        <Setter Property="cntMargin" Value="0,0,0,0"/>
+        <Setter Property="cntBottomMargin" Value="-5"/>
+        <Setter Property="lblFontStyle" Value="Normal"/>
+        <Setter Property="lblTextAlignment" Value="Left"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" VerticalAlignment="Top">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Name="row1"/>
+                        </Grid.RowDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" Margin="1,1,1,1" TextWrapping="Wrap"
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
+    <Style x:Key="TextFlagSntStyle" TargetType="{x:Type TextBlock}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding FlagSnt}" Value="w">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSnt}" Value="b">
+                <Setter Property="Background" Value="Blue"/>
+                <Setter Property="Foreground" Value="Blue"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSnt}" Value="l">
+                <Setter Property="Background" Value="LightGray"/>
+                <Setter Property="Foreground" Value="LightGray"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSnt}" Value="r">
+                <Setter Property="Background" Value="Red" />
+                <Setter Property="Foreground" Value="Red"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSnt}" Value="y">
+                <Setter Property="Background" Value="Yellow" />
+                <Setter Property="Foreground" Value="Yellow"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagSnt}" Value="g">
+                <Setter Property="Background" Value="Green"/>
+                <Setter Property="Foreground" Value="Green"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="LbvDGFlagSntStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Key" Value=""/>
+        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="valWidth" Value="7"/>
+        <Setter Property="lblBackground" Value="#FF688CAF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                            <ColumnDefinition Name="col3"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,0,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
+                            Style="{DynamicResource TextFlagSntStyle}" 
+                            VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
+                           Width="1" Background="#FF688CAF" Height="20" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>    
+   
+   
     <Style x:Key="TextFlagOrdStyle" TargetType="{x:Type TextBlock}">
         <Style.Triggers>
             <DataTrigger Binding="{Binding FlagOrd}" Value="w">
@@ -690,50 +713,26 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>
-
-    <Style x:Key="LbvTextBlockTitStyle" TargetType="{x:Type cc:ccLblTextBlock}">
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="valWidth" Value="0"/>
-        <Setter Property="cntMargin" Value="0,0,0,0"/>
-        <Setter Property="cntBottomMargin" Value="-5"/>
-        <Setter Property="lblFontStyle" Value="Normal"/>
-        <Setter Property="lblTextAlignment" Value="Left"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
-                    <Grid Name="grd" VerticalAlignment="Top">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Name="row1"/>
-                        </Grid.RowDefinitions>
-                        <cc:bcTextBlock x:Name="lbl" Grid.Row="0" Margin="1,1,1,1" TextWrapping="Wrap"
-                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
-                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                    </Grid>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
-
-    <Style x:Key="TextFlagACTStyle" TargetType="{x:Type TextBlock}">
+    </Style>    
+    
+    <Style x:Key="TextFlagActStyle" TargetType="{x:Type TextBlock}">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding FlagOrd}" Value="w">
+            <DataTrigger Binding="{Binding FlagAct}" Value="w">
                 <Setter Property="Background" Value="White"/>
                 <Setter Property="Foreground" Value="White"/>
             </DataTrigger>
-            <DataTrigger Binding="{Binding FlagOrd}" Value="y">
+            <DataTrigger Binding="{Binding FlagAct}" Value="y">
                 <Setter Property="Background" Value="Yellow" />
                 <Setter Property="Foreground" Value="Yellow"/>
             </DataTrigger>
-            <DataTrigger Binding="{Binding FlagOrd}" Value="l">
+            <DataTrigger Binding="{Binding FlagAct}" Value="l">
                 <Setter Property="Background" Value="LightGray"/>
                 <Setter Property="Foreground" Value="LightGray"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="LbvDGFlagACTStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+    <Style x:Key="LbvDGFlagActStyle" TargetType="{x:Type cc:ccLblTextBlock}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="Key" Value=""/>
         <Setter Property="lblWidth" Value="1"/>
@@ -756,7 +755,7 @@
                             Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
                             UpdateSourceTrigger=PropertyChanged}"
                             FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
-                            Style="{DynamicResource TextFlagACTStyle}" 
+                            Style="{DynamicResource TextFlagActStyle}" 
                             VerticalAlignment="Top"/>
                         <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
                            Width="1" Background="#FF688CAF" Height="20" />

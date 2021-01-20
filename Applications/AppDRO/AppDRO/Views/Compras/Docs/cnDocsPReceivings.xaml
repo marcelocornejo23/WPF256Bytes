@@ -615,19 +615,16 @@
                         <ui:ucDocViews x:Name="DocViewS" 
                             Grid.Row="1" Margin="0,0,0,0" 
                             cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
-                        
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagACT" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagAct" 
                             cntMargin="185,0,0,0" valBinding="True"
-                            Style="{DynamicResource LbvDGFlagACTStyle}"/>
-                        
+                            Style="{DynamicResource LbvDGFlagActStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="80" cntMargin="600,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
-                        
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSNT" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 
                             cntMargin="681,0,0,0" valBinding="True"
-                            Style="{DynamicResource LbvDGFlagSNTStyle}"/>                        
+                            Style="{DynamicResource LbvDGFlagSntStyle}"/>                        
                     </Grid>
                 </StackPanel>
             </Grid>

@@ -181,13 +181,13 @@ namespace EdlDRO
         private void Series_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SubQtySer");
-            RaisePropertyChanged("FlagSNT");
+            RaisePropertyChanged("FlagSnt");
         }
         public int SubQtySer
         {
             get { return Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
         }
-        public string FlagSNT
+        public string FlagSnt
         {
             get
             {
