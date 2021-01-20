@@ -74,34 +74,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region SetView
-        private void btnProdViewP_Click(object sender, RoutedEventArgs e)
-        {
-            stkViewP.Visibility = Visibility.Visible;
-            stkViewL.Visibility = Visibility.Hidden;
-            stkViewN.Visibility = Visibility.Hidden;
-        }
-        private void btnProdViewL_Click(object sender, RoutedEventArgs e)
-        {
-            stkViewP.Visibility = Visibility.Hidden;
-            stkViewL.Visibility = Visibility.Visible;
-            stkViewN.Visibility = Visibility.Hidden;
-        }
-        private void btnProdViewR_Click(object sender, RoutedEventArgs e)
-        {
-            stkViewP.Visibility = Visibility.Hidden;
-            stkViewL.Visibility = Visibility.Hidden;
-            stkViewN.Visibility = Visibility.Visible;
-        }
-        public override void SetView(Wpf256.Forms.Action Action)
-        {
-            stkViewI.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
-            stkViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
-            stkViewP.Visibility = Visibility.Hidden;
-            stkViewN.Visibility = Visibility.Hidden;
-        }
-        #endregion
-
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {

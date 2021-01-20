@@ -144,7 +144,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <ui:bcStackPanel x:Name="stkViewI">
+            <ui:bcStackPanel x:Name="stkViewN">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -232,133 +232,21 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewI" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="stkViewL" cntViewNew="stkViewN"/>                    
+                    <dro:ucDocViewsProd x:Name="DocViewN" Grid.Row="1" Margin="0,0,0,0" 
+                        cntViewDef="stkViewL" cntViewNew="stkViewN" cntViewUpd="stkViewU"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDev" 
                         valWidth="55" cntMargin="920,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
-            <ui:bcStackPanel x:Name="stkViewP" Visibility="Hidden">
+            <ui:bcStackPanel x:Name="stkViewU" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ccDataGrid x:Name="dtgDViewP" Grid.Row="0"
-                        Width="1000" Height="300" IsReadOnly="True"
-                        Style="{DynamicResource DataGridStyle}">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
-                                    Header="Nº" Width="30"
-                                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="362" 
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding Detail}"
-                                    Header="PRESENTACION" Width="270"
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding BarCode}"
-                                    Header="CODIGO DE BARRAS" Width="200"
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Header="CAN.DEV" Width="55">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding QtyDev, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="CAN.DES" Width="55">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding QtyDes, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgTemplateColumn>
-                            <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " IsReadOnly="True"
-                                CellStyle="{StaticResource DataGridFlagStyle}"/>
-                        </DataGrid.Columns>
-                    </cc:ccDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewP" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="stkViewL" cntViewNew="stkViewN"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyDev" 
-                        valWidth="55" cntMargin="865,0,0,0" valBinding="True"
-                        txtStringFormatDisabled="0;;#"               
-                        Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyDes" 
-                        valWidth="55" cntMargin="920,0,0,0" valBinding="True"
-                        txtStringFormatDisabled="0;;#"               
-                        Style="{DynamicResource LbvDGTotRightStyle}"/>
-                </Grid>
-            </ui:bcStackPanel>
-            <ui:bcStackPanel x:Name="stkViewL" Visibility="Hidden">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <cc:ccDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                        Width="1000" Height="300" IsReadOnly="True"
-                        Style="{DynamicResource DataGridStyle}">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
-                                        Header="Nº" Width="30" IsReadOnly="True" 
-                                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="282" 
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding Detail}"
-                                    Header="PRESENTACION" Width="230"
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding BarCode}"
-                                    Header="CODIGO DE BARRAS" Width="150"
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding Batch}"
-                                            Header="LOTE" Width="130" IsReadOnly="True"
-                                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Binding="{Binding ExpDate}"
-                                            Header="VTO" Width="40" IsReadOnly="True"
-                                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="CAN.DEV" Width="55">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding QtyDev, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="CAN.DES" Width="55">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding QtyDes, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                            </cc:dgTemplateColumn>
-                            <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " IsReadOnly="True"
-                                CellStyle="{StaticResource DataGridFlagStyle}"/>
-                        </DataGrid.Columns>
-                    </cc:ccDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewL" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="stkViewL" cntViewNew="stkViewN"/>                  
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyDev" 
-                                valWidth="55" cntMargin="865,0,0,0" valBinding="True"
-                                txtStringFormatDisabled="0;;#"               
-                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyDes"
-                                valWidth="55" cntMargin="920,0,0,0" valBinding="True"
-                                txtStringFormatDisabled="0;;#"               
-                                Style="{DynamicResource LbvDGTotRightStyle}"/>
-                </Grid>
-            </ui:bcStackPanel>
-            <ui:bcStackPanel x:Name="stkViewN" Visibility="Hidden">
-                <Grid>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <cc:ceDataGrid x:Name="dtgDViewR" Grid.Row="0"
+                    <cc:ceDataGrid x:Name="dtgDViewU" Grid.Row="0"
                         Width="1000" Height="300" 
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
@@ -445,13 +333,125 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewN" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="stkViewL" cntViewNew="stkViewN"/>                  
+                    <dro:ucDocViewsProd x:Name="DocViewU" Grid.Row="1" Margin="0,0,0,0" 
+                        cntViewDef="stkViewL" cntViewNew="stkViewN" cntViewUpd="stkViewU"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyDev" 
                                 valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDes"
+                                valWidth="55" cntMargin="920,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotRightStyle}"/>
+                </Grid>
+            </ui:bcStackPanel>            
+            <ui:bcStackPanel x:Name="stkViewP" Visibility="Hidden">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccDataGrid x:Name="dtgDViewP" Grid.Row="0"
+                        Width="1000" Height="300" IsReadOnly="True"
+                        Style="{DynamicResource DataGridStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
+                                    Header="Nº" Width="30"
+                                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding ProductName}"
+                                    Header="PRODUCTO" Width="362" 
+                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding Detail}"
+                                    Header="PRESENTACION" Width="270"
+                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding BarCode}"
+                                    Header="CODIGO DE BARRAS" Width="200"
+                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgTemplateColumn Header="CAN.DEV" Width="55">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding QtyDev, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="CAN.DES" Width="55">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding QtyDes, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridTextColumn Binding="{Binding Flag}" 
+                                Header=" " IsReadOnly="True"
+                                CellStyle="{StaticResource DataGridFlagStyle}"/>
+                        </DataGrid.Columns>
+                    </cc:ccDataGrid>
+                    <dro:ucDocViewsProd x:Name="DocViewP" Grid.Row="1" Margin="0,0,0,0" 
+                        cntViewDef="stkViewL" cntViewNew="stkViewN" cntViewUpd="stkViewU"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyDev" 
+                        valWidth="55" cntMargin="865,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyDes" 
+                        valWidth="55" cntMargin="920,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
+                </Grid>
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewL" Visibility="Hidden">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccDataGrid x:Name="dtgDViewL" Grid.Row="0"
+                        Width="1000" Height="300" IsReadOnly="True"
+                        Style="{DynamicResource DataGridStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
+                                        Header="Nº" Width="30" IsReadOnly="True" 
+                                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding ProductName}"
+                                    Header="PRODUCTO" Width="282" 
+                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding Detail}"
+                                    Header="PRESENTACION" Width="230"
+                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding BarCode}"
+                                    Header="CODIGO DE BARRAS" Width="150"
+                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding Batch}"
+                                            Header="LOTE" Width="130" IsReadOnly="True"
+                                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding ExpDate}"
+                                            Header="VTO" Width="40" IsReadOnly="True"
+                                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                            <cc:dgTemplateColumn Header="CAN.DEV" Width="55">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding QtyDev, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="CAN.DES" Width="55">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding QtyDes, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridTextColumn Binding="{Binding Flag}" 
+                                Header=" " IsReadOnly="True"
+                                CellStyle="{StaticResource DataGridFlagStyle}"/>
+                        </DataGrid.Columns>
+                    </cc:ccDataGrid>
+                    <dro:ucDocViewsProd x:Name="DocViewL" Grid.Row="1" Margin="0,0,0,0" 
+                        cntViewDef="stkViewL" cntViewNew="stkViewN" cntViewUpd="stkViewU"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyDev" 
+                                valWidth="55" cntMargin="865,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyDes"
                                 valWidth="55" cntMargin="920,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
@@ -498,8 +498,8 @@
                             </cc:dgTemplateColumn>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewS" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="stkViewL" cntViewNew="stkViewN"/>
+                    <dro:ucDocViewsProd x:Name="DocViewS" Grid.Row="1" Margin="0,0,0,0" 
+                        cntViewDef="stkViewL" cntViewNew="stkViewN" cntViewUpd="stkViewU"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="50" cntMargin="930,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               

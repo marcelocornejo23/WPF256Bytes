@@ -256,18 +256,6 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
-                    <Button Grid.Row="1" Margin="0,0,0,0" x:Name="btnStk1ViewP"
-                        Content="P" ToolTip="Vista por Productos Resumen"
-                        Width="20" Height="20" Click="btnProdViewP_Click"
-                        Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-                    <Button Grid.Row="1" Margin="22,0,0,0" x:Name="btnStk1ViewL"
-                        Content="L" ToolTip="Vista por Productos y Lotes"
-                        Width="20" Height="20" Click="btnProdViewL_Click"
-                        Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-                    <Button Grid.Row="1" Margin="44,0,0,0" x:Name="btnStk1ViewR"
-                        Content="S" ToolTip="Vista por Productos y Series"
-                        Width="20" Height="20" Click="btnProdViewR_Click"
-                        Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyInv" 
                         valWidth="50" cntMargin="570,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -324,18 +312,6 @@
                             </cc:dgTemplateColumn>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <Button Grid.Row="1" Margin="0,0,0,0" x:Name="btnStk2ViewP" 
-                            Content="P" ToolTip="Vista por Productos Resumen"
-                            Width="20" Height="20" Click="btnProdViewP_Click"
-                            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-                    <Button Grid.Row="1" Margin="22,0,0,0" x:Name="btnStk2ViewL"
-                            Content="L" ToolTip="Vista por Productos y Lotes"
-                            Width="20" Height="20" Click="btnProdViewL_Click"
-                            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-                    <Button Grid.Row="1" Margin="44,0,0,0" x:Name="btnStk2ViewR"
-                            Content="S" ToolTip="Vista por Productos y Series"
-                            Width="20" Height="20" Click="btnProdViewR_Click"
-                            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyInv" 
                                 valWidth="50" cntMargin="570,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -380,18 +356,7 @@
                             </cc:dgTemplateColumn>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
-                    <Button Grid.Row="1" Margin="0,0,0,0" x:Name="btnStk3ViewP" 
-                            Content="P" ToolTip="Vista por Productos Resumen"
-                            Width="20" Height="20" Click="btnProdViewP_Click"
-                            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-                    <Button Grid.Row="1" Margin="22,0,0,0" x:Name="btnStk3ViewL"
-                            Content="L" ToolTip="Vista por Productos y Lotes"
-                            Width="20" Height="20" Click="btnProdViewL_Click"
-                            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-                    <Button Grid.Row="1" Margin="44,0,0,0" x:Name="btnStk3ViewR"
-                            Content="S" ToolTip="Vista por Productos y Series"
-                            Width="20" Height="20" Click="btnProdViewR_Click"
-                            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
+
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="80" cntMargin="590,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               

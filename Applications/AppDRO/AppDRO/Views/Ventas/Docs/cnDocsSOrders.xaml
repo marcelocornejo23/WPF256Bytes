@@ -339,8 +339,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewP" Grid.Row="1" 
-                        Visibility="Collapsed" cntViewDef="stkViewL" cntViewNew="stkViewP"/>                    
+                    <ui:ucDocViewsBase x:Name="DocViewP" Grid.Row="1" 
+                        cntViewDef="stkViewD" cntViewNew="stkViewN"/>                   
                     <cc:ccPopupExpander Grid.Row="1"
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
                         CntChild="AppDRO.cnTempSOrder,AppDRO"         
@@ -357,13 +357,13 @@
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
-            <ui:bcStackPanel x:Name="stkViewL" Visibility="Hidden">
+            <ui:bcStackPanel x:Name="stkViewD" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
+                    <cc:ceDataGrid x:Name="dtgDViewD" Grid.Row="0"
                         Width="1200" Height="300" 
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"  
@@ -495,8 +495,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewL" Grid.Row="1" 
-                        Visibility="Collapsed" cntViewDef="stkViewL" cntViewNew="stkViewP"/>
+                    <ui:ucDocViewsBase x:Name="DocViewD" Grid.Row="1" 
+                        cntViewDef="stkViewD" cntViewNew="stkViewN"/>
                     <cc:ccPopupExpander Grid.Row="1"
                         BarTitle="    D A T O S  A D I C I O N A L E S" 
                         CntChild="AppDRO.cnTempSOrder,AppDRO"         

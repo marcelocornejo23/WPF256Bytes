@@ -307,7 +307,7 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <ui:ucDocViewsBase x:Name="DocViewP" Grid.Row="1" 
+                    <ui:ucDocViewsBase x:Name="DocViewN" Grid.Row="1" 
                         cntViewDef="stkViewD" cntViewNew="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1022,0,0,0" valBinding="True"

@@ -32,9 +32,9 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.Compras.cmDocDevOrder)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDViewU.ItemsSource = objDoc.Detail;
             dtgDViewP.ItemsSource = objDoc.Pgroup;
             dtgDViewL.ItemsSource = objDoc.Lgroup;
-            dtgDViewR.ItemsSource = objDoc.Detail;
             dtgDViewS.ItemsSource = objDoc.Series;
         }
 
