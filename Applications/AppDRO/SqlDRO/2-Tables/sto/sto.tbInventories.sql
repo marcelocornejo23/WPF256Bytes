@@ -69,7 +69,7 @@ CREATE TABLE [sto].[InventoriesDetail](
 	[WarehID] [sto].[WarehID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[QtyInv] [int] NOT NULL,
-	[QtySer] [int] NOT NULL,
+	[QtySer] [int] NOT NULL default(0),
 	[QtySnt] [int] NOT NULL default(0),
 	[Controlled] [bit] NOT NULL default(0),
 	[Retained] [bit] NOT NULL default(0),

@@ -46,6 +46,7 @@ namespace Wpf256
             switch(Action)
             {
                 case Forms.Action.Init:
+                case Forms.Action.Search:
                 case Forms.Action.Insert:
                     SetStkVisibility(cntViewReg);
                     break;

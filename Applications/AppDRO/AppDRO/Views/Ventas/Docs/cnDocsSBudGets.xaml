@@ -166,7 +166,7 @@
                         CntMain2="AppERP.cnStdDocSum,AppERP"     
                         CntChild="AppERP.cnStdDocDet,AppERP"         
                         ChildTop="False" PopType="3"          
-                        Height="50" Margin="75,0,0,0"                 
+                        Height="50"               
                         HorizontalAlignment="Right" 
                         VerticalAlignment="Top"/>
                 </Grid>

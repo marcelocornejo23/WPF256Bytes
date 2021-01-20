@@ -33,9 +33,9 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <dro:ccCboStocks Grid.Row="0" x:Name="StockID" 
-                    Key="Stock:" cntTabOrder="1"
+                    Key="Stock:" cntTabOrder="1" valQueryWidth="100"
                     valBinding="true" valWidth="200" 
-                    cntIsRequired="true"
+                    cntIsRequired="true" cntIsGridQuery="True"
                     cntMargin="-35,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
@@ -50,12 +50,12 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
-                    Key="Fecha:" valBinding="True"
+                    Key="Fecha:" valBinding="True" cntIsGridQuery="True"
                     cntTabOrder="5" cntIsRequired="True" 
                     cntMargin="20,0,0,0" lblWidth="40"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
-                    Key="Número:" 
+                    Key="Número:"  cntIsGridQuery="True"
                     cntTabOrder="4" valBinding="True" 
                     cntMargin="325,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>

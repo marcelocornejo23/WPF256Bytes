@@ -200,8 +200,11 @@ Begin
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyRem*-1,i.ConDate,'IC',i.DocID,@WStoCon,i.SNTInf
 						From Inserted i 
+						Left Outer Join Deleted d On i.DocID=d.DocID
+							and i.ProductID=d.ProductID
+							and i.BatchID=d.BatchID
 						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
-						Where i.Controlled=1
+						Where i.Controlled=1 and d.Controlled=0
 				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
@@ -210,8 +213,11 @@ Begin
 							when i.Labelled=1 then @WStoEti
 							when i.Serialized=1 then @WStoSer else @WStoMan end,i.SNTInf
 						From Inserted i 
+						Left Outer Join Deleted d On i.DocID=d.DocID
+							and i.ProductID=d.ProductID
+							and i.BatchID=d.BatchID
 						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
-						Where i.Controlled=1
+						Where i.Controlled=1 and d.Controlled=0
 			End
 
 		Update [pur].[Receivings]

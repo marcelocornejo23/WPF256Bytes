@@ -61,12 +61,13 @@ Begin
 					ProductID=x.ProductID,BatchID=x.BatchID,
 					QtyRem=x.QtyRem,QtyIng=x.QtyIng,QtyDev=x.QtyDev,
 					SNTInf=x.SNTInf,Serialized=x.Serialized,
-					Labelled=x.Labelled,Controlled=x.Controlled
+					Labelled=x.Labelled,Controlled=x.Controlled,
+					Retained=x.Retained
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (WarehID int,Item int,ProductID int,
 						BatchID int,QtyRem int,QtyIng int,QtyDev int,
 						SNTInf bit,Serialized bit,Labelled bit,
-						Controlled bit) x) z
+						Controlled bit,Retained bit) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID
 			Insert Into [pur].[ReceivingsDetail]
