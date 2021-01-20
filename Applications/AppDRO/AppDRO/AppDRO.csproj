@@ -421,6 +421,9 @@
     <Compile Include="Views\Productos\Regs\cnRegsProdGroupsProfAcc.xaml.cs">
       <DependentUpon>cnRegsProdGroupsProfAcc.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Productos\ucDocViewsProd.xaml.cs">
+      <DependentUpon>ucDocViewsProd.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Stock\cnProductSto.xaml.cs">
       <DependentUpon>cnProductSto.xaml</DependentUpon>
     </Compile>
@@ -979,6 +982,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Productos\Regs\cnRegsProdGroupsProfAcc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\ucDocViewsProd.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

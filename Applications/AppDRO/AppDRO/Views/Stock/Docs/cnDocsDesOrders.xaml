@@ -91,7 +91,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel x:Name="stkViewI">
+            <ui:bcStackPanel x:Name="stkViewI">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -184,8 +184,8 @@
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewP" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewP" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -226,8 +226,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
-                    <ui:ucDocViews x:Name="DocViewP" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="3"/>
+                    <dro:ucDocViewsProd x:Name="DocViewP" Grid.Row="1"
+                         Margin="0,0,0,0" cntViewDef="3"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyRet" 
                         valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -237,8 +237,8 @@
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewL" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewL" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -285,8 +285,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
-                    <ui:ucDocViews x:Name="DocViewL" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="3"/>
+                    <dro:ucDocViewsProd x:Name="DocViewL" Grid.Row="1"
+                         Margin="0,0,0,0" cntViewDef="3"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyRet" 
                                 valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -296,8 +296,8 @@
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewR" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewN" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -390,8 +390,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <ui:ucDocViews x:Name="DocViewR" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewEdit="3"/>
+                    <dro:ucDocViewsProd x:Name="DocViewN" Grid.Row="1"
+                         Margin="0,0,0,0" cntViewDef="3"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRet" 
                                 valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -401,8 +401,8 @@
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewS" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewS" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -443,15 +443,15 @@
                             </cc:dgTemplateColumn>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
-                    <ui:ucDocViews x:Name="DocViewS" Grid.Row="1"
-                            Margin="0,0,0,0" cntViewEdit="3" 
+                    <dro:ucDocViewsProd x:Name="DocViewS" Grid.Row="1"
+                            Margin="0,0,0,0" cntViewDef="3" 
                            />
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="50" cntMargin="930,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
+            </ui:bcStackPanel>
         </Grid>
     </Grid>
 </ui:cnDocs>

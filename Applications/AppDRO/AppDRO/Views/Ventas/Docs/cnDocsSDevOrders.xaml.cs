@@ -79,26 +79,26 @@ namespace AppDRO
         {
             stkViewP.Visibility = Visibility.Visible;
             stkViewL.Visibility = Visibility.Hidden;
-            stkViewR.Visibility = Visibility.Hidden;
+            stkViewN.Visibility = Visibility.Hidden;
         }
         private void btnProdViewL_Click(object sender, RoutedEventArgs e)
         {
             stkViewP.Visibility = Visibility.Hidden;
             stkViewL.Visibility = Visibility.Visible;
-            stkViewR.Visibility = Visibility.Hidden;
+            stkViewN.Visibility = Visibility.Hidden;
         }
         private void btnProdViewR_Click(object sender, RoutedEventArgs e)
         {
             stkViewP.Visibility = Visibility.Hidden;
             stkViewL.Visibility = Visibility.Hidden;
-            stkViewR.Visibility = Visibility.Visible;
+            stkViewN.Visibility = Visibility.Visible;
         }
         public override void SetView(Wpf256.Forms.Action Action)
         {
             stkViewI.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Visible : Visibility.Hidden;
             stkViewL.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init ? Visibility.Hidden : Visibility.Visible;
             stkViewP.Visibility = Visibility.Hidden;
-            stkViewR.Visibility = Visibility.Hidden;
+            stkViewN.Visibility = Visibility.Hidden;
         }
         #endregion
 

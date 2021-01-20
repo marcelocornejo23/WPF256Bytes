@@ -403,16 +403,11 @@ namespace Wpf256
             {
                 cnChild.SetCtrEnabled(FormAction, ctrlsEnabled);
                 cnChild.SetView(FormAction);
-                ucBasViews uc = (ucBasViews)cnChild.FindName("DocViewP");
-                if (uc != null) uc.SetView(FormAction);
-                uc = (ucBasViews)cnChild.FindName("DocViewL");
-                if (uc != null) uc.SetView(FormAction);
-                uc = (ucBasViews)cnChild.FindName("DocViewR");
-                if (uc != null) uc.SetView(FormAction);
-                uc = (ucBasViews)cnChild.FindName("DocViewS");
-                if (uc != null) uc.SetView(FormAction);
-                uc = (ucBasViews)cnChild.FindName("DocViewD");
-                if (uc != null) uc.SetView(FormAction);
+                foreach (ucDocViewsBase uc in ControlsHelper.FindVisualChildren<ucDocViewsBase>(cnChild))
+                {
+                    if (uc.IsVisible)
+                        uc.SetView(FormAction);
+                }
             }
         }
         #endregion
@@ -489,7 +484,7 @@ namespace Wpf256
                                 _ItemIndex = _ItemCount - 1;
                                 Flag = cnChild.ItemDuplicate();
                                 string ValidDuplicate = cnChild.ValidDuplicate();
-                                if(!String.IsNullOrEmpty(ValidDuplicate))
+                                if (!String.IsNullOrEmpty(ValidDuplicate))
                                     Wpf256.CustomControls.TaskDialog.ShowWarning("CONTROL DE VALIDACION", ValidDuplicate);
                                 cnChild.SetEdition(true);
                                 SetCtrEnabled(cnChild.FormAction, true);

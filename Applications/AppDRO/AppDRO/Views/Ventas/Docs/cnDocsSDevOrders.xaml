@@ -154,7 +154,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel x:Name="stkViewI">
+            <ui:bcStackPanel x:Name="stkViewI">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -217,8 +217,8 @@
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewP" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewP" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -277,8 +277,8 @@
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewL" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewL" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -345,8 +345,8 @@
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewR" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewN" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -397,7 +397,7 @@
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
+            </ui:bcStackPanel>
         </Grid>
     </Grid>
 </ui:cnDocs>

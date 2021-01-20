@@ -1,0 +1,26 @@
+﻿<ui:ucDocViewsBase x:Class="AppDRO.ucDocViewsProd"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Button Grid.Row="1" Margin="0,0,0,0" x:Name="btnViewP"
+            Content="P" ToolTip="Vista Resumen por Productos"
+            Width="20" Height="20" Click="btnProdViewP_Click"
+            Style="{DynamicResource ButtonStyle}" 
+            HorizontalAlignment="Left"/>
+        <Button Grid.Row="1" Margin="22,0,0,0" x:Name="btnViewL"
+            Content="L" ToolTip="Vista Resumen Productos y Lotes"
+            Width="20" Height="20" Click="btnProdViewL_Click"
+            Style="{DynamicResource ButtonStyle}" 
+            HorizontalAlignment="Left"/>
+        <Button Grid.Row="1" Margin="44,0,0,0" x:Name="btnViewS"
+            Content="S" ToolTip="Vista de Series"
+            Width="20" Height="20" Click="btnProdViewS_Click"
+            Style="{DynamicResource ButtonStyle}" 
+            HorizontalAlignment="Left"/>
+    </Grid>
+</ui:ucDocViewsBase>

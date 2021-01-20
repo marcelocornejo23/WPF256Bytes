@@ -121,7 +121,7 @@
         </Grid>
 
         <Grid Grid.Row="2" Margin="0,0,0,5">
-            <StackPanel x:Name="stkViewL">
+            <ui:bcStackPanel x:Name="stkViewL">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -458,7 +458,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsPPrice x:Name="DocViewL" Grid.Row="1"
-                        Margin="0,5,0,0" cntViewEdit="0"/>
+                        Margin="0,5,0,0" cntViewDef="0"/>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="DocID" 
                         Key="Número:" cntIsGridQuery="true"
                         cntTabOrder="1" valBinding="True" 
@@ -477,8 +477,8 @@
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/> 
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewP" Visibility="Collapsed">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewP" Visibility="Collapsed">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -638,7 +638,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>                    
                     <dro:ucDocViewsPPrice x:Name="DocViewP" Grid.Row="1"
-                        Margin="0,5,0,0" cntViewEdit="1"/>
+                        Margin="0,5,0,0" cntViewDef="1"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotPre" 
                         valWidth="40" cntMargin="1383,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -652,7 +652,7 @@
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
+            </ui:bcStackPanel>
         </Grid>
 
         <Grid Grid.Row="3" Margin="10,0,10,5">

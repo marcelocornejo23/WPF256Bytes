@@ -269,7 +269,7 @@
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
             <Grid Grid.Column="1" Margin="10,0,0,0">
-                <StackPanel x:Name="stkViewR">
+                <ui:bcStackPanel x:Name="stkViewN">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -285,7 +285,7 @@
                             </cc:ceDataGrid.Resources>
                             <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
-                                        Header="Nº" Width="30" IsReadOnly="True" 
+                                        Header="RNº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                                 <cc:dgTemplateColumn Header="PRODUCTO" Width="223" IsReadOnly="False">
                                     <DataGridTemplateColumn.CellTemplate>
@@ -372,16 +372,16 @@
                                 </cc:dgTemplateColumn>
                             </DataGrid.Columns>
                         </cc:ceDataGrid>
-                        <ui:ucDocViews x:Name="DocViewR" 
+                        <dro:ucDocViewsProd x:Name="DocViewN" 
                             Grid.Row="1" Margin="0,0,0,0" 
-                            cntViewEdit="stkViewL" cntViewReg="stkViewR"/>                        
+                            cntViewDef="stkViewL" cntViewNew="stkViewN"/>                        
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRem" 
                             valWidth="55" cntMargin="633,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                     </Grid>
-                </StackPanel>
-                <StackPanel x:Name="stkViewP" Visibility="Hidden">
+                </ui:bcStackPanel>
+                <ui:bcStackPanel x:Name="stkViewP" Visibility="Hidden">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -392,7 +392,7 @@
                                 Style="{DynamicResource DataGridStyle}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
-                                    Header="Nº" Width="30"
+                                    Header="PNº" Width="30"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding ProductName}"
                                     Header="PRODUCTO" Width="200" 
@@ -433,9 +433,9 @@
                                     CellStyle="{StaticResource DataGridFlagStyle}"/>
                             </DataGrid.Columns>
                         </cc:ccDataGrid>
-                        <ui:ucDocViews x:Name="DocViewP" 
+                        <dro:ucDocViewsProd x:Name="DocViewP" 
                             Grid.Row="1" Margin="0,0,0,0" 
-                            cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
+                            cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SurQtyRem" 
                                 valWidth="50" cntMargin="483,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -453,8 +453,8 @@
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
                     </Grid>
-                </StackPanel>
-                <StackPanel x:Name="stkViewL" Visibility="Hidden">
+                </ui:bcStackPanel>
+                <ui:bcStackPanel x:Name="stkViewL" Visibility="Hidden">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -466,7 +466,7 @@
                                 Style="{DynamicResource DataGridEditErrorStyle}">
                                 <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
-                                        Header="Nº" Width="30" IsReadOnly="True" 
+                                        Header="LNº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                                 <cc:dgTemplateColumn Header="PRODUCTO" Width="225" IsReadOnly="False">
                                     <DataGridTemplateColumn.CellTemplate>
@@ -554,9 +554,9 @@
                                     CellStyle="{StaticResource DataGridFlagStyle}"/>
                             </DataGrid.Columns>
                             </cc:ceDataGrid>
-                            <ui:ucDocViews x:Name="DocViewL" 
+                            <dro:ucDocViewsProd x:Name="DocViewL" 
                                 Grid.Row="1" Margin="0,0,0,0" 
-                                cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
+                                cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRem" 
                                 valWidth="45" cntMargin="460,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
@@ -574,8 +574,8 @@
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
                         </Grid>
-                    </StackPanel>
-                <StackPanel x:Name="stkViewS" Visibility="Hidden">
+                </ui:bcStackPanel>
+                <ui:bcStackPanel x:Name="stkViewS" Visibility="Hidden">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -586,7 +586,7 @@
                                 Style="{DynamicResource DataGridStyle}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                                    Header="PRODUCTO" Width="184" IsReadOnly="True"
+                                    Header="SPRODUCTO" Width="184" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <DataGridTextColumn Header="A" Width="7"
                                     Binding="{Binding Flag0}" IsReadOnly="True"
@@ -612,9 +612,9 @@
                                     CellStyle="{StaticResource DataGridFlagStyle}"/>
                             </DataGrid.Columns>
                         </cc:ccDataGrid>
-                        <ui:ucDocViews x:Name="DocViewS" 
+                        <dro:ucDocViewsProd x:Name="DocViewS" 
                             Grid.Row="1" Margin="0,0,0,0" 
-                            cntViewEdit="stkViewL" cntViewReg="stkViewR"/>
+                            cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagAct" 
                             cntMargin="185,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagActStyle}"/>
@@ -626,7 +626,7 @@
                             cntMargin="681,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagSntStyle}"/>                        
                     </Grid>
-                </StackPanel>
+                </ui:bcStackPanel>
             </Grid>
         </Grid>
     </Grid>

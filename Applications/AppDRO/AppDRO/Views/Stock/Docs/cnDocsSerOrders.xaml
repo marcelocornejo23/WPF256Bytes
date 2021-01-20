@@ -103,7 +103,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel x:Name="stkViewS">
+            <ui:bcStackPanel x:Name="stkViewS">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -172,7 +172,7 @@
                             cntMargin="972,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagSntStyle}"/>
                 </Grid>
-            </StackPanel>
+            </ui:bcStackPanel>
         </Grid>
     </Grid>
 </ui:cnDocs>

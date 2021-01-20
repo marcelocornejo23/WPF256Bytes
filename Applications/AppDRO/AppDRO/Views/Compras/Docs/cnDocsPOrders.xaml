@@ -177,7 +177,7 @@
             </Grid>
         </Grid>
         <Grid Grid.Row="2" Margin="10,0,10,5">
-            <StackPanel x:Name="stkViewP">
+            <ui:bcStackPanel x:Name="stkViewN">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -336,8 +336,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <ui:ucDocViews x:Name="DocViewP" Grid.Row="1" 
-                        Visibility="Collapsed" cntViewEdit="stkViewL" cntViewReg="stkViewP"/>
+                    <ui:ucDocViewsBase x:Name="DocViewN" Grid.Row="1" 
+                        cntViewDef="stkViewD" cntViewNew="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -347,14 +347,14 @@
                         txtStringFormatDisabled="0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>
-            <StackPanel x:Name="stkViewL" Visibility="Hidden">
+            </ui:bcStackPanel>
+            <ui:bcStackPanel x:Name="stkViewD" Visibility="Hidden">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ceDataGrid x:Name="dtgDViewL" Grid.Row="0"
+                    <cc:ceDataGrid x:Name="dtgDViewD" Grid.Row="0"
                         Width="1200" Height="300"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS"
@@ -514,8 +514,8 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <ui:ucDocViews x:Name="DocViewL" Grid.Row="1" 
-                        Visibility="Collapsed" cntViewEdit="stkViewL" cntViewReg="stkViewP"/>
+                    <ui:ucDocViewsBase x:Name="DocViewD" Grid.Row="1" 
+                        cntViewDef="stkViewD" cntViewNew="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="927,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -533,7 +533,7 @@
                         txtStringFormatDisabled="0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
-            </StackPanel>            
+            </ui:bcStackPanel>            
         </Grid>
     </Grid>
 </ui:cnDocs>

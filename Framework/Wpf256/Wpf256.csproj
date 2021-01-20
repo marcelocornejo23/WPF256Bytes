@@ -221,10 +221,7 @@
       <DependentUpon>ucValidateUser.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Common\cnChildForm.cs" />
-    <Compile Include="UserControls\Docs\ucBasView.cs" />
-    <Compile Include="UserControls\Docs\ucDocViews.xaml.cs">
-      <DependentUpon>ucDocViews.xaml</DependentUpon>
-    </Compile>
+    <Compile Include="UserControls\Docs\ucDocViewBase.cs" />
     <Compile Include="UserControls\Common\cnINPC.cs" />
     <Compile Include="UserControls\Common\cnPopup.cs" />
     <Compile Include="UserControls\Common\ucPopStd.xaml.cs">
@@ -849,10 +846,6 @@
     <Page Include="ucValidateUser.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="UserControls\Docs\ucDocViews.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
     </Page>
     <Page Include="UserControls\Common\ucPopStd.xaml">
       <SubType>Designer</SubType>
