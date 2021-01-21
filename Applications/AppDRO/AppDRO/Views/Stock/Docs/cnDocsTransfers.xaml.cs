@@ -34,7 +34,6 @@ namespace AppDRO
             dtgDetail.ItemsSource = objDoc.Detail;
             dtgDViewP.ItemsSource = objDoc.Pgroup;
             dtgDViewL.ItemsSource = objDoc.Lgroup;
-            dtgDViewS.ItemsSource = objDoc.Series;
         }
 
         #region GetParameters
@@ -68,29 +67,6 @@ namespace AppDRO
                 catch (Exception exCmd)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-            }
-        }
-        //public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
-        //{
-        //    try
-        //    {
-        //        oSerial.Clear();
-        //        BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-        //        sBrl.GetSeries(oSerial, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
-        //    }
-        //    catch { }
-        //}
-        public override void ItemDetailView(string View)
-        {
-            if (View == "S")
-            {
-                if (objDoc.DocID != 0 & objDoc.Series.Count == 0)
-                {
-                    oSerial.Clear();
-                    BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                    sBrl.GetSeries(oSerial, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    objDoc.Series.AddRange(oSerial);
                 }
             }
         }

@@ -91,6 +91,7 @@ CREATE TABLE [sto].[DestructionsDetail](
 	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[Quantity] [int] NOT NULL,
+	[Item] [int] NOT NULL default(0),
 	[SNTInf] [bit] NOT NULL default(0),
 	[OrdID] [gen].[DocID] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,

@@ -49,7 +49,7 @@ namespace AppDRO
                                     Environment.NewLine + oEntities[0].LabelGS1;
                             else
                             {
-                                if (objParent.StockID != oEntities[0].StockID)
+                                if (StockProdID != oEntities[0].StockID)
                                 {
                                     ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK PERTENECE AL STOCK " : "ESTA SERIE PERTENECE AL STOCK " +
                                         oEntities[0].StockName + Environment.NewLine + oEntities[0].LabelGS1;

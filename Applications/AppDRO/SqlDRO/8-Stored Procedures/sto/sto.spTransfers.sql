@@ -87,10 +87,12 @@ Begin
 				Where DocID=@DocID and z.ProductID is null
 
 			Update [sto].[TransfersDetail]
-				Set Item=z.Item
+				Set Item=z.Item,Quantity=z.Quantity
 				From [sto].[TransfersDetail] y,
-				(Select DocID=@DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
-					x.SerialID,x.StockID,x.WarehID,x.Quantity
+				(Select DocID=@DocID,Item=x.Item,PackID=x.PackID,
+					ProductID=x.ProductID,BatchID=x.BatchID,
+					SerialID=x.SerialID,StockID=x.StockID,
+					WarehID=x.WarehID,Quantity=x.Quantity
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
 						SerialID int,StockID int,WarehID int,Quantity int) x) z
@@ -109,6 +111,11 @@ Begin
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
 						SerialID int,StockID int,WarehID int,Quantity int) x
+					Left Outer Join [sto].[TransfersDetail] y On @DocID=y.DocID
+						and x.PackID=y.PackID and x.ProductID=y.ProductID
+						and x.BatchID=y.BatchID and x.StockID=y.StockID
+						and x.WarehID=y.WarehID and x.SerialID=y.SerialID
+					Where y.ProductID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction

@@ -96,16 +96,52 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [sto].[DesOrdersDetail] 
-				Where DocID=@DocID
-			Insert Into [sto].[DesOrdersDetail]
-				(DocID,Item,PackID,ProductID,BatchID,WarehID,
-					SerialID,QtyRet,QtyDes)
-				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
-					x.WarehID,x.SerialID,x.QtyRet,x.QtyDes
+			Delete y From [sto].[DesOrdersDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int) z
+					On y.DocID=@DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+				Where DocID=@DocID and z.ProductID is null
+
+			Update [sto].[DesOrdersDetail]
+				Set Item=z.Item,QtyRet=z.QtyRet,QtyDes=z.QtyDes
+				From [sto].[DesOrdersDetail] y,
+				(Select DocID=@DocID,Item=x.Item,PackID=x.PackID,
+					ProductID=x.ProductID,BatchID=x.BatchID,
+					SerialID=x.SerialID,
+					StockID=x.StockID,WarehID=x.WarehID,
+					QtyRet=x.QtyRet,QtyDes=x.QtyDes
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
-						WarehID int,SerialID int,QtyRet int,QtyDes int) x
+						SerialID int,StockID int,WarehID int,
+						QtyRet int,QtyDes int) x) z
+				Where y.DocID=z.DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+
+			Insert Into [sto].[DesOrdersDetail]
+				(DocID,Item,PackID,ProductID,BatchID,StockID,WarehID,
+					SerialID,QtyRet,QtyDes)
+				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
+					x.StockID,x.WarehID,x.SerialID,x.QtyRet,x.QtyDes
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Item int,PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int,QtyRet int,QtyDes int) x
+					Left Outer Join [sto].[DesOrdersDetail] y On @DocID=y.DocID
+						and x.PackID=y.PackID and x.ProductID=y.ProductID
+						and x.BatchID=y.BatchID and x.StockID=y.StockID
+						and x.WarehID=y.WarehID and x.SerialID=y.SerialID
+					Where y.ProductID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -121,6 +157,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [sto].[uspAddDocsDesOrders]
 (

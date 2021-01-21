@@ -25,22 +25,22 @@ namespace Wpf256
             get { return (string)base.GetValue(cntViewNewProperty); }
             set { SetValue(cntViewNewProperty, value); }
         }
-        public static DependencyProperty cntViewUpdProperty =
-            DependencyProperty.Register("cntViewUpd", typeof(string), typeof(ucDocViewsBase), new UIPropertyMetadata(""));
-        public string cntViewUpd
-        {
-            get { return (string)base.GetValue(cntViewUpdProperty); }
-            set { SetValue(cntViewUpdProperty, value); }
-        }
+        //public static DependencyProperty cntViewUpdProperty =
+        //    DependencyProperty.Register("cntViewUpd", typeof(string), typeof(ucDocViewsBase), new UIPropertyMetadata(""));
+        //public string cntViewUpd
+        //{
+        //    get { return (string)base.GetValue(cntViewUpdProperty); }
+        //    set { SetValue(cntViewUpdProperty, value); }
+        //}
         #endregion
 
         #region SetView
         public void SetView(Forms.Action Action)
         {
-            if (String.IsNullOrEmpty(cntViewUpd))
-                cntViewUpd = cntViewDef;
+            //if (String.IsNullOrEmpty(cntViewUpd))
+            //    cntViewUpd = cntViewDef;
             if (String.IsNullOrEmpty(cntViewNew))
-                cntViewNew = cntViewUpd;
+                cntViewNew = cntViewDef;
             switch (Action)
             {
                 case Forms.Action.Init:
@@ -48,8 +48,8 @@ namespace Wpf256
                 case Forms.Action.Insert:
                     SetStkVisibility(Action, cntViewNew);
                     break;
-                case Forms.Action.Update:
-                    SetStkVisibility(Action, cntViewUpd);
+                //case Forms.Action.Update:
+                //    SetStkVisibility(Action, cntViewUpd);
                     break;
                 default:
                     SetStkVisibility(Action, cntViewDef);

@@ -73,6 +73,7 @@ CREATE TABLE [sto].[LossesDetail](
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[Quantity] [int] NOT NULL,
+	[Item] [int] NOT NULL default(0),
 	[SNTInf] [bit] NOT NULL default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.LossesDetail] PRIMARY KEY CLUSTERED 
