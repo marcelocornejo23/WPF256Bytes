@@ -33,9 +33,10 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <dro:ccCboStocks Grid.Row="0" x:Name="StockID" 
-                    Key="Stock:" cntTabOrder="1" valQueryWidth="100"
+                    Key="Stock:" cntTabOrder="3" 
                     valBinding="true" valWidth="200" 
-                    cntIsRequired="true" cntIsGridQuery="True"
+                    cntIsRequired="true" 
+                    cntIsGridQuery="True" valQueryWidth="100"
                     cntMargin="-35,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
@@ -50,13 +51,15 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
-                    Key="Fecha:" valBinding="True" cntIsGridQuery="True"
-                    cntTabOrder="5" cntIsRequired="True" 
+                    Key="Fecha:" valBinding="True" 
+                    cntIsGridQuery="True"
+                    cntTabOrder="1" cntIsRequired="True" 
                     cntMargin="20,0,0,0" lblWidth="40"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
-                    Key="Número:"  cntIsGridQuery="True"
-                    cntTabOrder="4" valBinding="True" 
+                    Key="Número:"  
+                    cntIsGridQuery="True"
+                    cntTabOrder="2" valBinding="True" 
                     cntMargin="325,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
@@ -204,7 +207,7 @@
                                     Header="Nº" Width="30"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="343" 
+                                    Header="PRODUCTO" Width="338" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Detail}"
                                     Header="PRESENTACION" Width="210"
@@ -343,7 +346,7 @@
                                 Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding ProdDesc}"
-                                    Header="PRODUCTO" Width="184" IsReadOnly="True"
+                                    Header="PRODUCTO" Width="185" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="A" Width="7"
                                     Binding="{Binding Flag0}" IsReadOnly="True"
@@ -373,7 +376,7 @@
                         Grid.Row="1" Margin="0,0,0,0" 
                         cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagAct" 
-                            cntMargin="185,0,0,0" valBinding="True"
+                            cntMargin="186,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagActStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="80" cntMargin="603,0,0,0" valBinding="True"

@@ -30,6 +30,7 @@ namespace BrlDRO
                     oEntity.DocCauseID = Bdl256.fnHelper.ConvertToInt32(dr["DocCauseID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);

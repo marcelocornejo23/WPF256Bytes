@@ -35,7 +35,7 @@
                 <dro:ccCboStocks Grid.Row="0" x:Name="StockID" 
                     Key="Stock:" cntTabOrder="1"
                     valBinding="true" valWidth="200" 
-                    cntIsRequired="true"
+                    cntIsRequired="true" cntIsGridQuery="True"
                     cntMargin="-50,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboWarehouses Grid.Row="1" x:Name="WarehID" 

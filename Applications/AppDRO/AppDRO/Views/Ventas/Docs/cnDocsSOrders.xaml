@@ -207,7 +207,7 @@
             </Grid>
         </Grid>
         <Grid Grid.Row="1" Margin="10,0,10,5">
-            <ui:bcStackPanel x:Name="stkViewP">
+            <ui:bcStackPanel x:Name="stkViewN">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -339,7 +339,7 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <ui:ucDocViewsBase x:Name="DocViewP" Grid.Row="1" 
+                    <ui:ucDocViewsBase x:Name="DocViewN" Grid.Row="1" 
                         cntViewDef="stkViewD" cntViewNew="stkViewN"/>                   
                     <cc:ccPopupExpander Grid.Row="1"
                         BarTitle="    D A T O S  A D I C I O N A L E S" 

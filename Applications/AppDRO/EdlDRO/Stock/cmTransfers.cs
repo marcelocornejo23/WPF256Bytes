@@ -21,12 +21,18 @@ namespace EdlDRO
             DocTyp = "TR";
         }
         private int _warehid;
+        private string _warehname;
         private int _doccauseid;
         private DateTime _docdate;
         public int WarehID
         {
             get { return _warehid; }
             set { _warehid = value; RaisePropertyChanged("WarehID"); }
+        }
+        public string WarehName
+        {
+            get { return _warehname; }
+            set { _warehname = value; RaisePropertyChanged("WarehName"); }
         }
         public int DocCauseID
         {

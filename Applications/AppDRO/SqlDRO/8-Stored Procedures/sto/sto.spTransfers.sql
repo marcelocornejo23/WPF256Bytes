@@ -1,30 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspUpdDocsTransfersDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspUpdDocsTransfersDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetDocsTransfersDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetDocsTransfersDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspAddDocsTransfers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspAddDocsTransfers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspUpdDocsTransfers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspUpdDocsTransfers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspDelDocsTransfers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspDelDocsTransfers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspActDocsTransfers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspActDocsTransfers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspGetDocsTransfers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspGetDocsTransfers]
-GO
-
-Create Or Alter Procedure [sto].[uspGetDocsTransfersDetail]
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+﻿Create Or Alter Procedure [sto].[uspGetDocsTransfersDetail]
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -96,16 +73,42 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [sto].[TransfersDetail] 
-				Where DocID=@DocID
-			Insert Into [sto].[TransfersDetail]
-				(DocID,Item,PackID,ProductID,BatchID,WarehID,
-					SerialID,Quantity)
-				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
-					x.WarehID,x.SerialID,x.Quantity
+			Delete y From [sto].[TransfersDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int) z
+					On y.DocID=@DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+				Where DocID=@DocID and z.ProductID is null
+
+			Update [sto].[TransfersDetail]
+				Set Item=z.Item
+				From [sto].[TransfersDetail] y,
+				(Select DocID=@DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
+					x.SerialID,x.StockID,x.WarehID,x.Quantity
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
-						WarehID int,SerialID int,Quantity int) x
+						SerialID int,StockID int,WarehID int,Quantity int) x) z
+				Where y.DocID=z.DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+
+			Insert Into [sto].[TransfersDetail]
+				(DocID,Item,PackID,ProductID,BatchID,SerialID,StockID,WarehID,Quantity)
+				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
+					x.SerialID,x.StockID,x.WarehID,x.Quantity
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Item int,PackID int,ProductID int,BatchID int,
+						SerialID int,StockID int,WarehID int,Quantity int) x
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -215,10 +218,10 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [sto].[uspDelDocsTransfers] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
-	)
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -247,9 +250,9 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [sto].[uspGetDocsTransfers] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
