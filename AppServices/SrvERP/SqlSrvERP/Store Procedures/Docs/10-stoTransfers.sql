@@ -16,8 +16,8 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[sto].[Transfers] On
 			Insert Into [256DRO].[sto].[Transfers]
-				(DocID,StockID,DocDate,DocCauseID,WarehID,Note,CreUser,CreDate)
-				Select DocID=a.DocNo,a.StockID2,a.DocDate,DocCauseID=0,
+				(DocID,StockID,StockProdID,DocDate,DocCauseID,WarehID,Note,CreUser,CreDate)
+				Select DocID=a.DocNo,a.StockID2,a.StockID1,a.DocDate,DocCauseID=0,
 					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID2),
 					a.Note,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Products].[StockTransf] a
