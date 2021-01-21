@@ -48,6 +48,7 @@ namespace AppDRO
                 EdlDRO.cmDocTransfers def = new EdlDRO.cmDocTransfers();
                 Edl256.InpcHelper.ResetProperties(def);
                 def.StockID = 1;
+                def.StockProdID = 1;
                 def.DocDate = DateTime.Now;
                 _oNewContext = def;
             }

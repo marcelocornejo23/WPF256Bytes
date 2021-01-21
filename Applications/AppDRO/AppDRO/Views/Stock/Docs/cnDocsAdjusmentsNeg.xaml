@@ -291,7 +291,7 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsProd x:Name="DocViewU" 
                         Grid.Row="1" Margin="0,0,0,0" 
-                        cntViewDef="stkViewL" cntViewNew="stkViewN" cntViewUpd="stkViewU"/>/>
+                        cntViewDef="stkViewL" cntViewNew="stkViewN" cntViewUpd="stkViewU"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyNeg" 
                                 valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               

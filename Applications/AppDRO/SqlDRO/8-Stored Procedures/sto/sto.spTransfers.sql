@@ -143,11 +143,11 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sto].[Transfers]
-				(StockID,WarehID,DocDate,DocCauseID,Note,CreUser)
-				Select StockID,WarehID,DocDate,DocCauseID,Note,@UserLog
+				(StockID,WarehID,DocDate,DocCauseID,StockProdID,Note,CreUser)
+				Select StockID,WarehID,DocDate,DocCauseID,StockProdID,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,WarehID int,DocCauseID int,
-						DocDate smalldatetime,Note varchar(250))		
+						StockProdID int,DocDate smalldatetime,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -190,12 +190,12 @@ Begin
 			Update [sto].[Transfers]
 				Set StockID=x.StockID,WarehID=x.WarehID,
 					DocDate=x.DocDate,DocCauseID=x.DocCauseID,
-					StdID=x.StdID,Note=x.Note,
+					StockProdID=x.StockProdID,StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sto].[Transfers] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,StockID int,WarehID int,DocCauseID int,
-						DocDate smalldatetime,Note varchar(250),StdID char(1))  x
+						StockProdID int,DocDate smalldatetime,Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

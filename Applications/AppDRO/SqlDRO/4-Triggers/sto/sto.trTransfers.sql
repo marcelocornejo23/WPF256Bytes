@@ -47,7 +47,7 @@ Begin
 				Left Outer Join [sto].[Transfers] a On i.DocID=a.DocID
 				Where i.PackID=0
 			Union
-			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
+			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
 				b.SerialID,i.PackID,a.CreDate,c.UnitItem*-1
 				From Inserted i
 				Left Outer Join [sto].[Transfers] a On i.DocID=a.DocID

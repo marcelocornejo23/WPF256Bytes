@@ -2,7 +2,8 @@
 As
 	Select a.docid,a.doctyp,a.docdate,a.stockid,a.WarehID,a.note,
 		StockName=isnull(b.name,''),WarehName=isnull(c.name,''),
-		a.doccauseid,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
+		a.stockprodid,a.doccauseid,
+		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [sto].[Transfers] a
 		Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID

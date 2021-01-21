@@ -26,6 +26,7 @@ namespace BrlDRO
                     EdlDRO.cmTransfers oEntity = new EdlDRO.cmTransfers();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.StockProdID = Bdl256.fnHelper.ConvertToInt32(dr["StockProdID"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DocCauseID = Bdl256.fnHelper.ConvertToInt32(dr["DocCauseID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
@@ -70,6 +71,7 @@ namespace BrlDRO
                     EdlDRO.dgTransfersDetail oEntity = new EdlDRO.dgTransfersDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oEntity.StockName = dr["StockName"].ToString().Trim();
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.LabelPack = dr["LabelPack"].ToString().Trim();

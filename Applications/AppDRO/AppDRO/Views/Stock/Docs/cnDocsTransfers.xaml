@@ -65,6 +65,12 @@
                     cntIsRequired="True" 
                     cntMargin="-40,0,0,0" lblWidth="100"
                     Style="{DynamicResource wpfDateStyle}"/>
+                <dro:ccCboStocks Grid.Row="0" x:Name="StockProdID" 
+                    Key="Stock Productos:" lblWidth="80"
+                    valBinding="true" valWidth="120" 
+                    cntIsRequired="true" 
+                    cntMargin="140,0,0,0" 
+                    Style="{DynamicResource LbvComboBoxStyle}"/>                
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" cntIsGridQuery="True"
                     cntTabOrder="2" valBinding="True" 

@@ -24,6 +24,12 @@ namespace EdlDRO
         private string _warehname;
         private int _doccauseid;
         private DateTime _docdate;
+        private int _stockprodid;
+        public int StockProdID
+        {
+            get { return _stockprodid; }
+            set { _stockprodid = value; RaisePropertyChanged("StockProdID"); }
+        }
         public int WarehID
         {
             get { return _warehid; }

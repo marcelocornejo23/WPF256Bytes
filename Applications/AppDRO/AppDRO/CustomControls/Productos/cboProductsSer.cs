@@ -31,7 +31,13 @@ namespace AppDRO
             {
                 int SearchSource = 0;
                 EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
-                List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, objParent.StockID, Wpf256.bcApplication._UserLog);
+                int StockProdID = objParent.StockID;
+                if(objParent.DocTyp=="TR")
+                {
+                    EdlDRO.cmDocTransfers objDoc = (EdlDRO.cmDocTransfers)ucParent._oEntContext;
+                    StockProdID = objDoc.StockProdID;
+                }
+                List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, StockProdID, Wpf256.bcApplication._UserLog);
                 if ((dgParent._Action == Wpf256.Forms.Action.Insert || dgParent._Action == Wpf256.Forms.Action.Update) & !SearchByID)
                 {
                     if (oEntities.Count == 1)
@@ -183,92 +189,4 @@ namespace AppDRO
         }
         #endregion
     }
-
-    //DocsSerOrders
-    //public class dgCboProductsSerxx : Wpf256.CustomControls.dgComboMul
-    //{
-
-    //    #region GetList
-    //    public override void GetList()
-    //    {
-    //        BrlDRO.brProductsSer oBrl = new BrlDRO.brProductsSer();
-    //        try
-    //        {
-    //            int SearchSource = 0;
-    //            EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
-    //            List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, objParent.StockID, Wpf256.bcApplication._UserLog);
-    //            if (ValidMsg == "")
-    //            {
-    //                var SortedList = oEntities.OrderBy(x => x.ProductName).ToList();
-    //                foreach (EdlDRO.dgProdSerDetail oEntity in SortedList)
-    //                {
-    //                    _oItems.Add(new Edl256.edComboBox()
-    //                    {
-    //                        IdInt = oEntity.ProductID,
-    //                        IdStr = oEntity.ProductID.ToString(),
-    //                        Name = oEntity.ProductName.ToString(),
-    //                        Active = oEntity.Active,
-    //                        ValStr0 = oEntity.ProductID.ToString(),
-    //                        ValStr1 = oEntity.ProductName.ToString(),
-    //                        ValStr2 = oEntity.Detail.ToString(),
-    //                        ValStr3 = oEntity.Batch.ToString(),
-    //                        ValStr4 = Wpf256.BaseHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
-    //                        ValStr5 = oEntity.BarCode.ToString(),
-    //                        ValStr6 = oEntity.Troquel.ToString(),
-    //                        ValStr7 = oEntity.Gtin.ToString(),
-    //                        ValStr8 = oEntity.StockName.ToString(),
-    //                        ValStr9 = oEntity.WarehName.ToString(),
-    //                        ValStrc = oEntity.TraceCode.ToString(),
-    //                        ValStrd = oEntity.LabelCode.ToString(),
-    //                        ValStre = oEntity.LabelPack.ToString(),
-    //                        ValStrf = oEntity.LabelGS1.ToString(),
-    //                        ValInt0 = oEntity.PackID,
-    //                        ValInt1 = oEntity.SerialID,
-    //                        ValInt2 = oEntity.BatchID,
-    //                        ValInt3 = oEntity.SerieLength,
-    //                        ValInt4 = oEntity.StockID,
-    //                        ValInt5 = oEntity.WarehID,
-    //                        ValInt6 = oEntity.UnitItem,
-    //                        ValInt9 = oEntity.QtyDisp,
-    //                        ValLog0 = oEntity.SNTInf,
-    //                        ValLog1 = oEntity.Serialized,
-    //                        ValLog2 = oEntity.Labelled,
-    //                        ValDte0 = oEntity.VtoDate
-    //                    });
-    //                }
-    //            }
-    //        }
-    //        catch (Exception exCmd)
-    //        {
-    //            Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-    //        }
-    //        finally
-    //        {
-    //            oBrl = null;
-    //        }
-    //    }
-    //    #endregion
-
-    //    #region ValueChanged
-    //    public override void ValueChanged()
-    //    {
-    //        EdlDRO.dgDocSerie obj = (EdlDRO.dgDocSerie)dgParent.Items[dgParent.SelectedIndex];
-    //        obj.ProductID = (int)oEntity.IdInt;
-    //        obj.ProductName = oEntity.ValStr1;
-    //        obj.Detail = oEntity.ValStr2;
-    //        obj.Gtin = oEntity.ValStr7;
-    //        obj.WarehName = oEntity.ValStr9;
-    //        obj.TraceCode = oEntity.ValStrc;
-    //        obj.LabelCode = oEntity.ValStrd;
-    //        obj.PackID = oEntity.ValInt0;
-    //        obj.SerialID = oEntity.ValInt1;
-    //        obj.SerieLength = oEntity.ValInt3;
-    //        obj.WarehID = oEntity.ValInt5;
-    //        obj.SNTInf = oEntity.ValLog0;
-    //        obj.Batch = oEntity.ValStr3;
-    //        obj.BatchID = oEntity.ValInt2;
-    //        obj.VtoDate = oEntity.ValDte0;
-    //    }
-    //    #endregion
-    //}
 }

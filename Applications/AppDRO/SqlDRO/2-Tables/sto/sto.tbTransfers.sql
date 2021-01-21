@@ -38,6 +38,7 @@ CREATE TABLE [sto].[Transfers](
 	[StockID] [sto].[StockID] NOT NULL,
 	[WarehID] [sto].[WarehID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
+	[StockProdID] [sto].[StockID] NOT NULL,
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],
