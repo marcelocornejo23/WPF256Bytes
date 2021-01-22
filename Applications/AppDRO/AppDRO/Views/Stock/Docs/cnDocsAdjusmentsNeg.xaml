@@ -315,7 +315,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewS" Grid.Row="0"
-                        Width="1000" Height="300" 
+                        Width="1000" Height="300" CanUserResizeColumns="True"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
@@ -340,9 +340,9 @@
                                 Header="PRESENTACION" Width="165" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                Header="CODIGO DE BARRAS / SERIE" Width="205" IsReadOnly="True"
+                                Header="CODIGO DE BARRAS / SERIE" Width="235" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgTemplateColumn Header="LOTE" Width="130" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="LOTE" Width="120" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Batch}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -359,7 +359,7 @@
                             <DataGridTextColumn Binding="{Binding ExpDate}"
                                 Header="VTO" Width="40" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="DEPOSITO" Width="100" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="DEPOSITO" Width="80" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding WarehName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>

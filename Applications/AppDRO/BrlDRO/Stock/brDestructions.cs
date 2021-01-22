@@ -111,6 +111,7 @@ namespace BrlDRO
                     oEntity.QtyDisp = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                    oEntity.TransNum = Bdl256.fnHelper.ConvertToInt64(dr["TransNum"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item));

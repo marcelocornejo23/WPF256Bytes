@@ -94,7 +94,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="1000" Height="300"
+                        Width="1000" Height="300" CanUserResizeColumns="True"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         DataGridCellValid="dtgDetail_DataGridCellValid"  
                         DataGridColumnEdit="dtgDetail_DataGridColumnEdit"                                   

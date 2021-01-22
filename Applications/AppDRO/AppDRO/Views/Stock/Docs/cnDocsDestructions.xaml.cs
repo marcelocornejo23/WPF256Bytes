@@ -31,9 +31,9 @@ namespace AppDRO
             InitializeComponent();
             EdlDRO.cmDocDestruction obj = (EdlDRO.cmDocDestruction)_oEntContext;
             dtgDetail.ItemsSource = obj.Detail;
+            dtgDViewS.ItemsSource = obj.Detail;
             dtgDViewP.ItemsSource = obj.Pgroup;
             dtgDViewL.ItemsSource = obj.Lgroup;
-            dtgDViewS.ItemsSource = obj.Series;
         }
 
         #region GetParameters
@@ -67,28 +67,6 @@ namespace AppDRO
                 catch (Exception exCmd)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-            }
-        }
-        public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
-        {
-            EdlDRO.cmDocDestruction obj = (EdlDRO.cmDocDestruction)_oEntContext;
-            try
-            {
-                oSerial.Clear();
-                BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                sBrl.GetSeries(oSerial, obj.DocTyp, obj.DocID, Wpf256.bcApplication._UserLog);
-            }
-            catch { }
-        }
-        public override void ItemDetailView(string View)
-        {
-            EdlDRO.cmDocDestruction obj = (EdlDRO.cmDocDestruction)_oEntContext;
-            if (View == "S")
-            {
-                if (obj.DocID != 0 & obj.Series.Count == 0)
-                {
-                    obj.Series.AddRange(oSerial);
                 }
             }
         }

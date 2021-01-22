@@ -13,7 +13,8 @@ Begin
 			Detail=isnull(c.detail,''),BarCode=isnull(c.BarCode,''),
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',SerieLength=0,
-			UnitItem=0,a.Quantity,a.SNTInf
+			UnitItem=0,a.Quantity,a.SNTInf,
+			TransNum=0
 			From [sto].[DestructionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
@@ -27,11 +28,14 @@ Begin
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
-			c.UnitItem,a.Quantity,a.SNTInf
+			c.UnitItem,a.Quantity,a.SNTInf,
+			TransNum=isnull(z.TransNum,0)
 			From [sto].[DestructionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
+			Left Outer Join [sto].[Transactions] z On z.Doc='DE'
+				and a.DocID=z.DocID and a.SerialID=z.SerialID
 			Where a.DocID=@DocID and a.SerialID<>0
 		Union
 		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
@@ -40,11 +44,14 @@ Begin
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,TraceCode='',LabelCode='',SerieLength=0,
-			UnitItem=UnitPack,a.Quantity,a.SNTInf
+			UnitItem=UnitPack,a.Quantity,a.SNTInf,
+			TransNum=isnull(z.TransNum,0)
 			From [sto].[DestructionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[vProdPacks] c On a.PackID=c.PackID
 			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
+			Left Outer Join [sto].[Transactions] z On z.Doc='DE'
+				and a.DocID=z.DocID and a.SerialID=z.SerialID
 			Where a.DocID=@DocID and a.PackID<>0
 		Set @Flag=@@Rowcount
 	End Try

@@ -31,9 +31,9 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.cmDocDesOrders)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDViewS.ItemsSource = objDoc.Detail;
             dtgDViewP.ItemsSource = objDoc.Pgroup;
             dtgDViewL.ItemsSource = objDoc.Lgroup;
-            dtgDViewS.ItemsSource = objDoc.Detail;
         }
 
         #region GetParameters

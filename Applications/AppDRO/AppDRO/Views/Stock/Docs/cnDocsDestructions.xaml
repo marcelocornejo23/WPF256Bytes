@@ -351,6 +351,7 @@
                     </Grid.RowDefinitions>
                     <cc:ccDataGrid x:Name="dtgDViewS" Grid.Row="0"
                         Width="1000" Height="300" IsReadOnly="True"
+                        CanUserResizeColumns="True"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding ProductName}"
@@ -397,7 +398,7 @@
                     <dro:ucDocViewsProd x:Name="DocViewS" 
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS" cntViewNew="stkViewN" cntViewUpd="stkViewN"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQuantity" 
                             valWidth="50" cntMargin="923,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>

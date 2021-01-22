@@ -111,6 +111,7 @@
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewS" Grid.Row="0"
                         Width="1000" Height="300" 
+                        CanUserResizeColumns="True"                                   
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="PRODUCTO" Width="200" IsReadOnly="False">

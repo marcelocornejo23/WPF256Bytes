@@ -177,10 +177,10 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sto].[AdjustmentsNeg]
-				(StockID,WarehID,DocDate,DocCauseID,Note,CreUser)
-				Select StockID,WarehID,DocDate,DocCauseID,Note,@UserLog
+				(StockID,DocDate,DocCauseID,Note,CreUser)
+				Select StockID,DocDate,DocCauseID,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (StockID int,WarehID int,DocCauseID int,
+					With (StockID int,DocCauseID int,
 						DocDate smalldatetime,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
@@ -222,13 +222,13 @@ Begin
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
 			Update [sto].[AdjustmentsNeg]
-				Set StockID=x.StockID,WarehID=x.WarehID,
+				Set StockID=x.StockID,
 					DocDate=x.DocDate,DocCauseID=x.DocCauseID,
 					StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sto].[AdjustmentsNeg] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,StockID int,WarehID int,DocCauseID int,
+					With (DocID int,StockID int,DocCauseID int,
 						DocDate smalldatetime,Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount

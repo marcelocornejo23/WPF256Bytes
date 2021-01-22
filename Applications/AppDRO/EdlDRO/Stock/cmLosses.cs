@@ -102,7 +102,6 @@ namespace EdlDRO
             Detail.CollectionChanged += Detail_CollectionChanged;
             Pgroup.CollectionChanged += Pgroup_CollectionChanged;
             Lgroup.CollectionChanged += Lgroup_CollectionChanged;
-            Series.CollectionChanged += Series_CollectionChanged;
         }
 
         #region Detail
@@ -176,49 +175,12 @@ namespace EdlDRO
         }
         #endregion
 
-        #region Series
-        public Edl256.FullObservableCollection<dgDocSerie> Series = new Edl256.FullObservableCollection<dgDocSerie>();
-        private void Series_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SubQtySer");
-            RaisePropertyChanged("FlagSnt");
-        }
-        public int SubQtySer
-        {
-            get { return Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
-        }
-        public string FlagSnt
-        {
-            get
-            {
-                string retval = "";
-                int totser = Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum();
-                int totinf = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.SNTInf).Select(x => x.Quantity).Sum();
-                int tottra = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.TransNum > 0).Select(x => x.Quantity).Sum();
-                if (totser > 0)
-                {
-                    if (totinf == 0)
-                        retval = "l";
-                    else
-                    {
-                        if (tottra == 0)
-                            retval = "r";
-                        else
-                            retval = totinf > tottra ? "y" : "g";
-                    }
-                }
-                return retval;
-            }
-        }
-        #endregion
-
         #region ResetList
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
             if (Pgroup != null) Pgroup.Clear();
             if (Lgroup != null) Lgroup.Clear();
-            if (Series != null) Series.Clear();
         }
         #endregion
 
