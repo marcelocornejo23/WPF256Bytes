@@ -394,8 +394,9 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
-                    <dro:ucDocViewsProd x:Name="DocViewS" Grid.Row="1"
-                         Margin="0,0,0,0" cntViewDef="3"/>
+                    <dro:ucDocViewsProd x:Name="DocViewS" 
+                         Grid.Row="1" Margin="0,0,0,0" 
+                         cntViewDef="stkViewS" cntViewNew="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRet" 
                                 valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               

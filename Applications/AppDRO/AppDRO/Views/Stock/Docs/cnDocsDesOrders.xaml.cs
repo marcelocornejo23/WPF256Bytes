@@ -144,6 +144,10 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
     }
 }
 

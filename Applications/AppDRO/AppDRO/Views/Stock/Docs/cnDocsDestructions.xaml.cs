@@ -31,7 +31,6 @@ namespace AppDRO
             InitializeComponent();
             EdlDRO.cmDocDestruction obj = (EdlDRO.cmDocDestruction)_oEntContext;
             dtgDetail.ItemsSource = obj.Detail;
-            dtgDViewS.ItemsSource = obj.Detail;
             dtgDViewP.ItemsSource = obj.Pgroup;
             dtgDViewL.ItemsSource = obj.Lgroup;
         }

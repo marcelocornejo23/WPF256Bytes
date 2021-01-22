@@ -60,7 +60,7 @@ namespace EdlDRO
             set
             {
                 _qtyret = value;
-                RaisePropertyChanged("QtyNeg");
+                RaisePropertyChanged("QtyRet");
                 RaisePropertyChanged("QtyFal");
             }
         }
