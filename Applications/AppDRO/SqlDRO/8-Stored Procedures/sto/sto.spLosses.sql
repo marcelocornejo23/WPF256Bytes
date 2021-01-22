@@ -96,16 +96,56 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [sto].[LossesDetail] 
-				Where DocID=@DocID
-			Insert Into [sto].[LossesDetail]
-				(DocID,Item,PackID,ProductID,BatchID,WarehID,
-					SerialID,Quantity,SNTInf)
-				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
-					x.WarehID,x.SerialID,x.Quantity,x.SNTInf
+			Delete y From [sto].[LossesDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int) z
+					On y.DocID=@DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+				Where DocID=@DocID and z.ProductID is null
+
+			Update [sto].[LossesDetail]
+				Set Item=z.Item,Quantity=z.Quantity,
+					SNTInf=z.SNTInf
+				From [sto].[LossesDetail] y,
+				(Select DocID=@DocID,Item=x.Item,PackID=x.PackID,
+					ProductID=x.ProductID,BatchID=x.BatchID,
+					SerialID=x.SerialID,
+					StockID=x.StockID,WarehID=x.WarehID,
+					Quantity=x.Quantity,
+					SNTInf=x.SNTInf
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
-						WarehID int,SerialID int,Quantity int,SNTInf bit) x
+						SerialID int,StockID int,WarehID int,
+						Quantity int,SNTInf bit) x) z
+				Where y.DocID=z.DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+
+			Insert Into [sto].[LossesDetail]
+				(DocID,Item,PackID,ProductID,BatchID,StockID,WarehID,
+					SerialID,Quantity,SNTInf)
+				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
+					x.StockID,x.WarehID,x.SerialID,x.Quantity,
+					X.SNTInf
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Item int,PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int,
+						Quantity int,SNTInf bit) x
+					Left Outer Join [sto].[LossesDetail] y On @DocID=y.DocID
+						and x.PackID=y.PackID and x.ProductID=y.ProductID
+						and x.BatchID=y.BatchID and x.StockID=y.StockID
+						and x.WarehID=y.WarehID and x.SerialID=y.SerialID
+					Where y.ProductID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
