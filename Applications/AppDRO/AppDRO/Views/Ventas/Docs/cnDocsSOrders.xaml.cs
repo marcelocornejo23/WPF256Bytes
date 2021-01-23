@@ -82,6 +82,10 @@ namespace AppDRO
             else
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
+                if(String.IsNullOrEmpty(objDoc.StdID))
+                {
+                    UpdateTaxes();
+                }
             }
         }
         #endregion

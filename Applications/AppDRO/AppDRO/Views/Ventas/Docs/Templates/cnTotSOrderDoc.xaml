@@ -12,7 +12,7 @@
         <cc:ccLblTextBlock Grid.Row="0" x:Name="Amount" 
             valBinding="True" valWidth="100"
             Key="TOTAL PEDIDO" cntMargin="0,0,0,0"
-            lblWidth="90" lblBackground="White" 
+            lblWidth="140" lblBackground="White" 
             txtStringFormatDisabled="0.00;;#" valFontSize="12"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
     </Grid>

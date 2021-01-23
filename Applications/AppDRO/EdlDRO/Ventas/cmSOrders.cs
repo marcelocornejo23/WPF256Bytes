@@ -480,7 +480,6 @@ namespace EdlDRO.Ventas
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
         }
-
         private void SetColdType()
         {
             int CTempNat = Detail.Where(x => x.ProductID != 0 & x.CTempID == 0).Select(x => x.QtyOrd).Sum();
@@ -498,7 +497,7 @@ namespace EdlDRO.Ventas
                 IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
             else IvaTasas = 0;
             AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.TotOrd - Math.Round(x.TotOrd * DiscountG / 100, 2)).Sum();
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            if (Edl256.Helper.ConvertToBool(InEdition) || String.IsNullOrEmpty(StdID))
             {
                 List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
                 if (Taxes != null)
