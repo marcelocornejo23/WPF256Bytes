@@ -238,11 +238,11 @@
                     <dro:ucDocViewsProd x:Name="DocViewP" 
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS" cntViewNew="stkViewN"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyNeg" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyNeg" 
                         valWidth="55" cntMargin="865,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyPos" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyPos" 
                         valWidth="55" cntMargin="920,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>

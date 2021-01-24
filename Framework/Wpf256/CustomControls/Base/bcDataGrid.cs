@@ -665,6 +665,7 @@ namespace Wpf256.CustomControls
         {
             if (!IsReadOnly)
             {
+                RowHeaderWidth = 15; //es necesario en cacos como sdispachtnotes en las vistas que inicialmente estan hidden
                 PreviewKeyDown += OnPreviewKeyDown;
                 BeginningEdit += OnBeginningEdit;
                 CellEditEnding += OnCellEditEnding;

@@ -256,11 +256,11 @@
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ccDataGrid>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyInv" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyInv" 
                         valWidth="50" cntMargin="570,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtySer" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtySer" 
                         valWidth="50" cntMargin="620,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>

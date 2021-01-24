@@ -257,7 +257,7 @@ namespace EdlDRO
             }
         }
 
-        public string Flag0
+        public string FlagAct
         {
             get { return Active ? "white" : "lightgray"; }
         }
@@ -266,7 +266,7 @@ namespace EdlDRO
             get { return _transnum; }
             set { _transnum = value; RaisePropertyChanged("TransNum"); }
         }
-        public string Flag
+        public string FlagSnt
         {
             get
             {

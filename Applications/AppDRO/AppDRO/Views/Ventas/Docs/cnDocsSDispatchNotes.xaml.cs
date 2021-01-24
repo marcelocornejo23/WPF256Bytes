@@ -57,6 +57,10 @@ namespace AppDRO
             bool SelItem = false;
             FacTipoID.UpdList(objDoc.CustomerID, true, SelItem);
             AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
+            if (String.IsNullOrEmpty(objDoc.StdID))
+            {
+                UpdateTaxes();
+            }
         }
         #endregion
 
@@ -122,6 +126,22 @@ namespace AppDRO
             {
                 objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
+        }
+        #endregion
+
+        #region UpdateTaxes
+        private void UpdateTaxes()
+        {
+            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, Wpf256.bcApplication._UserLog);
+            for (int i = 0; i < _Taxes.Count; i++)
+            {
+                if (_Taxes[i].TaxTypeID == 3)
+                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+            }
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+            objDoc.IvaTaxID = par.IvaTaxIDSal;
+            objDoc.Taxes = _Taxes;
         }
         #endregion
 

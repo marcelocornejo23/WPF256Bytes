@@ -250,19 +250,19 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgInventoriesDetail> Pgroup = new Edl256.FullObservableCollection<dgInventoriesDetail>();
         private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SurQtyInv");
-            RaisePropertyChanged("SurQtySer");
-            RaisePropertyChanged("SurQtyFal");
+            RaisePropertyChanged("SupQtyInv");
+            RaisePropertyChanged("SupQtySer");
+            RaisePropertyChanged("SupQtyFal");
         }
-        public int SurQtyInv
+        public int SupQtyInv
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyInv).Sum(); }
         }
-        public int SurQtySer
+        public int SupQtySer
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
         }
-        public int SurQtyFal
+        public int SupQtyFal
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
         }

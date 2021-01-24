@@ -204,11 +204,14 @@ namespace EdlDRO.Ventas
         public cmDocDispatchNote()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
+            Pgroup.CollectionChanged += Pgroup_CollectionChanged;
+            Lgroup.CollectionChanged += Lgroup_CollectionChanged;
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQuantity");
             RaisePropertyChanged("SumTotal");
+            RaisePropertyChanged("SuMQuantity");
             if (!IsGenByCode)
             {
                 GetTotal();
@@ -268,6 +271,8 @@ namespace EdlDRO.Ventas
                             VtoDate = y.First().VtoDate,
                             Quantity = y.Sum(z => z.Quantity)
                         }).ToList());
+
+
                 if (Detail.Count > 0 && Detail[0].Item == 0)
                 {
                     for (int i = 0; i < Lgroup.Count; i++)
@@ -314,6 +319,10 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region SubTotales
+        public int SuMQuantity
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
+        }
         public int SumQuantity
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
@@ -333,7 +342,7 @@ namespace EdlDRO.Ventas
                 IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
             else IvaTasas = 0;
             AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            if (Edl256.Helper.ConvertToBool(InEdition) || String.IsNullOrEmpty(StdID))
             {
                 List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
                 if (Taxes != null)

@@ -222,7 +222,7 @@
                     </cc:ccDataGrid>
                     <dro:ucDocViewsProd x:Name="DocViewP" Grid.Row="1"
                          Margin="0,0,0,0" cntViewDef="stkViewS"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQuantity" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQuantity" 
                         valWidth="60" cntMargin="920,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>

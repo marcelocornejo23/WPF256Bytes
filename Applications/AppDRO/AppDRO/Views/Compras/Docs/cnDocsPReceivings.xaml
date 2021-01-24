@@ -436,19 +436,19 @@
                         <dro:ucDocViewsProd x:Name="DocViewP" 
                             Grid.Row="1" Margin="0,0,0,0" 
                             cntViewDef="stkViewL" cntViewNew="stkViewN"/>
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SurQtyRem" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupQtyRem" 
                                 valWidth="50" cntMargin="483,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SurQtyIng" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupQtyIng" 
                                 valWidth="50" cntMargin="533,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtyDev" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyDev" 
                                 valWidth="50" cntMargin="583,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SurQtySer" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtySer" 
                                 valWidth="50" cntMargin="633,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
@@ -590,8 +590,8 @@
                                     Header="PRODUCTO" Width="184" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <DataGridTextColumn Header="A" Width="7"
-                                    Binding="{Binding Flag0}" IsReadOnly="True"
-                                    CellStyle="{DynamicResource DataGridFlag0Style}"/>
+                                    Binding="{Binding FlagAct}" IsReadOnly="True"
+                                    CellStyle="{DynamicResource DataGridFlagActStyle}"/>
                                 <DataGridTextColumn Binding="{Binding TraceGS1}"
                                     Header="SERIE" Width="273" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -608,9 +608,9 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
-                                <DataGridTextColumn Binding="{Binding Flag}" 
+                                <DataGridTextColumn Binding="{Binding FlagSnt}" 
                                     Header=" " IsReadOnly="True"
-                                    CellStyle="{StaticResource DataGridFlagStyle}"/>
+                                    CellStyle="{StaticResource DataGridFlagSntStyle}"/>
                             </DataGrid.Columns>
                         </cc:ccDataGrid>
                         <dro:ucDocViewsProd x:Name="DocViewS" 

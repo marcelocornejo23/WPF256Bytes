@@ -156,9 +156,9 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgAdjustmentPosDetail> Pgroup = new Edl256.FullObservableCollection<dgAdjustmentPosDetail>();
         private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SurQuantity");
+            RaisePropertyChanged("SupQuantity");
         }
-        public int SurQuantity
+        public int SupQuantity
         {
             get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
         }

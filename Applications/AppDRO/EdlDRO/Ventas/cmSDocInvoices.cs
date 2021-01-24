@@ -236,6 +236,8 @@ namespace EdlDRO.Ventas
         public cmDocInvoice()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
+            Pgroup.CollectionChanged += Pgroup_CollectionChanged;
+            Lgroup.CollectionChanged += Lgroup_CollectionChanged;
         }
 
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)

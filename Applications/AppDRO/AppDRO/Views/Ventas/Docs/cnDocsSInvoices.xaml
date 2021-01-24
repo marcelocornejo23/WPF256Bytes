@@ -514,11 +514,11 @@
                     <dro:ucDocViewsProd x:Name="DocViewS" Grid.Row="1"
                         Margin="0,0,0,0" cntViewDef="stkViewL"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantiy" 
-                        valWidth="55" cntMargin="1020,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="1017,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
-                        valWidth="100" cntMargin="1075,0,0,0" valBinding="True"
+                        valWidth="100" cntMargin="1072,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>

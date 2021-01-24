@@ -225,19 +225,19 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgAdjustmentNegDetail> Pgroup = new Edl256.FullObservableCollection<dgAdjustmentNegDetail>();
         private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SurQtyNeg");
-            RaisePropertyChanged("SurQtyPos");
-            RaisePropertyChanged("SurQtyFal");
+            RaisePropertyChanged("SupQtyNeg");
+            RaisePropertyChanged("SupQtyPos");
+            RaisePropertyChanged("SupQtyFal");
         }
-        public int SurQtyNeg
+        public int SupQtyNeg
         {
             get { return Pgroup.Where(x => !String.IsNullOrWhiteSpace(x.ProductName)).Select(x => x.QtyNeg).Sum(); }
         }
-        public int SurQtyPos
+        public int SupQtyPos
         {
             get { return Pgroup.Where(x => !String.IsNullOrWhiteSpace(x.ProductName)).Select(x => x.QtyPos).Sum(); }
         }
-        public int SurQtyFal
+        public int SupQtyFal
         {
             get { return Pgroup.Where(x => !String.IsNullOrWhiteSpace(x.ProductName)).Select(x => x.QtyFal).Sum(); }
         }

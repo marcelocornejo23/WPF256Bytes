@@ -278,19 +278,19 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgDevOrderDetail> Pgroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SurQtyDev");
-            RaisePropertyChanged("SurQtyDes");
-            RaisePropertyChanged("SurQtyFal");
+            RaisePropertyChanged("SupQtyDev");
+            RaisePropertyChanged("SupQtyDes");
+            RaisePropertyChanged("SupQtyFal");
         }
-        public int SurQtyNeg
+        public int SupQtyNeg
         {
             get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyDev).Sum(); }
         }
-        public int SurQtyPos
+        public int SupQtyPos
         {
             get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyDes).Sum(); }
         }
-        public int SurQtyFal
+        public int SupQtyFal
         {
             get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyFal).Sum(); }
         }

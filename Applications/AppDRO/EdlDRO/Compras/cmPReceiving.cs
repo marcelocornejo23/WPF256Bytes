@@ -476,24 +476,24 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgReceivingDetail> Pgroup = new Edl256.FullObservableCollection<dgReceivingDetail>();
         private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SurQtyRem");
-            RaisePropertyChanged("SurQtyIng");
-            RaisePropertyChanged("SurQtyDev");
-            RaisePropertyChanged("SurQtySer");
+            RaisePropertyChanged("SupQtyRem");
+            RaisePropertyChanged("SupQtyIng");
+            RaisePropertyChanged("SupQtyDev");
+            RaisePropertyChanged("SupQtySer");
         }
-        public int SurQtyRem
+        public int SupQtyRem
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyRem).Sum(); }
         }
-        public int SurQtyIng
+        public int SupQtyIng
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
-        public int SurQtyDev
+        public int SupQtyDev
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
-        public int SurQtySer
+        public int SupQtySer
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
         }

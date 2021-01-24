@@ -1711,6 +1711,25 @@ namespace EdlDRO
             get { return _transnum; }
             set { _transnum = value; RaisePropertyChanged("TransNum"); }
         }
+        public string FlagSnt
+        {
+            get
+            {
+                string retval = "";
+                if (SerialID > 0)
+                {
+                    if (!SNTInf)
+                    {
+                        retval = "lightgray";
+                    }
+                    else
+                    {
+                        if (_transnum > 0) retval = "green"; else retval = "red";
+                    }
+                }
+                return retval;
+            }
+        }
         #endregion
 
         #region Pack
@@ -1889,6 +1908,25 @@ namespace EdlDRO
         {
             get { return _transnum; }
             set { _transnum = value; RaisePropertyChanged("TransNum"); }
+        }
+        public string FlagSnt
+        {
+            get
+            {
+                string retval = "";
+                if (SerialID > 0)
+                {
+                    if (!SNTInf)
+                    {
+                        retval = "lightgray";
+                    }
+                    else
+                    {
+                        if (_transnum > 0) retval = "green"; else retval = "red";
+                    }
+                }
+                return retval;
+            }
         }
         #endregion
 

@@ -94,6 +94,18 @@
         <Setter Property="KeyboardNavigation.TabNavigation" Value="None"/>
     </Style>
 
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagActStyle">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagAct}"/>
+        <Setter Property="Foreground" Value="{Binding FlagAct}"/>
+    </Style>
+
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagSntStyle">
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagSnt}"/>
+        <Setter Property="Foreground" Value="{Binding FlagSnt}"/>
+    </Style>    
+    
     <Style TargetType="DataGridCell" x:Key="DataGridFlagStyle">
         <Setter Property="Width" Value="8"/>
         <Setter Property="IsTabStop" Value="False"/>
