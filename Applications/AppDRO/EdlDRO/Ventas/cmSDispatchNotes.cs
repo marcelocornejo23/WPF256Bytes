@@ -204,15 +204,9 @@ namespace EdlDRO.Ventas
         public cmDocDispatchNote()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
-            Pgroup.CollectionChanged += Pgroup_CollectionChanged;
-            Lgroup.CollectionChanged += Lgroup_CollectionChanged;
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQuantity");
-            RaisePropertyChanged("SumTotal");
-            RaisePropertyChanged("SuMQuantity");
-            RaisePropertyChanged("FlagSnt");
             if (!IsGenByCode)
             {
                 GetTotal();
@@ -282,16 +276,18 @@ namespace EdlDRO.Ventas
                     }
                 }
             }
+            RaisePropertyChanged("SumQuantity");
+            RaisePropertyChanged("SumTotal");
+            RaisePropertyChanged("FlagSnt");
+            RaisePropertyChanged("SupQuantity");
+            RaisePropertyChanged("SupTotal");
+            RaisePropertyChanged("SulQuantity");
+            RaisePropertyChanged("SulTotal");
         }
         #endregion
 
         #region Pgroup
         public Edl256.FullObservableCollection<dgDispatchNoteDetail> Pgroup = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
-        private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SupQuantity");
-            RaisePropertyChanged("SupTotal");
-        }
         public int SupQuantity
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
@@ -304,11 +300,6 @@ namespace EdlDRO.Ventas
 
         #region Lgroup
         public Edl256.FullObservableCollection<dgDispatchNoteDetail> Lgroup = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
-        private void Lgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SulQuantity");
-            RaisePropertyChanged("SulTotal");
-        }
         public int SulQuantity
         {
             get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
@@ -320,10 +311,6 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region SubTotales
-        public int SuMQuantity
-        {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
-        }
         public int SumQuantity
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }

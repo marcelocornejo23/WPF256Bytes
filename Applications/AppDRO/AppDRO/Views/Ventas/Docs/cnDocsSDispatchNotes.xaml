@@ -250,7 +250,7 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="180" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Header="LABORATORIO" Width="137" IsReadOnly="True"
+                            <DataGridTextColumn Header="LABORATORIO" Width="138" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
@@ -309,11 +309,11 @@
                     <dro:ucDocViewsProd x:Name="DocViewL" Grid.Row="1"
                         Margin="0,0,0,0" cntViewDef="stkViewL"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQuantity" 
-                        valWidth="55" cntMargin="1020,0,0,0" valBinding="True"
+                        valWidth="55" cntMargin="1024,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SulTotal" 
-                        valWidth="100" cntMargin="1075,0,0,0" valBinding="True"
+                        valWidth="100" cntMargin="1079,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
@@ -353,7 +353,7 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="230" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Header="LABORATORIO" Width="207" IsReadOnly="True"
+                            <DataGridTextColumn Header="LABORATORIO" Width="209" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
@@ -405,12 +405,12 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsProd x:Name="DocViewP" Grid.Row="1"
                         Margin="0,0,0,0" cntViewDef="stkViewL"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQuantiy" 
-                        valWidth="55" cntMargin="1020,0,0,0" valBinding="True"
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQuantity" 
+                        valWidth="55" cntMargin="1024,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SupTotal" 
-                        valWidth="100" cntMargin="1075,0,0,0" valBinding="True"
+                        valWidth="100" cntMargin="1079,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
@@ -503,7 +503,7 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsProd x:Name="DocViewS" Grid.Row="1"
                         Margin="0,0,0,0" cntViewDef="stkViewL"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantiy" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
                         valWidth="55" cntMargin="1017,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>

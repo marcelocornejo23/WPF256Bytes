@@ -265,7 +265,7 @@
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQuantity" 
-                        valWidth="60" cntMargin="920,0,0,0" valBinding="True"
+                        valWidth="60" cntMargin="970,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
@@ -310,14 +310,10 @@
                     <dro:ucDocViewsProd x:Name="DocViewL" 
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyNeg" 
-                                valWidth="55" cntMargin="865,0,0,0" valBinding="True"
-                                txtStringFormatDisabled="0;;#"               
-                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQtyPos"
-                                valWidth="60" cntMargin="920,0,0,0" valBinding="True"
-                                txtStringFormatDisabled="0;;#"               
-                                Style="{DynamicResource LbvDGTotRightStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQuantity" 
+                        valWidth="60" cntMargin="970,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
         </Grid>

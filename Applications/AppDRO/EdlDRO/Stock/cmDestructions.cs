@@ -250,16 +250,12 @@ namespace EdlDRO
         public cmDocDestruction()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
-            Pgroup.CollectionChanged += Pgroup_CollectionChanged;
-            Lgroup.CollectionChanged += Lgroup_CollectionChanged;
         }
 
         #region Detail
         public Edl256.FullObservableCollection<dgDestructionDetail> Detail = new Edl256.FullObservableCollection<dgDestructionDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQuantity");
-            RaisePropertyChanged("FlagSnt");
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -295,6 +291,10 @@ namespace EdlDRO
                     Lgroup[i].Item = i + 1;
                 }
             }
+            RaisePropertyChanged("SumQuantity");
+            RaisePropertyChanged("FlagSnt");
+            RaisePropertyChanged("SupQuantity");
+            RaisePropertyChanged("SulQuantity");
         }
         public int SumQuantity
         {
@@ -327,10 +327,6 @@ namespace EdlDRO
 
         #region Pgroup
         public Edl256.FullObservableCollection<dgDestructionDetail> Pgroup = new Edl256.FullObservableCollection<dgDestructionDetail>();
-        private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SupQuantity");
-        }
         public int SupQuantity
         {
             get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
@@ -339,10 +335,6 @@ namespace EdlDRO
 
         #region Lgroup
         public Edl256.FullObservableCollection<dgDestructionDetail> Lgroup = new Edl256.FullObservableCollection<dgDestructionDetail>();
-        private void Lgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SulQuantity");
-        }
         public int SulQuantity
         {
             get { return Lgroup.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
