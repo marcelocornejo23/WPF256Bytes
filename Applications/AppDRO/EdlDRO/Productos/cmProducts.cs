@@ -1907,7 +1907,9 @@ namespace EdlDRO
         public Int64 TransNum
         {
             get { return _transnum; }
-            set { _transnum = value; RaisePropertyChanged("TransNum"); }
+            set { _transnum = value; RaisePropertyChanged("TransNum");
+                RaisePropertyChanged("FlagSnt");
+            }
         }
         public string FlagSnt
         {
