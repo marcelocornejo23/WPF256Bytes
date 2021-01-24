@@ -244,6 +244,7 @@ namespace EdlDRO.Ventas
         {
             RaisePropertyChanged("SumQuantity");
             RaisePropertyChanged("SumTotal");
+            RaisePropertyChanged("FlagSnt");
             RaisePropertyChanged("AmountDisc1");
             RaisePropertyChanged("AmountDisc2");
             RaisePropertyChanged("SubTotal");
@@ -359,6 +360,29 @@ namespace EdlDRO.Ventas
         public int SumQuantity
         {
             get { return Detail.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
+        }
+        public string FlagSnt
+        {
+            get
+            {
+                string retval = "";
+                int totser = Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum();
+                int totinf = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.SNTInf).Select(x => x.Quantity).Sum();
+                int tottra = Detail.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.TransNum > 0).Select(x => x.Quantity).Sum();
+                if (totser > 0)
+                {
+                    if (totinf == 0)
+                        retval = "l";
+                    else
+                    {
+                        if (tottra == 0)
+                            retval = "r";
+                        else
+                            retval = totinf > tottra ? "y" : "g";
+                    }
+                }
+                return retval;
+            }
         }
         public decimal SumTotal
         {

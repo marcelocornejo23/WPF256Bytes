@@ -439,7 +439,7 @@
                                 Binding="{Binding ProdDesc}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                Header="SERIE" Width="250" IsReadOnly="True"
+                                Header="SERIE" Width="251" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <cc:dgTemplateColumn Header="TRANSACCION" Width="80">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -511,6 +511,9 @@
                         valWidth="100" cntMargin="1072,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 
+                        cntMargin="1172,0,0,0" valBinding="True"
+                        Style="{DynamicResource LbvDGFlagSntStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
         </Grid>
