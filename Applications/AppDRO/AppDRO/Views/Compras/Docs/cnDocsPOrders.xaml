@@ -213,7 +213,7 @@
                             <DataGridTextColumn Header="PRESENTACION" Width="185" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <DataGridTextColumn Header="LABORATORIO" Width="140" IsReadOnly="True"
+                            <DataGridTextColumn Header="LABORATORIO" Width="147" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
@@ -331,9 +331,6 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " IsReadOnly="True"
-                                CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <ui:ucDocViewsBase x:Name="DocViewN" Grid.Row="1" 

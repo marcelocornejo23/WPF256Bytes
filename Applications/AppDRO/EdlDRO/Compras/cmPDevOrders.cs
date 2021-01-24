@@ -210,18 +210,12 @@ namespace EdlDRO.Compras
         public cmDocDevOrder()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
-            Pgroup.CollectionChanged += Pgroup_CollectionChanged;
-            Lgroup.CollectionChanged += Lgroup_CollectionChanged;
-            Series.CollectionChanged += Series_CollectionChanged;
         }
 
         #region Detail
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQtyDev");
-            RaisePropertyChanged("SumQtyDes");
-            RaisePropertyChanged("SumQtyFal");
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -259,6 +253,15 @@ namespace EdlDRO.Compras
                     Lgroup[i].Item = i + 1;
                 }
             }
+            RaisePropertyChanged("SumQtyDev");
+            RaisePropertyChanged("SumQtyDes");
+            RaisePropertyChanged("SumQtyFal");
+            RaisePropertyChanged("SupQtyDev");
+            RaisePropertyChanged("SupQtyDes");
+            RaisePropertyChanged("SupQtyFal");
+            RaisePropertyChanged("SulQtyDev");
+            RaisePropertyChanged("SulQtyDes");
+            RaisePropertyChanged("SulQtyFal");
         }
         public int SumQtyNeg
         {
@@ -276,12 +279,6 @@ namespace EdlDRO.Compras
 
         #region Pgroup
         public Edl256.FullObservableCollection<dgDevOrderDetail> Pgroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
-        private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SupQtyDev");
-            RaisePropertyChanged("SupQtyDes");
-            RaisePropertyChanged("SupQtyFal");
-        }
         public int SupQtyNeg
         {
             get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.QtyDev).Sum(); }
@@ -298,12 +295,6 @@ namespace EdlDRO.Compras
 
         #region Lgroup
         public Edl256.FullObservableCollection<dgDevOrderDetail> Lgroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
-        private void Lgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SulQtyDev");
-            RaisePropertyChanged("SulQtyDes");
-            RaisePropertyChanged("SulQtyFal");
-        }
         public int SulQtyNeg
         {
             get { return Lgroup.Where(x => x.ProductID!=0).Select(x => x.QtyDev).Sum(); }
@@ -318,25 +309,12 @@ namespace EdlDRO.Compras
         }
         #endregion
 
-        #region Series
-        public Edl256.FullObservableCollection<dgDocSerie> Series = new Edl256.FullObservableCollection<dgDocSerie>();
-        private void Series_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SubQtySer");
-        }
-        public int SubQtySer
-        {
-            get { return Series.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
-        }
-        #endregion
-
         #region ResetList
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
             if (Pgroup != null) Pgroup.Clear();
             if (Lgroup != null) Lgroup.Clear();
-            if (Series != null) Series.Clear();
         }
         #endregion
 
