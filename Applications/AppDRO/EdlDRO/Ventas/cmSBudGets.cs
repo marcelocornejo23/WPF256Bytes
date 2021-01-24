@@ -142,7 +142,7 @@ namespace EdlDRO.Ventas
         }
 
         private decimal subtotal = 0;
-        private void GetTotal()
+        public void GetTotal()
         {
             decimal RetVal = 0;
             subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
@@ -151,7 +151,7 @@ namespace EdlDRO.Ventas
                 IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
             else IvaTasas = 0;
             AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            if (Edl256.Helper.ConvertToBool(InEdition) || String.IsNullOrEmpty(StdID))
             {
                 List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
                 if (Taxes != null)

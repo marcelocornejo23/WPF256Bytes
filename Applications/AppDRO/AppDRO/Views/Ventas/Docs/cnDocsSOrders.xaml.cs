@@ -82,10 +82,6 @@ namespace AppDRO
             else
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
-                if(String.IsNullOrEmpty(objDoc.StdID))
-                {
-                    UpdateTaxes();
-                }
             }
         }
         #endregion
@@ -199,6 +195,11 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    if (String.IsNullOrEmpty(objDoc.StdID))
+                    {
+                        UpdateTaxes();
+                        objDoc.GetTotal();
+                    }
                 }
                 catch (Exception exCmd)
                 {

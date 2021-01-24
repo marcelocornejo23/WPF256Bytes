@@ -344,7 +344,7 @@ namespace EdlDRO.Ventas
         }
 
         private decimal subtotal = 0;
-        private void GetTotal()
+        public void GetTotal()
         {
             decimal RetVal = 0;
             subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();

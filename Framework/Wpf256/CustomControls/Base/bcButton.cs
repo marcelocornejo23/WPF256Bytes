@@ -15,6 +15,20 @@ using System.Windows.Shapes;
 
 namespace Wpf256.CustomControls
 {
+    public class ccBtnView : Button
+    {
+        #region Properties
+        public static DependencyProperty IsSelectedViewProperty =
+            DependencyProperty.Register("IsSelectedView", typeof(bool), typeof(ccBtnView));
+        public bool IsSelectedView
+        {
+            get { return (bool)base.GetValue(IsSelectedViewProperty); }
+            set { SetValue(IsSelectedViewProperty, value); }
+        }
+        #endregion
+    }
+
+
     /// <summary>
     /// Este boton se utiliza con iconos de figuras geometricas
     /// En StylesToolBar se definen winToolBarStyle y btnToolBarStyle

@@ -70,6 +70,7 @@ namespace Wpf256
 
         private void SetStk(Forms.Action Action, string stkView, string stkName)
         {
+            string btnSelected = stkName.Replace("stk", "btn");
             cnChildToolBar ucParent = ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
@@ -77,9 +78,10 @@ namespace Wpf256
                 if (stk != null)
                 {
                     stk.Visibility = stkView == stkName ? Visibility.Visible : Visibility.Hidden;
-                    foreach (Button btn in ControlsHelper.FindLogicalChildren<Button>(stk))
+                    foreach (CustomControls.ccBtnView btn in ControlsHelper.FindLogicalChildren<CustomControls.ccBtnView>(stk))
                     {
                         btn.Visibility = Action == Forms.Action.Query ? Visibility.Visible : Visibility.Hidden;
+                        btn.IsSelectedView = btn.Name == btnSelected ? true : false;
                     }
                 }
             }

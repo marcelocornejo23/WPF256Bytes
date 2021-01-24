@@ -207,7 +207,7 @@
                     <DataGridTextColumn Header="PRESENTACION" Width="225" IsReadOnly="True"
                                 Binding="{Binding Detail}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Header="LABORATORIO" Width="160" IsReadOnly="True"
+                    <DataGridTextColumn Header="LABORATORIO" Width="168" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
@@ -298,20 +298,25 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Header=" " IsReadOnly="True"
-                        Binding="{Binding Flag}" 
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
-                valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
+                valWidth="55" cntMargin="1023,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
-                valWidth="100" cntMargin="1077,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="1078,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
+        <Grid Grid.Row="2" Margin="10,5,10,5">
+            <cc:ccPopupExpander 
+                CntMain="AppDRO.cnTotSOrderDoc,AppDRO"
+                CntChild="AppDRO.cnTotSOrderDet,AppDRO"
+                ChildTop="True" PopType="1"
+                Height="20" PopPlacementMode="Top"
+                HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        </Grid>        
     </Grid>
 </ui:cnDocs>
  

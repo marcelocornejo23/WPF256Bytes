@@ -4,20 +4,21 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"  
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
     <Grid>
-        <Button Grid.Row="1" Margin="10,0,0,0" x:Name="btnViewL"
+        <cc:ccBtnView Grid.Row="1" Margin="10,0,0,0" x:Name="btnViewL"
             Content="L" ToolTip="Vista del Pliego"
             Width="20" Height="20" Click="btnProdViewL_Click"
-            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-        <Button Grid.Row="1" Margin="32,0,0,0" x:Name="btnViewD"
+            Style="{DynamicResource BtnViewStyle}" HorizontalAlignment="Left"/>
+        <cc:ccBtnView Grid.Row="1" Margin="32,0,0,0" x:Name="btnViewD"
             Content="D" ToolTip="Vista por Drogas"
             Width="20" Height="20" Click="btnProdViewD_Click"
-            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
-        <Button Grid.Row="1" Margin="54,0,0,0" x:Name="btnViewP"
+            Style="{DynamicResource BtnViewStyle}" HorizontalAlignment="Left"/>
+        <cc:ccBtnView Grid.Row="1" Margin="54,0,0,0" x:Name="btnViewP"
             Content="P" ToolTip="Vista por Productos"
             Width="20" Height="20" Click="btnProdViewP_Click"
-            Style="{DynamicResource ButtonStyle}" HorizontalAlignment="Left"/>
+            Style="{DynamicResource BtnViewStyle}" HorizontalAlignment="Left"/>
     </Grid>
 </ui:ucDocViewsBase>
