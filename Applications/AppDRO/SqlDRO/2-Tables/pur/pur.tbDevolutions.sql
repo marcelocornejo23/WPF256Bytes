@@ -97,7 +97,7 @@ CREATE TABLE [pur].[DevolutionsDetail](
 	[SNTInf] [bit] NOT NULL default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DevolutionsDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [WarehID] ASC, [SerialID] ASC)
+	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.DevolutionsDetail] UNIQUE NONCLUSTERED 

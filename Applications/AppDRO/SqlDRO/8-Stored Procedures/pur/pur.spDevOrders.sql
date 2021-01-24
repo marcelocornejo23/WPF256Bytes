@@ -67,8 +67,39 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [pur].[DevOrdersDetail] 
-				Where DocID=@DocID
+			Delete y From [pur].[DevOrdersDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int) z
+					On y.DocID=@DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+				Where DocID=@DocID and z.ProductID is null
+
+			Update [pur].[DevOrdersDetail]
+				Set Item=z.Item,QtyDev=z.QtyDev,QtyDes=z.QtyDes
+				From [pur].[DevOrdersDetail] y,
+				(Select DocID=@DocID,Item=x.Item,PackID=x.PackID,
+					ProductID=x.ProductID,BatchID=x.BatchID,
+					SerialID=x.SerialID,
+					StockID=x.StockID,WarehID=x.WarehID,
+					QtyDev=x.QtyDev,QtyDes=x.QtyDes
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Item int,PackID int,ProductID int,BatchID int,
+						SerialID int,StockID int,WarehID int,
+						QtyDev int,QtyDes int) x) z
+				Where y.DocID=z.DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+
 			Insert Into [pur].[DevOrdersDetail]
 				(DocID,Item,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,QtyDev,QtyDes)
@@ -76,7 +107,13 @@ Begin
 					x.StockID,x.WarehID,x.SerialID,x.QtyDev,x.QtyDes
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
-						StockID int,WarehID int,SerialID int,QtyDev int,QtyDes int) x
+						StockID int,WarehID int,SerialID int,
+						QtyDev int,QtyDes int) x
+					Left Outer Join [pur].[DevOrdersDetail] y On @DocID=y.DocID
+						and x.PackID=y.PackID and x.ProductID=y.ProductID
+						and x.BatchID=y.BatchID and x.StockID=y.StockID
+						and x.WarehID=y.WarehID and x.SerialID=y.SerialID
+					Where y.ProductID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -92,6 +129,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [pur].[uspAddDocsDevOrders]
 (

@@ -19,9 +19,9 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 GO
 
 Create Or Alter Procedure [pur].[uspGetDocsDevolutionsDetail]
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -33,7 +33,8 @@ Begin
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
 			a.SerialID,a.StockID,a.CostID,
 			TraceCode='',LabelCode='',SerieLength=0,
-			UnitItem=0,a.Quantity,a.SNTInf
+			UnitItem=0,a.Quantity,a.SNTInf,
+			TransNum=0
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
@@ -46,10 +47,13 @@ Begin
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,a.StockID,a.CostID,
 			c.TraceCode,c.LabelCode,c.SerieLength,
-			c.UnitItem,a.Quantity,a.SNTInf
+			c.UnitItem,a.Quantity,a.SNTInf,
+			TransNum=isnull(z.TransNum,0)
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
+			Left Outer Join [sto].[Transactions] z On z.Doc='DC'
+				and a.DocID=z.DocID and a.SerialID=z.SerialID
 			Where a.DocID=@DocID and a.SerialID<>0
 		Union
 		Select a.DocID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
@@ -58,10 +62,13 @@ Begin
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,a.StockID,a.CostID,
 			TraceCode='',LabelCode='',SerieLength=0,
-			UnitItem=UnitPack,a.Quantity,a.SNTInf
+			UnitItem=UnitPack,a.Quantity,a.SNTInf,
+			TransNum=isnull(z.TransNum,0)
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[vProdPacks] c On a.PackID=c.PackID
+			Left Outer Join [sto].[Transactions] z On z.Doc='DC'
+				and a.DocID=z.DocID and a.SerialID=z.SerialID
 			Where a.DocID=@DocID and a.PackID<>0
 		Set @Flag=@@Rowcount
 	End Try
@@ -74,7 +81,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [pur].[uspUpdDocsDevolutionsDetail]
 (
@@ -91,18 +97,56 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [pur].[DevolutionsDetail] 
-				Where DocID=@DocID
-			Insert Into [pur].[DevolutionsDetail]
-				(DocID,Item,PackID,ProductID,BatchID,WarehID,
-					SerialID,StockID,CostID,Quantity,SNTInf,OrdID)
-				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
-					x.WarehID,x.SerialID,x.StockID,x.CostID,
-					x.Quantity,x.SNTInf,x.OrdID
+			Delete y From [pur].[DevolutionsDetail] y
+				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int) z
+					On y.DocID=@DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+				Where DocID=@DocID and z.ProductID is null
+
+			Update [pur].[DevolutionsDetail]
+				Set Item=z.Item,Quantity=z.Quantity,
+					SNTInf=z.SNTInf,CostID=z.CostID,OrdID=z.OrdID
+				From [pur].[DevolutionsDetail] y,
+				(Select DocID=@DocID,Item=x.Item,PackID=x.PackID,
+					ProductID=x.ProductID,BatchID=x.BatchID,
+					SerialID=x.SerialID,
+					StockID=x.StockID,WarehID=x.WarehID,
+					Quantity=x.Quantity,SNTInf=x.SNTInf,
+					CostID=x.CostID,OrdID=x.OrdID
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
-						WarehID int,SerialID int,StockID int,CostID int,
-						Quantity int,SNTInf bit,OrdID int) x
+						SerialID int,StockID int,WarehID int,
+						Quantity int,SNTInf bit,CostID int,OrdID int) x) z
+				Where y.DocID=z.DocID
+					and y.PackID=z.PackID
+					and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+					and y.StockID=z.StockID
+					and y.WarehID=z.WarehID
+					and y.SerialID=z.SerialID
+
+			Insert Into [pur].[DevolutionsDetail]
+				(DocID,Item,PackID,ProductID,BatchID,StockID,WarehID,
+					SerialID,Quantity,SNTInf,CostID,OrdID)
+				Select @DocID,x.Item,x.PackID,x.ProductID,x.BatchID,
+					x.StockID,x.WarehID,x.SerialID,x.Quantity,
+					X.SNTInf,X.CostID,x.OrdID
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (Item int,PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int,
+						Quantity int,SNTInf bit,CostID int,OrdID int) x
+					Left Outer Join [pur].[DevolutionsDetail] y On @DocID=y.DocID
+						and x.PackID=y.PackID and x.ProductID=y.ProductID
+						and x.BatchID=y.BatchID and x.StockID=y.StockID
+						and x.WarehID=y.WarehID and x.SerialID=y.SerialID
+					Where y.ProductID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
