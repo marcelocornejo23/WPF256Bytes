@@ -10,8 +10,9 @@
              mc:Ignorable="d" 
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc" 
+             cntAllowBtnNew="False" cntAllowBtnEdit="False"           
              cntAllowBtnState="True" cntAllowBtnReport="True"
-             cntAllowBtnAudit="True"           
+             cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"          
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -192,7 +193,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="173" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="193" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -207,7 +208,7 @@
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Detail}"
-                                Header="PRESENTACION" Width="155" IsReadOnly="True"
+                                Header="PRESENTACION" Width="185" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding TraceGS1}"
                                 Header="CODIGO DE BARRAS / SERIE" Width="275" IsReadOnly="True"
@@ -265,7 +266,7 @@
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS" cntViewNew="stkViewN" cntViewUpd="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
-                        valWidth="60" cntMargin="920,0,0,0" valBinding="True"
+                        valWidth="60" cntMargin="970,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>

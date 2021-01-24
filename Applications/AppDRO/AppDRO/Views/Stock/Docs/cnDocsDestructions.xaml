@@ -8,7 +8,8 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="DocID" cntAllowBtnDuplicate="False"
+             cntPrimaryKey="DocID" 
+             cntAllowBtnDuplicate="False" cntAllowBtnState="True"
              cntAllowBtnNew="False" cntAllowBtnEdit="False"
              cntQueryOrder="DocDate Desc" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
