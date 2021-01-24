@@ -102,17 +102,41 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
+            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             if (objDoc.DocID != 0)
             {
+                objDoc.IvaTaxID = par.IvaTaxIDPur;
                 BrlDRO.Ventas.brDocsInvoices oBrl = new BrlDRO.Ventas.brDocsInvoices();
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    string Remito = "";
+                    if (objDoc.Detail.Count > 0)
+                    {
+                        if (objDoc.Detail[0].RemNum != 0)
+                        {
+                            Remito = Wpf256.BaseHelper.StrZero(objDoc.Detail[0].RemPto, 2) + "-" +
+                                Wpf256.BaseHelper.StrZero(objDoc.Detail[0].RemNum, 8) + " " +
+                                objDoc.Detail[0].RemDate.ToShortDateString();
+                        }
+                    }
+                    objDoc.Remito = Remito;
                 }
                 catch (Exception exCmd)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
+                finally { oBrl = null; }
+                BrlERP.brDocsEntry oBrE = new BrlERP.brDocsEntry();
+                try
+                {
+                    oBrE.GetData(objDoc, SubDiaID, objDoc.Doc);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally { oBrE = null; }
             }
         }
         #endregion

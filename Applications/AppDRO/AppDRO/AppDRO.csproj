@@ -709,6 +709,9 @@
     <Compile Include="Views\Vendedores\cnCrudBusinessAgentTypes.xaml.cs">
       <DependentUpon>cnCrudBusinessAgentTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTotSBudGetDoc.xaml.cs">
+      <DependentUpon>cnTotSBudGetDoc.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Crud\cnCrudSDevOrderTypes.xaml.cs">
       <DependentUpon>cnCrudSDevOrderTypes.xaml</DependentUpon>
     </Compile>
@@ -783,6 +786,12 @@
     </Compile>
     <Compile Include="Views\Ventas\Docs\cnDocsSDevOrders.xaml.cs">
       <DependentUpon>cnDocsSDevOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTotSAmountDet.xaml.cs">
+      <DependentUpon>cnTotSAmountDet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTotSDispatchDoc.xaml.cs">
+      <DependentUpon>cnTotSDispatchDoc.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTotSOrderDoc.xaml.cs">
       <DependentUpon>cnTotSOrderDoc.xaml</DependentUpon>
@@ -1369,6 +1378,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTotSBudGetDoc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Crud\cnCrudSDevOrderTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1468,6 +1481,14 @@
     <Page Include="Views\Ventas\Docs\cnDocsSDevOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTotSAmountDet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTotSDispatchDoc.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTotSOrderDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
