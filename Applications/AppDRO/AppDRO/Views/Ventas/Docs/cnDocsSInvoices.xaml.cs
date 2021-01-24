@@ -105,6 +105,8 @@ namespace AppDRO
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
             if (objDoc.DocID != 0)
             {
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
                 objDoc.IvaTaxID = par.IvaTaxIDPur;
                 BrlDRO.Ventas.brDocsInvoices oBrl = new BrlDRO.Ventas.brDocsInvoices();
                 try

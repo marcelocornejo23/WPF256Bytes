@@ -102,6 +102,8 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
                 BrlDRO.Ventas.brDocsDispatchNotes oBrl = new BrlDRO.Ventas.brDocsDispatchNotes();
                 try
                 {

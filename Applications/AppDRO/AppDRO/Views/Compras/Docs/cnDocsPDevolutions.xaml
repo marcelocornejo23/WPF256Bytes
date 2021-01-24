@@ -84,6 +84,7 @@
                 <dro:ccCboPAgentSupp Grid.Row="0" x:Name="AgentID" 
                     cntTabOrder="4"  valBinding="true" Key="Agente:"
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
+                    RaiseValueChanged="AgentID_RaiseValueChanged"
                     Style="{DynamicResource sntAgentStyle}"/>
                 <dro:ccCboColdTypes Grid.Row="1" x:Name="ColdType" 
                     Key="Cadena Frio:" 
@@ -100,7 +101,7 @@
                     cntIsRequired="True" cntIsReadOnly="False"
                     cntMargin="225,0,0,0" Key="Prioridad:"  
                     Style="{DynamicResource genPriorityStyle}"/>
-                <dro:ccCboCarriers Grid.Row="2" x:Name="CarrierID" 
+                <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
                     Key="Transporte:" cntTabOrder="1" lblWidth="80"
                     valBinding="true" valWidth="270" 
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
@@ -182,7 +183,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="1000" Height="300"
+                        Width="1050" Height="300"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                         DataGridCellValid="dtgDetail_DataGridCellValid"  
                         DataGridColumnEdit="dtgDetail_DataGridColumnEdit"                                   
@@ -276,17 +277,17 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccDataGrid x:Name="dtgDViewP" Grid.Row="0"
-                        Width="1000" Height="300" IsReadOnly="True"
+                        Width="1050" Height="300" IsReadOnly="True"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                     Header="Nº" Width="30"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="358" 
+                                    Header="PRODUCTO" Width="378" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Detail}"
-                                    Header="PRESENTACION" Width="300"
+                                    Header="PRESENTACION" Width="330"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding BarCode}"
                                     Header="CODIGO DE BARRAS" Width="230"
@@ -304,7 +305,7 @@
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS" cntViewNew="stkViewN" cntViewUpd="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQuantity" 
-                        valWidth="60" cntMargin="920,0,0,0" valBinding="True"
+                        valWidth="60" cntMargin="970,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
@@ -316,17 +317,17 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccDataGrid x:Name="dtgDViewL" Grid.Row="0"
-                        Width="1000" Height="300" IsReadOnly="True"
+                        Width="1050" Height="300" IsReadOnly="True"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                         Header="Nº" Width="30" IsReadOnly="True" 
                                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="288" 
+                                    Header="PRODUCTO" Width="308" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Detail}"
-                                    Header="PRESENTACION" Width="230"
+                                    Header="PRESENTACION" Width="260"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding BarCode}"
                                     Header="CODIGO DE BARRAS" Width="200"
@@ -350,7 +351,7 @@
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS" cntViewNew="stkViewN" cntViewUpd="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SulQuantity" 
-                        valWidth="60" cntMargin="920,0,0,0" valBinding="True"
+                        valWidth="60" cntMargin="970,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
@@ -362,7 +363,7 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccDataGrid x:Name="dtgDViewS" Grid.Row="0"
-                        Width="1000" Height="300" IsReadOnly="True"
+                        Width="1050" Height="300" IsReadOnly="True"
                         CanUserResizeColumns="True"                                   
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
@@ -373,7 +374,7 @@
                                     Header="PRESENTACION" Width="171"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                    Header="SERIE" Width="250" IsReadOnly="True"
+                                    Header="SERIE" Width="300" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Batch}"
                                 Header="LOTE" Width="120" IsReadOnly="True"
@@ -411,11 +412,11 @@
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS" cntViewNew="stkViewN" cntViewUpd="stkViewN"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQuantity" 
-                            valWidth="50" cntMargin="930,0,0,0" valBinding="True"
+                            valWidth="50" cntMargin="975,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 
-                            cntMargin="980,0,0,0" valBinding="True"
+                            cntMargin="1025,0,0,0" valBinding="True"
                             Style="{DynamicResource LbvDGFlagSntStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
