@@ -31,6 +31,7 @@ namespace EdlDRO
         private int _productid;
         private string _productname;
         private string _detail;
+        private string _producto;
         private int _batchid;
         private string _batchname;
         private DateTime _vtodate;
@@ -81,6 +82,11 @@ namespace EdlDRO
                     RetVal = _productname.Trim() + " " + _detail;
                 return RetVal;
             }
+        }
+        public string Producto
+        {
+            get { return _producto; }
+            set { _producto = value; RaisePropertyChanged("Producto"); }
         }
         public int BatchID
         {

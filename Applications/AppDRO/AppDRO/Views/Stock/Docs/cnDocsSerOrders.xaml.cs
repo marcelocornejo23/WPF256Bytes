@@ -24,7 +24,6 @@ namespace AppDRO
             _IsCnDocs = true;
             EdlDRO.cmDocSerOrders def = new EdlDRO.cmDocSerOrders();
             Edl256.InpcHelper.ResetProperties(def);
-
             _oDefContext = def;
             _oEntContext = new EdlDRO.cmDocSerOrders();
             _oBrl = new BrlDRO.brDocsSerOrders();
@@ -32,23 +31,6 @@ namespace AppDRO
             objDoc = (EdlDRO.cmDocSerOrders)_oEntContext;
             dtgDViewS.ItemsSource = objDoc.Series;
         }
-
-        #region GetParameters
-        public override void GetParameters()
-        {
-            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
-            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("OS");
-            EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
-            if (FormAction == Wpf256.Forms.Action.Insert)
-            {
-                EdlDRO.cmDocSerOrders def = new EdlDRO.cmDocSerOrders();
-                Edl256.InpcHelper.ResetProperties(def);
-                def.StockID = 1;
-                def.DocDate = DateTime.Now;
-                _oNewContext = def;
-            }
-        }
-        #endregion
 
         #region ItemDetail
         public override void ItemDetailShow()
@@ -67,16 +49,9 @@ namespace AppDRO
             }
         }
         #endregion
-
-        #region AfterAddItem
-        public override void AfterAddItem()
+        public override void Debug()
         {
-            if (_AddRetVal.Length >= 12)
-            {
-                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
-            }
         }
-        #endregion
     }
 }
 

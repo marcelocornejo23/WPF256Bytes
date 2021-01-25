@@ -593,7 +593,8 @@ namespace Wpf256.CustomControls
                         {
                             int lengthText = Text.ToString().Trim().Length;
                             int lengthPreviewSearch = TextEnterSearch.Length;
-                            SearchEnter = Text.ToString() != TextPreview.ToString();
+                            //SearchEnter = Text.ToString() != TextPreview.ToString();
+                            SearchEnter = Text.ToString() != TextPreview.ToString() & Text.ToString().Trim().Length >= MinLengthToSearch;
                             //true;
                             if (!String.IsNullOrEmpty(TextEnterSearch) & !String.IsNullOrEmpty(Text) & !IsEnterSearch
                                 & lengthText >= lengthPreviewSearch)

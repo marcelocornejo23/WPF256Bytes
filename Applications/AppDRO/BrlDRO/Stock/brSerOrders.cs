@@ -51,6 +51,7 @@ namespace BrlDRO
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntity.Producto = oEntity.ProdDesc;
                     oEntities.Add(oEntity);
                 }
             }
