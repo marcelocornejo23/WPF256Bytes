@@ -1,16 +1,22 @@
 ﻿Create Or Alter View [pur].[vDispatchNotes]
 As
-	Select a.docid,a.doctyp,a.stockid,a.docdate,
-		a.Supplierid,SupplierName=isnull(b.Name,''),
-		ProvCode=isnull(c.ProvCode,''),
-		CityName=isnull(c.name,''),
-		a.agentid,a.templateid,
-		a.doclet,a.docpto,a.docnum,
-		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
-		a.upduser,a.upddate,a.creuser,a.credate
+	Select a.docid,a.doctyp,a.doclet,a.docpto,a.docnum,a.SupplierID,
+		b.stockid,b.docdate,SupplierName=isnull(c.Name,''),
+		ProvCode=isnull(d.ProvCode,''),
+		CityName=isnull(d.name,''),	b.agentid,
+		b.InvLet,b.InvPto,b.InvNum,
+		b.note,b.StdID,b.StdCauseID,b.StdNote,b.StdWFlowID,
+		b.upduser,b.upddate,b.creuser,b.credate,w.rn
 		From [pur].[DispatchNotes] a
-		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+		Left Outer Join (Select docid,supplierid,remlet,rempto,remnum,row_number()
+		over (partition by supplierid,remlet,rempto,remnum Order by supplierid,remlet,rempto,remnum,credate,docid) as rn
+		From [pur].[Receivings] group by supplierid,remlet,rempto,remnum,credate,docid) as w 
+			On a.SupplierID=w.SupplierID
+			and a.DocLet=w.RemLet and a.DocPto=w.RemPto and a.DocNum=w.RemNum
+		Left Outer Join [pur].[Receivings] b On w.DocID=b.DocID 
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [gen].[vCities] d On c.CityID=d.CityID
+		Where w.rn=1
 GO
 
 Create Or Alter View [pur].[vDocDispatchNotes]
@@ -23,13 +29,4 @@ As
 		Left Outer Join [qms].[vDetourDocs] x On a.DocTyp=x.DocTyp and a.DocID=x.DocID
 		Left Outer Join [qms].[vComplaintDocs] y On a.DocTyp=y.DocTyp and a.DocID=y.DocID
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
-GO
-
-Create Or Alter View [pur].[vDopDispatchNotes]
-As
-	Select a.DocID,PackID=0,b.ProductID
-		From [pur].[DispatchNotes] a
-		Left Outer Join [pur].[DispatchNotesDetail] b 
-			On a.DocID=b.DocID
-		Group By a.DocID,b.ProductID
 GO

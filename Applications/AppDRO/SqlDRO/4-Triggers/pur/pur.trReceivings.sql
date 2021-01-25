@@ -1,4 +1,25 @@
-﻿Create Or Alter Trigger [pur].[fdReceivings] On [pur].[Receivings] For Delete As
+﻿Create Or Alter Trigger [pur].[fiReceivings] On [pur].[Receivings] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Insert Into [pur].[DispatchNotes]
+			(SupplierID,DocLet,DocPto,DocNum)
+			Select i.SupplierID,i.RemLet,i.RemPto,i.RemNum
+				From Inserted i
+				Left Outer Join [pur].[DispatchNotes] r On i.SupplierID=r.SupplierID
+					and i.RemLet=r.DocLet and i.RemPto=r.DocPto and i.RemNum=r.DocNum
+				Where i.RemNum>0 and r.DocID is null
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [pur].[fdReceivings] On [pur].[Receivings] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -8,6 +29,15 @@ Begin
 			(Select docid From Deleted)	
 		Delete From [sal].[SegOrders] Where DocID In
 			(Select docid From Deleted)		
+		Delete From [pur].[DispatchNotes] Where DocID in
+			(Select a.DocID
+				From Deleted a
+				Left Outer Join [pur].[DispatchNotes] b On a.SupplierID=b.SupplierID
+					and a.RemLet=b.DocLet and a.RemPto=b.DocPto and a.RemNum=b.DocNum
+				Left Outer Join [pur].[Receivings] c On a.SupplierID=c.SupplierID
+					and a.RemLet=c.RemLet and a.RemPto=c.RemPto and a.RemNum=c.RemNum
+					and a.DocID<>c.DocID
+				Where c.DocID is null)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -49,15 +79,16 @@ Begin
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
 			End
-		If Update(RemPto) or Update(RemNum) or Update(SupplierID)
+		If Update(RemLet) or Update(RemPto) or Update(RemNum) or Update(SupplierID)
 			Update [pur].[DispatchNotes]
-				Set DocPto=z.RemPto,DocNum=z.RemNum,SupplierID=z.SupplierID
+				Set SupplierID=z.SupplierID,DocLet=z.RemLet,
+					DocPto=z.RemPto,DocNum=z.RemNum
 				From [pur].[DispatchNotes] y,
-				(Select r.DocID,i.RemPto,i.RemNum,i.SupplierID
+				(Select r.DocID,i.RemLet,i.RemPto,i.RemNum,i.SupplierID
 					From Inserted i
 					Left Outer Join Deleted d On i.DocID=d.DocID
 					Left Outer Join [pur].[DispatchNotes] r On 
-						d.SupplierID=r.SupplierID and d.DocDate=r.DocDate
+						d.SupplierID=r.SupplierID and d.RemLet=r.DocLet
 						and d.RemPto=r.DocPto and d.RemNum=r.DocNum) z
 				Where y.DocID=z.DocID
 		If Update(InvLet) or Update(InvPto) or Update(InvNum) 
@@ -83,6 +114,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Or Alter Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
 Begin
