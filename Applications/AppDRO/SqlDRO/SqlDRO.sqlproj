@@ -962,4 +962,7 @@
   <ItemGroup>
     <None Include="2-Tables\pur\pur.tbInvoices.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pur\pur.spDispatchNotes.sql" />
+  </ItemGroup>
 </Project>

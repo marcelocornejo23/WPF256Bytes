@@ -8,7 +8,7 @@ Begin
 				From Inserted i
 				Left Outer Join [pur].[DispatchNotes] r On i.SupplierID=r.SupplierID
 					and i.RemLet=r.DocLet and i.RemPto=r.DocPto and i.RemNum=r.DocNum
-				Where i.RemNum>0 and r.DocID is null
+				Where i.RemNum>0 and i.StdID<>'A' and r.DocID is null
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -78,6 +78,16 @@ Begin
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
+				Delete From [pur].[DispatchNotes] Where DocID in
+					(Select i.DocID 
+						From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Left Outer Join [pur].[DispatchNotes] b On i.SupplierID=b.SupplierID
+							and i.RemLet=b.DocLet and i.RemPto=b.DocPto and i.RemNum=b.DocNum
+						Left Outer Join [pur].[Receivings] c On i.SupplierID=c.SupplierID
+							and i.RemLet=c.RemLet and i.RemPto=c.RemPto and i.RemNum=c.RemNum
+							and i.DocID<>c.DocID
+						Where i.StdID='A' and d.StdID<>'A' and c.DocID is null)
 			End
 		If Update(RemLet) or Update(RemPto) or Update(RemNum) or Update(SupplierID)
 			Update [pur].[DispatchNotes]

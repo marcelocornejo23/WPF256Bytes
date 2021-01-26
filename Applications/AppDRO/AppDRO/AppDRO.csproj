@@ -364,6 +364,9 @@
     <Compile Include="Views\Clipper\cnRegsRecClipper.xaml.cs">
       <DependentUpon>cnRegsRecClipper.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Docs\cnDocsPDispatchNotes.xaml.cs">
+      <DependentUpon>cnDocsPDispatchNotes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Compras\Docs\Templates\cnGridPProducts.xaml.cs">
       <DependentUpon>cnGridPProducts.xaml</DependentUpon>
     </Compile>
@@ -915,6 +918,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Clipper\cnRegsRecClipper.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Docs\cnDocsPDispatchNotes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

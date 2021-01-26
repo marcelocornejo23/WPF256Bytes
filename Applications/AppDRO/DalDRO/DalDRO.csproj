@@ -60,6 +60,7 @@
     <Compile Include="Compras\daPPricesList.cs" />
     <Compile Include="Compras\daPProducts.cs" />
     <Compile Include="Compras\daPQuoteRequest.cs" />
+    <Compile Include="Compras\daPDispatchNotes.cs" />
     <Compile Include="Compras\daPReceivings.cs" />
     <Compile Include="Compras\daPTemplates.cs" />
     <Compile Include="Deudores\daAccountsManagers.cs" />

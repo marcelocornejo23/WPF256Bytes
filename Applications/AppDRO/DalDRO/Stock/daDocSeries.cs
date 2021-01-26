@@ -12,11 +12,26 @@ namespace DalDRO
         #region GetSeries
         public DataTable GetSeries(string Doc, int DocID, string UserLog)
         {
+            string SpName = "[sto].[uspGetDocsVarSerialsDetail]";
+            switch(Doc)
+            {
+                case "IC":
+                case "IN":
+                case "ID":
+                    SpName = "[sto].[uspGetDocsIngSerialsDetail]";
+                    break;
+                case "RC":
+                    SpName = "[sto].[uspGetDocsRecSerialsDetail]";
+                    break;
+                case "FC":
+                    SpName = "[sto].[uspGetDocsFacSerialsDetail]";
+                    break;
+            }
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sto].[uspGetDocsSerialsDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand(SpName, oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("Doc", SqlDbType.Char, 2).Value = Doc;

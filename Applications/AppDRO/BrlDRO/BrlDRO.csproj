@@ -71,6 +71,7 @@
     <Compile Include="Compras\brPPricesBase.cs" />
     <Compile Include="Compras\brPPricesList.cs" />
     <Compile Include="Compras\brPQuoteRequests.cs" />
+    <Compile Include="Compras\brPDispatchNotes.cs" />
     <Compile Include="Compras\brPReceivings.cs" />
     <Compile Include="Compras\brPProducts.cs" />
     <Compile Include="Compras\brPTemplates.cs" />

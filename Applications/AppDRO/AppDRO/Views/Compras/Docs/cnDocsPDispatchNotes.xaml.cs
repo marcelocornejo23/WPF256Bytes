@@ -1,0 +1,79 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+using Wpf256;
+
+namespace AppDRO
+{
+    public partial class cnDocsPDispatchNotes : Wpf256.cnDocs
+    {
+        private EdlDRO.Compras.cmDocDispatchNote objDoc;
+        private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
+        private int WarehID=1;
+        private bool SelItem;
+        public cnDocsPDispatchNotes()
+        {
+            _IsCnDocs = true;
+            EdlDRO.Compras.cmDocDispatchNote def = new EdlDRO.Compras.cmDocDispatchNote();
+            Edl256.InpcHelper.ResetProperties(def);
+            _oDefContext = def;
+            _oEntContext = new EdlDRO.Compras.cmDocDispatchNote();
+            _oBrl = new BrlDRO.Compras.brDocsDispatchNotes();
+            InitializeComponent();
+            objDoc = (EdlDRO.Compras.cmDocDispatchNote)_oEntContext;
+            dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDViewP.ItemsSource = objDoc.Pgroup;
+            dtgDViewS.ItemsSource = objDoc.Series;
+        }
+
+        #region ItemDetail
+        public override void ItemDetailShow()
+        {
+            if (objDoc.DocID != 0)
+            {
+                AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+                objDoc.MinExpDate = objDoc.CreDate;
+                BrlDRO.Compras.brDocsDispatchNotes oBrl = new BrlDRO.Compras.brDocsDispatchNotes();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.ItemsList();
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        public override void ItemDetailView(string View)
+        {
+            if (View == "S")
+            {
+                if (objDoc.DocID != 0 & objDoc.Series.Count == 0)
+                {
+                    oSerial.Clear();
+                    BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
+                    sBrl.GetSeries(oSerial, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.Series.AddRange(oSerial);
+                }
+            }
+        }
+        #endregion
+        public override void Debug()
+        {
+        }
+    }
+}
+
+
