@@ -20,6 +20,7 @@ namespace AppDRO
 {
     public partial class cnRegsSInvoices : Wpf256.cnRegs
     {
+        EdlDRO.Ventas.cmRegWorkOrder objReg;
         string _InvLet;
         int _InvPto;
         int _RemPto;
@@ -34,8 +35,8 @@ namespace AppDRO
             def.RemPto = 4;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.Ventas.cmRegWorkOrder obj = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
-            dtgProdOrders.ItemsSource = obj.dgProdOrders;
+            objReg = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
+            dtgProdOrders.ItemsSource = objReg.dgProdOrders;
         }
 
         #region OnLoaded
@@ -80,17 +81,16 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.Ventas.cmRegWorkOrder oEnt = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
-                for (int i = 0; i < oEnt.dgWorkOrders.Count; i++)
+                for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
                 {
-                    if (oEnt.dgWorkOrders[i].QtyDes == 0)
+                    if (objReg.dgWorkOrders[i].QtyDes == 0)
                     {
-                        oEnt.WorkID = oEnt.dgWorkOrders[i].WorkID;
-                        oEnt.NoteDoc = oEnt.dgWorkOrders[i].NoteDoc;
-                        oEnt.RemCopies = oEnt.dgWorkOrders[i].RemCopies;
-                        oEnt.RemCopDif = oEnt.dgWorkOrders[i].RemCopDif;
-                        oEnt.InvCopies = oEnt.dgWorkOrders[i].InvCopies;
-                        oEnt.InvCopDif = oEnt.dgWorkOrders[i].InvCopDif;
+                        objReg.WorkID = objReg.dgWorkOrders[i].WorkID;
+                        objReg.NoteDoc = objReg.dgWorkOrders[i].NoteDoc;
+                        objReg.RemCopies = objReg.dgWorkOrders[i].RemCopies;
+                        objReg.RemCopDif = objReg.dgWorkOrders[i].RemCopDif;
+                        objReg.InvCopies = objReg.dgWorkOrders[i].InvCopies;
+                        objReg.InvCopDif = objReg.dgWorkOrders[i].InvCopDif;
                         break;
                     }
                 }
@@ -131,13 +131,12 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             bool IsValid = true;
-            EdlDRO.Ventas.cmRegWorkOrder obj = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
-            if (!String.IsNullOrWhiteSpace(obj.WorkNum))
+            if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
             {
-                if (obj.WorkNum.Length != 13)
+                if (objReg.WorkNum.Length != 13)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("EL NUMERO DE ORDEN ES INCORRECTO");
-                    obj.WorkNum = "";
+                    objReg.WorkNum = "";
                     WorkNum.Focus();
                     IsValid = false;
                 }
@@ -147,20 +146,20 @@ namespace AppDRO
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 try
                 {
-                    oBrl.GetWorkOrders(obj, obj.WorkNum,
-                        obj.InvTypeID, obj.CustomerID, obj.AgentID, obj.CarrierID, Wpf256.bcApplication._UserLog);
-                    if (obj.WorkOrders.Count == 0)
+                    oBrl.GetWorkOrders(objReg, objReg.WorkNum,
+                        objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
+                    if (objReg.WorkOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");
                         WorkNum.Focus();
                     }
                     else
                     {
-                        obj.InvLet = _InvLet;
-                        obj.InvPto = _InvPto;
-                        obj.RemPto = _RemPto;
-                        CustomerID.UpdList(obj.CustomerID);
-                        AgentID.UpdList(obj.AgentID);
+                        objReg.InvLet = _InvLet;
+                        objReg.InvPto = _InvPto;
+                        objReg.RemPto = _RemPto;
+                        CustomerID.UpdList(objReg.CustomerID);
+                        AgentID.UpdList(objReg.AgentID);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
@@ -187,14 +186,13 @@ namespace AppDRO
             {
                 uc.Update();
             }
-            EdlDRO.Ventas.cmRegWorkOrder obj = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                 ucr.btnEnabled(true, true);
             }
-            dtgProducts.ItemsSource = obj.Products;
+            dtgProducts.ItemsSource = objReg.Products;
             dtgProducts.IsReadOnly = false;
             dtgProducts.SelectedIndex = 0;
             DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, 0, 0);
@@ -216,15 +214,14 @@ namespace AppDRO
         #region dtgProducts_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.cmRegWorkOrder oEnt = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
             EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            for (int j = 0; j < oEnt.dgProdOrders.Count; j++)
+            for (int j = 0; j < objReg.dgProdOrders.Count; j++)
             {
-                if (oEnt.dgProdOrders[j].ProductID == obj.ProductID)
+                if (objReg.dgProdOrders[j].ProductID == obj.ProductID)
                 {
                     obj.ApprovedPro = true;
                     if ((obj.PackID != 0 || obj.SerialID != 0) &
-                        (Edl256.Helper.ConvertToInt32(oEnt.dgProdOrders[j].ExpDate) <=
+                        (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
                             Edl256.Helper.ConvertToInt32(obj.ExpDate)))
                     {
                         obj.ApprovedExp = true;
@@ -248,11 +245,11 @@ namespace AppDRO
             if (obj.BatchID != 0)
             {
                 EdlDRO.Ventas.cmRegWorkOrder oEnt = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
-                for (int j = 0; j < oEnt.dgProdOrders.Count; j++)
+                for (int j = 0; j < objReg.dgProdOrders.Count; j++)
                 {
-                    if (oEnt.dgProdOrders[j].ProductID == obj.ProductID)
+                    if (objReg.dgProdOrders[j].ProductID == obj.ProductID)
                     {
-                        if (Edl256.Helper.ConvertToInt32(oEnt.dgProdOrders[j].ExpDate) <=
+                        if (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
                         Edl256.Helper.ConvertToInt32(obj.ExpDate))
                         {
                             obj.ApprovedExp = true;
@@ -304,16 +301,15 @@ namespace AppDRO
         private int CheckQty(int ProductID, string ExpDate, int Quantity)
         {
             int RetVal = 0;
-            EdlDRO.Ventas.cmRegWorkOrder oEnt = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
-            for (int j = 0; j < oEnt.dgProdOrders.Count; j++)
+            for (int j = 0; j < objReg.dgProdOrders.Count; j++)
             {
-                if (oEnt.dgProdOrders[j].ProductID == ProductID &
-                    Edl256.Helper.ConvertToInt32(oEnt.dgProdOrders[j].ExpDate) <=
+                if (objReg.dgProdOrders[j].ProductID == ProductID &
+                    Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
                     Edl256.Helper.ConvertToInt32(ExpDate) &
-                    oEnt.dgProdOrders[j].QtyOrd > oEnt.dgProdOrders[j].QtyDes)
+                    objReg.dgProdOrders[j].QtyOrd > objReg.dgProdOrders[j].QtyDes)
                 {
-                    int QtyDes = oEnt.dgProdOrders[j].QtyFal >= Quantity ? Quantity : oEnt.dgProdOrders[j].QtyFal;
-                    oEnt.dgProdOrders[j].QtyDes = oEnt.dgProdOrders[j].QtyDes + QtyDes;
+                    int QtyDes = objReg.dgProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.dgProdOrders[j].QtyFal;
+                    objReg.dgProdOrders[j].QtyDes = objReg.dgProdOrders[j].QtyDes + QtyDes;
                     Quantity = Quantity - QtyDes;
                     RetVal = RetVal + QtyDes;
                     if (Quantity == 0)
@@ -327,9 +323,8 @@ namespace AppDRO
         #region dtgProducts_DataGridCellValid
         private void dtgProducts_DataGridCellValid(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.cmRegWorkOrder obj = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
-            if (dtgProducts.CurrentColumn != null & obj.Products.Count > dtgProducts.SelectedIndex)
-                obj.Products[dtgProducts.SelectedIndex].Validate = dtgProducts.CurrentColumn.DisplayIndex == 0 || dtgProducts.CurrentColumn.DisplayIndex == 5 ? true : false;
+            if (dtgProducts.CurrentColumn != null & objReg.Products.Count > dtgProducts.SelectedIndex)
+                objReg.Products[dtgProducts.SelectedIndex].Validate = dtgProducts.CurrentColumn.DisplayIndex == 0 || dtgProducts.CurrentColumn.DisplayIndex == 5 ? true : false;
         }
         #endregion
 
@@ -365,7 +360,7 @@ namespace AppDRO
         {
             string RetVal = "";
             EdlDRO.Ventas.cmRegWorkOrder oEnt = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
-            if (oEnt.SubQtyFal != 0)
+            if (objReg.SubQtyFal != 0)
                 RetVal = "TODAVIA FALTAN UNIDADES PARA COMPLETAR LA ORDEN DE TRABAJO";
             return RetVal;
         }
@@ -379,15 +374,14 @@ namespace AppDRO
             {
                 InitAfterProcess = true;
                 pgbBegin(10);
-                EdlDRO.Ventas.cmRegWorkOrder oEnt = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
                 MessageBox.Show("GRABO COMPROBANTES");
                 //pgbUpdate(5);
                 //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
                 //obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
-                for (int i = 0; i < oEnt.dgWorkOrders.Count; i++)
+                for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
                 { 
-                    if(oEnt.dgWorkOrders[i].QtyDes==0)
+                    if(objReg.dgWorkOrders[i].QtyDes==0)
                     {
                         InitAfterProcess = false;
                         break;
@@ -410,7 +404,6 @@ namespace AppDRO
         }
         #endregion
 
-
         #region EndProcess
         private void EndProcess()
         {
@@ -422,12 +415,11 @@ namespace AppDRO
                 {
                     wiWorkOrders winLabel = new wiWorkOrders();
                     win.DataContext = this.DataContext;
-                    EdlDRO.Ventas.cmRegWorkOrder obj = (EdlDRO.Ventas.cmRegWorkOrder)this.DataContext;
-                    obj.SetWorkDocs();
-                    winLabel.dtgBoxLabel.ItemsSource = obj.dgBoxLabel;
-                    winLabel.dtgFacTypes.ItemsSource = obj.dgFacTypes;
+                    objReg.SetWorkDocs();
+                    winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
+                    winLabel.dtgFacTypes.ItemsSource = objReg.dgFacTypes;
                     int dtgHeight = 183;
-                    switch (obj.dgFacTypes.Count)
+                    switch (objReg.dgFacTypes.Count)
                     {
                         case 1:
                             dtgHeight = 94;
@@ -436,11 +428,11 @@ namespace AppDRO
                             dtgHeight = 165;
                             break;
                     }
-                    winLabel.Height = 456 + dtgHeight + (obj.dgFacTypes.Count == 1 ? 0 : 20);
+                    winLabel.Height = 456 + dtgHeight + (objReg.dgFacTypes.Count == 1 ? 0 : 20);
                     winLabel.dtgFacTypes.Height = dtgHeight;
-                    winLabel.dtgWorkDocs.ItemsSource = obj.dgWorkDocs;
-                    winLabel.SetDataContext(obj);
-                    winLabel.SubQtyRem.Visibility = obj.dgFacTypes.Count == 1 ? Visibility.Collapsed : Visibility.Visible;
+                    winLabel.dtgWorkDocs.ItemsSource = objReg.dgWorkDocs;
+                    winLabel.SetDataContext(objReg);
+                    winLabel.SubQtyRem.Visibility = objReg.dgFacTypes.Count == 1 ? Visibility.Collapsed : Visibility.Visible;
                     winLabel.SubQtyInv.Visibility = winLabel.SubQtyRem.Visibility;
                     winLabel.Owner = win;
                     winLabel.ShowDialog();
@@ -451,7 +443,6 @@ namespace AppDRO
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.cmRegWorkOrder obj = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
             EndProcess();
         }
 
