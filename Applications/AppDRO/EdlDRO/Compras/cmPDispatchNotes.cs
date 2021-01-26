@@ -95,6 +95,7 @@ namespace EdlDRO.Compras
                             ProductID = y.First().ProductID,
                             ProductName = y.First().ProductName,
                             Detail = y.First().Detail,
+                            BarCode = y.First().BarCode,
                             Quantity= y.Sum(z => z.Quantity)
                         }).ToList());
                 for (int i = 0; i < Pgroup.Count; i++)

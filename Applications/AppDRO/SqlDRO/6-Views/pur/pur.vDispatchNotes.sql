@@ -5,7 +5,6 @@ As
 		ProvCode=isnull(d.ProvCode,''),
 		CityName=isnull(d.name,''),	b.agentid,
 		b.InvLet,b.InvPto,b.InvNum,
-		b.note,b.StdID,b.StdCauseID,b.StdNote,b.StdWFlowID,
 		b.upduser,b.upddate,b.creuser,b.credate,w.rn
 		From [pur].[DispatchNotes] a
 		Left Outer Join (Select docid,supplierid,remlet,rempto,remnum,row_number()

@@ -10,7 +10,7 @@
              mc:Ignorable="d" 
              cntPrimaryKey="DocID"
              cntAllowBtnDuplicate="False" cntAllowBtnState="False"
-             cntAllowBtnNew="False" cntAllowBtnEdit="False"
+             cntAllowBtnNew="False" cntAllowBtnEdit="False" cntAllowBtnDelete="False"
              cntQueryOrder="DocDate Desc" cntAllowBtnAudit="True"          
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
@@ -250,7 +250,7 @@
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewL"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SusQuantity" 
-                            valWidth="50" cntMargin="973,0,0,0" valBinding="True"
+                            valWidth="50" cntMargin="972,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 

@@ -223,7 +223,7 @@
                          Grid.Row="1" Margin="0,0,0,0" 
                          cntViewDef="stkViewS"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQuantity" 
-                            valWidth="50" cntMargin="973,0,0,0" valBinding="True"
+                            valWidth="50" cntMargin="972,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 
