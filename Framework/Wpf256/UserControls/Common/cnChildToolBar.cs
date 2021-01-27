@@ -226,12 +226,12 @@ namespace Wpf256
         #endregion
 
         #region Events
+        public virtual void GetEntity(Edl256.cmBaseINPC oEntity) { }
         public void SetEdition(bool InEdition)
         {
             Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)_oEntContext;
             obj.InEdition = true;
         }
-        public virtual void GetEntity(Edl256.cmBaseINPC oEntity) { }
         public virtual void SetCtrEnabled(Forms.Action FormAction, bool ctrlsEnabled) { }
         public virtual void InitCtrls() { }
         public virtual void TabFocus() { }

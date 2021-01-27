@@ -21,7 +21,6 @@ namespace AppDRO
     public partial class cnRegsPDevolutions : Wpf256.cnRegs
     {
         EdlDRO.Ventas.cmRegWorkOrder objReg;
-        private bool SelItem;
         string _InvLet;
         int _InvPto;
         int _RemPto;
@@ -56,6 +55,7 @@ namespace AppDRO
         {
             try
             {
+                EntityID.SetCtrEnabled(true);
                 WorkNum.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 btnExit.IsEnabled = true;
@@ -108,13 +108,15 @@ namespace AppDRO
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
-            //if (oEntity.Name != null)
-            //{
-            //    objReg.SupplierID = oEntity.SupplierID;
-            //    objReg.SupplierName = oEntity.Name;
-            //    objReg.CityName = oEntity.CityName;
-            //}
-            //AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
+            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
+            if (oSupplier.Name != null)
+            {
+                int a = 1;
+                //objReg.SupplierID = oEntity.SupplierID;
+                //objReg.SupplierName = oEntity.Name;
+                //objReg.CityName = oEntity.CityName;
+            }
+            //AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, false);
         }
         #endregion
 
@@ -159,7 +161,7 @@ namespace AppDRO
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 try
                 {
-                    oBrl.GetWorkOrders(obj, objReg.WorkNum,
+                    oBrl.GetWorkOrders(objReg, objReg.WorkNum,
                         objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
@@ -171,6 +173,7 @@ namespace AppDRO
                         objReg.InvLet = _InvLet;
                         objReg.InvPto = _InvPto;
                         objReg.RemPto = _RemPto;
+                        EntityID.SetCtrEnabled(false);
                         AgentID.UpdList(objReg.AgentID);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
@@ -450,10 +453,10 @@ namespace AppDRO
         }
         #endregion
 
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-            EndProcess();
-        }
+        //private void Button_Click(object sender, RoutedEventArgs e)
+        //{
+        //    EndProcess();
+        //}
 
     }
 }

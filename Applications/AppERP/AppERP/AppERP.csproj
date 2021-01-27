@@ -569,6 +569,9 @@
     <Compile Include="Views\Acreedores\Docs\cnDocsPPayments.xaml.cs">
       <DependentUpon>cnDocsPPayments.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Acreedores\Docs\cnEntSupplierReg.xaml.cs">
+      <DependentUpon>cnEntSupplierReg.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Acreedores\Regs\cnRegsPAccPayChart.xaml.cs">
       <DependentUpon>cnRegsPAccPayChart.xaml</DependentUpon>
     </Compile>
@@ -625,6 +628,9 @@
     </Compile>
     <Compile Include="Views\Deudores\Docs\cnDocsSInvDocs.xaml.cs">
       <DependentUpon>cnDocsSInvDocs.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Deudores\Docs\cnEntCustomerReg.xaml.cs">
+      <DependentUpon>cnEntCustomerReg.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\Regs\cnRegsSAccPayChart.xaml.cs">
       <DependentUpon>cnRegsSAccPayChart.xaml</DependentUpon>
@@ -1062,6 +1068,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Acreedores\Docs\cnEntSupplierReg.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Acreedores\Regs\cnRegsPAccPayChart.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1135,6 +1145,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Deudores\Docs\cnDocsSInvDocs.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Deudores\Docs\cnEntCustomerReg.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
