@@ -46,8 +46,8 @@
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <dro:ccCboPAgentSupp Grid.Row="2" x:Name="AgentID" 
-                        valBinding="true" Key="Agente:"
-                        cntIsRequired="true" cntMargin="0,0,0,0"
+                        valBinding="true" Key="Agente:" 
+                        cntIsRequired="true" cntMargin="-10,0,0,0"
                         RaiseValueChanged="AgentID_RaiseValueChanged"
                         Style="{DynamicResource sntAgentStyle}"/>
                     <dro:ccCboCarriersDest Grid.Row="3" x:Name="CarrierID" 
@@ -56,9 +56,9 @@
                         cntIsRequired="true" cntMargin="0,0,0,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
-                <Grid Grid.Column="1" HorizontalAlignment="Left" Width="13"/>
+                <Grid Grid.Column="1" HorizontalAlignment="Left" Width="14"/>
                 <Grid Grid.Column="2" HorizontalAlignment="Left" Background="LightGray" Width="1"/>
-                <Grid Grid.Column="3" HorizontalAlignment="Left" Width="10"/>                
+                <Grid Grid.Column="3" HorizontalAlignment="Left" Width="14"/>                
                 <Grid Grid.Column="4" HorizontalAlignment="Left">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -85,7 +85,7 @@
                         Style="{DynamicResource ButtonStyle}"/>
                 </Grid>
             </Grid>
-            <Grid Grid.Row="2" Margin="0,5,0,0">
+            <Grid Grid.Row="2" Margin="2,5,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
