@@ -20,30 +20,25 @@ namespace AppDRO
 {
     public partial class cnRegsPDevolutions : Wpf256.cnRegs
     {
-        EdlDRO.Ventas.cmRegWorkOrder objReg;
-        string _InvLet;
-        int _InvPto;
+        EdlDRO.Compras.cmRegPDevolution objReg;
         int _RemPto;
+        private bool SelItem = true;
         public cnRegsPDevolutions()
         {
-            _oEntContext = new EdlDRO.Ventas.cmRegWorkOrder();
-            EdlDRO.Ventas.cmRegWorkOrder def = new EdlDRO.Ventas.cmRegWorkOrder();
+            _oEntContext = new EdlDRO.Compras.cmRegPDevolution();
+            EdlDRO.Compras.cmRegPDevolution def = new EdlDRO.Compras.cmRegPDevolution();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.InvLet = "C";
-            def.InvPto = 2;
             def.RemPto = 4;
             Loaded += OnLoaded;
             InitializeComponent();
-            objReg = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
+            objReg = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
             dtgProdOrders.ItemsSource = objReg.dgProdOrders;
         }
 
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            _InvLet = "C";
-            _InvPto = 2;
             _RemPto = 4;
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             Init();
@@ -80,7 +75,7 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.Ventas.cmRegWorkOrder oEnt = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
+                EdlDRO.Compras.cmRegPDevolution oEnt = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
                 for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
                 {
                     if (objReg.dgWorkOrders[i].QtyDes == 0)
@@ -89,8 +84,6 @@ namespace AppDRO
                         objReg.NoteDoc = objReg.dgWorkOrders[i].NoteDoc;
                         objReg.RemCopies = objReg.dgWorkOrders[i].RemCopies;
                         objReg.RemCopDif = objReg.dgWorkOrders[i].RemCopDif;
-                        objReg.InvCopies = objReg.dgWorkOrders[i].InvCopies;
-                        objReg.InvCopDif = objReg.dgWorkOrders[i].InvCopDif;
                         break;
                     }
                 }
@@ -111,12 +104,19 @@ namespace AppDRO
             EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
             if (oSupplier.Name != null)
             {
-                int a = 1;
-                //objReg.SupplierID = oEntity.SupplierID;
-                //objReg.SupplierName = oEntity.Name;
-                //objReg.CityName = oEntity.CityName;
+                objReg.SupplierID = oSupplier.SupplierID;
+                objReg.SupplierName = oSupplier.Name;
+                objReg.CityName = oSupplier.CityName;
+                objReg.ProvCode = oSupplier.ProvCode;
             }
-            //AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, false);
+            AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
+        }
+        #endregion
+
+        #region AgentID
+        private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, true, SelItem);
         }
         #endregion
 
@@ -161,8 +161,8 @@ namespace AppDRO
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 try
                 {
-                    oBrl.GetWorkOrders(objReg, objReg.WorkNum,
-                        objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
+                    //oBrl.GetWorkOrders(objReg, objReg.WorkNum,
+                    //    objReg.InvTypeID, objReg.SupplierID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");
@@ -170,11 +170,9 @@ namespace AppDRO
                     }
                     else
                     {
-                        objReg.InvLet = _InvLet;
-                        objReg.InvPto = _InvPto;
                         objReg.RemPto = _RemPto;
                         EntityID.SetCtrEnabled(false);
-                        AgentID.UpdList(objReg.AgentID);
+                        AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
@@ -199,7 +197,7 @@ namespace AppDRO
             {
                 uc.Update();
             }
-            EdlDRO.Ventas.cmRegWorkOrder obj = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
+            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -423,40 +421,40 @@ namespace AppDRO
             if (chw != null)
             {
                 Window win = ControlsHelper.FindParentWindow(chw);
-                if (win != null)
-                {
-                    wiWorkOrders winLabel = new wiWorkOrders();
-                    win.DataContext = this.DataContext;
-                    objReg.SetWorkDocs();
-                    winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
-                    winLabel.dtgFacTypes.ItemsSource = objReg.dgFacTypes;
-                    int dtgHeight = 183;
-                    switch (objReg.dgFacTypes.Count)
-                    {
-                        case 1:
-                            dtgHeight = 94;
-                            break;
-                        case 2:
-                            dtgHeight = 165;
-                            break;
-                    }
-                    winLabel.Height = 456 + dtgHeight + (objReg.dgFacTypes.Count == 1 ? 0 : 20);
-                    winLabel.dtgFacTypes.Height = dtgHeight;
-                    winLabel.dtgWorkDocs.ItemsSource = objReg.dgWorkDocs;
-                    winLabel.SetDataContext(objReg);
-                    winLabel.SubQtyRem.Visibility = objReg.dgFacTypes.Count == 1 ? Visibility.Collapsed : Visibility.Visible;
-                    winLabel.SubQtyInv.Visibility = winLabel.SubQtyRem.Visibility;
-                    winLabel.Owner = win;
-                    winLabel.ShowDialog();
-                }
+                //if (win != null)
+                //{
+                //    wiWorkOrders winLabel = new wiWorkOrders();
+                //    win.DataContext = this.DataContext;
+                //    objReg.SetWorkDocs();
+                //    winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
+                //    winLabel.dtgFacTypes.ItemsSource = objReg.dgFacTypes;
+                //    int dtgHeight = 183;
+                //    switch (objReg.dgFacTypes.Count)
+                //    {
+                //        case 1:
+                //            dtgHeight = 94;
+                //            break;
+                //        case 2:
+                //            dtgHeight = 165;
+                //            break;
+                //    }
+                //    winLabel.Height = 456 + dtgHeight + (objReg.dgFacTypes.Count == 1 ? 0 : 20);
+                //    winLabel.dtgFacTypes.Height = dtgHeight;
+                //    winLabel.dtgWorkDocs.ItemsSource = objReg.dgWorkDocs;
+                //    winLabel.SetDataContext(objReg);
+                //    winLabel.SubQtyRem.Visibility = objReg.dgFacTypes.Count == 1 ? Visibility.Collapsed : Visibility.Visible;
+                //    winLabel.SubQtyInv.Visibility = winLabel.SubQtyRem.Visibility;
+                //    winLabel.Owner = win;
+                //    winLabel.ShowDialog();
+                //}
             }
         }
         #endregion
 
-        //private void Button_Click(object sender, RoutedEventArgs e)
-        //{
-        //    EndProcess();
-        //}
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            EndProcess();
+        }
 
     }
 }

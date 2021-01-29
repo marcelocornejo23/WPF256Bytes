@@ -367,6 +367,9 @@
     <Compile Include="Views\Compras\Docs\cnDocsPDispatchNotes.xaml.cs">
       <DependentUpon>cnDocsPDispatchNotes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Regs\cnWorkDevolutions.xaml.cs">
+      <DependentUpon>cnWorkDevolutions.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Compras\Docs\Templates\cnGridPProducts.xaml.cs">
       <DependentUpon>cnGridPProducts.xaml</DependentUpon>
     </Compile>
@@ -928,6 +931,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Compras\Docs\cnDocsPDispatchNotes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Regs\cnWorkDevolutions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1815,12 +1822,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>

@@ -1,0 +1,695 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO.Compras
+{
+    public class enPDevolution: Edl256.cmRegs
+    {
+        public int WorkID
+        {
+            get { return _workid; }
+            set
+            {
+                _workid = value;
+                RaisePropertyChanged("WorkID");
+                WorkIDChanged();
+            }
+        }
+        public virtual void WorkIDChanged() { }
+
+        #region Fields
+        private string _worknum;
+        private int _workid;
+        private int _supplierid;
+        private int _agentid;
+        private int _carrierid;
+        private int _coldtype;
+        private string _notedoc;
+        private int _remcopies;
+        private int _remcopdif;
+        private int _rempto;
+        #endregion
+
+        #region Properties
+        public string WorkNum
+        {
+            get { return _worknum; }
+            set { _worknum = value; RaisePropertyChanged("WorkNum"); }
+        }
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public int AgentID
+        {
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
+        }
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public int ColdType
+        {
+            get { return _coldtype; }
+            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+        }
+        public string NoteDoc
+        {
+            get { return _notedoc; }
+            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        public int RemCopies
+        {
+            get { return _remcopies; }
+            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
+        }
+        public int RemCopDif
+        {
+            get { return _remcopdif; }
+            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
+        }
+        public int RemPto
+        {
+            get { return _rempto; }
+            set { _rempto = value; RaisePropertyChanged("RemPto"); }
+        }
+        #endregion
+
+        #region Varios
+        public string SupplierName;
+        public string CityName;
+        public string Address;
+        public string ProvCode;
+        public string PostalCode;
+        public string Cuit;
+        public string IvaName;
+        public string AgentName;
+        public string AgentCityName;
+        public string AgentAddress;
+        public string AgentPostalCode;
+        public string AgentCuit;
+        public string AgentGln;
+        public string CarrierName;
+        #endregion
+    }
+
+    #region rgPDevolution
+    public class rgPDevolution : enPDevolution
+    {
+        #region Orders
+        public Edl256.FullObservableCollection<cmDocOrder> Orders = new Edl256.FullObservableCollection<cmDocOrder>();
+        public rgPDevolution()
+        {
+            Orders.CollectionChanged += Orders_CollectionChanged;
+        }
+        private void Orders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyOrd");
+            RaisePropertyChanged("QtyRem");
+            RaisePropertyChanged("QtyInv");
+        }
+        public int SumQtyOrd
+        {
+            get { return Orders.Select(x => x.SumQtyOrd).Sum(); }
+        }
+        //public int QtyRem
+        //{
+        //    get
+        //    {
+        //        int RetVal = 0;
+        //        if (RemPrn)
+        //            RetVal = RemOrd ? Orders.Count : 1;
+        //        return RetVal;
+        //    }
+        //}
+        //public int QtyInv
+        //{
+        //    get
+        //    {
+        //        int RetVal = 0;
+        //        if (InvPrn)
+        //        {
+        //            if (QtyRem == 0)
+        //                RetVal = InvOrd ? Orders.Count : 1;
+        //            else
+        //                RetVal = InvRem ? QtyRem : 1;
+        //        }
+        //        return RetVal;
+        //    }
+        //}
+        #endregion
+    }
+    #endregion
+
+    #region dgWorkOrder
+    public class dgWorkOrder : Edl256.dgRow
+    {
+        private int _workid;
+        private string _description;
+        private string _notedoc;
+        private int _coldtype;
+        private int _remcopies;
+        private int _remcopdif;
+        private int _qtyord;
+        private int _qtydes;
+        public int WorkID
+        {
+            get { return _workid; }
+            set
+            {
+                _workid = value;
+                RaisePropertyChanged("WorkID");
+                RaisePropertyChanged("WorkNum");
+            }
+        }
+        public string WorkNum
+        {
+            get
+            {
+                return WorkID == 0 ? "" : Edl256.Helper.StrZero(WorkID, 10);
+            }
+        }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        public string NoteDoc
+        {
+            get { return _notedoc; }
+            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        public int ColdType
+        {
+            get { return _coldtype; }
+            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+        }
+        public int RemCopies
+        {
+            get { return _remcopies; }
+            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
+        }
+        public int RemCopDif
+        {
+            get { return _remcopdif; }
+            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
+        }
+        public int QtyOrd
+        {
+            get { return _qtyord; }
+            set
+            {
+                _qtyord = value;
+                RaisePropertyChanged("QtyOrd");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyDes
+        {
+            get { return _qtydes; }
+            set
+            {
+                _qtydes = value;
+                RaisePropertyChanged("QtyDes");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyFal
+        {
+            get
+            {
+                int RetVal = _qtyord - _qtydes;
+                return RetVal;
+            }
+        }
+
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                return retval;
+            }
+        }
+    }
+    #endregion
+
+    #region dgOrder
+    public class dgOrder : Edl256.dgRow
+    {
+        private int _workid;
+        private int _factypeid;
+        private string _factypename;
+        private int _orderid;
+        private string _description;
+        private int _qtyord;
+        private int _qtydes;
+        public int WorkID
+        {
+            get { return _workid; }
+            set { _workid = value; RaisePropertyChanged("WorkID"); }
+        }
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
+        }
+        public string FacTypeName
+        {
+            get { return _factypename; }
+            set { _factypename = value; RaisePropertyChanged("FacTypeName"); }
+        }
+        public int OrderID
+        {
+            get { return _orderid; }
+            set
+            {
+                _orderid = value;
+                RaisePropertyChanged("OrderID");
+                RaisePropertyChanged("OrdNum");
+            }
+        }
+        public string OrderNum
+        {
+            get
+            {
+                return OrderID == 0 ? "" : Edl256.Helper.StrZero(OrderID, 10);
+            }
+        }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        public int QtyOrd
+        {
+            get { return _qtyord; }
+            set
+            {
+                _qtyord = value;
+                RaisePropertyChanged("QtyOrd");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyDes
+        {
+            get { return _qtydes; }
+            set
+            {
+                _qtydes = value;
+                RaisePropertyChanged("QtyDes");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyFal
+        {
+            get
+            {
+                int RetVal = _qtyord - _qtydes;
+                return RetVal;
+            }
+        }
+
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                return retval;
+            }
+        }
+    }
+    #endregion
+
+    #region dgProdOrder
+    public class dgProdOrder : Edl256.dgRow
+    {
+        private int _orderid;
+        private int _productid;
+        private string _proddesc;
+        private string _expdate = "";
+        private int _qtyord;
+        private int _qtydes;
+        private string _ctemplet;
+        private string _ctempnote;
+        public int OrderID
+        {
+            get { return _orderid; }
+            set { _orderid = value; RaisePropertyChanged("OrderID"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string ProdDesc
+        {
+            get { return _proddesc; }
+            set { _proddesc = value; RaisePropertyChanged("ProdDesc"); }
+        }
+        public string ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public int QtyOrd
+        {
+            get { return _qtyord; }
+            set
+            {
+                _qtyord = value;
+                RaisePropertyChanged("QtyOrd");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyDes
+        {
+            get { return _qtydes; }
+            set
+            {
+                _qtydes = value;
+                RaisePropertyChanged("QtyDes");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyFal
+        {
+            get
+            {
+                int RetVal = _qtyord - _qtydes;
+                return RetVal;
+            }
+        }
+
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                return retval;
+            }
+        }
+        public string CTempLet
+        {
+            get { return _ctemplet; }
+            set { _ctemplet = value; RaisePropertyChanged("CTempLet"); }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
+        }
+    }
+    #endregion
+
+    #region dgWorkOrderProduct
+    public class dgWorkOrderProduct : EdlDRO.dgProdSerDetail
+    {
+        private int _quantity;
+        private bool _approvedpro;
+        private bool _approvedexp;
+        private bool _approvedqty;
+        private bool _qtyfocus;
+        private int _qtydes;
+
+        #region Properties
+        public int Quantity
+        {
+            get { return _quantity; }
+            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        public int QtyDes
+        {
+            get { return _qtydes; }
+            set { _qtydes = value; RaisePropertyChanged("QtyDes"); }
+        }
+        public bool ApprovedPro
+        {
+            get { return _approvedpro; }
+            set { _approvedpro = value; RaisePropertyChanged("ApprovedPro"); }
+        }
+        public bool ApprovedExp
+        {
+            get { return _approvedexp; }
+            set { _approvedexp = value; RaisePropertyChanged("ApprovedExp"); }
+        }
+        public bool ApprovedQty
+        {
+            get { return _approvedqty; }
+            set { _approvedqty = value; RaisePropertyChanged("ApprovedQty"); }
+        }
+        public bool QtyFocus
+        {
+            get { return _qtyfocus; }
+            set { _qtyfocus = value; RaisePropertyChanged("QtyFocus"); }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "ProductID":
+                    if (ProductID == 0 & Quantity > 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
+                case "BatchID":
+                    if (BatchID == 0 & ProductID != 0)
+                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "Quantity":
+                    if (ApprovedExp & QtyFocus & (Quantity > QtyDisp || Quantity < 1))
+                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO " + Environment.NewLine + "Y MENOR O IGUAL AL STOCK DISPONIBLE";
+                    break;
+                case "ApprovedPro":
+                    if (!ApprovedPro & Quantity > 0)
+                        ErrorMsg = "ESTE PRODUCTO NO FUE SOLICITADO";
+                    break;
+                case "ApprovedExp":
+                    if (!ApprovedExp & Quantity > 0)
+                        ErrorMsg = "ESTE VENCIMIENTO NO FUE SOLICITADO";
+                    break;
+                case "ApprovedQty":
+                    if (ApprovedExp & QtyFocus & !ApprovedQty & Quantity > 0)
+                        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
+                            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+    public class cmRegPDevolution: rgPDevolution
+    {
+        public Edl256.FullObservableCollection<rgPDevolution> WorkOrders = new Edl256.FullObservableCollection<rgPDevolution>();
+        public Edl256.FullObservableCollection<dgWorkOrderProduct> Products = new Edl256.FullObservableCollection<dgWorkOrderProduct>();
+
+        public Edl256.FullObservableCollection<dgWorkOrder> dgWorkOrders = new Edl256.FullObservableCollection<dgWorkOrder>();
+        public Edl256.FullObservableCollection<dgOrder> dgOrders = new Edl256.FullObservableCollection<dgOrder>();
+        public Edl256.FullObservableCollection<dgProdOrder> dgProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
+        private Edl256.FullObservableCollection<dgProdOrder> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
+        private Edl256.FullObservableCollection<dgProdOrder> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
+        public Edl256.FullObservableCollection<dgProdOrder> dzProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
+
+        private int _boxes;
+        public int Boxes
+        {
+            get { return _boxes; }
+            set { _boxes = value; RaisePropertyChanged("Boxes"); }
+        }
+
+        public cmRegPDevolution()
+        {
+            //WorkOrders.CollectionChanged += WorkOrders_CollectionChanged;
+            //dgOrders.CollectionChanged += dgOrders_CollectionChanged;
+            //Products.CollectionChanged += Products_CollectionChanged;
+        }
+
+        #region WorkOrders_CollectionChanged
+        //private void WorkOrders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        //{
+        //    dgWorkOrders.Clear();
+        //    dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.WorkID, x.FacTypeName, x.NoteDoc, x.ColdType, x.SumQtyOrd })
+        //        .Select(y => new dgWorkOrder
+        //        {
+        //            WorkID = y.First().WorkID,
+        //            Description = y.First().FacTypeName,
+        //            NoteDoc = y.First().NoteDoc,
+        //            ColdType = y.First().ColdType,
+        //            QtyOrd = y.First().SumQtyOrd
+        //        }).ToList().OrderBy(x => x.WorkID));
+        //    if (WorkOrders.Count > 0)
+        //    {
+        //        SupplierName = WorkOrders[0].SupplierName;
+        //        Address = WorkOrders[0].Address;
+        //        CityName = WorkOrders[0].CityName;
+        //        PostalCode = WorkOrders[0].PostalCode;
+        //        Cuit = WorkOrders[0].Cuit;
+        //        IvaName = WorkOrders[0].IvaName;
+        //        AgentName = WorkOrders[0].AgentName;
+        //        AgentAddress = WorkOrders[0].AgentAddress;
+        //        AgentCityName = WorkOrders[0].AgentCityName;
+        //        AgentPostalCode = WorkOrders[0].AgentPostalCode;
+        //        AgentCuit = WorkOrders[0].AgentCuit;
+        //        AgentGln = WorkOrders[0].AgentGln;
+        //        CarrierID = WorkOrders[0].CarrierID;
+        //        CarrierName = WorkOrders[0].CarrierName;
+        //    }
+        //}
+        #endregion
+
+        #region Products_CollectionChanged
+        private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SubQuantity");
+            if (Products.Count != 0)
+            {
+                // detalle orderid + productid + batchid + serialid
+                dzProdOrders.Clear();
+
+                // resumen orderid + productid + expdate
+                dyProdOrders.ToList().ForEach(x => x.QtyDes = 0);
+                for (int i = 0; i < Products.Count; i++)
+                {
+                    if (Products[i].ApprovedPro & Products[i].ApprovedExp & Products[i].ApprovedQty)
+                    {
+                        //Products[i].ApprovedQty = false;
+                        int Quantity = Products[i].Quantity;
+                        for (int j = 0; j < dyProdOrders.Count; j++)
+                        {
+                            if (dyProdOrders[j].ProductID == Products[i].ProductID &
+                                Edl256.Helper.ConvertToInt32(dyProdOrders[j].ExpDate) <=
+                                Edl256.Helper.ConvertToInt32(Products[i].ExpDate) &
+                                dyProdOrders[j].QtyOrd > dyProdOrders[j].QtyDes)
+                            {
+                                int QtyDes = dyProdOrders[j].QtyFal >= Quantity ? Quantity : dyProdOrders[j].QtyFal;
+                                dyProdOrders[j].QtyDes = dyProdOrders[j].QtyDes + QtyDes;
+                                Quantity = Quantity - QtyDes;
+                                if (Quantity == 0)
+                                    break;
+                                // AGREGAR LA SERIA A dzProdOrders
+                            }
+                        }
+                    }
+                }
+
+                //resumen productid +expdate
+                dgProdOrders.ToList().ForEach(x => x.QtyDes = 0);
+                for (int i = 0; i < Products.Count; i++)
+                {
+                    if (Products[i].ApprovedPro & Products[i].ApprovedExp & Products[i].ApprovedQty)
+                    {
+                        int Quantity = Products[i].Quantity;
+                        for (int j = 0; j < dgProdOrders.Count; j++)
+                        {
+                            if (dgProdOrders[j].ProductID == Products[i].ProductID &
+                                Edl256.Helper.ConvertToInt32(dgProdOrders[j].ExpDate) <=
+                                Edl256.Helper.ConvertToInt32(Products[i].ExpDate) &
+                                dgProdOrders[j].QtyOrd > dgProdOrders[j].QtyDes)
+                            {
+                                int QtyDes = dgProdOrders[j].QtyFal >= Quantity ? Quantity : dgProdOrders[j].QtyFal;
+                                dgProdOrders[j].QtyDes = dgProdOrders[j].QtyDes + QtyDes;
+                                Quantity = Quantity - QtyDes;
+                                if (Quantity == 0)
+                                    break;
+                            }
+                        }
+                    }
+                }
+
+                // resumen orderid
+                dgOrders.ToList().ForEach(x => x.QtyDes = 0);
+                for (int i = 0; i < dyProdOrders.Count; i++)
+                {
+                    int QtyDes = dyProdOrders[i].QtyDes;
+                    for (int j = 0; j < dgOrders.Count; j++)
+                    {
+                        if (dgOrders[j].OrderID == dyProdOrders[i].OrderID)
+                        {
+                            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
+                        }
+                    }
+                }
+
+                // resumen workid
+                dgWorkOrders.Where(x => x.WorkID == WorkID).ToList().ForEach(x => x.QtyDes = 0);
+                for (int i = 0; i < dgOrders.Count; i++)
+                {
+                    int QtyDes = dgOrders[i].QtyDes;
+                    for (int j = 0; j < dgWorkOrders.Count; j++)
+                    {
+                        if (dgWorkOrders[j].WorkID == dgOrders[i].WorkID)
+                        {
+                            dgWorkOrders[j].QtyDes = dgWorkOrders[j].QtyDes + QtyDes;
+                        }
+                    }
+                }
+            }
+            RaisePropertyChanged("SubQtyOrd");
+            RaisePropertyChanged("SubQtyFal");
+            RaisePropertyChanged("FlagOrd");
+        }
+        public int SubQuantity
+        {
+            get
+            {
+                return Products.Where(x => x.ApprovedPro & x.ApprovedExp & x.ApprovedQty).Select(x => x.Quantity).Sum();
+            }
+        }
+        #endregion
+
+        #region dgOrders_CollectionChanged
+        private void dgOrders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SubQtyOrd");
+            RaisePropertyChanged("SubQtyFal");
+            RaisePropertyChanged("FlagOrd");
+        }
+        public int SubQtyOrd
+        {
+            get { return dgOrders.Select(x => x.QtyOrd).Sum(); }
+        }
+        public int SubQtyFal
+        {
+            get { return dgOrders.Select(x => x.QtyFal).Sum(); }
+        }
+        public string FlagOrd
+        {
+            get
+            {
+                return dgOrders.Select(x => x.QtyOrd).Sum() > dgOrders.Select(x => x.QtyDes).Sum() ?
+                  dgOrders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
+            }
+        }
+        #endregion
+    }
+}
