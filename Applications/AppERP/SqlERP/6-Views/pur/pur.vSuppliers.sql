@@ -26,7 +26,7 @@ GO
 Create View [pur].[vSuppliers]
 As
 	Select a.supplierid,a.name,a.active,a.enabled,a.supptypeid,
-		a.admdoc,a.taxname,a.cuit,a.ivaid,
+		a.admdoc,a.taxname,a.cuit,a.ivaid,IvaName=isnull(d.Name,''),
 		a.gciainsc,a.gciainscid,a.gciacomm,
 		a.gciaivae,a.gciaivam,a.gciaexcini,a.gciaexcend,a.gciaexcper,
 		a.ingbtypeid,a.ingbinsc,a.ingbexcini,a.ingbexcend,a.ingbexcper,
@@ -60,6 +60,7 @@ As
 		From [pur].[Suppliers] a
 		Left Outer Join [gen].[vCities] b On a.CityID=b.CityID
 		Left Outer Join [pur].[Suppliers] c On a.SuppPayID=c.SupplierID 
+		Left Outer Join [acc].[Iva] d On a.IvaID=d.IvaID
 		Left Outer Join [pur].[vFacTypesDef] y On a.SupplierID=y.EntityID
 		Left Outer Join [pur].[vFacTypesEnt] z On y.EntityID=z.EntityID 
 			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
