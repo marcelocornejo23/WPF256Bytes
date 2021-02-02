@@ -110,6 +110,7 @@ namespace AppDRO
                 objReg.ProvCode = oSupplier.ProvCode;
             }
             AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
+            AgentID.IsEnabled = true;
         }
         #endregion
 
@@ -117,6 +118,7 @@ namespace AppDRO
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, true, SelItem);
+            CarrierID.IsEnabled = true;
         }
         #endregion
 
@@ -172,7 +174,7 @@ namespace AppDRO
                     {
                         objReg.RemPto = _RemPto;
                         EntityID.SetCtrEnabled(false);
-                        AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
+                        //AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;

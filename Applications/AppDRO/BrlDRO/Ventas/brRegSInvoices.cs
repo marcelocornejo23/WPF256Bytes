@@ -12,7 +12,7 @@ namespace BrlDRO
     {
         #region GetWorkOrders
         public void GetWorkOrders(EdlDRO.Ventas.cmRegWorkOrder oCollection,
-            string WorkNum, int InvTypeID, int CustomerID, int AgentID, int CarrierID, string UserAgent)
+            string WorkNum, int InvTypeID, int CustomerID, int AgentID, int CarrierID, string UserLog)
         {
             int WorkID = 0;
             if(!String.IsNullOrWhiteSpace(WorkNum))
@@ -23,7 +23,7 @@ namespace BrlDRO
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder> oEntities = new Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder>();
-                DataTable dt = oDal.GetWorkOrders(WorkID, InvTypeID, CustomerID, AgentID, CarrierID, UserAgent);
+                DataTable dt = oDal.GetWorkOrders(WorkID, InvTypeID, CustomerID, AgentID, CarrierID, UserLog);
                 int FlagWorkID = 0;
                 int FlagOrderID = 0;
                 EdlDRO.Ventas.cmWorkOrder oWorkOrder = new EdlDRO.Ventas.cmWorkOrder();
