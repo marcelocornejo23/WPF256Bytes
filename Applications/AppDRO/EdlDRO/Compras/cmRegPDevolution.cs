@@ -6,26 +6,54 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Compras
 {
-    public class enPDevolution: Edl256.cmRegs
+    #region enWordkOrderDev
+    public class enWorkOrderDev
     {
-        public int WorkID
-        {
-            get { return _workid; }
-            set
-            {
-                _workid = value;
-                RaisePropertyChanged("WorkID");
-                WorkIDChanged();
-            }
-        }
-        public virtual void WorkIDChanged() { }
+        public int DocID;
+        public DateTime DocDate;
+        public int DocCauseID;
+        public string DocCauseName;
+        public int SupplierID;
+        public string SupplierName;
+        public string CityName;
+        public string Address;
+        public string PostalCode;
+        public string Cuit;
+        public string IvaName;
+        public int StockID;
+        public int Priority;
+        public int DOrdTypeID;
+        public string DOrdTypeName;
+        public int PackID;
+        public string PackCode;
+        public int ProductID;
+        public string ProductName;
+        public string Detail;
+        public int BatchID;
+        public string BatchName;
+        public DateTime VtoDate;
+        public int SerialID;
+        public string TraceCode;
+        public string LabelCode;
+        public int SerieLength;
+        public int UnitItem;
+        public int CTempID;
+        public string CTempName;
+        public string CTempNote;
+        public int QtyOrd;
+    }
+    #endregion
 
+    #region rgPDevolution
+    public class rgPDevolution : Edl256.cmRegs
+    {
         #region Fields
+        private int _supplierid;
         private string _worknum;
         private int _workid;
-        private int _supplierid;
         private int _agentid;
         private int _carrierid;
+        private int _eventtypeid;
         private int _coldtype;
         private string _notedoc;
         private int _remcopies;
@@ -34,15 +62,20 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Properties
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
         public string WorkNum
         {
             get { return _worknum; }
             set { _worknum = value; RaisePropertyChanged("WorkNum"); }
         }
-        public int SupplierID
+        public int WorkID
         {
-            get { return _supplierid; }
-            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+            get { return _workid; }
+            set { _workid = value; RaisePropertyChanged("WorkID"); }
         }
         public int AgentID
         {
@@ -53,6 +86,11 @@ namespace EdlDRO.Compras
         {
             get { return _carrierid; }
             set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public int EventTypeID
+        {
+            get { return _eventtypeid; }
+            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
         public int ColdType
         {
@@ -98,57 +136,10 @@ namespace EdlDRO.Compras
         public string CarrierName;
         #endregion
     }
-
-    #region rgPDevolution
-    public class rgPDevolution : enPDevolution
-    {
-        #region Orders
-        public Edl256.FullObservableCollection<cmDocOrder> Orders = new Edl256.FullObservableCollection<cmDocOrder>();
-        public rgPDevolution()
-        {
-            Orders.CollectionChanged += Orders_CollectionChanged;
-        }
-        private void Orders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SumQtyOrd");
-            RaisePropertyChanged("QtyRem");
-            RaisePropertyChanged("QtyInv");
-        }
-        public int SumQtyOrd
-        {
-            get { return Orders.Select(x => x.SumQtyOrd).Sum(); }
-        }
-        //public int QtyRem
-        //{
-        //    get
-        //    {
-        //        int RetVal = 0;
-        //        if (RemPrn)
-        //            RetVal = RemOrd ? Orders.Count : 1;
-        //        return RetVal;
-        //    }
-        //}
-        //public int QtyInv
-        //{
-        //    get
-        //    {
-        //        int RetVal = 0;
-        //        if (InvPrn)
-        //        {
-        //            if (QtyRem == 0)
-        //                RetVal = InvOrd ? Orders.Count : 1;
-        //            else
-        //                RetVal = InvRem ? QtyRem : 1;
-        //        }
-        //        return RetVal;
-        //    }
-        //}
-        #endregion
-    }
     #endregion
 
-    #region dgWorkOrder
-    public class dgWorkOrder : Edl256.dgRow
+    #region dgWorkOrdDev
+    public class dgWorkOrdDev : Edl256.dgRow
     {
         private int _workid;
         private string _description;
@@ -243,12 +234,10 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region dgOrder
-    public class dgOrder : Edl256.dgRow
+    #region dgOrdDev
+    public class dgOrdDev : Edl256.dgRow
     {
         private int _workid;
-        private int _factypeid;
-        private string _factypename;
         private int _orderid;
         private string _description;
         private int _qtyord;
@@ -257,16 +246,6 @@ namespace EdlDRO.Compras
         {
             get { return _workid; }
             set { _workid = value; RaisePropertyChanged("WorkID"); }
-        }
-        public int FacTypeID
-        {
-            get { return _factypeid; }
-            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
-        }
-        public string FacTypeName
-        {
-            get { return _factypename; }
-            set { _factypename = value; RaisePropertyChanged("FacTypeName"); }
         }
         public int OrderID
         {
@@ -333,8 +312,8 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region dgProdOrder
-    public class dgProdOrder : Edl256.dgRow
+    #region dgProdOrdDev
+    public class dgProdOrdDev : Edl256.dgRow
     {
         private int _orderid;
         private int _productid;
@@ -417,8 +396,8 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region dgWorkOrderProduct
-    public class dgWorkOrderProduct : EdlDRO.dgProdSerDetail
+    #region dgWorkOrdDevProduct
+    public class dgWorkOrdDevProduct : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
         private bool _approvedpro;
@@ -508,17 +487,19 @@ namespace EdlDRO.Compras
         #endregion
     }
     #endregion
-    public class cmRegPDevolution: rgPDevolution
-    {
-        public Edl256.FullObservableCollection<rgPDevolution> WorkOrders = new Edl256.FullObservableCollection<rgPDevolution>();
-        public Edl256.FullObservableCollection<dgWorkOrderProduct> Products = new Edl256.FullObservableCollection<dgWorkOrderProduct>();
 
-        public Edl256.FullObservableCollection<dgWorkOrder> dgWorkOrders = new Edl256.FullObservableCollection<dgWorkOrder>();
-        public Edl256.FullObservableCollection<dgOrder> dgOrders = new Edl256.FullObservableCollection<dgOrder>();
-        public Edl256.FullObservableCollection<dgProdOrder> dgProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
-        private Edl256.FullObservableCollection<dgProdOrder> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
-        private Edl256.FullObservableCollection<dgProdOrder> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
-        public Edl256.FullObservableCollection<dgProdOrder> dzProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
+    #region cmRegPDevolution
+    public class cmRegPDevolution : rgPDevolution
+    {
+        public int DCDocID;
+        public List<enWorkOrderDev> WorkOrders = new List<enWorkOrderDev>();
+        public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
+        public Edl256.FullObservableCollection<dgWorkOrdDev> dgWorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
+        public Edl256.FullObservableCollection<dgOrdDev> dgOrders = new Edl256.FullObservableCollection<dgOrdDev>();
+        public Edl256.FullObservableCollection<dgProdOrdDev> dgProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+        private Edl256.FullObservableCollection<dgProdOrdDev> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+        private Edl256.FullObservableCollection<dgProdOrdDev> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+        public Edl256.FullObservableCollection<dgProdOrdDev> dzProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
 
         private int _boxes;
         public int Boxes
@@ -529,43 +510,31 @@ namespace EdlDRO.Compras
 
         public cmRegPDevolution()
         {
-            //WorkOrders.CollectionChanged += WorkOrders_CollectionChanged;
-            //dgOrders.CollectionChanged += dgOrders_CollectionChanged;
-            //Products.CollectionChanged += Products_CollectionChanged;
+            dgOrders.CollectionChanged += dgOrders_CollectionChanged;
+            Products.CollectionChanged += Products_CollectionChanged;
         }
-
-        #region WorkOrders_CollectionChanged
-        //private void WorkOrders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        //{
-        //    dgWorkOrders.Clear();
-        //    dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.WorkID, x.FacTypeName, x.NoteDoc, x.ColdType, x.SumQtyOrd })
-        //        .Select(y => new dgWorkOrder
-        //        {
-        //            WorkID = y.First().WorkID,
-        //            Description = y.First().FacTypeName,
-        //            NoteDoc = y.First().NoteDoc,
-        //            ColdType = y.First().ColdType,
-        //            QtyOrd = y.First().SumQtyOrd
-        //        }).ToList().OrderBy(x => x.WorkID));
-        //    if (WorkOrders.Count > 0)
-        //    {
-        //        SupplierName = WorkOrders[0].SupplierName;
-        //        Address = WorkOrders[0].Address;
-        //        CityName = WorkOrders[0].CityName;
-        //        PostalCode = WorkOrders[0].PostalCode;
-        //        Cuit = WorkOrders[0].Cuit;
-        //        IvaName = WorkOrders[0].IvaName;
-        //        AgentName = WorkOrders[0].AgentName;
-        //        AgentAddress = WorkOrders[0].AgentAddress;
-        //        AgentCityName = WorkOrders[0].AgentCityName;
-        //        AgentPostalCode = WorkOrders[0].AgentPostalCode;
-        //        AgentCuit = WorkOrders[0].AgentCuit;
-        //        AgentGln = WorkOrders[0].AgentGln;
-        //        CarrierID = WorkOrders[0].CarrierID;
-        //        CarrierName = WorkOrders[0].CarrierName;
-        //    }
-        //}
-        #endregion
+        public void SetCollections()
+        {
+            dgWorkOrders.Clear();
+            //dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.WorkID, x.NoteDoc, x.ColdType, x.SumQtyOrd })
+            //    .Select(y => new dgWorkOrdDev
+            //    {
+            //        WorkID = y.First().WorkID,
+            //        Description = y.First().FacTypeNamei,
+            //        NoteDoc = y.First().NoteDoc,
+            //        ColdType = y.First().ColdType,
+            //        QtyOrd = y.First().SumQtyOrd
+            //    }).ToList().OrderBy(x => x.WorkID));
+            if (WorkOrders.Count > 0)
+            {
+                SupplierName = WorkOrders[0].SupplierName;
+                Address = WorkOrders[0].Address;
+                CityName = WorkOrders[0].CityName;
+                PostalCode = WorkOrders[0].PostalCode;
+                Cuit = WorkOrders[0].Cuit;
+                IvaName = WorkOrders[0].IvaName;
+            }
+        }
 
         #region Products_CollectionChanged
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -692,4 +661,5 @@ namespace EdlDRO.Compras
         }
         #endregion
     }
+    #endregion
 }

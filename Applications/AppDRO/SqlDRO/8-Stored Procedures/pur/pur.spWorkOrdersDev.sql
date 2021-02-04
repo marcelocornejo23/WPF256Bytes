@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [pur].[vWorkOrdersDev]
 As
-	Select a.DocID,a.DocDate,
+	Select a.DocID,a.DocDate,a.DocCauseID,DocCauseName=isnull(j.Name,''),
 		a.SupplierID,SupplierName=c.Name,CityName=c.CityName,
 		Address=c.AddressStreet,PostalCode=c.PostalCode,
 		Cuit=c.Cuit,IvaName=c.IvaName,
@@ -21,6 +21,7 @@ As
 	Left Outer Join [pro].[Batchs] g On b.BatchID=g.BatchID
 	Left Outer Join [pro].[ProdSerials] h On b.SerialID=h.SerialID
 	Left Outer Join [pro].[ConservationTemps] i On f.CTempID=i.CTempID
+	Left Outer Join [gen].[StdCauses] j On a.DocCauseID=j.StdCauseID
 	Where a.StdID='' and b.QtyDev>b.QtyDes
 GO
 
