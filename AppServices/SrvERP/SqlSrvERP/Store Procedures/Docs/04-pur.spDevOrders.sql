@@ -11,11 +11,13 @@ Begin
 		Begin Transaction
 			Set Identity_Insert [256DRO].[pur].[DevOrders] On
 			Insert Into [256DRO].[pur].[DevOrders]
-				(DocID,StockID,DocDate,SupplierID,DOrdTypeID,DocCauseID,
-					IngDoc,IngID,Priority,Note,CreUser,CreDate)
+				(DocID,StockID,DocDate,SupplierID,DOrdTypeID,
+					IngDoc,IngID,DocCauseID,Priority,Note,CreUser,CreDate)
 				Select DocID=a.DocNo,a.StockID,a.DocDate,
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
-					a.DOrdTypeID,DocCauseID=a.CauseID,IngDoc=a.Doc,a.IngID,
+					a.DOrdTypeID,IngDoc=a.Doc,a.IngID,DocCauseID=case when CauseID=0 then 6 
+						when CauseID=100 then 10 when CauseID=101 then 11 
+						when CauseID=103 then 12 else CauseID end,
 					Priority=3,a.Note,CreUser=a.UpdUser,CreDate=a.UpdDate
 					From [ERPBosch].[Purchasing].[DevOrders] a
 					Left Outer Join [256DRO].[pur].[DevOrders] z On a.DocNo=z.DocID
