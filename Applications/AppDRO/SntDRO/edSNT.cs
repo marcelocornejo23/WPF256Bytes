@@ -157,8 +157,8 @@ namespace SntDRO
             get
             {
                 string RetVal = "";
-                if (!String.IsNullOrEmpty(_productname) & !String.IsNullOrEmpty(_detail))
-                    RetVal = _productname.Trim() + " " + _detail;
+                if (!String.IsNullOrEmpty(_productname))
+                    RetVal = _productname.Trim() + (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
                 return RetVal;
             }
         }

@@ -25,10 +25,11 @@ namespace EdlDRO.Compras
         public int DOrdTypeID;
         public string DOrdTypeName;
         public int PackID;
-        public string PackCode;
+        public string LabelPack;
         public int ProductID;
         public string ProductName;
         public string Detail;
+        public string BarCode;
         public int BatchID;
         public string BatchName;
         public DateTime VtoDate;
@@ -257,7 +258,7 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("OrdNum");
             }
         }
-        public string OrderNum
+        public string OrdNum
         {
             get
             {
@@ -316,33 +317,342 @@ namespace EdlDRO.Compras
     public class dgProdOrdDev : Edl256.dgRow
     {
         private int _orderid;
-        private int _productid;
-        private string _proddesc;
-        private string _expdate = "";
         private int _qtyord;
         private int _qtydes;
-        private string _ctemplet;
-        private string _ctempnote;
         public int OrderID
         {
             get { return _orderid; }
             set { _orderid = value; RaisePropertyChanged("OrderID"); }
         }
+
+        #region Products
+        private int _productid;
+        private string _productname;
+        private string _detail;
+        private string _barcode;
         public int ProductID
         {
             get { return _productid; }
             set { _productid = value; RaisePropertyChanged("ProductID"); }
         }
+        public string ProductName
+        {
+            get { return _productname; }
+            set
+            {
+                _productname = value;
+                RaisePropertyChanged("ProductName");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
         public string ProdDesc
         {
-            get { return _proddesc; }
-            set { _proddesc = value; RaisePropertyChanged("ProdDesc"); }
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(_productname))
+                    RetVal = _productname.Trim() + (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
+                return RetVal;
+            }
+        }
+
+        public string BarCode
+        {
+            get { return _barcode; }
+            set { _barcode = value; RaisePropertyChanged("BarCode"); }
+        }
+        #endregion
+
+        #region Lote
+        public bool AddNewBatch;
+        private int _batchid;
+        private string _batch = "";
+        private DateTime _vtodate;
+        private string _expdate = "";
+        public int BatchID
+        {
+            get { return _batchid; }
+            set
+            {
+                _batchid = value;
+                RaisePropertyChanged("BatchID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string Batch
+        {
+            get { return _batch; }
+            set
+            {
+                _batch = value;
+                RaisePropertyChanged("Batch");
+                RaisePropertyChanged("BatchLength");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int BatchLength
+        {
+            get
+            {
+                int RetVal = 0;
+                if (!String.IsNullOrEmpty(_batch))
+                {
+                    RetVal = _batch.Length;
+                }
+                return RetVal;
+            }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set
+            {
+                _vtodate = value;
+                RaisePropertyChanged("VtoDate");
+                RaisePropertyChanged("ExpDate");
+            }
         }
         public string ExpDate
         {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+            get
+            {
+                if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
+                {
+                    _expdate = Edl256.Helper.DateToYYMM(_vtodate);
+                }
+                return _expdate;
+            }
+            set
+            {
+                _expdate = value;
+                RaisePropertyChanged("ExpDate");
+            }
         }
+        #endregion
+
+        #region Serie
+        private int _serialid;
+        private string _tracecode;
+        private string _labelcode;
+        private Int64 _transnum;
+        private int _serielength;
+        private int _unititem;
+        public int SerialID
+        {
+            get { return _serialid; }
+            set
+            {
+                _serialid = value;
+                RaisePropertyChanged("SerialID");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("LabelGS1");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("FlagLabel");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int SerieLength
+        {
+            get { return _serielength; }
+            set
+            {
+                _serielength = value;
+                RaisePropertyChanged("SerieLength");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int UnitItem
+        {
+            get { return _unititem; }
+            set { _unititem = value; RaisePropertyChanged("UnitItem"); }
+        }
+        public string TraceCode
+        {
+            get { return _tracecode; }
+            set
+            {
+                _tracecode = value;
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set
+            {
+                _labelcode = value;
+                RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("Label");
+            }
+        }
+
+        public string Label
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = _labelpack;
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = _labelcode;
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+
+        public string TraceGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_tracecode);
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+        public string LabelGS1
+        {
+            get
+            {
+                string RetVal = "";
+                if (PackID != 0)
+                    RetVal = Edl256.Helper.GS1Code(_labelpack);
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                    else
+                        RetVal = BarCode;
+                }
+                return RetVal;
+            }
+        }
+
+        public int FlagLabel
+        {
+            get
+            {
+                int RetVal = 0;
+                if (PackID != 0)
+                    RetVal = 3;
+                else
+                {
+                    if (SerialID != 0)
+                        RetVal = 2;
+                    else
+                        RetVal = BarCode != "" ? 1 : 0;
+                }
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Pack
+        private int _packid;
+        private string _labelpack;
+        public int PackID
+        {
+            get { return _packid; }
+            set
+            {
+                _packid = value;
+                RaisePropertyChanged("PackID");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("LabelGS1");
+                RaisePropertyChanged("TraceGS1");
+                RaisePropertyChanged("FlagLabel");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string LabelPack
+        {
+            get { return _labelpack; }
+            set
+            {
+                _labelpack = value;
+                RaisePropertyChanged("LabelPack");
+                RaisePropertyChanged("Label");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        #endregion
+
+        #region Temp
+        private int _ctempid;
+        private string _ctempname;
+        private string _ctempnote;
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set
+            {
+                _ctempid = value;
+                RaisePropertyChanged("CTempID");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set
+            {
+                _ctempname = value;
+                RaisePropertyChanged("CTempName");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctempid)
+                {
+                    case 1:
+                        RetVal = "N";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
+        }
+        #endregion
         public int QtyOrd
         {
             get { return _qtyord; }
@@ -382,16 +692,6 @@ namespace EdlDRO.Compras
                 retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
                 return retval;
             }
-        }
-        public string CTempLet
-        {
-            get { return _ctemplet; }
-            set { _ctemplet = value; RaisePropertyChanged("CTempLet"); }
-        }
-        public string CTempNote
-        {
-            get { return _ctempnote; }
-            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
         }
     }
     #endregion
@@ -516,15 +816,46 @@ namespace EdlDRO.Compras
         public void SetCollections()
         {
             dgWorkOrders.Clear();
-            //dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.WorkID, x.NoteDoc, x.ColdType, x.SumQtyOrd })
-            //    .Select(y => new dgWorkOrdDev
-            //    {
-            //        WorkID = y.First().WorkID,
-            //        Description = y.First().FacTypeNamei,
-            //        NoteDoc = y.First().NoteDoc,
-            //        ColdType = y.First().ColdType,
-            //        QtyOrd = y.First().SumQtyOrd
-            //    }).ToList().OrderBy(x => x.WorkID));
+            dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.DocCauseID })
+                .Select(y => new dgWorkOrdDev
+                {
+                    WorkID = y.First().DocCauseID,
+                    Description = y.First().DocCauseName,
+                    QtyOrd = WorkOrders.Where(x => x.DocCauseID == y.First().DocCauseID).Sum(x => x.QtyOrd)
+                }).ToList().OrderBy(x => x.WorkID));
+            dgOrders.Clear();
+            dgOrders.AddRange(WorkOrders.GroupBy(x => new { x.DocID })
+                .Select(y => new dgOrdDev
+                {
+                    WorkID = y.First().DocCauseID,
+                    OrderID = y.First().DocID,
+                    Description = y.First().DocCauseName,
+                    QtyOrd = WorkOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
+                }).ToList().OrderBy(x => x.OrderID));
+            dgProdOrders.Clear();
+            dgProdOrders.AddRange(WorkOrders.GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
+                .Select(y => new dgProdOrdDev
+                {
+                    OrderID = y.First().DocID,
+                    PackID = y.First().PackID,
+                    LabelPack = y.First().LabelPack,
+                    ProductID = y.First().ProductID,
+                    ProductName = y.First().ProductName,
+                    Detail = y.First().Detail,
+                    BarCode = y.First().BarCode,
+                    CTempID = y.First().CTempID,
+                    CTempName = y.First().CTempName,
+                    CTempNote = y.First().CTempNote,
+                    BatchID = y.First().BatchID,
+                    Batch = y.First().BatchName,
+                    VtoDate = y.First().VtoDate,
+                    SerialID = y.First().SerialID,
+                    LabelCode = y.First().LabelCode,
+                    TraceCode = y.First().TraceCode,
+                    SerieLength = y.First().SerieLength,
+                    UnitItem = y.First().UnitItem,
+                    QtyOrd = WorkOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
+                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
             if (WorkOrders.Count > 0)
             {
                 SupplierName = WorkOrders[0].SupplierName;

@@ -160,11 +160,10 @@ namespace AppDRO
             }
             if (IsValid)
             {
-                BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
+                BrlDRO.brRegPDevolutions oBrl = new BrlDRO.brRegPDevolutions();
                 try
                 {
-                    //oBrl.GetWorkOrders(objReg, objReg.WorkNum,
-                    //    objReg.InvTypeID, objReg.SupplierID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.SupplierID, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");

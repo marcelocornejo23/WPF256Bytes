@@ -115,11 +115,11 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
                         <DataGridTextColumn Binding="{Binding ProdDesc}"
-                            Header="PRODUCTO" Width="270" 
+                            Header="PRODUCTO" Width="230" 
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                        <DataGridTextColumn Binding="{Binding ExpDate}"
-                            Header="VTO" Width="40" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding Batch}"
+                            Header="LOTE" Width="80" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <cc:dgTemplateColumn Header="PED" Width="50">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -137,20 +137,20 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>                        
                         <DataGridTextColumn Binding="{Binding Flag}" 
-                            Header=" " Width="7" IsReadOnly="True"
+                            Header=" " IsReadOnly="True"
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyOrd" 
-                    valWidth="50" cntMargin="330,0,0,0" valBinding="True"
+                    valWidth="50" cntMargin="334,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
-                    valWidth="50" cntMargin="380,0,0,0" valBinding="True"
+                    valWidth="50" cntMargin="384,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>                
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagOrd" 
-                    cntMargin="430,0,0,0" valBinding="True"
+                    cntMargin="434,0,0,0" valBinding="True"
                     Style="{DynamicResource LbvDGFlagOrdStyle}"/>
             </Grid>
         </Grid>

@@ -20,13 +20,13 @@
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding WorkNum}"
-                    Header="Nº ORDEN" Width="90" 
+                    Header="Nº ORDEN" Width="80" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding Description}"
-                    Header="TIPO DE DEVOLUCION" Width="340" 
+                    Header="TIPO DE DEVOLUCION" Width="350" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Flag}" 
-                    Header=" " Width="7" IsReadOnly="True"
+                    Header=" " IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>        
@@ -35,10 +35,10 @@
                 Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding OrdNum}"
-                    Header="Nº PEDIDO" Width="90" 
+                    Header="Nº PEDIDO" Width="80" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Description}"
-                    Header="DESCRIPCION" Width="240" 
+                    Header="DESCRIPCION" Width="250" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="PED" Width="50">
                     <DataGridTemplateColumn.CellTemplate>
@@ -57,20 +57,20 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding Flag}" 
-                    Header=" " Width="7" IsReadOnly="True"
+                    Header=" " IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQtyOrd" 
-            valWidth="50" cntMargin="330,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="331,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQtyFal" 
-            valWidth="50" cntMargin="380,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="381,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="FlagOrd" 
-            valWidth="7" cntMargin="430,0,0,0" valBinding="True"
+            cntMargin="431,0,0,0" valBinding="True"
             Style="{DynamicResource LbvDGFlagOrdStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="NoteDoc" 
             cntMargin="10,5,0,5" txtHeight="50"

@@ -5,7 +5,7 @@ As
 		Address=c.AddressStreet,PostalCode=c.PostalCode,
 		Cuit=c.Cuit,IvaName=c.IvaName,
 		a.StockID,a.Priority,a.DOrdTypeID,DOrdTypeName=isnull(d.Name,''),
-		b.PackID,PackCode=isnull(e.LabelCode,''),
+		b.PackID,LabelPack=isnull(e.LabelCode,''),
 		b.ProductID,ProductName=isnull(f.Name,''),
 		Detail=isnull(f.Detail,''),BarCode=isnull(f.BarCode,''),
 		b.BatchID,BatchName=isnull(g.Batch,''),g.VtoDate,

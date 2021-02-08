@@ -965,4 +965,7 @@
   <ItemGroup>
     <None Include="8-Stored Procedures\pur\pur.spDispatchNotes.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Stored Procedures\pur\pur.spWorkOrdersDev.sql" />
+  </ItemGroup>
 </Project>

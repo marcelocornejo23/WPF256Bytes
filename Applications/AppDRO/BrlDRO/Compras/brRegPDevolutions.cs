@@ -43,10 +43,11 @@ namespace BrlDRO
                     oItem.DOrdTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DOrdTypeID"]);
                     oItem.DOrdTypeName = dr["DOrdTypeName"].ToString().Trim();
                     oItem.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
-                    oItem.PackCode = dr["PackCode"].ToString().Trim();
+                    oItem.LabelPack = dr["LabelPack"].ToString().Trim();
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oItem.ProductName = dr["ProductName"].ToString().Trim();
                     oItem.Detail = dr["Detail"].ToString().Trim();
+                    oItem.BarCode = dr["BarCode"].ToString().Trim();
                     oItem.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oItem.BatchName = dr["BatchName"].ToString().Trim();
                     oItem.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
