@@ -100,7 +100,7 @@ namespace AppERP
             try
             {
                 List<EdlERP.enSupplierType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.SuppTypeID).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlERP.enSupplierType oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

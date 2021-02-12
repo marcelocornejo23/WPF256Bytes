@@ -24,7 +24,7 @@ namespace AppERP
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlERP.enPaymentMethod oEntity in oEntities.OrderBy(x => x.PayMethID))
+                    foreach (EdlERP.enPaymentMethod oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

@@ -24,7 +24,7 @@ namespace AppERP
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlERP.enPaymentType oEntity in oEntities.OrderBy(x => x.PayTypeID))
+                    foreach (EdlERP.enPaymentType oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -172,7 +172,7 @@ namespace AppERP
             try
             {
                 List<EdlERP.enPaymentType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.PayTypeID).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlERP.enPaymentType oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
