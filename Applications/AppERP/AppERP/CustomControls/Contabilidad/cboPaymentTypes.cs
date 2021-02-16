@@ -40,12 +40,14 @@ namespace AppERP
                         if (EntityID != 0)
                         {
                             val.SelectedIndex = -1;
-                            for (int i = 0; i < oEntities.Count; i++)
+                            int i = val.FirstItem;
+                            foreach (EdlERP.enPaymentType item in oEntities.OrderBy(x => x.Name))
                             {
-                                if (oEntities[i].PayTypeID == EntityID)
+                                if (item.PayTypeID == EntityID)
                                 {
                                     val.SelectedIndex = i;
                                 }
+                                i++;
                             }
                         }
                     }

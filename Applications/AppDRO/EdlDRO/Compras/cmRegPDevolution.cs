@@ -813,6 +813,8 @@ namespace EdlDRO.Compras
             dgOrders.CollectionChanged += dgOrders_CollectionChanged;
             Products.CollectionChanged += Products_CollectionChanged;
         }
+
+        #region SetCollections
         public void SetCollections()
         {
             dgWorkOrders.Clear();
@@ -866,6 +868,7 @@ namespace EdlDRO.Compras
                 IvaName = WorkOrders[0].IvaName;
             }
         }
+        #endregion
 
         #region Products_CollectionChanged
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
@@ -989,6 +992,16 @@ namespace EdlDRO.Compras
                 return dgOrders.Select(x => x.QtyOrd).Sum() > dgOrders.Select(x => x.QtyDes).Sum() ?
                   dgOrders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
             }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (dgWorkOrders != null) dgWorkOrders.Clear();
+            if (dgOrders != null) dgOrders.Clear();
+            if (dgProdOrders != null) dgProdOrders.Clear();
+            if (Products != null) Products.Clear();
         }
         #endregion
     }

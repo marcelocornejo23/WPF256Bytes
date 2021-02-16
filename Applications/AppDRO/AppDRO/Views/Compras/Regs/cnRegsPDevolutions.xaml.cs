@@ -173,12 +173,9 @@ namespace AppDRO
                     {
                         objReg.RemPto = _RemPto;
                         EntityID.SetCtrEnabled(false);
-                        //AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
-                        AgentID.IsEnabled = false;
-                        CarrierID.IsEnabled = false;
                         btnPanel.IsEnabled = true;
                         BeginWorkOrder();
                     }
