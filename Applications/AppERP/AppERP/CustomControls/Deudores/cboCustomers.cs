@@ -214,4 +214,48 @@ namespace AppERP
         }
         #endregion
     }
+
+    public class ccCboRedCustomers : ccCboCustomers
+    {
+        #region ValueChanged
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.cnRegs ucParent = Wpf256.ControlsHelper.FindParentcnRegs(this);
+            if (ucParent != null)
+            {
+                EdlERP.cmCustomer oEntity = new EdlERP.cmCustomer();
+                BrlERP.brDocCustomers oBrl = new BrlERP.brDocCustomers();
+                try
+                {
+                    Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                    string value = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+                    value = value == "0" || value == "Edl256.edComboBox" ? "" : value.Trim();
+                    if (value != "")
+                        oEntity = (EdlERP.cmCustomer)oBrl.GetData(value, Wpf256.bcApplication._UserLog);
+                    else
+                        oEntity = new EdlERP.cmCustomer();
+                    Wpf256.CustomControls.ccPopupExpander pop = Wpf256.ControlsHelper.FindParentccPopupExpander(this);
+                    if (pop != null)
+                    {
+                        foreach (Wpf256.CustomControls.bcPopupExpander pp in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcPopupExpander>(pop))
+                        {
+                            Edl256.cmDocs obj = (Edl256.cmDocs)ucParent._oEntContext;
+                            obj.Entity = oEntity;
+                            pp._oEntContext = obj.Entity;
+                        }
+                    }
+                    ucParent.GetEntity(oEntity);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
+            }
+        }
+        #endregion
+    }
 }

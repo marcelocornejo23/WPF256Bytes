@@ -198,7 +198,51 @@ namespace AppERP
                     {
                         foreach (Wpf256.CustomControls.bcPopupExpander pp in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcPopupExpander>(pop))
                         {
-                            Edl256.cmRegs obj = (Edl256.cmRegs)ucParent._oEntContext;
+                            Edl256.cmDocs obj = (Edl256.cmDocs)ucParent._oEntContext;
+                            obj.Entity = oEntity;
+                            pp._oEntContext = obj.Entity;
+                        }
+                    }
+                    ucParent.GetEntity(oEntity);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
+            }
+        }
+        #endregion
+    }
+
+    public class ccCboRedSuppliers : ccCboSuppliers
+    {
+        #region ValueChanged
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            Wpf256.cnRegs ucParent = Wpf256.ControlsHelper.FindParentcnRegs(this);
+            if (ucParent != null)
+            {
+                EdlERP.cmSupplier oEntity = new EdlERP.cmSupplier();
+                BrlERP.brDocSuppliers oBrl = new BrlERP.brDocSuppliers();
+                try
+                {
+                    Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                    string value = val.SelectedValue == null || val.SelectedIndex == -1 ? "" : val.SelectedValue.ToString();
+                    value = value == "0" || value == "Edl256.edComboBox" ? "" : value.Trim();
+                    if (value != "")
+                        oEntity = (EdlERP.cmSupplier)oBrl.GetData(value, Wpf256.bcApplication._UserLog);
+                    else
+                        oEntity = new EdlERP.cmSupplier();
+                    Wpf256.CustomControls.ccPopupExpander pop = Wpf256.ControlsHelper.FindParentccPopupExpander(this);
+                    if (pop != null)
+                    {
+                        foreach (Wpf256.CustomControls.bcPopupExpander pp in Wpf256.ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcPopupExpander>(pop))
+                        {
+                            Edl256.cmDocs obj = (Edl256.cmDocs)ucParent._oEntContext;
                             obj.Entity = oEntity;
                             pp._oEntContext = obj.Entity;
                         }

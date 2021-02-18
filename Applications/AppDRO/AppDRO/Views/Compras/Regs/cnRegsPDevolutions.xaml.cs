@@ -29,6 +29,7 @@ namespace AppDRO
             EdlDRO.Compras.cmRegPDevolution def = new EdlDRO.Compras.cmRegPDevolution();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            def.StockID = 1;
             def.RemPto = 4;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -224,7 +225,7 @@ namespace AppDRO
         #region dtgProducts_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+            EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             for (int j = 0; j < objReg.dgProdOrders.Count; j++)
             {
                 if (objReg.dgProdOrders[j].ProductID == obj.ProductID)
@@ -251,7 +252,7 @@ namespace AppDRO
 
         private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+            EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             if (obj.BatchID != 0)
             {
                 for (int j = 0; j < objReg.dgProdOrders.Count; j++)
@@ -276,7 +277,7 @@ namespace AppDRO
         }
         private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+            EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             if (obj.WarehID == 0)
             {
                 obj.Quantity = 0;
@@ -287,7 +288,7 @@ namespace AppDRO
         #region dtgProducts_DataGridCellValue
         private void dtgProducts_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+            EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             DataGridColumn col = dtgProducts.CurrentColumn;
             if (col != null)
             {
@@ -340,16 +341,16 @@ namespace AppDRO
         #region dtgProducts_DataGridColumnEdit
         private void dtgProducts_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.dgWorkOrderProduct obj;
+            EdlDRO.Compras.dgWorkOrdDevProduct obj;
             Edl256.edComboBox cbo = dtgProducts.cboEntity;
             if (cbo != null)
-                obj = new EdlDRO.Ventas.dgWorkOrderProduct() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
+                obj = new EdlDRO.Compras.dgWorkOrdDevProduct() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
             else
-                obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+                obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             SetDataGridColumnEdit(obj);
         }
 
-        private void SetDataGridColumnEdit(EdlDRO.Ventas.dgWorkOrderProduct obj)
+        private void SetDataGridColumnEdit(EdlDRO.Compras.dgWorkOrdDevProduct obj)
         {
             dtgProducts.Columns[2].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
             dtgProducts.Columns[4].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;

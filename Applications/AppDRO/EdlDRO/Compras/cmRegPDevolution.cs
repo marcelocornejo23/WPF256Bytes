@@ -46,7 +46,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region rgPDevolution
-    public class rgPDevolution : Edl256.cmRegs
+    public class rgPDevolution : EdlDRO.cmDocsStock
     {
         #region Fields
         private int _supplierid;
