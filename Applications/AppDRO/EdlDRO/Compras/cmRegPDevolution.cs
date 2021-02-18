@@ -797,9 +797,12 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgWorkOrdDev> dgWorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
         public Edl256.FullObservableCollection<dgOrdDev> dgOrders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> dgProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        private Edl256.FullObservableCollection<dgProdOrdDev> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        private Edl256.FullObservableCollection<dgProdOrdDev> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        public Edl256.FullObservableCollection<dgProdOrdDev> dzProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+
+
+
+        //private Edl256.FullObservableCollection<dgProdOrdDev> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+        //private Edl256.FullObservableCollection<dgProdOrdDev> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+        //public Edl256.FullObservableCollection<dgProdOrdDev> dzProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
 
         private int _boxes;
         public int Boxes
@@ -834,6 +837,7 @@ namespace EdlDRO.Compras
                     Description = y.First().DocCauseName,
                     QtyOrd = WorkOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.OrderID));
+
             dgProdOrders.Clear();
             dgProdOrders.AddRange(WorkOrders.GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
                 .Select(y => new dgProdOrdDev
@@ -877,33 +881,33 @@ namespace EdlDRO.Compras
             if (Products.Count != 0)
             {
                 // detalle orderid + productid + batchid + serialid
-                dzProdOrders.Clear();
+                //dzProdOrders.Clear();
 
-                // resumen orderid + productid + expdate
-                dyProdOrders.ToList().ForEach(x => x.QtyDes = 0);
-                for (int i = 0; i < Products.Count; i++)
-                {
-                    if (Products[i].ApprovedPro & Products[i].ApprovedExp & Products[i].ApprovedQty)
-                    {
-                        //Products[i].ApprovedQty = false;
-                        int Quantity = Products[i].Quantity;
-                        for (int j = 0; j < dyProdOrders.Count; j++)
-                        {
-                            if (dyProdOrders[j].ProductID == Products[i].ProductID &
-                                Edl256.Helper.ConvertToInt32(dyProdOrders[j].ExpDate) <=
-                                Edl256.Helper.ConvertToInt32(Products[i].ExpDate) &
-                                dyProdOrders[j].QtyOrd > dyProdOrders[j].QtyDes)
-                            {
-                                int QtyDes = dyProdOrders[j].QtyFal >= Quantity ? Quantity : dyProdOrders[j].QtyFal;
-                                dyProdOrders[j].QtyDes = dyProdOrders[j].QtyDes + QtyDes;
-                                Quantity = Quantity - QtyDes;
-                                if (Quantity == 0)
-                                    break;
-                                // AGREGAR LA SERIA A dzProdOrders
-                            }
-                        }
-                    }
-                }
+                //// resumen orderid + productid + expdate
+                //dyProdOrders.ToList().ForEach(x => x.QtyDes = 0);
+                //for (int i = 0; i < Products.Count; i++)
+                //{
+                //    if (Products[i].ApprovedPro & Products[i].ApprovedExp & Products[i].ApprovedQty)
+                //    {
+                //        //Products[i].ApprovedQty = false;
+                //        int Quantity = Products[i].Quantity;
+                //        for (int j = 0; j < dyProdOrders.Count; j++)
+                //        {
+                //            if (dyProdOrders[j].ProductID == Products[i].ProductID &
+                //                dyProdOrders[j].BatchID == Products[i].BatchID &
+                //                dyProdOrders[j].SerialID == Products[i].SerialID &
+                //                dyProdOrders[j].QtyOrd > dyProdOrders[j].QtyDes)
+                //            {
+                //                int QtyDes = dyProdOrders[j].QtyFal >= Quantity ? Quantity : dyProdOrders[j].QtyFal;
+                //                dyProdOrders[j].QtyDes = dyProdOrders[j].QtyDes + QtyDes;
+                //                Quantity = Quantity - QtyDes;
+                //                if (Quantity == 0)
+                //                    break;
+                //                // AGREGAR LA SERIA A dzProdOrders
+                //            }
+                //        }
+                //    }
+                //}
 
                 //resumen productid +expdate
                 dgProdOrders.ToList().ForEach(x => x.QtyDes = 0);
@@ -915,8 +919,8 @@ namespace EdlDRO.Compras
                         for (int j = 0; j < dgProdOrders.Count; j++)
                         {
                             if (dgProdOrders[j].ProductID == Products[i].ProductID &
-                                Edl256.Helper.ConvertToInt32(dgProdOrders[j].ExpDate) <=
-                                Edl256.Helper.ConvertToInt32(Products[i].ExpDate) &
+                                dgProdOrders[j].BatchID == Products[i].BatchID &
+                                dgProdOrders[j].SerialID == Products[i].SerialID &
                                 dgProdOrders[j].QtyOrd > dgProdOrders[j].QtyDes)
                             {
                                 int QtyDes = dgProdOrders[j].QtyFal >= Quantity ? Quantity : dgProdOrders[j].QtyFal;
@@ -930,18 +934,18 @@ namespace EdlDRO.Compras
                 }
 
                 // resumen orderid
-                dgOrders.ToList().ForEach(x => x.QtyDes = 0);
-                for (int i = 0; i < dyProdOrders.Count; i++)
-                {
-                    int QtyDes = dyProdOrders[i].QtyDes;
-                    for (int j = 0; j < dgOrders.Count; j++)
-                    {
-                        if (dgOrders[j].OrderID == dyProdOrders[i].OrderID)
-                        {
-                            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
-                        }
-                    }
-                }
+                //dgOrders.ToList().ForEach(x => x.QtyDes = 0);
+                //for (int i = 0; i < dyProdOrders.Count; i++)
+                //{
+                //    int QtyDes = dyProdOrders[i].QtyDes;
+                //    for (int j = 0; j < dgOrders.Count; j++)
+                //    {
+                //        if (dgOrders[j].OrderID == dyProdOrders[i].OrderID)
+                //        {
+                //            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
+                //        }
+                //    }
+                //}
 
                 // resumen workid
                 dgWorkOrders.Where(x => x.WorkID == WorkID).ToList().ForEach(x => x.QtyDes = 0);

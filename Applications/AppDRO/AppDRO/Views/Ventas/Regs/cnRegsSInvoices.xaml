@@ -171,7 +171,7 @@
             <Grid Grid.Row="1">
                 <ui:ucPanelFly x:Name="ucPanel" Panel.ZIndex="2"
                     panUserControl="AppDRO.ucPanelProducts,AppDRO" 
-                    panType="T" panHeight="600" panWidth="745" 
+                    panType="T" panHeight="500" panWidth="745" 
                     panBorderBrush="Transparent" panHeightAdjust="0"
                     HorizontalAlignment="Right" VerticalAlignment="Top"/>
                 <cc:ceDataGrid x:Name="dtgProducts"
