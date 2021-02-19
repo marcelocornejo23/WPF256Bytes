@@ -7,8 +7,21 @@ using System.Threading.Tasks;
 namespace EdlDRO.Compras
 {
     #region enWordkOrderDev
-    public class enWorkOrderDev
+    public class enWorkOrderDev : Edl256.cmBaseINPC
     {
+        private int _workid;
+        public int WorkID
+        {
+            get { return _workid; }
+            set
+            {
+                _workid = value;
+                RaisePropertyChanged("WorkID");
+                WorkIDChanged();
+            }
+        }
+        public virtual void WorkIDChanged() { }
+
         public int DocID;
         public DateTime DocDate;
         public int DocCauseID;
@@ -44,6 +57,11 @@ namespace EdlDRO.Compras
         public int QtyOrd;
     }
     #endregion
+
+    public class cmWorkOrderDev: enWorkOrderDev
+    {
+        public Edl256.FullObservableCollection<cmDocDevolution> Orders = new Edl256.FullObservableCollection<cmDocDevolution>();
+    }
 
     #region rgPDevolution
     public class rgPDevolution : EdlDRO.cmDocsStock
@@ -798,7 +816,7 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgOrdDev> dgOrders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> dgProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
 
-
+        public Edl256.FullObservableCollection<cmDocDevolution> Devolutions = new Edl256.FullObservableCollection<cmDocDevolution>();
 
         //private Edl256.FullObservableCollection<dgProdOrdDev> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
         //private Edl256.FullObservableCollection<dgProdOrdDev> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
@@ -862,6 +880,31 @@ namespace EdlDRO.Compras
                     UnitItem = y.First().UnitItem,
                     QtyOrd = WorkOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
+
+            Devolutions.Clear();
+            Devolutions.AddRange(WorkOrders.GroupBy(x => new { x.DocCauseID })
+                .Select(y => new cmDocDevolution
+                {
+                    DocID=y.First().DocCauseID
+                }).ToList());
+
+            foreach (enWorkOrderDev item in WorkOrders.OrderBy(x=>x.DocCauseID))
+            {
+                foreach (cmDocDevolution itex in Devolutions)
+                {
+                    if(item.DocCauseID==itex.DocID)
+                    {
+                        itex.Detail.Add(new dgDevolutionDetail { 
+                            PackID=item.PackID,
+                            ProductID=item.ProductID,
+                            BatchID=item.BatchID,
+                            SerialID=item.SerialID,
+                            Quantity=item.QtyOrd
+                        });
+                    }
+                }
+            }
+
             if (WorkOrders.Count > 0)
             {
                 SupplierName = WorkOrders[0].SupplierName;
@@ -918,6 +961,10 @@ namespace EdlDRO.Compras
                         int Quantity = Products[i].Quantity;
                         for (int j = 0; j < dgProdOrders.Count; j++)
                         {
+                            if (dgProdOrders[j].ProductID == Products[i].ProductID)
+                            {
+                                int a = 1;
+                            }
                             if (dgProdOrders[j].ProductID == Products[i].ProductID &
                                 dgProdOrders[j].BatchID == Products[i].BatchID &
                                 dgProdOrders[j].SerialID == Products[i].SerialID &
@@ -934,18 +981,18 @@ namespace EdlDRO.Compras
                 }
 
                 // resumen orderid
-                //dgOrders.ToList().ForEach(x => x.QtyDes = 0);
-                //for (int i = 0; i < dyProdOrders.Count; i++)
-                //{
-                //    int QtyDes = dyProdOrders[i].QtyDes;
-                //    for (int j = 0; j < dgOrders.Count; j++)
-                //    {
-                //        if (dgOrders[j].OrderID == dyProdOrders[i].OrderID)
-                //        {
-                //            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
-                //        }
-                //    }
-                //}
+                dgOrders.ToList().ForEach(x => x.QtyDes = 0);
+                for (int i = 0; i < dgProdOrders.Count; i++)
+                {
+                    int QtyDes = dgProdOrders[i].QtyDes;
+                    for (int j = 0; j < dgOrders.Count; j++)
+                    {
+                        if (dgOrders[j].OrderID == dgProdOrders[i].OrderID)
+                        {
+                            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
+                        }
+                    }
+                }
 
                 // resumen workid
                 dgWorkOrders.Where(x => x.WorkID == WorkID).ToList().ForEach(x => x.QtyDes = 0);
