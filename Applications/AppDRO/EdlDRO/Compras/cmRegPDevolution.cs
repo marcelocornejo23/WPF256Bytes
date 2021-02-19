@@ -35,6 +35,7 @@ namespace EdlDRO.Compras
         public string IvaName;
         public int StockID;
         public int Priority;
+        public bool Recall,
         public int DOrdTypeID;
         public string DOrdTypeName;
         public int PackID;

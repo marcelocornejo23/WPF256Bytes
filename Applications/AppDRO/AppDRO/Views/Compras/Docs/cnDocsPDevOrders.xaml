@@ -65,6 +65,10 @@
                     cntIsRequired="true"
                     cntMargin="0,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="1" x:Name="Recall" 
+                    Key="Recall:" lblWidth="50"
+                    valBinding="True" cntMargin="175,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
                 <dro:ccCboWarehouses Grid.Row="1" x:Name="WarehID" 
                     Key="Deposito:" cntTabOrder="2" 
                     valBinding="true" valWidth="165"  lblWidth="45"

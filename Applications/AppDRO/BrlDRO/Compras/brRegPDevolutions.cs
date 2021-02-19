@@ -40,6 +40,7 @@ namespace BrlDRO
                     oItem.IvaName = dr["IvaName"].ToString().Trim();
                     oItem.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oItem.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oItem.Recall = Bdl256.fnHelper.ConvertToBool(dr["Recall"]);
                     oItem.DOrdTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DOrdTypeID"]);
                     oItem.DOrdTypeName = dr["DOrdTypeName"].ToString().Trim();
                     oItem.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);

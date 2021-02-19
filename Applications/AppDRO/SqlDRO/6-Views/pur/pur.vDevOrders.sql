@@ -1,7 +1,7 @@
 ﻿Create Or Alter View [pur].[vDevOrders]
 As
 	Select a.docid,a.doctyp,a.stockid,a.DocCauseID,a.DOrdTypeID,
-		a.docdate,a.Priority,a.ingdoc,a.ingid,a.WarehID,
+		a.docdate,a.Priority,a.recall,a.ingdoc,a.ingid,a.WarehID,
 		a.Supplierid,SupplierName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),

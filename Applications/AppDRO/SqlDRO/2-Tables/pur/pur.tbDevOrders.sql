@@ -55,6 +55,7 @@ CREATE TABLE [pur].[DevOrders](
 	[DOrdTypeID] [pur].[DOrdTypeID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
 	[Priority] [tinyint] NOT NULL,
+	[Recall] [bit] NOT NULL default(0),
 	[IngDoc] [gen].[Doc] NOT NULL,
 	[IngID] [gen].[DocID] NOT NULL,	
 	[StdID] [gen].[StdID],

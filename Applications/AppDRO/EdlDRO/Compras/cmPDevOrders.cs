@@ -36,6 +36,7 @@ namespace EdlDRO.Compras
         private int _priority;
         private string _ingdoc;
         private int _ingid;
+        private bool? _recall;
         public int WarehID
         {
             get { return _warehid; }
@@ -90,6 +91,11 @@ namespace EdlDRO.Compras
         {
             get { return _ingid; }
             set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
+        public bool? Recall
+        {
+            get { return _recall; }
+            set { _recall = value; RaisePropertyChanged("Recall"); }
         }
     }
     #endregion

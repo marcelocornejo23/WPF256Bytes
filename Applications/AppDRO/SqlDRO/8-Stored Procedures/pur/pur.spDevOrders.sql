@@ -150,12 +150,13 @@ Begin
 			Declare @DocID int
 			Insert Into [pur].[DevOrders]
 				(StockID,SupplierID,DocDate,DOrdTypeID,DocCauseID,
-					IngDoc,IngID,Priority,Note,CreUser)
+					IngDoc,IngID,Priority,Recall,Note,CreUser)
 				Select StockID,SupplierID,DocDate,DOrdTypeID,DocCauseID,
-					IngDoc,IngID,Priority,Note,@UserLog
+					IngDoc,IngID,Priority,Recall,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,StockID int,DocCauseID int,
-						DOrdTypeID int,IngDoc char(2),IngID int,Priority int,
+						DOrdTypeID int,IngDoc char(2),IngID int,
+						Priority int,Recall bit,
 						DocDate smalldatetime,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
@@ -201,12 +202,13 @@ Begin
 					DocDate=x.DocDate,DocCauseID=x.DocCauseID,
 					DOrdTypeID=x.DOrdTypeID,IngDoc=x.IngDoc,
 					IngID=x.IngID,Priority=x.Priority,
-					StdID=x.StdID,Note=x.Note,
+					Recall=x.Recall,StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[DevOrders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,SupplierID int,StockID int,DocCauseID int,
-						DOrdTypeID int,IngDoc char(2),IngID int,Priority int,
+						DOrdTypeID int,IngDoc char(2),IngID int,
+						Priority int,Recall bit,
 						DocDate smalldatetime,Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
