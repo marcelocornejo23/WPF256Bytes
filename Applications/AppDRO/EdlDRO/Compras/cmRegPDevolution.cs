@@ -35,7 +35,7 @@ namespace EdlDRO.Compras
         public string IvaName;
         public int StockID;
         public int Priority;
-        public bool Recall,
+        public bool Recall;
         public int DOrdTypeID;
         public string DOrdTypeName;
         public int PackID;
@@ -257,37 +257,25 @@ namespace EdlDRO.Compras
     #region dgOrdDev
     public class dgOrdDev : Edl256.dgRow
     {
-        private int _workid;
-        private int _orderid;
+        private int _ordid;
         private string _description;
+        public bool _proc;
         private int _qtyord;
         private int _qtydes;
-        public int WorkID
+        public int OrdID
         {
-            get { return _workid; }
-            set { _workid = value; RaisePropertyChanged("WorkID"); }
-        }
-        public int OrderID
-        {
-            get { return _orderid; }
-            set
-            {
-                _orderid = value;
-                RaisePropertyChanged("OrderID");
-                RaisePropertyChanged("OrdNum");
-            }
-        }
-        public string OrdNum
-        {
-            get
-            {
-                return OrderID == 0 ? "" : Edl256.Helper.StrZero(OrderID, 10);
-            }
+            get { return _ordid; }
+            set { _ordid = value; RaisePropertyChanged("OrdID"); }
         }
         public string Description
         {
             get { return _description; }
             set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        public bool Proc
+        {
+            get { return _proc; }
+            set { _proc = value; RaisePropertyChanged("Proc"); }
         }
         public int QtyOrd
         {
@@ -315,7 +303,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                int RetVal = _qtyord - _qtydes;
+                int RetVal = _proc ? _qtyord - _qtydes : 0;
                 return RetVal;
             }
         }
@@ -325,7 +313,10 @@ namespace EdlDRO.Compras
             get
             {
                 string retval = "";
-                retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                if (_proc)
+                    retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                else
+                    retval = "gray";
                 return retval;
             }
         }
@@ -839,6 +830,10 @@ namespace EdlDRO.Compras
         #region SetCollections
         public void SetCollections()
         {
+
+        }
+        public void ZSetCollections()
+        {
             dgWorkOrders.Clear();
             dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.DocCauseID })
                 .Select(y => new dgWorkOrdDev
@@ -847,16 +842,6 @@ namespace EdlDRO.Compras
                     Description = y.First().DocCauseName,
                     QtyOrd = WorkOrders.Where(x => x.DocCauseID == y.First().DocCauseID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.WorkID));
-            dgOrders.Clear();
-            dgOrders.AddRange(WorkOrders.GroupBy(x => new { x.DocID })
-                .Select(y => new dgOrdDev
-                {
-                    WorkID = y.First().DocCauseID,
-                    OrderID = y.First().DocID,
-                    Description = y.First().DocCauseName,
-                    QtyOrd = WorkOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
-                }).ToList().OrderBy(x => x.OrderID));
-
             dgProdOrders.Clear();
             dgProdOrders.AddRange(WorkOrders.GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
                 .Select(y => new dgProdOrdDev
@@ -981,33 +966,33 @@ namespace EdlDRO.Compras
                     }
                 }
 
-                // resumen orderid
-                dgOrders.ToList().ForEach(x => x.QtyDes = 0);
-                for (int i = 0; i < dgProdOrders.Count; i++)
-                {
-                    int QtyDes = dgProdOrders[i].QtyDes;
-                    for (int j = 0; j < dgOrders.Count; j++)
-                    {
-                        if (dgOrders[j].OrderID == dgProdOrders[i].OrderID)
-                        {
-                            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
-                        }
-                    }
-                }
+                //// resumen orderid
+                //dgOrders.ToList().ForEach(x => x.QtyDes = 0);
+                //for (int i = 0; i < dgProdOrders.Count; i++)
+                //{
+                //    int QtyDes = dgProdOrders[i].QtyDes;
+                //    for (int j = 0; j < dgOrders.Count; j++)
+                //    {
+                //        if (dgOrders[j].OrderID == dgProdOrders[i].OrderID)
+                //        {
+                //            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
+                //        }
+                //    }
+                //}
 
-                // resumen workid
-                dgWorkOrders.Where(x => x.WorkID == WorkID).ToList().ForEach(x => x.QtyDes = 0);
-                for (int i = 0; i < dgOrders.Count; i++)
-                {
-                    int QtyDes = dgOrders[i].QtyDes;
-                    for (int j = 0; j < dgWorkOrders.Count; j++)
-                    {
-                        if (dgWorkOrders[j].WorkID == dgOrders[i].WorkID)
-                        {
-                            dgWorkOrders[j].QtyDes = dgWorkOrders[j].QtyDes + QtyDes;
-                        }
-                    }
-                }
+                //// resumen workid
+                //dgWorkOrders.Where(x => x.WorkID == WorkID).ToList().ForEach(x => x.QtyDes = 0);
+                //for (int i = 0; i < dgOrders.Count; i++)
+                //{
+                //    int QtyDes = dgOrders[i].QtyDes;
+                //    for (int j = 0; j < dgWorkOrders.Count; j++)
+                //    {
+                //        if (dgWorkOrders[j].WorkID == dgOrders[i].WorkID)
+                //        {
+                //            dgWorkOrders[j].QtyDes = dgWorkOrders[j].QtyDes + QtyDes;
+                //        }
+                //    }
+                //}
             }
             RaisePropertyChanged("SubQtyOrd");
             RaisePropertyChanged("SubQtyFal");

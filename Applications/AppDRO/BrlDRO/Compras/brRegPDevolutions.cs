@@ -63,7 +63,14 @@ namespace BrlDRO
                     oItem.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.WorkOrders.Add(oItem);
                 }
-                oEntity.SetCollections();
+                oEntity.dgOrders.Clear();
+                oEntity.dgOrders.AddRange(oEntity.WorkOrders.GroupBy(x => new { x.DocID })
+                    .Select(y => new EdlDRO.Compras.dgOrdDev
+                    {
+                        OrdID = y.First().DocID,
+                        Description = y.First().DocCauseName,
+                        QtyOrd = oEntity.WorkOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
+                    }).ToList().OrderBy(x => x.OrdID));
             }
             catch (Exception ex)
             {
