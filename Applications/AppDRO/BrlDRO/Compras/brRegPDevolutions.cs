@@ -22,7 +22,7 @@ namespace BrlDRO
             DalDRO.daRegPDevolutions oDal = new DalDRO.daRegPDevolutions();
             try
             {
-                oEntity.WorkOrders.Clear();
+                oEntity.DevOrders.Clear();
                 DataTable dt = oDal.GetWorkOrdersDev(WorkID, SupplierID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -61,16 +61,16 @@ namespace BrlDRO
                     oItem.CTempName = dr["CTempName"].ToString().Trim();
                     oItem.CTempNote = dr["CTempNote"].ToString().Trim();
                     oItem.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
-                    oEntity.WorkOrders.Add(oItem);
+                    oEntity.DevOrders.Add(oItem);
                 }
-                oEntity.dgOrders.Clear();
-                oEntity.dgOrders.AddRange(oEntity.WorkOrders.GroupBy(x => new { x.DocID })
+                oEntity.Orders.Clear();
+                oEntity.Orders.AddRange(oEntity.DevOrders.GroupBy(x => new { x.DocID })
                     .Select(y => new EdlDRO.Compras.dgOrdDev
                     {
                         DocID = y.First().DocID,
                         Description = y.First().DocCauseName,
                         Recall = y.First().Recall,
-                        QtyOrd = oEntity.WorkOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
+                        QtyOrd = oEntity.DevOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
                     }).ToList().OrderBy(x => x.DocID));
             }
             catch (Exception ex)

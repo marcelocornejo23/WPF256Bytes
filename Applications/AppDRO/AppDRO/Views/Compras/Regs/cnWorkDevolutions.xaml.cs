@@ -28,8 +28,8 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-            dtgWorkOrders.ItemsSource = obj.dgWorkOrders;
-            dtgOrders.ItemsSource = obj.dgOrders;
+            dtgWorkOrders.ItemsSource = obj.WorkOrders;
+            dtgOrders.ItemsSource = obj.Orders;
         }
         #endregion
 
@@ -50,8 +50,8 @@ namespace AppDRO
                 {
                     EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
                     obj.OrdProc = !obj.OrdProc;
-                    obj.dgOrders.ToList().ForEach(x => x.Proc = obj.OrdProc);
-                    obj.SetCollections();
+                    obj.Orders.ToList().ForEach(x => x.Proc = obj.OrdProc);
+                    //obj.SetOrders();
                 }
             }
         }
@@ -61,7 +61,7 @@ namespace AppDRO
             if (i > -1)
             {
                 EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-                obj.SetCollections();
+                //obj.SetOrders();
             }
         }
         #endregion
@@ -71,9 +71,9 @@ namespace AppDRO
         {
             dtgWorkOrders.SelectedIndex = -1;
             EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-            for (int i = 0; i < obj.dgWorkOrders.Count; i++)
+            for (int i = 0; i < obj.WorkOrders.Count; i++)
             {
-                if (obj.WorkID == obj.dgWorkOrders[i].WorkID)
+                if (obj.WorkID == obj.WorkOrders[i].WorkID)
                 {
                     dtgWorkOrders.SelectedIndex = i;
                     break;

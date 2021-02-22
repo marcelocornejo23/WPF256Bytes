@@ -34,7 +34,7 @@ namespace AppDRO
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
-            dtgProdOrders.ItemsSource = objReg.dgProdOrders;
+            dtgProdOrders.ItemsSource = objReg.ProdOrders;
         }
 
         #region OnLoaded
@@ -77,14 +77,14 @@ namespace AppDRO
             try
             {
                 EdlDRO.Compras.cmRegPDevolution oEnt = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
-                for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
+                for (int i = 0; i < objReg.WorkOrders.Count; i++)
                 {
-                    if (objReg.dgWorkOrders[i].QtyDes == 0)
+                    if (objReg.WorkOrders[i].QtyDes == 0)
                     {
-                        objReg.WorkID = objReg.dgWorkOrders[i].WorkID;
-                        objReg.NoteDoc = objReg.dgWorkOrders[i].NoteDoc;
-                        objReg.RemCopies = objReg.dgWorkOrders[i].RemCopies;
-                        objReg.RemCopDif = objReg.dgWorkOrders[i].RemCopDif;
+                        objReg.WorkID = objReg.WorkOrders[i].WorkID;
+                        objReg.NoteDoc = objReg.WorkOrders[i].NoteDoc;
+                        objReg.RemCopies = objReg.WorkOrders[i].RemCopies;
+                        objReg.RemCopDif = objReg.WorkOrders[i].RemCopDif;
                         break;
                     }
                 }
@@ -165,7 +165,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.SupplierID, Wpf256.bcApplication._UserLog);
-                    if (objReg.WorkOrders.Count == 0)
+                    if (objReg.DevOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");
                         WorkNum.Focus();
@@ -226,13 +226,13 @@ namespace AppDRO
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            for (int j = 0; j < objReg.dgProdOrders.Count; j++)
+            for (int j = 0; j < objReg.ProdOrders.Count; j++)
             {
-                if (objReg.dgProdOrders[j].ProductID == obj.ProductID)
+                if (objReg.ProdOrders[j].ProductID == obj.ProductID)
                 {
                     obj.ApprovedPro = true;
                     if ((obj.PackID != 0 || obj.SerialID != 0) &
-                        (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
+                        (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].ExpDate) <=
                             Edl256.Helper.ConvertToInt32(obj.ExpDate)))
                     {
                         obj.ApprovedExp = true;
@@ -255,11 +255,11 @@ namespace AppDRO
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             if (obj.BatchID != 0)
             {
-                for (int j = 0; j < objReg.dgProdOrders.Count; j++)
+                for (int j = 0; j < objReg.ProdOrders.Count; j++)
                 {
-                    if (objReg.dgProdOrders[j].ProductID == obj.ProductID)
+                    if (objReg.ProdOrders[j].ProductID == obj.ProductID)
                     {
-                        if (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
+                        if (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].ExpDate) <=
                         Edl256.Helper.ConvertToInt32(obj.ExpDate))
                         {
                             obj.ApprovedExp = true;
@@ -311,15 +311,15 @@ namespace AppDRO
         private int CheckQty(int ProductID, string ExpDate, int Quantity)
         {
             int RetVal = 0;
-            for (int j = 0; j < objReg.dgProdOrders.Count; j++)
+            for (int j = 0; j < objReg.ProdOrders.Count; j++)
             {
-                if (objReg.dgProdOrders[j].ProductID == ProductID &
-                    Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
+                if (objReg.ProdOrders[j].ProductID == ProductID &
+                    Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].ExpDate) <=
                     Edl256.Helper.ConvertToInt32(ExpDate) &
-                    objReg.dgProdOrders[j].QtyOrd > objReg.dgProdOrders[j].QtyDes)
+                    objReg.ProdOrders[j].QtyOrd > objReg.ProdOrders[j].QtyDes)
                 {
-                    int QtyDes = objReg.dgProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.dgProdOrders[j].QtyFal;
-                    objReg.dgProdOrders[j].QtyDes = objReg.dgProdOrders[j].QtyDes + QtyDes;
+                    int QtyDes = objReg.ProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdOrders[j].QtyFal;
+                    objReg.ProdOrders[j].QtyDes = objReg.ProdOrders[j].QtyDes + QtyDes;
                     Quantity = Quantity - QtyDes;
                     RetVal = RetVal + QtyDes;
                     if (Quantity == 0)
@@ -388,9 +388,9 @@ namespace AppDRO
                 //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
                 //obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
-                for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
+                for (int i = 0; i < objReg.WorkOrders.Count; i++)
                 { 
-                    if(objReg.dgWorkOrders[i].QtyDes==0)
+                    if(objReg.WorkOrders[i].QtyDes==0)
                     {
                         InitAfterProcess = false;
                         break;
@@ -449,6 +449,10 @@ namespace AppDRO
             }
         }
         #endregion
+
+        public override void Debug()
+        {
+        }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
