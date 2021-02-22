@@ -843,7 +843,7 @@ namespace EdlDRO.Compras
 
         public cmRegPDevolution()
         {
-            Orders.CollectionChanged += dgOrders_CollectionChanged;
+            Orders.CollectionChanged += Orders_CollectionChanged;
             Products.CollectionChanged += Products_CollectionChanged;
         }
 
@@ -1089,10 +1089,10 @@ namespace EdlDRO.Compras
         }
         #endregion
 
-        #region dgOrders_CollectionChanged
-        private void dgOrders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        #region Orders_CollectionChanged
+        private void Orders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            SetOrders();
+            //SetOrders();
             RaisePropertyChanged("SubQtyOrd");
             RaisePropertyChanged("SubQtyFal");
             RaisePropertyChanged("FlagOrd");

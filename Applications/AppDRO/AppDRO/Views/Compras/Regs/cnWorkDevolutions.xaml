@@ -30,7 +30,7 @@
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>        
-        <cc:ccDataGrid x:Name="dtgOrders" Grid.Row="1" Margin="0,10,0,0"
+        <cc:ceDataGrid x:Name="dtgOrders" Grid.Row="1" Margin="0,10,0,0"
             Width="460" Height="180" 
             MouseDoubleClick="dtgOrders_MouseDoubleClick"
             Style="{DynamicResource DataGridStyle}">
@@ -69,7 +69,7 @@
                     Header=" " IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQtyOrd" 
             valWidth="50" cntMargin="331,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               

@@ -51,7 +51,7 @@ namespace AppDRO
                     EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
                     obj.OrdProc = !obj.OrdProc;
                     obj.Orders.ToList().ForEach(x => x.Proc = obj.OrdProc);
-                    //obj.SetOrders();
+                    obj.SetOrders();
                 }
             }
         }
@@ -61,7 +61,7 @@ namespace AppDRO
             if (i > -1)
             {
                 EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-                //obj.SetOrders();
+                obj.SetOrders();
             }
         }
         #endregion
