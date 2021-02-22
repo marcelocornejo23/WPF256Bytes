@@ -67,10 +67,11 @@ namespace BrlDRO
                 oEntity.dgOrders.AddRange(oEntity.WorkOrders.GroupBy(x => new { x.DocID })
                     .Select(y => new EdlDRO.Compras.dgOrdDev
                     {
-                        OrdID = y.First().DocID,
+                        DocID = y.First().DocID,
                         Description = y.First().DocCauseName,
+                        Recall = y.First().Recall,
                         QtyOrd = oEntity.WorkOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
-                    }).ToList().OrderBy(x => x.OrdID));
+                    }).ToList().OrderBy(x => x.DocID));
             }
             catch (Exception ex)
             {

@@ -9,19 +9,20 @@ namespace EdlDRO.Compras
     #region enWordkOrderDev
     public class enWorkOrderDev : Edl256.cmBaseINPC
     {
-        private int _workid;
-        public int WorkID
-        {
-            get { return _workid; }
-            set
-            {
-                _workid = value;
-                RaisePropertyChanged("WorkID");
-                WorkIDChanged();
-            }
-        }
-        public virtual void WorkIDChanged() { }
+        //private int _workid;
+        //public int WorkID
+        //{
+        //    get { return _workid; }
+        //    set
+        //    {
+        //        _workid = value;
+        //        RaisePropertyChanged("WorkID");
+        //        WorkIDChanged();
+        //    }
+        //}
+        //public virtual void WorkIDChanged() { }
 
+        public bool Proc;
         public int DocID;
         public DateTime DocDate;
         public int DocCauseID;
@@ -183,7 +184,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return WorkID == 0 ? "" : Edl256.Helper.StrZero(WorkID, 10);
+                return WorkID == 0 ? "" : Edl256.Helper.StrZero(WorkID, 8);
             }
         }
         public string Description
@@ -257,25 +258,46 @@ namespace EdlDRO.Compras
     #region dgOrdDev
     public class dgOrdDev : Edl256.dgRow
     {
-        private int _ordid;
+        private int _docid;
         private string _description;
-        public bool _proc;
+        private bool _recall;
+        private bool _proc;
         private int _qtyord;
         private int _qtydes;
-        public int OrdID
+        public int DocID
         {
-            get { return _ordid; }
-            set { _ordid = value; RaisePropertyChanged("OrdID"); }
+            get { return _docid; }
+            set
+            {
+                _docid = value;
+                RaisePropertyChanged("DocID");
+                RaisePropertyChanged("OrderNum");
+            }
+        }
+        public string OrderNum
+        {
+            get
+            {
+                return DocID == 0 ? "" : Edl256.Helper.StrZero(DocID, 8);
+            }
         }
         public string Description
         {
             get { return _description; }
             set { _description = value; RaisePropertyChanged("Description"); }
         }
+        public bool Recall
+        {
+            get { return _recall; }
+            set { _recall = value; RaisePropertyChanged("Recall"); }
+        }
         public bool Proc
         {
             get { return _proc; }
-            set { _proc = value; RaisePropertyChanged("Proc"); }
+            set { _proc = value; RaisePropertyChanged("Proc");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
         }
         public int QtyOrd
         {
@@ -326,14 +348,8 @@ namespace EdlDRO.Compras
     #region dgProdOrdDev
     public class dgProdOrdDev : Edl256.dgRow
     {
-        private int _orderid;
         private int _qtyord;
         private int _qtydes;
-        public int OrderID
-        {
-            get { return _orderid; }
-            set { _orderid = value; RaisePropertyChanged("OrderID"); }
-        }
 
         #region Products
         private int _productid;
@@ -802,6 +818,10 @@ namespace EdlDRO.Compras
     public class cmRegPDevolution : rgPDevolution
     {
         public int DCDocID;
+        public bool OrdProc;
+        public int EvenTypeIDDev = 5;
+        public int EventTypeIDVto = 18;
+        public int EventTypeIDPro = 20;
         public List<enWorkOrderDev> WorkOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
         public Edl256.FullObservableCollection<dgWorkOrdDev> dgWorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
@@ -830,7 +850,65 @@ namespace EdlDRO.Compras
         #region SetCollections
         public void SetCollections()
         {
-
+            WorkOrders.ToList().ForEach(x => x.Proc = false);
+            int QtyDev = 0;
+            int QtyVto = 0;
+            int QtyPro = 0;
+            foreach (dgOrdDev item in dgOrders.Where(x => x.Proc))
+            {
+                if (item.Recall)
+                {
+                    QtyPro += WorkOrders.Where(x => x.DocID == item.DocID).Sum(x => x.QtyOrd);
+                }
+                else
+                {
+                    QtyDev += WorkOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).Sum(x => x.QtyOrd);
+                    QtyVto += WorkOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).Sum(x => x.QtyOrd);
+                }
+                WorkOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.Proc = true);
+            }
+            dgWorkOrders.Clear();
+            if (QtyDev > 0) dgWorkOrders.Add(new dgWorkOrdDev
+            {
+                WorkID = 1,
+                Description = "DEVOLUCION GENERAL",
+                QtyOrd = QtyDev
+            });
+            if (QtyVto > 0) dgWorkOrders.Add(new dgWorkOrdDev
+            {
+                WorkID = 2,
+                Description = "DEVOLUCION POR VENCIMIENTO",
+                QtyOrd = QtyVto
+            });
+            if (QtyPro > 0) dgWorkOrders.Add(new dgWorkOrdDev
+            {
+                WorkID = 3,
+                Description = "DEVOLUCION POR PROHIBICION",
+                QtyOrd = QtyPro
+            });
+            //dgProdOrders.Clear();
+            //dgProdOrders.AddRange(WorkOrders.Where(x=>x.Proc).GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
+            //    .Select(y => new dgProdOrdDev
+            //    {
+            //        PackID = y.First().PackID,
+            //        LabelPack = y.First().LabelPack,
+            //        ProductID = y.First().ProductID,
+            //        ProductName = y.First().ProductName,
+            //        Detail = y.First().Detail,
+            //        BarCode = y.First().BarCode,
+            //        CTempID = y.First().CTempID,
+            //        CTempName = y.First().CTempName,
+            //        CTempNote = y.First().CTempNote,
+            //        BatchID = y.First().BatchID,
+            //        Batch = y.First().BatchName,
+            //        VtoDate = y.First().VtoDate,
+            //        SerialID = y.First().SerialID,
+            //        LabelCode = y.First().LabelCode,
+            //        TraceCode = y.First().TraceCode,
+            //        SerieLength = y.First().SerieLength,
+            //        UnitItem = y.First().UnitItem,
+            //        QtyOrd = WorkOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
+            //    }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
         }
         public void ZSetCollections()
         {
@@ -846,7 +924,6 @@ namespace EdlDRO.Compras
             dgProdOrders.AddRange(WorkOrders.GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
                 .Select(y => new dgProdOrdDev
                 {
-                    OrderID = y.First().DocID,
                     PackID = y.First().PackID,
                     LabelPack = y.First().LabelPack,
                     ProductID = y.First().ProductID,
@@ -1010,6 +1087,7 @@ namespace EdlDRO.Compras
         #region dgOrders_CollectionChanged
         private void dgOrders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+
             RaisePropertyChanged("SubQtyOrd");
             RaisePropertyChanged("SubQtyFal");
             RaisePropertyChanged("FlagOrd");

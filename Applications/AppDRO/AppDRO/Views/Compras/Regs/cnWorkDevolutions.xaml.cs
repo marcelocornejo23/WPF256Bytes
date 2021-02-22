@@ -43,27 +43,25 @@ namespace AppDRO
             }
             if (dep == null)
                 return;
-            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-            obj.CheckIsCustom();
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                if (columnHeader.Content.ToString() == "SEL")
+                {
+                    EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
+                    obj.OrdProc = !obj.OrdProc;
+                    obj.dgOrders.ToList().ForEach(x => x.Proc = obj.OrdProc);
+                    obj.SetCollections();
+                }
+            }
         }
         private void CheckBox_Events(object sender, RoutedEventArgs e)
-        {
-            CheckIsCustom();
-        }
-        private void CheckIsCustom()
         {
             int i = dtgOrders.SelectedIndex;
             if (i > -1)
             {
                 EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-                obj.dgOrders[i].Proc = !obj.dgOrders[i].Proc;
-                EdlERP.dgEntityGroupUserAcc item = (EdlERP.dgEntityGroupUserAcc)obj.Profile.Where(x => x.GroupName == obj.Groups[i].GroupName & x.GroupID == obj.Groups[i].GroupID).First();
-                if (obj.Groups[i].UnLocked != item.UnLocked ||
-                    obj.Groups[i].Locked != item.Locked)
-                    obj.Groups[i].IsCustom = true;
-                else
-                    obj.Groups[i].IsCustom = false;
-                obj.CheckIsCustom();
+                obj.SetCollections();
             }
         }
         #endregion

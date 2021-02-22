@@ -20,10 +20,10 @@
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding WorkNum}"
-                    Header="Nº ORDEN" Width="50" 
+                    Header="Nº ORDEN" Width="60" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding Description}"
-                    Header="TIPO DE DEVOLUCION" Width="380" 
+                    Header="TIPO DE DEVOLUCION" Width="370" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Flag}" 
                     Header=" " IsReadOnly="True"
@@ -35,11 +35,11 @@
             MouseDoubleClick="dtgOrders_MouseDoubleClick"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding OrdID}"
-                    Header="Nº PEDIDO" Width="50" IsReadOnly="True"
+                <DataGridTextColumn Binding="{Binding OrderNum}"
+                    Header="Nº PEDIDO" Width="60" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Description}"
-                    Header="DESCRIPCION" Width="250" IsReadOnly="True"
+                    Header="DESCRIPCION" Width="240" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Header="SEL" Width="30" IsReadOnly="False"
                      Binding="{Binding Proc, UpdateSourceTrigger=PropertyChanged}">
