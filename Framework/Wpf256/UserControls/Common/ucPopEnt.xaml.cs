@@ -113,7 +113,7 @@ namespace Wpf256
             Expand();
         }
 
-        public void Expand()
+        public override void Expand()
         {
             if (popupStackPanel == null)
             {

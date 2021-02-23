@@ -55,10 +55,12 @@ namespace AppDRO
                 }
             }
         }
-        private void CheckBox_Events(object sender, RoutedEventArgs e)
+        #endregion
+
+        #region dtgOrders_CheckBox
+        private void dtgOrders_CheckBox(object sender, RoutedEventArgs e)
         {
-            int i = dtgOrders.SelectedIndex;
-            if (i > -1)
+            if (dtgOrders.SelectedIndex != -1)
             {
                 EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
                 obj.SetOrders();

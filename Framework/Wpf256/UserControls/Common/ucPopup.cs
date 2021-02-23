@@ -96,6 +96,7 @@ namespace Wpf256
         public StackPanel popupStackPanel = null;
         public Edl256.cmBaseINPC _oEntContext;
         public UserControl ucParent;
+        public virtual void Expand() { }
 
         #region SetCtrEnabled
         public void SetCtrEnabled(Wpf256.Forms.Action FormAction, bool ctrlsEnabled)

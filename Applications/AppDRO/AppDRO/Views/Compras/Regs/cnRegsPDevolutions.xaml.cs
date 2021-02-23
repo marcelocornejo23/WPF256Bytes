@@ -178,7 +178,13 @@ namespace AppDRO
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
                         btnPanel.IsEnabled = true;
-                        BeginWorkOrder();
+                        popWorkOrders.Expand();
+                        //foreach (ucPopEnt ctrl in ControlsHelper.FindLogicalChildren<ucPopEnt>(popWorkOrders))
+                        //{
+                        //    ctrl.Expand();
+                        //    break;
+                        //}
+                        //BeginWorkOrder();
                     }
                 }
                 catch (Exception exCmd)

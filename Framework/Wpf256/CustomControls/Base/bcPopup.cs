@@ -239,6 +239,17 @@ namespace Wpf256.CustomControls
             catch { }
         }
         #endregion
+
+        #region Expand
+        public void Expand()
+        {
+            foreach (ucPopup ctrl in ControlsHelper.FindLogicalChildren<ucPopup>(this))
+            {
+                ctrl.Expand();
+                break;
+            }
+        }
+        #endregion
     }
 }
 

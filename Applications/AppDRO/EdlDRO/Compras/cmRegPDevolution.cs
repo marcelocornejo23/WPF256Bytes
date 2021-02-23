@@ -843,7 +843,6 @@ namespace EdlDRO.Compras
 
         public cmRegPDevolution()
         {
-            Orders.CollectionChanged += Orders_CollectionChanged;
             Products.CollectionChanged += Products_CollectionChanged;
         }
 
@@ -886,6 +885,25 @@ namespace EdlDRO.Compras
                 Description = "DEVOLUCION POR PROHIBICION",
                 QtyOrd = QtyPro
             });
+            RaisePropertyChanged("SubQtyOrd");
+            RaisePropertyChanged("SubQtyFal");
+            RaisePropertyChanged("FlagOrd");
+        }
+        public int SubQtyOrd
+        {
+            get { return Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum(); }
+        }
+        public int SubQtyFal
+        {
+            get { return Orders.Where(x => x.Proc).Select(x => x.QtyFal).Sum(); }
+        }
+        public string FlagOrd
+        {
+            get
+            {
+                return Orders.Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
+                  Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
+            }
         }
         public void ZSetCollections()
         {
@@ -1085,32 +1103,6 @@ namespace EdlDRO.Compras
             get
             {
                 return Products.Where(x => x.ApprovedPro & x.ApprovedExp & x.ApprovedQty).Select(x => x.Quantity).Sum();
-            }
-        }
-        #endregion
-
-        #region Orders_CollectionChanged
-        private void Orders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            //SetOrders();
-            RaisePropertyChanged("SubQtyOrd");
-            RaisePropertyChanged("SubQtyFal");
-            RaisePropertyChanged("FlagOrd");
-        }
-        public int SubQtyOrd
-        {
-            get { return Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum(); }
-        }
-        public int SubQtyFal
-        {
-            get { return Orders.Where(x => x.Proc).Select(x => x.QtyFal).Sum(); }
-        }
-        public string FlagOrd
-        {
-            get
-            {
-                return Orders.Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
-                  Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
             }
         }
         #endregion

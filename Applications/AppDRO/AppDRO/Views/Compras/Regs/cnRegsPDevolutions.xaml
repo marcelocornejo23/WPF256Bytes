@@ -90,7 +90,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccPopupExpander 
+                <cc:ccPopupExpander x:Name="popWorkOrders"
                     BarTitle="  D E V O L U C I O N E S  P E N D I E N T E S"   
                     CntMain="AppDRO.cnWorkDevolutions,AppDRO"  
                     CntChild="AppDRO.cnWorkDevolutions,AppDRO"   

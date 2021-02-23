@@ -41,14 +41,20 @@
                 <DataGridTextColumn Binding="{Binding Description}"
                     Header="DESCRIPCION" Width="240" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridCheckBoxColumn Header="SEL" Width="30" IsReadOnly="False"
-                     Binding="{Binding Proc, UpdateSourceTrigger=PropertyChanged}">
-                    <DataGridCheckBoxColumn.CellStyle>
-                        <Style>
-                            <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
-                        </Style>
-                    </DataGridCheckBoxColumn.CellStyle>
-                </DataGridCheckBoxColumn>
+                <cc:dgTemplateCheckBox Header="SEL" Width="30">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Proc}" 
+                                HorizontalAlignment="Center" IsHitTestVisible="False"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Proc, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                HorizontalAlignment="Center" Checked="dtgOrders_CheckBox" Unchecked="dtgOrders_CheckBox"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateCheckBox>               
                 <cc:dgTemplateColumn Header="PED" Width="50">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
