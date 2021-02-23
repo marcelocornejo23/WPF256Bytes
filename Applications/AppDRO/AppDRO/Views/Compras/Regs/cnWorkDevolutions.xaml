@@ -76,6 +76,18 @@
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
+        <cc:ccButton x:Name="btnCancel" 
+            Grid.Row="2" HorizontalAlignment="Left"
+            Content="CANCELAR" ToolTip="Cancelar"
+            Width="70" Margin="0,5,0,5"
+            Click="btnCancel_Click"    
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton x:Name="btnProcess"
+            Grid.Row="2" HorizontalAlignment="Left"
+            Content="COMENZAR" ToolTip="Comenzar"
+            Width="70" Margin="80,5,0,5"
+            Click="btnProcess_Click"     
+            Style="{DynamicResource ButtonStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQtyOrd" 
             valWidth="50" cntMargin="331,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               

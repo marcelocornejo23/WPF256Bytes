@@ -68,6 +68,36 @@ namespace AppDRO
         }
         #endregion
 
+        #region btnCancel
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                if (cnReg != null)
+                {
+                    cnReg.Init();
+                }
+            }
+        }
+        #endregion
+
+        #region btnProcess
+        private void btnProcess_Click(object sender, RoutedEventArgs e)
+        {
+            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                if (cnReg != null)
+                {
+                    cnReg.BeginWorkOrder();
+                }
+            }
+        }
+        #endregion
+
         #region UpdDate
         public void Update()
         {

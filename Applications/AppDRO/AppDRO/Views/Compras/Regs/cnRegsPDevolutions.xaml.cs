@@ -179,11 +179,6 @@ namespace AppDRO
                         btnExit.IsEnabled = false;
                         btnPanel.IsEnabled = true;
                         popWorkOrders.Expand();
-                        //foreach (ucPopEnt ctrl in ControlsHelper.FindLogicalChildren<ucPopEnt>(popWorkOrders))
-                        //{
-                        //    ctrl.Expand();
-                        //    break;
-                        //}
                         //BeginWorkOrder();
                     }
                 }
@@ -196,13 +191,14 @@ namespace AppDRO
         #endregion
 
         #region BeginWorkOrder
-        private void BeginWorkOrder()
+        public void BeginWorkOrder()
         {
-            foreach (cnWorkOrders uc in ControlsHelper.FindVisualChildren<cnWorkOrders>(this))
+            foreach (cnWorkDevolutions uc in ControlsHelper.FindVisualChildren<cnWorkDevolutions>(this))
             {
                 uc.Update();
             }
             EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
+            obj.SetProdOrders();
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {

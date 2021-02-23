@@ -28,12 +28,12 @@
                         Margin="12,0,3,0" Width="10" 
                         Style="{DynamicResource ProgressBarHiddenStyle}"/>
                     <cc:ccButton x:Name="btnCancel" 
-                        Content="CANCELAR" ToolTip="Cancelar"       
+                        Content="CANCELAR" ToolTip="Cancelar"
                         Width="70" Margin="10,5,0,5"
                         Click="btnCancel_Click"    
                         Style="{DynamicResource ButtonStyle}"/>
                     <cc:ccButton x:Name="btnProcess"  
-                        Content="PROCESAR" ToolTip="Procesar"         
+                        Content="PROCESAR" ToolTip="Procesar"
                         Width="70" Margin="10,5,10,5"
                         Click="btnProcess_Click"     
                         Style="{DynamicResource ButtonStyle}"/>
