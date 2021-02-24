@@ -179,7 +179,6 @@ namespace AppDRO
                         btnExit.IsEnabled = false;
                         btnPanel.IsEnabled = true;
                         popWorkOrders.Expand();
-                        //BeginWorkOrder();
                     }
                 }
                 catch (Exception exCmd)
@@ -193,6 +192,7 @@ namespace AppDRO
         #region BeginWorkOrder
         public void BeginWorkOrder()
         {
+            popWorkOrders.Expand();
             foreach (cnWorkDevolutions uc in ControlsHelper.FindVisualChildren<cnWorkDevolutions>(this))
             {
                 uc.Update();

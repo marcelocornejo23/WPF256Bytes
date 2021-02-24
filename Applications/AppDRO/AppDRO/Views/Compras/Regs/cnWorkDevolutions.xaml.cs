@@ -30,6 +30,16 @@ namespace AppDRO
             EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
             dtgWorkOrders.ItemsSource = obj.WorkOrders;
             dtgOrders.ItemsSource = obj.Orders;
+            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+            if (ucp != null)
+            {
+                cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                if (cnReg != null)
+                {
+                    btnCancel.IsEnabled = cnReg.dtgProducts.IsReadOnly;
+                    btnProcess.IsEnabled = cnReg.dtgProducts.IsReadOnly;
+                }
+            }
         }
         #endregion
 
@@ -77,6 +87,7 @@ namespace AppDRO
                 cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
                 if (cnReg != null)
                 {
+                    Edl256.InpcHelper.ResetProperties(cnReg._oEntContext);
                     cnReg.Init();
                 }
             }
