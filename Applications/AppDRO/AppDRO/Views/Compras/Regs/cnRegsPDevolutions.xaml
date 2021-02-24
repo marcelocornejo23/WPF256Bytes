@@ -10,6 +10,22 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ProdOrdersTemplate">
+            <Grid Background="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5px"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <cc:ccLblTextBox x:Name="TraceGS1" 
+                    Key="Serie:" cntMargin="10,0,0,0"
+                    valBinding="true" valWidth="350"
+                    Style="{DynamicResource GrdTextBoxStyle}"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
     <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
@@ -104,6 +120,11 @@
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgProdOrders" Grid.Row="0"
                     Width="460" Height="220" IsReadOnly="True"
+                    RowStyle="{StaticResource DataGridRowBaseStyle}"
+                    RowDetailsTemplate="{StaticResource ProdOrdersTemplate}" 
+                    MouseDoubleClick="dtgProdOrders_MouseDoubleClick" 
+                    RowDetailsVisibilityMode="Collapsed"   
+                    RowDetailsVisibilityChanged="dtgProdOrders_RowDetailsVisibilityChanged"                                
                     Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="T" Width="20">

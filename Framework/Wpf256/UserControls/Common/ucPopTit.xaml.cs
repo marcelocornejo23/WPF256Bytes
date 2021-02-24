@@ -62,6 +62,24 @@ namespace Wpf256
                 Expand();
             }
         }
+
+        public override void Close()
+        {
+            if (popupStackPanel != null)
+            {
+                foreach (CustomControls.bcPopupExpander pop in ControlsHelper.FindVisualChildren<CustomControls.bcPopupExpander>(popupStackPanel))
+                {
+                    // debe elimianr el usercontrol insertado sino el control resize lo toma como referencia 
+                    foreach (StackPanel dkp in ControlsHelper.FindLogicalChildren<StackPanel>(pop))
+                    {
+                        dkp.Children.Clear();
+                    }
+                    // y falla cuando disminuye el tamaño de la ventana princial
+                    pop.IsOpen = false;
+                    break;
+                }
+            }
+        }
         public override void Expand()
         {
             if (popupStackPanel == null)

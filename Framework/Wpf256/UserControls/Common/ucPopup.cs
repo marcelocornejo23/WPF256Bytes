@@ -97,6 +97,7 @@ namespace Wpf256
         public Edl256.cmBaseINPC _oEntContext;
         public UserControl ucParent;
         public virtual void Expand() { }
+        public virtual void Close() { }
 
         #region SetCtrEnabled
         public void SetCtrEnabled(Wpf256.Forms.Action FormAction, bool ctrlsEnabled)

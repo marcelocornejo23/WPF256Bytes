@@ -470,7 +470,6 @@ namespace EdlDRO.Compras
         private int _serialid;
         private string _tracecode;
         private string _labelcode;
-        private Int64 _transnum;
         private int _serielength;
         private int _unititem;
         public int SerialID
@@ -1003,6 +1002,7 @@ namespace EdlDRO.Compras
                 }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
         }
         #endregion
+
         #region Products_CollectionChanged
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {

@@ -192,13 +192,11 @@ namespace AppDRO
         #region BeginWorkOrder
         public void BeginWorkOrder()
         {
-            popWorkOrders.Expand();
-            foreach (cnWorkDevolutions uc in ControlsHelper.FindVisualChildren<cnWorkDevolutions>(this))
-            {
-                uc.Update();
-            }
-            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
-            obj.SetProdOrders();
+            //foreach (cnWorkDevolutions uc in ControlsHelper.FindVisualChildren<cnWorkDevolutions>(this))
+            //{
+            //    uc.Update();
+            //}
+            objReg.SetProdOrders();
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -223,6 +221,51 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region dtgProdOrders_MouseDoubleClick
+        private void dtgProdOrders_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) && !(dep is DataGridRow))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRow)
+            {
+                DataGridRow row = dep as DataGridRow;
+                if (row.DetailsVisibility == Visibility.Collapsed)
+                {
+                    row.Height = 20;
+                    row.DetailsVisibility = Visibility.Visible;
+                }
+                else
+                {
+                    row.Height = 20;
+                    row.DetailsVisibility = Visibility.Collapsed;
+                }
+            }
+        }
+        #endregion
+
+        #region dtgProdOrders_RowDetailsVisibilityChanged
+        private void dtgProdOrders_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+            //EdlERP.cmRegEntries obj = (EdlERP.cmRegEntries)_oEntContext;
+            //obj.EntryDetail.Clear();
+            //int DocID = obj.Entries[dtgProdOrders.SelectedIndex].DocID;
+            //var Query = obj.EntriesDetail.Where(x => x.DocID == DocID).OrderByDescending(x => x.IsDebit).ThenByDescending(x => x.Amount).ToList();
+            //foreach (EdlERP.dgRegEntriesDetail item in Query)
+            //{
+            //    obj.EntryDetail.Add(item);
+            //}
+            //foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            //{
+            //    dtg.ItemsSource = Query;
+            //    //obj.EntryDetail;
+            //}
+        }
+        #endregion
+
 
         #region dtgProducts_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)

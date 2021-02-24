@@ -36,8 +36,8 @@ namespace AppDRO
                 cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
                 if (cnReg != null)
                 {
-                    btnCancel.IsEnabled = cnReg.dtgProducts.IsReadOnly;
-                    btnProcess.IsEnabled = cnReg.dtgProducts.IsReadOnly;
+                    btnCancel.IsEnabled = cnReg.btnSearch.IsEnabled ? false : !cnReg.dtgProducts.IsReadOnly;
+                    btnProcess.IsEnabled = cnReg.btnSearch.IsEnabled ? false : !cnReg.dtgProducts.IsReadOnly;
                 }
             }
         }
@@ -89,6 +89,7 @@ namespace AppDRO
                 {
                     Edl256.InpcHelper.ResetProperties(cnReg._oEntContext);
                     cnReg.Init();
+                    ucp.Close();
                 }
             }
         }
@@ -97,13 +98,22 @@ namespace AppDRO
         #region btnProcess
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
-            Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
-            if (ucp != null)
+            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
+            if (obj.SubQtyFal == 0)
             {
-                cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
-                if (cnReg != null)
+                Wpf256.CustomControls.TaskDialog.Show("NO HA SELECCIONADO NINGUNA ORDEN");
+            }
+            else
+            {
+                Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
+                if (ucp != null)
                 {
-                    cnReg.BeginWorkOrder();
+                    cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                    if (cnReg != null)
+                    {
+                        cnReg.BeginWorkOrder();
+                        ucp.Close();
+                    }
                 }
             }
         }
