@@ -1108,7 +1108,7 @@ namespace Wpf256.CustomControls
             }
             if (dep == null)
                 return;
-            DataGridCell cell = DataGridHelper.GetSelectedCell(this);
+            //DataGridCell cell = DataGridHelper.GetSelectedCell(this);
             if ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & (CanUserDeleteRows || IsCanUserDeleteRows)
                 & dep is DataGridRowHeader)
             {

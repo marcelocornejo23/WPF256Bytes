@@ -60,7 +60,7 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    public class cmWorkOrderDev: enWorkOrderDev
+    public class cmWorkOrderDev : enWorkOrderDev
     {
         public Edl256.FullObservableCollection<cmDocDevolution> Orders = new Edl256.FullObservableCollection<cmDocDevolution>();
     }
@@ -294,7 +294,9 @@ namespace EdlDRO.Compras
         public bool Proc
         {
             get { return _proc; }
-            set { _proc = value; RaisePropertyChanged("Proc");
+            set
+            {
+                _proc = value; RaisePropertyChanged("Proc");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
             }
@@ -726,7 +728,8 @@ namespace EdlDRO.Compras
     {
         private int _quantity;
         private bool _approvedpro;
-        private bool _approvedexp;
+        private bool _approvedbat;
+        private bool _approvedser;
         private bool _approvedqty;
         private bool _qtyfocus;
         private int _qtydes;
@@ -747,10 +750,15 @@ namespace EdlDRO.Compras
             get { return _approvedpro; }
             set { _approvedpro = value; RaisePropertyChanged("ApprovedPro"); }
         }
-        public bool ApprovedExp
+        public bool ApprovedBat
         {
-            get { return _approvedexp; }
-            set { _approvedexp = value; RaisePropertyChanged("ApprovedExp"); }
+            get { return _approvedbat; }
+            set { _approvedbat = value; RaisePropertyChanged("ApprovedBat"); }
+        }
+        public bool ApprovedSer
+        {
+            get { return _approvedser; }
+            set { _approvedser = value; RaisePropertyChanged("ApprovedSer"); }
         }
         public bool ApprovedQty
         {
@@ -779,19 +787,23 @@ namespace EdlDRO.Compras
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "Quantity":
-                    if (ApprovedExp & QtyFocus & (Quantity > QtyDisp || Quantity < 1))
+                    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & (Quantity > QtyDisp || Quantity < 1))
                         ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO " + Environment.NewLine + "Y MENOR O IGUAL AL STOCK DISPONIBLE";
                     break;
                 case "ApprovedPro":
                     if (!ApprovedPro & Quantity > 0)
                         ErrorMsg = "ESTE PRODUCTO NO FUE SOLICITADO";
                     break;
-                case "ApprovedExp":
-                    if (!ApprovedExp & Quantity > 0)
-                        ErrorMsg = "ESTE VENCIMIENTO NO FUE SOLICITADO";
+                case "ApprovedBat":
+                    if (!ApprovedBat & Quantity > 0)
+                        ErrorMsg = "ESTE LOTE NO FUE SOLICITADO";
+                    break;
+                case "ApprovedSer":
+                    if (!ApprovedSer & Quantity > 0)
+                        ErrorMsg = "ESTE SERIE NO FUE SOLICITADA";
                     break;
                 case "ApprovedQty":
-                    if (ApprovedExp & QtyFocus & !ApprovedQty & Quantity > 0)
+                    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
                         ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
                             "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
                     break;
@@ -1102,7 +1114,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return Products.Where(x => x.ApprovedPro & x.ApprovedExp & x.ApprovedQty).Select(x => x.Quantity).Sum();
+                return Products.Where(x => x.ApprovedPro & x.ApprovedBat & x.ApprovedSer & x.ApprovedQty).Select(x => x.Quantity).Sum();
             }
         }
         #endregion

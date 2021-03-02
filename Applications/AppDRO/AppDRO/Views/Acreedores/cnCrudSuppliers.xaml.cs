@@ -31,6 +31,7 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.InvProd = true;
+            _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmCrudSupplier();
             _oBrl = new BrlDRO.brCrudSuppliers();

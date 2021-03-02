@@ -164,6 +164,8 @@ namespace AppDRO
                 BrlDRO.brRegPDevolutions oBrl = new BrlDRO.brRegPDevolutions();
                 try
                 {
+                    pgbBegin(4);
+                    pgbUpdate(3);
                     oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.SupplierID, Wpf256.bcApplication._UserLog);
                     if (objReg.DevOrders.Count == 0)
                     {
@@ -185,6 +187,10 @@ namespace AppDRO
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
+                finally
+                {
+                    pgbEnd();
+                }
             }
         }
         #endregion
@@ -192,10 +198,6 @@ namespace AppDRO
         #region BeginWorkOrder
         public void BeginWorkOrder()
         {
-            //foreach (cnWorkDevolutions uc in ControlsHelper.FindVisualChildren<cnWorkDevolutions>(this))
-            //{
-            //    uc.Update();
-            //}
             objReg.SetProdOrders();
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
@@ -235,7 +237,7 @@ namespace AppDRO
                 DataGridRow row = dep as DataGridRow;
                 if (row.DetailsVisibility == Visibility.Collapsed)
                 {
-                    row.Height = 20;
+                    row.Height = 70;
                     row.DetailsVisibility = Visibility.Visible;
                 }
                 else
@@ -247,26 +249,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgProdOrders_RowDetailsVisibilityChanged
-        private void dtgProdOrders_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
-        {
-            //EdlERP.cmRegEntries obj = (EdlERP.cmRegEntries)_oEntContext;
-            //obj.EntryDetail.Clear();
-            //int DocID = obj.Entries[dtgProdOrders.SelectedIndex].DocID;
-            //var Query = obj.EntriesDetail.Where(x => x.DocID == DocID).OrderByDescending(x => x.IsDebit).ThenByDescending(x => x.Amount).ToList();
-            //foreach (EdlERP.dgRegEntriesDetail item in Query)
-            //{
-            //    obj.EntryDetail.Add(item);
-            //}
-            //foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
-            //{
-            //    dtg.ItemsSource = Query;
-            //    //obj.EntryDetail;
-            //}
-        }
-        #endregion
-
-
         #region dtgProducts_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
@@ -277,10 +259,9 @@ namespace AppDRO
                 {
                     obj.ApprovedPro = true;
                     if ((obj.PackID != 0 || obj.SerialID != 0) &
-                        (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].ExpDate) <=
-                            Edl256.Helper.ConvertToInt32(obj.ExpDate)))
+                        (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].BatchID) == obj.BatchID))
                     {
-                        obj.ApprovedExp = true;
+                        obj.ApprovedBat = true;
                         break;
                     }
                 }
@@ -289,7 +270,7 @@ namespace AppDRO
             if (obj.PackID != 0 || obj.SerialID != 0)
             {
                 obj.QtyFocus = true;
-                obj.QtyDes=CheckQty(obj.ProductID, obj.ExpDate, obj.Quantity);
+                obj.QtyDes=CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
                 obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
                 obj.IsLocked = obj.IsValid;
             }
@@ -304,10 +285,9 @@ namespace AppDRO
                 {
                     if (objReg.ProdOrders[j].ProductID == obj.ProductID)
                     {
-                        if (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].ExpDate) <=
-                        Edl256.Helper.ConvertToInt32(obj.ExpDate))
+                        if (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].BatchID) == obj.BatchID)
                         {
-                            obj.ApprovedExp = true;
+                            obj.ApprovedBat = true;
                             break;
                         }
                     }
@@ -346,21 +326,20 @@ namespace AppDRO
             {
                 if (obj.PackID == 0 & obj.SerialID == 0)
                 {
-                    obj.QtyDes = CheckQty(obj.ProductID, obj.ExpDate, obj.Quantity);
+                    obj.QtyDes = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
                     obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
                     obj.IsLocked = obj.IsValid;
                 }
             }
         }
 
-        private int CheckQty(int ProductID, string ExpDate, int Quantity)
+        private int CheckQty(int ProductID, int BatchID, int Quantity)
         {
             int RetVal = 0;
             for (int j = 0; j < objReg.ProdOrders.Count; j++)
             {
                 if (objReg.ProdOrders[j].ProductID == ProductID &
-                    Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].ExpDate) <=
-                    Edl256.Helper.ConvertToInt32(ExpDate) &
+                    objReg.ProdOrders[j].BatchID == BatchID &
                     objReg.ProdOrders[j].QtyOrd > objReg.ProdOrders[j].QtyDes)
                 {
                     int QtyDes = objReg.ProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdOrders[j].QtyFal;
@@ -429,7 +408,7 @@ namespace AppDRO
                 InitAfterProcess = true;
                 pgbBegin(10);
                 MessageBox.Show("GRABO COMPROBANTES");
-                //pgbUpdate(5);
+                pgbUpdate(5);
                 //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
                 //obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);

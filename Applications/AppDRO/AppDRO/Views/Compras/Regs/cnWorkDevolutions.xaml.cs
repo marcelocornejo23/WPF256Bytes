@@ -111,25 +111,12 @@ namespace AppDRO
                     cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
                     if (cnReg != null)
                     {
+                        cnReg.pgbBegin(4);
+                        cnReg.pgbUpdate(3);
                         cnReg.BeginWorkOrder();
+                        cnReg.pgbEnd();
                         ucp.Close();
                     }
-                }
-            }
-        }
-        #endregion
-
-        #region UpdDate
-        public void Update()
-        {
-            dtgWorkOrders.SelectedIndex = -1;
-            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-            for (int i = 0; i < obj.WorkOrders.Count; i++)
-            {
-                if (obj.WorkID == obj.WorkOrders[i].WorkID)
-                {
-                    dtgWorkOrders.SelectedIndex = i;
-                    break;
                 }
             }
         }

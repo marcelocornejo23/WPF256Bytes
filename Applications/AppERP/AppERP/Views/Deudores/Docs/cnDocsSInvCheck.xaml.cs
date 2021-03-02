@@ -35,6 +35,7 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            def.DocTyp = "ND";
             def.Doc = "ND";
             def.DocDate = DateTime.Now;
             def.Concepto = 2;
@@ -57,11 +58,13 @@ namespace AppERP
             _IvaTasas = par.IvaTasas;
             _Taxes = par.Taxes;
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
+            def.DocTyp = "ND";
             def.Doc = "ND";
             def.DocTypeID = 0;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 Edl256.InpcHelper.ResetProperties(def);
+                def.DocTyp = "ND";
                 def.Doc = "ND";
                 def.DocTypeID = 2;
                 def.IvaTaxID = par.IvaTaxIDSal;

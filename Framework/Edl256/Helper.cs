@@ -601,7 +601,7 @@ namespace Edl256
                                 item.SetValue(obj, false);
                                 break;
                             case "System.Decimal":
-                                item.SetValue(obj, 0);
+                                item.SetValue(obj, (decimal)0);
                                 break;
                             case "System.Int16":
                                 item.SetValue(obj, 0);

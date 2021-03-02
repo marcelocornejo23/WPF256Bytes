@@ -28,6 +28,7 @@ namespace AppERP
             EdlERP.cmCrudSupplier def = new EdlERP.cmCrudSupplier();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
+            _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlERP.cmCrudSupplier();
             _oBrl = new BrlERP.brCrudSuppliers();

@@ -33,6 +33,7 @@ namespace AppDRO
             def.Active = true;
             def.OwnChecks = true;
             def.InvProd = true;
+            _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlDRO.cmCrudCustomer();
             _oBrl = new BrlDRO.brCrudCustomers();

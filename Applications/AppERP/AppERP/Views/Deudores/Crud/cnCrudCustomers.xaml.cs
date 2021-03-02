@@ -30,6 +30,7 @@ namespace AppERP
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             def.OwnChecks = true;
+            _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlERP.cmCrudCustomer();
             _oBrl = new BrlERP.brCrudCustomers();

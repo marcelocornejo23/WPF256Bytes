@@ -14,14 +14,13 @@
         <DataTemplate x:Key="ProdOrdersTemplate">
             <Grid Background="LightGray">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="5px"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <cc:ccLblTextBox x:Name="TraceGS1" 
-                    Key="Serie:" cntMargin="10,0,0,0"
-                    valBinding="true" valWidth="350"
-                    Style="{DynamicResource GrdTextBoxStyle}"/>
+                        Key="CODIGO DE BARRAS / SERIE" cntMargin="20,5,20,5"
+                        valBinding="true" valWidth="400"
+                        Style="{DynamicResource GrdTextBoxStyle}"/>
                 </Grid>
             </Grid>
         </DataTemplate>
@@ -124,7 +123,6 @@
                     RowDetailsTemplate="{StaticResource ProdOrdersTemplate}" 
                     MouseDoubleClick="dtgProdOrders_MouseDoubleClick" 
                     RowDetailsVisibilityMode="Collapsed"   
-                    RowDetailsVisibilityChanged="dtgProdOrders_RowDetailsVisibilityChanged"                                
                     Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="T" Width="20">
@@ -175,7 +173,6 @@
                     Style="{DynamicResource LbvDGFlagOrdStyle}"/>
             </Grid>
         </Grid>
-
         <Grid Grid.Column="1" Margin="0,0,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>

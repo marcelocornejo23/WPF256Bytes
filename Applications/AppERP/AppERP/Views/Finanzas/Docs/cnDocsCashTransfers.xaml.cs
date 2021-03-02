@@ -246,30 +246,41 @@ namespace AppERP
                     RetVal = "NO HA INGRESADO NINGUN VALOR";
                 else
                 {
-                    bool errordate = false;
-                    foreach (EdlERP.Finanzas.dgChecPBook item in objDoc.ChecPBook)
+                    foreach (EdlERP.Finanzas.dgCashsBook item in objDoc.CashsBook)
                     {
-                        if (item.CheckDate > objDoc.ValDateMax)
+                        if(item.CashID==objDoc.CashID & item.Amount>0)
                         {
-                            RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.CheckDate.ToShortDateString() + ")";
-                            errordate = true;
+                            RetVal = "ESTA TRANSFIRIENDO EFECTIVO DESDE LA MISMA CAJA (" + item.CashName.Trim() + ")";
                             break;
                         }
                     }
-                    foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
+                    if (String.IsNullOrEmpty(RetVal))
                     {
-                        if (item.DocDate > objDoc.ValDateMax)
+                        bool errordate = false;
+                        foreach (EdlERP.Finanzas.dgChecPBook item in objDoc.ChecPBook)
                         {
-                            RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.DocDate.ToShortDateString() + ")";
-                            errordate = true;
-                            break;
+                            if (item.CheckDate > objDoc.ValDateMax)
+                            {
+                                RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.CheckDate.ToShortDateString() + ")";
+                                errordate = true;
+                                break;
+                            }
                         }
-                    }
-                    if (errordate)
-                    {
-                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(RetVal + " , DESEA CONTINUAR") == MessageBoxResult.No)
-                            RetVal = "NODIALOG";
-                        else RetVal = "";
+                        foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
+                        {
+                            if (item.DocDate > objDoc.ValDateMax)
+                            {
+                                RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.DocDate.ToShortDateString() + ")";
+                                errordate = true;
+                                break;
+                            }
+                        }
+                        if (errordate)
+                        {
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(RetVal + " , DESEA CONTINUAR") == MessageBoxResult.No)
+                                RetVal = "NODIALOG";
+                            else RetVal = "";
+                        }
                     }
                 }
             }
