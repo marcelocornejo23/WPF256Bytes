@@ -261,7 +261,7 @@
                                         Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
-                        </cc:dgTemplateColumn>                        
+                        </cc:dgTemplateColumn>
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
             </Grid>

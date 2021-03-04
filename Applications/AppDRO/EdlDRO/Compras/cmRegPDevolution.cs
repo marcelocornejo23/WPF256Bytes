@@ -779,15 +779,19 @@ namespace EdlDRO.Compras
             switch (ColumnName)
             {
                 case "ProductID":
-                    if (ProductID == 0 & Quantity > 0)
+                    if (ProductID == 0)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "BatchID":
                     if (BatchID == 0 & ProductID != 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
+                case "WarehID":
+                    if (WarehID > 0 & WarehID != 11)
+                        ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DEV.COMPRAS";
+                    break;
                 case "Quantity":
-                    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & (Quantity > QtyDisp || Quantity < 1))
+                    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & (Quantity > QtyDisp || Quantity < 1))
                         ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO " + Environment.NewLine + "Y MENOR O IGUAL AL STOCK DISPONIBLE";
                     break;
                 case "ApprovedPro":
@@ -802,11 +806,11 @@ namespace EdlDRO.Compras
                     if ((!ApprovedSer & SerialID > 0) & Quantity > 0)
                         ErrorMsg = "ESTE SERIE NO FUE SOLICITADA";
                     break;
-                case "ApprovedQty":
-                    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
-                        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
-                            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
-                    break;
+                //case "ApprovedQty":
+                //    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
+                //        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
+                //            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
+                //    break;
             }
             return ErrorMsg;
         }
@@ -830,7 +834,7 @@ namespace EdlDRO.Compras
     {
         public int DCDocID;
         public bool OrdProc;
-        public int EvenTypeIDDev = 5;
+        public int EventTypeIDDev = 5;
         public int EventTypeIDVto = 18;
         public int EventTypeIDPro = 20;
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
@@ -1021,94 +1025,22 @@ namespace EdlDRO.Compras
             RaisePropertyChanged("SubQuantity");
             if (Products.Count != 0)
             {
-                // detalle orderid + productid + batchid + serialid
-                //dzProdOrders.Clear();
-
-                //// resumen orderid + productid + expdate
-                //dyProdOrders.ToList().ForEach(x => x.QtyDes = 0);
-                //for (int i = 0; i < Products.Count; i++)
-                //{
-                //    if (Products[i].ApprovedPro & Products[i].ApprovedExp & Products[i].ApprovedQty)
-                //    {
-                //        //Products[i].ApprovedQty = false;
-                //        int Quantity = Products[i].Quantity;
-                //        for (int j = 0; j < dyProdOrders.Count; j++)
-                //        {
-                //            if (dyProdOrders[j].ProductID == Products[i].ProductID &
-                //                dyProdOrders[j].BatchID == Products[i].BatchID &
-                //                dyProdOrders[j].SerialID == Products[i].SerialID &
-                //                dyProdOrders[j].QtyOrd > dyProdOrders[j].QtyDes)
-                //            {
-                //                int QtyDes = dyProdOrders[j].QtyFal >= Quantity ? Quantity : dyProdOrders[j].QtyFal;
-                //                dyProdOrders[j].QtyDes = dyProdOrders[j].QtyDes + QtyDes;
-                //                Quantity = Quantity - QtyDes;
-                //                if (Quantity == 0)
-                //                    break;
-                //                // AGREGAR LA SERIA A dzProdOrders
-                //            }
-                //        }
-                //    }
-                //}
-
-                //resumen productid +expdate
-                //dgProdOrders.ToList().ForEach(x => x.QtyDes = 0);
-                //for (int i = 0; i < Products.Count; i++)
-                //{
-                //    if (Products[i].ApprovedPro & Products[i].ApprovedExp & Products[i].ApprovedQty)
-                //    {
-                //        int Quantity = Products[i].Quantity;
-                //        for (int j = 0; j < dgProdOrders.Count; j++)
-                //        {
-                //            if (dgProdOrders[j].ProductID == Products[i].ProductID)
-                //            {
-                //                int a = 1;
-                //            }
-                //            if (dgProdOrders[j].ProductID == Products[i].ProductID &
-                //                dgProdOrders[j].BatchID == Products[i].BatchID &
-                //                dgProdOrders[j].SerialID == Products[i].SerialID &
-                //                dgProdOrders[j].QtyOrd > dgProdOrders[j].QtyDes)
-                //            {
-                //                int QtyDes = dgProdOrders[j].QtyFal >= Quantity ? Quantity : dgProdOrders[j].QtyFal;
-                //                dgProdOrders[j].QtyDes = dgProdOrders[j].QtyDes + QtyDes;
-                //                Quantity = Quantity - QtyDes;
-                //                if (Quantity == 0)
-                //                    break;
-                //            }
-                //        }
-                //    }
-                //}
-
-                //// resumen orderid
-                //dgOrders.ToList().ForEach(x => x.QtyDes = 0);
-                //for (int i = 0; i < dgProdOrders.Count; i++)
-                //{
-                //    int QtyDes = dgProdOrders[i].QtyDes;
-                //    for (int j = 0; j < dgOrders.Count; j++)
-                //    {
-                //        if (dgOrders[j].OrderID == dgProdOrders[i].OrderID)
-                //        {
-                //            dgOrders[j].QtyDes = dgOrders[j].QtyDes + QtyDes;
-                //        }
-                //    }
-                //}
-
-                //// resumen workid
-                //dgWorkOrders.Where(x => x.WorkID == WorkID).ToList().ForEach(x => x.QtyDes = 0);
-                //for (int i = 0; i < dgOrders.Count; i++)
-                //{
-                //    int QtyDes = dgOrders[i].QtyDes;
-                //    for (int j = 0; j < dgWorkOrders.Count; j++)
-                //    {
-                //        if (dgWorkOrders[j].WorkID == dgOrders[i].WorkID)
-                //        {
-                //            dgWorkOrders[j].QtyDes = dgWorkOrders[j].QtyDes + QtyDes;
-                //        }
-                //    }
-                //}
+                ProdOrders.ToList().ForEach(x => x.QtyDes = 0);
+                for (int i = 0; i < Products.Count; i++)
+                {
+                    if (String.IsNullOrEmpty(Products[i].Error) & Products[i].ApprovedPro &
+                        Products[i].ApprovedBat & Products[i].ApprovedQty &
+                        (Products[i].ApprovedSer || Products[i].SerialID == 0))
+                    {
+                        ProdOrders.Where(x => x.ProductID == Products[i].ProductID &
+                            x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID).
+                            ToList().ForEach(x => x.QtyDes = x.QtyDes + Products[i].Quantity);
+                    }
+                }
             }
-            //RaisePropertyChanged("SubQtyOrd");
-            //RaisePropertyChanged("SubQtyFal");
-            //RaisePropertyChanged("FlagOrd");
+            RaisePropertyChanged("SubQtyOrd");
+            RaisePropertyChanged("SubQtyFal");
+            RaisePropertyChanged("FlagOrd");
         }
         public int SubQuantity
         {

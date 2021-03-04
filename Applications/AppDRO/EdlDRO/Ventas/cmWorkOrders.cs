@@ -176,7 +176,7 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 3 || DocTypeID == 4 || DocTypeID == 5 || DocTypeID == 6 || DocTypeID==9)
+                if (DocTypeID == 3 || DocTypeID == 4 || DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 9)
                     RetVal = true;
                 return RetVal;
             }
@@ -206,7 +206,7 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 5 || DocTypeID==6 || DocTypeID==7 || DocTypeID==8)
+                if (DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 7 || DocTypeID == 8)
                     RetVal = true;
                 return RetVal;
             }
@@ -521,7 +521,7 @@ namespace EdlDRO.Ventas
         private int _orderid;
         private int _productid;
         private string _proddesc;
-        private string _expdate="";
+        private string _expdate = "";
         private int _qtyord;
         private int _qtydes;
         private string _ctemplet;
@@ -649,12 +649,23 @@ namespace EdlDRO.Ventas
             switch (ColumnName)
             {
                 case "ProductID":
-                    if (ProductID == 0 & Quantity > 0)
+                    if (ProductID == 0)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
                 case "BatchID":
                     if (BatchID == 0 & ProductID != 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "WarehID":
+                    if (WarehID > 0)
+                    {
+                        if (WarehID == 7 || WarehID == 8)
+                        {
+                            // distribucion y automatico
+                        }
+                        else
+                            ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DISTRIBUCION";
+                    }
                     break;
                 case "Quantity":
                     if (ApprovedExp & QtyFocus & (Quantity > QtyDisp || Quantity < 1))
@@ -734,8 +745,8 @@ namespace EdlDRO.Ventas
                 {
                     WorkID = y.First().WorkID,
                     Description = y.First().FacTypeName,
-                    NoteDoc=y.First().NoteDoc,
-                    ColdType=y.First().ColdType,
+                    NoteDoc = y.First().NoteDoc,
+                    ColdType = y.First().ColdType,
                     QtyOrd = y.First().SumQtyOrd
                 }).ToList().OrderBy(x => x.WorkID));
             if (WorkOrders.Count > 0)
@@ -763,7 +774,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return dgFacTypes.Select(x=>x.QtyRem).Sum();
+                return dgFacTypes.Select(x => x.QtyRem).Sum();
             }
         }
         public int SubQtyInv
@@ -776,9 +787,9 @@ namespace EdlDRO.Ventas
         public void SetWorkDocs()
         {
             Boxes = 1;
-            for (int i = 0; i <dgWorkOrders.Count; i++)
+            for (int i = 0; i < dgWorkOrders.Count; i++)
             {
-                if(dgWorkOrders[i].ColdType>1 || dgWorkOrders[i].QtyFal==0)
+                if (dgWorkOrders[i].ColdType > 1 || dgWorkOrders[i].QtyFal == 0)
                 {
                     Boxes = 2;
                 }
@@ -943,7 +954,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return Products.Where(x=> x.ApprovedPro & x.ApprovedExp & x.ApprovedQty).Select(x => x.Quantity).Sum();
+                return Products.Where(x => x.ApprovedPro & x.ApprovedExp & x.ApprovedQty).Select(x => x.Quantity).Sum();
             }
         }
         #endregion
@@ -986,7 +997,7 @@ namespace EdlDRO.Ventas
                          .Select(y => new dgOrder
                          {
                              WorkID = y.First().WorkID,
-                             FacTypeID=y.First().FacTypeID,
+                             FacTypeID = y.First().FacTypeID,
                              OrderID = y.First().DocID,
                              Description = y.First().CustomerName + " " + y.First().PurchaseOrder,
                              QtyOrd = y.First().SumQtyOrd
@@ -1021,8 +1032,8 @@ namespace EdlDRO.Ventas
                                 ProdDesc = y.First().ProdDesc,
                                 ExpDate = y.First().ExpDate,
                                 QtyOrd = y.First().QtyOrd,
-                                CTempLet=y.First().CTempLet,
-                                CTempNote=y.First().CTempNote
+                                CTempLet = y.First().CTempLet,
+                                CTempNote = y.First().CTempNote
                             }).ToList());
                     }
                     break;
@@ -1038,7 +1049,7 @@ namespace EdlDRO.Ventas
                     QtyOrd = y.Sum(z => z.QtyOrd),
                     CTempLet = y.First().CTempLet,
                     CTempNote = y.First().CTempNote
-                }).ToList().OrderBy(x=>x.CTempLet).ThenBy(x => x.ProdDesc).ThenBy(x => x.ExpDate));
+                }).ToList().OrderBy(x => x.CTempLet).ThenBy(x => x.ProdDesc).ThenBy(x => x.ExpDate));
 
         }
         #endregion

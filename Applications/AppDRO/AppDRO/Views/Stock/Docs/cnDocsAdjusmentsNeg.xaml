@@ -163,11 +163,6 @@
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
-                                        <!--<cc:dgTextBoxInteger MaxLength="6"   
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                            Text="{Binding Path=QtyNeg, StringFormat={}{0:0;;#}, 
-                                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />-->
-
                                         <cc:dgTextBoxInteger MaxLength="6"   
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
                                             <Binding Path="QtyNeg" 

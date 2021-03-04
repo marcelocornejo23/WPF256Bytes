@@ -267,10 +267,10 @@ namespace AppDRO
                 }
             }
             obj.Quantity = obj.UnitItem;
-            if (obj.PackID != 0 || obj.SerialID != 0)
+            if (String.IsNullOrEmpty(obj.Error) & (obj.PackID != 0 || obj.SerialID != 0))
             {
                 obj.QtyFocus = true;
-                obj.QtyDes=CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
+                obj.QtyDes = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
                 obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
                 obj.IsLocked = obj.IsValid;
             }
@@ -322,7 +322,8 @@ namespace AppDRO
                     obj.QtyFocus = true;
                 }
             }
-            if (obj.Quantity != 0)
+            
+            if (String.IsNullOrEmpty(obj.Error) & obj.Quantity != 0)
             {
                 if (obj.PackID == 0 & obj.SerialID == 0)
                 {
@@ -343,7 +344,7 @@ namespace AppDRO
                     objReg.ProdOrders[j].QtyOrd > objReg.ProdOrders[j].QtyDes)
                 {
                     int QtyDes = objReg.ProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdOrders[j].QtyFal;
-                    objReg.ProdOrders[j].QtyDes = objReg.ProdOrders[j].QtyDes + QtyDes;
+                    //objReg.ProdOrders[j].QtyDes = objReg.ProdOrders[j].QtyDes + QtyDes;
                     Quantity = Quantity - QtyDes;
                     RetVal = RetVal + QtyDes;
                     if (Quantity == 0)

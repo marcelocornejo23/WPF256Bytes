@@ -23,11 +23,27 @@
                     Header="Nº ORDEN" Width="60" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding Description}"
-                    Header="TIPO DE DEVOLUCION" Width="370" 
+                    Header="TIPO DE DEVOLUCION" Width="270" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="PED" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="FAL" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding Flag}" 
-                    Header=" " IsReadOnly="True"
-                    CellStyle="{StaticResource DataGridFlagStyle}"/>
+                            Header=" " IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>        
         <cc:ceDataGrid x:Name="dtgOrders" Grid.Row="1" Margin="0,10,0,0"
