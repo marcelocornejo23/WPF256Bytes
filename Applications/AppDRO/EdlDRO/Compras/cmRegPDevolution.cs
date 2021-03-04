@@ -799,7 +799,7 @@ namespace EdlDRO.Compras
                         ErrorMsg = "ESTE LOTE NO FUE SOLICITADO";
                     break;
                 case "ApprovedSer":
-                    if (!ApprovedSer & Quantity > 0)
+                    if ((!ApprovedSer & SerialID > 0) & Quantity > 0)
                         ErrorMsg = "ESTE SERIE NO FUE SOLICITADA";
                     break;
                 case "ApprovedQty":

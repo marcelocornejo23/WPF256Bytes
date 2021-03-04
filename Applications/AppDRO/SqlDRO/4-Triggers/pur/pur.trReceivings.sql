@@ -9,6 +9,7 @@ Begin
 				Left Outer Join [pur].[DispatchNotes] r On i.SupplierID=r.SupplierID
 					and i.RemLet=r.DocLet and i.RemPto=r.DocPto and i.RemNum=r.DocNum
 				Where i.RemNum>0 and i.StdID<>'A' and r.DocID is null
+				Group By i.SupplierID,i.RemLet,i.RemPto,i.RemNum
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

@@ -31,10 +31,11 @@ namespace AppDRO
             EdlDRO.cmCrudCustomer def = new EdlDRO.cmCrudCustomer();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
-            def.OwnChecks = true;
-            def.InvProd = true;
             _oDefContext = def;
-            _oNewContext = def;
+            EdlDRO.cmCrudCustomer ndf = new EdlDRO.cmCrudCustomer();
+            ndf.OwnChecks = true;
+            ndf.InvProd = true;
+            _oNewContext = ndf;
             _oEntContext = new EdlDRO.cmCrudCustomer();
             _oBrl = new BrlDRO.brCrudCustomers();
             InitializeComponent();

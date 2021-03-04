@@ -20,7 +20,6 @@ Begin
 End
 GO
 
-
 Create Or Alter Trigger [sal].[fdInvoicesExt] On [sal].[Invoices] For Delete As
 Begin
 	Set Xact_Abort, NoCount On

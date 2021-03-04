@@ -30,9 +30,11 @@ namespace AppDRO
             EdlDRO.cmCrudSupplier def = new EdlDRO.cmCrudSupplier();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
-            def.InvProd = true;
             _oDefContext = def;
-            _oNewContext = def;
+            EdlDRO.cmCrudSupplier ndf = new EdlDRO.cmCrudSupplier();
+            ndf.Active = true;
+            ndf.InvProd = true;
+            _oNewContext = ndf;
             _oEntContext = new EdlDRO.cmCrudSupplier();
             _oBrl = new BrlDRO.brCrudSuppliers();
             InitializeComponent();
