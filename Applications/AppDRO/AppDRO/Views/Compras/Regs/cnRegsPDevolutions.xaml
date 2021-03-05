@@ -160,15 +160,15 @@
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
-                <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyOrd" 
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyOrd" 
                     valWidth="50" cntMargin="334,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
-                <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyFal" 
                     valWidth="50" cntMargin="384,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>                
-                <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagOrd" 
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="FlapOrd" 
                     cntMargin="434,0,0,0" valBinding="True"
                     Style="{DynamicResource LbvDGFlagOrdStyle}"/>
             </Grid>

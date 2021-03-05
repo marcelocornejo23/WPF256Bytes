@@ -99,7 +99,7 @@ namespace AppDRO
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-            if (obj.SubQtyFal == 0)
+            if (obj.WorkOrders.Count == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("NO HA SELECCIONADO NINGUNA ORDEN");
             }

@@ -57,6 +57,8 @@ namespace EdlDRO.Compras
         public string CTempName;
         public string CTempNote;
         public int QtyOrd;
+        public int QtyDes;
+        public int EventTypeID;
     }
     #endregion
 
@@ -812,11 +814,11 @@ namespace EdlDRO.Compras
                     if ((!ApprovedSer & SerialID > 0) & Quantity > 0)
                         ErrorMsg = "ESTE SERIE NO FUE SOLICITADA";
                     break;
-                //case "ApprovedQty":
-                //    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
-                //        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
-                //            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
-                //    break;
+                    //case "ApprovedQty":
+                    //    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
+                    //        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
+                    //            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
+                    //    break;
             }
             return ErrorMsg;
         }
@@ -848,12 +850,7 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgWorkOrdDev> WorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
         public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-
         public Edl256.FullObservableCollection<cmDocDevolution> Devolutions = new Edl256.FullObservableCollection<cmDocDevolution>();
-
-        //private Edl256.FullObservableCollection<dgProdOrdDev> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        //private Edl256.FullObservableCollection<dgProdOrdDev> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        //public Edl256.FullObservableCollection<dgProdOrdDev> dzProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
 
         private int _boxes;
         public int Boxes
@@ -871,6 +868,7 @@ namespace EdlDRO.Compras
         public void SetOrders()
         {
             DevOrders.ToList().ForEach(x => x.Proc = false);
+            DevOrders.ToList().ForEach(x => x.EventTypeID = 0);
             int QtyDev = 0;
             int QtyVto = 0;
             int QtyPro = 0;
@@ -879,11 +877,17 @@ namespace EdlDRO.Compras
                 if (item.Recall)
                 {
                     QtyPro += DevOrders.Where(x => x.DocID == item.DocID).Sum(x => x.QtyOrd);
+                    DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.Proc = true);
+                    DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.EventTypeID = EventTypeIDPro);
                 }
                 else
                 {
                     QtyDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).Sum(x => x.QtyOrd);
                     QtyVto += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).Sum(x => x.QtyOrd);
+                    DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).ToList().ForEach(x => x.Proc = true);
+                    DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).ToList().ForEach(x => x.Proc = true);
+                    DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).ToList().ForEach(x => x.EventTypeID = EventTypeIDDev);
+                    DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).ToList().ForEach(x => x.EventTypeID = EventTypeIDVto);
                 }
                 DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.Proc = true);
             }
@@ -929,73 +933,21 @@ namespace EdlDRO.Compras
                   Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
             }
         }
-        public void ZSetCollections()
+        public int SupQtyOrd
         {
-            //dgWorkOrders.Clear();
-            //dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.DocCauseID })
-            //    .Select(y => new dgWorkOrdDev
-            //    {
-            //        WorkID = y.First().DocCauseID,
-            //        Description = y.First().DocCauseName,
-            //        QtyOrd = WorkOrders.Where(x => x.DocCauseID == y.First().DocCauseID).Sum(x => x.QtyOrd)
-            //    }).ToList().OrderBy(x => x.WorkID));
-            //dgProdOrders.Clear();
-            //dgProdOrders.AddRange(WorkOrders.GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
-            //    .Select(y => new dgProdOrdDev
-            //    {
-            //        PackID = y.First().PackID,
-            //        LabelPack = y.First().LabelPack,
-            //        ProductID = y.First().ProductID,
-            //        ProductName = y.First().ProductName,
-            //        Detail = y.First().Detail,
-            //        BarCode = y.First().BarCode,
-            //        CTempID = y.First().CTempID,
-            //        CTempName = y.First().CTempName,
-            //        CTempNote = y.First().CTempNote,
-            //        BatchID = y.First().BatchID,
-            //        Batch = y.First().BatchName,
-            //        VtoDate = y.First().VtoDate,
-            //        SerialID = y.First().SerialID,
-            //        LabelCode = y.First().LabelCode,
-            //        TraceCode = y.First().TraceCode,
-            //        SerieLength = y.First().SerieLength,
-            //        UnitItem = y.First().UnitItem,
-            //        QtyOrd = WorkOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
-            //    }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
-
-            //Devolutions.Clear();
-            //Devolutions.AddRange(WorkOrders.GroupBy(x => new { x.DocCauseID })
-            //    .Select(y => new cmDocDevolution
-            //    {
-            //        DocID=y.First().DocCauseID
-            //    }).ToList());
-
-            //foreach (enWorkOrderDev item in WorkOrders.OrderBy(x=>x.DocCauseID))
-            //{
-            //    foreach (cmDocDevolution itex in Devolutions)
-            //    {
-            //        if(item.DocCauseID==itex.DocID)
-            //        {
-            //            itex.Detail.Add(new dgDevolutionDetail { 
-            //                PackID=item.PackID,
-            //                ProductID=item.ProductID,
-            //                BatchID=item.BatchID,
-            //                SerialID=item.SerialID,
-            //                Quantity=item.QtyOrd
-            //            });
-            //        }
-            //    }
-            //}
-
-            //if (WorkOrders.Count > 0)
-            //{
-            //    SupplierName = WorkOrders[0].SupplierName;
-            //    Address = WorkOrders[0].Address;
-            //    CityName = WorkOrders[0].CityName;
-            //    PostalCode = WorkOrders[0].PostalCode;
-            //    Cuit = WorkOrders[0].Cuit;
-            //    IvaName = WorkOrders[0].IvaName;
-            //}
+            get { return ProdOrders.Select(x => x.QtyOrd).Sum(); }
+        }
+        public int SupQtyFal
+        {
+            get { return ProdOrders.Select(x => x.QtyFal).Sum(); }
+        }
+        public string FlapOrd
+        {
+            get
+            {
+                return ProdOrders.Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
+                  Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
+            }
         }
         #endregion
 
@@ -1046,10 +998,42 @@ namespace EdlDRO.Compras
                             ToList().ForEach(x => x.QtyDes = x.QtyDes + Products[i].Quantity);
                     }
                 }
+                RaisePropertyChanged("SupQtyOrd");
+                RaisePropertyChanged("SupQtyFal");
+                RaisePropertyChanged("FlapOrd");
+
+                Orders.ToList().ForEach(x => x.QtyDes = 0);
+                DevOrders.ToList().ForEach(x => x.QtyDes = 0);
+                for (int i = 0; i < Products.Count; i++)
+                {
+                    if (String.IsNullOrEmpty(Products[i].Error) & Products[i].ApprovedPro &
+                        Products[i].ApprovedBat & Products[i].ApprovedQty &
+                        (Products[i].ApprovedSer || Products[i].SerialID == 0))
+                    {
+                        int Quantity = Products[i].Quantity;
+                        foreach (enWorkOrderDev item in DevOrders.Where(x => x.Proc == true &
+                            x.ProductID == Products[i].ProductID &
+                            x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID &
+                            x.QtyOrd > x.QtyDes))
+                        {
+                            int QtyDes = Quantity <= item.QtyOrd - item.QtyDes ? Quantity : item.QtyOrd - item.QtyDes;
+                            item.QtyDes += QtyDes;
+                            Quantity -= QtyDes;
+                            Orders.Where(x=>x.DocID==item.DocID).ToList().ForEach(x => x.QtyDes += QtyDes);
+                            if (Quantity == 0) break;
+                        }
+                    }
+                }
+                int QtyDev = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDDev).Select(x => x.QtyDes).Sum();
+                int QtyVto = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDVto).Select(x => x.QtyDes).Sum();
+                int QtyPro = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDPro).Select(x => x.QtyDes).Sum();
+                WorkOrders.Where(x => x.EventTypeID == EventTypeIDDev).ToList().ForEach(x => x.QtyDes = QtyDev);
+                WorkOrders.Where(x => x.EventTypeID == EventTypeIDVto).ToList().ForEach(x => x.QtyDes = QtyVto);
+                WorkOrders.Where(x => x.EventTypeID == EventTypeIDPro).ToList().ForEach(x => x.QtyDes = QtyPro);
+                RaisePropertyChanged("SubQtyOrd");
+                RaisePropertyChanged("SubQtyFal");
+                RaisePropertyChanged("FlagOrd");
             }
-            RaisePropertyChanged("SubQtyOrd");
-            RaisePropertyChanged("SubQtyFal");
-            RaisePropertyChanged("FlagOrd");
         }
         public int SubQuantity
         {
