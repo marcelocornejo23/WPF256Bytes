@@ -862,6 +862,7 @@ namespace EdlDRO.Compras
         public cmRegPDevolution()
         {
             Products.CollectionChanged += Products_CollectionChanged;
+            ProdOrders.CollectionChanged += ProdOrders_CollectionChanged;
         }
 
         #region SetOrders
@@ -933,22 +934,6 @@ namespace EdlDRO.Compras
                   Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
             }
         }
-        public int SupQtyOrd
-        {
-            get { return ProdOrders.Select(x => x.QtyOrd).Sum(); }
-        }
-        public int SupQtyFal
-        {
-            get { return ProdOrders.Select(x => x.QtyFal).Sum(); }
-        }
-        public string FlapOrd
-        {
-            get
-            {
-                return ProdOrders.Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
-                  Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
-            }
-        }
         #endregion
 
         #region SetProdOrders
@@ -977,6 +962,31 @@ namespace EdlDRO.Compras
                     UnitItem = y.First().UnitItem,
                     QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
+        }
+        #endregion
+
+        #region ProdOrders_CollectionChanged
+        private void ProdOrders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SupQtyOrd");
+            RaisePropertyChanged("SupQtyFal");
+            RaisePropertyChanged("FlapOrd");
+        }
+        public int SupQtyOrd
+        {
+            get { return ProdOrders.Select(x => x.QtyOrd).Sum(); }
+        }
+        public int SupQtyFal
+        {
+            get { return ProdOrders.Select(x => x.QtyFal).Sum(); }
+        }
+        public string FlapOrd
+        {
+            get
+            {
+                return ProdOrders.Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
+                  Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
+            }
         }
         #endregion
 
