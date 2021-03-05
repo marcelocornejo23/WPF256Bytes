@@ -163,6 +163,7 @@ namespace EdlDRO.Compras
     public class dgWorkOrdDev : Edl256.dgRow
     {
         private int _workid;
+        private int _eventtypeid;
         private string _description;
         private string _notedoc;
         private int _coldtype;
@@ -196,6 +197,11 @@ namespace EdlDRO.Compras
         {
             get { return _notedoc; }
             set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        public int EventTypeID
+        {
+            get { return _eventtypeid; }
+            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
         public int ColdType
         {
@@ -886,18 +892,21 @@ namespace EdlDRO.Compras
             {
                 WorkID = 1,
                 Description = "DEVOLUCION GENERAL",
+                EventTypeID = EventTypeIDDev,
                 QtyOrd = QtyDev
             });
             if (QtyVto > 0) WorkOrders.Add(new dgWorkOrdDev
             {
                 WorkID = 2,
                 Description = "DEVOLUCION POR VENCIMIENTO",
+                EventTypeID = EventTypeIDVto,
                 QtyOrd = QtyVto
             });
             if (QtyPro > 0) WorkOrders.Add(new dgWorkOrdDev
             {
                 WorkID = 3,
                 Description = "DEVOLUCION POR PROHIBICION",
+                EventTypeID = EventTypeIDPro,
                 QtyOrd = QtyPro
             });
             RaisePropertyChanged("SubQtyOrd");
