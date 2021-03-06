@@ -287,6 +287,7 @@ namespace BrlERP.Contabilidad
                     oEntity.AmountPIBr = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIBr"]);
                     oEntity.AmountPIva = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPIva"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
+                    oEntity.IvaTasas = Bdl256.fnHelper.ConvertToInt32(dr["IvaTasas"]);
                     oEntity.CodigoMoneda = "PES";
                     oEntity.TipoCambio = 1;
                     oEntity.CodigoOperacion = " ";

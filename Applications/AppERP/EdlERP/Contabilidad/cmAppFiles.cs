@@ -1055,7 +1055,7 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "DocumentoVendedor", MaxLength = 20, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteTotal", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteNoGrav", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerNca", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerNac", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteExento", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerIva", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImportePerIBr", MaxLength = 15, DecimalPrecision = 2, Format = "Z" });
