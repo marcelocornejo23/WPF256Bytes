@@ -344,7 +344,6 @@ namespace AppDRO
                     objReg.ProdOrders[j].QtyOrd > objReg.ProdOrders[j].QtyDes)
                 {
                     int QtyDes = objReg.ProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdOrders[j].QtyFal;
-                    //objReg.ProdOrders[j].QtyDes = objReg.ProdOrders[j].QtyDes + QtyDes;
                     Quantity = Quantity - QtyDes;
                     RetVal = RetVal + QtyDes;
                     if (Quantity == 0)
@@ -477,11 +476,47 @@ namespace AppDRO
 
         public override void Debug()
         {
+            int QtyOrd = objReg.ProdOrders.Select(x => x.QtyOrd).Sum();
+            int QtyDes = objReg.ProdOrders.Select(x => x.QtyDes).Sum();
+            int QtyFal = objReg.ProdOrders.Select(x => x.QtyFal).Sum();
+
+            int QtpOrd = objReg.Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum();
+            int QtpDes = objReg.Orders.Select(x => x.QtyDes).Sum();
+            int QtpFal = objReg.Orders.Select(x => x.QtyFal).Sum();
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            EndProcess();
+            objReg.Products.Clear();
+            objReg.Products.AddRange(objReg.DevOrders.Where(x => x.Proc).GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
+                .Select(y => new EdlDRO.Compras.dgWorkOrdDevProduct
+                {
+                    ApprovedPro=true,
+                    ApprovedBat=true,
+                    ApprovedSer=true,
+                    ApprovedQty=true,
+                    WarehID=11,
+                    WarehName="DEV.COMPRAS",
+                    PackID = y.First().PackID,
+                    LabelPack = y.First().LabelPack,
+                    ProductID = y.First().ProductID,
+                    ProductName = y.First().ProductName,
+                    Detail = y.First().Detail,
+                    BarCode = y.First().BarCode,
+                    CTempID = y.First().CTempID,
+                    CTempName = y.First().CTempName,
+                    CTempNote = y.First().CTempNote,
+                    BatchID = y.First().BatchID,
+                    Batch = y.First().BatchName,
+                    VtoDate = y.First().VtoDate,
+                    SerialID = y.First().SerialID,
+                    LabelCode = y.First().LabelCode,
+                    TraceCode = y.First().TraceCode,
+                    SerieLength = y.First().SerieLength,
+                    UnitItem = y.First().UnitItem,
+                    QtyDisp= objReg.DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd),
+                    Quantity = objReg.DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
+                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
         }
 
     }

@@ -930,7 +930,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return Orders.Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
+                return Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
                   Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
             }
         }
@@ -979,14 +979,6 @@ namespace EdlDRO.Compras
         public int SupQtyFal
         {
             get { return ProdOrders.Select(x => x.QtyFal).Sum(); }
-        }
-        public string FlapOrd
-        {
-            get
-            {
-                return ProdOrders.Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
-                  Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
-            }
         }
         #endregion
 

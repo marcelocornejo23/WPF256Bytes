@@ -60,6 +60,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
+                    <Button Height="20" Width="20" Grid.Row="1" Click="Button_Click"/>
                     <dro:ccCboPAgentSupp Grid.Row="2" x:Name="AgentID" 
                         valBinding="true" Key="Agente:" 
                         cntIsRequired="true" cntMargin="-10,0,0,0"
@@ -168,7 +169,7 @@
                     valWidth="50" cntMargin="384,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>                
-                <cc:ccLblTextBlock Grid.Row="1" x:Name="FlapOrd" 
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagOrd" 
                     cntMargin="434,0,0,0" valBinding="True"
                     Style="{DynamicResource LbvDGFlagOrdStyle}"/>
             </Grid>
