@@ -615,6 +615,14 @@ namespace Wpf256.CustomControls
             get { return (string)base.GetValue(UniqueErrorMsgProperty); }
             set { SetValue(UniqueErrorMsgProperty, value); }
         }
+
+        public static DependencyProperty cntRowHeaderTemplateExpanderVisibleProperty =
+            DependencyProperty.Register("cntRowHeaderTemplateExpanderVisible", typeof(bool), typeof(ceDataGrid), new UIPropertyMetadata(true));
+        public bool cntRowHeaderTemplateExpanderVisible
+        {
+            get { return (bool)base.GetValue(cntRowHeaderTemplateExpanderVisibleProperty); }
+            set { SetValue(cntRowHeaderTemplateExpanderVisibleProperty, value); }
+        }
         #endregion
 
         #region RoutedEvents
@@ -1022,7 +1030,8 @@ namespace Wpf256.CustomControls
                         break;
                 }
             }
-            dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowDetailsTemplate != null & RowHeaderTemplate != "RowHeaderTemplateAdd" ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
+            dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowDetailsTemplate != null & RowHeaderTemplate != "RowHeaderTemplateAdd"  & 
+                cntRowHeaderTemplateExpanderVisible ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
             try
             {
                 dgRow.UpdateLayout();

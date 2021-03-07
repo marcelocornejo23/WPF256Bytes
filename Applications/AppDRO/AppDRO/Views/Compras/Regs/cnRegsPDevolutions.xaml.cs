@@ -249,6 +249,31 @@ namespace AppDRO
         }
         #endregion
 
+        #region dtgProducts_MouseDoubleClick
+        private void dtgProducts_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) && !(dep is DataGridRow))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRow)
+            {
+                DataGridRow row = dep as DataGridRow;
+                if (row.DetailsVisibility == Visibility.Collapsed)
+                {
+                    row.Height = 70;
+                    row.DetailsVisibility = Visibility.Visible;
+                }
+                else
+                {
+                    row.Height = 20;
+                    row.DetailsVisibility = Visibility.Collapsed;
+                }
+            }
+        }
+        #endregion
+
         #region dtgProducts_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
@@ -474,29 +499,20 @@ namespace AppDRO
         }
         #endregion
 
-        public override void Debug()
-        {
-            int QtyOrd = objReg.ProdOrders.Select(x => x.QtyOrd).Sum();
-            int QtyDes = objReg.ProdOrders.Select(x => x.QtyDes).Sum();
-            int QtyFal = objReg.ProdOrders.Select(x => x.QtyFal).Sum();
-
-            int QtpOrd = objReg.Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum();
-            int QtpDes = objReg.Orders.Select(x => x.QtyDes).Sum();
-            int QtpFal = objReg.Orders.Select(x => x.QtyFal).Sum();
-        }
-
-        private void Button_Click(object sender, RoutedEventArgs e)
+        #region btnProdLoad
+        private void btnProdLoad_Click(object sender, RoutedEventArgs e)
         {
             objReg.Products.Clear();
             objReg.Products.AddRange(objReg.DevOrders.Where(x => x.Proc).GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
                 .Select(y => new EdlDRO.Compras.dgWorkOrdDevProduct
                 {
-                    ApprovedPro=true,
-                    ApprovedBat=true,
-                    ApprovedSer=true,
-                    ApprovedQty=true,
-                    WarehID=11,
-                    WarehName="DEV.COMPRAS",
+                    ApprovedPro = true,
+                    ApprovedBat = true,
+                    ApprovedSer = true,
+                    ApprovedQty = true,
+                    WarehID = 11,
+                    WarehName = "DEV.COMPRAS",
+                    IsLocked = true,
                     PackID = y.First().PackID,
                     LabelPack = y.First().LabelPack,
                     ProductID = y.First().ProductID,
@@ -514,11 +530,14 @@ namespace AppDRO
                     TraceCode = y.First().TraceCode,
                     SerieLength = y.First().SerieLength,
                     UnitItem = y.First().UnitItem,
-                    QtyDisp= objReg.DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd),
+                    QtyDisp = objReg.DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd),
                     Quantity = objReg.DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
-                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
+                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1)); ;
         }
-
+        #endregion
+        public override void Debug()
+        {
+        }
     }
 }
 

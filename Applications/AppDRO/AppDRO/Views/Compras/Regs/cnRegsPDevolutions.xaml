@@ -24,6 +24,23 @@
                 </Grid>
             </Grid>
         </DataTemplate>
+        <DataTemplate x:Key="ProductsTemplate">
+            <Grid Background="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <cc:ccLblTextBox x:Name="ProdDesc" 
+                        Key="PRODUCTO" cntMargin="5,5,0,5"
+                        valBinding="true" valWidth="300"
+                        Style="{DynamicResource GrdTextBoxStyle}"/>                    
+                    <cc:ccLblTextBox x:Name="TraceGS1" 
+                        Key="CODIGO DE BARRAS / SERIE" cntMargin="305,5,0,5"
+                        valBinding="true" valWidth="400"
+                        Style="{DynamicResource GrdTextBoxStyle}"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>        
     </UserControl.Resources>
     <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
         <Grid.ColumnDefinitions>
@@ -60,7 +77,6 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <Button Height="20" Width="20" Grid.Row="1" Click="Button_Click"/>
                     <dro:ccCboPAgentSupp Grid.Row="2" x:Name="AgentID" 
                         valBinding="true" Key="Agente:" 
                         cntIsRequired="true" cntMargin="-10,0,0,0"
@@ -196,7 +212,12 @@
                     UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
                     DataGridCellValue="dtgProducts_DataGridCellValue"
                     DataGridCellValid="dtgProducts_DataGridCellValid"  
-                    DataGridColumnEdit="dtgProducts_DataGridColumnEdit"                               
+                    DataGridColumnEdit="dtgProducts_DataGridColumnEdit"    
+                    RowStyle="{StaticResource DataGridRowBaseStyle}"
+                    RowDetailsTemplate="{StaticResource ProductsTemplate}"    
+                    MouseDoubleClick="dtgProducts_MouseDoubleClick" 
+                    RowDetailsVisibilityMode="Collapsed"         
+                    cntRowHeaderTemplateExpanderVisible="False"
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="PRODUCTO" Width="220" IsReadOnly="False">
@@ -266,10 +287,20 @@
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
             </Grid>
-            <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQuantity" 
-                valWidth="50" cntMargin="675,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0;;#"               
-                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <cc:ccButton x:Name="bntProdLoad" Grid.Column="0" 
+                    Height="20" Width="20"
+                    Click="btnProdLoad_Click" Margin="0,0,0,0"
+                    Style="{DynamicResource ButtonStyle}"/>
+                <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="1"
+                    valWidth="50" cntMargin="675,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+            </Grid>
         </Grid>
     </Grid>
 </ui:cnRegs>
