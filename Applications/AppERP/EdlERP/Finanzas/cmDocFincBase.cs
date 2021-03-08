@@ -1361,6 +1361,7 @@ namespace EdlERP.Finanzas
         private DateTime _duedate;
         private DateTime _docdate;
         private DateTime _findate;
+        private DateTime _recdate;
         private decimal _discfinc;
         private decimal _amountivc;
         private decimal _amounttax;
@@ -1370,6 +1371,9 @@ namespace EdlERP.Finanzas
         private decimal _amountpag;
         private string _note;
         private bool _applydisc;
+        private string _paytypename;
+        private string _paymethname;
+        private int _daysval;
 
         #region Properties
         public int EntityID
@@ -1406,12 +1410,37 @@ namespace EdlERP.Finanzas
         public DateTime DueDate
         {
             get { return _duedate; }
-            set { _duedate = value; RaisePropertyChanged("DueDate"); }
+            set { _duedate = value; RaisePropertyChanged("DueDate");
+                RaisePropertyChanged("DueDays");
+            }
         }
         public DateTime DocDate
         {
             get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+            set { _docdate = value; RaisePropertyChanged("DocDate");}
+        }
+
+        public DateTime RecDate
+        {
+            get { return _recdate; }
+            set
+            {
+                _recdate = value; RaisePropertyChanged("RecDate");
+                RaisePropertyChanged("DueDays");
+            }
+        }
+        public int DueDays
+        {
+            get
+            {
+                int RetVal = 0;
+                if(_duedate>_recdate)
+                {
+                    TimeSpan tspan = _duedate - _recdate;
+                    RetVal = tspan.Days;
+                }
+                return RetVal;
+            }
         }
         public DateTime FinDate
         {
@@ -1552,6 +1581,21 @@ namespace EdlERP.Finanzas
         public decimal AmountSal
         {
             get { return AmountDoc - AmountPay - AmountPan; }
+        }
+        public string PayTypeName
+        {
+            get { return _paytypename; }
+            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
+        public string PayMethName
+        {
+            get { return _paymethname; }
+            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
+        }
+        public int DaysVal
+        {
+            get { return _daysval; }
+            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
         }
         public string Flag
         {

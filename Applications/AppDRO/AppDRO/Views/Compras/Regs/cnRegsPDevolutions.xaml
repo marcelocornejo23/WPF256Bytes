@@ -214,7 +214,7 @@
                     DataGridCellValid="dtgProducts_DataGridCellValid"  
                     DataGridColumnEdit="dtgProducts_DataGridColumnEdit"    
                     RowStyle="{StaticResource DataGridRowBaseStyle}"
-                    RowDetailsTemplate="{StaticResource ProductsTemplate}"    
+                    RowDetailsTemplate="{StaticResource ProductsTemplate}"
                     MouseDoubleClick="dtgProducts_MouseDoubleClick" 
                     RowDetailsVisibilityMode="Collapsed"         
                     cntRowHeaderTemplateExpanderVisible="False"

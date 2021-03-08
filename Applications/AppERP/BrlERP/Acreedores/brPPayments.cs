@@ -307,11 +307,15 @@ namespace BrlERP.Acreedores
                         oEntity.Note = dr["Note"].ToString().Trim();
                         oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                         oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
+                        oEntity.RecDate = Bdl256.fnHelper.ConvertToDateTime(dr["RecDate"]);
                         oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                         oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                         oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
                         oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                         oEntity.AmountIvc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIvc"]);
+                        oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                        oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                        oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                         oEntities.Add(oEntity);
                     }
                 }
@@ -345,12 +349,16 @@ namespace BrlERP.Acreedores
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
+                    oEntity.RecDate = Bdl256.fnHelper.ConvertToDateTime(dr["RecDate"]);
                     oEntity.AmountDoc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDoc"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountPan = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPan"]);
                     oEntity.AmountPag = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPag"]);
                     oEntity.AmountTax = Bdl256.fnHelper.ConvertToDecimal(dr["AmountTax"]);
                     oEntity.AmountIvc = Bdl256.fnHelper.ConvertToDecimal(dr["AmountIvc"]);
+                    oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
+                    oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
+                    oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.DueDate).ThenBy(x => x.Doc));

@@ -225,6 +225,15 @@
 
     <ui:DateTimeConverter x:Key="myDateTimeConverter"/>
 
+    <Style x:Key="TextBlockExcIniDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding ExcIniDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+    </Style>
+    <Style x:Key="TextBlockExcEndDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding ExcEndDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+    </Style>    
+
     <Style x:Key="TextBlockDueDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding DueDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
