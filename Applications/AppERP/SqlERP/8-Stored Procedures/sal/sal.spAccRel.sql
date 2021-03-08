@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetAccountsPen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetAccountsPen]
-GO
-
-Create Procedure [sal].[uspGetAccountsPen]
+﻿Create Or Alter Procedure [sal].[uspGetAccountsPen]
 (
 	@CustomerID int,@DocID int,
 	@DateIni char(8),@DateEnd char(8),
@@ -21,10 +16,13 @@ Begin
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=b.AmountPIbr+b.AmountPMun+
 				b.AmountIva+b.AmountPIva+b.AmountIInt+b.AmountOTri,
-			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
+			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan,
+			PayTypeName=isnull(d.Name,''),PayMethName=isnull(e.Name,''),b.DaysVal
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [acc].[PaymentTypes] d On b.PayTypeID=d.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] e On b.PayMethID=e.PayMethID
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,3,1)<>'X'
 			and substring(a.Doc,1,2) In ('FC','ND')
@@ -38,20 +36,23 @@ Begin
 			DiscFinc=isnull(b.DiscFinc,0),
 			AmountTax=(b.AmountPIbr+b.AmountPMun+
 				b.AmountIva+b.AmountPIva+b.AmountIInt+b.AmountOTri)*-1,
-			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1,
+			PayTypeName=isnull(d.Name,''),PayMethName=isnull(e.Name,''),b.DaysVal
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Invoices] b On b.Doc='NC' and a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [acc].[PaymentTypes] d On b.PayTypeID=d.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] e On b.PayMethID=e.PayMethID
 		Where a.CustomerID=@CustomerID
 			and substring(a.Doc,3,1)<>'X'
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
-
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
-			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan
+			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay,AmountPan=a.AmountPan,
+			PayTypeName='',PayMethName='',DaysVal=0
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
@@ -64,7 +65,8 @@ Begin
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
-			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1,
+			PayTypeName='',PayMethName='',DaysVal=0
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[AdjustmentsAcc] b On b.Doc='NC' and a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
@@ -72,13 +74,13 @@ Begin
 			and substring(a.Doc,3,1)='X'
 			and substring(a.Doc,1,2)='NC'
 			and a.AmountDoc<>a.AmountPay+a.AmountPan
-
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),
 			FinDate='19000101',	DiscFinc=0,AmountTax=0,
-			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1
+			AmountDoc=a.AmountDoc*-1,AmountPay=a.AmountPay*-1,AmountPan=a.AmountPan*-1,
+			PayTypeName='',PayMethName='',DaysVal=0
 		From [sal].[Accounts] a
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
@@ -98,12 +100,7 @@ End
 Return @Flag
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetAccountsDoc]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetAccountsDoc]
-GO
-
-Create Procedure [sal].[uspGetAccountsDoc]
+Create Or Alter Procedure [sal].[uspGetAccountsDoc]
 (
 	@DocID int,@UserLog varchar(20)
 )
@@ -120,18 +117,22 @@ Begin
 			AmountTax=b.AmountPIbr+b.AmountPMun+
 				b.AmountIva+b.AmountPIva+b.AmountIInt+b.AmountOTri,
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay-sum(z.Amount),
-			AmountPan=a.AmountPan,AmountPag=sum(z.Amount)
+			AmountPan=a.AmountPan,AmountPag=sum(z.Amount),
+			PayTypeName=isnull(d.Name,''),PayMethName=isnull(e.Name,''),b.DaysVal
 		From [sal].[AccRel] z
 		Left Outer Join [sal].[Accounts] a On a.DocID=z.DocIDD
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [acc].[PaymentTypes] d On b.PayTypeID=d.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] e On b.PayMethID=e.PayMethID
 		Where z.DocID=@DocID
 			and substring(a.Doc,3,1)<>'X'
 		Group By z.DocIDD,a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			c.CustomerID,c.Name,b.Note,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountIva,
-			b.AmountPIva,b.AmountIInt,b.AmountOTri
+			b.AmountPIva,b.AmountIInt,b.AmountOTri,
+			d.Name,e.Name,b.DaysVal
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
@@ -141,11 +142,14 @@ Begin
 			AmountTax=(b.AmountPIbr+b.AmountPMun+
 				b.AmountIva+b.AmountPIva+b.AmountIInt+b.AmountOTri)*-1,
 			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
-			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
+			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1),
+			PayTypeName=isnull(d.Name,''),PayMethName=isnull(e.Name,''),b.DaysVal
 		From [sal].[AccRel] z
 		Left Outer Join [sal].[Accounts] a On a.DocID=z.DocIDC 
 		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
 		Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+		Left Outer Join [acc].[PaymentTypes] d On b.PayTypeID=d.PayTypeID
+		Left Outer Join [acc].[PaymentMethods] e On b.PayMethID=e.PayMethID
 		Where z.DocID=@DocID 
 			and substring(a.Doc,3,1)<>'X'
 			and substring(z.DocC,1,2)='NC'
@@ -153,13 +157,15 @@ Begin
 			c.CustomerID,c.Name,b.Note,
 			b.FinDate,b.DiscFinc,a.AmountDoc,a.AmountPay,a.AmountPan,
 			b.AmountPIbr,b.AmountPMun,b.AmountIva,
-			b.AmountPIva,b.AmountIInt,b.AmountOTri
+			b.AmountPIva,b.AmountIInt,b.AmountOTri,
+			d.Name,e.Name,b.DaysVal
 		Union
 		Select a.DocID,a.Doc,a.DocDate,a.Doc,a.DueDate,
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
 			AmountDoc=a.AmountDoc,AmountPay=a.AmountPay-sum(z.Amount),
-			AmountPan=a.AmountPan,AmountPag=sum(z.Amount)
+			AmountPan=a.AmountPan,AmountPag=sum(z.Amount),
+			PayTypeName='',PayMethName='',DaysVal=0
 		From [sal].[AccRel] z
 		Left Outer Join [sal].[Accounts] a On a.DocID=z.DocIDD
 		Left Outer Join [sal].[AdjustmentsAcc] b On a.DocID=b.DocID
@@ -174,7 +180,8 @@ Begin
 			EntityID=isnull(c.CustomerID,0),EntityName=isnull(c.Name,''),
 			Note=isnull(b.Note,''),FinDate=a.DueDate,DiscFinc=0,AmountTax=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
-			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
+			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1),
+			PayTypeName='',PayMethName='',DaysVal=0
 		From [sal].[AccRel] z
 		Left Outer Join [sal].[Accounts] a On a.DocID=z.DocIDC 
 		Left Outer Join [sal].[AdjustmentsAcc] b On a.DocID=b.DocID
@@ -192,7 +199,8 @@ Begin
 			Note=isnull(b.Note,''),
 			FinDate='19000101',	DiscFinc=0,AmountTax=0,
 			AmountDoc=a.AmountDoc*-1,AmountPay=(a.AmountPay-sum(z.Amount))*-1,
-			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1)
+			AmountPan=a.AmountPan*-1,AmountPag=sum(z.Amount*-1),
+			PayTypeName='',PayMethName='',DaysVal=0
 		From [sal].[AccRel] z
 		Left Outer Join [sal].[Accounts] a On a.DocID=z.DocIDC 
 		Left Outer Join [sal].[Payments] b On a.DocID=b.DocID
@@ -212,6 +220,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspUpdDocsAccRel]') AND type in (N'P', N'PC'))
