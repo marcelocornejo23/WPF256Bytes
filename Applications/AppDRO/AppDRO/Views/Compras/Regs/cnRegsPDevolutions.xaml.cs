@@ -126,22 +126,22 @@ namespace AppDRO
         #region btnPanel
         private void btnPanel_Click(object sender, RoutedEventArgs e)
         {
-            //if (btnPanel.HasUpperCase & dtgPackagesBoxCod.Items.Count > 0)
-            //{
-            //    DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgPackagesBoxCod, dtgPackagesBoxCod.Items.Count - 1, 0);
-            //    if (FirstCell != null) FirstCell.Focus();
-            //}
-            //else
-            //{
-            //    foreach (Wpf256.CustomControls.ceDataGrid dtg in ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ceDataGrid>(btnPanel.UcFly))
-            //    {
-            //        if (dtg.Items.Count > 0)
-            //        {
-            //            DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtg, dtg.Items.Count - 1, 0);
-            //            if (FirstCell != null) FirstCell.Focus();
-            //        }
-            //    }
-            //}
+            if (btnPanel.HasUpperCase & dtgProducts.Items.Count > 0)
+            {
+                DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, dtgProducts.Items.Count - 1, 0);
+                if (FirstCell != null) FirstCell.Focus();
+            }
+            else
+            {
+                foreach (Wpf256.CustomControls.ceDataGrid dtg in ControlsHelper.FindVisualChildren<Wpf256.CustomControls.ceDataGrid>(btnPanel.UcFly))
+                {
+                    if (dtg.Items.Count > 0)
+                    {
+                        DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtg, dtg.Items.Count - 1, 0);
+                        if (FirstCell != null) FirstCell.Focus();
+                    }
+                }
+            }
         }
         #endregion
 
