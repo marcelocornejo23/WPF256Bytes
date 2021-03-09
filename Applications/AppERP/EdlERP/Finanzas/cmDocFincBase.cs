@@ -777,6 +777,7 @@ namespace EdlERP.Finanzas
         private string _shortname;
         private string _accountid;
         private string _accountname;
+        private bool _amountzero;
 
         #region Properties
         public int TBankID
@@ -840,6 +841,11 @@ namespace EdlERP.Finanzas
         {
             get { return _accountname; }
             set { _accountname = value; RaisePropertyChanged("AccountName"); }
+        }
+        public bool AmountZero
+        {
+            get { return _amountzero; }
+            set { _amountzero = value; RaisePropertyChanged("AmountZero"); }
         }
         #endregion
 

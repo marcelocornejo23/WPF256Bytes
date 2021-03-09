@@ -37,7 +37,7 @@ As
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
-		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,a.IBAutoRetencion,
+		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,a.GciaAutoRetencion,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
 			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),a.VacationsDateIni,112)

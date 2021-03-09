@@ -12,7 +12,7 @@
   <xs:element name="dsComRetencion" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsComRetencion" msprop:Generator_UserDSName="dsComRetencion">
     <xs:complexType>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:element name="dtComprobante" msprop:Generator_TableClassName="dtComprobanteDataTable" msprop:Generator_TableVarName="tabledtComprobante" msprop:Generator_RowChangedName="dtComprobanteRowChanged" msprop:Generator_TablePropName="dtComprobante" msprop:Generator_RowDeletingName="dtComprobanteRowDeleting" msprop:Generator_RowChangingName="dtComprobanteRowChanging" msprop:Generator_RowEvHandlerName="dtComprobanteRowChangeEventHandler" msprop:Generator_RowDeletedName="dtComprobanteRowDeleted" msprop:Generator_RowClassName="dtComprobanteRow" msprop:Generator_UserTableName="dtComprobante" msprop:Generator_RowEvArgName="dtComprobanteRowChangeEvent">
+        <xs:element name="dtComprobante" msprop:Generator_TableClassName="dtComprobanteDataTable" msprop:Generator_TableVarName="tabledtComprobante" msprop:Generator_TablePropName="dtComprobante" msprop:Generator_RowDeletingName="dtComprobanteRowDeleting" msprop:Generator_RowChangingName="dtComprobanteRowChanging" msprop:Generator_RowEvHandlerName="dtComprobanteRowChangeEventHandler" msprop:Generator_RowDeletedName="dtComprobanteRowDeleted" msprop:Generator_UserTableName="dtComprobante" msprop:Generator_RowChangedName="dtComprobanteRowChanged" msprop:Generator_RowEvArgName="dtComprobanteRowChangeEvent" msprop:Generator_RowClassName="dtComprobanteRow">
           <xs:complexType>
             <xs:sequence>
               <xs:element name="DocID" msprop:Generator_ColumnVarNameInTable="columnDocID" msprop:Generator_ColumnPropNameInRow="DocID" msprop:Generator_ColumnPropNameInTable="DocIDColumn" msprop:Generator_UserColumnName="DocID" type="xs:int" minOccurs="0" />
@@ -53,6 +53,7 @@
               <xs:element name="SujetoRetencion" msprop:Generator_ColumnVarNameInTable="columnSujetoRetencion" msprop:Generator_ColumnPropNameInRow="SujetoRetencion" msprop:Generator_ColumnPropNameInTable="SujetoRetencionColumn" msprop:Generator_UserColumnName="SujetoRetencion" type="xs:decimal" minOccurs="0" />
               <xs:element name="RetencionesAplicadas" msprop:Generator_ColumnVarNameInTable="columnRetencionesAplicadas" msprop:Generator_ColumnPropNameInRow="RetencionesAplicadas" msprop:Generator_ColumnPropNameInTable="RetencionesAplicadasColumn" msprop:Generator_UserColumnName="RetencionesAplicadas" type="xs:decimal" minOccurs="0" />
               <xs:element name="Retencion" msprop:Generator_ColumnVarNameInTable="columnRetencion" msprop:Generator_ColumnPropNameInRow="Retencion" msprop:Generator_ColumnPropNameInTable="RetencionColumn" msprop:Generator_UserColumnName="Retencion" type="xs:decimal" minOccurs="0" />
+              <xs:element name="AutoRetencion" msprop:Generator_ColumnVarNameInTable="columnAutoRetencion" msprop:Generator_ColumnPropNameInRow="AutoRetencion" msprop:Generator_ColumnPropNameInTable="AutoRetencionColumn" msprop:Generator_UserColumnName="AutoRetencion" type="xs:boolean" minOccurs="0" />
             </xs:sequence>
           </xs:complexType>
         </xs:element>

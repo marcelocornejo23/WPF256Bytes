@@ -41,7 +41,7 @@ namespace EdlERP
         private decimal _gciaexcper;
         private string _ingbinsc;
         private int _ingbtypeid;
-        private bool? _ibautoretencion;
+        private bool? _gciaautoretencion;
         private int _bankid;
         private string _bankaccount;
         private string _cbu;
@@ -185,10 +185,10 @@ namespace EdlERP
             get { return _ingbinsc; }
             set { _ingbinsc = value; RaisePropertyChanged("IngBInsc"); }
         }
-        public bool? IBAutoRetencion
+        public bool? GciaAutoRetencion
         {
-            get { return _ibautoretencion; }
-            set { _ibautoretencion = value; RaisePropertyChanged("IBAutoRetencion"); }
+            get { return _gciaautoretencion; }
+            set { _gciaautoretencion = value; RaisePropertyChanged("GciaAutoRetencion"); }
         }
         public int BankID
         {

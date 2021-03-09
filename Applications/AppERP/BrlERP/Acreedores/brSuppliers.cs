@@ -208,7 +208,7 @@ namespace BrlERP
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
-                    oEntity.IBAutoRetencion = Bdl256.fnHelper.ConvertToBoolean(dr["IBAutoRetencion"]);
+                    oEntity.GciaAutoRetencion = Bdl256.fnHelper.ConvertToBoolean(dr["GciaAutoRetencion"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
                     oEntity.CBU = dr["CBU"].ToString().Trim();
@@ -567,7 +567,7 @@ namespace BrlERP
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
-                    oEntity.IBAutoRetencion = Bdl256.fnHelper.ConvertToBoolean(dr["IBAutoRetencion"]);
+                    oEntity.GciaAutoRetencion = Bdl256.fnHelper.ConvertToBoolean(dr["GciaAutoRetencion"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
                     oEntity.CBU = dr["CBU"].ToString().Trim();

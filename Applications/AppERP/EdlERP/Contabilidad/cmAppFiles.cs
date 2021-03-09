@@ -974,7 +974,7 @@ namespace EdlERP.Contabilidad
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteCodigo", MaxLength = 2, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteFecha", MaxLength = 10, Format = "ddMMyyyy" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ComprobanteImporte", MaxLength = 16, DecimalPrecision = 2, Format = "Z" });
-            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoImpuesto", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
+            ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoImpuesto", MaxLength = 4, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoRegimen", MaxLength = 3, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "CodigoOperacion", MaxLength = 1, DecimalPrecision = 0, Format = "Z" });
             ColumnsFormat.Add(new Edl256.dtColumnFormat() { Caption = "ImporteBase", MaxLength = 14, DecimalPrecision = 2, Format = "Z" });

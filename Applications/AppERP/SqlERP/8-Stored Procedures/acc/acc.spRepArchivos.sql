@@ -164,12 +164,8 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspRepRetencionesGcias]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspRepRetencionesGcias]
-GO
 
-Create Procedure [acc].[uspRepRetencionesGcias]
+Create Or Alter Procedure [acc].[uspRepRetencionesGcias]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -184,7 +180,7 @@ Begin
 			AmountTax=a.AmountRet,AfipCode='',
 			d.IvaID,a.GciaTypeID,a.GciaInscID,d.GciaInsc,
 			Frecuencia='M',Aplicativo='Sicore',
-			CerPto=a.DocPto,CerNum=a.DocNum
+			CerPto=a.DocPto,CerNum=a.DocNum,a.AutoRetencion
 		From [acc].[RetPasGanancias] a
 		Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID
 			and b.TaxID=@TaxID

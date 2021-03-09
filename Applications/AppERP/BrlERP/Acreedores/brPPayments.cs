@@ -124,7 +124,7 @@ namespace BrlERP.Acreedores
                     oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
                     oEntity.ExcIniDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcIniDate"]);
                     oEntity.ExcEndDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcEndDate"]);
-                    oEntity.ExcPercent = Bdl256.fnHelper.ConvertToDecimal(dr["ExcPercemt"]);
+                    oEntity.ExcPercent = Bdl256.fnHelper.ConvertToDecimal(dr["ExcPercent"]);
                     oEntity.IMin1Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin1Ret"]);
                     oEntity.IMin2Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin2Ret"]);
                     oEntities.Add(oEntity);
@@ -216,6 +216,7 @@ namespace BrlERP.Acreedores
                     oEntity.AmountRetM = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRetM"]);
                     oEntity.AmountPay = Bdl256.fnHelper.ConvertToDecimal(dr["AmountPay"]);
                     oEntity.AmountRet = Bdl256.fnHelper.ConvertToDecimal(dr["AmountRet"]);
+                    oEntity.AutoRetencion = Bdl256.fnHelper.ConvertToBool(dr["AutoRetencion"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.DocNum));

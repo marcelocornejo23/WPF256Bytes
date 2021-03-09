@@ -58,6 +58,7 @@ Begin
 End	
 GO
 
+
 Create Or Alter Procedure [pur].[uspRepSuppliersGen]
 (
 	@Filter int,
@@ -79,7 +80,7 @@ Begin
 			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
 			a.GciaInsc,a.GciaInscID,GciaInscName=isnull(h.Name,''),
-			a.GciaComm,a.GciaIvaE,a.GciaIvaM,
+			a.GciaComm,a.GciaIvaE,a.GciaIvaM,a.GciaAutoRetencion,
 			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
 			a.DaysDue,a.DiscDue,a.DaysFin,a.DiscFin,
@@ -172,7 +173,7 @@ Begin
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
 			gciainsc,gciainscid,gciacomm,gciaivae,
-			gciaexcini,gciaexcend,gciaexcper,gciaivam,ibautoretencion,
+			gciaexcini,gciaexcend,gciaexcper,gciaivam,gciaautoretencion,
 			ingbtypeid,ingbinsc,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
@@ -217,7 +218,7 @@ Begin
 				(Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,IBAutoRetencion,
+					IngBTypeID,IngBInsc,GciaAutoRetencion,
 					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
@@ -226,7 +227,7 @@ Begin
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,IBAutoRetencion,
+					IngBTypeID,IngBInsc,GciaAutoRetencion,
 					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
@@ -239,7 +240,7 @@ Begin
 						GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						IngBTypeID tinyint,IngBInsc char(10),GciaAutoRetencion bit,
 						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),SuppPayID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
@@ -301,7 +302,7 @@ Begin
 					GciaComm=x.GciaComm,GciaIvaE=x.GciaIvaE,
 					GciaIvaM=x.GciaIvaM,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
-					GciaExcPer=x.GciaExcPer,IBAutoRetencion=x.IBAutoRetencion,
+					GciaExcPer=x.GciaExcPer,GciaAutoRetencion=x.GciaAutoRetencion,
 					BankID=x.BankID,BankAccount=x.BankAccount,CBU=x.CBU,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,
@@ -320,7 +321,7 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						IngBTypeID tinyint,IngBInsc char(10),GciaAutoRetencion bit,
 						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),SuppPayID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
@@ -382,7 +383,7 @@ Begin
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
 					GciaExcPer=x.GciaExcPer,GciaIvaM=x.GciaIvaM,
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
-					IBAutoRetencion=x.IBAutoRetencion,
+					GciaAutoRetencion=x.GciaAutoRetencion,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
 					AddressFloor=x.AddressFloor,
@@ -399,7 +400,7 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						IngBTypeID tinyint,IngBInsc char(10),GciaAutoRetencion bit,
 						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
@@ -425,6 +426,8 @@ Begin
 End
 Return @Flag
 GO
+
+
 
 Create Or Alter Procedure [pur].[uspDelCrudSuppliers] 
 	(

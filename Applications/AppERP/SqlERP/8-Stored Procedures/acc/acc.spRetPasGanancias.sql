@@ -1,22 +1,8 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetParGanancias]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspGetParGanancias]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetRetPasGanancias]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspGetRetPasGanancias]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspUpdRetPasGanancias]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspUpdRetPasGanancias]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspRepRetGanancias]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspRepRetGanancias]
-GO
-
-Create Procedure [acc].[uspGetParGanancias] 
-	(
-		@EntityID int,@DocID int, 
-		@DocDate char(8),@UserLog varchar(20)
-	)
+﻿Create or Alter Procedure [acc].[uspGetParGanancias] 
+(
+	@EntityID int,@DocID int, 
+	@DocDate char(8),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -97,16 +83,16 @@ Return @Flag
 GO
 
 
-Create Procedure [acc].[uspGetRetPasGanancias] 
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+Create or Alter Procedure [acc].[uspGetRetPasGanancias] 
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocPto,a.DocNum,a.DocID,a.GciaComm,a.Tasa,
+		Select a.DocPto,a.DocNum,a.DocID,a.GciaComm,a.Tasa,a.AutoRetencion,
 			a.GciaTypeID,GciaTypeName=b.Name,a.GciaInscID,GciaInscName=c.Name,
 			a.MinimoNoImponible,a.EscalaMinimo,a.EscalaMaximo,
 			a.EscalaMontoFijo,a.AmountPayM,a.AmountPay,a.AmountRetM,a.AmountRet,
@@ -136,7 +122,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspUpdRetPasGanancias]
+Create or Alter Procedure [acc].[uspUpdRetPasGanancias]
 (
 	@DocID int,@XmlPath varchar(100),
 	@XmlCollection nvarchar(max),
@@ -181,15 +167,16 @@ Begin
 					Insert Into [acc].[RetPasGanancias]
 						(DocID,DocPto,DocNum,GciaTypeID,GciaInscID,GciaComm,Tasa,
 							MinimoNoImponible,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
-							AmountPayM,AmountPay,AmountRetM,AmountRet,UpdUser)
+							AmountPayM,AmountPay,AmountRetM,AmountRet,AutoRetencion,UpdUser)
 						Select @DocID,DocPto,@DocNum,GciaTypeID,GciaInscID,GciaComm,Tasa,
 							MinimoNoImponible,EscalaMinimo,EscalaMaximo,EscalaMontoFijo,
-							AmountPayM,AmountPay,AmountRetM,AmountRet,@UserLog
+							AmountPayM,AmountPay,AmountRetM,AmountRet,AutoRetencion,@UserLog
 							From OpenXml (@iDoc,@XmlPath,2) 
 								With (DocPto int,GciaTypeID int,GciaInscID int,GciaComm smallmoney,
 								MinimoNoImponible money,MinimoRetencion money,Tasa smallmoney,
 								EscalaMinimo money,EscalaMaximo money,EscalaMontoFijo money,
-								AmountPayM money,AmountPay money,AmountRetM money,AmountRet money)
+								AmountPayM money,AmountPay money,AmountRetM money,AmountRet money,
+								AutoRetencion bit)
 				End
 			Else
 				Update [acc].[RetPasGanancias]
@@ -198,13 +185,14 @@ Begin
 						EscalaMinimo=z.EscalaMinimo,EscalaMaximo=z.EscalaMaximo,
 						EscalaMontoFijo=z.EscalaMontoFijo,AmountPayM=z.AmountPayM,
 						AmountPay=z.AmountPay,AmountRetM=z.AmountRetM,AmountRet=z.AmountRet,
-						UpdUser=@UserLog,UpdDate=getdate()
+						AutoRetencion=z.AutoRetencion,UpdUser=@UserLog,UpdDate=getdate()
 					From [acc].[RetPasGanancias] y,
 					OpenXml (@iDoc,@XmlPath,2) 
 						With (DocPto int,GciaTypeID int,GciaInscID int,GciaComm smallmoney,
 						MinimoNoImponible money,MinimoRetencion money,Tasa smallmoney,
 						EscalaMinimo money,EscalaMaximo money,EscalaMontoFijo money,
-						AmountPayM money,AmountPay money,AmountRetM money,AmountRet money) z
+						AmountPayM money,AmountPay money,AmountRetM money,AmountRet money,
+						AutoRetencion bit) z
 					Where y.DocPto=z.DocPto and y.DocNum=@DocNum
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -222,7 +210,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspRepRetGanancias]
+Create or Alter Procedure [acc].[uspRepRetGanancias]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
@@ -236,7 +224,7 @@ Begin
 			Cuit=isnull(d.Cuit,''),GciaTypeName=isnull(e.Name,''),
 			c.DocDate,b.AmountGrav,a.Tasa,a.AmountRet,a.AmountRetM,
 			a.AmountPay,a.AmountPayM,a.MinimoNoImponible,
-			CerPto=a.DocPto,CerNum=a.DocNum
+			CerPto=a.DocPto,CerNum=a.DocNum,a.AutoRetencion
 		From [acc].[RetPasGanancias] a
 		Left Outer Join [acc].[TaxBook] b On a.DocID=b.DocID
 			and b.TaxID=@TaxID

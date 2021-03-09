@@ -43,7 +43,8 @@ namespace BrlERP.Contabilidad
                             PagoActual=retencion.AmountPay,
                             SujetoRetencion=Math.Round(retencion.AmountRet*100/retencion.Tasa,2),
                             RetencionesAplicadas=retencion.AmountRetM,
-                            Retencion=retencion.AmountRet
+                            Retencion=retencion.AmountRet,
+                            AutoRetencion=retencion.AutoRetencion
                         };
                         BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);
                         Comprobantes.Add(Comprobante);

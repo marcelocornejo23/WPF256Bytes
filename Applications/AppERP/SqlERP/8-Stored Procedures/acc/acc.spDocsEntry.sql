@@ -154,7 +154,7 @@ Begin
 End
 GO
 
-Create Procedure [acc].[uspUpdDocsTaxes]
+Create Or Alter Procedure [acc].[uspUpdDocsTaxes]
 (
 	@DocID int,@XmlPath varchar(100),
 	@XmlEntity nvarchar(max),@UserLog varchar(20)
@@ -175,8 +175,9 @@ Begin
 				Select @DocID,TaxID,Tasa,AmountGrav,AmountTax,Coeficiente
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (TaxID int,Tasa smallmoney,AmountGrav money,
-						AmountTax money,Coeficiente smallmoney)
-					Where AmountTax>0
+						AmountTax money,Coeficiente smallmoney,
+						AmountZero bit)
+					Where AmountTax>0 or AmountZero=1
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

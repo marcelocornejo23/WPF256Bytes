@@ -36,6 +36,7 @@ CREATE TABLE [acc].[RetPasGanancias](
 	[AmountPay] [money] NOT NULL,
 	[AmountRetM] [money] NOT NULL,
 	[AmountRet] [money] NOT NULL,
+	[AutoRetencion] [bit] NOT NULL Default(0),
 	[StdID] [gen].[StdID],
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],

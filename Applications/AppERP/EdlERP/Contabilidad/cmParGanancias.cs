@@ -20,6 +20,7 @@ namespace EdlERP
         public decimal EscalaMontoFijo { get; set; }
         public decimal AmountPayM { get; set; }
         public decimal AmountRetM { get; set; }
+        public bool AutoRetencion { get; set; }
     }
     #endregion
 
@@ -150,6 +151,7 @@ namespace EdlERP
         public decimal AmountRetM { get; set; }
         public decimal AmountPay { get; set; }
         public decimal AmountRet { get; set; }
+        public bool AutoRetencion { get; set; }
     }
     #endregion
 

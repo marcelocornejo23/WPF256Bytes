@@ -355,6 +355,8 @@ namespace AppERP.Reports.Contabilidad {
             
             private global::System.Data.DataColumn columnRetencion;
             
+            private global::System.Data.DataColumn columnAutoRetencion;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public dtComprobanteDataTable() {
@@ -694,6 +696,14 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn AutoRetencionColumn {
+                get {
+                    return this.columnAutoRetencion;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -767,7 +777,8 @@ namespace AppERP.Reports.Contabilidad {
                         decimal PagoActual, 
                         decimal SujetoRetencion, 
                         decimal RetencionesAplicadas, 
-                        decimal Retencion) {
+                        decimal Retencion, 
+                        bool AutoRetencion) {
                 dtComprobanteRow rowdtComprobanteRow = ((dtComprobanteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         DocID,
@@ -807,7 +818,8 @@ namespace AppERP.Reports.Contabilidad {
                         PagoActual,
                         SujetoRetencion,
                         RetencionesAplicadas,
-                        Retencion};
+                        Retencion,
+                        AutoRetencion};
                 rowdtComprobanteRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtComprobanteRow);
                 return rowdtComprobanteRow;
@@ -868,6 +880,7 @@ namespace AppERP.Reports.Contabilidad {
                 this.columnSujetoRetencion = base.Columns["SujetoRetencion"];
                 this.columnRetencionesAplicadas = base.Columns["RetencionesAplicadas"];
                 this.columnRetencion = base.Columns["Retencion"];
+                this.columnAutoRetencion = base.Columns["AutoRetencion"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -949,6 +962,8 @@ namespace AppERP.Reports.Contabilidad {
                 base.Columns.Add(this.columnRetencionesAplicadas);
                 this.columnRetencion = new global::System.Data.DataColumn("Retencion", typeof(decimal), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnRetencion);
+                this.columnAutoRetencion = new global::System.Data.DataColumn("AutoRetencion", typeof(bool), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnAutoRetencion);
                 this.columnComprobanteNumero.Caption = "ComprobanteCodigo";
                 this.columnConprobanteDescripcion.Caption = "ConprobanteCodigoBarras";
                 this.columnBeneficiarioRazonSocial.Caption = "BeneficiarioSocial";
@@ -1710,6 +1725,22 @@ namespace AppERP.Reports.Contabilidad {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool AutoRetencion {
+                get {
+                    try {
+                        return ((bool)(this[this.tabledtComprobante.AutoRetencionColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'AutoRetencion\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.AutoRetencionColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public bool IsDocIDNull() {
                 return this.IsNull(this.tabledtComprobante.DocIDColumn);
             }
@@ -2162,6 +2193,18 @@ namespace AppERP.Reports.Contabilidad {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public void SetRetencionNull() {
                 this[this.tabledtComprobante.RetencionColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsAutoRetencionNull() {
+                return this.IsNull(this.tabledtComprobante.AutoRetencionColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetAutoRetencionNull() {
+                this[this.tabledtComprobante.AutoRetencionColumn] = global::System.Convert.DBNull;
             }
         }
         

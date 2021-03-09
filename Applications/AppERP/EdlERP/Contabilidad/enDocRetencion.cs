@@ -36,6 +36,7 @@ namespace EdlERP.Contabilidad
         public decimal SujetoRetencion { get; set; }
         public decimal RetencionesAplicadas { get; set; }
         public decimal Retencion { get; set; }
+        public bool AutoRetencion { get; set; }
         public bool Anulado { get; set; }
     }
     #endregion
