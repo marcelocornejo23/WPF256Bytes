@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepSuppliersGen]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepSuppliersGen]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspRepSuppliersCom]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspRepSuppliersCom]
-GO
-
-Create Procedure [pur].[uspRepSuppliersCom]
+﻿Create Or Alter Procedure [pur].[uspRepSuppliersCom]
 (
 	@Filter int,
 	@GroupID tinyint,
@@ -66,7 +58,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspRepSuppliersGen]
+Create Or Alter Procedure [pur].[uspRepSuppliersGen]
 (
 	@Filter int,
 	@GroupID tinyint,
@@ -89,7 +81,6 @@ Begin
 			a.GciaInsc,a.GciaInscID,GciaInscName=isnull(h.Name,''),
 			a.GciaComm,a.GciaIvaE,a.GciaIvaM,
 			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
-			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer,			
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
 			a.DaysDue,a.DiscDue,a.DaysFin,a.DiscFin,
 			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
@@ -117,15 +108,7 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetCrudSuppliers]
-GO
-
-Create Procedure [pur].[uspGetSuppliers]
+Create Or Alter Procedure [pur].[uspGetSuppliers]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@UserLog varchar(20)
@@ -175,7 +158,7 @@ Begin
 End	
 GO
 
-Create Procedure [pur].[uspGetCrudSuppliers] 
+Create Or Alter Procedure [pur].[uspGetCrudSuppliers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -189,9 +172,8 @@ Begin
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
 			gciainsc,gciainscid,gciacomm,gciaivae,
-			gciaexcini,gciaexcend,gciaexcper,gciaivam,
-			ingbtypeid,ingbinsc,ingbexcini,ingbexcend,ingbexcper,
-			cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
+			gciaexcini,gciaexcend,gciaexcper,gciaivam,ibautoretencion,
+			ingbtypeid,ingbinsc,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			schedule,note,upduser,upddate,creuser,credate,
@@ -213,18 +195,7 @@ End
 Return @Flag
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsSuppliers]
-GO
-
-Create Procedure [pur].[uspAddCrudSuppliers]
+Create Or Alter Procedure [pur].[uspAddCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
@@ -246,9 +217,8 @@ Begin
 				(Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,
-					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
+					IngBTypeID,IngBInsc,IBAutoRetencion,
+					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
 					Note,NoteInv,SuppPayID,
@@ -256,9 +226,8 @@ Begin
 				Select Name,Active,AdmDoc,SuppTypeID,TaxName,Cuit,IvaID,
 					GciaInsc,GciaInscID,GciaComm,GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,
-					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
+					IngBTypeID,IngBInsc,IBAutoRetencion,
+					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,Schedule,
 					Note,NoteInv,SuppPayID,
@@ -270,10 +239,8 @@ Begin
 						GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),
-						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
+						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),SuppPayID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -308,7 +275,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudSuppliers]
+Create Or Alter Procedure [pur].[uspUpdCrudSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathSubAccounts varchar(100),@XmlPathAdmDocs varchar(100),
@@ -334,12 +301,8 @@ Begin
 					GciaComm=x.GciaComm,GciaIvaE=x.GciaIvaE,
 					GciaIvaM=x.GciaIvaM,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
-					GciaExcPer=x.GciaExcPer,
-					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
-					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
-					IngBExcPer=x.IngBExcPer,
-					Cai=x.Cai,CaiExp=x.CaiExp,BankID=x.BankID,
-					BankAccount=x.BankAccount,CBU=x.CBU,
+					GciaExcPer=x.GciaExcPer,IBAutoRetencion=x.IBAutoRetencion,
+					BankID=x.BankID,BankAccount=x.BankAccount,CBU=x.CBU,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
@@ -357,10 +320,8 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),
-						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
+						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),SuppPayID int,
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -397,7 +358,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdDocsSuppliers]
+Create Or Alter Procedure [pur].[uspUpdDocsSuppliers]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@UserLog varchar(20)
@@ -421,8 +382,7 @@ Begin
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
 					GciaExcPer=x.GciaExcPer,GciaIvaM=x.GciaIvaM,
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
-					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
-					IngBExcPer=x.IngBExcPer,
+					IBAutoRetencion=x.IBAutoRetencion,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
 					AddressFloor=x.AddressFloor,
@@ -439,10 +399,8 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),
-						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
+						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -468,16 +426,7 @@ End
 Return @Flag
 GO
 
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelCrudSuppliers]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActCrudSuppliers]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActCrudSuppliers]
-GO
-
-Create Procedure [pur].[uspDelCrudSuppliers] 
+Create Or Alter Procedure [pur].[uspDelCrudSuppliers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -509,7 +458,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspActCrudSuppliers] 
+Create Or Alter Procedure [pur].[uspActCrudSuppliers] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)

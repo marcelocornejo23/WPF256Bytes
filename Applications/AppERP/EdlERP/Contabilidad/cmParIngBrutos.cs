@@ -12,6 +12,9 @@ namespace EdlERP
         public int TaxID { get; set; }
         public decimal Tasa { get; set; }
         public decimal Coeficiente { get; set; }
+        public DateTime ExcIniDate { get; set; }
+        public DateTime ExcEndDate { get; set; }
+        public decimal ExcPercent { get; set; }
         public decimal IMin1Ret { get; set; }
         public decimal IMin2Ret { get; set; }
     }

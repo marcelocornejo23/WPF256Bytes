@@ -41,11 +41,7 @@ namespace EdlERP
         private decimal _gciaexcper;
         private string _ingbinsc;
         private int _ingbtypeid;
-        private DateTime _ingbexcini;
-        private DateTime _ingbexcend;
-        private decimal _ingbexcper;
-        private string _cai;
-        private DateTime _caiexp;
+        private bool? _ibautoretencion;
         private int _bankid;
         private string _bankaccount;
         private string _cbu;
@@ -189,31 +185,10 @@ namespace EdlERP
             get { return _ingbinsc; }
             set { _ingbinsc = value; RaisePropertyChanged("IngBInsc"); }
         }
-        public DateTime IngBExcIni
+        public bool? IBAutoRetencion
         {
-            get { return _ingbexcini; }
-            set { _ingbexcini = value; RaisePropertyChanged("IngBExcIni"); }
-        }
-        public DateTime IngBExcEnd
-        {
-            get { return _ingbexcend; }
-            set { _ingbexcend = value; RaisePropertyChanged("IngBExcEnd"); }
-        }
-        public decimal IngBExcPer
-        {
-            get { return _ingbexcper; }
-            set { _ingbexcper = value; RaisePropertyChanged("IngBExcPer"); }
-        }
-
-        public string Cai
-        {
-            get { return _cai; }
-            set { _cai = value; RaisePropertyChanged("Cai"); }
-        }
-        public DateTime CaiExp
-        {
-            get { return _caiexp; }
-            set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
+            get { return _ibautoretencion; }
+            set { _ibautoretencion = value; RaisePropertyChanged("IBAutoRetencion"); }
         }
         public int BankID
         {

@@ -552,7 +552,60 @@
                         Key="Factura de Credito:" valBinding="True" 
                         Style="{DynamicResource LblCheckBoxStyle}"/>                    
 
-                    <cc:ceDataGrid x:Name="dtgPercepcionesIB" Grid.Row="8" Margin="10,10,10,10" 
+                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="8" Margin="10,10,10,10" 
+                            CanUserAddRows="False" CanUserDeleteRows="False"
+                            Width="400" Height="80" cntIsRequired="False"
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding AdmDocName}" 
+                                Header="DOCUMENTACION" Width="278" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <cc:dgDatePickerColumn Header="VTO" Width="55">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Style="{DynamicResource TextBlockDueDateStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
+                                SelectedDate="{Binding Path=DueDate, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgDatePickerColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
+                                Header="INC" Width="30"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>                    
+                    
+                    <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="9" 
+                            Margin="10,10,10,10" cntIsRequired="False"
+                            Width="400" Height="80" 
+                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                        <DataGrid.Columns>
+                            <cc:dgTemplateColumn Header="OTROS IMPUESTOS - RETENCIONES" Width="323" IsReadOnly="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding TaxName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <erp:dgCboTaxesCust Style="{DynamicResource ComboBoxGridStyle}"  
+                                            SelectedValuePath="TaxID" cboParentName="TaxName"
+                                            SelectedValue="{Binding Path=TaxID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                            DisplayMemberPath="Name"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
+                            </cc:dgTemplateColumn>
+                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                   
+                                Header="ACT" Width="40"/>
+                        </DataGrid.Columns>
+                    </cc:ceDataGrid>
+
+                    <cc:ceDataGrid x:Name="dtgPercepcionesIB" Grid.Row="10" Margin="10,10,10,10" 
                             CanUserAddRows="False" CanUserDeleteRows="False"
                             Width="550" Height="80" cntIsRequired="False"
                             Style="{DynamicResource DataGridEditErrorStyle}">
@@ -613,60 +666,7 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgTemplateColumn>                            
-                        </DataGrid.Columns>
-                    </cc:ceDataGrid>
-
-                    <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="9" 
-                            Margin="10,10,10,10" cntIsRequired="False"
-                            Width="400" Height="80" 
-                            UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
-                            Style="{DynamicResource DataGridEditErrorStyle}">
-                        <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="OTROS IMPUESTOS - RETENCIONES" Width="323" IsReadOnly="False">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Text="{Binding TaxName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <erp:dgCboTaxesCust Style="{DynamicResource ComboBoxGridStyle}"  
-                                            SelectedValuePath="TaxID" cboParentName="TaxName"
-                                            SelectedValue="{Binding Path=TaxID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            DisplayMemberPath="Name"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"                   
-                                Header="ACT" Width="40"/>
-                        </DataGrid.Columns>
-                    </cc:ceDataGrid>
-
-                    <cc:ceDataGrid x:Name="dtgAdmDocs" Grid.Row="10" Margin="10,10,10,10" 
-                            CanUserAddRows="False" CanUserDeleteRows="False"
-                            Width="400" Height="80" cntIsRequired="False"
-                            Style="{DynamicResource DataGridEditErrorStyle}">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding AdmDocName}" 
-                                Header="DOCUMENTACION" Width="278" IsReadOnly="True"
-                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                            <cc:dgDatePickerColumn Header="VTO" Width="55">
-                                <DataGridTemplateColumn.CellTemplate>
-                                    <DataTemplate>
-                                        <TextBlock Style="{DynamicResource TextBlockDueDateStyle}"/>
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellTemplate>
-                                <DataGridTemplateColumn.CellEditingTemplate>
-                                    <DataTemplate>
-                                        <cc:dgDatePicker Style="{DynamicResource dgDatePickerStyle}"
-                                SelectedDate="{Binding Path=DueDate, Mode=TwoWay, 
-                                UpdateSourceTrigger=PropertyChanged, StringFormat=\{0:dd/MM/yyyy\}}" />
-                                    </DataTemplate>
-                                </DataGridTemplateColumn.CellEditingTemplate>
-                            </cc:dgDatePickerColumn>
-                            <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
-                                Header="INC" Width="30"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                 </Grid>

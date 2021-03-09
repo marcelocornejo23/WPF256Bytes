@@ -29,8 +29,7 @@ As
 		a.admdoc,a.taxname,a.cuit,a.ivaid,IvaName=isnull(d.Name,''),
 		a.gciainsc,a.gciainscid,a.gciacomm,
 		a.gciaivae,a.gciaivam,a.gciaexcini,a.gciaexcend,a.gciaexcper,
-		a.ingbtypeid,a.ingbinsc,a.ingbexcini,a.ingbexcend,a.ingbexcper,
-		a.cai,a.caiexp,a.bankid,a.bankaccount,a.cbu,
+		a.ingbtypeid,a.ingbinsc,a.bankid,a.bankaccount,a.cbu,
 		a.addressstreet,a.addressnumber,a.addressfloor,
 		a.addressnote,a.cityid,a.postalcode,
 		ProvinceID=isnull(b.ProvinceID,0),
@@ -38,7 +37,7 @@ As
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
-		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,
+		a.email,a.phone,a.fax,a.contact,a.schedule,a.note,a.IBAutoRetencion,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		Vacations=case when a.VacationsDateIni is not null and a.VacationsDateEnd is not null
 			and Convert(varchar(8),GetDate(),112)>=Convert(varchar(8),a.VacationsDateIni,112)

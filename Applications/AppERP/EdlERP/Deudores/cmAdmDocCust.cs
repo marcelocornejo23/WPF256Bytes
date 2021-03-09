@@ -76,6 +76,9 @@ namespace EdlERP
         private int _taxid;
         private string _taxname;
         private decimal _tasa;
+        private DateTime _excinidate;
+        private DateTime _excenddate;
+        private decimal _excpercent;
 
         #region Properties
         public string TaxName
@@ -87,6 +90,21 @@ namespace EdlERP
         {
             get { return _tasa; }
             set { _tasa = value; RaisePropertyChanged("Tasa"); }
+        }
+        public DateTime ExcIniDate
+        {
+            get { return _excinidate; }
+            set { _excinidate = value; RaisePropertyChanged("ExcIniDate"); }
+        }
+        public DateTime ExcEndDate
+        {
+            get { return _excenddate; }
+            set { _excenddate = value; RaisePropertyChanged("ExcEndDate"); }
+        }
+        public decimal ExcPercent
+        {
+            get { return _excpercent; }
+            set { _excpercent = value; RaisePropertyChanged("ExcPercent"); }
         }
         #endregion
 

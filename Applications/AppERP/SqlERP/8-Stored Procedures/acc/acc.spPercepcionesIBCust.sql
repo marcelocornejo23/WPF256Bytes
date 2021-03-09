@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspUpdCrudPercepcionesIBCust]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspUpdCrudPercepcionesIBCust]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[acc].[uspGetCrudPercepcionesIBCust]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [acc].[uspGetCrudPercepcionesIBCust]
-GO
-
-Create Procedure [acc].[uspGetCrudPercepcionesIBCust] 
+﻿Create Or Alter Procedure [acc].[uspGetCrudPercepcionesIBCust] 
 (
 		@EntityID int,@UserLog varchar(20)
 )
@@ -16,7 +8,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.TaxID,TaxName=a.Name,
-			CustomerID=isnull(b.CustomerID,0),Tasa=isnull(b.Tasa,0)
+			CustomerID=isnull(b.CustomerID,0),Tasa=isnull(b.Tasa,0),
+			b.ExcIniDate,b.ExcEndDate,ExcPercent=isnull(b.ExcPercent,0)
 			From [acc].[Taxes] a
 			Left Outer Join [acc].[PercepcionesIBCust] b On a.TaxID=b.TaxID
 				and b.CustomerID=@EntityID
@@ -33,7 +26,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [acc].[uspUpdCrudPercepcionesIBCust]
+Create Or Alter Procedure [acc].[uspUpdCrudPercepcionesIBCust]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -54,16 +47,23 @@ Begin
 						From OpenXml (@iDoc,@XmlPath,2) 
 						With (TaxID int)) 
 			Update [acc].[PercepcionesIBCust]
-				Set Tasa=x.Tasa,UpdUser=@UserLog,UpdDate=getdate()
+				Set Tasa=x.Tasa,ExcIniDate=x.ExcIniDate,
+					ExcEndDate=x.ExcEndDate,
+					ExcPercent=x.ExcPercent,
+					UpdUser=@UserLog,UpdDate=getdate()
 				From [acc].[PercepcionesIBCust] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (TaxID int,Tasa smallmoney) x
+					With (TaxID int,Tasa smallmoney,ExcIniDate date,
+						ExcEndDate date,ExcPercent smallmoney) x
 				Where a.CustomerID=@EntityID and a.TaxID=x.TaxID
 			Insert Into [acc].[PercepcionesIBCust]
-				(CustomerID,TaxID,Tasa,UpdUser)
-				Select @EntityID,x.TaxID,x.Tasa,@UserLog
+				(CustomerID,TaxID,Tasa,ExcIniDate,
+					ExcEndDate,ExcPercent,UpdUser)
+				Select @EntityID,x.TaxID,x.Tasa,x.ExcIniDate,
+					x.ExcEndDate,x.ExcPercent,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (TaxID int,Tasa smallmoney) x
+					With (TaxID int,Tasa smallmoney,ExcIniDate date,
+					ExcEndDate date,ExcPercent smallmoney) x
 					Left Outer Join [acc].[PercepcionesIBCust] y On 
 						@EntityID=y.CustomerID and x.TaxID=y.TaxID
 					Where y.CustomerID Is Null

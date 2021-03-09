@@ -85,12 +85,9 @@ namespace AppERP
                     objDoc.SupplierID = oSupplier.SupplierID;
                     objDoc.SuppPayID = oSupplier.SupplierID;
                     objDoc.Note = oSupplier.NoteInv;
-                    objDoc.Cai = oSupplier.Cai;
+                    objDoc.Cai = "";
                     objDoc.GciaIvaM = oSupplier.GciaIvaM;
-                    if (oSupplier.Cai != "")
-                        objDoc.CaiExp = oSupplier.CaiExp;
-                    else
-                        objDoc.CaiExp = new DateTime(2001, 01, 01);
+                    objDoc.CaiExp = new DateTime(2001, 01, 01);
                     objDoc.DocLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
                 }
                 else

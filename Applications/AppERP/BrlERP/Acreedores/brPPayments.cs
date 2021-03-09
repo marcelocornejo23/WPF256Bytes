@@ -122,6 +122,9 @@ namespace BrlERP.Acreedores
                     oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
                     oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
+                    oEntity.ExcIniDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcIniDate"]);
+                    oEntity.ExcEndDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcEndDate"]);
+                    oEntity.ExcPercent = Bdl256.fnHelper.ConvertToDecimal(dr["ExcPercemt"]);
                     oEntity.IMin1Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin1Ret"]);
                     oEntity.IMin2Ret = Bdl256.fnHelper.ConvertToDecimal(dr["IMin2Ret"]);
                     oEntities.Add(oEntity);
