@@ -29,7 +29,7 @@ As
 		ProvinceName=isnull(b.ProvinceName,''),
 		CityName=isnull(b.name,''),
 		CityPostalCode=isnull(b.PostalCode,''),
-		a.email,a.phone,a.fax,a.contact,a.note,a.IBAutoRetencion,
+		a.email,a.phone,a.fax,a.contact,a.note,a.GciaAutoRetencion,
 		a.upduser,a.upddate,a.creuser,a.credate,
 		a.NoteInv,a.SuppPayID,SuppPayName=isnull(c.Name,''),a.InvProd,
 		InvTypeID=isnull(z.InvTypeID,0),

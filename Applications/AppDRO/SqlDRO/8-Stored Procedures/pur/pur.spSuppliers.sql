@@ -64,56 +64,6 @@ End
 GO
 
 
-Create Or Alter Procedure [pur].[uspGetSuppliers]
-	(
-		@SearchText varchar(100),@SearchByID bit,
-		@UserLog varchar(20)
-	)
-As
---Exec pur.uspGetSuppliers '',0,'marcelo'
---Exec pur.uspGetSuppliers 'L',0,'marcelo'
---Exec pur.uspGetSuppliers '43',0,'marcelo'
---Exec pur.uspGetSuppliers '30583783519',0,'marcelo'
-Begin
-	Begin Try
-		Set @SearchByID=IsNumeric(@SearchText)
-		If @SearchByID=0
-			Select a.SupplierID,a.Name,b.provcode,
-				cityname=b.name,a.active,a.phone,a.cuit
-				From [pur].[Suppliers] a
-				Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-				Where a.Enabled=1 and (@SearchText='' 
-					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
-					and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-		Else
-			Begin
-				If Len(@SearchText)<6
-					Select a.SupplierID,a.Name,b.provcode,
-						cityname=b.name,a.active,a.phone,a.cuit
-						From [pur].[Suppliers] a
-						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-						Where Convert(int,@SearchText)=a.SupplierID
-							and a.Enabled=1
-							and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-				Else
-					Select a.SupplierID,a.Name,b.provcode,
-						cityname=b.name,a.active,a.phone,a.cuit
-						From [pur].[Suppliers] a
-						Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
-						Where (Len(@SearchText)=11 and a.Cuit=@SearchText)
-							and a.Enabled=1
-							and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-			End
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-
-End	
-GO
-
 Create Or Alter Procedure [pur].[uspRepSuppliersGen]
 (
 	@Filter int,
@@ -134,7 +84,7 @@ Begin
 			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
 			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
 			a.GciaInsc,a.GciaInscID,GciaInscName=isnull(h.Name,''),
-			a.GciaComm,a.GciaIvaE,a.GciaIvaM,a.IBAutoRetencion,
+			a.GciaComm,a.GciaIvaE,a.GciaIvaM,a.GciaAutoRetencion,
 			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
 			a.InvProd,a.InvTypeID,
 			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
@@ -182,7 +132,7 @@ Begin
 		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
-			gciainsc,gciainscid,gciacomm,gciaivae,ibautoretencion,
+			gciainsc,gciainscid,gciacomm,gciaivae,gciaautoretencion,
 			gciaexcini,gciaexcend,gciaexcper,gciaivam,
 			ingbtypeid,ingbinsc,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
@@ -229,7 +179,7 @@ Begin
 					GciaInsc,GciaInscID,GciaComm,
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,IBAutoRetencion,
+					IngBTypeID,IngBInsc,GciaAutoRetencion,
 					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,
@@ -238,7 +188,7 @@ Begin
 					GciaInsc,GciaInscID,GciaComm,
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,IBAutoRetencion,
+					IngBTypeID,IngBInsc,GciaAutoRetencion,
 					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,
@@ -249,7 +199,7 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						IngBTypeID tinyint,IngBInsc char(10),GciaAutoRetencion bit,
 						BankID int,BankAccount char(16),CBU char(22),SuppPayID int,
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
@@ -315,7 +265,7 @@ Begin
 					GciaComm=x.GciaComm,
 					GciaIvaE=x.GciaIvaE,GciaIvaM=x.GciaIvaM,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
-					GciaExcPer=x.GciaExcPer,IBAutoRetencion=x.IBAutoRetencion,
+					GciaExcPer=x.GciaExcPer,GciaAutoRetencion=x.GciaAutoRetencion,
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
 					BankID=x.BankID,BankAccount=x.BankAccount,CBU=x.CBU,
 					AddressStreet=x.AddressStreet,
@@ -333,7 +283,7 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						IngBTypeID tinyint,IngBInsc char(10),GciaAutoRetencion bit,
 						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
@@ -396,7 +346,7 @@ Begin
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
 					GciaExcPer=x.GciaExcPer,GciaIvaM=x.GciaIvaM,
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
-					IBAutoRetencion=x.IBAutoRetencion,
+					GciaAutoRetencion=x.GciaAutoRetencion,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
 					AddressFloor=x.AddressFloor,
@@ -412,7 +362,7 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						IngBTypeID tinyint,IngBInsc char(10),GciaAutoRetencion bit,
 						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
@@ -438,6 +388,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 

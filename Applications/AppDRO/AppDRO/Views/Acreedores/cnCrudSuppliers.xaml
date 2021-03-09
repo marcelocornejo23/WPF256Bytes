@@ -498,13 +498,6 @@
                         cntMargin="195,0,10,0" valBinding="true" 
                         Style="{DynamicResource accIngBTypeStyle}"/>
 
-                    <cc:ccLblCheckBox Grid.Row="4" x:Name="IBAutoRetencion" 
-                        HorizontalAlignment="Left" lblWidth="145"
-                        Key="Ret.Ing.Brutos AutoRetencion:"
-                        valBinding="True" cntMargin="100,0,0,0"
-                        Style="{DynamicResource wpfActiveStyle}"/>
-
-
                     <cc:ccLblTextBox Grid.Row="5" x:Name="GciaInsc" 
                         cntTabOrder="6" valBinding="True"     
                         Style="{DynamicResource accGciaInscStyle}"/>
@@ -539,17 +532,10 @@
                         Key="Porcentaje:" valBinding="true"
                         cntMargin="285,0,0,0"   
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-
-                    <cc:ccLblTextBox Grid.Row="11" x:Name="Cai" 
-                        cntTabOrder="8" valBinding="True"     
-                        Style="{DynamicResource accCaiStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="11" x:Name="CaiExp" 
-                        cntMargin="200,0,10,0"
-                        lblWidth="30"
-                        Key="Vto:" 
-                        cntTabOrder="9"
-                        valBinding="True"         
-                        Style="{DynamicResource wpfDateStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="7" x:Name="GciaAutoRetencion" 
+                        Key="AutoRetencion:" lblWidth="90"
+                        valBinding="True" cntMargin="425,0,0,0"
+                        Style="{DynamicResource wpfActiveStyle}"/>                    
 
                     <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="12" Margin="10,10,10,10" 
                         Width="400" Height="80" cntIsRequired="False"
