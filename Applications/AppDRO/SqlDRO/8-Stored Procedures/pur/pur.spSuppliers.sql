@@ -63,62 +63,6 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [pur].[uspRepSuppliersGen]
-(
-	@Filter int,
-	@InvTypeID tinyint,@GroupID tinyint,
-	@SuppTypeID tinyint,
-	@ProvinceID tinyint,@CityID int,
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select a.SupplierID,a.Name,a.Active,a.AdmDoc,a.TaxName,
-			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
-			a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.NoteInv,
-			a.SuppTypeID,SuppTypeName=isnull(b.Name,''),a.PostalCode,
-			a.CityID,a.CityName,a.CityPostalCode,
-			a.ProvCode,a.ProvinceName,
-			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
-			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
-			a.GciaInsc,a.GciaInscID,GciaInscName=isnull(h.Name,''),
-			a.GciaComm,a.GciaIvaE,a.GciaIvaM,
-			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
-			a.IngBExcIni,a.IngBExcEnd,a.IngBExcPer,			
-			a.InvProd,a.InvTypeID,
-			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
-			a.DaysDue,a.DiscDue,a.DaysFin,a.DiscFin,
-			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
-			a.GciaTypeID,a.GciaTypeName,a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName,
-			a.Discount3,a.Discount4
-			From [pur].[vSuppliers] a
-			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
-			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
-			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
-			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
-			Left Outer Join [pur].[InvTypes] y On a.InvTypeID=y.InvTypeID
-			Where case when @Filter=0 and a.Active=1 then 1
-				when @Filter=1 and a.Active=0 then 1
-				when @Filter=2 then 1 else 0 end=1
-				and (@InvTypeID=0 or a.SupplierID In 
-					(Select EntityID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
-					 or (@InvTypeID=100 and y.Name Is Null))
-				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
-				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
-				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
-				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
-				and a.Enabled=1
-				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
 
 Create Or Alter Procedure [pur].[uspGetSuppliers]
 	(
@@ -170,6 +114,61 @@ Begin
 End	
 GO
 
+Create Or Alter Procedure [pur].[uspRepSuppliersGen]
+(
+	@Filter int,
+	@InvTypeID tinyint,@GroupID tinyint,
+	@SuppTypeID tinyint,
+	@ProvinceID tinyint,@CityID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.SupplierID,a.Name,a.Active,a.AdmDoc,a.TaxName,
+			a.AddressStreet,a.AddressNumber,a.AddressNumber,a.AddressFloor,a.AddressNote,
+			a.Email,a.Phone,a.Fax,a.Contact,a.Note,a.NoteInv,
+			a.SuppTypeID,SuppTypeName=isnull(b.Name,''),a.PostalCode,
+			a.CityID,a.CityName,a.CityPostalCode,
+			a.ProvCode,a.ProvinceName,
+			a.IvaID,IvaName=isnull(e.Name,''),a.Cuit,
+			a.IngBInsc,a.IngBTypeID,IngBTypeName=isnull(f.Name,''),
+			a.GciaInsc,a.GciaInscID,GciaInscName=isnull(h.Name,''),
+			a.GciaComm,a.GciaIvaE,a.GciaIvaM,a.IBAutoRetencion,
+			a.GciaExcIni,a.GciaExcEnd,a.GciaExcPer,
+			a.InvProd,a.InvTypeID,
+			a.PayTypeID,a.PayTypeName,a.PayMethID,a.PayMethName,a.DaysVal,
+			a.DaysDue,a.DiscDue,a.DaysFin,a.DiscFin,
+			a.Discount1,a.Discount2,a.DiscountG,a.FDiscount,
+			a.GciaTypeID,a.GciaTypeName,a.AccDeuID,a.AccDeuName,a.AccAcrID,a.AccAcrName,
+			a.Discount3,a.Discount4
+			From [pur].[vSuppliers] a
+			Left Outer Join [pur].[SupplierTypes] b On a.SuppTypeID=b.SuppTypeID
+			Left Outer Join [acc].[Iva] e On a.IvaID=e.IvaID
+			Left Outer Join [acc].[IngBrutosTypes] f On a.IngBTypeID=f.IngBTypeID
+			Left Outer Join [acc].[GciasInscTypes] h On a.GciaInscID=h.GciaInscID
+			Left Outer Join [pur].[InvTypes] y On a.InvTypeID=y.InvTypeID
+			Where case when @Filter=0 and a.Active=1 then 1
+				when @Filter=1 and a.Active=0 then 1
+				when @Filter=2 then 1 else 0 end=1
+				and (@InvTypeID=0 or a.SupplierID In 
+					(Select EntityID From [pur].[vInvTypesEnt] Where InvTypeID=@InvTypeID)
+					 or (@InvTypeID=100 and y.Name Is Null))
+				and (@SuppTypeID=0 or @SuppTypeID=a.SuppTypeID or (@SuppTypeID=100 and b.Name Is Null))
+				and (@CityID=0 or @CityID=a.CityID or (@CityID=100000 and a.CityName=''))
+				and (@ProvinceID=0 or @ProvinceID=a.ProvinceID or (@ProvinceID=100 and a.ProvinceName=''))
+				and (@GroupID=0 or a.SupplierID In (Select SupplierID From [pur].[ufnGetSupplierGroups](@GroupID)))
+				and a.Enabled=1
+				and a.SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions](@UserLog))
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
 Create Or Alter Procedure [pur].[uspGetCrudSuppliers] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
@@ -183,10 +182,9 @@ Begin
 		Declare @Filter varchar(200)=' and SupplierID Not In (Select SupplierID From [pur].[ufnGetUserSuppRestrictions]('''+@UserLog+'''))'
 		Set @Source='[pur].[vSuppliers]'
 		Set @Columns='SupplierID,name,active,enabled,admdoc,supptypeid,taxname,cuit,ivaid,
-			gciainsc,gciainscid,gciacomm,gciaivae,
+			gciainsc,gciainscid,gciacomm,gciaivae,ibautoretencion,
 			gciaexcini,gciaexcend,gciaexcper,gciaivam,
-			ingbtypeid,ingbinsc,ingbexcini,ingbexcend,ingbexcper,
-			accdeuid,accacrid,cai,caiexp,bankid,bankaccount,cbu,email,phone,fax,contact,
+			ingbtypeid,ingbinsc,bankid,bankaccount,cbu,email,phone,fax,contact,
 			addressstreet,addressnumber,addressfloor,addressnote,postalcode,
 			cityid,cityname,citypostalcode,provcode,provincename,
 			note,upduser,upddate,creuser,credate,noteinv,supppayid,supppayname,
@@ -231,9 +229,8 @@ Begin
 					GciaInsc,GciaInscID,GciaComm,
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,
-					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
+					IngBTypeID,IngBInsc,IBAutoRetencion,
+					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,
 					Note,NoteInv,SuppPayID,InvProd,CreUser)
@@ -241,9 +238,8 @@ Begin
 					GciaInsc,GciaInscID,GciaComm,
 					GciaIvaE,GciaIvaM,
 					GciaExcIni,GciaExcEnd,GciaExcPer,
-					IngBTypeID,IngBInsc,
-					IngBExcIni,IngBExcEnd,IngBExcPer,
-					Cai,CaiExp,BankID,BankAccount,CBU,AddressStreet,
+					IngBTypeID,IngBInsc,IBAutoRetencion,
+					BankID,BankAccount,CBU,AddressStreet,
 					AddressNumber,AddressFloor,AddressNote,CityID,
 					PostalCode,Email,Phone,Fax,Contact,
 					Note,NoteInv,SuppPayID,InvProd,@UserLog
@@ -253,10 +249,8 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),
-						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),SuppPayID int,
+						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						BankID int,BankAccount char(16),CBU char(22),SuppPayID int,
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -321,12 +315,9 @@ Begin
 					GciaComm=x.GciaComm,
 					GciaIvaE=x.GciaIvaE,GciaIvaM=x.GciaIvaM,
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
-					GciaExcPer=x.GciaExcPer,
+					GciaExcPer=x.GciaExcPer,IBAutoRetencion=x.IBAutoRetencion,
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
-					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
-					IngBExcPer=x.IngBExcPer,
-					Cai=x.Cai,CaiExp=x.CaiExp,BankID=x.BankID,
-					BankAccount=x.BankAccount,CBU=x.CBU,
+					BankID=x.BankID,BankAccount=x.BankAccount,CBU=x.CBU,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,SuppPayID=x.SuppPayID,
 					AddressFloor=x.AddressFloor,NoteInv=x.NoteInv,
@@ -342,11 +333,8 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),
-						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						AccDeuID char(7),AccAcrID char(7),
-						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
+						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -408,8 +396,7 @@ Begin
 					GciaExcIni=x.GciaExcIni,GciaExcEnd=x.GciaExcEnd,
 					GciaExcPer=x.GciaExcPer,GciaIvaM=x.GciaIvaM,
 					IngBTypeID=x.IngBTypeID,IngBInsc=x.IngBInsc,
-					IngBExcIni=x.IngBExcIni,IngBExcEnd=x.IngBExcEnd,
-					IngBExcPer=x.IngBExcPer,
+					IBAutoRetencion=x.IBAutoRetencion,
 					AddressStreet=x.AddressStreet,
 					AddressNumber=x.AddressNumber,Phone=x.Phone,
 					AddressFloor=x.AddressFloor,
@@ -425,10 +412,8 @@ Begin
 						GciaInsc char(10),GciaInscID tinyint,GciaComm smallmoney,
 						GciaIvaE smallmoney,GciaIvaM smallmoney,
 						GciaExcIni date,GciaExcEnd date,GciaExcPer smallmoney,
-						IngBTypeID tinyint,IngBInsc char(10),
-						IngBExcIni date,IngBExcEnd date,IngBExcPer smallmoney,
-						Cai char(14),CaiExp smalldatetime,BankID int,
-						BankAccount char(16),CBU char(22),
+						IngBTypeID tinyint,IngBInsc char(10),IBAutoRetencion bit,
+						BankID int,BankAccount char(16),CBU char(22),
 						AddressStreet varchar(80),
 						AddressNumber varchar(10),NoteInv varchar(250),
 						AddressFloor tinyint,Note varchar(250),
@@ -453,6 +438,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 Create Or Alter Procedure [pur].[uspDelCrudSuppliers] 

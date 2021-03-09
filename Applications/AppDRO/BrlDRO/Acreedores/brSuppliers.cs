@@ -182,11 +182,7 @@ namespace BrlDRO
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
-                    oEntity.IngBExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcIni"]);
-                    oEntity.IngBExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcEnd"]);
-                    oEntity.IngBExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["IngBExcPer"]);
-                    oEntity.Cai = dr["Cai"].ToString().Trim();
-                    oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                    oEntity.IBAutoRetencion = Bdl256.fnHelper.ConvertToBoolean(dr["IBAutoRetencion"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
                     oEntity.CBU = dr["CBU"].ToString().Trim();
@@ -367,6 +363,9 @@ namespace BrlDRO
                     oEntity.TaxName = dr["TaxName"].ToString().Trim();
                     oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
                     oEntity.Coeficiente = Bdl256.fnHelper.ConvertToDecimal(dr["Coeficiente"]);
+                    oEntity.ExcIniDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcIniDate"]);
+                    oEntity.ExcEndDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcEndDate"]);
+                    oEntity.ExcPercent = Bdl256.fnHelper.ConvertToDecimal(dr["ExcPercent"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.TaxName));
@@ -615,11 +614,7 @@ namespace BrlDRO
                     oEntity.GciaExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["GciaExcPer"]);
                     oEntity.IngBTypeID = Bdl256.fnHelper.ConvertToInt32(dr["IngBTypeID"]);
                     oEntity.IngBInsc = dr["IngBInsc"].ToString().Trim();
-                    oEntity.IngBExcIni = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcIni"]);
-                    oEntity.IngBExcEnd = Bdl256.fnHelper.ConvertToDateTime(dr["IngBExcEnd"]);
-                    oEntity.IngBExcPer = Bdl256.fnHelper.ConvertToDecimal(dr["IngBExcPer"]);
-                    oEntity.Cai = dr["Cai"].ToString().Trim();
-                    oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                    oEntity.IBAutoRetencion = Bdl256.fnHelper.ConvertToBoolean(dr["IBAutoRetencion"]);
                     oEntity.BankID = Bdl256.fnHelper.ConvertToInt32(dr["BankID"]);
                     oEntity.BankAccount = dr["BankAccount"].ToString().Trim();
                     oEntity.CBU = dr["CBU"].ToString().Trim();
