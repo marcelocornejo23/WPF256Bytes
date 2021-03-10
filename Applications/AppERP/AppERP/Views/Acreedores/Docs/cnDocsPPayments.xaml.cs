@@ -662,7 +662,8 @@ namespace AppERP
                         item.PagoActual,
                         item.SujetoRetencion,
                         item.RetencionesAplicadas,
-                        item.Retencion);
+                        item.Retencion,
+                        item.AutoRetencion);
                 }
                 DataSet dsSource = new DataSet();
                 dsSource.Tables.Add(dtParent);

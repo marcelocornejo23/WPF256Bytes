@@ -139,7 +139,7 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 
-			Update [acc].[RetPasGanacias]
+			Update [acc].[RetPasGanancias]
 				Set StdID='A'
 				From [acc].[RetPasGanancias] y,
 				(Select a.DocID,a.DocPto,a.DocNum
