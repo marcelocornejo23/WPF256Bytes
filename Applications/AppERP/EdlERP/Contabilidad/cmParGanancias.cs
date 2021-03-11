@@ -125,7 +125,7 @@ namespace EdlERP
                 return Edl256.Helper.StrZero(PayPto, 4) + Edl256.Helper.StrZero(PayNum, 8);
             }
         }
-
+        public int TaxID { get; set; }
         public string Comprobante { get; set; }
         public int DocID { get; set; }
         public DateTime DocDate { get; set; }

@@ -49,7 +49,32 @@ namespace AppERP
         #region dtgDetail_DataGridCellValue
         private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)this.DataContext;
+            EdlERP.Acreedores.cmDocPayments obj = (EdlERP.Acreedores.cmDocPayments)this.DataContext;
+            if ((bool)obj.RetManual)
+            {
+                foreach (EdlERP.Finanzas.dgTaxesBook item in obj.TaxesBook.Where(x => x.TaxTypeID == obj.TaxTypeIngBID))
+                {
+                    foreach (EdlERP.cmRetPasIngBrutos iter in obj.RetIngBrutos)
+                    {
+                        if (item.TaxID == iter.TaxID)
+                        {
+                            iter.AmountRet = item.AmountTax;
+                            break;
+                        }
+                    }
+                }
+                foreach (EdlERP.Finanzas.dgTaxesBook item in obj.TaxesBook.Where(x => x.TaxTypeID == obj.TaxTypeGciaID))
+                {
+                    foreach (EdlERP.cmRetPasGanancias iter in obj.RetGanancias)
+                    {
+                        if (item.TaxTypeID == obj.TaxTypeGciaID)
+                        {
+                            iter.AmountRet = item.AmountTax;
+                            break;
+                        }
+                    }
+                }
+            }
             obj.TaxesBookRaise();
         }
         #endregion
