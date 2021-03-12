@@ -31,6 +31,7 @@ namespace AppERP
             def.Active = true;
             _oDefContext = def;
             EdlERP.cmCrudCustomer ndf = new EdlERP.cmCrudCustomer();
+            Edl256.InpcHelper.ResetProperties(ndf);
             ndf.Active = true;
             ndf.OwnChecks = true;
             _oNewContext = ndf;
