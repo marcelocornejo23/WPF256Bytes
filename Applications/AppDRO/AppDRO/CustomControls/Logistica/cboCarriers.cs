@@ -184,9 +184,11 @@ namespace AppDRO
                 oEntity.CityID = EntityID == 0 ? 0 : Convert.ToInt32(val._oItems[Index].ValStr5.ToString());
                 oEntity.CityName = EntityID == 0 ? "" : val._oItems[Index].ValStr6.ToString();
                 oEntity.ProvCode = EntityID == 0 ? "" : val._oItems[Index].ValStr7.ToString();
-                oEntity.OwnCarrier = EntityID == 0 ? false : val._oItems[Index].ValStr8.ToString() == "X" ? true : false;
-                oEntity.DirDispatch = EntityID == 0 ? false : val._oItems[Index].ValStr9.ToString() == "X" ? true : false;
-                oEntity.PickupRequest = EntityID == 0 ? false : val._oItems[Index].ValLog0;
+                //oEntity.OwnCarrier = EntityID == 0 ? false : val._oItems[Index].ValStr8.ToString() == "X" ? true : false;
+                //oEntity.DirDispatch = EntityID == 0 ? false : val._oItems[Index].ValStr9.ToString() == "X" ? true : false;
+                oEntity.OwnCarrier = EntityID == 0 ? false : val._oItems[Index].ValLog0;
+                oEntity.DirDispatch = EntityID == 0 ? false : val._oItems[Index].ValLog1;
+                oEntity.PickupRequest = EntityID == 0 ? false : val._oItems[Index].ValLog2;
             }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
@@ -219,9 +221,11 @@ namespace AppDRO
                                 ValStr5 = oEntity.CityID.ToString(),
                                 ValStr6 = oEntity.CityName,
                                 ValStr7 = oEntity.ProvCode,
-                                ValStr8 = oEntity.OwnCarrier ? "X" : "",
-                                ValStr9 = oEntity.DirDispatch ? "X" : "",
-                                ValLog0 = oEntity.PickupRequest,
+                                //ValStr8 = oEntity.OwnCarrier ? "X" : "",
+                                //ValStr9 = oEntity.DirDispatch ? "X" : "",
+                                ValLog0 = oEntity.OwnCarrier,
+                                ValLog1 = oEntity.DirDispatch,
+                                ValLog2 = oEntity.PickupRequest,
                                 Flag = oEntity.Flag.ToString(),
                             });
                         }

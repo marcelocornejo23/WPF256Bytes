@@ -485,7 +485,7 @@ namespace Wpf256
                                             ColumnValue = ColumnValue + "," + BaseHelper.StrZero(0, Precision);
                                         int partent = Convert.ToInt32(ColumnValue.Substring(0, ColumnValue.IndexOf(",")));
                                         int partdec = Convert.ToInt32(ColumnValue.Substring(ColumnValue.IndexOf(",") + 1, Precision));
-                                        string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - (DecimalSeparator.Length - 1)) :
+                                        string partEnt = partent < 0 ? "-" + BaseHelper.StrZero(partent * -1, MaxLength - Precision - DecimalSeparator.Length - 1) :
                                             BaseHelper.StrZero(partent, MaxLength - Precision - DecimalSeparator.Length);
                                         string partDec = BaseHelper.StrZero(partdec, Precision);
                                         ColumnValue = partEnt + DecimalSeparator + partDec;

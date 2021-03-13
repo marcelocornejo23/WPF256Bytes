@@ -61,6 +61,17 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        public ccBtnPanelGrid()
+        {
+            IsEnabledChanged += OnIsEnabledChanged;
+        }
+
+        private void OnIsEnabledChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (!IsEnabled & !HasUpperCase)
+                Click();
+        }
+
         public override void OnApplyTemplate()
         {
             Grid grd = this.Template.FindName("grd", this) as Grid;
@@ -76,6 +87,10 @@ namespace Wpf256.CustomControls
         #region btnClick
         private void btnClick(object sender, RoutedEventArgs e)
         {
+            Click();
+        }
+        private void Click()
+        {
             var ucPanel = (UserControl)FindName("ucPanel");
             if (ucPanel != null)
             {
@@ -86,12 +101,12 @@ namespace Wpf256.CustomControls
                     string result = uc.ShowHide(cntPanelType);
                     HasUpperCase = !result.ToLower().Equals(result);
                     Grid grd = this.Template.FindName("grd", this) as Grid;
-                    grd.Background = HasUpperCase? Brushes.Gray : Brushes.Red;
+                    grd.Background = HasUpperCase ? Brushes.Gray : Brushes.Red;
                     bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
                     lbl.Text = HasUpperCase ? cntLblTitle1 : cntLblTitle2;
                     bcButton btn = this.Template.FindName("btn", this) as bcButton;
                     btn.ToolTip = HasUpperCase ? cntLblTitle2 : cntLblTitle1;
-                    btn.Tag=HasUpperCase? "black" : "white";
+                    btn.Tag = HasUpperCase ? "black" : "white";
                     RaiseEvent(new RoutedEventArgs(BtnClickEvent));
                 }
             }

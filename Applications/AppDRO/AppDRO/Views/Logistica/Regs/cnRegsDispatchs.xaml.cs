@@ -382,7 +382,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgReEnPackages
+        #region btnPanel
         private void btnPanel_Click(object sender, RoutedEventArgs e)
         {
             if (btnPanel.HasUpperCase & dtgPackagesBoxCod.Items.Count > 0)

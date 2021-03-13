@@ -562,7 +562,7 @@ namespace EdlDRO
     #region dgPackCod
     public class dgPackCod : Edl256.dgRowCrud
     {
-        private string _packcode;
+        private string _packcode="";
         private string _agentname;
         private int _shipid;
 

@@ -35,6 +35,7 @@ namespace AppDRO
             InitializeComponent();
             objReg = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
             dtgProdOrders.ItemsSource = objReg.ProdOrders;
+            dtgProducts.ItemsSource = objReg.Products;
         }
 
         #region OnLoaded
@@ -65,7 +66,7 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                dtgProducts.ItemsSource = "";
+                //dtgProducts.ItemsSource = "";
             }
             catch (Exception exCmd)
             {
@@ -89,7 +90,7 @@ namespace AppDRO
                     }
                 }
                 
-                dtgProducts.ItemsSource = "";
+                //dtgProducts.ItemsSource = "";
                 BeginWorkOrder();
             }
             catch (Exception exCmd)
@@ -205,7 +206,7 @@ namespace AppDRO
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                 ucr.btnEnabled(true, true);
             }
-            dtgProducts.ItemsSource = objReg.Products;
+            //dtgProducts.ItemsSource = objReg.Products;
             dtgProducts.IsReadOnly = false;
             dtgProducts.SelectedIndex = 0;
             DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, 0, 0);
