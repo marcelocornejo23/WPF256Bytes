@@ -358,6 +358,7 @@ namespace EdlDRO.Compras
     #region dgProdOrdDev
     public class dgProdOrdDev : Edl256.dgRow
     {
+        public int WarehID = 11;
         private int _qtyord;
         private int _qtydes;
 
@@ -630,6 +631,17 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("LabelPack");
                 RaisePropertyChanged("Label");
                 RaisePropertyChanged("TraceGS1");
+            }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
         #endregion

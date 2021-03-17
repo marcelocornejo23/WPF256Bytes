@@ -56,7 +56,7 @@ namespace AppDRO
                     if (obj != null)
                     {
                         string UniqueID = obj.ProdReEnt[obj.ProdReEnt.Count - 1].UniqueID.ToString();
-                        dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO ESTA SOLICITADO EN ESTE DESPACHO";
+                        dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO ESTA SOLICITADO EN ESTE REGISTRO";
                         for (int i = 0; i < obj.ProdOrders.Count; i++)
                         {
                             if (UniqueID == obj.ProdOrders[i].UniqueID)
@@ -71,19 +71,10 @@ namespace AppDRO
                             {
                                 if (UniqueID == obj.Products[i].UniqueID)
                                 {
-                                    string ProductName = obj.Products[i].ProductName;
+                                    int Quantity = obj.Products[i].Quantity;
                                     obj.Products.RemoveAt(i);
-                                    for (int j = 0; j < obj.Products.Count; j++)
-                                    {
-                                        if (UniqueID == obj.Products[j].UniqueID)
-                                        {
-                                            //obj.PackagesDetail[j].BoxDes -= 1;
-                                            //obj.UpdateSum();
-                                            break;
-                                        }
-                                    }
                                     dtgProductsReEnt.ValidErrorMsg = "";
-                                    obj.ProdReEnt[obj.ProdReEnt.Count - 1].ProductName = ProductName;
+                                    obj.ProdReEnt[obj.ProdReEnt.Count - 1].Quantity = Quantity;
                                     obj.ProdReEnt[obj.ProdReEnt.Count - 1].IsLocked = true;
                                     break;
                                 }

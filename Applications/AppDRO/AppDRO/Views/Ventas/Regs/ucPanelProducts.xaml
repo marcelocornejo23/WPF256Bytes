@@ -23,8 +23,7 @@
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <dro:dgCboProductsSer x:Name="cbo" 
-                                Style="{DynamicResource prodgProductSerStyle}"
-                                RaiseValueChanged="ProductID_RaiseValueChanged"/>
+                                Style="{DynamicResource prodgProductSerStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
@@ -40,7 +39,7 @@
                 <DataGridTextColumn Binding="{Binding WarehName}"
                     Header="DEPOSITO" Width="70" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
-                <cc:dgTemplateColumn Header="CANT" Width="50" IsReadOnly="False">
+                <cc:dgTemplateColumn Header="CANT" Width="50" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
