@@ -26,167 +26,77 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            //Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
-            //if (cnChild != null)
-            //{
-            //        if (cnChild.FormID.Contains("Dispatch"))
-            //        {
-            //            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)cnChild._oEntContext;
-            //            if (obj != null)
-            //                dtgPackagesReEnt.ItemsSource = obj.PackagesReEnt;
-            //        }
-            //        else
-            //        {
-            //            EdlDRO.cmReEntries obj = (EdlDRO.cmReEntries)cnChild._oEntContext;
-            //            if (obj != null)
-            //                dtgPackagesReEnt.ItemsSource = obj.PackagesReEnt;
-            //        }
-            //}
+            Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
+            if (cnChild != null)
+            {
+                if (cnChild.FormID.Contains("Devolution"))
+                {
+                    EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)cnChild._oEntContext;
+                    if (obj != null)
+                        dtgProductsReEnt.ItemsSource = obj.ProdReEnt;
+                }
+                else
+                {
+
+                }
+            }
         }
         #endregion
 
-        #region dtgProducts
-        private void dtgProducts_DataGridCellValue(object sender, RoutedEventArgs e)
+        #region dtgProductsReEnt
+        private void dtgProductsReEnt_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             Wpf256.cnChildForm cnChild = Wpf256.ControlsHelper.FindParentcnChildForm(this);
-            //if (cnChild != null)
-            //{
-            //    if (cnChild.FormID.Contains("PreDispatch"))
-            //    {
-            //        EdlDRO.cmXPXrXeDispatch obj = (EdlDRO.cmXPXrXeDispatch)cnChild._oEntContext;
-            //        #region Packages
-            //        if (obj != null)
-            //        {
-            //            string PackCode = obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].PackCode.ToString();
-            //            dtgPackagesReEnt.ValidErrorMsg = "EL ENVIO " + PackCode.Substring(0, 10) + " NO ESTA SOLICITADO EN ESTE DESPACHO";
-            //            int PackID = Convert.ToInt32(PackCode.Substring(1, 9));
-            //            for (int i = 0; i < obj.PackagesDetail.Count; i++)
-            //            {
-            //                if (PackID == obj.PackagesDetail[i].PackID)
-            //                {
-            //                    dtgPackagesReEnt.ValidErrorMsg = "";
-            //                }
-            //            }
-            //            if (dtgPackagesReEnt.ValidErrorMsg == "")
-            //            {
-            //                dtgPackagesReEnt.ValidErrorMsg = "ESTE ENVIO " + PackCode + " NO HA SIDO INGRESADO";
-            //                for (int i = 0; i < obj.PackagesBoxCod.Count; i++)
-            //                {
-            //                    if (PackCode == obj.PackagesBoxCod[i].PackCode.ToString())
-            //                    {
-            //                        string AgentName = obj.PackagesBoxCod[i].AgentName;
-            //                        obj.PackagesBoxCod.RemoveAt(i);
-            //                        for (int j = 0; j < obj.PackagesDetail.Count; j++)
-            //                        {
-            //                            if (PackID == obj.PackagesDetail[j].PackID)
-            //                            {
-            //                                obj.PackagesDetail[j].BoxDes -= 1;
-            //                                obj.UpdateSum();
-            //                                break;
-            //                            }
-            //                        }
-            //                        dtgPackagesReEnt.ValidErrorMsg = "";
-            //                        obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].AgentName = AgentName;
-            //                        obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].IsLocked = true;
-            //                        break;
-            //                    }
-            //                }
-            //            }
-            //        }
-            //        #endregion
-            //    }
-            //    else
-            //    {
-            //        if (cnChild.FormID.Contains("Dispatch"))
-            //        {
-            //            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)cnChild._oEntContext;
-            //            #region Packages
-            //            if (obj != null)
-            //            {
-            //                string PackCode = obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].PackCode.ToString();
-            //                dtgPackagesReEnt.ValidErrorMsg = "EL ENVIO " + PackCode.Substring(0, 10) + " NO ESTA SOLICITADO EN ESTE DESPACHO";
-            //                int PackID = Convert.ToInt32(PackCode.Substring(1, 9));
-            //                for (int i = 0; i < obj.PackagesDetail.Count; i++)
-            //                {
-            //                    if (PackID == obj.PackagesDetail[i].PackID)
-            //                    {
-            //                        dtgPackagesReEnt.ValidErrorMsg = "";
-            //                    }
-            //                }
-            //                if (dtgPackagesReEnt.ValidErrorMsg == "")
-            //                {
-            //                    dtgPackagesReEnt.ValidErrorMsg = "ESTE ENVIO " + PackCode + " NO HA SIDO INGRESADO";
-            //                    for (int i = 0; i < obj.PackagesBoxCod.Count; i++)
-            //                    {
-            //                        if (PackCode == obj.PackagesBoxCod[i].PackCode.ToString())
-            //                        {
-            //                            string AgentName = obj.PackagesBoxCod[i].AgentName;
-            //                            obj.PackagesBoxCod.RemoveAt(i);
-            //                            for (int j = 0; j < obj.PackagesDetail.Count; j++)
-            //                            {
-            //                                if (PackID == obj.PackagesDetail[j].PackID)
-            //                                {
-            //                                    obj.PackagesDetail[j].BoxDes -= 1;
-            //                                    obj.UpdateSum();
-            //                                    break;
-            //                                }
-            //                            }
-            //                            dtgPackagesReEnt.ValidErrorMsg = "";
-            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].AgentName = AgentName;
-            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].IsLocked = true;
-            //                            break;
-            //                        }
-            //                    }
-            //                }
-            //            }
-            //            #endregion
-            //        }
-            //        else
-            //        {
-            //            EdlDRO.cmReEntries obj = (EdlDRO.cmReEntries)cnChild._oEntContext;
-            //            #region Packages
-            //            if (obj != null)
-            //            {
-            //                string PackCode = obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].PackCode.ToString();
-            //                dtgPackagesReEnt.ValidErrorMsg = "EL ENVIO " + PackCode.Substring(0, 10) + " NO ESTA SOLICITADO EN ESTE DESPACHO";
-            //                int PackID = Convert.ToInt32(PackCode.Substring(1, 9));
-            //                for (int i = 0; i < obj.PackagesDetail.Count; i++)
-            //                {
-            //                    if (PackID == obj.PackagesDetail[i].PackID)
-            //                    {
-            //                        dtgPackagesReEnt.ValidErrorMsg = "";
-            //                    }
-            //                }
-            //                if (dtgPackagesReEnt.ValidErrorMsg == "")
-            //                {
-            //                    dtgPackagesReEnt.ValidErrorMsg = "ESTE ENVIO " + PackCode + " NO HA SIDO INGRESADO";
-            //                    for (int i = 0; i < obj.PackagesBoxCod.Count; i++)
-            //                    {
-            //                        if (PackCode == obj.PackagesBoxCod[i].PackCode.ToString())
-            //                        {
-            //                            string AgentName = obj.PackagesBoxCod[i].AgentName;
-            //                            obj.PackagesBoxCod.RemoveAt(i);
-            //                            for (int j = 0; j < obj.PackagesDetail.Count; j++)
-            //                            {
-            //                                if (PackID == obj.PackagesDetail[j].PackID)
-            //                                {
-            //                                    obj.PackagesDetail[j].BoxDes -= 1;
-            //                                    obj.UpdateSum();
-            //                                    break;
-            //                                }
-            //                            }
-            //                            dtgPackagesReEnt.ValidErrorMsg = "";
-            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].AgentName = AgentName;
-            //                            obj.PackagesReEnt[obj.PackagesReEnt.Count - 1].IsLocked = true;
-            //                            break;
-            //                        }
-            //                    }
-            //                }
-            //            }
-            //            #endregion
-            //        }
-            //    }
-            //}
+            if (cnChild != null)
+            {
+                if (cnChild.FormID.Contains("Devolution"))
+                {
+                    EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)cnChild._oEntContext;
+                    #region Packages
+                    if (obj != null)
+                    {
+                        string UniqueID = obj.ProdReEnt[obj.ProdReEnt.Count - 1].UniqueID.ToString();
+                        dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO ESTA SOLICITADO EN ESTE DESPACHO";
+                        for (int i = 0; i < obj.ProdOrders.Count; i++)
+                        {
+                            if (UniqueID == obj.ProdOrders[i].UniqueID)
+                            {
+                                dtgProductsReEnt.ValidErrorMsg = "";
+                            }
+                        }
+                        if (dtgProductsReEnt.ValidErrorMsg == "")
+                        {
+                            dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO HA SIDO INGRESADO";
+                            for (int i = 0; i < obj.Products.Count; i++)
+                            {
+                                if (UniqueID == obj.Products[i].UniqueID)
+                                {
+                                    string ProductName = obj.Products[i].ProductName;
+                                    obj.Products.RemoveAt(i);
+                                    for (int j = 0; j < obj.Products.Count; j++)
+                                    {
+                                        if (UniqueID == obj.Products[j].UniqueID)
+                                        {
+                                            //obj.PackagesDetail[j].BoxDes -= 1;
+                                            //obj.UpdateSum();
+                                            break;
+                                        }
+                                    }
+                                    dtgProductsReEnt.ValidErrorMsg = "";
+                                    obj.ProdReEnt[obj.ProdReEnt.Count - 1].ProductName = ProductName;
+                                    obj.ProdReEnt[obj.ProdReEnt.Count - 1].IsLocked = true;
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    #endregion
+                }
+                else
+                {
+
+                }
+            }
         }
         #endregion
     }

@@ -18,7 +18,7 @@
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
                     <cc:ccLblTextBox x:Name="TraceGS1" 
-                        Key="CODIGO DE BARRAS / SERIE" cntMargin="20,5,20,5"
+                        Key="CODIGO DE BARRAS / SERIE" cntMargin="20,5,15,5"
                         valBinding="true" valWidth="400"
                         Style="{DynamicResource GrdTextBoxStyle}"/>
                 </Grid>

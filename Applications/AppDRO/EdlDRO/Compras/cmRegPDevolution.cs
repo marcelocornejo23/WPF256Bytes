@@ -847,6 +847,7 @@ namespace EdlDRO.Compras
         public int EventTypeIDPro = 20;
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
+        public Edl256.FullObservableCollection<dgWorkOrdDevProduct> ProdReEnt = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
         public Edl256.FullObservableCollection<dgWorkOrdDev> WorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
         public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();

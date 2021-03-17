@@ -9,20 +9,25 @@
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid>
-        <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="1"
+        <cc:ceDataGrid x:Name="dtgProductsReEnt" Grid.Row="1"
             Width="745" Height="600"
-            DataGridCellValue="dtgProducts_DataGridCellValue"  
+            DataGridCellValue="dtgProductsReEnt_DataGridCellValue"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="PRODUCTO" Width="220" 
-                    Binding="{Binding ProdDesc, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}">
-                    <DataGridTextColumn.EditingElementStyle>
-                        <Style TargetType="TextBox" 
-                            BasedOn="{StaticResource DataGridTextBoxErrorStyle}">
-                        </Style>
-                    </DataGridTextColumn.EditingElementStyle>
-                </DataGridTextColumn>                
+                <cc:dgTemplateColumn Header="PRODUCTO" Width="220" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <dro:dgCboProductsSer x:Name="cbo" 
+                                Style="{DynamicResource prodgProductSerStyle}"
+                                RaiseValueChanged="ProductID_RaiseValueChanged"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding TraceGS1}"
                     Header="CODIGO DE BARRAS / SERIE" Width="218" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
