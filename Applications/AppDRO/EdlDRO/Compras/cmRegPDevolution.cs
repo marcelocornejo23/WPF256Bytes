@@ -849,6 +849,66 @@ namespace EdlDRO.Compras
     }
     #endregion
 
+    #region dgWorkOrdDevProdReEnt
+    public class dgWorkOrdDevProdReEnt : EdlDRO.dgProdSerDetail
+    {
+        private int _quantity;
+
+        #region Properties
+        public int Quantity
+        {
+            get { return _quantity; }
+            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "ProductID":
+                    if (ProductID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
+                case "BatchID":
+                    if (BatchID == 0 & ProductID != 0)
+                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "WarehID":
+                    if (WarehID > 0 & WarehID != 11)
+                        ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DEV.COMPRAS";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString() + "*" + Item.ToString();
+            }
+        }
+        #endregion
+
+        #region Unique
+        public string Unique
+        {
+            get
+            {
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
     #region cmRegPDevolution
     public class cmRegPDevolution : rgPDevolution
     {
@@ -859,7 +919,7 @@ namespace EdlDRO.Compras
         public int EventTypeIDPro = 20;
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
-        public Edl256.FullObservableCollection<dgWorkOrdDevProduct> ProdReEnt = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
+        public Edl256.FullObservableCollection<dgWorkOrdDevProdReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgWorkOrdDevProdReEnt>();
         public Edl256.FullObservableCollection<dgWorkOrdDev> WorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
         public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();

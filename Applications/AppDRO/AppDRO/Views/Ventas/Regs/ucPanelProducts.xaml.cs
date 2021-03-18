@@ -55,11 +55,11 @@ namespace AppDRO
                     #region Packages
                     if (obj != null)
                     {
-                        string UniqueID = obj.ProdReEnt[obj.ProdReEnt.Count - 1].UniqueID.ToString();
+                        string Unique = obj.ProdReEnt[obj.ProdReEnt.Count - 1].Unique.ToString();
                         dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO ESTA SOLICITADO EN ESTE REGISTRO";
                         for (int i = 0; i < obj.ProdOrders.Count; i++)
                         {
-                            if (UniqueID == obj.ProdOrders[i].UniqueID)
+                            if (Unique == obj.ProdOrders[i].UniqueID)
                             {
                                 dtgProductsReEnt.ValidErrorMsg = "";
                             }
@@ -69,7 +69,7 @@ namespace AppDRO
                             dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO HA SIDO INGRESADO";
                             for (int i = 0; i < obj.Products.Count; i++)
                             {
-                                if (UniqueID == obj.Products[i].UniqueID)
+                                if (Unique == obj.Products[i].UniqueID)
                                 {
                                     int Quantity = obj.Products[i].Quantity;
                                     obj.Products.RemoveAt(i);

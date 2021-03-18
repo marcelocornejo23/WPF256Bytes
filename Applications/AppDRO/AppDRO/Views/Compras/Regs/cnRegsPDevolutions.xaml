@@ -17,10 +17,10 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
-                    <cc:ccLblTextBox x:Name="TraceGS1" 
+                    <cc:ccLblTextBlock x:Name="TraceGS1" 
                         Key="CODIGO DE BARRAS / SERIE" cntMargin="20,5,15,5"
                         valBinding="true" valWidth="400"
-                        Style="{DynamicResource GrdTextBoxStyle}"/>
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
                 </Grid>
             </Grid>
         </DataTemplate>
@@ -30,14 +30,14 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Grid Grid.Row="0">
-                    <cc:ccLblTextBox x:Name="ProdDesc" 
+                    <cc:ccLblTextBlock x:Name="ProdDesc" 
                         Key="PRODUCTO" cntMargin="5,5,0,5"
                         valBinding="true" valWidth="300"
-                        Style="{DynamicResource GrdTextBoxStyle}"/>                    
-                    <cc:ccLblTextBox x:Name="TraceGS1" 
+                        Style="{DynamicResource GrdTextBlockStyle}"/>                    
+                    <cc:ccLblTextBlock x:Name="TraceGS1" 
                         Key="CODIGO DE BARRAS / SERIE" cntMargin="305,5,0,5"
                         valBinding="true" valWidth="400"
-                        Style="{DynamicResource GrdTextBoxStyle}"/>
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
                 </Grid>
             </Grid>
         </DataTemplate>        

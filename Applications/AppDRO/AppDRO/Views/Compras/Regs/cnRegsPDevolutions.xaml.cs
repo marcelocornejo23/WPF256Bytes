@@ -311,7 +311,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgProducts_RaiseValueChanged
+        #region ProductID_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
@@ -324,7 +324,11 @@ namespace AppDRO
                         (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].BatchID) == obj.BatchID))
                     {
                         obj.ApprovedBat = true;
-                        break;
+                        if (objReg.ProdOrders[j].SerialID == obj.SerialID)
+                        {
+                            obj.ApprovedSer = true;
+                            break;
+                        }
                     }
                 }
             }
@@ -334,10 +338,13 @@ namespace AppDRO
                 obj.QtyFocus = true;
                 obj.QtyDes = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
                 obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
+                obj.ApprovedSer = true;
                 obj.IsLocked = obj.IsValid;
             }
         }
+        #endregion
 
+        #region BatchID_RaiseValueChanged
         private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
