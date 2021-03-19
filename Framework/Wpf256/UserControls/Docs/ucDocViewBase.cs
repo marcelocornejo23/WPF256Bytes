@@ -35,7 +35,7 @@ namespace Wpf256
         #endregion
 
         #region SetView
-        public void SetView(Forms.Action Action)
+        public virtual void SetView(Forms.Action Action)
         {
             if (String.IsNullOrEmpty(cntViewUpd))
                 cntViewUpd = cntViewDef;

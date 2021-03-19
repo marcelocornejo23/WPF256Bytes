@@ -1764,6 +1764,66 @@ namespace EdlDRO
     }
     #endregion
 
+    #region dgProductReEnt
+    public class dgProductReEnt : EdlDRO.dgProdSerDetail
+    {
+        private int _quantity;
+
+        #region Properties
+        public int Quantity
+        {
+            get { return _quantity; }
+            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "ProductID":
+                    if (ProductID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
+                case "BatchID":
+                    if (BatchID == 0 & ProductID != 0)
+                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
+                    break;
+                case "WarehID":
+                    if (WarehID > 0 & WarehID != 11)
+                        ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DEV.COMPRAS";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString() + "*" + Item.ToString();
+            }
+        }
+        #endregion
+
+        #region Unique
+        public string Unique
+        {
+            get
+            {
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+            }
+        }
+        #endregion
+    }
+    #endregion
+
     #region dgProdDocDetail
     public class dgProdDocDetail : dgProdStoDetail
     {

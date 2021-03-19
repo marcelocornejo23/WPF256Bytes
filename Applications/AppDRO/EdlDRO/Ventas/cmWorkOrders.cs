@@ -695,7 +695,8 @@ namespace EdlDRO.Ventas
             get
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" +
+                    (SerialID != 0 ? SerialID.ToString() : Item.ToString());
             }
         }
         #endregion
@@ -707,6 +708,7 @@ namespace EdlDRO.Ventas
     {
         public Edl256.FullObservableCollection<cmWorkOrder> WorkOrders = new Edl256.FullObservableCollection<cmWorkOrder>();
         public Edl256.FullObservableCollection<dgWorkOrderProduct> Products = new Edl256.FullObservableCollection<dgWorkOrderProduct>();
+        public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
 
         public Edl256.FullObservableCollection<dgWorkOrder> dgWorkOrders = new Edl256.FullObservableCollection<dgWorkOrder>();
         public Edl256.FullObservableCollection<dgOrder> dgOrders = new Edl256.FullObservableCollection<dgOrder>();
@@ -1059,6 +1061,16 @@ namespace EdlDRO.Ventas
         {
             if (WorkOrders != null) WorkOrders.Clear();
             if (Products != null) Products.Clear();
+        }
+        #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            for (int i = 0; i < Products.Count; i++)
+            {
+                Products[i].Item = i + 1;
+            }
         }
         #endregion
     }

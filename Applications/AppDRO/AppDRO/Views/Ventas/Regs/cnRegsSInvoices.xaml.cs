@@ -211,7 +211,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgProducts_RaiseValueChanged
+        #region ProductID_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
@@ -238,7 +238,9 @@ namespace AppDRO
                 obj.IsLocked = obj.IsValid;
             }
         }
+        #endregion
 
+        #region BatchID_RaiseValueChanged
         private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
@@ -265,6 +267,9 @@ namespace AppDRO
                 obj.Quantity = 0;
             }
         }
+        #endregion
+
+        #region WarehID_RaiseValueChanged
         private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
@@ -279,18 +284,11 @@ namespace AppDRO
         private void dtgProducts_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            DataGridColumn col = dtgProducts.CurrentColumn;
-            if (col != null)
-            {
-                if (col.DisplayIndex == 5)
-                {
-                    obj.QtyFocus = true;
-                }
-            }
             if (obj.Quantity != 0)
             {
                 if (obj.PackID == 0 & obj.SerialID == 0)
                 {
+                    obj.QtyFocus = true;
                     obj.QtyDes = CheckQty(obj.ProductID, obj.ExpDate, obj.Quantity);
                     obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
                     obj.IsLocked = obj.IsValid;

@@ -11,6 +11,7 @@
     <Grid>
         <cc:ceDataGrid x:Name="dtgProductsReEnt" Grid.Row="1"
             Width="745" Height="600"
+            DataGridColumnEdit="dtgProductsReEnt_DataGridColumnEdit"
             DataGridCellValue="dtgProductsReEnt_DataGridCellValue"  
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
@@ -30,15 +31,35 @@
                 <DataGridTextColumn Binding="{Binding TraceGS1}"
                     Header="CODIGO DE BARRAS / SERIE" Width="218" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding Batch}"
-                    Header="LOTE" Width="110" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                <cc:dgTemplateColumn Header="LOTE" Width="110" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Batch}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <dro:dgCboBatchs x:Name="cbo" 
+                                Style="{DynamicResource prodgBatchStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding ExpDate}"
                     Header="VTO" Width="40" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding WarehName}"
-                    Header="DEPOSITO" Width="70" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                <cc:dgTemplateColumn Header="DEPOSITO" Width="70" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding WarehName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <dro:dgCboWarehouses x:Name="cbo" 
+                                Style="{DynamicResource prodgWarehousestyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
                 <cc:dgTemplateColumn Header="CANT" Width="50" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>

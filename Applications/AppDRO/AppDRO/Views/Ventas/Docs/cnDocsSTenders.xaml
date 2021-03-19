@@ -263,7 +263,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewL" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="1"/>
+                        cntViewDef="stkViewL"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyPli" 
                         valWidth="55" cntMargin="405,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -645,7 +645,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewP" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="1"/>
+                        cntViewDef="stkViewL"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="997,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -1046,7 +1046,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewD" Grid.Row="1"
-                        Margin="0,0,0,0" cntViewDef="1"/>
+                        cntViewDef="stkViewL"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDru" 
                         valWidth="55" cntMargin="997,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

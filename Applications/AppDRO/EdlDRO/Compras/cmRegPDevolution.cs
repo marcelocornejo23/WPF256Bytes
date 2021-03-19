@@ -826,59 +826,10 @@ namespace EdlDRO.Compras
                     if ((!ApprovedSer & SerialID > 0) & Quantity > 0)
                         ErrorMsg = "ESTE SERIE NO FUE SOLICITADA";
                     break;
-                    //case "ApprovedQty":
-                    //    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
-                    //        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
-                    //            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
-                    //    break;
-            }
-            return ErrorMsg;
-        }
-        #endregion
-
-        #region Validation Unique
-        public override string UniqueID
-        {
-            get
-            {
-                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
-            }
-        }
-        #endregion
-    }
-    #endregion
-
-    #region dgWorkOrdDevProdReEnt
-    public class dgWorkOrdDevProdReEnt : EdlDRO.dgProdSerDetail
-    {
-        private int _quantity;
-
-        #region Properties
-        public int Quantity
-        {
-            get { return _quantity; }
-            set { _quantity = value; RaisePropertyChanged("Quantity"); }
-        }
-        #endregion
-
-        #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "ProductID":
-                    if (ProductID == 0)
-                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
-                    break;
-                case "BatchID":
-                    if (BatchID == 0 & ProductID != 0)
-                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
-                    break;
-                case "WarehID":
-                    if (WarehID > 0 & WarehID != 11)
-                        ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DEV.COMPRAS";
+                case "ApprovedQty":
+                    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
+                        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
+                            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
                     break;
             }
             return ErrorMsg;
@@ -891,7 +842,8 @@ namespace EdlDRO.Compras
             get
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString() + "*" + Item.ToString();
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" +
+                    (SerialID != 0 ? SerialID.ToString() : Item.ToString());
             }
         }
         #endregion
@@ -919,7 +871,7 @@ namespace EdlDRO.Compras
         public int EventTypeIDPro = 20;
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
-        public Edl256.FullObservableCollection<dgWorkOrdDevProdReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgWorkOrdDevProdReEnt>();
+        public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
         public Edl256.FullObservableCollection<dgWorkOrdDev> WorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
         public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
@@ -1059,9 +1011,9 @@ namespace EdlDRO.Compras
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SubQuantity");
+            ProdOrders.ToList().ForEach(x => x.QtyDes = 0);
             if (Products.Count != 0)
             {
-                ProdOrders.ToList().ForEach(x => x.QtyDes = 0);
                 for (int i = 0; i < Products.Count; i++)
                 {
                     if (String.IsNullOrEmpty(Products[i].Error) & Products[i].ApprovedPro &
@@ -1126,6 +1078,20 @@ namespace EdlDRO.Compras
             if (Orders != null) Orders.Clear();
             if (ProdOrders != null) ProdOrders.Clear();
             if (Products != null) Products.Clear();
+        }
+        #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            for (int i = 0; i < Products.Count; i++)
+            {
+                Products[i].Item = i + 1;
+            }
+            for (int i = 0; i < ProdReEnt.Count; i++)
+            {
+                ProdReEnt[i].Item = i + 1;
+            }
         }
         #endregion
     }

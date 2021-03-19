@@ -209,7 +209,7 @@
                     HorizontalAlignment="Right" VerticalAlignment="Top"/>
                 <cc:ceDataGrid x:Name="dtgProducts"
                     Width="745" Height="500"
-                    UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS Y LOTES"  
+                    UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS, LOTES O SERIES"  
                     DataGridCellValue="dtgProducts_DataGridCellValue"
                     DataGridCellValid="dtgProducts_DataGridCellValid"  
                     DataGridColumnEdit="dtgProducts_DataGridColumnEdit"    

@@ -59,6 +59,7 @@ namespace AppDRO
                 AgentID.IsEnabled = false;
                 CarrierID.IsEnabled = false;
                 btnPanel.IsEnabled = false;
+                bntProdLoad.IsEnabled = false;
                 WorkNum.Focus();
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -199,6 +200,7 @@ namespace AppDRO
         public void BeginWorkOrder()
         {
             objReg.SetProdOrders();
+            bntProdLoad.IsEnabled = true;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -289,25 +291,33 @@ namespace AppDRO
         #region dtgProducts_MouseDoubleClick
         private void dtgProducts_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) && !(dep is DataGridRow))
+            try
             {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep != null && dep is DataGridRow)
-            {
-                DataGridRow row = dep as DataGridRow;
-                if (row.DetailsVisibility == Visibility.Collapsed)
+                EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+                if (obj.ProductID != 0)
                 {
-                    row.Height = 70;
-                    row.DetailsVisibility = Visibility.Visible;
-                }
-                else
-                {
-                    row.Height = 20;
-                    row.DetailsVisibility = Visibility.Collapsed;
+                    DependencyObject dep = (DependencyObject)e.OriginalSource;
+                    while ((dep != null) && !(dep is DataGridRow))
+                    {
+                        dep = VisualTreeHelper.GetParent(dep);
+                    }
+                    if (dep != null && dep is DataGridRow)
+                    {
+                        DataGridRow row = dep as DataGridRow;
+                        if (row.DetailsVisibility == Visibility.Collapsed)
+                        {
+                            row.Height = 70;
+                            row.DetailsVisibility = Visibility.Visible;
+                        }
+                        else
+                        {
+                            row.Height = 20;
+                            row.DetailsVisibility = Visibility.Collapsed;
+                        }
+                    }
                 }
             }
+            catch {}
         }
         #endregion
 
@@ -338,7 +348,6 @@ namespace AppDRO
                 obj.QtyFocus = true;
                 obj.QtyDes = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
                 obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
-                obj.ApprovedSer = true;
                 obj.IsLocked = obj.IsValid;
             }
         }
@@ -369,6 +378,9 @@ namespace AppDRO
                 obj.Quantity = 0;
             }
         }
+        #endregion
+
+        #region WarehID_RaiseValueChanged
         private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
@@ -383,19 +395,11 @@ namespace AppDRO
         private void dtgProducts_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            DataGridColumn col = dtgProducts.CurrentColumn;
-            if (col != null)
-            {
-                if (col.DisplayIndex == 5)
-                {
-                    obj.QtyFocus = true;
-                }
-            }
-            
             if (String.IsNullOrEmpty(obj.Error) & obj.Quantity != 0)
             {
                 if (obj.PackID == 0 & obj.SerialID == 0)
                 {
+                    obj.QtyFocus = true;
                     obj.QtyDes = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
                     obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
                     obj.IsLocked = obj.IsValid;

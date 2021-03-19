@@ -69,7 +69,7 @@ namespace AppDRO
                             dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO HA SIDO INGRESADO";
                             for (int i = 0; i < obj.Products.Count; i++)
                             {
-                                if (Unique == obj.Products[i].UniqueID)
+                                if (Unique == obj.Products[i].Unique)
                                 {
                                     int Quantity = obj.Products[i].Quantity;
                                     obj.Products.RemoveAt(i);
@@ -90,5 +90,33 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region dtgProductsReEnt_DataGridColumnEdit
+        private void dtgProductsReEnt_DataGridColumnEdit(object sender, RoutedEventArgs e)
+        {
+            EdlDRO.dgProductReEnt obj;
+            Edl256.edComboBox cbo = dtgProductsReEnt.cboEntity;
+            if (cbo != null)
+                obj = new EdlDRO.dgProductReEnt() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
+            else
+                obj = (EdlDRO.dgProductReEnt)dtgProductsReEnt.Items[dtgProductsReEnt.SelectedIndex];
+            SetDataGridColumnEdit(obj);
+        }
+
+        private void SetDataGridColumnEdit(EdlDRO.dgProductReEnt obj)
+        {
+            dtgProductsReEnt.Columns[2].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            dtgProductsReEnt.Columns[4].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            dtgProductsReEnt.Columns[5].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
+            DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgProductsReEnt, dtgProductsReEnt.SelectedIndex);
+            DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgProductsReEnt, row, 2);
+            cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+            cell = Wpf256.DataGridHelper.GetCell(dtgProductsReEnt, row, 4);
+            cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+            cell = Wpf256.DataGridHelper.GetCell(dtgProductsReEnt, row, 5);
+            cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
+        }
+        #endregion
+
     }
 }

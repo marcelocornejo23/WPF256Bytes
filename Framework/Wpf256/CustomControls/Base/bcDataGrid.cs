@@ -1134,10 +1134,11 @@ namespace Wpf256.CustomControls
             {
                 try
                 {
+                    bool IsDuplicate = dgRow.ToolTip !=null && dgRow.ToolTip.ToString().Contains("ESTA FILA CONTIENE VALORES DUPLICADOS") ? true : false;
                     Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
                     if (obj != null)
                     {
-                        if (obj.IsLocked || obj.IsNotRowReset)
+                        if ((obj.IsLocked || obj.IsNotRowReset) & !IsDuplicate)
                         {
                             CustomControls.TaskDialog.Show("ESTE RENGLON NO PUEDE ELIMINARSE", obj.IsLocked ? obj.MsgLocked : obj.MsgNotRowReset);
                         }
