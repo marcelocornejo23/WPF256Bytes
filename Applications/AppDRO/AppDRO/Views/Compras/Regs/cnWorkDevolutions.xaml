@@ -115,10 +115,5 @@
         <cc:ccLblTextBlock Grid.Row="2" x:Name="FlagOrd" 
             cntMargin="431,0,0,0" valBinding="True"
             Style="{DynamicResource LbvDGFlagOrdStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="3" x:Name="NoteDoc" 
-            cntMargin="10,5,0,5" txtHeight="50"
-            Key="Observaciones: "
-            valBinding="True" valWidth="440" 
-            Style="{DynamicResource LbhTextBlockStyle}"/>
     </Grid>
 </UserControl>

@@ -200,7 +200,7 @@ namespace AppDRO
         public void BeginWorkOrder()
         {
             objReg.SetProdOrders();
-            bntProdLoad.IsEnabled = true;
+            bntProdLoad.IsEnabled = UserLevelID == 1 ? true : false;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
