@@ -207,6 +207,16 @@ namespace EdlDRO
             if (PackagesBoxes != null) PackagesBoxes.Clear();
         }
         #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            for (int i = 0; i < PackagesReEnt.Count; i++)
+            {
+                PackagesReEnt[i].Item = i + 1;
+            }
+        }
+        #endregion
     }
 
     #region rfDispatch

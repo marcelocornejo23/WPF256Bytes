@@ -224,7 +224,7 @@
                                     </Style>
                                 </DataGridTextColumn.EditingElementStyle>
                             </DataGridTextColumn>
-                            <DataGridTextColumn Header="DESTINO" Width="200" 
+                            <DataGridTextColumn Header="DESTINO" Width="192" 
                             Binding="{Binding AgentName}" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         </DataGrid.Columns>

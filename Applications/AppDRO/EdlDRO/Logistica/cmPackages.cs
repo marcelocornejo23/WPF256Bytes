@@ -665,9 +665,9 @@ namespace EdlDRO
     #endregion
 
     #region dgPackRen
-    public class dgPackRen : Edl256.dgRowCrud
+    public class dgPackRen : Edl256.dgDocDetail
     {
-        private string _packcode;
+        private string _packcode="";
         private string _agentname;
         private int _packid;
         private string _note="";
@@ -749,7 +749,7 @@ namespace EdlDRO
         {
             get
             {
-                return PackCode.ToString();
+                return PackCode.ToString() + "*" + Item.ToString();
             }
         }
         #endregion

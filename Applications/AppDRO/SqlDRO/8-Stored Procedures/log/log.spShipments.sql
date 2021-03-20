@@ -146,7 +146,7 @@ Begin
 					Where x.PackCode is not null
 
 			Insert Into [log].[ShipmentsReEnt]
-				(ShipID,PackCode,Note)
+				(ShipID,PackCode,Item,Note)
 				Select @ShipID,x.PackCode,x.Note
 					From OpenXml (@iDoc,@XmlPathPackagesReEnt,2) 
 					With (PackCode varchar(13),Note varchar(250)) x

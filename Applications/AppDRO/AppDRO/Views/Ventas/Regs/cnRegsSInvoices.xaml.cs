@@ -229,6 +229,7 @@ namespace AppDRO
                     }
                 }
             }
+            obj.MsgLocked = "DEBE INGRESARLO EN CANCELACION DE ENVIOS";
             obj.Quantity = obj.UnitItem;
             if (obj.PackID != 0 || obj.SerialID != 0)
             {

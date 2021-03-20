@@ -83,5 +83,15 @@ namespace EdlDRO
             if (PackagesReEnt != null) PackagesReEnt.Clear();
         }
         #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            for (int i = 0; i < PackagesReEnt.Count; i++)
+            {
+                PackagesReEnt[i].Item = i + 1;
+            }
+        }
+        #endregion
     }
 }
