@@ -57,6 +57,7 @@ namespace BrlDRO
                     oItem.LabelCode = dr["LabelCode"].ToString().Trim();
                     oItem.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oItem.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oItem.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oItem.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oItem.CTempName = dr["CTempName"].ToString().Trim();
                     oItem.CTempNote = dr["CTempNote"].ToString().Trim();
@@ -77,6 +78,49 @@ namespace BrlDRO
             {
                 throw ex;
             }
+        }
+        #endregion
+
+        #region UpdWorkOrdersDev
+        public string UpdWorkOrdersDev(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalDRO.daRegPDevolutions oDal = new DalDRO.daRegPDevolutions();
+            string RetVal = "";
+            try
+            {
+                EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)oEntity;
+                //obj.Devolutions.Clear();
+                //foreach (EdlDRO.Compras.dgWorkOrdDev item in obj.WorkOrders)
+                //{
+                //    obj.Devolutions.Add(new EdlDRO.Compras.cmDevolution()
+                //    {
+                //        StockID=obj.StockID,
+                //        WarehID=obj.WarehID,
+                //        SupplierID=obj.SupplierID,
+                //        SupplierName=obj.SupplierName,
+                //        AgentID=obj.AgentID,
+                //    });
+                //}
+
+
+
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathPackage = XmlPath + "/Package";
+                string XmlPathPackagesBoxCod = XmlPath + "/PackagesBoxCod/dgPackCod";
+                string XmlPathPackagesReEnt = XmlPath + "/PackagesReEnt/dgPackRen";
+                RetVal = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathPackage,
+                    XmlPathPackagesBoxCod, XmlPathPackagesReEnt, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
         }
         #endregion
     }

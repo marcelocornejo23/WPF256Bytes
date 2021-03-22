@@ -50,7 +50,7 @@ Begin
 		Union
 		Select GroupID=2,TypeID=2,a.Name,a.ColName,OrdNum=a.WarehID
 			From [sto].[Warehouses] a 
-			Where substring(a.ColName,1,4)='WSto' and a.WareHID not in (7)
+			Where substring(a.ColName,1,4)='WSto' and a.WarehID not in (7)
 	End Try
 	Begin Catch
 		Set @Flag=-1

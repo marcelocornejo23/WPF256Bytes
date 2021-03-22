@@ -227,7 +227,7 @@ Begin
 					Where y.StockID=z.StockID and y.ProductID=z.ProductID		
 						and y.BatchID=z.BatchID	
 			End
-		If Update(WareHID)
+		If Update(WarehID)
 			Begin
 				Update [sto].[ProductBatchs]
 					Set WStoCon=y.WStoCon+z.WStoCon,

@@ -43,6 +43,7 @@ namespace AppDRO
         {
             _RemPto = 4;
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
+            bntProdLoad.Visibility = UserLevelID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
         }
         #endregion
@@ -79,14 +80,11 @@ namespace AppDRO
             try
             {
                 EdlDRO.Compras.cmRegPDevolution oEnt = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
-                for (int i = 0; i < objReg.WorkOrders.Count; i++)
+                for (int i = 0; i < objReg.Devolutions.Count; i++)
                 {
-                    if (objReg.WorkOrders[i].QtyDes == 0)
+                    if (objReg.Devolutions[i].QtyDes == 0)
                     {
-                        objReg.WorkID = objReg.WorkOrders[i].WorkID;
-                        objReg.NoteDoc = objReg.WorkOrders[i].NoteDoc;
-                        objReg.RemCopies = objReg.WorkOrders[i].RemCopies;
-                        objReg.RemCopDif = objReg.WorkOrders[i].RemCopDif;
+                        objReg.WorkID = objReg.Devolutions[i].DocID;
                         break;
                     }
                 }
@@ -200,7 +198,7 @@ namespace AppDRO
         public void BeginWorkOrder()
         {
             objReg.SetProdOrders();
-            bntProdLoad.IsEnabled = UserLevelID == 1 ? true : false;
+            bntProdLoad.IsEnabled = true;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -486,9 +484,9 @@ namespace AppDRO
                 //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
                 //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
                 //obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
-                for (int i = 0; i < objReg.WorkOrders.Count; i++)
+                for (int i = 0; i < objReg.Devolutions.Count; i++)
                 { 
-                    if(objReg.WorkOrders[i].QtyDes==0)
+                    if(objReg.Devolutions[i].QtyDes==0)
                     {
                         InitAfterProcess = false;
                         break;

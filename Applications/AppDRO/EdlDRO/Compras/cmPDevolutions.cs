@@ -206,12 +206,18 @@ namespace EdlDRO.Compras
     public class dgDevolutionDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
+        private int _ordid;
 
         #region Properties
         public int Quantity
         {
             get { return _quantity; }
             set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        public int OrdID
+        {
+            get { return _ordid; }
+            set { _ordid = value; RaisePropertyChanged("OrdID"); }
         }
         #endregion
 

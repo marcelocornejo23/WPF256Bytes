@@ -61,7 +61,7 @@ Begin
 					From [pro].[ProdSerials] Where Active=1
 					Group By ProductID,BatchID,StockID,WarehID) z
 					On b.ProductID=z.ProductID and b.BatchID=z.BatchID
-						and b.StockID=z.StockID and a.WareHID=z.WarehID
+						and b.StockID=z.StockID and a.WarehID=z.WarehID
 				Where case 
 					when a.WarehID=01 then b.WStoCon
 					when a.WarehID=02 then b.WStoEti

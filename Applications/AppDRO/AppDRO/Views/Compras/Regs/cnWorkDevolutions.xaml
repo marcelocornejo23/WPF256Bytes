@@ -19,9 +19,9 @@
             Width="460" Height="80" IsReadOnly="True"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding WorkNum}"
-                    Header="Nº ORDEN" Width="60" 
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
+                <DataGridTextColumn Binding="{Binding DocID, StringFormat='{}{0:00000000;;#}'}"
+                    Header="Nº ORDEN" Width="60" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding Description}"
                     Header="TIPO DE DEVOLUCION" Width="270" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

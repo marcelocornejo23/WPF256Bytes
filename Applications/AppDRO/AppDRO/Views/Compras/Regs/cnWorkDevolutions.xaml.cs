@@ -28,7 +28,7 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-            dtgWorkOrders.ItemsSource = obj.WorkOrders;
+            dtgWorkOrders.ItemsSource = obj.Devolutions;
             dtgOrders.ItemsSource = obj.Orders;
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
@@ -99,7 +99,7 @@ namespace AppDRO
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
-            if (obj.WorkOrders.Count == 0)
+            if (obj.Devolutions.Count == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("NO HA SELECCIONADO NINGUNA ORDEN");
             }

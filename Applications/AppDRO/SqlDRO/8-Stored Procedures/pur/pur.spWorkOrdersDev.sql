@@ -12,7 +12,8 @@ As
 		b.SerialID,TraceCode=isnull(h.TraceCode,''),
 		SerieLength=isnull(h.SerieLength,0),
 		UnitItem=isnull(h.UnitItem,0),
-		LabelCode=isnull(h.LabelCode,''),f.CTempID,
+		LabelCode=isnull(h.LabelCode,''),
+		SNTInf=isnull(h.SNTInf,0),f.CTempID,
 		CTempName=ISNULL(i.Name,''),CTempNote=isnull(f.CTempNote,''),
 		QtyOrd=b.QtyDev-b.QtyDes
 	From [pur].[DevOrders] a

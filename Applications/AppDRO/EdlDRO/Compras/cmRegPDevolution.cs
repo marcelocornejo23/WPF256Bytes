@@ -9,19 +9,6 @@ namespace EdlDRO.Compras
     #region enWordkOrderDev
     public class enWorkOrderDev : Edl256.cmBaseINPC
     {
-        //private int _workid;
-        //public int WorkID
-        //{
-        //    get { return _workid; }
-        //    set
-        //    {
-        //        _workid = value;
-        //        RaisePropertyChanged("WorkID");
-        //        WorkIDChanged();
-        //    }
-        //}
-        //public virtual void WorkIDChanged() { }
-
         public bool Proc;
         public int DocID;
         public DateTime DocDate;
@@ -53,6 +40,7 @@ namespace EdlDRO.Compras
         public string LabelCode;
         public int SerieLength;
         public int UnitItem;
+        public bool SNTInf;
         public int CTempID;
         public string CTempName;
         public string CTempNote;
@@ -62,10 +50,12 @@ namespace EdlDRO.Compras
     }
     #endregion
 
+    #region cmWorkOrdDev
     public class cmWorkOrderDev : enWorkOrderDev
     {
         public Edl256.FullObservableCollection<cmDocDevolution> Orders = new Edl256.FullObservableCollection<cmDocDevolution>();
     }
+    #endregion
 
     #region rgPDevolution
     public class rgPDevolution : EdlDRO.cmDocsStock
@@ -161,44 +151,25 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region dgWorkOrdDev
-    public class dgWorkOrdDev : Edl256.dgRow
+    #region dgDevolution
+    public class dgDevolution : Edl256.dgRow
     {
-        private int _workid;
+        private int _docid;
         private int _eventtypeid;
         private string _description;
-        private string _notedoc;
+        private int _priority;
         private int _coldtype;
-        private int _remcopies;
-        private int _remcopdif;
         private int _qtyord;
         private int _qtydes;
-        public int WorkID
+        public int DocID
         {
-            get { return _workid; }
-            set
-            {
-                _workid = value;
-                RaisePropertyChanged("WorkID");
-                RaisePropertyChanged("WorkNum");
-            }
-        }
-        public string WorkNum
-        {
-            get
-            {
-                return WorkID == 0 ? "" : Edl256.Helper.StrZero(WorkID, 8);
-            }
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID"); }
         }
         public string Description
         {
             get { return _description; }
             set { _description = value; RaisePropertyChanged("Description"); }
-        }
-        public string NoteDoc
-        {
-            get { return _notedoc; }
-            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
         }
         public int EventTypeID
         {
@@ -210,15 +181,10 @@ namespace EdlDRO.Compras
             get { return _coldtype; }
             set { _coldtype = value; RaisePropertyChanged("ColdType"); }
         }
-        public int RemCopies
+        public int Priority
         {
-            get { return _remcopies; }
-            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
-        }
-        public int RemCopDif
-        {
-            get { return _remcopdif; }
-            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
+            get { return _priority; }
+            set { _priority = value; RaisePropertyChanged("Priority"); }
         }
         public int QtyOrd
         {
@@ -866,16 +832,18 @@ namespace EdlDRO.Compras
     {
         public int DCDocID;
         public bool OrdProc;
+        public int WarehID = 11;
         public int EventTypeIDDev = 5;
         public int EventTypeIDVto = 18;
         public int EventTypeIDPro = 20;
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
         public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
-        public Edl256.FullObservableCollection<dgWorkOrdDev> WorkOrders = new Edl256.FullObservableCollection<dgWorkOrdDev>();
+        public Edl256.FullObservableCollection<dgDevolution> Devolutions = new Edl256.FullObservableCollection<dgDevolution>();
         public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        public Edl256.FullObservableCollection<cmDocDevolution> Devolutions = new Edl256.FullObservableCollection<cmDocDevolution>();
+        public List<dgDevolutionDetail> DevolutionDetails = new List<dgDevolutionDetail>();
+        public cmPackage Package = new cmPackage();
 
         private int _boxes;
         public int Boxes
@@ -896,19 +864,30 @@ namespace EdlDRO.Compras
             DevOrders.ToList().ForEach(x => x.Proc = false);
             DevOrders.ToList().ForEach(x => x.EventTypeID = 0);
             int QtyDev = 0;
+            int NatDev = 0;
+            int ColDev = 0;
             int QtyVto = 0;
             int QtyPro = 0;
+            int NatPro = 0;
+            int ColPro = 0;
+            int PriDev = 0;
+            int PriVto = 0;
+            int PriPro = 0;
             foreach (dgOrdDev item in Orders.Where(x => x.Proc))
             {
                 if (item.Recall)
                 {
                     QtyPro += DevOrders.Where(x => x.DocID == item.DocID).Sum(x => x.QtyOrd);
+                    NatPro += DevOrders.Where(x => x.DocID == item.DocID & x.CTempID == 1).Sum(x => x.QtyOrd);
+                    ColPro += DevOrders.Where(x => x.DocID == item.DocID & x.CTempID != 1).Sum(x => x.QtyOrd);
                     DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.Proc = true);
                     DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.EventTypeID = EventTypeIDPro);
                 }
                 else
                 {
                     QtyDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).Sum(x => x.QtyOrd);
+                    NatDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID == 1).Sum(x => x.QtyOrd);
+                    ColDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID != 1).Sum(x => x.QtyOrd);
                     QtyVto += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).Sum(x => x.QtyOrd);
                     DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).ToList().ForEach(x => x.Proc = true);
                     DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).ToList().ForEach(x => x.Proc = true);
@@ -917,28 +896,68 @@ namespace EdlDRO.Compras
                 }
                 DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.Proc = true);
             }
-            WorkOrders.Clear();
-            if (QtyDev > 0) WorkOrders.Add(new dgWorkOrdDev
+            foreach (enWorkOrderDev item in DevOrders.Where(x => x.Proc == true))
             {
-                WorkID = 1,
+                switch (EventTypeID)
+                {
+                    case 5:
+                        if (PriDev == 0 || item.Priority < PriDev)
+                            PriDev = item.Priority;
+                        break;
+                    case 18:
+                        if (PriVto == 0 || item.Priority < PriVto)
+                            PriVto = item.Priority;
+                        break;
+                    case 20:
+                        if (PriPro == 0 || item.Priority < PriPro)
+                            PriPro = item.Priority;
+                        break;
+                }
+            }
+            Devolutions.Clear();
+            if (QtyDev > 0) Devolutions.Add(new dgDevolution
+            {
+                DocID = 1,
                 Description = "DEVOLUCION GENERAL",
                 EventTypeID = EventTypeIDDev,
+                ColdType = NatDev > 0 & ColDev == 0 ? 1 : (NatDev > 0 ? 3 : 2),
+                Priority = PriDev,
                 QtyOrd = QtyDev
-            });
-            if (QtyVto > 0) WorkOrders.Add(new dgWorkOrdDev
+            }); ; ;
+            if (QtyVto > 0) Devolutions.Add(new dgDevolution
             {
-                WorkID = 2,
+                DocID = 2,
                 Description = "DEVOLUCION POR VENCIMIENTO",
                 EventTypeID = EventTypeIDVto,
+                ColdType = 1,
+                Priority = PriVto,
                 QtyOrd = QtyVto
             });
-            if (QtyPro > 0) WorkOrders.Add(new dgWorkOrdDev
+            if (QtyPro > 0) Devolutions.Add(new dgDevolution
             {
-                WorkID = 3,
+                DocID = 3,
                 Description = "DEVOLUCION POR PROHIBICION",
                 EventTypeID = EventTypeIDPro,
+                ColdType = NatPro > 0 & ColDev == 0 ? 1 : (NatPro > 0 ? 3 : 2),
+                Priority = PriPro,
                 QtyOrd = QtyPro
             });
+            DevolutionDetails.Clear();
+            List<dgDevolutionDetail> oCol = DevOrders.Where(x => x.Proc == true).GroupBy(x => new { x.DocID, x.PackID, x.ProductID, x.BatchID, x.SerialID, x.SNTInf })
+                .Select(y => new dgDevolutionDetail
+                {
+                    DocID = y.First().EventTypeID == EventTypeIDDev ? 1 : (y.First().EventTypeID == EventTypeIDVto ? 2 : 3),
+                    WarehID = WarehID,
+                    StockID = y.First().StockID,
+                    PackID = y.First().PackID,
+                    ProductID = y.First().ProductID,
+                    BatchID = y.First().BatchID,
+                    SerialID = y.First().SerialID,
+                    OrdID = y.First().DocID,
+                    SNTInf = y.First().SNTInf,
+                    Quantity = y.Sum(z => z.QtyOrd)
+                }).ToList();
+            DevolutionDetails.AddRange(oCol);
             RaisePropertyChanged("SubQtyOrd");
             RaisePropertyChanged("SubQtyFal");
             RaisePropertyChanged("FlagOrd");
@@ -1046,7 +1065,7 @@ namespace EdlDRO.Compras
                             int QtyDes = Quantity <= item.QtyOrd - item.QtyDes ? Quantity : item.QtyOrd - item.QtyDes;
                             item.QtyDes += QtyDes;
                             Quantity -= QtyDes;
-                            Orders.Where(x=>x.DocID==item.DocID).ToList().ForEach(x => x.QtyDes += QtyDes);
+                            Orders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.QtyDes += QtyDes);
                             if (Quantity == 0) break;
                         }
                     }
@@ -1054,9 +1073,9 @@ namespace EdlDRO.Compras
                 int QtyDev = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDDev).Select(x => x.QtyDes).Sum();
                 int QtyVto = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDVto).Select(x => x.QtyDes).Sum();
                 int QtyPro = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDPro).Select(x => x.QtyDes).Sum();
-                WorkOrders.Where(x => x.EventTypeID == EventTypeIDDev).ToList().ForEach(x => x.QtyDes = QtyDev);
-                WorkOrders.Where(x => x.EventTypeID == EventTypeIDVto).ToList().ForEach(x => x.QtyDes = QtyVto);
-                WorkOrders.Where(x => x.EventTypeID == EventTypeIDPro).ToList().ForEach(x => x.QtyDes = QtyPro);
+                Devolutions.Where(x => x.EventTypeID == EventTypeIDDev).ToList().ForEach(x => x.QtyDes = QtyDev);
+                Devolutions.Where(x => x.EventTypeID == EventTypeIDVto).ToList().ForEach(x => x.QtyDes = QtyVto);
+                Devolutions.Where(x => x.EventTypeID == EventTypeIDPro).ToList().ForEach(x => x.QtyDes = QtyPro);
                 RaisePropertyChanged("SubQtyOrd");
                 RaisePropertyChanged("SubQtyFal");
                 RaisePropertyChanged("FlagOrd");
@@ -1074,7 +1093,7 @@ namespace EdlDRO.Compras
         #region ResetList
         public override void ResetList()
         {
-            if (WorkOrders != null) WorkOrders.Clear();
+            if (Devolutions != null) Devolutions.Clear();
             if (Orders != null) Orders.Clear();
             if (ProdOrders != null) ProdOrders.Clear();
             if (Products != null) Products.Clear();
