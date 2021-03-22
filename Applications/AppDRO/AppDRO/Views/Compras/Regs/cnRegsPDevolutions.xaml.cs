@@ -481,9 +481,9 @@ namespace AppDRO
                 pgbBegin(10);
                 MessageBox.Show("GRABO COMPROBANTES");
                 pgbUpdate(5);
-                //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
-                //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
-                //obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
+                BrlDRO.brRegPDevolutions oBrl = new BrlDRO.brRegPDevolutions();
+                RetVal = oBrl.UpdWorkOrdersDev(objReg, Wpf256.bcApplication._UserLog);
+                //objReg.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
                 for (int i = 0; i < objReg.Devolutions.Count; i++)
                 { 
                     if(objReg.Devolutions[i].QtyDes==0)
@@ -516,32 +516,17 @@ namespace AppDRO
             if (chw != null)
             {
                 Window win = ControlsHelper.FindParentWindow(chw);
-                //if (win != null)
-                //{
-                //    wiWorkOrders winLabel = new wiWorkOrders();
-                //    win.DataContext = this.DataContext;
-                //    objReg.SetWorkDocs();
-                //    winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
-                //    winLabel.dtgFacTypes.ItemsSource = objReg.dgFacTypes;
-                //    int dtgHeight = 183;
-                //    switch (objReg.dgFacTypes.Count)
-                //    {
-                //        case 1:
-                //            dtgHeight = 94;
-                //            break;
-                //        case 2:
-                //            dtgHeight = 165;
-                //            break;
-                //    }
-                //    winLabel.Height = 456 + dtgHeight + (objReg.dgFacTypes.Count == 1 ? 0 : 20);
-                //    winLabel.dtgFacTypes.Height = dtgHeight;
-                //    winLabel.dtgWorkDocs.ItemsSource = objReg.dgWorkDocs;
-                //    winLabel.SetDataContext(objReg);
-                //    winLabel.SubQtyRem.Visibility = objReg.dgFacTypes.Count == 1 ? Visibility.Collapsed : Visibility.Visible;
-                //    winLabel.SubQtyInv.Visibility = winLabel.SubQtyRem.Visibility;
-                //    winLabel.Owner = win;
-                //    winLabel.ShowDialog();
-                //}
+                if (win != null)
+                {
+                    wiWorkDevolutions winLabel = new wiWorkDevolutions();
+                    win.DataContext = this.DataContext;
+                    objReg.SetWorkDocs();
+                    winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
+                    winLabel.dtgWorkDocs.ItemsSource = objReg.Devolutions;
+                    winLabel.SetDataContext(objReg);
+                    winLabel.Owner = win;
+                    winLabel.ShowDialog();
+                }
             }
         }
         #endregion

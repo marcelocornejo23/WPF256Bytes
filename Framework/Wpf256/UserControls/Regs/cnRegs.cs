@@ -213,6 +213,7 @@ namespace Wpf256
             {
                 foreach (Wpf256.CustomControls.ceDataGrid ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ceDataGrid>(dpParent))
                 {
+                    string ctrlname = ctrl.Name;
                     if (ctrl.cntIsRequired & ctrl.cntMsgRequired != "")
                     {
                         bool IsEmpty = true;

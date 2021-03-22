@@ -51,9 +51,9 @@
             MouseDoubleClick="dtgOrders_MouseDoubleClick"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding OrderNum}"
-                    Header="Nº PEDIDO" Width="60" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding DocID, StringFormat='{}{0:00000000;;#}'}"
+                    Header="Nº PEDIDO" Width="60" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
                 <DataGridTextColumn Binding="{Binding Description}"
                     Header="DESCRIPCION" Width="240" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>

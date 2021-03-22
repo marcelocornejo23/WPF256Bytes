@@ -385,6 +385,9 @@
     <Compile Include="Views\Compras\Regs\cnDevsOrders.xaml.cs">
       <DependentUpon>cnDevsOrders.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Regs\wiWorkDevolutions.xaml.cs">
+      <DependentUpon>wiWorkDevolutions.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Deudores\cnDocsSInvProdc.xaml.cs">
       <DependentUpon>cnDocsSInvProdc.xaml</DependentUpon>
     </Compile>
@@ -955,6 +958,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Compras\Regs\cnDevsOrders.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Regs\wiWorkDevolutions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1822,12 +1829,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>
