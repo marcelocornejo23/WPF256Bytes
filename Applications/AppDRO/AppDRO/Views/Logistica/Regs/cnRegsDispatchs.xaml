@@ -67,8 +67,6 @@
                 valBinding="true" Visibility="Collapsed"
                 valWidth="210" cntMargin="600,0,0,0" 
                 Style="{DynamicResource logDCarrierZoneStyle}"/>
-
-
             <Grid Grid.Row="2" Margin="10,2,10,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>

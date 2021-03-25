@@ -19,7 +19,17 @@ namespace AppDRO
         public wiWorkOrders()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            PrinterInv.UpdList(PrinterInv.cboParameter);
+            PrinterRem.UpdList(PrinterRem.cboParameter);
+            PrinterLab.UpdList(PrinterLab.cboParameter);
+        }
+        #endregion
 
         public void SetDataContext(Edl256.cmBaseINPC obj)
         {

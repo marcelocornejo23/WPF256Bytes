@@ -192,6 +192,11 @@ Insert Into [dbo].[PrintForms]
 Insert Into [dbo].[PrintForms]
 	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
 	Values (11,'BORRADORAC',4,4,'VERTICAL','SI, GIRAR',2,1)
+
+Insert Into [dbo].[PrintForms]
+	(PrintFormID,Name,PaperSizeID,PaperTypeID,Orientation,BothSides,PagesPerSheet,Active)
+	Values (12,'REMITOSVAR',4,2,'VERTICAL','NO',1,1)
 Set Identity_Insert [dbo].[PrintForms] Off
+
 GO
 

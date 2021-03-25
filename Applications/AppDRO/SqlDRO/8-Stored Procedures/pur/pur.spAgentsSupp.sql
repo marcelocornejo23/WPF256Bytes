@@ -57,7 +57,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select SupplierID=0,a.AgentID,a.AgentName,a.Gln,
+		Select SupplierID=0,a.AgentID,a.AgentName,a.Cuit,a.Gln,
 			a.ATypeID,a.ATypeName,a.GlnActive,
 			a.Active,OrdNum=0,a.Address,
 			CityID=isnull(a.CityID,0),
@@ -70,7 +70,7 @@ Begin
 			Where a.AgentID=@AgentID
 		Union
 		Select a.SupplierID,a.AgentID,
-			AgentName=isnull(b.AgentName,''),
+			AgentName=isnull(b.AgentName,''),b.Cuit,
 			b.Gln,b.ATypeID,b.ATypeName,b.GlnActive,
 			a.Active,a.OrdNum,Address=isnull(b.Address,''),
 			CityID=isnull(b.CityID,0),

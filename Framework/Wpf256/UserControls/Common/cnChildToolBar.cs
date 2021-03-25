@@ -214,6 +214,7 @@ namespace Wpf256
                     ucParent.DataContext = _oEntContext;
                 }
             }
+            GetParameters();
         }
         #endregion
 

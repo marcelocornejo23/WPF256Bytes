@@ -19,17 +19,33 @@ namespace AppDRO
         public wiWorkDevolutions()
         {
             InitializeComponent();
+            Loaded += OnLoaded;
         }
 
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            PrinterRem.UpdList(PrinterRem.cboParameter);
+            PrinterLab.UpdList(PrinterLab.cboParameter);
+        }
+        #endregion
+
+        #region SetDataContext
         public void SetDataContext(Edl256.cmBaseINPC obj)
         {
             this.DataContext = obj;
         }
+        #endregion
 
+        #region BtnBack_Click
         private void btnBack_Click(object sender, RoutedEventArgs e)
         {
-            this.Close();
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA CANCELAR EL PROCESO DE IMPRESION") == MessageBoxResult.Yes)
+            {
+                this.Close();
+            }
         }
+        #endregion
 
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
@@ -40,14 +56,14 @@ namespace AppDRO
 
         }
 
-        private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            //EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            //if (obj.WarehID == 0)
-            //{
-            //    obj.Quantity = 0;
-            //}
-        }
+        //private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        //{
+        //    //EdlDRO.Ventas.dgWorkOrderProduct obj = (EdlDRO.Ventas.dgWorkOrderProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+        //    //if (obj.WarehID == 0)
+        //    //{
+        //    //    obj.Quantity = 0;
+        //    //}
+        //}
 
         private void dtgWorkDocs_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -56,10 +72,14 @@ namespace AppDRO
                 EdlDRO.Ventas.dgWorkDoc obj = (EdlDRO.Ventas.dgWorkDoc)dtgWorkDocs.Items[dtgWorkDocs.SelectedIndex];
                 if (obj != null)
                 {
-                    dtgWorkDocs.Columns[5].IsReadOnly = obj.ReadOnlyCop1;
-                    dtgWorkDocs.Columns[6].IsReadOnly = obj.ReadOnlyCop2;
-                    dtgWorkDocs.Columns[7].IsReadOnly = obj.ReadOnlyCop3;
-                    dtgWorkDocs.Columns[8].IsReadOnly = obj.ReadOnlyCop4;
+                    if (dtgWorkDocs.Columns.Count >= 5)
+                        dtgWorkDocs.Columns[5].IsReadOnly = obj.ReadOnlyCop1;
+                    if (dtgWorkDocs.Columns.Count >= 6)
+                        dtgWorkDocs.Columns[6].IsReadOnly = obj.ReadOnlyCop2;
+                    if (dtgWorkDocs.Columns.Count >= 7)
+                        dtgWorkDocs.Columns[7].IsReadOnly = obj.ReadOnlyCop3;
+                    if (dtgWorkDocs.Columns.Count >= 8)
+                        dtgWorkDocs.Columns[8].IsReadOnly = obj.ReadOnlyCop4;
                 }
             }
         }

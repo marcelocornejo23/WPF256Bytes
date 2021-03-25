@@ -75,7 +75,6 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <dro:ccCboPAgentSupp Grid.Row="2" x:Name="AgentID" 
                         valBinding="true" Key="Agente:" 

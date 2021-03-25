@@ -174,6 +174,9 @@ Insert Into gen.AppDocs
 	(DocTyp,Name,DocType,PrintFormName)
 	Values ('RV','REMITOS DE VENTA','VENTAS','REMITOS')
 Insert Into gen.AppDocs
+	(DocTyp,Name,DocType,PrintFormName)
+	Values ('RX','REMITOS DESPACHOS VARIOS','COMPRAS','REMITOS')
+Insert Into gen.AppDocs
 	(DocTyp,Name,DocType) 
 	Values ('DN','NOTAS DE ENVIO','LOGISTICA')
 Insert Into gen.AppDocs

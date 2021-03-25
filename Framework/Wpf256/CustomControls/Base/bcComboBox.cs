@@ -1083,14 +1083,17 @@ namespace Wpf256.CustomControls
                 ccLblBase cbo = ControlsHelper.FindParentccLblBase(this);
                 if (cbo != null) cbo.DisplayValue = "";
                 Binding myBinding = BindingOperations.GetBinding(this, ComboBox.SelectedValueProperty);
-                Edl256.InpcHelper.ResetProperty((Edl256.cmBaseINPC)this.DataContext, myBinding.Path.Path);
-                if (_oItems.Count > MaxItemsCollection || !IsPreLoaded)
+                if (myBinding != null)
                 {
-                    Items.Clear();
-                    TextEnterSearch = "";
-                    EnterSearch = false;
-                    IsDropDownOpen = false;
-                    AddUnClassifiedID();
+                    Edl256.InpcHelper.ResetProperty((Edl256.cmBaseINPC)this.DataContext, myBinding.Path.Path);
+                    if (_oItems.Count > MaxItemsCollection || !IsPreLoaded)
+                    {
+                        Items.Clear();
+                        TextEnterSearch = "";
+                        EnterSearch = false;
+                        IsDropDownOpen = false;
+                        AddUnClassifiedID();
+                    }
                 }
             }
         }

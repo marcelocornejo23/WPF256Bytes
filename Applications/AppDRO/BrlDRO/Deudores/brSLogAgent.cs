@@ -66,6 +66,7 @@ namespace BrlDRO
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.Address = dr["Address"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.Gln = dr["Gln"].ToString().Trim();
                     oEntity.GlnActive = Bdl256.fnHelper.ConvertToBool(dr["GlnActive"]);
                     oEntity.ATypeID = Convert.ToInt32(dr["ATypeID"].ToString());

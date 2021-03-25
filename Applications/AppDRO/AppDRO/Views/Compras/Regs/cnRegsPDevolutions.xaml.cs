@@ -48,6 +48,12 @@ namespace AppDRO
         }
         #endregion
 
+        #region GetParameters
+        private void GetParameters()
+        {
+        }
+        #endregion
+
         #region Init
         public override void Init()
         {
@@ -114,10 +120,17 @@ namespace AppDRO
         }
         #endregion
 
-        #region AgentID
+        #region AgentID_RaiseValueChanged
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            objReg.AgentAddress = AgentID.oEntity.Address;
+            objReg.AgentCityName = AgentID.oEntity.CityName;
+            objReg.AgentCuit = AgentID.oEntity.Cuit;
+            objReg.AgentGln = AgentID.oEntity.Gln;
+            objReg.AgentName = AgentID.oEntity.Name;
+            objReg.AgentPostalCode = AgentID.oEntity.PostalCode;
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, true, SelItem);
+            objReg.CarrierName = CarrierID.oEntity.CarrierName;
             CarrierID.IsEnabled = true;
         }
         #endregion

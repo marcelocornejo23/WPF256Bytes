@@ -166,17 +166,17 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
 
-        <cc:ccCboPrinterTrays Grid.Row="5" x:Name="PrintRem" 
+        <cc:ccCboPrinterTrays Grid.Row="5" x:Name="PrinterRem" 
                 Key="Remitos:" cboParameter="REMITOS"
                 cntIsRequired="true" 
                 valWidth="230" cntMargin="40,0,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
-        <cc:ccCboPrinterTrays Grid.Row="6" x:Name="PrintInv" 
+        <cc:ccCboPrinterTrays Grid.Row="6" x:Name="PrinterInv" 
                 Key="Facturas:" cboParameter="FACTURAS"
                 cntIsRequired="true" 
                 valWidth="230" cntMargin="40,0,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
-        <cc:ccCboPrinterTrays Grid.Row="7" x:Name="PrintLabel" 
+        <cc:ccCboPrinterTrays Grid.Row="7" x:Name="PrinterLab" 
                 Key="Etiquetas:" cboParameter="ETIQDESP"
                 cntIsRequired="true" 
                 valWidth="230" cntMargin="40,0,0,0"
