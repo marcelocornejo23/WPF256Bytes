@@ -20,12 +20,11 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgWorkDocs" Grid.Row="0" Margin="0,20,0,0"
-                Width="312" Height="100" IsReadOnly="True" CanUserAddRows="False"
+                Width="312" Height="100" CanUserAddRows="False"
                 RowStyle="{StaticResource DataGridRowAlternatingStyle}"
-                SelectionChanged="dtgWorkDocs_SelectionChanged"
                 Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="Nº" Width="20">
+                <cc:dgTemplateColumn Header="Nº" Width="20" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Item, StringFormat={}{00:00;;##}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
@@ -38,28 +37,34 @@
                 <DataGridTextColumn Binding="{Binding DocLet}"
                     Header="L" Width="20" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <cc:dgTemplateColumn Header="PTO" Width="50">
+                <cc:dgTemplateColumn Header="PTO" Width="50" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DocPto, StringFormat={}{0000:0000;;####}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="NUMERO" Width="80">
+                <cc:dgTemplateColumn Header="NUMERO" Width="80" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DocNum, StringFormat={}{00000000:00000000;;########}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop1, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="O" Width="20"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop2, UpdateSourceTrigger=PropertyChanged}" 
-                    Header="D" Width="20"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop3, UpdateSourceTrigger=PropertyChanged}"
-                    Header="T" Width="20"/>
-                <DataGridCheckBoxColumn Binding="{Binding PrintCop4, UpdateSourceTrigger=PropertyChanged}"
-                    Header="C" Width="20"/>                
+                <cc:dgTemplateColumn Header="COPIAS" Width="80" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Copies}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgCboPrinterCops Style="{DynamicResource ComboBoxGridStyle}"  
+                                SelectedValue="{Binding Path=Copies, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ccDataGrid>
 

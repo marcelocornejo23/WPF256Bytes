@@ -152,9 +152,8 @@ namespace EdlDRO.Compras
     #endregion
 
     #region dgDevolution
-    public class dgDevolution : Edl256.dgRow
+    public class dgDevolution : Edl256.dgRowDocPrn
     {
-        private int _docid;
         private int _eventtypeid;
         private string _description;
         private int _priority;
@@ -163,11 +162,6 @@ namespace EdlDRO.Compras
         private int _qtydes;
 
         #region Properties
-        public int DocID
-        {
-            get { return _docid; }
-            set { _docid = value; RaisePropertyChanged("DocID"); }
-        }
         public string Description
         {
             get { return _description; }
@@ -227,121 +221,6 @@ namespace EdlDRO.Compras
                 retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
                 return retval;
             }
-        }
-        #endregion
-
-        #region Doc
-        private int _item;
-        public int Item
-        {
-            get { return _item; }
-            set { _item = value; RaisePropertyChanged("Item"); }
-        }
-
-        private string _doclet = "X";
-        private string _doctip = "RD";
-        private int _docpto;
-        private int _docnum;
-        private int _copies;
-        private int _copdif;
-        private bool _printcop1;
-        private bool _printcop2;
-        private bool _printcop3;
-        private bool _printcop4;
-
-        public string DocLet
-        {
-            get { return _doclet; }
-            set { _doclet = value; RaisePropertyChanged("DocLet"); }
-        }
-        public string DocTip
-        {
-            get { return _doctip; }
-            set { _doctip = value; RaisePropertyChanged("DocTip"); }
-        }
-        public int DocPto
-        {
-            get { return _docpto; }
-            set { _docpto = value; RaisePropertyChanged("DocPto"); }
-        }
-        public int DocNum
-        {
-            get { return _docnum; }
-            set { _docnum = value; RaisePropertyChanged("DocNum"); }
-        }
-        public int Copies
-        {
-            get { return _copies; }
-            set
-            {
-                _copies = value;
-                RaisePropertyChanged("Copies");
-                RaisePropertyChanged("ReadOnlyCop1");
-                RaisePropertyChanged("ReadOnlyCop2");
-                RaisePropertyChanged("ReadOnlyCop3");
-                RaisePropertyChanged("ReadOnlyCop4");
-            }
-        }
-        public int CopDif
-        {
-            get { return _copdif; }
-            set
-            {
-                _copdif = value;
-                RaisePropertyChanged("CopDif");
-                RaisePropertyChanged("ReadOnlyCop1");
-                RaisePropertyChanged("ReadOnlyCop2");
-                RaisePropertyChanged("ReadOnlyCop3");
-                RaisePropertyChanged("ReadOnlyCop4");
-            }
-        }
-        public bool ReadOnlyCop1
-        {
-            get
-            {
-                return _copdif == 1 || _copies < 1 ? true : false;
-            }
-        }
-        public bool ReadOnlyCop2
-        {
-            get
-            {
-                return _copdif == 2 || _copies < 2 ? true : false;
-            }
-        }
-        public bool ReadOnlyCop3
-        {
-            get
-            {
-                return _copdif == 3 || _copies < 3 ? true : false;
-            }
-        }
-        public bool ReadOnlyCop4
-        {
-            get
-            {
-                return _copdif == 4 || _copies < 4 ? true : false;
-            }
-        }
-        public bool PrintCop1
-        {
-            get { return _printcop1; }
-            set { _printcop1 = value; RaisePropertyChanged("PrintCop1"); }
-        }
-        public bool PrintCop2
-        {
-            get { return _printcop2; }
-            set { _printcop2 = value; RaisePropertyChanged("PrintCop2"); }
-        }
-        public bool PrintCop3
-        {
-            get { return _printcop3; }
-            set { _printcop3 = value; RaisePropertyChanged("PrintCop3"); }
-        }
-        public bool PrintCop4
-        {
-            get { return _printcop4; }
-            set { _printcop4 = value; RaisePropertyChanged("PrintCop4"); }
         }
         #endregion
     }
@@ -1039,6 +918,11 @@ namespace EdlDRO.Compras
             Devolutions.Clear();
             if (QtyDev > 0) Devolutions.Add(new dgDevolution
             {
+                DocTip = "RD",
+                DocLet = "X",
+                DocPto = RemPto,
+                MaxCopies = RemCopies,
+                DifCopies = RemCopDif,
                 DocID = 1,
                 Description = "DEVOLUCION GENERAL",
                 EventTypeID = EventTypeIDDev,
@@ -1048,6 +932,11 @@ namespace EdlDRO.Compras
             }); ; ;
             if (QtyVto > 0) Devolutions.Add(new dgDevolution
             {
+                DocTip = "RD",
+                DocLet = "X",
+                DocPto = RemPto,
+                MaxCopies = RemCopies,
+                DifCopies = RemCopDif,
                 DocID = 2,
                 Description = "DEVOLUCION POR VENCIMIENTO",
                 EventTypeID = EventTypeIDVto,
@@ -1057,6 +946,11 @@ namespace EdlDRO.Compras
             });
             if (QtyPro > 0) Devolutions.Add(new dgDevolution
             {
+                DocTip = "RD",
+                DocLet = "X",
+                DocPto = RemPto,
+                MaxCopies = RemCopies,
+                DifCopies = RemCopDif,
                 DocID = 3,
                 Description = "DEVOLUCION POR PROHIBICION",
                 EventTypeID = EventTypeIDPro,
@@ -1156,13 +1050,6 @@ namespace EdlDRO.Compras
                 index++;
                 item.Item = index;
                 item.AlternationIndex = alternationindex;
-                item.DocPto = RemPto;
-                item.Copies = RemCopies;
-                item.CopDif = RemCopDif;
-                item.PrintCop1 = !item.ReadOnlyCop1;
-                item.PrintCop2 = !item.ReadOnlyCop2;
-                item.PrintCop3 = !item.ReadOnlyCop3;
-                item.PrintCop4 = !item.ReadOnlyCop4;
                 alternationindex = alternationindex == 0 ? 1 : 0;
             }
             RaisePropertyChanged("SubQtyRem");

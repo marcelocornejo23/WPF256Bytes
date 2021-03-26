@@ -1161,6 +1161,81 @@ namespace Edl256
     }
     #endregion
 
+    #region dgRowDocPrn
+    public class dgRowDocPrn : Edl256.dgRow
+    {
+        private int _docid;
+        private int _item;
+        private string _doclet;
+        private string _doctip;
+        private int _docpto;
+        private int _docnum;
+        private int _maxcopies;
+        private int _defcopies;
+        private int _difcopies;
+        private int _poscopies;
+        private string _copies = "";
+
+        #region Properties
+        public int DocID
+        {
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID"); }
+        }
+        public int Item
+        {
+            get { return _item; }
+            set { _item = value; RaisePropertyChanged("Item"); }
+        }
+        public string DocLet
+        {
+            get { return _doclet; }
+            set { _doclet = value; RaisePropertyChanged("DocLet"); }
+        }
+        public string DocTip
+        {
+            get { return _doctip; }
+            set { _doctip = value; RaisePropertyChanged("DocTip"); }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum"); }
+        }
+        public int MaxCopies
+        {
+            get { return _maxcopies; }
+            set { _maxcopies = value; RaisePropertyChanged("MaxCopies"); }
+        }
+        public int DefCopies
+        {
+            get { return _defcopies; }
+            set { _defcopies = value; RaisePropertyChanged("DefCopies"); }
+        }
+        public int DifCopies
+        {
+            get { return _difcopies; }
+            set { _difcopies = value; RaisePropertyChanged("DifCopies"); }
+        }
+        public int PosCopies
+        {
+            get { return _poscopies; }
+            set { _poscopies = value; RaisePropertyChanged("PosCopies"); }
+        }
+        public string Copies
+        {
+            get { return _copies; }
+            set { _copies = value; RaisePropertyChanged("Copies"); }
+        }
+        #endregion
+    }
+    #endregion
+
     #region enDocs
     public class enDocs
     {

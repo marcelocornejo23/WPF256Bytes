@@ -31,15 +31,23 @@ namespace AppDRO
         }
         #endregion
 
+        #region SetDataContext
         public void SetDataContext(Edl256.cmBaseINPC obj)
         {
             this.DataContext = obj;
         }
+        #endregion
 
+        #region BtnBack_Click
         private void btnBack_Click(object sender, RoutedEventArgs e)
         {
-            this.Close();
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA CANCELAR EL PROCESO DE IMPRESION") == MessageBoxResult.Yes)
+            {
+                this.Close();
+            }
         }
+        #endregion
+
 
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
@@ -59,19 +67,5 @@ namespace AppDRO
             //}
         }
 
-        private void dtgWorkDocs_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (dtgWorkDocs.SelectedIndex > -1 & !dtgWorkDocs.IsReadOnly)
-            {
-                EdlDRO.Ventas.dgWorkDoc obj = (EdlDRO.Ventas.dgWorkDoc)dtgWorkDocs.Items[dtgWorkDocs.SelectedIndex];
-                if (obj != null)
-                {
-                    dtgWorkDocs.Columns[5].IsReadOnly = obj.ReadOnlyCop1;
-                    dtgWorkDocs.Columns[6].IsReadOnly = obj.ReadOnlyCop2;
-                    dtgWorkDocs.Columns[7].IsReadOnly = obj.ReadOnlyCop3;
-                    dtgWorkDocs.Columns[8].IsReadOnly = obj.ReadOnlyCop4;
-                }
-            }
-        }
     }
 }

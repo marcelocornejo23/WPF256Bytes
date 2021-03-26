@@ -63,11 +63,73 @@ namespace Wpf256.CustomControls
                     }
                     //Index = defCopies == 0 ? (todaslascopias ? val._oItems.Count - 1 : 0) : (defCopies > 0 ? defCopies - 1 : defCopies);
                     //SE DEFINE EN gen.AppDocs
-                    Index = defCopies == 9 ? (todaslascopias ? val._oItems.Count - 1 : 0) : defCopies - 1 ;
+                    Index = defCopies == 9 ? (todaslascopias ? val._oItems.Count - 1 : 0) : defCopies - 1;
                     val.SelectedValuePath = "Name";
                     val.DisplayMemberPath = "Name";
                     val.UpdList();
                 }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgCboPrinterCops
+    public class dgCboPrinterCops : Wpf256.CustomControls.dgComboBox
+    {
+        public int Index = -1;
+
+        #region GetList
+        public override void GetList()
+        {
+            Edl256.dgRowDocPrn obj = (Edl256.dgRowDocPrn)dgParent.Items[dgParent.SelectedIndex];
+            if (obj != null)
+            {
+                UpdList(obj.MaxCopies, obj.DefCopies, obj.DifCopies, obj.PosCopies);
+            }
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList(int maxCopies, int defCopies, int difCopies, int posCopies)
+        {
+            string[] CopList = BaseHelper.GetDocCopiesNames(maxCopies, difCopies, posCopies);
+            Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
+            try
+            {
+                _oItems.Clear();
+                List<string> stringList = CopList[0].Split('/').ToList();
+                foreach (string str in stringList)
+                {
+                    int i = BaseHelper.GetDocCopiesNumber(str);
+                    bool active = (i != difCopies & i != posCopies) ? true : false;
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        Name = str,
+                        Active = active
+                    });
+                }
+                bool todaslascopias = false;
+                if (!String.IsNullOrEmpty(CopList[1].ToString()) && CopList[1].ToString().Contains("/"))
+                {
+                    todaslascopias = true;
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        Name = CopList[1].ToString(),
+                        Active = true
+                    });
+                }
+                Index = defCopies == 9 ? (todaslascopias ? _oItems.Count - 1 : 0) : defCopies - 1;
+                SelectedValuePath = "Name";
+                DisplayMemberPath = "Name";
             }
             catch (Exception exCmd)
             {
