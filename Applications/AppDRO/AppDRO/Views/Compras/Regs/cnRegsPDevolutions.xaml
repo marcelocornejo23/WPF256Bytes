@@ -76,6 +76,11 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
+                    <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
+                        Key="Stock:" lblWidth="70"
+                        valBinding="true" valWidth="270" 
+                        cntIsRequired="true" cntMargin="0,0,0,0" 
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
                     <dro:ccCboPAgentSupp Grid.Row="2" x:Name="AgentID" 
                         valBinding="true" Key="Agente:" 
                         cntIsRequired="true" cntMargin="-10,0,0,0"

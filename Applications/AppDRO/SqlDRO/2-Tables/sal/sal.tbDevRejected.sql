@@ -34,12 +34,13 @@ GO
 CREATE TABLE [sal].[DevRejected](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('RD'),
-	[OrdID] [gen].[DocID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[DOrdTypeID] [sal].[DOrdTypeID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
+	[WorkID] [gen].[WorkID] NOT NULL,
+	[DisID] [gen].[DocID] NOT NULL default(0),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],
@@ -68,15 +69,17 @@ GO
 
 CREATE TABLE [sal].[DevRejectedDetail](
 	[DocID] [gen].[DocID] NOT NULL,
+	[OrdID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[Quantity] [int] NOT NULL,
 	[SNTInf] [bit] NOT NULL default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevRejectedDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
+	([DocID] ASC, [OrdID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sal.DevRejectedDetail] UNIQUE NONCLUSTERED 
@@ -118,5 +121,5 @@ ALTER TABLE [sal].[DevRejectedDetail]
 GO
 
 CREATE NONCLUSTERED INDEX IX_salDevRejectedDetail_ID_PERIOD_COLUMNS   
-   ON his.salDevRejectedDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, SerialID);   
+   ON his.salDevRejectedDetail (ValidFrom, ValidTo, DocID, OrdID, PackID, ProductID, BatchID,  WarehID, SerialID);   
 GO

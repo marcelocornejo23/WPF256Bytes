@@ -7,13 +7,13 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
+		Select a.DocID,a.OrdID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack='',a.ProductID,ProductName=isnull(c.Name,''),
 			Detail=isnull(c.detail,''),BarCode=isnull(c.BarCode,''),
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
-			a.SerialID,a.StockID,a.CostID,
+			a.SerialID,a.CostID,
 			TraceCode='',LabelCode='',SerieLength=0,
-			UnitItem=0,a.Quantity,a.SNTInf,
+			UnitItem=0,a.Quantity,a.SNTInf,a.OrdID,
 			TransNum=0
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
@@ -21,13 +21,13 @@ Begin
 			Left Outer Join [pro].[Batchs] d On a.BatchID=d.BatchID
 			Where a.DocID=@DocID and a.PackID=0 and a.SerialID=0
 		Union
-		Select a.DocID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
+		Select a.DocID,a.OrdID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack='',
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
-			a.SerialID,a.StockID,a.CostID,
+			a.SerialID,a.CostID,
 			c.TraceCode,c.LabelCode,c.SerieLength,
-			c.UnitItem,a.Quantity,a.SNTInf,
+			c.UnitItem,a.Quantity,a.SNTInf,a.OrdID,
 			TransNum=isnull(z.TransNum,0)
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
@@ -36,13 +36,13 @@ Begin
 				and a.DocID=z.DocID and a.SerialID=z.SerialID
 			Where a.DocID=@DocID and a.SerialID<>0
 		Union
-		Select a.DocID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
+		Select a.DocID,a.OrdID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack=c.LabelCode,
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
-			a.SerialID,a.StockID,a.CostID,
+			a.SerialID,a.CostID,
 			TraceCode='',LabelCode='',SerieLength=0,
-			UnitItem=UnitPack,a.Quantity,a.SNTInf,
+			UnitItem=UnitPack,a.Quantity,a.SNTInf,a.OrdID,
 			TransNum=isnull(z.TransNum,0)
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID

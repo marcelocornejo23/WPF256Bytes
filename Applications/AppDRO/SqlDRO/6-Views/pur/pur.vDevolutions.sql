@@ -1,16 +1,19 @@
 ﻿Create Or Alter View [pur].[vDevolutions]
 As
-	Select a.docid,a.doctyp,a.stockid,a.WarehID,a.docdate,
-		b.Supplierid,SupplierName=isnull(c.Name,''),
+	Select a.DocID,a.DocTyp,a.StockID,a.DocDate,
+		a.EventTypeID,a.WorkID,a.DisID,
+		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
+		a.Note,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
+		b.SupplierID,b.AgentID,b.CarrierID,
+		b.Priority,b.NotDispatch,b.ColdType,b.Fragile,
+		b.LargeVolumes,b.ShipTypeID,b.PackID,
+		b.ShipID,b.ShipDate,
+		SupplierName=isnull(c.Name,''),
 		ProvCode=isnull(d.ProvCode,''),
 		CityName=isnull(d.name,''),
-		a.eventtypeid,b.agentid,
 		DocLet=isnull(r.DocLet,''),
 		DocPto=isnull(r.DocPto,0),DocNum=isnull(r.DocNum,0),
-		b.priority,b.notdispatch,b.coldtype,b.LargeVolumes,
-		b.carrierid,b.packid,b.shiptypeid,b.shipid,b.shipdate,
-		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
-		a.upduser,a.upddate,a.creuser,a.credate
+		Cai=isnull(r.Cai,''),CaiExp=r.CaiExp
 		From [pur].[Devolutions] a
 		Left Outer Join [pur].[WorkOrdersDev] b On a.WorkID=b.WorkID
 		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID

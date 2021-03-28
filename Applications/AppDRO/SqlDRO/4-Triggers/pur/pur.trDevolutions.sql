@@ -47,15 +47,17 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [sto].[Transactions]
-			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,DocTyp,DocTypID,UpdDate,Quantity,SNTInf)
+			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,DocTyp,DocTypID,UpdDate,SNTInf,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
-				i.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.Quantity*-1,i.SNTInf
+				i.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf,sum(i.Quantity*-1)
 				From Inserted i
 				Left Outer Join [pur].[Devolutions] a On i.DocID=a.DocID
 				Where i.PackID=0
+				Group By a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
+					i.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf
 			Union
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
-				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,c.UnitItem*-1,i.SNTInf
+				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf,c.UnitItem*-1
 				From Inserted i
 				Left Outer Join [pur].[Devolutions] a On i.DocID=a.DocID
 				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
@@ -63,8 +65,9 @@ Begin
 				Where i.PackID<>0
 		Insert Into [pur].[DevOrdersCancel] 
 			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,StockID,Quantity)
-			Select i.OrdID,'DC',i.DocID,i.ProductID,i.BatchID,i.SerialID,i.StockID,i.Quantity
+			Select i.OrdID,'DC',i.DocID,i.ProductID,i.BatchID,i.SerialID,a.StockID,i.Quantity
 				From Inserted i
+				Left Outer Join [pur].[Devolutions] a On i.DocID=a.DocID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

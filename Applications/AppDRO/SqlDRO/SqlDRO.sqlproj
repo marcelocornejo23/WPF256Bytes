@@ -256,6 +256,7 @@
     <None Include="2-Tables\pur\pur.tbWorkOrdersDev.sql" />
     <None Include="2-Tables\sto\sto.tbWorkOrdersDes.sql" />
     <None Include="2-Tables\sal\sal.tbWorkOrdersRej.sql" />
+    <None Include="6-Views\sal\sal.vDevRejected.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

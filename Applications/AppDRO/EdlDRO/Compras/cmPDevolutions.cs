@@ -249,7 +249,7 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                return OrdID.ToString() + "*" + PackID.ToString() + "*" + ProductID.ToString() + "*" +
                     BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }

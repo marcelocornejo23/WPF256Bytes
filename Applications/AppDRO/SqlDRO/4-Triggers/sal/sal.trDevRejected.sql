@@ -4,6 +4,13 @@ Begin
 	Begin Try
 		Delete From [sal].[DevRejectedDetail] Where DocID In 
 			(Select docid From Deleted)
+		Delete From [sal].[WorkOrdersRej] Where WorkID In 
+			(Select a.WorkID 
+				From [sal].[WorkOrdersRej] a
+				Left Outer Join [sal].[DevRejected] b On a.WorkID=b.WorkID
+				Where a.WorkID In (Select WorkID From Deleted)
+				Group By a.WorkID 
+				Having Count(b.DocID)=0)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -43,8 +50,10 @@ Begin
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,@WarehID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.Quantity*-1 From Inserted i 
+				a.CreDate,sum(i.Quantity*-1)
+				From Inserted i 
 				Left Outer Join [sal].[DevRejected] a On i.DocID=a.DocID
+				Group By a.DocTyp,i.DocID,a.StockID,i.ProductID,i.BatchID,i.SerialID,a.CreDate
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

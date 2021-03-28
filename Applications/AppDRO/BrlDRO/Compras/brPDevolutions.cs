@@ -89,6 +89,7 @@ namespace BrlDRO.Compras
                 {
                     EdlDRO.Compras.dgDevolutionDetail oEntity = new EdlDRO.Compras.dgDevolutionDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.OrdID = Bdl256.fnHelper.ConvertToInt32(dr["OrdID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.LabelPack = dr["LabelPack"].ToString().Trim();

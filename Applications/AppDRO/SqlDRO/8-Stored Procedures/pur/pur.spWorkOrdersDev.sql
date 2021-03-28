@@ -31,8 +31,8 @@ GO
 
 Create Or Alter Procedure [pur].[uspGetWorkOrdersDev] 
 (
-	@WorkID int,@SupplierID int,
-	@UserLog varchar(20)
+	@DocID int,@SupplierID int,
+	@StockID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -40,8 +40,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select * From [pur].[vWorkOrdersDev]
-			Where @SupplierID=@SupplierID
-				or DocID=@WorkID
+			Where (SupplierID=@SupplierID and StockID=@StockID)
+				or DocID=@DocID
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -52,3 +52,4 @@ Begin
 End
 Return @Flag
 GO
+

@@ -38,7 +38,7 @@ CREATE TABLE [sto].[Destructions](
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[WorkID] [gen].[WorkID] NOT NULL,
-	[DisID] [gen].[DocID] NOT NULL,
+	[DisID] [gen].[DocID] NOT NULL default(0),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],
@@ -67,19 +67,18 @@ GO
 
 CREATE TABLE [sto].[DestructionsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
+	[OrdID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
-	[StockID] [sto].[StockID] NOT NULL,
 	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[Quantity] [int] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[SNTInf] [bit] NOT NULL default(0),
-	[OrdID] [gen].[DocID] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.DestructionsDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
+	([DocID] ASC, [OrdID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sto.DestructionsDetail] UNIQUE NONCLUSTERED 
@@ -121,5 +120,5 @@ ALTER TABLE [sto].[DestructionsDetail]
 GO
 
 CREATE NONCLUSTERED INDEX IX_stoDestructionsDetail_ID_PERIOD_COLUMNS   
-   ON his.stoDestructionsDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, StockID, WarehID, SerialID);   
+   ON his.stoDestructionsDetail (ValidFrom, ValidTo, DocID, OrdID, PackID, ProductID, BatchID, WarehID, SerialID);   
 GO 

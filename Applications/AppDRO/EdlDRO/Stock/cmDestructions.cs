@@ -199,12 +199,18 @@ namespace EdlDRO
     public class dgDestructionDetail : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
+        private int _ordid;
 
         #region Properties
         public int Quantity
         {
             get { return _quantity; }
             set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        public int OrdID
+        {
+            get { return _ordid; }
+            set { _ordid = value; RaisePropertyChanged("OrdID"); }
         }
         #endregion
 
@@ -236,7 +242,7 @@ namespace EdlDRO
         {
             get
             {
-                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                return OrdID.ToString() + "*" + PackID.ToString() + "*" + ProductID.ToString() + "*" +
                     BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }

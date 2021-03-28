@@ -39,7 +39,7 @@ CREATE TABLE [pur].[Devolutions](
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[WorkID] [gen].[WorkID] NOT NULL,
-	[DisID] [gen].[DocID] NOT NULL,
+	[DisID] [gen].[DocID] NOT NULL default(0),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],
@@ -67,20 +67,19 @@ GO
 
 CREATE TABLE [pur].[DevolutionsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
+	[OrdID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[StockID] [sto].[StockID] NOT NULL,
 	[CostID] [pur].[CostID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
-	[OrdID] [gen].[DocID] NOT NULL,
 	[Quantity] [int] NOT NULL,
 	[SNTInf] [bit] NOT NULL default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DevolutionsDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
+	([DocID] ASC, [OrdID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.DevolutionsDetail] UNIQUE NONCLUSTERED 
@@ -122,5 +121,5 @@ ALTER TABLE [pur].[DevolutionsDetail]
 GO
 
 CREATE NONCLUSTERED INDEX IX_purDevolutionsDetail_ID_PERIOD_COLUMNS   
-   ON his.purDevolutionsDetail (ValidFrom, ValidTo, DocID, PackID, ProductID, BatchID, WarehID, SerialID);   
+   ON his.purDevolutionsDetail (ValidFrom, ValidTo, DocID, OrdID, PackID, ProductID, BatchID, WarehID, SerialID);   
 GO

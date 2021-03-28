@@ -178,7 +178,7 @@ namespace AppDRO
                 {
                     pgbBegin(4);
                     pgbUpdate(3);
-                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.SupplierID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.SupplierID, objReg.StockID, Wpf256.bcApplication._UserLog);
                     if (objReg.DevOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");

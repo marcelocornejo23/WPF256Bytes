@@ -91,6 +91,7 @@ namespace BrlDRO
                 {
                     EdlDRO.dgDestructionDetail oEntity = new EdlDRO.dgDestructionDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.OrdID = Bdl256.fnHelper.ConvertToInt32(dr["OrdID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.LabelPack = dr["LabelPack"].ToString().Trim();
@@ -120,28 +121,6 @@ namespace BrlDRO
             {
                 throw ex;
             }
-        }
-        #endregion
-
-        #region AddData
-        public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
-        {
-            DalDRO.daDestructions oDal = new DalDRO.daDestructions();
-            string RetVal = "";
-            try
-            {
-                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
-                obj.Entity = null;
-                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
-                string XmlPath = oEntity.GetType().Name;
-                string XmlPathDetail = XmlPath + "/Detail/dgDestructionDetail";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return RetVal;
         }
         #endregion
     }

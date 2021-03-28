@@ -10,7 +10,7 @@ namespace DalDRO
     public class daRegPDevolutions
     {
         #region GetWorkOrdersDev
-        public DataTable GetWorkOrdersDev(int WorkID, int SupplierID, string UserLog)
+        public DataTable GetWorkOrdersDev(int DocID, int SupplierID, int StockID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -19,8 +19,9 @@ namespace DalDRO
                 SqlCommand oCmd = new SqlCommand("[pur].[uspGetWorkOrdersDev]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("WorkID", SqlDbType.Int).Value = WorkID;
+                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("SupplierID", SqlDbType.Int).Value = SupplierID;
+                oCmd.Parameters.Add("StockID", SqlDbType.Int).Value = StockID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

@@ -12,18 +12,18 @@ namespace BrlDRO
     {
         #region GetWorkOrdersDev
         public void GetWorkOrdersDev(EdlDRO.Compras.cmRegPDevolution oEntity,
-            string WorkNum, int SupplierID, string UserLog)
+            string WorkNum, int SupplierID, int StockID, string UserLog)
         {
-            int WorkID = 0;
+            int DocID = 0;
             if(!String.IsNullOrWhiteSpace(WorkNum))
             {
-                WorkID = Convert.ToInt32(WorkNum);
+                DocID = Convert.ToInt32(WorkNum);
             }
             DalDRO.daRegPDevolutions oDal = new DalDRO.daRegPDevolutions();
             try
             {
                 oEntity.DevOrders.Clear();
-                DataTable dt = oDal.GetWorkOrdersDev(WorkID, SupplierID, UserLog);
+                DataTable dt = oDal.GetWorkOrdersDev(DocID, SupplierID, StockID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Compras.enWorkOrderDev oItem = new EdlDRO.Compras.enWorkOrderDev();
