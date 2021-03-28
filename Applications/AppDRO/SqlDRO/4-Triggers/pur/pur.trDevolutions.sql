@@ -4,6 +4,13 @@ Begin
 	Begin Try
 		Delete From [pur].[DevolutionsDetail] Where DocID In 
 			(Select docid From Deleted)
+		Delete From [pur].[WorkOrdersDev] Where WorkID In 
+			(Select a.WorkID 
+				From [pur].[WorkOrdersDev] a
+				Left Outer Join [pur].[Devolutions] b On a.WorkID=b.WorkID
+				Where a.WorkID In (Select WorkID From Deleted)
+				Group By a.WorkID 
+				Having Count(b.DocID)=0)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

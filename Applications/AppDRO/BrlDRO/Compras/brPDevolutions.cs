@@ -42,13 +42,10 @@ namespace BrlDRO.Compras
                     oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
 
                     oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
-                    oEntity.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
-                    oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oEntity.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
-                    oEntity.FixCarrier = Bdl256.fnHelper.ConvertToBool(dr["FixCarrier"]);
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
@@ -121,28 +118,6 @@ namespace BrlDRO.Compras
             {
                 throw ex;
             }
-        }
-        #endregion
-
-        #region AddData
-        public override string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
-        {
-            DalDRO.Compras.daDevolutions oDal = new DalDRO.Compras.daDevolutions();
-            string RetVal = "";
-            try
-            {
-                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
-                obj.Entity = null;
-                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
-                string XmlPath = oEntity.GetType().Name;
-                string XmlPathDetail = XmlPath + "/Detail/dgDevolutionDetail";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return RetVal;
         }
         #endregion
     }

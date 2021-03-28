@@ -1,19 +1,21 @@
 ﻿Create Or Alter View [pur].[vDevolutions]
 As
 	Select a.docid,a.doctyp,a.stockid,a.WarehID,a.docdate,
-		a.Supplierid,SupplierName=isnull(b.Name,''),
-		ProvCode=isnull(c.ProvCode,''),
-		CityName=isnull(c.name,''),
-		a.eventtypeid,a.agentid,
-		a.doclet,a.docpto,a.docnum,a.cai,a.caiexp,
-		a.shiptypeid,a.signdispatchnotes,a.deliverypayment,
-		a.priority,a.notdispatch,a.coldtype,a.LargeVolumes,
-		a.fixcarrier,a.carrierid,a.packid,a.shipid,a.shipdate,
+		b.Supplierid,SupplierName=isnull(c.Name,''),
+		ProvCode=isnull(d.ProvCode,''),
+		CityName=isnull(d.name,''),
+		a.eventtypeid,b.agentid,
+		DocLet=isnull(r.DocLet,''),
+		DocPto=isnull(r.DocPto,0),DocNum=isnull(r.DocNum,0),
+		b.priority,b.notdispatch,b.coldtype,b.LargeVolumes,
+		b.carrierid,b.packid,b.shiptypeid,b.shipid,b.shipdate,
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [pur].[Devolutions] a
-		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+		Left Outer Join [pur].[WorkOrdersDev] b On a.WorkID=b.WorkID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [gen].[vCities] d On c.CityID=d.CityID
+		Left Outer Join [sto].[DispatchNotes] r On a.DisID=r.DocID
 GO
 
 Create Or Alter View [pur].[vDocDevolutions]
