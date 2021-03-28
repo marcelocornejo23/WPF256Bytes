@@ -34,3 +34,34 @@ GO
 ALTER TABLE [sal].[WorkOrdersRej] ADD CONSTRAINT [DF_WorkOrdersRej_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'WorkOrdersRejReEnt' AND TABLE_SCHEMA = 'sal')
+    DROP TABLE  [sal].[WorkOrdersRejReEnt]
+GO
+
+CREATE TABLE [sal].[WorkOrdersRejReEnt](
+	[WorkID] [gen].[WorkID] IDENTITY(1,1)NOT NULL,
+	[Item] [int] NOT NULL,
+	[PackID] [pro].[PackID] NOT NULL,
+	[ProductID] [pro].[ProductID] NOT NULL,
+	[BatchID] [pro].[BatchID] NOT NULL,
+	[StockID] [sto].[StockID] NOT NULL,
+	[WarehID] [sto].[WarehID] NOT NULL,
+	[SerialID] [pro].[SerialID] NOT NULL,
+	[Quantity] [int] NOT NULL,
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_sal.WorkOrdersRejReEnt] PRIMARY KEY CLUSTERED 
+	([WorkID] ASC, [Item] ASC)
+	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_sal.WorkOrdersRejReEnt] UNIQUE NONCLUSTERED 
+	([rowguid] ASC)
+	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [sal].[WorkOrdersRejReEnt] ADD CONSTRAINT [DF_WorkOrdersRejReEnt_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO

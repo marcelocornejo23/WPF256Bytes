@@ -257,6 +257,7 @@
     <None Include="2-Tables\sto\sto.tbWorkOrdersDes.sql" />
     <None Include="2-Tables\sal\sal.tbWorkOrdersRej.sql" />
     <None Include="6-Views\sal\sal.vDevRejected.sql" />
+    <None Include="8-Stored Procedures\sto\sto.spDispatchNotes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -972,6 +973,6 @@
     <None Include="8-Stored Procedures\pur\pur.spWorkOrdersDev.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="2-Tables\sto\sto.tbDispatchNotes.sql" />
+    <None Include="2-Tables\sto\sto.tbDispatchNotes.sql" />
   </ItemGroup>
 </Project>

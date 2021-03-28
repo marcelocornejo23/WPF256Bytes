@@ -4,13 +4,14 @@
 GO
 
 CREATE TABLE [sto].[DispatchNotes](
-	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
+	[DocID] [gen].[DocID] IDENTITY(1,1) NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('RX'),
 	[DocLet] [gen].[DocLet] NOT NULL default('R'),
 	[DocPto] [gen].[DocPto] NOT NULL,
 	[DocNum] [gen].[DocNum] NOT NULL,
 	[DocDate] [gen].[DocDate] NOT NULL,
-	[Copies] [tinyint] NOT NULL DEFAULT(0),
+	[Doc] [gen].[Doc] NOT NULL,
+	[Copies] [tinyint] NOT NULL,
 	[SignDispatchNotes] [bit] NOT NULL DEFAULT(0),
 	[Cai] [acc].[Cai] NOT NULL,
 	[CaiExp] [acc].[CaiExp] NULL,

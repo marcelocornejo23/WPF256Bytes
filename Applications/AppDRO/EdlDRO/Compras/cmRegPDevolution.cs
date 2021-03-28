@@ -978,6 +978,11 @@ namespace EdlDRO.Compras
             RaisePropertyChanged("SubQtyFal");
             RaisePropertyChanged("FlagOrd");
         }
+
+        public int Remitos
+        {
+            get { return Devolutions.Count(); }
+        }
         public int SubQtyOrd
         {
             get { return Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum(); }
