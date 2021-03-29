@@ -205,6 +205,7 @@ namespace EdlDRO.Compras
     #region dgDevolutionDetail
     public class dgDevolutionDetail : EdlDRO.dgProdSerDetail
     {
+        public int EventTypeID;
         private int _quantity;
         private int _ordid;
 

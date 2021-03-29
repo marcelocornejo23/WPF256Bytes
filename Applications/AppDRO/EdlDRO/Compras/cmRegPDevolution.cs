@@ -60,6 +60,10 @@ namespace EdlDRO.Compras
     #region rgPDevolution
     public class rgPDevolution : EdlDRO.cmDocsStock
     {
+        public int Priority;
+        public bool Fragile;
+        public bool LargeVolumes;
+
         #region Fields
         private int _supplierid;
         private string _worknum;
@@ -72,6 +76,7 @@ namespace EdlDRO.Compras
         private int _remcopies;
         private int _remcopdif;
         private int _rempto;
+        private bool _notdispatch;
         #endregion
 
         #region Properties
@@ -130,6 +135,11 @@ namespace EdlDRO.Compras
             get { return _rempto; }
             set { _rempto = value; RaisePropertyChanged("RemPto"); }
         }
+        public bool NotDispatch
+        {
+            get { return _notdispatch; }
+            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+        }
         #endregion
 
         #region Varios
@@ -154,12 +164,15 @@ namespace EdlDRO.Compras
     #region dgDevolution
     public class dgDevolution : Edl256.dgRowDocPrn
     {
+        #region Fields
+        private int _stockid;
         private int _eventtypeid;
         private string _description;
         private int _priority;
         private int _coldtype;
         private int _qtyord;
         private int _qtydes;
+        #endregion
 
         #region Properties
         public string Description
@@ -171,6 +184,11 @@ namespace EdlDRO.Compras
         {
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
+        }
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
         }
         public int ColdType
         {
@@ -830,12 +848,12 @@ namespace EdlDRO.Compras
     #region cmRegPDevolution
     public class cmRegPDevolution : rgPDevolution
     {
-        public int DCDocID;
         public bool OrdProc;
         public int WarehID = 11;
         public int EventTypeIDDev = 5;
         public int EventTypeIDVto = 18;
         public int EventTypeIDPro = 20;
+
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
         public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
@@ -920,6 +938,7 @@ namespace EdlDRO.Compras
             {
                 DocTip = "RD",
                 DocLet = "X",
+                StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
@@ -934,6 +953,7 @@ namespace EdlDRO.Compras
             {
                 DocTip = "RD",
                 DocLet = "X",
+                StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
@@ -948,6 +968,7 @@ namespace EdlDRO.Compras
             {
                 DocTip = "RD",
                 DocLet = "X",
+                StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
@@ -958,11 +979,17 @@ namespace EdlDRO.Compras
                 Priority = PriPro,
                 QtyOrd = QtyPro
             });
+            foreach (dgDevolution item in Devolutions)
+            {
+                Priority = Priority == 0 || item.Priority < Priority ? item.Priority : Priority;
+                ColdType = ColdType == 0 ? item.ColdType : (ColdType != item.ColdType ? 3 : ColdType);
+            }
             DevolutionDetails.Clear();
             List<dgDevolutionDetail> oCol = DevOrders.Where(x => x.Proc == true).GroupBy(x => new { x.DocID, x.PackID, x.ProductID, x.BatchID, x.SerialID, x.SNTInf })
                 .Select(y => new dgDevolutionDetail
                 {
                     DocID = y.First().EventTypeID == EventTypeIDDev ? 1 : (y.First().EventTypeID == EventTypeIDVto ? 2 : 3),
+                    EventTypeID = y.First().EventTypeID,
                     WarehID = WarehID,
                     StockID = y.First().StockID,
                     PackID = y.First().PackID,
@@ -1165,6 +1192,16 @@ namespace EdlDRO.Compras
             }
         }
         #endregion
+    }
+    #endregion
+
+    #region xmRegPDevolution
+    public class xmRegPDevolution : rgPDevolution
+    {
+        public int Remitos;
+        public Edl256.FullObservableCollection<dgDevolution> Devolutions = new Edl256.FullObservableCollection<dgDevolution>();
+        public List<dgDevolutionDetail> DevolutionDetails = new List<dgDevolutionDetail>();
+        public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
     }
     #endregion
 }

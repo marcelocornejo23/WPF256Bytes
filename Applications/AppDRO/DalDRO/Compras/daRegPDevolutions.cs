@@ -50,8 +50,8 @@ namespace DalDRO
         #endregion
 
         #region UpdWorkOrdersDev
-        public string UpdWorkOrdersDev(string XmlPath, string XmlEntity, string XmlPathPackage,
-            string XmlPathPackagesBoxCod, string XmlPathPackagesReEnt,
+        public string UpdWorkOrdersDev(string XmlPath, string XmlEntity, string XmlPathDocs,
+            string XmlPathDetail, string XmlPathProdReEnt,
             string UserLog)
         {
             string RetVal = "";
@@ -59,14 +59,14 @@ namespace DalDRO
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[log].[uspUpdShipments]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspUpdWorkOrdersDev]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathPackage", SqlDbType.VarChar).Value = XmlPathPackage;
-                oCmd.Parameters.Add("@XmlPathPackagesBoxCod", SqlDbType.VarChar).Value = XmlPathPackagesBoxCod;
-                oCmd.Parameters.Add("@XmlPathPackagesReEnt", SqlDbType.VarChar).Value = XmlPathPackagesReEnt;
+                oCmd.Parameters.Add("@XmlPathDocs", SqlDbType.VarChar).Value = XmlPathDocs;
+                oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
+                oCmd.Parameters.Add("@XmlPathProdReEnt", SqlDbType.VarChar).Value = XmlPathProdReEnt;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 20);
                 parRetVal.Direction = ParameterDirection.Output;

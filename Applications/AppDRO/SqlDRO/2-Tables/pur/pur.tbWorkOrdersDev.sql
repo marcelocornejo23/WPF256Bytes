@@ -41,7 +41,7 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
 GO
 
 CREATE TABLE [pur].[WorkOrdersDevReEnt](
-	[WorkID] [gen].[WorkID] IDENTITY(1,1)NOT NULL,
+	[WorkID] [gen].[WorkID] NOT NULL,
 	[Item] [int] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,

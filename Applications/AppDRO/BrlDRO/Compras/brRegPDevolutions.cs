@@ -88,29 +88,28 @@ namespace BrlDRO
             string RetVal = "";
             try
             {
-                EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)oEntity;
-                //obj.Devolutions.Clear();
-                //foreach (EdlDRO.Compras.dgWorkOrdDev item in obj.WorkOrders)
-                //{
-                //    obj.Devolutions.Add(new EdlDRO.Compras.cmDevolution()
-                //    {
-                //        StockID=obj.StockID,
-                //        WarehID=obj.WarehID,
-                //        SupplierID=obj.SupplierID,
-                //        SupplierName=obj.SupplierName,
-                //        AgentID=obj.AgentID,
-                //    });
-                //}
-
-
-
-                //string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
-                //string XmlPath = oEntity.GetType().Name;
-                //string XmlPathPackage = XmlPath + "/Package";
-                //string XmlPathPackagesBoxCod = XmlPath + "/PackagesBoxCod/dgPackCod";
-                //string XmlPathPackagesReEnt = XmlPath + "/PackagesReEnt/dgPackRen";
-                //RetVal = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathPackage,
-                //    XmlPathPackagesBoxCod, XmlPathPackagesReEnt, UserLog);
+                EdlDRO.Compras.cmRegPDevolution objReg = (EdlDRO.Compras.cmRegPDevolution)oEntity;
+                EdlDRO.Compras.xmRegPDevolution obj = new EdlDRO.Compras.xmRegPDevolution();
+                obj.SupplierID = objReg.SupplierID;
+                obj.AgentID = objReg.AgentID;
+                obj.CarrierID = objReg.CarrierID;
+                obj.ColdType = objReg.ColdType;
+                obj.Priority = objReg.Priority;
+                obj.Fragile = objReg.Fragile;
+                obj.NotDispatch = objReg.NotDispatch;
+                obj.LargeVolumes = objReg.LargeVolumes;
+                obj.RemPto = objReg.RemPto;
+                obj.Remitos = objReg.Remitos;
+                obj.Devolutions.AddRange(objReg.Devolutions);
+                obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);
+                obj.ProdReEnt.AddRange(objReg.ProdReEnt);
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
+                string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
+                string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
+                RetVal = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
+                    XmlPathDetail, XmlPathProdReEnt, UserLog);
             }
             catch (Exception ex)
             {

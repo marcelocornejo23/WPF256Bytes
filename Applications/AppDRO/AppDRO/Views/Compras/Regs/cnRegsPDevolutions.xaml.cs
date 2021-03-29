@@ -30,7 +30,7 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.StockID = 1;
-            def.RemPto = 4;
+            def.RemPto = 3;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;

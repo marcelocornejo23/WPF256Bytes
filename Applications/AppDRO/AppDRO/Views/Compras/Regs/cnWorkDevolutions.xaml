@@ -47,7 +47,7 @@
             </DataGrid.Columns>
         </cc:ccDataGrid>        
         <cc:ceDataGrid x:Name="dtgOrders" Grid.Row="1" Margin="0,10,0,0"
-            Width="460" Height="180" 
+            Width="460" Height="180" CanUserAddRows="False"
             MouseDoubleClick="dtgOrders_MouseDoubleClick"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>

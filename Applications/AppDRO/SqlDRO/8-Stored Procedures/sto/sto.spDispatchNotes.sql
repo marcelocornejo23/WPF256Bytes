@@ -14,23 +14,25 @@ Begin
 		If @Remitos>0 and @RemPto>0
 			Begin
 				Select @RemNum=DocNum,@DocNum=DocNum,@Cai=Cai,@CaiExp=CaiExp 
-					From [gen].[DocNums] Where DocTyp='RX' and DocPto=@Remitos
-				Update [gen].[DocNums] Set DocNum=DocNum+@Remitos 
-					Where DocTyp='RX' and DocPto=@Remitos
+					From [gen].[DocNums] Where DocTyp='RX' and DocPto=@RemPto
+				Update [gen].[DocNums] Set DocNum=DocNum+@Remitos,
+					UpdUser=@UserLog,UpdDate=getdate()
+					Where DocTyp='RX' and DocPto=@RemPto
 				Select Top 1 @RemCop=MaxCopies 
 					From [gen].[AppDocs] Where DocTyp='RX'
 				While @Remitos>0
 					Begin
 						Set @Remitos=@Remitos-1
 						Insert Into [sto].[DispatchNotes]
-							(Doc,DocDate,Cai,CaiExp,DocPto,DocNum,CreUser)
-							Values (@Doc,@DocDate,@Cai,@CaiExp,@RemPto,@DocNum,@UserLog)
+							(Doc,DocDate,Cai,CaiExp,DocPto,DocNum,Copies,CreUser)
+							Values (@Doc,@DocDate,@Cai,@CaiExp,@RemPto,@DocNum,@RemCop,@UserLog)
 						Set @DocNum=@DocNum+1
 					End
 			End
 	End Try
 	Begin Catch
 		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
