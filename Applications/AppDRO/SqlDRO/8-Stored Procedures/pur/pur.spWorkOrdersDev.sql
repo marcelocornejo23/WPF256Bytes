@@ -53,13 +53,12 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [pur].[uspUpdWorkOrdersDev] 
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathDocs varchar(100),@XmlPathDetail varchar(100),
-		@XmlPathProdReEnt varchar(100),
-		@UserLog varchar(20),@RetVal Varchar(100) output
+	@XmlPathDocs varchar(100),@XmlPathDetail varchar(100),
+	@XmlPathProdReEnt varchar(100),
+	@UserLog varchar(20),@RetVal Varchar(20) output
 )
 As
 Begin
@@ -68,18 +67,21 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)
 	Begin Try
 		Set @Flag=1
+		Set @RetVal=''
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare @Doc char(2)='DC',@WorkID int,@DocDate datetime=getdate(),
+			Declare @Doc char(2)='DC',@WorkID int,
+				@DocDate smalldatetime=getdate(),
 				@Remitos int,@RemPto int,@RemNum int
 			Select @Remitos=Remitos,@RemPto=RemPto 
 				From OpenXml (@iDoc,@XmlPath,2) With (Remitos int,RemPto int)
 			Exec [sto].[uspAddDispatchNotes] @Doc,@Remitos,@RemPto,
 				@DocDate,@UserLog,@RemNum Output
+			Set @RetVal=convert(varchar(20),@RemNum)
 			Insert Into [pur].[WorkOrdersDev]
 				(SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,CreUser)
-				Select SupplierID,AgentID,CarrierID,Priority,NotDispatch,ColdType,Fragile,LargeVolumes,@UserLog
+				Select SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
 					With (SupplierID int,AgentID int,CarrierID int,Priority int,ColdType int,
 						NotDispatch bit,Fragile bit,LargeVolumes bit)
@@ -87,7 +89,7 @@ Begin
 			Insert Into [pur].[WorkOrdersDevReEnt]
 				(WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)
 				Select @WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity
-					From OpenXml (@iDoc,@XmlPathDocs,2) 
+					From OpenXml (@iDoc,@XmlPathProdReEnt,2) 
 					With (Item int,PackID int,ProductID int,BatchID int,
 						StockID int,WarehID int,SerialID int,Quantity int)
 			Insert Into [pur].[Devolutions]
@@ -106,7 +108,7 @@ Begin
 				(OrdID,PackID,ProductID,BatchID,WarehID,SerialID,CostID,Item,Quantity,SNTInf,DocID)
 				Select x.OrdID,x.PackID,x.ProductID,x.BatchID,x.WarehID,x.SerialID,x.CostID,x.Item,
 					x.Quantity,x.SNTInf,y.DocID
-					From OpenXml (@iDoc,@XmlPathDocs,2) 
+					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (EventTypeID int,OrdID int,PackID int,ProductID int,BatchID int,
 						WarehID int,SerialID int,CostID int,Item int,Quantity int,SNTInf bit) x
 					Left Outer Join [pur].[Devolutions] y On x.EventTypeID=y.EventTypeID
@@ -128,5 +130,7 @@ Begin
 End
 Return @Flag
 GO
+
+
 
 

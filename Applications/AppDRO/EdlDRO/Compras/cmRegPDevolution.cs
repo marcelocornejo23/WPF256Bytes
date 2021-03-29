@@ -917,7 +917,7 @@ namespace EdlDRO.Compras
             }
             foreach (enWorkOrderDev item in DevOrders.Where(x => x.Proc == true))
             {
-                switch (EventTypeID)
+                switch (item.EventTypeID)
                 {
                     case 5:
                         if (PriDev == 0 || item.Priority < PriDev)

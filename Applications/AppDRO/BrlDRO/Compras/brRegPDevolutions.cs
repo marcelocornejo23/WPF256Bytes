@@ -104,7 +104,7 @@ namespace BrlDRO
                 obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);
                 obj.ProdReEnt.AddRange(objReg.ProdReEnt);
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
-                string XmlPath = oEntity.GetType().Name;
+                string XmlPath = "xmRegPDevolution";
                 string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
                 string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
                 string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";

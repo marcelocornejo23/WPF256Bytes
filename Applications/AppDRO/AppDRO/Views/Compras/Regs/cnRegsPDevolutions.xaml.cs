@@ -41,7 +41,9 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            _RemPto = 4;
+            _RemPto = 3;
+            objReg.RemCopies = 2;
+            objReg.RemCopDif = 0;
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = UserLevelID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
@@ -492,14 +494,17 @@ namespace AppDRO
             {
                 InitAfterProcess = true;
                 pgbBegin(10);
-                MessageBox.Show("GRABO COMPROBANTES");
-                pgbUpdate(5);
                 BrlDRO.brRegPDevolutions oBrl = new BrlDRO.brRegPDevolutions();
                 RetVal = oBrl.UpdWorkOrdersDev(objReg, Wpf256.bcApplication._UserLog);
-                //objReg.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
+                pgbUpdate(5);
+                int RemNum = Wpf256.BaseHelper.ConvertToInt32(RetVal);
                 for (int i = 0; i < objReg.Devolutions.Count; i++)
-                { 
-                    if(objReg.Devolutions[i].QtyDes==0)
+                {
+                    if (RemNum != 0)
+                    {
+                        objReg.Devolutions[i].DocNum = RemNum + i;
+                    }
+                    if (objReg.Devolutions[i].QtyDes==0)
                     {
                         InitAfterProcess = false;
                         break;

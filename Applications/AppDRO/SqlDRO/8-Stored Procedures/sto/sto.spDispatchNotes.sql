@@ -1,7 +1,7 @@
 ﻿Create Or Alter Procedure [sto].[uspAddDispatchNotes]
 (
 	@Doc char(2),@Remitos int,@RemPto int,
-	@DocDate datetime,
+	@DocDate smalldatetime,
 	@UserLog varchar(20),@RemNum int Output
 )
 As
