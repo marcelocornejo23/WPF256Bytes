@@ -24,6 +24,31 @@ namespace EdlERP
     }
     #endregion
 
+    #region enAppDocTyp
+    public class enAppDocTyp
+    {
+        public string DocTyp { get; set; }
+        public string Name { get; set; }
+        public string DocType { get; set; }
+        public string PrintFormName { get; set; }
+        public int MaxCopies { get; set; }
+        public int DefCopies { get; set; }
+        public int DifCopies { get; set; }
+        public int PosCopies { get; set; }
+        public bool PDFPrinter { get; set; }
+        public bool PrintAfterInsert { get; set; }
+        public bool PrintAfterUpdate { get; set; }
+        public bool PrintPreview { get; set; }
+        public bool SendEMail { get; set; }
+        public string Doc { get; set; }
+        public string DocLet { get; set; }
+        public int DocPto { get; set; }
+        public int DocNum { get; set; }
+        public string Cai { get; set; }
+        public DateTime CaiExp { get; set; }
+    }
+    #endregion
+
     #region cmAppDoc
     public class cmAppDoc : Edl256.cmCRUD
     {

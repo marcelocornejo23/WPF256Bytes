@@ -1,4 +1,33 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+﻿Create Or Alter Procedure [gen].[uspGetAppDocTyp]
+(
+	@DocTyp char(2),@Doc char(2),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocTyp,a.Name,a.DocType,a.PrintFormName,a.PDFPrinter,
+			a.MaxCopies,a.DefCopies,a.DifCopies,a.PosCopies,
+			a.PrintAfterInsert,a.PrintAfterUpdate,a.PrintPreview,
+			a.SendEMail,b.Doc,b.DocLet,b.DocPto,b.DocNum,b.Cai,b.CaiExp
+			From [gen].[AppDocs] a
+			Left Outer Join [gen].[DocNums] b On a.DocTyp=b.DocTyp
+				and b.Active=1
+				and (@Doc='' or b.Doc=@Doc)
+			Where a.DocTyp=@DocTyp 
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[gen].[uspUpdCrudAppDocWFlow]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [gen].[uspUpdCrudAppDocWFlow]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 

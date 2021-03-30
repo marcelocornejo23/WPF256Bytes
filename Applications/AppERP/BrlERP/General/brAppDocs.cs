@@ -8,6 +8,48 @@ using System.Linq;
 
 namespace BrlERP
 {
+    public class brAppDocTyp
+    {
+        #region GetList
+        public List<EdlERP.enAppDocTyp> GetList(string DocTyp, string Doc, string UserLog)
+        {
+            List<EdlERP.enAppDocTyp> oEntities = new List<EdlERP.enAppDocTyp>();
+            try
+            {
+                DalERP.daAppDocTyp oDal = new DalERP.daAppDocTyp();
+                DataTable dt = oDal.GetList(DocTyp, Doc, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enAppDocTyp oEntity = new EdlERP.enAppDocTyp();
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocType = dr["DocType"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.PrintFormName = dr["PrintFormName"].ToString().Trim();
+                    oEntity.MaxCopies = Bdl256.fnHelper.ConvertToInt32(dr["MaxCopies"]);
+                    oEntity.DefCopies = Bdl256.fnHelper.ConvertToInt32(dr["DefCopies"]);
+                    oEntity.DifCopies = Bdl256.fnHelper.ConvertToInt32(dr["DifCopies"]);
+                    oEntity.PosCopies = Bdl256.fnHelper.ConvertToInt32(dr["PosCopies"]);
+                    oEntity.PDFPrinter = Bdl256.fnHelper.ConvertToBool(dr["PDFPrinter"]);
+                    oEntity.PrintAfterInsert = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterInsert"]);
+                    oEntity.PrintAfterUpdate = Bdl256.fnHelper.ConvertToBool(dr["PrintAfterUpdate"]);
+                    oEntity.PrintPreview = Bdl256.fnHelper.ConvertToBool(dr["PrintPreview"]);
+                    oEntity.SendEMail = Bdl256.fnHelper.ConvertToBool(dr["SendEMail"]);
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.Cai = dr["Cai"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brAppDocs
     {
         #region GetList

@@ -1170,11 +1170,14 @@ namespace Edl256
         private string _doctip;
         private int _docpto;
         private int _docnum;
+        private DateTime _docdate;
         private int _maxcopies;
         private int _defcopies;
         private int _difcopies;
         private int _poscopies;
         private string _copies = "";
+        private string _cai;
+        private DateTime _caiexp;
 
         #region Properties
         public int DocID
@@ -1207,6 +1210,11 @@ namespace Edl256
             get { return _docnum; }
             set { _docnum = value; RaisePropertyChanged("DocNum"); }
         }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
         public int MaxCopies
         {
             get { return _maxcopies; }
@@ -1231,6 +1239,16 @@ namespace Edl256
         {
             get { return _copies; }
             set { _copies = value; RaisePropertyChanged("Copies"); }
+        }
+        public string Cai
+        {
+            get { return _cai; }
+            set { _cai = value; RaisePropertyChanged("Cai"); }
+        }
+        public DateTime CaiExp
+        {
+            get { return _caiexp; }
+            set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
         }
         #endregion
     }
