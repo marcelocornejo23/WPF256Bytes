@@ -58,7 +58,7 @@ Create Or Alter Procedure [pur].[uspUpdWorkOrdersDev]
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDocs varchar(100),@XmlPathDetail varchar(100),
 	@XmlPathProdReEnt varchar(100),
-	@UserLog varchar(20),@RetVal Varchar(20) output
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -67,7 +67,7 @@ Begin
 	Declare @iDoc int,@XmlDoc varchar(max)
 	Begin Try
 		Set @Flag=1
-		Set @RetVal=''
+		--Set @RetVal=''
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
@@ -78,7 +78,7 @@ Begin
 				From OpenXml (@iDoc,@XmlPath,2) With (Remitos int,RemPto int)
 			Exec [sto].[uspAddDispatchNotes] @Doc,@Remitos,@RemPto,
 				@DocDate,@UserLog,@RemNum Output
-			Set @RetVal=convert(varchar(20),@RemNum)
+			--Set @RetVal=convert(varchar(20),@RemNum)
 			Insert Into [pur].[WorkOrdersDev]
 				(SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,CreUser)
 				Select SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,@UserLog
@@ -114,6 +114,12 @@ Begin
 					Left Outer Join [pur].[Devolutions] y On x.EventTypeID=y.EventTypeID
 						and y.DocDate=@DocDate
 			Exec sp_xml_removedocument @iDoc
+			Select a.DocID,a.DocDate,a.EventTypeID,
+				DocPto=isnull(b.DocPto,0),DocNum=isnull(b.DocNum,0),
+				Cai=isnull(b.Cai,''),CaiExp=b.CaiExp
+			From [pur].[Devolutions] a
+			Left Outer Join [sto].[DispatchNotes] b On a.DisID=b.DocID
+			Where a.DocDate=@DocDate and a.CreUser=@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -130,6 +136,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 
 

@@ -15,7 +15,7 @@ namespace BrlDRO
             string WorkNum, int SupplierID, int StockID, string UserLog)
         {
             int DocID = 0;
-            if(!String.IsNullOrWhiteSpace(WorkNum))
+            if (!String.IsNullOrWhiteSpace(WorkNum))
             {
                 DocID = Convert.ToInt32(WorkNum);
             }
@@ -82,10 +82,10 @@ namespace BrlDRO
         #endregion
 
         #region UpdWorkOrdersDev
-        public string UpdWorkOrdersDev(Edl256.cmBaseINPC oEntity, string UserLog)
+        public int UpdWorkOrdersDev(EdlDRO.Compras.cmRegPDevolution oEntity, string UserLog)
         {
+            int RetVal = 0;
             DalDRO.daRegPDevolutions oDal = new DalDRO.daRegPDevolutions();
-            string RetVal = "";
             try
             {
                 EdlDRO.Compras.cmRegPDevolution objReg = (EdlDRO.Compras.cmRegPDevolution)oEntity;
@@ -108,8 +108,22 @@ namespace BrlDRO
                 string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
                 string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
                 string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
-                RetVal = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
+                DataTable dt = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
                     XmlPathDetail, XmlPathProdReEnt, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    int EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
+                    foreach (EdlDRO.Compras.dgDevolution item in oEntity.Devolutions.Where(x => x.EventTypeID == EventTypeID))
+                    {
+                        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                        item.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                        item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                        item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                        item.Cai = dr["Cai"].ToString().Trim();
+                        item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                    }
+                }
+                RetVal = dt.Rows.Count;
             }
             catch (Exception ex)
             {

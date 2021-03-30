@@ -8,7 +8,7 @@
         xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"        
         xmlns:dro="clr-namespace:AppDRO"
         mc:Ignorable="d" ResizeMode="NoResize" Style="{DynamicResource SkinWindowBaseStyle}"
-        Title="           I M P R E S I O N  D E  C O M P R O B A N T E S" Height="320" Width="340">
+        Title="           I M P R E S I O N  D E  C O M P R O B A N T E S" Height="320" Width="420">
     <!--ui:WindowBehavior.HideCloseButton="True"-->
     <Grid Background="{DynamicResource DocEntBackgroundBrush}">
         <Grid.RowDefinitions>
@@ -20,9 +20,9 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgWorkDocs" Grid.Row="0" Margin="0,20,0,0"
-                Width="312" Height="100" CanUserAddRows="False"
-                RowStyle="{StaticResource DataGridRowAlternatingStyle}"
-                Style="{DynamicResource DataGridStyle}">
+            Width="392" Height="100" CanUserAddRows="False"
+            RowStyle="{StaticResource DataGridRowAlternatingStyle}"
+            Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="Nº" Width="20" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
@@ -30,7 +30,14 @@
                             <TextBlock Text="{Binding Item, StringFormat={}{00:00;;##}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
-                </cc:dgTemplateColumn>                
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="NUMERO" Width="80" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DocID, StringFormat={}{00000000:00000000;;########}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding DocTip}"
                     Header="DOC" Width="40" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -44,7 +51,7 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <cc:dgTemplateColumn Header="NUMERO" Width="80" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="REMITO" Width="80" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DocNum, StringFormat={}{00000000:00000000;;########}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
@@ -69,11 +76,11 @@
         </cc:ccDataGrid>
 
         <cc:ceDataGrid x:Name="dtgBoxLabel" Grid.Row="1" Margin="0,10,0,10"
-                Width="312" Height="40" CanUserAddRows="False"
+                Width="392" Height="40" CanUserAddRows="False"
                 VerticalScrollBarVisibility="Hidden" 
                 Style="{DynamicResource DataGridEditBaseStyle}">
             <DataGrid.Columns>
-                <cc:dgTemplateColumn Header="TRANSPORTE" Width="170" IsReadOnly="True">
+                <cc:dgTemplateColumn Header="TRANSPORTE" Width="250" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CarrierName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -99,20 +106,20 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Boxes, StringFormat={}{0:0;;#}}" 
-                                        Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <cc:dgTextBoxInteger MaxLength="3"   
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
+                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
                                 <Binding Path="Boxes" 
-                                                StringFormat="{}{0:0;;#}" Mode="TwoWay"
-                                                ValidatesOnExceptions="True"
-                                                UpdateSourceTrigger="PropertyChanged">
+                                    StringFormat="{}{0:0;;#}" Mode="TwoWay"
+                                    ValidatesOnExceptions="True"
+                                    UpdateSourceTrigger="PropertyChanged">
                                     <Binding.ValidationRules>
                                         <cc:NumericIsNullOrZeroValidationRule 
-                                                        ErrorMessage="LA CANTIDAD DE BULTOS DEBE SER MAYOR QUE CERO"/>
+                                            ErrorMessage="LA CANTIDAD DE BULTOS DEBE SER MAYOR QUE CERO"/>
                                     </Binding.ValidationRules>
                                 </Binding>
                             </cc:dgTextBoxInteger>
@@ -125,32 +132,32 @@
         </cc:ceDataGrid>
 
         <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterRem" 
-                Key="Remitos:" cboParameter="REMITOSVAR"
-                cntIsRequired="true" 
-                valWidth="230" cntMargin="10,0,0,0"
-                Style="{DynamicResource wpfPrinterTrayStyle}"/>
+            Key="Remitos:" cboParameter="REMITOSVAR"
+            cntIsRequired="true" 
+            valWidth="250" cntMargin="30,0,0,0"
+            Style="{DynamicResource wpfPrinterTrayStyle}"/>
         <cc:ccCboPrinterTrays Grid.Row="3" x:Name="PrinterLab" 
-                Key="Etiquetas:" cboParameter="ETIQDESP"
-                cntIsRequired="true" 
-                valWidth="230" cntMargin="10,0,0,0"
-                Style="{DynamicResource wpfPrinterTrayStyle}"/>
+            Key="Etiquetas:" cboParameter="ETIQDESP"
+            cntIsRequired="true" 
+            valWidth="250" cntMargin="30,0,0,0"
+            Style="{DynamicResource wpfPrinterTrayStyle}"/>
 
         <cc:ccButton Grid.Row="4" x:Name="btnBack" 
             HorizontalAlignment="Left"
             Content="VOLVER" ToolTip="Volver"       
-            Width="70" Margin="75,10,0,10"
+            Width="70" Margin="115,10,0,10"
             Click="btnBack_Click" FontSize="9"
             Style="{DynamicResource ButtonStyle}"/>
         <cc:ccButton Grid.Row="4" x:Name="btnProcess" 
             HorizontalAlignment="Left"  
             Content="PROCESAR" ToolTip="Procesar"         
-            Width="70" Margin="155,10,0,10"
+            Width="70" Margin="195,10,0,10"
             Click="btnProcess_Click"
             Style="{DynamicResource ButtonStyle}"/>
         <cc:ccButton Grid.Row="4" x:Name="btnPrint" 
             HorizontalAlignment="Left"  
             Content="REIMPRIMIR" ToolTip="ReImprimir"         
-            Width="70" Margin="235,10,0,10"
+            Width="70" Margin="275,10,0,10"
             Click="btnPrint_Click" IsEnabled="False"
             Style="{DynamicResource ButtonStyle}"/>
     </Grid>

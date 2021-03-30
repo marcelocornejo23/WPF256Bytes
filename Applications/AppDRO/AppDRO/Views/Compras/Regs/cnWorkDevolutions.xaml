@@ -29,7 +29,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" 
-                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -37,13 +37,13 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
-                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding Flag}" 
-                            Header=" " IsReadOnly="True"
-                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    Header=" " IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ccDataGrid>        
         <cc:ceDataGrid x:Name="dtgOrders" Grid.Row="1" Margin="0,10,0,0"

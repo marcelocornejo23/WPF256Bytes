@@ -22,6 +22,8 @@ namespace AppDRO
     {
         EdlDRO.Compras.cmRegPDevolution objReg;
         int _RemPto;
+        int _RemCopies;
+        int _RemCopDif;
         private bool SelItem = true;
         public cnRegsPDevolutions()
         {
@@ -29,8 +31,6 @@ namespace AppDRO
             EdlDRO.Compras.cmRegPDevolution def = new EdlDRO.Compras.cmRegPDevolution();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.StockID = 1;
-            def.RemPto = 3;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
@@ -41,9 +41,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            _RemPto = 3;
-            objReg.RemCopies = 2;
-            objReg.RemCopDif = 0;
+            GetParameters();
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = UserLevelID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
@@ -53,6 +51,21 @@ namespace AppDRO
         #region GetParameters
         private void GetParameters()
         {
+            try
+            {
+                BrlERP.brAppDocTyp oBrl = new BrlERP.brAppDocTyp();
+                List<EdlERP.enAppDocTyp> oAppDocTyp = oBrl.GetList("RX", "", Wpf256.bcApplication._UserLog);
+                if(oAppDocTyp.Count>0)
+                {
+                    _RemPto = oAppDocTyp[0].DocPto;
+                    _RemCopies = oAppDocTyp[0].MaxCopies;
+                    _RemCopDif = oAppDocTyp[0].DifCopies;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 
@@ -61,6 +74,9 @@ namespace AppDRO
         {
             try
             {
+                objReg.RemPto = _RemPto;
+                objReg.RemCopies = _RemCopies;
+                objReg.RemCopDif = _RemCopDif;
                 EntityID.SetCtrEnabled(true);
                 WorkNum.IsEnabled = true;
                 btnSearch.IsEnabled = true;
@@ -489,7 +505,7 @@ namespace AppDRO
         #region Process
         public override string Process()
         {
-            string RetVal = "";
+            int RetVal = 0;
             try
             {
                 InitAfterProcess = true;
@@ -497,19 +513,6 @@ namespace AppDRO
                 BrlDRO.brRegPDevolutions oBrl = new BrlDRO.brRegPDevolutions();
                 RetVal = oBrl.UpdWorkOrdersDev(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
-                int RemNum = Wpf256.BaseHelper.ConvertToInt32(RetVal);
-                for (int i = 0; i < objReg.Devolutions.Count; i++)
-                {
-                    if (RemNum != 0)
-                    {
-                        objReg.Devolutions[i].DocNum = RemNum + i;
-                    }
-                    if (objReg.Devolutions[i].QtyDes==0)
-                    {
-                        InitAfterProcess = false;
-                        break;
-                    }
-                }
                 pgbEnd();
                 if(InitAfterProcess)
                 {
@@ -523,7 +526,7 @@ namespace AppDRO
             {
                 throw (exCmd);
             }
-            return RetVal;
+            return RetVal.ToString();
         }
         #endregion
 
