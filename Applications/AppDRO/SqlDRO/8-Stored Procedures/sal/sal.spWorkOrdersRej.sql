@@ -1,0 +1,135 @@
+﻿Create Or Alter View [sal].[vWorkOrdersRej]
+As
+	Select a.DocID,a.DocDate,a.DocCauseID,DocCauseName=isnull(j.Name,''),
+		a.CustomerID,CustomerName=c.Name,CityName=c.CityName,
+		Address=c.AddressStreet,PostalCode=c.PostalCode,
+		Cuit=c.Cuit,IvaName=c.IvaName,
+		a.StockID,a.DOrdTypeID,DOrdTypeName=isnull(d.Name,''),
+		WarehID=15,b.PackID,LabelPack=isnull(e.LabelCode,''),
+		b.ProductID,ProductName=isnull(f.Name,''),
+		Detail=isnull(f.Detail,''),BarCode=isnull(f.BarCode,''),
+		b.BatchID,BatchName=isnull(g.Batch,''),g.VtoDate,
+		b.SerialID,TraceCode=isnull(h.TraceCode,''),
+		SerieLength=isnull(h.SerieLength,0),
+		UnitItem=isnull(h.UnitItem,0),
+		LabelCode=isnull(h.LabelCode,''),
+		SNTInf=isnull(h.SNTInf,0),f.CTempID,
+		CTempName=ISNULL(i.Name,''),CTempNote=isnull(f.CTempNote,''),
+		QtyOrd=b.QtyRdv
+	From [sal].[DevReceivings] a
+	Left Outer Join [sal].[DevReceivingsDetail] b On a.DocID=b.DocID
+	Left Outer Join [sal].[vCustomers] c On a.CustomerID=c.CustomerID
+	Left Outer Join [sal].[DevOrderTypes] d On a.DOrdTypeID=d.DOrdTypeID
+	Left Outer Join [pro].[ProdPacks] e On b.PackID=e.PackID
+	Left Outer Join [pro].[Products] f On b.ProductID=f.ProductID
+	Left Outer Join [pro].[Batchs] g On b.BatchID=g.BatchID
+	Left Outer Join [pro].[ProdSerials] h On b.SerialID=h.SerialID
+	Left Outer Join [pro].[ConservationTemps] i On f.CTempID=i.CTempID
+	Left Outer Join [gen].[StdCauses] j On a.DocCauseID=j.StdCauseID
+	Where a.StdID='' and b.QtyRdv>0
+GO
+
+Create Or Alter Procedure [sal].[uspGetWorkOrdersRej] 
+(
+	@DocID int,@CustomerID int,
+	@StockID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select * From [sal].[vWorkOrdersRej]
+			Where (CustomerID=@CustomerID and StockID=@StockID)
+				or DocID=@DocID
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+Create Or Alter Procedure [sal].[uspUpdWorkOrdersRej] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathDocs varchar(100),@XmlPathDetail varchar(100),
+	@XmlPathProdReEnt varchar(100),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)
+	Begin Try
+		Set @Flag=1
+		--Set @RetVal=''
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Declare @Doc char(2)='DC',@WorkID int,
+				@DocDate smalldatetime=getdate(),
+				@Remitos int,@RemPto int,@RemNum int
+			Select @Remitos=Remitos,@RemPto=RemPto 
+				From OpenXml (@iDoc,@XmlPath,2) With (Remitos int,RemPto int)
+			Exec [sto].[uspAddDispatchNotes] @Doc,@Remitos,@RemPto,
+				@DocDate,@UserLog,@RemNum Output
+			--Set @RetVal=convert(varchar(20),@RemNum)
+			Insert Into [sal].[WorkOrdersRej]
+				(CustomerID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,CreUser)
+				Select CustomerID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,@UserLog
+				From OpenXml (@iDoc,@XmlPath,2) 
+					With (CustomerID int,AgentID int,CarrierID int,Priority int,ColdType int,
+						NotDispatch bit,Fragile bit,LargeVolumes bit)
+			Set @WorkID=(Select Scope_Identity())
+			Insert Into [sal].[WorkOrdersRejReEnt]
+				(WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)
+				Select @WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity
+					From OpenXml (@iDoc,@XmlPathProdReEnt,2) 
+					With (Item int,PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int,Quantity int)
+			Insert Into [sal].[DevRejected]
+				(StockID,DisID,DocDate,WorkID,CreUser)
+				Select x.StockID,isnull(r.DocID,0),@DocDate,@WorkID,@UserLog
+					From OpenXml (@iDoc,@XmlPathDocs,2) 
+					With (StockID int) x
+					Left Outer Join [sto].[DispatchNotes] r On r.Doc=@Doc
+						and r.DocPto=@RemPto and @RemNum>0
+						and r.DocNum=@RemNum
+			Insert Into [sal].[DevRejectedDetail]
+				(OrdID,PackID,ProductID,BatchID,WarehID,SerialID,Quantity,SNTInf,DocID)
+				Select x.OrdID,x.PackID,x.ProductID,x.BatchID,x.WarehID,x.SerialID,
+					x.Quantity,x.SNTInf,y.DocID
+					From OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (EventTypeID int,OrdID int,PackID int,ProductID int,BatchID int,
+						WarehID int,SerialID int,Quantity int,SNTInf bit) x
+					Left Outer Join [sal].[DevRejected] y On y.DocDate=@DocDate
+			Exec sp_xml_removedocument @iDoc
+			Select a.DocID,a.DocDate,
+				DocPto=isnull(b.DocPto,0),DocNum=isnull(b.DocNum,0),
+				Cai=isnull(b.Cai,''),CaiExp=b.CaiExp
+			From [sal].[DevRejected] a
+			Left Outer Join [sto].[DispatchNotes] b On a.DisID=b.DocID
+			Where a.DocDate=@DocDate and a.CreUser=@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

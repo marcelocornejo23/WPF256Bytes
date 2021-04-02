@@ -39,8 +39,8 @@ Begin
 				Group By i.ShipID,s.UpdDate,d.SendID) z
 			Where y.WorkID=z.SendID
 		Set @ShipTypeID=2
-		Update [pur].[Devolutions] Set ShipID=z.ShipID,ShipDate=z.UpdDate
-			From [pur].[Devolutions] y,
+		Update [pur].[WorkOrdersDev] Set ShipID=z.ShipID,ShipDate=z.UpdDate
+			From [pur].[WorkOrdersDev] y,
 			(Select i.ShipID,s.UpdDate,b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
@@ -56,10 +56,10 @@ Begin
 				Left Outer Join [log].[Shipments] s On i.ShipID=s.ShipID
 				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID
 				Group By i.ShipID,s.UpdDate,d.SendID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=3
-		Update [sto].[Destructions] Set ShipID=z.ShipID,ShipDate=z.UpdDate
-			From [sto].[Destructions] y,
+		Update [sto].[WorkOrdersDes] Set ShipID=z.ShipID,ShipDate=z.UpdDate
+			From [sto].[WorkOrdersDes] y,
 			(Select i.ShipID,s.UpdDate,b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
@@ -75,10 +75,10 @@ Begin
 				Left Outer Join [log].[Shipments] s On i.ShipID=s.ShipID
 				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID
 				Group By i.ShipID,s.UpdDate,d.SendID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=4
-		Update [sal].[DevRejected] Set ShipID=z.ShipID,ShipDate=z.UpdDate
-			From [sal].[DevRejected] y,
+		Update [sal].[WorkOrdersRej] Set ShipID=z.ShipID,ShipDate=z.UpdDate
+			From [sal].[WorkOrdersRej] y,
 			(Select i.ShipID,s.UpdDate,b.SendID From Inserted i
 				Left Outer Join [log].[Packages] a On i.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
@@ -94,7 +94,7 @@ Begin
 				Left Outer Join [log].[Shipments] s On i.ShipID=s.ShipID
 				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID
 				Group By i.ShipID,s.UpdDate,d.SendID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=5
 		Update [log].[DeliveryNotes] Set ShipID=z.ShipID,ShipDate=z.UpdDate
 			From [log].[DeliveryNotes] y,
@@ -153,8 +153,8 @@ Begin
 				Group By d.SendID) z
 			Where y.WorkID=z.SendID
 		Set @ShipTypeID=2
-		Update [pur].[Devolutions] Set ShipID=0,ShipDate=null
-			From [pur].[Devolutions] y,
+		Update [pur].[WorkOrdersDev] Set ShipID=0,ShipDate=null
+			From [pur].[WorkOrdersDev] y,
 			(Select b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
@@ -168,10 +168,10 @@ Begin
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
 				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID
 				Group By d.SendID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=3
-		Update [sto].[Destructions] Set ShipID=0,ShipDate=null
-			From [sto].[Destructions] y,
+		Update [sto].[WorkOrdersDes] Set ShipID=0,ShipDate=null
+			From [sto].[WorkOrdersDes] y,
 			(Select b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
@@ -185,10 +185,10 @@ Begin
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
 				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID
 				Group By d.SendID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=4
-		Update [sal].[DevRejected] Set ShipID=0,ShipDate=null
-			From [sal].[DevRejected] y,
+		Update [sal].[WorkOrdersRej] Set ShipID=0,ShipDate=null
+			From [sal].[WorkOrdersRej] y,
 			(Select b.SendID From Deleted d
 				Left Outer Join [log].[Packages] a On d.PackID=a.PackID
 				Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
@@ -202,7 +202,7 @@ Begin
 				Left Outer Join [log].[PackagesDetail] d On c.PackID=d.PackID
 				Where a.ShipTypeID=9 and c.ShipTypeID=@ShipTypeID
 				Group By d.SendID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=5
 		Update [log].[DeliveryNotes] Set ShipID=0,ShipDate=null
 			From [log].[DeliveryNotes] y,

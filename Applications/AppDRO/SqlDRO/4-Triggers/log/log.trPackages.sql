@@ -50,26 +50,26 @@ Begin
 				Where b.ShipTypeID=@ShipTypeID) z
 			Where y.WorkID=z.SendID
 		Set @ShipTypeID=2
-		Update [pur].[Devolutions] Set PackID=z.PackID
-			From [pur].[Devolutions] y,
+		Update [pur].[WorkOrdersDev] Set PackID=z.PackID
+			From [pur].[WorkOrdersDev] y,
 			(Select a.SendID,a.PackID From Inserted a
 				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
 				Where b.ShipTypeID=@ShipTypeID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=3
-		Update [sto].[Destructions] Set PackID=z.PackID
-			From [sto].[Destructions] y,
+		Update [sto].[WorkOrdersDes] Set PackID=z.PackID
+			From [sto].[WorkOrdersDes] y,
 			(Select a.SendID,a.PackID From Inserted a
 				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
 				Where b.ShipTypeID=@ShipTypeID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=4
-		Update [sal].[DevRejected] Set PackID=z.PackID
-			From [sal].[DevRejected] y,
+		Update [sal].[WorkOrdersRej] Set PackID=z.PackID
+			From [sal].[WorkOrdersRej] y,
 			(Select a.SendID,a.PackID From Inserted a
 				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
 				Where b.ShipTypeID=@ShipTypeID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=5
 		Update [log].[DeliveryNotes] Set PackID=z.PackID
 			From [log].[DeliveryNotes] y,
@@ -99,26 +99,26 @@ Begin
 				Where b.ShipTypeID=@ShipTypeID) z
 			Where y.WorkID=z.SendID
 		Set @ShipTypeID=2
-		Update [pur].[Devolutions] Set PackID=0
-			From [pur].[Devolutions] y,
+		Update [pur].[WorkOrdersDev] Set PackID=0
+			From [pur].[WorkOrdersDev] y,
 			(Select a.SendID From Deleted a
 				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
 				Where b.ShipTypeID=@ShipTypeID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=3
-		Update [sto].[Destructions] Set PackID=0
-			From [sto].[Destructions] y,
+		Update [sto].[WorkOrdersDes] Set PackID=0
+			From [sto].[WorkOrdersDes] y,
 			(Select a.SendID From Deleted a
 				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
 				Where b.ShipTypeID=@ShipTypeID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=4
-		Update [sal].[DevRejected] Set PackID=0
-			From [sal].[DevRejected] y,
+		Update [sal].[WorkOrdersRej] Set PackID=0
+			From [sal].[WorkOrdersRej] y,
 			(Select a.SendID From Deleted a
 				Left Outer Join [log].[Packages] b On a.PackID=b.PackID
 				Where b.ShipTypeID=@ShipTypeID) z
-			Where y.DocID=z.SendID
+			Where y.WorkID=z.SendID
 		Set @ShipTypeID=5
 		Update [log].[DeliveryNotes] Set PackID=0
 			From [log].[DeliveryNotes] y,
