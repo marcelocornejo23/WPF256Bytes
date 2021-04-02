@@ -1,9 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sto].[uspUpdFromErpStoDestructions]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sto].[uspUpdFromErpStoDestructions]
+﻿Use [256SRV]
 GO
 
-Create Procedure [sto].[uspUpdFromErpStoDestructions]
+Create or Alter Procedure [sto].[uspUpdFromErpStoDestructions]
 (
 	@UserLog varchar(20)
 )
@@ -14,33 +12,47 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Set Identity_Insert [256DRO].[sto].[Destructions] On
-			Insert Into [256DRO].[sto].[Destructions]
-				(DocID,DocPto,DocNum,StockID,DocDate,SupplierID,
-					AgentID,Priority,NotDispatch,EventTypeID,
-					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,ShipID,ShipDate,
-					Cai,Note,CreUser,CreDate)
-				Select DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,a.DocDate,
+			Insert Into [256DRO].[sto].[WorkOrdersDes]
+				(SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,
+					Fragile,LargeVolumes,PackID,ShipID,ShipDate,CreUser,CreDate)
+				Select 
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
-					LogAgentID=0,Priority=3,
+					AgentID=0,
+					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					Priority=3,
+					ColdType=case when a.Cold=0 then 1 else 2 end,
 					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
-					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
-					ColdType=case when a.Cold=0 then 1 else 2 end,LargeVolumes=0,
-					FixCarrier=0,CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					Fragile=0,
+					LargeVolumes=0,
 					PackID=a.SPackID,ShipID=isnull(b.ShipID,0),ShipDate=b.UpdDate,
-					Cai='',a.Note,a.UpdUser,DateAdd(s,2,a.UpdDate)
+					a.UpdUser,DateAdd(s,2,a.UpdDate)
 					From [ERPBosch].[Products].[StockDest] a
 					Left Outer Join [256DRO].[log].[Shipments] b On a.ShipID=b.ERPShipID
 						and [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
 					Left Outer Join [256DRO].[sto].[Destructions] z On a.DocNo=z.DocID
 					Where z.DocID is null
+			Set Identity_Insert [256DRO].[sto].[Destructions] On
+			Insert Into [256DRO].[sto].[Destructions]
+				(DocID,StockID,DocDate,EventTypeID,Note,CreUser,CreDate,WorkID)
+				Select DocID=a.DocNo,a.StockID,a.DocDate,
+					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
+					a.Note,a.UpdUser,DateAdd(s,2,a.UpdDate),x.WorkID
+					From [ERPBosch].[Products].[StockDest] a
+					Left Outer Join [256DRO].[log].[Shipments] b On a.ShipID=b.ERPShipID
+						and [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
+					Left Outer Join [256DRO].[sto].[Destructions] z On a.DocNo=z.DocID
+					Left Outer Join [256DRO].[sto].[WorkOrdersDes] x On 
+						x.SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID) and
+						x.CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID) and
+						x.CreDate=DateAdd(s,2,a.UpdDate) and x.CreUser=a.UpdUser
+					Where z.DocID is null
 			Set Identity_Insert [256DRO].[sto].[Destructions] Off
 			Insert Into [256DRO].[sto].[DestructionsDetail]
-				(DocID,OrdID,PackID,ProductID,BatchID,StockID,WarehID,
+				(DocID,OrdID,PackID,ProductID,BatchID,WarehID,
 					SerialID,Quantity,SNTInf)
 				Select DocID=b.DocNo,OrdID=b.DocNo,PackID=0,
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,b.StockID,WarehID=12,SerialID=isnull(c.ItemID,0),
+					a.BatchID,WarehID=12,SerialID=isnull(c.ItemID,0),
 					Quantity=case when c.ItemID Is null then a.Quantity else 1 end,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)

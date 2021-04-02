@@ -12,39 +12,52 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Set Identity_Insert [256DRO].[pur].[Devolutions] On
-			Insert Into [256DRO].[pur].[Devolutions]
-				(DocID,DocPto,DocNum,StockID,WarehID,DocDate,EventTypeID,
-					SupplierID,AgentID,Priority,NotDispatch,
-					ColdType,LargeVolumes,FixCarrier,CarrierID,PackID,
-					ShipID,ShipDate,Cai,Note,CreUser,CreDate)
-				Select Distinct DocID=a.DocNo,DocPto=0,DocNum=0,a.StockID,
-					WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),a.DocDate,
-					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
+			Insert Into [256DRO].[pur].[WorkOrdersDev]
+				(SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,
+					Fragile,LargeVolumes,PackID,ShipID,ShipDate,CreUser,CreDate)
+				Select Distinct 
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					AgentID=isnull(y.LogAgentID,88888),
+					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
 					Priority=3,
+					ColdType=case when a.Cold=0 then 1 else 2 end,
 					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
-					ColdType=case when a.Cold=0 then 1 else 2 end,LargeVolumes=0,
-					FixCarrier=0,CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
+					Fragile=0,LargeVolumes=0,
 					PackID=a.SPackID,ShipID=isnull(b.ShipID,0),ShipDate=b.UpdDate,
-					Cai='',a.Note,a.UpdUser,a.UpdDate
+					a.UpdUser,a.UpdDate
 					From [ERPBosch].[Purchasing].[Devolutions] a
 					Left Outer Join [256DRO].[log].[Shipments] b On a.ShipID=b.ERPShipID
 						and [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
 					Left Outer Join [256SRV].[pur].[vLogAgentDC] y On a.DocID=y.DocID
 					Left Outer Join [256DRO].[pur].[Devolutions] z On a.DocNo=z.DocID
 					Where z.DocID is null
+			Set Identity_Insert [256DRO].[pur].[Devolutions] On
+			Insert Into [256DRO].[pur].[Devolutions]
+				(DocID,StockID,DocDate,EventTypeID,Note,CreUser,CreDate,WorkID)
+				Select Distinct DocID=a.DocNo,a.StockID,a.DocDate,
+					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
+					a.Note,a.UpdUser,a.UpdDate,x.WorkID
+					From [ERPBosch].[Purchasing].[Devolutions] a
+					Left Outer Join [256DRO].[log].[Shipments] b On a.ShipID=b.ERPShipID
+						and [256SRV].[erp].[ufnGetCarrierID](a.SCarrierID)=b.CarrierID
+					Left Outer Join [256SRV].[pur].[vLogAgentDC] y On a.DocID=y.DocID
+					Left Outer Join [256DRO].[pur].[Devolutions] z On a.DocNo=z.DocID
+					Left Outer Join [256DRO].[pur].[WorkOrdersDev] x On 
+						x.SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID) and
+						x.AgentID=isnull(y.LogAgentID,88888) and
+						x.CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID) and
+						x.CreDate=a.UpdDate and x.CreUser=a.UpdUser
+					Where z.DocID is null
 			Set Identity_Insert [256DRO].[pur].[Devolutions] Off
 			Insert Into [256DRO].[pur].[DevolutionsDetail]
 				(DocID,ProductID,BatchID,WarehID,PackID,
-					SerialID,StockID,CostID,Quantity,SNTInf,OrdID)
+					SerialID,CostID,Quantity,SNTInf,OrdID)
 				Select DocID=b.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.BatchID,WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),PackID=0,
-					SerialID=a.ItemID,b.StockID,CostID=0,Quantity=a.QtyDev,
+					SerialID=a.ItemID,CostID=0,Quantity=a.QtyDev,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0),
-					OrdID=isnull(e.OrdID,0)
+					OrdID=isnull(f.DocNo,0)
 					From [ERPBosch].[Purchasing].[DevolutionDetails] a
 					Left Outer Join [ERPBosch].[Purchasing].[Devolutions] b On a.DocID=b.DocID
 					Left Outer Join [ERPBosch].[Products].[vStockItems] c On c.Doc='DC'
@@ -54,12 +67,13 @@ Begin
 					Left Outer Join [ERPBosch].[Purchasing].[DevOrdCancel] e On a.DocID=e.DocID
 						and a.ProductID=e.ProductID and a.BatchID=e.BatchID
 						and a.ItemID=e.ItemID
+					Left Outer Join [ERPBosch].[Purchasing].[DevOrders] f On e.OrdID=f.DocID
 					Left Outer Join [256DRO].[pur].[DevolutionsDetail] z On b.DocNo=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
 						and a.BatchID=z.BatchID	and a.ItemID=z.SerialID
 					Where z.DocID is null
 					Group By b.DocNo,a.ProductID,a.BatchID,a.SDepID,a.ItemID,b.StockID,
-						a.QtyDev,c.Anmat,d.SNTInf,b.UpdDate,e.OrdID
+						a.QtyDev,c.Anmat,d.SNTInf,b.UpdDate,f.DocNo
 			Update [256DRO].[pur].[Devolutions]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[pur].[Devolutions] y,
