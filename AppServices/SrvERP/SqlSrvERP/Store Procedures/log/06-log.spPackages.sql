@@ -119,6 +119,29 @@ Begin
 					Left Outer Join [256DRO].[log].[PackagesDetail] z On a.SPackID=z.PackID
 						and a.JobID=z.SendID
 					Where b.PackID is not null and z.PackID is null
+						and b.ShipTypeID not in (2,3)
+				Union
+				Select a.SPackID,d.WorkID
+					From [ERPBosch].[Logistics].[ShipPackagingDet] a
+					Left Outer Join [256DRO].[log].[Packages] b On a.SPackID=b.PackID
+					Left Outer Join [ERPBosch].[Purchasing].[Devolutions] c On a.JobID=c.DocID
+					Left Outer Join [256DRO].[pur].[Devolutions] d On c.DocNo=d.DocID
+					Left Outer Join [256DRO].[log].[PackagesDetail] z On a.SPackID=z.PackID
+						and a.JobID=z.SendID
+					Where b.PackID is not null and z.PackID is null
+						and b.ShipTypeID=2
+						and d.WorkID is not null
+				Union
+				Select a.SPackID,d.WorkID
+					From [ERPBosch].[Logistics].[ShipPackagingDet] a
+					Left Outer Join [256DRO].[log].[Packages] b On a.SPackID=b.PackID
+					Left Outer Join [ERPBosch].[Products].[StockDest] c On a.JobID=c.DocID
+					Left Outer Join [256DRO].[sto].[Destructions] d On c.DocNo=d.DocID
+					Left Outer Join [256DRO].[log].[PackagesDetail] z On a.SPackID=z.PackID
+						and a.JobID=z.SendID
+					Where b.PackID is not null and z.PackID is null
+						and b.ShipTypeID=3
+						and d.WorkID is not null
 		Commit Transaction
 	End Try
 	Begin Catch
