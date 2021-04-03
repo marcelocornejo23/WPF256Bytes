@@ -43,10 +43,6 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
-    <Reference Include="WslAfipFElect, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\WebServices\WslAfipFElect\bin\Debug\WslAfipFElect.dll</HintPath>
-    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Acreedores\brPFacTypesEntGen.cs" />
@@ -181,6 +177,10 @@
     <ProjectReference Include="..\..\..\Framework\Edl256\Edl256.csproj">
       <Project>{d74108fa-8678-41b5-afdf-aa5f037b97b2}</Project>
       <Name>Edl256</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\WebServices\WslAfipFElect\WslAfipFElect.csproj">
+      <Project>{6769ec7f-e5fa-4ea8-b3ca-fdaa38b9cbc3}</Project>
+      <Name>WslAfipFElect</Name>
     </ProjectReference>
     <ProjectReference Include="..\DalERP\DalERP.csproj">
       <Project>{898d2038-6ea5-4890-9765-c5d3a78b7833}</Project>

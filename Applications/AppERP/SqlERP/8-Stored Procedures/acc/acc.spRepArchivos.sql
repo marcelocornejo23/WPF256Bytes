@@ -98,7 +98,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [acc].[uspRepRetencionesActivo]
 GO
 
-Create Procedure [acc].[uspRepRetencionesPasivo]
+Create or Alter Procedure [acc].[uspRepRetencionesPasivo]
 (
 	@DateIni char(8),@DateEnd char(8),
 	@ProvinceID int,@UserLog varchar(20)
@@ -117,6 +117,7 @@ Begin
 		Left Outer Join [pur].[Suppliers] d On c.SupplierID=d.SupplierID
 		Left Outer Join [gen].[Provinces] e On b.ProvinceID=e.ProvinceID
 		Left Outer Join [acc].[RetPasIngBrutos] f On a.DocID=f.DocID
+			and a.TaxID=f.TaxID and f.StdID<>'A'
 		Left Outer Join [acc].[ParIngBrutos] z On e.ProvinceID=z.ProvinceID
 			and a.TaxID=f.TaxID
 		Where b.TaxGroupID=4 and b.TaxTypeID=10
