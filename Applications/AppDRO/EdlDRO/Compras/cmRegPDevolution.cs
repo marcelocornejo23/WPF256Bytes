@@ -862,7 +862,7 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
         public List<dgDevolutionDetail> DevolutionDetails = new List<dgDevolutionDetail>();
         public Edl256.FullObservableCollection<dgBoxLabel> dgBoxLabel = new Edl256.FullObservableCollection<dgBoxLabel>();
-        public cmPackage Package = new cmPackage();
+        public rgPackage Package = new rgPackage();
 
         private int _boxes;
         public int Boxes
@@ -1075,6 +1075,9 @@ namespace EdlDRO.Compras
             oLab.Boxes = Boxes;
             oLab.Print = true;
             dgBoxLabel.Add(oLab);
+
+
+
             int alternationindex = 0;
             int index = 0;
             foreach (dgDevolution item in Devolutions)

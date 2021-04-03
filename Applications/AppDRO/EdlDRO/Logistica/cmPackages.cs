@@ -834,4 +834,16 @@ namespace EdlDRO
 
     }
     #endregion
+
+    #region rgPackage
+    public class enPackageDetail
+    {
+        public int SendID;
+    }
+
+    public class rgPackage: cmPackage
+    {
+        public List<enPackageDetail> Detail = new List<enPackageDetail>();
+    }
+    #endregion
 }

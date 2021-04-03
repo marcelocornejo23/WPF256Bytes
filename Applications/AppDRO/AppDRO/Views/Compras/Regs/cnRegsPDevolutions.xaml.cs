@@ -30,6 +30,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Compras.cmRegPDevolution();
             EdlDRO.Compras.cmRegPDevolution def = new EdlDRO.Compras.cmRegPDevolution();
             Edl256.InpcHelper.ResetProperties(def);
+            def.StockID = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

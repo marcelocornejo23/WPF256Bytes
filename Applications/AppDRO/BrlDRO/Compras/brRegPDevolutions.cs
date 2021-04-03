@@ -110,9 +110,11 @@ namespace BrlDRO
                 string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
                 DataTable dt = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
                     XmlPathDetail, XmlPathProdReEnt, UserLog);
+                int WorkID = 0;
                 foreach (DataRow dr in dt.Rows)
                 {
                     int EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
+                    WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                     foreach (EdlDRO.Compras.dgDevolution item in oEntity.Devolutions.Where(x => x.EventTypeID == EventTypeID))
                     {
                         item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
@@ -123,6 +125,8 @@ namespace BrlDRO
                         item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
                     }
                 }
+                objReg.Package.Detail.Clear();
+                objReg.Package.Detail.Add(new EdlDRO.enPackageDetail() { SendID=WorkID });
                 RetVal = dt.Rows.Count;
             }
             catch (Exception ex)

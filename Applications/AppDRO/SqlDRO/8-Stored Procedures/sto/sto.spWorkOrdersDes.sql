@@ -111,7 +111,7 @@ Begin
 					Left Outer Join [sto].[Destructions] y On x.EventTypeID=y.EventTypeID
 						and y.DocDate=@DocDate
 			Exec sp_xml_removedocument @iDoc
-			Select a.DocID,a.DocDate,a.EventTypeID,
+			Select a.DocID,a.DocDate,a.EventTypeID,a.WorkID,
 				DocPto=isnull(b.DocPto,0),DocNum=isnull(b.DocNum,0),
 				Cai=isnull(b.Cai,''),CaiExp=b.CaiExp
 			From [sto].[Destructions] a

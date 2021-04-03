@@ -110,7 +110,7 @@ Begin
 						WarehID int,SerialID int,Quantity int,SNTInf bit) x
 					Left Outer Join [sal].[DevRejected] y On y.DocDate=@DocDate
 			Exec sp_xml_removedocument @iDoc
-			Select a.DocID,a.DocDate,
+			Select a.DocID,a.DocDate,a.WorkID,
 				DocPto=isnull(b.DocPto,0),DocNum=isnull(b.DocNum,0),
 				Cai=isnull(b.Cai,''),CaiExp=b.CaiExp
 			From [sal].[DevRejected] a
