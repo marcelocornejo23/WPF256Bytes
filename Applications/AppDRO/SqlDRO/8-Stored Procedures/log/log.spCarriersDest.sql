@@ -9,6 +9,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.CarrierID,CarrierName=a.Name,a.Active,
+			CarrierZoneID=isnull(b.CarrierZoneID,0),
+			CarrierZone=isnull(c.Name,isnull(d.name,'')),
 			DeliveryHour=isnull(b.DeliveryHour,0),
 			CDay=isnull(b.CDay,0),CFri=isnull(b.CFri,0),
 			CSat=isnull(b.CSat,0),
@@ -31,9 +33,14 @@ Begin
 			From [log].[Carriers] a
 			Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
 				and b.EntityID=@CityID
+			Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
+				and c.CarrierZoneID=b.CarrierZoneID
+			Left Outer Join [log].[CarrierZones] d On c.CarrierID=a.CarrierID 
+				and d.Name='GENERAL'
 			Where a.CarrierID=@CarrierID
 		Union
 		Select a.CarrierID,CarrierName=b.Name,b.Active,
+			a.CarrierZoneID,CarrierZoneName=isnull(c.name,''),
 			a.DeliveryHour,a.CDay,a.CFri,a.CSat,
 			b.PickupTime,b.PickupRequest,a.DeliveryPayment,
 			a.LargeVolumes,a.HighValue,a.Fragile,
@@ -43,6 +50,8 @@ Begin
 				when a.EntityType='C' then 2 else 3 end
 			From [log].[CarrierCoverage] a
 			Left Outer Join [log].[Carriers] b On a.CarrierID=b.CarrierID
+			Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
+				and c.CarrierZoneID=a.CarrierZoneID
 			Where (a.EntityType='A' and a.EntityID=@AgentID) Or
 				(a.EntityType='C' and a.EntityID=@CityID) Or
 				(a.EntityType='P' and a.EntityID=(Select ProvinceID

@@ -15,6 +15,35 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [log].[uspGetCrudServiceTypes]
 GO
 
+Create Or Alter Procedure [log].[uspGetServiceType]
+(
+	@ShipTypeID int,@ColdType int,
+	@Urgent bit,@CarrierID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.ServiceTypeID,a.Name,
+			ServiceCode=isnull(b.ServiceCode,a.ServiceCode)
+			From [log].[ServiceTypes] a
+			Left Outer Join [log].[ServiceTypesCarr] b On a.ServiceTypeID=b.ServiceTypeID
+				and b.CarrierID=@CarrierID
+			Where a.ShipTypeID=@ShipTypeID
+				and a.ColdType=@ColdType
+				and a.Urgent=@Urgent
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
 Create Or Alter Procedure [log].[uspGetServiceTypes]
 (
 	@UserLog varchar(20)

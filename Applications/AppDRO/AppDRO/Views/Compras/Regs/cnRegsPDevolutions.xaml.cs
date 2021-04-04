@@ -143,6 +143,8 @@ namespace AppDRO
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             objReg.AgentAddress = AgentID.oEntity.Address;
+            objReg.AgentAddressNote = AgentID.oEntity.AddressNote;
+            objReg.AgentCityID = AgentID.oEntity.CityID;
             objReg.AgentCityName = AgentID.oEntity.CityName;
             objReg.AgentCuit = AgentID.oEntity.Cuit;
             objReg.AgentGln = AgentID.oEntity.Gln;
@@ -151,6 +153,16 @@ namespace AppDRO
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, true, SelItem);
             objReg.CarrierName = CarrierID.oEntity.CarrierName;
             CarrierID.IsEnabled = true;
+        }
+        #endregion
+
+        #region CarrierID_RaiseValueChanged
+        private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            objReg.CarrierID = CarrierID.oEntity.CarrierID;
+            objReg.CarrierName = CarrierID.oEntity.CarrierName;
+            objReg.CarrierZoneID = CarrierID.oEntity.CarrierZoneID;
+            objReg.CarrierZoneName = CarrierID.oEntity.CarrierZoneName;
         }
         #endregion
 

@@ -22,6 +22,8 @@ namespace BrlDRO
                     EdlDRO.enCarrierDest oEntity = new EdlDRO.enCarrierDest();
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
+                    oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
+                    oEntity.CarrierZoneName = dr["CarrierZoneName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);

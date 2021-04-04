@@ -11,6 +11,8 @@ namespace EdlDRO
     {
         public int CarrierID;
         public string CarrierName;
+        public int CarrierZoneID;
+        public string CarrierZoneName;
         public bool Active;
         public int OrdNum;
         public int DeliveryHour;

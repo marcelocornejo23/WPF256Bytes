@@ -49,7 +49,11 @@ namespace AppDRO
 
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
-
+            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)DataContext;
+            BrlDRO.brServiceTypes oBrl = new BrlDRO.brServiceTypes();
+            EdlDRO.enServiceType oSrv = oBrl.GetServiceType(obj.ShipTypeID, obj.ColdType,
+                obj.Priority == 1 ? true : false, obj.CarrierID, Wpf256.bcApplication._UserLog);
+            obj.SetPackage(oSrv.ServiceTypeID, oSrv.ServiceCode);
         }
         private void btnPrint_Click(object sender, RoutedEventArgs e)
         {

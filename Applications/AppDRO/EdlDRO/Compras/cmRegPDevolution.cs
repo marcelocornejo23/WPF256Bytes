@@ -151,12 +151,16 @@ namespace EdlDRO.Compras
         public string Cuit;
         public string IvaName;
         public string AgentName;
+        public int AgentCityID;
         public string AgentCityName;
         public string AgentAddress;
+        public string AgentAddressNote;
         public string AgentPostalCode;
         public string AgentCuit;
         public string AgentGln;
         public string CarrierName;
+        public int CarrierZoneID;
+        public string CarrierZoneName;
         #endregion
     }
     #endregion
@@ -853,6 +857,7 @@ namespace EdlDRO.Compras
         public int EventTypeIDDev = 5;
         public int EventTypeIDVto = 18;
         public int EventTypeIDPro = 20;
+        public int ShipTypeID = 2;
 
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
@@ -1076,8 +1081,6 @@ namespace EdlDRO.Compras
             oLab.Print = true;
             dgBoxLabel.Add(oLab);
 
-
-
             int alternationindex = 0;
             int index = 0;
             foreach (dgDevolution item in Devolutions)
@@ -1088,6 +1091,36 @@ namespace EdlDRO.Compras
                 alternationindex = alternationindex == 0 ? 1 : 0;
             }
             RaisePropertyChanged("SubQtyRem");
+        }
+        #endregion
+
+        #region SetPackage
+        public void SetPackage(int ServiceTypeID, string ServiceCode)
+        {
+            Package.Boxes = Boxes;
+            Package.EntityName = SupplierName;
+            Package.ServiceTypeID = ServiceTypeID;
+            Package.ServiceCode = ServiceCode;
+            Package.ShipTypeID = ShipTypeID;
+
+            Package.CarrierID = CarrierID;
+            Package.CarrierName = CarrierName;
+            Package.CarrierZoneID = CarrierZoneID;
+            Package.CarrierZoneName = CarrierZoneName;
+
+            Package.Priority = Priority;
+            Package.ColdType = ColdType;
+            Package.LargeVolumes = LargeVolumes;
+            Package.NotDispatch = NotDispatch;
+            Package.Note = Note;
+
+            Package.AgentID = AgentID;
+            Package.AgentName = AgentName;
+            Package.Address = AgentAddress;
+            Package.AddressNote = AgentAddressNote;
+            Package.CityID = AgentCityID;
+            Package.CityName = AgentCityName;
+            Package.PostalCode = AgentPostalCode;
         }
         #endregion
 

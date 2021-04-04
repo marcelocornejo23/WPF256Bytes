@@ -90,6 +90,7 @@
                         Key="Transporte:" lblWidth="70"
                         valBinding="true" valWidth="270" 
                         cntIsRequired="true" cntMargin="0,0,0,0"
+                        RaiseValueChanged="CarrierID_RaiseValueChanged"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
                 <Grid Grid.Column="1" HorizontalAlignment="Left" Width="14"/>

@@ -9,6 +9,7 @@ namespace EdlDRO
     {
         public int ServiceTypeID { get; set; }
         public string Name { get; set; }
+        public string ServiceCode { get; set; }
     }
 
     public class cmServiceType : Edl256.cmCRUD
