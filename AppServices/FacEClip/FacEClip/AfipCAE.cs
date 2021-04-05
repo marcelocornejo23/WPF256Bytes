@@ -95,6 +95,7 @@ namespace FacEClip
             string FCE= Program.Service.InitParams.Where(x => x.ParamName == "FCE").First().ParamValue.ToString();
             string FCECBU = Program.Service.InitParams.Where(x => x.ParamName == "FCECBU").First().ParamValue.ToString();
             string FCECBUAlias = Program.Service.InitParams.Where(x => x.ParamName == "FCECBUAlias").First().ParamValue.ToString();
+            string FCESistema = Program.Service.InitParams.Where(x => x.ParamName == "FCESistema").First().ParamValue.ToString();
             WslAfipFElect.enRespuestaCAE RetVal = new WslAfipFElect.enRespuestaCAE();
             try
             {
@@ -143,28 +144,23 @@ namespace FacEClip
                 }
                 #endregion
 
+                #region CbteAsoc
+                if (Invoice.Doc != "FC" & Invoice.AsocDocNum > 0)
+                {
+                    WslAfipFElect.enFacturaCbteAsoc Asoc1 = new WslAfipFElect.enFacturaCbteAsoc();
+                    Asoc1.Cuit = wsAfipCuit;
+                    Asoc1.PtoVta = Invoice.AsocDocPto;
+                    Asoc1.Nro = Invoice.AsocDocNum;
+                    Asoc1.Tipo = Invoice.AsocCbteTipo;
+                    Asoc1.CbteFch = Invoice.AsocCbteFch;
+                    Det.CbtesAsoc.Add(Asoc1);
+                }
+                #endregion
+
                 #region Opcionales
                 if (Facturas.Cab.FCE)
                 {
-                    if (Invoice.Doc == "NC")
-                    {
-                        if (Invoice.AsocDocNum > 0)
-                        {
-                            WslAfipFElect.enFacturaCbteAsoc Asoc1 = new WslAfipFElect.enFacturaCbteAsoc();
-                            Asoc1.Cuit = wsAfipCuit;
-                            Asoc1.PtoVta = Invoice.AsocDocPto;
-                            Asoc1.Nro = Invoice.AsocDocNum;
-                            Asoc1.Tipo = Invoice.AsocCbteTipo;
-                            Asoc1.CbteFch = Invoice.AsocCbteFch;
-                            Det.CbtesAsoc.Add(Asoc1);
-                        }
-                        Det.FchVtoPago = FchVtoPago;
-                        WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
-                        Opc1.Id = "22";
-                        Opc1.Valor = "N";
-                        Det.Opcionales.Add(Opc1);
-                    }
-                    else
+                    if (Invoice.Doc == "FC")
                     {
                         WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
                         Opc1.Id = "2101";
@@ -174,10 +170,20 @@ namespace FacEClip
                         Opc2.Id = "2102";
                         Opc2.Valor = FCECBUAlias;
                         Det.Opcionales.Add(Opc2);
+                        WslAfipFElect.enFacturaOpcionales Opc3 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc3.Id = "27";
+                        Opc3.Valor = FCESistema;
+                        Det.Opcionales.Add(Opc3);
+                    }
+                    else
+                    {
+                        WslAfipFElect.enFacturaOpcionales Opc1 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc1.Id = "22";
+                        Opc1.Valor = "N";
+                        Det.Opcionales.Add(Opc1);
                     }
                 }
                 #endregion
-
 
                 Facturas.Det.Add(Det);
 
