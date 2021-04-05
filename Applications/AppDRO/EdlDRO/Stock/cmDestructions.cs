@@ -198,6 +198,7 @@ namespace EdlDRO
     #region dgDestructionDetail
     public class dgDestructionDetail : EdlDRO.dgProdSerDetail
     {
+        public int EventTypeID;
         private int _quantity;
         private int _ordid;
 

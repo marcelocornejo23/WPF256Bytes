@@ -119,6 +119,7 @@
     <Compile Include="Stock\daDestrutions.cs" />
     <Compile Include="Stock\daDocSeries.cs" />
     <Compile Include="Stock\daLosses.cs" />
+    <Compile Include="Stock\daRegDestructions.cs" />
     <Compile Include="Stock\daSerOrders.cs" />
     <Compile Include="Stock\daTransfers.cs" />
     <Compile Include="Stock\daWareHouses.cs" />
@@ -141,6 +142,7 @@
     <Compile Include="Trazabilidad\daRepTransacInf.cs" />
     <Compile Include="Vendedores\daBusinessAgents.cs" />
     <Compile Include="Vendedores\daBusinessAgentTypes.cs" />
+    <Compile Include="Ventas\daRegSDevRejected.cs" />
     <Compile Include="Ventas\daSBudGets.cs" />
     <Compile Include="Ventas\daSDispatchNotes.cs" />
     <Compile Include="Ventas\daSOrders.cs" />

@@ -47,6 +47,7 @@ namespace AppDRO
         }
         #endregion
 
+        #region bntProcess_Click
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -66,6 +67,7 @@ namespace AppDRO
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
         private void btnPrint_Click(object sender, RoutedEventArgs e)
         {
 
