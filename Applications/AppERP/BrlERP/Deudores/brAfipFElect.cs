@@ -29,6 +29,7 @@ namespace BrlERP.Deudores
                 bool wsAfipFCE = ColVarParams.Where(x => x.ParamName == "FCE").First().ParamValue.ToString() == "1" ? true : false;
                 string wsFCECBU = ColVarParams.Where(x => x.ParamName == "FCECBU").First().ParamValue.ToString();
                 string wsFCECBUAlias = ColVarParams.Where(x => x.ParamName == "FCECBUAlias").First().ParamValue.ToString();
+                string wsFCESistema = ColVarParams.Where(x => x.ParamName == "FCESistema").First().ParamValue.ToString();
                 oPar = null;
                 #endregion
 
@@ -162,6 +163,10 @@ namespace BrlERP.Deudores
                         Opc2.Id = "2102";
                         Opc2.Valor = wsFCECBUAlias;
                         Det.Opcionales.Add(Opc2);
+                        WslAfipFElect.enFacturaOpcionales Opc3 = new WslAfipFElect.enFacturaOpcionales();
+                        Opc3.Id = "27";
+                        Opc3.Valor = wsFCESistema;
+                        Det.Opcionales.Add(Opc3);
                     }
                     else
                     {
