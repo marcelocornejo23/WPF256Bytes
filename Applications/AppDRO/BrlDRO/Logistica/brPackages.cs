@@ -10,19 +10,19 @@ namespace BrlDRO
     public class brPackages
     {
         #region GetCarrierZone
-        public EdlDRO.enCarrierZone GetCarrierZone(int CarrierID,
-            string ProvCode, int CityID, string LogType, int AgentID)
+        public EdlDRO.enCarrierZone GetCarrierZone(int AgentID, int CityID,
+            int CarrierID, string UserLog)
         {
             EdlDRO.enCarrierZone oEntity = new EdlDRO.enCarrierZone();
             try
             {
                 DalDRO.daPackages oDal = new DalDRO.daPackages();
-                DataTable dt = oDal.GetCarrierZone(CarrierID, ProvCode, CityID, LogType, AgentID);
+                DataTable dt = oDal.GetCarrierZone(AgentID, CityID, CarrierID, UserLog);
                 if (dt.Rows.Count > 0)
                 {
                     DataRow dr = dt.Rows[0];
                     oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
-                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Name = dr["CarrierZoneName"].ToString().Trim();
                 }
             }
             catch (Exception ex)
@@ -58,13 +58,39 @@ namespace BrlDRO
             return oEntity;
         }
         #endregion
+
+        #region UpdPackages
+        public int UpdPackages(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalDRO.daPackages oDal = new DalDRO.daPackages();
+            int RetVal = 0;
+            try
+            {
+                EdlDRO.rgPackage obj = (EdlDRO.rgPackage)oEntity;
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathDetail = XmlPath + "/Detail/enPackageDetail";
+                RetVal = oDal.UpdPackages(XmlPath, XmlEntity, 
+                    XmlPathDetail, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
     }
 
     public class brCrudPackages : Brl256.brINPC
     {
         public brCrudPackages()
         {
-            _oDal = new DalDRO.daPackages();
+            _oDal = new DalDRO.daCrudPackages();
         }
 
         #region GetData

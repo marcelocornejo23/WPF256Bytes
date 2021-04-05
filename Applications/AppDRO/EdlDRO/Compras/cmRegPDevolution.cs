@@ -158,6 +158,7 @@ namespace EdlDRO.Compras
         public string AgentPostalCode;
         public string AgentCuit;
         public string AgentGln;
+        public string AgentProvCode;
         public string CarrierName;
         public int CarrierZoneID;
         public string CarrierZoneName;
@@ -1095,12 +1096,10 @@ namespace EdlDRO.Compras
         #endregion
 
         #region SetPackage
-        public void SetPackage(int ServiceTypeID, string ServiceCode)
+        public void SetPackage()
         {
             Package.Boxes = Boxes;
             Package.EntityName = SupplierName;
-            Package.ServiceTypeID = ServiceTypeID;
-            Package.ServiceCode = ServiceCode;
             Package.ShipTypeID = ShipTypeID;
 
             Package.CarrierID = CarrierID;
@@ -1121,6 +1120,7 @@ namespace EdlDRO.Compras
             Package.CityID = AgentCityID;
             Package.CityName = AgentCityName;
             Package.PostalCode = AgentPostalCode;
+            Package.ProvCode = AgentProvCode;
         }
         #endregion
 

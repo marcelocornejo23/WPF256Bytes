@@ -47,59 +47,6 @@ Begin
 End	
 GO
 
-
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetPackCarrierZone]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetPackCarrierZone]
-GO
-
-Create Or Alter Procedure [log].[uspGetPackCarrierZone]
-(
-	@CarrierID int,
-	@ProvCode char(2),@CityID int,
-	@AgentType char(1),@AgentID int
-)
-As
-Begin
-	Declare @ProvinceID int=(Select ProvinceID From [gen].[Provinces] Where ProvCode=@ProvCode)
-	Declare @CarrierZoneID int=(Select a.CarrierZoneID
-		From [log].[CarrierZonesDetail]  a
-		Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-		Where a.AgetType=@AgentType
-			and a.AgentID=@AgentID
-			and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
-	If @CarrierZoneID is null
-		Begin
-			Set @CarrierZoneID=(Select a.CarrierZoneID
-				From [log].[CarrierZonesDetail]  a
-				Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-				Where a.CityID=@CityID and a.CityID<>0 and a.AgentID=0
-					and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
-			If @CarrierZoneID is null
-				Begin
-					Set @CarrierZoneID=(Select a.CarrierZoneID
-						From [log].[CarrierZonesDetail]  a
-						Left Outer Join [log].[CarrierZones] b On a.CarrierZoneID=b.CarrierZoneID
-						Where a.ProvinceID=@ProvinceID and a.ProvinceID<>0 and a.AgentID=0
-							and b.CarrierID=@CarrierID and b.Active=1 and b.Enabled=1)
-					If @CarrierZoneID is null
-						Set @CarrierZoneID=(Select Top 1 CarrierZoneID
-							From [log].[CarrierZones] 
-							Where CarrierID=@CarrierID and ZonDefault=1)
-				End
-		End
-	Select CarrierZoneID,Name
-		From [log].[CarrierZones]
-		Where CarrierZoneID=@CarrierZoneID and Enabled=1
-End	
-GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspGetPackServiceCode]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspGetPackServiceCode]
-GO
-
 Create Or Alter Procedure [log].[uspGetPackServiceCode]
 (
 	@CarrierID int,@ShipTypeID int,
@@ -126,5 +73,27 @@ Begin
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
+End	
+GO
+
+Create Or Alter Procedure [log].[uspGetPackCarrierZone]
+(
+	@AgentID int,@CityID int,
+	@CarrierID int,@UserLog varchar(20)
+)
+As
+Begin
+	Select CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
+		CarrierZoneName=isnull(c.Name,isnull(d.name,''))
+		From [log].[Carriers] a
+		Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
+			and ((b.EntityType='A' and b.EntityID=@AgentID) or
+				(b.EntityType='C' and b.EntityID=@CityID) or 
+				(b.EntityType='P' and b.EntityID=(Select ProvinceID From [gen].[Cities] Where CityID=@CityID)))
+		Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
+			and b.CarrierZoneID=c.CarrierZoneID
+		Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
+			and d.Name='GENERAL'
+		Where a.CarrierID=@CarrierID
 End	
 GO

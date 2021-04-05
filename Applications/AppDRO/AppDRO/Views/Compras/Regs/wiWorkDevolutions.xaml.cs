@@ -49,11 +49,22 @@ namespace AppDRO
 
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)DataContext;
-            BrlDRO.brServiceTypes oBrl = new BrlDRO.brServiceTypes();
-            EdlDRO.enServiceType oSrv = oBrl.GetServiceType(obj.ShipTypeID, obj.ColdType,
-                obj.Priority == 1 ? true : false, obj.CarrierID, Wpf256.bcApplication._UserLog);
-            obj.SetPackage(oSrv.ServiceTypeID, oSrv.ServiceCode);
+            try
+            {
+                EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)DataContext;
+                obj.SetPackage();
+                BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,
+                    obj.Package.ColdType, obj.Package.Urgent, Wpf256.bcApplication._UserLog);
+                obj.Package.ServiceTypeID = oCod.ServiceTypeID;
+                obj.Package.ServiceTypeName = oCod.Name;
+                obj.Package.ServiceCode = oCod.ServiceCode;
+                obj.Package.PackID = oBrl.UpdPackages(obj.Package, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         private void btnPrint_Click(object sender, RoutedEventArgs e)
         {

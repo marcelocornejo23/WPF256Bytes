@@ -10,7 +10,7 @@ Begin
 	Begin Try
 		Select a.CarrierID,CarrierName=a.Name,a.Active,
 			CarrierZoneID=isnull(b.CarrierZoneID,0),
-			CarrierZone=isnull(c.Name,isnull(d.name,'')),
+			CarrierZoneName=isnull(c.Name,isnull(d.name,'')),
 			DeliveryHour=isnull(b.DeliveryHour,0),
 			CDay=isnull(b.CDay,0),CFri=isnull(b.CFri,0),
 			CSat=isnull(b.CSat,0),
@@ -32,10 +32,12 @@ Begin
 				when b.EntityType='C' then 2 else 3 end
 			From [log].[Carriers] a
 			Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
-				and b.EntityID=@CityID
+				and ((b.EntityType='A' and b.EntityID=@AgentID) or
+					(b.EntityType='C' and b.EntityID=@CityID) or 
+					(b.EntityType='P' and b.EntityID=(Select ProvinceID From [gen].[Cities] Where CityID=@CityID)))
 			Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
-				and c.CarrierZoneID=b.CarrierZoneID
-			Left Outer Join [log].[CarrierZones] d On c.CarrierID=a.CarrierID 
+				and b.CarrierZoneID=c.CarrierZoneID
+			Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
 				and d.Name='GENERAL'
 			Where a.CarrierID=@CarrierID
 		Union

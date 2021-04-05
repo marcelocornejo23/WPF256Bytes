@@ -150,6 +150,7 @@ namespace AppDRO
             objReg.AgentGln = AgentID.oEntity.Gln;
             objReg.AgentName = AgentID.oEntity.Name;
             objReg.AgentPostalCode = AgentID.oEntity.PostalCode;
+            objReg.AgentProvCode = AgentID.oEntity.ProvCode;
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, true, SelItem);
             objReg.CarrierName = CarrierID.oEntity.CarrierName;
             CarrierID.IsEnabled = true;
