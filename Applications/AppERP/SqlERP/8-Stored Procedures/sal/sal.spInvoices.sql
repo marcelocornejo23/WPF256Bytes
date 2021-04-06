@@ -1,4 +1,31 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+﻿Create Or Alter Procedure [sal].[uspGetAsocDocInvoice] 
+(
+	@CbteTipo int,@DocPto int,@DocNum int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.DocLet,a.Doc,a.CbteTipo,a.DocPto,a.DocNum,
+			a.DocDate,a.CustomerID,CustomerName=isnull(b.Name,''),
+			FCE=case when a.CbteTipo>200 then 1 else 0 end
+			From [sal].[Invoices] a
+			Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+			Where a.CbteTipo=@CbteTipo and a.DocPto=@DocPto and a.DocNum=@DocNum
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspGetDocsInvoices]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspGetDocsInvoices]
 GO
@@ -29,7 +56,8 @@ Begin
 			cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
-			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,asoccbtefch,tmpnum' 
+			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,
+			asoccbtefch,asocfce,tmpnum' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition+@Filter
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

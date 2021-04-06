@@ -36,6 +36,7 @@ As
 		a.AsocDocID,AsocDoc=isnull(g.Doc,''),AsocDocLet=isnull(g.DocLet,''),
 		AsocDocPto=isnull(g.DocPto,0),AsocDocNum=isnull(g.DocNum,0),
 		AsocCbteTipo=isnull(g.CbteTipo,0),AsocCbteFch=g.DocDate,
+		AsocFCE=case when isnull(g.CbteTipo,0)>200 then 1 else 0 end,
 		a.TmpNum
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
