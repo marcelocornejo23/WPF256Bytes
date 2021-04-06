@@ -60,7 +60,8 @@
 
     <Style x:Key="accCaiStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
-        <Setter Property="Key" Value="Cai:"/>
+        <Setter Property="Key" Value="Cae:"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
         <Setter Property="lblWidth" Value="20"/>
         <Setter Property="valWidth" Value="100"/>
         <Setter Property="txtMaxLength" Value="14"/>

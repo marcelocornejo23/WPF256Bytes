@@ -53,6 +53,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>                    
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
                     IsEntity="True" Height="75"     
@@ -110,6 +111,38 @@
                     valBinding="True" valWidth="30" txtMaxLength="3"
                     txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###"  
                     Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+
+                <local:ccCboDocLet Grid.Row="4" x:Name="AsocDocLet" 
+                    valBinding="True" cntIsRequired="True"
+                    cntIsEnabled="False" cntMargin="0,0,0,0"
+                    lblWidth="60" Key="Asociado:"
+                    Style="{DynamicResource genDocLetStyle}"/>
+                <local:ccCboDocs Grid.Row="4" x:Name="AsocDoc" 
+                    valBinding="True" cntIsReadOnly="True"
+                    cntIsRequired="True"
+                    cntMargin="110,0,0,0" valWidth="115"
+                    Style="{DynamicResource genDocsStyle}"/>
+                <cc:ccLblTextBox Grid.Row="4" x:Name="AsocDocPto" 
+                    valBinding="True" cntIsReadOnly="True"
+                    cntMargin="233,0,0,0" cntIsRequired="True"
+                    Style="{DynamicResource genDocPtoStyle}"/>
+                <cc:ccLblTextBox Grid.Row="4" x:Name="AsocDocNum" 
+                    valBinding="True" cntIsReadOnly="True"
+                    cntMargin="278,0,0,0" cntIsRequired="True"
+                    Style="{DynamicResource genDocNumStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="4" x:Name="AsocFCE" 
+                    valBinding="True" cntIsReadOnly="True"
+                    cntMargin="343,0,10,0" lblWidth="0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblDatePicker Grid.Row="4" x:Name="AsocCbteFch" 
+                    lblWidth="0" Key="Fecha:" cntMargin="362,0,0,0" 
+                    valBinding="True" cntIsReadOnly="True"
+                    Style="{DynamicResource wpfDateStyle}"/>
+                <ui:ccBtnToolBar x:Name="BtnSearch"
+                    Grid.Row="4" Margin="435,-5,0,0" IsEnabled="False"
+                    ToolTip="Buscar" IconName="iconSearch"
+                    Click="BtnSearch_Click"
+                    Style="{DynamicResource btnToolBarStyle}"/>
             </Grid>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -170,7 +203,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
                     cntTabOrder="7" valBinding="True" lblWidth="75"
-                    valWidth="300" txtHeight="25"            
+                    valWidth="300" txtHeight="50"            
                     Style="{DynamicResource genNoteStyle}"/>
                 <Grid Grid.Row="4">
                     <Grid.ColumnDefinitions>
@@ -296,7 +329,7 @@
                 Style="{DynamicResource accCaiStyle}"/>
             <cc:ccLblDatePicker Grid.Row="1" x:Name="CaiExp" 
                 cntMargin="120,5,0,0" lblWidth="30"
-                Key="Vto:"  valBinding="True"         
+                Key="Vto:" valBinding="True" cntIsReadOnly="True"
                 Style="{DynamicResource wpfDateStyle}"/>
             <local:ccCboDocNDCTypes Grid.Row="3" x:Name="DocTypeID" 
                 Key="Tipo:" lblWidth="30" 

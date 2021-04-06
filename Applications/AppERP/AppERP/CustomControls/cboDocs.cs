@@ -99,10 +99,10 @@ namespace AppERP
                     oEntity3.IdStr = "ND";
                     oEntity3.Name = " NOTA DE DEBITO";
                     val._oItems.Add(oEntity3);
-                    Edl256.edComboBox oEntity4 = new Edl256.edComboBox();
-                    oEntity4.IdStr = "VC";
-                    oEntity4.Name = " NOTA VENTA AL CONTADO";
-                    val._oItems.Add(oEntity4);
+                    //Edl256.edComboBox oEntity4 = new Edl256.edComboBox();
+                    //oEntity4.IdStr = "VC";
+                    //oEntity4.Name = " NOTA VENTA AL CONTADO";
+                    //val._oItems.Add(oEntity4);
                     val.SelectedValuePath = "IdStr";
                     val.DisplayMemberPath = "Name";
                 }

@@ -227,6 +227,20 @@ namespace EdlERP.Deudores
             Detail.RemoveAt(currIndex);
         }
         #endregion
+
+        #region ResetAsocDoc
+        public void ResetAsocDoc()
+        {
+            AsocCbteFch = new DateTime(2001, 01, 01);
+            AsocCbteTipo = 0;
+            AsocDoc = "";
+            AsocDocID = 0;
+            AsocDocLet = "";
+            AsocDocPto = 0;
+            AsocDocNum = 0;
+            AsocFCE = null;
+        }
+        #endregion
     }
     #endregion
 }

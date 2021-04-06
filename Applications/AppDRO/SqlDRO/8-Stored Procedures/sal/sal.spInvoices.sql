@@ -29,7 +29,7 @@ Begin
 			gln,cuit,ivaname,paytypename,paymethname,address,postalcode,provincename,
 			obsadicionales1,obsadicionales2,obsadicionales3,
 			obsadicionales4,obsadicionales5,obsadicionales6,
-			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,asoccbtefch,
+			asocdocid,asocdoc,asocdoclet,asocdocpto,asocdocnum,asoccbtetipo,asoccbtefch,asocfce,
 			stockid,workid,eventtypeid,agentid,templateid,tmppto,tmpnum,amountcost,
 			agentname,agentaddress,agentcityname,agentprovcode,agentpostalcode,agentcuit,agentgln,
 			purchaseorder,carrierid,carriername,packid,shipid,shipdate' 

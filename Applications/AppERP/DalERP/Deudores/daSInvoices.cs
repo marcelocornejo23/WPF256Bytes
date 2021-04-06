@@ -17,16 +17,15 @@ namespace DalERP.Deudores
             spActData = "[sal].[uspActDocsInvoices]";
         }
 
-        public DataTable GetAsocDoc(string Doc, int CbteTipo, int DocPto, int DocNum, string UserLog)
+        public DataTable GetAsocDoc(int CbteTipo, int DocPto, int DocNum, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sal].[uspGetAsocDoc]", oCon);
+                SqlCommand oCmd = new SqlCommand("[sal].[uspGetAsocDocInvoice]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
                 oCmd.Parameters.Add("@CbteTipo", SqlDbType.Int).Value = CbteTipo;
                 oCmd.Parameters.Add("@DocPto", SqlDbType.Int).Value = DocPto;
                 oCmd.Parameters.Add("@DocNum", SqlDbType.Int).Value = DocNum;

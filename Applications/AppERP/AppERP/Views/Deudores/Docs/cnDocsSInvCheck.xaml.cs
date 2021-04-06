@@ -38,6 +38,7 @@ namespace AppERP
             def.DocTyp = "ND";
             def.Doc = "ND";
             def.DocDate = DateTime.Now;
+            def.AsocDoc = "FC";
             def.Concepto = 2;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocInvCheck();
@@ -60,6 +61,7 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
             def.DocTyp = "ND";
             def.Doc = "ND";
+            def.AsocDoc = "FC";
             def.DocTypeID = 0;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
@@ -67,6 +69,7 @@ namespace AppERP
                 def.DocTyp = "ND";
                 def.Doc = "ND";
                 def.DocTypeID = 2;
+                def.AsocDoc = "FC";
                 def.IvaTaxID = par.IvaTaxIDSal;
                 def.DocDate = DateTime.Now;
                 def.DueDate = DateTime.Now;
@@ -92,6 +95,10 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 ParEntity(oCustomer);
+                AsocDocPto.IsEnabled = true;
+                AsocDocNum.IsEnabled = true;
+                AsocFCE.IsEnabled = true;
+                BtnSearch.IsEnabled = true;
             }
             else
             {
@@ -175,6 +182,70 @@ namespace AppERP
             }
             PerSerIni.cntIsRequired = IsRequired;
             PerSerEnd.cntIsRequired = IsRequired;
+        }
+        #endregion
+
+        #region BtnSearch_Click
+        private void BtnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            if (AsocDoc.IsEnabled)
+            {
+                if (string.IsNullOrEmpty(objDoc.AsocDoc) || objDoc.AsocDocNum == 0)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE ESPECIFICAR EL NUMERO Y TIPO DE COMPROBANTE ASOCIADO");
+                }
+                else
+                {
+                    objDoc.AsocDocLet = string.IsNullOrEmpty(objDoc.AsocDocLet) ? objDoc.DocLet : objDoc.AsocDocLet;
+                    objDoc.AsocDocPto = objDoc.AsocDocPto == 0 ? objDoc.DocPto : objDoc.AsocDocPto;
+                    BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                    objDoc.AsocCbteTipo = oBiz.GetCbteTipo(objDoc.AsocFCE == null ? false : (bool)objDoc.AsocFCE, objDoc.AsocDocLet, objDoc.AsocDoc);
+                    BrlERP.Deudores.brDocsInvoices oBrl = new BrlERP.Deudores.brDocsInvoices();
+                    try
+                    {
+                        string CbteAsoc = objDoc.AsocDoc + objDoc.AsocDocLet + Edl256.Helper.StrZero(objDoc.AsocDocPto, 5) + Edl256.Helper.StrZero(objDoc.AsocDocNum, 8);
+                        EdlERP.Deudores.cmInvoice obj = oBrl.GetAsocDoc(objDoc.AsocCbteTipo, objDoc.AsocDocPto, objDoc.AsocDocNum, Wpf256.bcApplication._UserLog);
+                        string MsgErr = "";
+                        if (obj.DocID == 0)
+                            MsgErr = "NO SE ENCONTRO EL COMPROBANTE ASOCIADO " + CbteAsoc;
+                        else
+                        {
+                            if (objDoc.CustomerID != obj.CustomerID)
+                                MsgErr = "EL COMPROBANTE ASOCIADO " + CbteAsoc + " PERTENECE AL CLIENTE " + Environment.NewLine + Edl256.Helper.StrZero(obj.CustomerID, 5) + " " + obj.CustomerName;
+                        }
+                        if (string.IsNullOrEmpty(MsgErr))
+                        {
+                            objDoc.AsocDocID = obj.DocID;
+                            objDoc.AsocCbteFch = obj.DocDate;
+                            objDoc.AsocFCE = obj.FCE;
+                            AsocDocPto.IsEnabled = false;
+                            AsocDocNum.IsEnabled = false;
+                            AsocFCE.IsEnabled = false;
+                        }
+                        else
+                        {
+                            Wpf256.CustomControls.TaskDialog.ShowWarning(MsgErr);
+                            objDoc.AsocDocLet = "";
+                            objDoc.AsocDocNum = 0;
+                            objDoc.AsocDocID = 0;
+                            objDoc.AsocCbteFch = new DateTime(2001, 01, 01);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                    }
+                }
+            }
+            else
+            {
+                AsocDocPto.IsEnabled = true;
+                AsocDocNum.IsEnabled = true;
+                AsocFCE.IsEnabled = true;
+                objDoc.AsocDocID = 0;
+                objDoc.AsocDocLet = "";
+                objDoc.AsocCbteFch = new DateTime(2001, 01, 01);
+            }
         }
         #endregion
 
@@ -534,6 +605,7 @@ namespace AppERP
             {
                 try
                 {
+                    if (objDoc.AsocDocNum == 0) objDoc.ResetAsocDoc();
                     BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
                     objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
                     oBrl = null;

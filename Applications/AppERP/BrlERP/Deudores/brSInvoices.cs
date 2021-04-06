@@ -102,6 +102,16 @@ namespace BrlERP.Deudores
                     oEntity.ObsAdicionales4 = dr["ObsAdicionales4"].ToString().Trim();
                     oEntity.ObsAdicionales5 = dr["ObsAdicionales5"].ToString().Trim();
                     oEntity.ObsAdicionales6 = dr["ObsAdicionales6"].ToString().Trim();
+
+                    oEntity.AsocDocID = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocID"]);
+                    oEntity.AsocDocLet = dr["AsocDocLet"].ToString().Trim();
+                    oEntity.AsocDoc = dr["AsocDoc"].ToString().Trim();
+                    oEntity.AsocDocPto = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocPto"]);
+                    oEntity.AsocDocNum = Bdl256.fnHelper.ConvertToInt32(dr["AsocDocNum"]);
+                    oEntity.AsocCbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["AsocCbteTipo"]);
+                    oEntity.AsocFCE = Bdl256.fnHelper.ConvertToBoolean(dr["AsocFCE"]);
+                    oEntity.AsocCbteFch = Bdl256.fnHelper.ConvertToDateTime(dr["AsocCbteFch"]);
+
                     oEntity.TmpNum = Bdl256.fnHelper.ConvertToInt32(dr["TmpNum"]);
                     oEntities.Add(oEntity);
                 }
@@ -115,13 +125,13 @@ namespace BrlERP.Deudores
         #endregion
 
         #region GetAsocDoc
-        public EdlERP.Deudores.cmInvoice GetAsocDoc(EdlERP.Deudores.cmInvoice objDoc, string UserLog)
+        public EdlERP.Deudores.cmInvoice GetAsocDoc(int CbteTipo, int DocPto, int DocNum, string UserLog)
         {
             DalERP.Deudores.daInvoices oDal = new DalERP.Deudores.daInvoices();
             EdlERP.Deudores.cmInvoice oEntity = new EdlERP.Deudores.cmInvoice();
             try
             {
-                DataTable dt = oDal.GetAsocDoc(objDoc.Doc, objDoc.CbteTipo, objDoc.DocPto, objDoc.DocNum, UserLog);
+                DataTable dt = oDal.GetAsocDoc(CbteTipo, DocPto, DocNum, UserLog);
                 if(dt.Rows.Count==1)
                 {
                     DataRow dr = dt.Rows[0];
@@ -134,6 +144,7 @@ namespace BrlERP.Deudores
                     oEntity.FCE = Bdl256.fnHelper.ConvertToBoolean(dr["FCE"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
                 }
             }
             catch (Exception ex)

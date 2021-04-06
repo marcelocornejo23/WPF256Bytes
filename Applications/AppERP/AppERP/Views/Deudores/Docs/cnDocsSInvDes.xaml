@@ -116,7 +116,7 @@
                     cntIsEnabled="False" cntMargin="0,0,0,0"
                     lblWidth="60" Key="Asociado:"
                     Style="{DynamicResource genDocLetStyle}"/>
-                <local:ccCboDoc Grid.Row="4" x:Name="AsocDoc" 
+                <local:ccCboDocs Grid.Row="4" x:Name="AsocDoc" 
                     HandlerValueChanged="AsocDoc_ValueChanged"
                     valBinding="True" cntIsReadOnly="True"
                     cntMargin="110,0,0,0" valWidth="115"
@@ -129,14 +129,14 @@
                     valBinding="True" cntIsReadOnly="True"
                     cntMargin="278,0,0,0" 
                     Style="{DynamicResource genDocNumStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="4" x:Name="AsocCbteFch" 
-                    lblWidth="0" cntMargin="343,0,0,0" 
-                    valBinding="True" cntIsReadOnly="True"
-                    Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblCheckBox Grid.Row="4" x:Name="AsocFCE" 
                     valBinding="True" cntIsReadOnly="True"
-                    cntMargin="420,0,10,0" lblWidth="0"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>                
+                    cntMargin="343,0,10,0" lblWidth="0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblDatePicker Grid.Row="4" x:Name="AsocCbteFch" 
+                    lblWidth="0" Key="Fecha:" cntMargin="362,0,0,0" 
+                    valBinding="True" cntIsReadOnly="True"
+                    Style="{DynamicResource wpfDateStyle}"/>
                 <ui:ccBtnToolBar x:Name="BtnSearch"
                     Grid.Row="4" Margin="435,-5,0,0" IsEnabled="False"
                     ToolTip="Buscar" IconName="iconSearch"
@@ -352,7 +352,7 @@
                 Style="{DynamicResource accCaiStyle}"/>
             <cc:ccLblDatePicker Grid.Row="1" x:Name="CaiExp" 
                 cntMargin="120,5,0,0" lblWidth="30"
-                Key="Vto:"  valBinding="True"         
+                Key="Vto:" valBinding="True" cntIsReadOnly="True"
                 Style="{DynamicResource wpfDateStyle}"/>
             <local:ccCboDocTypes Grid.Row="3" x:Name="DocTypeID" 
                 Key="Tipo:" lblWidth="30" cntIsEnabled="False"
