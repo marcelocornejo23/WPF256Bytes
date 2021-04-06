@@ -113,5 +113,35 @@ namespace BrlERP.Deudores
             return oEntities.Count;
         }
         #endregion
+
+        #region GetAsocDoc
+        public EdlERP.Deudores.cmInvoice GetAsocDoc(EdlERP.Deudores.cmInvoice objDoc, string UserLog)
+        {
+            DalERP.Deudores.daInvoices oDal = new DalERP.Deudores.daInvoices();
+            EdlERP.Deudores.cmInvoice oEntity = new EdlERP.Deudores.cmInvoice();
+            try
+            {
+                DataTable dt = oDal.GetAsocDoc(objDoc.Doc, objDoc.CbteTipo, objDoc.DocPto, objDoc.DocNum, UserLog);
+                if(dt.Rows.Count==1)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
+                    oEntity.FCE = Bdl256.fnHelper.ConvertToBoolean(dr["FCE"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
     }
 }

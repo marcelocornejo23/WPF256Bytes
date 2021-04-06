@@ -54,7 +54,7 @@
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <Separator Margin="3,0,3,0"/>
                 <my:ccBtnToolBar x:Name="tbSearch"
-                    ToolTip="Buscar [RePag]" IconName="iconSearch"                
+                    ToolTip="Buscar [RePag]" IconName="iconSearch"
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbQuery" 
                     ToolTip="Consultar [AvPag]" IconName="iconQuery"                

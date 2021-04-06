@@ -558,6 +558,7 @@ namespace EdlERP.Deudores
         private int _spersonid;
         private decimal _persale;
         private decimal _perpaid;
+        private bool? _asocfce;
         private int _asocdocid;
         private string _asocdoc="";
         private string _asocdoclet="";
@@ -615,6 +616,11 @@ namespace EdlERP.Deudores
         {
             get { return _asoccbtefch; }
             set { _asoccbtefch = value; RaisePropertyChanged("AsocCbteFch"); }
+        }
+        public bool? AsocFCE
+        {
+            get { return _asocfce; }
+            set { _asocfce = value; RaisePropertyChanged("AsocFCE"); }
         }
     }
     #endregion

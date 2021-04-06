@@ -194,10 +194,75 @@ namespace AppERP
         }
         #endregion
 
-        #region DocValueChanged
+        #region Doc_ValueChanged
         private void Doc_ValueChanged(object sender, RoutedEventArgs e)
         {
             GetDocNum(objDoc, _CustIvaID);
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                bool isrequiredasoc = objDoc.Doc == "NC" || objDoc.Doc == "ND" ? true : false;
+                AsocDoc.IsEnabled = isrequiredasoc;
+                AsocDocPto.IsEnabled = isrequiredasoc;
+                AsocDocNum.IsEnabled = isrequiredasoc;
+                AsocFCE.IsEnabled = isrequiredasoc;
+                BtnSearch.IsEnabled = isrequiredasoc;
+                AsocDocLet.cntIsRequiredChanged(isrequiredasoc);
+                AsocDoc.cntIsRequiredChanged(isrequiredasoc);
+                AsocDocPto.cntIsRequiredChanged(isrequiredasoc);
+                AsocDocNum.cntIsRequiredChanged(isrequiredasoc);
+            }
+        }
+        #endregion
+
+        #region AsocDoc_ValueChanged
+        private void AsocDoc_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (FormAction == Wpf256.Forms.Action.Insert)
+            {
+                string MsgErr = "";
+                switch (objDoc.Doc)
+                {
+                    case "FC":
+                    case "VC":
+                        objDoc.AsocDoc = "";
+                        break;
+                    case "NC":
+                        if (objDoc.AsocDoc == "NC")
+                        {
+                            MsgErr = "EL COMPROBANTE ASOCIADO DEBE SER UNA FACTURA O UNA NOTA DE DEBITO";
+                            objDoc.AsocDoc = "";
+                        }
+                        break;
+                    case "ND":
+                        if (objDoc.AsocDoc == "ND")
+                        {
+                            MsgErr = "EL COMPROBANTE ASOCIADO DEBE SER UNA FACTURA O UNA NOTA DE CREDITO";
+                            objDoc.AsocDoc = "";
+                        }
+                        break;
+                }
+                if (string.IsNullOrEmpty(MsgErr))
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(MsgErr);
+                }
+            }
+        }
+        #endregion
+
+        #region BtnSearch_Click
+        private void BtnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            BrlERP.Deudores.brDocsInvoices oBrl = new BrlERP.Deudores.brDocsInvoices();
+            try
+            {
+                string AsocDoc = "";
+                EdlERP.Deudores.cmInvoice obj = oBrl.GetAsocDoc(objDoc, Wpf256.bcApplication._UserLog);
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
         }
         #endregion
 
