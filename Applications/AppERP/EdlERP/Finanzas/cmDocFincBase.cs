@@ -1363,6 +1363,7 @@ namespace EdlERP.Finanzas
     {
         private int _entityid;
         private string _entityname;
+        private int _cbtetipo;
         private string _doc;
         private DateTime _duedate;
         private DateTime _docdate;
@@ -1402,6 +1403,11 @@ namespace EdlERP.Finanzas
                 ToolTip = String.IsNullOrEmpty(value) ? null : value;
                 RaisePropertyChanged("ToolTip");
             }
+        }
+        public int CbteTipo
+        {
+            get { return _cbtetipo; }
+            set { _cbtetipo = value; RaisePropertyChanged("CbteTipo"); }
         }
         public string Doc
         {

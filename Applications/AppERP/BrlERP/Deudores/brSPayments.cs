@@ -184,6 +184,7 @@ namespace BrlERP.Deudores
                         oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                         oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                         oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
+                        oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                         oEntities.Add(oEntity);
                     }
                 }
@@ -229,6 +230,7 @@ namespace BrlERP.Deudores
                     oEntity.PayTypeName = dr["PayTypeName"].ToString().Trim();
                     oEntity.PayMethName = dr["PayMethName"].ToString().Trim();
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
+                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.DueDate).ThenBy(x => x.Doc));

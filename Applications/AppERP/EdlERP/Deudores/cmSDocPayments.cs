@@ -66,6 +66,11 @@ namespace EdlERP.Deudores
             }
         }
         #endregion
+
+        public int AsocCbteTipo;
+        public int AsocDocPto;
+        public int AsocDocNum;
+        public DateTime AsocCbteFch;
     }
     #endregion
     public class cmDocPayments : EdlERP.Finanzas.cmDocFincBInv
@@ -366,7 +371,11 @@ namespace EdlERP.Deudores
                         Doc = item.Doc,
                         AmountDoc = item.AmountDoc,
                         DiscFinc = item.DiscFinc,
-                        AmountTax = item.AmountTax
+                        AmountTax = item.AmountTax,
+                        AsocCbteFch = item.DocDate,
+                        AsocDocPto = Convert.ToInt32(item.Doc.Substring(3, 5)),
+                        AsocDocNum = Convert.ToInt32(item.Doc.Substring(8, 8)),
+                        AsocCbteTipo = item.CbteTipo
                     });
                 }
             }
@@ -411,6 +420,13 @@ namespace EdlERP.Deudores
             int index = 0;
             foreach (dgDiscFinc item in DiscFinc)
             {
+                if (NCFinc.AsocDocNum == 0)
+                {
+                    NCFinc.AsocCbteFch = item.AsocCbteFch;
+                    NCFinc.AsocCbteTipo = item.AsocCbteTipo;
+                    NCFinc.AsocDocPto = item.AsocDocPto;
+                    NCFinc.AsocDocNum = item.AsocDocNum;
+                }
                 index++;
                 NCFinc.Detail.Add(new dgInvDesDetail()
                 {
