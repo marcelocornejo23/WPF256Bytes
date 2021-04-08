@@ -153,6 +153,7 @@ namespace AppDRO
                     Invoice.PayMethID = item.PayMethID;
                     Invoice.DocTypeID = 1;
                     Invoice.StdDocID = item.DocID;
+                    Invoice.AsocDocID = item.DocID;
                     Invoice.AsocCbteTipo = item.CbteTipo;
                     Invoice.AsocDocPto = item.DocPto;
                     Invoice.AsocDocNum = item.DocNum;

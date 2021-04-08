@@ -129,7 +129,7 @@ namespace EdlERP.Acreedores
                     DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
                     DateTime ExcEnd = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcEnd);
                     decimal ExcPer = DocDate >= ExcIni & DocDate <= ExcEnd ? oSupplier.GciaExcPer : 0;
-                    if (ExcPer != 100)
+                    if (ExcPer != 100 || GciaAutoRetencion)
                     {
                         decimal AmountPayInv = 0;
                         foreach (EdlERP.Finanzas.dgInvoices item in Invoices)

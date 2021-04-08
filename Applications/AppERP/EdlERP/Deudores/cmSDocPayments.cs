@@ -427,6 +427,13 @@ namespace EdlERP.Deudores
                     NCFinc.AsocDocPto = item.AsocDocPto;
                     NCFinc.AsocDocNum = item.AsocDocNum;
                 }
+                NCFinc.CbtesAsoc.Add(new enCbteAsoc()
+                {
+                    CbteTipo=item.AsocCbteTipo,
+                    DocPto=item.AsocDocPto,
+                    DocNum=item.AsocDocNum,
+                    CbteFch=item.AsocCbteFch
+                });
                 index++;
                 NCFinc.Detail.Add(new dgInvDesDetail()
                 {

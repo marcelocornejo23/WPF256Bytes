@@ -62,7 +62,7 @@ namespace BrlERP.Deudores
                 Det.CbteHasta = 1;
                 Det.ImpTotal = Invoice.Amount;
                 Det.ImpTotConc = Invoice.DocLet == "C" ? 0 : Invoice.AmountNGra;
-                Det.ImpNeto = Invoice.DocLet == "C" ? Invoice.AmountExen + Invoice.AmountNGra: Invoice.AmountGrav;
+                Det.ImpNeto = Invoice.DocLet == "C" ? Invoice.AmountExen + Invoice.AmountNGra : Invoice.AmountGrav;
                 Det.ImpIVA = Invoice.AmountIva;
                 Det.ImpTrib = Invoice.AmountOTri + Invoice.AmountPMun + Invoice.AmountPIBr + Invoice.AmountPMun + Invoice.AmountIInt;
                 Det.ImpOpEx = Invoice.DocLet == "C" ? 0 : Invoice.AmountExen;
@@ -115,6 +115,19 @@ namespace BrlERP.Deudores
                     Asoc1.Tipo = Invoice.AsocCbteTipo;
                     Asoc1.CbteFch = Invoice.AsocCbteFch;
                     Det.CbtesAsoc.Add(Asoc1);
+                    if (Invoice.CbtesAsoc.Count > 0)
+                    {
+                        foreach (EdlERP.Deudores.enCbteAsoc item in Invoice.CbtesAsoc.Where(x => x.DocNum != Invoice.AsocDocNum))
+                        {
+                            WslAfipFElect.enFacturaCbteAsoc Asoc = new WslAfipFElect.enFacturaCbteAsoc();
+                            Asoc.Cuit = wsCuitEmisor;
+                            Asoc.PtoVta = item.DocPto;
+                            Asoc.Nro = item.DocNum;
+                            Asoc.Tipo = item.CbteTipo;
+                            Asoc.CbteFch = item.CbteFch;
+                            Det.CbtesAsoc.Add(Asoc);
+                        }
+                    }
                 }
                 #endregion
 

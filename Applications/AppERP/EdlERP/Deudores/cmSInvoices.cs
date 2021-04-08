@@ -17,11 +17,23 @@ namespace EdlERP.Deudores
     }
     #endregion
 
+    #region enCbteAsoc
+    public class enCbteAsoc
+    {
+        public int DocPto;
+        public int DocNum;
+        public DateTime CbteFch;
+        public int CbteTipo;
+    }
+    #endregion
+
     #region cmInvoice
     public class cmInvoice : EdlERP.cmDocEntry
     {
         public int IvaTaxID=1;   // Iva Debito Fiscal
         public bool FDiscount;
+
+        public List<enCbteAsoc> CbtesAsoc = new List<enCbteAsoc>();
 
         #region Fields
         private int _invtypeid;
