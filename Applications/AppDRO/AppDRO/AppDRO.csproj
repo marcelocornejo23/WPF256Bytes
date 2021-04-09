@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>380</ApplicationRevision>
+    <ApplicationRevision>381</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -176,6 +176,12 @@
     <Compile Include="Reports\Deudores\dsComFactura.cs">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Ventas\dsComRemito.cs">
+      <DependentUpon>dsComRemito.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Ventas\dsComRemito.designer.cs">
+      <DependentUpon>dsComRemito.cs</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Deudores\dsRepDeudores.cs">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </Compile>
@@ -201,6 +207,9 @@
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Ventas\rpDocRemito.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\Deudores\rpSAccountDue.cs">
       <DependentUpon>rpSAccountDue.rpt</DependentUpon>
@@ -1656,6 +1665,13 @@
     <None Include="Reports\Acreedores\dsRepAcreedores.xss">
       <DependentUpon>dsRepAcreedores.xsd</DependentUpon>
     </None>
+    <None Include="Reports\Ventas\dsComRemito.xsc">
+      <DependentUpon>dsComRemito.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Ventas\dsComRemito.xsd" />
+    <None Include="Reports\Ventas\dsComRemito.xss">
+      <DependentUpon>dsComRemito.xsd</DependentUpon>
+    </None>
     <None Include="Reports\Deudores\dsRepDeudores.xsc">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </None>
@@ -1667,6 +1683,7 @@
     <None Include="Reports\Deudores\dsRepDeudores.xss">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </None>
+    <None Include="Reports\Ventas\rpDocRemito.rpt" />
     <None Include="Reports\Logistica\dsRepLogistica.xsc">
       <DependentUpon>dsRepLogistica.xsd</DependentUpon>
     </None>

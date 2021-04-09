@@ -1,0 +1,301 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO.Ventas
+{
+    #region enRemitoDesProd
+    public class enRemitoDesProd : Edl256.cmBaseINot
+    {
+        public int DocID { get; set; }
+        public int DisID { get; set; }
+        public DateTime RemDate { get; set; }
+        public int RemPto { get; set; }
+        public int RemNum { get; set; }
+        public int Item { get; set; }
+        public int ProductID { get; set; }
+        public string Producto { get; set; }
+        public string Laboratorio { get; set; }
+        public string Obs { get; set; }
+        public string Lote { get; set; }
+        public string Vto { get; set; }
+
+        private decimal _preciobase;
+        public decimal PrecioBase
+        {
+            get { return _preciobase; }
+            set
+            {
+                _preciobase = value;
+                RaisePropertyChanged("PrecioBase");
+                RaisePropertyChanged("Total");
+            }
+        }
+        public decimal Dto1 { get; set; }
+        public decimal Dto2 { get; set; }
+        public decimal PrecioUnitario { get; set; }
+        public int DecPrice { get; set; }
+        private int _cantidad;
+        public int Cantidad
+        {
+            get { return _cantidad; }
+            set
+            {
+                _cantidad = value;
+                RaisePropertyChanged("Cantidad");
+                RaisePropertyChanged("Total");
+            }
+        }
+        public decimal Total
+        {
+            get
+            {
+                decimal RetVal = Math.Round(PrecioBase * Cantidad, 2);
+                return RetVal;
+            }
+        }
+    }
+    #endregion
+
+    #region enRemitoCabecera
+    public class enRemitoCabecera : EdlERP.Comprobantes.enComprobante
+    {
+        public int DocID { get; set; }
+        public int ComprobanteConcepto { get; set; }
+        public int ComprobanteCopia { get; set; }
+
+        private string _comprobanteletra;
+        public string ComprobanteLetra
+        {
+            get { return _comprobanteletra; }
+            set
+            {
+                _comprobanteletra = value;
+                RaisePropertyChanged("ComprobanteLetra");
+                RaisePropertyChanged("ComprobanteCodigo");
+            }
+        }
+        private string _comprobante;
+        public string Comprobante
+        {
+            get { return _comprobante; }
+            set
+            {
+                _comprobante = value;
+                RaisePropertyChanged("Comprobante");
+                RaisePropertyChanged("ComprobanteCodigo");
+            }
+        }
+        public int ComprobantePuntoVenta { get; set; }
+        public int ComprobanteNumero { get; set; }
+        public string ComprobanteCodigoBarras { get; set; }
+
+        private DateTime _fechaemision;
+        public DateTime FechaEmision
+        {
+            get { return _fechaemision; }
+            set
+            {
+                _fechaemision = value;
+                RaisePropertyChanged("FechaEmision");
+                RaisePropertyChanged("PlazoVencimiento");
+            }
+        }
+        private DateTime _fechavencimiento;
+        public DateTime FechaVencimiento
+        {
+            get { return _fechavencimiento; }
+            set
+            {
+                _fechavencimiento = value;
+                RaisePropertyChanged("FechaVencimiento");
+                RaisePropertyChanged("PlazoVencimiento");
+            }
+        }
+        public string PlazoVencimiento
+        {
+            get
+            {
+                string RetVal = "";
+                int daysdiff = Edl256.Helper.DaysDiff(FechaEmision, FechaVencimiento);
+                if (daysdiff > 0 & Comprobante == "FC")
+                    RetVal = daysdiff.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                return RetVal;
+            }
+        }
+        public string CondicionVenta { get; set; }
+        public string FormaPago { get; set; }
+        public int ClienteCodigo { get; set; }
+        public DateTime FechaPeriodoDesde { get; set; }
+        public DateTime FechaPeriodoHasta { get; set; }
+
+        private int _diasvalores;
+        public int DiasValores
+        {
+            get { return _diasvalores; }
+            set
+            {
+                _diasvalores = value;
+                RaisePropertyChanged("DiasValores");
+                RaisePropertyChanged("PlazoValores");
+            }
+        }
+        public string PlazoValores
+        {
+            get
+            {
+                string RetVal = "";
+                if (DiasValores > 0 & Comprobante == "FC")
+                    RetVal = DiasValores.ToString().Trim() + " DIAS FECHA DE FACTURA";
+                return RetVal;
+            }
+        }
+
+        public string ClienteCondicionIva { get; set; }
+        public string ClienteCuit { get; set; }
+        public string ClienteGln { get; set; }
+        public string ClienteRazonSocial { get; set; }
+        public string ClienteDomicilio { get; set; }
+        public string ClienteLocalidad { get; set; }
+        public string ClienteProvincia { get; set; }
+        public string ClienteCodigoPostal { get; set; }
+        public string ObservacionesCabecera { get; set; }
+        public string ObservacionesPie { get; set; }
+        public decimal SubTotalDetalle { get; set; }
+        public decimal DescuentoImporte1 { get; set; }
+        public decimal DescuentoImporte2 { get; set; }
+        public decimal DescuentoGeneral { get; set; }
+        public decimal DescuentoGeneralImporte { get; set; }
+        public decimal DescuentoFinanciero { get; set; }
+        public decimal DescuentoFinancieroImporte { get; set; }
+        public string DescuentoFinancieroLeyenda { get; set; }
+
+        private decimal _impuestosinternos;
+        public decimal ImpuestosInternos
+        {
+            get { return _impuestosinternos; }
+            set
+            {
+                _impuestosinternos = value;
+                RaisePropertyChanged("ImpuestosInternos");
+                RaisePropertyChanged("SubTotal");
+            }
+        }
+        private decimal _importeiva;
+        public decimal ImporteIva
+        {
+            get { return _importeiva; }
+            set
+            {
+                _importeiva = value;
+                RaisePropertyChanged("ImporteIva");
+                RaisePropertyChanged("SubTotal");
+            }
+        }
+        private decimal _percepcioniva;
+        public decimal PercepcionIva
+        {
+            get { return _percepcioniva; }
+            set
+            {
+                _percepcioniva = value;
+                RaisePropertyChanged("PercepcionIva");
+                RaisePropertyChanged("SubTotal");
+            }
+        }
+        private decimal _percepcioningresosbrutos;
+        public decimal PercepcionIngresosBrutos
+        {
+            get { return _percepcioningresosbrutos; }
+            set
+            {
+                _percepcioningresosbrutos = value;
+                RaisePropertyChanged("PercepcionIngresosBrutos");
+                RaisePropertyChanged("SubTotal");
+            }
+        }
+        private decimal _percepcionmunicipal;
+        public decimal PercepcionMunicipal
+        {
+            get { return _percepcionmunicipal; }
+            set
+            {
+                _percepcionmunicipal = value;
+                RaisePropertyChanged("PercepcionMunicipal");
+                RaisePropertyChanged("SubTotal");
+            }
+        }
+        private decimal _otrostributos;
+        public decimal OtrosTributos
+        {
+            get { return _otrostributos; }
+            set
+            {
+                _otrostributos = value;
+                RaisePropertyChanged("OtrosTributos");
+                RaisePropertyChanged("SubTotal");
+            }
+        }
+
+        private decimal _total;
+        public decimal Total
+        {
+            get { return _total; }
+            set
+            {
+                _total = value;
+                RaisePropertyChanged("Total");
+                RaisePropertyChanged("SubTotal");
+            }
+        }
+
+        public decimal SubTotal
+        {
+            get
+            {
+                decimal RetVal = Total - ImpuestosInternos -
+                    OtrosTributos - PercepcionIngresosBrutos -
+                    PercepcionIva - PercepcionMunicipal -
+                    (ComprobanteLetra != "A" ? 0 : ImporteIva);
+                return RetVal;
+            }
+        }
+
+        public decimal IvaTasa1 { get; set; }
+        public decimal IvaImporte1 { get; set; }
+        public decimal IvaTasa2 { get; set; }
+        public decimal IvaImporte2 { get; set; }
+        public string CAE { get; set; }
+        public DateTime CAEFechaVencimiento { get; set; }
+        public string CAECodificado { get; set; }
+        public string CAECodigoBarras { get; set; }
+        public int DetalleTipo { get; set; }
+        public string ObsAdicionales1 { get; set; }
+        public string ObsAdicionales2 { get; set; }
+        public string ObsAdicionales3 { get; set; }
+        public string ObsAdicionales4 { get; set; }
+        public string ObsAdicionales5 { get; set; }
+        public string ObsAdicionales6 { get; set; }
+        public bool Anulado { get; set; }
+        public int Remito { get; set; }
+        public int ComprobanteCodigo { get; set; }
+    }
+    #endregion
+
+    #region enDocRemito
+    public class enDocRemito: enRemitoCabecera
+    {
+        public List<enRemitoDesProd> Productos = new List<enRemitoDesProd>();
+    }
+    #endregion
+
+    #region enRemitos
+    public class enRemitos 
+    {
+        public List<EdlDRO.Ventas.enRemitoCabecera> Cabecera = new List<EdlDRO.Ventas.enRemitoCabecera>();
+        public List<enRemitoDesProd> Productos = new List<enRemitoDesProd>();
+    }
+    #endregion
+}
