@@ -211,7 +211,10 @@
       <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Reports\Ventas\rpDocRemito.cs">
+      <DependentUpon>rpDocRemito.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Reports\Deudores\rpSAccountDue.cs">
       <DependentUpon>rpSAccountDue.rpt</DependentUpon>
@@ -323,6 +326,9 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepVentas.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Ventas\xrpDocRemito.cs">
+      <SubType>Component</SubType>
     </Compile>
     <Compile Include="Tasks\rpBase.cs">
       <DependentUpon>rpBase.rpt</DependentUpon>
@@ -1689,7 +1695,10 @@
     <None Include="Reports\Deudores\dsRepDeudores.xss">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
     </None>
-    <None Include="Reports\Ventas\rpDocRemito.rpt" />
+    <EmbeddedResource Include="Reports\Ventas\rpDocRemito.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDocRemito.cs</LastGenOutput>
+    </EmbeddedResource>
     <None Include="Reports\Logistica\dsRepLogistica.xsc">
       <DependentUpon>dsRepLogistica.xsd</DependentUpon>
     </None>
@@ -1771,6 +1780,7 @@
     <None Include="Reports\Ventas\dsRepVentas.xss">
       <DependentUpon>dsRepVentas.xsd</DependentUpon>
     </None>
+    <None Include="Reports\Ventas\xrpDocRemito.rpt" />
     <None Include="Tasks\Claudia.docx" />
     <None Include="Tasks\Reportes.xlsx" />
     <None Include="Tasks\UserControls.xlsx" />
