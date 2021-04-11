@@ -321,8 +321,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepVentas.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Reports\Ventas\xdsComRemito.cs" />
-    <Compile Include="Reports\Ventas\xdsComRemito.designer.cs" />
     <Compile Include="Tasks\rpBase.cs">
       <DependentUpon>rpBase.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1770,9 +1768,6 @@
     <None Include="Reports\Ventas\dsRepVentas.xss">
       <DependentUpon>dsRepVentas.xsd</DependentUpon>
     </None>
-    <None Include="Reports\Ventas\xdsComRemito.xsc" />
-    <None Include="Reports\Ventas\xdsComRemito.xsd" />
-    <None Include="Reports\Ventas\xdsComRemito.xss" />
     <None Include="Tasks\Claudia.docx" />
     <None Include="Tasks\Reportes.xlsx" />
     <None Include="Tasks\UserControls.xlsx" />
