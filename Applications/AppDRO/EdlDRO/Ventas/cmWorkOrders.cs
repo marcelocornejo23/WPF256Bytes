@@ -460,7 +460,7 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("OrdNum");
             }
         }
-        public string OrdNum
+        public new string OrdNum
         {
             get
             {

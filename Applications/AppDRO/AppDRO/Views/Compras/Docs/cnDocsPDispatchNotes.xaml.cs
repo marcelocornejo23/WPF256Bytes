@@ -20,7 +20,7 @@ namespace AppDRO
     {
         private EdlDRO.Compras.cmDocDispatchNote objDoc;
         private Edl256.FullObservableCollection<EdlDRO.dgDocSerie> oSerial = new Edl256.FullObservableCollection<EdlDRO.dgDocSerie>();
-        private int WarehID=1;
+        //private int WarehID=1;
         private bool SelItem;
         public cnDocsPDispatchNotes()
         {

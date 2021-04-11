@@ -95,25 +95,181 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Varios
-        public string FacTypeName;
-        public string Address;
-        public string PostalCode;
-        public string Cuit;
-        public string IvaName;
-        public string AgentName;
-        public string AgentCityName;
-        public string AgentProvCode;
-        public string AgentAddress;
-        public string AgentPostalCode;
-        public string AgentCuit;
-        public string AgentGln;
-        public string CarrierName;
+        private string _cuit;
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        private string _ivaname;
+        public string IvaName
+        {
+            get { return _ivaname; }
+            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
+        }
 
-        public string Cai;
-        public DateTime CaiExp;
-        public int Trans;
-        public string PayTypeName;
-        public string PayMethName;
+        private string _address;
+        public string Address
+        {
+            get { return _address; }
+            set { _address = value; RaisePropertyChanged("Address"); }
+        }
+        private string _postalcode;
+        public string PostalCode
+        {
+            get { return _postalcode; }
+            set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
+        }
+
+        private string _provincename;
+        public string ProvinceName
+        {
+            get { return _provincename; }
+            set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
+        }
+
+        private string _factypename;
+        public string FacTypeName
+        {
+            get { return _factypename; }
+            set { _factypename = value; RaisePropertyChanged("FacTypeName"); }
+        }
+
+        private string _paytypename;
+        public string PayTypeName
+        {
+            get { return _paytypename; }
+            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
+
+        private string _paymethname;
+        public string PayMethName
+        {
+            get { return _paymethname; }
+            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
+        }
+
+        private string _agentname;
+        public string AgentName
+        {
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
+        }
+        private string _agentcuit;
+        public string AgentCuit
+        {
+            get { return _agentcuit; }
+            set { _agentcuit = value; RaisePropertyChanged("AgentCuit"); }
+        }
+
+        private string _agentgln;
+        public string AgentGln
+        {
+            get { return _agentgln; }
+            set { _agentgln = value; RaisePropertyChanged("AgentGln"); }
+        }
+        private string _agentaddress;
+        public string AgentAddress
+        {
+            get { return _agentaddress; }
+            set { _agentaddress = value; RaisePropertyChanged("AgentAddress"); }
+        }
+        private string _agentcityname;
+        public string AgentCityName
+        {
+            get { return _agentcityname; }
+            set { _agentcityname = value; RaisePropertyChanged("AgentCityName"); }
+        }
+
+        private string _agentprovcode;
+        public string AgentProvCode
+        {
+            get { return _agentprovcode; }
+            set { _agentprovcode = value; RaisePropertyChanged("AgentProvCode"); }
+        }
+
+        private string _agentpostalcode;
+        public string AgentPostalCode
+        {
+            get { return _agentpostalcode; }
+            set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
+        }
+        private string _carriername;
+        public string CarrierName
+        {
+            get { return _carriername; }
+            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
+        }
+
+        private string _noteheader = "";
+        public string NoteHeader
+        {
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
+        }
+        private string _notefooter = "";
+        public string NoteFooter
+        {
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
+        }
+
+        private string _obsadicionales1 = "";
+        public string ObsAdicionales1
+        {
+            get { return _obsadicionales1; }
+            set { _obsadicionales1 = value; RaisePropertyChanged("ObsAdicionales1"); }
+        }
+        private string _obsadicionales2 = "";
+        public string ObsAdicionales2
+        {
+            get { return _obsadicionales2; }
+            set { _obsadicionales2 = value; RaisePropertyChanged("ObsAdicionales2"); }
+        }
+        private string _obsadicionales3 = "";
+        public string ObsAdicionales3
+        {
+            get { return _obsadicionales3; }
+            set { _obsadicionales3 = value; RaisePropertyChanged("ObsAdicionales3"); }
+        }
+        private string _obsadicionales4 = "";
+        public string ObsAdicionales4
+        {
+            get { return _obsadicionales4; }
+            set { _obsadicionales4 = value; RaisePropertyChanged("ObsAdicionales4"); }
+        }
+        private string _obsadicionales5 = "";
+        public string ObsAdicionales5
+        {
+            get { return _obsadicionales5; }
+            set { _obsadicionales5 = value; RaisePropertyChanged("ObsAdicionales5"); }
+        }
+        private string _obsadicionales6 = "";
+        public string ObsAdicionales6
+        {
+            get { return _obsadicionales6; }
+            set { _obsadicionales6 = value; RaisePropertyChanged("ObsAdicionales6"); }
+        }
+
+        private int _trans;
+        public int Trans
+        {
+            get { return _trans; }
+            set { _trans = value; RaisePropertyChanged("Trans"); }
+        }
+
+        private string _cai;
+        public string Cai
+        {
+            get { return _cai; }
+            set { _cai = value; RaisePropertyChanged("Cai"); }
+        }
+        private DateTime _caiexp;
+        public DateTime CaiExp
+        {
+            get { return _caiexp; }
+            set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
+        }
         #endregion
     }
     #endregion

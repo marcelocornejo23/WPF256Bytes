@@ -176,11 +176,10 @@
     <Compile Include="Reports\Deudores\dsComFactura.cs">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </Compile>
-    <Compile Include="Reports\Ventas\dsComRemito.cs">
+    <Compile Include="Reports\Ventas\dsComRemito.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
       <DependentUpon>dsComRemito.xsd</DependentUpon>
-    </Compile>
-    <Compile Include="Reports\Ventas\dsComRemito.designer.cs">
-      <DependentUpon>dsComRemito.cs</DependentUpon>
     </Compile>
     <Compile Include="Reports\Deudores\dsRepDeudores.cs">
       <DependentUpon>dsRepDeudores.xsd</DependentUpon>
@@ -1668,7 +1667,11 @@
     <None Include="Reports\Ventas\dsComRemito.xsc">
       <DependentUpon>dsComRemito.xsd</DependentUpon>
     </None>
-    <None Include="Reports\Ventas\dsComRemito.xsd" />
+    <None Include="Reports\Ventas\dsComRemito.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsComRemito.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Reports\Ventas\dsComRemito.xss">
       <DependentUpon>dsComRemito.xsd</DependentUpon>
     </None>
