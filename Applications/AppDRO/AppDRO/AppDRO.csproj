@@ -176,6 +176,9 @@
     <Compile Include="Reports\Deudores\dsComFactura.cs">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Ventas\dsComRemito.cs">
+      <DependentUpon>dsComRemito.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Ventas\dsComRemito.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
