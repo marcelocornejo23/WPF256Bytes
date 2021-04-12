@@ -187,6 +187,7 @@ namespace AppDRO
                         item.EmpresaLogoDetalle,
                         item.ComprobanteCopia,
                         item.ComprobanteLetra,
+                        item.ComprobanteCodigo,
                         item.Comprobante,
                         item.ComprobantePuntoVenta,
                         item.ComprobanteNumero,

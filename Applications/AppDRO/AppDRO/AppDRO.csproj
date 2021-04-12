@@ -321,6 +321,12 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepVentas.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Ventas\rpDocRemito.cs">
+      <DependentUpon>rpDocRemito.rpt</DependentUpon>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+    </Compile>
     <Compile Include="Tasks\rpBase.cs">
       <DependentUpon>rpBase.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1640,6 +1646,10 @@
     <EmbeddedResource Include="Reports\Trazabilidad\rpTransacInfDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpTransacInfDet.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Ventas\rpDocRemito.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDocRemito.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Tasks\rpBase.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

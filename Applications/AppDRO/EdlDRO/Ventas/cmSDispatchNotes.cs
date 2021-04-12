@@ -10,7 +10,7 @@ namespace EdlDRO.Ventas
     #region cmDispatchNote
     public class cmDispatchNote : EdlDRO.Ventas.cmDocSal
     {
-        public string DocLet = "RV";
+        public string DocLet = "X";
         public override void Init()
         {
             DocTyp = "RV";
@@ -258,13 +258,13 @@ namespace EdlDRO.Ventas
             set { _trans = value; RaisePropertyChanged("Trans"); }
         }
 
-        private string _cai;
+        private string _cai = "";
         public string Cai
         {
             get { return _cai; }
             set { _cai = value; RaisePropertyChanged("Cai"); }
         }
-        private DateTime _caiexp;
+        private DateTime _caiexp = new DateTime(2001, 01, 01);
         public DateTime CaiExp
         {
             get { return _caiexp; }
