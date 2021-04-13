@@ -229,10 +229,11 @@
 
             <cc:ccLblTextBox Grid.Row="1" x:Name="Cai" 
                 valBinding="True" cntMargin="80,5,0,0"  
+                 cntIsReadOnly="False" 
                 Style="{DynamicResource accCaiStyle}"/>
             <cc:ccLblDatePicker Grid.Row="1" x:Name="CaiExp" 
                 cntMargin="200,5,0,0" lblWidth="30"
-                Key="Vto:" valBinding="True" cntIsReadOnly="True" 
+                Key="Vto:" valBinding="True"
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccLblTextBox Grid.Row="1" x:Name="TmpNum" 
                 valBinding="True"

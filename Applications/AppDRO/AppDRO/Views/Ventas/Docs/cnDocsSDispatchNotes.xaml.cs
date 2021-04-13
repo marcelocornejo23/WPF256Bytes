@@ -157,10 +157,16 @@ namespace AppDRO
         {
             try
             {
+                if (objDoc.Detail.Count > 1)
+                {
+                    if (objDoc.Detail[0].Item == 0)
+                    {
+                        objDoc.ItemsList();
+                    }
+                }
                 string dsSort = "ComprobanteNumero ASC";
                 Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
                 Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
-
                 List<EdlDRO.Ventas.cmDocDispatchNote> objDocs = new List<EdlDRO.Ventas.cmDocDispatchNote>();
                 objDocs.Add(objDoc);
                 BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
@@ -221,7 +227,7 @@ namespace AppDRO
                         item.ObsAdicionales5,
                         item.ObsAdicionales6,
                         item.Anulado);
-                    foreach (EdlDRO.Ventas.enRemitoDesProd det in item.Productos)
+                    foreach (EdlDRO.Ventas.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
                     {
                         dtProducts.AdddtProductoRow(
                             det.DocID,
