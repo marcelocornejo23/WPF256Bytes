@@ -21,7 +21,6 @@ namespace EdlDRO.Ventas
         private DateTime _docdate;
         private int _eventtypeid;
         private int _agentid;
-        private int _carrierid;
         private int _workid;
         private int _packid;
         private int _shipid;
@@ -44,35 +43,10 @@ namespace EdlDRO.Ventas
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
-        public int AgentID
-        {
-            get { return _agentid; }
-            set { _agentid = value; RaisePropertyChanged("AgentID"); }
-        }
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
-        }
         public int WorkID
         {
             get { return _workid; }
             set { _workid = value; RaisePropertyChanged("WorkID"); }
-        }
-        public int PackID
-        {
-            get { return _packid; }
-            set { _packid = value; RaisePropertyChanged("PackID"); }
-        }
-        public int ShipID
-        {
-            get { return _shipid; }
-            set { _shipid = value; RaisePropertyChanged("ShipID"); }
-        }
-        public DateTime ShipDate
-        {
-            get { return _shipdate; }
-            set { _shipdate = value; RaisePropertyChanged("ShipDate"); }
         }
         #endregion
 
@@ -94,7 +68,7 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        #region Varios
+        #region Entidad
         private string _cuit;
         public string Cuit
         {
@@ -127,28 +101,14 @@ namespace EdlDRO.Ventas
             get { return _provincename; }
             set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
         }
+        #endregion
 
-        private string _factypename;
-        public string FacTypeName
+        #region Agente
+        public int AgentID
         {
-            get { return _factypename; }
-            set { _factypename = value; RaisePropertyChanged("FacTypeName"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
-
-        private string _paytypename;
-        public string PayTypeName
-        {
-            get { return _paytypename; }
-            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
-        }
-
-        private string _paymethname;
-        public string PayMethName
-        {
-            get { return _paymethname; }
-            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
-        }
-
         private string _agentname;
         public string AgentName
         {
@@ -168,11 +128,23 @@ namespace EdlDRO.Ventas
             get { return _agentgln; }
             set { _agentgln = value; RaisePropertyChanged("AgentGln"); }
         }
+        private string _agenttypename;
+        public string AgentTypeName
+        {
+            get { return _agenttypename; }
+            set { _agenttypename = value; RaisePropertyChanged("AgentTypeName"); }
+        }
         private string _agentaddress;
         public string AgentAddress
         {
             get { return _agentaddress; }
             set { _agentaddress = value; RaisePropertyChanged("AgentAddress"); }
+        }
+        private string _agentaddressnote;
+        public string AgentAddressNote
+        {
+            get { return _agentaddressnote; }
+            set { _agentaddressnote = value; RaisePropertyChanged("AgentAddressNote"); }
         }
         private string _agentcityname;
         public string AgentCityName
@@ -194,13 +166,62 @@ namespace EdlDRO.Ventas
             get { return _agentpostalcode; }
             set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
         }
+        #endregion
+
+        #region Transporte
+        private int _carrierid;
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
         private string _carriername;
         public string CarrierName
         {
             get { return _carriername; }
             set { _carriername = value; RaisePropertyChanged("CarrierName"); }
         }
+        #endregion
 
+        #region Despacho
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int ShipID
+        {
+            get { return _shipid; }
+            set { _shipid = value; RaisePropertyChanged("ShipID"); }
+        }
+        public DateTime ShipDate
+        {
+            get { return _shipdate; }
+            set { _shipdate = value; RaisePropertyChanged("ShipDate"); }
+        }
+        #endregion
+
+        #region Varios
+        private string _factypename;
+        public string FacTypeName
+        {
+            get { return _factypename; }
+            set { _factypename = value; RaisePropertyChanged("FacTypeName"); }
+        }
+
+        private string _paytypename;
+        public string PayTypeName
+        {
+            get { return _paytypename; }
+            set { _paytypename = value; RaisePropertyChanged("PayTypeName"); }
+        }
+
+        private string _paymethname;
+        public string PayMethName
+        {
+            get { return _paymethname; }
+            set { _paymethname = value; RaisePropertyChanged("PayMethName"); }
+        }
         private string _noteheader = "";
         public string NoteHeader
         {

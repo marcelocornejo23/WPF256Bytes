@@ -9,17 +9,20 @@ namespace EdlDRO
     public class enAgent
     {
         public int AgentID { get; set; }
-        public string Name { get; set; }
+        public string AgentName { get; set; }
         public bool Active { get; set; }
-        public string ProvCode { get; set; }
-        public string CityName { get; set; }
-        public string Phone { get; set; }
-        public string Address { get; set; }
-        public string AddressNote { get; set; }
-        public string PostalCode { get; set; }
-        public string Cuit { get; set; }
-        public string Gln { get; set; }
-        public string ATypeName { get; set; }
+        public bool GlnActive { get; set; }
+        public string AgentProvCode { get; set; }
+        public int CityID { get; set; }
+        public string AgentCityName { get; set; }
+        public string AgentPostalCode { get; set; }
+        public string AgentAddress { get; set; }
+        public string AgentAddressNote { get; set; }
+        public string AgentCuit { get; set; }
+        public string AgentGln { get; set; }
+        public int ATypeID { get; set; }
+        public string AgentTypeName { get; set; }
+        public int OrdNum { get; set; }
         public string Schedule { get; set; }
         public bool Vacations { get; set; }
     }

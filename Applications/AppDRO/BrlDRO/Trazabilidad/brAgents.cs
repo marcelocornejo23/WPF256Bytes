@@ -11,41 +11,41 @@ namespace BrlDRO
     public class brAgents
     {
         #region GetList
-        public List<EdlDRO.enAgent> GetList(string SearchText, bool SearchByID, string UserLog)
-        {
-            List<EdlDRO.enAgent> oEntities = new List<EdlDRO.enAgent>();
-            try
-            {
-                DalDRO.daAgents oDal = new DalDRO.daAgents();
-                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
-                foreach (DataRow dr in dt.Rows)
-                {
-                    EdlDRO.enAgent oEntity = new EdlDRO.enAgent();
-                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
-                    oEntity.Name = dr["Name"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
-                    oEntity.Phone = dr["Phone"].ToString().Trim();
-                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.Address = dr["Address"].ToString().Trim();
-                    oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
-                    oEntity.Phone = dr["Phone"].ToString().Trim();
-                    oEntity.Schedule = dr["Schedule"].ToString().Trim();
-                    oEntity.Vacations = Bdl256.fnHelper.ConvertToBool(dr["Vacations"]);
-                    oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
-                    oEntities.Add(oEntity);
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return oEntities;
-        }
+        //public List<EdlDRO.enAgent> GetList(string SearchText, bool SearchByID, string UserLog)
+        //{
+        //    List<EdlDRO.enAgent> oEntities = new List<EdlDRO.enAgent>();
+        //    try
+        //    {
+        //        DalDRO.daAgents oDal = new DalDRO.daAgents();
+        //        DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
+        //        foreach (DataRow dr in dt.Rows)
+        //        {
+        //            EdlDRO.enAgent oEntity = new EdlDRO.enAgent();
+        //            oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+        //            oEntity.Name = dr["Name"].ToString().Trim();
+        //            oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+        //            oEntity.CityName = dr["CityName"].ToString().Trim();
+        //            oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+        //            oEntity.Phone = dr["Phone"].ToString().Trim();
+        //            oEntity.Cuit = dr["Cuit"].ToString().Trim();
+        //            oEntity.Address = dr["Address"].ToString().Trim();
+        //            oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
+        //            oEntity.CityName = dr["CityName"].ToString().Trim();
+        //            oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+        //            oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+        //            oEntity.Phone = dr["Phone"].ToString().Trim();
+        //            oEntity.Schedule = dr["Schedule"].ToString().Trim();
+        //            oEntity.Vacations = Bdl256.fnHelper.ConvertToBool(dr["Vacations"]);
+        //            oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
+        //            oEntities.Add(oEntity);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        throw ex;
+        //    }
+        //    return oEntities;
+        //}
         #endregion
 
         #region RepData

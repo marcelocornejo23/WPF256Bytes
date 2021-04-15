@@ -95,6 +95,9 @@ namespace AppDRO
                 objDoc.FacTipoID = Edl256.Helper.StrZero(objDoc.FacTypeID, 3) + Edl256.Helper.StrZero(objDoc.FacItemID, 3);
             }
         }
+        #endregion
+
+        #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true);

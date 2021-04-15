@@ -25,19 +25,19 @@ namespace AppDRO
                     val.SearchText = EntityID.ToString();
                     val.SearchByID = true;
                     val._oItems.Clear();
-                    List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                    val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    val._oItems.AddRange(oEntities.OrderBy(x => x.AgentName).Select(y => new Edl256.edComboBox
                     {
                         IdInt = y.AgentID,
-                        Name = y.Name.ToString(),
+                        Name = y.AgentName.ToString(),
                         Active = y.Active == false ? false : y.GlnActive,
-                        ValStr0 = y.Name.ToString(),
-                        ValStr1 = y.Gln.ToString(),
-                        ValStr2 = y.CityName.ToString(),
-                        ValStr3 = y.ProvCode.ToString(),
-                        ValStr4 = y.ATypeName.ToString(),
-                        ValStr5 = y.Address.ToString(),
-                        ValStr6 = y.PostalCode.ToString(),
+                        ValStr0 = y.AgentName.ToString(),
+                        ValStr1 = y.AgentGln.ToString(),
+                        ValStr2 = y.AgentCityName.ToString(),
+                        ValStr3 = y.AgentProvCode.ToString(),
+                        ValStr4 = y.AgentTypeName.ToString(),
+                        ValStr5 = y.AgentAddress.ToString(),
+                        ValStr6 = y.AgentPostalCode.ToString(),
                     }).ToList());
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";
@@ -67,21 +67,21 @@ namespace AppDRO
                 {
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlDRO.enSAgent oEntity in oEntities.OrderBy(x => x.Name))
+                        List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.enAgent oEntity in oEntities.OrderBy(x => x.AgentName))
                         {
                             val._oItems.Add(new Edl256.edComboBox()
                             {
                                 IdInt = oEntity.AgentID,
-                                Name = oEntity.Name.ToString(),
+                                Name = oEntity.AgentName.ToString(),
                                 Active = oEntity.Active == false ? false : oEntity.GlnActive,
-                                ValStr0 = oEntity.Name.ToString(),
-                                ValStr1 = oEntity.Gln.ToString(),
-                                ValStr2 = oEntity.CityName.ToString(),
-                                ValStr3 = oEntity.ProvCode.ToString(),
-                                ValStr4 = oEntity.ATypeName.ToString(),
-                                ValStr5 = oEntity.Address.ToString(),
-                                ValStr6 = oEntity.PostalCode.ToString(),
+                                ValStr0 = oEntity.AgentName.ToString(),
+                                ValStr1 = oEntity.AgentGln.ToString(),
+                                ValStr2 = oEntity.AgentCityName.ToString(),
+                                ValStr3 = oEntity.AgentProvCode.ToString(),
+                                ValStr4 = oEntity.AgentTypeName.ToString(),
+                                ValStr5 = oEntity.AgentAddress.ToString(),
+                                ValStr6 = oEntity.AgentPostalCode.ToString(),
                             });
                         }
                     }
@@ -113,20 +113,20 @@ namespace AppDRO
                     val.SearchText = EntityID.ToString();
                     val.SearchByID = true;
                     val._oItems.Clear();
-                    List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                    val._oItems.AddRange(oEntities.OrderBy(x => x.Name).Select(y => new Edl256.edComboBox
+                    List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    val._oItems.AddRange(oEntities.OrderBy(x => x.AgentName).Select(y => new Edl256.edComboBox
                     {
                         IdInt = y.AgentID,
-                        Name = y.Name.ToString(),
+                        Name = y.AgentName.ToString(),
                         Active = y.Active == false ? false : y.GlnActive,
                         ValStr0 = Wpf256.BaseHelper.StrZero(y.AgentID, 5),
-                        ValStr1 = y.Name.ToString(),
-                        ValStr2 = y.ProvCode.ToString(),
-                        ValStr3 = y.CityName.ToString(),
-                        ValStr4 = y.Gln.ToString(),
-                        ValStr5 = y.ATypeName.ToString(),
-                        ValStr6 = y.Address.ToString(),
-                        ValStr7 = y.PostalCode.ToString(),
+                        ValStr1 = y.AgentName.ToString(),
+                        ValStr2 = y.AgentProvCode.ToString(),
+                        ValStr3 = y.AgentCityName.ToString(),
+                        ValStr4 = y.AgentGln.ToString(),
+                        ValStr5 = y.AgentTypeName.ToString(),
+                        ValStr6 = y.AgentAddress.ToString(),
+                        ValStr7 = y.AgentPostalCode.ToString(),
                     }).ToList());
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";
@@ -156,22 +156,22 @@ namespace AppDRO
                 {
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        List<EdlDRO.enSAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlDRO.enSAgent oEntity in oEntities.OrderBy(x => x.Name))
+                        List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.enAgent oEntity in oEntities.OrderBy(x => x.AgentName))
                         {
                             val._oItems.Add(new Edl256.edComboBox()
                             {
                                 IdInt = oEntity.AgentID,
-                                Name = oEntity.Name.ToString(),
+                                Name = oEntity.AgentName.ToString(),
                                 Active = oEntity.Active == false ? false : oEntity.GlnActive,
                                 ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.AgentID, 5),
-                                ValStr1 = oEntity.Name.ToString(),
-                                ValStr2 = oEntity.ProvCode.ToString(),
-                                ValStr3 = oEntity.CityName.ToString(),
-                                ValStr4 = oEntity.Gln.ToString(),
-                                ValStr5 = oEntity.ATypeName.ToString(),
-                                ValStr6 = oEntity.Address.ToString(),
-                                ValStr7 = oEntity.PostalCode.ToString(),
+                                ValStr1 = oEntity.AgentName.ToString(),
+                                ValStr2 = oEntity.AgentProvCode.ToString(),
+                                ValStr3 = oEntity.AgentCityName.ToString(),
+                                ValStr4 = oEntity.AgentGln.ToString(),
+                                ValStr5 = oEntity.AgentTypeName.ToString(),
+                                ValStr6 = oEntity.AgentAddress.ToString(),
+                                ValStr7 = oEntity.AgentPostalCode.ToString(),
                             });
                         }
                     }
@@ -196,20 +196,19 @@ namespace AppDRO
             BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try
             {
-                List<EdlDRO.enSAgent> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
-                foreach (EdlDRO.enSAgent oEntity in SortedList)
+                List<EdlDRO.enAgent> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.AgentName).ToList();
+                foreach (EdlDRO.enAgent oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
                     {
                         IdInt = oEntity.AgentID,
-                        Name = oEntity.Name.ToString(),
+                        Name = oEntity.AgentName.ToString(),
                         Active = oEntity.Active == false ? false : oEntity.GlnActive,
-                        ValStr0 = oEntity.Name.ToString(),
-                        ValStr1 = oEntity.Gln.ToString(),
-                        ValStr2 = oEntity.CityName.ToString(),
-                        ValStr3 = oEntity.ProvCode.ToString(),
-
+                        ValStr0 = oEntity.AgentName.ToString(),
+                        ValStr1 = oEntity.AgentGln.ToString(),
+                        ValStr2 = oEntity.AgentCityName.ToString(),
+                        ValStr3 = oEntity.AgentProvCode.ToString(),
                     });
                 }
             }
@@ -238,8 +237,8 @@ namespace AppDRO
 
     public class ccCboSAgentCust : Wpf256.CustomControls.ccLblComboMul
     {
-        List<EdlDRO.enSAgent> oEntities;
-        public EdlDRO.enSAgent oEntity = new EdlDRO.enSAgent();
+        List<EdlDRO.enAgent> oEntities;
+        public EdlDRO.enAgent oEntity = new EdlDRO.enAgent();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
@@ -255,7 +254,7 @@ namespace AppDRO
             Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
             if (EntityID == 0)
-                oEntity = new EdlDRO.enSAgent();
+                oEntity = new EdlDRO.enAgent();
             else
                 oEntity = oEntities.Where(x => x.AgentID == EntityID).Single();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
@@ -273,19 +272,19 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.enSAgent oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlDRO.enAgent oEntity in oEntities.OrderBy(x => x.AgentName))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
                             IdInt = oEntity.AgentID,
-                            Name = oEntity.Name.ToString(),
+                            Name = oEntity.AgentName.ToString(),
                             Active = oEntity.Active,
-                            ValStr0 = oEntity.Name.ToString(),
-                            ValStr1 = oEntity.Gln.ToString(),
-                            ValStr2 = oEntity.CityName.ToString(),
-                            ValStr3 = oEntity.ProvCode.ToString(),
-                            ValStr4 = oEntity.ATypeName.ToString(),
-                            ValStr5 = oEntity.Address.ToString()
+                            ValStr0 = oEntity.AgentName.ToString(),
+                            ValStr1 = oEntity.AgentGln.ToString(),
+                            ValStr2 = oEntity.AgentCityName.ToString(),
+                            ValStr3 = oEntity.AgentProvCode.ToString(),
+                            ValStr4 = oEntity.AgentTypeName.ToString(),
+                            ValStr5 = oEntity.AgentAddress.ToString()
                         });
                     }
                     val.SelectedValuePath = "IdInt";

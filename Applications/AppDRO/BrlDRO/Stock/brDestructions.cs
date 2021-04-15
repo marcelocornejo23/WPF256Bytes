@@ -25,13 +25,14 @@ namespace BrlDRO
                 {
                     EdlDRO.cmDestruction oEntity = new EdlDRO.cmDestruction();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DisID = Bdl256.fnHelper.ConvertToInt32(dr["DisID"]);
+                    oEntity.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
 
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
@@ -39,6 +40,17 @@ namespace BrlDRO
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Cai = dr["Cai"].ToString().Trim();
                     oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oEntity.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
+                    oEntity.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                    oEntity.AgentAddressNote = dr["AgentAddressNote"].ToString().Trim();
+                    oEntity.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
+                    oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
+                    oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
+                    oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
 
                     oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
                     oEntity.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
@@ -49,6 +61,7 @@ namespace BrlDRO
                     oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     oEntity.FixCarrier = Bdl256.fnHelper.ConvertToBool(dr["FixCarrier"]);
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
                     oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);

@@ -83,9 +83,11 @@ namespace BrlDRO.Ventas
                     oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
                     oEntity.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                     oEntity.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                    oEntity.AgentAddressNote = dr["AgentAddressNote"].ToString().Trim();
                     oEntity.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
                     oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
                     oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
+                    oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);

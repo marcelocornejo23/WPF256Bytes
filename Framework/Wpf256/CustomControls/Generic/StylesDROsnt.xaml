@@ -100,10 +100,12 @@
         <Setter Property="col1Width" Value="95"/>
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="25"/>
-        <Setter Property="value0Path" Value="name"/>
-        <Setter Property="value1Path" Value="gln"/>
-        <Setter Property="value2Path" Value="cityname"/>
-        <Setter Property="value3Path" Value="ProvCode"/>
+        <Setter Property="value0Path" Value="agentname"/>
+        <Setter Property="value1Path" Value="agentgln"/>
+        <Setter Property="value2Path" Value="agentcityname"/>
+        <Setter Property="value3Path" Value="agentprovcode"/>
+        <Setter Property="value4Path" Value="agenttypename"/>
+        <Setter Property="value5Path" Value="agentaddress"/>
     </Style>
 
     <Style x:Key="sntdgAgentStyle" TargetType="{x:Type cc:dgComboMul}" 
@@ -210,10 +212,12 @@
         <Setter Property="col1Width" Value="95"/>
         <Setter Property="col2Width" Value="150"/>
         <Setter Property="col3Width" Value="25"/>
-        <Setter Property="value0Path" Value="name"/>
-        <Setter Property="value1Path" Value="gln"/>
-        <Setter Property="value2Path" Value="cityname"/>
-        <Setter Property="value3Path" Value="ProvCode"/>
+        <Setter Property="value0Path" Value="agentname"/>
+        <Setter Property="value1Path" Value="agentgln"/>
+        <Setter Property="value2Path" Value="agentcityname"/>
+        <Setter Property="value3Path" Value="agentprovcode"/>
+        <Setter Property="value4Path" Value="agenttypename"/>
+        <Setter Property="value5Path" Value="agentaddress"/>        
     </Style>
     
     <Style x:Key="genAgentStyle" TargetType="{x:Type cc:ccLblComboMul}" 

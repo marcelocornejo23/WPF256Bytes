@@ -10,30 +10,30 @@ namespace BrlDRO
     public class brSAgents
     {
         #region GetList
-        public List<EdlDRO.enSAgent> GetList(string SearchText, bool SearchByID, string UserLog)
+        public List<EdlDRO.enAgent> GetList(string SearchText, bool SearchByID, string UserLog)
         {
-            List<EdlDRO.enSAgent> oEntities = new List<EdlDRO.enSAgent>();
+            List<EdlDRO.enAgent> oEntities = new List<EdlDRO.enAgent>();
             try
             {
                 DalDRO.daSAgents oDal = new DalDRO.daSAgents();
                 DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enSAgent oEntity = new EdlDRO.enSAgent();
+                    EdlDRO.enAgent oEntity = new EdlDRO.enAgent();
                     oEntity.AgentID = Convert.ToInt32(dr["AgentID"].ToString());
-                    oEntity.Name = dr["AgentName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
-                    oEntity.Address = dr["Address"].ToString().Trim();
-                    oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
+                    oEntity.AgentCityName = dr["CityName"].ToString().Trim();
+                    oEntity.AgentProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.AgentPostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.AgentAddress = dr["Address"].ToString().Trim();
+                    oEntity.AgentAddressNote = dr["AddressNote"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
-                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.Gln = dr["Gln"].ToString().Trim();
+                    oEntity.AgentCuit = dr["Cuit"].ToString().Trim();
+                    oEntity.AgentGln = dr["Gln"].ToString().Trim();
                     oEntity.GlnActive = Bdl256.fnHelper.ConvertToBool(dr["GlnActive"]);
                     oEntity.ATypeID = Convert.ToInt32(dr["ATypeID"].ToString());
-                    oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
+                    oEntity.AgentTypeName = dr["ATypeName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }
@@ -49,29 +49,29 @@ namespace BrlDRO
     public class brAgentsCust
     {
         #region GetList
-        public List<EdlDRO.enSAgent> GetList(int EntityID, int AgentID, string UserLog)
+        public List<EdlDRO.enAgent> GetList(int EntityID, int AgentID, string UserLog)
         {
-            List<EdlDRO.enSAgent> oEntities = new List<EdlDRO.enSAgent>();
+            List<EdlDRO.enAgent> oEntities = new List<EdlDRO.enAgent>();
             try
             {
                 DalDRO.daAgentsCust oDal = new DalDRO.daAgentsCust();
                 DataTable dt = oDal.GetList(EntityID, AgentID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enSAgent oEntity = new EdlDRO.enSAgent();
+                    EdlDRO.enAgent oEntity = new EdlDRO.enAgent();
                     oEntity.AgentID = Convert.ToInt32(dr["AgentID"].ToString());
-                    oEntity.Name = dr["AgentName"].ToString().Trim();
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.CityID = Convert.ToInt32(dr["CityID"].ToString());
-                    oEntity.CityName = dr["CityName"].ToString().Trim();
-                    oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-                    oEntity.Address = dr["Address"].ToString().Trim();
+                    oEntity.AgentCityName = dr["CityName"].ToString().Trim();
+                    oEntity.AgentProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.AgentAddress = dr["Address"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
-                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
-                    oEntity.Gln = dr["Gln"].ToString().Trim();
+                    oEntity.AgentCuit = dr["Cuit"].ToString().Trim();
+                    oEntity.AgentGln = dr["Gln"].ToString().Trim();
                     oEntity.GlnActive = Bdl256.fnHelper.ConvertToBool(dr["GlnActive"]);
                     oEntity.ATypeID = Convert.ToInt32(dr["ATypeID"].ToString());
-                    oEntity.ATypeName = dr["ATypeName"].ToString().Trim();
-                    oEntity.PostalCode = dr["PostalCode"].ToString().Trim();
+                    oEntity.AgentTypeName = dr["ATypeName"].ToString().Trim();
+                    oEntity.AgentPostalCode = dr["PostalCode"].ToString().Trim();
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntities.Add(oEntity);
                 }

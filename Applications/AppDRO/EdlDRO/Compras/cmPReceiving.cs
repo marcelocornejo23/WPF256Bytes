@@ -28,9 +28,7 @@ namespace EdlDRO.Compras
         private int _eventtypeid;
         private DateTime _docdate;
         private int _supppayid;
-        private int _carrierid;
         private int _priority;
-        private int _agentid;
         private string _remlet;
         private int _rempto;
         private int _remnum;
@@ -54,20 +52,10 @@ namespace EdlDRO.Compras
             get { return _supppayid; }
             set { _supppayid = value; RaisePropertyChanged("SuppPayID"); }
         }
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
-        }
         public int Priority
         {
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
-        }
-        public int AgentID
-        {
-            get { return _agentid; }
-            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
         public string RemLet
         {
@@ -104,6 +92,87 @@ namespace EdlDRO.Compras
             get { return _ordid; }
             set { _ordid = value; RaisePropertyChanged("OrdID"); }
         }
+
+        #region Agente
+        private int _agentid;
+        public int AgentID
+        {
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
+        }
+        private string _agentname;
+        public string AgentName
+        {
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
+        }
+        private string _agentcuit;
+        public string AgentCuit
+        {
+            get { return _agentcuit; }
+            set { _agentcuit = value; RaisePropertyChanged("AgentCuit"); }
+        }
+
+        private string _agentgln;
+        public string AgentGln
+        {
+            get { return _agentgln; }
+            set { _agentgln = value; RaisePropertyChanged("AgentGln"); }
+        }
+        private string _agenttypename;
+        public string AgentTypeName
+        {
+            get { return _agenttypename; }
+            set { _agenttypename = value; RaisePropertyChanged("AgentTypeName"); }
+        }
+        private string _agentaddress;
+        public string AgentAddress
+        {
+            get { return _agentaddress; }
+            set { _agentaddress = value; RaisePropertyChanged("AgentAddress"); }
+        }
+        private string _agentaddressnote;
+        public string AgentAddressNote
+        {
+            get { return _agentaddressnote; }
+            set { _agentaddressnote = value; RaisePropertyChanged("AgentAddressNote"); }
+        }
+        private string _agentcityname;
+        public string AgentCityName
+        {
+            get { return _agentcityname; }
+            set { _agentcityname = value; RaisePropertyChanged("AgentCityName"); }
+        }
+
+        private string _agentprovcode;
+        public string AgentProvCode
+        {
+            get { return _agentprovcode; }
+            set { _agentprovcode = value; RaisePropertyChanged("AgentProvCode"); }
+        }
+
+        private string _agentpostalcode;
+        public string AgentPostalCode
+        {
+            get { return _agentpostalcode; }
+            set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
+        }
+        #endregion
+
+        #region Transporte
+        private int _carrierid;
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        private string _carriername;
+        public string CarrierName
+        {
+            get { return _carriername; }
+            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
+        }
+        #endregion
     }
     #endregion
 

@@ -19,11 +19,21 @@ As
 		a.amountdiscf,a.dociddiscf,docdiscf=isnull(d.doc,''),a.purchaseorder,
 		a.cai,a.caiexp,a.stdid,a.stdcauseid,a.stdnote,a.stdwflowid,a.note,
 		a.upduser,a.upddate,a.creuser,a.credate,a.closed,
-		a.stockid,a.agentid,a.templateid
+		a.stockid,a.agentid,a.templateid,
+		AgentName=isnull(e.name,''),
+		AgentAddress=isnull(e.AddressStreet,''),
+		AgentAddressNote=isnull(e.AddressNote,''),
+		AgentProvCode=isnull(e.ProvCode,''),
+		AgentCityName=isnull(e.CityName,''),
+		AgentPostalCode=isnull(e.PostalCode,''),
+		AgentCuit=isnull(e.cuit,''),
+		AgentGln=isnull(e.Gln,''),
+		AgentTypeName=isnull(e.ATypeName,'')
 		From [pur].[Invoices] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [pur].[Accounts] d On a.dociddiscf=d.docid
+		Left Outer Join [snt].[vAgents] e On a.AgentID=e.AgentID
 GO
 
 Create Or Alter View [pur].[vDocInvoices]

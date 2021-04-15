@@ -8,12 +8,24 @@ As
 		ProvCode=isnull(c.ProvCode,''),
 		CityName=isnull(c.name,''),
 		LaboratoryName=isnull(d.name,''),
+		AgentName=isnull(e.name,''),
+		AgentAddress=isnull(e.AddressStreet,''),
+		AgentAddressNote=isnull(e.AddressNote,''),
+		AgentProvCode=isnull(e.ProvCode,''),
+		AgentCityName=isnull(e.CityName,''),
+		AgentPostalCode=isnull(e.PostalCode,''),
+		AgentCuit=isnull(e.cuit,''),
+		AgentGln=isnull(e.Gln,''),
+		AgentTypeName=isnull(e.ATypeName,''),
+		CarrierName=isnull(f.name,''),
 		a.Note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate
 		From [pur].[Receivings] a
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [alf].[Laboratories] d On a.LaboratoryID=d.LaboratoryID
+		Left Outer Join [snt].[vAgents] e On a.AgentID=e.AgentID
+		Left Outer Join [log].[Carriers] f On a.CarrierID=f.CarrierID
 GO
 
 Create Or Alter View [pur].[vDocReceivings]

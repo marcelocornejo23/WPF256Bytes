@@ -40,7 +40,6 @@ namespace BrlDRO.Compras
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
-                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     //oEntity.OrdID = Bdl256.fnHelper.ConvertToInt32(dr["OrdID"]);
                     oEntity.RemLet = dr["RemLet"].ToString().Trim();
                     oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["RemPto"]);
@@ -63,6 +62,20 @@ namespace BrlDRO.Compras
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+
+                    oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oEntity.AgentName = dr["AgentName"].ToString().Trim();
+                    oEntity.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oEntity.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
+                    oEntity.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                    oEntity.AgentAddressNote = dr["AgentAddressNote"].ToString().Trim();
+                    oEntity.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
+                    oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
+                    oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
+                    oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
+
+                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

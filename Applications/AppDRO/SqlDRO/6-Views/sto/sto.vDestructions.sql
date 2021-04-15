@@ -1,11 +1,39 @@
 ﻿Create Or Alter View [sto].[vDestructions]
 As
-	Select a.*,SupplierName=isnull(b.Name,''),
-		ProvCode=isnull(c.ProvCode,''),
-		CityName=isnull(c.name,'')
+	Select a.DocID,a.DocTyp,a.StockID,a.DocDate,
+		a.EventTypeID,a.WorkID,a.DisID,a.StdID,
+		a.StdCauseID,a.StdNote,a.StdWFlowID,
+		a.Note,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
+		b.SupplierID,b.AgentID,
+		b.Priority,b.NotDispatch,b.ColdType,b.Fragile,
+		b.LargeVolumes,b.ShipTypeID,
+		SupplierName=isnull(c.Name,''),
+		ProvCode=isnull(d.ProvCode,''),
+		CityName=isnull(d.name,''),
+		AgentName=isnull(e.name,''),
+		AgentAddress=isnull(e.AddressStreet,''),
+		AgentAddressNote=isnull(e.AddressNote,''),
+		AgentProvCode=isnull(e.ProvCode,''),
+		AgentCityName=isnull(e.CityName,''),
+		AgentPostalCode=isnull(e.PostalCode,''),
+		AgentCuit=isnull(e.cuit,''),
+		AgentGln=isnull(e.Gln,''),
+		AgentTypeName=isnull(e.ATypeName,''),
+		CarrierID=b.CarrierID,
+		CarrierName=isnull(x.name,''),
+		PackID=isnull(b.PackID,0),ShipID=isnull(b.ShipID,0),
+		ShipDate=y.UpdDate,
+		DocLet=isnull(r.DocLet,''),
+		DocPto=isnull(r.DocPto,0),DocNum=isnull(r.DocNum,0),
+		Cai=isnull(r.Cai,''),CaiExp=r.CaiExp
 		From [sto].[Destructions] a
-		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
+		Left Outer Join [sto].[WorkOrdersDes] b On a.WorkID=b.WorkID
+		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+		Left Outer Join [gen].[vCities] d On c.CityID=d.CityID
+		Left Outer Join [snt].[vAgents] e On b.AgentID=e.AgentID
+		Left Outer Join [sto].[DispatchNotes] r On a.DisID=r.DocID
+		Left Outer Join [log].[Carriers] x On b.CarrierID=x.CarrierID
+		Left Outer Join [log].[Shipments] y On b.ShipID=y.ShipID
 GO
 
 Create Or Alter View [sto].[vDocDestructions]
@@ -36,4 +64,3 @@ As
 		Left Outer Join [sto].[Transactions] b 
 			On a.DocTyp=b.Doc and a.DocID=b.DocID 
 GO
-

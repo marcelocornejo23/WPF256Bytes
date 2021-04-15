@@ -5,27 +5,6 @@ using System.Text;
 
 namespace EdlDRO
 {
-    #region enSAgent
-    public class enSAgent
-    {
-        public int AgentID { get; set; }
-        public string Name { get; set; }
-        public bool Active { get; set; }
-        public bool GlnActive { get; set; }
-        public string ProvCode { get; set; }
-        public int CityID { get; set; }
-        public string CityName { get; set; }
-        public string PostalCode { get; set; }
-        public string Address { get; set; }
-        public string AddressNote { get; set; }
-        public string Cuit { get; set; }
-        public string Gln { get; set; }
-        public int ATypeID { get; set; }
-        public string ATypeName { get; set; }
-        public int OrdNum { get; set; }
-    }
-    #endregion
-
     #region dgAgentsCust
     public class dgAgentsCust : Edl256.dgRowCrud
     {

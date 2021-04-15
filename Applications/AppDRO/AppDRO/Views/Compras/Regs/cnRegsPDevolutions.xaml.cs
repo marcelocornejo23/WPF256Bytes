@@ -142,15 +142,15 @@ namespace AppDRO
         #region AgentID_RaiseValueChanged
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            objReg.AgentAddress = AgentID.oEntity.Address;
-            objReg.AgentAddressNote = AgentID.oEntity.AddressNote;
+            objReg.AgentAddress = AgentID.oEntity.AgentAddress;
+            objReg.AgentAddressNote = AgentID.oEntity.AgentAddressNote;
             objReg.AgentCityID = AgentID.oEntity.CityID;
-            objReg.AgentCityName = AgentID.oEntity.CityName;
-            objReg.AgentCuit = AgentID.oEntity.Cuit;
-            objReg.AgentGln = AgentID.oEntity.Gln;
-            objReg.AgentName = AgentID.oEntity.Name;
-            objReg.AgentPostalCode = AgentID.oEntity.PostalCode;
-            objReg.AgentProvCode = AgentID.oEntity.ProvCode;
+            objReg.AgentCityName = AgentID.oEntity.AgentCityName;
+            objReg.AgentCuit = AgentID.oEntity.AgentCuit;
+            objReg.AgentGln = AgentID.oEntity.AgentGln;
+            objReg.AgentName = AgentID.oEntity.AgentName;
+            objReg.AgentPostalCode = AgentID.oEntity.AgentPostalCode;
+            objReg.AgentProvCode = AgentID.oEntity.AgentProvCode;
             CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, true, SelItem);
             objReg.CarrierName = CarrierID.oEntity.CarrierName;
             CarrierID.IsEnabled = true;

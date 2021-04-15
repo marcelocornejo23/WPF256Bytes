@@ -45,11 +45,13 @@ As
 		a.SignInvoices,a.Printed,a.TmpPto,a.TmpNum,a.AmountCost,
 		AgentName=isnull(h.name,''),
 		AgentAddress=isnull(h.AddressStreet,''),
+		AgentAddressNote=isnull(h.AddressNote,''),
 		AgentProvCode=isnull(h.ProvCode,''),
 		AgentCityName=isnull(h.CityName,''),
 		AgentPostalCode=isnull(h.PostalCode,''),
 		AgentCuit=isnull(h.cuit,''),
 		AgentGln=isnull(h.Gln,''),
+		AgentTypeName=isnull(h.ATypeName,''),
 		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(x.name,''),
 		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
 		ShipDate=y.UpdDate

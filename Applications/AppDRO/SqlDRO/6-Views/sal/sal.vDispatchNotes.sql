@@ -21,11 +21,13 @@ As
 		PayMethName=isnull(f.name,''),
 		AgentName=isnull(c.name,''),
 		AgentAddress=isnull(c.AddressStreet,''),
+		AgentAddressNote=isnull(c.AddressNote,''),
 		AgentProvCode=isnull(c.ProvCode,''),
 		AgentCityName=isnull(c.CityName,''),
 		AgentPostalCode=isnull(c.PostalCode,''),
 		AgentCuit=isnull(c.cuit,''),
 		AgentGln=isnull(c.Gln,''),
+		AgentTypeName=isnull(c.ATypeName,''),
 		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(x.name,''),
 		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
 		ShipDate=y.UpdDate
