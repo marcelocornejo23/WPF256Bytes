@@ -232,25 +232,6 @@ namespace EdlDRO.Ventas
             get { return _obsadicionales3; }
             set { _obsadicionales3 = value; RaisePropertyChanged("ObsAdicionales3"); }
         }
-        private string _obsadicionales4 = "";
-        public string ObsAdicionales4
-        {
-            get { return _obsadicionales4; }
-            set { _obsadicionales4 = value; RaisePropertyChanged("ObsAdicionales4"); }
-        }
-        private string _obsadicionales5 = "";
-        public string ObsAdicionales5
-        {
-            get { return _obsadicionales5; }
-            set { _obsadicionales5 = value; RaisePropertyChanged("ObsAdicionales5"); }
-        }
-        private string _obsadicionales6 = "";
-        public string ObsAdicionales6
-        {
-            get { return _obsadicionales6; }
-            set { _obsadicionales6 = value; RaisePropertyChanged("ObsAdicionales6"); }
-        }
-
         private int _trans;
         public int Trans
         {
@@ -342,8 +323,8 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return OrdID.ToString() + "*" + PackID.ToString() + "*" + ProductID.ToString() + "*" + 
-                    BatchID.ToString() + "*" + SerialID.ToString() + "*" + 
+                return OrdID.ToString() + "*" + PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + SerialID.ToString() + "*" +
                     UnitPrice.ToString() + "*" + Disc1.ToString() + "*" + Disc2.ToString();
             }
         }
@@ -638,12 +619,12 @@ namespace EdlDRO.Ventas
         #region ItemsList
         public override void ItemsList()
         {
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            int i = 0;
+            foreach (dgDispatchNoteDetail item in Detail.OrderBy(x=>x.ProductName).ThenBy(x=>x.Detail)
+                .ThenBy(x=>x.VtoDate).ThenBy(x=>x.Batch).ThenBy(x=>x.TraceCode))
             {
-                for (int i = 0; i < Detail.Count; i++)
-                {
-                    Detail[i].Item = i + 1;
-                }
+                i++;
+                item.Item = i;
             }
         }
         #endregion

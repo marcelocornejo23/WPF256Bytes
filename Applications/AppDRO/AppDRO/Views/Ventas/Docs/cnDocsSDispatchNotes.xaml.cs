@@ -213,6 +213,7 @@ namespace AppDRO
                         item.EntidadProvincia,
                         item.EntidadTipo,
                         item.Transporte,
+                        item.Productos.Sum(x => x.Cantidad),
                         item.ObservacionesCabecera,
                         item.ObservacionesPie,
                         item.CAE,
@@ -223,9 +224,6 @@ namespace AppDRO
                         item.ObsAdicionales1,
                         item.ObsAdicionales2,
                         item.ObsAdicionales3,
-                        item.ObsAdicionales4,
-                        item.ObsAdicionales5,
-                        item.ObsAdicionales6,
                         item.Anulado);
                     foreach (EdlDRO.Ventas.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
                     {

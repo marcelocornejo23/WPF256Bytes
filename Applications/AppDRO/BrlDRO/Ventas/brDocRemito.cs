@@ -47,9 +47,6 @@ namespace BrlDRO.Ventas
                         ObsAdicionales1 = item.ObsAdicionales1,
                         ObsAdicionales2 = item.ObsAdicionales2,
                         ObsAdicionales3 = item.ObsAdicionales3,
-                        ObsAdicionales4 = item.ObsAdicionales4,
-                        ObsAdicionales5 = item.ObsAdicionales5,
-                        ObsAdicionales6 = item.ObsAdicionales6,
                         Anulado = item.StdID == "A" ? true : false
                     };
                     BrlERP.Comprobantes.ComprobanteHelper.GetEmpresa(Comprobante);
