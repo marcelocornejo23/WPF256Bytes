@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace EdlDRO.Ventas
+namespace EdlDRO
 {
     #region enRemitoDesProd
     public class enRemitoDesProd : Edl256.cmBaseINot
@@ -76,7 +76,7 @@ namespace EdlDRO.Ventas
     #region enRemitos
     public class enRemitos 
     {
-        public List<EdlDRO.Ventas.enRemitoCabecera> Cabecera = new List<EdlDRO.Ventas.enRemitoCabecera>();
+        public List<EdlDRO.enRemitoCabecera> Cabecera = new List<EdlDRO.enRemitoCabecera>();
         public List<enRemitoDesProd> Productos = new List<enRemitoDesProd>();
     }
     #endregion

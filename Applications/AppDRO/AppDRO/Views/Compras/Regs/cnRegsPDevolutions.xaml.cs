@@ -565,6 +565,175 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region PrintDoc
+        //public override void PrintDoc()
+        //{
+        //    EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
+        //    try
+        //    {
+        //        if (obj.ShipID != 0 & obj.Copies > 0)
+        //        {
+        //            BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
+        //            List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0, 0,
+        //                DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
+        //            var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
+        //                ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
+        //                ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
+        //            Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
+        //            foreach (EdlDRO.rpPackage oEnt in SortedList0)
+        //            {
+        //                dt0.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
+        //                    oEnt.ShipDate,
+        //                    oEnt.DPersonName,
+        //                    oEnt.CarrierName,
+        //                    oEnt.CarrierZoneName,
+        //                    oEnt.PackCode,
+        //                    oEnt.UpdDate,
+        //                    oEnt.AgentName,
+        //                    oEnt.EntityName,
+        //                    oEnt.ProvCode,
+        //                    oEnt.CityName,
+        //                    oEnt.PostalCode,
+        //                    oEnt.Address,
+        //                    oEnt.ShipPriority,
+        //                    oEnt.ColdTypeName,
+        //                    Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
+        //                    Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolumes),
+        //                    Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
+        //                    oEnt.ReEntry,
+        //                    oEnt.Boxes,
+        //                    oEnt.ServiceTypeName,
+        //                    oEnt.ShipPriority,
+        //                    oEnt.ServiceCode,
+        //                    oEnt.DocsCount,
+        //                    oEnt.Docs);
+        //            }
+        //            PrintReport(new Reports.Logistica.rpDispatchs(), dt0, obj.PrinterDoc, obj.Copies);
+        //        }
+        //        if (obj.Package.Boxes > 0)
+        //        {
+        //            Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
+        //            for (int i = 0; i < obj.Package.Boxes; i++)
+        //            {
+        //                string zplcommand = pkg.CreateZplCommand(obj.Package, i + 1);
+        //                pkg.SendDataByPrinterName(zplcommand, obj.PrinterLab);
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Wpf256.CustomControls.TaskDialog.ShowException("ERROR EN EL PROCESO DE IMPRESION", ex);
+        //    }
+        //}
+        #endregion
+
+        #region SetReport
+        //public override void SetReport(Wpf256.cnDocs FormRep)
+        //{
+        //    try
+        //    {
+        //        if (objDoc.Detail.Count > 1)
+        //        {
+        //            if (objDoc.Detail[0].Item == 0)
+        //            {
+        //                objDoc.ItemsList();
+        //            }
+        //        }
+        //        string dsSort = "ComprobanteNumero ASC";
+        //        Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
+        //        Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
+        //        List<EdlDRO.Ventas.cmDocDispatchNote> objDocs = new List<EdlDRO.Ventas.cmDocDispatchNote>();
+        //        objDocs.Add(objDoc);
+        //        BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
+        //        List<EdlDRO.Ventas.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
+
+        //        #region DataTables
+        //        foreach (EdlDRO.Ventas.enDocRemito item in Comprobantes)
+        //        {
+        //            dtParent.AdddtComprobanteRow(
+        //                item.DocID,
+        //                item.EmpresaRazonSocial,
+        //                item.EmpresaNombreFantasia,
+        //                item.EmpresaDomicilio,
+        //                item.EmpresaLocalidad,
+        //                item.EmpresaProvincia,
+        //                item.EmpresaCodigoPostal,
+        //                item.EmpresaCondicionIva,
+        //                item.EmpresaCUIT,
+        //                item.EmpresaGLN,
+        //                item.EmpresaCondicionIngresosBrutos,
+        //                item.EmpresaInscripcionIngresosBrutos,
+        //                item.EmpresaFechaInicioActividades,
+        //                item.EmpresaLogoCabecera,
+        //                item.EmpresaLogoDetalle,
+        //                item.ComprobanteCopia,
+        //                item.ComprobanteLetra,
+        //                item.ComprobanteCodigo,
+        //                item.Comprobante,
+        //                item.ComprobantePuntoVenta,
+        //                item.ComprobanteNumero,
+        //                item.ComprobanteCodigoBarras,
+        //                item.FechaEmision,
+        //                item.AgenteCodigo,
+        //                item.Agente,
+        //                item.AgenteGln,
+        //                item.AgenteDomicilio,
+        //                item.AgenteLocalidad,
+        //                item.AgenteProvincia,
+        //                item.AgenteCodigoPostal,
+        //                item.EntidadCodigo,
+        //                item.EntidadCuit,
+        //                item.Entidad,
+        //                item.EntidadLocalidad,
+        //                item.EntidadProvincia,
+        //                item.EntidadTipo,
+        //                item.Transporte,
+        //                item.Productos.Sum(x => x.Cantidad),
+        //                item.ObservacionesCabecera,
+        //                item.ObservacionesPie,
+        //                item.CAE,
+        //                item.CAEFechaVencimiento,
+        //                item.CAECodificado,
+        //                item.CAECodigoBarras,
+        //                item.DetalleTipo,
+        //                item.ObsAdicionales1,
+        //                item.ObsAdicionales2,
+        //                item.ObsAdicionales3,
+        //                item.Anulado);
+        //            foreach (EdlDRO.Ventas.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
+        //            {
+        //                dtProducts.AdddtProductoRow(
+        //                    det.DocID,
+        //                    det.Item,
+        //                    det.ProductID,
+        //                    det.Producto,
+        //                    det.Laboratorio,
+        //                    det.Obs,
+        //                    det.Lote,
+        //                    det.Vto,
+        //                    det.Cantidad,
+        //                    det.Serie);
+        //            }
+        //        }
+        //        #endregion
+
+        //        DataSet dsSource = new DataSet();
+        //        dsSource.Tables.Add(dtParent);
+        //        dsSource.Tables.Add(dtProducts);
+
+        //        string ReporteRemito = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
+        //        Type type = Type.GetType(ReporteRemito);
+        //        ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+        //        FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+        //            dsSort, objDoc.PrnDocCopie, true);
+        //    }
+        //    catch (Exception exCmd)
+        //    {
+        //        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+        //    }
+        //}
+        #endregion
         public override void Debug()
         {
         }

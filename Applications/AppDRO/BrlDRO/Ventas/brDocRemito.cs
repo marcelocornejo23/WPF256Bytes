@@ -9,15 +9,15 @@ namespace BrlDRO.Ventas
 {
     public class brDocRemito
     {
-        public List<EdlDRO.Ventas.enDocRemito> GetComprobantes(List<EdlDRO.Ventas.cmDocDispatchNote> DispacthNote)
+        public List<EdlDRO.enDocRemito> GetComprobantes(List<EdlDRO.Ventas.cmDocDispatchNote> DispacthNote)
         {
-            List<EdlDRO.Ventas.enDocRemito> Comprobantes = new List<EdlDRO.Ventas.enDocRemito>();
+            List<EdlDRO.enDocRemito> Comprobantes = new List<EdlDRO.enDocRemito>();
             try
             {
                 foreach (EdlDRO.Ventas.cmDocDispatchNote item in DispacthNote)
                 {
                     #region Header
-                    EdlDRO.Ventas.enDocRemito Comprobante = new EdlDRO.Ventas.enDocRemito()
+                    EdlDRO.enDocRemito Comprobante = new EdlDRO.enDocRemito()
                     {
                         DocID = item.DocID,
                         Comprobante = item.DocTyp,
@@ -63,7 +63,7 @@ namespace BrlDRO.Ventas
                     #region Detail
                     foreach (EdlDRO.Ventas.dgDispatchNoteDetail detail in item.Detail)
                     {
-                        EdlDRO.Ventas.enRemitoDesProd det = new EdlDRO.Ventas.enRemitoDesProd()
+                        EdlDRO.enRemitoDesProd det = new EdlDRO.enRemitoDesProd()
                         {
                             DocID = item.DocID,
                             Item = detail.Item,

@@ -37,6 +37,32 @@ namespace AppDRO
             dtgDViewS.ItemsSource = objDoc.Series;
         }
 
+        #region GetEntity
+        public override void GetEntity(Edl256.cmBaseINPC oEntity)
+        {
+            SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
+            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                //FacTipoID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
+                //LaboratoryID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
+                AgentID.IsEnabled = objDoc.SupplierID == 0 ? false : true;
+            }
+            if (objDoc.SupplierID == 0)
+            {
+                //objDoc.SuppPayID = 0;
+                objDoc.FacTypeID = 0;
+                objDoc.InvTypeID = 0;
+                objDoc.LaboratoryID = 0;
+                objDoc.AgentID = 0;
+            }
+            //SuppPayID.UpdList(objDoc.SuppPayID, true, SelItem);
+            //FacTipoID.UpdList(objDoc.SupplierID, true, SelItem);
+            //LaboratoryID.UpdList(objDoc.SupplierID, true, SelItem);
+            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+        }
+        #endregion
+
         #region ItemDetail
         public override void ItemDetailShow()
         {

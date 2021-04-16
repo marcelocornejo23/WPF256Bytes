@@ -173,10 +173,10 @@ namespace AppDRO
                 List<EdlDRO.Ventas.cmDocDispatchNote> objDocs = new List<EdlDRO.Ventas.cmDocDispatchNote>();
                 objDocs.Add(objDoc);
                 BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
-                List<EdlDRO.Ventas.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
+                List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
 
                 #region DataTables
-                foreach (EdlDRO.Ventas.enDocRemito item in Comprobantes)
+                foreach (EdlDRO.enDocRemito item in Comprobantes)
                 {
                     dtParent.AdddtComprobanteRow(
                         item.DocID,
@@ -228,7 +228,7 @@ namespace AppDRO
                         item.ObsAdicionales2,
                         item.ObsAdicionales3,
                         item.Anulado);
-                    foreach (EdlDRO.Ventas.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
+                    foreach (EdlDRO.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
                     {
                         dtProducts.AdddtProductoRow(
                             det.DocID,
