@@ -311,6 +311,40 @@ namespace EdlDRO.Compras
             }
         }
         #endregion
+
+        #region Varios
+        private string _noteheader = "";
+        public string NoteHeader
+        {
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
+        }
+        private string _notefooter = "";
+        public string NoteFooter
+        {
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
+        }
+
+        private string _obsadicionales1 = "";
+        public string ObsAdicionales1
+        {
+            get { return _obsadicionales1; }
+            set { _obsadicionales1 = value; RaisePropertyChanged("ObsAdicionales1"); }
+        }
+        private string _obsadicionales2 = "";
+        public string ObsAdicionales2
+        {
+            get { return _obsadicionales2; }
+            set { _obsadicionales2 = value; RaisePropertyChanged("ObsAdicionales2"); }
+        }
+        private string _obsadicionales3 = "";
+        public string ObsAdicionales3
+        {
+            get { return _obsadicionales3; }
+            set { _obsadicionales3 = value; RaisePropertyChanged("ObsAdicionales3"); }
+        }
+        #endregion
     }
     #endregion
 
@@ -510,12 +544,12 @@ namespace EdlDRO.Compras
         #region ItemsList
         public override void ItemsList()
         {
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            int i = 0;
+            foreach (dgDevolutionDetail item in Detail.OrderBy(x => x.ProductName).ThenBy(x => x.Detail)
+                .ThenBy(x => x.VtoDate).ThenBy(x => x.Batch).ThenBy(x => x.TraceCode))
             {
-                for (int i = 0; i < Detail.Count; i++)
-                {
-                    Detail[i].Item = i + 1;
-                }
+                i++;
+                item.Item = i;
             }
         }
         #endregion

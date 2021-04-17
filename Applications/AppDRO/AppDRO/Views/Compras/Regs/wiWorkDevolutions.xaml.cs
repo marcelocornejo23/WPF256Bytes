@@ -1,5 +1,7 @@
-﻿using System;
+﻿using CrystalDecisions.CrystalReports.Engine;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,6 +18,7 @@ namespace AppDRO
 {
     public partial class wiWorkDevolutions : Window
     {
+        public Wpf256.cnRegs cnReg;
         public wiWorkDevolutions()
         {
             InitializeComponent();
@@ -25,7 +28,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            PrinterRem.UpdList(PrinterRem.cboParameter);
+            PrinterDoc.UpdList(PrinterDoc.cboParameter);
             PrinterLab.UpdList(PrinterLab.cboParameter);
         }
         #endregion
@@ -37,18 +40,18 @@ namespace AppDRO
         }
         #endregion
 
-        #region BtnBack_Click
-        private void btnBack_Click(object sender, RoutedEventArgs e)
+        #region BtnFinalize_Click
+        private void btnFinalize_Click(object sender, RoutedEventArgs e)
         {
-            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA CANCELAR EL PROCESO DE IMPRESION") == MessageBoxResult.Yes)
+            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA FINALIZAR") == MessageBoxResult.Yes)
             {
                 this.Close();
             }
         }
         #endregion
 
-        #region bntProcess_Click
-        private void btnProcess_Click(object sender, RoutedEventArgs e)
+        #region bntLabel_Click
+        private void btnLabel_Click(object sender, RoutedEventArgs e)
         {
             try
             {
@@ -68,9 +71,12 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region btnPrint_Click
         private void btnPrint_Click(object sender, RoutedEventArgs e)
         {
-
+            cnReg.PrintDoc();
         }
+        #endregion
     }
 }

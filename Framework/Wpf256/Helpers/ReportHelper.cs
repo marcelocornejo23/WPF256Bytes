@@ -16,11 +16,24 @@ namespace Wpf256
     {
         #region Build
         public static void Build(CrystalDecisions.CrystalReports.Engine.ReportClass oCR,
-            bool VerticalOrientation, DataTable dt, string ReportTitle, string Params = "")
+             bool VerticalOrientation, DataSet ds, string ReportTitle, string Params = "")
+        {
+            oCR.SetDataSource((DataSet)ds);
+            Building(oCR, VerticalOrientation, ReportTitle, Params);
+        }
+
+        public static void Build(CrystalDecisions.CrystalReports.Engine.ReportClass oCR,
+             bool VerticalOrientation, DataTable dt, string ReportTitle, string Params = "")
+        {
+            oCR.SetDataSource((DataTable)dt);
+            Building(oCR, VerticalOrientation, ReportTitle, Params);
+        }
+
+        private static void Building(CrystalDecisions.CrystalReports.Engine.ReportClass oCR,
+             bool VerticalOrientation, string ReportTitle, string Params)
         {
             try
             {
-                oCR.SetDataSource((DataTable)dt);
                 List<Reports.rpSetting> colSetting = new List<Reports.rpSetting>();
                 Reports.rpSetting objSetting = new Reports.rpSetting();
                 objSetting.ImgHeader = VerticalOrientation ? BaseHelper.StringToByteArray(System.Configuration.ConfigurationManager.AppSettings["imgReportVHeader"]) :

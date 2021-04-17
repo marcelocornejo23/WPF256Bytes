@@ -131,34 +131,35 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
 
-        <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterRem" 
-            Key="Remitos:" cboParameter="REMITOSVAR"
-            cntIsRequired="true" 
+        <!--cboParameter="REMITOSVAR" cntIsRequired="true"-->
+        <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterDoc" 
+            Key="Remitos:" 
+             valBinding="True"
             valWidth="250" cntMargin="30,0,0,0"
             Style="{DynamicResource wpfPrinterTrayStyle}"/>
         <cc:ccCboPrinterTrays Grid.Row="3" x:Name="PrinterLab" 
             Key="Etiquetas:" cboParameter="ETIQDESP"
-            cntIsRequired="true" 
+            cntIsRequired="true" valBinding="True"
             valWidth="250" cntMargin="30,0,0,0"
             Style="{DynamicResource wpfPrinterTrayStyle}"/>
 
-        <cc:ccButton Grid.Row="4" x:Name="btnBack" 
+        <cc:ccButton Grid.Row="4" x:Name="btnFinalize" 
             HorizontalAlignment="Left"
-            Content="VOLVER" ToolTip="Volver"       
+            Content="FINALIZAR" ToolTip="Finalizar"       
             Width="70" Margin="115,10,0,10"
-            Click="btnBack_Click" FontSize="9"
+            Click="btnFinalize_Click" FontSize="9"
             Style="{DynamicResource ButtonStyle}"/>
-        <cc:ccButton Grid.Row="4" x:Name="btnProcess" 
+        <cc:ccButton Grid.Row="4" x:Name="btnLabel" 
             HorizontalAlignment="Left"  
-            Content="PROCESAR" ToolTip="Procesar"         
+            Content="ETIQUETA" ToolTip="Imprimir Etiqueta"         
             Width="70" Margin="195,10,0,10"
-            Click="btnProcess_Click"
+            Click="btnLabel_Click"
             Style="{DynamicResource ButtonStyle}"/>
         <cc:ccButton Grid.Row="4" x:Name="btnPrint" 
             HorizontalAlignment="Left"  
             Content="REIMPRIMIR" ToolTip="ReImprimir"         
             Width="70" Margin="275,10,0,10"
-            Click="btnPrint_Click" IsEnabled="False"
+            Click="btnPrint_Click" 
             Style="{DynamicResource ButtonStyle}"/>
     </Grid>
 </Window>

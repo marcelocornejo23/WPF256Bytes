@@ -262,9 +262,55 @@ namespace Wpf256
                 if (dt.Rows.Count != 0)
                 {
                     Wpf256.ReportHelper.Build(rc, true, dt, "", "");
-                    //oCR.PrintOptions.NoPrinter = false;
-                    //oCR.PrintOptions.PrinterName = PrnTrayName;
-                    //oCR.PrintToPrinter(PrnCopies, false, 0, 0);
+                    rc.PrintOptions.NoPrinter = false;
+                    rc.PrintOptions.PrinterName = PrnTrayName;
+                    rc.PrintToPrinter(PrnCopies, false, 0, 0);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        public void PrintReport(ReportClass rc, DataSet dsSource, string dsSort,
+            string PrnTrayName, string Copies, bool GroupCopy, int PrnCopies)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(Copies))
+                {
+                    Copies = "ORIGINAL";
+                }
+                int MaxCopies = 7;
+                Copies = BaseHelper.GetDocCopiesString(Copies);
+                DataTable oDT = dsSource.Tables[0];
+                if (oDT.Rows.Count != 0)
+                {
+                    DataSet dsDat = new DataSet();
+                    for (int i = 1; i <= MaxCopies; i++)
+                    {
+                        if (Copies.Contains(i.ToString()))
+                        {
+                            for (int j = 0; j < oDT.Rows.Count; j++)
+                            {
+                                oDT.Rows[j]["ComprobanteCopia"] = i;
+                            }
+                            DataSet dsCop = new DataSet();
+                            dsCop.Tables.Add(oDT.Copy());
+                            dsDat.Merge(dsCop);
+                        }
+                    }
+                    dsSort = GroupCopy ? "ComprobanteCopia ASC," + dsSort : dsSort + ",ComprobanteCopia ASC";
+                    dsDat.Tables[0].DefaultView.Sort = dsSort;
+                    DataSet dsRep = new DataSet();
+                    dsRep.Tables.Add(dsDat.Tables[0].DefaultView.ToTable());
+                    for (int i = 1; i < dsSource.Tables.Count; i++)
+                    {
+                        dsRep.Tables.Add(dsSource.Tables[i].Copy());
+                    }
+                    //oCR = rc;
+                    //oCR.SetDataSource(dsRep);
+                    Wpf256.ReportHelper.Build(rc, true, dsRep, "", "");
                     rc.PrintOptions.NoPrinter = false;
                     rc.PrintOptions.PrinterName = PrnTrayName;
                     rc.PrintToPrinter(PrnCopies, false, 0, 0);

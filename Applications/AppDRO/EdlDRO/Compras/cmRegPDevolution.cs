@@ -870,6 +870,20 @@ namespace EdlDRO.Compras
         public Edl256.FullObservableCollection<dgBoxLabel> dgBoxLabel = new Edl256.FullObservableCollection<dgBoxLabel>();
         public rgPackage Package = new rgPackage();
 
+        private string _printerdoc;
+        public string PrinterDoc
+        {
+            get { return _printerdoc; }
+            set { _printerdoc = value; RaisePropertyChanged("PrinterDoc"); }
+        }
+
+        private string _printerlab;
+        public string PrinterLab
+        {
+            get { return _printerlab; }
+            set { _printerlab = value; RaisePropertyChanged("PrinterLab"); }
+        }
+
         private int _boxes;
         public int Boxes
         {

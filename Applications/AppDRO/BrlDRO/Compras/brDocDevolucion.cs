@@ -9,12 +9,12 @@ namespace BrlDRO.Compras
 {
     public class brDocDevolucion
     {
-        public List<EdlDRO.enDocRemito> GetComprobantes(List<EdlDRO.Ventas.cmDocDispatchNote> DispacthNote)
+        public List<EdlDRO.enDocRemito> GetComprobantes(List<EdlDRO.Compras.cmDocDevolution> DispacthNote)
         {
             List<EdlDRO.enDocRemito> Comprobantes = new List<EdlDRO.enDocRemito>();
             try
             {
-                foreach (EdlDRO.Ventas.cmDocDispatchNote item in DispacthNote)
+                foreach (EdlDRO.Compras.cmDocDevolution item in DispacthNote)
                 {
                     #region Header
                     EdlDRO.enDocRemito Comprobante = new EdlDRO.enDocRemito()
@@ -25,12 +25,12 @@ namespace BrlDRO.Compras
                         ComprobantePuntoVenta = item.DocPto,
                         ComprobanteNumero = item.DocNum,
                         FechaEmision = item.DocDate,
-                        EntidadCodigo = item.CustomerID,
-                        Entidad = item.CustomerName,
+                        EntidadCodigo = item.SupplierID,
+                        Entidad = item.SupplierName,
                         EntidadCuit = item.Cuit,
                         EntidadLocalidad = item.CityName,
                         EntidadProvincia = item.ProvCode,
-                        EntidadTipo = "C",
+                        EntidadTipo = "P",
                         AgenteCodigo = item.AgentID,
                         Agente = item.AgentName,
                         AgenteGln = item.AgentGln,
@@ -43,7 +43,7 @@ namespace BrlDRO.Compras
                         ObservacionesPie = item.NoteFooter,
                         CAE = item.Cai,
                         CAEFechaVencimiento = item.CaiExp,
-                        DetalleTipo = item.DocTypeID,
+                        DetalleTipo = 0,
                         ObsAdicionales1 = item.ObsAdicionales1,
                         ObsAdicionales2 = item.ObsAdicionales2,
                         ObsAdicionales3 = item.ObsAdicionales3,
@@ -61,7 +61,7 @@ namespace BrlDRO.Compras
                     #endregion
 
                     #region Detail
-                    foreach (EdlDRO.Ventas.dgDispatchNoteDetail detail in item.Detail)
+                    foreach (EdlDRO.Compras.dgDevolutionDetail detail in item.Detail)
                     {
                         EdlDRO.enRemitoDesProd det = new EdlDRO.enRemitoDesProd()
                         {
@@ -70,7 +70,7 @@ namespace BrlDRO.Compras
                             ProductID = detail.ProductID,
                             Producto = detail.ProdDesc,
                             Laboratorio = detail.LaboratoryName,
-                            Obs = detail.Note,
+                            Obs = "",
                             Lote = detail.Batch,
                             Vto = detail.ExpDate,
                             Cantidad = detail.Quantity,
@@ -79,6 +79,7 @@ namespace BrlDRO.Compras
                         Comprobante.Productos.Add(det);
                     }
                     #endregion
+
                     Comprobantes.Add(Comprobante);
                 }
             }
