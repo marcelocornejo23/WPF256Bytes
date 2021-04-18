@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class wiWorkDevolutions : Window
     {
+        EdlDRO.Compras.cmRegPDevolution objReg;
         public Wpf256.cnRegs cnReg;
         public wiWorkDevolutions()
         {
@@ -28,6 +29,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            objReg = (EdlDRO.Compras.cmRegPDevolution)DataContext;
             PrinterDoc.UpdList(PrinterDoc.cboParameter);
             PrinterLab.UpdList(PrinterLab.cboParameter);
         }
@@ -40,12 +42,19 @@ namespace AppDRO
         }
         #endregion
 
-        #region BtnFinalize_Click
+        #region btnFinalize_Click
         private void btnFinalize_Click(object sender, RoutedEventArgs e)
         {
-            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA FINALIZAR") == MessageBoxResult.Yes)
+            if (objReg.Package.PackID == 0)
             {
-                this.Close();
+                Wpf256.CustomControls.TaskDialog.ShowWarning("NO PUEDE FINALIZAR ESTE PROCESO", "DEBE GENERAR PRIMERO LA ETIQUETA DE DESPACHO");
+            }
+            else
+            {
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA FINALIZAR") == MessageBoxResult.Yes)
+                {
+                    this.Close();
+                }
             }
         }
         #endregion
@@ -55,15 +64,24 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)DataContext;
-                obj.SetPackage();
+                 
+                objReg.SetPackage();
                 BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
-                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(obj.Package.CarrierID, obj.Package.ShipTypeID,
-                    obj.Package.ColdType, obj.Package.Urgent, Wpf256.bcApplication._UserLog);
-                obj.Package.ServiceTypeID = oCod.ServiceTypeID;
-                obj.Package.ServiceTypeName = oCod.Name;
-                obj.Package.ServiceCode = oCod.ServiceCode;
-                obj.Package.PackID = oBrl.UpdPackages(obj.Package, Wpf256.bcApplication._UserLog);
+                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objReg.Package.CarrierID, objReg.Package.ShipTypeID,
+                    objReg.Package.ColdType, objReg.Package.Urgent, Wpf256.bcApplication._UserLog);
+                objReg.Package.ServiceTypeID = oCod.ServiceTypeID;
+                objReg.Package.ServiceTypeName = oCod.Name;
+                objReg.Package.ServiceCode = oCod.ServiceCode;
+                objReg.Package.PackID = oBrl.UpdPackages(objReg.Package, Wpf256.bcApplication._UserLog);
+                //if (objReg.Package.Boxes > 0)
+                //{
+                //    Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
+                //    for (int i = 0; i < objReg.Package.Boxes; i++)
+                //    {
+                //        string zplcommand = pkg.CreateZplCommand(objReg.Package, i + 1);
+                //        pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
+                //    }
+                //}
             }
             catch (Exception exCmd)
             {

@@ -272,32 +272,48 @@ namespace Wpf256
                 CustomControls.TaskDialog.ShowException(exCmd);
             }
         }
+
         public void PrintReport(ReportClass rc, DataSet dsSource, string dsSort,
-            string PrnTrayName, string Copies, bool GroupCopy, int PrnCopies)
+            bool GroupCopy, string PrnTrayName)
         {
             try
             {
-                if (string.IsNullOrEmpty(Copies))
-                {
-                    Copies = "ORIGINAL";
-                }
-                int MaxCopies = 7;
-                Copies = BaseHelper.GetDocCopiesString(Copies);
                 DataTable oDT = dsSource.Tables[0];
                 if (oDT.Rows.Count != 0)
                 {
                     DataSet dsDat = new DataSet();
-                    for (int i = 1; i <= MaxCopies; i++)
+                    DataSet dsCop = new DataSet();
+                    dsCop.Tables.Add(oDT.Copy());
+                    dsDat.Merge(dsCop);
+                    for (int r = 0; r < dsSource.Tables[0].Rows.Count; r++)
                     {
-                        if (Copies.Contains(i.ToString()))
+                        int DocID = Convert.ToInt32(dsSource.Tables[0].Rows[r]["DocID"].ToString());
+                        string copies = dsSource.Tables[0].Rows[r]["Copies"].ToString();
+                        string Copies = BaseHelper.GetDocCopiesString(copies);
+                        int MaxCopies = 7;
+                        bool FirstRow = true;
+                        for (int i = 1; i <= MaxCopies; i++)
                         {
-                            for (int j = 0; j < oDT.Rows.Count; j++)
+                            if (Copies.Contains(i.ToString()))
                             {
-                                oDT.Rows[j]["ComprobanteCopia"] = i;
+                                for (int t = 0; t < dsDat.Tables[0].Rows.Count; t++)
+                                {
+                                    if (DocID == Convert.ToInt32(dsDat.Tables[0].Rows[t]["DocID"].ToString()))
+                                    {
+                                        if (FirstRow)
+                                        {
+                                            dsDat.Tables[0].Rows[t]["ComprobanteCopia"] = i;
+                                            FirstRow = false;
+                                        }
+                                        else
+                                        {
+                                            dsDat.Tables[0].ImportRow(dsDat.Tables[0].Rows[t]);
+                                            dsDat.Tables[0].Rows[dsDat.Tables[0].Rows.Count-1]["ComprobanteCopia"] = i;
+                                        }
+                                        break;
+                                    }
+                                }
                             }
-                            DataSet dsCop = new DataSet();
-                            dsCop.Tables.Add(oDT.Copy());
-                            dsDat.Merge(dsCop);
                         }
                     }
                     dsSort = GroupCopy ? "ComprobanteCopia ASC," + dsSort : dsSort + ",ComprobanteCopia ASC";
@@ -308,8 +324,7 @@ namespace Wpf256
                     {
                         dsRep.Tables.Add(dsSource.Tables[i].Copy());
                     }
-                    //oCR = rc;
-                    //oCR.SetDataSource(dsRep);
+                    int PrnCopies = 1;
                     Wpf256.ReportHelper.Build(rc, true, dsRep, "", "");
                     rc.PrintOptions.NoPrinter = false;
                     rc.PrintOptions.PrinterName = PrnTrayName;

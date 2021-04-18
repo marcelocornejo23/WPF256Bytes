@@ -10,7 +10,7 @@ namespace EdlDRO.Ventas
     #region cmDispatchNote
     public class cmDispatchNote : EdlDRO.Ventas.cmDocSal
     {
-        public string DocLet = "X";
+        public string DocLet = "R";
         public override void Init()
         {
             DocTyp = "RV";

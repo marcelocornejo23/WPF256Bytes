@@ -124,6 +124,10 @@ namespace BrlDRO
                         item.Cai = dr["Cai"].ToString().Trim();
                         item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
                     }
+                    foreach (EdlDRO.Compras.dgDevolutionDetail item in oEntity.DevolutionDetails.Where(x => x.EventTypeID == EventTypeID))
+                    {
+                        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    }
                 }
                 objReg.Package.Detail.Clear();
                 objReg.Package.Detail.Add(new EdlDRO.enPackageDetail() { SendID=WorkID });

@@ -24,6 +24,7 @@ namespace BrlDRO.Ventas
                         ComprobanteLetra = item.DocLet,
                         ComprobantePuntoVenta = item.DocPto,
                         ComprobanteNumero = item.DocNum,
+                        ComprobanteCodigo = 91,
                         FechaEmision = item.DocDate,
                         EntidadCodigo = item.CustomerID,
                         Entidad = item.CustomerName,

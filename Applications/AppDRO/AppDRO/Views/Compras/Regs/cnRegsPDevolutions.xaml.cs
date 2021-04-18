@@ -136,6 +136,7 @@ namespace AppDRO
                 objReg.SupplierName = oSupplier.Name;
                 objReg.CityName = oSupplier.CityName;
                 objReg.ProvCode = oSupplier.ProvCode;
+                objReg.Cuit = oSupplier.Cuit;
             }
             AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
             AgentID.IsEnabled = true;
@@ -585,7 +586,8 @@ namespace AppDRO
                     objDoc.DocDate = item.DocDate;
                     objDoc.DocLet = item.DocLet;
                     objDoc.DocPto = item.DocPto;
-                    objDoc.NoteHeader = "DEVOLUCION Nº: " + Edl256.Helper.StrZero(item.DocID, 8) + " CONCEPTO: " + item.Description;
+                    objDoc.DocNum = item.DocNum;
+                    objDoc.NoteHeader = item.Description + " Nº: " + Edl256.Helper.StrZero(item.DocID, 8);
                     objDoc.SupplierID = objReg.SupplierID;
                     objDoc.SupplierName = objReg.SupplierName;
                     objDoc.Address = objReg.Address;
@@ -627,8 +629,10 @@ namespace AppDRO
                     #region DataTables
                     foreach (EdlDRO.enDocRemito item in Comprobantes)
                     {
+                        string copies = objReg.Devolutions.Where(x => x.DocID == item.DocID).First().Copies;
                         dtParent.AdddtComprobanteRow(
                             item.DocID,
+                            copies,
                             item.EmpresaRazonSocial,
                             item.EmpresaNombreFantasia,
                             item.EmpresaDomicilio,
@@ -702,8 +706,8 @@ namespace AppDRO
                     string ReporteRemito = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
                     Type type = Type.GetType(ReporteRemito);
                     ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                    PrintReport(new Reports.Ventas.rpDocRemito(), dsSource, dsSort,
-                        objReg.PrinterDoc, Copies, GroupCopy, objReg.Copies);
+                    PrintReport(new Reports.Ventas.rpDocRemito(), dsSource, dsSort, GroupCopy,
+                        objReg.PrinterDoc);
                 }
             }
             catch (Exception exCmd)
@@ -712,66 +716,6 @@ namespace AppDRO
             }
         }
         #endregion
-
-        //public override void PrintDoc()
-        //{
-        //    EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
-        //    try
-        //    {
-        //        if (obj.ShipID != 0 & obj.Copies > 0)
-        //        {
-        //            BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
-        //            List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0, 0,
-        //                DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
-        //            var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
-        //                ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
-        //                ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
-        //            Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
-        //            foreach (EdlDRO.rpPackage oEnt in SortedList0)
-        //            {
-        //                dt0.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
-        //                    oEnt.ShipDate,
-        //                    oEnt.DPersonName,
-        //                    oEnt.CarrierName,
-        //                    oEnt.CarrierZoneName,
-        //                    oEnt.PackCode,
-        //                    oEnt.UpdDate,
-        //                    oEnt.AgentName,
-        //                    oEnt.EntityName,
-        //                    oEnt.ProvCode,
-        //                    oEnt.CityName,
-        //                    oEnt.PostalCode,
-        //                    oEnt.Address,
-        //                    oEnt.ShipPriority,
-        //                    oEnt.ColdTypeName,
-        //                    Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
-        //                    Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolumes),
-        //                    Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
-        //                    oEnt.ReEntry,
-        //                    oEnt.Boxes,
-        //                    oEnt.ServiceTypeName,
-        //                    oEnt.ShipPriority,
-        //                    oEnt.ServiceCode,
-        //                    oEnt.DocsCount,
-        //                    oEnt.Docs);
-        //            }
-        //            PrintReport(new Reports.Logistica.rpDispatchs(), dt0, obj.PrinterDoc, obj.Copies);
-        //        }
-        //        if (obj.Package.Boxes > 0)
-        //        {
-        //            Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
-        //            for (int i = 0; i < obj.Package.Boxes; i++)
-        //            {
-        //                string zplcommand = pkg.CreateZplCommand(obj.Package, i + 1);
-        //                pkg.SendDataByPrinterName(zplcommand, obj.PrinterLab);
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Wpf256.CustomControls.TaskDialog.ShowException("ERROR EN EL PROCESO DE IMPRESION", ex);
-        //    }
-        //}
 
         public override void Debug()
         {

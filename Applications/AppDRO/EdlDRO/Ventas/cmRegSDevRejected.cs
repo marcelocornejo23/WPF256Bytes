@@ -902,7 +902,7 @@ namespace EdlDRO.Ventas
             if (QtyDev > 0) DevRejecteds.Add(new dgDevRejected
             {
                 DocTip = "RD",
-                DocLet = "X",
+                DocLet = "R",
                 StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,

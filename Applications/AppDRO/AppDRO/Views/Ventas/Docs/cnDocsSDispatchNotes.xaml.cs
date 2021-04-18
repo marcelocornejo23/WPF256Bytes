@@ -178,8 +178,10 @@ namespace AppDRO
                 #region DataTables
                 foreach (EdlDRO.enDocRemito item in Comprobantes)
                 {
+                    string copies = "";
                     dtParent.AdddtComprobanteRow(
                         item.DocID,
+                        copies,
                         item.EmpresaRazonSocial,
                         item.EmpresaNombreFantasia,
                         item.EmpresaDomicilio,

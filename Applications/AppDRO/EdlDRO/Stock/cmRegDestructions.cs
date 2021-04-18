@@ -943,7 +943,7 @@ namespace EdlDRO
             if (QtyDev > 0) Destructions.Add(new dgDestruction
             {
                 DocTip = "RD",
-                DocLet = "X",
+                DocLet = "R",
                 StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
@@ -958,7 +958,7 @@ namespace EdlDRO
             if (QtyVto > 0) Destructions.Add(new dgDestruction
             {
                 DocTip = "RD",
-                DocLet = "X",
+                DocLet = "R",
                 StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
@@ -973,7 +973,7 @@ namespace EdlDRO
             if (QtyPro > 0) Destructions.Add(new dgDestruction
             {
                 DocTip = "RD",
-                DocLet = "X",
+                DocLet = "R",
                 StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,

@@ -957,7 +957,7 @@ namespace EdlDRO.Compras
             if (QtyDev > 0) Devolutions.Add(new dgDevolution
             {
                 DocTip = "RD",
-                DocLet = "X",
+                DocLet = "R",
                 StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
@@ -972,7 +972,7 @@ namespace EdlDRO.Compras
             if (QtyVto > 0) Devolutions.Add(new dgDevolution
             {
                 DocTip = "RD",
-                DocLet = "X",
+                DocLet = "R",
                 StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
@@ -987,7 +987,7 @@ namespace EdlDRO.Compras
             if (QtyPro > 0) Devolutions.Add(new dgDevolution
             {
                 DocTip = "RD",
-                DocLet = "X",
+                DocLet = "R",
                 StockID = StockID,
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
