@@ -23,13 +23,16 @@ namespace Wpf256
         #region SendDataByPrinterName
         public void SendDataByPrinterName(string zpl, string printer)
         {
-            try
+            if (System.Configuration.ConfigurationManager.AppSettings["ZPLPrinter"] == "true")
             {
-                RawPrinterHelper.SendStringToPrinter(printer, zpl);
-            }
-            catch (Exception ex)
-            {
-                throw ex;
+                try
+                {
+                    RawPrinterHelper.SendStringToPrinter(printer, zpl);
+                }
+                catch (Exception ex)
+                {
+                    throw ex;
+                }
             }
         }
         #endregion

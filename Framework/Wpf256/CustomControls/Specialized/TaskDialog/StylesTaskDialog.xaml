@@ -175,7 +175,7 @@
                         </StackPanel>
 
                         <StackPanel x:Name="stkPassword" Grid.Row="1">
-                            <ui:ucValidateUser IsWinLogon="False"/>
+                            <ui:ucValidateUser IsWinLogon="False" x:Name="valUser"/>
                         </StackPanel>
 
                         <!-- Button Border -->
@@ -233,6 +233,12 @@
                             <Setter Property="Visibility" TargetName="stkPassword" Value="Visible"/>
                             <Setter Property="Visibility" TargetName="buttonBorder" Value="Collapsed"/>
                             <Setter Property="Visibility" TargetName="footerBorder" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="HasCancel" Value="false">
+                            <Setter Property="IsWinCancel" TargetName="valUser" Value="False"/>
+                        </Trigger>
+                        <Trigger Property="HasCancel" Value="true">
+                            <Setter Property="IsWinCancel" TargetName="valUser" Value="True"/>
                         </Trigger>
                         <Trigger Property="HasHeader" Value="false">
                             <Setter Property="Visibility" TargetName="headerPresenter" Value="Collapsed"/>

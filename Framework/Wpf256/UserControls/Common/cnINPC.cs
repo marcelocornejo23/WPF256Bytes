@@ -1348,7 +1348,7 @@ namespace Wpf256
                     Copies = "ORIGINAL";
                 }
                 int MaxCopies = 7;
-                Copies = BaseHelper.GetDocCopiesString(Copies);
+                Copies = Edl256.Helper.GetDocCopiesString(Copies);
                 oDT = dsSource.Tables[0];
                 this.DocNum = DocNum;
                 if (oDT.Rows.Count != 0)

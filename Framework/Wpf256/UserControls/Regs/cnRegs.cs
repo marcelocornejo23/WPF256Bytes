@@ -152,6 +152,7 @@ namespace Wpf256
                     PrintDoc();
                     if (InitAfterProcess)
                     {
+                        EndProcess();
                         ucr.Init();
                         Init();
                     }
@@ -253,6 +254,10 @@ namespace Wpf256
         public virtual void PrintDoc() { }
         #endregion
 
+        #region EndProcess
+        public virtual void EndProcess() { }
+        #endregion
+
         #region PrintReport
         public CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         public void PrintReport(ReportClass rc, DataTable dt, string PrnTrayName, int PrnCopies)
@@ -289,7 +294,7 @@ namespace Wpf256
                     {
                         int DocID = Convert.ToInt32(dsSource.Tables[0].Rows[r]["DocID"].ToString());
                         string copies = dsSource.Tables[0].Rows[r]["Copies"].ToString();
-                        string Copies = BaseHelper.GetDocCopiesString(copies);
+                        string Copies = Edl256.Helper.GetDocCopiesString(copies);
                         int MaxCopies = 7;
                         bool FirstRow = true;
                         for (int i = 1; i <= MaxCopies; i++)

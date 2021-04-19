@@ -387,13 +387,13 @@ namespace AppDRO
                     }
                 }
                 pgbEnd();
-                if(InitAfterProcess)
-                {
-                    Dispatcher.Invoke(() =>
-                    {
-                        EndProcess();
-                    });
-                }
+                //if(InitAfterProcess)
+                //{
+                //    Dispatcher.Invoke(() =>
+                //    {
+                //        EndProcess();
+                //    });
+                //}
             }
             catch (Exception exCmd)
             {
@@ -404,7 +404,8 @@ namespace AppDRO
         #endregion
 
         #region EndProcess
-        private void EndProcess()
+        //private void EndProcess()
+        public override void EndProcess()
         {
             bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
             if (chw != null)

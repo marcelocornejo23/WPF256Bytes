@@ -32,7 +32,7 @@ namespace Wpf256.CustomControls
             int defCopies = BaseHelper.ConvertToInt32(DefCopies);
             int difCopies = BaseHelper.ConvertToInt32(DifCopies);
             int posCopies = BaseHelper.ConvertToInt32(PosCopies);
-            string[] CopList = BaseHelper.GetDocCopiesNames(maxCopies, difCopies, posCopies);
+            string[] CopList = Edl256.Helper.GetDocCopiesNames(maxCopies, difCopies, posCopies);
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
             {
@@ -43,7 +43,7 @@ namespace Wpf256.CustomControls
                     List<string> stringList = CopList[0].Split('/').ToList();
                     foreach (string str in stringList)
                     {
-                        int i = BaseHelper.GetDocCopiesNumber(str);
+                        int i = Edl256.Helper.GetDocCopiesNumber(str);
                         bool active = (i != difCopies & i != posCopies) ? true : false;
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -101,7 +101,7 @@ namespace Wpf256.CustomControls
         #region UpdList
         public void UpdList(int maxCopies, int defCopies, int difCopies, int posCopies)
         {
-            string[] CopList = BaseHelper.GetDocCopiesNames(maxCopies, difCopies, posCopies);
+            string[] CopList = Edl256.Helper.GetDocCopiesNames(maxCopies, difCopies, posCopies);
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
             {
@@ -109,7 +109,7 @@ namespace Wpf256.CustomControls
                 List<string> stringList = CopList[0].Split('/').ToList();
                 foreach (string str in stringList)
                 {
-                    int i = BaseHelper.GetDocCopiesNumber(str);
+                    int i = Edl256.Helper.GetDocCopiesNumber(str);
                     bool active = (i != difCopies & i != posCopies) ? true : false;
                     _oItems.Add(new Edl256.edComboBox()
                     {

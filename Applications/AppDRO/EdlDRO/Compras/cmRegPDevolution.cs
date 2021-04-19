@@ -953,6 +953,8 @@ namespace EdlDRO.Compras
                         break;
                 }
             }
+            string[] CopList = Edl256.Helper.GetDocCopiesNames(RemCopies, RemCopDif, 0);
+            string Copies = CopList[1].ToString();
             Devolutions.Clear();
             if (QtyDev > 0) Devolutions.Add(new dgDevolution
             {
@@ -962,6 +964,7 @@ namespace EdlDRO.Compras
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
+                Copies = Copies,
                 DocID = 1,
                 Description = "DEVOLUCION GENERAL",
                 EventTypeID = EventTypeIDDev,
@@ -977,6 +980,7 @@ namespace EdlDRO.Compras
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
+                Copies = Copies,
                 DocID = 2,
                 Description = "DEVOLUCION POR VENCIMIENTO",
                 EventTypeID = EventTypeIDVto,
@@ -992,6 +996,7 @@ namespace EdlDRO.Compras
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
+                Copies = Copies,
                 DocID = 3,
                 Description = "DEVOLUCION POR PROHIBICION",
                 EventTypeID = EventTypeIDPro,

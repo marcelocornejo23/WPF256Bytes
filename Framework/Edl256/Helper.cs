@@ -576,6 +576,91 @@ namespace Edl256
             return RetVal;
         }
         #endregion
+
+        #region DocCopies
+        public static string[] GetDocCopiesNames(int maxCopies, int difCopies, int posCopies)
+        {
+            string[] RetVal = new string[2];
+            RetVal[0] = "";
+            RetVal[1] = "";
+            string ejemplar = "";
+            for (int i = 1; i <= maxCopies; i++)
+            {
+                switch (i)
+                {
+                    case 1:
+                        ejemplar = "ORIGINAL";
+                        break;
+                    case 2:
+                        ejemplar = "DUPLICADO";
+                        break;
+                    case 3:
+                        ejemplar = "TRIPLICADO";
+                        break;
+                    case 4:
+                        ejemplar = "CUADRUPLICADO";
+                        break;
+                    case 5:
+                        ejemplar = "QUINTUPLICADO";
+                        break;
+                    case 6:
+                        ejemplar = "SEXTUPLICADO";
+                        break;
+                    case 7:
+                        ejemplar = "SEPTUPLICADO";
+                        break;
+                }
+                RetVal[0] += ejemplar + "/";
+                if (i != difCopies & i != posCopies)
+                {
+                    RetVal[1] += ejemplar + "/";
+                }
+            }
+            if (RetVal[0] != "") RetVal[0] = RetVal[0].Substring(0, RetVal[0].Length - 1);
+            if (RetVal[1] != "") RetVal[1] = RetVal[1].Substring(0, RetVal[1].Length - 1);
+            return RetVal;
+        }
+        public static int GetDocCopiesNumber(string Ejemplar)
+        {
+            int RetVal = 0;
+            switch (Ejemplar)
+            {
+                case "ORIGINAL":
+                    RetVal = 1;
+                    break;
+                case "DUPLICADO":
+                    RetVal = 2;
+                    break;
+                case "TRIPLICADO":
+                    RetVal = 3;
+                    break;
+                case "CUADRUPLICADO":
+                    RetVal = 4;
+                    break;
+                case "QUINTUPLICADO":
+                    RetVal = 5;
+                    break;
+                case "SEXTUPLICADO":
+                    RetVal = 6;
+                    break;
+                case "SEPTUPLICADO":
+                    RetVal = 7;
+                    break;
+            }
+            return RetVal;
+        }
+        public static string GetDocCopiesString(string Copies)
+        {
+            string RetVal = "";
+            List<string> stringList = Copies.Split('/').ToList();
+            foreach (string str in stringList)
+            {
+                int i = GetDocCopiesNumber(str);
+                RetVal += i.ToString();
+            }
+            return RetVal;
+        }
+        #endregion
     }
 
     public class InpcHelper

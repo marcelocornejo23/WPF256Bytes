@@ -526,24 +526,33 @@ namespace Wpf256.CustomControls
         #endregion
 
         #region Static ShowPassword Method
-        public static void ShowPassword(cnChildForm ucParent, string content)
+        public static bool ShowPassword(cnChildForm ucParent, string content)
         {
-            ShowPassword(ucParent, null, content, null);
+            return ShowPassword(ucParent, null, content, null, false);
         }
-        public static void ShowPassword(cnChildForm ucParent, string header, string content)
+        public static bool ShowPassword(cnChildForm ucParent, string content, bool hascancel)
         {
-            ShowPassword(ucParent, header, content, null);
+            return ShowPassword(ucParent, null, content, null, hascancel);
         }
-        public static void ShowPassword(cnChildForm ucParent, Exception exception)
+        public static bool ShowPassword(cnChildForm ucParent, string header, string content)
         {
-            ShowPassword(ucParent, exception.Message, exception.Source, exception.StackTrace);
+            return ShowPassword(ucParent, header, content, null, false);
         }
-        public static void ShowPassword(cnChildForm ucParent, string header, string content, string detail)
+        public static bool ShowPassword(cnChildForm ucParent, string header, string content, bool hascancel)
+        {
+            return ShowPassword(ucParent, header, content, null, hascancel);
+        }
+        public static bool ShowPassword(cnChildForm ucParent, Exception exception)
+        {
+            return ShowPassword(ucParent, exception.Message, exception.Source, exception.StackTrace, false);
+        }
+        public static bool ShowPassword(cnChildForm ucParent, string header, string content, string detail, bool hascancel)
         {
             TaskDialog td = new TaskDialog
             {
                 MaxWidth = 340,
                 HasPassword = true,
+                HasCancel = hascancel,
                 TaskDialogButton = TaskDialogButton.Ok,
                 DefaultResult = TaskDialogResult.None,
                 HeaderIcon = TaskDialogIcon.Key,
@@ -575,6 +584,7 @@ namespace Wpf256.CustomControls
             window.ParentWindow = Application.Current.MainWindow;
             window.Title = System.Configuration.ConfigurationManager.AppSettings["appname"];
             window.ShowDialog();
+            return (bool)window.DialogResult;
         }
         #endregion
 
@@ -941,6 +951,22 @@ namespace Wpf256.CustomControls
         {
             get { return (bool)GetValue(HasPasswordProperty); }
             set { SetValue(HasPasswordProperty, value); }
+        }
+
+        #endregion
+
+        #region HasCancel
+
+        /// <summary>
+        /// HasCancel Dependency Property
+        /// </summary>
+        public static readonly DependencyProperty HasCancelProperty =
+            DependencyProperty.Register("HasCancel", typeof(bool), typeof(TaskDialog),
+                new FrameworkPropertyMetadata(true));
+        public bool HasCancel
+        {
+            get { return (bool)GetValue(HasCancelProperty); }
+            set { SetValue(HasCancelProperty, value); }
         }
 
         #endregion

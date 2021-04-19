@@ -633,7 +633,7 @@ namespace AppERP
                 objNC.FacTypeID = 1;
                 objNC.Concepto = 1;
                 objNC.StdID = "";
-                string[] CopList = BaseHelper.GetDocCopiesNames(_NCParameters.MaxCopies, _NCParameters.DifCopies, _NCParameters.PosCopies);
+                string[] CopList = Edl256.Helper.GetDocCopiesNames(_NCParameters.MaxCopies, _NCParameters.DifCopies, _NCParameters.PosCopies);
                 objNC.PrnDocCopie = CopList[1].ToString();
                 NCGetDocNum(objNC, objNC.IvaID);
                 objNC.IvaTaxID = _NCParameters.IvaTaxIDSal;

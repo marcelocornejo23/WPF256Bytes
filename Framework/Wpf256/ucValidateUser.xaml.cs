@@ -25,6 +25,13 @@ namespace Wpf256
             get { return (bool)base.GetValue(IsWinLogonProperty); }
             set { SetValue(IsWinLogonProperty, value); }
         }
+        public static DependencyProperty IsWinCancelProperty =
+            DependencyProperty.Register("IsWinCancel", typeof(bool), typeof(UserControl), new UIPropertyMetadata(false));
+        public bool IsWinCancel
+        {
+            get { return (bool)base.GetValue(IsWinCancelProperty); }
+            set { SetValue(IsWinCancelProperty, value); }
+        }
         #endregion
         public ucValidateUser()
         {
@@ -50,9 +57,11 @@ namespace Wpf256
             var txtUserName = (Wpf256.CustomControls.ccLblTextBox)FindName("username");
             if(!IsWinLogon)
             {
-                txtDomainmsg.Visibility = Visibility.Visible;
-                txtDomain.Visibility = Visibility.Collapsed;
-                btnCancel.Visibility = Visibility.Collapsed;
+                txtDomainmsg.Visibility = IsWinCancel ? Visibility.Visible : Visibility.Visible;
+                txtDomain.Visibility = IsWinCancel ? Visibility.Visible : Visibility.Collapsed;
+                btnCancel.Visibility = IsWinCancel ? Visibility.Visible : Visibility.Collapsed;
+                btnLogin.ToolTip = IsWinCancel ? "Aprobar" : "Ingresar";
+                btnCancel.ToolTip = IsWinCancel ? "Volver" : "Salir";
             }
             else
             {
@@ -138,19 +147,26 @@ namespace Wpf256
         public void ValidCancel()
         {
             var win = Window.GetWindow(this);
-            if (bcApplication._OpenForms > 0)
+            if (IsWinCancel)
             {
-                string openforms = "Existe un Formulario Abierto";
-                if (bcApplication._OpenForms > 1)
-                    openforms = "Existen " + bcApplication._OpenForms.ToString() + " Formularios Abiertos";
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(openforms, "Esta Seguro que Desea Abandonar la Aplicacion") == MessageBoxResult.Yes)
-                {
-                    win.DialogResult = false;
-                }
+                win.DialogResult = false;
             }
             else
             {
-                 win.DialogResult = false;
+                if (bcApplication._OpenForms > 0)
+                {
+                    string openforms = "Existe un Formulario Abierto";
+                    if (bcApplication._OpenForms > 1)
+                        openforms = "Existen " + bcApplication._OpenForms.ToString() + " Formularios Abiertos";
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes(openforms, "Esta Seguro que Desea Abandonar la Aplicacion") == MessageBoxResult.Yes)
+                    {
+                        win.DialogResult = false;
+                    }
+                }
+                else
+                {
+                    win.DialogResult = false;
+                }
             }
         }
         #endregion

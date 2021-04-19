@@ -532,13 +532,6 @@ namespace AppDRO
                 RetVal = oBrl.UpdWorkOrdersDev(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
-                if (InitAfterProcess)
-                {
-                    Dispatcher.Invoke(() =>
-                    {
-                        EndProcess();
-                    });
-                }
             }
             catch (Exception exCmd)
             {
@@ -549,7 +542,7 @@ namespace AppDRO
         #endregion
 
         #region EndProcess
-        private void EndProcess()
+        public override void EndProcess()
         {
             bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
             if (chw != null)

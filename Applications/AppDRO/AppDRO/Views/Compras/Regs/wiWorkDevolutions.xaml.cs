@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -20,6 +21,7 @@ namespace AppDRO
     {
         EdlDRO.Compras.cmRegPDevolution objReg;
         public Wpf256.cnRegs cnReg;
+        private string Copies = "";
         public wiWorkDevolutions()
         {
             InitializeComponent();
@@ -30,6 +32,7 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             objReg = (EdlDRO.Compras.cmRegPDevolution)DataContext;
+            objReg.Devolutions.Update(x => x.Copies = Copies);
             PrinterDoc.UpdList(PrinterDoc.cboParameter);
             PrinterLab.UpdList(PrinterLab.cboParameter);
         }
@@ -47,7 +50,10 @@ namespace AppDRO
         {
             if (objReg.Package.PackID == 0)
             {
-                Wpf256.CustomControls.TaskDialog.ShowWarning("NO PUEDE FINALIZAR ESTE PROCESO", "DEBE GENERAR PRIMERO LA ETIQUETA DE DESPACHO");
+                if (Wpf256.CustomControls.TaskDialog.ShowPassword(cnReg, "DEBE GENERAR LA ETIQUETA DE DESPACHO", "INGRESE SU PASSWORD PARA CANCELAR EL PROCESO", true))
+                {
+                    this.Close();
+                }
             }
             else
             {
@@ -64,24 +70,26 @@ namespace AppDRO
         {
             try
             {
-                 
-                objReg.SetPackage();
-                BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
-                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objReg.Package.CarrierID, objReg.Package.ShipTypeID,
-                    objReg.Package.ColdType, objReg.Package.Urgent, Wpf256.bcApplication._UserLog);
-                objReg.Package.ServiceTypeID = oCod.ServiceTypeID;
-                objReg.Package.ServiceTypeName = oCod.Name;
-                objReg.Package.ServiceCode = oCod.ServiceCode;
-                objReg.Package.PackID = oBrl.UpdPackages(objReg.Package, Wpf256.bcApplication._UserLog);
-                //if (objReg.Package.Boxes > 0)
-                //{
-                //    Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
-                //    for (int i = 0; i < objReg.Package.Boxes; i++)
-                //    {
-                //        string zplcommand = pkg.CreateZplCommand(objReg.Package, i + 1);
-                //        pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
-                //    }
-                //}
+                if (objReg.Package.PackID == 0)
+                {
+                    objReg.SetPackage();
+                    BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                    EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objReg.Package.CarrierID, objReg.Package.ShipTypeID,
+                        objReg.Package.ColdType, objReg.Package.Urgent, Wpf256.bcApplication._UserLog);
+                    objReg.Package.ServiceTypeID = oCod.ServiceTypeID;
+                    objReg.Package.ServiceTypeName = oCod.Name;
+                    objReg.Package.ServiceCode = oCod.ServiceCode;
+                    objReg.Package.PackID = oBrl.UpdPackages(objReg.Package, Wpf256.bcApplication._UserLog);
+                }
+                if (objReg.Package.Boxes > 0)
+                {
+                    Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
+                    for (int i = 0; i < objReg.Package.Boxes; i++)
+                    {
+                        string zplcommand = pkg.CreateZplCommand(objReg.Package, i + 1);
+                        pkg.SendDataByPrinterName(zplcommand, objReg.PrinterLab);
+                    }
+                }
             }
             catch (Exception exCmd)
             {
@@ -93,7 +101,45 @@ namespace AppDRO
         #region btnPrint_Click
         private void btnPrint_Click(object sender, RoutedEventArgs e)
         {
-            cnReg.PrintDoc();
+            string Copies = "";
+            foreach (EdlDRO.Compras.dgDevolution item in objReg.Devolutions.Where(x => !String.IsNullOrWhiteSpace(x.Copies)))
+            {
+                Copies = item.Copies;
+                break;
+            }
+            if (string.IsNullOrEmpty(Copies))
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("IMPRESION CANCELADA", "NO SE SELECCIONO NINGUN COMPROBANTE");
+            }
+            else
+                cnReg.PrintDoc();
+        }
+        #endregion
+
+        #region dtgWorkDocs_MouseDoubleClick
+        private void dtgWorkDocs_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                if (columnHeader.Content.ToString() == "COPIAS")
+                {
+                    if (String.IsNullOrEmpty(Copies))
+                    {
+                        string[] CopList = Edl256.Helper.GetDocCopiesNames(objReg.RemCopies, objReg.RemCopDif, 0);
+                        Copies = CopList[1].ToString();
+                    }
+                    else Copies = "";
+                    objReg.Devolutions.Update(x => x.Copies = Copies);
+                }
+            }
         }
         #endregion
     }
