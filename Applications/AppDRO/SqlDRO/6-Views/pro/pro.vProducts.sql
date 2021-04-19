@@ -5,12 +5,14 @@ As
 		DrugName=isnull(c.name,''),
 		DosageName=isnull(d.name,''),
 		DosageUnit=case when isnull(d.singular,'')='' then isnull(d.name,'') else d.singular end,
-		MUnitName=isnull(e.name,'')
+		MUnitName=isnull(e.name,''),
+		CTempName=isnull(g.Name,'')
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 		Left Outer Join [alf].[DosageForms] d On a.DosageID=d.DosageID
 		Left Outer Join [alf].[UnitsOfMeasurement] e On a.MUnitID=e.MUnitID
+		Left Outer Join [pro].[ConservationTemps] g On a.CTempID=g.CTempID
 GO
 
 Create Or Alter View [pro].[vProductsInf]

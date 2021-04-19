@@ -57,10 +57,15 @@ namespace BrlDRO
                     oItem.LabelCode = dr["LabelCode"].ToString().Trim();
                     oItem.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oItem.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oItem.LaboratoryID= Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oItem.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oItem.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oItem.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oItem.CTempName = dr["CTempName"].ToString().Trim();
                     oItem.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oItem.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oItem.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oItem.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
                     oItem.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.DevOrders.Add(oItem);
                 }

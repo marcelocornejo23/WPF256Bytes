@@ -31,6 +31,8 @@ namespace EdlDRO.Compras
         public int ProductID;
         public string ProductName;
         public string Detail;
+        public int LaboratoryID;
+        public string LaboratoryName;
         public string BarCode;
         public int BatchID;
         public string BatchName;
@@ -44,6 +46,9 @@ namespace EdlDRO.Compras
         public int CTempID;
         public string CTempName;
         public string CTempNote;
+        public int CTypeID;
+        public int HTypeID;
+        public int STypeID;
         public int QtyOrd;
         public int QtyDes;
         public int EventTypeID;
@@ -636,6 +641,10 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Temp
+        public string LaboratoryName;
+        public int CTypeID;
+        public int HTypeID;
+        public int STypeID;
         private int _ctempid;
         private string _ctempname;
         private string _ctempnote;
@@ -1019,10 +1028,24 @@ namespace EdlDRO.Compras
                     StockID = y.First().StockID,
                     PackID = y.First().PackID,
                     ProductID = y.First().ProductID,
+                    ProductName=y.First().ProductName,
+                    Detail=y.First().Detail,
+                    LaboratoryName=y.First().LaboratoryName,
                     BatchID = y.First().BatchID,
+                    Batch=y.First().BatchName,
+                    VtoDate=y.First().VtoDate,
+                    SerieLength=y.First().SerieLength,
+                    UnitItem=y.First().UnitItem,
                     SerialID = y.First().SerialID,
+                    LabelPack=y.First().LabelPack,
+                    BarCode=y.First().BarCode,
+                    TraceCode=y.First().TraceCode,
+                    LabelCode=y.First().LabelCode,
                     OrdID = y.First().DocID,
                     SNTInf = y.First().SNTInf,
+                    CTempID=y.First().CTempID,
+                    CTempName=y.First().CTempName,
+                    CTempNote=y.First().CTempNote,
                     Quantity = y.Sum(z => z.QtyOrd)
                 }).ToList();
             DevolutionDetails.AddRange(oCol);
@@ -1077,6 +1100,9 @@ namespace EdlDRO.Compras
                     TraceCode = y.First().TraceCode,
                     SerieLength = y.First().SerieLength,
                     UnitItem = y.First().UnitItem,
+                    CTypeID= y.First().CTypeID,
+                    STypeID=y.First().STypeID,
+                    HTypeID=y.First().HTypeID,
                     QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
         }

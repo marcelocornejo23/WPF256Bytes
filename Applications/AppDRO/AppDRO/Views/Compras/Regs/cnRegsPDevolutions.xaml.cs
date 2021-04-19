@@ -692,7 +692,6 @@ namespace AppDRO
                     #endregion
                     bool GroupCopy = true;
                     objReg.Copies = 1;
-                    objReg.PrinterDoc = "PDFCreator";
                     DataSet dsSource = new DataSet();
                     dsSource.Tables.Add(dtParent);
                     dsSource.Tables.Add(dtProducts);

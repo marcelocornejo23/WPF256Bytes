@@ -10,6 +10,11 @@ Begin
 		Select a.DocID,a.OrdID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack='',a.ProductID,ProductName=isnull(c.Name,''),
 			Detail=isnull(c.detail,''),BarCode=isnull(c.BarCode,''),
+			LaboratoryID=isnull(c.LaboratoryID,0),LaboratoryName=isnull(c.LaboratoryName,''),
+			CTempID=isnull(c.CTempID,0),CTempName=isnull(c.CTempName,''),CTempNote=isnull(c.CTempNote,''),
+			HTypeID=isnull(c.HTypeID,0),
+			CTypeID=isnull(c.CTypeID,0),
+			STypeID=isnull(c.STypeID,0),
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
 			a.SerialID,a.CostID,
 			TraceCode='',LabelCode='',SerieLength=0,
@@ -17,13 +22,18 @@ Begin
 			TransNum=0
 			From [pur].[DevolutionsDetail] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
-			Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
+			Left Outer Join [pro].[vProducts] c On a.ProductID=c.ProductID
 			Left Outer Join [pro].[Batchs] d On a.BatchID=d.BatchID
 			Where a.DocID=@DocID and a.PackID=0 and a.SerialID=0
 		Union
 		Select a.DocID,a.OrdID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack='',
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
+			LaboratoryID=isnull(c.LaboratoryID,0),LaboratoryName=isnull(c.LaboratoryName,''),
+			CTempID=isnull(c.CTempID,0),CTempName=isnull(c.CTempName,''),CTempNote=isnull(c.CTempNote,''),
+			HTypeID=isnull(c.HTypeID,0),
+			CTypeID=isnull(c.CTypeID,0),
+			STypeID=isnull(c.STypeID,0),
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,a.CostID,
 			c.TraceCode,c.LabelCode,c.SerieLength,
@@ -39,6 +49,11 @@ Begin
 		Select a.DocID,a.OrdID,a.Item,a.WarehID,WarehName=isnull(b.Name,''),
 			a.PackID,LabelPack=c.LabelCode,
 			a.ProductID,c.ProductName,c.Detail,c.BarCode,
+			LaboratoryID=isnull(c.LaboratoryID,0),LaboratoryName=isnull(c.LaboratoryName,''),
+			CTempID=isnull(c.CTempID,0),CTempName=isnull(c.CTempName,''),CTempNote=isnull(c.CTempNote,''),
+			HTypeID=isnull(c.HTypeID,0),
+			CTypeID=isnull(c.CTypeID,0),
+			STypeID=isnull(c.STypeID,0),
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
 			a.SerialID,a.CostID,
 			TraceCode='',LabelCode='',SerieLength=0,

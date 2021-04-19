@@ -28,10 +28,19 @@ Select a.SerialID,a.SerieLength,a.UnitItem,a.ProductID,
 	a.Active,a.Enabled,NumeroSerial=case 
 		when substring(tracecode,1,3)='414' then 
 			substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) 
-		else SUBSTRING(TraceCode,19,20) end		
+		else SUBSTRING(TraceCode,19,20) end,
+	LaboratoryID=isnull(b.LaboratoryID,0),LaboratoryName=isnull(f.Name,''),
+	CTempID=isnull(b.CTempID,0),CTempName=isnull(g.Name,''),
+	CTempNote=isnull(b.CTempNote,''),
+	HTypeID=isnull(b.HTypeID,0),
+	CTypeID=isnull(b.CTypeID,0),
+	STypeID=isnull(b.STypeID,0)	
 	From [pro].[ProdSerials] a
 	Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 	Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
+	Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
+	Left Outer Join [pro].[ConservationTemps] g On b.CTempID=g.CTempID
 GO
+
 
 

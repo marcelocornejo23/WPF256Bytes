@@ -7,14 +7,20 @@ As
 		a.StockID,a.DOrdTypeID,DOrdTypeName=isnull(d.Name,''),
 		b.WarehID,b.PackID,LabelPack=isnull(e.LabelCode,''),
 		b.ProductID,ProductName=isnull(f.Name,''),
-		Detail=isnull(f.Detail,''),BarCode=isnull(f.BarCode,''),
+		Detail=isnull(f.Detail,''),
+		BarCode=isnull(f.BarCode,''),
 		b.BatchID,BatchName=isnull(g.Batch,''),g.VtoDate,
 		b.SerialID,TraceCode=isnull(h.TraceCode,''),
 		SerieLength=isnull(h.SerieLength,0),
 		UnitItem=isnull(h.UnitItem,0),
 		LabelCode=isnull(h.LabelCode,''),
-		SNTInf=isnull(h.SNTInf,0),f.CTempID,
+		SNTInf=isnull(h.SNTInf,0),
+		LaboratoryID=isnull(f.LaboratoryID,0),LaboratoryName=isnull(k.Name,''),
+		CTempID=isnull(f.CTempID,0),
 		CTempName=ISNULL(i.Name,''),CTempNote=isnull(f.CTempNote,''),
+		HTypeID=isnull(f.HTypeID,0),
+		CTypeID=isnull(f.CTypeID,0),
+		STypeID=isnull(f.STypeID,0),
 		QtyOrd=b.QtyDev-b.QtyDes
 	From [pur].[DevOrders] a
 	Left Outer Join [pur].[DevOrdersDetail] b On a.DocID=b.DocID
@@ -26,6 +32,10 @@ As
 	Left Outer Join [pro].[ProdSerials] h On b.SerialID=h.SerialID
 	Left Outer Join [pro].[ConservationTemps] i On f.CTempID=i.CTempID
 	Left Outer Join [gen].[StdCauses] j On a.DocCauseID=j.StdCauseID
+	Left Outer Join [alf].[Laboratories] k On f.LaboratoryID=k.LaboratoryID
+	Left Outer Join [pro].[SaleTypes] l On f.HTypeID=l.HTypeID
+	Left Outer Join [alf].[ControlTypes] m On f.CTypeID=m.CTypeID
+	Left Outer Join [alf].[SaleTypes] n On f.STypeID=n.STypeID
 	Where a.StdID='' and b.QtyDev>b.QtyDes
 GO
 

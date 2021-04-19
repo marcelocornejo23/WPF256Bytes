@@ -1151,6 +1151,7 @@ namespace EdlDRO
         private string _productname;
         private string _detail;
         private int _htypeid;
+        private string _htypename;
         private string _troquel;
         private string _barcode;
         private string _gtin;
@@ -1167,6 +1168,7 @@ namespace EdlDRO
         private string _ctempname;
         private string _ctempnote;
         private int _ctypeid;
+        private int _stypeid;
         private int _units;
         #endregion
 
@@ -1375,6 +1377,11 @@ namespace EdlDRO
         {
             get { return _ctempnote; }
             set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
+        }
+        public int STypeID
+        {
+            get { return _stypeid; }
+            set { _stypeid = value; RaisePropertyChanged("STypeID"); }
         }
         public int CTypeID
         {
@@ -2127,7 +2134,6 @@ namespace EdlDRO
         private string _munitname;
         private int _pdrugid;
         private string _ctypename;
-        private int _stypeid;
         private string _stypename;
         private int _utypeid;
         private string _utypename;
@@ -2241,17 +2247,6 @@ namespace EdlDRO
         {
             get { return _ctypename; }
             set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
-        }
-        public int STypeID
-        {
-            get { return _stypeid; }
-            set
-            {
-                _stypeid = value;
-                RaisePropertyChanged("STypeID");
-                RaisePropertyChanged("PscLet");
-                RaisePropertyChanged("EstLet");
-            }
         }
         public string STypeName
         {
