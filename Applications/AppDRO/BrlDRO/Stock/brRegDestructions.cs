@@ -11,7 +11,7 @@ namespace BrlDRO
     public class brRegDestructions
     {
         #region GetWorkOrdersDes
-        public void GetWorkOrdersDev(EdlDRO.cmRegDestruction oEntity,
+        public void GetWorkOrdersDes(EdlDRO.cmRegDestruction oEntity,
             string WorkNum, int StockID, string UserLog)
         {
             int DocID = 0;
@@ -81,8 +81,8 @@ namespace BrlDRO
         }
         #endregion
 
-        #region UpdWorkOrdersDev
-        public int UpdWorkOrdersDev(EdlDRO.cmRegDestruction oEntity, string UserLog)
+        #region UpdWorkOrdersDes
+        public int UpdWorkOrdersDes(EdlDRO.cmRegDestruction oEntity, string UserLog)
         {
             int RetVal = 0;
             DalDRO.daRegDestructions oDal = new DalDRO.daRegDestructions();

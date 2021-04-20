@@ -462,6 +462,15 @@
     <Compile Include="Views\Stock\cnProductSto.xaml.cs">
       <DependentUpon>cnProductSto.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Stock\Regs\cnRegsDestructions.xaml.cs">
+      <DependentUpon>cnRegsDestructions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Stock\Regs\cnWorkDestructions.xaml.cs">
+      <DependentUpon>cnWorkDestructions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Stock\Regs\wiWorkDestructions.xaml.cs">
+      <DependentUpon>wiWorkDestructions.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Trazabilidad\Crud\cnCrudAnmatMedicamentos.xaml.cs">
       <DependentUpon>cnCrudAnmatMedicamentos.xaml</DependentUpon>
     </Compile>
@@ -1054,6 +1063,18 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Stock\cnProductSto.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Regs\cnRegsDestructions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Regs\cnWorkDestructions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Regs\wiWorkDestructions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

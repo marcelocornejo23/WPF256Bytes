@@ -94,7 +94,7 @@
                     cntIsRequired="True" cntIsReadOnly="False"
                     cntMargin="225,0,0,0" Key="Prioridad:"  
                     Style="{DynamicResource genPriorityStyle}"/>
-                <dro:ccCboCarriers Grid.Row="2" x:Name="CarrierID" 
+                <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
                     Key="Transporte:" cntTabOrder="1" lblWidth="80"
                     valBinding="true" valWidth="270" 
                     cntIsRequired="true" cntMargin="-25,0,0,0" 

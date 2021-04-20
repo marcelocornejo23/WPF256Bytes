@@ -217,7 +217,7 @@ namespace AppDRO
                     oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.SupplierID, objReg.StockID, Wpf256.bcApplication._UserLog);
                     if (objReg.DevOrders.Count == 0)
                     {
-                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");
+                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DEVOLUCION");
                         WorkNum.Focus();
                     }
                     else
@@ -695,8 +695,8 @@ namespace AppDRO
                     DataSet dsSource = new DataSet();
                     dsSource.Tables.Add(dtParent);
                     dsSource.Tables.Add(dtProducts);
-                    string ReporteRemito = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
-                    Type type = Type.GetType(ReporteRemito);
+                    string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
+                    Type type = Type.GetType(Reporte);
                     ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
                     PrintReport(new Reports.Ventas.rpDocRemito(), dsSource, dsSort, GroupCopy,
                         objReg.PrinterDoc);

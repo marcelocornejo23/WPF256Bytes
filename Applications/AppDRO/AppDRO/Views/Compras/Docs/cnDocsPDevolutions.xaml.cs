@@ -58,29 +58,29 @@ namespace AppDRO
         #endregion
 
         #region GetEntity
-        public override void GetEntity(Edl256.cmBaseINPC oEntity)
-        {
-            SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
-            EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-            objDoc.Entity = oSupplier;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            {
-                ParEntity(oSupplier);
-            }
-        }
+        //public override void GetEntity(Edl256.cmBaseINPC oEntity)
+        //{
+        //    SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
+        //    EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
+        //    objDoc.Entity = oSupplier;
+        //    if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+        //    {
+        //        ParEntity(oSupplier);
+        //    }
+        //}
         #endregion
 
         #region ParEntity
-        private void ParEntity(EdlERP.cmSupplier oEntity)
-        {
-            if (oEntity.Name != null)
-            {
-                objDoc.SupplierID = oEntity.SupplierID;
-                objDoc.SupplierName = oEntity.Name;
-                objDoc.CityName = oEntity.CityName;
-            }
-            AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
-        }
+        //private void ParEntity(EdlERP.cmSupplier oEntity)
+        //{
+        //    if (oEntity.Name != null)
+        //    {
+        //        objDoc.SupplierID = oEntity.SupplierID;
+        //        objDoc.SupplierName = oEntity.Name;
+        //        objDoc.CityName = oEntity.CityName;
+        //    }
+        //    AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
+        //}
         #endregion
 
         #region AgentID
@@ -116,14 +116,14 @@ namespace AppDRO
         #region dtgDetail_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgLossesDetail objDet = (EdlDRO.dgLossesDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            EdlDRO.Compras.dgDevolutionDetail objDet = (EdlDRO.Compras.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             objDet.StockID = objDoc.StockID;
             objDet.Quantity = objDet.UnitItem;
         }
 
         private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgLossesDetail objDet = (EdlDRO.dgLossesDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            EdlDRO.Compras.dgDevolutionDetail objDet = (EdlDRO.Compras.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             if (objDet.BatchID == 0)
             {
                 objDet.WarehID = 0;
@@ -133,7 +133,7 @@ namespace AppDRO
         }
         private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgLossesDetail objDet = (EdlDRO.dgLossesDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+            EdlDRO.Compras.dgDevolutionDetail objDet = (EdlDRO.Compras.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             if (objDet.WarehID == 0)
             {
                 objDet.Quantity = 0;
@@ -152,16 +152,16 @@ namespace AppDRO
         #region dtgDetail_DataGridColumnEdit
         private void dtgDetail_DataGridColumnEdit(object sender, RoutedEventArgs e)
         {
-            EdlDRO.dgLossesDetail objDet;
+            EdlDRO.Compras.dgDevolutionDetail objDet;
             Edl256.edComboBox cbo = dtgDetail.cboEntity;
             if (cbo != null)
-                objDet = new EdlDRO.dgLossesDetail() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
+                objDet = new EdlDRO.Compras.dgDevolutionDetail() { ProductID = (int)cbo.IdInt, SerialID = cbo.ValInt1, PackID = cbo.ValInt0 };
             else
-                objDet = (EdlDRO.dgLossesDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
+                objDet = (EdlDRO.Compras.dgDevolutionDetail)dtgDetail.Items[dtgDetail.SelectedIndex];
             SetDataGridColumnEdit(objDet);
         }
 
-        private void SetDataGridColumnEdit(EdlDRO.dgLossesDetail objDet)
+        private void SetDataGridColumnEdit(EdlDRO.Compras.dgDevolutionDetail objDet)
         {
             dtgDetail.Columns[4].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
             dtgDetail.Columns[6].IsReadOnly = objDet.PackID != 0 || objDet.SerialID != 0 || objDet.ProductID == 0 ? true : false;
@@ -173,16 +173,6 @@ namespace AppDRO
             cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
             cell = Wpf256.DataGridHelper.GetCell(dtgDetail, row, 7);
             cell.IsTabStop = objDet.PackID != 0 || objDet.SerialID != 0 ? false : true;
-        }
-        #endregion
-
-        #region AfterAddItem
-        public override void AfterAddItem()
-        {
-            if (_AddRetVal.Length >= 12)
-            {
-                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
-            }
         }
         #endregion
 
