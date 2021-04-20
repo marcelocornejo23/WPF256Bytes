@@ -111,7 +111,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
                     lblWidth="0" cntMargin="260,0,0,0" 
-                    cntIsEnabled="False"
+                    cntIsEnabled="False" valBinding="True"
                     Style="{DynamicResource genDocPacStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
@@ -133,16 +133,16 @@
                     cntTabOrder="1" valBinding="True" 
                     cntMargin="130,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>
-                <erp:ccCboDocLet Grid.Row="1" x:Name="RemLet" 
+                <erp:ccCboDocLet Grid.Row="1" x:Name="DocLet" 
                     cntTabOrder="6" valBinding="True"
                     Key="Remito:" cntIsEnabled="False"
                     cntMargin="-5,0,0,0" lblWidth="60"  
                     Style="{DynamicResource genDocLetStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="RemPto" 
+                <cc:ccLblTextBox Grid.Row="1" x:Name="DocPto" 
                     cntTabOrder="7" valBinding="True"
                     cntMargin="135,0,0,0"
                     Style="{DynamicResource genDocPtoStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="RemNum" 
+                <cc:ccLblTextBox Grid.Row="1" x:Name="DocNum" 
                     cntTabOrder="8" valBinding="True"
                     cntMargin="180,0,0,0" cntKeyQuery="Remito"
                     cntIsGridQuery="True"    

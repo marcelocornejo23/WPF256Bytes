@@ -1151,7 +1151,6 @@ namespace EdlDRO
         private string _productname;
         private string _detail;
         private int _htypeid;
-        private string _htypename;
         private string _troquel;
         private string _barcode;
         private string _gtin;

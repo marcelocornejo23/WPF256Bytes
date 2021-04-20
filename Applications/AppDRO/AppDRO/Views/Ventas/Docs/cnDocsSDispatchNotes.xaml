@@ -141,7 +141,7 @@
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
                     lblWidth="0" cntMargin="285,0,0,0" 
-                    cntIsEnabled="False"
+                    cntIsEnabled="False" valBinding="True"
                     Style="{DynamicResource genDocPacStyle}"/>
             </Grid>
             <Grid Grid.Column="2">

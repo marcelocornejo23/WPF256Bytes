@@ -1,7 +1,8 @@
 ﻿Create Or Alter View [sto].[vDestructions]
 As
 	Select a.DocID,a.DocTyp,a.StockID,a.DocDate,
-		a.EventTypeID,a.WorkID,a.DisID,a.StdID,
+		a.EventTypeID,EventTypeName=isnull(z.Name,''),
+		a.WorkID,a.DisID,a.StdID,
 		a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.Note,a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
 		b.SupplierID,b.AgentID,
@@ -34,6 +35,7 @@ As
 		Left Outer Join [sto].[DispatchNotes] r On a.DisID=r.DocID
 		Left Outer Join [log].[Carriers] x On b.CarrierID=x.CarrierID
 		Left Outer Join [log].[Shipments] y On b.ShipID=y.ShipID
+		Left Outer Join [snt].[EventTypes] z On a.EventTypeID=z.EventTypeID
 GO
 
 Create Or Alter View [sto].[vDocDestructions]

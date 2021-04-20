@@ -28,6 +28,7 @@ namespace EdlDRO.Compras
         private int _workid;
         private int _disid;
         private int _eventtypeid;
+        private string _eventtypename;
         private int _warehid;
         private DateTime _docdate;
 
@@ -46,7 +47,11 @@ namespace EdlDRO.Compras
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
-
+        public string EventTypeName
+        {
+            get { return _eventtypename; }
+            set { _eventtypename = value; RaisePropertyChanged("EventTypeName"); }
+        }
         public int WarehID
         {
             get { return _warehid; }
@@ -212,18 +217,18 @@ namespace EdlDRO.Compras
 
         #region DispatchCarrier
         private int _shiptypeid;
-        private bool _signdispatchnotes;
-        private bool _deliverypayment;
         private int _priority;
-        private bool _notdispatch;
         private int _coldtype;
-        private bool _largevolumes;
-        private bool _fixcarrier;
         private int _carrierid;
         private string _carriername;
         private int _packid;
         private int _shipid;
         private DateTime _shipdate;
+        private bool? _signdispatchnotes;
+        private bool? _deliverypayment;
+        private bool? _notdispatch;
+        private bool? _largevolumes;
+        private bool? _fixcarrier;
         public int ShipTypeID
         {
             get { return _shiptypeid; }
@@ -234,40 +239,15 @@ namespace EdlDRO.Compras
                 RaisePropertyChanged("PackCode");
             }
         }
-        public bool SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNote"); }
-        }
-        public bool DeliveryPayment
-        {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
-        }
         public int Priority
         {
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
-        public bool NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
         public int ColdType
         {
             get { return _coldtype; }
             set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
-        public bool LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
-        public bool FixCarrier
-        {
-            get { return _fixcarrier; }
-            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
         }
         public int CarrierID
         {
@@ -309,6 +289,31 @@ namespace EdlDRO.Compras
                         Edl256.Helper.StrZero(PackID, 9);
                 return retval;
             }
+        }
+        public bool? SignDispatchNotes
+        {
+            get { return _signdispatchnotes; }
+            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNote"); }
+        }
+        public bool? DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+        }
+        public bool? NotDispatch
+        {
+            get { return _notdispatch; }
+            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+        }
+        public bool? LargeVolumes
+        {
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
+        }
+        public bool? FixCarrier
+        {
+            get { return _fixcarrier; }
+            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
         }
         #endregion
 

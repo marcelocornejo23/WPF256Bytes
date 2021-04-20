@@ -339,8 +339,8 @@ namespace AppDRO
                 dsSource.Tables.Add(dtTributos);
                 dsSource.Tables.Add(dtProducts);
 
-                string ReporteFactura = System.Configuration.ConfigurationManager.AppSettings["ReporteFactura"];
-                Type type = Type.GetType(ReporteFactura);
+                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteFactura"];
+                Type type = Type.GetType(Reporte);
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
                 FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
                     dsSort, objDoc.PrnDocCopie, true);

@@ -28,6 +28,7 @@ namespace EdlDRO
         private int _workid;
         private int _disid;
         private int _eventtypeid;
+        private string _eventtypename;
         private DateTime _docdate;
         public int WorkID
         {
@@ -44,7 +45,11 @@ namespace EdlDRO
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
-
+        public string EventTypeName
+        {
+            get { return _eventtypename; }
+            set { _eventtypename = value; RaisePropertyChanged("EventTypeName"); }
+        }
         public DateTime DocDate
         {
             get { return _docdate; }
@@ -205,18 +210,18 @@ namespace EdlDRO
 
         #region DispatchCarrier
         private int _shiptypeid;
-        private bool? _signdispatchnotes;
-        private bool? _deliverypayment;
         private int _priority;
-        private bool? _notdispatch;
         private int _coldtype;
-        private bool? _largevolumes;
-        private bool? _fixcarrier;
         private int _carrierid;
         private string _carriername;
         private int _packid;
         private int _shipid;
         private DateTime _shipdate;
+        private bool? _signdispatchnotes;
+        private bool? _deliverypayment;
+        private bool? _notdispatch;
+        private bool? _largevolumes;
+        private bool? _fixcarrier;
         public int ShipTypeID
         {
             get { return _shiptypeid; }
@@ -227,40 +232,15 @@ namespace EdlDRO
                 RaisePropertyChanged("PackCode");
             }
         }
-        public bool? SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNote"); }
-        }
-        public bool? DeliveryPayment
-        {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
-        }
         public int Priority
         {
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
-        public bool? NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
         public int ColdType
         {
             get { return _coldtype; }
             set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
-        public bool? LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
-        public bool? FixCarrier
-        {
-            get { return _fixcarrier; }
-            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
         }
         public int CarrierID
         {
@@ -302,6 +282,65 @@ namespace EdlDRO
                         Edl256.Helper.StrZero(PackID, 9);
                 return retval;
             }
+        }
+        public bool? SignDispatchNotes
+        {
+            get { return _signdispatchnotes; }
+            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNote"); }
+        }
+        public bool? DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+        }
+        public bool? NotDispatch
+        {
+            get { return _notdispatch; }
+            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+        }
+        public bool? LargeVolumes
+        {
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
+        }
+        public bool? FixCarrier
+        {
+            get { return _fixcarrier; }
+            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
+        }
+        #endregion
+
+        #region Varios
+        private string _noteheader = "";
+        public string NoteHeader
+        {
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
+        }
+        private string _notefooter = "";
+        public string NoteFooter
+        {
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
+        }
+
+        private string _obsadicionales1 = "";
+        public string ObsAdicionales1
+        {
+            get { return _obsadicionales1; }
+            set { _obsadicionales1 = value; RaisePropertyChanged("ObsAdicionales1"); }
+        }
+        private string _obsadicionales2 = "";
+        public string ObsAdicionales2
+        {
+            get { return _obsadicionales2; }
+            set { _obsadicionales2 = value; RaisePropertyChanged("ObsAdicionales2"); }
+        }
+        private string _obsadicionales3 = "";
+        public string ObsAdicionales3
+        {
+            get { return _obsadicionales3; }
+            set { _obsadicionales3 = value; RaisePropertyChanged("ObsAdicionales3"); }
         }
         #endregion
     }
