@@ -55,6 +55,7 @@ Return
 		Amount=a.Amount
 	From [sal].[Invoices] a
 	Left Outer Join [sal].[FacTypesEnt] b On a.FacTypeID=b.FacTypeID
+		and a.FacItemID=b.FacItemID
 		and a.CustomerID=b.EntityID
 	Left Outer Join [sal].[FacAccounting] c On b.FacAccID=c.FacAccID
 	Left Outer Join [acc].[Accounts] d On c.AccDeuID=d.AccountID
@@ -136,6 +137,7 @@ Return
 		Amount=a.Amount
 	From [pur].[Invoices] a
 	Left Outer Join [pur].[FacTypesEnt] b On a.FacTypeID=b.FacTypeID
+		and a.FacItemID=b.FacItemID
 		and a.SupplierID=b.EntityID
 	Left Outer Join [pur].[FacAccounting] c On b.FacAccID=c.FacAccID
 	Left Outer Join [acc].[Accounts] d On c.AccDeuID=d.AccountID
@@ -145,18 +147,20 @@ Return
 
 	----importe compras
 	Union
-	Select a.DocID,
+	Select z.DocID,z.AccountID,z.AccountName,z.IsDebit,
+		Amount=z.Amount-isnull(sum(e.AmountTax),0)
+	From (Select a.DocID,a.Amount,
 		AccountID=d.AccountID,AccountName=d.Name,
-		IsDebit=case when a.Doc='NC' then 0 else 1 end,
-		Amount=a.Amount-isnull(sum(e.AmountTax),0)
+		IsDebit=case when a.Doc='NC' then 0 else 1 end
 	From [pur].[Invoices] a
 	Left Outer Join [pur].[FacTypesEnt] b On a.FacTypeID=b.FacTypeID
+		and a.FacItemID=b.FacItemID
 		and a.SupplierID=b.EntityID
 	Left Outer Join [pur].[FacAccounting] c On b.FacAccID=c.FacAccID
 	Left Outer Join [acc].[Accounts] d On c.AccAcrID=d.AccountID
-	Left Outer Join [acc].[TaxBook] e On a.DocID=e.DocID
-	Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
-	Group By a.DocID,a.Doc,a.Amount,d.AccountID,d.Name
+	Group By a.DocID,a.Amount,a.Doc,a.Amount,d.AccountID,d.Name) z
+	Left Outer Join [acc].[TaxBook] e On z.DocID=e.DocID
+	Group By z.DocID,z.AccountID,z.AccountName,z.IsDebit,z.Amount
 	
 	--impuestos
 	Union
