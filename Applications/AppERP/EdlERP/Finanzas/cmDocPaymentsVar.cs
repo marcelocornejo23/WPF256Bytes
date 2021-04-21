@@ -129,16 +129,23 @@ namespace EdlERP.Finanzas
                 SubDiaID = 2;
                 EntDate = DocDate;
                 EntDesc = DocTyp + DocLet + Edl256.Helper.StrZero(DocPto, 5) + Edl256.Helper.StrZero(DocNum, 8) + " " + Description;
-                if (DocTyp != "" & Amount != 0)
+                if (DocTyp != "")
                 {
-                    List<enTaxBook> oTaxBook = Expenses.GroupBy(x => new { x.AccountID, x.AccountName })
-                        .Select(y => new enTaxBook
-                        {
-                            AccountID = y.First().AccountID,
-                            AccountName = y.First().AccountName,
-                            AmountTax = y.Sum(z => z.Amount)
-                        }).ToList();
-                    SetEntry(DocTyp, 0, 0, 0, oTaxBook, ValEntry());
+                    if (Amount != 0)
+                    {
+                        List<enTaxBook> oTaxBook = Expenses.GroupBy(x => new { x.AccountID, x.AccountName })
+                            .Select(y => new enTaxBook
+                            {
+                                AccountID = y.First().AccountID,
+                                AccountName = y.First().AccountName,
+                                AmountTax = y.Sum(z => z.Amount)
+                            }).ToList();
+                        SetEntry(DocTyp, 0, 0, 0, oTaxBook, ValEntry());
+                    }
+                    else
+                    {
+                        EntriesDetail.Clear();
+                    }
                 }
             }
         }

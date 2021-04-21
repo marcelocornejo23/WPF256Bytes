@@ -322,6 +322,7 @@ namespace AppERP
             }
         }
         #endregion
+
         public override void Debug()
         {
         }
