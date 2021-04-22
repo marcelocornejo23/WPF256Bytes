@@ -95,7 +95,7 @@ namespace AppDRO
         }
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true);
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true, true);
         }
         #endregion
 
@@ -106,7 +106,7 @@ namespace AppDRO
             if (objDoc.DocID != 0)
             {
                 AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
-                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, SelItem);
                 objDoc.IvaTaxID = par.IvaTaxIDPur;
                 BrlDRO.Ventas.brDocsInvoices oBrl = new BrlDRO.Ventas.brDocsInvoices();
                 try

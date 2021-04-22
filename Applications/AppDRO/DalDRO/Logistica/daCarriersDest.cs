@@ -11,7 +11,7 @@ namespace DalDRO
     public class daCarriersDest
     {
         #region GetList
-        public DataTable GetList(int AgentID, int CityID, int CarrierID, string UserLog)
+        public DataTable GetList(int AgentID, int CityID, int CarrierID, bool NotDispatch, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -23,6 +23,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("@AgentID", SqlDbType.Int).Value = AgentID;
                 oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
                 oCmd.Parameters.Add("@CarrierID", SqlDbType.Int).Value = CarrierID;
+                oCmd.Parameters.Add("@NotDispatch", SqlDbType.Bit).Value = NotDispatch;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

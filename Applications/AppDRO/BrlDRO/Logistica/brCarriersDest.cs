@@ -10,13 +10,13 @@ namespace BrlDRO
     public class brCarriersDest
     {
         #region GetList
-        public List<EdlDRO.enCarrierDest> GetList(int AgentID, int CityID, int CarrierID, string UserLog)
+        public List<EdlDRO.enCarrierDest> GetList(int AgentID, int CityID, int CarrierID, bool NotDispatch, string UserLog)
         {
             List<EdlDRO.enCarrierDest> oEntities = new List<EdlDRO.enCarrierDest>();
             try
             {
                 DalDRO.daCarriersDest oDal = new DalDRO.daCarriersDest();
-                DataTable dt = oDal.GetList(AgentID, CityID, CarrierID, UserLog);
+                DataTable dt = oDal.GetList(AgentID, CityID, CarrierID, NotDispatch, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.enCarrierDest oEntity = new EdlDRO.enCarrierDest();
@@ -28,7 +28,6 @@ namespace BrlDRO
                     oEntity.OrdNum = Bdl256.fnHelper.ConvertToInt32(dr["OrdNum"]);
                     oEntity.DeliveryHour = Bdl256.fnHelper.ConvertToInt32(dr["DeliveryHour"]);
                     oEntity.PickupTime = dr["PickupTime"].ToString().Trim();
-
                     oEntity.DMon = Bdl256.fnHelper.ConvertToBool(dr["DMon"]);
                     oEntity.DTue = Bdl256.fnHelper.ConvertToBool(dr["DTue"]);
                     oEntity.DWed = Bdl256.fnHelper.ConvertToBool(dr["DWed"]);
@@ -44,6 +43,7 @@ namespace BrlDRO
                     oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
                     oEntity.DevOrders = Bdl256.fnHelper.ConvertToBool(dr["DevOrders"]);
                     oEntity.Documents = Bdl256.fnHelper.ConvertToBool(dr["Documents"]);
+                    oEntity.NotDispatch = oEntity.CarrierID == 999 ? (NotDispatch ? 0 : 2) : 1;
                     oEntities.Add(oEntity);
                 }
             }

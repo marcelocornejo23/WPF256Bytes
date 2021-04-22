@@ -100,7 +100,7 @@ namespace AppDRO
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true);
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true, true);
         }
         #endregion
 
@@ -110,7 +110,7 @@ namespace AppDRO
             if (objDoc.DocID != 0)
             {
                 AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
-                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, SelItem);
                 BrlDRO.Ventas.brDocsDispatchNotes oBrl = new BrlDRO.Ventas.brDocsDispatchNotes();
                 try
                 {

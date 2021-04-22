@@ -38,6 +38,7 @@ namespace EdlDRO
         public bool Fragile;
         public bool DevOrders;
         public bool Documents;
+        public int NotDispatch;
     }
     #endregion
 }

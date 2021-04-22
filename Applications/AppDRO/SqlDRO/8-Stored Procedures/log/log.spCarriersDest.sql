@@ -1,7 +1,8 @@
 ﻿Create Or Alter Procedure [log].[uspGetCarriersDest] 
 (
 	@AgentID int,@CityID int,
-	@CarrierID int,@UserLog varchar(20)
+	@CarrierID int,@NotDispatch bit,
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -39,7 +40,8 @@ Begin
 				and b.CarrierZoneID=c.CarrierZoneID
 			Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
 				and d.Name='GENERAL'
-			Where a.CarrierID=@CarrierID
+			Where a.CarrierID=@CarrierID 
+				or (a.CarrierID=999 and @NotDispatch=1)
 		Union
 		Select a.CarrierID,CarrierName=b.Name,b.Active,
 			a.CarrierZoneID,CarrierZoneName=isnull(c.name,''),

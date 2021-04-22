@@ -57,10 +57,7 @@ namespace AppDRO
             }
             else
             {
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes("DESEA FINALIZAR") == MessageBoxResult.Yes)
-                {
-                    this.Close();
-                }
+                this.Close();
             }
         }
         #endregion

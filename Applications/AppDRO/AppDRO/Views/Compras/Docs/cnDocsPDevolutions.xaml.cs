@@ -57,38 +57,12 @@ namespace AppDRO
         }
         #endregion
 
-        #region GetEntity
-        //public override void GetEntity(Edl256.cmBaseINPC oEntity)
-        //{
-        //    SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
-        //    EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-        //    objDoc.Entity = oSupplier;
-        //    if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-        //    {
-        //        ParEntity(oSupplier);
-        //    }
-        //}
-        #endregion
-
-        #region ParEntity
-        //private void ParEntity(EdlERP.cmSupplier oEntity)
-        //{
-        //    if (oEntity.Name != null)
-        //    {
-        //        objDoc.SupplierID = oEntity.SupplierID;
-        //        objDoc.SupplierName = oEntity.Name;
-        //        objDoc.CityName = oEntity.CityName;
-        //    }
-        //    AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
-        //}
-        #endregion
-
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true, SelItem);
             }
         }
         #endregion
@@ -99,7 +73,7 @@ namespace AppDRO
             if (objDoc.DocID != 0)
             {
                 AgentID.UpdList(objDoc.SupplierID, objDoc.AgentID, true, SelItem);
-                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, SelItem);
+                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, SelItem);
                 BrlDRO.Compras.brDocsDevolutions oBrl = new BrlDRO.Compras.brDocsDevolutions();
                 try
                 {

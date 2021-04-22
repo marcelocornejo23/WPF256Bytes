@@ -26,13 +26,14 @@ namespace AppDRO
         int _RemPto;
         int _RemCopies;
         int _RemCopDif;
-        private bool SelItem = true;
+        private bool SelItem = false;
         public cnRegsPDevolutions()
         {
             _oEntContext = new EdlDRO.Compras.cmRegPDevolution();
             EdlDRO.Compras.cmRegPDevolution def = new EdlDRO.Compras.cmRegPDevolution();
             Edl256.InpcHelper.ResetProperties(def);
             def.StockID = 1;
+            def.NotDispatch = true;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -137,9 +138,16 @@ namespace AppDRO
                 objReg.CityName = oSupplier.CityName;
                 objReg.ProvCode = oSupplier.ProvCode;
                 objReg.Cuit = oSupplier.Cuit;
+                AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
+                AgentID.IsEnabled = true;
             }
-            AgentID.UpdList(objReg.SupplierID, objReg.AgentID, true, SelItem);
-            AgentID.IsEnabled = true;
+            else
+            {
+                objReg.AgentID = 0;
+                objReg.CarrierID = 0;
+                AgentID.IsEnabled = false;
+                CarrierID.IsEnabled = false;
+            }
         }
         #endregion
 
@@ -155,7 +163,7 @@ namespace AppDRO
             objReg.AgentName = AgentID.oEntity.AgentName;
             objReg.AgentPostalCode = AgentID.oEntity.AgentPostalCode;
             objReg.AgentProvCode = AgentID.oEntity.AgentProvCode;
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, true, SelItem);
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, objReg.NotDispatch, true, SelItem);
             objReg.CarrierName = CarrierID.oEntity.CarrierName;
             CarrierID.IsEnabled = true;
         }
