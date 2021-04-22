@@ -8,10 +8,11 @@
              xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="DocID" 
-             cntAllowBtnDuplicate="False" cntAllowBtnState="True"
-             cntAllowBtnNew="False" cntAllowBtnEdit="False"
-             cntQueryOrder="DocDate Desc" cntAllowBtnAudit="True"
+             cntPrimaryKey="DocID"
+             cntQueryOrder="DocDate Desc" 
+             cntAllowBtnNew="False" cntAllowBtnEdit="False"           
+             cntAllowBtnState="True" cntAllowBtnReport="True"
+             cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"  
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">

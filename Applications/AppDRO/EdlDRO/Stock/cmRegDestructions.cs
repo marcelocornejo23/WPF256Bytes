@@ -31,6 +31,8 @@ namespace EdlDRO
         public int ProductID;
         public string ProductName;
         public string Detail;
+        public int LaboratoryID;
+        public string LaboratoryName;
         public string BarCode;
         public int BatchID;
         public string BatchName;
@@ -44,6 +46,9 @@ namespace EdlDRO
         public int CTempID;
         public string CTempName;
         public string CTempNote;
+        public int CTypeID;
+        public int HTypeID;
+        public int STypeID;
         public int QtyOrd;
         public int QtyDes;
         public int EventTypeID;
@@ -953,6 +958,8 @@ namespace EdlDRO
                         break;
                 }
             }
+            string[] CopList = Edl256.Helper.GetDocCopiesNames(RemCopies, RemCopDif, 0);
+            string Copies = CopList[1].ToString();
             Destructions.Clear();
             if (QtyDev > 0) Destructions.Add(new dgDestruction
             {
@@ -962,8 +969,9 @@ namespace EdlDRO
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
+                Copies = Copies,
                 DocID = 1,
-                Description = "DEVOLUCION GENERAL",
+                Description = "DESTRUCCION GENERAL",
                 EventTypeID = EventTypeIDDev,
                 ColdType = NatDev > 0 & ColDev == 0 ? 1 : (NatDev > 0 ? 3 : 2),
                 Priority = PriDev,
@@ -977,8 +985,9 @@ namespace EdlDRO
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
+                Copies = Copies,
                 DocID = 2,
-                Description = "DEVOLUCION POR VENCIMIENTO",
+                Description = "DESTRUCCION POR VENCIMIENTO",
                 EventTypeID = EventTypeIDVto,
                 ColdType = 1,
                 Priority = PriVto,
@@ -992,8 +1001,9 @@ namespace EdlDRO
                 DocPto = RemPto,
                 MaxCopies = RemCopies,
                 DifCopies = RemCopDif,
+                Copies = Copies,
                 DocID = 3,
-                Description = "DEVOLUCION POR PROHIBICION",
+                Description = "DESTRUCCION POR PROHIBICION",
                 EventTypeID = EventTypeIDPro,
                 ColdType = NatPro > 0 & ColDev == 0 ? 1 : (NatPro > 0 ? 3 : 2),
                 Priority = PriPro,

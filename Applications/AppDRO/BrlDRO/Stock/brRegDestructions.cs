@@ -31,18 +31,7 @@ namespace BrlDRO
                     oItem.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oItem.DocCauseID = Bdl256.fnHelper.ConvertToInt32(dr["DocCauseID"]);
                     oItem.DocCauseName = dr["DocCauseName"].ToString().Trim();
-                    oItem.SupplierID = Bdl256.fnHelper.ConvertToInt32(dr["SupplierID"]);
-                    oItem.SupplierName = dr["SupplierName"].ToString().Trim();
-                    oItem.CityName = dr["CityName"].ToString().Trim();
-                    oItem.Address = dr["Address"].ToString().Trim();
-                    oItem.PostalCode = dr["PostalCode"].ToString().Trim();
-                    oItem.Cuit = dr["Cuit"].ToString().Trim();
-                    oItem.IvaName = dr["IvaName"].ToString().Trim();
                     oItem.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oItem.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
-                    oItem.Recall = Bdl256.fnHelper.ConvertToBool(dr["Recall"]);
-                    oItem.DOrdTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DOrdTypeID"]);
-                    oItem.DOrdTypeName = dr["DOrdTypeName"].ToString().Trim();
                     oItem.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oItem.LabelPack = dr["LabelPack"].ToString().Trim();
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
@@ -57,10 +46,15 @@ namespace BrlDRO
                     oItem.LabelCode = dr["LabelCode"].ToString().Trim();
                     oItem.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oItem.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oItem.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oItem.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oItem.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oItem.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oItem.CTempName = dr["CTempName"].ToString().Trim();
                     oItem.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oItem.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oItem.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oItem.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
                     oItem.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.DesOrders.Add(oItem);
                 }

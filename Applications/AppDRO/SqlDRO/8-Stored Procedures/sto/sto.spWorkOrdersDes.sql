@@ -11,7 +11,11 @@ As
 		UnitItem=isnull(h.UnitItem,0),
 		LabelCode=isnull(h.LabelCode,''),
 		SNTInf=isnull(h.SNTInf,0),f.CTempID,
+		LaboratoryID=isnull(f.LaboratoryID,0),LaboratoryName=isnull(k.Name,''),
 		CTempName=ISNULL(i.Name,''),CTempNote=isnull(f.CTempNote,''),
+		HTypeID=isnull(f.HTypeID,0),
+		CTypeID=isnull(f.CTypeID,0),
+		STypeID=isnull(f.STypeID,0),
 		QtyOrd=b.QtyRet-b.QtyDes
 	From [sto].[DesOrders] a
 	Left Outer Join [sto].[DesOrdersDetail] b On a.DocID=b.DocID
@@ -22,6 +26,7 @@ As
 	Left Outer Join [pro].[ProdSerials] h On b.SerialID=h.SerialID
 	Left Outer Join [pro].[ConservationTemps] i On f.CTempID=i.CTempID
 	Left Outer Join [gen].[StdCauses] j On a.DocCauseID=j.StdCauseID
+	Left Outer Join [alf].[Laboratories] k On f.LaboratoryID=k.LaboratoryID
 	Where a.StdID='' and b.QtyRet>b.QtyDes
 GO
 

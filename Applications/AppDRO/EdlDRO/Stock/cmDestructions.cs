@@ -536,12 +536,12 @@ namespace EdlDRO
         #region ItemsList
         public override void ItemsList()
         {
-            if (Edl256.Helper.ConvertToBool(InEdition))
+            int i = 0;
+            foreach (dgDestructionDetail item in Detail.OrderBy(x => x.ProductName).ThenBy(x => x.Detail)
+                .ThenBy(x => x.VtoDate).ThenBy(x => x.Batch).ThenBy(x => x.TraceCode))
             {
-                for (int i = 0; i < Detail.Count; i++)
-                {
-                    Detail[i].Item = i + 1;
-                }
+                i++;
+                item.Item = i;
             }
         }
         #endregion

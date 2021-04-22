@@ -61,7 +61,14 @@ namespace BrlDRO
                     #endregion
 
                     #region Detail
-                    foreach (EdlDRO.dgDestructionDetail detail in item.Detail)
+                    if (item.Detail.Count > 1)
+                    {
+                        if (item.Detail[0].Item == 0)
+                        {
+                            item.ItemsList();
+                        }
+                    }
+                    foreach (EdlDRO.dgDestructionDetail detail in item.Detail.OrderBy(x => x.Item))
                     {
                         EdlDRO.enRemitoDesProd det = new EdlDRO.enRemitoDesProd()
                         {

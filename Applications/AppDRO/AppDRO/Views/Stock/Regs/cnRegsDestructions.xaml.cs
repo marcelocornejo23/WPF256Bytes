@@ -598,13 +598,6 @@ namespace AppDRO
                     objDoc.CarrierID = objReg.CarrierID;
                     objDoc.CarrierName = objReg.CarrierName;
                     objDoc.Detail.AddRange(objReg.DestructionDetails.Where(x => x.DocID == objDoc.DocID));
-                    if (objDoc.Detail.Count > 1)
-                    {
-                        if (objDoc.Detail[0].Item == 0)
-                        {
-                            objDoc.ItemsList();
-                        }
-                    }
                     objDocs.Add(objDoc);
                 }
                 if (string.IsNullOrEmpty(Copies))

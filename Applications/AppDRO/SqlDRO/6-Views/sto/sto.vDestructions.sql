@@ -11,6 +11,7 @@ As
 		SupplierName=isnull(c.Name,''),
 		ProvCode=isnull(d.ProvCode,''),
 		CityName=isnull(d.name,''),
+		Cuit=isnull(c.Cuit,''),
 		AgentName=isnull(e.name,''),
 		AgentAddress=isnull(e.AddressStreet,''),
 		AgentAddressNote=isnull(e.AddressNote,''),

@@ -33,9 +33,6 @@ As
 	Left Outer Join [pro].[ConservationTemps] i On f.CTempID=i.CTempID
 	Left Outer Join [gen].[StdCauses] j On a.DocCauseID=j.StdCauseID
 	Left Outer Join [alf].[Laboratories] k On f.LaboratoryID=k.LaboratoryID
-	Left Outer Join [pro].[SaleTypes] l On f.HTypeID=l.HTypeID
-	Left Outer Join [alf].[ControlTypes] m On f.CTypeID=m.CTypeID
-	Left Outer Join [alf].[SaleTypes] n On f.STypeID=n.STypeID
 	Where a.StdID='' and b.QtyDev>b.QtyDes
 GO
 

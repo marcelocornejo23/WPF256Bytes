@@ -34,6 +34,7 @@ namespace BrlDRO.Compras
                     oEntity.SupplierName = dr["SupplierName"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
                     oEntity.EventTypeName = dr["EventTypeName"].ToString().Trim();
                     oEntity.NoteHeader = oEntity.EventTypeName + " Nº: " + Edl256.Helper.StrZero(oEntity.DocID, 8);
