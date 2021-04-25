@@ -62,115 +62,6 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region rgPDevolution
-    public class rgPDevolution : EdlDRO.cmDocsStock
-    {
-        public int Priority;
-        public bool Fragile;
-        public bool LargeVolumes;
-
-        #region Fields
-        private int _supplierid;
-        private string _worknum;
-        private int _workid;
-        private int _agentid;
-        private int _carrierid;
-        private int _eventtypeid;
-        private int _coldtype;
-        private string _notedoc;
-        private int _remcopies;
-        private int _remcopdif;
-        private int _rempto;
-        private bool _notdispatch;
-        #endregion
-
-        #region Properties
-        public int SupplierID
-        {
-            get { return _supplierid; }
-            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
-        }
-        public string WorkNum
-        {
-            get { return _worknum; }
-            set { _worknum = value; RaisePropertyChanged("WorkNum"); }
-        }
-        public int WorkID
-        {
-            get { return _workid; }
-            set { _workid = value; RaisePropertyChanged("WorkID"); }
-        }
-        public int AgentID
-        {
-            get { return _agentid; }
-            set { _agentid = value; RaisePropertyChanged("AgentID"); }
-        }
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
-        }
-        public int EventTypeID
-        {
-            get { return _eventtypeid; }
-            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
-        }
-        public int ColdType
-        {
-            get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
-        public string NoteDoc
-        {
-            get { return _notedoc; }
-            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
-        }
-        public int RemCopies
-        {
-            get { return _remcopies; }
-            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
-        }
-        public int RemCopDif
-        {
-            get { return _remcopdif; }
-            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
-        }
-        public int RemPto
-        {
-            get { return _rempto; }
-            set { _rempto = value; RaisePropertyChanged("RemPto"); }
-        }
-        public bool NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
-        #endregion
-
-        #region Varios
-        public string SupplierName;
-        public string CityName;
-        public string Address;
-        public string ProvCode;
-        public string PostalCode;
-        public string Cuit;
-        public string IvaName;
-        public string AgentName;
-        public int AgentCityID;
-        public string AgentCityName;
-        public string AgentAddress;
-        public string AgentAddressNote;
-        public string AgentPostalCode;
-        public string AgentCuit;
-        public string AgentGln;
-        public string AgentProvCode;
-        public string CarrierName;
-        public int CarrierZoneID;
-        public string CarrierZoneName;
-        #endregion
-    }
-    #endregion
-
     #region dgDevolution
     public class dgDevolution : Edl256.dgRowDocPrn
     {
@@ -855,6 +746,115 @@ namespace EdlDRO.Compras
                     BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
+        #endregion
+    }
+    #endregion
+
+    #region rgPDevolution
+    public class rgPDevolution : EdlDRO.cmDocsStock
+    {
+        public int Priority;
+        public bool Fragile;
+        public bool LargeVolumes;
+
+        #region Fields
+        private int _supplierid;
+        private string _worknum;
+        private int _workid;
+        private int _agentid;
+        private int _carrierid;
+        private int _eventtypeid;
+        private int _coldtype;
+        private string _notedoc;
+        private int _remcopies;
+        private int _remcopdif;
+        private int _rempto;
+        private bool _notdispatch;
+        #endregion
+
+        #region Properties
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public string WorkNum
+        {
+            get { return _worknum; }
+            set { _worknum = value; RaisePropertyChanged("WorkNum"); }
+        }
+        public int WorkID
+        {
+            get { return _workid; }
+            set { _workid = value; RaisePropertyChanged("WorkID"); }
+        }
+        public int AgentID
+        {
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
+        }
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public int EventTypeID
+        {
+            get { return _eventtypeid; }
+            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
+        }
+        public int ColdType
+        {
+            get { return _coldtype; }
+            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+        }
+        public string NoteDoc
+        {
+            get { return _notedoc; }
+            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        public int RemCopies
+        {
+            get { return _remcopies; }
+            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
+        }
+        public int RemCopDif
+        {
+            get { return _remcopdif; }
+            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
+        }
+        public int RemPto
+        {
+            get { return _rempto; }
+            set { _rempto = value; RaisePropertyChanged("RemPto"); }
+        }
+        public bool NotDispatch
+        {
+            get { return _notdispatch; }
+            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+        }
+        #endregion
+
+        #region Varios
+        public string SupplierName;
+        public string CityName;
+        public string Address;
+        public string ProvCode;
+        public string PostalCode;
+        public string Cuit;
+        public string IvaName;
+        public string AgentName;
+        public int AgentCityID;
+        public string AgentCityName;
+        public string AgentAddress;
+        public string AgentAddressNote;
+        public string AgentPostalCode;
+        public string AgentCuit;
+        public string AgentGln;
+        public string AgentProvCode;
+        public string CarrierName;
+        public int CarrierZoneID;
+        public string CarrierZoneName;
         #endregion
     }
     #endregion

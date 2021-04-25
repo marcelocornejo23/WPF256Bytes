@@ -132,7 +132,7 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
 
-        <!--cboParameter="REMITOSVAR" cntIsRequired="true"-->
+
         <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterDoc" 
             Key="Remitos:" 
              valBinding="True"

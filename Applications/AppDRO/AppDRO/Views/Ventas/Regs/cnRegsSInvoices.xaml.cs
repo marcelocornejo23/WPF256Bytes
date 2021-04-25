@@ -404,7 +404,6 @@ namespace AppDRO
         #endregion
 
         #region EndProcess
-        //private void EndProcess()
         public override void EndProcess()
         {
             bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);

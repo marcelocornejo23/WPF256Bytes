@@ -317,7 +317,7 @@ namespace EdlDRO.Compras
         }
         #endregion
 
-        #region Varios
+        #region Observaciones
         private string _noteheader = "";
         public string NoteHeader
         {

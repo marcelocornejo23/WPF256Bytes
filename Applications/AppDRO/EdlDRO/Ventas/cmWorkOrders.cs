@@ -6,317 +6,6 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
-    #region enWorkOrder
-    public class enWorkOrder : EdlDRO.cmDocsStock
-    {
-        public int WorkID
-        {
-            get { return _workid; }
-            set
-            {
-                _workid = value;
-                RaisePropertyChanged("WorkID");
-                WorkIDChanged();
-            }
-        }
-        public virtual void WorkIDChanged() { }
-
-        private string _worknum;
-        private int _workid;
-        private int _invtypeid;
-        private int _factypeid;
-        private int _doctypeid;
-        private int _customerid;
-        private int _agentid;
-        private int _pretype;
-        private int _priority;
-        private int _coldtype;
-        private int _shiptypeid;
-        private bool _fragile;
-        private bool _signdispatchnotes;
-        private bool _deliverypayment;
-        private bool _notdispatch;
-        private bool _largevolumes;
-        private int _carrierid;
-        private int _packid;
-        private string _preuser;
-        private DateTime _predate;
-        private string _notedoc;
-        private int _remcopies;
-        private int _remcopdif;
-        private int _invcopies;
-        private int _invcopdif;
-        private int _rempto;
-        private int _invpto;
-        private string _invlet;
-
-        #region Properties
-        public string WorkNum
-        {
-            get { return _worknum; }
-            set { _worknum = value; RaisePropertyChanged("WorkNum"); }
-        }
-        public int InvTypeID
-        {
-            get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
-        }
-        public int FacTypeID
-        {
-            get { return _factypeid; }
-            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
-        }
-        public int CustomerID
-        {
-            get { return _customerid; }
-            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
-        }
-        public int AgentID
-        {
-            get { return _agentid; }
-            set { _agentid = value; RaisePropertyChanged("AgentID"); }
-        }
-        public int Priority
-        {
-            get { return _priority; }
-            set { _priority = value; RaisePropertyChanged("Priority"); }
-        }
-        public int PreType
-        {
-            get { return _pretype; }
-            set { _pretype = value; RaisePropertyChanged("PreType"); }
-        }
-        public int ColdType
-        {
-            get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
-        public int ShipTypeID
-        {
-            get { return _shiptypeid; }
-            set { _shiptypeid = value; RaisePropertyChanged("ShipTypeID"); }
-        }
-
-        public bool Fragile
-        {
-            get { return _fragile; }
-            set { _fragile = value; RaisePropertyChanged("Fragile"); }
-        }
-        public bool SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
-        }
-        public bool DeliveryPayment
-        {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
-        }
-        public bool NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
-        public bool LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
-        }
-        public int PackID
-        {
-            get { return _packid; }
-            set { _packid = value; RaisePropertyChanged("PackID"); }
-        }
-        public string PreUser
-        {
-            get { return _preuser; }
-            set { _preuser = value; RaisePropertyChanged("PreUser"); }
-        }
-        public DateTime PreDate
-        {
-            get { return _predate; }
-            set { _predate = value; RaisePropertyChanged("PreDate"); }
-        }
-        public string NoteDoc
-        {
-            get { return _notedoc; }
-            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
-        }
-        public int DocTypeID
-        {
-            get { return _doctypeid; }
-            set
-            {
-                _doctypeid = value;
-                RaisePropertyChanged("DocTypeID");
-                RaisePropertyChanged("RemPrn");
-                RaisePropertyChanged("RemOrd");
-                RaisePropertyChanged("InvPrn");
-                RaisePropertyChanged("InvOrd");
-                RaisePropertyChanged("InvRem");
-            }
-        }
-        public bool RemPrn  // imprime remito
-        {
-            get
-            {
-                bool RetVal = false;
-                if (DocTypeID > 2)
-                    RetVal = true;
-                return RetVal;
-            }
-        }
-        public bool RemOrd  // imprime un remito por cada pedido
-        {
-            get
-            {
-                bool RetVal = false;
-                if (DocTypeID == 3 || DocTypeID == 4 || DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 9)
-                    RetVal = true;
-                return RetVal;
-            }
-        }
-        public bool InvPrn  // imprime factura
-        {
-            get
-            {
-                bool RetVal = false;
-                if (DocTypeID == 1 || DocTypeID == 2 || DocTypeID == 4 || DocTypeID == 6 || DocTypeID == 8)
-                    RetVal = true;
-                return RetVal;
-            }
-        }
-        public bool InvOrd  // imprime una factura por cada pedido
-        {
-            get
-            {
-                bool RetVal = false;
-                if (DocTypeID == 1)
-                    RetVal = true;
-                return RetVal;
-            }
-        }
-        public bool InvRem  // imprime una factura por cada remito
-        {
-            get
-            {
-                bool RetVal = false;
-                if (DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 7 || DocTypeID == 8)
-                    RetVal = true;
-                return RetVal;
-            }
-        }
-        public int RemCopies
-        {
-            get { return _remcopies; }
-            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
-        }
-        public int RemCopDif
-        {
-            get { return _remcopdif; }
-            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
-        }
-        public int InvCopies
-        {
-            get { return _invcopies; }
-            set { _invcopies = value; RaisePropertyChanged("InvCopies"); }
-        }
-        public int InvCopDif
-        {
-            get { return _invcopdif; }
-            set { _invcopdif = value; RaisePropertyChanged("InvCopDif"); }
-        }
-        public int RemPto
-        {
-            get { return _rempto; }
-            set { _rempto = value; RaisePropertyChanged("RemPto"); }
-        }
-        public int InvPto
-        {
-            get { return _invpto; }
-            set { _invpto = value; RaisePropertyChanged("InvPto"); }
-        }
-        public string InvLet
-        {
-            get { return _invlet; }
-            set { _invlet = value; RaisePropertyChanged("InvLet"); }
-        }
-        #endregion
-
-        public string InvTypeName;
-        public string FacTypeName;
-
-        public string CustomerName;
-        public string CityName;
-        public string Address;
-        public string PostalCode;
-        public string Cuit;
-        public string IvaName;
-
-        public string AgentName;
-        public string AgentCityName;
-        public string AgentAddress;
-        public string AgentPostalCode;
-        public string AgentCuit;
-        public string AgentGln;
-
-        public string CarrierName;
-    }
-    #endregion
-
-    #region cmWorkOrder
-    public class cmWorkOrder : enWorkOrder
-    {
-        #region Orders
-        public Edl256.FullObservableCollection<cmDocOrder> Orders = new Edl256.FullObservableCollection<cmDocOrder>();
-        public cmWorkOrder()
-        {
-            Orders.CollectionChanged += Orders_CollectionChanged;
-        }
-        private void Orders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-        {
-            RaisePropertyChanged("SumQtyOrd");
-            RaisePropertyChanged("QtyRem");
-            RaisePropertyChanged("QtyInv");
-        }
-        public int SumQtyOrd
-        {
-            get { return Orders.Select(x => x.SumQtyOrd).Sum(); }
-        }
-        public int QtyRem
-        {
-            get
-            {
-                int RetVal = 0;
-                if (RemPrn)
-                    RetVal = RemOrd ? Orders.Count : 1;
-                return RetVal;
-            }
-        }
-        public int QtyInv
-        {
-            get
-            {
-                int RetVal = 0;
-                if (InvPrn)
-                {
-                    if (QtyRem == 0)
-                        RetVal = InvOrd ? Orders.Count : 1;
-                    else
-                        RetVal = InvRem ? QtyRem : 1;
-                }
-                return RetVal;
-            }
-        }
-        #endregion
-    }
-    #endregion
-
     #region dgWorkOrder
     public class dgWorkOrder : Edl256.dgRow
     {
@@ -703,8 +392,383 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
+    #region dgFacType
+    public class dgFacType : Edl256.dgRow
+    {
+        private int _factypeid;
+        private string _description;
+        private string _notedoc;
+        private int _qtyrem;
+        private int _qtyinv;
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
+        }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
+        public string NoteDoc
+        {
+            get { return _notedoc; }
+            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        public int QtyRem
+        {
+            get { return _qtyrem; }
+            set { _qtyrem = value; RaisePropertyChanged("QtyRem"); }
+        }
+        public int QtyInv
+        {
+            get { return _qtyinv; }
+            set { _qtyinv = value; RaisePropertyChanged("QtyInv"); }
+        }
+    }
+    #endregion
+
+    #region dgWorkDoc
+    public class dgWorkDoc : Edl256.dgRowDocPrn
+    {
+        private int _factypeid;
+        private string _description;
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
+        }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
+    }
+    #endregion
+
+    #region rgWorkOrder
+    public class rgWorkOrder : EdlDRO.cmDocsStock
+    {
+        #region WorkID
+        public int WorkID
+        {
+            get { return _workid; }
+            set
+            {
+                _workid = value;
+                RaisePropertyChanged("WorkID");
+                WorkIDChanged();
+            }
+        }
+        public virtual void WorkIDChanged() { }
+
+        private string _worknum;
+        private int _workid;
+        public string WorkNum
+        {
+            get { return _worknum; }
+            set { _worknum = value; RaisePropertyChanged("WorkNum"); }
+        }
+        #endregion
+
+        #region Fields
+        private int _invtypeid;
+        private int _factypeid;
+        private int _doctypeid;
+        private int _customerid;
+        private int _agentid;
+        private int _pretype;
+        private int _priority;
+        private int _coldtype;
+        private int _shiptypeid;
+        private bool _fragile;
+        private bool _signdispatchnotes;
+        private bool _deliverypayment;
+        private bool _notdispatch;
+        private bool _largevolumes;
+        private int _carrierid;
+        private int _packid;
+        private string _preuser;
+        private DateTime _predate;
+        private string _notedoc;
+        private int _remcopies;
+        private int _remcopdif;
+        private int _invcopies;
+        private int _invcopdif;
+        private int _rempto;
+        private int _invpto;
+        private string _invlet;
+        #endregion
+
+        #region Properties
+        public int InvTypeID
+        {
+            get { return _invtypeid; }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+        }
+        public int FacTypeID
+        {
+            get { return _factypeid; }
+            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
+        }
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public int AgentID
+        {
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
+        }
+        public int Priority
+        {
+            get { return _priority; }
+            set { _priority = value; RaisePropertyChanged("Priority"); }
+        }
+        public int PreType
+        {
+            get { return _pretype; }
+            set { _pretype = value; RaisePropertyChanged("PreType"); }
+        }
+        public int ColdType
+        {
+            get { return _coldtype; }
+            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+        }
+        public int ShipTypeID
+        {
+            get { return _shiptypeid; }
+            set { _shiptypeid = value; RaisePropertyChanged("ShipTypeID"); }
+        }
+
+        public bool Fragile
+        {
+            get { return _fragile; }
+            set { _fragile = value; RaisePropertyChanged("Fragile"); }
+        }
+        public bool SignDispatchNotes
+        {
+            get { return _signdispatchnotes; }
+            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
+        }
+        public bool DeliveryPayment
+        {
+            get { return _deliverypayment; }
+            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+        }
+        public bool NotDispatch
+        {
+            get { return _notdispatch; }
+            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
+        }
+        public bool LargeVolumes
+        {
+            get { return _largevolumes; }
+            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
+        }
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public string PreUser
+        {
+            get { return _preuser; }
+            set { _preuser = value; RaisePropertyChanged("PreUser"); }
+        }
+        public DateTime PreDate
+        {
+            get { return _predate; }
+            set { _predate = value; RaisePropertyChanged("PreDate"); }
+        }
+        public string NoteDoc
+        {
+            get { return _notedoc; }
+            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
+        }
+        public int DocTypeID
+        {
+            get { return _doctypeid; }
+            set
+            {
+                _doctypeid = value;
+                RaisePropertyChanged("DocTypeID");
+                RaisePropertyChanged("RemPrn");
+                RaisePropertyChanged("RemOrd");
+                RaisePropertyChanged("InvPrn");
+                RaisePropertyChanged("InvOrd");
+                RaisePropertyChanged("InvRem");
+            }
+        }
+        public bool RemPrn  // imprime remito
+        {
+            get
+            {
+                bool RetVal = false;
+                if (DocTypeID > 2)
+                    RetVal = true;
+                return RetVal;
+            }
+        }
+        public bool RemOrd  // imprime un remito por cada pedido
+        {
+            get
+            {
+                bool RetVal = false;
+                if (DocTypeID == 3 || DocTypeID == 4 || DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 9)
+                    RetVal = true;
+                return RetVal;
+            }
+        }
+        public bool InvPrn  // imprime factura
+        {
+            get
+            {
+                bool RetVal = false;
+                if (DocTypeID == 1 || DocTypeID == 2 || DocTypeID == 4 || DocTypeID == 6 || DocTypeID == 8)
+                    RetVal = true;
+                return RetVal;
+            }
+        }
+        public bool InvOrd  // imprime una factura por cada pedido
+        {
+            get
+            {
+                bool RetVal = false;
+                if (DocTypeID == 1)
+                    RetVal = true;
+                return RetVal;
+            }
+        }
+        public bool InvRem  // imprime una factura por cada remito
+        {
+            get
+            {
+                bool RetVal = false;
+                if (DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 7 || DocTypeID == 8)
+                    RetVal = true;
+                return RetVal;
+            }
+        }
+        public int RemCopies
+        {
+            get { return _remcopies; }
+            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
+        }
+        public int RemCopDif
+        {
+            get { return _remcopdif; }
+            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
+        }
+        public int InvCopies
+        {
+            get { return _invcopies; }
+            set { _invcopies = value; RaisePropertyChanged("InvCopies"); }
+        }
+        public int InvCopDif
+        {
+            get { return _invcopdif; }
+            set { _invcopdif = value; RaisePropertyChanged("InvCopDif"); }
+        }
+        public int RemPto
+        {
+            get { return _rempto; }
+            set { _rempto = value; RaisePropertyChanged("RemPto"); }
+        }
+        public int InvPto
+        {
+            get { return _invpto; }
+            set { _invpto = value; RaisePropertyChanged("InvPto"); }
+        }
+        public string InvLet
+        {
+            get { return _invlet; }
+            set { _invlet = value; RaisePropertyChanged("InvLet"); }
+        }
+        #endregion
+
+        #region Varios
+        public string InvTypeName;
+        public string FacTypeName;
+        public string CustomerName;
+        public string CityName;
+        public string Address;
+        public string ProvCode;
+        public string PostalCode;
+        public string Cuit;
+        public string IvaName;
+        public string AgentName;
+        public int AgentCityID;
+        public string AgentCityName;
+        public string AgentAddress;
+        public string AgentAddressNote;
+        public string AgentPostalCode;
+        public string AgentCuit;
+        public string AgentGln;
+        public string AgentProvCode;
+        public string CarrierName;
+        public int CarrierZoneID;
+        public string CarrierZoneName;
+        #endregion
+    }
+    #endregion
+
+    #region cmWorkOrder
+    public class cmWorkOrder : rgWorkOrder
+    {
+        #region Orders
+        public Edl256.FullObservableCollection<cmDocOrder> Orders = new Edl256.FullObservableCollection<cmDocOrder>();
+        public cmWorkOrder()
+        {
+            Orders.CollectionChanged += Orders_CollectionChanged;
+        }
+        private void Orders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyOrd");
+            RaisePropertyChanged("QtyRem");
+            RaisePropertyChanged("QtyInv");
+        }
+        public int SumQtyOrd
+        {
+            get { return Orders.Select(x => x.SumQtyOrd).Sum(); }
+        }
+        public int QtyRem
+        {
+            get
+            {
+                int RetVal = 0;
+                if (RemPrn)
+                    RetVal = RemOrd ? Orders.Count : 1;
+                return RetVal;
+            }
+        }
+        public int QtyInv
+        {
+            get
+            {
+                int RetVal = 0;
+                if (InvPrn)
+                {
+                    if (QtyRem == 0)
+                        RetVal = InvOrd ? Orders.Count : 1;
+                    else
+                        RetVal = InvRem ? QtyRem : 1;
+                }
+                return RetVal;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
     #region cmRegWorkOrder
-    public class cmRegWorkOrder : enWorkOrder
+    public class cmRegWorkOrder : rgWorkOrder
     {
         public Edl256.FullObservableCollection<cmWorkOrder> WorkOrders = new Edl256.FullObservableCollection<cmWorkOrder>();
         public Edl256.FullObservableCollection<dgWorkOrderProduct> Products = new Edl256.FullObservableCollection<dgWorkOrderProduct>();
@@ -724,12 +788,36 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgWorkDoc> dgWorkDocs = new Edl256.FullObservableCollection<dgWorkDoc>();
         public Edl256.FullObservableCollection<dgBoxLabel> dgBoxLabel = new Edl256.FullObservableCollection<dgBoxLabel>();
 
+        public rgPackage Package = new rgPackage();
+
+        #region Printers
+        private string _printerrem;
+        public string PrinterRem
+        {
+            get { return _printerrem; }
+            set { _printerrem = value; RaisePropertyChanged("PrinterRem"); }
+        }
+        private string _printerinv;
+        public string PrinterInv
+        {
+            get { return _printerinv; }
+            set { _printerinv = value; RaisePropertyChanged("PrinterInv"); }
+        }
+
+        private string _printerlab;
+        public string PrinterLab
+        {
+            get { return _printerlab; }
+            set { _printerlab = value; RaisePropertyChanged("PrinterLab"); }
+        }
+
         private int _boxes;
         public int Boxes
         {
             get { return _boxes; }
             set { _boxes = value; RaisePropertyChanged("Boxes"); }
         }
+        #endregion
 
         public cmRegWorkOrder()
         {
@@ -815,6 +903,10 @@ namespace EdlDRO.Ventas
                 }).ToList());
             int alternationindex = 0;
             int index = 0;
+            string[] RCopList = Edl256.Helper.GetDocCopiesNames(RemCopies, RemCopDif, 0);
+            string RCopies = RCopList[1].ToString();
+            string[] ICopList = Edl256.Helper.GetDocCopiesNames(InvCopies, InvCopDif, 0);
+            string ICopies = ICopList[1].ToString();
             dgWorkDocs.Clear();
             for (int i = 0; i < dgFacTypes.Count; i++)
             {
@@ -829,6 +921,7 @@ namespace EdlDRO.Ventas
                     obj.DocPto = RemPto;
                     obj.MaxCopies = RemCopies;
                     obj.DifCopies = RemCopDif;
+                    obj.Copies = RCopies;
                     obj.AlternationIndex = alternationindex;
                     dgWorkDocs.Add(obj);
                 }
@@ -841,6 +934,7 @@ namespace EdlDRO.Ventas
                     obj.DocTip = "FC";
                     obj.DocLet = InvLet;
                     obj.DocPto = InvPto;
+                    obj.Copies = ICopies;
                     obj.MaxCopies = InvCopies;
                     obj.DifCopies = InvCopDif;
                     obj.AlternationIndex = alternationindex;
@@ -850,6 +944,35 @@ namespace EdlDRO.Ventas
             }
             RaisePropertyChanged("SubQtyRem");
             RaisePropertyChanged("SubQtyInv");
+        }
+        #endregion
+
+        #region SetPackage
+        public void SetPackage()
+        {
+            Package.Boxes = Boxes;
+            Package.EntityName = CustomerName;
+            Package.ShipTypeID = ShipTypeID;
+
+            Package.CarrierID = CarrierID;
+            Package.CarrierName = CarrierName;
+            Package.CarrierZoneID = CarrierZoneID;
+            Package.CarrierZoneName = CarrierZoneName;
+
+            Package.Priority = Priority;
+            Package.ColdType = ColdType;
+            Package.LargeVolumes = LargeVolumes;
+            Package.NotDispatch = NotDispatch;
+            Package.Note = Note;
+
+            Package.AgentID = AgentID;
+            Package.AgentName = AgentName;
+            Package.Address = AgentAddress;
+            Package.AddressNote = AgentAddressNote;
+            Package.CityID = AgentCityID;
+            Package.CityName = AgentCityName;
+            Package.PostalCode = AgentPostalCode;
+            Package.ProvCode = AgentProvCode;
         }
         #endregion
 
@@ -1065,60 +1188,6 @@ namespace EdlDRO.Ventas
             }
         }
         #endregion
-    }
-    #endregion
-
-    #region dgFacType
-    public class dgFacType : Edl256.dgRow
-    {
-        private int _factypeid;
-        private string _description;
-        private string _notedoc;
-        private int _qtyrem;
-        private int _qtyinv;
-        public int FacTypeID
-        {
-            get { return _factypeid; }
-            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
-        }
-        public string Description
-        {
-            get { return _description; }
-            set { _description = value; RaisePropertyChanged("Description"); }
-        }
-        public string NoteDoc
-        {
-            get { return _notedoc; }
-            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
-        }
-        public int QtyRem
-        {
-            get { return _qtyrem; }
-            set { _qtyrem = value; RaisePropertyChanged("QtyRem"); }
-        }
-        public int QtyInv
-        {
-            get { return _qtyinv; }
-            set { _qtyinv = value; RaisePropertyChanged("QtyInv"); }
-        }
-    }
-    #endregion
-
-    #region dgWorkDoc
-    public class dgWorkDoc : Edl256.dgRowDocPrn
-    {
-        private int _factypeid;
-        private string _description;
-        public int FacTypeID
-        {
-            get { return _factypeid; }
-            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
-        }
-        public string Description
-        {
-            get { return _description; }
-            set { _description = value; RaisePropertyChanged("Description"); }
-        }
     }
     #endregion
 }
