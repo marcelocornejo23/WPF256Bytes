@@ -11,50 +11,18 @@ using System.Windows.Controls;
 
 namespace AppERP
 {
-    public class ccCboTransfTypes : Wpf256.CustomControls.ccLblComboBox
-    {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
-        {
-            BrlERP.brTransfTypes oBrl = new BrlERP.brTransfTypes();
-            try
-            {
-                List<EdlERP.enTransfType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
-                {
-                    foreach (EdlERP.enTransfType oEntity in oEntities.OrderBy(x => x.Name))
-                    {
-                        val._oItems.Add(new Edl256.edComboBox()
-                        {
-                            IdInt = oEntity.TTypeID,
-                            Name = oEntity.Name.ToString(),
-                        });
-                    }
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
-            }
-        }
-        #endregion
-    }
-
     public class dgCboTransPTypes : Wpf256.CustomControls.dgComboBox
     {
         #region GetList
         public override void GetList()
         {
-            BrlERP.brTransfTypes oBrl = new BrlERP.brTransfTypes();
+            BrlERP.brTransfTypesDoc oBrl = new BrlERP.brTransfTypesDoc();
             try
             {
-                List<EdlERP.enTransfType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)ucParent.DataContext;
+                string DocTyp = obj.DocTyp;
+                List<EdlERP.enTransfType> oEntities = oBrl.GetList(DocTyp, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.OrdNum).ThenBy(x => x.Name).ToList();
                 foreach (EdlERP.enTransfType oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
@@ -89,11 +57,13 @@ namespace AppERP
         #region GetList
         public override void GetList()
         {
-            BrlERP.brTransfTypes oBrl = new BrlERP.brTransfTypes();
+            BrlERP.brTransfTypesDoc oBrl = new BrlERP.brTransfTypesDoc();
             try
             {
-                List<EdlERP.enTransfType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.OrdNum).ThenBy(x=>x.Name).ToList();
+                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)ucParent.DataContext;
+                string DocTyp = obj.DocTyp;
+                List<EdlERP.enTransfType> oEntities = oBrl.GetList(DocTyp, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.OrdNum).ThenBy(x => x.Name).ToList();
                 foreach (EdlERP.enTransfType oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

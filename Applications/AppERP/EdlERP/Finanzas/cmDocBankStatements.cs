@@ -567,6 +567,7 @@ namespace EdlERP.Finanzas
         private bool _idc;
         private string _bankname;
         private string _ttypename;
+        private int _docnum;
         private string _accountid;
         private string _accountname;
 
@@ -635,6 +636,11 @@ namespace EdlERP.Finanzas
         {
             get { return _ttypename; }
             set { _ttypename = value; RaisePropertyChanged("TTypeName"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum"); }
         }
         public string AccountID
         {
@@ -702,6 +708,7 @@ namespace EdlERP.Finanzas
         private bool _idc;
         private string _bankname;
         private string _ttypename;
+        private int _docnum;
         private string _accountid;
         private string _accountname;
 
@@ -770,6 +777,11 @@ namespace EdlERP.Finanzas
         {
             get { return _ttypename; }
             set { _ttypename = value; RaisePropertyChanged("TTypeName"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum"); }
         }
         public string AccountID
         {

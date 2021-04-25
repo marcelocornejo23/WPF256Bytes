@@ -1,41 +1,25 @@
-﻿IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[fin].[ufnGetBSTransPBankID]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [fin].[ufnGetBSTransPBankID]
-GO
-
-Create Function [fin].[ufnGetBSTransPBankID]
-	(
-		@BankID int,@DocID int
-	)
+﻿Create or Alter Function [fin].[ufnGetBSTransPBankID]
+(
+	@BankID int,@DocID int
+)
 Returns Table
 As
 Return
 (	
 	Select a.TBankID,a.BankID,b.BankName,a.BankDate,b.Amount,b.TTypeID,b.TTypeName,
-		b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Idc,
+		b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Idc,DocNum=isnull(x.DocNum,0),
 		Acre=case when sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)<=0 then 1 else 0 end,
 		Rech=case when sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)>=0 then 1 else 0 end
 		From [fin].[BankBook] a
 		Left Outer Join [fin].[vTransPBook] b On a.TBankID=b.TBankID
+		Left Outer Join [fin].[BankTransfers] x On b.DocID=x.DocID
 		Where a.BankID=@BankID and a.DocID<>@DocID and a.TypeID=4
 		Group By a.TBankID,a.BankID,b.BankName,a.BankDate,b.Amount,b.TTypeID,b.TTypeName,
-			b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Idc
+			b.DocDate,b.AccountID,b.AccountName,b.BExpID,b.Idc,x.DocNum
 )
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSTransPBankID]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSTransPBankID]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSTransPDocID]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSTransPDocID]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[fin].[uspGetBSTransPDate]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [fin].[uspGetBSTransPDate]
-GO
-
-Create Procedure [fin].[uspGetBSTransPBankID] 
+Create or Alter Procedure [fin].[uspGetBSTransPBankID] 
 (
 	@BankID int,@DocID int,
 	@Condition varchar(250),@UserLog varchar(20)
@@ -63,7 +47,7 @@ Return @Flag
 GO
 
 
-Create Procedure [fin].[uspGetBSTransPDate] 
+Create or Alter Procedure [fin].[uspGetBSTransPDate] 
 (
 	@BankID int,@Date char(8),
 	@UserLog varchar(20)
@@ -75,10 +59,12 @@ Begin
 	Begin Try
 		Select a.TBankID,a.BankID,BankName=isnull(b.Name,''),
 			a.TTypeID,TTypeName=isnull(c.Name,''),
+			DocNum=isnull(x.DocNum,0),
 			a.DocDate,c.BExpID,c.Idc,a.Amount
 			From [fin].[TransPBook] a
 			Left Outer Join [fin].[BankAccounts] b On a.BankID=b.BankID
 			Left Outer Join [fin].[TransfTypes] c On a.TTypeID=c.TTypeID
+			Left Outer Join [fin].[BankTransfers] x On a.DocID=x.DocID
 			Where a.BankID=@BankID and a.DocDate<dateadd(dd,1,@Date)
 				and a.BankDate Is Null
 		Set @Flag=@@Rowcount
@@ -93,7 +79,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [fin].[uspGetBSTransPDocID] 
+Create or Alter Procedure [fin].[uspGetBSTransPDocID] 
 (
 	@DocID int,@UserLog varchar(20)
 )	
@@ -104,12 +90,14 @@ Begin
 	Begin Try
 		Select a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
 			b.BExpID,b.DocDate,b.Idc,b.AccountID,b.AccountName,b.Amount,
+			DocNum=isnull(x.DocNum,0),
 			AmountDebCre=sum(case when a.IsDebit=0 then a.Amount else a.Amount*-1 end)
 			From [fin].[BankBook] a
 			Left Outer Join [fin].[vTransPBook] b On a.TBankID=b.TBankID
+			Left Outer Join [fin].[BankTransfers] x On b.DocID=x.DocID
 			Where a.DocID=@DocID and a.TypeID=4
 			Group By a.TBankID,a.BankID,a.BankDate,b.BankName,a.TypeID,b.TTypeName,
-				b.BExpID,b.DocDate,b.Idc,b.AccountID,b.AccountName,b.Amount
+				b.BExpID,b.DocDate,b.Idc,b.AccountID,b.AccountName,b.Amount,x.DocNum
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

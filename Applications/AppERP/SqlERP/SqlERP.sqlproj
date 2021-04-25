@@ -326,6 +326,7 @@
     <None Include="6-Views\sal\sal.vLimCredDocs.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRepCtrlLimCred.sql" />
     <None Include="8-Stored Procedures\acc\acc.spRepIvaDigital.sql" />
+    <None Include="8-Stored Procedures\fin\fin.spTranfsTypesDocs.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

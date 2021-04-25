@@ -1,15 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[fin].[fiTransPBook]'))
-	Drop Trigger [fin].[fiTransPBook]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[fin].[fdTransPBook]'))
-	Drop Trigger [fin].[fdTransPBook]
-IF EXISTS (SELECT * FROM sys.triggers 
-	WHERE object_id = OBJECT_ID(N'[fin].[fuTransPBook]'))
-	Drop Trigger [fin].[fuTransPBook]
-GO
-
-Create Trigger [fin].[fiTransPBook] On [fin].[TransPBook] For Insert As
+﻿Create or Alter Trigger [fin].[fiTransPBook] On [fin].[TransPBook] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -27,7 +16,7 @@ Begin
 End
 GO
 
-Create Trigger [fin].[fdTransPBook] On [fin].[TransPBook] For Delete As
+Create or Alter Trigger [fin].[fdTransPBook] On [fin].[TransPBook] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
@@ -44,7 +33,7 @@ Begin
 End
 GO
 
-Create Trigger [fin].[fuTransPBook] On [fin].[TransPBook] For Update As
+Create or Alter Trigger [fin].[fuTransPBook] On [fin].[TransPBook] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

@@ -450,6 +450,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.CheckNum = dr["CheckNum"].ToString().Trim();
                     oEntity.CheckDate = Bdl256.fnHelper.ConvertToDateTime(dr["CheckDate"]);
+                    oEntity.DepoDate = Bdl256.fnHelper.ConvertToDateTime(dr["DepoDate"]);
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AmountDebCre = Bdl256.fnHelper.ConvertToDecimal(dr["AmountDebCre"]);
@@ -559,6 +560,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
@@ -595,6 +597,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
                     oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
@@ -629,6 +632,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.TypeID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
@@ -666,6 +670,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
                     oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.Amount = Bdl256.fnHelper.ConvertToDecimal(dr["Amount"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
@@ -702,6 +707,7 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.TTypeID = Bdl256.fnHelper.ConvertToInt32(dr["TTypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
                     oEntity.Idc = Bdl256.fnHelper.ConvertToBool(dr["Idc"]);
@@ -736,7 +742,9 @@ namespace BrlERP.Finanzas
                     oEntity.BankName = dr["BankName"].ToString().Trim();
                     oEntity.TypeID = Bdl256.fnHelper.ConvertToInt32(dr["TypeID"]);
                     oEntity.TTypeName = dr["TTypeName"].ToString().Trim();
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.BankDate = Bdl256.fnHelper.ConvertToDateTime(dr["BankDate"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.AccountID = dr["AccountID"].ToString().Trim();
                     oEntity.AccountName = dr["AccountName"].ToString().Trim();
                     oEntity.BExpID = Bdl256.fnHelper.ConvertToInt32(dr["BExpID"]);
