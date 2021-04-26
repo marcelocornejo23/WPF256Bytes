@@ -60,8 +60,7 @@ namespace AppERP
             BrlERP.brTransfTypesDoc oBrl = new BrlERP.brTransfTypesDoc();
             try
             {
-                EdlERP.Finanzas.cmDocFincBase obj = (EdlERP.Finanzas.cmDocFincBase)ucParent.DataContext;
-                string DocTyp = obj.DocTyp;
+                string DocTyp = "CB";
                 List<EdlERP.enTransfType> oEntities = oBrl.GetList(DocTyp, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.OrdNum).ThenBy(x => x.Name).ToList();
                 foreach (EdlERP.enTransfType oEntity in SortedList)

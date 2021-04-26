@@ -10,14 +10,14 @@ Begin
 		If @EntityID=0
 			Select TTypeID=0,a.DocTyp,DocTypName=a.Name,Active=0
 				From [gen].[AppDocs] a
-				Where a.DocTyp In ('CB','IV','OP','PG','RE','TB')		
+				Where a.DocTyp In ('CB','IV','OP','PG','RE','TB','TC')		
 		Else
 			Select TTypeID=@EntityID,a.DocTyp,DocTypName=a.Name,
 				Active=case when b.TTypeID is null then 0 else 1 end
 				From [gen].[AppDocs] a
 				Left Outer Join [fin].[TransfTypesDocs] b On a.DocTyp=b.DocTyp
 					and b.TTypeID=@EntityID
-				Where a.DocTyp In ('CB','IV','OP','PG','RE','TB')
+				Where a.DocTyp In ('CB','IV','OP','PG','RE','TB','TC')
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

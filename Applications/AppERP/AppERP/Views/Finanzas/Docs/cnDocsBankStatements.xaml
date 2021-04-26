@@ -90,7 +90,7 @@
                     Param1="20" Param2="120"
                     BarTitle="    G A S T O S   B A N C A R I O S"   
                     CntMain="AppERP.cnValExpensSum,AppERP"     
-                   CntChild="AppERP.cnValExpensSum,AppERP"           
+                    CntChild="AppERP.cnValExpensSum,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <cc:ccPopupExpander Grid.Row="7"  
                     IsEntity="False" Height="55"

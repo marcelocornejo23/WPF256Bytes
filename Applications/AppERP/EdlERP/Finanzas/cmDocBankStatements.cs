@@ -1025,18 +1025,18 @@ namespace EdlERP.Finanzas
         #endregion
 
         #region IDataErrorInfo
-        public override string CheckColumns(string ColumnName)
-        {
-            string ErrorMsg = "";
-            switch (ColumnName)
-            {
-                case "Amount":
-                    if (Amount == 0)
-                        ErrorMsg = "EL IMPORTE NO PUEDE SER CERO";
-                    break;
-            }
-            return ErrorMsg;
-        }
+        //public override string CheckColumns(string ColumnName)
+        //{
+        //    string ErrorMsg = "";
+        //    switch (ColumnName)
+        //    {
+        //        case "Amount":
+        //            if (Amount == 0)
+        //                ErrorMsg = "EL IMPORTE NO PUEDE SER CERO";
+        //            break;
+        //    }
+        //    return ErrorMsg;
+        //}
         #endregion
     }
     #endregion

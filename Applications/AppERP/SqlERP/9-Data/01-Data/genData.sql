@@ -129,6 +129,9 @@ Insert Into gen.AppDocs
 Insert Into gen.AppDocs
 	(DocTyp,Name,DocType)
 	Values ('TC','TRANSFERENCIAS CAJAS','FINANZAS')
+Insert Into gen.AppDocs
+	(DocTyp,Name,DocType)
+	Values ('CB','CONCILIACION BANCARIA','FINANZAS')
 GO
 
 Delete From gen.DocNums
