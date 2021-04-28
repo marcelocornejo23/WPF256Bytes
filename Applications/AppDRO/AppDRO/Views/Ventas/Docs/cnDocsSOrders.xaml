@@ -131,6 +131,11 @@
                     cntMargin="0,0,0,0" 
                     cntIsEnabled="False" valBinding="True"
                     Style="{DynamicResource genDocPacStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="3" x:Name="FixCarrier" 
+                    Key="Fijar:" lblWidth="0" 
+                    cntTipNote="Fijar Transporte"
+                    valBinding="True" cntMargin="125,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
                 <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
                     Key="Despacho:" valBinding="True" 
                     cntIsEnabled="False"
@@ -343,7 +348,15 @@
                         CntChild="AppDRO.cnTempSOrder,AppDRO"         
                         ChildTop="True" Width="360" PopType="2"           
                         Height="20" PopPlacementMode="Top"
-                        HorizontalAlignment="Left" VerticalAlignment="Top"/>                    
+                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <cc:ccLblCheckBox x:Name="Reservar" Grid.Row="1"
+                        Key="Reservar:" lblWidth="50" Visibility="Hidden"
+                        valBinding="True" cntMargin="691,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox x:Name="Facturar" Grid.Row="1"
+                        Key="Facturar:" lblWidth="50" Visibility="Hidden"
+                        valBinding="True" cntMargin="761,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -459,12 +472,19 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="CAN.PED" Width="50" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="CAN.PED" Width="50">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                        <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
+                                <DataGridTemplateColumn.CellEditingTemplate>
+                                    <DataTemplate>
+                                        <cc:dgTextBoxInteger MaxLength="6"   
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
+                                            Text="{Binding Path=QtyOrd, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="CAN.RES" Width="50" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -500,6 +520,14 @@
                         ChildTop="True" Width="360" PopType="2"           
                         Height="20" PopPlacementMode="Top"
                         HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                    <cc:ccLblCheckBox x:Name="x_Reservar" Grid.Row="1"
+                        Key="Reservar:" lblWidth="50" Visibility="Hidden"
+                        valBinding="True" cntMargin="691,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>
+                    <cc:ccLblCheckBox x:Name="x_Facturar" Grid.Row="1"
+                        Key="Facturar:" lblWidth="50" Visibility="Hidden"
+                        valBinding="True" cntMargin="761,0,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="927,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
@@ -520,14 +548,6 @@
             </ui:bcStackPanel>
         </Grid>
         <Grid Grid.Row="2" Margin="10,5,10,5">
-            <cc:ccLblCheckBox x:Name="Reservar" 
-                Key="Reservar:" lblWidth="60" Visibility="Hidden"
-                valBinding="True" cntMargin="830,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox x:Name="Facturar" 
-                Key="Facturar:" lblWidth="60" Visibility="Hidden"
-                valBinding="True" cntMargin="910,0,0,0"
-                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccPopupExpander 
                 CntMain="AppDRO.cnTotSOrderDoc,AppDRO"
                 CntChild="AppDRO.cnTotSOrderDet,AppDRO"

@@ -339,6 +339,25 @@ namespace EdlDRO.Ventas
             set { _carriername = value; RaisePropertyChanged("CarrierName"); }
         }
         #endregion
+
+        #region Reservar
+        private bool? _reservar;
+        private bool? _facturar;
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool? Reservar
+        {
+            get { return _reservar; }
+            set { _reservar = value; RaisePropertyChanged("Reservar"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool? Facturar
+        {
+            get { return _facturar; }
+            set { _facturar = value; RaisePropertyChanged("Facturar"); }
+        }
+        #endregion
     }
     #endregion
 
@@ -506,25 +525,6 @@ namespace EdlDRO.Ventas
     #region cmDocOrder
     public class cmDocOrder : cmOrder
     {
-        #region Reservar
-        private bool? _reservar;
-        private bool? _facturar;
-
-        [Edl256.Help(HelpText = "NotQuery")]
-        public bool? Reservar
-        {
-            get { return _reservar; }
-            set { _reservar = value; RaisePropertyChanged("Reservar"); }
-        }
-
-        [Edl256.Help(HelpText = "NotQuery")]
-        public bool? Facturar
-        {
-            get { return _facturar; }
-            set { _facturar = value; RaisePropertyChanged("Facturar"); }
-        }
-        #endregion
-
         #region Detail
         public Edl256.FullObservableCollection<dgOrderDetail> Detail = new Edl256.FullObservableCollection<dgOrderDetail>();
         public cmDocOrder()

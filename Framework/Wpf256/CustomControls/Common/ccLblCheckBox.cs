@@ -50,7 +50,8 @@ namespace Wpf256.CustomControls
                 if (valBinding)
                 {
                     Binding myBinding = new Binding();
-                    myBinding.Path = new PropertyPath(this.Name);
+                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
+                    myBinding.Path = new PropertyPath(pathName);
                     myBinding.Mode = BindingMode.TwoWay;
                     myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                     BindingOperations.SetBinding(val, CheckBox.IsCheckedProperty, myBinding);

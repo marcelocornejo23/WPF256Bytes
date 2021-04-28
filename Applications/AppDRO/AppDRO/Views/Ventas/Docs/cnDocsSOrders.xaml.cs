@@ -55,6 +55,8 @@ namespace AppDRO
                 def.StockID = 1;
                 def.Priority = 3;
                 def.CreDate = DateTime.Now;
+                def.Reservar = true;
+                def.Facturar = true;
                 _oNewContext = def;
                 dtgDetail.IsEnabled = false;
             }
@@ -62,6 +64,10 @@ namespace AppDRO
             {
                 UpdatePrices();
             }
+            Reservar.Visibility = FormAction == Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
+            Facturar.Visibility = FormAction ==  Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
+            x_Reservar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
+            x_Facturar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
         }
         #endregion
 
@@ -69,8 +75,6 @@ namespace AppDRO
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
             SelItem = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
-            objDoc.Reservar = SelItem;
-            objDoc.Facturar = SelItem;
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             objDoc.Entity = oCustomer;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)

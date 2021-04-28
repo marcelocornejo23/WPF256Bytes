@@ -148,6 +148,7 @@ Begin
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
 					Fragile,DeliveryPayment,Priority,
+					Reservar,Facturar,
 					NotDispatch,ColdType,LargeVolumes,FixCarrier,
 					CarrierID,PrepType,PrepMan,Note,CreUser)
 				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
@@ -157,12 +158,13 @@ Begin
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
 					Fragile,DeliveryPayment,Priority,
+					Reservar,Facturar,
 					NotDispatch,ColdType,LargeVolumes,FixCarrier,
 					CarrierID,PrepType,PrepMan,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
 						CustomerID int,CustInvID int,CustPayID int,
-						SPersonID int,StockID int,AgentID int,
+						SPersonID int,StockID int,AgentID int,Reservar bit,Facturar bit,
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
@@ -219,6 +221,7 @@ Begin
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
 					FDiscount=x.FDiscount,DiscountG=x.DiscountG,
 					Fragile=x.Fragile,DeliveryPayment=x.DeliveryPayment,
+					Reservar=x.Reservar,Facturar=x.Facturar,
 					Priority=x.Priority,NotDispatch=x.NotDispatch,ColdType=x.ColdType,
 					LargeVolumes=x.LargeVolumes,FixCarrier=x.FixCarrier,CarrierID=x.CarrierID,
 					PrepType=x.PrepType,PrepMan=x.PrepMan,POrdMan=x.POrdMan,
@@ -228,7 +231,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
 						CustomerID int,CustInvID int,CustPayID int,
-						SPersonID int,StockID int,AgentID int,
+						SPersonID int,StockID int,AgentID int,Reservar bit,Facturar bit,
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
