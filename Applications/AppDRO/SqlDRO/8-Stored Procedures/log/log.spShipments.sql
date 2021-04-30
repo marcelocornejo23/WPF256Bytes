@@ -23,7 +23,7 @@ Begin
 	Select b.ShipTypeID,b.PackID,b.Boxes,BoxDes=1,a.ShipID,
 		b.ColdType,b.EntityName,b.AgentName,
 		ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.Name,''),
-		b.Priority,b.DeliveryPayment,b.NotDispatch,b.LargeVolumes,b.ReEntry
+		b.Priority,b.DeliveryPayment,b.ReEntry
 		From [log].[PackagesBoxes] a
 		Left Outer Join [log].[Packages] b On a.PackID=b.PackID
 		Left Outer Join [gen].[Cities] c On b.CityID=c.CityID
@@ -47,8 +47,7 @@ Begin
 			a.ColdType,a.EntityName,
 			AgentName=case when a.AgentName='' then a.EntityName else a.AgentName end,
 			ProvCode=isnull(c.ProvCode,''),CityName=isnull(c.Name,''),
-			a.Priority,a.DeliveryPayment,a.NotDispatch,a.LargeVolumes,a.ReEntry,
-			RouteOrd=isnull(d.OrdNum,0),
+			a.Priority,a.DeliveryPayment,a.ReEntry,RouteOrd=isnull(d.OrdNum,0),
 			CarrierZoneID=case when d.CarrierZoneID is not null then d.CarrierZoneID 
 					when e.CarrierZoneID is not null then e.CarrierZoneID else 0 end,
 			CarrierZoneName=isnull(g.Name,''),
@@ -79,8 +78,7 @@ Begin
 			Group By a.ShipTypeID,a.PackID,a.UpdDate,a.Boxes,a.CarrierID,
 				a.ColdType,a.EntityName,a.AgentName,a.AgentID,
 				c.ProvCode,c.Name,a.Priority,a.DeliveryPayment,
-				a.NotDispatch,a.LargeVolumes,a.ReEntry,
-				d.OrdNum,d.CarrierZoneID,e.CarrierZoneID,
+				a.ReEntry,d.OrdNum,d.CarrierZoneID,e.CarrierZoneID,
 				f.Name,g.Name
 	End Try
 	Begin Catch
@@ -113,19 +111,17 @@ Begin
 					Insert Into [log].[Packages]
 						(CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
 							AgentID,AgentName,Address,CityID,PostalCode,AddressNote,
-							Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolumes,
-							Note,UpdUser)
+							Priority,DeliveryPayment,ColdType,Note,UpdUser)
 						Select CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
 							AgentID,AgentName,Address,CityID,PostalCode,isnull(AddressNote,''),
-							Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolumes,
-							isnull(Note,''),@UserLog
+							Priority,DeliveryPayment,ColdType,isnull(Note,''),@UserLog
 							From OpenXml (@iDoc,@XmlPathPackage,2) 
 							With (CarrierID int,ServiceTypeID int,
 								ShipTypeID int,Boxes int,EntityName varchar(60),
 								AgentID int,AgentName varchar(60),Address varchar(100),
 								CityID int,PostalCode varchar(8),AddressNote varchar(200),
-								Priority int,DeliveryPayment bit,NotDispatch bit,
-								ColdType int,LargeVolumes bit,Note varchar(250))
+								Priority int,DeliveryPayment bit,
+								ColdType int,Note varchar(250))
 					Set @PackID=(Select Scope_Identity())
 				End
 

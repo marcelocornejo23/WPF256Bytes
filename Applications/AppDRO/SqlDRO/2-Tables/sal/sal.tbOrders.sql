@@ -65,6 +65,7 @@ CREATE TABLE [sal].[Orders](
 	[FDiscount] [bit] NOT NULL Default(0),
 	[DiscountG] [smallmoney] NOT NULL Default(0),
 	[Fragile] [pro].[Fragile] NOT NULL,
+	[HighValue] [bit] NOT NULL DEFAULT(0),
 	[DeliveryPayment] [bit] NOT NULL DEFAULT(0),
 	[Priority] [tinyint] NOT NULL,
 	[NotDispatch] [bit] NOT NULL DEFAULT(0),

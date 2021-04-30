@@ -1,4 +1,27 @@
-﻿Create Or Alter Function [log].[ufnGetCarriersDest] 
+﻿Create Or Alter Function [dbo].[ufnGetWeekDay]
+	(@Date smalldatetime)
+Returns Tinyint
+As
+Begin
+	If @Date is null Set @Date=GETDATE()
+	Declare @RetVal tinyint
+	-- el primer dia de la semana es domingo 
+	-- 1234567
+	-- DLMMJVS
+	Select @RetVal=case datepart(dw,@Date)
+	  when  isnull(nullif((7- @@datefirst + 1) % 7,0),7) then 1
+	  when  isnull(nullif((7- @@datefirst + 2) % 7,0),7) then 2
+	  when  isnull(nullif((7- @@datefirst + 3) % 7,0),7) then 3
+	  when  isnull(nullif((7- @@datefirst + 4) % 7,0),7) then 4
+	  when  isnull(nullif((7- @@datefirst + 5) % 7,0),7) then 5
+	  when  isnull(nullif((7- @@datefirst + 6) % 7,0),7) then 6
+	  when  isnull(nullif((7- @@datefirst + 7) % 7,0),7) then 7
+	  end		
+	Return @RetVal
+End
+GO
+
+Create Or Alter Function [log].[ufnGetCarriersDest] 
 (
 	@AgentID int,@CityID int,
 	@CarrierID int,@NotDispatch bit,
@@ -28,7 +51,8 @@ Return
 		DThu=isnull(b.DThu,0),
 		DFri=isnull(b.DFri,0),
 		DSat=isnull(b.DSat,0),
-		OrdNum=case when b.EntityType='A' then 1
+		OrdNum=case when a.CarrierID=999 and @NotDispatch=1 then 0
+			when b.EntityType='A' then 1
 			when b.EntityType='C' then 2 else 3 end
 		From [log].[Carriers] a
 		Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
@@ -76,6 +100,87 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select * From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CarrierID,@NotDispatch,@UserLog)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [log].[uspGetCarrierDest] 
+(
+	@AgentID int,@CityID int,@ShipDate datetime,
+	@CurCarrierID int,@FixCarrier bit,@NotDispatch bit,
+	@ColdType int,@DeliveryPayment bit,
+	@LargeVolumes bit,@HighValue bit,@Fragile bit,
+	@UserLog varchar(20),
+	@CarrierID int output,@SisCauseID int output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Set @SisCauseID=0
+		If @NotDispatch=1
+			Set @CarrierID=999
+		Else
+			Begin
+				Declare @SelDeliveryPayment bit,@SelLargeVolumes bit,
+					@SelHighValue bit,@SelFragile bit,
+					@DeliveryNat bit,@DeliveryCol bit,
+					@DW int=[dbo].[ufnGetWeekDay](@ShipDate)
+				Select Top 1 @CarrierID=a.CarrierID,
+					@SelDeliveryPayment=a.DeliveryPayment,
+					@SelLargeVolumes=a.LargeVolumes,
+					@SelHighValue=a.HighValue,
+					@SelFragile=a.Fragile,
+					@DeliveryNat=case 
+						when @DW=1 then 0
+						when @DW=2 then a.DMon
+						when @DW=3 then a.DTue
+						when @DW=4 then a.DWed
+						when @DW=5 then a.DThu
+						when @DW=6 then a.DFri 
+						when @DW=7 then a.DSat 
+						end,
+					@DeliveryCol=case 
+						when @ColdType=1 then 1
+						when @DW=1 then 0
+						when @DW=6 then a.CFri 
+						when @DW=7 then a.CSat 
+						else a.CDay end
+					From [log].[ufnGetCarriersDest](@AgentID,@CityID,@CurCarrierID,@NotDispatch,@UserLog) a
+					Order By case when @FixCarrier=1 and @CarrierID=a.CarrierID then 1 else 0 end Desc,
+						case when @DeliveryPayment=1 then a.DeliveryPayment else 0 end Desc,
+						case when @LargeVolumes=1 then a.LargeVolumes else 0 end Desc,
+						case when @HighValue=1 then a.HighValue else 0 end Desc,
+						case when @Fragile=1 then a.Fragile else 0 end Desc,
+						a.OrdNum
+				If @CarrierID is null
+					Begin
+						--TRANSPORTE NO DISPONIBLE
+						Set @CarrierID=@CurCarrierID
+						Set @SisCauseID=21
+					End
+				If @SisCauseID=0 and @DeliveryPayment=1 and @SelDeliveryPayment=0
+					Set @SisCauseID=24 --TRANSPORTE NO CONTRA REEMBOLSO'
+				If @SisCauseID=0 and @LargeVolumes=1 and @SelLargeVolumes=0
+					Set @SisCauseID=25 --TRANSPORTE NO GRANDES VOLUMENES'
+				If @SisCauseID=0 and @HighValue=1 and @SelHighValue=0
+					Set @SisCauseID=26 --TRANSPORTE NO ALTO VALOR'
+				If @SisCauseID=0 and @Fragile=1 and @SelFragile=0
+					Set @SisCauseID=27 --TRANSPORTE NO FRAGILES'
+				If @SisCauseID=0 and @DeliveryNat=0
+					Set @SisCauseID=22 --TRANSPORTE ENTREGA DIFERIDA
+				If @SisCauseID=0 and @DeliveryCol=0
+					Set @SisCauseID=23 --TRANSPORTE DIFERIDO FRIO
+			End
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

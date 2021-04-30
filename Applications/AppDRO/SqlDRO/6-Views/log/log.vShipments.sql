@@ -12,10 +12,10 @@ Select a.ShipID,ShipDate=a.UpdDate,
 	c.ShipTypeID,c.PackID,c.UpdDate,
 	c.CarrierID,c.CarrierName,
 	a.CarrierZoneID,CarrierZoneName=isnull(f.Name,''),
-	c.NotDispatch,c.AgentName,c.EntityName,c.ReEntry,
+	c.AgentName,c.EntityName,c.ReEntry,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.AddressNote,c.Note,b.Boxes,c.ColdType,c.Urgent,c.Priority,
-	c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode,
+	c.DeliveryPayment,c.ServiceTypeName,c.ServiceCode,
 	RouteOrd=0
 	From [log].[Shipments] a
 	Left Outer Join [log].[vShipmentsDetail] b On a.ShipID=b.ShipID
@@ -32,10 +32,10 @@ Select a.REntID,RenDate=a.UpdDate,
 	c.ShipTypeID,c.PackID,c.UpdDate,
 	c.CarrierID,c.CarrierName,
 	d.CarrierZoneID,CarrierZoneName=isnull(f.Name,''),
-	c.NotDispatch,c.AgentName,c.EntityName,c.ReEntry,
+	c.AgentName,c.EntityName,c.ReEntry,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 	c.AddressNote,c.Note,c.Boxes,c.ColdType,c.Urgent,c.Priority,
-	c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode
+	c.DeliveryPayment,c.ServiceTypeName,c.ServiceCode
 	From [log].[ReEntries] a
 	Left Outer Join [log].[ReEntriesBoxes] b On a.REntID=b.REntID
 	Left Outer Join [log].[vPackages] c On b.PackID=c.PackID
@@ -46,10 +46,10 @@ Select a.REntID,RenDate=a.UpdDate,
 		c.ShipTypeID,c.PackID,c.UpdDate,
 		c.CarrierID,c.CarrierName,
 		d.CarrierZoneID,f.Name,
-		c.NotDispatch,c.AgentName,c.EntityName,c.ReEntry,
+		c.AgentName,c.EntityName,c.ReEntry,
 		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
 		c.AddressNote,c.Note,c.Boxes,c.ColdType,c.Urgent,c.Priority,
-		c.DeliveryPayment,c.LargeVolumes,c.ServiceTypeName,c.ServiceCode
+		c.DeliveryPayment,c.ServiceTypeName,c.ServiceCode
 GO
 
 

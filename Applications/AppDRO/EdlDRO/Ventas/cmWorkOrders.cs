@@ -961,8 +961,6 @@ namespace EdlDRO.Ventas
 
             Package.Priority = Priority;
             Package.ColdType = ColdType;
-            Package.LargeVolumes = LargeVolumes;
-            Package.NotDispatch = NotDispatch;
             Package.Note = Note;
 
             Package.AgentID = AgentID;

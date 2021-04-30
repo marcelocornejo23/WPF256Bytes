@@ -36,8 +36,8 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 	c.ShipTypeID,c.PackID,c.UpdDate,
 	c.AgentID,c.AgentName,c.EntityName,
 	c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
-	c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolumes,
-	c.NotDispatch,c.ServiceCode,c.ServiceTypeName,
+	c.ColdType,c.Priority,c.DeliveryPayment,
+	c.ServiceCode,c.ServiceTypeName,
 	c.ReEntry,Boxes=count(b.PackCode)
 	From [log].[Shipments] a
 	Left Outer Join [log].[ShipmentsBoxes] b On a.ShipID=b.ShipID
@@ -48,8 +48,8 @@ Select DispatchID=ltrim(str(c.CarrierID))+'-'+ltrim(str(a.ShipID)),
 		c.CarrierID,c.CarrierName,d.Name,c.ReEntry,
 		c.AgentID,c.AgentName,c.EntityName,
 		c.ProvCode,c.ProvinceName,c.CityName,c.PostalCode,c.Address,
-		c.ColdType,c.Priority,c.DeliveryPayment,c.LargeVolumes,
-		c.NotDispatch,c.ServiceCode,c.ServiceTypeName
+		c.ColdType,c.Priority,c.DeliveryPayment,
+		c.ServiceCode,c.ServiceTypeName
 GO
 
 

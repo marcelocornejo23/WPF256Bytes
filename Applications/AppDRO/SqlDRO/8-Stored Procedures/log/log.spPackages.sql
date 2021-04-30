@@ -16,19 +16,17 @@ Begin
 		Insert Into [log].[Packages]
 			(CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
 				AgentID,AgentName,Address,CityID,PostalCode,AddressNote,
-				Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolumes,
-				Note,UpdUser)
+				Priority,DeliveryPayment,ColdType,Note,UpdUser)
 			Select CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
 				AgentID,AgentName,Address,CityID,PostalCode,isnull(AddressNote,''),
-				Priority,DeliveryPayment,NotDispatch,ColdType,LargeVolumes,
-				isnull(Note,''),@UserLog
+				Priority,DeliveryPayment,ColdType,isnull(Note,''),@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (CarrierID int,ServiceTypeID int,
 					ShipTypeID int,Boxes int,EntityName varchar(60),
 					AgentID int,AgentName varchar(60),Address varchar(100),
 					CityID int,PostalCode varchar(8),AddressNote varchar(200),
-					Priority int,DeliveryPayment bit,NotDispatch bit,
-					ColdType int,LargeVolumes bit,Note varchar(250))
+					Priority int,DeliveryPayment bit,
+					ColdType int,Note varchar(250))
 		Set @PackID=(Select Scope_Identity())
 		Insert Into [256DRO].[log].[PackagesDetail]
 			(PackID,SendID)

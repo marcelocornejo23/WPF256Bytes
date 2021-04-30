@@ -9,7 +9,6 @@ CREATE TABLE [sal].[OrdersSisCauses](
 	[SisCauseID] [gen].[StdCauseID] IDENTITY(1,1) NOT NULL,
 	[Name] [char](40) NOT NULL,
 	[Active] [dbo].[Active] NULL,
-	[Type] [char](3) NOT NULL,
 	[Enabled] [bit] NOT NULL,
 	[UpdUser] [dbo].[UpdUser] NOT NULL,
 	[UpdDate] [dbo].[UpdDate] NULL,

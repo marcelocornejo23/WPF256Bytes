@@ -30,9 +30,7 @@ namespace EdlDRO
         private string _addressnote="";
         private int _priority;
         private bool? _deliverypayment;
-        private bool? _notdispatch;
         private int _coldtype;
-        private bool? _largevolumes;
         private int _reentry;
         #endregion
 
@@ -138,20 +136,10 @@ namespace EdlDRO
             get { return _deliverypayment; }
             set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
         }
-        public bool? NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
         public int ColdType
         {
             get { return _coldtype; }
             set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
-        public bool? LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
         public int ReEntry
         {
