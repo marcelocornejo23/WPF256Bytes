@@ -13,17 +13,14 @@ Begin
 		Set @Flag=1
 		Begin Transaction
 			Insert Into [256DRO].[sto].[WorkOrdersDes]
-				(SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,
-					Fragile,LargeVolumes,PackID,ShipID,ShipDate,CreUser,CreDate)
+				(SupplierID,AgentID,CarrierID,Priority,ColdType,
+					PackID,ShipID,ShipDate,CreUser,CreDate)
 				Select 
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					AgentID=0,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
 					Priority=3,
 					ColdType=case when a.Cold=0 then 1 else 2 end,
-					NoteDispacht=case when a.SCarrierID in (2,58) then 1 else 0 end,
-					Fragile=0,
-					LargeVolumes=0,
 					PackID=a.SPackID,ShipID=isnull(b.ShipID,0),ShipDate=b.UpdDate,
 					a.UpdUser,DateAdd(s,2,a.UpdDate)
 					From [ERPBosch].[Products].[StockDest] a
