@@ -224,11 +224,6 @@ namespace EdlDRO.Compras
         private int _packid;
         private int _shipid;
         private DateTime _shipdate;
-        private bool? _signdispatchnotes;
-        private bool? _deliverypayment;
-        private bool? _notdispatch;
-        private bool? _largevolumes;
-        private bool? _fixcarrier;
         public int ShipTypeID
         {
             get { return _shiptypeid; }
@@ -289,31 +284,6 @@ namespace EdlDRO.Compras
                         Edl256.Helper.StrZero(PackID, 9);
                 return retval;
             }
-        }
-        public bool? SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNote"); }
-        }
-        public bool? DeliveryPayment
-        {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
-        }
-        public bool? NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
-        public bool? LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
-        public bool? FixCarrier
-        {
-            get { return _fixcarrier; }
-            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
         }
         #endregion
 

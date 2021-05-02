@@ -120,7 +120,6 @@ namespace AppDRO
                                     bool ColdType1 = false;
                                     bool ColdType2 = false;
                                     bool ColdType3 = false;
-                                    bool LargeVolumes = false;
                                     int Priority = 9;
                                     for (int i = 0; i < obj.PackagesDetail.Count; i++)
                                     {
@@ -132,7 +131,6 @@ namespace AppDRO
                                         if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;
                                     }
                                     obj.Package.ColdType = ColdType3 || (ColdType1 & ColdType2) ? 3 : ColdType2 ? 2 : 1;
-                                    obj.Package.LargeVolumes = LargeVolumes;
                                     obj.Package.Priority = Priority;
                                     obj.Package.Urgent = Priority == 1 ? true : false;
                                     BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
@@ -437,8 +435,6 @@ namespace AppDRO
                             oEnt.ShipPriority,
                             oEnt.ColdTypeName,
                             Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
-                            Wpf256.BaseHelper.BoolToString((bool)oEnt.LargeVolumes),
-                            Wpf256.BaseHelper.BoolToString((bool)oEnt.NotDispatch),
                             oEnt.ReEntry,
                             oEnt.Boxes,
                             oEnt.ServiceTypeName,

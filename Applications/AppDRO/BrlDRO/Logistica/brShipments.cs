@@ -165,15 +165,13 @@ namespace BrlDRO
                     oEntity.CarrierZoneName = dr["CarrierZoneName"].ToString().Trim();
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
                     oEntity.BoxDes = Bdl256.fnHelper.ConvertToInt32(dr["BoxDes"]);
-                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
-                    oEntity.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
-                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     oEntity.RouteOrd = Bdl256.fnHelper.ConvertToInt32(dr["RouteOrd"]);
                     oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
                     oEntities.Add(oEntity);
@@ -214,7 +212,6 @@ namespace BrlDRO
                     oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
                     oEntity.CarrierZoneName = dr["CarrierZoneName"].ToString().Trim();
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
-                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
@@ -226,9 +223,8 @@ namespace BrlDRO
                     oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
-                    oEntity.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
-                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     oEntity.RouteOrd = Bdl256.fnHelper.ConvertToInt32(dr["RouteOrd"]);
                     oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
                     oEntity.Urgent = Bdl256.fnHelper.ConvertToBool(dr["Urgent"]);
@@ -274,7 +270,6 @@ namespace BrlDRO
                     oEntity.CarrierZoneID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierZoneID"]);
                     oEntity.CarrierZoneName = dr["CarrierZoneName"].ToString().Trim();
                     oEntity.Boxes = Bdl256.fnHelper.ConvertToInt32(dr["Boxes"]);
-                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.EntityName = dr["EntityName"].ToString().Trim();
                     oEntity.AgentName = dr["AgentName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
@@ -286,9 +281,8 @@ namespace BrlDRO
                     oEntity.AddressNote = dr["AddressNote"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
                     oEntity.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
-                    oEntity.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
-                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     oEntity.RouteOrd = Bdl256.fnHelper.ConvertToInt32(dr["RouteOrd"]);
                     oEntity.ReEntry = Bdl256.fnHelper.ConvertToInt32(dr["ReEntry"]);
                     oEntity.Urgent = Bdl256.fnHelper.ConvertToBool(dr["Urgent"]);

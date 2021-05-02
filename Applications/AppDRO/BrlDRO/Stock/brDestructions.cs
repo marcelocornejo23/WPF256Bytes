@@ -54,9 +54,7 @@ namespace BrlDRO
                     oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
                     oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
-                    oEntity.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
                     oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
-                    oEntity.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                     oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                     oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);

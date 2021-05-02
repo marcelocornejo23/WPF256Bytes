@@ -105,8 +105,9 @@ namespace DalDRO.Ventas
         #endregion
 
         #region UpdData
-        public int UpdData(string XmlPath, string XmlEntity, string XmlPathDetail, string UserLog)
+        public string UpdData(string XmlPath, string XmlEntity, string XmlPathDetail, string UserLog)
         {
+            string RetVal = "";
             int Flag = -1;
             try
             {
@@ -118,6 +119,9 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
+                parRetVal.Direction = ParameterDirection.Output;
+                oCmd.Parameters.Add(parRetVal);
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
                 oCmd.Parameters.Add(parReturn);
@@ -143,7 +147,7 @@ namespace DalDRO.Ventas
             {
                 throw ex;
             }
-            return Flag;
+            return RetVal;
         }
         #endregion
     }

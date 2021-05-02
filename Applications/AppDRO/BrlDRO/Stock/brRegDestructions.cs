@@ -32,6 +32,7 @@ namespace BrlDRO
                     oItem.DocCauseID = Bdl256.fnHelper.ConvertToInt32(dr["DocCauseID"]);
                     oItem.DocCauseName = dr["DocCauseName"].ToString().Trim();
                     oItem.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                    oItem.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oItem.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oItem.LabelPack = dr["LabelPack"].ToString().Trim();
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);

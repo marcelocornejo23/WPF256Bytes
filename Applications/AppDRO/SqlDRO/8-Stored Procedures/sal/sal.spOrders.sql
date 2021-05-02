@@ -126,8 +126,8 @@ GO
 Create Or Alter Procedure [sal].[uspAddDocsOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathDetail varchar(100),
-		@UserLog varchar(20),@RetVal Varchar(100) output
+	@XmlPathDetail varchar(100),
+	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
 Begin
@@ -140,6 +140,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
+			Declare	@Reservar bit,@Facturar bit,@SisCauseID int
+			Select @SisCauseID=SisCauseID,
+				@Reservar=Reservar,@Facturar=Facturar
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (Reservar bit,Facturar bit,SisCauseID int)
 			Insert Into [sal].[Orders]
 				(InvTypeID,FacTypeID,FacItemID,DocTypeID,
 					CustomerID,CustInvID,CustPayID,
@@ -173,10 +178,29 @@ Begin
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
 						SisCauseID int,RetCauseID int,FileName varchar(50),Note varchar(250))		
-			Set @DocID=(Select Scope_Identity())								
-			Set @RetVal=Convert(char(12),@DocID)
-			Exec sp_xml_removedocument @iDoc
+			Set @DocID=(Select Scope_Identity())	
 			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			Exec sp_xml_removedocument @iDoc
+
+			Declare @ResDate datetime='20010101 00:00:00.000',
+				@ProDate datetime='20010101 00:00:00.000',@WorkID int=0
+			If @Reservar=1
+				Begin
+					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
+					Set	@ResDate=getdate()
+					Exec [sal].[uspUpdOrderRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
+						@Reservado output,@SisCauseID output
+					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+						Begin
+							Declare @ShipDate datetime=getdate()
+							Set @ProDate=@ShipDate
+							Exec [sal].[uspUpdOrderPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
+								@WorkID output,@SisCauseID output
+						End
+				End
+			Set @RetVal=Convert(char(10),@DocID)+Convert(char(10),@WorkID)+
+				Convert(char(3),@SisCauseID)+
+				Convert(char(19), @ResDate,121)+Convert(char(19), @ProDate,121)
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -197,8 +221,8 @@ GO
 Create Or Alter Procedure [sal].[uspUpdDocsOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@XmlPathDetail varchar(100),
-		@UserLog varchar(20)
+	@XmlPathDetail varchar(100),
+	@UserLog varchar(20),@RetVal Varchar(100) output
 )
 As
 Begin
@@ -210,8 +234,11 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int))
+			Declare	@Reservar bit,@Facturar bit,@SisCauseID int
+			Select @SisCauseID=SisCauseID,@DocID=DocID,
+				@Reservar=Reservar,@Facturar=Facturar
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int,Reservar bit,Facturar bit,SisCauseID int)
 			Update [sal].[Orders]
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					CustomerID=x.CustomerID,CustInvID=x.CustInvID,CustPayID=x.CustPayID,
@@ -246,6 +273,26 @@ Begin
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+
+			Declare @ResDate datetime='20010101 00:00:00.000',
+				@ProDate datetime='20010101 00:00:00.000',@WorkID int=0
+			If @Reservar=1
+				Begin
+					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
+					Set	@ResDate=getdate()
+					Exec [sal].[uspUpdOrderRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
+						@Reservado output,@SisCauseID output
+					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+						Begin
+							Declare @ShipDate datetime=getdate()
+							Set @ProDate=@ShipDate
+							Exec [sal].[uspUpdOrderPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
+								@WorkID output,@SisCauseID output
+						End
+				End
+			Set @RetVal=Convert(char(10),@DocID)+Convert(char(10),@WorkID)+
+				Convert(char(3),@SisCauseID)+
+				Convert(char(19), @ResDate,121)+Convert(char(19), @ProDate,121)
 		Commit Transaction
 	End Try
 	Begin Catch

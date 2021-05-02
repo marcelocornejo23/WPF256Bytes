@@ -908,12 +908,8 @@ namespace EdlDRO
             DesOrders.ToList().ForEach(x => x.Proc = false);
             DesOrders.ToList().ForEach(x => x.EventTypeID = 0);
             int QtyDev = 0;
-            int NatDev = 0;
-            int ColDev = 0;
             int QtyVto = 0;
             int QtyPro = 0;
-            int NatPro = 0;
-            int ColPro = 0;
             int PriDev = 0;
             int PriVto = 0;
             int PriPro = 0;
@@ -922,16 +918,12 @@ namespace EdlDRO
                 if (item.Recall)
                 {
                     QtyPro += DesOrders.Where(x => x.DocID == item.DocID).Sum(x => x.QtyOrd);
-                    NatPro += DesOrders.Where(x => x.DocID == item.DocID & x.CTempID == 1).Sum(x => x.QtyOrd);
-                    ColPro += DesOrders.Where(x => x.DocID == item.DocID & x.CTempID != 1).Sum(x => x.QtyOrd);
                     DesOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.Proc = true);
                     DesOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.EventTypeID = EventTypeIDPro);
                 }
                 else
                 {
                     QtyDev += DesOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).Sum(x => x.QtyOrd);
-                    NatDev += DesOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID == 1).Sum(x => x.QtyOrd);
-                    ColDev += DesOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID != 1).Sum(x => x.QtyOrd);
                     QtyVto += DesOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).Sum(x => x.QtyOrd);
                     DesOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).ToList().ForEach(x => x.Proc = true);
                     DesOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).ToList().ForEach(x => x.Proc = true);
@@ -973,7 +965,7 @@ namespace EdlDRO
                 DocID = 1,
                 Description = "DESTRUCCION GENERAL",
                 EventTypeID = EventTypeIDDev,
-                ColdType = NatDev > 0 & ColDev == 0 ? 1 : (NatDev > 0 ? 3 : 2),
+                ColdType = 1,
                 Priority = PriDev,
                 QtyOrd = QtyDev
             }); ; ;
@@ -1005,7 +997,7 @@ namespace EdlDRO
                 DocID = 3,
                 Description = "DESTRUCCION POR PROHIBICION",
                 EventTypeID = EventTypeIDPro,
-                ColdType = NatPro > 0 & ColDev == 0 ? 1 : (NatPro > 0 ? 3 : 2),
+                ColdType = 1,
                 Priority = PriPro,
                 QtyOrd = QtyPro
             });
@@ -1024,10 +1016,24 @@ namespace EdlDRO
                     StockID = y.First().StockID,
                     PackID = y.First().PackID,
                     ProductID = y.First().ProductID,
+                    ProductName = y.First().ProductName,
+                    Detail = y.First().Detail,
+                    LaboratoryName = y.First().LaboratoryName,
                     BatchID = y.First().BatchID,
+                    Batch = y.First().BatchName,
+                    VtoDate = y.First().VtoDate,
+                    SerieLength = y.First().SerieLength,
+                    UnitItem = y.First().UnitItem,
                     SerialID = y.First().SerialID,
+                    LabelPack = y.First().LabelPack,
+                    BarCode = y.First().BarCode,
+                    TraceCode = y.First().TraceCode,
+                    LabelCode = y.First().LabelCode,
                     OrdID = y.First().DocID,
                     SNTInf = y.First().SNTInf,
+                    CTempID = y.First().CTempID,
+                    CTempName = y.First().CTempName,
+                    CTempNote = y.First().CTempNote,
                     Quantity = y.Sum(z => z.QtyOrd)
                 }).ToList();
             DestructionDetails.AddRange(oCol);

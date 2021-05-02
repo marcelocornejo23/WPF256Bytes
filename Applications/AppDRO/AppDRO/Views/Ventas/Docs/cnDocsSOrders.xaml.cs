@@ -213,12 +213,64 @@ namespace AppDRO
         }
         #endregion
 
+        #region ItemSave
+        public override bool ItemSave(int Index)
+        {
+            Boolean Flag = false;
+            if (ValidSave())
+            {
+                try
+                {
+                    BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
+                    Edl256.enDocParams oPar = (Edl256.enDocParams)_oParameters;
+                    if (Index > _oEntCollection.Count - 1)
+                    {
+                        _AddRetVal = oBrl.AddData(_oEntContext, bcApplication._UserLog);
+                        AfterAddItem();
+                        Type type = _oEntContext.GetType();
+                        Edl256.cmBaseINPC obj = (Edl256.cmBaseINPC)Activator.CreateInstance(type);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, obj);
+                        _oEntCollection.Add(obj);
+                        if (_IsCnDocs && oPar.PrintAfterInsert)
+                        {
+                            ItemPrint(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
+                                ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                    }
+                    else
+                    {
+                        _AddRetVal = oBrl.UpdData(_oEntContext, bcApplication._UserLog);
+                        Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
+                        AfterAddItem();
+                        if (_IsCnDocs && oPar.PrintAfterUpdate)
+                        {
+                            ItemPrint(oPar.PrintPreview);
+                            if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
+                                ItemPrint(oPar.PrintPreview, "SI");
+                        }
+                    }
+                    Flag = true;
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException("SE PRODUJO UN ERROR EN EL PROCESO DE GRABACION", exCmd);
+                }
+            }
+            return Flag;
+        }
+        #endregion
+
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            if (_AddRetVal.Length >= 12)
+            if (!String.IsNullOrEmpty(_AddRetVal) && _AddRetVal.Length == 61)
             {
-                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 10));
+                objDoc.WorkID = Convert.ToInt32(_AddRetVal.Substring(10, 10));
+                objDoc.SisCauseID = Convert.ToInt32(_AddRetVal.Substring(20, 3));
+                string ResDate = _AddRetVal.Substring(23, 19);
+                string ProDate = _AddRetVal.Substring(42, 19);
             }
         }
         #endregion

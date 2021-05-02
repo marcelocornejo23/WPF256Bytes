@@ -211,10 +211,10 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region UpdData
-        public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        public new string UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
             DalDRO.Ventas.daOrders oDal = new DalDRO.Ventas.daOrders();
-            int Flag = -1;
+            string RetVal = "";
             try
             {
                 Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
@@ -222,7 +222,7 @@ namespace BrlDRO.Ventas
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathDetail = XmlPath + "/Detail/dgOrderDetail";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
+                RetVal = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
             }
             catch (Exception ex)
             {
@@ -232,7 +232,7 @@ namespace BrlDRO.Ventas
             {
                 oDal = null;
             }
-            return Flag;
+            return RetVal;
         }
         #endregion
     }

@@ -92,11 +92,6 @@
                     lblWidth="80" cntMargin="-25,0,0,0"
                     valBinding="true" valWidth="80"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="1" x:Name="NotDispatch" 
-                    Key="Retirado:" 
-                    valBinding="True" 
-                    cntMargin="140,0,0,0" lblWidth="60"    
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
                 <erp:ccCboPriority Grid.Row="1" x:Name="Priority" 
                     cntTabOrder="1" valBinding="true"
                     cntIsRequired="True" cntIsReadOnly="False"

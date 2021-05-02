@@ -21,7 +21,7 @@ CREATE TABLE [sto].[ProductStock](
 	[StockID] [sto].[StockID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[Units] [int] NOT NULL Default(0),
-	[ModAut] [bit] NOT NULL Default(0),
+	[Automated] [bit] NOT NULL DEFAULT(0),
 	[WStoCon] [int] NOT NULL Default(0),
 	[WStoEti] [int] NOT NULL Default(0),
 	[WStoSer] [int] NOT NULL Default(0),

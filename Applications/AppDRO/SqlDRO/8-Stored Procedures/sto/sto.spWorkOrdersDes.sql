@@ -1,7 +1,7 @@
 ﻿Create Or Alter View [sto].[vWorkOrdersDes]
 As
 	Select a.DocID,a.DocDate,a.DocCauseID,DocCauseName=isnull(j.Name,''),
-		a.StockID,a.EventTypeID,EventTypeName=isnull(d.Name,''),
+		a.StockID,a.Priority,a.EventTypeID,EventTypeName=isnull(d.Name,''),
 		b.WarehID,b.PackID,LabelPack=isnull(e.LabelCode,''),
 		b.ProductID,ProductName=isnull(f.Name,''),
 		Detail=isnull(f.Detail,''),BarCode=isnull(f.BarCode,''),
@@ -82,11 +82,11 @@ Begin
 				@DocDate,@UserLog,@RemNum Output
 			--Set @RetVal=convert(varchar(20),@RemNum)
 			Insert Into [sto].[WorkOrdersDes]
-				(SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,CreUser)
-				Select SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,@UserLog
+				(SupplierID,AgentID,CarrierID,Priority,ColdType,CreUser)
+				Select SupplierID,AgentID,CarrierID,Priority,ColdType,@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
-					With (SupplierID int,AgentID int,CarrierID int,Priority int,ColdType int,
-						NotDispatch bit,Fragile bit,LargeVolumes bit)
+					With (SupplierID int,AgentID int,CarrierID int,
+						Priority int,ColdType int)
 			Set @WorkID=(Select Scope_Identity())
 			Insert Into [sto].[WorkOrdersDesReEnt]
 				(WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)

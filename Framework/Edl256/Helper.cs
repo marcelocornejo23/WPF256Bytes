@@ -227,34 +227,37 @@ namespace Edl256
         private static string GS1Part(string PartCode, int SerieLength, int BatchLength)
         {
             string Result = "";
-            try
+            if (!String.IsNullOrEmpty(PartCode))
             {
-                switch (PartCode.Substring(0, 2))
+                try
                 {
-                    case "01":  // serie gtin
-                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
-                        break;
-                    case "02":  // pack gtin
-                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
-                        break;
-                    case "41":  // serie gln
-                        Result = "(" + PartCode.Substring(0, 3) + ") " + PartCode.Substring(3, 13);
-                        break;
-                    case "11":  // fecha de produccion
-                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
-                        break;
-                    case "17":  // fecha de vencimiento
-                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
-                        break;
-                    case "21":  // numero de serie
-                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, (SerieLength != 0 ? SerieLength : PartCode.Length - 2));
-                        break;
-                    case "10":  // numero de lote
-                        Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, (BatchLength != 0 ? BatchLength : PartCode.Length - 2));
-                        break;
+                    switch (PartCode.Substring(0, 2))
+                    {
+                        case "01":  // serie gtin
+                            Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
+                            break;
+                        case "02":  // pack gtin
+                            Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 14);
+                            break;
+                        case "41":  // serie gln
+                            Result = "(" + PartCode.Substring(0, 3) + ") " + PartCode.Substring(3, 13);
+                            break;
+                        case "11":  // fecha de produccion
+                            Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
+                            break;
+                        case "17":  // fecha de vencimiento
+                            Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, 6);
+                            break;
+                        case "21":  // numero de serie
+                            Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, (SerieLength != 0 ? SerieLength : PartCode.Length - 2));
+                            break;
+                        case "10":  // numero de lote
+                            Result = "(" + PartCode.Substring(0, 2) + ") " + PartCode.Substring(2, (BatchLength != 0 ? BatchLength : PartCode.Length - 2));
+                            break;
+                    }
                 }
+                catch { }
             }
-            catch { }
             return Result;
         }
         #endregion

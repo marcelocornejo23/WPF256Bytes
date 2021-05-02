@@ -41,6 +41,7 @@ CREATE TABLE [sto].[DesOrders](
 	[WarehID] [sto].[WarehID] NOT NULL default(12),
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
+	[Priority] [tinyint] NOT NULL DEFAULT(5),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],

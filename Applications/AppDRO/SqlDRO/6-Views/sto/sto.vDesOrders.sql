@@ -1,7 +1,7 @@
 ﻿Create Or Alter View [sto].[vDesOrders]
 As
 	Select a.docid,a.doctyp,a.docdate,a.stockid,a.WarehID,a.eventtypeid,a.note,
-		StockName=isnull(b.name,''),a.DocCauseID,
+		StockName=isnull(b.name,''),a.DocCauseID,a.Priority,
 		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.upduser,a.upddate,a.creuser,a.credate
 		From [sto].[DesOrders] a

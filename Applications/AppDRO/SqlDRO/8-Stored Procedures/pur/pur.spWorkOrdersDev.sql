@@ -87,11 +87,10 @@ Begin
 				@DocDate,@UserLog,@RemNum Output
 			--Set @RetVal=convert(varchar(20),@RemNum)
 			Insert Into [pur].[WorkOrdersDev]
-				(SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,CreUser)
-				Select SupplierID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,@UserLog
+				(SupplierID,AgentID,CarrierID,Priority,ColdType,CreUser)
+				Select SupplierID,AgentID,CarrierID,Priority,ColdType,@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
-					With (SupplierID int,AgentID int,CarrierID int,Priority int,ColdType int,
-						NotDispatch bit,Fragile bit,LargeVolumes bit)
+					With (SupplierID int,AgentID int,CarrierID int,Priority int,ColdType int)
 			Set @WorkID=(Select Scope_Identity())
 			Insert Into [pur].[WorkOrdersDevReEnt]
 				(WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)

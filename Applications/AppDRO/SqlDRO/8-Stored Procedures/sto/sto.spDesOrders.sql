@@ -177,11 +177,11 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sto].[DesOrders]
-				(StockID,WarehID,EventTypeID,DocDate,DocCauseID,Note,CreUser)
-				Select StockID,WarehID,EventTypeID,DocDate,DocCauseID,Note,@UserLog
+				(StockID,WarehID,EventTypeID,DocDate,DocCauseID,Priority,Note,CreUser)
+				Select StockID,WarehID,EventTypeID,DocDate,DocCauseID,Priority,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (StockID int,WarehID int,EventTypeID int,DocCauseID int,
-						DocDate smalldatetime,Note varchar(250))		
+						Priority int,DocDate smalldatetime,Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
@@ -224,12 +224,12 @@ Begin
 			Update [sto].[DesOrders]
 				Set StockID=x.StockID,WarehID=x.WarehID,EventTypeID=x.EventTypeID,
 					DocDate=x.DocDate,DocCauseID=x.DocCauseID,
-					StdID=x.StdID,Note=x.Note,
+					Priority=x.Priority,StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sto].[DesOrders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,StockID int,WarehID int,EventTypeID int,DocCauseID int,
-						DocDate smalldatetime,Note varchar(250),StdID char(1))  x
+						Priority int,DocDate smalldatetime,Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

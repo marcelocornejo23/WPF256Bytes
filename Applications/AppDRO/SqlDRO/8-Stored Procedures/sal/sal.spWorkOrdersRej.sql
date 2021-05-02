@@ -3,7 +3,7 @@ As
 	Select a.DocID,a.DocDate,a.DocCauseID,DocCauseName=isnull(j.Name,''),
 		a.CustomerID,CustomerName=c.Name,CityName=c.CityName,
 		Address=c.AddressStreet,PostalCode=c.PostalCode,
-		Cuit=c.Cuit,IvaName=c.IvaName,
+		Cuit=c.Cuit,IvaName=c.IvaName,a.Priority,
 		a.StockID,a.DOrdTypeID,DOrdTypeName=isnull(d.Name,''),
 		WarehID=15,b.PackID,LabelPack=isnull(e.LabelCode,''),
 		b.ProductID,ProductName=isnull(f.Name,''),
@@ -14,6 +14,7 @@ As
 		UnitItem=isnull(h.UnitItem,0),
 		LabelCode=isnull(h.LabelCode,''),
 		SNTInf=isnull(h.SNTInf,0),f.CTempID,
+		LaboratoryID=isnull(f.LaboratoryID,0),LaboratoryName=isnull(k.Name,''),
 		CTempName=ISNULL(i.Name,''),CTempNote=isnull(f.CTempNote,''),
 		QtyOrd=b.QtyRdv
 	From [sal].[DevReceivings] a
@@ -26,6 +27,7 @@ As
 	Left Outer Join [pro].[ProdSerials] h On b.SerialID=h.SerialID
 	Left Outer Join [pro].[ConservationTemps] i On f.CTempID=i.CTempID
 	Left Outer Join [gen].[StdCauses] j On a.DocCauseID=j.StdCauseID
+	Left Outer Join [alf].[Laboratories] k On f.LaboratoryID=k.LaboratoryID
 	Where a.StdID='' and b.QtyRdv>0
 GO
 
@@ -81,11 +83,10 @@ Begin
 				@DocDate,@UserLog,@RemNum Output
 			--Set @RetVal=convert(varchar(20),@RemNum)
 			Insert Into [sal].[WorkOrdersRej]
-				(CustomerID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,CreUser)
-				Select CustomerID,AgentID,CarrierID,Priority,ColdType,NotDispatch,Fragile,LargeVolumes,@UserLog
+				(CustomerID,AgentID,CarrierID,Priority,ColdType,CreUser)
+				Select CustomerID,AgentID,CarrierID,Priority,ColdType,@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
-					With (CustomerID int,AgentID int,CarrierID int,Priority int,ColdType int,
-						NotDispatch bit,Fragile bit,LargeVolumes bit)
+					With (CustomerID int,AgentID int,CarrierID int,Priority int,ColdType int)
 			Set @WorkID=(Select Scope_Identity())
 			Insert Into [sal].[WorkOrdersRejReEnt]
 				(WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)

@@ -107,20 +107,6 @@
                   </xs:restriction>
                 </xs:simpleType>
               </xs:element>
-              <xs:element name="VolumenGrande" msprop:Generator_ColumnVarNameInTable="columnVolumenGrande" msprop:Generator_ColumnPropNameInRow="VolumenGrande" msprop:Generator_ColumnPropNameInTable="VolumenGrandeColumn" msprop:Generator_UserColumnName="VolumenGrande" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="RetiraEnDespacho" msprop:Generator_ColumnVarNameInTable="columnRetiraEnDespacho" msprop:Generator_ColumnPropNameInRow="RetiraEnDespacho" msprop:Generator_ColumnPropNameInTable="RetiraEnDespachoColumn" msprop:Generator_UserColumnName="RetiraEnDespacho" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
               <xs:element name="Reingresos" msprop:Generator_ColumnVarNameInTable="columnReingresos" msprop:Generator_ColumnPropNameInRow="Reingresos" msprop:Generator_ColumnPropNameInTable="ReingresosColumn" msprop:Generator_UserColumnName="Reingresos" type="xs:int" minOccurs="0" />
               <xs:element name="Bultos" msprop:Generator_ColumnVarNameInTable="columnBultos" msprop:Generator_ColumnPropNameInRow="Bultos" msprop:Generator_ColumnPropNameInTable="BultosColumn" msprop:Generator_UserColumnName="Bultos" type="xs:int" minOccurs="0" />
               <xs:element name="BultosDespachados" msprop:Generator_ColumnVarNameInTable="columnBultosDespachados" msprop:Generator_ColumnPropNameInRow="BultosDespachados" msprop:Generator_ColumnPropNameInTable="BultosDespachadosColumn" msprop:Generator_UserColumnName="BultosDespachados" type="xs:int" minOccurs="0" />
@@ -225,20 +211,6 @@
                 </xs:simpleType>
               </xs:element>
               <xs:element name="ContraReembolso" msprop:Generator_ColumnVarNameInTable="columnContraReembolso" msprop:Generator_ColumnPropNameInRow="ContraReembolso" msprop:Generator_ColumnPropNameInTable="ContraReembolsoColumn" msprop:Generator_UserColumnName="ContraReembolso" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="VolumenGrande" msprop:Generator_ColumnVarNameInTable="columnVolumenGrande" msprop:Generator_ColumnPropNameInRow="VolumenGrande" msprop:Generator_ColumnPropNameInTable="VolumenGrandeColumn" msprop:Generator_UserColumnName="VolumenGrande" minOccurs="0">
-                <xs:simpleType>
-                  <xs:restriction base="xs:string">
-                    <xs:maxLength value="1" />
-                  </xs:restriction>
-                </xs:simpleType>
-              </xs:element>
-              <xs:element name="RetiraEnDespacho" msprop:Generator_ColumnVarNameInTable="columnRetiraEnDespacho" msprop:Generator_ColumnPropNameInRow="RetiraEnDespacho" msprop:Generator_ColumnPropNameInTable="RetiraEnDespachoColumn" msprop:Generator_UserColumnName="RetiraEnDespacho" minOccurs="0">
                 <xs:simpleType>
                   <xs:restriction base="xs:string">
                     <xs:maxLength value="1" />

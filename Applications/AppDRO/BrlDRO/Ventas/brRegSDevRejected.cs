@@ -47,6 +47,8 @@ namespace BrlDRO.Ventas
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oItem.ProductName = dr["ProductName"].ToString().Trim();
                     oItem.Detail = dr["Detail"].ToString().Trim();
+                    oItem.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oItem.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oItem.BarCode = dr["BarCode"].ToString().Trim();
                     oItem.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oItem.BatchName = dr["BatchName"].ToString().Trim();

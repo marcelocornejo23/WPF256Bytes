@@ -20,11 +20,6 @@ CREATE TABLE [sal].[WorkOrders](
 	[PackID] [log].[PackID] NOT NULL DEFAULT(0),
 	[ShipID] [log].[ShipID] NOT NULL DEFAULT(0),
 	[ShipDate] [datetime] NULL,
-
-	[ResID] [sal].[ResID] NOT NULL DEFAULT(0),
-	[ResUser] [dbo].[UpdUser],
-	[ResDate] [dbo].[UpdDate],
-
 	[PrnID] [sal].[PrnID] NOT NULL DEFAULT(0),
 	[PrnUser] [dbo].[UpdUser],
 	[PrnDate] [dbo].[UpdDate],

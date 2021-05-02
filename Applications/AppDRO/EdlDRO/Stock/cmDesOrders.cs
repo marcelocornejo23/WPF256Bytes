@@ -23,6 +23,7 @@ namespace EdlDRO
         private int _eventtypeid;
         private int _warehid;
         private int _doccauseid;
+        private int _priority;
         private DateTime _docdate;
         public int EventTypeID
         {
@@ -38,6 +39,11 @@ namespace EdlDRO
         {
             get { return _doccauseid; }
             set { _doccauseid = value; RaisePropertyChanged("DocCauseID"); }
+        }
+        public int Priority
+        {
+            get { return _priority; }
+            set { _priority = value; RaisePropertyChanged("Priority"); }
         }
         public DateTime DocDate
         {
