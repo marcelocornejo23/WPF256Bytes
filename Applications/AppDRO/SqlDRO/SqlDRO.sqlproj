@@ -260,7 +260,6 @@
     <None Include="8-Stored Procedures\sto\sto.spDispatchNotes.sql" />
     <None Include="8-Stored Procedures\sto\sto.spWorkOrdersDes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spWorkOrdersRej.sql" />
-    <None Include="2-Tables\sal\sal.tbOrderSisCauses.sql" />
     <None Include="7-Functions\sal\sal.ufnOrderEval.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrderRes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrderPro.sql" />
@@ -980,5 +979,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="2-Tables\sto\sto.tbDispatchNotes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\sal\sal.tbOrdersSisCauses.sql" />
   </ItemGroup>
 </Project>

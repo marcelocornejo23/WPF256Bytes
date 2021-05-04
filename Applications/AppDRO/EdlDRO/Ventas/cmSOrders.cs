@@ -21,6 +21,7 @@ namespace EdlDRO.Ventas
         private int _coldtype;
         private bool _fixcarrier;
         private bool _fragile;
+        private bool _highvalue;
         private bool _deliverypayment;
         private bool _notdispatch;
         private bool _largevolumes;
@@ -88,6 +89,13 @@ namespace EdlDRO.Ventas
         {
             get { return _fragile; }
             set { _fragile = value; RaisePropertyChanged("Fragile"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool HighValue
+        {
+            get { return _highvalue; }
+            set { _highvalue = value; RaisePropertyChanged("HighValue"); }
         }
 
         [Edl256.Help(HelpText = "NotQuery")]

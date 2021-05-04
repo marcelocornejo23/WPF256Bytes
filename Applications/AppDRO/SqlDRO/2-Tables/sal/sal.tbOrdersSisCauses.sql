@@ -29,41 +29,44 @@ GO
 ALTER TABLE [sal].[OrdersSisCauses] ADD  CONSTRAINT [DF_OrdersSisCauses_rowguid]  DEFAULT (newid()) FOR [rowguid]
 GO
 
+Set Identity_Insert [sal].[OrdersSisCauses] On
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('RETENIDO POR EL USUARIO',1)
+	(SisCauseID,Name,Active) Values (01,'RETENIDO POR EL USUARIO',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('RETENIDO LIMITE DE CREDITO',1)
+	(SisCauseID,Name,Active) Values (02,'RETENIDO LIMITE DE CREDITO',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('PEDIDO NO RESERVADO',1)
+	(SisCauseID,Name,Active) Values (03,'AGENTE SANITARIO PENDIENTE',1)
+
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('AGENTE SANITARIO PENDIENTE',1)
+	(SisCauseID,Name,Active) Values (11,'FACTURACION FECHA DIFERIDA',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('AGENTE SANITARIO VACACIONES',1)
+	(SisCauseID,Name,Active) Values (12,'AGENTE SANITARIO VACACIONES',1)
+
+
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('NO SE PUEDE RESERVAR COMPLETO',1)
+	(SisCauseID,Name,Active) Values (21,'TRANSPORTE NO DISPONIBLE',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('NO SE PUEDE FACTURAR COMPLETO',1)
+	(SisCauseID,Name,Active) Values (22,'TRANSPORTE ENTREGA DIFERIDA',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('STOCK INSUFICIENTE',1)
+	(SisCauseID,Name,Active) Values (23,'TRANSPORTE DIFERIDO FRIO',1)
+
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('CONTROL PRODUCTOS PENDIENTE',1)
+	(SisCauseID,Name,Active) Values (31,'PROD STOCK INSUFICIENTE',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('ETIQUETADO PRODUCTOS PENDIENTE',1)
+	(SisCauseID,Name,Active) Values (32,'PROD CONTROL PENDIENTE',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('SERIALIZADO PRODUCTOS PENDIENTE',1)
+	(SisCauseID,Name,Active) Values (33,'PROD ETIQUETADO PENDIENTE',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('SNT PRODUCTOS PENDIENTE',1)
+	(SisCauseID,Name,Active) Values (34,'PROD SERIALIZADO PENDIENTE',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('REPOSICION PRODUCTOS PENDIENTE',1)
+	(SisCauseID,Name,Active) Values (35,'PROD SNT PENDIENTE',1)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('ENTREGA DIFERIDA',1)
+	(SisCauseID,Name,Active) Values (36,'PROD REPOSICION PENDIENTE',0)
 Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('TRANSPORTE PENDIENTE',1)
-Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('TRANSPORTE DIFERIDO',1)
-Insert Into [sal].[OrdersSisCauses]
-	(Name,Active) Values ('TRANSPORTE DIFERIDO FRIO',1)
+	(SisCauseID,Name,Active) Values (37,'PROD PREPARADO PENDIENTE',0)
+Set Identity_Insert [sal].[OrdersSisCauses] Off
 GO
+
 
 Select * From [sal].[OrdersSisCauses]
 GO

@@ -496,7 +496,7 @@
                         Style="{DynamicResource wpfActiveStyle}"/>                    
 
                     <cc:ceDataGrid x:Name="dtgTaxes" Grid.Row="12" Margin="10,10,10,10" 
-                        Width="400" Height="60" cntIsRequired="False"
+                        Width="400" Height="80" cntIsRequired="False"
                         UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS TIPOS DE IMPUESTOS"  
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
