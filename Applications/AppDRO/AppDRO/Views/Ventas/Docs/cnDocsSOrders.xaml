@@ -342,13 +342,20 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <ui:ucDocViewsBase x:Name="DocViewN" Grid.Row="1" 
-                        cntViewDef="stkViewD" cntViewNew="stkViewN"/>                   
-                    <cc:ccPopupExpander Grid.Row="1"
-                        BarTitle="    D A T O S  A D I C I O N A L E S" 
-                        CntChild="AppDRO.cnTempSOrder,AppDRO"         
-                        ChildTop="True" Width="360" PopType="2"           
-                        Height="20" PopPlacementMode="Top"
-                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        cntViewDef="stkViewD" cntViewNew="stkViewN"/>
+                    
+                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="SisCuaseID" 
+                        Key="Control:" lblWidth="40"
+                        valBinding="true" valWidth="220"  
+                        cntMargin="0,0,0,0" 
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="RetCuaseID" 
+                        Key="Retenido:" lblWidth="50"
+                        valBinding="true" valWidth="220"  
+                        cntMargin="270,0,0,0" 
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+
+
                     <cc:ccLblCheckBox x:Name="Reservar" Grid.Row="1"
                         Key="Reservar:" lblWidth="50" Visibility="Hidden"
                         valBinding="True" cntMargin="691,0,0,0"
@@ -514,19 +521,26 @@
                     </cc:ceDataGrid>
                     <ui:ucDocViewsBase x:Name="DocViewD" Grid.Row="1" 
                         cntViewDef="stkViewD" cntViewNew="stkViewN"/>
-                    <cc:ccPopupExpander Grid.Row="1"
-                        BarTitle="    D A T O S  A D I C I O N A L E S" 
-                        CntChild="AppDRO.cnTempSOrder,AppDRO"         
-                        ChildTop="True" Width="360" PopType="2"           
-                        Height="20" PopPlacementMode="Top"
-                        HorizontalAlignment="Left" VerticalAlignment="Top"/>
+
+
+                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="x_SisCuaseID" 
+                        Key="Control:" lblWidth="40"
+                        valBinding="true" valWidth="220"  
+                        cntMargin="0,0,0,0" 
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="x_RetCuaseID" 
+                        Key="Retenido:" lblWidth="50"
+                        valBinding="true" valWidth="220"  
+                        cntMargin="270,0,0,0" 
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+
                     <cc:ccLblCheckBox x:Name="x_Reservar" Grid.Row="1"
                         Key="Reservar:" lblWidth="50" Visibility="Hidden"
-                        valBinding="True" cntMargin="691,0,0,0"
+                        valBinding="True" cntMargin="780,0,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblCheckBox x:Name="x_Facturar" Grid.Row="1"
                         Key="Facturar:" lblWidth="50" Visibility="Hidden"
-                        valBinding="True" cntMargin="761,0,0,0"
+                        valBinding="True" cntMargin="850,0,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyOrd" 
                         valWidth="50" cntMargin="927,0,0,0" valBinding="True"
@@ -548,6 +562,12 @@
             </ui:bcStackPanel>
         </Grid>
         <Grid Grid.Row="2" Margin="10,5,10,5">
+            <cc:ccPopupExpander Margin="0,0,0,0"
+                BarTitle="    D A T O S  A D I C I O N A L E S" 
+                CntChild="AppDRO.cnTempSOrder,AppDRO"         
+                ChildTop="True" Width="360" PopType="2"           
+                Height="20" PopPlacementMode="Top"
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander 
                 CntMain="AppDRO.cnTotSOrderDoc,AppDRO"
                 CntChild="AppDRO.cnTotSOrderDet,AppDRO"

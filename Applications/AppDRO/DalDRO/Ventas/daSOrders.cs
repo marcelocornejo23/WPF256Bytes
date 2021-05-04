@@ -129,6 +129,7 @@ namespace DalDRO.Ventas
                 {
                     oCon.Open();
                     oCmd.ExecuteNonQuery();
+                    RetVal = (string)parRetVal.Value;
                     Flag = (int)parReturn.Value;
                 }
                 catch (Exception exCmd)

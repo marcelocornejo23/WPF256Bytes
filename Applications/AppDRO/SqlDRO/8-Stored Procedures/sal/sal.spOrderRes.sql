@@ -23,11 +23,11 @@ Begin
 				Declare @Pendiente bit=0
 				Declare @ProductID int,@ExpOrd char(4),@QtyFal int
 				Declare @ExpDate char(4),@QtyDis int,@QtyRes int
-				Declare C_ORDERSDETAIL Cursor Static For
+				Declare C_ORDERDETAIL Cursor Static For
 					Select a.ProductID,a.ExpDate,QtyFal=a.QtyOrd-a.QtyRes-a.QtyInv
 						From [sal].[OrdersDetail] a	
 						Where a.DocID=@DocID and a.QtyOrd-a.QtyRes-a.QtyInv>0
-				Open C_ORDERSDETAIL
+				Open C_ORDERDETAIL
 				Fetch Next From C_ORDERDETAIL Into @ProductID,@ExpOrd,@QtyFal
 				While @@Fetch_Status<>-1
 					Begin
@@ -63,13 +63,14 @@ Begin
 							End
 						Close C_PRODEXPBATCHS
 						Deallocate C_PRODEXPBATCHS
-						Fetch Next From C_ORDERDETAILS Into @ProductID,@ExpOrd,@QtyFal
+						Fetch Next From C_ORDERDETAIL Into @ProductID,@ExpOrd,@QtyFal
 					End
-				Close C_ORDERSDETAIL
-				Deallocate C_ORDERSDETAIL
+				Close C_ORDERDETAIL
+				Deallocate C_ORDERDETAIL
 
 				If @Reservado=1
-					Update [sal].[Orders] Set ResID=@ResID,ResDate=@ResDate,ResUser=@UserLog
+					Update [sal].[Orders] Set ResID=@ResID,ResDate=@ResDate,
+						ResUser=@UserLog,Reservar=1
 						Where DocID=@DocID
 				Else
 					If @Pendiente=1

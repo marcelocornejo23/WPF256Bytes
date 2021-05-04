@@ -31,6 +31,20 @@ Create Or Alter Trigger [sal].[fuOrders] On [sal].[Orders] For Update As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		If Update(Reservar)
+			Begin
+				Delete From [sal].[OrdersReserve] Where DocID In
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.Reservar=0 and d.Reservar=1)
+			End
+		If Update(Facturar)
+			Begin
+				Delete From [sal].[OrdersProcess] Where DocID In
+					(Select i.DocID From Inserted i
+						Left Outer Join Deleted d On i.DocID=d.DocID
+						Where i.Facturar=0 and d.Facturar=1)
+			End
 		If Update(StdID)
 			Begin
 				Delete From [sal].[OrdersProcess] Where DocID In
@@ -202,14 +216,8 @@ GO
 
 Create Or Alter Trigger [sal].[fdOrdersReserve] On [sal].[OrdersReserve] For Delete As
 Begin
-	-- CORREGIR --
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete [sal].[WorkOrders] Where WorkID In
-			(Select a.WorkID From Deleted d
-				Left Outer Join [sal].[Orders] a On d.DocID=a.DocID
-				Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID
-				Where a.StdID<>'X' and b.WorkID is null)
 		Delete [sal].[OrdersProcess] Where DocID In 
 			(Select DocID From Deleted Group By DocID)
 		Update [sal].[OrdersDetail] Set QtyRes=y.QtyRes-z.QtyRes
@@ -292,13 +300,13 @@ GO
 
 Create Or Alter Trigger [sal].[fdOrdersProcess] On [sal].[OrdersProcess] For Delete As
 Begin
-	-- CORREGIR --
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Delete [sal].[WorkOrders] Where WorkID In
 			(Select a.WorkID From Deleted d
 				Left Outer Join [sal].[Orders] a On d.DocID=a.DocID
 				Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID
+					and b.DocID<>a.DocID
 				Where a.StdID<>'X' and b.WorkID is null)
 		Update [sal].[OrdersDetail] Set QtyPro=y.QtyPro-z.QtyPro
 			From [sal].[OrdersDetail] y,

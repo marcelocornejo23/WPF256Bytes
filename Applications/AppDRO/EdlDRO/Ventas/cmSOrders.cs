@@ -356,7 +356,14 @@ namespace EdlDRO.Ventas
         public bool? Reservar
         {
             get { return _reservar; }
-            set { _reservar = value; RaisePropertyChanged("Reservar"); }
+            set
+            {
+                _reservar = value;
+                if (_reservar!=null && (bool)!_reservar)
+                    _facturar = false;
+                RaisePropertyChanged("Reservar");
+                RaisePropertyChanged("Facturar");
+            }
         }
 
         [Edl256.Help(HelpText = "NotQuery")]

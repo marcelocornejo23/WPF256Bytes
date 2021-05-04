@@ -29,7 +29,7 @@ Begin
 			From [sal].[Orders] a 
 			Left Outer Join [snt].[Agents] b On a.AgentID=b.AgentID
 			Where a.DocID=@DocID
-		If @SisCauseID>10
+		If @SisCauseID=0 OR @SisCauseID>10
 			Begin
 				Set @SisCauseID=0
 
@@ -58,7 +58,7 @@ Begin
 						Declare @ExpDate char(4),@QtyDis int,@QtyPro int,@Automated bit
 						IF @PrepMan=1
 							Begin
-								Declare C_ORDERDETAILS Cursor Static For
+								Declare C_ORDERDETAIL Cursor Static For
 									Select a.productid,a.expdate,Automated=0,
 										qtyfal=case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan)
 											then c.WStoMan-c.QtyPMan else a.qtyord-a.qtypro-a.qtyinv end
@@ -76,26 +76,26 @@ Begin
 										From [sal].[OrdersDetail]	a
 										Left Outer Join [sal].[Orders] b On a.docid=b.docid 	
 										Left Outer Join [sto].[ProductStock] c 
-											On b.stockid=c.stockid and a.productid=c.productid 							
+											On b.stockid=c.stockid and a.productid=c.productid
 										Where a.docid=@DocID and 
 											case when (a.qtyord-a.qtypro-a.qtyinv)>(c.WStoMan-c.QtyPMan)
 											then (a.qtyord-a.qtypro-a.qtyinv)-(c.WStoMan-c.QtyPMan) end>0
-								Open C_ORDERDETAILS
-								Fetch Next From C_ORDERDETAILS 
+								Open C_ORDERDETAIL
+								Fetch Next From C_ORDERDETAIL 
 									Into @ProductID,@ExpOrd,@Automated,@QtyFal		
 							End						
 						Else 
 							Begin
-								Declare C_ORDERDETAILS Cursor Static For
+								Declare C_ORDERDETAIL Cursor Static For
 									Select a.productid,a.expdate,c.automated,
 										qtyfal=a.qtyord-a.qtypro-a.qtyinv
 										From [sal].[OrdersDetail]	a
 										Left Outer Join [sal].[Orders] b On a.docid=b.docid 	
 										Left Outer Join [sto].[ProductStock] c 
-											On b.stockid=c.stockid and a.productid=c.productid 							
+											On b.stockid=c.stockid and a.productid=c.productid
 										Where a.docid=@DocID and a.qtyord-a.qtypro-a.qtyinv>0
-								Open C_ORDERDETAILS
-								Fetch Next From C_ORDERDETAILS 
+								Open C_ORDERDETAIL
+								Fetch Next From C_ORDERDETAIL 
 									Into @ProductID,@ExpOrd,@Automated,@QtyFal
 							End
 
@@ -136,10 +136,10 @@ Begin
 									End
 								Close C_PRODEXPBATCHS
 								Deallocate C_PRODEXPBATCHS
-								Fetch Next From C_ORDERDETAILS Into @ProductID,@ExpOrd,@Automated,@QtyFal
+								Fetch Next From C_ORDERDETAIL Into @ProductID,@ExpOrd,@Automated,@QtyFal
 							End
-						Close C_ORDERDETAILS
-						Deallocate C_ORDERDETAILS
+						Close C_ORDERDETAIL
+						Deallocate C_ORDERDETAIL
 
 						If @Facturar=1
 							Begin
@@ -147,14 +147,13 @@ Begin
 								Set @PrepType=case when @PreMan>0 and @PreAut=0 then 1
 										when @PreMan>0 and @PreAut>0 then 3
 										when @PreMan=0 and @PreAut>0 then 2 end
-								Declare @JobID int
 								Exec [sal].[uspUpdWorkOrders] @CustomerID,@AgentID,@CarrierID,
 									@InvTypeID,@FacTypeID,@FacItemID,
 									@ColdType,@PrepType,@Priority,@DeliveryPayment,
 									@UserLog,@WorkID output
 								Update [sal].[Orders] Set WorkID=@WorkID,
 									ProUser=@UserLog,ProDate=@ProDate,
-									CarrierID=@CarrierID,SisCauseID=0
+									CarrierID=@CarrierID,Facturar=1,SisCauseID=0
 									From [sal].[Orders] a
 									Left Outer Join [sal].[WorkOrders] b On b.WorkID=@WorkID
 									Where a.DocID=@DocID									

@@ -91,7 +91,7 @@ Begin
 				and FacTypeID=@FacTypeID
 				and FacItemID=@FacItemID
 				and PrnUser=''
-		If @WorkID is null
+		If isnull(@WorkID,0)=0
 			Begin
 				Insert Into [sal].[WorkOrders]
 					(CustomerID,AgentID,CarrierID,InvTypeID,FacTypeID,FacItemID,

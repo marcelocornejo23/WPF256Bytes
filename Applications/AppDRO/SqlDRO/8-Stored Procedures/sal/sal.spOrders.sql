@@ -1,4 +1,26 @@
-﻿Create Or Alter Procedure [sal].[uspGetDocsOrdersDetail]
+﻿Create Or Alter Procedure [sal].[uspGeOrdersSisCauses]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select SisCauseID,Name,Active
+			From [sal].[OrdersSisCauses]
+			Where Enabled=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [sal].[uspGetDocsOrdersDetail]
 (
 	@DocID int,@UserLog varchar(20)
 )
@@ -68,41 +90,36 @@ Begin
 					UnitPrice=z.UnitPrice,Disc1=z.Disc1,Disc2=z.Disc2,
 					DecPrice=z.DecPrice,FixPrice=z.FixPrice,
 					AverageCost=z.AverageCost,UnitPCost=z.UnitPCost,
-					QtyOrd=z.QtyOrd,QtyRes=z.QtyRes,
-					QtyPro=z.QtyPro,QtyInv=z.QtyInv
+					QtyOrd=z.QtyOrd
 				From [sal].[OrdersDetail] y,
 				(Select DocID=@DocID,ProductID=x.ProductID,
 					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
 					Disc1=x.Disc1,Disc2=x.Disc2,
 					DecPrice=x.DecPrice,FixPrice=x.FixPrice,
 					AverageCost=x.AverageCost,UnitPCost=x.UnitPCost,
-					QtyOrd=x.QtyOrd,QtyRes=x.QtyRes,
-					QtyPro=x.QtyPro,QtyInv=x.QtyInv,
-					Item=x.Item,Note=x.Note
+					QtyOrd=x.QtyOrd,Item=x.Item,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						QtyOrd int,QtyRes int,QtyPro int,QtyInv int,
-						FixPrice bit,Note varchar(250)) x) z
+						QtyOrd int,FixPrice bit,Note varchar(250)) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 			Insert Into [sal].[OrdersDetail]
 				(DocID,Item,ProductID,ExpDate,
 					UnitPrice,Disc1,Disc2,
 					DecPrice,FixPrice,AverageCost,UnitPCost,
-					QtyOrd,QtyRes,QtyPro,QtyInv,Note)
+					QtyOrd,Note)
 				Select @DocID,x.Item,x.ProductID,x.ExpDate,
 					x.UnitPrice,x.Disc1,x.Disc2,
 					x.DecPrice,x.FixPrice,x.AverageCost,x.UnitPCost,
-					x.QtyOrd,x.QtyRes,x.QtyPro,x.QtyInv,x.Note
+					x.QtyOrd,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						QtyOrd int,QtyRes int,QtyPro int,QtyInv int,
-						FixPrice bit,Note varchar(250)) x
+						QtyOrd int,FixPrice bit,Note varchar(250)) x
 					Left Outer Join [sal].[OrdersDetail] y On @DocID=y.DocID
 						and x.ProductID=y.ProductID 
 					Where y.DocID is null
@@ -290,6 +307,11 @@ Begin
 								@WorkID output,@SisCauseID output
 						End
 				End
+			Else
+				Update [sal].[Orders] Set ResDate=@ResDate,ResUser='',
+					ProDate=@ProDate,ProUser=''
+					Where DocID=@DocID and StdID<>'X'
+
 			Set @RetVal=Convert(char(10),@DocID)+Convert(char(10),@WorkID)+
 				Convert(char(3),@SisCauseID)+
 				Convert(char(19), @ResDate,121)+Convert(char(19), @ProDate,121)
