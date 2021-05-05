@@ -236,6 +236,66 @@ namespace BrlDRO.Ventas
             return RetVal;
         }
         #endregion
+
+        #region GetStages
+        public void GetStages(List<Edl256.cmStage> oCollection, int DocID, string UserLog)
+        {
+            oCollection.Clear();
+            try
+            {
+                DalDRO.Ventas.daOrders oDal = new DalDRO.Ventas.daOrders();
+                DataTable dt = oDal.GetStages(DocID, UserLog);
+                if (dt.Rows.Count == 1)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["CreUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"])
+                    });
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["ResUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["ResDate"])
+                    });
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["ProUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["ProDate"])
+                    });
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["PrnUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["PrnDate"])
+                    });
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["PreUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["PreDate"])
+                    });
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["UpdUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"])
+                    });
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["ShiUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShiDate"])
+                    });
+                    oCollection.Add(new Edl256.cmStage()
+                    {
+                        UpdUser = dr["DelUser"].ToString().Trim(),
+                        UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["DelDate"])
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
     }
 
     public class brOrdersSisCauses

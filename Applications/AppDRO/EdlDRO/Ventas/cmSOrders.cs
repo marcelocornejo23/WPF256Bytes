@@ -542,6 +542,7 @@ namespace EdlDRO.Ventas
     {
         #region Detail
         public Edl256.FullObservableCollection<dgOrderDetail> Detail = new Edl256.FullObservableCollection<dgOrderDetail>();
+        public List<Edl256.cmStage> Stages = new List<Edl256.cmStage>();
         public cmDocOrder()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
@@ -720,6 +721,7 @@ namespace EdlDRO.Ventas
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
+            if (Stages != null) Stages.Clear();
         }
         #endregion
 

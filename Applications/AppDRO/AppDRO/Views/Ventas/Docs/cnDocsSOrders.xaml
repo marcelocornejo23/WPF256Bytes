@@ -563,7 +563,7 @@
                 Height="20" PopPlacementMode="Top"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
 
-            <cc:ccPopupExpander Margin="380,0,0,0"
+            <cc:ccPopupExpander Margin="380,0,0,0" x:Name="Stages"
                 CntMain="AppDRO.cnTempWOrdTit,AppDRO"                                    
                 CntChild="AppDRO.cnTempWOrdDet,AppDRO"         
                 ChildTop="True" Width="535" PopType="4"           

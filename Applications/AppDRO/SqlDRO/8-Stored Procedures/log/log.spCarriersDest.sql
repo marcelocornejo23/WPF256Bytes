@@ -1,4 +1,31 @@
-﻿Create Or Alter Function [dbo].[ufnGetWeekDay]
+﻿Create or Alter Function [log].[ufnGetDeliveryDay]
+(
+	@ShipDate datetime null,@CarrierID int,
+	@AgentID int,@CityID int
+)
+Returns Date
+As
+Begin
+	Declare @RetVal Date=@ShipDate,
+		@DeliveryHour int
+	If @RetVal is not null
+		Begin
+			Select Top 1 @DeliveryHour=b.DeliveryHour
+				From [log].[Carriers] a
+				Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
+					and ((b.EntityType='A' and b.EntityID=@AgentID) or
+						(b.EntityType='C' and b.EntityID=@CityID) or 
+						(b.EntityType='P' and b.EntityID=(Select ProvinceID From [gen].[Cities] Where CityID=@CityID)))
+				Where a.CarrierID=@CarrierID
+				Order By case when b.EntityType='A' then 1
+					when b.EntityType='C' then 2 else 3 end
+			Set @RetVal=DATEADD(dd,@DeliveryHour/24,@ShipDate)
+		End
+	Return @RetVal
+End
+GO
+
+Create Or Alter Function [dbo].[ufnGetWeekDay]
 	(@Date smalldatetime)
 Returns Tinyint
 As

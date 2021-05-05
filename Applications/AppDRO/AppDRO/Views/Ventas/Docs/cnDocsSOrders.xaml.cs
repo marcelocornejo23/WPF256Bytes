@@ -206,6 +206,11 @@ namespace AppDRO
                         UpdateTaxes();
                         objDoc.GetTotal();
                     }
+                    oBrl.GetStages(objDoc.Stages, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    foreach (cnTempWOrdTit ctrl in ControlsHelper.FindVisualChildren<cnTempWOrdTit>(Stages))
+                    {
+                        ctrl.Set();
+                    }
                 }
                 catch (Exception exCmd)
                 {

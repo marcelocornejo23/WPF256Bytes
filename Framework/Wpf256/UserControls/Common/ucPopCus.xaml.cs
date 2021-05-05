@@ -132,6 +132,15 @@ namespace Wpf256
                                 uc.DataContext = pop._oEntContext;
                                 uc._oEntContext = pop._oEntContext;
                             }
+                            else
+                            {
+                                Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(pop);
+                                if (ucParent != null)
+                                {
+                                    uc.DataContext = ucParent._oEntContext;
+                                    uc._oEntContext = ucParent._oEntContext;
+                                }
+                            }
                             dkp.Children.Add(uc);
                             break;
                         }

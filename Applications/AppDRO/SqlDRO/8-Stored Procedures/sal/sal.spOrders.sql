@@ -1,4 +1,34 @@
-﻿Create Or Alter Procedure [sal].[uspGeOrdersSisCauses]
+﻿Create Or Alter Procedure [sal].[uspGeOrdersStages]
+(
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.CreUser,a.CreDate,a.ResUser,a.ResDate,a.ProUser,a.ProDate,
+			PrnUser=isnull(b.PrnUser,''),PrnDate=b.PrnDate,
+			PreUser=isnull(b.PreUser,''),PreDate=b.PreDate,
+			UpdUser=isnull(b.UpdUser,''),UpdDate=b.UpdDate,
+			ShiUser=isnull(c.UpdUser,''),ShiDate=c.UpdDate,
+			DelUser='',DelDate=[log].[ufnGetDeliveryDay](c.UpdDate,a.CarrierID,a.AgentID,d.CityID)
+			From [sal].[Orders] a
+			Left Outer Join [sal].[WorkOrders] b On a.WorkID=b.WorkID
+			Left Outer Join [log].[Shipments] c On b.ShipID=c.ShipID
+			Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID
+			Where a.DocID=@DocID
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [sal].[uspGeOrdersSisCauses]
 (
 	@UserLog varchar(20)
 )

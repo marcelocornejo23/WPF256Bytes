@@ -1288,4 +1288,42 @@ namespace Edl256
         }
     }
     #endregion
+
+    #region cmStage
+    public class cmStage: cmBaseINot
+    {
+        private string _upduser="";
+        private DateTime _upddate;
+        public string UpdUser
+        {
+            get { return _upduser; }
+            set { _upduser = value; RaisePropertyChanged("UpdUser"); }
+        }
+        public DateTime UpdDate
+        {
+            get { return _upddate; }
+            set
+            {
+                _upddate = value;
+                RaisePropertyChanged("UpdDate");
+                RaisePropertyChanged("strDate");
+                RaisePropertyChanged("strHour");
+            }
+        }
+        public string strDate
+        {
+            get
+            {
+                return Helper.DateToDD_MM_YY(_upddate);
+            }
+        }
+        public string strHour
+        {
+            get
+            {
+                return Helper.DateToHH_MM_SS(_upddate);
+            }
+        }
+    }
+    #endregion
 }

@@ -67,28 +67,28 @@
             lblWidth="65" cntMargin="455,0,0,0" Grid.Row="2"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
 
-        <cc:ccLblTextBlock x:Name="lblRegUser"
+        <cc:ccLblTextBlock x:Name="lblRegUser" lblFontSize="7"
             lblWidth="65" cntMargin="0,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
-        <cc:ccLblTextBlock x:Name="lblResUser"
+        <cc:ccLblTextBlock x:Name="lblResUser" lblFontSize="7"
             lblWidth="65" cntMargin="65,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
-        <cc:ccLblTextBlock x:Name="lblPlaUser"
+        <cc:ccLblTextBlock x:Name="lblPlaUser" lblFontSize="7"
             lblWidth="65" cntMargin="130,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
-        <cc:ccLblTextBlock x:Name="lblProUser"
+        <cc:ccLblTextBlock x:Name="lblProUser" lblFontSize="7"
             lblWidth="65" cntMargin="195,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
-        <cc:ccLblTextBlock x:Name="lblPreUser"
+        <cc:ccLblTextBlock x:Name="lblPreUser" lblFontSize="7"
             lblWidth="65" cntMargin="260,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
-        <cc:ccLblTextBlock x:Name="lblFacUser"
+        <cc:ccLblTextBlock x:Name="lblFacUser" lblFontSize="7"
             lblWidth="65" cntMargin="325,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
-        <cc:ccLblTextBlock x:Name="lblDesUser"
+        <cc:ccLblTextBlock x:Name="lblDesUser" lblFontSize="7"
             lblWidth="65" cntMargin="390,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
-        <cc:ccLblTextBlock x:Name="lblEntUser"
+        <cc:ccLblTextBlock x:Name="lblEntUser" lblFontSize="7"
             lblWidth="65" cntMargin="455,0,0,0" Grid.Row="3"
             Style="{DynamicResource LbvTextBlockTitRegStyle}"/>
     </Grid>

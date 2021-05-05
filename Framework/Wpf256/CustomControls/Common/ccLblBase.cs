@@ -150,7 +150,24 @@ namespace Wpf256.CustomControls
             {
                 TaskDialog.ShowWarning("Error en Control: " + this.Name, exCmd.Message);
             }
-
+        }
+        public void SetLblBackground(Brush Color)
+        {
+            try
+            {
+                if (Template != null)
+                {
+                    TextBlock lbl = Template.FindName("lbl", this) as TextBlock;
+                    if (lbl != null)
+                    {
+                        lbl.Background = Color;
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                TaskDialog.ShowWarning("Error en Control: " + this.Name, exCmd.Message);
+            }
         }
         #endregion
 
