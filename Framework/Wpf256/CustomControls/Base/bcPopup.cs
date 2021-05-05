@@ -197,6 +197,14 @@ namespace Wpf256.CustomControls
                     ucp3.ChildTop = ChildTop;
                     Children.Add(ucp3);
                     break;
+                case 4:
+                    ucPopCus ucp4 = new ucPopCus();
+                    ucp4.CntMain = CntMain;
+                    ucp4.CntChild = CntChild;
+                    ucp4.ChildTop = ChildTop;
+                    ucp4.BtnRightAlignment = BtnRightAlignment;
+                    Children.Add(ucp4);
+                    break;
             }
             bcPopupExpander bcp = new bcPopupExpander();
             bcp.Placement = PopPlacementMode;

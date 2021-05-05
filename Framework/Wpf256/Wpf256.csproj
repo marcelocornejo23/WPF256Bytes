@@ -164,6 +164,9 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="UserControls\Common\ucPopCus.xaml.cs">
+      <DependentUpon>ucPopCus.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\Common\ucPopTit.xaml.cs" />
     <Compile Include="UserControls\Docs\ucDocDet.cs" />
     <Compile Include="UserControls\Docs\ucDocExp.cs" />
@@ -564,6 +567,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Themes\Styles\StylesExpander.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\Common\ucPopCus.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

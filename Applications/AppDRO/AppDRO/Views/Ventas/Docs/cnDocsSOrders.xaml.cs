@@ -66,8 +66,8 @@ namespace AppDRO
             }
             Reservar.Visibility = FormAction == Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
             Facturar.Visibility = FormAction ==  Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
-            x_Reservar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
-            x_Facturar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
+            //x_Reservar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
+            //x_Facturar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
         }
         #endregion
 
@@ -193,6 +193,8 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
+                x_Reservar.Visibility = Visibility.Visible;
+                x_Facturar.Visibility = Visibility.Visible;
                 AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, SelItem);
                 CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, objDoc.NotDispatch, true, SelItem);
                 BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();

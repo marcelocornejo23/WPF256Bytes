@@ -764,5 +764,36 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+
+    <Style x:Key="LbvTextBlockTitRegStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="lblBackground" Value="White"/>
+        <Setter Property="lblForeground" Value="Black"/>
+        <Setter Property="valWidth" Value="0"/>
+        <Setter Property="cntBottomMargin" Value="0"/>
+        <Setter Property="lblFontSize" Value="8"/>
+        <Setter Property="lblFontStyle" Value="Normal"/>
+        <Setter Property="lblFontWeight" Value="Bold"/>
+        <Setter Property="lblTextAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1,1,1,1">
+                        <cc:bcTextBlock x:Name="lbl" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           Padding="0,2,5,0" FontWeight="Bold" Height="20px"     
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>
     

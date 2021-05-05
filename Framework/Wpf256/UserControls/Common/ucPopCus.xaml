@@ -1,0 +1,50 @@
+﻿<ui:ucPopup x:Class="Wpf256.ucPopCus"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256" 
+             xmlns:cc="clr-namespace:Wpf256.CustomControls" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <Style x:Key="btnExpTitStyle" TargetType="Button">
+            <Setter Property="Width" Value="15"/>
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="FontSize" Value="7"/>
+            <Setter Property="FontWeight" Value="ExtraBold"/>
+            <Setter Property="Foreground" Value="{DynamicResource DefaultForegroundBrush}"/>
+            <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+            <Setter Property="Margin" Value="0,0,0,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid Name="grdPopupExpander">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <DockPanel Name="stt" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Grid>
+        <Grid Grid.Row="1" Background="White" >
+            <DockPanel Name="stm" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Button Name="btn" Style="{DynamicResource btnExpTitStyle}" 
+                    Click="btn_Click" />
+        </Grid>
+        <Grid Grid.Row="2">
+            <DockPanel Name="stc" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </Grid>
+    </Grid>
+</ui:ucPopup>

@@ -753,6 +753,12 @@
     <Compile Include="Views\Vendedores\cnCrudBusinessAgentTypes.xaml.cs">
       <DependentUpon>cnCrudBusinessAgentTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempWOrdDet.xaml.cs">
+      <DependentUpon>cnTempWOrdDet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\Templates\cnTempWOrdTit.xaml.cs">
+      <DependentUpon>cnTempWOrdTit.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTotSBudGetDoc.xaml.cs">
       <DependentUpon>cnTotSBudGetDoc.xaml</DependentUpon>
     </Compile>
@@ -1453,6 +1459,14 @@
     <Page Include="Views\Vendedores\cnCrudBusinessAgentTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTempWOrdDet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\Templates\cnTempWOrdTit.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTotSBudGetDoc.xaml">
       <Generator>MSBuild:Compile</Generator>
