@@ -50,7 +50,8 @@ namespace AppDRO
                                 objDoc.Stages.Add(new Edl256.cmStage());
                             }
                         }
-                        lblReg.SetLblForeground(objDoc.Stages[0].UpdUser == "" ? Brushes.Black : Wpf256.bcApplication.ReportHeaderForeground);
+                        lblReg.SetLblForeground(Brushes.White);
+                        //lblReg.SetLblForeground(objDoc.Stages[0].UpdUser == "" ? Brushes.Black : Wpf256.bcApplication.ReportHeaderForeground);
                         lblReg.SetLblBackground(objDoc.Stages[0].UpdUser == "" ? Brushes.White : Wpf256.bcApplication.ReportHeaderBackground);
                         lblRes.SetLblForeground(objDoc.Stages[1].UpdUser == "" ? Brushes.Black : Wpf256.bcApplication.ReportHeaderForeground);
                         lblRes.SetLblBackground(objDoc.Stages[1].UpdUser == "" ? Brushes.White : Wpf256.bcApplication.ReportHeaderBackground);

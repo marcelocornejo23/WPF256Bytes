@@ -66,8 +66,6 @@ namespace AppDRO
             }
             Reservar.Visibility = FormAction == Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
             Facturar.Visibility = FormAction ==  Wpf256.Forms.Action.Insert ? Visibility.Visible : Visibility.Hidden;
-            //x_Reservar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
-            //x_Facturar.Visibility = FormAction == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
         }
         #endregion
 
@@ -87,6 +85,7 @@ namespace AppDRO
             {
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
+            UpdStages();
         }
         #endregion
 
@@ -207,10 +206,7 @@ namespace AppDRO
                         objDoc.GetTotal();
                     }
                     oBrl.GetStages(objDoc.Stages, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    foreach (cnTempWOrdTit ctrl in ControlsHelper.FindVisualChildren<cnTempWOrdTit>(Stages))
-                    {
-                        ctrl.Set();
-                    }
+                    UpdStages();
                 }
                 catch (Exception exCmd)
                 {
@@ -354,6 +350,16 @@ namespace AppDRO
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region Stages
+        private void UpdStages()
+        {
+            foreach (cnTempWOrdTit ctrl in ControlsHelper.FindVisualChildren<cnTempWOrdTit>(Stages))
+            {
+                ctrl.Set();
             }
         }
         #endregion
