@@ -251,7 +251,6 @@ namespace AppERP
         #region UpdList
         public void UpdList(int EntityID, bool UpdList)
         {
-            BrlERP.brPaymentTypes oBrl = new BrlERP.brPaymentTypes();
             try
             {
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
@@ -292,10 +291,6 @@ namespace AppERP
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
             }
         }
         #endregion

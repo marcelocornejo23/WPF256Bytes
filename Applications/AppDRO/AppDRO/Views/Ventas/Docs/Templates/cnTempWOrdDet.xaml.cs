@@ -38,9 +38,10 @@ namespace AppDRO
                         objDoc = (EdlDRO.Ventas.cmDocOrder)ucParent._oEntContext;
                     if (objDoc != null)
                     {
-                        if (objDoc.Stages.Count == 0)
+                        if (objDoc.Stages.Count != 8)
                         {
-                            for (int i = 0; i < 8; i++)
+                            int count = objDoc.Stages.Count;
+                            for (int i = 0; i < 8 - count; i++)
                             {
                                 objDoc.Stages.Add(new Edl256.cmStage());
                             }

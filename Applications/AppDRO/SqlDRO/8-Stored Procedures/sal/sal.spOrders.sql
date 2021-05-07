@@ -281,7 +281,9 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare	@Reservar bit,@Facturar bit,@SisCauseID int
+			Declare	@Reservar bit,@Facturar bit,@SisCauseID int,
+				@ResUser varchar(20),@ResDate datetime,
+				@ProUser varchar(20),@ProDate datetime
 			Select @SisCauseID=SisCauseID,@DocID=DocID,
 				@Reservar=Reservar,@Facturar=Facturar
 				From OpenXml (@iDoc,@XmlPath,2) 

@@ -12,7 +12,6 @@
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
-
     <Style x:Key="accCuitStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
         <Setter Property="Key" Value="Cuit:"/>

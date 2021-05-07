@@ -26,11 +26,6 @@ namespace AppDRO
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            Set();
-        }
-
-        public void Set()
-        {
             Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
@@ -43,15 +38,15 @@ namespace AppDRO
                         objDoc = (EdlDRO.Ventas.cmDocOrder)ucParent._oEntContext;
                     if (objDoc != null)
                     {
-                        if (objDoc.Stages.Count == 0)
+                        if (objDoc.Stages.Count != 8)
                         {
-                            for (int i = 0; i < 8; i++)
+                            int count = objDoc.Stages.Count;
+                            for (int i = 0; i < 8 - count; i++)
                             {
                                 objDoc.Stages.Add(new Edl256.cmStage());
                             }
                         }
-                        lblReg.SetLblForeground(Brushes.White);
-                        //lblReg.SetLblForeground(objDoc.Stages[0].UpdUser == "" ? Brushes.Black : Wpf256.bcApplication.ReportHeaderForeground);
+                        lblReg.SetLblForeground(objDoc.Stages[0].UpdUser == "" ? Brushes.Black : Wpf256.bcApplication.ReportHeaderForeground);
                         lblReg.SetLblBackground(objDoc.Stages[0].UpdUser == "" ? Brushes.White : Wpf256.bcApplication.ReportHeaderBackground);
                         lblRes.SetLblForeground(objDoc.Stages[1].UpdUser == "" ? Brushes.Black : Wpf256.bcApplication.ReportHeaderForeground);
                         lblRes.SetLblBackground(objDoc.Stages[1].UpdUser == "" ? Brushes.White : Wpf256.bcApplication.ReportHeaderBackground);

@@ -357,10 +357,11 @@ namespace AppDRO
         #region Stages
         private void UpdStages()
         {
-            foreach (cnTempWOrdTit ctrl in ControlsHelper.FindVisualChildren<cnTempWOrdTit>(Stages))
-            {
-                ctrl.Set();
-            }
+            Stages.Setup();
+            //foreach (cnTempWOrdTit ctrl in ControlsHelper.FindVisualChildren<cnTempWOrdTit>(Stages))
+            //{
+            //    ctrl.Set();
+            //}
         }
         #endregion
         public override void Debug()

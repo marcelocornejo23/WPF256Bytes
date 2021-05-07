@@ -13,6 +13,12 @@ namespace BrlERP
         public List<EdlERP.enStdDoc> GetList(string DocTyp)
         {
             List<EdlERP.enStdDoc> oEntities = new List<EdlERP.enStdDoc>();
+            switch (DocTyp)
+            {
+                case "PV":
+                    oEntities.Add(new EdlERP.enStdDoc { StdID = "", Name = "PENDIENTE" });
+                    break;
+            }
             oEntities.Add(new EdlERP.enStdDoc { StdID = "R", Name = "RETENIDO" });
             oEntities.Add(new EdlERP.enStdDoc { StdID = "P", Name = "EN PROCESO" });
             oEntities.Add(new EdlERP.enStdDoc { StdID = "C", Name = "CANCELADO" });
