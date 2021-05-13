@@ -6,8 +6,9 @@ Begin
 		Insert Into [log].[CarrierZones]
 			(Name,Active,ZonDefault,CarrierID,UpdUser,UpdDate)
 			Select 'GENERAL',1,1,CarrierID,CreUser,CreDate
-				From Inserted Order By CarrierID
-				Where CarrierID<998
+				From Inserted 
+				Where CarrierID<>998
+				Order By CarrierID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

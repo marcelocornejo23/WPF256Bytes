@@ -34,7 +34,6 @@ namespace EdlDRO.Ventas
         private int _shipid;
         private DateTime _shipdate;
         private int _siscauseid;
-        private int _retcauseid;
         private string _filename;
         #endregion
 
@@ -148,11 +147,6 @@ namespace EdlDRO.Ventas
         {
             get { return _siscauseid; }
             set { _siscauseid = value; RaisePropertyChanged("SisCauseID"); }
-        }
-        public int RetCauseID
-        {
-            get { return _retcauseid; }
-            set { _retcauseid = value; RaisePropertyChanged("RetCauseID"); }
         }
         public string FileName
         {

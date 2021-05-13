@@ -39,8 +39,11 @@
                     ToolTip="Aprobar [Ctrl+P]" IconName="iconApprove"                
                     Style="{DynamicResource btnToolBarStyle}"/>
                 <my:ccBtnToolBar x:Name="tbFinalize" Tag="Finalize" 
-                    ToolTip="Finalizar [Ctrl+F]" IconName="iconFinalize"                
+                    ToolTip="Finalizar [Ctrl+F]" IconName="iconFinalize"
                     Style="{DynamicResource btnToolBarFinalizeStyle}"/>
+                <my:ccBtnToolBar x:Name="tbWithHold" Tag="WithHold" 
+                    ToolTip="Retener [Ctrl+R]" IconName="iconWithHold"
+                    Style="{DynamicResource btnToolBarWithHoldStyle}"/>                
                 <my:ccBtnToolBar x:Name="tbUndo" 
                     ToolTip="Deshacer [Ctrl+Z]" IconName="iconUndo"                
                     Style="{DynamicResource btnToolBarStyle}"/>

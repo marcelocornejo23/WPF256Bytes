@@ -17,7 +17,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <dro:ccCboOrdScheduling Grid.Row="1" x:Name="ScheduleID" 
-            Key="Despacho:" valBinding="true" 
+            Key="Horarios:" valBinding="true" 
             cntMargin="10,0,0,0" lblWidth="50"
             RaiseValueChanged="ScheduleID_RaiseValueChanged"
             Style="{DynamicResource RbvComboBoxStyle}"/>
@@ -61,12 +61,12 @@
             CanUserAddRows="False" CanUserDeleteRows="False"
             Width="748" Height="400"  Margin="10,10,10,0"
             cntCanUserDropRow="True"
-            Style="{DynamicResource DataGridEditStyle}">
+            Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="T" Width="10"
                     Binding="{Binding Flag1}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridFlag1Style}"/>
-                <DataGridTextColumn Header="TIPO" Width="70"
+                <DataGridTextColumn Header="TIPO" Width="87"
                     Binding="{Binding Description}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="TRANSPORTE" Width="200"
@@ -79,7 +79,7 @@
                     Binding="{Binding PickupTime}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="REDESPACHO" Width="120"
-                    Binding="{Binding DCarrierZoneName}" IsReadOnly="True"
+                    Binding="{Binding DCarrierName}" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
                 <DataGridTextColumn Header="PRIORIDAD" Width="100"
                     Binding="{Binding OrdPrioName}" IsReadOnly="True"

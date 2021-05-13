@@ -78,6 +78,13 @@ namespace Wpf256
             get { return (bool)base.GetValue(cntItemFinalizeProperty); }
             set { SetValue(cntItemFinalizeProperty, value); }
         }
+        public static DependencyProperty cntItemWithHoldProperty =
+            DependencyProperty.Register("cntItemWithHold", typeof(bool), typeof(bcChildWindow), new UIPropertyMetadata(false));
+        public bool cntItemWithHold
+        {
+            get { return (bool)base.GetValue(cntItemWithHoldProperty); }
+            set { SetValue(cntItemWithHoldProperty, value); }
+        }
         #endregion
 
         #region Close

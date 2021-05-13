@@ -168,6 +168,8 @@
       <DependentUpon>ucPopCus.xaml</DependentUpon>
     </Compile>
     <Compile Include="UserControls\Common\ucPopTit.xaml.cs" />
+    <Compile Include="UserControls\Crud\cnCrud.cs" />
+    <Compile Include="UserControls\Docs\cnDocs.cs" />
     <Compile Include="UserControls\Docs\ucDocDet.cs" />
     <Compile Include="UserControls\Docs\ucDocExp.cs" />
     <Compile Include="UserControls\Menu\cnRegsKeyBindings.xaml.cs">

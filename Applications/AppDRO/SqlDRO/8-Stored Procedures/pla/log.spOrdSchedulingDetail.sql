@@ -15,12 +15,13 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.CarrierID,CarrierName=a.Name,b.CarrierZoneID,CarrierZoneName=b.Name,
+		Select a.CarrierID,CarrierName=a.Name,
+			CarrierZoneID=isnull(b.CarrierZoneID,0),CarrierZoneName=isnull(b.Name,''),
 			a.DCarrierZoneID,DCarrierZoneName=isnull(c.Name,''),
 			DCarrierID=isnull(c.CarrierID,0),DCarrierName=isnull(d.Name,''),
-			Cold=0,OrdNum=isnull(z.OrdNum,99),ScheduleID=isnull(z.ScheduleID,0),
-			Active=isnull(z.Active,0),PickupTime=case when a.DCarrierZoneID=0 
-				then b.PickupTime else c.PickupTime end,
+			Cold=0,OrdNum=isnull(z.OrdNum,99999),ScheduleID=@ScheduleID,
+			Active=isnull(z.Active,0),PickupTime=case when a.DCarrierZoneID=0
+				then isnull(b.PickupTime,0) else c.PickupTime end,
 			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,
 			e.OrdPrioID,OrdPrioName=e.Name,e.PriorityIni
 		From [log].[Carriers] a
@@ -31,15 +32,16 @@ Begin
 		Left Outer Join [pla].[OrdSchedulingDetail] z On z.Cold=0
 			and e.OrdPrioID=z.OrdPrioID
 			and b.CarrierZoneID=z.CarrierZoneID
+			and z.ScheduleID=@ScheduleID
 		Where a.Active=1
-			and (@ScheduleID=0 or z.ScheduleID=@ScheduleID)
 		Union
-		Select a.CarrierID,CarrierName=a.Name,b.CarrierZoneID,CarrierZoneName=b.Name,
+		Select a.CarrierID,CarrierName=a.Name,
+			CarrierZoneID=isnull(b.CarrierZoneID,0),CarrierZoneName=isnull(b.Name,''),
 			a.DCarrierZoneID,DCarrierZoneName=isnull(c.Name,''),
 			DCarrierID=isnull(c.CarrierID,0),DCarrierName=isnull(d.Name,''),
-			Cold=1,OrdNum=isnull(z.OrdNum,99),ScheduleID=isnull(z.ScheduleID,0),
+			Cold=1,OrdNum=isnull(z.OrdNum,99999),ScheduleID=@ScheduleID,
 			Active=isnull(z.Active,0),PickupTime=case when a.DCarrierZoneID=0 
-				then b.PickupTime else c.PickupTime end,
+				then isnull(b.PickupTime,0) else c.PickupTime end,
 			a.OwnCarrier,a.DirDispatch,a.PickupTimeStop,
 			e.OrdPrioID,OrdPrioName=e.Name,e.PriorityIni
 		From [log].[Carriers] a
@@ -48,10 +50,10 @@ Begin
 		Left Outer Join [log].[Carriers] d On c.CarrierID=d.CarrierID
 		Left Outer Join [pla].[OrdPriorities] e On e.OrdPrioID is not null
 		Left Outer Join [pla].[OrdSchedulingDetail] z On z.Cold=1
+			and z.ScheduleID=@ScheduleID
 			and e.OrdPrioID=z.OrdPrioID
 			and b.CarrierZoneID=z.CarrierZoneID
 		Where a.Active=1
-			and (@ScheduleID=0 or z.ScheduleID=@ScheduleID)
 	End Try
 	Begin Catch
 		Set @Flag=-1

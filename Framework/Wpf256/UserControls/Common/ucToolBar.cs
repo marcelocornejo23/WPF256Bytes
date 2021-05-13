@@ -95,6 +95,7 @@ namespace Wpf256
             Visibility btnVisibilityDelete = Visibility.Visible;
             Visibility btnVisibilityApprove = Visibility.Visible;
             Visibility btnVisibilityFinalize = Visibility.Visible;
+            Visibility btnVisibilityWithHold = Visibility.Visible;
             Visibility btnVisibilityQueryAll = Visibility.Visible;
             Visibility sepVisibilitySave = Visibility.Visible;
             Visibility sepVisibilityState = Visibility.Visible;
@@ -127,6 +128,8 @@ namespace Wpf256
                             btnVisibilityState = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnFinalize == false || ucParentChildWindow._oPermission.IsEnabledS == false)
                             btnVisibilityFinalize = Visibility.Collapsed;
+                        if (cnChild.cntAllowBtnWithHold == false || ucParentChildWindow._oPermission.IsEnabledS == false)
+                            btnVisibilityWithHold = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnDelete == false || ucParentChildWindow._oPermission.IsEnabledD == false)
                             btnVisibilityDelete = Visibility.Collapsed;
                         if (cnChild.cntAllowBtnDuplicate == false || ucParentChildWindow._oPermission.IsEnabledI == false)
@@ -177,6 +180,9 @@ namespace Wpf256
                         break;
                     case "tbFinalize":
                         tbBtn.Visibility = btnVisibilityFinalize;
+                        break;
+                    case "tbWithHold":
+                        tbBtn.Visibility = btnVisibilityWithHold;
                         break;
                     case "tbUndo":
                         tbBtn.Visibility = btnVisibilitySave;
@@ -294,6 +300,10 @@ namespace Wpf256
                             btnEnabled = true;
                         break;
                     case "tbFinalize":
+                        if (_CtrlsEnabled == false & _ItemCount > 0)
+                            btnEnabled = true;
+                        break;
+                    case "tbWithHold":
                         if (_CtrlsEnabled == false & _ItemCount > 0)
                             btnEnabled = true;
                         break;
@@ -642,6 +652,41 @@ namespace Wpf256
                                         break;
                                     case "UnFinalize":
                                         Flag = cnChild.ItemUnFinalize(_ItemIndex);
+                                        break;
+                                }
+                            }
+                            SetBtnEnabled(cnChild.FormAction);
+                        }
+                        break;
+                    case "tbWithHold":
+                        cnChild.FormAction = Wpf256.Forms.Action.Init;
+                        switch (tbBtnTag)
+                        {
+                            case "WithHold":
+                                Msg = "Desea Retener este Comprobante";
+                                break;
+                            case "UnWithHold":
+                                Msg = "Desea Liberar este Comprobante";
+                                break;
+                        }
+                        string ValidW = "";
+                        if (tbBtnTag == "WithHold")
+                            ValidF = cnChild.ValidWithHold();
+                        if (ValidW != "")
+                        {
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE REGISTRO NO PUEDE LIBERARSE", ValidW);
+                        }
+                        else
+                        {
+                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
+                            {
+                                switch (tbBtnTag)
+                                {
+                                    case "WithHold":
+                                        Flag = cnChild.ItemWithHold(_ItemIndex, "F");
+                                        break;
+                                    case "UnWithHold":
+                                        Flag = cnChild.ItemUnWithHold(_ItemIndex);
                                         break;
                                 }
                             }

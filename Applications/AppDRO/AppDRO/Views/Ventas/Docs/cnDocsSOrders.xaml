@@ -11,7 +11,7 @@
              cntPrimaryKey="DocID"
              cntQueryOrder="CreDate Desc"
              cntAllowBtnState="True" cntAllowBtnReport="True"
-             cntAllowBtnAudit="True" cntAllowBtnFinalize="True"
+             cntAllowBtnAudit="True" cntAllowBtnFinalize="True" cntAllowBtnWithHold="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -348,11 +348,6 @@
                         valBinding="true" valWidth="220"  
                         cntMargin="0,5,0,0" cntIsReadOnly="True"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="RetCuaseID" 
-                        Key="Retenido:" lblWidth="50"
-                        valBinding="true" valWidth="220"  
-                        cntMargin="270,5,0,0" 
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblCheckBox x:Name="Reservar" Grid.Row="1"
                         Key="Reservar:" lblWidth="50" Visibility="Hidden"
                         valBinding="True" cntMargin="691,5,0,0"
@@ -522,11 +517,6 @@
                         Key="Control:" lblWidth="40"
                         valBinding="true" valWidth="220"  
                         cntMargin="0,5,0,0" cntIsReadOnly="True"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="x_RetCuaseID" 
-                        Key="Retenido:" lblWidth="50"
-                        valBinding="true" valWidth="220"  
-                        cntMargin="270,5,0,0" 
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                     <cc:ccLblCheckBox x:Name="x_Reservar" Grid.Row="1"
                         Key="Reservar:" lblWidth="50" Visibility="Hidden"

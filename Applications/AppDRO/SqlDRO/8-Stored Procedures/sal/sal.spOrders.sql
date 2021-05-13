@@ -170,6 +170,7 @@ Return @Flag
 GO
 
 
+
 Create Or Alter Procedure [sal].[uspAddDocsOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -224,7 +225,7 @@ Begin
 						Priority tinyint,NotDispatch bit,
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
-						SisCauseID int,RetCauseID int,FileName varchar(50),Note varchar(250))		
+						SisCauseID int,FileName varchar(50),Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())	
 			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 			Exec sp_xml_removedocument @iDoc
@@ -281,13 +282,12 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Declare	@Reservar bit,@Facturar bit,@SisCauseID int,
-				@ResUser varchar(20),@ResDate datetime,
-				@ProUser varchar(20),@ProDate datetime
-			Select @SisCauseID=SisCauseID,@DocID=DocID,
+			Declare	@Reservar bit,@Facturar bit,
+				@SisCauseID int,@WorkID int
+			Select @SisCauseID=SisCauseID,@DocID=DocID,@WorkID=WorkID,
 				@Reservar=Reservar,@Facturar=Facturar
 				From OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int,Reservar bit,Facturar bit,SisCauseID int)
+				With (DocID int,WorkID int,Reservar bit,Facturar bit,SisCauseID int)
 			Update [sal].[Orders]
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					CustomerID=x.CustomerID,CustInvID=x.CustInvID,CustPayID=x.CustPayID,
@@ -302,8 +302,8 @@ Begin
 					Priority=x.Priority,NotDispatch=x.NotDispatch,ColdType=x.ColdType,
 					LargeVolumes=x.LargeVolumes,FixCarrier=x.FixCarrier,CarrierID=x.CarrierID,
 					PrepType=x.PrepType,PrepMan=x.PrepMan,POrdMan=x.POrdMan,
-					SisCauseID=x.SisCauseID,RetCauseID=x.RetCauseID,
-					StdID=x.StdID,Note=x.Note,UpdUser=@UserLog,UpdDate=GETDATE()
+					SisCauseID=x.SisCauseID,StdID=x.StdID,Note=x.Note,
+					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Orders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
@@ -316,15 +316,14 @@ Begin
 						Priority tinyint,NotDispatch bit,
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
-						SisCauseID int,RetCauseID int,FileName varchar(50),
-						Note varchar(250),StdID char(1))  x
+						SisCauseID int,FileName varchar(50),Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 
 			Declare @ResDate datetime='20010101 00:00:00.000',
-				@ProDate datetime='20010101 00:00:00.000',@WorkID int=0
+				@ProDate datetime='20010101 00:00:00.000'
 			If @Reservar=1
 				Begin
 					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
@@ -340,9 +339,12 @@ Begin
 						End
 				End
 			Else
-				Update [sal].[Orders] Set ResDate=@ResDate,ResUser='',
-					ProDate=@ProDate,ProUser=''
-					Where DocID=@DocID and StdID<>'X'
+				Begin
+					Set @WorkID=0
+					Update [sal].[Orders] Set ResDate=@ResDate,ResUser='',
+						ProDate=@ProDate,ProUser='',WorkID=0
+						Where DocID=@DocID and StdID<>'X'
+				End
 
 			Set @RetVal=Convert(char(10),@DocID)+Convert(char(10),@WorkID)+
 				Convert(char(3),@SisCauseID)+

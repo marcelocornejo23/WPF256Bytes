@@ -141,7 +141,11 @@ namespace BrlDRO
                             oEntity.PriorityIni = Bdl256.fnHelper.ConvertToInt32(dr["PriorityIni"]);
                             oEntities.Add(oEntity);
                         }
-                        oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.OrdNum).ThenBy(x => x.CarrierName).ThenBy(x => x.PriorityIni).ThenBy(x => x.Cold));
+                        if (oEntities.Count == oEntities.Where(x => x.Active == false).ToList().Count)
+                            oEntities.Update(x => x.Active = true);
+                        oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.OrdNum).
+                            ThenBy(x => x.CarrierName).ThenBy(x=>x.CarrierID).
+                            ThenBy(x => x.PriorityIni).ThenBy(x => x.Cold));
                     }
                 }
                 catch (Exception ex)

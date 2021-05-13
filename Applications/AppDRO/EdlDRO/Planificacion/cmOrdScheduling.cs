@@ -219,7 +219,7 @@ namespace EdlDRO
                     else
                     {
                         if (_carrierid == 0 || _carrierid == 999)
-                            retval = "D";
+                            retval = "RETIRADO";
                         else
                             retval = _dirdispatch ? "DIRECTO" : "INDIRECTO";
                     }
@@ -237,6 +237,11 @@ namespace EdlDRO
                 RaisePropertyChanged("PickupTimeStop");
                 RaisePropertyChanged("Flag3");
             }
+        }
+
+        public string Flag3
+        {
+            get { return PickupTimeStop ? "red" : ""; }
         }
         public bool Active
         {

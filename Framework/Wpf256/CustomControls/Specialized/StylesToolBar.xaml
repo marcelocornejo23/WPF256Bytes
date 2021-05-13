@@ -133,6 +133,21 @@
         </Style.Triggers>
     </Style>
 
+    <Style x:Key="btnToolBarWithHoldStyle" TargetType="my:ccBtnToolBar" 
+        BasedOn="{StaticResource btnToolBarStyle}">
+        <Setter Property="Tag" Value="Deactivate"/>
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="UnWithHold">
+                <Setter Property="ToolTip" Value="Liberar [Ctrl+R]"/>
+                <Setter Property="IconName" Value="iconActivate"/>
+            </Trigger>
+            <Trigger Property="Tag" Value="WithHold">
+                <Setter Property="ToolTip" Value="Retener [Ctrl+R]"/>
+                <Setter Property="IconName" Value="iconWithHold"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style x:Key="btnToolBarEnableStyle" TargetType="my:ccBtnToolBar" 
         BasedOn="{StaticResource btnToolBarStyle}">
         <Setter Property="Tag" Value="Disabled"/>

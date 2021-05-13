@@ -32,6 +32,7 @@ namespace Wpf256
         public bool _ItemActive = true;
         public bool _ItemEnable = true;
         public bool _ItemFinalize = false;
+        public bool _ItemWithHold = false;
         public string TabName = "";
         public bool TabIsReadOnly = false;
         public bool _IsCnDocs = false;
@@ -139,7 +140,6 @@ namespace Wpf256
             get { return (bool)base.GetValue(cntAllowBtnAuditProperty); }
             set { SetValue(cntAllowBtnAuditProperty, value); }
         }
-
         public static DependencyProperty cntAllowBtnApproveProperty =
             DependencyProperty.Register("cntAllowBtnApprove", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(false));
         public bool cntAllowBtnApprove
@@ -154,6 +154,13 @@ namespace Wpf256
         {
             get { return (bool)base.GetValue(cntAllowBtnFinalizeProperty); }
             set { SetValue(cntAllowBtnFinalizeProperty, value); }
+        }
+        public static DependencyProperty cntAllowBtnWithHoldProperty =
+            DependencyProperty.Register("cntAllowBtnWithHold", typeof(bool), typeof(cnChildToolBar), new UIPropertyMetadata(false));
+        public bool cntAllowBtnWithHold
+        {
+            get { return (bool)base.GetValue(cntAllowBtnWithHoldProperty); }
+            set { SetValue(cntAllowBtnWithHoldProperty, value); }
         }
 
         public static DependencyProperty cntPrimaryKeyProperty =
@@ -253,6 +260,8 @@ namespace Wpf256
         public virtual Boolean ItemDisable(int Index) { return false; }
         public virtual Boolean ItemFinalize(int Index, string StdID) { return false; }
         public virtual Boolean ItemUnFinalize(int Index) { return false; }
+        public virtual Boolean ItemWithHold(int Index, string StdID) { return false; }
+        public virtual Boolean ItemUnWithHold(int Index) { return false; }
         public virtual int ItemQuery() { return 0; }
         public virtual void QueryClose() { }
         public virtual void ItemReport() { }
@@ -271,6 +280,7 @@ namespace Wpf256
         public virtual string ValidFormSave() { return ""; }
         public virtual string ValidDelete() { return ""; }
         public virtual string ValidFinalize() { return ""; }
+        public virtual string ValidWithHold() { return ""; }
         public virtual string ValidEdit() { return ""; }
         public virtual string ValidDuplicate() { return ""; }
         public virtual void QueryFormRefresh(int Index) { }

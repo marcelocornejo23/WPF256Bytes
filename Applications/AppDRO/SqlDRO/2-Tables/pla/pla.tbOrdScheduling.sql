@@ -92,7 +92,7 @@ CREATE TABLE [pla].[OrdSchedulingDetail](
 	[OrdPrioID] [pla].[OrdPrioID] NOT NULL,
 	[Cold] [bit] NOT NULL,
 	[CarrierZoneID] [log].[CarrierZoneID] NOT NULL,
-	[OrdNum] [tinyint] NOT NULL,
+	[OrdNum] [int] NOT NULL,
 	[Active] [dbo].[Active],
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],

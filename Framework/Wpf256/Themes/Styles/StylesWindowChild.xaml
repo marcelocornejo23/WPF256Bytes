@@ -63,12 +63,20 @@
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
-                    <Condition Property="cntItemActive" Value="True" />                    
+                    <Condition Property="cntItemActive" Value="True" /> 
                     <Condition Property="cntItemEnable" Value="True" />
-                    <Condition Property="cntItemFinalize" Value="True" />                    
+                    <Condition Property="cntItemFinalize" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Background" Value="WhiteSmoke"/>
-            </MultiTrigger>            
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="cntItemActive" Value="True" />
+                    <Condition Property="cntItemEnable" Value="True" />
+                    <Condition Property="cntItemWithHold" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Background" Value="Yellow"/>
+            </MultiTrigger>
         </Style.Triggers>
     </Style>    
     
