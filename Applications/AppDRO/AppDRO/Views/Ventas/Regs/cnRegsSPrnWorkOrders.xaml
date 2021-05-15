@@ -1,0 +1,100 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsSPrnWorkOrders"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"           
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"           
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
+            Key="Transporte:" cboMaxItemsCollection="100"
+            valBinding="true" cntIsRequired="true"
+            lblWidth="80" cntMargin="0,0,0,0" 
+            Style="{DynamicResource logDCarrierStyle}"/>
+        <dro:ccCboOrdScheduling Grid.Row="1" x:Name="ScheduleID" 
+            Key="Horarios:" valBinding="true" 
+            cntMargin="280,0,0,0" lblWidth="50"
+            RaiseValueChanged="ScheduleID_RaiseValueChanged"
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="PrnNum" 
+            Key="Número de Impresion:" lblWidth="120" 
+            valWidth="40" valBinding="true"
+            txtMaxLength="5" cntMargin="530,0,0,0"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
+            Content="BUSCAR" ToolTip="Buscar"  Height="20"
+            Click="btnSearch_Click" HorizontalAlignment="Right"
+            Width="70" Margin="0,-3,10,0"
+            Style="{DynamicResource ButtonStyle}"/>        
+
+        <erp:ccCboSInvTypes Grid.Row="2" x:Name="InvTypeID" 
+            Key="Tipo de Venta:" valBinding="true" 
+            lblWidth="80" cntMargin="0,0,0,0" 
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterDoc" 
+            Key="Planilla:" cboParameter="GENERAL"
+            valBinding="True" 
+            cntMargin="270,0,0,0" lbl1Width="50"
+            Style="{DynamicResource wpfPrinterTrayStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="PrnQty" 
+            Key="Cantidad de Ordenes:" lblWidth="120" 
+            valWidth="40" valBinding="true"
+            txtMaxLength="5" cntMargin="530,0,0,0"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+        <cc:ccButton Grid.Row="2" x:Name="btnExit"
+            Content="SALIR" Click="btnExit_Click" 
+            Width="70" Margin="0,-3,10,0" 
+            HorizontalAlignment="Right"
+            Height="20" HorizontalContentAlignment="Center"
+            Style="{DynamicResource ButtonStyle}"/>
+
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3" 
+            CanUserAddRows="False" CanUserDeleteRows="False"
+            Width="773" Height="400"  Margin="10,10,10,0"
+            cntCanUserDropRow="True"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="CLIENTE" Width="200"
+                    Binding="{Binding CustomerName}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding WorkID, StringFormat='{}{0:0000000000000;;#}'}"
+                    Header="Nº ORDEN" Width="90" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Header="" Width="0"
+                    Binding="{Binding Flag4}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridFlag3Style}"/>                
+                <DataGridTextColumn Header="TIPO DE VENTA" Width="200"
+                    Binding="{Binding InvTypeName}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Header="TRANSPORTE" Width="200"
+                    Binding="{Binding CarrierName}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                
+                <DataGridTextColumn Header="PRI" Width="30"
+                    Binding="{Binding Priority}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Header="F" Width="10"
+                    Binding="{Binding Flag1}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridFlag1Style}"/>
+                <DataGridTextColumn Header="I" Width="10"
+                    Binding="{Binding Flag2}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridFlag2Style}"/>
+                <DataGridTextColumn Header="P" Width="10"
+                    Binding="{Binding Flag3}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridFlag3Style}"/>                
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+
+    </Grid>
+</ui:cnRegs>
