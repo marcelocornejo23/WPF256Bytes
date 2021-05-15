@@ -123,7 +123,7 @@
                     <cc:ccButton Grid.Row="3" x:Name="btnExit"
                         Content="SALIR" Click="btnExit_Click" 
                         Width="90" Margin="0,15,0,0" 
-                        Height="25" HorizontalContentAlignment="Center"          
+                        Height="25" HorizontalContentAlignment="Center"
                         Style="{DynamicResource ButtonStyle}"/>
                 </Grid>
             </Grid>

@@ -14,10 +14,14 @@
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <SccProjectName>SAK</SccProjectName>
-    <SccLocalPath>SAK</SccLocalPath>
-    <SccAuxPath>SAK</SccAuxPath>
-    <SccProvider>SAK</SccProvider>
+    <SccProjectName>
+    </SccProjectName>
+    <SccLocalPath>
+    </SccLocalPath>
+    <SccAuxPath>
+    </SccAuxPath>
+    <SccProvider>
+    </SccProvider>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <TargetFrameworkProfile />
     <PublishUrl>C:\256Bytes\Deploy\Applications\AppDRO\</PublishUrl>
@@ -849,6 +853,9 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTotSOrderDet.xaml.cs">
       <DependentUpon>cnTotSOrderDet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Regs\cnRegsSPrnWorkOrders.xaml.cs">
+      <DependentUpon>cnRegsSPrnWorkOrders.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Regs\cnRegsSInvoices.xaml.cs">
       <DependentUpon>cnRegsSInvoices.xaml</DependentUpon>
     </Compile>
@@ -1585,6 +1592,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTotSOrderDet.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Regs\cnRegsSPrnWorkOrders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

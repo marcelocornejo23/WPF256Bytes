@@ -30,7 +30,7 @@
             cntIsGridQuery="true"                             
             Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
-            Key="Nombre:" cntTabOrder="2"
+            Key="Descripcion:" cntTabOrder="2"
             cntIsGridQuery="true"     
             valWidth="200" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
@@ -38,11 +38,11 @@
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="HourIni" 
             Key="Hora Inicial:" cntTabOrder="12"
-            valBinding="true" valWidth="35" 
+            valBinding="true" valWidth="40" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="HourEnd" 
             Key="Hora Final:" cntTabOrder="12"
-            valBinding="true" valWidth="35" 
+            valBinding="true" valWidth="40" 
             cntMargin="115,0,10,0"                                  
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblCheckBox Grid.Row="3" x:Name="DMon" 

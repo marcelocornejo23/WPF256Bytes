@@ -219,7 +219,6 @@
                     <erp:ccCboCities Grid.Row="7" x:Name="CityID" 
                         cntTabOrder="7"
                         valBinding="true" 
-                        cntIsRequired="true"
                         Style="{DynamicResource genCities1Style}"/>
                     <cc:ccLblMaskedTextBox Grid.Row="7" x:Name="AddressPostalCode" 
                         cntMargin="345,0,10,0"
