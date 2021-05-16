@@ -413,3 +413,29 @@ Begin
 End
 Return @Flag
 GO
+
+
+Create Or Alter Procedure [gen].[uspGetStdAppDocs] 
+(
+	@DocTyp char(2),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.StdID,b.Name
+			From [gen].[StdAppDocs] a
+			Left Outer Join [gen].[StdDocs] b On a.StdID=b.StdID
+			Where a.DocTyp=@DocTyp
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

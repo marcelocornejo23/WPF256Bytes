@@ -14,25 +14,18 @@ namespace AppERP
 {
     public class ccCboStdDoc : Wpf256.CustomControls.ccLblComboBox
     {
-        public static DependencyProperty cntDocTypProperty =
-            DependencyProperty.Register("cntDocTyp", typeof(string), typeof(ccCboStdDoc), new UIPropertyMetadata(""));
-        public string cntDocTyp
-        {
-            get { return (string)base.GetValue(cntDocTypProperty); }
-            set { SetValue(cntDocTypProperty, value); }
-        }
-
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
+            Edl256.cmDocs objDoc = (Edl256.cmDocs)ucParent._oEntContext;
             BrlERP.brStdDoc oBrl = new BrlERP.brStdDoc();
             try
             {
-                List<EdlERP.enStdDoc> oEntities = oBrl.GetList(cntDocTyp);
+                List<EdlERP.enStdDoc> oEntities = oBrl.GetList(objDoc.DocTyp, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.StdID))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {

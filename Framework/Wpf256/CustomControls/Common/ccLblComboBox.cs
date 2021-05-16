@@ -306,8 +306,11 @@ namespace Wpf256.CustomControls
                 val.ValueChanged += ValueChanged;
                 if (valBinding)
                 {
+                    /// se utiliza para poder usar la misma fuente de datos en mas de un cursor 
+                    /// en el mismo formulario, ej: 1_Name, 2_Name, x_Name
+                    string pathName = this.Name.Substring(1, 1) == "_" ? this.Name.Substring(2, this.Name.Length - 2) : this.Name;
                     Binding myBinding = new Binding();
-                    myBinding.Path = new PropertyPath(this.Name);
+                    myBinding.Path = new PropertyPath(pathName);
                     myBinding.Mode = BindingMode.TwoWay;
                     myBinding.UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged;
                     myBinding.NotifyOnTargetUpdated = true;

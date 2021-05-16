@@ -10,28 +10,24 @@ namespace BrlERP
     public class brStdDoc
     {
         #region GetList
-        public List<EdlERP.enStdDoc> GetList(string DocTyp)
+        public List<EdlERP.enStdDoc> GetList(string DocTyp, string UserLog)
         {
             List<EdlERP.enStdDoc> oEntities = new List<EdlERP.enStdDoc>();
-            switch (DocTyp)
+            try
             {
-                case "PV":
-                    oEntities.Add(new EdlERP.enStdDoc { StdID = "", Name = "PENDIENTE" });
-                    break;
+                DalERP.daStdDoc oDal = new DalERP.daStdDoc();
+                DataTable dt = oDal.GetList(DocTyp, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enStdDoc oEntity = new EdlERP.enStdDoc();
+                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
             }
-            oEntities.Add(new EdlERP.enStdDoc { StdID = "R", Name = "RETENIDO" });
-            oEntities.Add(new EdlERP.enStdDoc { StdID = "P", Name = "EN PROCESO" });
-            oEntities.Add(new EdlERP.enStdDoc { StdID = "C", Name = "CANCELADO" });
-            oEntities.Add(new EdlERP.enStdDoc { StdID = "F", Name = "FINALIZADO" });
-            oEntities.Add(new EdlERP.enStdDoc { StdID = "A", Name = "ANULADO" });
-            switch (DocTyp)
+            catch (Exception ex)
             {
-                case "RV":
-                    oEntities.Add(new EdlERP.enStdDoc { StdID = "X", Name = "FACTURADO"});
-                    break;
-                default:
-                    oEntities.Add(new EdlERP.enStdDoc { StdID = "X", Name = "CUMPLIDO" });
-                    break;
+                throw ex;
             }
             return oEntities;
         }

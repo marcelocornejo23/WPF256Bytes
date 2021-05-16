@@ -150,6 +150,7 @@
     <Compile Include="General\daParameters.cs" />
     <Compile Include="General\daProvinces.cs" />
     <Compile Include="General\daRegions.cs" />
+    <Compile Include="General\daStdDoc.cs" />
     <Compile Include="General\daVarParams.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
