@@ -9,5 +9,4 @@ CREATE TYPE [sal].[DOrdTypeID] FROM [tinyint] NOT NULL
 CREATE TYPE [sal].[TemplateID] FROM [tinyint] NOT NULL
 CREATE TYPE [sal].[DesID] FROM [int] NOT NULL
 CREATE TYPE [sal].[ResID] FROM [int] NOT NULL
-CREATE TYPE [sal].[PrnID] FROM [int] NOT NULL
 GO

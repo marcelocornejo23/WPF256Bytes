@@ -124,6 +124,7 @@
     <Folder Include="4-Triggers\pla" />
     <Folder Include="8-Stored Procedures\pla" />
     <Folder Include="4-Triggers\snt" />
+    <Folder Include="7-Functions\pla" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -263,6 +264,8 @@
     <None Include="7-Functions\sal\sal.ufnOrderEval.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrderRes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrderPro.sql" />
+    <None Include="7-Functions\pla\pla.fnWorkOrders.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spWorkOrdersPrn.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

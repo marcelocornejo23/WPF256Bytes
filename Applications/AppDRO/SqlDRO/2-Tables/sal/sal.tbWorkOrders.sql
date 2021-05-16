@@ -15,12 +15,12 @@ CREATE TABLE [sal].[WorkOrders](
 	[ColdType] [gen].[ColdType] NOT NULL,
 	[Priority] [tinyint] NOT NULL,
 	[DeliveryPayment] [bit] NOT NULL DEFAULT(0),
-	[ShipNote] [dbo].[Note] NOT NULL,
+	[ShipNote] [gen].[Note] NOT NULL,
 	[ShipTypeID] [log].[ShipTypeID] NOT NULL DEFAULT(1),
 	[PackID] [log].[PackID] NOT NULL DEFAULT(0),
 	[ShipID] [log].[ShipID] NOT NULL DEFAULT(0),
 	[ShipDate] [datetime] NULL,
-	[PrnID] [sal].[PrnID] NOT NULL DEFAULT(0),
+	[PrnNum] [int] NOT NULL DEFAULT(0),
 	[PrnUser] [dbo].[UpdUser],
 	[PrnDate] [dbo].[UpdDate],
 	[PreUser] [dbo].[UpdUser],
@@ -73,5 +73,30 @@ CREATE TABLE [sal].[WorkOrdersReEnt](
 GO
 
 ALTER TABLE [sal].[WorkOrdersReEnt] ADD CONSTRAINT [DF_WorkOrdersReEnt_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'WorkOrdersInProcess' AND TABLE_SCHEMA = 'sal')
+    DROP TABLE  [sal].[WorkOrdersInProcess]
+GO
+
+CREATE TABLE [sal].[WorkOrdersInProcess](
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+	[WorkID] [gen].[WorkID] NOT NULL,
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_sal.WorkOrdersInProcess] PRIMARY KEY CLUSTERED 
+	([CreDate] ASC)
+	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_sal.WorkOrdersInProcess] UNIQUE NONCLUSTERED 
+	([rowguid] ASC)
+	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+ALTER TABLE [sal].[WorkOrdersInProcess] ADD CONSTRAINT [DF_WorkOrdersInProcess_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO

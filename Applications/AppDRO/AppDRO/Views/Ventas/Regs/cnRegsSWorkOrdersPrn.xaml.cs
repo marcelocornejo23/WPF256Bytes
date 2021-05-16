@@ -15,18 +15,19 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnRegsSPrnWorkOrders : Wpf256.cnRegs
+    public partial class cnRegsSWorkOrdersPrn : Wpf256.cnRegs
     {
-        public cnRegsSPrnWorkOrders()
+        EdlDRO.Ventas.cmRegWorkOrderPrn objReg;
+        public cnRegsSWorkOrdersPrn()
         {
-            _oEntContext = new EdlDRO.cmOrdSchedulingQueue();
-            EdlDRO.cmOrdSchedulingQueue def = new EdlDRO.cmOrdSchedulingQueue();
+            _oEntContext = new EdlDRO.Ventas.cmRegWorkOrderPrn();
+            EdlDRO.Ventas.cmRegWorkOrderPrn def = new EdlDRO.Ventas.cmRegWorkOrderPrn();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
+            objReg = (EdlDRO.Ventas.cmRegWorkOrderPrn)_oEntContext;
+            dtgDetail.ItemsSource = objReg.Detail;
         }
 
         #region OnLoaded
@@ -49,8 +50,11 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
+                CarrierID.IsEnabled = true;
+                InvTypeID.IsEnabled = true;
                 ScheduleID.IsEnabled = true;
+                PrnNum.IsEnabled = true;
+                PrnQty.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgDetail.IsEnabled = false;
             }
@@ -79,8 +83,11 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
+            CarrierID.IsEnabled = false;
+            InvTypeID.IsEnabled = false;
             ScheduleID.IsEnabled = false;
+            PrnNum.IsEnabled = false;
+            PrnQty.IsEnabled = false;
             btnSearch.IsEnabled = false;
             dtgDetail.IsEnabled = true;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
@@ -91,9 +98,12 @@ namespace AppDRO
             }
             BrlDRO.brOrdSchedulingDetail oBrl = new BrlDRO.brOrdSchedulingDetail();
             oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
-            oBrl.GetData(obj.Detail,obj.ScheduleID,Wpf256.bcApplication._UserLog);
-            if (obj.Detail.Count == 0)
+            //oBrl.GetData(objReg.Detail,objReg.ScheduleID,Wpf256.bcApplication._UserLog);
+            if (objReg.Detail.Count == 0)
+            {
+                Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ORDENES PENDIENTES");
                 Init();
+            }
         }
         #endregion
 
@@ -108,38 +118,9 @@ namespace AppDRO
         }
         #endregion
 
-        #region ScheduleID
-        private void ScheduleID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
-            if (obj.ScheduleID == 0)
-            {
-                obj.DMon = null;
-                obj.DTue = null;
-                obj.DWed = null;
-                obj.DThu = null;
-                obj.DFri = null;
-                obj.DSat = null;
-                obj.HourIni = "";
-                obj.HourEnd = "";
-            }
-            else
-            {
-                obj.DMon = ScheduleID.oEntity.DMon;
-                obj.DTue = ScheduleID.oEntity.DTue;
-                obj.DWed = ScheduleID.oEntity.DWed;
-                obj.DThu = ScheduleID.oEntity.DThu;
-                obj.DFri = ScheduleID.oEntity.DFri;
-                obj.DSat = ScheduleID.oEntity.DSat;
-                obj.HourIni = ScheduleID.oEntity.HourIni;
-                obj.HourEnd = ScheduleID.oEntity.HourEnd;
-            }
-        }
-        #endregion
-
         public override void Debug()
         {
-            EdlDRO.cmOrdSchedulingQueue obj = (EdlDRO.cmOrdSchedulingQueue)_oEntContext;
+
         }
     }
 }

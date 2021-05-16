@@ -849,8 +849,8 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTotSOrderDet.xaml.cs">
       <DependentUpon>cnTotSOrderDet.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Regs\cnRegsSPrnWorkOrders.xaml.cs">
-      <DependentUpon>cnRegsSPrnWorkOrders.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Regs\cnRegsSWorkOrdersPrn.xaml.cs">
+      <DependentUpon>cnRegsSWorkOrdersPrn.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Regs\cnRegsSInvoices.xaml.cs">
       <DependentUpon>cnRegsSInvoices.xaml</DependentUpon>
@@ -1591,7 +1591,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Regs\cnRegsSPrnWorkOrders.xaml">
+    <Page Include="Views\Ventas\Regs\cnRegsSWorkOrdersPrn.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1910,12 +1910,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>

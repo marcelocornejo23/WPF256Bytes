@@ -1,4 +1,4 @@
-﻿<ui:cnRegs x:Class="AppDRO.cnRegsSPrnWorkOrders"
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsSWorkOrdersPrn"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -20,18 +20,18 @@
         </Grid.RowDefinitions>
         <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
             Key="Transporte:" cboMaxItemsCollection="100"
-            valBinding="true" cntIsRequired="true"
+            valBinding="true"
             lblWidth="80" cntMargin="0,0,0,0" 
             Style="{DynamicResource logDCarrierStyle}"/>
         <dro:ccCboOrdScheduling Grid.Row="1" x:Name="ScheduleID" 
             Key="Horarios:" valBinding="true" 
             cntMargin="280,0,0,0" lblWidth="50"
-            RaiseValueChanged="ScheduleID_RaiseValueChanged"
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="PrnNum" 
             Key="Número de Impresion:" lblWidth="120" 
             valWidth="40" valBinding="true"
             txtMaxLength="5" cntMargin="530,0,0,0"
+            txtStringFormatEnabled="#####" txtStringFormatDisabled="#####;;#####" 
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
         <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
             Content="BUSCAR" ToolTip="Buscar"  Height="20"
@@ -51,7 +51,8 @@
         <cc:ccLblTextBox Grid.Row="2" x:Name="PrnQty" 
             Key="Cantidad de Ordenes:" lblWidth="120" 
             valWidth="40" valBinding="true"
-            txtMaxLength="5" cntMargin="530,0,0,0"
+            txtMaxLength="3" cntMargin="530,0,0,0"
+            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###" 
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
         <cc:ccButton Grid.Row="2" x:Name="btnExit"
             Content="SALIR" Click="btnExit_Click" 
