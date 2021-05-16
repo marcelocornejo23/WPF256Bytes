@@ -154,6 +154,14 @@ Begin
 					Left Outer Join [256DRO].[sal].[Orders] b On a.DocID=b.DocID
 					Where b.StdID<>a.State and a.State<>'A') z
 				Where y.DocID=z.DocID
+			Update [256DRO].[sal].[Orders]
+				Set ResUser=z.ResUser,ResDate=z.ResDate,
+					ProUser=z.ProUser,ProDate=z.ProDate
+				From [256DRO].[sal].[Orders] y,
+				(Select a.DocID,a.ResUser,a.ResDate,a.ProUser,a.ProDate
+					From [ERPBosch].[Sales].[Orders] a
+					Left Outer Join [256DRO].[sal].[Orders] b On a.DocID=b.DocID) z
+				Where y.DocID=z.DocID
 		Commit Transaction
 	End Try
 	Begin Catch
