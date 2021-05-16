@@ -47,6 +47,7 @@ namespace BrlDRO.Ventas
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
+                    if (oEntity.StdID.Length == 0) oEntity.StdID = " ";
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
                     oEntity.StdNote = dr["StdNote"].ToString().Trim();
                     oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);

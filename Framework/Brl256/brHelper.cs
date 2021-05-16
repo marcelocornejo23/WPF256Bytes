@@ -88,9 +88,17 @@ namespace Brl256
                     switch (Type)
                     {
                         case "System.String":
-                            if (!String.IsNullOrWhiteSpace(item.GetValue(obj).ToString()))
-                                //Value = item.Name + " like '" + item.GetValue(obj).ToString().Trim() + "%'";
-                                Value = "lower(" + item.Name + ") like '" + item.GetValue(obj).ToString().Trim().ToLower() + "%'";
+                            if (item.Name == "StdID")
+                            {
+                                if (!String.IsNullOrEmpty(item.GetValue(obj).ToString()))
+                                    Value = item.Name + "='" + item.GetValue(obj).ToString() + "'";
+                            }
+                            else
+                            {
+                                if (!String.IsNullOrWhiteSpace(item.GetValue(obj).ToString()))
+                                    Value = "lower(" + item.Name + ") like '" + item.GetValue(obj).ToString().Trim().ToLower() + "%'";
+                                break;
+                            }
                             break;
                         case "System.Boolean":
                             if ((bool)item.GetValue(obj))

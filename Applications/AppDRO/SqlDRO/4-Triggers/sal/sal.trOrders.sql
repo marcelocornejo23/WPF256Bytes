@@ -122,6 +122,21 @@ Create Or Alter Trigger [sal].[fuOrdersDetail] On [sal].[OrdersDetail] For Updat
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		If Update(QtyRes)
+			-- se activa por delete de ordersreserve
+			Update [sal].[Orders] Set ResUser='',ResDate=null,ResID=0,
+				SisCauseID=case when s.StdCauseID>0 then s.SisCauseID else 0 end
+				From [sal].[Orders] s,
+				(Select docid,qtyres=sum(qtyres),qtyinv=sum(qtyinv)
+					From Inserted Group By docid) i
+				Where s.docid=i.docid and i.qtyres=0 and i.qtyinv=0
+		If Update(QtyPro)
+			-- se activa por delete de ordersprocess
+			Update [sal].[Orders] Set ProUser='',ProDate=null,WorkID=0
+				From [sal].[Orders] s,
+				(Select docid,qtypro=sum(qtypro),qtyinv=sum(qtyinv)
+					From Inserted Group By docid) i
+				Where s.docid=i.docid and i.qtypro=0 and i.qtyinv=0	
 		If Update(QtyInv)
 			Begin
 				Update [sto].[ProductStock] 

@@ -54,6 +54,7 @@ namespace BrlDRO.Ventas
                     oEntity.Cai = dr["Cai"].ToString().Trim();
                     oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
                     oEntity.StdID = dr["StdID"].ToString().Trim();
+                    if (oEntity.StdID.Length == 0) oEntity.StdID = " ";
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
                     oEntity.StdWFlowID = Bdl256.fnHelper.ConvertToInt32(dr["StdWFlowID"]);
                     oEntity.StdNote = dr["StdNote"].ToString().Trim();

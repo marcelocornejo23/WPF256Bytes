@@ -343,7 +343,7 @@
                     </cc:ceDataGrid>
                     <ui:ucDocViewsBase x:Name="DocViewN" Grid.Row="1" 
                         cntViewDef="stkViewD" cntViewNew="stkViewN"/>
-                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="SisCuaseID" 
+                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="SisCauseID" 
                         Key="Control:" lblWidth="40"
                         valBinding="true" valWidth="220"  
                         cntMargin="0,5,0,0" cntIsReadOnly="True"
@@ -513,7 +513,7 @@
                     </cc:ceDataGrid>
                     <ui:ucDocViewsBase x:Name="DocViewD" Grid.Row="1" 
                         cntViewDef="stkViewD" cntViewNew="stkViewN"/>
-                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="x_SisCuaseID" 
+                    <dro:ccCboOrdersSisCauses Grid.Row="1" x:Name="x_SisCauseID" 
                         Key="Control:" lblWidth="40"
                         valBinding="true" valWidth="220"  
                         cntMargin="0,5,0,0" cntIsReadOnly="True"

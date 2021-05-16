@@ -20,7 +20,7 @@ namespace BrlERP
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.enStdDoc oEntity = new EdlERP.enStdDoc();
-                    oEntity.StdID = dr["StdID"].ToString().Trim();
+                    oEntity.StdID = dr["StdID"].ToString();
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
