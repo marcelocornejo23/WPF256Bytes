@@ -30,6 +30,11 @@ namespace EdlERP.Deudores
     #region cmInvoice
     public class cmInvoice : EdlERP.cmDocEntry
     {
+        public cmInvoice()
+        {
+            DocTyp = "FV";
+        }
+
         public int IvaTaxID=1;   // Iva Debito Fiscal
         public bool FDiscount;
 

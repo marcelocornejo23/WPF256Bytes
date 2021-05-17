@@ -29,6 +29,7 @@ namespace AppERP
             _IsCnDocs = true;
             EdlERP.Finanzas.cmDocPaymentsVar def = new EdlERP.Finanzas.cmDocPaymentsVar();
             Edl256.InpcHelper.ResetProperties(def);
+            def.DocTyp = "PG";
             _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlERP.Finanzas.cmDocPaymentsVar();

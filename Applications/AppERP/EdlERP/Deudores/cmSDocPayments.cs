@@ -80,6 +80,7 @@ namespace EdlERP.Deudores
             DocTyp = "RE";
             DocLet = "X";
         }
+
         #region Fields
         private int _customerid;
         private string _customername;

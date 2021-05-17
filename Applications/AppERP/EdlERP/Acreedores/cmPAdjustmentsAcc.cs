@@ -20,6 +20,11 @@ namespace EdlERP.Acreedores
     #region cmAdjustmentsAcc
     public class cmAdjustmentsAcc : Edl256.cmDocs
     {
+        public cmAdjustmentsAcc()
+        {
+            DocTyp = "AC";
+        }
+
         public int InvTypeID = 1;
         private string _doclet;
         private string _doc;

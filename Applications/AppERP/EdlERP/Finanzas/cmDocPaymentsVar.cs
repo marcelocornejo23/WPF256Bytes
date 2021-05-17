@@ -92,6 +92,8 @@ namespace EdlERP.Finanzas
         public Edl256.FullObservableCollection<dgExpenses> Expenses = new Edl256.FullObservableCollection<dgExpenses>();
         public cmDocPaymentsVar()
         {
+            DocTyp = "PG";
+            DocLet = "X";
             Expenses.CollectionChanged += Expenses_CollectionChanged;
         }
 
