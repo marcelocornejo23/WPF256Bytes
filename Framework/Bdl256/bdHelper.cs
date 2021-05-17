@@ -24,7 +24,7 @@ namespace Bdl256
     public class bdHelper
     {
         #region SortDataTable
-        public System.Data.DataTable SortDataTable(System.Data.DataTable dt, string colOrder)
+        public static System.Data.DataTable SortDataTable(System.Data.DataTable dt, string colOrder)
         {
             DataView dv = dt.DefaultView;
             dv.Sort = colOrder;

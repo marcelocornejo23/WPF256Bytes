@@ -476,6 +476,14 @@ namespace Edl256
                 retval = StrZero(Date.Hour, 2) + ":" + StrZero(Date.Minute, 2) + ":" + StrZero(Date.Second, 2);
             return retval;
         }
+        public static string DateToDD_MM_YY_HH_MM_SS(DateTime Date)
+        {
+            string retval = "";
+            if (Date != null && Date.Year > 2001)
+                retval = StrZero(Date.Day, 2) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4).Substring(2, 2) + " " +
+                    StrZero(Date.Hour, 2) + ":" + StrZero(Date.Minute, 2) + ":" + StrZero(Date.Second, 2);
+            return retval;
+        }
         #endregion
 
         #region Calculate

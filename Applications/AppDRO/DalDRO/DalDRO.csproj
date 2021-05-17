@@ -155,6 +155,7 @@
     <Compile Include="Ventas\daTenderTypes.cs" />
     <Compile Include="Ventas\daSDevOrderTypes.cs" />
     <Compile Include="Ventas\daSPriceList.cs" />
+    <Compile Include="Ventas\daSWorkOrders.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Calidad\" />

@@ -23,6 +23,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Ventas.cmRegWorkOrderPrn();
             EdlDRO.Ventas.cmRegWorkOrderPrn def = new EdlDRO.Ventas.cmRegWorkOrderPrn();
             Edl256.InpcHelper.ResetProperties(def);
+            def.PrnQty = 25;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -96,9 +97,9 @@ namespace AppDRO
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                 ucr.btnEnabled(true, true);
             }
-            BrlDRO.brOrdSchedulingDetail oBrl = new BrlDRO.brOrdSchedulingDetail();
+            BrlDRO.Ventas.brSWorkOrders oBrl = new BrlDRO.Ventas.brSWorkOrders();
             oBrl.ErrorEvent += (s, ev) => Wpf256.CustomControls.TaskDialog.ShowEventHandler(ev.Message, ev.Ex);
-            //oBrl.GetData(objReg.Detail,objReg.ScheduleID,Wpf256.bcApplication._UserLog);
+            oBrl.GetWorkOrdersPrn(objReg,Wpf256.bcApplication._UserLog);
             if (objReg.Detail.Count == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ORDENES PENDIENTES");

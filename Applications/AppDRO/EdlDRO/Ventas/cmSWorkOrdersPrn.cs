@@ -17,6 +17,7 @@ namespace EdlDRO.Ventas
         private int _customerid;
         private int _agentid;
         private int _carrierid;
+        private int _stockid;
         private int _preptype;
         private int _coldtype;
         private int _priority;
@@ -33,12 +34,16 @@ namespace EdlDRO.Ventas
         public int WorkID
         {
             get { return _workid; }
-            set { _workid = value; RaisePropertyChanged("WorkID"); }
+            set { _workid = value; RaisePropertyChanged("WorkID");
+                RaisePropertyChanged("WorkNum");
+            }
         }
         public int InvTypeID
         {
             get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+            set { _invtypeid = value; RaisePropertyChanged("InvTypeID");
+                RaisePropertyChanged("WorkNum");
+            }
         }
         public int FacTypeID
         {
@@ -65,6 +70,11 @@ namespace EdlDRO.Ventas
             get { return _carrierid; }
             set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
         }
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
         public int PrepType
         {
             get { return _preptype; }
@@ -73,7 +83,9 @@ namespace EdlDRO.Ventas
         public int ColdType
         {
             get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
+            set { _coldtype = value; RaisePropertyChanged("ColdType");
+                RaisePropertyChanged("Flag1");
+            }
         }
         public int Priority
         {
@@ -93,7 +105,9 @@ namespace EdlDRO.Ventas
         public int PrnNum
         {
             get { return _prnnum; }
-            set { _prnnum = value; RaisePropertyChanged("PrnNum"); }
+            set { _prnnum = value; RaisePropertyChanged("PrnNum");
+                RaisePropertyChanged("Flag2");
+            }
         }
         public string PrnUser
         {
@@ -103,29 +117,115 @@ namespace EdlDRO.Ventas
         public DateTime PrnDate
         {
             get { return _prndate; }
-            set { _prndate = value; RaisePropertyChanged("PrnDate"); }
+            set { _prndate = value; RaisePropertyChanged("PrnDate");
+                RaisePropertyChanged("PrnDateHour");
+            }
         }
         public string PreUser
         {
             get { return _preuser; }
-            set { _preuser = value; RaisePropertyChanged("PreUser"); }
+            set { _preuser = value; RaisePropertyChanged("PreUser");
+                RaisePropertyChanged("Flag3");
+            }
         }
         public DateTime PreDate
         {
             get { return _predate; }
-            set { _predate = value; RaisePropertyChanged("PreDate"); }
+            set { _predate = value; RaisePropertyChanged("PreDate");
+                RaisePropertyChanged("PreDateHour");
+            }
         }
         #endregion
 
         #region Varios
-        public string InvTypeName;
-        public string CustomerName;
-        public string AgentName;
-        public string AgentProvCode;
-        public string AgentCityName;
-        public string CarrierName;
+        private string _invtypename;
+        private string _customername;
+        private string _agentname;
+        private string _agentprovcode;
+        private string _agentcityname;
+        private string _carriername;
+        private string _stockname;
+        public string InvTypeName
+        {
+            get { return _invtypename; }
+            set { _invtypename = value; RaisePropertyChanged("InvTypeName"); }
+        }
+        public string CustomerName
+        {
+            get { return _customername; }
+            set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+        public string AgentName
+        {
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
+        }
+        public string AgentCityName
+        {
+            get { return _agentcityname; }
+            set { _agentcityname = value; RaisePropertyChanged("AgentCityName"); }
+        }
+        public string AgentProvCode
+        {
+            get { return _agentprovcode; }
+            set { _agentprovcode = value; RaisePropertyChanged("AgentProvCode"); }
+        }
+        public string CarrierName
+        {
+            get { return _carriername; }
+            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
+        }
+        public string StockName
+        {
+            get { return _stockname; }
+            set { _stockname = value; RaisePropertyChanged("StockName"); }
+        }
+        #endregion
+
+        #region Flags
+        public string WorkNum
+        {
+            get { return Edl256.Helper.StrZero(InvTypeID, 3) + Edl256.Helper.StrZero(WorkID, 10); }
+        }
+        public string PrnDateHour
+        {
+            get { return Edl256.Helper.DateToDD_MM_YY_HH_MM_SS(PrnDate); }
+        }
+        public string PreDateHour
+        {
+            get { return Edl256.Helper.DateToDD_MM_YY_HH_MM_SS(PreDate); }
+        }
+        public string Flag1
+        {
+            get { return ColdType>1 ? "blue" : ""; }
+        }
+        public string Flag2
+        {
+            get { return PrnNum>0 ? "gray" : ""; }
+        }
+        public string Flag3
+        {
+            get { return !String.IsNullOrEmpty(PreUser) ? "gray" : ""; }
+        }
         #endregion
     }
+
+    public class enWorkOrderPrn 
+    {
+        public int WorkID;
+
+        #region Products
+        public int ProductID;
+        public bool Automated;
+        public string ExpDate;
+        public string ProductName;
+        public string Detail;
+        public bool Cold;
+        public string LaboratoryName;
+        public int Quantity;
+        #endregion
+    }
+
     public class rgWorkOrderPrn: Edl256.cmBaseINPC
     {
         #region Fields
@@ -133,7 +233,7 @@ namespace EdlDRO.Ventas
         private int _invtypeid;
         private int _scheduleid;
         private int _prnnum;
-        private int _prnqty=20;
+        private int _prnqty;
         #endregion
 
         #region Properties
@@ -168,13 +268,14 @@ namespace EdlDRO.Ventas
     public class cmRegWorkOrderPrn: rgWorkOrderPrn
     {
         public Edl256.FullObservableCollection<dgWorkOrderPrn> Detail = new Edl256.FullObservableCollection<dgWorkOrderPrn>();
+        public List<enWorkOrderPrn> Products = new List<enWorkOrderPrn>();
 
         #region ResetList
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
+            if (Products != null) Products.Clear();
         }
         #endregion
     }
-
 }
