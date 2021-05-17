@@ -116,7 +116,7 @@ Returns Table
 As
 Return
 (
-	Select a.WorkID,
+	Select a.WorkID,a.FacTypeID,a.FacItemID,a.CreUser,a.CreDate,
 		a.CustomerID,CustomerName=isnull(b.Name,''),
 		a.InvTypeID,InvTypeName=isnull(c.Name,''),
 		a.CarrierID,CarrierName=isnull(d.Name,''),
@@ -157,9 +157,11 @@ Return
 		Group By a.WorkID,a.CustomerID,b.Name,a.InvTypeID,c.Name,
 			a.CarrierID,d.Name,a.AgentID,e.Name,e.ProvCode,e.CityName,
 			a.StockID,f.Name,x.Priority,
+			a.FacTypeID,a.FacItemID,a.CreUser,a.CreDate,
 			y.PrnNum,y.PrnUser,y.PrnDate,y.PreUser,y.PreDate,
 			y.PrepType,y.ColdType,y.Priority,y.ColdType,
 			z.ScheduleID,z.Flag,
 			g.ProductID,g.Automated,g.ExpDate,h.Name,h.Detail,h.CTempID,i.Name
 )
 GO
+
