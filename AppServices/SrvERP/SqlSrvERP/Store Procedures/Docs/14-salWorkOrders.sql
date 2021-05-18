@@ -38,6 +38,8 @@ Begin
 						b.PrnID,b.PrnUser,b.PrnDate,b.PreUser,b.PreDate,
 						b.UpdUser,b.UpdDate,b.ProUser,b.ProDate
 			Set Identity_Insert [256DRO].[sal].[WorkOrders] Off
+			Update [256DRO].[dbo].[Parameters]
+				Set PrnNum=isnull((Select Top 1 PrnNum+1 From [256DRO].[sal].[WorkOrders] Order By PrnNum Desc),1)
 		Commit Transaction
 	End Try
 	Begin Catch
