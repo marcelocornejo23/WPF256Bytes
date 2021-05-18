@@ -112,3 +112,42 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sal].[uspUpdWorkOrdersPrn]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+	@UserLog varchar(20),@RetVal varchar(10) output
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Declare @PrnNum int=(Select Top 1 PrnNum From [dbo].[Parameters])
+			Update [dbo].[Parameters] Set PrnNum=PrnNum+1
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [sal].[WorkOrders] Set PrnNum=@PrnNum,
+				PrnUser=@UserLog,PrnDate=getdate()
+				Where WorkID In (Select WorkID 
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (WorkID int))
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+			Set @RetVal=convert(varchar(10),@PrnNum)
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+

@@ -125,7 +125,7 @@ namespace AppDRO
                                     {
                                         if (obj.PackagesDetail[i].BoxDes > 0 & obj.PackagesDetail[i].BoxFal > 0)
                                             RetVal = RetVal + obj.PackagesDetail[i].PackCode + " " + obj.PackagesDetail[i].AgentName + Environment.NewLine;
-                                        if (obj.PackagesDetail[i].LargeVolumes) ColdType1 = true;
+                                        if (obj.PackagesDetail[i].ColdType == 1) ColdType1 = true;
                                         if (obj.PackagesDetail[i].ColdType == 2) ColdType2 = true;
                                         if (obj.PackagesDetail[i].ColdType == 3) ColdType3 = true;
                                         if (obj.PackagesDetail[i].Priority > Priority) Priority = obj.PackagesDetail[i].Priority;

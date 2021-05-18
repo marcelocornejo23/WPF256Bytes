@@ -22,7 +22,7 @@ namespace BrlDRO.Ventas
                 List<EdlDRO.Ventas.dgWorkOrderPrn> oWorkOrders = new List<EdlDRO.Ventas.dgWorkOrderPrn>();
                 List<EdlDRO.Ventas.enWorkOrderPrn> oProducts = new List<EdlDRO.Ventas.enWorkOrderPrn>();
                 int WorkID = 0;
-                DataTable dt = oDal.GetWorkOrdersPrn(objReg.CarrierID, objReg.InvTypeID, objReg.ScheduleID, 
+                DataTable dt = oDal.GetWorkOrdersPrn(objReg.CarrierID, objReg.InvTypeID, objReg.ScheduleID,
                     objReg.PrnNum, objReg.PrnQty, UserLog);
                 dt = Bdl256.bdHelper.SortDataTable(dt, "WorkID ASC");
                 foreach (DataRow dr in dt.Rows)
@@ -31,42 +31,42 @@ namespace BrlDRO.Ventas
                     {
                         EdlDRO.Ventas.dgWorkOrderPrn oWorkOrder = new EdlDRO.Ventas.dgWorkOrderPrn();
                         oWorkOrder.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
-                        oWorkOrder.InvTypeID= Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
-                        oWorkOrder.FacTypeID= Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
-                        oWorkOrder.FacItemID= Bdl256.fnHelper.ConvertToInt32(dr["FacItemID"]);
-                        oWorkOrder.CustomerID= Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
-                        oWorkOrder.AgentID= Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
-                        oWorkOrder.CarrierID= Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
-                        oWorkOrder.StockID= Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                        oWorkOrder.PrepType= Bdl256.fnHelper.ConvertToInt32(dr["PrepType"]);
-                        oWorkOrder.ColdType= Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
-                        oWorkOrder.Priority= Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
-                        oWorkOrder.CreUser= dr["CreUser"].ToString().Trim();
-                        oWorkOrder.CreDate= Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                        oWorkOrder.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                        oWorkOrder.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
+                        oWorkOrder.FacItemID = Bdl256.fnHelper.ConvertToInt32(dr["FacItemID"]);
+                        oWorkOrder.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                        oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                        oWorkOrder.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                        oWorkOrder.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                        oWorkOrder.PrepType = Bdl256.fnHelper.ConvertToInt32(dr["PrepType"]);
+                        oWorkOrder.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
+                        oWorkOrder.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                        oWorkOrder.CreUser = dr["CreUser"].ToString().Trim();
+                        oWorkOrder.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                         oWorkOrder.PrnUser = dr["PrnUser"].ToString().Trim();
                         oWorkOrder.PrnDate = Bdl256.fnHelper.ConvertToDateTime(dr["PrnDate"]);
-                        oWorkOrder.PrnNum= Bdl256.fnHelper.ConvertToInt32(dr["PrnNum"]);
+                        oWorkOrder.PrnNum = Bdl256.fnHelper.ConvertToInt32(dr["PrnNum"]);
                         oWorkOrder.PreUser = dr["PreUser"].ToString().Trim();
                         oWorkOrder.PreDate = Bdl256.fnHelper.ConvertToDateTime(dr["PreDate"]);
-                        oWorkOrder.InvTypeName= dr["InvTypeName"].ToString().Trim();
-                        oWorkOrder.CustomerName= dr["CustomerName"].ToString().Trim();
-                        oWorkOrder.AgentName= dr["AgentName"].ToString().Trim();
-                        oWorkOrder.AgentProvCode= dr["AgentProvCode"].ToString().Trim();
-                        oWorkOrder.AgentCityName= dr["AgentCityName"].ToString().Trim();
-                        oWorkOrder.CarrierName= dr["CarrierName"].ToString().Trim();
-                        oWorkOrder.StockName= dr["StockName"].ToString().Trim();
+                        oWorkOrder.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                        oWorkOrder.CustomerName = dr["CustomerName"].ToString().Trim();
+                        oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
+                        oWorkOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
+                        oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                        oWorkOrder.CarrierName = dr["CarrierName"].ToString().Trim();
+                        oWorkOrder.StockName = dr["StockName"].ToString().Trim();
                         WorkID = oWorkOrder.WorkID;
                         oWorkOrders.Add(oWorkOrder);
                     }
                     EdlDRO.Ventas.enWorkOrderPrn oProduct = new EdlDRO.Ventas.enWorkOrderPrn();
                     oProduct.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                     oProduct.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
-                    oProduct.ProductName= dr["ProductName"].ToString().Trim();
-                    oProduct.Detail= dr["Detail"].ToString().Trim();
-                    oProduct.LaboratoryName= dr["LaboratoryName"].ToString().Trim();
-                    oProduct.Automated= Bdl256.fnHelper.ConvertToBool(dr["Automated"]);
-                    oProduct.Cold= Bdl256.fnHelper.ConvertToBool(dr["Cold"]);
-                    oProduct.ExpDate= dr["ExpDate"].ToString().Trim();
+                    oProduct.ProductName = dr["ProductName"].ToString().Trim();
+                    oProduct.Detail = dr["Detail"].ToString().Trim();
+                    oProduct.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oProduct.Automated = Bdl256.fnHelper.ConvertToBool(dr["Automated"]);
+                    oProduct.Cold = Bdl256.fnHelper.ConvertToBool(dr["Cold"]);
+                    oProduct.ExpDate = dr["ExpDate"].ToString().Trim();
                     oProduct.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oProducts.Add(oProduct);
                 }
@@ -80,6 +80,32 @@ namespace BrlDRO.Ventas
                 else
                     throw ex;
             }
+        }
+        #endregion
+
+        #region UpdWorkOrdersPrn
+        public string UpdWorkOrdersPrn(List<EdlDRO.Ventas.enWorkOrder> oCollection, string UserLog)
+        {
+            DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
+            string RetVal = "";
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnWorkOrder/enWorkOrder";
+                RetVal = oDal.UpdWorkOrdersPrn(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                if (ErrorEvent != null)
+                    ErrorEvent(this, new Brl256.ErrorEventArgs(ex));
+                else
+                    throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
         }
         #endregion
     }

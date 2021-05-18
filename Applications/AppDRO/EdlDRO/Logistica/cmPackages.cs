@@ -343,8 +343,6 @@ namespace EdlDRO
         private string _provcode;
         private int _priority;
         private bool _deliverypayment;
-        private bool _notdispatch;
-        private bool _largevolumes;
         private int _routeord;
         private int _reentry;
         private int _boxdes;
@@ -457,16 +455,6 @@ namespace EdlDRO
         {
             get { return _deliverypayment; }
             set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
-        }
-        public bool NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
-        public bool LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
         }
         public int RouteOrd
         {

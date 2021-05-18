@@ -6,6 +6,13 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Ventas
 {
+    #region enWorkOrder
+    public class enWorkOrder
+    {
+        public int WorkID { get; set; }
+    }
+    #endregion
+
     #region dgWorkOrder
     public class dgWorkOrder : Edl256.dgRow
     {

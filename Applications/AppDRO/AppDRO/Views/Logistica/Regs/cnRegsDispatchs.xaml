@@ -83,7 +83,7 @@
                         <DataGridTextColumn Header="R" Width="10"
                         Binding="{Binding Fla2}"
                         CellStyle="{DynamicResource DataGridFlag2Style}"/>                        
-                        <DataGridTextColumn Header="TRANSPORTE" Width="118"
+                        <DataGridTextColumn Header="TRANSPORTE" Width="120"
                         Binding="{Binding CarrierName}"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
                         <DataGridTextColumn Header="ENTIDAD" Width="170"

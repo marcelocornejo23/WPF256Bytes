@@ -101,7 +101,7 @@ Return
 			and case
 				when @Prepared=0 then 1
 				when @Prepared=1 and PreUser<>'' then 1
-				when @Prepared=2 and PrnUser='' then 1
+				when @Prepared=2 and PreUser='' then 1
 				else 0 end=1
 )
 GO

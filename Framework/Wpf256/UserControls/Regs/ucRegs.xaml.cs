@@ -33,6 +33,7 @@ namespace Wpf256
             {
                 btnProcess.Visibility = Visibility.Collapsed;
                 btnCancel.Content = "FINALIZAR";
+                btnCancel.ToolTip = "FINALIZAR";
             }
             pgbProcess.Width = this.ActualWidth - (btnCancel.Content.ToString() == "FINALIZAR" ? 110 : 180);
             pgbProcess.OriginalWidth = pgbProcess.Width;

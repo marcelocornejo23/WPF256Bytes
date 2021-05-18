@@ -157,8 +157,6 @@ namespace AppDRO
                                     CityName = PackBox.CityName,
                                     Priority = PackBox.Priority,
                                     DeliveryPayment = PackBox.DeliveryPayment,
-                                    NotDispatch = PackBox.NotDispatch,
-                                    LargeVolumes = PackBox.LargeVolumes,
                                     ReEntry = PackBox.ReEntry
                                 });
                             }

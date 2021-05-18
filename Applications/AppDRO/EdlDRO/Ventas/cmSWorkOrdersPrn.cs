@@ -234,6 +234,7 @@ namespace EdlDRO.Ventas
         private int _scheduleid;
         private int _prnnum;
         private int _prnqty;
+        private string _printerdoc;
         #endregion
 
         #region Properties
@@ -261,6 +262,11 @@ namespace EdlDRO.Ventas
         {
             get { return _prnqty; }
             set { _prnqty = value; RaisePropertyChanged("PrnQty"); }
+        }
+        public string PrinterDoc
+        {
+            get { return _printerdoc; }
+            set { _printerdoc = value; RaisePropertyChanged("PrinterDoc"); }
         }
         #endregion
     }

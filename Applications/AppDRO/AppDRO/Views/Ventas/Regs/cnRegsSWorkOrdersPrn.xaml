@@ -68,6 +68,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
             Key="Transporte:" cboMaxItemsCollection="100"
@@ -112,7 +113,83 @@
             Height="20" HorizontalContentAlignment="Center"
             Style="{DynamicResource ButtonStyle}"/>
 
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3" 
+        <Grid Grid.Row="3" Margin="10,5,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <cc:ccButton Grid.Row="0" x:Name="btnPrn0"
+                Content="0-Proximas Ordenes a Preparar" 
+                Click="btnPrn0_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="0,0,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="0" x:Name="btnPrn1"
+                Content="1-Ordenes Impresas Demoradas"
+                ToolTip="Se Consideran Ordenes Demoradas a Aquellas cuyo Proceso de Impresion es Anterior al Ultimo Realizado"
+                Click="btnPrn1_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="156,0,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="0" x:Name="btnPrn2"
+                Content="2-Demoradas (Preparadas)" 
+                ToolTip="Se Consideran Ordenes Demoradas a Aquellas cuyo Proceso de Impresion es Anterior al Ultimo Realizado"
+                Click="btnPrn2_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="312,0,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="0" x:Name="btnPrn3"
+                Content="3-Demoradas (Sin Preparar)" 
+                ToolTip="Se Consideran Ordenes Demoradas a Aquellas cuyo Proceso de Impresion es Anterior al Ultimo Realizado"
+                Click="btnPrn3_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="468,0,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="0" x:Name="btnPrn4"
+                Content="4-Todas las Ordenes Impresas" 
+                ToolTip="Aqui se Incluyen Todas las Ordenes de Preparado Manual"
+                Click="btnPrn4_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="624,0,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="1" x:Name="btnPrn5"
+                Content="5-Ordenes en Facturacion" 
+                ToolTip="Aqui se Incluyen Todas las Ordenes en Proceso, Tanto de Preparado Manual o Automatico"
+                Click="btnPrn5_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="0,3,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="1" x:Name="btnPrn6"
+                Content="6-Ordenes Automaticas" 
+                Click="btnPrn6_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="156,3,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="1" x:Name="btnPrn7"
+                Content="7-Ordenes Automaticas Pendientes" 
+                Click="btnPrn7_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="312,3,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="1" x:Name="btnPrn8"
+                Content="8-Ordenes Retenidas" 
+                Click="btnPrn8_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="468,3,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+            <cc:ccButton Grid.Row="1" x:Name="btnPrn9"
+                Content="9-Ordenes sin Facturar" 
+                Click="btnPrn9_Click" FontSize="9"
+                HorizontalAlignment="Left"
+                Width="151" Height="20" Margin="624,3,0,0"
+                Style="{DynamicResource ButtonStyle}"/>
+        </Grid>
+
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="4" 
+            cntIsRequired="False"
             CanUserAddRows="False" CanUserDeleteRows="False"
             Width="773" Height="400"  Margin="10,10,10,0"
             RowStyle="{StaticResource DataGridRowBaseStyle}"
