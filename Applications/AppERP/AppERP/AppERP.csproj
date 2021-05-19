@@ -354,6 +354,12 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\General\rpDocFacturaBC.cs">
+      <DependentUpon>rpDocFacturaBC.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\General\rpGenMensual.cs">
       <DependentUpon>rpGenMensual.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -411,12 +417,6 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>rpCustomersGen.rpt</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Reports\Deudores\rpDocFactura.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>rpDocFactura.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="Reports\Estadisticas\dsRepPeriod.Designer.cs">
@@ -1777,6 +1777,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpTransPBook.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\General\rpDocFacturaBC.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpDocFacturaBC.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\General\rpGenMensual.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpGenMensual.cs</LastGenOutput>
@@ -1800,10 +1804,6 @@
     <EmbeddedResource Include="Reports\Deudores\rpCustomersGen.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpCustomersGen.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Deudores\rpDocFactura.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpDocFactura.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Contabilidad\rpIvaLib.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

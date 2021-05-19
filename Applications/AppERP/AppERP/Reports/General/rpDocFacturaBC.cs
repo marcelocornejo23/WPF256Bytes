@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace AppERP.Reports.Deudores {
+namespace AppERP.Reports.General {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -16,14 +16,14 @@ namespace AppERP.Reports.Deudores {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpDocFactura : ReportClass {
+    public class rpDocFacturaBC : ReportClass {
         
-        public rpDocFactura() {
+        public rpDocFacturaBC() {
         }
         
         public override string ResourceName {
             get {
-                return "rpDocFactura.rpt";
+                return "rpDocFacturaBC.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppERP.Reports.Deudores {
         
         public override string FullResourceName {
             get {
-                return "AppERP.Reports.Deudores.rpDocFactura.rpt";
+                return "AppERP.Reports.General.rpDocFacturaBC.rpt";
             }
             set {
                 // Do nothing
@@ -154,9 +154,9 @@ namespace AppERP.Reports.Deudores {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpDocFactura : Component, ICachedReport {
+    public class CachedrpDocFacturaBC : Component, ICachedReport {
         
-        public CachedrpDocFactura() {
+        public CachedrpDocFacturaBC() {
         }
         
         [Browsable(false)]
@@ -193,7 +193,7 @@ namespace AppERP.Reports.Deudores {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpDocFactura rpt = new rpDocFactura();
+            rpDocFacturaBC rpt = new rpDocFacturaBC();
             rpt.Site = this.Site;
             return rpt;
         }
