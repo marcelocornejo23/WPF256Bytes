@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -459,6 +460,11 @@ namespace AppERP
                 #region DataTables
                 foreach (EdlERP.Deudores.enDocFactura item in Comprobantes)
                 {
+                    System.Drawing.Bitmap qrBitmap = Wpf256.ControlsHelper.GenQRBitmap(item.CAECodigoQR);
+                    MemoryStream stream = new MemoryStream();
+                    qrBitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Bmp);
+                    Byte[] QRCodigo = stream.ToArray();
+
                     dtParent.AdddtComprobanteRow(
                         item.DocID,
                         item.EmpresaRazonSocial,
@@ -524,6 +530,7 @@ namespace AppERP
                         item.CAEFechaVencimiento,
                         item.CAECodificado,
                         item.CAECodigoBarras,
+                        QRCodigo,
                         item.DetalleTipo,
                         item.ObsAdicionales1,
                         item.ObsAdicionales2,
