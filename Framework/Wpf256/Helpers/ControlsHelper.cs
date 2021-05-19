@@ -16,6 +16,7 @@ using System.Collections;
 using System.Runtime.InteropServices;
 using System.Windows.Interop;
 using System.Globalization;
+using System.IO;
 
 namespace Wpf256
 {
@@ -761,6 +762,36 @@ namespace Wpf256
             ctrl.ToolTip = string.IsNullOrEmpty(tooltip) ? null : tooltip;
             if (ctrlEnabled == true & ctrEn == 1)
                 ctrl.Focus();
+        }
+        #endregion
+
+
+
+        #region ImageSourceForImageControl
+        public static System.Windows.Media.ImageSource ImageSourceForImageControl(System.Drawing.Bitmap bitmap)
+        {
+            using (MemoryStream memory = new MemoryStream())
+            {
+                bitmap.Save(memory, System.Drawing.Imaging.ImageFormat.Bmp);
+                memory.Position = 0;
+                System.Windows.Media.Imaging.BitmapImage bitmapimage = new System.Windows.Media.Imaging.BitmapImage();
+                bitmapimage.BeginInit();
+                bitmapimage.StreamSource = memory;
+                bitmapimage.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                bitmapimage.EndInit();
+                return bitmapimage;
+            }
+        }
+        #endregion
+
+        #region GenQRBitmap
+        public static System.Drawing.Bitmap GenQRBitmap(string QRText)
+        {
+            QRCoder.QRCodeGenerator qrGenerator = new QRCoder.QRCodeGenerator();
+            QRCoder.QRCodeData qrData = qrGenerator.CreateQrCode(QRText, QRCoder.QRCodeGenerator.ECCLevel.H);
+            QRCoder.QRCode qrCode = new QRCoder.QRCode(qrData);
+            System.Drawing.Bitmap qrBitmap = qrCode.GetGraphic(8, System.Drawing.Color.Black, System.Drawing.Color.White, false);
+            return qrBitmap;
         }
         #endregion
     }

@@ -19,7 +19,6 @@ using System.Windows.Shapes;
 using System.Xml;
 using System.Xml.Serialization;
 using Microsoft.Win32.TaskScheduler;
-using QRCoder;
 using WslSNT.ServiceReference;
 namespace App256
 {
@@ -58,11 +57,8 @@ namespace App256
             App256.cmTesting8 obj = (App256.cmTesting8)DataContext;
             try
             {
-                QRCodeGenerator qrGenerator = new QRCodeGenerator();
-                QRCodeData qrData = qrGenerator.CreateQrCode(obj.QRText, QRCodeGenerator.ECCLevel.H);
-                QRCode qrCode = new QRCode(qrData);
-                Bitmap qrBitmap = qrCode.GetGraphic(8, System.Drawing.Color.Black, System.Drawing.Color.White, false);
-                QRImage.Source = imageSourceForImageControl(qrBitmap);
+                Bitmap qrBitmap = Wpf256.ControlsHelper.GenQRBitmap(obj.QRText);
+                QRImage.Source = Wpf256.ControlsHelper.ImageSourceForImageControl(qrBitmap);
             }
             catch (Exception ex)
             {
@@ -70,22 +66,6 @@ namespace App256
             }
         }
         #endregion
-
-        public ImageSource imageSourceForImageControl(Bitmap bitmap)
-        {
-            using (MemoryStream memory = new MemoryStream())
-            {
-                bitmap.Save(memory, System.Drawing.Imaging.ImageFormat.Bmp);
-                memory.Position = 0;
-                BitmapImage bitmapimage = new BitmapImage();
-                bitmapimage.BeginInit();
-                bitmapimage.StreamSource = memory;
-                bitmapimage.CacheOption = BitmapCacheOption.OnLoad;
-                bitmapimage.EndInit();
-
-                return bitmapimage;
-            }
-        }
     }
 
     #region cmTesting8
@@ -202,12 +182,12 @@ namespace App256
                 string URL = "https://www.afip.gob.ar/fe/qr/?p=";
                 string JSonText = "{" +
                     "\"ver\":" + Version.ToString().Trim() + "," +
-                    "\"fecha\":\"" + Edl256.Helper.DateToYYYY_MM_DD(DocDate).Replace("/","-") + "\"," +
+                    "\"fecha\":\"" + Edl256.Helper.DateToYYYY_MM_DD(DocDate).Replace("/", "-") + "\"," +
                     "\"cuit\":" + CuitEmisor.ToString().Trim() + "," +
                     "\"ptoVta\":" + DocPto.ToString().Trim() + "," +
                     "\"tipoCmp\":" + CbteTipo.ToString().Trim() + "," +
                     "\"nroCmp\":" + DocNum.ToString().Trim() + "," +
-                    "\"importe\":" + Amount.ToString().Trim().Replace(",",".") + "," +
+                    "\"importe\":" + Amount.ToString().Trim().Replace(",", ".") + "," +
                     "\"moneda\":\"" + Currency.ToString().Trim() + "\"," +
                     "\"ctz\":" + DocPto.ToString().Trim() + "," +
                     "\"tipoDocRec\":" + DocType.ToString().Trim() + "," +
