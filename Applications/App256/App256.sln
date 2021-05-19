@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30611.23
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "App256", "App256\App256.csproj", "{FBA313F9-CB52-4822-8E44-0EF8BB84C1F3}"
 EndProject
@@ -28,8 +28,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslSNT", "..\..\WebServices\WslSNT\WslSNT.csproj", "{14A02959-4986-40F5-B533-043E418F739B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WslAfipLogin", "..\..\WebServices\WslAfipLogin\WslAfipLogin.csproj", "{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}"
-EndProject
-Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlAfip", "..\..\WebServices\SqlAfip\SqlAfip.sqlproj", "{0DBDD953-69B1-4970-B351-A3DDAB3831BE}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WsConnector", "..\..\WebServices\WsConnector\WsConnector.csproj", "{0FC1B135-6C08-4FF6-91C6-563F110A7545}"
 EndProject
@@ -97,12 +95,6 @@ Global
 		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0E061AD6-079D-4BE2-AE6D-D0CBA60B89DA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0DBDD953-69B1-4970-B351-A3DDAB3831BE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0DBDD953-69B1-4970-B351-A3DDAB3831BE}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0DBDD953-69B1-4970-B351-A3DDAB3831BE}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{0DBDD953-69B1-4970-B351-A3DDAB3831BE}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0DBDD953-69B1-4970-B351-A3DDAB3831BE}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0DBDD953-69B1-4970-B351-A3DDAB3831BE}.Release|Any CPU.Deploy.0 = Release|Any CPU
 		{0FC1B135-6C08-4FF6-91C6-563F110A7545}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0FC1B135-6C08-4FF6-91C6-563F110A7545}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0FC1B135-6C08-4FF6-91C6-563F110A7545}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -123,7 +115,7 @@ Global
 		SolutionGuid = {5ECE689F-BD2C-4DBA-9E90-B01CAEACAAB5}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 18
+		SccNumberOfProjects = 17
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -166,17 +158,14 @@ Global
 		SccProjectUniqueName13 = ..\\..\\WebServices\\WslSNT\\WslSNT.csproj
 		SccProjectName13 = ../../WebServices/WslSNT
 		SccLocalPath13 = ..\\..\\WebServices\\WslSNT
-		SccProjectUniqueName14 = ..\\..\\WebServices\\SqlAfip\\SqlAfip.sqlproj
-		SccProjectName14 = ../../WebServices/SqlAfip
-		SccLocalPath14 = ..\\..\\WebServices\\SqlAfip
-		SccProjectUniqueName15 = ..\\..\\WebServices\\WsConnector\\WsConnector.csproj
-		SccProjectName15 = ../../WebServices/WsConnector
-		SccLocalPath15 = ..\\..\\WebServices\\WsConnector
-		SccProjectUniqueName16 = ..\\..\\WebServices\\wsAlfaBeta\\wsAlfaBeta.csproj
-		SccProjectName16 = ../../WebServices/wsAlfaBeta
-		SccLocalPath16 = ..\\..\\WebServices\\wsAlfaBeta
-		SccProjectUniqueName17 = ..\\..\\WebServices\\WslSNTProdMed\\WslSNTProdMed.csproj
-		SccProjectName17 = ../../WebServices/WslSNTProdMed
-		SccLocalPath17 = ..\\..\\WebServices\\WslSNTProdMed
+		SccProjectUniqueName14 = ..\\..\\WebServices\\WsConnector\\WsConnector.csproj
+		SccProjectName14 = ../../WebServices/WsConnector
+		SccLocalPath14 = ..\\..\\WebServices\\WsConnector
+		SccProjectUniqueName15 = ..\\..\\WebServices\\wsAlfaBeta\\wsAlfaBeta.csproj
+		SccProjectName15 = ../../WebServices/wsAlfaBeta
+		SccLocalPath15 = ..\\..\\WebServices\\wsAlfaBeta
+		SccProjectUniqueName16 = ..\\..\\WebServices\\WslSNTProdMed\\WslSNTProdMed.csproj
+		SccProjectName16 = ../../WebServices/WslSNTProdMed
+		SccLocalPath16 = ..\\..\\WebServices\\WslSNTProdMed
 	EndGlobalSection
 EndGlobal

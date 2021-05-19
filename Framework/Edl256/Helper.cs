@@ -12,7 +12,6 @@ using System.Drawing;
 using System.Runtime.Remoting.Metadata.W3cXsd2001;
 using System.Windows.Media.Imaging;
 
-
 namespace Edl256
 {
     public class Helper
@@ -484,6 +483,13 @@ namespace Edl256
                     StrZero(Date.Hour, 2) + ":" + StrZero(Date.Minute, 2) + ":" + StrZero(Date.Second, 2);
             return retval;
         }
+        public static string DateToYYYY_MM_DD(DateTime Date)
+        {
+            string retval = "";
+            if (Date.Year >= 2001)
+                retval = StrZero(Date.Year, 4) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Day, 2);
+            return retval;
+        }
         #endregion
 
         #region Calculate
@@ -677,6 +683,19 @@ namespace Edl256
                 RetVal += i.ToString();
             }
             return RetVal;
+        }
+        #endregion
+
+        #region ConvertBase64
+        public static string Base64Encode(string plainText)
+        {
+            var plainTextBytes = System.Text.Encoding.UTF8.GetBytes(plainText);
+            return System.Convert.ToBase64String(plainTextBytes);
+        }
+        public static string Base64Decode(string base64EncodedData)
+        {
+            var base64EncodedBytes = System.Convert.FromBase64String(base64EncodedData);
+            return System.Text.Encoding.UTF8.GetString(base64EncodedBytes);
         }
         #endregion
     }

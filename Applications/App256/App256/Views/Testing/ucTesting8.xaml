@@ -20,15 +20,17 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10px"/>
         </Grid.RowDefinitions>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="Testing" 
-                cntTabOrder="2" Key="Testing:"
-                cntMargin="0,-5,0,0"
-                valBinding="True"      
-                Style="{DynamicResource wpfActiveStyle}"/>
-        <Button Grid.Row="2" x:Name="btnCuit" Margin="0,-5,0,10"
-            Width="150" Height="20" Content="Tablas Afip" 
-            Click="btnAfip_Click" />
+        <cc:ccLblTextBox Grid.Row="1" x:Name="QRText" 
+            Key="QRText:" valWidth="200" 
+            txtHeight="160" valBinding="True"
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+        <Button Grid.Row="2" x:Name="btnQR" Margin="0,10,0,10"
+            Width="150" Height="20" Content="GENERAR QR" 
+            Click="btnQR_Click" />
+        <Image Grid.Row="3" x:Name="QRImage" 
+            Height="130" Width="130"
+            HorizontalAlignment="Center"/>
     </Grid>
 </ui:bcChildWindow>

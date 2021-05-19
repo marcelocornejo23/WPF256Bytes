@@ -72,6 +72,9 @@
   <PropertyGroup />
   <PropertyGroup />
   <ItemGroup>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.6.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\packages\BouncyCastle.1.8.6.1\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
     <Reference Include="LiveCharts, Version=0.6.5.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Framework\Wpf256\DLL\LiveCharts.dll</HintPath>
@@ -85,6 +88,9 @@
     </Reference>
     <Reference Include="Microsoft.Win32.TaskScheduler">
       <HintPath>..\packages\TaskScheduler.2.8.17\lib\net452\Microsoft.Win32.TaskScheduler.dll</HintPath>
+    </Reference>
+    <Reference Include="QRCoder, Version=1.4.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\QRCoder.1.4.1\lib\net40\QRCoder.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
@@ -137,6 +143,9 @@
     </Compile>
     <Compile Include="Views\Graphics\ucGraphic1.xaml.cs">
       <DependentUpon>ucGraphic1.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Varios\ucTesting88.xaml.cs">
+      <DependentUpon>ucTesting88.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Varios\ucTestingE.xaml.cs">
       <DependentUpon>ucTestingE.xaml</DependentUpon>
@@ -277,6 +286,10 @@
     <Page Include="Views\Testing\ucTesting6.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Varios\ucTesting88.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Varios\ucTestingE.xaml">
       <Generator>MSBuild:Compile</Generator>
