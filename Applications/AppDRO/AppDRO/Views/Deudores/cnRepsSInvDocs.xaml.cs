@@ -106,6 +106,10 @@ namespace AppDRO
                     //if (obj.Report == 1 & obj.RepTarget==2)
                     if (obj.Report == 1)
                             oDocPrn.Add(new EdlERP.Comprobantes.enDocPrinted() { DocID = item.DocID });
+                    System.Drawing.Bitmap qrBitmap = Wpf256.ControlsHelper.GenQRBitmap(item.CAECodigoQR);
+                    MemoryStream stream = new MemoryStream();
+                    qrBitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Bmp);
+                    Byte[] QRCodigo = stream.ToArray();
 
                     dtParent.AdddtComprobanteRow(
                        item.DocID,
@@ -172,6 +176,7 @@ namespace AppDRO
                        item.CAEFechaVencimiento,
                        item.CAECodificado,
                        item.CAECodigoBarras,
+                       QRCodigo,
                        item.DetalleTipo,
                        item.ObsAdicionales1,
                        item.ObsAdicionales2,

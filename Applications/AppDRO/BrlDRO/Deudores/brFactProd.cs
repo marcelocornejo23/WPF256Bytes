@@ -23,6 +23,7 @@ namespace BrlDRO.Deudores
                             Bdl256.fnHelper.ConvertToDD_MM_YY(item.DueDate) +
                             "      $ " + item.AmountFinc.ToString("N", new CultureInfo("is-IS"));
                     }
+
                     #region Header
                     EdlDRO.Deudores.enDocFactura Comprobante = new EdlDRO.Deudores.enDocFactura()
                     {
@@ -86,6 +87,21 @@ namespace BrlDRO.Deudores
                     string[] RetVal = Brl256.BarCodeHelper.StringToInterleaved2of5(Comprobante.CAECodificado);
                     Comprobante.CAECodificado = RetVal[0];
                     Comprobante.CAECodigoBarras = RetVal[1];
+
+                    #region QRCode
+                    EdlERP.Deudores.cmQRBarCodeAfip oQR = new EdlERP.Deudores.cmQRBarCodeAfip()
+                    {
+                        DocDate = DateTime.Now,
+                        CuitEmisor = Comprobante.EmpresaCUIT,
+                        DocPto = item.DocPto,
+                        CbteTipo = item.CbteTipo,
+                        DocNum = item.DocNum,
+                        Amount = item.Amount,
+                        CuitReceptor = item.Cuit,
+                        Cae = item.Cai
+                    };
+                    Comprobante.CAECodigoQR = oQR.QRText;
+                    #endregion
                     #endregion
 
                     #region Detail
