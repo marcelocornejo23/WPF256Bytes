@@ -787,6 +787,7 @@ namespace Wpf256
         #region GenQRBitmap
         public static System.Drawing.Bitmap GenQRBitmap(string QRText)
         {
+            if (String.IsNullOrWhiteSpace(QRText)) QRText = "";
             QRCoder.QRCodeGenerator qrGenerator = new QRCoder.QRCodeGenerator();
             QRCoder.QRCodeData qrData = qrGenerator.CreateQrCode(QRText, QRCoder.QRCodeGenerator.ECCLevel.H);
             QRCoder.QRCode qrCode = new QRCoder.QRCode(qrData);
