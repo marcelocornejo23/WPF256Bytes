@@ -2069,6 +2069,8 @@ namespace FacEClip.Report {
             
             private global::System.Data.DataColumn columnCAECodigoBarras;
             
+            private global::System.Data.DataColumn columnCAECodigoQR;
+            
             private global::System.Data.DataColumn columnDetalleTipo;
             
             private global::System.Data.DataColumn columnObsAdicionales1;
@@ -2634,6 +2636,14 @@ namespace FacEClip.Report {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public global::System.Data.DataColumn CAECodigoQRColumn {
+                get {
+                    return this.columnCAECodigoQR;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public global::System.Data.DataColumn DetalleTipoColumn {
                 get {
                     return this.columnDetalleTipo;
@@ -2806,6 +2816,7 @@ namespace FacEClip.Report {
                         System.DateTime CAEFechaVencimiento, 
                         string CAECodificado, 
                         string CAECodigoBarras, 
+                        byte[] CAECodigoQR, 
                         int DetalleTipo, 
                         string ObsAdicionales1, 
                         string ObsAdicionales2, 
@@ -2881,6 +2892,7 @@ namespace FacEClip.Report {
                         CAEFechaVencimiento,
                         CAECodificado,
                         CAECodigoBarras,
+                        CAECodigoQR,
                         DetalleTipo,
                         ObsAdicionales1,
                         ObsAdicionales2,
@@ -2976,6 +2988,7 @@ namespace FacEClip.Report {
                 this.columnCAEFechaVencimiento = base.Columns["CAEFechaVencimiento"];
                 this.columnCAECodificado = base.Columns["CAECodificado"];
                 this.columnCAECodigoBarras = base.Columns["CAECodigoBarras"];
+                this.columnCAECodigoQR = base.Columns["CAECodigoQR"];
                 this.columnDetalleTipo = base.Columns["DetalleTipo"];
                 this.columnObsAdicionales1 = base.Columns["ObsAdicionales1"];
                 this.columnObsAdicionales2 = base.Columns["ObsAdicionales2"];
@@ -3118,6 +3131,8 @@ namespace FacEClip.Report {
                 base.Columns.Add(this.columnCAECodificado);
                 this.columnCAECodigoBarras = new global::System.Data.DataColumn("CAECodigoBarras", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCAECodigoBarras);
+                this.columnCAECodigoQR = new global::System.Data.DataColumn("CAECodigoQR", typeof(byte[]), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCAECodigoQR);
                 this.columnDetalleTipo = new global::System.Data.DataColumn("DetalleTipo", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDetalleTipo);
                 this.columnObsAdicionales1 = new global::System.Data.DataColumn("ObsAdicionales1", typeof(string), null, global::System.Data.MappingType.Element);
@@ -5490,6 +5505,22 @@ namespace FacEClip.Report {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public byte[] CAECodigoQR {
+                get {
+                    try {
+                        return ((byte[])(this[this.tabledtComprobante.CAECodigoQRColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'CAECodigoQR\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.CAECodigoQRColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public int DetalleTipo {
                 get {
                     try {
@@ -6398,6 +6429,18 @@ namespace FacEClip.Report {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
             public void SetCAECodigoBarrasNull() {
                 this[this.tabledtComprobante.CAECodigoBarrasColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public bool IsCAECodigoQRNull() {
+                return this.IsNull(this.tabledtComprobante.CAECodigoQRColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "16.0.0.0")]
+            public void SetCAECodigoQRNull() {
+                this[this.tabledtComprobante.CAECodigoQRColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

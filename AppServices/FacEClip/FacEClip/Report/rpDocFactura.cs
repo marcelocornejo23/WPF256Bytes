@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace FacEClip.Report {
+namespace AppDRO.Reports.Deudores {
     using System;
     using System.ComponentModel;
     using CrystalDecisions.Shared;
@@ -41,7 +41,7 @@ namespace FacEClip.Report {
         
         public override string FullResourceName {
             get {
-                return "FacEClip.Report.rpDocFactura.rpt";
+                return "AppDRO.Reports.Deudores.rpDocFactura.rpt";
             }
             set {
                 // Do nothing
