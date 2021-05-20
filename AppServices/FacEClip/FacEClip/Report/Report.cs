@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using CrystalDecisions.ReportAppServer.ClientDoc;
 using CrystalDecisions.Shared;
 using System.Diagnostics;
+using System.IO;
 
 namespace FacEClip
 {
@@ -85,6 +86,13 @@ namespace FacEClip
                         TmpPto = item.TmpPto,
                         TmpNum = item.TmpNum
                     });
+
+                    System.Drawing.Bitmap qrBitmap = FacEClip.Report.Helper.GenQRBitmap(item.CAECodigoQR);
+                    MemoryStream stream = new MemoryStream();
+                    qrBitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Bmp);
+                    Byte[] QRCodigo = stream.ToArray();
+
+
                     dtParent.AdddtComprobanteRow(
                         item.DocID,
                         item.EmpresaRazonSocial,
@@ -150,6 +158,7 @@ namespace FacEClip
                         item.CAEFechaVencimiento,
                         item.CAECodificado,
                         item.CAECodigoBarras,
+                        QRCodigo,
                         item.DetalleTipo,
                         item.ObsAdicionales1,
                         item.ObsAdicionales2,

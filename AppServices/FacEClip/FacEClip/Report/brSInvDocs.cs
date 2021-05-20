@@ -81,6 +81,22 @@ namespace FacEClip.Report
                     string[] RetVal = Brl256.BarCodeHelper.StringToInterleaved2of5(Header.CAECodificado);
                     Header.CAECodificado = RetVal[0];
                     Header.CAECodigoBarras = RetVal[1];
+
+                    #region QRCode
+                    Report.ERP.cmQRBarCodeAfip oQR = new Report.ERP.cmQRBarCodeAfip()
+                    {
+                        DocDate = DateTime.Now,
+                        CuitEmisor = Header.EmpresaCUIT,
+                        DocPto = Header.ComprobantePuntoVenta,
+                        CbteTipo = Header.ComprobanteCodigo,
+                        DocNum = Header.ComprobanteNumero,
+                        Amount = Header.Total,
+                        CuitReceptor = Header.ClienteCuit,
+                        Cae = Header.CAE
+                    };
+                    Header.CAECodigoQR = oQR.QRText;
+                    #endregion
+
                     Header.DescuentoFinancieroLeyenda = "";
                     if (Header.DescuentoFinanciero > 0 & Header.Total > 0)
                     {
