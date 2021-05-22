@@ -266,6 +266,7 @@
     <None Include="8-Stored Procedures\sal\sal.spOrderPro.sql" />
     <None Include="7-Functions\pla\pla.fnWorkOrders.sql" />
     <None Include="8-Stored Procedures\sal\sal.spWorkOrdersPrn.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spWorkOrdersPre.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

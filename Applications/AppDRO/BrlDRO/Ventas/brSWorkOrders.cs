@@ -109,5 +109,67 @@ namespace BrlDRO.Ventas
             return RetVal;
         }
         #endregion
+
+        #region GetWorkOrdersPre
+        public void GetWorkOrdersPre(EdlDRO.Ventas.cmRegWorkOrderPre objReg, string UserLog)
+        {
+            DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
+            try
+            {
+                List<EdlDRO.Ventas.dgWorkOrderPre> oWorkOrders = new List<EdlDRO.Ventas.dgWorkOrderPre>();
+                DataTable dt = oDal.GetWorkOrdersPre(UserLog);
+                dt = Bdl256.bdHelper.SortDataTable(dt, "PrnDate ASC");
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Ventas.dgWorkOrderPre oWorkOrder = new EdlDRO.Ventas.dgWorkOrderPre();
+                    oWorkOrder.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
+                    oWorkOrder.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                    oWorkOrder.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oWorkOrder.PrnDate = Bdl256.fnHelper.ConvertToDateTime(dr["PrnDate"]);
+                    oWorkOrder.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                    oWorkOrder.CustomerName = dr["CustomerName"].ToString().Trim();
+                    oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
+                    oWorkOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
+                    oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oWorkOrders.Add(oWorkOrder);
+                }
+                objReg.Detail.AddRange(oWorkOrders);
+            }
+            catch (Exception ex)
+            {
+                if (ErrorEvent != null)
+                    ErrorEvent(this, new Brl256.ErrorEventArgs(ex));
+                else
+                    throw ex;
+            }
+        }
+        #endregion
+
+        #region UpdWorkOrdersPre
+        public string UpdWorkOrdersPre(List<EdlDRO.Ventas.enWorkOrder> oCollection, string UserLog)
+        {
+            DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
+            string RetVal = "";
+            try
+            {
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfEnWorkOrder/enWorkOrder";
+                RetVal = oDal.UpdWorkOrdersPre(XmlPath, XmlCollection, UserLog);
+            }
+            catch (Exception ex)
+            {
+                if (ErrorEvent != null)
+                    ErrorEvent(this, new Brl256.ErrorEventArgs(ex));
+                else
+                    throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
     }
 }
