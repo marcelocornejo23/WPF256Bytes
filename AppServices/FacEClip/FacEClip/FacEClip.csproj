@@ -135,11 +135,11 @@
     <Compile Include="Report\rpDocFactura.cs">
       <SubType>Component</SubType>
     </Compile>
-    <Compile Include="Report\rpDocFacturaBC.cs">
-      <DependentUpon>rpDocFacturaBC.rpt</DependentUpon>
+    <Compile Include="Report\rpDocFactura1.cs">
       <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
+      <DependentUpon>rpDocFactura.rpt</DependentUpon>
+      <SubType>Component</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -160,13 +160,10 @@
     <None Include="Report\dsComFactura.xss">
       <DependentUpon>dsComFactura.xsd</DependentUpon>
     </None>
-    <None Include="Report\rpDocFactura.rpt" />
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Report\rpDocFacturaBC.rpt">
+    <None Include="Report\rpDocFactura.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpDocFacturaBC.cs</LastGenOutput>
-    </EmbeddedResource>
+      <LastGenOutput>rpDocFactura1.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
