@@ -215,6 +215,7 @@ namespace EdlDRO.Ventas
         public int WorkID;
 
         #region Products
+        public string Location;
         public int ProductID;
         public bool Automated;
         public string ExpDate;

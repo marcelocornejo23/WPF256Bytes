@@ -39,7 +39,6 @@ namespace AppERP
             def.DocTyp = "ND";
             def.Doc = "ND";
             def.DocDate = DateTime.Now;
-            def.AsocDoc = "FC";
             def.Concepto = 2;
             _oNewContext = def;
             _oEntContext = new EdlERP.Deudores.cmDocInvCheck();
@@ -62,7 +61,6 @@ namespace AppERP
             EdlERP.Deudores.cmDocInvCheck def = new EdlERP.Deudores.cmDocInvCheck();
             def.DocTyp = "ND";
             def.Doc = "ND";
-            def.AsocDoc = "FC";
             def.DocTypeID = 0;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {

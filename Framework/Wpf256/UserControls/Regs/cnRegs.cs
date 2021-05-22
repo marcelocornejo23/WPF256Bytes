@@ -278,6 +278,24 @@ namespace Wpf256
             }
         }
 
+        public void PrintReport(ReportClass rc, DataSet ds, string PrnTrayName, int PrnCopies)
+        {
+            try
+            {
+                if (ds.Tables[0].Rows.Count != 0)
+                {
+                    Wpf256.ReportHelper.Build(rc, true, ds, "", "");
+                    rc.PrintOptions.NoPrinter = false;
+                    rc.PrintOptions.PrinterName = PrnTrayName;
+                    rc.PrintToPrinter(PrnCopies, false, 0, 0);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+
         public void PrintReport(ReportClass rc, DataSet dsSource, string dsSort,
             bool GroupCopy, string PrnTrayName)
         {

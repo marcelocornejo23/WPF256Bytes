@@ -333,11 +333,25 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>dsRepVentas.xsd</DependentUpon>
     </Compile>
+    <Compile Include="Reports\Ventas\dsWorkOrders.cs">
+      <DependentUpon>dsWorkOrders.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Ventas\dsWorkOrders.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsWorkOrders.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Reports\Ventas\rpDocRemito.cs">
       <DependentUpon>rpDocRemito.rpt</DependentUpon>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
+    </Compile>
+    <Compile Include="Reports\Ventas\rpWorkOrders.cs">
+      <DependentUpon>rpWorkOrders.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Tasks\rpBase.cs">
       <DependentUpon>rpBase.rpt</DependentUpon>
@@ -1713,6 +1727,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpDocRemito.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Ventas\rpWorkOrders.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpWorkOrders.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Tasks\rpBase.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpBase.cs</LastGenOutput>
@@ -1838,6 +1856,17 @@
     </None>
     <None Include="Reports\Ventas\dsRepVentas.xss">
       <DependentUpon>dsRepVentas.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Ventas\dsWorkOrders.xsc">
+      <DependentUpon>dsWorkOrders.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\Ventas\dsWorkOrders.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsWorkOrders.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\Ventas\dsWorkOrders.xss">
+      <DependentUpon>dsWorkOrders.xsd</DependentUpon>
     </None>
     <None Include="Tasks\Claudia.docx" />
     <None Include="Tasks\Reportes.xlsx" />

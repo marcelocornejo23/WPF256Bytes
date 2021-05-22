@@ -69,6 +69,21 @@ namespace BrlERP.Deudores
                     string[] RetVal = Brl256.BarCodeHelper.StringToInterleaved2of5(Comprobante.CAECodificado);
                     Comprobante.CAECodificado = RetVal[0];
                     Comprobante.CAECodigoBarras = RetVal[1];
+
+                    #region QRCode
+                    EdlERP.Deudores.cmQRBarCodeAfip oQR = new EdlERP.Deudores.cmQRBarCodeAfip()
+                    {
+                        DocDate = DateTime.Now,
+                        CuitEmisor = Comprobante.EmpresaCUIT,
+                        DocPto = item.DocPto,
+                        CbteTipo = item.CbteTipo,
+                        DocNum = item.DocNum,
+                        Amount = item.Amount,
+                        CuitReceptor = item.Cuit,
+                        Cae = item.Cai
+                    };
+                    Comprobante.CAECodigoQR = oQR.QRText;
+                    #endregion
                     #endregion
 
                     #region Detail

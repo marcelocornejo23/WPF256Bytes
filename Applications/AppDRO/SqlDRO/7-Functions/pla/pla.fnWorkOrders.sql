@@ -128,7 +128,7 @@ Return
 		y.PrepType,y.ColdType,y.Priority,
 		ColdOrd=case when y.ColdType>1 then 1 else 0 end,
 		ScheduleID=isnull(z.ScheduleID,99),Flag=isnull(z.Flag,0),
-		g.ProductID,g.Automated,g.ExpDate,
+		g.ProductID,g.Automated,g.ExpDate,Location='',
 		ProductName=isnull(h.Name,''),Detail=isnull(h.Detail,''),
 	    Cold=case when h.CTempID=1 then 1 else 0 end,
 		LaboratoryName=isnull(i.Name,''),Quantity=sum(g.Quantity)

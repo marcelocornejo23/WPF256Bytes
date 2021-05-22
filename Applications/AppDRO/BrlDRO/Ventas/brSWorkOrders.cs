@@ -60,6 +60,7 @@ namespace BrlDRO.Ventas
                     }
                     EdlDRO.Ventas.enWorkOrderPrn oProduct = new EdlDRO.Ventas.enWorkOrderPrn();
                     oProduct.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
+                    oProduct.Location = dr["Location"].ToString().Trim();
                     oProduct.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oProduct.ProductName = dr["ProductName"].ToString().Trim();
                     oProduct.Detail = dr["Detail"].ToString().Trim();

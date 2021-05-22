@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -197,55 +198,33 @@ namespace AppDRO
         #region PrintDoc
         public override void PrintDoc()
         {
-            EdlDRO.cmDispatch obj = (EdlDRO.cmDispatch)_oEntContext;
             try
             {
-                if (obj.ShipID != 0 & obj.Copies > 0)
+                Reports.Ventas.dsWorkOrders.dtComprobanteDataTable dtc = new Reports.Ventas.dsWorkOrders.dtComprobanteDataTable();
+                var SortedListC = objReg.Detail.OrderBy(x => x.WorkID);
+                foreach (EdlDRO.Ventas.dgWorkOrderPrn item in SortedListC)
                 {
-                    BrlDRO.brRepShipments oBiz = new BrlDRO.brRepShipments();
-                    List<EdlDRO.rpPackage> oCol0 = oBiz.RepShipments(obj.ShipID, 0, 0,
-                        DateTime.Now, DateTime.Now, Wpf256.bcApplication._UserLog);
-                    var SortedList0 = oCol0.OrderBy(x => x.UpdDate).ThenBy(x => x.ShipID).
-                        ThenBy(x => x.RouteOrd).ThenBy(x => x.ProvCode).
-                        ThenBy(x => x.CityName).ThenBy(x => x.AgentName);
-                    Reports.Logistica.dsRepLogistica.dtShipmentsDataTable dt0 = new Reports.Logistica.dsRepLogistica.dtShipmentsDataTable();
-                    foreach (EdlDRO.rpPackage oEnt in SortedList0)
-                    {
-                        dt0.AdddtShipmentsRow(Wpf256.BaseHelper.StrZero(oEnt.ShipID, 9),
-                            oEnt.ShipDate,
-                            oEnt.DPersonName,
-                            oEnt.CarrierName,
-                            oEnt.CarrierZoneName,
-                            oEnt.PackCode,
-                            oEnt.UpdDate,
-                            oEnt.AgentName,
-                            oEnt.EntityName,
-                            oEnt.ProvCode,
-                            oEnt.CityName,
-                            oEnt.PostalCode,
-                            oEnt.Address,
-                            oEnt.ShipPriority,
-                            oEnt.ColdTypeName,
-                            Wpf256.BaseHelper.BoolToString((bool)oEnt.DeliveryPayment),
-                            oEnt.ReEntry,
-                            oEnt.Boxes,
-                            oEnt.ServiceTypeName,
-                            oEnt.ShipPriority,
-                            oEnt.ServiceCode,
-                            oEnt.DocsCount,
-                            oEnt.Docs);
-                    }
-                    PrintReport(new Reports.Logistica.rpDispatchs(), dt0, obj.PrinterDoc, obj.Copies);
+                    dtc.AdddtComprobanteRow(item.WorkID, item.PrnNum, item.PrnDate,
+                        item.InvTypeID, item.InvTypeName, item.StockName,
+                        item.CustomerID, item.CustomerName, item.AgentName,
+                        item.AgentProvCode, item.AgentCityName, item.CarrierName);
                 }
-                if (obj.Package.Boxes > 0)
+
+                Reports.Ventas.dsWorkOrders.dtProductoDataTable dtp = new Reports.Ventas.dsWorkOrders.dtProductoDataTable();
+                var SortedListP = objReg.Products.OrderByDescending(x => x.Cold).ThenBy(x => x.Location)
+                    .ThenBy(x => x.ProductName).ThenBy(x => x.Detail)
+                    .ThenBy(x => x.ProductID).ThenBy(x => x.ExpDate);
+                foreach (EdlDRO.Ventas.enWorkOrderPrn item in SortedListP)
                 {
-                    Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
-                    for (int i = 0; i < obj.Package.Boxes; i++)
-                    {
-                        string zplcommand = pkg.CreateZplCommand(obj.Package, i + 1);
-                        pkg.SendDataByPrinterName(zplcommand, obj.PrinterLab);
-                    }
+                    dtp.AdddtProductoRow(item.WorkID, item.Location, item.ProductID,
+                        item.ProductName, item.Detail, item.LaboratoryName,
+                        item.Cold ? "(F)" : "", item.ExpDate, item.Quantity);
                 }
+
+                DataSet dsSource = new DataSet();
+                dsSource.Tables.Add(dtc);
+                dsSource.Tables.Add(dtp);
+                PrintReport(new Reports.Ventas.rpWorkOrders(), dsSource, objReg.PrinterDoc, 1);
             }
             catch (Exception ex)
             {
