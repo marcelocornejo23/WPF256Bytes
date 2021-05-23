@@ -123,8 +123,8 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
                         <DataGridTextColumn Header="E" Width="10"
-                        Binding="{Binding Flag}"
-                        CellStyle="{DynamicResource DataGridFlagStyle}"/>
+                            Binding="{Binding Flag}"
+                            CellStyle="{DynamicResource DataGridFlagStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
                 <cc:ccLblTextBlock Grid.Row="1" 

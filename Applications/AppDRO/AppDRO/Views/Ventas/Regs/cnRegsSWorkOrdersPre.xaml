@@ -10,221 +10,128 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
-    <UserControl.Resources>
-        <DataTemplate x:Key="WorkOrderTemplate">
-            <Grid Background="LightGray">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>                    
-                </Grid.RowDefinitions>
-                <Grid Grid.Row="0">
-                    <cc:ccLblTextBlock x:Name="AgentName" 
-                        Key="AGENTE SANITARIO" cntMargin="20,5,0,0"
-                        valBinding="true" valWidth="350"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="AgentProvCode" 
-                        Key="PRV" cntMargin="370,5,0,0"
-                        valBinding="true" valWidth="30"
-                        txtTextAlignment="Center"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="AgentCityName" 
-                        Key="LOCALIDAD" cntMargin="400,5,15,0"
-                        valBinding="true" valWidth="320"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                </Grid>
-                <Grid Grid.Row="1">
-                    <cc:ccLblTextBlock x:Name="PrnUser" 
-                        Key="Imp Usuario" cntMargin="20,0,0,5"
-                        valBinding="true" valWidth="200"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="PrnDateHour" 
-                        Key="Imp Fecha" cntMargin="220,0,0,5"
-                        valBinding="true" valWidth="120"
-                        txtTextAlignment="Center"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="PrnNum" 
-                        Key="Imp Nro" cntMargin="340,0,0,5"
-                        valBinding="true" valWidth="60"
-                        txtTextAlignment="Center"
-                        txtStringFormatEnabled="######" txtStringFormatDisabled="######;;######"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="PreUser" 
-                        Key="Pre Usuario" cntMargin="400,0,0,5"
-                        valBinding="true" valWidth="200"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                    <cc:ccLblTextBlock x:Name="PreDateHour" 
-                        Key="Pre Fecha" cntMargin="600,0,0,5"
-                        valBinding="true" valWidth="120"
-                        txtTextAlignment="Center"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>                    
-                </Grid>                
-            </Grid>
-        </DataTemplate>
-    </UserControl.Resources>
     <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <dro:ccCboDispatchCarriers Grid.Row="1" x:Name="CarrierID" 
-            Key="Transporte:" cboMaxItemsCollection="100"
-            valBinding="true"
-            lblWidth="80" cntMargin="0,0,0,0" 
-            Style="{DynamicResource logDCarrierStyle}"/>
-        <dro:ccCboOrdScheduling Grid.Row="1" x:Name="ScheduleID" 
-            Key="Horarios:" valBinding="true" 
-            cntMargin="280,0,0,0" lblWidth="50"
+        <wpf:ccCboUsers Grid.Row="0" x:Name="UserID" 
+            Key="Usuario:" cntTabOrder="5" 
+            valWidth="200" lblWidth="50" IsEnabled="False"
+            cntMargin="10,0,10,0" cboActiveOnly="true"
+            valQueryWidth="100" valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="PrnNum" 
-            Key="Número de Impresion:" lblWidth="120" 
-            valWidth="40" valBinding="true"
-            txtMaxLength="5" cntMargin="530,0,0,0"
-            txtStringFormatEnabled="#####" txtStringFormatDisabled="#####;;#####" 
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
+        <cc:ccButton Grid.Row="0" x:Name="btnSearch" 
             Content="BUSCAR" ToolTip="Buscar"  Height="20"
             Click="btnSearch_Click" HorizontalAlignment="Right"
-            Width="70" Margin="0,-3,10,0"
+            Width="70" Margin="0,0,200,0"
             Style="{DynamicResource ButtonStyle}"/>
-
-        <erp:ccCboSInvTypes Grid.Row="2" x:Name="InvTypeID" 
-            Key="Tipo de Venta:" valBinding="true" 
-            lblWidth="80" cntMargin="0,0,0,0" 
-            Style="{DynamicResource RbvComboBoxStyle}"/>
-        <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterDoc" 
-            Key="Planilla:" cboParameter="GENERAL"
-            valBinding="True" 
-            cntMargin="270,0,0,0" lbl1Width="50"
-            Style="{DynamicResource wpfPrinterTrayStyle}"/>
-        <cc:ccLblTextBox Grid.Row="2" x:Name="PrnQty" 
-            Key="Cantidad de Ordenes:" lblWidth="120" 
-            valWidth="40" valBinding="true"
-            txtMaxLength="3" cntMargin="530,0,0,0"
-            txtStringFormatEnabled="###" txtStringFormatDisabled="###;;###" 
-            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-        <cc:ccButton Grid.Row="2" x:Name="btnExit"
+        <cc:ccButton Grid.Row="0" x:Name="btnExit"
             Content="SALIR" Click="btnExit_Click" 
-            Width="70" Margin="0,-3,10,0" 
+            Width="70" Margin="0,0,10,0" 
             HorizontalAlignment="Right"
             Height="20" HorizontalContentAlignment="Center"
             Style="{DynamicResource ButtonStyle}"/>
 
-        <Grid Grid.Row="3" Margin="10,5,10,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <cc:ccButton Grid.Row="0" x:Name="btnPrn0"
-                Content="0-Proximas Ordenes a Preparar" 
-                Click="btnPrn0_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="0,0,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="0" x:Name="btnPrn1"
-                Content="1-Ordenes Impresas Demoradas"
-                ToolTip="Se Consideran Ordenes Demoradas a Aquellas cuyo Proceso de Impresion es Anterior al Ultimo Realizado"
-                Click="btnPrn1_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="156,0,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="0" x:Name="btnPrn2"
-                Content="2-Demoradas (Preparadas)" 
-                ToolTip="Se Consideran Ordenes Demoradas a Aquellas cuyo Proceso de Impresion es Anterior al Ultimo Realizado"
-                Click="btnPrn2_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="312,0,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="0" x:Name="btnPrn3"
-                Content="3-Demoradas (Sin Preparar)" 
-                ToolTip="Se Consideran Ordenes Demoradas a Aquellas cuyo Proceso de Impresion es Anterior al Ultimo Realizado"
-                Click="btnPrn3_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="468,0,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="0" x:Name="btnPrn4"
-                Content="4-Todas las Ordenes Impresas" 
-                ToolTip="Aqui se Incluyen Todas las Ordenes de Preparado Manual"
-                Click="btnPrn4_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="624,0,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="1" x:Name="btnPrn5"
-                Content="5-Ordenes en Facturacion" 
-                ToolTip="Aqui se Incluyen Todas las Ordenes en Proceso, Tanto de Preparado Manual o Automatico"
-                Click="btnPrn5_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="0,3,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="1" x:Name="btnPrn6"
-                Content="6-Ordenes Automaticas" 
-                Click="btnPrn6_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="156,3,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="1" x:Name="btnPrn7"
-                Content="7-Ordenes Automaticas Pendientes" 
-                Click="btnPrn7_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="312,3,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="1" x:Name="btnPrn8"
-                Content="8-Ordenes Retenidas" 
-                Click="btnPrn8_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="468,3,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
-            <cc:ccButton Grid.Row="1" x:Name="btnPrn9"
-                Content="9-Ordenes sin Facturar" 
-                Click="btnPrn9_Click" FontSize="9"
-                HorizontalAlignment="Left"
-                Width="151" Height="20" Margin="624,3,0,0"
-                Style="{DynamicResource ButtonStyle}"/>
+        <Grid Grid.Row="1" Margin="10,0,10,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>                
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" Margin="0,0,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgOrders" Grid.Row="0" 
+                    IsReadOnly="True"
+                    Width="900" Height="400"  
+                    Style="{DynamicResource DataGridStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding WorkNum}"
+                        Header="Nº ORDEN" Width="90" 
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <DataGridTextColumn Header="FECHA" Width="100"
+                        Binding="{Binding PrnDateHour}" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
+                        <DataGridTextColumn Header="CLIENTE" Width="260"
+                        Binding="{Binding CustomerName}" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="PRV" Width="20"
+                        Binding="{Binding AgentProvCode}" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="LOCALIDAD" Width="140"
+                        Binding="{Binding AgentCityName}" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="AGENTE" Width="120"
+                        Binding="{Binding AgentName}" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Header="TIPO DE VENTA" Width="120"
+                        Binding="{Binding InvTypeName}" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="IMP" Width="30">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyImp, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="PRE" Width="30">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyPre, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="FAL" Width="30">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Header="E" Width="10"
+                            Binding="{Binding Flag}"
+                            CellStyle="{DynamicResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyPrn" 
+                    valWidth="30" cntMargin="726,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyPre" 
+                    valWidth="30" cntMargin="756,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyFal" 
+                    valWidth="30" cntMargin="786,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>                
+            </Grid>
+
+            <cc:ceDataGrid x:Name="dtgDetail" Grid.Column="1"
+                Width="300" Height="420" CanUserDeleteRows="False" 
+                UniqueErrorMsg="ESTA ORDEN YA HA SIDO LEIDA"  
+                DataGridCellValue="dtgDetail_DataGridCellValue"
+                cntIsRequired="true" 
+                cntMsgRequired="NO SE HA INGRESADO NINGUNA ORDEN"
+                Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="CODIGO DE BARRAS" Width="100" 
+                            Binding="{Binding WorkNum, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}">
+                        <DataGridTextColumn.EditingElementStyle>
+                            <Style TargetType="TextBox" 
+                                    BasedOn="{StaticResource DataGridTextBoxErrorStyle}">
+                                <Setter Property="MaxLength" Value="13" />
+                            </Style>
+                        </DataGridTextColumn.EditingElementStyle>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Header="CLIENTE" Width="163" 
+                        Binding="{Binding CustomerName}" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                </DataGrid.Columns>
+            </cc:ceDataGrid>
         </Grid>
-
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="4" 
-            cntIsRequired="False"
-            CanUserAddRows="False" CanUserDeleteRows="False"
-            Width="773" Height="400"  Margin="10,10,10,0"
-            RowStyle="{StaticResource DataGridRowBaseStyle}"
-            RowDetailsTemplate="{StaticResource WorkOrderTemplate}"                       
-            Style="{DynamicResource DataGridEditErrorStyle}">
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="CLIENTE" Width="246"
-                    Binding="{Binding CustomerName}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding WorkNum}"
-                    Header="Nº ORDEN" Width="90" IsReadOnly="True"  
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Header="" Width="0"
-                    Binding="{Binding Flag4}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridFlag3Style}"/>
-                <DataGridTextColumn Header="TIPO DE VENTA" Width="140"
-                    Binding="{Binding InvTypeName}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="TRANSPORTE" Width="200"
-                    Binding="{Binding CarrierName}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="PRI" Width="30"
-                    Binding="{Binding Priority}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Header="F" Width="10"
-                    Binding="{Binding Flag1}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridFlag1Style}"/>
-                <DataGridTextColumn Header="I" Width="10"
-                    Binding="{Binding Flag2}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridFlag2Style}"/>
-                <DataGridTextColumn Header="P" Width="10"
-                    Binding="{Binding Flag3}" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridFlag3Style}"/>
-            </DataGrid.Columns>
-        </cc:ceDataGrid>
-
     </Grid>
 </ui:cnRegs>

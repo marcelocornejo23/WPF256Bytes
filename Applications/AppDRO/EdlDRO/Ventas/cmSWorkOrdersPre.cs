@@ -10,11 +10,66 @@ namespace EdlDRO.Ventas
     public class dgWorkOrderPre: Edl256.dgRow
     {
         #region Fields
+        private string _worknum;
+        private string _customername;
+        #endregion
+
+        #region Properties
+        public string WorkNum
+        {
+            get { return _worknum; }
+            set { _worknum = value; RaisePropertyChanged("WorkNum");
+                RaisePropertyChanged("InvTypeID");
+                RaisePropertyChanged("WorkID");
+            }
+        }
+        public int InvTypeID
+        {
+            get
+            {
+                int RetVal=0;
+                if (!String.IsNullOrEmpty(WorkNum) && WorkNum.Length == 13)
+                    RetVal = Convert.ToInt32(WorkNum.Substring(0, 3));
+                return RetVal;
+            }
+        }
+        public int WorkID
+        {
+            get
+            {
+                int RetVal = 0;
+                if (!String.IsNullOrEmpty(WorkNum) && WorkNum.Length == 13)
+                    RetVal = Convert.ToInt32(WorkNum.Substring(3, 10));
+                return RetVal;
+            }
+        }
+        public string CustomerName
+        {
+            get { return _customername; }
+            set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return WorkID.ToString();
+            }
+        }
+        #endregion
+    }
+    public class cmWorkOrderPre: Edl256.dgRow
+    {
+        #region Fields
         private int _workid;
         private int _invtypeid;
         private int _customerid;
         private int _agentid;
         private DateTime _prndate;
+        private int _qtyprn=1;
+        private int _qtypre;
         #endregion
 
         #region Properties
@@ -45,7 +100,46 @@ namespace EdlDRO.Ventas
         public DateTime PrnDate
         {
             get { return _prndate; }
-            set { _prndate = value; RaisePropertyChanged("PreDate"); }
+            set { _prndate = value; RaisePropertyChanged("PrnDate");
+                RaisePropertyChanged("PrnDateHour");
+            }
+        }
+        public int QtyPrn
+        {
+            get { return _qtyprn; }
+            set { _qtyprn = value; RaisePropertyChanged("QtyPrn");
+                RaisePropertyChanged("QtyPrn");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyPre
+        {
+            get { return _qtypre; }
+            set
+            {
+                _qtypre = value; RaisePropertyChanged("QtyPre");
+                RaisePropertyChanged("QtyPre");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        private int QtyFal
+        {
+            get { return QtyPrn - QtyPre; }
+        }
+        public string WorkNum
+        {
+            get { return Edl256.Helper.StrZero(InvTypeID, 3) + Edl256.Helper.StrZero(WorkID, 10); }
+        }
+        public string PrnDateHour
+        {
+            get { return Edl256.Helper.DateToDD_MM_YY_HH_MM_SS(PrnDate); }
+        }
+        public string Flag
+        {
+            get
+            {
+                return QtyPrn > QtyPre ? "red" : "";
+            }
         }
         #endregion
 
@@ -85,11 +179,40 @@ namespace EdlDRO.Ventas
 
     public class cmRegWorkOrderPre: Edl256.cmBaseINPC
     {
+        public string UserLog = "";
+
+        public Edl256.FullObservableCollection<cmWorkOrderPre> Orders = new Edl256.FullObservableCollection<cmWorkOrderPre>();
         public Edl256.FullObservableCollection<dgWorkOrderPre> Detail = new Edl256.FullObservableCollection<dgWorkOrderPre>();
+        public cmRegWorkOrderPre()
+        {
+            Orders.CollectionChanged += Orders_CollectionChanged;
+        }
+        private void Orders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyPrn");
+            RaisePropertyChanged("SumQtyPre");
+            RaisePropertyChanged("SumQtyFal");
+        }
+
+        #region SubTotales
+        public int SumQtyPrn
+        {
+            get { return Orders.Select(x => x.QtyPrn).Sum(); }
+        }
+        public int SumQtyPre
+        {
+            get { return Orders.Select(x => x.QtyPre).Sum(); }
+        }
+        public int SumQtyFal
+        {
+            get { return Orders.Select(x => x.QtyPrn - x.QtyPre).Sum(); }
+        }
+        #endregion
 
         #region ResetList
         public override void ResetList()
         {
+            if (Orders != null) Orders.Clear();
             if (Detail != null) Detail.Clear();
         }
         #endregion

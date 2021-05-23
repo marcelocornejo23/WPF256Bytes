@@ -116,12 +116,11 @@ namespace BrlDRO.Ventas
             DalDRO.Ventas.daSWorkOrders oDal = new DalDRO.Ventas.daSWorkOrders();
             try
             {
-                List<EdlDRO.Ventas.dgWorkOrderPre> oWorkOrders = new List<EdlDRO.Ventas.dgWorkOrderPre>();
                 DataTable dt = oDal.GetWorkOrdersPre(UserLog);
                 dt = Bdl256.bdHelper.SortDataTable(dt, "PrnDate ASC");
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Ventas.dgWorkOrderPre oWorkOrder = new EdlDRO.Ventas.dgWorkOrderPre();
+                    EdlDRO.Ventas.cmWorkOrderPre oWorkOrder = new EdlDRO.Ventas.cmWorkOrderPre();
                     oWorkOrder.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                     oWorkOrder.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oWorkOrder.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
@@ -132,9 +131,8 @@ namespace BrlDRO.Ventas
                     oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
                     oWorkOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                     oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
-                    oWorkOrders.Add(oWorkOrder);
+                    objReg.Orders.Add(oWorkOrder);
                 }
-                objReg.Detail.AddRange(oWorkOrders);
             }
             catch (Exception ex)
             {
@@ -154,7 +152,7 @@ namespace BrlDRO.Ventas
             try
             {
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
-                string XmlPath = "ArrayOfEnWorkOrder/enWorkOrder";
+                string XmlPath = "ArrayOfEnWorkOrderPre/enWorkOrderPre";
                 RetVal = oDal.UpdWorkOrdersPre(XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)
