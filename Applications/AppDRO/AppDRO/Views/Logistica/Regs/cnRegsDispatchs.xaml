@@ -148,15 +148,15 @@
                     valWidth="0" cntMargin="681,0,0,0"           
                     Style="{DynamicResource LbvTextBlockStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxes" 
-                    valWidth="40" cntMargin="726,0,0,0" valBinding="True"
+                    valWidth="40" cntMargin="729,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxDes" 
-                    valWidth="40" cntMargin="766,0,0,0" valBinding="True"
+                    valWidth="40" cntMargin="769,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SumBoxFal" 
-                    valWidth="40" cntMargin="806,0,0,0" valBinding="True"
+                    valWidth="40" cntMargin="809,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>

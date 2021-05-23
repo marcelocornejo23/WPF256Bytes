@@ -37,6 +37,8 @@ namespace AppDRO
         {
             dtgDetail._Action = Wpf256.Forms.Action.Insert;
             dtgDetail.IsReadOnlyChanged();
+            objReg.UserID = Wpf256.bcApplication._oUserLog.UserID;
+            objReg.UserLog = Wpf256.bcApplication._UserLog;
             Init();
         }
         #endregion
@@ -106,10 +108,12 @@ namespace AppDRO
                             dtgDetail.ValidErrorMsg = "ESTA ORDEN YA FUE LEIDA " + WorkNum;
                             break;
                         }
-                    }
-                    else
-                    {
-                        item.QtyPre = item.QtyPrn;
+                        else
+                        {
+                            item.QtyPre = item.QtyPrn;
+                            objReg.Detail[objReg.Detail.Count - 1].CustomerName = item.CustomerName;
+                        }
+                        break;
                     }
                 }
             }
@@ -122,7 +126,7 @@ namespace AppDRO
             string RetVal = "";
             pgbBegin(10);
             List<EdlDRO.Ventas.enWorkOrder> oCollection = new List<EdlDRO.Ventas.enWorkOrder>();
-            oCollection.AddRange(objReg.Orders.Where(x => x.WorkID > 0).
+            oCollection.AddRange(objReg.Detail.Where(x => x.WorkID > 0).
                 Select(y => new EdlDRO.Ventas.enWorkOrder { WorkID = y.WorkID }).ToList());
             pgbUpdate(5);
             if (oCollection.Count > 0)

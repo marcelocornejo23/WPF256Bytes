@@ -39,6 +39,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[WorkOrders] 
 				Set PreUser=@UserLog,PreDate=getdate()
@@ -60,3 +61,4 @@ Begin
 End
 Return @Flag
 GO
+

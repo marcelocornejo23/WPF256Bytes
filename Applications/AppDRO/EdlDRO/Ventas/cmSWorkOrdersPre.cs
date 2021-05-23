@@ -68,7 +68,7 @@ namespace EdlDRO.Ventas
         private int _customerid;
         private int _agentid;
         private DateTime _prndate;
-        private int _qtyprn=1;
+        private int _qtyprn;
         private int _qtypre;
         #endregion
 
@@ -109,6 +109,7 @@ namespace EdlDRO.Ventas
             get { return _qtyprn; }
             set { _qtyprn = value; RaisePropertyChanged("QtyPrn");
                 RaisePropertyChanged("QtyPrn");
+                RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -119,10 +120,11 @@ namespace EdlDRO.Ventas
             {
                 _qtypre = value; RaisePropertyChanged("QtyPre");
                 RaisePropertyChanged("QtyPre");
+                RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
             }
         }
-        private int QtyFal
+        public int QtyFal
         {
             get { return QtyPrn - QtyPre; }
         }
@@ -179,6 +181,13 @@ namespace EdlDRO.Ventas
 
     public class cmRegWorkOrderPre: Edl256.cmBaseINPC
     {
+        private int _userid;
+        public int UserID
+        {
+            get { return _userid; }
+            set { _userid = value; RaisePropertyChanged("UserID"); }
+        }
+
         public string UserLog = "";
 
         public Edl256.FullObservableCollection<cmWorkOrderPre> Orders = new Edl256.FullObservableCollection<cmWorkOrderPre>();

@@ -131,6 +131,7 @@ namespace BrlDRO.Ventas
                     oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
                     oWorkOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                     oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oWorkOrder.QtyPrn = 1;
                     objReg.Orders.Add(oWorkOrder);
                 }
             }
@@ -152,7 +153,7 @@ namespace BrlDRO.Ventas
             try
             {
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
-                string XmlPath = "ArrayOfEnWorkOrderPre/enWorkOrderPre";
+                string XmlPath = "ArrayOfEnWorkOrder/enWorkOrder";
                 RetVal = oDal.UpdWorkOrdersPre(XmlPath, XmlCollection, UserLog);
             }
             catch (Exception ex)
