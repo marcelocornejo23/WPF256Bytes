@@ -29,7 +29,7 @@ namespace EdlDRO
         public int ComprobanteConcepto { get; set; }
         public int ComprobanteCopia { get; set; }
         public string ComprobanteLetra { get; set; }
-        public int ComprobanteCodigo { get; set; }
+        public int ComprobanteCodigo = 91;
         public string Comprobante { get; set; }
         public int ComprobantePuntoVenta { get; set; }
         public int ComprobanteNumero { get; set; }

@@ -127,9 +127,10 @@
     </Style>
 
     <Style x:Key="DataGridDetailStyle" TargetType="{x:Type DataGrid}"
-        BasedOn="{StaticResource DataGridStyle}">           
-        <Setter Property="RowStyle" Value="{StaticResource DataGridRowBaseStyle}"/>
+        BasedOn="{StaticResource DataGridStyle}">
         <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
+        <Setter Property="RowStyle" Value="{StaticResource DataGridRowBaseStyle}"/>
+        <Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderEditStyle}"/>
     </Style>    
     
     <Style x:Key="DataGridQueryStyle" TargetType="{x:Type DataGrid}"

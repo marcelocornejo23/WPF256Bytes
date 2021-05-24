@@ -52,6 +52,13 @@ namespace Wpf256.CustomControls
             get { return (bool)GetValue(cntIsReadOnlyProperty); }
             set { SetValue(cntIsReadOnlyProperty, value); }
         }
+        public static DependencyProperty cntRowExpandProperty =
+            DependencyProperty.Register("cntRowExpand", typeof(bool), typeof(bcDataGrid), new PropertyMetadata(false));
+        public bool cntRowExpand
+        {
+            get { return (bool)GetValue(cntRowExpandProperty); }
+            set { SetValue(cntRowExpandProperty, value); }
+        }
         #endregion
 
         #region Setting
@@ -433,6 +440,15 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region OnLoadingRow
+        private void OnLoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            if (cntRowExpand)
+                e.Row.HeaderTemplate = (DataTemplate)this.FindResource("RowHeaderTemplateExpander");
+            ReSizeRow();
+        }
+        #endregion
+
         #region SizeChanged
         private void OnSizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -463,12 +479,6 @@ namespace Wpf256.CustomControls
                 CustomControls.TaskDialog.ShowException("RESIZE ERROR BCDATAGRID", oEx);
             }
         }
-
-        private void OnLoadingRow(object sender, DataGridRowEventArgs e)
-        {
-            ReSizeRow();
-        }
-
         public void ReSizeRow()
         {
             if (!Double.IsNaN(OriginalWidth))
@@ -767,9 +777,9 @@ namespace Wpf256.CustomControls
                 {
                     foreach (DockPanel ctrl in Wpf256.ControlsHelper.FindLogicalChildren<DockPanel>(e.DetailsElement))
                     {
-                        if(ctrl.Name=="dkpEditDetail")
+                        if (ctrl.Name == "dkpEditDetail")
                         {
-                            ctrl.Visibility=_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Collapsed;
+                            ctrl.Visibility = _Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         }
                     }
@@ -927,55 +937,6 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
-        #region OnBeginingEdit
-        private void OnBeginningEdit(object sender, DataGridBeginningEditEventArgs e)
-        {
-            RowIndex = DataGridHelper.GetRowIndex(e.Row);
-            Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
-            if (obj != null)
-            {
-                obj.IsFormEditing = ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & !IsReadOnly) ? true : false;
-                if (obj.IsLocked) e.Cancel = true;
-                obj.Index = SelectedIndex;
-            }
-            UpdateRowHeaderTemplate("BeginningEdit", e.Row);
-            RaiseEvent(new RoutedEventArgs(DataGridBeginEditEvent));
-        }
-        #endregion
-
-        #region OnCellEditEnding
-        private void OnCellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
-        {
-            ValidErrorMsg = "";
-            Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
-            if (obj != null)
-            {
-                Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
-                if (var != null)
-                    var.ItemsList();
-                if (obj.IsValid)
-                {
-                    RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
-                    if (ValidErrorMsg != "")
-                    {
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", ValidErrorMsg);
-                        e.Cancel = true;
-                    }
-                }
-                else
-                {
-                    RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
-                    if (AlertInvalid & !String.IsNullOrWhiteSpace(obj.Error))
-                    {
-                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", obj.Error);
-                        e.Cancel = true;
-                        AlertInvalid = false;   // esto evita que el cartel aparezca dos veces
-                    }
-                }
-            }
-        }
-        #endregion
-
         #region UpdateRowHeaderTemplate
         private void UpdateRowHeaderTemplate(string EventName, DataGridRow dgRow)
         {
@@ -1030,13 +991,62 @@ namespace Wpf256.CustomControls
                         break;
                 }
             }
-            dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowDetailsTemplate != null & RowHeaderTemplate != "RowHeaderTemplateAdd"  & 
+            dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowDetailsTemplate != null & RowHeaderTemplate != "RowHeaderTemplateAdd" &
                 cntRowHeaderTemplateExpanderVisible ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
             try
             {
                 dgRow.UpdateLayout();
             }
             catch { }
+        }
+        #endregion
+
+        #region OnBeginingEdit
+        private void OnBeginningEdit(object sender, DataGridBeginningEditEventArgs e)
+        {
+            RowIndex = DataGridHelper.GetRowIndex(e.Row);
+            Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
+            if (obj != null)
+            {
+                obj.IsFormEditing = ((_Action == Wpf256.Forms.Action.Insert || _Action == Wpf256.Forms.Action.Update) & !IsReadOnly) ? true : false;
+                if (obj.IsLocked) e.Cancel = true;
+                obj.Index = SelectedIndex;
+            }
+            UpdateRowHeaderTemplate("BeginningEdit", e.Row);
+            RaiseEvent(new RoutedEventArgs(DataGridBeginEditEvent));
+        }
+        #endregion
+
+        #region OnCellEditEnding
+        private void OnCellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
+        {
+            ValidErrorMsg = "";
+            Edl256.dgRow obj = (Edl256.dgRow)e.Row.Item;
+            if (obj != null)
+            {
+                Edl256.cmBaseINPC var = (Edl256.cmBaseINPC)DataContext;
+                if (var != null)
+                    var.ItemsList();
+                if (obj.IsValid)
+                {
+                    RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
+                    if (ValidErrorMsg != "")
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", ValidErrorMsg);
+                        e.Cancel = true;
+                    }
+                }
+                else
+                {
+                    RaiseEvent(new RoutedEventArgs(DataGridCellValueEvent));
+                    if (AlertInvalid & !String.IsNullOrWhiteSpace(obj.Error))
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("ERROR EDITANDO LA GRILLA", obj.Error);
+                        e.Cancel = true;
+                        AlertInvalid = false;   // esto evita que el cartel aparezca dos veces
+                    }
+                }
+            }
         }
         #endregion
 
@@ -1134,7 +1144,7 @@ namespace Wpf256.CustomControls
             {
                 try
                 {
-                    bool IsDuplicate = dgRow.ToolTip !=null && dgRow.ToolTip.ToString().Contains("ESTA FILA CONTIENE VALORES DUPLICADOS") ? true : false;
+                    bool IsDuplicate = dgRow.ToolTip != null && dgRow.ToolTip.ToString().Contains("ESTA FILA CONTIENE VALORES DUPLICADOS") ? true : false;
                     Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
                     if (obj != null)
                     {

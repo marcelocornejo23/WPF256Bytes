@@ -97,13 +97,14 @@ namespace AppDRO
         private void dtgDetail_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             string WorkNum = objReg.Detail[objReg.Detail.Count - 1].WorkNum.ToString();
-            if(!String.IsNullOrEmpty(WorkNum))
+            if (!String.IsNullOrEmpty(WorkNum))
             {
+                bool IsFound = false;
                 foreach (EdlDRO.Ventas.cmWorkOrderPre item in objReg.Orders)
                 {
-                    if(WorkNum==item.WorkNum)
+                    if (WorkNum == item.WorkNum)
                     {
-                        if(item.QtyPre>0)
+                        if (item.QtyPre > 0)
                         {
                             dtgDetail.ValidErrorMsg = "ESTA ORDEN YA FUE LEIDA " + WorkNum;
                             break;
@@ -113,9 +114,12 @@ namespace AppDRO
                             item.QtyPre = item.QtyPrn;
                             objReg.Detail[objReg.Detail.Count - 1].CustomerName = item.CustomerName;
                         }
+                        IsFound = true;
                         break;
                     }
                 }
+                if (!IsFound)
+                    dtgDetail.ValidErrorMsg = "ESTA ORDEN NO SE ENCUENTRA PENDIENTE " + WorkNum;
             }
         }
         #endregion
@@ -126,7 +130,7 @@ namespace AppDRO
             string RetVal = "";
             pgbBegin(10);
             List<EdlDRO.Ventas.enWorkOrder> oCollection = new List<EdlDRO.Ventas.enWorkOrder>();
-            oCollection.AddRange(objReg.Detail.Where(x => x.WorkID > 0).
+            oCollection.AddRange(objReg.Detail.Where(x => x.WorkID > 0 & !String.IsNullOrEmpty(x.CustomerName)).
                 Select(y => new EdlDRO.Ventas.enWorkOrder { WorkID = y.WorkID }).ToList());
             pgbUpdate(5);
             if (oCollection.Count > 0)

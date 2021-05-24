@@ -8,35 +8,32 @@
         xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"        
         xmlns:dro="clr-namespace:AppDRO"
         mc:Ignorable="d" ResizeMode="NoResize" Style="{DynamicResource SkinWindowBaseStyle}"
-        Title="           I M P R E S I O N  D E  C O M P R O B A N T E S" Height="560" Width="420">
+        Title="           I M P R E S I O N  D E  C O M P R O B A N T E S" Height="380" Width="420">
     <!--ui:WindowBehavior.HideCloseButton="True"-->
     <Grid Background="{DynamicResource DocEntBackgroundBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="10px"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <cc:ccDataGrid x:Name="dtgFacTypes" Grid.Row="0" Margin="20,20,20,0"
-            Width="364" Height="160" IsReadOnly="True"
-            RowDetailsVisibilityMode="Visible"
+        <cc:ccDataGrid x:Name="dtgFacTypes" Grid.Row="0" Margin="0,10,0,10"
+            Width="392" Height="160" IsReadOnly="True" 
+            RowDetailsVisibilityMode="Visible" cntRowExpand="True"
             Style="{DynamicResource DataGridDetailStyle}">
             <DataGrid.Columns>
-                <DataGridTemplateColumn Header="" CellTemplate="{StaticResource ExpandDetails}" Width="30" />
-                <DataGridTextColumn Binding="{Binding Description}"
-                    Header="TIPO DE FACTURACION" Width="193" 
+                   <DataGridTextColumn Binding="{Binding Description}"
+                    Header="TIPO DE FACTURACION" Width="236" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="REMITOS" Width="60">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtyRem, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>                
@@ -44,15 +41,17 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtyInv, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
             <DataGrid.RowDetailsTemplate>
                 <DataTemplate>
-                    <Border BorderThickness="1,1,1,1" Background="Gray" BorderBrush="Black" Width="351" HorizontalAlignment="Left">
-                        <TextBlock Text="{Binding NoteDoc}" Margin="5,10,5,0" Height="40" TextWrapping="Wrap" TextAlignment="Center" Foreground="White"/>
+                    <Border BorderThickness="1,1,1,1" Background="Gray" BorderBrush="Black" 
+                        Width="356" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding NoteDoc}" Margin="5,10,5,0" Height="40" 
+                            TextWrapping="Wrap" TextAlignment="Center" Foreground="White"/>
                     </Border>
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>
@@ -65,8 +64,7 @@
             valWidth="60" cntMargin="304,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
-
-        <cc:ccDataGrid x:Name="dtgWorkDocs" Grid.Row="4" Margin="0,20,0,0"
+        <cc:ccDataGrid x:Name="dtgWorkDocs" Grid.Row="2" Margin="0,10,0,10"
             Width="392" Height="100" CanUserAddRows="False"
             MouseDoubleClick="dtgWorkDocs_MouseDoubleClick"
             RowStyle="{StaticResource DataGridRowAlternatingStyle}"
@@ -122,8 +120,7 @@
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ccDataGrid>
-
-        <cc:ceDataGrid x:Name="dtgBoxLabel" Grid.Row="5" Margin="0,10,0,10"
+        <cc:ceDataGrid x:Name="dtgBoxLabel" Grid.Row="3" Margin="0,10,0,10"
                 Width="392" Height="40" CanUserAddRows="False"
                 VerticalScrollBarVisibility="Hidden" 
                 Style="{DynamicResource DataGridEditBaseStyle}">
@@ -178,38 +175,34 @@
                     Header="I" Width="20"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-
-
-     
-        <cc:ccCboPrinterTrays Grid.Row="6" x:Name="PrinterRem" 
+        <cc:ccCboPrinterTrays Grid.Row="4" x:Name="PrinterRem" 
             Key="Remitos:" cboParameter="REMITOS"
             valBinding="True"
             valWidth="250" cntMargin="30,0,0,0"
             Style="{DynamicResource wpfPrinterTrayStyle}"/>
-        <cc:ccCboPrinterTrays Grid.Row="7" x:Name="PrinterInv" 
+        <cc:ccCboPrinterTrays Grid.Row="5" x:Name="PrinterInv" 
             Key="Facturas:" cboParameter="FACTURAS"
             valBinding="True"
             valWidth="250" cntMargin="30,0,0,0"
             Style="{DynamicResource wpfPrinterTrayStyle}"/>        
-        <cc:ccCboPrinterTrays Grid.Row="8" x:Name="PrinterLab" 
+        <cc:ccCboPrinterTrays Grid.Row="6" x:Name="PrinterLab" 
             Key="Etiquetas:" cboParameter="ETIQDESP"
             cntIsRequired="true" valBinding="True"
             valWidth="250" cntMargin="30,0,0,0"
             Style="{DynamicResource wpfPrinterTrayStyle}"/>
-
-        <cc:ccButton Grid.Row="9" x:Name="btnFinalize" 
+        <cc:ccButton Grid.Row="7" x:Name="btnFinalize" 
             HorizontalAlignment="Left"
             Content="FINALIZAR" ToolTip="Finalizar"       
             Width="70" Margin="115,10,0,10"
             Click="btnFinalize_Click" FontSize="9"
             Style="{DynamicResource ButtonStyle}"/>
-        <cc:ccButton Grid.Row="9" x:Name="btnLabel" 
+        <cc:ccButton Grid.Row="7" x:Name="btnLabel" 
             HorizontalAlignment="Left"  
             Content="ETIQUETA" ToolTip="Imprimir Etiqueta"         
             Width="70" Margin="195,10,0,10"
             Click="btnLabel_Click"
             Style="{DynamicResource ButtonStyle}"/>
-        <cc:ccButton Grid.Row="9" x:Name="btnPrint" 
+        <cc:ccButton Grid.Row="7" x:Name="btnPrint" 
             HorizontalAlignment="Left"  
             Content="REIMPRIMIR" ToolTip="ReImprimir"         
             Width="70" Margin="275,10,0,10"

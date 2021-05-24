@@ -1,32 +1,35 @@
 ﻿Create Or Alter View [sal].[vWorkOrdersPen]
 As
-	Select a.WorkID,a.FacTypeID,FacTypeName=isnull(d.Name,''),a.FacItemID,
-		l.NoteDoc,l.RemCopies,l.RemCopDif,l.InvCopies,l.InvCopDif,
-		a.InvTypeID,InvTypeName=ISNULL(i.Name,''),b.StockID,l.DocTypeID,
-		a.CustomerID,CustomerName=e.name,CityName=e.CityName,Address=e.addressstreet,
-			PostalCode=e.postalcode,Cuit=e.cuit,IvaName=e.ivaname,
-		a.AgentID,AgentName=f.name,AgentCityID=f.CityID,
-		AgentCityName=f.CityName,AgentAddress=f.addressstreet,
-		AgentPostalCode=f.postalcode,AgentCuit=f.cuit,AgentGln=f.Gln,
-		a.Priority,a.ColdType,a.ShipTypeID,a.CarrierID,CarrierName=ISNULL(g.Name,''),
-		a.Fragile,a.SignDispatchNotes,a.DeliveryPayment,a.NotDispatch,a.LargeVolumes,
-		a.PrepType,a.PreDate,a.PreUser,b.DocID,
-		c.ProductID,QtyOrd=c.QtyRes,c.ExpDate,c.DecPrice,
-		ProductName=h.Name,Detail=h.Detail,c.UnitPrice,c.Disc1,c.Disc2,
-		CTempName=ISNULL(j.Name,''),h.CTempNote
+	Select a.WorkID,a.FacTypeID,FacTypeName=isnull(e.Name,''),a.FacItemID,
+		m.NoteDoc,m.RemCopies,m.RemCopDif,m.InvCopies,m.InvCopDif,m.DocTypeID,
+		a.InvTypeID,InvTypeName=ISNULL(j.Name,''),b.StockID,
+		a.CustomerID,CustomerName=f.name,CityName=f.CityName,Address=f.addressstreet,
+			PostalCode=f.postalcode,Cuit=f.cuit,IvaName=f.ivaname,
+		a.AgentID,AgentName=g.name,AgentCityID=g.CityID,
+		AgentCityName=g.CityName,AgentProvCode=g.ProvCode,
+		AgentAddress=g.addressstreet,AgentPostalCode=g.postalcode,
+		AgentCuit=g.cuit,AgentGln=g.Gln,AgentAddressNote=g.AddressNote,
+		a.Priority,a.ColdType,a.ShipTypeID,a.CarrierID,CarrierName=ISNULL(h.Name,''),
+		a.DeliveryPayment,a.PrepType,a.PreDate,a.PreUser,b.DocID,
+		b.Fragile,b.NotDispatch,b.LargeVolumes,
+		c.ProductID,QtyOrd=c.Quantity,c.ExpDate,d.DecPrice,
+		ProductName=i.Name,Detail=i.Detail,d.UnitPrice,d.Disc1,d.Disc2,
+		CTempName=ISNULL(k.Name,''),i.CTempNote
 	From [sal].[WorkOrders] a
 	Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
-	Left Outer Join [sal].[OrdersDetail] c On b.DocID=c.DocID
-	Left Outer Join [sal].[FacTypes] d On a.FacTypeID=d.FacTypeID
-	Left Outer Join [sal].[vCustomers] e On a.CustomerID=e.Customerid
-	Left Outer Join [snt].[vAgents] f On a.AgentID=f.AgentID
-	Left Outer Join [log].[Carriers] g On a.CarrierID=g.CarrierID
-	Left Outer Join [pro].[Products] h On c.ProductID=h.ProductID
-	Left Outer Join [sal].[InvTypes] i On a.InvTypeID=i.InvTypeID
-	Left Outer Join [pro].[ConservationTemps] j On h.CTempID=j.CTempID
-	Left Outer Join [sal].[FacTypesEnt] k On a.FacTypeID=k.FacTypeID
-		and a.FacItemID=k.FacItemID
-	Left Outer Join [sal].[FacDocuments] l On k.FacDocID=l.FacDocID
+	Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
+	Left Outer Join [sal].[OrdersDetail] d On b.DocID=d.DocID
+		and c.ProductID=d.ProductID 
+	Left Outer Join [sal].[FacTypes] e On a.FacTypeID=e.FacTypeID
+	Left Outer Join [sal].[vCustomers] f On a.CustomerID=f.Customerid
+	Left Outer Join [snt].[vAgents] g On a.AgentID=g.AgentID
+	Left Outer Join [log].[Carriers] h On a.CarrierID=h.CarrierID
+	Left Outer Join [pro].[Products] i On c.ProductID=i.ProductID
+	Left Outer Join [sal].[InvTypes] j On a.InvTypeID=j.InvTypeID
+	Left Outer Join [pro].[ConservationTemps] k On i.CTempID=k.CTempID
+	Left Outer Join [sal].[FacTypesEnt] l On a.CustomerID=l.EntityID
+		and a.FacTypeID=l.FacTypeID and a.FacItemID=l.FacItemID
+	Left Outer Join [sal].[FacDocuments] m On l.FacDocID=m.FacDocID
 	Where a.UpdUser=''
 GO
 
@@ -66,7 +69,7 @@ GO
 --exec [sal].[uspGetWorkOrders] 44574,0,0,0,0,'marcelo'
 --exec [sal].[uspGetWorkOrders] 0,0,1676,0,0,'marcelo'
 
-Create or Alter Procedure [sal].[uspWorkOrders]
+Create or Alter Procedure [sal].[uspUpdWorkOrders]
 (
 	@CustomerID int,@AgentID int,@CarrierID int,
 	@InvTypeID int,@FacTypeID int,@FacItemID int,
@@ -121,4 +124,3 @@ Begin
 End
 Return @Flag
 GO
-

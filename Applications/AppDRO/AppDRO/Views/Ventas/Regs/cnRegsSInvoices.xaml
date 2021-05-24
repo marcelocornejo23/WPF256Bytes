@@ -81,7 +81,8 @@
                         cntIsRequired="true" cntMargin="0,0,0,0"
                         Style="{DynamicResource worAgentStyle}"/>
                     <dro:ccCboCarriers Grid.Row="3" x:Name="CarrierID" 
-                        Key="Transporte:" lblWidth="70"
+                        Key="Transporte:" lblWidth="70" 
+                        cboMaxItemsCollection="999"
                         valBinding="true" valWidth="270" 
                         cntIsRequired="true" cntMargin="0,0,0,0"
                         Style="{DynamicResource LbvComboBoxStyle}"/>

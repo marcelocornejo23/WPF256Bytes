@@ -56,7 +56,9 @@ namespace BrlDRO
                         oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                         oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
                         oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                        oWorkOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                         oWorkOrder.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                        oWorkOrder.AgentAddressNote = dr["AgentAddressNote"].ToString().Trim();
                         oWorkOrder.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
                         oWorkOrder.AgentCuit = dr["AgentCuit"].ToString().Trim();
                         oWorkOrder.AgentGln = dr["AgentGln"].ToString().Trim();
@@ -65,11 +67,7 @@ namespace BrlDRO
                         oWorkOrder.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
                         oWorkOrder.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
                         oWorkOrder.CarrierName = dr["CarrierName"].ToString().Trim();
-                        oWorkOrder.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
-                        oWorkOrder.SignDispatchNotes = Bdl256.fnHelper.ConvertToBool(dr["SignDispatchNotes"]);
                         oWorkOrder.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
-                        oWorkOrder.NotDispatch = Bdl256.fnHelper.ConvertToBool(dr["NotDispatch"]);
-                        oWorkOrder.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                         oWorkOrder.PreType = Bdl256.fnHelper.ConvertToInt32(dr["PrepType"]);
                         oWorkOrder.PreDate = Bdl256.fnHelper.ConvertToDateTime(dr["PreDate"]);
                         oWorkOrder.PreUser = dr["PreUser"].ToString().Trim();
@@ -104,7 +102,9 @@ namespace BrlDRO
                         oOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                         oOrder.AgentName = dr["AgentName"].ToString().Trim();
                         oOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                        oOrder.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                         oOrder.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                        oOrder.AgentAddressNote = dr["AgentAddressNote"].ToString().Trim();
                         oOrder.AgentPostalCode = dr["AgentPostalCode"].ToString().Trim();
                         oOrder.AgentCuit = dr["AgentCuit"].ToString().Trim();
                         oOrder.AgentGln = dr["AgentGln"].ToString().Trim();
@@ -122,8 +122,7 @@ namespace BrlDRO
                     oOrdDetail.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oOrdDetail.ProductName = dr["ProductName"].ToString().Trim();
                     oOrdDetail.Detail = dr["Detail"].ToString().Trim();
-                    oOrdDetail.ExpDate = "";
-                        //dr["ExpDate"].ToString().Trim();
+                    oOrdDetail.ExpDate = dr["ExpDate"].ToString().Trim();
                     oOrdDetail.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oOrdDetail.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oOrdDetail.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);

@@ -488,11 +488,7 @@ namespace EdlDRO.Ventas
         private int _priority;
         private int _coldtype;
         private int _shiptypeid;
-        private bool _fragile;
-        private bool _signdispatchnotes;
         private bool _deliverypayment;
-        private bool _notdispatch;
-        private bool _largevolumes;
         private int _carrierid;
         private int _packid;
         private string _preuser;
@@ -548,32 +544,12 @@ namespace EdlDRO.Ventas
             get { return _shiptypeid; }
             set { _shiptypeid = value; RaisePropertyChanged("ShipTypeID"); }
         }
-
-        public bool Fragile
-        {
-            get { return _fragile; }
-            set { _fragile = value; RaisePropertyChanged("Fragile"); }
-        }
-        public bool SignDispatchNotes
-        {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
-        }
         public bool DeliveryPayment
         {
             get { return _deliverypayment; }
             set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
         }
-        public bool NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
-        public bool LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
+
         public int CarrierID
         {
             get { return _carrierid; }
@@ -1162,7 +1138,7 @@ namespace EdlDRO.Ventas
                 }
             }
             dgProdOrders.Clear();
-            dgProdOrders.AddRange(dxProdOrders.GroupBy(x => new { x.ProductID, x.ProdDesc, x.ExpDate, x.QtyOrd, x.CTempLet, x.CTempNote })
+            dgProdOrders.AddRange(dxProdOrders.GroupBy(x => new { x.ProductID, x.ProdDesc, x.ExpDate, x.CTempLet, x.CTempNote })
                 .Select(y => new dgProdOrder
                 {
                     ProductID = y.First().ProductID,

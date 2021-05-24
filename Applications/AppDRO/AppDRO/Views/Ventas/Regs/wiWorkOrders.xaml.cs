@@ -114,6 +114,39 @@ namespace AppDRO
         }
         #endregion
 
+
+        #region dtgFacTypes_RowDetailsVisibilityChanged
+        private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+
+        }
+        #endregion
+
+        #region dtgProdOrders_MouseDoubleClick
+        private void dtgFacTypes_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) && !(dep is DataGridRow))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep != null && dep is DataGridRow)
+            {
+                DataGridRow row = dep as DataGridRow;
+                if (row.DetailsVisibility == Visibility.Collapsed)
+                {
+                    row.Height = 40;
+                    row.DetailsVisibility = Visibility.Visible;
+                }
+                else
+                {
+                    row.Height = 20;
+                    row.DetailsVisibility = Visibility.Collapsed;
+                }
+            }
+        }
+        #endregion
+
         #region dtgWorkDocs_MouseDoubleClick
         private void dtgWorkDocs_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
@@ -147,5 +180,6 @@ namespace AppDRO
             }
         }
         #endregion
+
     }
 }

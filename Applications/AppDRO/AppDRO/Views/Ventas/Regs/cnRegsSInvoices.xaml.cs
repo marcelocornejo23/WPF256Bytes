@@ -150,7 +150,7 @@ namespace AppDRO
                         objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
-                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE FACTURACION");
+                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ORDENES PENDIENTES DE FACTURACION");
                         WorkNum.Focus();
                     }
                     else
@@ -427,7 +427,7 @@ namespace AppDRO
                             dtgHeight = 165;
                             break;
                     }
-                    winLabel.Height = 456 + dtgHeight + (objReg.dgFacTypes.Count == 1 ? 0 : 20);
+                    winLabel.Height = 356 + dtgHeight + (objReg.dgFacTypes.Count == 1 ? 0 : 20);
                     winLabel.dtgFacTypes.Height = dtgHeight;
                     winLabel.dtgWorkDocs.ItemsSource = objReg.dgWorkDocs;
                     winLabel.SetDataContext(objReg);
@@ -443,6 +443,11 @@ namespace AppDRO
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             EndProcess();
+        }
+
+        public override void Debug()
+        {
+
         }
 
     }
