@@ -457,6 +457,7 @@ namespace EdlDRO.Ventas
     public class rgWorkOrder : EdlDRO.cmDocsStock
     {
         #region WorkID
+        private int _workid;
         public int WorkID
         {
             get { return _workid; }
@@ -470,7 +471,6 @@ namespace EdlDRO.Ventas
         public virtual void WorkIDChanged() { }
 
         private string _worknum;
-        private int _workid;
         public string WorkNum
         {
             get { return _worknum; }
@@ -813,7 +813,9 @@ namespace EdlDRO.Ventas
         private void WorkOrders_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             dgWorkOrders.Clear();
-            dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.WorkID, x.FacTypeName, x.NoteDoc, x.ColdType, x.SumQtyOrd })
+            if (WorkOrders.Count > 0)
+            {
+                dgWorkOrders.AddRange(WorkOrders.GroupBy(x => new { x.WorkID, x.FacTypeName, x.NoteDoc, x.ColdType, x.SumQtyOrd })
                 .Select(y => new dgWorkOrder
                 {
                     WorkID = y.First().WorkID,
@@ -821,9 +823,7 @@ namespace EdlDRO.Ventas
                     NoteDoc = y.First().NoteDoc,
                     ColdType = y.First().ColdType,
                     QtyOrd = y.First().SumQtyOrd
-                }).ToList().OrderBy(x => x.WorkID));
-            if (WorkOrders.Count > 0)
-            {
+                }).ToList().OrderBy(x => x.WorkID == WorkOrders[0].WorkID ? 0 : 1).ThenBy(x => x.WorkID));
                 CustomerName = WorkOrders[0].CustomerName;
                 Address = WorkOrders[0].Address;
                 CityName = WorkOrders[0].CityName;

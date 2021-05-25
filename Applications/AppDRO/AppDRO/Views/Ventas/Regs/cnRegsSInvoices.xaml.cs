@@ -46,6 +46,8 @@ namespace AppDRO
             _InvPto = 2;
             _RemPto = 4;
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
+            bntProdLoad.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
+            btnFinalize.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
         }
         #endregion
@@ -58,11 +60,15 @@ namespace AppDRO
                 WorkNum.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 btnExit.IsEnabled = true;
+                btnSearch.Background = btnExit.Background;
+                btnSearch.Foreground = btnExit.Foreground;
                 InvTypeID.IsEnabled = true;
                 CustomerID.IsEnabled = true;
                 AgentID.IsEnabled = true;
                 CarrierID.IsEnabled = true;
                 btnPanel.IsEnabled = false;
+                bntProdLoad.IsEnabled = false;
+                btnFinalize.IsEnabled = false;
                 WorkNum.Focus();
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -128,9 +134,16 @@ namespace AppDRO
         #endregion
 
         #region btnSearch
+        private void WorkNum_RaiseLostFocuas(object sender, RoutedEventArgs e)
+        {
+            Search(false);
+        }
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            bool IsValid = true;
+            Search(true);
+        }
+        private void Search(bool IsValid)
+        {
             if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
             {
                 if (objReg.WorkNum.Length != 13)
@@ -140,13 +153,18 @@ namespace AppDRO
                     WorkNum.Focus();
                     IsValid = false;
                 }
+                else
+                {
+                    objReg.WorkID = Convert.ToInt32(objReg.WorkNum.Substring(3, 10));
+                    IsValid = true;
+                }
             }
             if (IsValid)
             {
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 try
                 {
-                    oBrl.GetWorkOrders(objReg, objReg.WorkNum,
+                    oBrl.GetWorkOrders(objReg, objReg.WorkID,
                         objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
@@ -168,6 +186,8 @@ namespace AppDRO
                         AgentID.IsEnabled = false;
                         CarrierID.IsEnabled = false;
                         btnPanel.IsEnabled = true;
+                        btnSearch.Background = btnExit.Background;
+                        btnSearch.Foreground = btnExit.Foreground;
                         BeginWorkOrder();
                     }
                 }
@@ -182,6 +202,8 @@ namespace AppDRO
         #region BeginWorkOrder
         private void BeginWorkOrder()
         {
+            bntProdLoad.IsEnabled = true;
+            btnFinalize.IsEnabled = true;
             foreach (cnWorkOrders uc in ControlsHelper.FindVisualChildren<cnWorkOrders>(this))
             {
                 uc.Update();
@@ -440,16 +462,32 @@ namespace AppDRO
         }
         #endregion
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        #region btnFinalize
+        private void btnFinalize_Click(object sender, RoutedEventArgs e)
         {
             EndProcess();
         }
+        #endregion
 
+        #region btnProdLoad
+        private void btnProdLoad_Click(object sender, RoutedEventArgs e)
+        {
+            objReg.Products.Clear();
+            try
+            {
+                BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
+                objReg.Products.AddRange(oBrl.GetWorkOrdersPro(objReg.WorkID, Wpf256.bcApplication._UserLog));
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
         public override void Debug()
         {
 
         }
-
     }
 }
 

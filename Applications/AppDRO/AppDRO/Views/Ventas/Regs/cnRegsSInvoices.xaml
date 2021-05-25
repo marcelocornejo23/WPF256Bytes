@@ -40,7 +40,8 @@
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="WorkNum" 
                         Key="Orden de Trabajo:" lblWidth="40" cntIsRequired="True"
-                        valWidth="90" valBinding="true"
+                        valWidth="90" valBinding="true" 
+                        RaiseLostFocuas="WorkNum_RaiseLostFocuas"
                         txtMaxLength="13" cntMargin="0,0,0,0"
                         txtStringFormatEnabled="#############" 
                         txtStringFormatDisabled="0000000000000;;#############"     
@@ -55,7 +56,6 @@
                         Width="90" Margin="0,15,0,0" 
                         Height="25" HorizontalContentAlignment="Center"          
                         Style="{DynamicResource ButtonStyle}"/>
-                    <Button Width="20" Height="20" Click="Button_Click"/>
                 </Grid>
                 <Grid Grid.Column="1" HorizontalAlignment="Left" Width="10"/>
                 <Grid Grid.Column="2" HorizontalAlignment="Left" Background="LightGray" Width="1"/>
@@ -274,10 +274,25 @@
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
             </Grid>
-            <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQuantity" 
-                valWidth="50" cntMargin="675,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0;;#"               
-                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>                    
+                </Grid.ColumnDefinitions>
+                <cc:ccButton x:Name="bntProdLoad" Grid.Column="0" 
+                    Height="20" Width="120" Content="CARGAR PRODUCTOS"
+                    Click="btnProdLoad_Click" Margin="0,0,0,0"
+                    Style="{DynamicResource ButtonStyle}"/>
+                <cc:ccButton x:Name="btnFinalize" Grid.Column="1" 
+                    Width="20" Height="20" Content="F"
+                    Click="btnFinalize_Click" Margin="10,0,0,0"
+                    Style="{DynamicResource ButtonStyle}"/>
+                <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="2"
+                    valWidth="50" cntMargin="524,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+            </Grid>            
         </Grid>
     </Grid>
 </ui:cnRegs>

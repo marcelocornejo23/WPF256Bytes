@@ -458,5 +458,22 @@ namespace Wpf256.CustomControls
             }
         }
         #endregion
+
+        #region RaiseLostFocus
+        public static readonly RoutedEvent RaiseLostFocusEvent = EventManager.RegisterRoutedEvent("RaiseLostFocus", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccLblBase));
+        public event RoutedEventHandler RaiseLostFocuas
+        {
+            add { AddHandler(RaiseLostFocusEvent, value); }
+            remove { RemoveHandler(RaiseLostFocusEvent, value); }
+        }
+        #endregion
+
+        #region OnLostFocus
+        public void OnLostFocus()
+        {
+            RaiseEvent(new RoutedEventArgs(RaiseLostFocusEvent));
+        }
+        #endregion
     }
 }

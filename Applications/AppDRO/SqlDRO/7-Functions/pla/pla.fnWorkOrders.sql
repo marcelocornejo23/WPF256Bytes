@@ -41,39 +41,43 @@ Returns Table
 As
 Return
 (
-Select Top (@PrnQty) a.InvTypeID,a.CarrierID,a.CustomerID,
-	ScheduleID=isnull(d.ScheduleID,99),Cold=isnull(d.Cold,0),
-	Flag=0
-	--Flag=case when @ScheduleID in (4,5) and a.Priority<3 then 0
-	--	when @ScheduleID in (1,2,3) and a.Priority<3 and a.ColdType=1 then 0
-	--	else 1 end
-	From [sal].[WorkOrders] a
-	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [log].[Carriers] c On a.CarrierID=c.CarrierID
-	Left Outer Join [pla].[vOrdSchedulingDetail] d On a.CarrierID=d.CarrierID
-		and d.ScheduleID=@ScheduleID
-		and case when a.ColdType=1 then 0 else 1 end=d.Cold
-	Where a.UpdUser='' and a.PrnUser=''
-		and (@CarrierID=0 or @CarrierID=a.CarrierID)
-		and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
-		and a.PrnNum<>7	--Automated
-		and case when @PrepType=0 then 1
-			when @PrepType=1 and a.PrepType<>2 then 1
-			when @PrepType=2 and a.PrepType=2 then 1
-			else 0 end=1
-	Order By 
-		----SE PUEDE ESPECIFICAR UN ORDEN ESPECIAL
-		----lunes a viernes turno tarde prioridad prioridad 1 y 2, frio y natural
-		----lunes a viernes turno mañana prioridad prioridad 1 y 2, natural 
-		--case when @ScheduleID in (4,5) and a.Priority<3 then 0
+Select Distinct *
+From (
+	Select Top (@PrnQty) a.InvTypeID,a.CarrierID,a.CustomerID,
+		ScheduleID=isnull(d.ScheduleID,99),Cold=isnull(d.Cold,0),
+		Flag=0
+		--Flag=case when @ScheduleID in (4,5) and a.Priority<3 then 0
 		--	when @ScheduleID in (1,2,3) and a.Priority<3 and a.ColdType=1 then 0
-		--	else 1 end,
-		--------------------------------------------------------------------------
-		d.OrdPrioID,c.Name,a.Priority,b.Name,a.CustomerID,
-		case when a.ColdType>1 then 1 else 0 end Desc,
-		a.InvTypeID,a.WorkID
+		--	else 1 end
+		From [sal].[WorkOrders] a
+		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
+		Left Outer Join [log].[Carriers] c On a.CarrierID=c.CarrierID
+		Left Outer Join [pla].[vOrdSchedulingDetail] d On a.CarrierID=d.CarrierID
+			and d.ScheduleID=@ScheduleID
+			and case when a.ColdType=1 then 0 else 1 end=d.Cold
+		Where a.UpdUser='' and a.PrnUser=''
+			and (@CarrierID=0 or @CarrierID=a.CarrierID)
+			and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)
+			and a.PrnNum<>7	--Automated
+			and case when @PrepType=0 then 1
+				when @PrepType=1 and a.PrepType<>2 then 1
+				when @PrepType=2 and a.PrepType=2 then 1
+				else 0 end=1
+		Order By 
+			----SE PUEDE ESPECIFICAR UN ORDEN ESPECIAL
+			----lunes a viernes turno tarde prioridad prioridad 1 y 2, frio y natural
+			----lunes a viernes turno mañana prioridad prioridad 1 y 2, natural 
+			--case when @ScheduleID in (4,5) and a.Priority<3 then 0
+			--	when @ScheduleID in (1,2,3) and a.Priority<3 and a.ColdType=1 then 0
+			--	else 1 end,
+			--------------------------------------------------------------------------
+			d.OrdPrioID,c.Name,a.Priority,b.Name,a.CustomerID,
+			case when a.ColdType>1 then 1 else 0 end Desc,
+			a.InvTypeID,a.WorkID
+	) z
 )
 GO
+
 
 Create or Alter Function [pla].[ufnGetWorkOrdersFil]
 (

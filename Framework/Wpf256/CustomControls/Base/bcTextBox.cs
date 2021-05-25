@@ -110,6 +110,17 @@ namespace Wpf256.CustomControls
             this.SelectAll();
         }
         #endregion
+
+        #region OnLostFocus
+        protected override void OnLostFocus(RoutedEventArgs e)
+        {
+            ccLblBase ctr = ControlsHelper.FindParentccLblBase(this);
+            if (ctr != null)
+            {
+                ctr.OnLostFocus();
+            }
+        }
+        #endregion
     }
 
     #region bcTextValid

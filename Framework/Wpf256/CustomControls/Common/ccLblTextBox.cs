@@ -17,6 +17,7 @@ namespace Wpf256.CustomControls
 {
     public class ccLblTextBox : ccLblBase
     {
+        #region RaiseValueChanged
         public static readonly RoutedEvent ValueChangedEvent = EventManager.RegisterRoutedEvent("ValueChanged", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ccLblTextBox));
         public event RoutedEventHandler ValueChanged
@@ -24,6 +25,7 @@ namespace Wpf256.CustomControls
             add { AddHandler(ValueChangedEvent, value); }
             remove { RemoveHandler(ValueChangedEvent, value); }
         }
+        #endregion
 
         #region Properties
         int _valHeight = 20;
