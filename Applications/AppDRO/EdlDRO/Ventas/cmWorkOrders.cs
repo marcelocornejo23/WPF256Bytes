@@ -575,6 +575,16 @@ namespace EdlDRO.Ventas
             get { return _notedoc; }
             set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
         }
+
+        //11	SIN REMITO, FACTURA X PEDIDO  
+        //12	SIN REMITO, FACTURA GLOBAL    
+        //13	RTO X PED, FAC GLOBAL DIF     
+        //14	RTO X PED, FAC GLOBAL DIR     
+        //15	RTO X PED, FACT X RTO DIF     
+        //16	RTO X PED, FACT X RTO DIR     
+        //17	RTO GLOBAL, FAC X RTO DIF     
+        //18	RTO GLOBAL, FAC X RTO DIR     
+        //19	RTO X PED, FAC SERVICIO DIF
         public int DocTypeID
         {
             get { return _doctypeid; }
@@ -594,7 +604,7 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID > 2)
+                if (DocTypeID > 12)
                     RetVal = true;
                 return RetVal;
             }
@@ -604,7 +614,7 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 3 || DocTypeID == 4 || DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 9)
+                if (DocTypeID == 13 || DocTypeID == 14 || DocTypeID == 15 || DocTypeID == 16 || DocTypeID == 19)
                     RetVal = true;
                 return RetVal;
             }
@@ -614,7 +624,7 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 1 || DocTypeID == 2 || DocTypeID == 4 || DocTypeID == 6 || DocTypeID == 8)
+                if (DocTypeID == 11 || DocTypeID == 12 || DocTypeID == 14 || DocTypeID == 16 || DocTypeID == 18)
                     RetVal = true;
                 return RetVal;
             }
@@ -624,7 +634,7 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 1)
+                if (DocTypeID == 11)
                     RetVal = true;
                 return RetVal;
             }
@@ -634,7 +644,7 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 5 || DocTypeID == 6 || DocTypeID == 7 || DocTypeID == 8)
+                if (DocTypeID == 15 || DocTypeID == 16 || DocTypeID == 17 || DocTypeID == 18)
                     RetVal = true;
                 return RetVal;
             }
@@ -839,6 +849,82 @@ namespace EdlDRO.Ventas
                 CarrierID = WorkOrders[0].CarrierID;
                 CarrierName = WorkOrders[0].CarrierName;
             }
+        }
+        #endregion
+
+        #region SetDispatchNotes
+        public void SetDispacthNotes()
+        {
+            int DocID = 0;
+            DispatchNotes.Clear();
+            if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemPrn)
+            {
+                if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemOrd == false)
+                {
+                    cmDocDispatchNote Remito = new cmDocDispatchNote();
+                    foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.RemPrn).First().Orders))
+                    {
+                        if (DocID == 0)
+                        {
+                            DocID++;
+                            GetRemito(Remito, item, DocID);
+                        }
+                        //foreach (dgProdOrder itep in dzProdOrders.Where(x=>x.OrderID==item.DocID))
+                        //{
+                        //    Remito.Detail.Add(new dgDispatchNoteDetail()
+                        //    {
+                        //        ProductID = itep.ProductID,
+                        //        BatchID=itep.ba
+                        //        Detail=item.Detail,
+
+                        //    });
+                        //}
+                    }
+                    DispatchNotes.Add(Remito);
+                }
+                else
+                {
+                    foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.RemPrn).First().Orders))
+                    {
+                        cmDocDispatchNote Remito = new cmDocDispatchNote();
+                        DocID++;
+                        GetRemito(Remito, item, DocID);
+                        DispatchNotes.Add(Remito);
+                    }
+                }
+            }
+            int a = 1;
+        }
+        private void GetRemito(cmDocDispatchNote Remito, cmDocOrder item, int DocID)
+        {
+            Remito.InvTypeID = item.InvTypeID;
+            Remito.FacTypeID = item.FacTypeID;
+            Remito.FacItemID = item.FacItemID;
+            Remito.DocTypeID = item.DocTypeID;
+            Remito.DocID = DocID;
+            Remito.DocTyp = "RV";
+            Remito.DocLet = "R";
+            Remito.DocPto = RemPto;
+            Remito.DocDate = DateTime.Now;
+            Remito.CustomerID = item.CustomerID;
+            Remito.CustInvID = item.CustInvID;
+            Remito.CustPayID = item.CustPayID;
+            Remito.SPersonID = item.SPersonID;
+            Remito.PayTypeID = item.PayTypeID;
+            Remito.DaysDue = item.DaysDue;
+            Remito.PayMethID = item.PayMethID;
+            Remito.DaysVal = item.DaysVal;
+            Remito.FDiscount = item.FDiscount;
+            Remito.DiscountG = item.DiscountG;
+            Remito.FixPrice = item.FixPrice;
+            Remito.DecPrice = item.DecPrice;
+            Remito.WorkID = item.WorkID;
+            Remito.StockID = item.StockID;
+            Remito.AgentID = item.AgentID;
+            Remito.TemplateID = item.TemplateID;
+            Remito.PurchaseOrder = item.PurchaseOrder;
+            Remito.Note = item.Note;
+            Remito.Copies = item.RemCopies;
         }
         #endregion
 

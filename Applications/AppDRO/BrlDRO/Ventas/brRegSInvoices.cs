@@ -210,5 +210,69 @@ namespace BrlDRO
             return oEntities;
         }
         #endregion
+
+        #region UpdWorkOrders
+        public int UpdWorkOrders(EdlDRO.Ventas.cmRegWorkOrder oEntity, string UserLog)
+        {
+            int RetVal = 0;
+            DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
+            try
+            {
+                //EdlDRO.Compras.cmRegPDevolution objReg = (EdlDRO.Compras.cmRegPDevolution)oEntity;
+                //EdlDRO.Compras.xmRegPDevolution obj = new EdlDRO.Compras.xmRegPDevolution();
+                //obj.SupplierID = objReg.SupplierID;
+                //obj.AgentID = objReg.AgentID;
+                //obj.CarrierID = objReg.CarrierID;
+                //obj.ColdType = objReg.ColdType;
+                //obj.Priority = objReg.Priority;
+                //obj.Fragile = objReg.Fragile;
+                //obj.NotDispatch = objReg.NotDispatch;
+                //obj.LargeVolumes = objReg.LargeVolumes;
+                //obj.RemPto = objReg.RemPto;
+                //obj.Remitos = objReg.Remitos;
+                //obj.Devolutions.AddRange(objReg.Devolutions);
+                //obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);
+                //obj.ProdReEnt.AddRange(objReg.ProdReEnt);
+                //string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                //string XmlPath = "xmRegPDevolution";
+                //string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
+                //string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
+                //string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
+                //DataTable dt = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
+                //    XmlPathDetail, XmlPathProdReEnt, UserLog);
+                //int WorkID = 0;
+                //foreach (DataRow dr in dt.Rows)
+                //{
+                //    int EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
+                //    WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
+                //    foreach (EdlDRO.Compras.dgDevolution item in oEntity.Devolutions.Where(x => x.EventTypeID == EventTypeID))
+                //    {
+                //        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                //        item.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                //        item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                //        item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                //        item.Cai = dr["Cai"].ToString().Trim();
+                //        item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                //    }
+                //    foreach (EdlDRO.Compras.dgDevolutionDetail item in oEntity.DevolutionDetails.Where(x => x.EventTypeID == EventTypeID))
+                //    {
+                //        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                //    }
+                //}
+                //objReg.Package.Detail.Clear();
+                //objReg.Package.Detail.Add(new EdlDRO.enPackageDetail() { SendID = WorkID });
+                //RetVal = dt.Rows.Count;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
     }
 }

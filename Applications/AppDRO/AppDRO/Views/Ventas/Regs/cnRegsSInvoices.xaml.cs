@@ -31,8 +31,8 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.InvLet = "C";
-            def.InvPto = 2;
-            def.RemPto = 4;
+            def.InvPto = 3;
+            def.RemPto = 2;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
@@ -51,6 +51,31 @@ namespace AppDRO
             Init();
         }
         #endregion
+
+        #region GetParameters
+        private void GetParameters()
+        {
+            try
+            {
+                BrlERP.brAppDocTyp oBrl = new BrlERP.brAppDocTyp();
+                List<EdlERP.enAppDocTyp> oAppDocTypR = oBrl.GetList("RV", "", Wpf256.bcApplication._UserLog);
+                if (oAppDocTypR.Count > 0)
+                {
+                    _RemPto = oAppDocTypR[0].DocPto;
+                }
+                List<EdlERP.enAppDocTyp> oAppDocTypF = oBrl.GetList("FV", "", Wpf256.bcApplication._UserLog);
+                if (oAppDocTypF.Count > 0)
+                {
+                    _InvPto = oAppDocTypF[0].DocPto;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
 
         #region Init
         public override void Init()
@@ -390,38 +415,22 @@ namespace AppDRO
         #region Process
         public override string Process()
         {
-            string RetVal = "";
+            int RetVal = 0;
             try
             {
                 InitAfterProcess = true;
                 pgbBegin(10);
-                MessageBox.Show("GRABO COMPROBANTES");
-                //pgbUpdate(5);
-                //BrlDRO.brShipments oBrl = new BrlDRO.brShipments();
-                //RetVal = oBrl.UpdShipments(obj, Wpf256.bcApplication._UserLog);
-                //obj.ShipID = Wpf256.BaseHelper.ConvertToInt32(RetVal);
-                for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
-                { 
-                    if(objReg.dgWorkOrders[i].QtyDes==0)
-                    {
-                        InitAfterProcess = false;
-                        break;
-                    }
-                }
+                objReg.SetDispacthNotes();
+                BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
+                //RetVal = oBrl.UpdWorkOrders(objReg, Wpf256.bcApplication._UserLog);
+                pgbUpdate(5);
                 pgbEnd();
-                //if(InitAfterProcess)
-                //{
-                //    Dispatcher.Invoke(() =>
-                //    {
-                //        EndProcess();
-                //    });
-                //}
             }
             catch (Exception exCmd)
             {
                 throw (exCmd);
             }
-            return RetVal;
+            return RetVal.ToString();
         }
         #endregion
 

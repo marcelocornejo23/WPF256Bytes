@@ -1,4 +1,60 @@
-﻿Create Or Alter Procedure [sal].[uspUpdOrderPro] 
+﻿Create or Alter Procedure [sal].[uspUpdWorkOrders]
+(
+	@CustomerID int,@AgentID int,@CarrierID int,
+	@InvTypeID int,@FacTypeID int,@FacItemID int,
+	@ColdType int,@PrepType int,@Priority int,
+	@DeliveryPayment bit,
+	@UserLog varchar(20),@WorkID int output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select @WorkID=WorkID,
+			@PrepType=case when @PrepType<>PrepType then 3 else PrepType end,
+			@ColdType=case when @ColdType<>ColdType then 3 else ColdType end,
+			@Priority=case when @Priority<Priority then @Priority else Priority end,
+			@DeliveryPayment=case when @DeliveryPayment=1 
+				then @DeliveryPayment else DeliveryPayment end
+			From [sal].[WorkOrders]
+			Where CustomerID=@CustomerID and AgentID=@AgentID
+				and InvTypeID=@InvTypeID
+				and FacTypeID=@FacTypeID
+				and FacItemID=@FacItemID
+				and PrnUser=''
+		If isnull(@WorkID,0)=0
+			Begin
+				Insert Into [sal].[WorkOrders]
+					(CustomerID,AgentID,CarrierID,InvTypeID,FacTypeID,FacItemID,
+						ColdType,PrepType,Priority,DeliveryPayment,CreUser) Values
+					(@CustomerID,@AgentID,@CarrierID,@InvTypeID,@FacTypeID,@FacItemID,
+						@ColdType,@PrepType,@Priority,@DeliveryPayment,@UserLog)
+				Set @WorkID=(Select Scope_Identity())
+			End
+		Else
+			Begin
+				Update [sal].[WorkOrders]
+					Set PrepType=@PrepType,ColdType=@ColdType,
+						Priority=@Priority,CarrierID=@CarrierID
+					Where WorkID=@WorkID
+				Update [sal].[Orders]
+					Set CarrierID=@CarrierID
+					Where WorkID=@WorkID and CarrierID<>@CarrierID
+			End
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspUpdOrderPro] 
 (
 	@DocID int,@ProDate datetime,
 	@Global bit,@ShipDate datetime,

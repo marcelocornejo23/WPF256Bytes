@@ -114,39 +114,6 @@ namespace AppDRO
         }
         #endregion
 
-
-        #region dtgFacTypes_RowDetailsVisibilityChanged
-        private void dtgFacTypes_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
-        {
-
-        }
-        #endregion
-
-        #region dtgProdOrders_MouseDoubleClick
-        private void dtgFacTypes_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) && !(dep is DataGridRow))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep != null && dep is DataGridRow)
-            {
-                DataGridRow row = dep as DataGridRow;
-                if (row.DetailsVisibility == Visibility.Collapsed)
-                {
-                    row.Height = 40;
-                    row.DetailsVisibility = Visibility.Visible;
-                }
-                else
-                {
-                    row.Height = 20;
-                    row.DetailsVisibility = Visibility.Collapsed;
-                }
-            }
-        }
-        #endregion
-
         #region dtgWorkDocs_MouseDoubleClick
         private void dtgWorkDocs_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
@@ -165,9 +132,9 @@ namespace AppDRO
                     if (String.IsNullOrEmpty(RCopies))
                     {
                         string[] RCopList = Edl256.Helper.GetDocCopiesNames(objReg.RemCopies, objReg.RemCopDif, 0);
-                        string RCopies = RCopList[1].ToString();
+                        RCopies = RCopList[1].ToString();
                         string[] ICopList = Edl256.Helper.GetDocCopiesNames(objReg.InvCopies, objReg.InvCopDif, 0);
-                        string ICopies = ICopList[1].ToString();
+                        ICopies = ICopList[1].ToString();
                     }
                     else
                     {
