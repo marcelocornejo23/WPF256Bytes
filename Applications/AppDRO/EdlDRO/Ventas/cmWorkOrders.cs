@@ -295,6 +295,18 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
+    #region enProdOrder
+    public class enProdOrder
+    {
+        public int OrdID;
+        public int DesID;
+        public int ProductID;
+        public int BatchID;
+        public int SerialID;
+        public int Quantity;
+    }
+    #endregion
+
     #region dgWorkOrderProduct
     public class dgWorkOrderProduct : EdlDRO.dgProdSerDetail
     {
@@ -772,7 +784,7 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgProdOrder> dgProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
         private Edl256.FullObservableCollection<dgProdOrder> dxProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
         private Edl256.FullObservableCollection<dgProdOrder> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
-        public Edl256.FullObservableCollection<dgProdOrder> dzProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
+        public List<enProdOrder> ProdOrders = new List<enProdOrder>();
 
         public Edl256.FullObservableCollection<cmDocDispatchNote> DispatchNotes = new Edl256.FullObservableCollection<cmDocDispatchNote>();
         public Edl256.FullObservableCollection<cmDocInvoice> Invoices = new Edl256.FullObservableCollection<cmDocInvoice>();
@@ -1050,7 +1062,7 @@ namespace EdlDRO.Ventas
             if (Products.Count != 0)
             {
                 // detalle orderid + productid + batchid + serialid
-                dzProdOrders.Clear();
+                ProdOrders.Clear();
 
                 // resumen orderid + productid + expdate
                 dyProdOrders.ToList().ForEach(x => x.QtyDes = 0);
@@ -1070,9 +1082,35 @@ namespace EdlDRO.Ventas
                                 int QtyDes = dyProdOrders[j].QtyFal >= Quantity ? Quantity : dyProdOrders[j].QtyFal;
                                 dyProdOrders[j].QtyDes = dyProdOrders[j].QtyDes + QtyDes;
                                 Quantity = Quantity - QtyDes;
+
+                                // AGREGAR LA SERIA A dzProdOrders
+
+                                bool IsFound = false;
+                                foreach (enProdOrder item in ProdOrders)
+                                {
+                                    if(item.OrdID== dyProdOrders[j].OrderID & 
+                                        item.ProductID==Products[i].ProductID & 
+                                        item.BatchID==Products[i].BatchID & 
+                                        item.SerialID==Products[i].SerialID)
+                                    {
+                                        item.Quantity += QtyDes;
+                                        IsFound = true;
+                                        break;
+                                    }
+                                }
+                                if(!IsFound)
+                                {
+                                    ProdOrders.Add(new enProdOrder() { 
+                                        OrdID= dyProdOrders[j].OrderID,
+                                        ProductID= Products[i].ProductID,
+                                        BatchID= Products[i].BatchID,
+                                        SerialID= Products[i].SerialID,
+                                        Quantity=QtyDes
+                                    });
+                                }
+
                                 if (Quantity == 0)
                                     break;
-                                // AGREGAR LA SERIA A dzProdOrders
                             }
                         }
                     }

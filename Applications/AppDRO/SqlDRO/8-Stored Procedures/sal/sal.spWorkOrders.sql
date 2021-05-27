@@ -90,7 +90,7 @@ Begin
 			BarCode=IsNull(d.BarCode,''),Troquel=IsNull(d.Troquel,''),
 			Gtin=IsNull(d.Gtin,''),d.SNTInf,Serialized=0,d.Labelled,
 			SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
-			UnitItem=0,Quantity=c.Quantity
+			UnitItem=0,Quantity=sum(c.Quantity)
 			From [sal].[WorkOrders] a
 			Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
 			Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
@@ -102,36 +102,47 @@ Begin
 			Left Outer Join [sto].[Warehouses] g On g.WarehID=@WarehID
 			Where a.WorkID=@WorkID and d.Serialized=0
 				and e.ProductID is not null
+			Group By e.StockID,c.ProductID,d.Active,e.BatchID,e.Batch,e.ExpDate,
+				d.Name,d.Detail,d.Troquel,d.BarCode,d.Gtin,d.SNTInf,d.Labelled,
+				f.Name,g.Name
 		Union
 		Select PackID=0,LabelPack='',e.Active,
-			e.StockID,StockName=IsNull(f.Name,''),
-			e.WarehID,WarehName=IsNull(g.Name,''),
-			c.ProductID,ProductName=IsNull(d.Name,''),Detail=IsNull(d.Detail,''),
-			e.BatchID,Batch=IsNull(e.BatchName,''),VtoDate=IsNull(e.VtoDate,''),
-			BarCode=IsNull(d.BarCode,''),Troquel=IsNull(d.Troquel,''),
-			Gtin=IsNull(d.Gtin,''),d.SNTInf,Serialized=1,d.Labelled,
+			z.StockID,z.StockName,z.WarehID,z.WarehName,
+			z.ProductID,z.ProductName,z.Detail,
+			e.BatchID,Batch=e.BatchName,e.VtoDate,
+			z.BarCode,z.Troquel,z.Gtin,z.SNTInf,Serialized=1,z.Labelled,
 			e.SerialID,e.TraceCode,e.LabelCode,e.SerieLength,
 			e.UnitItem,Quantity=e.UnitItem
-			From [sal].[WorkOrders] a
-			Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
-			Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
-			Left Outer Join [pro].[Products] d On c.ProductID=d.ProductID
-			Left Outer Join (Select ProductID,BatchID,StockID,WarehID,
-					SerialID,Active,TraceCode,LabelCode,BatchName,VtoDate,
-					ExpDate=substring(convert(nvarchar(MAX),VtoDate,12),1,4),
-					SerieLength,UnitItem,row_number() over(partition by ProductID
-					Order By ProductID,BatchID) as rn
-					From [pro].[vProdSerials] 
-					Group By ProductID,BatchID,StockID,WarehID,SerialID,
-						BatchName,VtoDate,Active,TraceCode,LabelCode,
-						SerieLength,UnitItem) as e
-				On c.ProductID=e.ProductID and c.ExpDate=e.ExpDate
-					and e.rn<=c.Quantity
-			Left Outer Join [sto].[Stocks] f On e.StockID=f.StockID
-			Left Outer Join [sto].[Warehouses] g On e.WarehID=g.WarehID
-			Where a.WorkID=@WorkID and d.Serialized=1
-				and e.SerialID is not null
-				and e.WareHID=@WarehID
+			From (
+			Select b.StockID,StockName=IsNull(f.Name,''),
+				g.WarehID,WarehName=IsNull(g.Name,''),
+				c.ProductID,ProductName=IsNull(d.Name,''),Detail=IsNull(d.Detail,''),
+				BarCode=IsNull(d.BarCode,''),Troquel=IsNull(d.Troquel,''),
+				Gtin=IsNull(d.Gtin,''),d.SNTInf,Serialized=1,d.Labelled,
+				QtyOrd=sum(c.Quantity),c.ExpDate
+				From [sal].[WorkOrders] a
+				Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
+				Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
+				Left Outer Join [pro].[Products] d On c.ProductID=d.ProductID
+				Left Outer Join [sto].[Stocks] f On b.StockID=f.StockID
+				Left Outer Join [sto].[Warehouses] g On g.WarehID=@WarehID
+				Where a.WorkID=@WorkID and d.Serialized=1
+				Group By b.StockID,c.ProductID,
+					d.Name,d.Detail,d.Troquel,d.BarCode,d.Gtin,d.SNTInf,d.Labelled,
+					f.Name,g.WareHID,g.Name,c.ExpDate) z
+				Left Outer Join (Select ProductID,BatchID,StockID,WarehID,
+						SerialID,Active,TraceCode,LabelCode,BatchName,VtoDate,
+						ExpDate=substring(convert(nvarchar(MAX),VtoDate,12),1,4),
+						SerieLength,UnitItem,row_number() over(partition by ProductID
+						Order By ProductID,BatchID) as rn
+						From [pro].[vProdSerials] 
+						Group By ProductID,BatchID,StockID,WarehID,SerialID,
+							BatchName,VtoDate,Active,TraceCode,LabelCode,
+							SerieLength,UnitItem) as e
+					On z.StockID=e.StockID and z.ProductID=e.ProductID 
+						and z.ExpDate=e.ExpDate	and e.WareHID=@WarehID
+						and e.rn<=z.QtyOrd
+				Where e.SerialID is not null
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -142,6 +153,10 @@ Begin
 End
 Return @Flag
 GO
+
+
+
+
 
 
 
