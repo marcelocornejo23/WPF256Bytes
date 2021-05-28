@@ -1240,6 +1240,7 @@ namespace EdlDRO
             if (Orders != null) Orders.Clear();
             if (ProdOrders != null) ProdOrders.Clear();
             if (Products != null) Products.Clear();
+            if (ProdReEnt != null) ProdReEnt.Clear();
         }
         #endregion
 

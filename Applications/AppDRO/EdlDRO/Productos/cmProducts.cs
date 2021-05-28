@@ -1797,10 +1797,6 @@ namespace EdlDRO
                     if (BatchID == 0 & ProductID != 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
-                case "WarehID":
-                    if (WarehID > 0 & WarehID != 11)
-                        ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DEV.COMPRAS";
-                    break;
             }
             return ErrorMsg;
         }

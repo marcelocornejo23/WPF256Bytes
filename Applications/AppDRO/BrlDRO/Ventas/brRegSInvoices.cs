@@ -197,6 +197,7 @@ namespace BrlDRO
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oEntity.QtyDisp = oEntity.Quantity;
+                    oEntity.IsLocked = true;
                     oEntity.ApprovedPro = true;
                     oEntity.ApprovedExp = true;
                     oEntity.ApprovedQty = true;

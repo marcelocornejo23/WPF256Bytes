@@ -76,7 +76,6 @@ namespace AppDRO
         }
         #endregion
 
-
         #region Init
         public override void Init()
         {
