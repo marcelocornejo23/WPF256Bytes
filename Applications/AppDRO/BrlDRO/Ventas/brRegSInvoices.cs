@@ -114,6 +114,8 @@ namespace BrlDRO
                     }
                     EdlDRO.Ventas.dgOrderDetail oOrdDetail = new EdlDRO.Ventas.dgOrderDetail();
                     oOrdDetail.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oOrdDetail.DesTyp = dr["DesTyp"].ToString().Trim();
+                    oOrdDetail.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
                     oOrdDetail.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oOrdDetail.ProductName = dr["ProductName"].ToString().Trim();
                     oOrdDetail.Detail = dr["Detail"].ToString().Trim();
@@ -123,9 +125,16 @@ namespace BrlDRO
                     oOrdDetail.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oOrdDetail.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oOrdDetail.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                    oOrdDetail.FixPrice = Bdl256.fnHelper.ConvertToBool(dr["FixPrice"]);
+                    oOrdDetail.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oOrdDetail.CTempName = dr["CTempName"].ToString().Trim();
                     oOrdDetail.CTempNote = dr["CTempNote"].ToString().Trim();
                     oOrdDetail.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oOrdDetail.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oOrdDetail.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oOrdDetail.Certificate = dr["Certificate"].ToString().Trim();
+                    oOrdDetail.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oOrdDetail.DrugName = dr["DrugName"].ToString().Trim();
                     oOrder.Detail.Add(oOrdDetail);
                 }
                 if (oWorkOrder.CustomerName != null)

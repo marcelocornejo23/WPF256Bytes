@@ -373,6 +373,8 @@ namespace EdlDRO.Ventas
     #region dgOrderDetail
     public class dgOrderDetail : EdlDRO.dgProdInfDetail
     {
+        public string DesTyp;
+        public int DesID;
         private int _qtyord;
         private int _qtyres;
         private int _qtypro;

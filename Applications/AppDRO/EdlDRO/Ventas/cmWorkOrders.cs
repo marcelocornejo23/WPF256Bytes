@@ -311,284 +311,10 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region enProdOrder
-    public class enProdOrder: Edl256.dgRow
+    public class enProdOrder : dgProdDocDetail
     {
         public int OrdID;
-        public int WarehID;
         public int Quantity;
-
-        #region Products
-        private int _productid;
-        private string _productname;
-        private string _detail;
-        private string _barcode;
-        public int ProductID
-        {
-            get { return _productid; }
-            set { _productid = value; RaisePropertyChanged("ProductID"); }
-        }
-        public string ProductName
-        {
-            get { return _productname; }
-            set
-            {
-                _productname = value;
-                RaisePropertyChanged("ProductName");
-                RaisePropertyChanged("ProdDesc");
-            }
-        }
-        public string Detail
-        {
-            get { return _detail; }
-            set
-            {
-                _detail = value;
-                RaisePropertyChanged("Detail");
-                RaisePropertyChanged("ProdDesc");
-            }
-        }
-        public string ProdDesc
-        {
-            get
-            {
-                string RetVal = "";
-                if (!String.IsNullOrEmpty(_productname))
-                    RetVal = _productname.Trim() + (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
-                return RetVal;
-            }
-        }
-
-        public string BarCode
-        {
-            get { return _barcode; }
-            set { _barcode = value; RaisePropertyChanged("BarCode"); }
-        }
-        #endregion
-
-        #region Lote
-        public bool AddNewBatch;
-        private int _batchid;
-        private string _batch = "";
-        private DateTime _vtodate;
-        private string _expdate = "";
-        public int BatchID
-        {
-            get { return _batchid; }
-            set
-            {
-                _batchid = value;
-                RaisePropertyChanged("BatchID");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public string Batch
-        {
-            get { return _batch; }
-            set
-            {
-                _batch = value;
-                RaisePropertyChanged("Batch");
-                RaisePropertyChanged("BatchLength");
-                RaisePropertyChanged("LabelGS1");
-            }
-        }
-        public int BatchLength
-        {
-            get
-            {
-                int RetVal = 0;
-                if (!String.IsNullOrEmpty(_batch))
-                {
-                    RetVal = _batch.Length;
-                }
-                return RetVal;
-            }
-        }
-        public DateTime VtoDate
-        {
-            get { return _vtodate; }
-            set
-            {
-                _vtodate = value;
-                RaisePropertyChanged("VtoDate");
-                RaisePropertyChanged("ExpDate");
-            }
-        }
-        public string ExpDate
-        {
-            get
-            {
-                if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
-                {
-                    _expdate = Edl256.Helper.DateToYYMM(_vtodate);
-                }
-                return _expdate;
-            }
-            set
-            {
-                _expdate = value;
-                RaisePropertyChanged("ExpDate");
-            }
-        }
-        #endregion
-
-        #region Serie
-        private int _serialid;
-        private string _tracecode;
-        private string _labelcode;
-        private int _serielength;
-        private int _unititem;
-        public int SerialID
-        {
-            get { return _serialid; }
-            set
-            {
-                _serialid = value;
-                RaisePropertyChanged("SerialID");
-                RaisePropertyChanged("Label");
-                RaisePropertyChanged("LabelGS1");
-                RaisePropertyChanged("TraceGS1");
-                RaisePropertyChanged("FlagLabel");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public int SerieLength
-        {
-            get { return _serielength; }
-            set
-            {
-                _serielength = value;
-                RaisePropertyChanged("SerieLength");
-                RaisePropertyChanged("LabelGS1");
-            }
-        }
-        public int UnitItem
-        {
-            get { return _unititem; }
-            set { _unititem = value; RaisePropertyChanged("UnitItem"); }
-        }
-        public string TraceCode
-        {
-            get { return _tracecode; }
-            set
-            {
-                _tracecode = value;
-                RaisePropertyChanged("TraceCode");
-                RaisePropertyChanged("TraceGS1");
-            }
-        }
-        public string LabelCode
-        {
-            get { return _labelcode; }
-            set
-            {
-                _labelcode = value;
-                RaisePropertyChanged("LabelCode");
-                RaisePropertyChanged("Label");
-            }
-        }
-
-        public string Label
-        {
-            get
-            {
-                string RetVal = "";
-                if (PackID != 0)
-                    RetVal = _labelpack;
-                else
-                {
-                    if (SerialID != 0)
-                        RetVal = _labelcode;
-                    else
-                        RetVal = BarCode;
-                }
-                return RetVal;
-            }
-        }
-
-        public string TraceGS1
-        {
-            get
-            {
-                string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
-                else
-                {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_tracecode);
-                    else
-                        RetVal = BarCode;
-                }
-                return RetVal;
-            }
-        }
-        public string LabelGS1
-        {
-            get
-            {
-                string RetVal = "";
-                if (PackID != 0)
-                    RetVal = Edl256.Helper.GS1Code(_labelpack);
-                else
-                {
-                    if (SerialID != 0)
-                        RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
-                    else
-                        RetVal = BarCode;
-                }
-                return RetVal;
-            }
-        }
-
-        public int FlagLabel
-        {
-            get
-            {
-                int RetVal = 0;
-                if (PackID != 0)
-                    RetVal = 3;
-                else
-                {
-                    if (SerialID != 0)
-                        RetVal = 2;
-                    else
-                        RetVal = BarCode != "" ? 1 : 0;
-                }
-                return RetVal;
-            }
-        }
-        #endregion
-
-        #region Pack
-        private int _packid;
-        private string _labelpack;
-        public int PackID
-        {
-            get { return _packid; }
-            set
-            {
-                _packid = value;
-                RaisePropertyChanged("PackID");
-                RaisePropertyChanged("Label");
-                RaisePropertyChanged("LabelGS1");
-                RaisePropertyChanged("TraceGS1");
-                RaisePropertyChanged("FlagLabel");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
-        public string LabelPack
-        {
-            get { return _labelpack; }
-            set
-            {
-                _labelpack = value;
-                RaisePropertyChanged("LabelPack");
-                RaisePropertyChanged("Label");
-                RaisePropertyChanged("TraceGS1");
-            }
-        }
-        #endregion
 
         #region Validation Unique
         public override string UniqueID
@@ -1187,16 +913,7 @@ namespace EdlDRO.Ventas
                             DocID++;
                             GetRemito(Remito, item, DocID);
                         }
-                        //foreach (dgProdOrder itep in dzProdOrders.Where(x=>x.OrderID==item.DocID))
-                        //{
-                        //    Remito.Detail.Add(new dgDispatchNoteDetail()
-                        //    {
-                        //        ProductID = itep.ProductID,
-                        //        BatchID=itep.ba
-                        //        Detail=item.Detail,
-
-                        //    });
-                        //}
+                        GetRemitoDetail(Remito, item, DocID);
                     }
                     DispatchNotes.Add(Remito);
                 }
@@ -1207,11 +924,11 @@ namespace EdlDRO.Ventas
                         cmDocDispatchNote Remito = new cmDocDispatchNote();
                         DocID++;
                         GetRemito(Remito, item, DocID);
+                        GetRemitoDetail(Remito, item, DocID);
                         DispatchNotes.Add(Remito);
                     }
                 }
             }
-            int a = 1;
         }
         private void GetRemito(cmDocDispatchNote Remito, cmDocOrder item, int DocID)
         {
@@ -1243,6 +960,46 @@ namespace EdlDRO.Ventas
             Remito.PurchaseOrder = item.PurchaseOrder;
             Remito.Note = item.Note;
             Remito.Copies = item.RemCopies;
+        }
+        private void GetRemitoDetail(cmDocDispatchNote Remito, cmDocOrder item, int DocID)
+        {
+            foreach (enProdOrder itep in ProdOrders.Where(x => x.OrdID == item.DocID))
+            {
+                Remito.Detail.Add(new dgDispatchNoteDetail()
+                {
+                    OrdID = itep.OrdID,
+                    DesTyp = "",
+                    DesID = 0,
+                    Item = 0,
+                    PackID = itep.PackID,
+                    ProductID = itep.ProductID,
+                    BatchID = itep.BatchID,
+                    SerialID = itep.SerialID,
+                    WarehID = itep.WarehID,
+                    UnitPrice = 0,
+                    Disc1 = 0,
+                    Disc2 = 0,
+                    DecPrice = 0,
+                    FixPrice = false,
+                    UnitPCost = 0,
+                    AverageCost = 0,
+                    Quantity = itep.Quantity,
+                    SNTInf = false,
+                    Note = "",
+                    ProductName = itep.ProductName,
+                    Detail = itep.Detail,
+                    BarCode = itep.BarCode,
+                    Troquel = "",
+                    Certificate="",
+                    CTempID=0,
+                    LaboratoryName = itep.LaboratoryName,
+                    Batch = itep.Batch,
+                    VtoDate = itep.VtoDate,
+                    TraceCode = itep.TraceCode,
+                    SerieLength = itep.SerieLength,
+                    UnitItem = itep.UnitItem
+                });
+            }
         }
         #endregion
 
@@ -1394,26 +1151,41 @@ namespace EdlDRO.Ventas
                                 bool IsFound = false;
                                 foreach (enProdOrder item in ProdOrders)
                                 {
-                                    if(item.OrdID== dyProdOrders[j].OrderID & 
-                                        item.ProductID==Products[i].ProductID & 
-                                        item.BatchID==Products[i].BatchID & 
-                                        item.WarehID==Products[i].WarehID &
-                                        item.SerialID==Products[i].SerialID)
+                                    if (item.OrdID == dyProdOrders[j].OrderID &
+                                        item.ProductID == Products[i].ProductID &
+                                        item.BatchID == Products[i].BatchID &
+                                        item.WarehID == Products[i].WarehID &
+                                        item.SerialID == Products[i].SerialID)
                                     {
                                         item.Quantity += QtyDes;
                                         IsFound = true;
                                         break;
                                     }
                                 }
-                                if(!IsFound)
+                                if (!IsFound)
                                 {
-                                    ProdOrders.Add(new enProdOrder() { 
-                                        OrdID= dyProdOrders[j].OrderID,
-                                        WarehID= Products[i].WarehID,
+                                    ProdOrders.Add(new enProdOrder()
+                                    {
+                                        OrdID = dyProdOrders[j].OrderID,
+                                        PackID = Products[i].PackID,
+                                        LabelPack = Products[i].LabelPack,
+                                        WarehID = Products[i].WarehID,
                                         ProductID = Products[i].ProductID,
-                                        BatchID= Products[i].BatchID,
-                                        SerialID= Products[i].SerialID,
-                                        Quantity=QtyDes
+                                        BatchID = Products[i].BatchID,
+                                        SerialID = Products[i].SerialID,
+                                        Quantity = QtyDes,
+                                        ProductName = Products[i].ProductName,
+                                        Detail = Products[i].Detail,
+                                        LaboratoryName= Products[i].LaboratoryName,
+                                        BarCode = Products[i].BarCode,
+                                        Certificate= Products[i].Certificate,
+                                        CTempID = Products[i].CTempID,
+                                        Batch = Products[i].Batch,
+                                        VtoDate = Products[i].VtoDate,
+                                        TraceCode = Products[i].TraceCode,
+                                        LabelCode = Products[i].LabelCode,
+                                        SerieLength = Products[i].SerieLength,
+                                        UnitItem = Products[i].UnitItem
                                     });
                                 }
 

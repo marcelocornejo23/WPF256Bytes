@@ -11,11 +11,12 @@ As
 		AgentCuit=g.cuit,AgentGln=g.Gln,AgentAddressNote=g.AddressNote,
 		a.Priority,a.ColdType,a.ShipTypeID,a.CarrierID,CarrierName=ISNULL(h.Name,''),
 		a.DeliveryPayment,a.PrepType,a.PreDate,a.PreUser,b.DocID,
-		b.Fragile,b.NotDispatch,b.LargeVolumes,
-		c.ProductID,QtyOrd=c.Quantity,c.ExpDate,d.DecPrice,
+		b.Fragile,b.NotDispatch,b.LargeVolumes,b.DesTyp,b.DesID,
+		c.ProductID,QtyOrd=c.Quantity,c.ExpDate,d.DecPrice,b.FixPrice,
 		ProductName=i.Name,Detail=i.Detail,i.Serialized,
-		d.UnitPrice,d.Disc1,d.Disc2,
-		CTempName=ISNULL(k.Name,''),i.CTempNote
+		d.UnitPrice,d.Disc1,d.Disc2,i.HTypeID,i.CTypeID,i.Certificate,
+		CTempName=ISNULL(k.Name,''),i.CTempNote,i.CTempID,
+		LaboratoryName=isnull(n.Name,''),DrugName=isnull(o.Name,'')
 	From [sal].[WorkOrders] a
 	Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
 	Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
@@ -31,6 +32,8 @@ As
 	Left Outer Join [sal].[FacTypesEnt] l On a.CustomerID=l.EntityID
 		and a.FacTypeID=l.FacTypeID and a.FacItemID=l.FacItemID
 	Left Outer Join [sal].[FacDocuments] m On l.FacDocID=m.FacDocID
+	Left Outer Join [alf].[Laboratories] n On i.LaboratoryID=n.LaboratoryID
+	Left Outer Join [alf].[Drugs] o On i.DrugID=o.DrugID
 	Where a.UpdUser=''
 GO
 
@@ -153,12 +156,3 @@ Begin
 End
 Return @Flag
 GO
-
-
-
-
-
-
-
-
-
