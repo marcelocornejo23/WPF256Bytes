@@ -1,27 +1,18 @@
-﻿namespace FacEClip.Report
+﻿namespace AppDRO.Reports.Deudores
 {
 }
 
 namespace FacEClip.Report
 {
-}
 
-namespace FacEClip.Report
-{
-}
 
-namespace FacEClip.Report
-{
+    public partial class dsComFactura
+    {
+    }
 }
-
-namespace FacEClip.Report
-{
-}
-
-namespace FacEClip.Report
-{
-}
-
-namespace FacEClip.Report
-{
+namespace AppDRO.Reports.Deudores {
+    
+    
+    public partial class dsComFactura {
+    }
 }
