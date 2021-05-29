@@ -307,6 +307,26 @@ namespace EdlDRO.Ventas
             }
         }
         #endregion
+
+        #region Varios
+        public string DesTyp;
+        public int DesID;
+        public int Item;
+        public string ProductName;
+        public string Detail;
+        public string Certificate;
+        public decimal UnitPrice;
+        public decimal Disc1;
+        public decimal Disc2;
+        public decimal UnitPCost;
+        public decimal AverageCost;
+        public int DecPrice;
+        public bool FixPrice;
+        public int CTempID;
+        public string LaboratoryName;
+        public string DrugName;
+        public string Note;
+        #endregion
     }
     #endregion
 
@@ -1006,11 +1026,7 @@ namespace EdlDRO.Ventas
                     DesTyp = itep.DesTyp,
                     DesID = itep.DesID,
                     Item = itep.Item,
-                    PackID = itep.PackID,
                     ProductID = itep.ProductID,
-                    BatchID = itep.BatchID,
-                    SerialID = itep.SerialID,
-                    WarehID = itep.WarehID,
                     UnitPrice = itep.UnitPrice,
                     Disc1 = itep.Disc1,
                     Disc2 = itep.Disc2,
@@ -1018,19 +1034,24 @@ namespace EdlDRO.Ventas
                     FixPrice = itep.FixPrice,
                     UnitPCost = itep.UnitPCost,
                     AverageCost = itep.AverageCost,
-                    Quantity = itep.Quantity,
-                    SNTInf = itep.SNTInf,
                     Note = itep.Note,
                     ProductName = itep.ProductName,
                     Detail = itep.Detail,
-                    BarCode = itep.BarCode,
-                    Troquel = itep.Troquel,
                     Certificate = itep.Certificate,
                     CTempID = itep.CTempID,
                     LaboratoryName = itep.LaboratoryName,
                     DrugName = itep.DrugName,
+
+                    PackID = itep.PackID,
+                    BatchID = itep.BatchID,
+                    SerialID = itep.SerialID,
+                    WarehID = itep.WarehID,
                     Batch = itep.Batch,
                     VtoDate = itep.VtoDate,
+                    BarCode = itep.BarCode,
+                    Troquel = itep.Troquel,
+                    Quantity = itep.Quantity,
+                    SNTInf = itep.SNTInf,
                     TraceCode = itep.TraceCode,
                     SerieLength = itep.SerieLength,
                     UnitItem = itep.UnitItem
@@ -1203,6 +1224,7 @@ namespace EdlDRO.Ventas
                                     ProdOrders.Add(new enProdOrder()
                                     {
                                         OrdID = dyProdOrders[j].OrderID,
+
                                         PackID = Products[i].PackID,
                                         LabelPack = Products[i].LabelPack,
                                         WarehID = Products[i].WarehID,
@@ -1355,11 +1377,27 @@ namespace EdlDRO.Ventas
                             .Select(y => new dgProdOrder
                             {
                                 OrderID = y.First().DocID,
+                                DesTyp= y.First().DesTyp,
+                                DesID= y.First().DesID,
+                                Item= y.First().Item,
                                 ProductID = y.First().ProductID,
+                                ProductName = y.First().ProductName,
+                                Detail = y.First().Detail,
                                 ProdDesc = y.First().ProdDesc,
+                                Certificate= y.First().Certificate,
                                 ExpDate = y.First().ExpDate,
                                 CTempLet = y.First().CTempLet,
                                 CTempNote = y.First().CTempNote,
+                                Note= y.First().Note,
+                                DecPrice= y.First().DecPrice,
+                                FixPrice= y.First().FixPrice,
+                                UnitPrice= y.First().UnitPrice,
+                                Disc1= y.First().Disc1,
+                                Disc2= y.First().Disc2,
+                                UnitPCost= y.First().UnitPCost,
+                                AverageCost= y.First().AverageCost,
+                                LaboratoryName= y.First().LaboratoryName,
+                                DrugName= y.First().DrugName,
                                 QtyOrd = y.First().QtyOrd
                             }).ToList());
                     }
