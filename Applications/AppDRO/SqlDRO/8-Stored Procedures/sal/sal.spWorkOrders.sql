@@ -1,42 +1,124 @@
-﻿Create Or Alter View [sal].[vWorkOrdersPen]
+﻿Create Or Alter View [sal].[vWorkOrders]
 As
-	Select a.WorkID,a.FacTypeID,FacTypeName=isnull(e.Name,''),a.FacItemID,
-		m.NoteDoc,m.RemCopies,m.RemCopDif,m.InvCopies,m.InvCopDif,m.DocTypeID,
-		a.InvTypeID,InvTypeName=ISNULL(j.Name,''),b.StockID,
-		a.CustomerID,CustomerName=f.name,CityName=f.CityName,Address=f.addressstreet,
-			PostalCode=f.postalcode,Cuit=f.cuit,IvaName=f.ivaname,
-		a.AgentID,AgentName=g.name,AgentCityID=g.CityID,
-		AgentCityName=g.CityName,AgentProvCode=g.ProvCode,
-		AgentAddress=g.addressstreet,AgentPostalCode=g.postalcode,
-		AgentCuit=g.cuit,AgentGln=g.Gln,AgentAddressNote=g.AddressNote,
-		a.Priority,a.ColdType,a.ShipTypeID,a.CarrierID,CarrierName=ISNULL(h.Name,''),
-		a.DeliveryPayment,a.PrepType,a.PreDate,a.PreUser,b.DocID,
-		b.Fragile,b.NotDispatch,b.LargeVolumes,b.DesTyp,b.DesID,
-		c.ProductID,QtyOrd=c.Quantity,c.ExpDate,d.DecPrice,b.FixPrice,
-		ProductName=i.Name,Detail=i.Detail,i.Serialized,
-		d.UnitPrice,d.Disc1,d.Disc2,i.HTypeID,i.CTypeID,i.Certificate,
-		CTempName=ISNULL(k.Name,''),i.CTempNote,i.CTempID,
-		LaboratoryName=isnull(n.Name,''),DrugName=isnull(o.Name,'')
+Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
+	a.UpdUser,a.PreUser,a.PreDate,a.PrepType,
+	a.Priority,a.ColdType,a.ShipTypeID,
+	a.CustomerID,a.AgentID,a.CarrierID,
+	c.StockID,StockName=isnull(p.Name,''),
+	CustInvID=case when c.CustInvID>0 
+		then c.CustInvID else a.CustomerID end,
+	CustPayID=case when c.CustPayID>0
+		then c.CustPayID else a.CustomerID end,
+	c.DecPrice,c.FixPrice,c.TemplateID,
+	e.AccDeuID,e.AccAcrID,e.ConceptoID,
+	f.PayTypeID,f.DaysDue,f.PayMethID,f.DaysVal,
+	f.FDiscount,f.DiscountG,f.PListID,
+	f.Discount1,f.Discount2,f.Discount3,f.Discount4,
+	g.SPersonID,g.PerSale,g.PerPaid,
+	h.DocTypeID,h.NoteDoc,h.FinPrice,
+	h.RemCopies,h.RemCopDif,h.InvCopies,h.InvCopDif,
+	InvTypeName=isnull(b.Name,''),
+	FacTypeName=isnull(c.Name,''),
+	FacItemName=isnull(d.Description,''),
+	CustomerName=isnull(i.Name,''),
+	CustAddress=isnull(i.AddressStreet,''),
+	CustCityName=isnull(j.Name,''),
+	CustProvCode=isnull(j.ProvCode,''),
+	CustPostalCode=case when isnull(i.PostalCode,'')<>'' 
+		then i.PostalCode else isnull(j.PostalCode,'') end,
+	CustCuit=isnull(i.Cuit,''),
+	CustIvaName=isnull(k.Name,''),
+	AgentName=isnull(l.name,''),
+	AgentAddress=isnull(l.AddressStreet,''),
+	AgentAddressNote=isnull(l.AddressNote,''),
+	AgentCityID=isnull(l.CityID,0),
+	AgentProvCode=isnull(l.ProvCode,''),
+	AgentCityName=isnull(l.CityName,''),
+	AgentPostalCode=isnull(l.PostalCode,''),
+	AgentCuit=isnull(l.cuit,''),
+	AgentGln=isnull(l.Gln,''),
+	CarrierName=isnull(m.Name,''),
+	PayTypeName=isnull(n.Name,''),
+	PayMethName=isnull(o.Name,'')
 	From [sal].[WorkOrders] a
-	Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
-	Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
-	Left Outer Join [sal].[OrdersDetail] d On b.DocID=d.DocID
-		and c.ProductID=d.ProductID 
-	Left Outer Join [sal].[FacTypes] e On a.FacTypeID=e.FacTypeID
-	Left Outer Join [sal].[vCustomers] f On a.CustomerID=f.Customerid
-	Left Outer Join [snt].[vAgents] g On a.AgentID=g.AgentID
-	Left Outer Join [log].[Carriers] h On a.CarrierID=h.CarrierID
-	Left Outer Join [pro].[Products] i On c.ProductID=i.ProductID
-	Left Outer Join [sal].[InvTypes] j On a.InvTypeID=j.InvTypeID
-	Left Outer Join [pro].[ConservationTemps] k On i.CTempID=k.CTempID
-	Left Outer Join [sal].[FacTypesEnt] l On a.CustomerID=l.EntityID
-		and a.FacTypeID=l.FacTypeID and a.FacItemID=l.FacItemID
-	Left Outer Join [sal].[FacDocuments] m On l.FacDocID=m.FacDocID
-	Left Outer Join [alf].[Laboratories] n On i.LaboratoryID=n.LaboratoryID
-	Left Outer Join [alf].[Drugs] o On i.DrugID=o.DrugID
-	Where a.UpdUser=''
+	Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
+	Left Outer Join [sal].[FacTypes] c On a.FacTypeID=c.FacTypeID
+	Left Outer Join [sal].[FacTypesEnt] d On a.CustomerID=d.EntityID
+		and a.FacTypeID=d.FacTypeID and a.FacItemID=d.FacItemID
+	Left Outer Join [sal].[FacAccounting] e On d.FacAccID=e.FacAccID
+	Left Outer Join [sal].[FacCommercials] f On d.FacComID=f.FacComID
+	Left Outer Join [sal].[FacCommissions] g On d.FacSalID=g.FacSalID
+	Left Outer Join [sal].[FacDocuments] h On d.FacDocID=h.FacDocID
+	Left Outer Join [sal].[Customers] i On a.CustomerID=i.CustomerID
+	Left Outer Join [gen].[vCities] j On i.CityID=j.CityID
+	Left Outer Join [acc].[Iva] k On i.IvaID=k.IvaID
+	Left Outer Join [snt].[vAgents] l On a.AgentID=l.AgentID
+	Left Outer Join [log].[Carriers] m On a.CarrierID=m.CarrierID
+	Left Outer Join [acc].[PaymentTypes] n On f.PayTypeID=n.PayTypeID
+	Left Outer Join [acc].[PaymentMethods] o On f.PayMethID=o.PayMethID
+	Left Outer Join [sto].[Stocks] p On c.StockID=p.StockID
 GO
 
+Create Or Alter View [sal].[vWorkOrdersPen]
+As
+	Select a.WorkID,a.InvTypeID,a.InvTypeName,
+		a.FacTypeID,a.FacTypeName,
+		a.FacItemID,a.FacItemName,
+		a.StockID,a.StockName,a.CustInvID,a.CustPayID,
+		a.DecPrice,a.FixPrice,a.TemplateID,
+		a.PreUser,a.PreDate,a.PrepType,
+		a.Priority,a.ColdType,a.ShipTypeID,
+		a.CustomerID,a.CustomerName,a.CustAddress,a.CustCityName,
+		a.CustPostalCode,a.CustProvCode,a.CustCuit,a.CustIvaName,
+		a.AgentID,a.AgentName,a.AgentAddress,a.AgentAddressNote,
+		a.AgentCityID,a.AgentCityName,a.AgentProvCode,
+		a.AgentPostalCode,a.AgentGln,a.AgentCuit,
+		a.CarrierID,a.CarrierName,
+		a.AccDeuID,a.AccAcrID,a.ConceptoID,
+		a.PayTypeID,a.PayTypeName,a.DaysDue,
+		a.PayMethID,a.PayMethName,a.DaysVal,
+		a.DiscountG,a.FDiscount,
+		a.SPersonID,a.PerSale,a.PerPaid,
+		a.DocTypeID,a.NoteDoc,a.FinPrice,
+		a.RemCopies,a.RemCopDif,a.InvCopies,a.InvCopDif,
+		b.DocID,b.DesTyp,b.DesID,b.PurchaseOrder,b.ShipNote,
+		b.DeliveryPayment,b.Fragile,b.LargeVolumes,
+		c.ProductID,c.ExpDate,c.Quantity,e.Serialized,
+		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
+		e.CTempID,e.CTempNote,e.HTypeID,e.CTypeID,e.Certificate,
+		LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
+		CTempName=isnull(i.Name,''),
+		--fixprice=3 fija el precio en el pedido
+		--htypeid=1 etico, 2 hospitalario 3 institucional
+		UnitPrice=case when a.FixPrice=3 then d.UnitPrice 
+			when isnull(x.PTope,0)>0 and x.PTope<e.PPrice then x.PTope
+			when isnull(y.PTope,0)>0 and y.PTope<e.PPrice then y.PTope
+			else e.PPrice end,
+		Disc1=case when a.FixPrice=3 then d.Disc1
+			when isnull(x.Disc1,0)>0 then x.Disc1
+			when isnull(y.Disc1,0)>0 then y.Disc1
+			else case when e.HTypeID=2 
+			then a.Discount3 else a.Discount1 end end,
+		Disc2=case when a.FixPrice=3 then d.Disc2
+			when isnull(x.Disc2,0)>0 then x.Disc2
+			when isnull(y.Disc2,0)>0 then y.Disc2
+			else case when e.HTypeID=2 
+			then a.Discount4 else a.Discount2 end end
+		From [sal].[vWorkOrders] a
+		Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
+		Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
+		Left Outer Join [sal].[OrdersDetail] d On b.DocID=d.DocID
+			and c.ProductID=d.ProductID 
+		Left Outer Join [pro].[Products] e On c.ProductID=e.ProductID
+		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID
+		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
+		Left Outer Join [pro].[ConservationTemps] i On e.CTempID=i.CTempID
+		Left Outer Join [sal].[ProductsPricesEsp] x On a.InvTypeID=X.InvTypeID
+			and a.CustomerID=x.CustomerID and c.ProductID=x.ProductID
+		Left Outer Join [sal].[ProductsPricesLis] y On a.PListID=y.PListID
+			and c.ProductID=y.ProductID
+		Where a.UpdUser=''
+GO
 
 Create Or Alter Procedure [sal].[uspGetWorkOrders] 
 (

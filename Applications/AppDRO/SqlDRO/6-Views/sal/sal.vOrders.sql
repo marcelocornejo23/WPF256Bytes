@@ -8,7 +8,7 @@ As
 		a.paytypeid,a.DaysDue,a.paymethid,a.daysval,
 		a.fixprice,a.DecPrice,a.fdiscount,a.discountg,
 		a.fragile,a.highvalue,a.deliverypayment,
-		a.Priority,a.notdispatch,
+		a.Priority,a.notdispatch,a.shipnote,
 		a.coldtype,a.largevolumes,a.fixcarrier,
 		a.preptype,a.prepman,a.pordman,
 		a.reservar,a.facturar,a.resid,a.workid,

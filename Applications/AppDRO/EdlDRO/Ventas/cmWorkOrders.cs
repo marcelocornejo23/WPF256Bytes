@@ -499,8 +499,10 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region rgWorkOrder
-    public class rgWorkOrder : EdlDRO.cmDocsStock
+    public class rgWorkOrder : Edl256.cmBaseINPC
     {
+        public string DocTyp = "FV";
+
         #region WorkID
         private int _workid;
         public int WorkID
@@ -525,17 +527,17 @@ namespace EdlDRO.Ventas
 
         #region Fields
         private int _invtypeid;
-        private int _factypeid;
         private int _doctypeid;
+        private int _stockid;
         private int _customerid;
         private int _agentid;
-        private int _pretype;
         private int _priority;
         private int _coldtype;
         private int _shiptypeid;
         private bool _deliverypayment;
         private int _carrierid;
         private int _packid;
+        private int _preptype;
         private string _preuser;
         private DateTime _predate;
         private string _notedoc;
@@ -554,11 +556,6 @@ namespace EdlDRO.Ventas
             get { return _invtypeid; }
             set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
         }
-        public int FacTypeID
-        {
-            get { return _factypeid; }
-            set { _factypeid = value; RaisePropertyChanged("FacTypeID"); }
-        }
         public int CustomerID
         {
             get { return _customerid; }
@@ -569,15 +566,21 @@ namespace EdlDRO.Ventas
             get { return _agentid; }
             set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public string StockName;
         public int Priority
         {
             get { return _priority; }
             set { _priority = value; RaisePropertyChanged("Priority"); }
         }
-        public int PreType
+        public int PrepType
         {
-            get { return _pretype; }
-            set { _pretype = value; RaisePropertyChanged("PreType"); }
+            get { return _preptype; }
+            set { _preptype = value; RaisePropertyChanged("PrepType"); }
         }
         public int ColdType
         {
@@ -732,15 +735,13 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Varios
-        public string InvTypeName;
-        public string FacTypeName;
         public string CustomerName;
-        public string CityName;
-        public string Address;
-        public string ProvCode;
-        public string PostalCode;
-        public string Cuit;
-        public string IvaName;
+        public string CustAddress;
+        public string CustCityName;
+        public string CustProvCode;
+        public string CustPostalCode;
+        public string CustCuit;
+        public string CustIvaName;
         public string AgentName;
         public int AgentCityID;
         public string AgentCityName;
@@ -753,6 +754,7 @@ namespace EdlDRO.Ventas
         public string CarrierName;
         public int CarrierZoneID;
         public string CarrierZoneName;
+        public string ShipNote;
         #endregion
     }
     #endregion
@@ -760,6 +762,34 @@ namespace EdlDRO.Ventas
     #region cmWorkOrder
     public class cmWorkOrder : rgWorkOrder
     {
+        #region Varios
+        public string InvTypeName;
+        public int FacTypeID;
+        public string FacTypeName;
+        public int FacItemID;
+        public string FacItemName;
+        public int CustInvID;
+        public int CustPayID;
+        public int DecPrice;
+        public int FixPrice;
+        public int TemplateID;
+        public string AccDeuID;
+        public string AccAcrID;
+        public int ConceptoID;
+        public int PayTypeID;
+        public string PayTypeName;
+        public int DaysDue;
+        public int PayMethID;
+        public string PayMethName;
+        public int DaysVal;
+        public decimal DiscountG;
+        public bool FDiscount;
+        public int SPersonID;
+        public decimal PerSale;
+        public decimal PerPaid;
+        public bool FinPrice;
+        #endregion
+
         #region Orders
         public Edl256.FullObservableCollection<cmDocOrder> Orders = new Edl256.FullObservableCollection<cmDocOrder>();
         public cmWorkOrder()
@@ -879,11 +909,11 @@ namespace EdlDRO.Ventas
                     QtyOrd = y.First().SumQtyOrd
                 }).ToList().OrderBy(x => x.WorkID == WorkOrders[0].WorkID ? 0 : 1).ThenBy(x => x.WorkID));
                 CustomerName = WorkOrders[0].CustomerName;
-                Address = WorkOrders[0].Address;
-                CityName = WorkOrders[0].CityName;
-                PostalCode = WorkOrders[0].PostalCode;
-                Cuit = WorkOrders[0].Cuit;
-                IvaName = WorkOrders[0].IvaName;
+                CustAddress = WorkOrders[0].CustAddress;
+                CustCityName = WorkOrders[0].CustCityName;
+                CustPostalCode = WorkOrders[0].CustPostalCode;
+                CustCuit = WorkOrders[0].CustCuit;
+                CustIvaName = WorkOrders[0].CustIvaName;
                 AgentName = WorkOrders[0].AgentName;
                 AgentAddress = WorkOrders[0].AgentAddress;
                 AgentCityName = WorkOrders[0].AgentCityName;
@@ -911,7 +941,7 @@ namespace EdlDRO.Ventas
                         if (DocID == 0)
                         {
                             DocID++;
-                            GetRemito(Remito, item, DocID);
+                            GetRemito(Remito, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID);
                         }
                         GetRemitoDetail(Remito, item, DocID);
                     }
@@ -923,25 +953,30 @@ namespace EdlDRO.Ventas
                     {
                         cmDocDispatchNote Remito = new cmDocDispatchNote();
                         DocID++;
-                        GetRemito(Remito, item, DocID);
+                        GetRemito(Remito, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID);
                         GetRemitoDetail(Remito, item, DocID);
                         DispatchNotes.Add(Remito);
                     }
                 }
             }
         }
-        private void GetRemito(cmDocDispatchNote Remito, cmDocOrder item, int DocID)
+        private void GetRemito(cmDocDispatchNote Remito, cmWorkOrder work, cmDocOrder item, int DocID)
         {
-            Remito.InvTypeID = item.InvTypeID;
-            Remito.FacTypeID = item.FacTypeID;
-            Remito.FacItemID = item.FacItemID;
-            Remito.DocTypeID = item.DocTypeID;
             Remito.DocID = DocID;
             Remito.DocTyp = "RV";
             Remito.DocLet = "R";
             Remito.DocPto = RemPto;
             Remito.DocDate = DateTime.Now;
-            Remito.CustomerID = item.CustomerID;
+            Remito.WorkID = work.WorkID;
+            Remito.CustomerID = work.CustomerID;
+            Remito.AgentID = work.AgentID;
+            Remito.CarrierID = work.CarrierID;
+            Remito.InvTypeID = work.InvTypeID;
+            Remito.FacTypeID = work.FacTypeID;
+            Remito.FacItemID = work.FacItemID;
+            Remito.StockID = work.StockID;
+            Remito.DocTypeID = work.DocTypeID;
+
             Remito.CustInvID = item.CustInvID;
             Remito.CustPayID = item.CustPayID;
             Remito.SPersonID = item.SPersonID;
@@ -953,9 +988,6 @@ namespace EdlDRO.Ventas
             Remito.DiscountG = item.DiscountG;
             Remito.FixPrice = item.FixPrice;
             Remito.DecPrice = item.DecPrice;
-            Remito.WorkID = item.WorkID;
-            Remito.StockID = item.StockID;
-            Remito.AgentID = item.AgentID;
             Remito.TemplateID = item.TemplateID;
             Remito.PurchaseOrder = item.PurchaseOrder;
             Remito.Note = item.Note;
@@ -1105,7 +1137,7 @@ namespace EdlDRO.Ventas
 
             Package.Priority = Priority;
             Package.ColdType = ColdType;
-            Package.Note = Note;
+            Package.Note = ShipNote;
 
             Package.AgentID = AgentID;
             Package.AgentName = AgentName;
@@ -1314,13 +1346,16 @@ namespace EdlDRO.Ventas
                 {
                     for (int j = 0; j < WorkOrders[i].Orders.Count; j++)
                     {
-                        dyProdOrders.AddRange(WorkOrders[i].Orders[j].Detail.GroupBy(x => new { x.DocID, x.ProductID, x.ProdDesc, x.ExpDate, x.QtyOrd })
+                        dyProdOrders.AddRange(WorkOrders[i].Orders[j].Detail.
+                            GroupBy(x => new { x.DocID, x.ProductID, x.ProdDesc, x.ExpDate, x.CTempLet, x.CTempNote, x.QtyOrd })
                             .Select(y => new dgProdOrder
                             {
                                 OrderID = y.First().DocID,
                                 ProductID = y.First().ProductID,
                                 ProdDesc = y.First().ProdDesc,
                                 ExpDate = y.First().ExpDate,
+                                CTempLet = y.First().CTempLet,
+                                CTempNote = y.First().CTempNote,
                                 QtyOrd = y.First().QtyOrd
                             }).ToList());
                     }

@@ -65,6 +65,7 @@ namespace BrlDRO.Ventas
                     oEntity.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                     oEntity.SisCauseID = Bdl256.fnHelper.ConvertToInt32(dr["SisCauseID"]);
                     oEntity.FileName = dr["FileName"].ToString().Trim();
+                    oEntity.ShipNote = dr["ShipNote"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     if (oEntity.StdID.Length == 0) oEntity.StdID = " ";

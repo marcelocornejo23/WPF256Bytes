@@ -24,6 +24,7 @@ CREATE TABLE [sal].[ProductsPricesEsp](
 	[ProductID] [int] NOT NULL,
 	[Disc1] [gen].[Disc1] NOT NULL,
 	[Disc2] [gen].[Disc2] NOT NULL,
+	[PTope] [money] NOT NULL Default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,

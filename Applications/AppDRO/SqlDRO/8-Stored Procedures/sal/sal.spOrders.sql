@@ -201,7 +201,7 @@ Begin
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
 					Fragile,HighValue,DeliveryPayment,Priority,
-					Reservar,Facturar,SisCauseID,
+					Reservar,Facturar,SisCauseID,ShipNote,
 					NotDispatch,ColdType,LargeVolumes,FixCarrier,
 					CarrierID,PrepType,PrepMan,Note,CreUser)
 				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
@@ -211,7 +211,7 @@ Begin
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
 					Fragile,HighValue,DeliveryPayment,Priority,
-					Reservar,Facturar,SisCauseID,
+					Reservar,Facturar,SisCauseID,ShipNote,
 					NotDispatch,ColdType,LargeVolumes,FixCarrier,
 					CarrierID,PrepType,PrepMan,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -222,7 +222,7 @@ Begin
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
 						Fragile bit,HighValue bit,DeliveryPayment bit,
-						Priority tinyint,NotDispatch bit,
+						Priority tinyint,NotDispatch bit,ShipNote varchar(250),
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
 						SisCauseID int,FileName varchar(50),Note varchar(250))		
@@ -298,7 +298,7 @@ Begin
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
 					FDiscount=x.FDiscount,DiscountG=x.DiscountG,
 					Fragile=x.Fragile,HighValue=x.HighValue,DeliveryPayment=x.DeliveryPayment,
-					Reservar=x.Reservar,Facturar=x.Facturar,
+					Reservar=x.Reservar,Facturar=x.Facturar,ShipNote=x.ShipNote,
 					Priority=x.Priority,NotDispatch=x.NotDispatch,ColdType=x.ColdType,
 					LargeVolumes=x.LargeVolumes,FixCarrier=x.FixCarrier,CarrierID=x.CarrierID,
 					PrepType=x.PrepType,PrepMan=x.PrepMan,POrdMan=x.POrdMan,
@@ -313,7 +313,7 @@ Begin
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
 						Fragile bit,HighValue bit,DeliveryPayment bit,
-						Priority tinyint,NotDispatch bit,
+						Priority tinyint,NotDispatch bit,ShipNote varchar(250),
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
 						SisCauseID int,FileName varchar(50),Note varchar(250),StdID char(1))  x

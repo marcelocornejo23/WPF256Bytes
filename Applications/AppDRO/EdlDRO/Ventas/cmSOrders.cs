@@ -35,6 +35,7 @@ namespace EdlDRO.Ventas
         private DateTime _shipdate;
         private int _siscauseid;
         private string _filename;
+        private string _shipnote = "";
         #endregion
 
         #region Properties
@@ -152,6 +153,11 @@ namespace EdlDRO.Ventas
         {
             get { return _filename; }
             set { _filename = value; RaisePropertyChanged("FileName"); }
+        }
+        public string ShipNote
+        {
+            get { return _shipnote; }
+            set { _shipnote = value; RaisePropertyChanged("ShipNote"); }
         }
         #endregion
 

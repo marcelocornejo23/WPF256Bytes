@@ -188,8 +188,7 @@ namespace AppDRO
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 try
                 {
-                    oBrl.GetWorkOrders(objReg, objReg.WorkID,
-                        objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetWorkOrders(objReg, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ORDENES PENDIENTES DE FACTURACION");

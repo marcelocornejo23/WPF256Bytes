@@ -73,6 +73,7 @@ CREATE TABLE [sal].[Orders](
 	[LargeVolumes] [bit] NOT NULL DEFAULT(0),
 	[FixCarrier] [bit] NOT NULL DEFAULT(0),
 	[CarrierID] [log].[CarrierID] NOT NULL,
+	[ShipNote] [gen].[Note],
 	[PrepType] [gen].[PrepType] NOT NULL,
 	[PrepMan] [bit] NOT NULL DEFAULT(0),
 	[POrdMan] [bit] NOT NULL DEFAULT(0),
