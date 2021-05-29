@@ -315,6 +315,10 @@ namespace EdlDRO.Ventas
     {
         public int OrdID;
         public int Quantity;
+        public string DesTyp;
+        public int DesID;
+        public bool FixPrice;
+        public string Note;
 
         #region Validation Unique
         public override string UniqueID
@@ -999,9 +1003,9 @@ namespace EdlDRO.Ventas
                 Remito.Detail.Add(new dgDispatchNoteDetail()
                 {
                     OrdID = itep.OrdID,
-                    DesTyp = "",
-                    DesID = 0,
-                    Item = 0,
+                    DesTyp = itep.DesTyp,
+                    DesID = itep.DesID,
+                    Item = itep.Item,
                     PackID = itep.PackID,
                     ProductID = itep.ProductID,
                     BatchID = itep.BatchID,
@@ -1015,16 +1019,16 @@ namespace EdlDRO.Ventas
                     UnitPCost = itep.UnitPCost,
                     AverageCost = itep.AverageCost,
                     Quantity = itep.Quantity,
-                    SNTInf = false,
+                    SNTInf = itep.SNTInf,
                     Note = itep.Note,
                     ProductName = itep.ProductName,
                     Detail = itep.Detail,
                     BarCode = itep.BarCode,
                     Troquel = itep.Troquel,
-                    Certificate=itep.Certificate,
-                    CTempID=itep.CTempID,
+                    Certificate = itep.Certificate,
+                    CTempID = itep.CTempID,
                     LaboratoryName = itep.LaboratoryName,
-                    DrugName=itep.DrugName,
+                    DrugName = itep.DrugName,
                     Batch = itep.Batch,
                     VtoDate = itep.VtoDate,
                     TraceCode = itep.TraceCode,
@@ -1208,9 +1212,9 @@ namespace EdlDRO.Ventas
                                         Quantity = QtyDes,
                                         ProductName = Products[i].ProductName,
                                         Detail = Products[i].Detail,
-                                        LaboratoryName= Products[i].LaboratoryName,
+                                        LaboratoryName = Products[i].LaboratoryName,
                                         BarCode = Products[i].BarCode,
-                                        Certificate= Products[i].Certificate,
+                                        Certificate = Products[i].Certificate,
                                         CTempID = Products[i].CTempID,
                                         Batch = Products[i].Batch,
                                         VtoDate = Products[i].VtoDate,
