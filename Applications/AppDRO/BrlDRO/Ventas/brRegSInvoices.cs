@@ -113,6 +113,7 @@ namespace BrlDRO
                     oOrdDetail.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oOrdDetail.DesTyp = dr["DesTyp"].ToString().Trim();
                     oOrdDetail.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
+                    oOrdDetail.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oOrdDetail.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oOrdDetail.ProductName = dr["ProductName"].ToString().Trim();
                     oOrdDetail.Detail = dr["Detail"].ToString().Trim();
@@ -124,6 +125,9 @@ namespace BrlDRO
                     oOrdDetail.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                     int FixPrice= Bdl256.fnHelper.ConvertToInt32(dr["FixPrice"]);
                     oOrdDetail.FixPrice = FixPrice < 2 ? false : true;
+                    oOrdDetail.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
+                    oOrdDetail.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
+                    oOrdDetail.Note = dr["ItemNote"].ToString().Trim();
                     oOrdDetail.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oOrdDetail.CTempName = dr["CTempName"].ToString().Trim();
                     oOrdDetail.CTempNote = dr["CTempNote"].ToString().Trim();
@@ -133,6 +137,7 @@ namespace BrlDRO
                     oOrdDetail.Certificate = dr["Certificate"].ToString().Trim();
                     oOrdDetail.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oOrdDetail.DrugName = dr["DrugName"].ToString().Trim();
+                    oOrdDetail.Note = dr["ProdNote"].ToString().Trim();
                     oOrder.Detail.Add(oOrdDetail);
                 }
                 if (oWorkOrder.CustomerName != null)

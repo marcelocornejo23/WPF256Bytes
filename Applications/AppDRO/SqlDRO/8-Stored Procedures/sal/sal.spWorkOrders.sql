@@ -83,7 +83,8 @@ As
 		a.RemCopies,a.RemCopDif,a.InvCopies,a.InvCopDif,
 		b.DocID,b.DesTyp,b.DesID,b.PurchaseOrder,b.ShipNote,
 		b.DeliveryPayment,b.Fragile,b.LargeVolumes,
-		c.ProductID,c.ExpDate,c.Quantity,e.Serialized,
+		c.ProductID,c.ExpDate,c.Quantity,
+		ProdNote=d.Note,d.Item,e.Serialized,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		e.CTempID,e.CTempNote,e.HTypeID,e.CTypeID,e.Certificate,
 		LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
@@ -103,7 +104,11 @@ As
 			when isnull(x.Disc2,0)>0 then x.Disc2
 			when isnull(y.Disc2,0)>0 then y.Disc2
 			else case when e.HTypeID=2 
-			then a.Discount4 else a.Discount2 end end
+			then a.Discount4 else a.Discount2 end end,
+		UnitPCost=case when a.FixPrice=3 then d.UnitPCost
+			else e.LastCost end,
+		AverageCost=case when a.FixPrice=3 then d.AverageCost
+			else e.AverageCost end
 		From [sal].[vWorkOrders] a
 		Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
 		Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
