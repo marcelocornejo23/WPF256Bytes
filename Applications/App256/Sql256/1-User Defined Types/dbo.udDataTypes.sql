@@ -19,6 +19,8 @@ GO
 Create Type [dbo].[UpdDate] From [datetime] Null
 GO
 
+CREATE TYPE KeyTable AS TABLE ([Key] INT)
+GO
 
 
 
