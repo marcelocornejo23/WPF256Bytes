@@ -41,10 +41,15 @@ namespace BrlDRO
                         oWorkOrder.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
                         oWorkOrder.FacTypeName = dr["FacTypeName"].ToString().Trim();
                         oWorkOrder.FacItemID = Bdl256.fnHelper.ConvertToInt32(dr["FacItemID"]);
+                        oWorkOrder.FacItemName = dr["FacItemName"].ToString().Trim();
                         oWorkOrder.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
+                        oWorkOrder.StockName = dr["StockName"].ToString().Trim();
                         oWorkOrder.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                        oWorkOrder.CustInvID = Bdl256.fnHelper.ConvertToInt32(dr["CustInvID"]);
+                        oWorkOrder.CustPayID = Bdl256.fnHelper.ConvertToInt32(dr["CustPayID"]);
                         oWorkOrder.CustomerName = dr["CustomerName"].ToString().Trim();
                         oWorkOrder.CustCityName = dr["CustCityName"].ToString().Trim();
+                        oWorkOrder.CustProvCode = dr["CustProvCode"].ToString().Trim();
                         oWorkOrder.CustAddress = dr["CustAddress"].ToString().Trim();
                         oWorkOrder.CustPostalCode = dr["CustPostalCode"].ToString().Trim();
                         oWorkOrder.CustCuit = dr["CustCuit"].ToString().Trim();
@@ -77,9 +82,9 @@ namespace BrlDRO
                         oWorkOrder.FixPrice = Bdl256.fnHelper.ConvertToInt32(dr["FixPrice"]);
                         oWorkOrder.FinPrice = Bdl256.fnHelper.ConvertToBool(dr["FinPrice"]);
                         oWorkOrder.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
-                        oWorkOrder.AccDeuID= dr["AccDeuID"].ToString().Trim();
-                        oWorkOrder.AccAcrID= dr["AccAcrID"].ToString().Trim();
-                        oWorkOrder.ConceptoID= Bdl256.fnHelper.ConvertToInt32(dr["ConceptoID"]);
+                        oWorkOrder.AccDeuID = dr["AccDeuID"].ToString().Trim();
+                        oWorkOrder.AccAcrID = dr["AccAcrID"].ToString().Trim();
+                        oWorkOrder.ConceptoID = Bdl256.fnHelper.ConvertToInt32(dr["ConceptoID"]);
                         oWorkOrder.PayTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PayTypeID"]);
                         oWorkOrder.PayTypeName = dr["PayTypeName"].ToString().Trim();
                         oWorkOrder.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
@@ -123,11 +128,10 @@ namespace BrlDRO
                     oOrdDetail.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oOrdDetail.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oOrdDetail.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
-                    int FixPrice= Bdl256.fnHelper.ConvertToInt32(dr["FixPrice"]);
+                    int FixPrice = Bdl256.fnHelper.ConvertToInt32(dr["FixPrice"]);
                     oOrdDetail.FixPrice = FixPrice < 2 ? false : true;
                     oOrdDetail.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
                     oOrdDetail.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
-                    oOrdDetail.Note = dr["ItemNote"].ToString().Trim();
                     oOrdDetail.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oOrdDetail.CTempName = dr["CTempName"].ToString().Trim();
                     oOrdDetail.CTempNote = dr["CTempNote"].ToString().Trim();
@@ -137,7 +141,12 @@ namespace BrlDRO
                     oOrdDetail.Certificate = dr["Certificate"].ToString().Trim();
                     oOrdDetail.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oOrdDetail.DrugName = dr["DrugName"].ToString().Trim();
-                    oOrdDetail.Note = dr["ProdNote"].ToString().Trim();
+                    oOrdDetail.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oOrdDetail.Power = dr["Power"].ToString().Trim();
+                    oOrdDetail.MUnitName = dr["MUnitName"].ToString().Trim();
+                    oOrdDetail.DosageName = dr["DosageName"].ToString().Trim();
+                    oOrdDetail.DosageUnit = dr["DosageUnit"].ToString().Trim();
+                    oOrdDetail.Note = dr["ItemNote"].ToString().Trim();
                     oOrder.Detail.Add(oOrdDetail);
                 }
                 if (oWorkOrder.CustomerName != null)
@@ -224,57 +233,38 @@ namespace BrlDRO
         }
         #endregion
 
-        #region UpdWorkOrders
-        public int UpdWorkOrders(EdlDRO.Ventas.cmRegWorkOrder oEntity, string UserLog)
+        #region UpdWorkOrdersDis
+        public void UpdWorkOrdersDis(Edl256.FullObservableCollection<EdlDRO.Ventas.rgDocDispatchNote> oCollection, string UserLog)
         {
-            int RetVal = 0;
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
-                //EdlDRO.Compras.cmRegPDevolution objReg = (EdlDRO.Compras.cmRegPDevolution)oEntity;
-                //EdlDRO.Compras.xmRegPDevolution obj = new EdlDRO.Compras.xmRegPDevolution();
-                //obj.SupplierID = objReg.SupplierID;
-                //obj.AgentID = objReg.AgentID;
-                //obj.CarrierID = objReg.CarrierID;
-                //obj.ColdType = objReg.ColdType;
-                //obj.Priority = objReg.Priority;
-                //obj.Fragile = objReg.Fragile;
-                //obj.NotDispatch = objReg.NotDispatch;
-                //obj.LargeVolumes = objReg.LargeVolumes;
-                //obj.RemPto = objReg.RemPto;
-                //obj.Remitos = objReg.Remitos;
-                //obj.Devolutions.AddRange(objReg.Devolutions);
-                //obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);
-                //obj.ProdReEnt.AddRange(objReg.ProdReEnt);
-                //string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
-                //string XmlPath = "xmRegPDevolution";
-                //string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
-                //string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
-                //string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
-                //DataTable dt = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
-                //    XmlPathDetail, XmlPathProdReEnt, UserLog);
-                //int WorkID = 0;
-                //foreach (DataRow dr in dt.Rows)
-                //{
-                //    int EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
-                //    WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
-                //    foreach (EdlDRO.Compras.dgDevolution item in oEntity.Devolutions.Where(x => x.EventTypeID == EventTypeID))
-                //    {
-                //        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                //        item.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                //        item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                //        item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                //        item.Cai = dr["Cai"].ToString().Trim();
-                //        item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
-                //    }
-                //    foreach (EdlDRO.Compras.dgDevolutionDetail item in oEntity.DevolutionDetails.Where(x => x.EventTypeID == EventTypeID))
-                //    {
-                //        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                //    }
-                //}
-                //objReg.Package.Detail.Clear();
-                //objReg.Package.Detail.Add(new EdlDRO.enPackageDetail() { SendID = WorkID });
-                //RetVal = dt.Rows.Count;
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfRgDocDispatchNote/rgDocDispatchNote";
+                string XmlPathDetail = "ArrayOfRgDocDispatchNote/rgDocDispatchNote/Detail/dgDispatchNoteDetail";
+                DataTable dt = oDal.UpdWorkOrdersDis(XmlPath, XmlPathDetail, XmlCollection, UserLog);
+                if (dt.Rows.Count > 0)
+                {
+                    int DocQty = oCollection.Count;
+                    int DocBas = Bdl256.fnHelper.ConvertToInt32(dt.Rows[0]["DocNum"]);
+                    foreach (DataRow dr in dt.Rows)
+                    {
+                        int DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                        int DocID = DocNum - DocBas + 1;
+                        foreach (EdlDRO.Ventas.rgDocDispatchNote item in oCollection.Where(x => x.DocID==DocID))
+                        {
+                            item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                            item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                            item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                            item.Cai = dr["Cai"].ToString().Trim();
+                            item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                            foreach (EdlDRO.Ventas.dgDispatchNoteDetail itep in item.Detail)
+                            {
+                                itep.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                            }
+                        }
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -284,7 +274,6 @@ namespace BrlDRO
             {
                 oDal = null;
             }
-            return RetVal;
         }
         #endregion
     }

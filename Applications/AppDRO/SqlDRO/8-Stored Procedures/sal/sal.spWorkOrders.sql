@@ -84,11 +84,14 @@ As
 		b.DocID,b.DesTyp,b.DesID,b.PurchaseOrder,b.ShipNote,
 		b.DeliveryPayment,b.Fragile,b.LargeVolumes,
 		c.ProductID,c.ExpDate,c.Quantity,
-		ProdNote=d.Note,d.Item,e.Serialized,
+		ItemNote=d.Note,d.Item,e.Serialized,e.Units,e.Power,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		e.CTempID,e.CTempNote,e.HTypeID,e.CTypeID,e.Certificate,
 		LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
-		CTempName=isnull(i.Name,''),
+		CTempName=isnull(h.Name,''),MUnitName=isnull(i.Name,''),
+		DosageName=isnull(j.Name,''),
+		DosageUnit=case when isnull(j.singular,'')='' 
+			then isnull(j.name,'') else j.singular end,
 		--fixprice=3 fija el precio en el pedido
 		--htypeid=1 etico, 2 hospitalario 3 institucional
 		UnitPrice=case when a.FixPrice=3 then d.UnitPrice 
@@ -117,7 +120,9 @@ As
 		Left Outer Join [pro].[Products] e On c.ProductID=e.ProductID
 		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID
 		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
-		Left Outer Join [pro].[ConservationTemps] i On e.CTempID=i.CTempID
+		Left Outer Join [pro].[ConservationTemps] h On e.CTempID=h.CTempID
+		Left Outer Join [alf].[UnitsOfMeasurement] i On e.MUnitID=i.MUnitID
+		Left Outer Join [alf].[DosageForms] j On e.DosageID=j.DosageID
 		Left Outer Join [sal].[ProductsPricesEsp] x On a.InvTypeID=X.InvTypeID
 			and a.CustomerID=x.CustomerID and c.ProductID=x.ProductID
 		Left Outer Join [sal].[ProductsPricesLis] y On a.PListID=y.PListID
@@ -236,6 +241,96 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspUpdWorkOrdersDis]
+(
+	@XmlPath varchar(250),@XmlPathDetail varchar(250),
+	@XmlCollection nvarchar(max),@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
+			Declare @DocPto int,@DocNum int,@DocQty int,
+				@Cai char(14),@CaiExp date,
+				@DocDate smalldatetime=getdate()
+			Select Top 1 @DocPto=DocPto,@DocQty=count(DocID)	
+				From OpenXml (@iDoc,@XmlPath,2)	
+				With (DocPto int,DocID int)
+				Group By DocPto
+			Select @DocNum=DocNum,@Cai=Cai,@CaiExp=CaiExp 
+				From [gen].[DocNums] Where DocTyp='RV' and DocPto=@DocPto
+			Update [gen].[DocNums] Set DocNum=DocNum+@DocQty,
+				UpdUser=@UserLog,UpdDate=getdate()
+				Where DocTyp='RV' and DocPto=@DocPto
+
+			Insert Into [sal].[DispatchNotes]
+				(InvTypeID,FacTypeID,FacItemID,DocPto,DocNum,Trans,
+					DocDate,WorkID,StockID,CustomerID,CustInvID,CustPayID,
+					AgentID,SPersonID,PayTypeID,DaysDue,PayMethID,DaysVal,
+					FDiscount,DiscountG,FixPrice,DecPrice,TemplateID,
+					PurchaseOrder,Copies,Cai,CaiExp,Note,CreUser)
+				Select InvTypeID,FacTypeID,FacItemID,DocPto,@DocNum+DocID-1,0,
+					@DocDate,WorkID,StockID,CustomerID,CustInvID,CustPayID,
+					AgentID,SPersonID,PayTypeID,DaysDue,PayMethID,DaysVal,
+					FDiscount,DiscountG,FixPrice,DecPrice,TemplateID,
+					PurchaseOrder,Copies,Cai,CaiExp,Note,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2)	
+					With (DocID int,DocPto int,WorkID int,StockID int,
+						InvTypeID int,FacTypeID int,FacItemID int,
+						CustomerID int,CustInvID int,CustPayID int,
+						AgentID int,SPersonID int,PayTypeID int,
+						DaysDue int,PayMethID int,DaysVal int,
+						FDiscount bit,DiscountG money,FixPrice int,
+						DecPrice int,TemplateID int,
+						PurchaseOrder varchar(20),Copies int,
+						Cai char(14),CaiExp date,Note varchar(250))
+
+			Insert Into [sal].[DispatchNotesDetail]
+				(DocID,OrdID,DesTyp,DesID,Item,PackID,ProductID,BatchID,
+					SerialID,WarehID,UnitPrice,Disc1,Disc2,DecPrice,
+					FixPrice,UnitPCost,AverageCost,Quantity,SNTInf,Note)
+				Select y.DocID,x.OrdID,x.DesTyp,x.DesID,x.Item,x.PackID,
+					x.ProductID,x.BatchID,x.SerialID,x.WarehID,x.UnitPrice,
+					x.Disc1,x.Disc2,x.DecPrice,x.FixPrice,x.UnitPCost,
+					x.AverageCost,x.Quantity,x.SNTInf,x.Note
+					From OpenXml (@iDoc,@XmlPathDetail,2)	
+					With (DocID int,OrdID int,DesTyp char(2),DesID int,
+						Item int,PackID int,ProductID int,BatchID int,
+						SerialID int,WarehID int,UnitPrice money,
+						Disc1 decimal(9,7),Disc2 decimal(9,2),DecPrice int,
+						FixPrice bit,UnitPCost money,AverageCost money,
+						Quantity int,SNTInf bit,Note varchar(250)) x
+					Left Outer Join [sal].[DispatchNotes] y On y.DocPto=@DocPto
+						and y.DocNum=@DocNum+x.DocID-1
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+
+			Select a.DocID,a.DocDate,a.DocNum,a.Cai,a.CaiExp
+				From [sal].[DispatchNotes] a
+				Where a.DocPto=@DocPto and 
+					a.DocNum>=@DocNum and a.DocNum<@DocNum+@DocQty
+
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

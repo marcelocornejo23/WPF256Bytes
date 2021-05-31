@@ -43,8 +43,8 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             _InvLet = "C";
-            _InvPto = 2;
-            _RemPto = 4;
+            _InvPto = 3;
+            _RemPto = 2;
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
             btnFinalize.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
@@ -420,7 +420,9 @@ namespace AppDRO
                 pgbBegin(10);
                 objReg.SetDispacthNotes();
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
-                //RetVal = oBrl.UpdWorkOrders(objReg, Wpf256.bcApplication._UserLog);
+                if(objReg.DispatchNotes.Count>0)
+                    oBrl.UpdWorkOrdersDis(objReg.DispatchNotes, Wpf256.bcApplication._UserLog);
+
                 pgbUpdate(5);
                 pgbEnd();
             }

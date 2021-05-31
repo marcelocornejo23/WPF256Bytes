@@ -322,10 +322,18 @@ namespace EdlDRO.Ventas
         public decimal AverageCost;
         public int DecPrice;
         public bool FixPrice;
+        public int CTypeID;
+        public int HTypeID;
         public int CTempID;
+        public string CTempName;
         public string LaboratoryName;
         public string DrugName;
         public string Note;
+        public int Units;
+        public string Power;
+        public string MUnitName;
+        public string DosageName;
+        public string DosageUnit;
         #endregion
     }
     #endregion
@@ -339,6 +347,10 @@ namespace EdlDRO.Ventas
         public int DesID;
         public bool FixPrice;
         public string Note;
+        public string Power;
+        public string MUnitName;
+        public string DosageName;
+        public string DosageUnit;
 
         #region Validation Unique
         public override string UniqueID
@@ -872,7 +884,7 @@ namespace EdlDRO.Ventas
         private Edl256.FullObservableCollection<dgProdOrder> dyProdOrders = new Edl256.FullObservableCollection<dgProdOrder>();
         public List<enProdOrder> ProdOrders = new List<enProdOrder>();
 
-        public Edl256.FullObservableCollection<cmDocDispatchNote> DispatchNotes = new Edl256.FullObservableCollection<cmDocDispatchNote>();
+        public Edl256.FullObservableCollection<rgDocDispatchNote> DispatchNotes = new Edl256.FullObservableCollection<rgDocDispatchNote>();
         public Edl256.FullObservableCollection<cmDocInvoice> Invoices = new Edl256.FullObservableCollection<cmDocInvoice>();
 
         public Edl256.FullObservableCollection<dgFacType> dgFacTypes = new Edl256.FullObservableCollection<dgFacType>();
@@ -950,116 +962,6 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        #region SetDispatchNotes
-        public void SetDispacthNotes()
-        {
-            int DocID = 0;
-            DispatchNotes.Clear();
-            if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemPrn)
-            {
-                if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemOrd == false)
-                {
-                    cmDocDispatchNote Remito = new cmDocDispatchNote();
-                    foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.RemPrn).First().Orders))
-                    {
-                        if (DocID == 0)
-                        {
-                            DocID++;
-                            GetRemito(Remito, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID);
-                        }
-                        GetRemitoDetail(Remito, item, DocID);
-                    }
-                    DispatchNotes.Add(Remito);
-                }
-                else
-                {
-                    foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.RemPrn).First().Orders))
-                    {
-                        cmDocDispatchNote Remito = new cmDocDispatchNote();
-                        DocID++;
-                        GetRemito(Remito, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID);
-                        GetRemitoDetail(Remito, item, DocID);
-                        DispatchNotes.Add(Remito);
-                    }
-                }
-            }
-        }
-        private void GetRemito(cmDocDispatchNote Remito, cmWorkOrder work, cmDocOrder item, int DocID)
-        {
-            Remito.DocID = DocID;
-            Remito.DocTyp = "RV";
-            Remito.DocLet = "R";
-            Remito.DocPto = RemPto;
-            Remito.DocDate = DateTime.Now;
-            Remito.WorkID = work.WorkID;
-            Remito.CustomerID = work.CustomerID;
-            Remito.AgentID = work.AgentID;
-            Remito.CarrierID = work.CarrierID;
-            Remito.InvTypeID = work.InvTypeID;
-            Remito.FacTypeID = work.FacTypeID;
-            Remito.FacItemID = work.FacItemID;
-            Remito.DocTypeID = work.DocTypeID;
-            Remito.StockID = work.StockID;
-            Remito.CustInvID = work.CustInvID;
-            Remito.CustPayID = work.CustPayID;
-            Remito.SPersonID = work.SPersonID;
-            Remito.PayTypeID = work.PayTypeID;
-            Remito.DaysDue = work.DaysDue;
-            Remito.PayMethID = work.PayMethID;
-            Remito.DaysVal = work.DaysVal;
-            Remito.FDiscount = work.FDiscount;
-            Remito.DiscountG = work.DiscountG;
-            Remito.FixPrice = work.FixPrice;
-            Remito.DecPrice = work.DecPrice;
-            Remito.TemplateID = work.TemplateID;
-            Remito.Copies = work.RemCopies;
-            Remito.PurchaseOrder = item.PurchaseOrder;
-            Remito.Note = item.Note;
-        }
-        private void GetRemitoDetail(cmDocDispatchNote Remito, cmDocOrder item, int DocID)
-        {
-            foreach (enProdOrder itep in ProdOrders.Where(x => x.OrdID == item.DocID))
-            {
-                Remito.Detail.Add(new dgDispatchNoteDetail()
-                {
-                    OrdID = itep.OrdID,
-                    DesTyp = itep.DesTyp,
-                    DesID = itep.DesID,
-                    Item = itep.Item,
-                    ProductID = itep.ProductID,
-                    UnitPrice = itep.UnitPrice,
-                    Disc1 = itep.Disc1,
-                    Disc2 = itep.Disc2,
-                    DecPrice = itep.DecPrice,
-                    FixPrice = itep.FixPrice,
-                    UnitPCost = itep.UnitPCost,
-                    AverageCost = itep.AverageCost,
-                    Note = itep.Note,
-                    ProductName = itep.ProductName,
-                    Detail = itep.Detail,
-                    Certificate = itep.Certificate,
-                    CTempID = itep.CTempID,
-                    LaboratoryName = itep.LaboratoryName,
-                    DrugName = itep.DrugName,
-
-                    PackID = itep.PackID,
-                    BatchID = itep.BatchID,
-                    SerialID = itep.SerialID,
-                    WarehID = itep.WarehID,
-                    Batch = itep.Batch,
-                    VtoDate = itep.VtoDate,
-                    BarCode = itep.BarCode,
-                    Troquel = itep.Troquel,
-                    Quantity = itep.Quantity,
-                    SNTInf = itep.SNTInf,
-                    TraceCode = itep.TraceCode,
-                    SerieLength = itep.SerieLength,
-                    UnitItem = itep.UnitItem
-                });
-            }
-        }
-        #endregion
-
         #region SetWorkDocs
         public int SubQtyRem
         {
@@ -1093,7 +995,7 @@ namespace EdlDRO.Ventas
             oLab.Print = true;
             dgBoxLabel.Add(oLab);
             dgFacTypes.Clear();
-            dgFacTypes.AddRange(WorkOrders.GroupBy(x => new { x.FacTypeID, x.FacTypeName, x.NoteDoc, x.QtyRem, x.QtyInv })
+            dgFacTypes.AddRange(WorkOrders.GroupBy(x => new { x.FacTypeID, x.FacTypeName, x.NoteDoc})
                 .Select(y => new dgFacType
                 {
                     FacTypeID = y.First().FacTypeID,
@@ -1224,20 +1126,41 @@ namespace EdlDRO.Ventas
                                     ProdOrders.Add(new enProdOrder()
                                     {
                                         OrdID = dyProdOrders[j].OrderID,
+                                        DesTyp = dyProdOrders[j].DesTyp,
+                                        DesID = dyProdOrders[j].DesID,
+                                        ProductName = dyProdOrders[j].ProductName,
+                                        Detail = dyProdOrders[j].Detail,
+                                        LaboratoryName = dyProdOrders[j].LaboratoryName,
+                                        DrugName = dyProdOrders[j].DrugName,
+                                        Certificate = dyProdOrders[j].Certificate,
+                                        CTypeID = dyProdOrders[j].CTypeID,
+                                        HTypeID = dyProdOrders[j].HTypeID,
+                                        CTempID = dyProdOrders[j].CTempID,
+                                        CTempName = dyProdOrders[j].CTempName,
+                                        CTempNote = dyProdOrders[j].CTempNote,
+                                        Units = dyProdOrders[j].Units,
+                                        Power = dyProdOrders[j].Power,
+                                        MUnitName = dyProdOrders[j].MUnitName,
+                                        DosageName = dyProdOrders[j].DosageName,
+                                        DosageUnit = dyProdOrders[j].DosageUnit,
+                                        UnitPrice = dyProdOrders[j].UnitPrice,
+                                        Disc1 = dyProdOrders[j].Disc1,
+                                        Disc2 = dyProdOrders[j].Disc2,
+                                        UnitPCost = dyProdOrders[j].UnitPCost,
+                                        AverageCost = dyProdOrders[j].AverageCost,
+                                        DecPrice = dyProdOrders[j].DecPrice,
+                                        FixPrice = dyProdOrders[j].FixPrice,
+                                        Note = dyProdOrders[j].Note,
 
                                         PackID = Products[i].PackID,
                                         LabelPack = Products[i].LabelPack,
                                         WarehID = Products[i].WarehID,
                                         ProductID = Products[i].ProductID,
+                                        Troquel = Products[i].Troquel,
+                                        BarCode = Products[i].BarCode,
                                         BatchID = Products[i].BatchID,
                                         SerialID = Products[i].SerialID,
                                         Quantity = QtyDes,
-                                        ProductName = Products[i].ProductName,
-                                        Detail = Products[i].Detail,
-                                        LaboratoryName = Products[i].LaboratoryName,
-                                        BarCode = Products[i].BarCode,
-                                        Certificate = Products[i].Certificate,
-                                        CTempID = Products[i].CTempID,
                                         Batch = Products[i].Batch,
                                         VtoDate = Products[i].VtoDate,
                                         TraceCode = Products[i].TraceCode,
@@ -1377,27 +1300,36 @@ namespace EdlDRO.Ventas
                             .Select(y => new dgProdOrder
                             {
                                 OrderID = y.First().DocID,
-                                DesTyp= y.First().DesTyp,
-                                DesID= y.First().DesID,
-                                Item= y.First().Item,
+                                DesTyp = y.First().DesTyp,
+                                DesID = y.First().DesID,
+                                Item = y.First().Item,
                                 ProductID = y.First().ProductID,
                                 ProductName = y.First().ProductName,
                                 Detail = y.First().Detail,
                                 ProdDesc = y.First().ProdDesc,
-                                Certificate= y.First().Certificate,
+                                Certificate = y.First().Certificate,
                                 ExpDate = y.First().ExpDate,
+                                CTypeID = y.First().CTypeID,
+                                HTypeID = y.First().HTypeID,
+                                CTempID = y.First().CTempID,
                                 CTempLet = y.First().CTempLet,
+                                CTempName = y.First().CTempName,
                                 CTempNote = y.First().CTempNote,
-                                Note= y.First().Note,
-                                DecPrice= y.First().DecPrice,
-                                FixPrice= y.First().FixPrice,
-                                UnitPrice= y.First().UnitPrice,
-                                Disc1= y.First().Disc1,
-                                Disc2= y.First().Disc2,
-                                UnitPCost= y.First().UnitPCost,
-                                AverageCost= y.First().AverageCost,
-                                LaboratoryName= y.First().LaboratoryName,
-                                DrugName= y.First().DrugName,
+                                Note = y.First().Note,
+                                DecPrice = y.First().DecPrice,
+                                FixPrice = y.First().FixPrice,
+                                UnitPrice = y.First().UnitPrice,
+                                Disc1 = y.First().Disc1,
+                                Disc2 = y.First().Disc2,
+                                UnitPCost = y.First().UnitPCost,
+                                AverageCost = y.First().AverageCost,
+                                LaboratoryName = y.First().LaboratoryName,
+                                DrugName = y.First().DrugName,
+                                Units = y.First().Units,
+                                Power = y.First().Power,
+                                MUnitName = y.First().MUnitName,
+                                DosageName = y.First().DosageName,
+                                DosageUnit = y.First().DosageUnit,
                                 QtyOrd = y.First().QtyOrd
                             }).ToList());
                     }
@@ -1434,6 +1366,427 @@ namespace EdlDRO.Ventas
             for (int i = 0; i < Products.Count; i++)
             {
                 Products[i].Item = i + 1;
+            }
+        }
+        #endregion
+
+        #region SetDispatchNotes
+        public void SetDispacthNotes()
+        {
+            int DocID = 0;
+            DispatchNotes.Clear();
+            if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemPrn)
+            {
+                if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemOrd == false)
+                {
+                    rgDocDispatchNote Remito = new rgDocDispatchNote();
+                    foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.RemPrn).First().Orders))
+                    {
+                        if (DocID == 0)
+                        {
+                            DocID++;
+                            GetRemito(Remito, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, true);
+                        }
+                        GetRemitoDetail(Remito, item, DocID);
+                    }
+                    DispatchNotes.Add(Remito);
+                }
+                else
+                {
+                    foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.RemPrn).First().Orders))
+                    {
+                        rgDocDispatchNote Remito = new rgDocDispatchNote();
+                        DocID++;
+                        GetRemito(Remito, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, false);
+                        GetRemitoDetail(Remito, item, DocID);
+                        DispatchNotes.Add(Remito);
+                    }
+                }
+            }
+        }
+        private void GetRemito(rgDocDispatchNote Remito, cmWorkOrder work, cmDocOrder item, int DocID, bool Global)
+        {
+            Remito.DocID = DocID;
+            Remito.DocTyp = "RV";
+            Remito.DocLet = "R";
+            Remito.DocPto = RemPto;
+            Remito.WorkID = work.WorkID;
+            Remito.CustomerID = work.CustomerID;
+            Remito.CustInvID = work.CustInvID;
+            Remito.CustPayID = work.CustPayID;
+            Remito.CustomerName = work.CustomerName;
+            Remito.Address = work.CustAddress;
+            Remito.CityName = work.CustCityName;
+            Remito.ProvCode = work.CustProvCode;
+            Remito.PostalCode = work.CustPostalCode;
+            Remito.Cuit = work.CustCuit;
+            Remito.IvaName = work.CustIvaName;
+            Remito.AgentID = work.AgentID;
+            Remito.AgentName = work.AgentName;
+            Remito.AgentAddress = work.AgentAddress;
+            Remito.AgentAddressNote = work.AgentAddressNote;
+            Remito.AgentCityName = work.AgentCityName;
+            Remito.AgentProvCode = work.AgentProvCode;
+            Remito.AgentPostalCode = work.AgentPostalCode;
+            Remito.AgentCuit = work.AgentCuit;
+            Remito.AgentGln = work.AgentGln;
+            Remito.CarrierID = work.CarrierID;
+            Remito.CarrierName = work.CarrierName;
+            Remito.InvTypeID = work.InvTypeID;
+            Remito.FacTypeID = work.FacTypeID;
+            Remito.FacItemID = work.FacItemID;
+            Remito.DocTypeID = work.DocTypeID;
+            Remito.StockID = work.StockID;
+            Remito.CustInvID = work.CustInvID;
+            Remito.CustPayID = work.CustPayID;
+            Remito.SPersonID = work.SPersonID;
+            Remito.PayTypeID = work.PayTypeID;
+            Remito.PayTypeName = work.PayTypeName;
+            Remito.DaysDue = work.DaysDue;
+            Remito.PayMethID = work.PayMethID;
+            Remito.PayMethName = work.PayMethName;
+            Remito.DaysVal = work.DaysVal;
+            Remito.FDiscount = work.FDiscount;
+            Remito.DiscountG = work.DiscountG;
+            Remito.FixPrice = work.FixPrice;
+            Remito.DecPrice = work.DecPrice;
+            Remito.TemplateID = work.TemplateID;
+            Remito.Copies = work.RemCopies;
+            if (!Global)
+            {
+                Remito.PurchaseOrder = item.PurchaseOrder;
+                Remito.Note = item.Note;
+            }
+            else
+            {
+                Remito.PurchaseOrder = "";
+                Remito.Note = "";
+            }
+        }
+        private void GetRemitoDetail(rgDocDispatchNote Remito, cmDocOrder item, int DocID)
+        {
+            foreach (enProdOrder itep in ProdOrders.Where(x => x.OrdID == item.DocID))
+            {
+                Remito.Detail.Add(new dgDispatchNoteDetail()
+                {
+                    DocID = DocID,
+                    OrdID = itep.OrdID,
+                    DesTyp = itep.DesTyp,
+                    DesID = itep.DesID,
+                    Item = itep.Item,
+                    ProductID = itep.ProductID,
+                    UnitPrice = itep.UnitPrice,
+                    Disc1 = itep.Disc1,
+                    Disc2 = itep.Disc2,
+                    DecPrice = itep.DecPrice,
+                    FixPrice = itep.FixPrice,
+                    UnitPCost = itep.UnitPCost,
+                    AverageCost = itep.AverageCost,
+                    Note = itep.Note,
+                    ProductName = itep.ProductName,
+                    Detail = itep.Detail,
+                    Certificate = itep.Certificate,
+                    CTypeID = itep.CTypeID,
+                    HTypeID = itep.HTypeID,
+                    CTempID = itep.CTempID,
+                    CTempName = itep.CTempName,
+                    CTempNote = itep.CTempNote,
+                    LaboratoryName = itep.LaboratoryName,
+                    DrugName = itep.DrugName,
+                    Units = itep.Units,
+
+                    PackID = itep.PackID,
+                    BatchID = itep.BatchID,
+                    SerialID = itep.SerialID,
+                    WarehID = itep.WarehID,
+                    Batch = itep.Batch,
+                    VtoDate = itep.VtoDate,
+                    BarCode = itep.BarCode,
+                    Troquel = itep.Troquel,
+                    Quantity = itep.Quantity,
+                    SNTInf = itep.SNTInf,
+                    TraceCode = itep.TraceCode,
+                    SerieLength = itep.SerieLength,
+                    UnitItem = itep.UnitItem
+                });
+            }
+        }
+        #endregion
+
+        #region SetInvoices
+        public void SetInvoices()
+        {
+            Invoices.Clear();
+            if (!WorkOrders.Where(x => x.WorkID == WorkID).First().InvRem)
+            {
+                int DocID = 0;
+                if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvPrn)
+                {
+                    if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvOrd == false)
+                    {
+                        cmDocInvoice Invoice = new cmDocInvoice();
+                        foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.InvPrn).First().Orders))
+                        {
+                            if (DocID == 0)
+                            {
+                                DocID++;
+                                GetInvoice(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, true);
+                            }
+                            GetInvoiceDetail(Invoice, item, DocID);
+                        }
+                        Invoices.Add(Invoice);
+                    }
+                    else
+                    {
+                        foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.InvPrn).First().Orders))
+                        {
+                            cmDocInvoice Invoice = new cmDocInvoice();
+                            DocID++;
+                            GetInvoice(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, false);
+                            GetInvoiceDetail(Invoice, item, DocID);
+                            Invoices.Add(Invoice);
+                        }
+                    }
+                }
+            }
+        }
+        private void GetInvoice(cmDocInvoice Invoice, cmWorkOrder work, cmDocOrder item, int DocID, bool Global)
+        {
+            Invoice.DocID = DocID;
+            Invoice.DocTyp = "FV";
+            Invoice.DocLet = "C";
+            Invoice.DocPto = InvPto;
+            Invoice.WorkID = work.WorkID;
+            Invoice.CustomerID = work.CustInvID;
+            Invoice.CustPayID = work.CustPayID;
+            Invoice.CustomerName = work.CustomerName;
+            Invoice.Address = work.CustAddress;
+            Invoice.CityName = work.CustCityName;
+            Invoice.ProvCode = work.CustProvCode;
+            Invoice.PostalCode = work.CustPostalCode;
+            Invoice.Cuit = work.CustCuit;
+            Invoice.IvaName = work.CustIvaName;
+            Invoice.AgentID = work.AgentID;
+            Invoice.AgentName = work.AgentName;
+            Invoice.AgentAddress = work.AgentAddress;
+            Invoice.AgentCityName = work.AgentCityName;
+            Invoice.AgentProvCode = work.AgentProvCode;
+            Invoice.AgentPostalCode = work.AgentPostalCode;
+            Invoice.AgentCuit = work.AgentCuit;
+            Invoice.AgentGln = work.AgentGln;
+            Invoice.CarrierID = work.CarrierID;
+            Invoice.CarrierName = work.CarrierName;
+            Invoice.InvTypeID = work.InvTypeID;
+            Invoice.FacTypeID = work.FacTypeID;
+            Invoice.FacItemID = work.FacItemID;
+            Invoice.DocTypeID = work.DocTypeID;
+            Invoice.StockID = work.StockID;
+            Invoice.CustPayID = work.CustPayID;
+            Invoice.SPersonID = work.SPersonID;
+            Invoice.PayTypeID = work.PayTypeID;
+            Invoice.PayTypeName = work.PayTypeName;
+            Invoice.DaysDue = work.DaysDue;
+            Invoice.PayMethID = work.PayMethID;
+            Invoice.PayMethName = work.PayMethName;
+            Invoice.DaysVal = work.DaysVal;
+            Invoice.FDiscount = work.FDiscount;
+            Invoice.DiscountG = work.DiscountG;
+            Invoice.TemplateID = work.TemplateID;
+            Invoice.Copies = work.InvCopies;
+            if (!Global)
+            {
+                Invoice.PurchaseOrder = item.PurchaseOrder;
+                Invoice.Note = item.Note;
+            }
+            else
+            {
+                Invoice.PurchaseOrder = "";
+                Invoice.Note = "";
+            }
+        }
+        private void GetInvoiceDetail(cmDocInvoice Invoice, cmDocOrder item, int DocID)
+        {
+            foreach (enProdOrder itep in ProdOrders.Where(x => x.OrdID == item.DocID))
+            {
+                Invoice.Detail.Add(new dgInvoiceDetail()
+                {
+                    DocID = DocID,
+                    OrdID = itep.OrdID,
+                    DesTyp = itep.DesTyp,
+                    DesID = itep.DesID,
+                    Item = itep.Item,
+                    ProductID = itep.ProductID,
+                    UnitPrice = itep.UnitPrice,
+                    Disc1 = itep.Disc1,
+                    Disc2 = itep.Disc2,
+                    DecPrice = itep.DecPrice,
+                    UnitPCost = itep.UnitPCost,
+                    AverageCost = itep.AverageCost,
+                    Note = itep.Note,
+                    ProductName = itep.ProductName,
+                    Detail = itep.Detail,
+                    Certificate = itep.Certificate,
+                    CTypeID = itep.CTypeID,
+                    HTypeID = itep.HTypeID,
+                    CTempID = itep.CTempID,
+                    CTempName = itep.CTempName,
+                    CTempNote = itep.CTempNote,
+                    LaboratoryName = itep.LaboratoryName,
+                    DrugName = itep.DrugName,
+                    Units = itep.Units,
+
+                    PackID = itep.PackID,
+                    BatchID = itep.BatchID,
+                    SerialID = itep.SerialID,
+                    WarehID = itep.WarehID,
+                    Batch = itep.Batch,
+                    VtoDate = itep.VtoDate,
+                    BarCode = itep.BarCode,
+                    Troquel = itep.Troquel,
+                    Quantity = itep.Quantity,
+                    SNTInf = itep.SNTInf,
+                    TraceCode = itep.TraceCode,
+                    SerieLength = itep.SerieLength,
+                    UnitItem = itep.UnitItem
+                });
+            }
+        }
+        #endregion
+
+        #region SetInvDispatch
+        public void SetInvDispatch()
+        {
+            if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvPrn & WorkOrders.Where(x => x.WorkID == WorkID).First().InvRem)
+            {
+                int DocID = 0;
+                Invoices.Clear();
+                if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvOrd == false)
+                {
+                    cmDocInvoice Invoice = new cmDocInvoice();
+                    foreach (rgDocDispatchNote item in DispatchNotes)
+                    {
+                        if (DocID == 0)
+                        {
+                            DocID++;
+                            GetInvDispatch(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, true);
+                        }
+                        GetInvDispatchDetail(Invoice, item, DocID);
+                    }
+                    Invoices.Add(Invoice);
+                }
+                else
+                {
+                    foreach (rgDocDispatchNote item in DispatchNotes)
+                    {
+                        cmDocInvoice Invoice = new cmDocInvoice();
+                        DocID++;
+                        GetInvDispatch(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, false);
+                        GetInvDispatchDetail(Invoice, item, DocID);
+                        Invoices.Add(Invoice);
+                    }
+                }
+            }
+        }
+        private void GetInvDispatch(cmDocInvoice Invoice, cmWorkOrder work, rgDocDispatchNote item, int DocID, bool Global)
+        {
+            Invoice.DocID = DocID;
+            Invoice.DocTyp = "FV";
+            Invoice.DocLet = "C";
+            Invoice.DocPto = InvPto;
+            Invoice.WorkID = work.WorkID;
+            Invoice.CustomerID = work.CustInvID;
+            Invoice.CustPayID = work.CustPayID;
+            Invoice.CustomerName = work.CustomerName;
+            Invoice.Address = work.CustAddress;
+            Invoice.CityName = work.CustCityName;
+            Invoice.ProvCode = work.CustProvCode;
+            Invoice.PostalCode = work.CustPostalCode;
+            Invoice.Cuit = work.CustCuit;
+            Invoice.IvaName = work.CustIvaName;
+            Invoice.AgentID = work.AgentID;
+            Invoice.AgentName = work.AgentName;
+            Invoice.AgentAddress = work.AgentAddress;
+            Invoice.AgentCityName = work.AgentCityName;
+            Invoice.AgentProvCode = work.AgentProvCode;
+            Invoice.AgentPostalCode = work.AgentPostalCode;
+            Invoice.AgentCuit = work.AgentCuit;
+            Invoice.AgentGln = work.AgentGln;
+            Invoice.CarrierID = work.CarrierID;
+            Invoice.CarrierName = work.CarrierName;
+            Invoice.InvTypeID = work.InvTypeID;
+            Invoice.FacTypeID = work.FacTypeID;
+            Invoice.FacItemID = work.FacItemID;
+            Invoice.DocTypeID = work.DocTypeID;
+            Invoice.StockID = work.StockID;
+            Invoice.CustPayID = work.CustPayID;
+            Invoice.SPersonID = work.SPersonID;
+            Invoice.PayTypeID = work.PayTypeID;
+            Invoice.PayTypeName = work.PayTypeName;
+            Invoice.DaysDue = work.DaysDue;
+            Invoice.PayMethID = work.PayMethID;
+            Invoice.PayMethName = work.PayMethName;
+            Invoice.DaysVal = work.DaysVal;
+            Invoice.FDiscount = work.FDiscount;
+            Invoice.DiscountG = work.DiscountG;
+            Invoice.TemplateID = work.TemplateID;
+            Invoice.Copies = work.InvCopies;
+            if (!Global)
+            {
+                Invoice.PurchaseOrder = item.PurchaseOrder;
+                Invoice.Note = item.Note;
+            }
+            else
+            {
+                Invoice.PurchaseOrder = "";
+                Invoice.Note = "";
+            }
+        }
+        private void GetInvDispatchDetail(cmDocInvoice Invoice, rgDocDispatchNote item, int DocID)
+        {
+            foreach (dgDispatchNoteDetail itep in item.Detail)
+            {
+                Invoice.Detail.Add(new dgInvoiceDetail()
+                {
+                    DocID = DocID,
+                    DisID = itep.DocID,
+                    OrdID = itep.OrdID,
+                    DesTyp = itep.DesTyp,
+                    DesID = itep.DesID,
+                    Item = itep.Item,
+                    ProductID = itep.ProductID,
+                    UnitPrice = itep.UnitPrice,
+                    Disc1 = itep.Disc1,
+                    Disc2 = itep.Disc2,
+                    DecPrice = itep.DecPrice,
+                    UnitPCost = itep.UnitPCost,
+                    AverageCost = itep.AverageCost,
+                    Note = itep.Note,
+                    ProductName = itep.ProductName,
+                    Detail = itep.Detail,
+                    Certificate = itep.Certificate,
+                    CTypeID = itep.CTypeID,
+                    HTypeID = itep.HTypeID,
+                    CTempID = itep.CTempID,
+                    CTempName = itep.CTempName,
+                    CTempNote = itep.CTempNote,
+                    LaboratoryName = itep.LaboratoryName,
+                    DrugName = itep.DrugName,
+                    Units = itep.Units,
+
+                    PackID = itep.PackID,
+                    BatchID = itep.BatchID,
+                    SerialID = itep.SerialID,
+                    WarehID = itep.WarehID,
+                    Batch = itep.Batch,
+                    VtoDate = itep.VtoDate,
+                    BarCode = itep.BarCode,
+                    Troquel = itep.Troquel,
+                    Quantity = itep.Quantity,
+                    SNTInf = itep.SNTInf,
+                    TraceCode = itep.TraceCode,
+                    SerieLength = itep.SerieLength,
+                    UnitItem = itep.UnitItem
+                });
             }
         }
         #endregion

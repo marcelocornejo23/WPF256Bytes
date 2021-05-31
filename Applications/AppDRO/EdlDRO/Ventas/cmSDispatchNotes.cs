@@ -708,4 +708,11 @@ namespace EdlDRO.Ventas
         #endregion
     }
     #endregion
+
+    #region rgDocDispatchNote
+    public class rgDocDispatchNote: cmDispatchNote
+    {
+        public Edl256.FullObservableCollection<dgDispatchNoteDetail> Detail = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
+    }
+    #endregion
 }

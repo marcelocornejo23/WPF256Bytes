@@ -36,7 +36,7 @@ CREATE TABLE [sal].[DispatchNotes](
 	[DocLet] [gen].[DocLet] NOT NULL default('R'),
 	[DocPto] [gen].[DocPto] NOT NULL,
 	[DocNum] [gen].[DocNum] NOT NULL,
-	[Trans] [tinyint] NOT NULL,	
+	[Trans] [tinyint] NOT NULL default(0),	
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[CustInvID] [sal].[CustomerID] NOT NULL,	
