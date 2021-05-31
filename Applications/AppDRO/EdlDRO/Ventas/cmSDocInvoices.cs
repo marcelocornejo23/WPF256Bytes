@@ -223,8 +223,15 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
+    #region rgDocInvoice
+    public class rgDocInvoice : cmInvoice
+    {
+        public Edl256.FullObservableCollection<dgInvoiceDetail> Detail = new Edl256.FullObservableCollection<dgInvoiceDetail>();
+    }
+    #endregion
+
     #region cmDocInvoice
-    public class cmDocInvoice : cmInvoice
+    public class cmDocInvoice : rgDocInvoice
     {
         public override void Init()
         {
@@ -243,7 +250,6 @@ namespace EdlDRO.Ventas
         }
 
         #region Detail
-        public Edl256.FullObservableCollection<dgInvoiceDetail> Detail = new Edl256.FullObservableCollection<dgInvoiceDetail>();
         public cmDocInvoice()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;

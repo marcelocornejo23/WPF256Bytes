@@ -9,12 +9,12 @@ namespace BrlDRO.Ventas
 {
     public class brDocRemito
     {
-        public List<EdlDRO.enDocRemito> GetComprobantes(List<EdlDRO.Ventas.cmDocDispatchNote> DispacthNote)
+        public List<EdlDRO.enDocRemito> GetComprobantes(List<EdlDRO.Ventas.rgDocDispatchNote> DispacthNote)
         {
             List<EdlDRO.enDocRemito> Comprobantes = new List<EdlDRO.enDocRemito>();
             try
             {
-                foreach (EdlDRO.Ventas.cmDocDispatchNote item in DispacthNote)
+                foreach (EdlDRO.Ventas.rgDocDispatchNote item in DispacthNote)
                 {
                     #region Header
                     EdlDRO.enDocRemito Comprobante = new EdlDRO.enDocRemito()

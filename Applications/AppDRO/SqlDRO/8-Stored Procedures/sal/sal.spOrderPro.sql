@@ -22,7 +22,7 @@ Begin
 				and InvTypeID=@InvTypeID
 				and FacTypeID=@FacTypeID
 				and FacItemID=@FacItemID
-				and PrnUser=''
+				and PrnUser='' and UpdUser=''
 		If isnull(@WorkID,0)=0
 			Begin
 				Insert Into [sal].[WorkOrders]

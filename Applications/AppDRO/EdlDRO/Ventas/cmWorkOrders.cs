@@ -519,6 +519,7 @@ namespace EdlDRO.Ventas
     #region dgWorkDoc
     public class dgWorkDoc : Edl256.dgRowDocPrn
     {
+        public int WorkID;
         private int _factypeid;
         private string _description;
         public int FacTypeID
@@ -538,6 +539,7 @@ namespace EdlDRO.Ventas
     public class rgWorkOrder : Edl256.cmBaseINPC
     {
         public string DocTyp = "FV";
+        public int Copies;
 
         #region WorkID
         private int _workid;
@@ -885,7 +887,7 @@ namespace EdlDRO.Ventas
         public List<enProdOrder> ProdOrders = new List<enProdOrder>();
 
         public Edl256.FullObservableCollection<rgDocDispatchNote> DispatchNotes = new Edl256.FullObservableCollection<rgDocDispatchNote>();
-        public Edl256.FullObservableCollection<cmDocInvoice> Invoices = new Edl256.FullObservableCollection<cmDocInvoice>();
+        public Edl256.FullObservableCollection<rgDocInvoice> Invoices = new Edl256.FullObservableCollection<rgDocInvoice>();
 
         public Edl256.FullObservableCollection<dgFacType> dgFacTypes = new Edl256.FullObservableCollection<dgFacType>();
         public Edl256.FullObservableCollection<dgWorkDoc> dgWorkDocs = new Edl256.FullObservableCollection<dgWorkDoc>();
@@ -1011,40 +1013,76 @@ namespace EdlDRO.Ventas
             string[] ICopList = Edl256.Helper.GetDocCopiesNames(InvCopies, InvCopDif, 0);
             string ICopies = ICopList[1].ToString();
             dgWorkDocs.Clear();
-            for (int i = 0; i < dgFacTypes.Count; i++)
+            foreach (rgDocDispatchNote item in DispatchNotes)
             {
-                for (int j = 0; j < dgFacTypes[i].QtyRem; j++)
-                {
-                    index++;
-                    dgWorkDoc obj = new dgWorkDoc();
-                    obj.Item = index;
-                    obj.FacTypeID = dgFacTypes[i].FacTypeID;
-                    obj.DocTip = "RV";
-                    obj.DocLet = "R";
-                    obj.DocPto = RemPto;
-                    obj.MaxCopies = RemCopies;
-                    obj.DifCopies = RemCopDif;
-                    obj.Copies = RCopies;
-                    obj.AlternationIndex = alternationindex;
-                    dgWorkDocs.Add(obj);
-                }
-                for (int j = 0; j < dgFacTypes[i].QtyInv; j++)
-                {
-                    index++;
-                    dgWorkDoc obj = new dgWorkDoc();
-                    obj.Item = index;
-                    obj.FacTypeID = dgFacTypes[i].FacTypeID;
-                    obj.DocTip = "FC";
-                    obj.DocLet = InvLet;
-                    obj.DocPto = InvPto;
-                    obj.Copies = ICopies;
-                    obj.MaxCopies = InvCopies;
-                    obj.DifCopies = InvCopDif;
-                    obj.AlternationIndex = alternationindex;
-                    dgWorkDocs.Add(obj);
-                }
-                alternationindex = alternationindex == 0 ? 1 : 0;
+                index++;
+                dgWorkDoc obj = new dgWorkDoc();
+                obj.Item = index;
+                obj.FacTypeID = item.FacTypeID;
+                obj.DocTip = "RV";
+                obj.DocLet = "R";
+                obj.DocID = item.DocID;
+                obj.DocPto = item.DocPto;
+                obj.DocNum = item.DocNum;
+                obj.MaxCopies = RemCopies;
+                obj.DifCopies = RemCopDif;
+                obj.Copies = RCopies;
+                obj.AlternationIndex = alternationindex;
+                dgWorkDocs.Add(obj);
             }
+            alternationindex = alternationindex == 0 ? 1 : 0;
+            foreach (rgDocInvoice item in Invoices)
+            {
+                index++;
+                dgWorkDoc obj = new dgWorkDoc();
+                obj.Item = index;
+                obj.FacTypeID = item.FacTypeID;
+                obj.DocTip = "FC";
+                obj.DocID = item.DocID;
+                obj.DocPto = item.DocPto;
+                obj.DocNum = item.DocNum;
+                obj.Copies = ICopies;
+                obj.MaxCopies = InvCopies;
+                obj.DifCopies = InvCopDif;
+                obj.AlternationIndex = alternationindex;
+                dgWorkDocs.Add(obj);
+            }
+
+
+            //for (int i = 0; i < dgFacTypes.Count; i++)
+            //{
+            //    for (int j = 0; j < dgFacTypes[i].QtyRem; j++)
+            //    {
+            //        index++;
+            //        dgWorkDoc obj = new dgWorkDoc();
+            //        obj.Item = index;
+            //        obj.FacTypeID = dgFacTypes[i].FacTypeID;
+            //        obj.DocTip = "RV";
+            //        obj.DocLet = "R";
+            //        obj.DocPto = RemPto;
+            //        obj.MaxCopies = RemCopies;
+            //        obj.DifCopies = RemCopDif;
+            //        obj.Copies = RCopies;
+            //        obj.AlternationIndex = alternationindex;
+            //        dgWorkDocs.Add(obj);
+            //    }
+            //    for (int j = 0; j < dgFacTypes[i].QtyInv; j++)
+            //    {
+            //        index++;
+            //        dgWorkDoc obj = new dgWorkDoc();
+            //        obj.Item = index;
+            //        obj.FacTypeID = dgFacTypes[i].FacTypeID;
+            //        obj.DocTip = "FC";
+            //        obj.DocLet = InvLet;
+            //        obj.DocPto = InvPto;
+            //        obj.Copies = ICopies;
+            //        obj.MaxCopies = InvCopies;
+            //        obj.DifCopies = InvCopDif;
+            //        obj.AlternationIndex = alternationindex;
+            //        dgWorkDocs.Add(obj);
+            //    }
+            //    alternationindex = alternationindex == 0 ? 1 : 0;
+            //}
             RaisePropertyChanged("SubQtyRem");
             RaisePropertyChanged("SubQtyInv");
         }
@@ -1524,7 +1562,7 @@ namespace EdlDRO.Ventas
                 {
                     if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvOrd == false)
                     {
-                        cmDocInvoice Invoice = new cmDocInvoice();
+                        rgDocInvoice Invoice = new rgDocInvoice();
                         foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.InvPrn).First().Orders))
                         {
                             if (DocID == 0)
@@ -1540,7 +1578,7 @@ namespace EdlDRO.Ventas
                     {
                         foreach (cmDocOrder item in (WorkOrders.Where(x => x.WorkID == WorkID & x.InvPrn).First().Orders))
                         {
-                            cmDocInvoice Invoice = new cmDocInvoice();
+                            rgDocInvoice Invoice = new rgDocInvoice();
                             DocID++;
                             GetInvoice(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, false);
                             GetInvoiceDetail(Invoice, item, DocID);
@@ -1550,7 +1588,7 @@ namespace EdlDRO.Ventas
                 }
             }
         }
-        private void GetInvoice(cmDocInvoice Invoice, cmWorkOrder work, cmDocOrder item, int DocID, bool Global)
+        private void GetInvoice(rgDocInvoice Invoice, cmWorkOrder work, cmDocOrder item, int DocID, bool Global)
         {
             Invoice.DocID = DocID;
             Invoice.DocTyp = "FV";
@@ -1604,7 +1642,7 @@ namespace EdlDRO.Ventas
                 Invoice.Note = "";
             }
         }
-        private void GetInvoiceDetail(cmDocInvoice Invoice, cmDocOrder item, int DocID)
+        private void GetInvoiceDetail(rgDocInvoice Invoice, cmDocOrder item, int DocID)
         {
             foreach (enProdOrder itep in ProdOrders.Where(x => x.OrdID == item.DocID))
             {
@@ -1662,7 +1700,7 @@ namespace EdlDRO.Ventas
                 Invoices.Clear();
                 if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvOrd == false)
                 {
-                    cmDocInvoice Invoice = new cmDocInvoice();
+                    rgDocInvoice Invoice = new rgDocInvoice();
                     foreach (rgDocDispatchNote item in DispatchNotes)
                     {
                         if (DocID == 0)
@@ -1678,7 +1716,7 @@ namespace EdlDRO.Ventas
                 {
                     foreach (rgDocDispatchNote item in DispatchNotes)
                     {
-                        cmDocInvoice Invoice = new cmDocInvoice();
+                        rgDocInvoice Invoice = new rgDocInvoice();
                         DocID++;
                         GetInvDispatch(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, false);
                         GetInvDispatchDetail(Invoice, item, DocID);
@@ -1687,7 +1725,7 @@ namespace EdlDRO.Ventas
                 }
             }
         }
-        private void GetInvDispatch(cmDocInvoice Invoice, cmWorkOrder work, rgDocDispatchNote item, int DocID, bool Global)
+        private void GetInvDispatch(rgDocInvoice Invoice, cmWorkOrder work, rgDocDispatchNote item, int DocID, bool Global)
         {
             Invoice.DocID = DocID;
             Invoice.DocTyp = "FV";
@@ -1741,7 +1779,7 @@ namespace EdlDRO.Ventas
                 Invoice.Note = "";
             }
         }
-        private void GetInvDispatchDetail(cmDocInvoice Invoice, rgDocDispatchNote item, int DocID)
+        private void GetInvDispatchDetail(rgDocInvoice Invoice, rgDocDispatchNote item, int DocID)
         {
             foreach (dgDispatchNoteDetail itep in item.Detail)
             {

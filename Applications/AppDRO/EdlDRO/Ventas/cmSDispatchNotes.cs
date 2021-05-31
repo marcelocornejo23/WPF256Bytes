@@ -395,11 +395,17 @@ namespace EdlDRO.Ventas
 
     #endregion
 
+    #region rgDocDispatchNote
+    public class rgDocDispatchNote : cmDispatchNote
+    {
+        public Edl256.FullObservableCollection<dgDispatchNoteDetail> Detail = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
+    }
+    #endregion
+
     #region cmDocDispatchNote
-    public class cmDocDispatchNote : cmDispatchNote
+    public class cmDocDispatchNote : rgDocDispatchNote
     {
         #region Detail
-        public Edl256.FullObservableCollection<dgDispatchNoteDetail> Detail = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
         public cmDocDispatchNote()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
@@ -706,13 +712,6 @@ namespace EdlDRO.Ventas
             return retval;
         }
         #endregion
-    }
-    #endregion
-
-    #region rgDocDispatchNote
-    public class rgDocDispatchNote: cmDispatchNote
-    {
-        public Edl256.FullObservableCollection<dgDispatchNoteDetail> Detail = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
     }
     #endregion
 }

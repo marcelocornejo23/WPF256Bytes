@@ -3,7 +3,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Update [sal].[WorkOrders]
-			Set UpdDate=z.UpdDate,UpdUser=z.UpdUser,
+			Set UpdDate=z.CreDate,UpdUser=z.CreUser,
 				PrnDate=case when y.PrepType=2 then z.UpdDate else y.PrnDate end,
 				PrnUser=case when y.PrepType=2 then 'AUTOMATICO' else y.PrnUser end,
 				PreDate=case when y.PrepType=2 then z.UpdDate else y.PreDate end,

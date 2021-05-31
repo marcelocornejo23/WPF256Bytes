@@ -82,7 +82,7 @@ As
 		a.DocTypeID,a.NoteDoc,a.FinPrice,
 		a.RemCopies,a.RemCopDif,a.InvCopies,a.InvCopDif,
 		b.DocID,b.DesTyp,b.DesID,b.PurchaseOrder,b.ShipNote,
-		b.DeliveryPayment,b.Fragile,b.LargeVolumes,
+		b.DeliveryPayment,b.Fragile,b.LargeVolumes,b.Note,
 		c.ProductID,c.ExpDate,c.Quantity,
 		ItemNote=d.Note,d.Item,e.Serialized,e.Units,e.Power,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
@@ -279,12 +279,13 @@ Begin
 				Where DocTyp='RV' and DocPto=@DocPto
 
 			Insert Into [sal].[DispatchNotes]
-				(InvTypeID,FacTypeID,FacItemID,DocPto,DocNum,Trans,
+				(InvTypeID,FacTypeID,FacItemID,DocTypeID,DocPto,DocNum,Trans,
 					DocDate,WorkID,StockID,CustomerID,CustInvID,CustPayID,
 					AgentID,SPersonID,PayTypeID,DaysDue,PayMethID,DaysVal,
 					FDiscount,DiscountG,FixPrice,DecPrice,TemplateID,
 					PurchaseOrder,Copies,Cai,CaiExp,Note,CreUser)
-				Select InvTypeID,FacTypeID,FacItemID,DocPto,@DocNum+DocID-1,0,
+				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
+					DocPto,@DocNum+DocID-1,0,
 					@DocDate,WorkID,StockID,CustomerID,CustInvID,CustPayID,
 					AgentID,SPersonID,PayTypeID,DaysDue,PayMethID,DaysVal,
 					FDiscount,DiscountG,FixPrice,DecPrice,TemplateID,
@@ -296,7 +297,7 @@ Begin
 						AgentID int,SPersonID int,PayTypeID int,
 						DaysDue int,PayMethID int,DaysVal int,
 						FDiscount bit,DiscountG money,FixPrice int,
-						DecPrice int,TemplateID int,
+						DecPrice int,TemplateID int,DocTypeID int,
 						PurchaseOrder varchar(20),Copies int,
 						Cai char(14),CaiExp date,Note varchar(250))
 
@@ -338,3 +339,4 @@ Begin
 End
 Return @Flag
 GO
+

@@ -170,7 +170,7 @@ namespace AppDRO
                 string dsSort = "ComprobanteNumero ASC";
                 Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
                 Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
-                List<EdlDRO.Ventas.cmDocDispatchNote> objDocs = new List<EdlDRO.Ventas.cmDocDispatchNote>();
+                List<EdlDRO.Ventas.rgDocDispatchNote> objDocs = new List<EdlDRO.Ventas.rgDocDispatchNote>();
                 objDocs.Add(objDoc);
                 BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
                 List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
