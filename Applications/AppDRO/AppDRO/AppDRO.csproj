@@ -452,6 +452,9 @@
     <Compile Include="Views\Logistica\Regs\cnRegsCarrierCoverage.xaml.cs">
       <DependentUpon>cnRegsCarrierCoverage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Planificacion\Proc\cnProcSOrders.xaml.cs">
+      <DependentUpon>cnProcSOrders.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Planificacion\Regs\cnRegsOrdScheduling.xaml.cs">
       <DependentUpon>cnRegsOrdScheduling.xaml</DependentUpon>
     </Compile>
@@ -1055,6 +1058,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Logistica\Regs\cnRegsCarrierCoverage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Planificacion\Proc\cnProcSOrders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

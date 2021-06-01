@@ -169,8 +169,6 @@ End
 Return @Flag
 GO
 
-
-
 Create Or Alter Procedure [sal].[uspAddDocsOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -236,13 +234,13 @@ Begin
 				Begin
 					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
 					Set	@ResDate=getdate()
-					Exec [sal].[uspUpdOrderRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
+					Exec [sal].[uspUpdOrdersResI] @DocID,@ResID,@ResDate,@Global,@UserLog,
 						@Reservado output,@SisCauseID output
 					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
 						Begin
 							Declare @ShipDate datetime=getdate()
 							Set @ProDate=@ShipDate
-							Exec [sal].[uspUpdOrderPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
+							Exec [sal].[uspUpdOrdersProI] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
 								@WorkID output,@SisCauseID output
 						End
 				End
@@ -328,13 +326,13 @@ Begin
 				Begin
 					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
 					Set	@ResDate=getdate()
-					Exec [sal].[uspUpdOrderRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
+					Exec [sal].[uspUpdOrdersResI] @DocID,@ResID,@ResDate,@Global,@UserLog,
 						@Reservado output,@SisCauseID output
 					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
 						Begin
 							Declare @ShipDate datetime=getdate()
 							Set @ProDate=@ShipDate
-							Exec [sal].[uspUpdOrderPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
+							Exec [sal].[uspUpdOrdersProI] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
 								@WorkID output,@SisCauseID output
 						End
 				End

@@ -54,7 +54,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspUpdOrderPro] 
+Create Or Alter Procedure [sal].[uspUpdOrdersProI] 
 (
 	@DocID int,@ProDate datetime,
 	@Global bit,@ShipDate datetime,
@@ -88,25 +88,26 @@ Begin
 		If @SisCauseID=0 OR @SisCauseID>10
 			Begin
 				Set @SisCauseID=0
-
 				Exec [log].[uspGetCarrierDest] @AgentID,@CityID,@ShipDate,
 					@CurCarrierID,@FixCarrier,@NotDispatch,
 					@ColdType,@DeliveryPayment,	
 					@LargeVolumes,@HighValue,@Fragile,
 					@UserLog,@CarrierID output,@SisCauseID output
+				Update [sal].[Orders] 
+					Set SisCauseID=@SisCauseID,CarrierID=@CarrierID 
+					Where DocID=@DocID
+						and (SisCauseID<>@SisCauseID or CarrierID<>@CarrierID)
 
-				If @SisCauseID=0 Set @SisCauseID=[sal].[ufnOrderEvalResSto](@DocID)
-				If @SisCauseID=0 Set @SisCauseID=[sal].[ufnOrderEvalFacCon](@DocID)
-				If @SisCauseID=0 Set @SisCauseID=[sal].[ufnOrderEvalFacEti](@DocID)
-				If @SisCauseID=0 Set @SisCauseID=[sal].[ufnOrderEvalFacSer](@DocID)
-				If @SisCauseID=0 Set @SisCauseID=[sal].[ufnOrderEvalFacSnt](@DocID)
-				--If @SisCauseID=0 Set @SisCauseID=[sal].[ufnOrderEvalFacRep](@DocID)
+				Declare @Keys KeyTable
+				Insert @Keys Values (@DocID)
+				If @SisCauseID=0 Exec [sal].[uspOrdersEvalResSto] @Keys,@UserLog,@SisCauseID Output
+				If @SisCauseID=0 Exec [sal].[uspOrdersEvalFacCon] @Keys,@UserLog,@SisCauseID Output
+				If @SisCauseID=0 Exec [sal].[uspOrdersEvalFacEti] @Keys,@UserLog,@SisCauseID Output
+				If @SisCauseID=0 Exec [sal].[uspOrdersEvalFacSer] @Keys,@UserLog,@SisCauseID Output
+				If @SisCauseID=0 Exec [sal].[uspOrdersEvalFacSnt] @Keys,@UserLog,@SisCauseID Output
+				If @SisCauseID=0 Exec [sal].[uspOrdersEvalFacRep] @Keys,@UserLog,@SisCauseID Output
 
-				If @SisCauseID>0
-					Update [sal].[Orders] 
-						Set SisCauseID=@SisCauseID,CarrierID=@CarrierID 
-						Where DocID=@DocID
-				Else
+				If @SisCauseID=0
 					Begin
 						Declare @Pendiente bit=0,@Facturar bit=0,@PreMan int=0,@PreAut int=0
 

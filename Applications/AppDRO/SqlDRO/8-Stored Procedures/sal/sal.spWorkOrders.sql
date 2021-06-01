@@ -128,6 +128,7 @@ As
 		Left Outer Join [sal].[ProductsPricesLis] y On a.PListID=y.PListID
 			and c.ProductID=y.ProductID
 		Where a.UpdUser=''
+			and (a.PrepType=2 or a.PreUser<>'')
 GO
 
 Create Or Alter Procedure [sal].[uspGetWorkOrders] 

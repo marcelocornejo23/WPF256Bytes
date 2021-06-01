@@ -19,6 +19,7 @@ namespace BrlDRO
                 int WorkID = objReg.WorkID;
                 Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder> oEntities = new Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder>();
                 DataTable dt = oDal.GetWorkOrders(objReg.WorkID, objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, UserLog);
+                dt = Bdl256.bdHelper.SortDataTable(dt, "WorkID ASC, DocID ASC");
                 int FlagWorkID = 0;
                 int FlagOrderID = 0;
                 EdlDRO.Ventas.cmWorkOrder oWorkOrder = new EdlDRO.Ventas.cmWorkOrder();
@@ -235,7 +236,7 @@ namespace BrlDRO
         #endregion
 
         #region UpdWorkOrdersDis
-        public void UpdWorkOrdersDis(Edl256.FullObservableCollection<EdlDRO.Ventas.rgDocDispatchNote> oCollection, string UserLog)
+        public void UpdWorkOrdersDis(List<EdlDRO.Ventas.rgDocDispatchNote> oCollection, string UserLog)
         {
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try

@@ -1,0 +1,85 @@
+﻿<ui:cnProm x:Class="AppDRO.cnProcSOrders"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"  
+             xmlns:local="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateIni" 
+            Key="Desde:" lblWidth="32" 
+            cntMargin="0,0,0,0" valBinding="True"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="0" x:Name="DateEnd" 
+            Key="Hasta:" lblWidth="35"
+            cntMargin="140,0,0,0" valBinding="True"
+            Style="{DynamicResource wpfDateNowStyle}"/>
+
+
+        <cc:ceDataGrid x:Name="dtgInvTypes" Grid.Row="1" 
+            Margin="0,5,0,0" Width="360" Height="80" 
+            CanUserAddRows="False" CanUserSortColumns="False"
+            MouseDoubleClick="dtgInvTypes_MouseDoubleClick"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="TIPO DE VENTA" Width="258"
+                    Binding="{Binding InvTypeName}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="PEDIDOS" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn 
+                    Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="PRO" Width="30"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+        <cc:ceDataGrid x:Name="dtgCarriers" Grid.Row="3" 
+            Margin="0,10,0,10" Width="360" Height="260" 
+            CanUserAddRows="False" CanUserSortColumns="False"
+            MouseDoubleClick="dtgCarriers_MouseDoubleClick"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="TRANSPORTE" Width="228"
+                    Binding="{Binding CarrierName}" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn 
+                    Binding="{Binding ProcCol, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="FRIO" Width="30"/>                
+                <cc:dgTemplateColumn Header="PEDIDOS" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn 
+                    Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="PRO" Width="30"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+        <cc:ccLblTextBlock Grid.Row="4" x:Name="QtyCar" 
+            valWidth="40" cntMargin="290,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"             
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+
+
+    </Grid>
+</ui:cnProm>

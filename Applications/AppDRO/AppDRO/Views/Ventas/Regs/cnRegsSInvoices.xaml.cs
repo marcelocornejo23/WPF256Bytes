@@ -32,9 +32,6 @@ namespace AppDRO
             EdlDRO.Ventas.cmRegWorkOrder def = new EdlDRO.Ventas.cmRegWorkOrder();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.InvLet = "C";
-            def.InvPto = 3;
-            def.RemPto = 2;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
@@ -44,9 +41,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            _InvLet = "C";
-            _InvPto = 3;
-            _RemPto = 2;
+            GetParameters();
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
             btnFinalize.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
@@ -68,6 +63,7 @@ namespace AppDRO
                 List<EdlERP.enAppDocTyp> oAppDocTypF = oBrl.GetList("FV", "", Wpf256.bcApplication._UserLog);
                 if (oAppDocTypF.Count > 0)
                 {
+                    _InvLet = oAppDocTypF[0].DocLet;
                     _InvPto = oAppDocTypF[0].DocPto;
                 }
             }
@@ -126,7 +122,7 @@ namespace AppDRO
                         break;
                     }
                 }
-                
+
                 dtgProducts.ItemsSource = "";
                 BeginWorkOrder();
             }
@@ -281,7 +277,7 @@ namespace AppDRO
             if (obj.PackID != 0 || obj.SerialID != 0)
             {
                 obj.QtyFocus = true;
-                obj.QtyDes=CheckQty(obj.ProductID, obj.ExpDate, obj.Quantity);
+                obj.QtyDes = CheckQty(obj.ProductID, obj.ExpDate, obj.Quantity);
                 obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
                 obj.IsLocked = obj.IsValid;
             }
@@ -422,10 +418,18 @@ namespace AppDRO
                 pgbBegin(10);
                 objReg.SetDispacthNotes();
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
-                if(objReg.DispatchNotes.Count>0)
-                    oBrl.UpdWorkOrdersDis(objReg.DispatchNotes, Wpf256.bcApplication._UserLog);
+                if (objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList().Count > 0)
+                    oBrl.UpdWorkOrdersDis(objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList(), Wpf256.bcApplication._UserLog);
 
                 pgbUpdate(5);
+                for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
+                {
+                    if (objReg.dgWorkOrders[i].QtyDes == 0)
+                    {
+                        InitAfterProcess = false;
+                        break;
+                    }
+                }
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -480,7 +484,7 @@ namespace AppDRO
             {
                 string Copies = "";
                 List<EdlDRO.Ventas.rgDocDispatchNote> objDocs = new List<EdlDRO.Ventas.rgDocDispatchNote>();
-                foreach (EdlDRO.Ventas.dgWorkDoc item in objReg.dgWorkDocs.Where(x => !String.IsNullOrWhiteSpace(x.Copies) & x.DocLet=="R"))
+                foreach (EdlDRO.Ventas.dgWorkDoc item in objReg.dgWorkDocs.Where(x => !String.IsNullOrWhiteSpace(x.Copies) & x.DocLet == "R"))
                 {
                     Copies = item.Copies;
                     objDocs.Add(objReg.DispatchNotes.Where(x => x.DocID == item.DocID).First());

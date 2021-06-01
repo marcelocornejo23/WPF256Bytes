@@ -104,27 +104,6 @@ namespace AppDRO
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
-        public override void ReInit()
-        {
-            try
-            {
-                EdlDRO.cmRegDestruction oEnt = (EdlDRO.cmRegDestruction)_oEntContext;
-                for (int i = 0; i < objReg.Destructions.Count; i++)
-                {
-                    if (objReg.Destructions[i].QtyDes == 0)
-                    {
-                        objReg.WorkID = objReg.Destructions[i].DocID;
-                        break;
-                    }
-                }
-                dtgProducts.ItemsSource = "";
-                BeginWorkOrder();
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
-        }
         #endregion
 
         #region GetEntity

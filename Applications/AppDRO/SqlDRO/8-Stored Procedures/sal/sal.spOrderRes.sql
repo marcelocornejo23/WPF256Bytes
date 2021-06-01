@@ -1,4 +1,4 @@
-﻿Create Or Alter Procedure [sal].[uspUpdOrderRes] 
+﻿Create Or Alter Procedure [sal].[uspUpdOrdersResI] 
 (
 	@DocID int,@ResID int,@ResDate datetime,
 	@Global bit,@UserLog varchar(20),
@@ -9,17 +9,16 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Set @Reservado=0
-		Declare @StockID int
-		Select @StockID=a.StockID
-			From [sal].[Orders] a Where a.DocID=@DocID
+		Declare @Keys KeyTable
+		Insert @Keys Values (@DocID)
+		Exec [sal].[uspOrdersEvalResSto] @Keys,@UserLog,@SisCauseID Output
 
-		Set @SisCauseID=[sal].[ufnOrderEvalResSto](@DocID)
-
-		If @SisCauseID>0
-			Update [sal].[Orders] Set SisCauseID=@SisCauseID Where DocID=@DocID
-		Else
+		If @SisCauseID=0
 			Begin
+				Set @Reservado=0
+				Declare @StockID int
+				Select @StockID=a.StockID
+					From [sal].[Orders] a Where a.DocID=@DocID
 				Declare @Pendiente bit=0
 				Declare @ProductID int,@ExpOrd char(4),@QtyFal int
 				Declare @ExpDate char(4),@QtyDis int,@QtyRes int

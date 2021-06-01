@@ -997,7 +997,7 @@ namespace EdlDRO.Ventas
             oLab.Print = true;
             dgBoxLabel.Add(oLab);
             dgFacTypes.Clear();
-            dgFacTypes.AddRange(WorkOrders.GroupBy(x => new { x.FacTypeID, x.FacTypeName, x.NoteDoc})
+            dgFacTypes.AddRange(WorkOrders.GroupBy(x => new { x.FacTypeID, x.FacTypeName, x.NoteDoc })
                 .Select(y => new dgFacType
                 {
                     FacTypeID = y.First().FacTypeID,
@@ -1395,6 +1395,8 @@ namespace EdlDRO.Ventas
             if (WorkOrders != null) WorkOrders.Clear();
             if (Products != null) Products.Clear();
             if (ProdReEnt != null) ProdReEnt.Clear();
+            if (DispatchNotes != null) DispatchNotes.Clear();
+            if (Invoices != null) Invoices.Clear();
         }
         #endregion
 
@@ -1412,7 +1414,7 @@ namespace EdlDRO.Ventas
         public void SetDispacthNotes()
         {
             int DocID = 0;
-            DispatchNotes.Clear();
+            DispatchNotes.Where(x => x.WorkID == WorkID).ToList().Clear();
             if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemPrn)
             {
                 if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemOrd == false)
@@ -1554,7 +1556,16 @@ namespace EdlDRO.Ventas
         #region SetInvoices
         public void SetInvoices()
         {
-            Invoices.Clear();
+            Invoices.Where(x => x.WorkID == WorkID).ToList().Clear();
+            SetInvOrders();
+            SetInvDispatch();
+            SetInvAmounts();
+        }
+        #endregion
+
+        #region SetInvOrders
+        private void SetInvOrders()
+        {
             if (!WorkOrders.Where(x => x.WorkID == WorkID).First().InvRem)
             {
                 int DocID = 0;
@@ -1568,9 +1579,9 @@ namespace EdlDRO.Ventas
                             if (DocID == 0)
                             {
                                 DocID++;
-                                GetInvoice(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, true);
+                                GetInvOrder(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, true);
                             }
-                            GetInvoiceDetail(Invoice, item, DocID);
+                            GetInvOrderDetail(Invoice, item, DocID);
                         }
                         Invoices.Add(Invoice);
                     }
@@ -1580,15 +1591,15 @@ namespace EdlDRO.Ventas
                         {
                             rgDocInvoice Invoice = new rgDocInvoice();
                             DocID++;
-                            GetInvoice(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, false);
-                            GetInvoiceDetail(Invoice, item, DocID);
+                            GetInvOrder(Invoice, WorkOrders.Where(x => x.WorkID == WorkID).First(), item, DocID, false);
+                            GetInvOrderDetail(Invoice, item, DocID);
                             Invoices.Add(Invoice);
                         }
                     }
                 }
             }
         }
-        private void GetInvoice(rgDocInvoice Invoice, cmWorkOrder work, cmDocOrder item, int DocID, bool Global)
+        private void GetInvOrder(rgDocInvoice Invoice, cmWorkOrder work, cmDocOrder item, int DocID, bool Global)
         {
             Invoice.DocID = DocID;
             Invoice.DocTyp = "FV";
@@ -1642,7 +1653,7 @@ namespace EdlDRO.Ventas
                 Invoice.Note = "";
             }
         }
-        private void GetInvoiceDetail(rgDocInvoice Invoice, cmDocOrder item, int DocID)
+        private void GetInvOrderDetail(rgDocInvoice Invoice, cmDocOrder item, int DocID)
         {
             foreach (enProdOrder itep in ProdOrders.Where(x => x.OrdID == item.DocID))
             {
@@ -1692,7 +1703,7 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region SetInvDispatch
-        public void SetInvDispatch()
+        private void SetInvDispatch()
         {
             if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvPrn & WorkOrders.Where(x => x.WorkID == WorkID).First().InvRem)
             {
@@ -1826,6 +1837,13 @@ namespace EdlDRO.Ventas
                     UnitItem = itep.UnitItem
                 });
             }
+        }
+        #endregion
+
+        #region SetInvAmounts
+        private void SetInvAmounts()
+        {
+
         }
         #endregion
     }
