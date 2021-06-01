@@ -85,6 +85,7 @@
     <Compile Include="Logistica\daDeliveryPerson.cs" />
     <Compile Include="Logistica\daPackages.cs" />
     <Compile Include="Planificacion\daOrdPriorities.cs" />
+    <Compile Include="Planificacion\daOrdProcess.cs" />
     <Compile Include="Planificacion\daOrdScheduling.cs" />
     <Compile Include="Logistica\daServiceTypes.cs" />
     <Compile Include="Logistica\daShipments.cs" />

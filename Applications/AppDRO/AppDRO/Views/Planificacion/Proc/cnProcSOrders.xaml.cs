@@ -22,39 +22,35 @@ namespace AppDRO
 {
     public partial class cnProcSOrders : Wpf256.cnProm
     {
+        EdlDRO.Planificacion.cmOrdProcess objPro;
+        private bool _Process = false;
         public cnProcSOrders()
         {
-            EdlERP.Contabilidad.cmAppFile def = new EdlERP.Contabilidad.cmAppFile();
+            _oEntContext = new EdlDRO.Planificacion.cmOrdProcess();
+            EdlDRO.Planificacion.cmOrdProcess def = new EdlDRO.Planificacion.cmOrdProcess();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            def.DateIni = DateTime.Now;
+            def.DateIni = DateTime.ParseExact("20010101", "yyyyMMdd", null);
             def.DateEnd = DateTime.Now;
-            _oEntContext = new EdlERP.Contabilidad.cmAppFile();
-            string[] Process = { "PROCESAR RESERVAS Y FACTURACION", "PROCESAR RESERVAS Y F.PRIORIDAD", 
+            def.DatePro = DateTime.Now;
+            string[] Process = { "PROCESAR RESERVAS Y FACTURACION", "PROCESAR RESERVAS Y FACTURACION CON PRIORIDAD", 
                 "PROCESAR SOLO RESERVAS", "PROCESA SOLO FACTURACION",
                 "CANCELAR FACTURACION SIN PRIORIDAD", "CANCELAR FACTURACION TOTAL" ,
                 "CANCELAR RESERVAS SIN PRIORIDAD", "CANCELAR RESERVAS TOTAL" };
             _oProcess = Process;
             InitializeComponent();
-            Loaded += OnLoaded;
-            //EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
-            //dtgFileTypes.ItemsSource = obj.FileTypes;
-            //dtgFiles.ItemsSource = obj.Files;
+            objPro = (EdlDRO.Planificacion.cmOrdProcess)_oEntContext;
+            dtgInvTypes.ItemsSource = objPro.OrdInvTypes;
+            dtgCarriers.ItemsSource = objPro.OrdCarriers;
         }
-
-        #region OnLoaded
-        private void OnLoaded(object sender, RoutedEventArgs e)
-        {
-
-        }
-        #endregion
 
         #region Init
         public override void Init()
         {
             base.Init();
-            //btnSearch.IsEnabled = true;
-            //dtgFileTypes.IsEnabled = true;
+            _Process = false;
+            btnSearch.IsEnabled = true;
+            btnSelect.IsEnabled = false;
         }
         #endregion
 
@@ -63,13 +59,35 @@ namespace AppDRO
         {
             try
             {
-                EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
-
+                BrlDRO.Planificacion.brOrdProcess oBrl = new BrlDRO.Planificacion.brOrdProcess();
+                oBrl.GetOrdInvTypes(objPro, Wpf256.bcApplication._UserLog);
+                oBrl.GetOrdCarriers(objPro, Wpf256.bcApplication._UserLog);
+                if (objPro.OrdInvTypes.Count == 0 & objPro.OrdCarriers.Count == 0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN PEDIDOS PENDIENTES");
+                }
+                else
+                {
+                    btnSearch.IsEnabled = false;
+                    btnSelect.IsEnabled = true;
+                    ucParent.btnEnabled(true);
+                }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
+        }
+        #endregion
+
+        #region btnSelect
+        private void btnSelect_Click(object sender, RoutedEventArgs e)
+        {
+            _Process = _Process ? false : true;
+            objPro.OrdInvTypes.Update(x => x.Process = _Process);
+            objPro.OrdInvTypes.Update(x => x.ProCold = _Process);
+            objPro.OrdCarriers.Update(x => x.Process = _Process);
+            objPro.OrdCarriers.Update(x => x.ProCold = _Process);
         }
         #endregion
 
@@ -86,10 +104,16 @@ namespace AppDRO
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                if (columnHeader.Content.ToString() == "PRO")
+                if (columnHeader.Content.ToString() == "P")
                 {
-                    EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
-                    obj.FileTypes.Update(x => x.Process = !x.Process);
+                    objPro.OrdInvTypes.Update(x => x.Process = !x.Process);
+                }
+                else
+                {
+                    if (columnHeader.Content.ToString() == "F")
+                    {
+                        objPro.OrdInvTypes.Update(x => x.ProCold = !x.ProCold);
+                    }
                 }
             }
         }
@@ -105,10 +129,16 @@ namespace AppDRO
             if (dep is DataGridColumnHeader)
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                if (columnHeader.Content.ToString() == "PRO")
+                if (columnHeader.Content.ToString() == "P")
                 {
-                    EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
-                    obj.FileTypes.Update(x => x.Process = !x.Process);
+                    objPro.OrdCarriers.Update(x => x.Process = !x.Process);
+                }
+                else
+                {
+                    if (columnHeader.Content.ToString() == "F")
+                    {
+                        objPro.OrdCarriers.Update(x => x.ProCold = !x.ProCold);
+                    }
                 }
             }
         }

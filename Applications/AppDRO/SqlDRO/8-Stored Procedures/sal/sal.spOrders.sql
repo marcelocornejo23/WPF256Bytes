@@ -194,7 +194,7 @@ Begin
 			Insert Into [sal].[Orders]
 				(InvTypeID,FacTypeID,FacItemID,DocTypeID,
 					CustomerID,CustInvID,CustPayID,
-					SPersonID,StockID,AgentID,
+					SPersonID,StockID,AgentID,InvDate,
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
@@ -204,7 +204,7 @@ Begin
 					CarrierID,PrepType,PrepMan,Note,CreUser)
 				Select InvTypeID,FacTypeID,FacItemID,DocTypeID,
 					CustomerID,CustInvID,CustPayID,
-					SPersonID,StockID,AgentID,
+					SPersonID,StockID,AgentID,InvDate,
 					PurchaseOrder,TemplateID,DesTyp,DesID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
 					FixPrice,DecPrice,FDiscount,DiscountG,
@@ -214,7 +214,7 @@ Begin
 					CarrierID,PrepType,PrepMan,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
-						CustomerID int,CustInvID int,CustPayID int,
+						CustomerID int,CustInvID int,CustPayID int,InvDate date,
 						SPersonID int,StockID int,AgentID int,Reservar bit,Facturar bit,
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
@@ -301,7 +301,7 @@ Begin
 					LargeVolumes=x.LargeVolumes,FixCarrier=x.FixCarrier,CarrierID=x.CarrierID,
 					PrepType=x.PrepType,PrepMan=x.PrepMan,POrdMan=x.POrdMan,
 					SisCauseID=x.SisCauseID,StdID=x.StdID,Note=x.Note,
-					UpdUser=@UserLog,UpdDate=GETDATE()
+					InvDate=x.InvDate,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[Orders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,DocTypeID int,
@@ -310,7 +310,7 @@ Begin
 						PurchaseOrder varchar(20),TemplateID int,DesTyp char(2),DesID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
-						Fragile bit,HighValue bit,DeliveryPayment bit,
+						Fragile bit,HighValue bit,DeliveryPayment bit,InvDate date,
 						Priority tinyint,NotDispatch bit,ShipNote varchar(250),
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
 						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,

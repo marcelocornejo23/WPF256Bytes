@@ -230,7 +230,7 @@
     <None Include="1-User Defined Types\pla.udDataTypes.sql" />
     <None Include="2-Tables\pla\pla.tbOrdPriorities.sql" />
     <None Include="4-Triggers\pla\log.trOrdPriorities.sql" />
-    <None Include="8-Stored Procedures\pla\log.spOrdPriorities.sql" />
+    <None Include="8-Stored Procedures\pla\pla.spOrdPriorities.sql" />
     <None Include="4-Triggers\pla\log.trOrdScheduling.sql" />
     <None Include="8-Stored Procedures\log\log.spCarriersDest.sql" />
     <None Include="0-Data Base\256DRO.Diagrams.sql" />
@@ -269,6 +269,7 @@
     <None Include="8-Stored Procedures\sal\sal.spWorkOrdersPre.sql" />
     <None Include="5-Indexes\sal.inWorkOrders.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrdersEval.sql" />
+    <None Include="8-Stored Procedures\pla\pla.spOrdProcess.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -392,9 +393,6 @@
     <None Include="8-Stored Procedures\snt\snt.spAgentTypes.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\snt\snt.spAnexos.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="8-Stored Procedures\snt\snt.spErrorTypes.sql" />
   </ItemGroup>
   <ItemGroup>
@@ -402,9 +400,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\snt\snt.spEventTypes.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="8-Stored Procedures\snt\snt.spIncludeTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\pro\pro.spBatchs.sql" />
@@ -911,10 +906,10 @@
     <None Include="2-Tables\pla\pla.tbOrdScheduling.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\pla\log.spOrdScheduling.sql" />
+    <None Include="8-Stored Procedures\pla\pla.spOrdScheduling.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\pla\log.spOrdSchedulingDetail.sql" />
+    <None Include="8-Stored Procedures\pla\pla.spOrdSchedulingDetail.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="7-Functions\snt\snt.fnGetSNT.sql" />

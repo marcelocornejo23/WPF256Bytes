@@ -54,6 +54,7 @@ namespace AppDRO
                 def.EventTypeID = 1;
                 def.StockID = 1;
                 def.Priority = 3;
+                def.InvDate = DateTime.Now;
                 def.CreDate = DateTime.Now;
                 def.Reservar = true;
                 def.Facturar = true;

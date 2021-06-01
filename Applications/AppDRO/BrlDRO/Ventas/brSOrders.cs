@@ -78,6 +78,7 @@ namespace BrlDRO.Ventas
                     oEntity.ComplaintID = Bdl256.fnHelper.ConvertToInt32(dr["ComplaintID"]);
                     oEntity.Ticket = dr["Ticket"].ToString().Trim();
                     oEntity.TicketID = Bdl256.fnHelper.ConvertToInt32(dr["TicketID"]);
+                    oEntity.InvDate = Bdl256.fnHelper.ConvertToDateTime(dr["InvDate"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
