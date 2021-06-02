@@ -148,9 +148,8 @@ namespace AppDRO
         public override string ValidBeginProcess(int ProcID)
         {
             string RetVal = "";
-            //EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
-            //if (obj.ShipmentFileSum.Where(x => x.Process).Count() == 0)
-            //    RetVal = "NO SE HA SELECCIONADO NINGUN DESPACHO";
+            if (objPro.OrdInvTypes.Where(x => x.Process).Count() == 0 || objPro.OrdCarriers.Where(x => x.Process).Count() == 0)
+                RetVal = "NO SE HAN SELECCIONADO PEDIDOS PARA PROCESAR";
             return RetVal;
         }
         #endregion
@@ -161,39 +160,14 @@ namespace AppDRO
             string RetVal = "";
             try
             {
-                EdlERP.Contabilidad.cmAppFile obj = (EdlERP.Contabilidad.cmAppFile)_oEntContext;
-                //oProcRun.Clear();
-                //pgbBegin(obj.Files.Count());
-                //int Index = 0;
-                //foreach (EdlERP.Contabilidad.dgFiles item in obj.Files)
-                //{
-
-                //    string flag = String.IsNullOrEmpty(item.ErrorMsg) ? "green" : "red";
-                //    obj.Files.Where(x => x.FileName == item.FileName).Update(x => x.Flag = flag);
-                //    Index++;
-                //    Dispatcher.Invoke(() =>
-                //    {
-                //        dtgFiles.Items.Refresh();
-                //        dtgFiles.SelectedIndex = Index;
-                //        if (dtgFiles.SelectedItem != null)
-                //        {
-                //            dtgFiles.ScrollIntoView(dtgFiles.SelectedItem);
-                //        }
-                //        pgbUpdate(Index);
-                //    });
-                //    oProcRun.Add(new Edl256.edProcess { ErrorMsg = item.ErrorMsg });
-                //}
+                pgbBegin(10);
+                BrlDRO.Planificacion.brOrdProcess oBrl = new BrlDRO.Planificacion.brOrdProcess();
+                pgbUpdate(5);
+                oBrl.UpdOrdProcess(objPro, Wpf256.bcApplication._UserLog);
             }
             catch (Exception exCmd)
             {
                 throw (exCmd);
-            }
-            finally
-            {
-                //Dispatcher.Invoke(() =>
-                //{
-                //    dtgFiles.Items.Refresh();
-                //});
             }
             return RetVal;
         }

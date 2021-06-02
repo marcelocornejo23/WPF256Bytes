@@ -30,12 +30,19 @@ namespace Wpf256
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            ucParent = (ucProm)Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (ucParent != null)
+            try
             {
-                ucParent.DataContext = _oEntContext;
+                ucParent = (ucProm)Wpf256.ControlsHelper.FindParentChildWindow(this);
+                if (ucParent != null)
+                {
+                    ucParent.DataContext = _oEntContext;
+                }
+                Init();
             }
-            Init();
+            catch (Exception ex)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(ex);
+            }
         }
         #endregion
 
@@ -86,7 +93,7 @@ namespace Wpf256
                 }
                 Dispatcher.Invoke(() =>
                 {
-                    if (oProcRun.Count == 1)
+                    if (oProcRun.Count <= 1)
                         pgbEnd();
                     else
                     {

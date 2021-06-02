@@ -22,6 +22,8 @@ Alter Table dbo.Parameters
 	Add ObsAdicionales6 varchar(500) null
 Alter Table dbo.Parameters
 	Add PrnNum int not null default(1)
+Alter Table dbo.Parameters
+	Add ResNum int not null default(1)
 GO
 
 Update dbo.Parameters 

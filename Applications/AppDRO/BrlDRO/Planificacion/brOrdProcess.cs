@@ -72,5 +72,33 @@ namespace BrlDRO.Planificacion
             }
         }
         #endregion
+
+        #region UpdOrdProcess
+        public string UpdOrdProcess(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalDRO.Planificacion.daOrdProcess oDal = new DalDRO.Planificacion.daOrdProcess();
+            int RetVal = 0;
+            try
+            {
+                EdlDRO.Planificacion.cmOrdProcess obj = (EdlDRO.Planificacion.cmOrdProcess)oEntity;
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathInv = XmlPath + "/OrdInvTypes/dgOrdInvTypes";
+                string XmlPathCar = XmlPath + "/OrdCarriers/dgOrdCarriers";
+                RetVal = oDal.UpdOrdProcess(obj.ProcID, Bdl256.fnHelper.DateToYYYYMMDD(obj.DatePro),
+                    Bdl256.fnHelper.DateToYYYYMMDD(obj.DateIni), Bdl256.fnHelper.DateToYYYYMMDD(obj.DateEnd),
+                    XmlEntity, XmlPathInv, XmlPathCar, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal.ToString();
+        }
+        #endregion
     }
 }

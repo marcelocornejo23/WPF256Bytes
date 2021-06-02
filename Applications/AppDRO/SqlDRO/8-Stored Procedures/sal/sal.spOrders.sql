@@ -234,13 +234,13 @@ Begin
 				Begin
 					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
 					Set	@ResDate=getdate()
-					Exec [sal].[uspUpdOrdersResI] @DocID,@ResID,@ResDate,@Global,@UserLog,
+					Exec [sal].[uspUpdOrdersRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
 						@Reservado output,@SisCauseID output
 					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
 						Begin
 							Declare @ShipDate datetime=getdate()
 							Set @ProDate=@ShipDate
-							Exec [sal].[uspUpdOrdersProI] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
+							Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
 								@WorkID output,@SisCauseID output
 						End
 				End
@@ -326,13 +326,13 @@ Begin
 				Begin
 					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
 					Set	@ResDate=getdate()
-					Exec [sal].[uspUpdOrdersResI] @DocID,@ResID,@ResDate,@Global,@UserLog,
+					Exec [sal].[uspUpdOrdersRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
 						@Reservado output,@SisCauseID output
 					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
 						Begin
 							Declare @ShipDate datetime=getdate()
 							Set @ProDate=@ShipDate
-							Exec [sal].[uspUpdOrdersProI] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
+							Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
 								@WorkID output,@SisCauseID output
 						End
 				End

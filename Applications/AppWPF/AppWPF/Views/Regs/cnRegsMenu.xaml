@@ -134,7 +134,7 @@
                         <DataTemplate>
                             <cc:dgComboBox Style="{DynamicResource ComboBoxGridStyle}"  
                                 IsReadOnly="True" cboParentName="ParentControl"
-                                cboStringCollection="ucCrud,ucDocs,ucProc,ucProm,ucRegs,ucReps,ucCont"
+                                cboStringCollection="ucCrud,ucDocs,ucProc,ucProf,ucProm,ucRegs,ucReps,ucCont"
                                 SelectedValuePath="IdStr" DisplayMemberPath="Name"
                                 cboIsEnabledDoubleClickClearText="False"
                                 SelectedValue="{Binding Path=ParentControl, Mode=TwoWay, 

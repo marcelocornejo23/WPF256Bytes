@@ -54,7 +54,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspUpdOrdersProI] 
+Create Or Alter Procedure [sal].[uspUpdOrdersPro] 
 (
 	@DocID int,@ProDate datetime,
 	@Global bit,@ShipDate datetime,

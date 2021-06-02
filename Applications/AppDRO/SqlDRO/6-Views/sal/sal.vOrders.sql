@@ -11,7 +11,7 @@ As
 		a.Priority,a.notdispatch,a.shipnote,
 		a.coldtype,a.largevolumes,a.fixcarrier,
 		a.preptype,a.prepman,a.pordman,
-		a.reservar,a.facturar,a.resid,a.workid,
+		a.reservar,a.facturar,a.resnum,a.workid,
 		a.siscauseid,a.filename,a.invdate,
 		a.note,a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.resuser,a.resdate,a.prouser,a.prodate,

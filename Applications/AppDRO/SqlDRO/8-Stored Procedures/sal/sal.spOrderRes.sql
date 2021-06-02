@@ -1,4 +1,4 @@
-﻿Create Or Alter Procedure [sal].[uspUpdOrdersResI] 
+﻿Create Or Alter Procedure [sal].[uspUpdOrdersRes] 
 (
 	@DocID int,@ResID int,@ResDate datetime,
 	@Global bit,@UserLog varchar(20),

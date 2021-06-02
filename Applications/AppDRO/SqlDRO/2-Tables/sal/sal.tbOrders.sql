@@ -79,7 +79,7 @@ CREATE TABLE [sal].[Orders](
 	[POrdMan] [bit] NOT NULL DEFAULT(0),
 	[Reservar] [bit] NOT NULL DEFAULT(0),
 	[Facturar] [bit] NOT NULL DEFAULT(0),
-	[ResID] [sal].[ResID] NOT NULL DEFAULT(0),
+	[ResNum] [int] NOT NULL DEFAULT(0),
 	[WorkID] [gen].[WorkID] NOT NULL DEFAULT(0),
 	[SisCauseID] [gen].[StdCauseID],
 	[FileName] [gen].[FileName] NOT NULL,
