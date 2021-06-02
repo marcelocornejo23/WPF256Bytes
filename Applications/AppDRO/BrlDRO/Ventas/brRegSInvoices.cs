@@ -187,6 +187,7 @@ namespace BrlDRO
         public string GetWorkOrderChk(int WorkID, string UserLog)
         {
             string RetVal = "";
+            string MsgWork = "LA ORDEN DE TRABAJO "+ Edl256.Helper.StrZero(WorkID, 10)+" ";
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
@@ -195,13 +196,47 @@ namespace BrlDRO
                 if(dt.Rows.Count==1)
                 {
                     DataRow dr = dt.Rows[0];
+                    oWorkOrder.PrnDate = Bdl256.fnHelper.ConvertToDateTime(dr["PrnDate"]);
                     oWorkOrder.PrnUser = dr["PrnUser"].ToString().Trim();
                     oWorkOrder.PrepType = Bdl256.fnHelper.ConvertToInt32(dr["PrepType"]);
                     oWorkOrder.PreUser = dr["PreUser"].ToString().Trim();
                     oWorkOrder.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
                     oWorkOrder.UpdUser = dr["UpdUser"].ToString().Trim();
                     oWorkOrder.Orders= Bdl256.fnHelper.ConvertToInt32(dr["Orders"]);
+                    RetVal = "ESTA REGISTRADA CON ERRORES";
+                    if (!String.IsNullOrEmpty(oWorkOrder.UpdUser))
+                        RetVal = "YA FUE FACTURADA POR " + oWorkOrder.UpdUser.Trim() + " " + 
+                            Edl256.Helper.DateToDD_MM_YY_HH_MM(oWorkOrder.UpdDate);
+                    else
+                    {
+                        if(oWorkOrder.Orders==0)
+                            RetVal = "NO TIENE PEDIDOS PENDIENTES PARA FACTURAR";
+                        else
+                        {
+                            if (oWorkOrder.PrepType != 2)
+                            {
+                                if (String.IsNullOrEmpty(oWorkOrder.PrnUser))
+                                {
+                                    RetVal = "ESTA PENDIENTE DE IMPRESION PARA SU PREPARADO";
+                                }
+                                else
+                                {
+                                    if (String.IsNullOrEmpty(oWorkOrder.PreUser))
+                                    {
+                                        RetVal = "FUE IMPRESA POR " + oWorkOrder.PrnUser.Trim() + " " +
+                                            Edl256.Helper.DateToDD_MM_YY_HH_MM(oWorkOrder.PrnDate) +
+                                            " PERO AUN NO HA SIDO MARCADA COMO PREPARADA";
+                                    }
+                                }
+                            }
+                        }
+                    }    
                 }
+                else
+                {
+                    RetVal = "NO SE ENCUENTRA REGISTRADA";
+                }
+                RetVal = MsgWork + RetVal;
             }
             catch (Exception ex)
             {

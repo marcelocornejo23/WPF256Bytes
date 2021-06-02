@@ -12,6 +12,7 @@ namespace EdlDRO.Ventas
         public int WorkID { get; set; }
 
         public string PrnUser;
+        public DateTime PrnDate;
         public int PrepType;
         public string PreUser;
         public string UpdUser;

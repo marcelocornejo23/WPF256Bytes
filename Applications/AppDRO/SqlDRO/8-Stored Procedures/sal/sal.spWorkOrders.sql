@@ -129,6 +129,7 @@ As
 			and c.ProductID=y.ProductID
 		Where a.UpdUser=''
 			and (a.PrepType=2 or a.PreUser<>'')
+			and c.DocID is not null
 GO
 
 Create Or Alter Procedure [sal].[uspGetWorkOrders] 
@@ -173,13 +174,13 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.WorkID,a.PrnUser,a.PreUser,a.PrepType,a.UpdUser,a.UpdDate,
+		Select a.WorkID,a.PrnUser,a.PrnDate,a.PreUser,a.PrepType,a.UpdUser,a.UpdDate,
 			Orders=count(b.DocID) 
 			From [sal].[WorkOrders] a
 			Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID
 				and b.StdID=''
 			Where a.WorkID=@WorkID
-			Group By a.WorkID,a.PrnUser,a.PreUser,a.PrepType,a.UpdUser,a.UpdDate
+			Group By a.WorkID,a.PrnUser,a.PrnDate,a.PreUser,a.PrepType,a.UpdUser,a.UpdDate
 	End Try
 	Begin Catch
 		Set @Flag=-1
