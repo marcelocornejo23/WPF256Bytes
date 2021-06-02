@@ -124,7 +124,7 @@ Begin
 	Begin Try
 		If Update(QtyRes)
 			-- se activa por delete de ordersreserve
-			Update [sal].[Orders] Set ResUser='',ResDate=null,ResID=0,
+			Update [sal].[Orders] Set ResUser='',ResDate=null,ResNum=0,
 				SisCauseID=case when s.StdCauseID>0 then s.SisCauseID else 0 end
 				From [sal].[Orders] s,
 				(Select docid,qtyres=sum(qtyres),qtyinv=sum(qtyinv)

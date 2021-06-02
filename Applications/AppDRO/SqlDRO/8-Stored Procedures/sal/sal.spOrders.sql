@@ -222,7 +222,7 @@ Begin
 						Fragile bit,HighValue bit,DeliveryPayment bit,
 						Priority tinyint,NotDispatch bit,ShipNote varchar(250),
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
-						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
+						PrepType int,PrepMan bit,POrdMan bit,ResNum int,WorkID int,
 						SisCauseID int,FileName varchar(50),Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())	
 			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
@@ -232,16 +232,26 @@ Begin
 				@ProDate datetime='20010101 00:00:00.000',@WorkID int=0
 			If @Reservar=1
 				Begin
-					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
-					Set	@ResDate=getdate()
-					Exec [sal].[uspUpdOrdersRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
-						@Reservado output,@SisCauseID output
-					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+					Declare @Keys KeyTable
+					Insert @Keys Values (@DocID)
+					Declare @ResNum int=100000000+@DocID,@Global bit=0,@Reservado bit=0
+					Exec [sal].[uspOrdersEvalRes] @Keys,@Global,@UserLog,@SisCauseID output
+					If @SisCauseID=0
 						Begin
-							Declare @ShipDate datetime=getdate()
-							Set @ProDate=@ShipDate
-							Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
-								@WorkID output,@SisCauseID output
+							Set	@ResDate=getdate()
+							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
+								@Reservado output,@SisCauseID output
+							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+								Begin
+									Declare @ShipDate date=getdate()
+									Exec [sal].[uspOrdersEvalPro] @Keys,@Global,@ShipDate,@UserLog,@SisCauseID output
+									If @SisCauseID=0
+										Begin
+											Set @ProDate=getdate()
+											Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@UserLog,
+												@WorkID output,@SisCauseID output
+										End
+								End
 						End
 				End
 			Set @RetVal=Convert(char(10),@DocID)+Convert(char(10),@WorkID)+
@@ -313,7 +323,7 @@ Begin
 						Fragile bit,HighValue bit,DeliveryPayment bit,InvDate date,
 						Priority tinyint,NotDispatch bit,ShipNote varchar(250),
 						ColdType int,LargeVolumes bit,FixCarrier bit,CarrierID int,
-						PrepType int,PrepMan bit,POrdMan bit,ResID int,WorkID int,
+						PrepType int,PrepMan bit,POrdMan bit,ResNum int,WorkID int,
 						SisCauseID int,FileName varchar(50),Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
@@ -324,16 +334,26 @@ Begin
 				@ProDate datetime='20010101 00:00:00.000'
 			If @Reservar=1
 				Begin
-					Declare @ResID int=100000000+@DocID,@Global bit=0,@Reservado bit=0
-					Set	@ResDate=getdate()
-					Exec [sal].[uspUpdOrdersRes] @DocID,@ResID,@ResDate,@Global,@UserLog,
-						@Reservado output,@SisCauseID output
-					If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+					Declare @Keys KeyTable
+					Insert @Keys Values (@DocID)
+					Declare @ResNum int=100000000+@DocID,@Global bit=0,@Reservado bit=0
+					Exec [sal].[uspOrdersEvalRes] @Keys,@Global,@UserLog,@SisCauseID output
+					If @SisCauseID=0
 						Begin
-							Declare @ShipDate datetime=getdate()
-							Set @ProDate=@ShipDate
-							Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@ShipDate,@UserLog,
-								@WorkID output,@SisCauseID output
+							Set	@ResDate=getdate()
+							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
+								@Reservado output,@SisCauseID output
+							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
+								Begin
+									Declare @ShipDate date=getdate()
+									Exec [sal].[uspOrdersEvalPro] @Keys,@Global,@ShipDate,@UserLog,@SisCauseID output
+									If @SisCauseID=0
+										Begin
+											Set @ProDate=getdate()
+											Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@UserLog,
+												@WorkID output,@SisCauseID output
+										End
+								End
 						End
 				End
 			Else
@@ -363,6 +383,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [sal].[uspDelDocsOrders] 
 	(

@@ -29,7 +29,7 @@ namespace EdlDRO.Ventas
         private bool _prepman;
         private bool _pordman;
         private DateTime _invdate;
-        private int _resid;
+        private int _resnum;
         private int _workid;
         private int _packid;
         private int _shipid;
@@ -124,10 +124,10 @@ namespace EdlDRO.Ventas
             get { return _invdate; }
             set { _invdate = value; RaisePropertyChanged("InvDate"); }
         }
-        public int ResID
+        public int ResNum
         {
-            get { return _resid; }
-            set { _resid = value; RaisePropertyChanged("ResID"); }
+            get { return _resnum; }
+            set { _resnum = value; RaisePropertyChanged("ResNum"); }
         }
         public int WorkID
         {

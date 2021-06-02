@@ -40,7 +40,7 @@ namespace EdlDRO.Ventas
         private int _preptype;
         private bool _prepman;
         private bool _pordman;
-        private int _resid;
+        private int _resnum;
         private int _workid;
         private string _filename;
 
@@ -134,10 +134,10 @@ namespace EdlDRO.Ventas
             get { return _pordman; }
             set { _pordman = value; RaisePropertyChanged("POrdMan"); }
         }
-        public int ResID
+        public int ResNum
         {
-            get { return _resid; }
-            set { _resid = value; RaisePropertyChanged("ResID"); }
+            get { return _resnum; }
+            set { _resnum = value; RaisePropertyChanged("ResNum"); }
         }
         public int WorkID
         {

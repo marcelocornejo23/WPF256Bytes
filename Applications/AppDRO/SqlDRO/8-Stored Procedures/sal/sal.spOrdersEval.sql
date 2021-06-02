@@ -36,6 +36,84 @@ Begin
 End
 GO
 
+Create or Alter Procedure [sal].[uspOrdersEvalRes]
+(
+	@Keys KeyTable ReadOnly,@Global bit,
+	@UserLog varchar(20),@SisCauseID int Output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Exec [sal].[uspOrdersEvalResSto] @Keys,@UserLog,@SisCauseID Output
+	End Try
+	Begin Catch
+		Set @SisCauseID=0
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create or Alter Procedure [sal].[uspOrdersEvalFacCar]
+(
+	@Keys KeyTable ReadOnly,@ShipDate date,
+	@UserLog varchar(20),@SisCauseID int Output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Declare @DocID int,@AgentID int,@CityID int,
+			@CurCarrierID int,@FixCarrier bit,@NotDispatch bit,
+			@ColdType int,@DeliveryPayment bit,@Priority int,
+			@LargeVolumes bit,@HighValue bit,@Fragile bit,
+			@CarrierID int
+		Declare C_ORDERS Cursor Static For
+			Select a.DocID,a.AgentID,CityID=isnull(b.CityID,0),
+				CurCarrierID=a.CarrierID,a.FixCarrier,
+				a.NotDispatch,a.ColdType,a.DeliveryPayment,
+				a.LargeVolumes,a.HighValue,a.Fragile
+				From [sal].[Orders] a
+				Left Outer Join [snt].[Agents] b On a.AgentID=b.AgentID
+				Where a.DocID In (Select [Key] From @Keys)
+					and a.SisCauseID=0
+		Open C_ORDERS
+		Fetch Next From C_ORDERS Into @DocID,@AgentID,
+			@CityID,@CurCarrierID,@FixCarrier,@NotDispatch,
+			@ColdType,@DeliveryPayment,@LargeVolumes,
+			@HighValue,@Fragile
+		While @@Fetch_Status<>-1
+			Begin
+				Set @SisCauseID=0
+				Exec [log].[uspGetCarrierDest] @AgentID,@CityID,@ShipDate,
+					@CurCarrierID,@FixCarrier,@NotDispatch,
+					@ColdType,@DeliveryPayment,	
+					@LargeVolumes,@HighValue,@Fragile,
+					@UserLog,@CarrierID output,@SisCauseID output
+				Update [sal].[Orders] 
+					Set SisCauseID=@SisCauseID,CarrierID=@CarrierID 
+					Where DocID=@DocID
+						and (SisCauseID<>@SisCauseID or CarrierID<>@CarrierID)
+				Fetch Next From C_ORDERS Into @DocID,@AgentID,
+					@CityID,@CurCarrierID,@FixCarrier,@NotDispatch,
+					@ColdType,@DeliveryPayment,@LargeVolumes,
+					@HighValue,@Fragile
+			End
+		Close C_ORDERS
+		Deallocate C_ORDERS
+	End Try
+	Begin Catch
+		Set @SisCauseID=0
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+
 Create or Alter Procedure [sal].[uspOrdersEvalFacCon]
 (
 	@Keys KeyTable ReadOnly,@UserLog varchar(20),
@@ -218,3 +296,31 @@ Begin
 	End Catch
 End
 GO
+
+Create or Alter Procedure [sal].[uspOrdersEvalPro]
+(
+	@Keys KeyTable ReadOnly,@Global bit,
+	@ShipDate date,@UserLog varchar(20),
+	@SisCauseID int Output
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Exec [sal].[uspOrdersEvalFacCar] @Keys,@ShipDate,@UserLog,@SisCauseID Output
+		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCon] @Keys,@UserLog,@SisCauseID Output
+		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacEti] @Keys,@UserLog,@SisCauseID Output
+		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacSer] @Keys,@UserLog,@SisCauseID Output
+		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacSnt] @Keys,@UserLog,@SisCauseID Output
+		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacRep] @Keys,@UserLog,@SisCauseID Output
+	End Try
+	Begin Catch
+		Set @SisCauseID=0
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+

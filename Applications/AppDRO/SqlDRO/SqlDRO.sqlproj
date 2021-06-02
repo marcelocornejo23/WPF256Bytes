@@ -261,7 +261,6 @@
     <None Include="8-Stored Procedures\sto\sto.spDispatchNotes.sql" />
     <None Include="8-Stored Procedures\sto\sto.spWorkOrdersDes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spWorkOrdersRej.sql" />
-    <None Include="7-Functions\sal\sal.ufnOrderEval.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrderRes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrderPro.sql" />
     <None Include="7-Functions\pla\pla.fnWorkOrders.sql" />

@@ -61,7 +61,7 @@ namespace BrlDRO.Ventas
                     oEntity.POrdMan = Bdl256.fnHelper.ConvertToBool(dr["POrdMan"]);
                     oEntity.Reservar = Bdl256.fnHelper.ConvertToBool(dr["Reservar"]);
                     oEntity.Facturar = Bdl256.fnHelper.ConvertToBool(dr["Facturar"]);
-                    oEntity.ResID = Bdl256.fnHelper.ConvertToInt32(dr["ResID"]);
+                    oEntity.ResNum = Bdl256.fnHelper.ConvertToInt32(dr["ResNum"]);
                     oEntity.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                     oEntity.SisCauseID = Bdl256.fnHelper.ConvertToInt32(dr["SisCauseID"]);
                     oEntity.FileName = dr["FileName"].ToString().Trim();

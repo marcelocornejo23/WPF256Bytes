@@ -25,29 +25,6 @@ Begin
 End
 GO
 
-Create Or Alter Function [dbo].[ufnGetWeekDay]
-	(@Date smalldatetime)
-Returns Tinyint
-As
-Begin
-	If @Date is null Set @Date=GETDATE()
-	Declare @RetVal tinyint
-	-- el primer dia de la semana es domingo 
-	-- 1234567
-	-- DLMMJVS
-	Select @RetVal=case datepart(dw,@Date)
-	  when  isnull(nullif((7- @@datefirst + 1) % 7,0),7) then 1
-	  when  isnull(nullif((7- @@datefirst + 2) % 7,0),7) then 2
-	  when  isnull(nullif((7- @@datefirst + 3) % 7,0),7) then 3
-	  when  isnull(nullif((7- @@datefirst + 4) % 7,0),7) then 4
-	  when  isnull(nullif((7- @@datefirst + 5) % 7,0),7) then 5
-	  when  isnull(nullif((7- @@datefirst + 6) % 7,0),7) then 6
-	  when  isnull(nullif((7- @@datefirst + 7) % 7,0),7) then 7
-	  end		
-	Return @RetVal
-End
-GO
-
 Create Or Alter Function [log].[ufnGetCarriersDest] 
 (
 	@AgentID int,@CityID int,
@@ -141,7 +118,7 @@ GO
 
 Create Or Alter Procedure [log].[uspGetCarrierDest] 
 (
-	@AgentID int,@CityID int,@ShipDate datetime,
+	@AgentID int,@CityID int,@ShipDate date,
 	@CurCarrierID int,@FixCarrier bit,@NotDispatch bit,
 	@ColdType int,@DeliveryPayment bit,
 	@LargeVolumes bit,@HighValue bit,@Fragile bit,
@@ -219,4 +196,5 @@ Begin
 End
 Return @Flag
 GO
+
 

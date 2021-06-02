@@ -187,7 +187,7 @@ namespace AppERP
         #region BtnSearch_Click
         private void BtnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if (AsocDoc.IsEnabled)
+            if (AsocDocPto.IsEnabled)
             {
                 if (string.IsNullOrEmpty(objDoc.AsocDoc) || objDoc.AsocDocNum == 0)
                 {
