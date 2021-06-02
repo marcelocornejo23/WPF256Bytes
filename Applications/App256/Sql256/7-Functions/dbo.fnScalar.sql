@@ -35,6 +35,9 @@ Begin
 	If @Date is null Set @Date=GETDATE()
 	Declare @RetVal tinyint
 	-- el primer dia de la semana es domingo 
+	-- el primer dia de la semana es domingo 
+	-- 1234567
+	-- DLMMJVS
 	Select @RetVal=case datepart(dw,@Date)
 	  when  isnull(nullif((7- @@datefirst + 1) % 7,0),7) then 1
 	  when  isnull(nullif((7- @@datefirst + 2) % 7,0),7) then 2
