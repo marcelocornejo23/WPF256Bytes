@@ -10,6 +10,13 @@ namespace EdlDRO.Ventas
     public class enWorkOrder
     {
         public int WorkID { get; set; }
+
+        public string PrnUser;
+        public int PrepType;
+        public string PreUser;
+        public string UpdUser;
+        public DateTime UpdDate;
+        public int Orders;
     }
     #endregion
 

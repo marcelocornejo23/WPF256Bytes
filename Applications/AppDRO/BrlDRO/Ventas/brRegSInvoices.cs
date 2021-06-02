@@ -183,6 +183,34 @@ namespace BrlDRO
         }
         #endregion
 
+        #region GetWorkOrderChk
+        public string GetWorkOrderChk(int WorkID, string UserLog)
+        {
+            string RetVal = "";
+            DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
+            try
+            {
+                EdlDRO.Ventas.enWorkOrder oWorkOrder = new EdlDRO.Ventas.enWorkOrder();
+                DataTable dt = oDal.GetWorkOrderChk(WorkID, UserLog);
+                if(dt.Rows.Count==1)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oWorkOrder.PrnUser = dr["PrnUser"].ToString().Trim();
+                    oWorkOrder.PrepType = Bdl256.fnHelper.ConvertToInt32(dr["PrepType"]);
+                    oWorkOrder.PreUser = dr["PreUser"].ToString().Trim();
+                    oWorkOrder.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oWorkOrder.UpdUser = dr["UpdUser"].ToString().Trim();
+                    oWorkOrder.Orders= Bdl256.fnHelper.ConvertToInt32(dr["Orders"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region GetWorkOrdersPro
         public List<EdlDRO.Ventas.dgWorkOrderProduct> GetWorkOrdersPro(int WorkID, string UserLog)
         {

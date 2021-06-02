@@ -70,6 +70,9 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			--CORRECION DE ERRORES
+			Exec [sal].[uspOrdersEvalChk] @UserLog
+
 			Declare @Global bit=1,@SisCauseID int=0,@DocID int
 			--SELECCIONAR PEDIDOS
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)

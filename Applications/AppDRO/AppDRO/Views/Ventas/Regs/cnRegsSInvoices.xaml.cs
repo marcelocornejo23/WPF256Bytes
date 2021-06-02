@@ -189,7 +189,12 @@ namespace AppDRO
                     oBrl.GetWorkOrders(objReg, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
-                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ORDENES PENDIENTES DE FACTURACION");
+                        string Msg = "NO EXISTEN ORDENES PENDIENTES DE FACTURACION";
+                        if (objReg.WorkID > 0)
+                        {
+                            Msg = oBrl.GetWorkOrderChk(objReg.WorkID, Wpf256.bcApplication._UserLog);
+                        }
+                        Wpf256.CustomControls.TaskDialog.Show(Msg);
                         WorkNum.Focus();
                     }
                     else

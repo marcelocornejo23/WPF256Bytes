@@ -163,6 +163,34 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sal].[uspGetWorkOrderChk] 
+(
+	@WorkID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.WorkID,a.PrnUser,a.PreUser,a.PrepType,a.UpdUser,a.UpdDate,
+			Orders=count(b.DocID) 
+			From [sal].[WorkOrders] a
+			Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID
+				and b.StdID=''
+			Where a.WorkID=@WorkID
+			Group By a.WorkID,a.PrnUser,a.PreUser,a.PrepType,a.UpdUser,a.UpdDate
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 --exec [sal].[uspGetWorkOrders] 0,0,0,0,0,'marcelo'
 --exec [sal].[uspGetWorkOrders] 44574,0,0,0,0,'marcelo'
 --exec [sal].[uspGetWorkOrders] 0,0,1676,0,0,'marcelo'
