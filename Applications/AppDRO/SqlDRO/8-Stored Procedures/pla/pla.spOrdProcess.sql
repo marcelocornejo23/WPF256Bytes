@@ -93,21 +93,22 @@ Begin
 						and b.InvTypeID is not null
 						and c.CarrierID is not null
 						and case 
-							when @ProcType=2 and a.Priority=1 then 1
-							when @ProcType=2 and a.Priority<>1 then 0
-							when @ProcType=5 and a.Priority=1 then 0
-							when @ProcType=5 and a.Priority<>1 then 1
-							when @ProcType=7 and a.Priority=1 then 0
-							when @ProcType=7 and a.Priority<>1 then 1
+							when @ProcType=1 and a.Priority=1 then 1
+							when @ProcType=1 and a.Priority<>1 then 0
+							when @ProcType=4 and a.Priority=1 then 0
+							when @ProcType=4 and a.Priority<>1 then 1
+							when @ProcType=6 and a.Priority=1 then 0
+							when @ProcType=6 and a.Priority<>1 then 1
 							else 1 end=1
 			Exec sp_xml_removedocument @iDoc
 
 			--BLANQUEAR SISCAUSEID
 			Update [sal].[Orders] Set SisCauseID=0
 				Where DocID In (Select [Key] From @Keys)
+					and SisCauseID>1
 
 			--PROCESAR RESERVAS
-			If @ProcType=1 or @ProcType=2 or @ProcType=3
+			If @ProcType=0 or @ProcType=1 or @ProcType=2
 				Begin
 					Declare @ResNum int,@ResDate datetime=getdate(),@Reservado bit
 					Select Top 1 @ResNum=200000000+ResNum From [dbo].[Parameters]
@@ -132,7 +133,7 @@ Begin
 				End
 
 			--PROCESAR FACTURACION
-			If @ProcType=1 or @ProcType=2 or @ProcType=4
+			If @ProcType=0 or @ProcType=1 or @ProcType=3
 				Begin
 					Declare @ProDate datetime=getdate(),@ShipDate date=@DatePro,@WorkID int
 					Exec [sal].[uspOrdersEvalPro] @Keys,@Global,@ShipDate,@UserLog,@SisCauseID output
@@ -155,12 +156,12 @@ Begin
 				End
 
 			--CANCELAR FACTURACION
-			If @ProcType=5 or @ProcType=6
+			If @ProcType=4 or @ProcType=5
 				Delete From [sal].[OrdersProcess]
 					Where DocID In (Select [Key] From @Keys)
 
 			--CANCELAR RESERVAS
-			If @ProcType=7 or @ProcType=8
+			If @ProcType=6 or @ProcType=7
 				Delete From [sal].[OrdersReserve]
 					Where DocID In (Select [Key] From @Keys)
 
@@ -178,4 +179,5 @@ Begin
 End
 Return @Flag
 GO
+
 

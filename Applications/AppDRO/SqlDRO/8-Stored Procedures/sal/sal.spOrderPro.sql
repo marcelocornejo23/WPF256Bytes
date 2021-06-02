@@ -11,6 +11,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
+		Set @WorkID=0
 		Select @WorkID=WorkID,
 			@PrepType=case when @PrepType<>PrepType then 3 else PrepType end,
 			@ColdType=case when @ColdType<>ColdType then 3 else ColdType end,
@@ -46,6 +47,7 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
@@ -73,7 +75,7 @@ Begin
 			@InvTypeID=a.InvTypeID,@FacTypeID=a.FacTypeID,
 			@FacItemID=a.FacItemID,@PrepMan=PrepMan,
 			@AgentID=a.AgentID,@CarrierID=a.CarrierID,
-			@ColdType=a.ColdType,
+			@ColdType=a.ColdType,@Priority=a.Priority,
 			@DeliveryPayment=a.DeliveryPayment
 			From [sal].[Orders] a 
 			Where a.DocID=@DocID
@@ -203,6 +205,7 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
