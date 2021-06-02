@@ -27,8 +27,8 @@ Begin
 End
 GO
 
-Create Function [dbo].[ufnGetWeekDay]
-	(@Date smalldatetime)
+Create Or Alter Function [dbo].[ufnGetWeekDay]
+	(@Date date)
 Returns Tinyint
 As
 Begin
@@ -48,8 +48,8 @@ Begin
 End
 GO
 
-Create Function [dbo].[ufnGetWeekMonth]
-	(@Date smalldatetime)
+Create or Alter Function [dbo].[ufnGetWeekMonth]
+	(@Date date)
 Returns int
 As
 Begin
@@ -60,8 +60,8 @@ Begin
 End
 GO
 
-Create Function [dbo].[ufnGetSDayName]
-	(@Date smalldatetime)
+Create Or Alter Function [dbo].[ufnGetSDayName]
+	(@Date date)
 Returns char(3)
 As
 Begin
