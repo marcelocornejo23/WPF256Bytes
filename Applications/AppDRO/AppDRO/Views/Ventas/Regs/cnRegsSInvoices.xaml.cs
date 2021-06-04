@@ -32,6 +32,7 @@ namespace AppDRO
             EdlDRO.Ventas.cmRegWorkOrder def = new EdlDRO.Ventas.cmRegWorkOrder();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            def.DocTyp = "FV";
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegWorkOrder)_oEntContext;
@@ -44,7 +45,6 @@ namespace AppDRO
             GetParameters();
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
-            btnFinalize.Visibility = Wpf256.bcApplication._oUserLog.UserGroupID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
         }
         #endregion
@@ -90,7 +90,8 @@ namespace AppDRO
                 CarrierID.IsEnabled = true;
                 btnPanel.IsEnabled = false;
                 bntProdLoad.IsEnabled = false;
-                btnFinalize.IsEnabled = false;
+                PrinterRem.IsEnabled = false;
+                PrinterInv.IsEnabled = false;
                 WorkNum.Focus();
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -186,19 +187,24 @@ namespace AppDRO
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 try
                 {
+                    int workid = objReg.WorkID;
                     oBrl.GetWorkOrders(objReg, Wpf256.bcApplication._UserLog);
                     if (objReg.WorkOrders.Count == 0)
                     {
                         string Msg = "NO EXISTEN ORDENES PENDIENTES DE FACTURACION";
-                        if (objReg.WorkID > 0)
+                        if (workid > 0)
                         {
-                            Msg = oBrl.GetWorkOrderChk(objReg.WorkID, Wpf256.bcApplication._UserLog);
+                            Msg = oBrl.GetWorkOrderChk(workid, Wpf256.bcApplication._UserLog);
                         }
                         Wpf256.CustomControls.TaskDialog.Show(Msg);
                         WorkNum.Focus();
                     }
                     else
                     {
+                        PrinterRem.UpdList(PrinterRem.cboParameter);
+                        PrinterRem.IsEnabled = true;
+                        PrinterInv.UpdList(PrinterInv.cboParameter);
+                        PrinterInv.IsEnabled = true;
                         objReg.InvLet = _InvLet;
                         objReg.InvPto = _InvPto;
                         objReg.RemPto = _RemPto;
@@ -229,7 +235,6 @@ namespace AppDRO
         private void BeginWorkOrder()
         {
             bntProdLoad.IsEnabled = true;
-            btnFinalize.IsEnabled = true;
             foreach (cnWorkOrders uc in ControlsHelper.FindVisualChildren<cnWorkOrders>(this))
             {
                 uc.Update();
@@ -424,9 +429,17 @@ namespace AppDRO
                 objReg.SetDispacthNotes();
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 if (objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList().Count > 0)
+                {
                     oBrl.UpdWorkOrdersDis(objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList(), Wpf256.bcApplication._UserLog);
-
+                    objReg.SetWorkDocs(objReg.WorkID, "RV");
+                }
                 pgbUpdate(5);
+                //if (objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList().Count > 0)
+                //{
+                //    oBrl.UpdWorkOrdersInv(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList(), Wpf256.bcApplication._UserLog);
+                //    objReg.SetWorkDocs(objReg.WorkID, "FV");
+                //}
+                pgbUpdate(9);
                 for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
                 {
                     if (objReg.dgWorkOrders[i].QtyDes == 0)
@@ -446,7 +459,16 @@ namespace AppDRO
         #endregion
 
         #region EndProcess
+        public override void Cancel()
+        {
+            if (objReg.DispatchNotes.Where(x => x.DocNum > 0).ToList().Count > 0 || objReg.Invoices.Where(x => x.DocNum > 0).ToList().Count > 0)
+                EndProc();
+        }
         public override void EndProcess()
+        {
+            EndProc();
+        }
+        private void EndProc()
         {
             bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
@@ -456,7 +478,7 @@ namespace AppDRO
                 {
                     wiWorkOrders winLabel = new wiWorkOrders();
                     win.DataContext = this.DataContext;
-                    objReg.SetWorkDocs();
+                    objReg.SetWorkDocs(0, "");
                     winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
                     winLabel.dtgFacTypes.ItemsSource = objReg.dgFacTypes;
                     int dtgHeight = 183;
@@ -487,6 +509,7 @@ namespace AppDRO
         {
             try
             {
+                bool PrintDocs = false;
                 string Copies = "";
                 List<EdlDRO.Ventas.rgDocDispatchNote> objDocs = new List<EdlDRO.Ventas.rgDocDispatchNote>();
                 foreach (EdlDRO.Ventas.dgWorkDoc item in objReg.dgWorkDocs.Where(x => !String.IsNullOrWhiteSpace(x.Copies) & x.DocLet == "R"))
@@ -494,12 +517,9 @@ namespace AppDRO
                     Copies = item.Copies;
                     objDocs.Add(objReg.DispatchNotes.Where(x => x.DocID == item.DocID).First());
                 }
-                if (string.IsNullOrEmpty(Copies))
+                if (!string.IsNullOrEmpty(Copies))
                 {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("IMPRESION CANCELADA", "NO SE SELECCIONO NINGUN COMPROBANTE");
-                }
-                else
-                {
+                    PrintDocs = true;
                     string dsSort = "ComprobanteNumero ASC";
                     Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
                     Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
@@ -588,18 +608,24 @@ namespace AppDRO
                     PrintReport(new Reports.Ventas.rpDocRemito(), dsSource, dsSort, GroupCopy,
                         objReg.PrinterRem);
                 }
+                objDocs.Clear();
+                foreach (EdlDRO.Ventas.dgWorkDoc item in objReg.dgWorkDocs.Where(x => !String.IsNullOrWhiteSpace(x.Copies) & x.DocLet != "R"))
+                {
+                    Copies = item.Copies;
+                    objDocs.Add(objReg.DispatchNotes.Where(x => x.DocID == item.DocID).First());
+                }
+                if (!string.IsNullOrEmpty(Copies))
+                {
+                }
+                if (!PrintDocs)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning("IMPRESION CANCELADA", "NO SE SELECCIONO NINGUN COMPROBANTE");
+                }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
-        }
-        #endregion
-
-        #region btnFinalize
-        private void btnFinalize_Click(object sender, RoutedEventArgs e)
-        {
-            EndProcess();
         }
         #endregion
 

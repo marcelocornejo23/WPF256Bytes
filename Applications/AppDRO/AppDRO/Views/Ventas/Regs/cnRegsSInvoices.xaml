@@ -209,6 +209,7 @@
                             <DataGridTemplateColumn.CellEditingTemplate>
                                 <DataTemplate>
                                     <dro:dgCboBatchs x:Name="cbo" 
+                                        cboParameter="OrderByAscending"
                                         Style="{DynamicResource prodgBatchStyle}"
                                         RaiseValueChanged="BatchID_RaiseValueChanged"/>
                                 </DataTemplate>
@@ -247,30 +248,6 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>                        
-                        <!--<cc:dgTemplateColumn Header="CANT" Width="50" IsReadOnly="True">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
-                                        Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                            <DataGridTemplateColumn.CellEditingTemplate>
-                                <DataTemplate>
-                                    <cc:dgTextBoxInteger MaxLength="6"   
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
-                                        <Binding Path="Quantity" 
-                                                StringFormat="{}{0:0;;#}" Mode="TwoWay"
-                                                ValidatesOnExceptions="True"
-                                                UpdateSourceTrigger="PropertyChanged">
-                                            <Binding.ValidationRules>
-                                                <cc:NumericIsNullOrZeroValidationRule 
-                                                        ErrorMessage="LA CANTIDAD DEBE SER MAYOR QUE CERO"/>
-                                            </Binding.ValidationRules>
-                                        </Binding>
-                                    </cc:dgTextBoxInteger>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellEditingTemplate>
-                        </cc:dgTemplateColumn>-->
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
             </Grid>
@@ -278,18 +255,23 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>                    
                 </Grid.ColumnDefinitions>
-                <cc:ccButton x:Name="bntProdLoad" Grid.Column="0" 
+                <cc:ccCboPrinterTrays Grid.Column="0" x:Name="PrinterRem" 
+                    Key="Remitos:" valBinding="True"
+                    valWidth="200" cntMargin="-20,5,0,0"
+                    Style="{DynamicResource wpfPrinterTrayStyle}"/>
+                <cc:ccCboPrinterTrays Grid.Column="1" x:Name="PrinterInv" 
+                    Key="Facturas:" valBinding="True" lblWidth="50"
+                    valWidth="200" cntMargin="10,5,0,0"
+                    Style="{DynamicResource wpfPrinterTrayStyle}"/>                
+                <cc:ccButton x:Name="bntProdLoad" Grid.Column="2" 
                     Height="20" Width="120" Content="CARGAR PRODUCTOS"
-                    Click="btnProdLoad_Click" Margin="0,0,0,0"
+                    Click="btnProdLoad_Click" Margin="20,0,0,0"
                     Style="{DynamicResource ButtonStyle}"/>
-                <cc:ccButton x:Name="btnFinalize" Grid.Column="1" 
-                    Width="20" Height="20" Content="F"
-                    Click="btnFinalize_Click" Margin="10,0,0,0"
-                    Style="{DynamicResource ButtonStyle}"/>
-                <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="2"
-                    valWidth="50" cntMargin="524,0,0,0" valBinding="True"
+                <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="3"
+                    valWidth="50" cntMargin="20,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>            

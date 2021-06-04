@@ -258,6 +258,10 @@ namespace Wpf256
         public virtual void EndProcess() { }
         #endregion
 
+        #region Cancel
+        public virtual void Cancel() { }
+        #endregion
+
         #region PrintReport
         public CrystalDecisions.CrystalReports.Engine.ReportClass oCR;
         public void PrintReport(ReportClass rc, DataTable dt, string PrnTrayName, int PrnCopies)

@@ -28,7 +28,7 @@
             Key="Cliente:" cntTabOrder="8" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
+        <cc:ccLblTextBox Grid.Row="3" x:Name="ProvCode" 
             Key="Pcia:" cntTabOrder="9" Visibility="Collapsed" 
             txtTextAlignment="Center"
             valWidth="25" valBinding="True" cntIsGridQuery="true" 
@@ -158,16 +158,16 @@
                     cntIsEnabled="False"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboDocLet Grid.Row="0" x:Name="DocLet" 
-                    cntTabOrder="6" valBinding="True"
+                    cntTabOrder="2" valBinding="True"
                     Key="Remito:" cntIsEnabled="False"
                     cntMargin="145,0,0,0" lblWidth="60"  
                     Style="{DynamicResource genDocLetStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocPto" 
-                    cntTabOrder="7" valBinding="True"
-                    cntMargin="255,0,0,0"
+                    cntTabOrder="3" valBinding="True"
+                    cntMargin="255,0,0,0" cntIsGridQuery="true" 
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocNum" 
-                    cntTabOrder="8" valBinding="True"
+                    cntTabOrder="4" valBinding="True"
                     cntMargin="300,0,0,0" cntKeyQuery="Remito"
                     cntIsGridQuery="True"    
                     Style="{DynamicResource genDocNumStyle}"/>

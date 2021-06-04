@@ -159,6 +159,20 @@ Begin
 						Group By i.DocID,a.StdID,a.UpdUser,a.UpdDate
 						Having a.StdID<>case when sum(i.QtyOrd)=sum(i.QtyInv) then 'X' else '' end) z
 					Where y.DocID=z.DocID
+				Update [sal].[Orders] Set ResUser='',ResDate=null,ResNum=0
+					Where DocID In (Select a.DocID
+						From Inserted a
+						Left Outer Join [sal].[Orders] b On a.DocID=b.DocID
+						Where b.StdID='' and b.ResUser<>''
+						Group By a.DocID
+						Having sum(a.QtyRes)=0)
+				Update [sal].[Orders] Set ProUser='',ProDate=null,WorkID=0
+					Where DocID In (Select a.DocID
+						From Inserted a
+						Left Outer Join [sal].[Orders] b On a.DocID=b.DocID
+						Where b.StdID='' and b.ProUser<>''
+						Group By a.DocID
+						Having sum(a.QtyPro)=0)
 			End
 	End Try
 	Begin Catch
@@ -321,8 +335,9 @@ Begin
 			(Select a.WorkID From Deleted d
 				Left Outer Join [sal].[Orders] a On d.DocID=a.DocID
 				Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID
-					and b.DocID<>a.DocID
-				Where a.StdID<>'X' and b.WorkID is null)
+					and b.DocID Not In (Select DocID From Deleted)
+				Where a.StdID<>'X' and b.WorkID is null
+				Group By a.WorkID)
 		Update [sal].[OrdersDetail] Set QtyPro=y.QtyPro-z.QtyPro
 			From [sal].[OrdersDetail] y,
 			(Select DocID,ProductID,QtyPro=sum(Quantity)

@@ -4,17 +4,17 @@
     <!--Window-->
     <Color x:Key="WindowBackgroudGradient1Color">WhiteSmoke</Color>
     <Color x:Key="WindowBackgroudGradient2Color">White</Color>
-    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="#FFC81025"/>
+    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="#FFCE1126"/>
     <SolidColorBrush x:Key="WindowBarTitleForegroundBrush" Color="White"/>
     <!--Menu-->
     <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="White"/>
-    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="SeaGreen"/>
+    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="#FF006847"/>
     <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
-    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="SeaGreen"/>
+    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="#FF006847"/>
     <SolidColorBrush x:Key="MenuIcon2" Color="#FF009688"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--PanelSet-->
-    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="SeaGreen"/>
+    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="#FF006847"/>
     <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="White"/>
     <!--View-->
     <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="#ABABAB"/>
@@ -23,16 +23,16 @@
     <Color x:Key="ViewBackgroudGradient2Color">WhiteSmoke</Color>
     <!--Entity-->
     <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
-    <Color x:Key="EntityBackgroudGradient2Color">SeaGreen</Color>
+    <Color x:Key="EntityBackgroudGradient2Color">#FF006847</Color>
     <!--Dialog-->
-    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="SeaGreen"/>
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#FF006847"/>
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
     <!--Controls-->
-    <Color x:Key="FocusedBackgroundColor">#FFC81025</Color>
+    <Color x:Key="FocusedBackgroundColor">#FFCE1126</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
-    <Color x:Key="SelectedBackgroundColor">SeaGreen</Color>
+    <Color x:Key="SelectedBackgroundColor">#FF006847</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
-    <Color x:Key="PressedBackgroundColor">#FFC81025</Color>
+    <Color x:Key="PressedBackgroundColor">#FFCE1126</Color>
     <Color x:Key="PressedForegroundColor">White</Color>
     <Color x:Key="MouseOverBackgroundColor">Teal</Color>
     <Color x:Key="MouseOverForegroundColor">Black</Color>
@@ -40,7 +40,7 @@
     <Color x:Key="DisabledForegroundColor">Black</Color>
     <!--Gradient-->
     <Color x:Key="GradientLightColor">White</Color>
-    <Color x:Key="GradientMediumColor">SeaGreen</Color>
-    <Color x:Key="GradientDarkColor">#FFC81025</Color>
+    <Color x:Key="GradientMediumColor">#FF006847</Color>
+    <Color x:Key="GradientDarkColor">#FFCE1126</Color>
 
 </ResourceDictionary>

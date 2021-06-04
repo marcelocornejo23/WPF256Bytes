@@ -82,16 +82,16 @@
                     cntIsGridQuery="true"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <erp:ccCboDocLet Grid.Row="1" x:Name="DocLet" 
-                    cntTabOrder="6" valBinding="True"
+                    cntTabOrder="3" valBinding="True"
                     Key="Remito:" cntIsEnabled="False"
                     cntMargin="-5,0,0,0" lblWidth="60"  
                     Style="{DynamicResource genDocLetStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="DocPto" 
-                    cntTabOrder="7" valBinding="True"
-                    cntMargin="135,0,0,0"
+                    cntTabOrder="4" valBinding="True"
+                    cntMargin="135,0,0,0" cntIsGridQuery="true" 
                     Style="{DynamicResource genDocPtoStyle}"/>
                 <cc:ccLblTextBox Grid.Row="1" x:Name="DocNum" 
-                    cntTabOrder="8" valBinding="True"
+                    cntTabOrder="5" valBinding="True"
                     cntMargin="180,0,0,0" cntKeyQuery="Remito"
                     cntIsGridQuery="True"    
                     Style="{DynamicResource genDocNumStyle}"/>

@@ -48,7 +48,6 @@ namespace AppDRO
             GetParameters();
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = UserLevelID == 1 ? Visibility.Visible : Visibility.Hidden;
-            PrinterDoc.UpdList(PrinterDoc.cboParameter);
             Init();
         }
         #endregion
@@ -90,6 +89,7 @@ namespace AppDRO
                 CarrierID.IsEnabled = false;
                 btnPanel.IsEnabled = false;
                 bntProdLoad.IsEnabled = false;
+                PrinterDoc.IsEnabled = false;
                 WorkNum.Focus();
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -209,6 +209,8 @@ namespace AppDRO
                     }
                     else
                     {
+                        PrinterDoc.UpdList(PrinterDoc.cboParameter);
+                        PrinterDoc.IsEnabled = true;
                         objReg.RemPto = _RemPto;
                         EntityID.SetCtrEnabled(false);
                         WorkNum.IsEnabled = false;

@@ -343,7 +343,7 @@ namespace BrlDRO
         #endregion
 
         #region UpdWorkOrdersInv
-        public void UpdWorkOrdersInv(Edl256.FullObservableCollection<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
+        public void UpdWorkOrdersInv(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
         {
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
@@ -351,7 +351,7 @@ namespace BrlDRO
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
                 string XmlPath = "ArrayOfRgDocInvoice/rgDocInvoice";
                 string XmlPathDetail = "ArrayOfRgDocInvoice/rgDocInvoice/Detail/dgInvoiceDetail";
-                DataTable dt = oDal.UpdWorkOrdersDis(XmlPath, XmlPathDetail, XmlCollection, UserLog);
+                DataTable dt = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail, XmlCollection, UserLog);
                 if (dt.Rows.Count > 0)
                 {
                     int DocQty = oCollection.Count;

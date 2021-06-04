@@ -65,6 +65,11 @@ namespace Wpf256
         {
             if (btnCancel.Content.ToString() == "FINALIZAR")
             {
+                foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                {
+                    cnp.Cancel();
+                    break;
+                }
                 Init();
                 foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
                 {
@@ -76,6 +81,11 @@ namespace Wpf256
             {
                 if (CustomControls.TaskDialog.ShowNoYes("DESEA CANCELAR ESTE PROCESO") == MessageBoxResult.Yes)
                 {
+                    foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+                    {
+                        cnp.Cancel();
+                        break;
+                    }
                     Init();
                     foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
                     {

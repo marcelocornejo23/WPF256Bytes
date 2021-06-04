@@ -250,6 +250,7 @@ namespace Wpf256
         // se ejecuta en los eventos new, duplicate o itemshow, por lo cual
         // se aplica a cada registro, se utilizara solo si es necesario
         public virtual void SetParameters() { }
+        public virtual void SetSearch() { }
         public virtual Boolean ItemNew() { return false; }
         public virtual Boolean ItemDuplicate() { return false; }
         public virtual Boolean ItemSearch() { return false; }

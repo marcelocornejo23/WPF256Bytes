@@ -702,6 +702,7 @@ namespace Wpf256
                         Flag = cnChild.ItemSearch();
                         SetCtrEnabled(cnChild.FormAction, true);
                         SetBtnEnabled(cnChild.FormAction);
+                        cnChild.SetSearch();
                         break;
                     case "tbQuery":
                         cnChild.FormAction = Wpf256.Forms.Action.Query;

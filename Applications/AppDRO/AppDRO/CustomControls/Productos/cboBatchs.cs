@@ -100,7 +100,12 @@ namespace AppDRO
                 {
                     _oItems.Add(new Edl256.edComboBox() { ValLog0 = true });
                 }
-                var SortedList = oEntities.OrderByDescending(x => x.ExpDate).ThenBy(x => x.Batch).ToList();
+                var SortedList = oEntities;
+                if(cboParameter=="OrderByAscending")
+                    SortedList = oEntities.OrderBy(x => x.ExpDate).ThenBy(x => x.Batch).ToList();
+                else
+                    SortedList = oEntities.OrderByDescending(x => x.ExpDate).ThenBy(x => x.Batch).ToList();
+
                 foreach (EdlDRO.enBatch oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()

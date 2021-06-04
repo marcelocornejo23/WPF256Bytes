@@ -48,7 +48,6 @@ namespace AppDRO
             GetParameters();
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = UserLevelID == 1 ? Visibility.Visible : Visibility.Hidden;
-            PrinterDoc.UpdList(PrinterDoc.cboParameter);
             Init();
         }
         #endregion
@@ -209,12 +208,15 @@ namespace AppDRO
                     }
                     else
                     {
+                        PrinterDoc.UpdList(PrinterDoc.cboParameter);
+                        PrinterDoc.IsEnabled = true;
                         objReg.RemPto = _RemPto;
                         EntityID.SetCtrEnabled(false);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
                         btnPanel.IsEnabled = true;
+                        PrinterDoc.IsEnabled = false;
                         popWorkOrders.Expand();
                     }
                 }

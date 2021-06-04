@@ -55,11 +55,6 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>                
             </Grid.RowDefinitions>
-            <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterDoc" 
-                Key="Remitos:" Visibility="Collapsed"
-                valBinding="True"
-                valWidth="250" cntMargin="30,0,0,0"
-                Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,5"   
                 IsEntity="True" Height="75" x:Name="EntityID"           
                 BarTitle="    P R O V E E D O R" InitEnabled="True"  
@@ -301,13 +296,18 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <cc:ccButton x:Name="bntProdLoad" Grid.Column="0" 
+                <cc:ccCboPrinterTrays Grid.Column="0" x:Name="PrinterDoc" 
+                    Key="Impresora:" valBinding="True"
+                    valWidth="250" cntMargin="-10,5,0,0"
+                    Style="{DynamicResource wpfPrinterTrayStyle}"/>
+                <cc:ccButton x:Name="bntProdLoad" Grid.Column="1" 
                     Height="20" Width="120" Content="CARGAR PRODUCTOS"
-                    Click="btnProdLoad_Click" Margin="0,0,0,0"
+                    Click="btnProdLoad_Click" Margin="20,0,0,0"
                     Style="{DynamicResource ButtonStyle}"/>
-                <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="1"
-                    valWidth="50" cntMargin="554,0,0,0" valBinding="True"
+                <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="2"
+                    valWidth="50" cntMargin="230,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>

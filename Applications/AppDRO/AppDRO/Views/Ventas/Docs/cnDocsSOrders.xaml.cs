@@ -70,6 +70,13 @@ namespace AppDRO
         }
         #endregion
 
+        #region 
+        public override void SetSearch()
+        {
+            objDoc.StdID = " ";
+        }
+        #endregion
+
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
@@ -246,7 +253,7 @@ namespace AppDRO
                     {
                         _AddRetVal = oBrl.UpdData(_oEntContext, bcApplication._UserLog);
                         Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
-                        AfterAddItem();
+                        AfterUpdItem();
                         if (_IsCnDocs && oPar.PrintAfterUpdate)
                         {
                             ItemPrint(oPar.PrintPreview);
@@ -276,6 +283,32 @@ namespace AppDRO
                 string ResDate = _AddRetVal.Substring(23, 19);
                 string ProDate = _AddRetVal.Substring(42, 19);
             }
+            UpdFilesAttachments(objDoc.DocID);
+        }
+        #endregion
+
+        #region AfterUpdItem
+        public override void AfterUpdItem()
+        {
+            if (!String.IsNullOrEmpty(_AddRetVal) && _AddRetVal.Length == 61)
+            {
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 10));
+                objDoc.WorkID = Convert.ToInt32(_AddRetVal.Substring(10, 10));
+                objDoc.SisCauseID = Convert.ToInt32(_AddRetVal.Substring(20, 3));
+                string ResDate = _AddRetVal.Substring(23, 19);
+                string ProDate = _AddRetVal.Substring(42, 19);
+            }
+            BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
+            try
+            {
+                oBrl.GetStages(objDoc.Stages, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                UpdStages();
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            UpdFilesAttachments(objDoc.DocID);
         }
         #endregion
 

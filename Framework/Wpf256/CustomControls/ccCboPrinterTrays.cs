@@ -31,6 +31,10 @@ namespace Wpf256.CustomControls
             if (String.IsNullOrWhiteSpace(PdfPrinter))
                 PdfPrinter = "NO";
 
+            if (bcApplication.Testing)
+                PdfPrinter = "YES";
+
+
             cboParameter = PrintFormName;
             Brl256.brPrinterTrays oBrl = new Brl256.brPrinterTrays();
             try
