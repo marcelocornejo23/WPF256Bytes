@@ -275,33 +275,31 @@ namespace AppDRO
         #region AfterAddItem
         public override void AfterAddItem()
         {
-            if (!String.IsNullOrEmpty(_AddRetVal) && _AddRetVal.Length == 61)
+            if (!String.IsNullOrEmpty(_AddRetVal) && _AddRetVal.Length == 12)
             {
-                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 10));
-                objDoc.WorkID = Convert.ToInt32(_AddRetVal.Substring(10, 10));
-                objDoc.SisCauseID = Convert.ToInt32(_AddRetVal.Substring(20, 3));
-                string ResDate = _AddRetVal.Substring(23, 19);
-                string ProDate = _AddRetVal.Substring(42, 19);
+                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
-            UpdFilesAttachments(objDoc.DocID);
+            AfterUpdItem();
         }
         #endregion
 
         #region AfterUpdItem
         public override void AfterUpdItem()
         {
-            if (!String.IsNullOrEmpty(_AddRetVal) && _AddRetVal.Length == 61)
-            {
-                objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 10));
-                objDoc.WorkID = Convert.ToInt32(_AddRetVal.Substring(10, 10));
-                objDoc.SisCauseID = Convert.ToInt32(_AddRetVal.Substring(20, 3));
-                string ResDate = _AddRetVal.Substring(23, 19);
-                string ProDate = _AddRetVal.Substring(42, 19);
-            }
             BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
             try
             {
-                oBrl.GetStages(objDoc.Stages, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                string RetVal = oBrl.GetStages(objDoc.Stages, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                if (!String.IsNullOrEmpty(RetVal))
+                {
+                    objDoc.WorkID = Convert.ToInt32(RetVal.Substring(0, 10));
+                    objDoc.SisCauseID = Convert.ToInt32(RetVal.Substring(10, 3));
+                    string SisCauseName = RetVal.Substring(13, RetVal.Length - 13);
+                    if (!String.IsNullOrEmpty(SisCauseName))
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowWarning(SisCauseName);
+                    }
+                }
                 UpdStages();
             }
             catch (Exception exCmd)

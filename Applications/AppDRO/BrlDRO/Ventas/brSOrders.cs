@@ -240,8 +240,9 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region GetStages
-        public void GetStages(List<Edl256.cmStage> oCollection, int DocID, string UserLog)
+        public string GetStages(List<Edl256.cmStage> oCollection, int DocID, string UserLog)
         {
+            string RetVal = "";
             oCollection.Clear();
             try
             {
@@ -250,6 +251,9 @@ namespace BrlDRO.Ventas
                 if (dt.Rows.Count == 1)
                 {
                     DataRow dr = dt.Rows[0];
+                    RetVal = Edl256.Helper.StrZero(Convert.ToInt32(dr["WorkID"].ToString()), 10) +
+                        Edl256.Helper.StrZero(Convert.ToInt32(dr["SisCauseID"].ToString()), 3) +
+                         dr["SisCauseName"].ToString().Trim();
                     oCollection.Add(new Edl256.cmStage()
                     {
                         UpdUser = dr["CreUser"].ToString().Trim(),
@@ -296,6 +300,7 @@ namespace BrlDRO.Ventas
             {
                 throw ex;
             }
+            return RetVal;
         }
         #endregion
     }

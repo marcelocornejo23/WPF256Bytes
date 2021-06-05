@@ -71,7 +71,7 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
+                SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 12);
                 parRetVal.Direction = ParameterDirection.Output;
                 oCmd.Parameters.Add(parRetVal);
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
@@ -107,7 +107,6 @@ namespace DalDRO.Ventas
         #region UpdData
         public string UpdData(string XmlPath, string XmlEntity, string XmlPathDetail, string UserLog)
         {
-            string RetVal = "";
             int Flag = -1;
             try
             {
@@ -119,9 +118,6 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
-                parRetVal.Direction = ParameterDirection.Output;
-                oCmd.Parameters.Add(parRetVal);
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
                 oCmd.Parameters.Add(parReturn);
@@ -129,7 +125,6 @@ namespace DalDRO.Ventas
                 {
                     oCon.Open();
                     oCmd.ExecuteNonQuery();
-                    RetVal = (string)parRetVal.Value;
                     Flag = (int)parReturn.Value;
                 }
                 catch (Exception exCmd)
@@ -148,7 +143,7 @@ namespace DalDRO.Ventas
             {
                 throw ex;
             }
-            return RetVal;
+            return Flag.ToString();
         }
         #endregion
 

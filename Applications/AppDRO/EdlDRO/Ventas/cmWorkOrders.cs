@@ -1421,6 +1421,10 @@ namespace EdlDRO.Ventas
             if (ProdReEnt != null) ProdReEnt.Clear();
             if (DispatchNotes != null) DispatchNotes.Clear();
             if (Invoices != null) Invoices.Clear();
+
+            //if (dgFacTypes != null) dgFacTypes.Clear();
+            //if (dgWorkDocs != null) dgWorkDocs.Clear();
+            //if (dgBoxLabel != null) dgBoxLabel.Clear();
         }
         #endregion
 

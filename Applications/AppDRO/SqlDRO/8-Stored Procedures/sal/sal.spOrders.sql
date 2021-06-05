@@ -7,7 +7,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.CreUser,a.CreDate,a.ResUser,a.ResDate,a.ProUser,a.ProDate,
+		Select a.WorkID,a.SisCauseID,SisCauseName=isnull(e.Name,''),
+			a.CreUser,a.CreDate,a.ResUser,a.ResDate,a.ProUser,a.ProDate,
 			PrnUser=isnull(b.PrnUser,''),PrnDate=b.PrnDate,
 			PreUser=isnull(b.PreUser,''),PreDate=b.PreDate,
 			UpdUser=isnull(b.UpdUser,''),UpdDate=b.UpdDate,
@@ -17,6 +18,7 @@ Begin
 			Left Outer Join [sal].[WorkOrders] b On a.WorkID=b.WorkID
 			Left Outer Join [log].[Shipments] c On b.ShipID=c.ShipID
 			Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID
+			Left Outer Join [sal].[OrdersSisCauses] e On a.SisCauseID=e.SisCauseID
 			Where a.DocID=@DocID
 	End Try
 	Begin Catch
@@ -173,7 +175,7 @@ Create Or Alter Procedure [sal].[uspAddDocsOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathDetail varchar(100),
-	@UserLog varchar(20),@RetVal Varchar(100) output
+	@UserLog varchar(20),@RetVal Varchar(12) output
 )
 As
 Begin
@@ -186,7 +188,8 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
-			Declare	@Reservar bit,@Facturar bit,@SisCauseID int
+			Declare	@Reservar bit,@Facturar bit,
+				@WorkID int,@SisCauseID int
 			Select @SisCauseID=SisCauseID,
 				@Reservar=Reservar,@Facturar=Facturar
 				From OpenXml (@iDoc,@XmlPath,2) 
@@ -225,11 +228,10 @@ Begin
 						PrepType int,PrepMan bit,POrdMan bit,ResNum int,WorkID int,
 						SisCauseID int,FileName varchar(50),Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())	
+			Set @RetVal=Convert(char(12),@DocID)
 			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 			Exec sp_xml_removedocument @iDoc
 
-			Declare @ResDate datetime='20010101 00:00:00.000',
-				@ProDate datetime='20010101 00:00:00.000',@WorkID int=0
 			If @Reservar=1
 				Begin
 					Declare @Keys KeyTable
@@ -238,7 +240,7 @@ Begin
 					Exec [sal].[uspOrdersEvalRes] @Keys,@Global,@UserLog,@SisCauseID output
 					If @SisCauseID=0
 						Begin
-							Set	@ResDate=getdate()
+							Declare	@ResDate datetime=getdate()
 							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
 								@Reservado output,@SisCauseID output
 							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
@@ -247,16 +249,13 @@ Begin
 									Exec [sal].[uspOrdersEvalPro] @Keys,@Global,@ShipDate,@UserLog,@SisCauseID output
 									If @SisCauseID=0
 										Begin
-											Set @ProDate=getdate()
+											Declare @ProDate datetime=getdate()
 											Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@UserLog,
 												@WorkID output,@SisCauseID output
 										End
 								End
 						End
 				End
-			Set @RetVal=Convert(char(10),@DocID)+Convert(char(10),@WorkID)+
-				Convert(char(3),@SisCauseID)+
-				Convert(char(19), @ResDate,121)+Convert(char(19), @ProDate,121)
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -277,8 +276,7 @@ GO
 Create Or Alter Procedure [sal].[uspUpdDocsOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@XmlPathDetail varchar(100),
-	@UserLog varchar(20),@RetVal Varchar(100) output
+	@XmlPathDetail varchar(100),@UserLog varchar(20)
 )
 As
 Begin
@@ -330,8 +328,6 @@ Begin
 			Exec sp_xml_removedocument @iDoc
 			Exec [sal].[uspUpdDocsOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 
-			Declare @ResDate datetime='20010101 00:00:00.000',
-				@ProDate datetime='20010101 00:00:00.000'
 			If @Reservar=1
 				Begin
 					Declare @Keys KeyTable
@@ -340,7 +336,7 @@ Begin
 					Exec [sal].[uspOrdersEvalRes] @Keys,@Global,@UserLog,@SisCauseID output
 					If @SisCauseID=0
 						Begin
-							Set	@ResDate=getdate()
+							Declare	@ResDate datetime=getdate()
 							Exec [sal].[uspUpdOrdersRes] @DocID,@ResNum,@ResDate,@Global,@UserLog,
 								@Reservado output,@SisCauseID output
 							If @Facturar=1 and @Reservado=1 and @SisCauseID=0
@@ -349,7 +345,7 @@ Begin
 									Exec [sal].[uspOrdersEvalPro] @Keys,@Global,@ShipDate,@UserLog,@SisCauseID output
 									If @SisCauseID=0
 										Begin
-											Set @ProDate=getdate()
+											Declare @ProDate datetime=getdate()
 											Exec [sal].[uspUpdOrdersPro] @DocID,@ProDate,@Global,@UserLog,
 												@WorkID output,@SisCauseID output
 										End
@@ -359,14 +355,11 @@ Begin
 			Else
 				Begin
 					Set @WorkID=0
-					Update [sal].[Orders] Set ResDate=@ResDate,ResUser='',
-						ProDate=@ProDate,ProUser='',WorkID=0
+					Update [sal].[Orders] Set 
+						ResDate=null,ResUser='',ResNum=0,
+						ProDate=null,ProUser='',WorkID=0
 						Where DocID=@DocID and StdID<>'X'
 				End
-
-			Set @RetVal=Convert(char(10),@DocID)+Convert(char(10),@WorkID)+
-				Convert(char(3),@SisCauseID)+
-				Convert(char(19), @ResDate,121)+Convert(char(19), @ProDate,121)
 		Commit Transaction
 	End Try
 	Begin Catch
