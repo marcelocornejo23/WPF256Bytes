@@ -16,28 +16,34 @@ namespace AppDRO
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
+            UpdList(0);
+        }
+        #endregion
+
+        #region UpdList
+        public void UpdList(int ProductID)
+        {
             BrlDRO.brBatchs oBrl = new BrlDRO.brBatchs();
             try
             {
                 Wpf256.CustomControls.bcComboMul val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboMul;
                 if (val != null)
                 {
-                    if (!String.IsNullOrEmpty(val.SearchText))
+                    val._oItems.Clear();
+                    val.Items.Clear();
+                    List<EdlDRO.enBatch> oEntities = oBrl.GetList(val.SearchText, val.SearchByID,
+                        ProductID, Wpf256.bcApplication._UserLog);
+                    foreach (EdlDRO.enBatch oEntity in oEntities.OrderBy(x => x.Batch))
                     {
-                        List<EdlDRO.enBatch> oEntities = oBrl.GetList(val.SearchText, val.SearchByID,
-                            SearchParentID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlDRO.enBatch oEntity in oEntities.OrderBy(x => x.Batch))
+                        val._oItems.Add(new Edl256.edComboBox()
                         {
-                            val._oItems.Add(new Edl256.edComboBox()
-                            {
-                                IdInt = oEntity.BatchID,
-                                Name = oEntity.Batch.ToString(),
-                                Active = oEntity.Active,
-                                ValStr0 = oEntity.BatchName.ToString(),
-                                ValStr1 = Wpf256.BaseHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
-                                ValStr2 = oEntity.Description.ToString(),
-                            });
-                        }
+                            IdInt = oEntity.BatchID,
+                            Name = oEntity.Batch.ToString(),
+                            Active = oEntity.Active,
+                            ValStr0 = oEntity.BatchName.ToString(),
+                            ValStr1 = Wpf256.BaseHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
+                            ValStr2 = oEntity.Description.ToString(),
+                        });
                     }
                 }
             }
@@ -79,7 +85,7 @@ namespace AppDRO
                 EdlDRO.cmDroDocs objParent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
                 bool AllowAddNew = false;
                 int StockID = objParent.StockID;
-                if(!ModoConsulta & StockID==0)
+                if (!ModoConsulta & StockID == 0)
                 {
                     StockID = 99;   //fuerza que falle la busqueda sino especifico stock
                 }
@@ -101,7 +107,7 @@ namespace AppDRO
                     _oItems.Add(new Edl256.edComboBox() { ValLog0 = true });
                 }
                 var SortedList = oEntities;
-                if(cboParameter=="OrderByAscending")
+                if (cboParameter == "OrderByAscending")
                     SortedList = oEntities.OrderBy(x => x.ExpDate).ThenBy(x => x.Batch).ToList();
                 else
                     SortedList = oEntities.OrderByDescending(x => x.ExpDate).ThenBy(x => x.Batch).ToList();

@@ -20,6 +20,7 @@ namespace AppDRO
 {
     public partial class cnRepsStockSerials : Wpf256.cnReps
     {
+        EdlDRO.rfStockSerial objRep;
         public cnRepsStockSerials()
         {
             EdlDRO.rfStockSerial def = new EdlDRO.rfStockSerial();
@@ -31,6 +32,7 @@ namespace AppDRO
             ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR PRODUCTO" });
             ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,TEMPERATURA";
             InitializeComponent();
+            objRep = (EdlDRO.rfStockSerial)_oEntContext;
         }
 
         #region SelReport
@@ -38,8 +40,7 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.rfStockSerial obj = (EdlDRO.rfStockSerial)_oEntContext;
-                switch (obj.Report)
+                switch (objRep.Report)
                 {
                     case 0:
                         OrdersEnabled = true;
@@ -112,16 +113,15 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.rfStockSerial obj = (EdlDRO.rfStockSerial)_oEntContext;
                 BrlDRO.brStockSerials oBiz = new BrlDRO.brStockSerials();
-                switch (obj.Report)
+                switch (objRep.Report)
                 {
                     case 0:
-                        List<EdlDRO.rpStockSerialAct> oCol0 = oBiz.RepStockSerialsAct(obj.ProductID, obj.BatchID,
-                            obj.StockID, obj.WarehID, obj.LaboratoryID, obj.DrugID, obj.PTypeID,
-                            obj.CTempID, obj.GroupID, Wpf256.bcApplication._UserLog);
+                        List<EdlDRO.rpStockSerialAct> oCol0 = oBiz.RepStockSerialsAct(objRep.ProductID, objRep.BatchID,
+                            objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID, objRep.PTypeID,
+                            objRep.CTempID, objRep.GroupID, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.ProductName).ThenBy(x => x.TraceCode);
-                        switch (obj.Orders)
+                        switch (objRep.Orders)
                         {
                             case 1:
                                 SortedList0 = oCol0.OrderBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.TraceCode);
@@ -140,7 +140,7 @@ namespace AppDRO
                         foreach (EdlDRO.rpStockSerialAct oEnt in SortedList0)
                         {
                             string Grupo = "";
-                            switch (obj.Orders)
+                            switch (objRep.Orders)
                             {
                                 case 2:
                                     Grupo = oEnt.LaboratoryName;
@@ -162,7 +162,7 @@ namespace AppDRO
                         //FormRep.BuildReport(new Reports.Productos.rpStockSerialsAct(), dt0, oCF);
                         break;
                     case 1:
-                        List<EdlDRO.rpStockSerialMov> oCol1 = oBiz.RepStockSerialsTra(obj.SerialID,
+                        List<EdlDRO.rpStockSerialMov> oCol1 = oBiz.RepStockSerialsTra(objRep.SerialID,
                             Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.ProductName).ThenBy(x => x.TraceCode);
                         Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable dt1 = new Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable();
@@ -180,8 +180,8 @@ namespace AppDRO
                         //FormRep.BuildReport(new Reports.Products.rpStockSerialsTra(), dt1, oCF);
                         break;
                     case 2:
-                        List<EdlDRO.rpStockSerialMov> oCol2 = oBiz.RepStockSerialsPro(obj.ProductID, obj.BatchID,
-                            obj.StockID, obj.DateIni, obj.DateEnd,
+                        List<EdlDRO.rpStockSerialMov> oCol2 = oBiz.RepStockSerialsPro(objRep.ProductID, objRep.BatchID,
+                            objRep.StockID, objRep.DateIni, objRep.DateEnd,
                             Wpf256.bcApplication._UserLog);
                         var SortedList2 = oCol2.OrderBy(x => x.ProductName).ThenBy(x=>x.UpdDate).ThenBy(x => x.TraceCode);
                         Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable dt2 = new Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable();
@@ -207,18 +207,11 @@ namespace AppDRO
         }
         #endregion
 
-        //private void BatchID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        //{
-        //    EdlDRO.rfStockSerial obj = (EdlDRO.rfStockSerial)_oEntContext;
-        //    if (obj.BatchID == 0)
-        //        obj.ProductID = 0;
-        //    else
-        //    {
-        //        EdlDRO.enBatch oEntity = (EdlDRO.enBatch)BatchID.oEntity;
-        //        if(!String.IsNullOrEmpty(oEntity.Batch))
-        //            obj.ProductID = oEntity.ProductID;
-        //    }
-        //}
+        #region ProductID_ValueChanged
+        private void ProductID_HandlerValueChanged(object sender, RoutedEventArgs e)
+        {
+            BatchID.UpdList(objRep.ProductID);
+        }
+        #endregion
     }
-
 }

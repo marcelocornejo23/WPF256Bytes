@@ -28,6 +28,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <my:ccCboProducts Grid.Row="0" x:Name="ProductID" 
+                HandlerValueChanged="ProductID_HandlerValueChanged"
                 Style="{DynamicResource proProductRepStyle}"/>
             <my:ccCboBatchs Grid.Row="1" x:Name="BatchID" 
                 Style="{DynamicResource proBatchRepStyle}"/>

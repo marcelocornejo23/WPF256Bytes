@@ -10,12 +10,24 @@ namespace EdlDRO
     {
         public int SerialID { get; set; }
         private int _productid;
+        private int _batchid;
         public int ProductID
         {
             get { return _productid; }
-            set { _productid = value; RaisePropertyChanged("ProductID"); }
+            set { _productid = value; RaisePropertyChanged("ProductID"); 
+                if(_productid==0)
+                {
+                    _batchid = 0;
+                    RaisePropertyChanged("BatchID");
+                }
+            }
         }
-        public int BatchID { get; set; }
+        public int BatchID
+        {
+            get { return _batchid; }
+            set { _batchid = value; RaisePropertyChanged("BatchID"); }
+        }
+
         public int StockID { get; set; }
         public int WarehID { get; set; }
         public int LaboratoryID { get; set; }

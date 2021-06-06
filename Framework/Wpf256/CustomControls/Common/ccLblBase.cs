@@ -22,7 +22,6 @@ namespace Wpf256.CustomControls
         public double OriginalLeft = 0;
         public Forms.Action _Action = Forms.Action.Init;
         public string DisplayValue = "";
-        public int SearchParentID = 0;
         public cnChildForm ucParent;
 
         #region Key

@@ -546,9 +546,6 @@ namespace EdlDRO.Ventas
     #region rgWorkOrder
     public class rgWorkOrder : EdlDRO.cmDocsStock
     {
-        //public string DocTyp = "FV";
-        //public int Copies;
-
         #region WorkID
         private int _workid;
         public int WorkID
@@ -574,7 +571,6 @@ namespace EdlDRO.Ventas
         #region Fields
         private int _invtypeid;
         private int _doctypeid;
-        private int _stockid;
         private int _customerid;
         private int _agentid;
         private int _priority;
@@ -612,12 +608,6 @@ namespace EdlDRO.Ventas
             get { return _agentid; }
             set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
-        //public int StockID
-        //{
-        //    get { return _stockid; }
-        //    set { _stockid = value; RaisePropertyChanged("StockID"); }
-        //}
-        //public string StockName;
         public int Priority
         {
             get { return _priority; }
@@ -989,126 +979,76 @@ namespace EdlDRO.Ventas
                 return dgFacTypes.Select(x => x.QtyInv).Sum();
             }
         }
-        public void SetWorkDocs(int WorkID, string DocTyp)
+        public void SetWorkDocs()
         {
             int alternationindex = 0;
             int index = 0;
-            if (WorkID == 0)
+            Boxes = 1;
+            for (int i = 0; i < dgWorkOrders.Count; i++)
             {
-                Boxes = 1;
-                for (int i = 0; i < dgWorkOrders.Count; i++)
+                if (dgWorkOrders[i].ColdType > 1 || dgWorkOrders[i].QtyFal == 0)
                 {
-                    if (dgWorkOrders[i].ColdType > 1 || dgWorkOrders[i].QtyFal == 0)
-                    {
-                        Boxes = 2;
-                    }
-                }
-                dgBoxLabel.Clear();
-                dgBoxLabel oLab = new dgBoxLabel();
-                oLab.CarrierID = CarrierID;
-                oLab.CarrierName = CarrierName;
-                oLab.Boxes = Boxes;
-                oLab.Print = true;
-                dgBoxLabel.Add(oLab);
-                dgFacTypes.Clear();
-                dgFacTypes.AddRange(WorkOrders.GroupBy(x => new { x.FacTypeID, x.FacTypeName, x.NoteDoc })
-                    .Select(y => new dgFacType
-                    {
-                        FacTypeID = y.First().FacTypeID,
-                        Description = y.First().FacTypeName,
-                        NoteDoc = y.First().NoteDoc,
-                        QtyRem = y.Sum(z => z.QtyRem),
-                        QtyInv = y.Sum(z => z.QtyInv),
-                    }).ToList());
-                dgWorkDocs.Clear();
-                foreach (rgDocDispatchNote item in DispatchNotes)
-                {
-                    string[] RCopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
-                    string RCopies = RCopList[1].ToString();
-                    index++;
-                    dgWorkDoc obj = new dgWorkDoc();
-                    obj.Item = index;
-                    obj.FacTypeID = item.FacTypeID;
-                    obj.DocTip = "RV";
-                    obj.DocLet = "R";
-                    obj.DocID = item.DocID;
-                    obj.DocPto = item.DocPto;
-                    obj.DocNum = item.DocNum;
-                    obj.MaxCopies = RemCopies;
-                    obj.DifCopies = RemCopDif;
-                    obj.Copies = RCopies;
-                    obj.AlternationIndex = alternationindex;
-                    dgWorkDocs.Add(obj);
-                }
-                alternationindex = alternationindex == 0 ? 1 : 0;
-                foreach (rgDocInvoice item in Invoices)
-                {
-                    string[] ICopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
-                    string ICopies = ICopList[1].ToString();
-                    index++;
-                    dgWorkDoc obj = new dgWorkDoc();
-                    obj.Item = index;
-                    obj.FacTypeID = item.FacTypeID;
-                    obj.DocTip = "FC";
-                    obj.DocID = item.DocID;
-                    obj.DocPto = item.DocPto;
-                    obj.DocNum = item.DocNum;
-                    obj.Copies = ICopies;
-                    obj.MaxCopies = InvCopies;
-                    obj.DifCopies = InvCopDif;
-                    obj.AlternationIndex = alternationindex;
-                    dgWorkDocs.Add(obj);
-                }
-                RaisePropertyChanged("SubQtyRem");
-                RaisePropertyChanged("SubQtyInv");
-            }
-            else
-            {
-                dgWorkDocs.Clear();
-                if (DocTyp == "RV")
-                {
-                    foreach (rgDocDispatchNote item in DispatchNotes.Where(x => x.WorkID == WorkID).ToList())
-                    {
-                        string[] RCopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
-                        string RCopies = RCopList[1].ToString();
-                        index++;
-                        dgWorkDoc obj = new dgWorkDoc();
-                        obj.Item = index;
-                        obj.FacTypeID = item.FacTypeID;
-                        obj.DocTip = "RV";
-                        obj.DocLet = "R";
-                        obj.DocID = item.DocID;
-                        obj.DocPto = item.DocPto;
-                        obj.DocNum = item.DocNum;
-                        obj.MaxCopies = RemCopies;
-                        obj.DifCopies = RemCopDif;
-                        obj.Copies = RCopies;
-                        obj.AlternationIndex = alternationindex;
-                        dgWorkDocs.Add(obj);
-                    }
-                }
-                if (DocTyp == "FV")
-                {
-                    foreach (rgDocInvoice item in Invoices.Where(x => x.WorkID == WorkID).ToList())
-                    {
-                        string[] ICopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
-                        string ICopies = ICopList[1].ToString();
-                        index++;
-                        dgWorkDoc obj = new dgWorkDoc();
-                        obj.Item = index;
-                        obj.FacTypeID = item.FacTypeID;
-                        obj.DocTip = "FC";
-                        obj.DocID = item.DocID;
-                        obj.DocPto = item.DocPto;
-                        obj.DocNum = item.DocNum;
-                        obj.Copies = ICopies;
-                        obj.MaxCopies = InvCopies;
-                        obj.DifCopies = InvCopDif;
-                        obj.AlternationIndex = alternationindex;
-                        dgWorkDocs.Add(obj);
-                    }
+                    Boxes = 2;
                 }
             }
+            dgBoxLabel.Clear();
+            dgBoxLabel oLab = new dgBoxLabel();
+            oLab.CarrierID = CarrierID;
+            oLab.CarrierName = CarrierName;
+            oLab.Boxes = Boxes;
+            oLab.Print = true;
+            dgBoxLabel.Add(oLab);
+            dgFacTypes.Clear();
+            dgFacTypes.AddRange(WorkOrders.GroupBy(x => new { x.FacTypeID, x.FacTypeName, x.NoteDoc })
+                .Select(y => new dgFacType
+                {
+                    FacTypeID = y.First().FacTypeID,
+                    Description = y.First().FacTypeName,
+                    NoteDoc = y.First().NoteDoc,
+                    QtyRem = y.Sum(z => z.QtyRem),
+                    QtyInv = y.Sum(z => z.QtyInv),
+                }).ToList());
+            dgWorkDocs.Clear();
+            foreach (rgDocDispatchNote item in DispatchNotes)
+            {
+                string[] RCopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
+                string RCopies = RCopList[1].ToString();
+                index++;
+                dgWorkDoc obj = new dgWorkDoc();
+                obj.Item = index;
+                obj.FacTypeID = item.FacTypeID;
+                obj.DocTip = "RV";
+                obj.DocLet = "R";
+                obj.DocID = item.DocID;
+                obj.DocPto = item.DocPto;
+                obj.DocNum = item.DocNum;
+                obj.MaxCopies = RemCopies;
+                obj.DifCopies = RemCopDif;
+                obj.Copies = RCopies;
+                obj.AlternationIndex = alternationindex;
+                dgWorkDocs.Add(obj);
+            }
+            alternationindex = alternationindex == 0 ? 1 : 0;
+            foreach (rgDocInvoice item in Invoices)
+            {
+                string[] ICopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
+                string ICopies = ICopList[1].ToString();
+                index++;
+                dgWorkDoc obj = new dgWorkDoc();
+                obj.Item = index;
+                obj.FacTypeID = item.FacTypeID;
+                obj.DocTip = "FC";
+                obj.DocID = item.DocID;
+                obj.DocPto = item.DocPto;
+                obj.DocNum = item.DocNum;
+                obj.Copies = ICopies;
+                obj.MaxCopies = InvCopies;
+                obj.DifCopies = InvCopDif;
+                obj.AlternationIndex = alternationindex;
+                dgWorkDocs.Add(obj);
+            }
+            RaisePropertyChanged("SubQtyRem");
+            RaisePropertyChanged("SubQtyInv");
         }
         #endregion
 
@@ -1421,10 +1361,9 @@ namespace EdlDRO.Ventas
             if (ProdReEnt != null) ProdReEnt.Clear();
             if (DispatchNotes != null) DispatchNotes.Clear();
             if (Invoices != null) Invoices.Clear();
-
-            //if (dgFacTypes != null) dgFacTypes.Clear();
-            //if (dgWorkDocs != null) dgWorkDocs.Clear();
-            //if (dgBoxLabel != null) dgBoxLabel.Clear();
+            if (dgWorkDocs != null) dgWorkDocs.Clear();
+            if (dgFacTypes != null) dgFacTypes.Clear();
+            if (dgBoxLabel != null) dgBoxLabel.Clear();
         }
         #endregion
 

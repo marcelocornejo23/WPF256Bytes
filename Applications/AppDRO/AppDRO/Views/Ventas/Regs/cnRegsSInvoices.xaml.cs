@@ -431,13 +431,13 @@ namespace AppDRO
                 if (objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList().Count > 0)
                 {
                     oBrl.UpdWorkOrdersDis(objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList(), Wpf256.bcApplication._UserLog);
-                    objReg.SetWorkDocs(objReg.WorkID, "RV");
+                    PrintRem(objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList());
                 }
                 pgbUpdate(5);
                 //if (objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList().Count > 0)
                 //{
                 //    oBrl.UpdWorkOrdersInv(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList(), Wpf256.bcApplication._UserLog);
-                //    objReg.SetWorkDocs(objReg.WorkID, "FV");
+                //    PrintInv(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList());
                 //}
                 pgbUpdate(9);
                 for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
@@ -477,8 +477,9 @@ namespace AppDRO
                 if (win != null)
                 {
                     wiWorkOrders winLabel = new wiWorkOrders();
+                    winLabel.cnReg = this;
                     win.DataContext = this.DataContext;
-                    objReg.SetWorkDocs(0, "");
+                    objReg.SetWorkDocs();
                     winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
                     winLabel.dtgFacTypes.ItemsSource = objReg.dgFacTypes;
                     int dtgHeight = 183;
@@ -509,122 +510,155 @@ namespace AppDRO
         {
             try
             {
-                bool PrintDocs = false;
                 string Copies = "";
-                List<EdlDRO.Ventas.rgDocDispatchNote> objDocs = new List<EdlDRO.Ventas.rgDocDispatchNote>();
+                List<EdlDRO.Ventas.rgDocDispatchNote> objRems = new List<EdlDRO.Ventas.rgDocDispatchNote>();
                 foreach (EdlDRO.Ventas.dgWorkDoc item in objReg.dgWorkDocs.Where(x => !String.IsNullOrWhiteSpace(x.Copies) & x.DocLet == "R"))
                 {
                     Copies = item.Copies;
-                    objDocs.Add(objReg.DispatchNotes.Where(x => x.DocID == item.DocID).First());
+                    objRems.Add(objReg.DispatchNotes.Where(x => x.DocID == item.DocID).First());
                 }
                 if (!string.IsNullOrEmpty(Copies))
                 {
-                    PrintDocs = true;
-                    string dsSort = "ComprobanteNumero ASC";
-                    Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
-                    Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
-                    BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
-                    List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
-
-                    #region DataTables
-                    foreach (EdlDRO.enDocRemito item in Comprobantes)
-                    {
-                        string copies = objReg.dgWorkDocs.Where(x => x.DocID == item.DocID).First().Copies;
-                        dtParent.AdddtComprobanteRow(
-                            item.DocID,
-                            copies,
-                            item.EmpresaRazonSocial,
-                            item.EmpresaNombreFantasia,
-                            item.EmpresaDomicilio,
-                            item.EmpresaLocalidad,
-                            item.EmpresaProvincia,
-                            item.EmpresaCodigoPostal,
-                            item.EmpresaCondicionIva,
-                            item.EmpresaCUIT,
-                            item.EmpresaGLN,
-                            item.EmpresaCondicionIngresosBrutos,
-                            item.EmpresaInscripcionIngresosBrutos,
-                            item.EmpresaFechaInicioActividades,
-                            item.EmpresaLogoCabecera,
-                            item.EmpresaLogoDetalle,
-                            item.ComprobanteCopia,
-                            item.ComprobanteLetra,
-                            item.ComprobanteCodigo,
-                            item.Comprobante,
-                            item.ComprobantePuntoVenta,
-                            item.ComprobanteNumero,
-                            item.ComprobanteCodigoBarras,
-                            item.FechaEmision,
-                            item.AgenteCodigo,
-                            item.Agente,
-                            item.AgenteGln,
-                            item.AgenteDomicilio,
-                            item.AgenteLocalidad,
-                            item.AgenteProvincia,
-                            item.AgenteCodigoPostal,
-                            item.EntidadCodigo,
-                            item.EntidadCuit,
-                            item.Entidad,
-                            item.EntidadLocalidad,
-                            item.EntidadProvincia,
-                            item.EntidadTipo,
-                            item.Transporte,
-                            item.Productos.Sum(x => x.Cantidad),
-                            item.ObservacionesCabecera,
-                            item.ObservacionesPie,
-                            item.CAE,
-                            item.CAEFechaVencimiento,
-                            item.CAECodificado,
-                            item.CAECodigoBarras,
-                            item.DetalleTipo,
-                            item.ObsAdicionales1,
-                            item.ObsAdicionales2,
-                            item.ObsAdicionales3,
-                            item.Anulado);
-                        foreach (EdlDRO.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
-                        {
-                            dtProducts.AdddtProductoRow(
-                                det.DocID,
-                                det.Item,
-                                det.ProductID,
-                                det.Producto,
-                                det.Laboratorio,
-                                det.Obs,
-                                det.Lote,
-                                det.Vto,
-                                det.Cantidad,
-                                det.Serie);
-                        }
-                    }
-                    #endregion
-                    bool GroupCopy = true;
-                    objReg.Copies = 1;
-                    DataSet dsSource = new DataSet();
-                    dsSource.Tables.Add(dtParent);
-                    dsSource.Tables.Add(dtProducts);
-                    string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
-                    Type type = Type.GetType(Reporte);
-                    ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
-                    PrintReport(new Reports.Ventas.rpDocRemito(), dsSource, dsSort, GroupCopy,
-                        objReg.PrinterRem);
+                    PrintRem(objRems);
                 }
-                objDocs.Clear();
+                List<EdlDRO.Ventas.rgDocInvoice> objInvs = new List<EdlDRO.Ventas.rgDocInvoice>();
                 foreach (EdlDRO.Ventas.dgWorkDoc item in objReg.dgWorkDocs.Where(x => !String.IsNullOrWhiteSpace(x.Copies) & x.DocLet != "R"))
                 {
                     Copies = item.Copies;
-                    objDocs.Add(objReg.DispatchNotes.Where(x => x.DocID == item.DocID).First());
+                    objInvs.Add(objReg.Invoices.Where(x => x.DocID == item.DocID).First());
                 }
                 if (!string.IsNullOrEmpty(Copies))
                 {
-                }
-                if (!PrintDocs)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("IMPRESION CANCELADA", "NO SE SELECCIONO NINGUN COMPROBANTE");
+                    PrintInv(objInvs);
                 }
             }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+        }
+        #endregion
+
+        #region PrintRem
+        private void PrintRem(List<EdlDRO.Ventas.rgDocDispatchNote> objDocs)
+        {
+            try
+            {
+                string dsSort = "ComprobanteNumero ASC";
+                Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();
+                Reports.Ventas.dsComRemito.dtComprobanteDataTable dtParent = new Reports.Ventas.dsComRemito.dtComprobanteDataTable();
+                BrlDRO.Ventas.brDocRemito oBiz = new BrlDRO.Ventas.brDocRemito();
+                List<EdlDRO.enDocRemito> Comprobantes = oBiz.GetComprobantes(objDocs);
+
+                #region DataTables
+                foreach (EdlDRO.enDocRemito item in Comprobantes)
+                {
+                    string copies = "";
+                    if(objReg.dgWorkDocs.Count>0)
+                    {
+                        copies = objReg.dgWorkDocs.Where(x => x.DocID == item.DocID).First().Copies;
+                    }
+                    else
+                    {
+                        string[] CopList = Edl256.Helper.GetDocCopiesNames(objDocs[0].Copies, objDocs[0].CopDif, 0);
+                        copies = CopList[1].ToString();
+                    }
+                    dtParent.AdddtComprobanteRow(
+                        item.DocID,
+                        copies,
+                        item.EmpresaRazonSocial,
+                        item.EmpresaNombreFantasia,
+                        item.EmpresaDomicilio,
+                        item.EmpresaLocalidad,
+                        item.EmpresaProvincia,
+                        item.EmpresaCodigoPostal,
+                        item.EmpresaCondicionIva,
+                        item.EmpresaCUIT,
+                        item.EmpresaGLN,
+                        item.EmpresaCondicionIngresosBrutos,
+                        item.EmpresaInscripcionIngresosBrutos,
+                        item.EmpresaFechaInicioActividades,
+                        item.EmpresaLogoCabecera,
+                        item.EmpresaLogoDetalle,
+                        item.ComprobanteCopia,
+                        item.ComprobanteLetra,
+                        item.ComprobanteCodigo,
+                        item.Comprobante,
+                        item.ComprobantePuntoVenta,
+                        item.ComprobanteNumero,
+                        item.ComprobanteCodigoBarras,
+                        item.FechaEmision,
+                        item.AgenteCodigo,
+                        item.Agente,
+                        item.AgenteGln,
+                        item.AgenteDomicilio,
+                        item.AgenteLocalidad,
+                        item.AgenteProvincia,
+                        item.AgenteCodigoPostal,
+                        item.EntidadCodigo,
+                        item.EntidadCuit,
+                        item.Entidad,
+                        item.EntidadLocalidad,
+                        item.EntidadProvincia,
+                        item.EntidadTipo,
+                        item.Transporte,
+                        item.Productos.Sum(x => x.Cantidad),
+                        item.ObservacionesCabecera,
+                        item.ObservacionesPie,
+                        item.CAE,
+                        item.CAEFechaVencimiento,
+                        item.CAECodificado,
+                        item.CAECodigoBarras,
+                        item.DetalleTipo,
+                        item.ObsAdicionales1,
+                        item.ObsAdicionales2,
+                        item.ObsAdicionales3,
+                        item.Anulado);
+                    foreach (EdlDRO.enRemitoDesProd det in item.Productos.OrderBy(x => x.Item))
+                    {
+                        dtProducts.AdddtProductoRow(
+                            det.DocID,
+                            det.Item,
+                            det.ProductID,
+                            det.Producto,
+                            det.Laboratorio,
+                            det.Obs,
+                            det.Lote,
+                            det.Vto,
+                            det.Cantidad,
+                            det.Serie);
+                    }
+                }
+                #endregion
+                bool GroupCopy = true;
+                objReg.Copies = 1;
+                DataSet dsSource = new DataSet();
+                dsSource.Tables.Add(dtParent);
+                dsSource.Tables.Add(dtProducts);
+                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteRemito"];
+                Type type = Type.GetType(Reporte);
+                ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+                PrintReport(new Reports.Ventas.rpDocRemito(), dsSource, dsSort, GroupCopy,
+                    objReg.PrinterRem);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
+        #region PrintInv
+        private void PrintInv(List<EdlDRO.Ventas.rgDocInvoice> objDocs)
+        {
+            try
+            {
+
+            }
+            catch (Exception)
+            {
+
+                throw;
             }
         }
         #endregion

@@ -589,11 +589,7 @@ namespace AppDRO
                     objDoc.Detail.AddRange(objReg.DestructionDetails.Where(x => x.DocID == objDoc.DocID));
                     objDocs.Add(objDoc);
                 }
-                if (string.IsNullOrEmpty(Copies))
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning("IMPRESION CANCELADA", "NO SE SELECCIONO NINGUN COMPROBANTE");
-                }
-                else
+                if (!string.IsNullOrEmpty(Copies))
                 {
                     string dsSort = "ComprobanteNumero ASC";
                     Reports.Ventas.dsComRemito.dtProductoDataTable dtProducts = new Reports.Ventas.dsComRemito.dtProductoDataTable();

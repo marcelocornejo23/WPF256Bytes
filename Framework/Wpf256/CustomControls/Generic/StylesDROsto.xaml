@@ -21,8 +21,8 @@
         <Setter Property="cboDeviceKeyPressOnly" Value="False"/>
         <Setter Property="cboIsDeviceKeyPressEnabled" Value="False"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="True"/>
-        <Setter Property="cboIsPreLoaded" Value="False"/>
-        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboMinLengthToSearch" Value="0"/>
         <Setter Property="cboParameter" Value=""/>
         <Setter Property="Key" Value="Lote:"/>
         <Setter Property="lblWidth" Value="40"/>
@@ -48,7 +48,7 @@
         BasedOn="{StaticResource proBatchMH1Style}">
         <Setter Property="valWidth" Value="165"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
-        <Setter Property="cboUnClassifiedID" Value="10000"/>
+        <!--<Setter Property="cboUnClassifiedID" Value="10000"/>-->
     </Style>
 
     <Style x:Key="proProductMV2Style" TargetType="{x:Type cc:ccLblComboMul}" 
