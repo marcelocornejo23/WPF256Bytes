@@ -18,7 +18,7 @@ Begin
 					CustomerID,CustInvID,CustPayID,AgentID,
 					Note,PurchaseOrder,DeliveryPayment,DesID,
 					PayTypeID,DaysDue,PayMethID,Priority,ColdType,CarrierID,
-					PrepType,PrepMan,ResID,WorkID,CreDate,CreUser)
+					PrepType,PrepMan,ResNum,WorkID,CreDate,CreUser,InvDate)
 				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
 					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
 					AgentID=isnull(y.LogAgentID,88888),
@@ -26,7 +26,7 @@ Begin
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
-					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser
+					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
 					From [ERPBosch].[Sales].[Orders] a
 					Left Outer Join (Select OrdID,DocID,row_number() over 
 						(partition by OrdID order by OrdID,DocID) as rn 
@@ -43,7 +43,7 @@ Begin
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
-					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser
+					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
 					From [ERPBosch].[Sales].[Orders] a
 					Left Outer Join (Select OrdID,DocID,row_number() over 
 						(partition by OrdID order by OrdID,DocID) as rn 
@@ -64,7 +64,7 @@ Begin
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
-					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser
+					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
 					From [ERPBosch].[Sales].[Orders] a
 					Left Outer Join [ERPBosch].[Sales].[RemitDetails] b On a.DocID=b.OrdID
 					Left Outer Join [ERPBosch].[Sales].[InvoiceDetails] c On a.DocID=c.OrdID
@@ -72,6 +72,7 @@ Begin
 					Left Outer Join [256DRO].[sal].[Orders] z On a.DocID=z.DocID
 					Where b.DocID is null and c.DocID is null and z.DocID Is Null 
 			Set Identity_Insert [256DRO].[sal].[Orders] Off
+
 			Insert Into [256DRO].[sal].[OrdersDetail]
 				(DocID,ProductID,ExpDate,Item,QtyOrd,
 					FixPrice,UnitPrice,Disc1,Disc2,AverageCost,UnitPCost)
@@ -161,6 +162,16 @@ Begin
 				(Select a.DocID,a.ResUser,a.ResDate,a.ProUser,a.ProDate
 					From [ERPBosch].[Sales].[Orders] a
 					Left Outer Join [256DRO].[sal].[Orders] b On a.DocID=b.DocID) z
+				Where y.DocID=z.DocID
+			Update [256DRO].[sal].[Orders] 
+				Set InvTypeID=z.InvTypeID,FacTypeID=z.FacTypeID,FacItemID=z.FacItemID
+				From [256DRO].[sal].[Orders] y,
+				(Select a.DocID,b.InvTypeID,b.FacTypeID,b.FacItemID
+					From [256DRO].[sal].[Orders] a
+					Left Outer Join [256DRO].[sal].[vCustomersBase] b On a.CustomerID=b.Customerid
+					Where a.StdID=''
+						and (a.InvTypeID<>b.InvTypeID or a.FacTypeID<>b.FacTypeID 
+						or a.FacItemID<>b.FacItemID)) z
 				Where y.DocID=z.DocID
 		Commit Transaction
 	End Try
