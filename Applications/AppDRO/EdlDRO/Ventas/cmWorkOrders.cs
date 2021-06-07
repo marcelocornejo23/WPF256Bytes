@@ -893,6 +893,24 @@ namespace EdlDRO.Ventas
 
         public rgPackage Package = new rgPackage();
 
+        public int CustInvID;
+        public int FacTypeID;
+        public bool GenInvoices = false;
+        public bool wsAfipFElect = false;
+        public int SubDiaID = 3;
+        public int IvaTasaID = 0;
+        public int CustIvaID = 0;
+        public int IvaTaxID = 1;   // Iva Debito Fiscal
+        public List<EdlERP.enTaxes> Taxes;
+        public List<EdlERP.enTaxBook> TaxBook;
+        public string AccDeuID;
+        public string AccDeuName;
+        public string AccAcrID;
+        public string AccAcrName;
+        public string AccNgrID;
+        public string AccNgrName;
+        public List<EdlERP.dgPercepcionesIBCust> PerIBCust = new List<EdlERP.dgPercepcionesIBCust>();
+
         #region Printers
         private string _printerrem;
         public string PrinterRem
@@ -1365,6 +1383,7 @@ namespace EdlDRO.Ventas
             if (dgWorkDocs != null) dgWorkDocs.Clear();
             if (dgFacTypes != null) dgFacTypes.Clear();
             if (dgBoxLabel != null) dgBoxLabel.Clear();
+            if (PerIBCust != null) PerIBCust.Clear();
         }
         #endregion
 

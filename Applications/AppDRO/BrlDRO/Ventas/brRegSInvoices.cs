@@ -16,6 +16,7 @@ namespace BrlDRO
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
+                bool GenInvoices = false;
                 int WorkID = objReg.WorkID;
                 Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder> oEntities = new Edl256.FullObservableCollection<EdlDRO.Ventas.cmWorkOrder>();
                 DataTable dt = oDal.GetWorkOrders(objReg.WorkID, objReg.InvTypeID, objReg.CustomerID, objReg.AgentID, objReg.CarrierID, UserLog);
@@ -96,6 +97,7 @@ namespace BrlDRO
                         oWorkOrder.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
                         oWorkOrder.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
                         oWorkOrder.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
+                        if (oWorkOrder.InvPrn) GenInvoices = true;
                     }
                     if (FlagOrderID != Bdl256.fnHelper.ConvertToInt32(dr["DocID"]))
                     {
@@ -162,8 +164,10 @@ namespace BrlDRO
                 {
                     objReg.WorkID = objReg.WorkOrders[0].WorkID;
                     objReg.InvTypeID = objReg.WorkOrders[0].InvTypeID;
+                    objReg.FacTypeID = objReg.WorkOrders[0].FacTypeID;
                     objReg.WorkNum = Bdl256.fnHelper.StrZero(objReg.InvTypeID, 3) + Bdl256.fnHelper.StrZero(objReg.WorkID, 10);
                     objReg.CustomerID = objReg.WorkOrders[0].CustomerID;
+                    objReg.CustInvID = objReg.WorkOrders[0].CustInvID;
                     objReg.AgentID = objReg.WorkOrders[0].AgentID;
                     objReg.CarrierID = objReg.WorkOrders[0].CarrierID;
                     objReg.StockID = objReg.WorkOrders[0].StockID;
@@ -174,6 +178,7 @@ namespace BrlDRO
                     objReg.InvCopies = objReg.WorkOrders[0].InvCopies;
                     objReg.InvCopDif = objReg.WorkOrders[0].InvCopDif;
                     objReg.ShipTypeID = objReg.WorkOrders[0].ShipTypeID;
+                    objReg.GenInvoices = GenInvoices;
                 }
             }
             catch (Exception ex)

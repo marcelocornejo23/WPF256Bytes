@@ -27,6 +27,9 @@ namespace AppDRO
         string _InvLet;
         int _InvPto;
         int _RemPto;
+        public Edl256.enParameters _oParameters;
+        private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
+        private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
         public cnRegsSInvoices()
         {
             _oEntContext = new EdlDRO.Ventas.cmRegWorkOrder();
@@ -67,6 +70,13 @@ namespace AppDRO
                     _InvLet = oAppDocTypF[0].DocLet;
                     _InvPto = oAppDocTypF[0].DocPto;
                 }
+                BrlERP.brParameters oBiz = new BrlERP.brParameters();
+                _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                objReg.wsAfipFElect = par.wsAfipFElect;
+                objReg.IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
+                _IvaTasas = par.IvaTasas;
+                _Taxes = par.Taxes;
             }
             catch (Exception exCmd)
             {
@@ -221,6 +231,19 @@ namespace AppDRO
                         btnPanel.IsEnabled = true;
                         btnSearch.Background = btnExit.Background;
                         btnSearch.Foreground = btnExit.Foreground;
+                        if (objReg.GenInvoices)
+                        {
+                            BrlERP.brPercepcionesIBCust oBiz = new BrlERP.brPercepcionesIBCust();
+                            List<EdlERP.dgPercepcionesIBCust> oPerIBCust = oBiz.GetList(objReg.FacTypeID == 0 ? 0 : objReg.CustInvID, Wpf256.bcApplication._UserLog);
+                            for (int i = 0; i < _Taxes.Count; i++)
+                            {
+                                if (_Taxes[i].TaxTypeID == 3)
+                                    _Taxes[i].Tasa = oPerIBCust.Where(x => x.TaxID == _Taxes[i].TaxID).Select(x => x.Tasa).Single();
+                            }
+                            EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                            objReg.IvaTaxID = par.IvaTaxIDSal;
+                            objReg.Taxes = _Taxes;
+                        }
                         BeginWorkOrder();
                     }
                 }
