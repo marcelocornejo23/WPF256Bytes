@@ -399,6 +399,19 @@ namespace EdlDRO.Ventas
     public class rgDocDispatchNote : cmDispatchNote
     {
         public Edl256.FullObservableCollection<dgDispatchNoteDetail> Detail = new Edl256.FullObservableCollection<dgDispatchNoteDetail>();
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            int i = 0;
+            foreach (dgDispatchNoteDetail item in Detail.OrderBy(x => x.ProductName).ThenBy(x => x.Detail)
+                .ThenBy(x => x.VtoDate).ThenBy(x => x.Batch).ThenBy(x => x.TraceCode))
+            {
+                i++;
+                item.Item = i;
+            }
+        }
+        #endregion
     }
     #endregion
 
@@ -681,19 +694,6 @@ namespace EdlDRO.Ventas
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
             Detail.RemoveAt(currIndex);
-        }
-        #endregion
-
-        #region ItemsList
-        public override void ItemsList()
-        {
-            int i = 0;
-            foreach (dgDispatchNoteDetail item in Detail.OrderBy(x=>x.ProductName).ThenBy(x=>x.Detail)
-                .ThenBy(x=>x.VtoDate).ThenBy(x=>x.Batch).ThenBy(x=>x.TraceCode))
-            {
-                i++;
-                item.Item = i;
-            }
         }
         #endregion
 

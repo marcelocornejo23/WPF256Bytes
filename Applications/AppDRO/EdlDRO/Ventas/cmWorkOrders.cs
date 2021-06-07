@@ -1038,6 +1038,7 @@ namespace EdlDRO.Ventas
                 obj.Item = index;
                 obj.FacTypeID = item.FacTypeID;
                 obj.DocTip = "FC";
+                obj.DocLet = "C";
                 obj.DocID = item.DocID;
                 obj.DocPto = item.DocPto;
                 obj.DocNum = item.DocNum;
@@ -1517,6 +1518,7 @@ namespace EdlDRO.Ventas
                     UnitItem = itep.UnitItem
                 });
             }
+            Remito.ItemsList();
         }
         #endregion
 
@@ -1675,8 +1677,7 @@ namespace EdlDRO.Ventas
             if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvPrn & WorkOrders.Where(x => x.WorkID == WorkID).First().InvRem)
             {
                 int DocID = 0;
-                Invoices.Clear();
-                if (WorkOrders.Where(x => x.WorkID == WorkID).First().InvOrd == false)
+                if (WorkOrders.Where(x => x.WorkID == WorkID).First().RemOrd == false)
                 {
                     rgDocInvoice Invoice = new rgDocInvoice();
                     foreach (rgDocDispatchNote item in DispatchNotes)
@@ -1810,7 +1811,11 @@ namespace EdlDRO.Ventas
         #region SetInvAmounts
         private void SetInvAmounts()
         {
-
+            foreach (rgDocInvoice item in Invoices.Where(x => x.WorkID == WorkID))
+            {
+                item.InEdition = true;
+                item.SetTotal();
+            }
         }
         #endregion
     }

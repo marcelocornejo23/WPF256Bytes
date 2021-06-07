@@ -233,6 +233,7 @@ namespace AppDRO
 
                     dtParent.AdddtComprobanteRow(
                         item.DocID,
+                        "",
                         item.EmpresaRazonSocial,
                         item.EmpresaNombreFantasia,
                         item.EmpresaDomicilio,

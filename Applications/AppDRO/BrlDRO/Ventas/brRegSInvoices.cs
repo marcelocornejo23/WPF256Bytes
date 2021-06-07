@@ -342,6 +342,61 @@ namespace BrlDRO
         }
         #endregion
 
+        #region UpdWorkOrdersAut
+        public void UpdWorkOrdersAut(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
+        {
+            DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
+            try
+            {
+                foreach (EdlDRO.Ventas.rgDocInvoice item in oCollection)
+                {
+                    item.CbteTipo = 11;
+                    item.DocLet = "C";
+                    item.DocDate = DateTime.Now;
+                    item.DocNum = item.DocID;
+                    item.Cai = "12345678901234";
+                    item.CaiExp = DateTime.Now;
+                }
+
+
+                //string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                //string XmlPath = "ArrayOfRgDocInvoice/rgDocInvoice";
+                //string XmlPathDetail = "ArrayOfRgDocInvoice/rgDocInvoice/Detail/dgInvoiceDetail";
+                //DataTable dt = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail, XmlCollection, UserLog);
+                //if (dt.Rows.Count > 0)
+                //{
+                //    int DocQty = oCollection.Count;
+                //    int DocBas = Bdl256.fnHelper.ConvertToInt32(dt.Rows[0]["DocNum"]);
+                //    foreach (DataRow dr in dt.Rows)
+                //    {
+                //        int DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                //        int DocID = DocNum - DocBas + 1;
+                //        foreach (EdlDRO.Ventas.rgDocInvoice item in oCollection.Where(x => x.DocID == DocID))
+                //        {
+                //            item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                //            item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                //            item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
+                //            item.Cai = dr["Cai"].ToString().Trim();
+                //            item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
+                //            foreach (EdlDRO.Ventas.dgInvoiceDetail itep in item.Detail)
+                //            {
+                //                itep.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                //            }
+                //        }
+                //    }
+                //}
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+        }
+        #endregion
+
         #region UpdWorkOrdersInv
         public void UpdWorkOrdersInv(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
         {
@@ -352,28 +407,6 @@ namespace BrlDRO
                 string XmlPath = "ArrayOfRgDocInvoice/rgDocInvoice";
                 string XmlPathDetail = "ArrayOfRgDocInvoice/rgDocInvoice/Detail/dgInvoiceDetail";
                 DataTable dt = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail, XmlCollection, UserLog);
-                if (dt.Rows.Count > 0)
-                {
-                    int DocQty = oCollection.Count;
-                    int DocBas = Bdl256.fnHelper.ConvertToInt32(dt.Rows[0]["DocNum"]);
-                    foreach (DataRow dr in dt.Rows)
-                    {
-                        int DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                        int DocID = DocNum - DocBas + 1;
-                        foreach (EdlDRO.Ventas.rgDocInvoice item in oCollection.Where(x => x.DocID == DocID))
-                        {
-                            item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                            item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                            item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                            item.Cai = dr["Cai"].ToString().Trim();
-                            item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
-                            foreach (EdlDRO.Ventas.dgInvoiceDetail itep in item.Detail)
-                            {
-                                itep.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                            }
-                        }
-                    }
-                }
             }
             catch (Exception ex)
             {

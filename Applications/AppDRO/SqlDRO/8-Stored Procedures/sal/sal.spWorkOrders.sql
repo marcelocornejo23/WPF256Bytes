@@ -144,13 +144,20 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select Top 1 @AgentID=AgentID From [sal].[WorkOrders] 
-			Where ((@WorkID=0 OR WorkID=@WorkID)
-				and (@InvTypeID=0 Or InvTypeID=@InvTypeID)
-				and (@CustomerID=0 Or CustomerID=@CustomerID)
-				and (@AgentID=0 Or AgentID=@AgentID)
-				and (@CarrierID=0 Or CarrierID=@CarrierID))
-			and UpdUser='' Order By Priority,CreDate
+		Select Top 1 @AgentID=a.AgentID 
+			From [sal].[WorkOrders] a
+			Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
+			Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
+			Where ((@WorkID=0 OR a.WorkID=@WorkID)
+				and (@InvTypeID=0 Or a.InvTypeID=@InvTypeID)
+				and (@CustomerID=0 Or a.CustomerID=@CustomerID)
+				and (@AgentID=0 Or a.AgentID=@AgentID)
+				and (@CarrierID=0 Or a.CarrierID=@CarrierID))
+			and a.UpdUser=''
+			and (a.PrepType=2 or a.PreUser<>'')
+			and c.DocID is not null
+			Group By a.AgentID,a.Priority,a.CreDate
+			Order By a.Priority,a.CreDate
 		Select * From [sal].[vWorkOrdersPen]
 			Where AgentID=@AgentID
 	End Try
