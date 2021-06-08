@@ -775,8 +775,10 @@ namespace EdlDRO.Ventas
         public string CustAddress;
         public string CustCityName;
         public string CustProvCode;
+        public string CustProvinceName;
         public string CustPostalCode;
         public string CustCuit;
+        public int CustIvaID;
         public string CustIvaName;
         public string AgentName;
         public int AgentCityID;
@@ -899,7 +901,7 @@ namespace EdlDRO.Ventas
         public bool wsAfipFElect = false;
         public int SubDiaID = 3;
         public int IvaTasaID = 0;
-        public int CustIvaID = 0;
+        //public int CustIvaID = 0;
         public int IvaTaxID = 1;   // Iva Debito Fiscal
         public List<EdlERP.enTaxes> Taxes;
         public List<EdlERP.enTaxBook> TaxBook;
@@ -1591,6 +1593,7 @@ namespace EdlDRO.Ventas
         {
             Invoice.DocID = DocID;
             Invoice.DocTyp = "FV";
+            Invoice.Doc = "FC";
             Invoice.DocLet = "C";
             Invoice.DocPto = InvPto;
             Invoice.WorkID = work.WorkID;
@@ -1600,8 +1603,10 @@ namespace EdlDRO.Ventas
             Invoice.Address = work.CustAddress;
             Invoice.CityName = work.CustCityName;
             Invoice.ProvCode = work.CustProvCode;
+            Invoice.ProvinceName = work.CustProvinceName;
             Invoice.PostalCode = work.CustPostalCode;
             Invoice.Cuit = work.CustCuit;
+            Invoice.IvaID = work.CustIvaID;
             Invoice.IvaName = work.CustIvaName;
             Invoice.AgentID = work.AgentID;
             Invoice.AgentName = work.AgentName;
@@ -1620,6 +1625,8 @@ namespace EdlDRO.Ventas
             Invoice.StockID = work.StockID;
             Invoice.CustPayID = work.CustPayID;
             Invoice.SPersonID = work.SPersonID;
+            Invoice.PerSale = work.PerSale;
+            Invoice.PerPaid = work.PerPaid;
             Invoice.PayTypeID = work.PayTypeID;
             Invoice.PayTypeName = work.PayTypeName;
             Invoice.DaysDue = work.DaysDue;
@@ -1629,6 +1636,9 @@ namespace EdlDRO.Ventas
             Invoice.FDiscount = work.FDiscount;
             Invoice.DiscountG = work.DiscountG;
             Invoice.TemplateID = work.TemplateID;
+            Invoice.AccAcrID = work.AccAcrID;
+            Invoice.AccDeuID = work.AccDeuID;
+            Invoice.Concepto = work.ConceptoID;
             Invoice.Copies = work.InvCopies;
             if (!Global)
             {
@@ -1727,6 +1737,7 @@ namespace EdlDRO.Ventas
         {
             Invoice.DocID = DocID;
             Invoice.DocTyp = "FV";
+            Invoice.Doc = "FC";
             Invoice.DocLet = "C";
             Invoice.DocPto = InvPto;
             Invoice.WorkID = work.WorkID;
@@ -1736,8 +1747,10 @@ namespace EdlDRO.Ventas
             Invoice.Address = work.CustAddress;
             Invoice.CityName = work.CustCityName;
             Invoice.ProvCode = work.CustProvCode;
+            Invoice.ProvinceName = work.CustProvinceName;
             Invoice.PostalCode = work.CustPostalCode;
             Invoice.Cuit = work.CustCuit;
+            Invoice.IvaID = work.CustIvaID;
             Invoice.IvaName = work.CustIvaName;
             Invoice.AgentID = work.AgentID;
             Invoice.AgentName = work.AgentName;
@@ -1756,6 +1769,8 @@ namespace EdlDRO.Ventas
             Invoice.StockID = work.StockID;
             Invoice.CustPayID = work.CustPayID;
             Invoice.SPersonID = work.SPersonID;
+            Invoice.PerSale = work.PerSale;
+            Invoice.PerPaid = work.PerPaid;
             Invoice.PayTypeID = work.PayTypeID;
             Invoice.PayTypeName = work.PayTypeName;
             Invoice.DaysDue = work.DaysDue;
@@ -1765,6 +1780,9 @@ namespace EdlDRO.Ventas
             Invoice.FDiscount = work.FDiscount;
             Invoice.DiscountG = work.DiscountG;
             Invoice.TemplateID = work.TemplateID;
+            Invoice.AccAcrID = work.AccAcrID;
+            Invoice.AccDeuID = work.AccDeuID;
+            Invoice.Concepto = work.ConceptoID;
             Invoice.Copies = work.InvCopies;
             if (!Global)
             {
@@ -1833,6 +1851,7 @@ namespace EdlDRO.Ventas
             foreach (rgDocInvoice item in Invoices.Where(x => x.WorkID == WorkID))
             {
                 item.InEdition = true;
+                item.Taxes = Taxes;
                 item.SetTotal();
             }
         }

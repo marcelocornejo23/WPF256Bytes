@@ -52,9 +52,11 @@ namespace BrlDRO
                         oWorkOrder.CustomerName = dr["CustomerName"].ToString().Trim();
                         oWorkOrder.CustCityName = dr["CustCityName"].ToString().Trim();
                         oWorkOrder.CustProvCode = dr["CustProvCode"].ToString().Trim();
+                        oWorkOrder.CustProvinceName = dr["CustProvinceName"].ToString().Trim();
                         oWorkOrder.CustAddress = dr["CustAddress"].ToString().Trim();
                         oWorkOrder.CustPostalCode = dr["CustPostalCode"].ToString().Trim();
                         oWorkOrder.CustCuit = dr["CustCuit"].ToString().Trim();
+                        oWorkOrder.CustIvaID = Bdl256.fnHelper.ConvertToInt32(dr["CustIvaID"]);
                         oWorkOrder.CustIvaName = dr["CustIvaName"].ToString().Trim();
                         oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                         oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();

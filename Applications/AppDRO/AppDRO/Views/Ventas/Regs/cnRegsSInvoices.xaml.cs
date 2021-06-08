@@ -838,6 +838,7 @@ namespace AppDRO
         #region btnProdLoad
         private void btnProdLoad_Click(object sender, RoutedEventArgs e)
         {
+            bntProdLoad.IsEnabled = false;
             objReg.Products.Clear();
             try
             {

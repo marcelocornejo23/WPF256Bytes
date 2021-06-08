@@ -10,7 +10,9 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	CustPayID=case when c.CustPayID>0
 		then c.CustPayID else a.CustomerID end,
 	c.DecPrice,c.FixPrice,c.TemplateID,
-	e.AccDeuID,e.AccAcrID,e.ConceptoID,
+	e.AccDeuID,ConceptoID=1,
+	AccAcrID=case when isnull(e.AccAcrID,'')<>'' 
+		then isnull(e.AccAcrID,'') else isnull(q.AccVtaID,'') end,
 	f.PayTypeID,f.DaysDue,f.PayMethID,f.DaysVal,
 	f.FDiscount,f.DiscountG,f.PListID,
 	f.Discount1,f.Discount2,f.Discount3,f.Discount4,
@@ -23,10 +25,12 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	CustomerName=isnull(i.Name,''),
 	CustAddress=isnull(i.AddressStreet,''),
 	CustCityName=isnull(j.Name,''),
+	CustProvinceName=isnull(j.ProvinceName,''),
 	CustProvCode=isnull(j.ProvCode,''),
 	CustPostalCode=case when isnull(i.PostalCode,'')<>'' 
 		then i.PostalCode else isnull(j.PostalCode,'') end,
 	CustCuit=isnull(i.Cuit,''),
+	CustIvaID=isnull(i.IvaID,0),
 	CustIvaName=isnull(k.Name,''),
 	AgentName=isnull(l.name,''),
 	AgentAddress=isnull(l.AddressStreet,''),
@@ -57,6 +61,7 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	Left Outer Join [acc].[PaymentTypes] n On f.PayTypeID=n.PayTypeID
 	Left Outer Join [acc].[PaymentMethods] o On f.PayMethID=o.PayMethID
 	Left Outer Join [sto].[Stocks] p On c.StockID=p.StockID
+	Left Outer Join [acc].[ParIngBrutos] q On j.ProvinceID=q.ProvinceID
 GO
 
 Create Or Alter View [sal].[vWorkOrdersPen]
@@ -69,7 +74,8 @@ As
 		a.PreUser,a.PreDate,a.PrepType,
 		a.Priority,a.ColdType,a.ShipTypeID,
 		a.CustomerID,a.CustomerName,a.CustAddress,a.CustCityName,
-		a.CustPostalCode,a.CustProvCode,a.CustCuit,a.CustIvaName,
+		a.CustPostalCode,a.CustProvCode,a.CustProvinceName,
+		a.CustCuit,a.CustIvaID,a.CustIvaName,
 		a.AgentID,a.AgentName,a.AgentAddress,a.AgentAddressNote,
 		a.AgentCityID,a.AgentCityName,a.AgentProvCode,
 		a.AgentPostalCode,a.AgentGln,a.AgentCuit,
