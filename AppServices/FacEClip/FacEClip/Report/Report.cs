@@ -95,6 +95,7 @@ namespace FacEClip
 
                     dtParent.AdddtComprobanteRow(
                         item.DocID,
+                        "",
                         item.EmpresaRazonSocial,
                         item.EmpresaNombreFantasia,
                         item.EmpresaDomicilio,

@@ -421,6 +421,8 @@ namespace FacEClip.Report {
             
             private global::System.Data.DataColumn columnDocID;
             
+            private global::System.Data.DataColumn columnCopies;
+            
             private global::System.Data.DataColumn columnEmpresaRazonSocial;
             
             private global::System.Data.DataColumn columnEmpresaNombreFantasia;
@@ -605,6 +607,14 @@ namespace FacEClip.Report {
             public global::System.Data.DataColumn DocIDColumn {
                 get {
                     return this.columnDocID;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn CopiesColumn {
+                get {
+                    return this.columnCopies;
                 }
             }
             
@@ -1231,6 +1241,7 @@ namespace FacEClip.Report {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtComprobanteRow AdddtComprobanteRow(
                         int DocID, 
+                        string Copies, 
                         string EmpresaRazonSocial, 
                         string EmpresaNombreFantasia, 
                         string EmpresaDomicilio, 
@@ -1307,6 +1318,7 @@ namespace FacEClip.Report {
                 dtComprobanteRow rowdtComprobanteRow = ((dtComprobanteRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         DocID,
+                        Copies,
                         EmpresaRazonSocial,
                         EmpresaNombreFantasia,
                         EmpresaDomicilio,
@@ -1403,6 +1415,7 @@ namespace FacEClip.Report {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
                 this.columnDocID = base.Columns["DocID"];
+                this.columnCopies = base.Columns["Copies"];
                 this.columnEmpresaRazonSocial = base.Columns["EmpresaRazonSocial"];
                 this.columnEmpresaNombreFantasia = base.Columns["EmpresaNombreFantasia"];
                 this.columnEmpresaDomicilio = base.Columns["EmpresaDomicilio"];
@@ -1483,6 +1496,8 @@ namespace FacEClip.Report {
             private void InitClass() {
                 this.columnDocID = new global::System.Data.DataColumn("DocID", typeof(int), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnDocID);
+                this.columnCopies = new global::System.Data.DataColumn("Copies", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnCopies);
                 this.columnEmpresaRazonSocial = new global::System.Data.DataColumn("EmpresaRazonSocial", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnEmpresaRazonSocial);
                 this.columnEmpresaNombreFantasia = new global::System.Data.DataColumn("EmpresaNombreFantasia", typeof(string), null, global::System.Data.MappingType.Element);
@@ -3309,6 +3324,22 @@ namespace FacEClip.Report {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Copies {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtComprobante.CopiesColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Copies\' in table \'dtComprobante\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtComprobante.CopiesColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string EmpresaRazonSocial {
                 get {
                     try {
@@ -4493,6 +4524,18 @@ namespace FacEClip.Report {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetDocIDNull() {
                 this[this.tabledtComprobante.DocIDColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsCopiesNull() {
+                return this.IsNull(this.tabledtComprobante.CopiesColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetCopiesNull() {
+                this[this.tabledtComprobante.CopiesColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
