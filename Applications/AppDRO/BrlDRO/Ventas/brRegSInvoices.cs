@@ -359,7 +359,6 @@ namespace BrlDRO
                 {
                     item.CbteTipo = 11;
                     item.DocLet = "C";
-                    item.DocDate = DateTime.Now;
                     item.DocNum = item.DocID;
                     item.Cai = "12345678901234";
                     item.CaiExp = DateTime.Now;

@@ -1596,6 +1596,7 @@ namespace EdlDRO.Ventas
             Invoice.Doc = "FC";
             Invoice.DocLet = "C";
             Invoice.DocPto = InvPto;
+            Invoice.DocDate = DateTime.Now;
             Invoice.WorkID = work.WorkID;
             Invoice.CustomerID = work.CustInvID;
             Invoice.CustPayID = work.CustPayID;
@@ -1740,6 +1741,7 @@ namespace EdlDRO.Ventas
             Invoice.Doc = "FC";
             Invoice.DocLet = "C";
             Invoice.DocPto = InvPto;
+            Invoice.DocDate = DateTime.Now;
             Invoice.WorkID = work.WorkID;
             Invoice.CustomerID = work.CustInvID;
             Invoice.CustPayID = work.CustPayID;

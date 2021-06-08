@@ -580,7 +580,7 @@ namespace AppDRO
                 foreach (EdlDRO.enDocRemito item in Comprobantes)
                 {
                     string copies = "";
-                    if(objReg.dgWorkDocs.Count>0)
+                    if (objReg.dgWorkDocs.Count > 0)
                     {
                         copies = objReg.dgWorkDocs.Where(x => x.DocID == item.DocID & x.DocLet == "R").First().Copies;
                     }

@@ -104,12 +104,16 @@ As
 			when isnull(x.PTope,0)>0 and x.PTope<e.PPrice then x.PTope
 			when isnull(y.PTope,0)>0 and y.PTope<e.PPrice then y.PTope
 			else e.PPrice end,
-		Disc1=case when a.FixPrice=3 then d.Disc1
+		Disc1=case when d.Disc1>-1 then d.Disc1	
+			--fuerzo a que tome el dto del pedido
+			when a.FixPrice=3 then d.Disc1
 			when isnull(x.Disc1,0)>0 then x.Disc1
 			when isnull(y.Disc1,0)>0 then y.Disc1
 			else case when e.HTypeID=2 
 			then a.Discount3 else a.Discount1 end end,
-		Disc2=case when a.FixPrice=3 then d.Disc2
+		Disc2=case when a.Disc2>-1 then d.Disc2
+			--fuerzo a que tome el dto del pedido
+			when a.FixPrice=3 then d.Disc2
 			when isnull(x.Disc2,0)>0 then x.Disc2
 			when isnull(y.Disc2,0)>0 then y.Disc2
 			else case when e.HTypeID=2 

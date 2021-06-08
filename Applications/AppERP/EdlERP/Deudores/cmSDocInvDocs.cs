@@ -153,7 +153,7 @@ namespace EdlERP.Deudores
                                      AccountID = Col2.AccountID,
                                      AccountName = Col2.AccountName,
                                      ShortName = Col2.ShortName,
-                                 }).ToList());
+                                 }).Where(x => x.AmountTax > 0).ToList());
                 AmountGrav = AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountGrav).Sum();
                 AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
                 AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
