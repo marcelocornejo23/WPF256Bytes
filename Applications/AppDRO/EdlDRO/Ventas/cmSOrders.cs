@@ -364,7 +364,7 @@ namespace EdlDRO.Ventas
             set
             {
                 _reservar = value;
-                if (_reservar!=null && (bool)!_reservar)
+                if (_reservar != null && (bool)!_reservar)
                     _facturar = false;
                 RaisePropertyChanged("Reservar");
                 RaisePropertyChanged("Facturar");
@@ -376,6 +376,46 @@ namespace EdlDRO.Ventas
         {
             get { return _facturar; }
             set { _facturar = value; RaisePropertyChanged("Facturar"); }
+        }
+        #endregion
+
+        #region Observaciones
+        private string _noteheader = "";
+        public string NoteHeader
+        {
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
+        }
+        private string _notefooter = "";
+        public string NoteFooter
+        {
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
+        }
+
+        private string _obsadicionales1 = "";
+        public string ObsAdicionales1
+        {
+            get { return _obsadicionales1; }
+            set { _obsadicionales1 = value; RaisePropertyChanged("ObsAdicionales1"); }
+        }
+        private string _obsadicionales2 = "";
+        public string ObsAdicionales2
+        {
+            get { return _obsadicionales2; }
+            set { _obsadicionales2 = value; RaisePropertyChanged("ObsAdicionales2"); }
+        }
+        private string _obsadicionales3 = "";
+        public string ObsAdicionales3
+        {
+            get { return _obsadicionales3; }
+            set { _obsadicionales3 = value; RaisePropertyChanged("ObsAdicionales3"); }
+        }
+        private string _obsadicionales4 = "";
+        public string ObsAdicionales4
+        {
+            get { return _obsadicionales4; }
+            set { _obsadicionales4 = value; RaisePropertyChanged("ObsAdicionales4"); }
         }
         #endregion
     }
@@ -402,7 +442,7 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("QtyOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
-                RaisePropertyChanged("TotOrd");
+                RaisePropertyChanged("Total");
             }
         }
         public int QtyRes
@@ -442,14 +482,14 @@ namespace EdlDRO.Ventas
         }
         public override void UpdTotPrice()
         {
-            RaisePropertyChanged("TotOrd");
+            RaisePropertyChanged("Total");
             RaisePropertyChanged("TotInv");
         }
-        public decimal TotOrd
+        public decimal Total
         {
             get
             {
-                decimal RetVal = Math.Round(Price * QtyOrd, DecPrice);
+                decimal RetVal = IsTotalPrice ? Math.Round(Price * QtyOrd, DecPrice) : Math.Round(UnitPrice * QtyOrd, DecPrice);
                 return RetVal;
             }
         }
@@ -457,7 +497,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                decimal RetVal = Math.Round(Price * QtyInv, DecPrice);
+                decimal RetVal = IsTotalPrice ? Math.Round(Price * QtyInv, DecPrice) : Math.Round(UnitPrice * QtyInv, DecPrice);
                 return RetVal;
             }
         }
@@ -561,7 +601,7 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("SumQtyPro");
             RaisePropertyChanged("SumQtyInv");
             RaisePropertyChanged("SumQtyFal");
-            RaisePropertyChanged("SumTotOrd");
+            RaisePropertyChanged("SumTotal");
             if (!IsGenByCode)
             {
                 SetColdType();
@@ -575,9 +615,9 @@ namespace EdlDRO.Ventas
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
         }
-        public decimal SumTotOrd
+        public decimal SumTotal
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Total).Sum(); }
         }
         public int SumQtyRes
         {
@@ -601,33 +641,51 @@ namespace EdlDRO.Ventas
             int CTempCol = Detail.Where(x => x.ProductID != 0 & x.CTempID != 0).Select(x => x.QtyOrd).Sum();
             ColdType = CTempNat == 1 & CTempCol == 1 ? 3 : (CTempNat == 0 & CTempCol == 1 ? 1 : 2);
         }
+        #endregion
 
+        #region Total (Debe Ser Igual Presupuestos,Pedidos,Remitos)
         private decimal subtotal = 0;
         public void GetTotal()
         {
             decimal RetVal = 0;
-            subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd - Math.Round(x.TotOrd * DiscountG / 100, 2)).Sum();
-            AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.TotOrd - Math.Round(x.TotOrd * DiscountG / 100, 2)).Sum();
+            subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+            AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
             if (AmountGrav > 0)
                 IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
             else IvaTasas = 0;
-            AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.TotOrd - Math.Round(x.TotOrd * DiscountG / 100, 2)).Sum();
-            if (Edl256.Helper.ConvertToBool(InEdition) || String.IsNullOrEmpty(StdID))
+            AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+
+            List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
+            if (Taxes != null)
             {
-                List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
-                if (Taxes != null)
+                List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+                Select(y => new EdlERP.enTaxBook
                 {
-                    List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
-                    Select(y => new EdlERP.enTaxBook
-                    {
-                        TaxID = IvaTaxID,
-                        Tasa = y.First().IvaTasa,
-                        AmountGrav = y.Sum(z => z.TotOrd - Math.Round(z.TotOrd * DiscountG / 100, 2)),
-                        AmountTax = y.Sum(z => Math.Round((z.TotOrd - Math.Round(z.TotOrd * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
-                    }).ToList();
-                    // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
+                    TaxID = IvaTaxID,
+                    Tasa = y.First().IvaTasa,
+                    AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * DiscountG / 100, 2)),
+                    AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
+                }).ToList();
+                // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
+                oTaxes = (from Col1 in TaxIva
+                          join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                          select new EdlERP.enTaxBook
+                          {
+                              TaxID = Col1.TaxID,
+                              TaxName = Col2.ShortName,
+                              TaxTypeID = Col2.TaxTypeID,
+                              AmountGrav = Col1.AmountGrav,
+                              Tasa = Col1.Tasa,
+                              AmountTax = Col1.AmountTax,
+                              AccountID = Col2.AccountID,
+                              AccountName = Col2.AccountName,
+                              ShortName = Col2.ShortName
+                          }).ToList();
+                // en altas la tasa esta en cero por eso la consulta anterior falla y se vuelve a vincular sin incluir la tasa
+                if (oTaxes.Count == 0)
+                {
                     oTaxes = (from Col1 in TaxIva
-                              join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                              join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
                               select new EdlERP.enTaxBook
                               {
                                   TaxID = Col1.TaxID,
@@ -640,86 +698,73 @@ namespace EdlDRO.Ventas
                                   AccountName = Col2.AccountName,
                                   ShortName = Col2.ShortName
                               }).ToList();
-                    // en altas la tasa esta en cero por eso la consulta anterior falla y se vuelve a vincular sin incluir la tasa
-                    if (oTaxes.Count == 0)
-                    {
-                        oTaxes = (from Col1 in TaxIva
-                                  join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
-                                  select new EdlERP.enTaxBook
-                                  {
-                                      TaxID = Col1.TaxID,
-                                      TaxName = Col2.ShortName,
-                                      TaxTypeID = Col2.TaxTypeID,
-                                      AmountGrav = Col1.AmountGrav,
-                                      Tasa = Col1.Tasa,
-                                      AmountTax = Col1.AmountTax,
-                                      AccountID = Col2.AccountID,
-                                      AccountName = Col2.AccountName,
-                                      ShortName = Col2.ShortName
-                                  }).ToList();
-                    }
-
-                    List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
-                    {
-                        TaxID = y.TaxID,
-                        TaxTypeID = y.TaxTypeID,
-                        AmountGrav = subtotal,
-                        Tasa = y.Tasa,
-                        AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
-                    }).ToList();
-                    oTaxes.AddRange((from Col1 in TaxVar
-                                     join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
-                                     select new EdlERP.enTaxBook
-                                     {
-                                         TaxID = Col1.TaxID,
-                                         TaxName = Col2.ShortName,
-                                         TaxTypeID = Col2.TaxTypeID,
-                                         AmountGrav = Col1.AmountGrav,
-                                         Tasa = Col1.Tasa,
-                                         AmountTax = Col1.AmountTax,
-                                         AccountID = Col2.AccountID,
-                                         AccountName = Col2.AccountName,
-                                         ShortName = Col2.ShortName
-                                     }).Where(x => x.AmountTax > 0).ToList());
-
-                    AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
-                    AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
-                    AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
-                    AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
-                    AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
-                    AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
-                    AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
                 }
-                TaxBook = oTaxes;
-                Amount = subtotal + AmountIva + AmountPIva + AmountPIBr + AmountPMun + AmountIInt + AmountOTri;
-            }
-            else
-            {
-                if (TaxBook != null & Detail != null)
+
+                List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
                 {
-                    List<EdlERP.enTaxBook> CalIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
-                    Select(y => new EdlERP.enTaxBook
-                    {
-                        Tasa = y.First().IvaTasa,
-                        IvaTasaID = y.First().IvaTasaID,
-                    }).ToList();
-                    for (int i = 0; i < CalIva.Count; i++)
-                    {
-                        for (int j = 0; j < TaxBook.Count; j++)
-                        {
-                            if (TaxBook[j].TaxID == IvaTaxID &
-                                CalIva[i].Tasa == TaxBook[j].Tasa)
-                            {
-                                TaxBook[j].IvaTasaID = CalIva[i].IvaTasaID;
-                                break;
-                            }
-                        }
-                    }
+                    TaxID = y.TaxID,
+                    TaxTypeID = y.TaxTypeID,
+                    AmountGrav = subtotal,
+                    Tasa = y.Tasa,
+                    AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
+                }).ToList();
+                oTaxes.AddRange((from Col1 in TaxVar
+                                 join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                                 select new EdlERP.enTaxBook
+                                 {
+                                     TaxID = Col1.TaxID,
+                                     TaxName = Col2.ShortName,
+                                     TaxTypeID = Col2.TaxTypeID,
+                                     AmountGrav = Col1.AmountGrav,
+                                     Tasa = Col1.Tasa,
+                                     AmountTax = Col1.AmountTax,
+                                     AccountID = Col2.AccountID,
+                                     AccountName = Col2.AccountName,
+                                     ShortName = Col2.ShortName
+                                 }).Where(x => x.AmountTax > 0).ToList());
+
+                AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
+                AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
+                AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
+                AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
+                AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
+                AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
+                AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
+            }
+            TaxBook = oTaxes;
+
+            ZumTotal = Detail.Where(x => x.ProductID != 0).Select(x => x.Total).Sum();
+            if (ZumTotal > 0)
+            {
+                decimal amountdisc1 = 0;
+                decimal amountdisc2 = 0;
+                if (!IsTotalPrice)
+                {
+                    amountdisc1 = Detail.Select(x => Math.Round(x.Total * x.Disc1 / 100, 2)).Sum();
+                    amountdisc2 = Detail.Select(x => (x.Total - Math.Round(x.Total * x.Disc1 / 100, 2)) * x.Disc2 / 100).Sum();
+                }
+                if (FDiscount)
+                {
+                    AmountDisc1 = 0;
+                    AmountDisc2 = 0;
+                    AmountDiscG = 0;
+                    SubTotal = ZumTotal;
+                    Amount = SubTotal + AmountIva + AmountPIva + AmountPIBr + AmountPMun + AmountIInt + AmountOTri;
+                    decimal amountdiscg = Math.Round((ZumTotal - amountdisc1 - amountdisc2) * DiscountG / 100, 2);
+                    AmountDiscf = amountdisc1 + amountdisc2 + amountdiscg;
+                    DiscFinc = Math.Round(AmountDiscf * 100 / SubTotal, 2);
+                }
+                else
+                {
+                    AmountDisc1 = amountdisc1;
+                    AmountDisc2 = amountdisc2;
+                    AmountDiscG = Math.Round((ZumTotal - AmountDisc1 - AmountDisc2) * DiscountG / 100, 2);
+                    SubTotal = ZumTotal - AmountDisc1 - AmountDisc2 - AmountDiscG;
+                    Amount = SubTotal + AmountIva + AmountPIva + AmountPIBr + AmountPMun + AmountIInt + AmountOTri;
+                    DiscFinc = 0;
+                    AmountDiscf = 0;
                 }
             }
-            ZumTotal = Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum();
-            AmountDiscG = Math.Round(ZumTotal * DiscountG / 100, 2);
-            SubTotal = ZumTotal - Math.Round(ZumTotal * DiscountG / 100, 2);
             RetVal = ZumTotal;
         }
         #endregion

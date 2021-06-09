@@ -85,6 +85,8 @@ namespace BrlDRO
                         oWorkOrder.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                         oWorkOrder.FixPrice = Bdl256.fnHelper.ConvertToInt32(dr["FixPrice"]);
                         oWorkOrder.FinPrice = Bdl256.fnHelper.ConvertToBool(dr["FinPrice"]);
+                        oWorkOrder.DiscountG= Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+                        oWorkOrder.FDiscount= Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
                         oWorkOrder.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                         oWorkOrder.AccDeuID = dr["AccDeuID"].ToString().Trim();
                         oWorkOrder.AccAcrID = dr["AccAcrID"].ToString().Trim();
@@ -99,6 +101,14 @@ namespace BrlDRO
                         oWorkOrder.PerSale = Bdl256.fnHelper.ConvertToDecimal(dr["PerSale"]);
                         oWorkOrder.PerPaid = Bdl256.fnHelper.ConvertToDecimal(dr["PerPaid"]);
                         oWorkOrder.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
+                        oWorkOrder.RemObsAdicionales1 = dr["RemObsAdicionales1"].ToString().Trim();
+                        oWorkOrder.RemObsAdicionales2 = dr["RemObsAdicionales2"].ToString().Trim();
+                        oWorkOrder.RemObsAdicionales3 = dr["RemObsAdicionales3"].ToString().Trim();
+                        oWorkOrder.RemObsAdicionales4 = dr["RemObsAdicionales4"].ToString().Trim();
+                        oWorkOrder.InvObsAdicionales1 = dr["InvObsAdicionales1"].ToString().Trim();
+                        oWorkOrder.InvObsAdicionales2 = dr["InvObsAdicionales2"].ToString().Trim();
+                        oWorkOrder.InvObsAdicionales3 = dr["InvObsAdicionales3"].ToString().Trim();
+                        oWorkOrder.InvObsAdicionales4 = dr["InvObsAdicionales4"].ToString().Trim();
                         if (oWorkOrder.InvPrn) GenInvoices = true;
                     }
                     if (FlagOrderID != Bdl256.fnHelper.ConvertToInt32(dr["DocID"]))
@@ -117,8 +127,14 @@ namespace BrlDRO
                         oOrder.DeliveryPayment = Bdl256.fnHelper.ConvertToBool(dr["DeliveryPayment"]);
                         oOrder.LargeVolumes = Bdl256.fnHelper.ConvertToBool(dr["LargeVolumes"]);
                         oOrder.Note = dr["Note"].ToString().Trim();
+                        oOrder.NoteHeader = dr["NoteHeader"].ToString().Trim();
+                        oOrder.NoteFooter = dr["NoteFooter"].ToString().Trim();
                         oOrder.ShipNote = dr["ShipNote"].ToString().Trim();
                         oOrder.FacTypeName = dr["FacTypeName"].ToString().Trim();
+                        oOrder.ObsAdicionales1 = dr["OrdObsAdicionales1"].ToString().Trim();
+                        oOrder.ObsAdicionales2 = dr["OrdObsAdicionales2"].ToString().Trim();
+                        oOrder.ObsAdicionales3 = dr["OrdObsAdicionales3"].ToString().Trim();
+                        oOrder.ObsAdicionales4 = dr["OrdObsAdicionales4"].ToString().Trim();
                     }
                     EdlDRO.Ventas.dgOrderDetail oOrdDetail = new EdlDRO.Ventas.dgOrderDetail();
                     oOrdDetail.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);

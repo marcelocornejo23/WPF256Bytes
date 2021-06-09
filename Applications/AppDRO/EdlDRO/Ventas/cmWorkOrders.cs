@@ -828,6 +828,17 @@ namespace EdlDRO.Ventas
         public bool FinPrice;
         #endregion
 
+        #region Observaciones
+        public string RemObsAdicionales1;
+        public string RemObsAdicionales2;
+        public string RemObsAdicionales3;
+        public string RemObsAdicionales4;
+        public string InvObsAdicionales1;
+        public string InvObsAdicionales2;
+        public string InvObsAdicionales3;
+        public string InvObsAdicionales4;
+        #endregion
+
         #region Orders
         public Edl256.FullObservableCollection<cmDocOrder> Orders = new Edl256.FullObservableCollection<cmDocOrder>();
         public cmWorkOrder()
@@ -901,7 +912,6 @@ namespace EdlDRO.Ventas
         public bool wsAfipFElect = false;
         public int SubDiaID = 3;
         public int IvaTasaID = 0;
-        //public int CustIvaID = 0;
         public int IvaTaxID = 1;   // Iva Debito Fiscal
         public List<EdlERP.enTaxes> Taxes;
         public List<EdlERP.enTaxBook> TaxBook;
@@ -1481,15 +1491,23 @@ namespace EdlDRO.Ventas
             Remito.DecPrice = work.DecPrice;
             Remito.TemplateID = work.TemplateID;
             Remito.Copies = work.RemCopies;
+            Remito.ObsAdicionales1 = work.RemObsAdicionales1;
+            Remito.ObsAdicionales2 = work.RemObsAdicionales2;
+            Remito.ObsAdicionales3 = work.RemObsAdicionales3;
+            Remito.ObsAdicionales4 = work.RemObsAdicionales4;
             if (!Global)
             {
                 Remito.PurchaseOrder = item.PurchaseOrder;
                 Remito.Note = item.Note;
+                Remito.NoteHeader = item.NoteHeader;
+                Remito.NoteFooter = item.NoteFooter;
             }
             else
             {
                 Remito.PurchaseOrder = "";
                 Remito.Note = "";
+                Remito.NoteHeader = "";
+                Remito.NoteFooter = "";
             }
         }
         private void GetRemitoDetail(rgDocDispatchNote Remito, cmDocOrder item, int DocID)
@@ -1591,65 +1609,20 @@ namespace EdlDRO.Ventas
         }
         private void GetInvOrder(rgDocInvoice Invoice, cmWorkOrder work, cmDocOrder item, int DocID, bool Global)
         {
-            Invoice.DocID = DocID;
-            Invoice.DocTyp = "FV";
-            Invoice.Doc = "FC";
-            Invoice.DocLet = "C";
-            Invoice.DocPto = InvPto;
-            Invoice.DocDate = DateTime.Now;
-            Invoice.WorkID = work.WorkID;
-            Invoice.CustomerID = work.CustInvID;
-            Invoice.CustPayID = work.CustPayID;
-            Invoice.CustomerName = work.CustomerName;
-            Invoice.Address = work.CustAddress;
-            Invoice.CityName = work.CustCityName;
-            Invoice.ProvCode = work.CustProvCode;
-            Invoice.ProvinceName = work.CustProvinceName;
-            Invoice.PostalCode = work.CustPostalCode;
-            Invoice.Cuit = work.CustCuit;
-            Invoice.IvaID = work.CustIvaID;
-            Invoice.IvaName = work.CustIvaName;
-            Invoice.AgentID = work.AgentID;
-            Invoice.AgentName = work.AgentName;
-            Invoice.AgentAddress = work.AgentAddress;
-            Invoice.AgentCityName = work.AgentCityName;
-            Invoice.AgentProvCode = work.AgentProvCode;
-            Invoice.AgentPostalCode = work.AgentPostalCode;
-            Invoice.AgentCuit = work.AgentCuit;
-            Invoice.AgentGln = work.AgentGln;
-            Invoice.CarrierID = work.CarrierID;
-            Invoice.CarrierName = work.CarrierName;
-            Invoice.InvTypeID = work.InvTypeID;
-            Invoice.FacTypeID = work.FacTypeID;
-            Invoice.FacItemID = work.FacItemID;
-            Invoice.DocTypeID = work.DocTypeID;
-            Invoice.StockID = work.StockID;
-            Invoice.CustPayID = work.CustPayID;
-            Invoice.SPersonID = work.SPersonID;
-            Invoice.PerSale = work.PerSale;
-            Invoice.PerPaid = work.PerPaid;
-            Invoice.PayTypeID = work.PayTypeID;
-            Invoice.PayTypeName = work.PayTypeName;
-            Invoice.DaysDue = work.DaysDue;
-            Invoice.PayMethID = work.PayMethID;
-            Invoice.PayMethName = work.PayMethName;
-            Invoice.DaysVal = work.DaysVal;
-            Invoice.FDiscount = work.FDiscount;
-            Invoice.DiscountG = work.DiscountG;
-            Invoice.TemplateID = work.TemplateID;
-            Invoice.AccAcrID = work.AccAcrID;
-            Invoice.AccDeuID = work.AccDeuID;
-            Invoice.Concepto = work.ConceptoID;
-            Invoice.Copies = work.InvCopies;
+            GetInvoice(Invoice, work, DocID);
             if (!Global)
             {
                 Invoice.PurchaseOrder = item.PurchaseOrder;
                 Invoice.Note = item.Note;
+                Invoice.NoteHeader = item.NoteHeader;
+                Invoice.NoteFooter = item.NoteFooter;
             }
             else
             {
                 Invoice.PurchaseOrder = "";
                 Invoice.Note = "";
+                Invoice.NoteHeader = "";
+                Invoice.NoteFooter = "";
             }
         }
         private void GetInvOrderDetail(rgDocInvoice Invoice, cmDocOrder item, int DocID)
@@ -1734,7 +1707,27 @@ namespace EdlDRO.Ventas
                 }
             }
         }
+
         private void GetInvDispatch(rgDocInvoice Invoice, cmWorkOrder work, rgDocDispatchNote item, int DocID, bool Global)
+        {
+            GetInvoice(Invoice, work, DocID);
+            if (!Global)
+            {
+                Invoice.PurchaseOrder = item.PurchaseOrder;
+                Invoice.Note = item.Note;
+                Invoice.NoteHeader = item.NoteHeader;
+                Invoice.NoteFooter = item.NoteFooter;
+            }
+            else
+            {
+                Invoice.PurchaseOrder = "";
+                Invoice.Note = "";
+                Invoice.NoteHeader = "";
+                Invoice.NoteFooter = "";
+            }
+        }
+
+        private void GetInvoice(rgDocInvoice Invoice, cmWorkOrder work, int DocID)
         {
             Invoice.DocID = DocID;
             Invoice.DocTyp = "FV";
@@ -1786,17 +1779,12 @@ namespace EdlDRO.Ventas
             Invoice.AccDeuID = work.AccDeuID;
             Invoice.Concepto = work.ConceptoID;
             Invoice.Copies = work.InvCopies;
-            if (!Global)
-            {
-                Invoice.PurchaseOrder = item.PurchaseOrder;
-                Invoice.Note = item.Note;
-            }
-            else
-            {
-                Invoice.PurchaseOrder = "";
-                Invoice.Note = "";
-            }
+            Invoice.ObsAdicionales1 = work.InvObsAdicionales1;
+            Invoice.ObsAdicionales2 = work.InvObsAdicionales2;
+            Invoice.ObsAdicionales3 = work.InvObsAdicionales3;
+            Invoice.ObsAdicionales4 = work.InvObsAdicionales4;
         }
+
         private void GetInvDispatchDetail(rgDocInvoice Invoice, rgDocDispatchNote item, int DocID)
         {
             foreach (dgDispatchNoteDetail itep in item.Detail)

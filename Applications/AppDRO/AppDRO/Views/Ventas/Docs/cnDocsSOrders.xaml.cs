@@ -208,7 +208,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    if (String.IsNullOrEmpty(objDoc.StdID))
+                    if (String.IsNullOrEmpty(objDoc.StdID.Trim()))
                     {
                         UpdateTaxes();
                         objDoc.GetTotal();

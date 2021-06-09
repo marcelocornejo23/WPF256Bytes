@@ -9,6 +9,8 @@ namespace EdlDRO.Ventas
 {
     public class cmDocSal : EdlDRO.cmDroDocs
     {
+        public bool IsTotalPrice;
+
         #region Fields
         private int _custinvid;
         private int _custpayid;
@@ -162,6 +164,7 @@ namespace EdlDRO.Ventas
             get { return _fixprice; }
             set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
         }
+
         public string PurchaseOrder
         {
             get { return _purchaseorder; }
@@ -203,6 +206,7 @@ namespace EdlDRO.Ventas
         private bool _fdiscount;
         private decimal _discountg;
         private decimal _discfinc;
+        private decimal _amountdiscf;
 
         public decimal Amount
         {
@@ -328,6 +332,16 @@ namespace EdlDRO.Ventas
             set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
         }
         [Edl256.Help(HelpText = "NotQuery")]
+        public decimal AmountDiscf
+        {
+            get { return _amountdiscf; }
+            set
+            {
+                _amountdiscf = value;
+                RaisePropertyChanged("AmountDiscf");
+                RaisePropertyChanged("AmountFinc");
+            }
+        }
         public decimal DiscFinc
         {
             get { return _discfinc; }
@@ -336,13 +350,6 @@ namespace EdlDRO.Ventas
                 _discfinc = value;
                 RaisePropertyChanged("DiscFinc");
                 RaisePropertyChanged("AmountFinc");
-            }
-        }
-        public decimal AmountDiscf
-        {
-            get
-            {
-                return Math.Round(_amount * _discfinc / 100, 2);
             }
         }
         public decimal AmountFinc
@@ -356,11 +363,13 @@ namespace EdlDRO.Ventas
 
         #region SubTotales
         public decimal ZumTotal;
+        public decimal AmountDisc1;
+        public decimal AmountDisc2;
         public decimal AmountDiscG;
         public decimal SubTotal;
         #endregion
 
-        #region ListImportes
+        #region Importes
         public List<EdlERP.enInvAmount> InvAmount
         {
             get
@@ -372,6 +381,24 @@ namespace EdlDRO.Ventas
                     Description = "Subtotal",
                     Amount = ZumTotal,
                 });
+                if (AmountDisc1 > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Descuento ",
+                        Amount = AmountDisc1,
+                    });
+                }
+                if (AmountDisc2 > 0)
+                {
+                    Col.Add(new EdlERP.enInvAmount()
+                    {
+                        AlternationIndex = 1,
+                        Description = "Descuento ",
+                        Amount = AmountDisc2,
+                    });
+                }
                 if (AmountDiscG > 0)
                 {
                     Col.Add(new EdlERP.enInvAmount()

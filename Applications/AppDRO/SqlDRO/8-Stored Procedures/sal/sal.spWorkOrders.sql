@@ -43,7 +43,11 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	AgentGln=isnull(l.Gln,''),
 	CarrierName=isnull(m.Name,''),
 	PayTypeName=isnull(n.Name,''),
-	PayMethName=isnull(o.Name,'')
+	PayMethName=isnull(o.Name,''),
+	RemObsAdicionales1='',RemObsAdicionales2='',
+	RemObsAdicionales3='',RemObsAdicionales4=z.ObsAdicionales4,
+	InvObsAdicionales1=z.ObsAdicionales1,InvObsAdicionales2=z.ObsAdicionales2,
+	InvObsAdicionales3=z.ObsAdicionales3,InvObsAdicionales4=z.ObsAdicionales4
 	From [sal].[WorkOrders] a
 	Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 	Left Outer Join [sal].[FacTypes] c On a.FacTypeID=c.FacTypeID
@@ -62,6 +66,7 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	Left Outer Join [acc].[PaymentMethods] o On f.PayMethID=o.PayMethID
 	Left Outer Join [sto].[Stocks] p On c.StockID=p.StockID
 	Left Outer Join [acc].[ParIngBrutos] q On j.ProvinceID=q.ProvinceID
+	Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
 Create Or Alter View [sal].[vWorkOrdersPen]
@@ -87,8 +92,17 @@ As
 		a.SPersonID,a.PerSale,a.PerPaid,
 		a.DocTypeID,a.NoteDoc,a.FinPrice,
 		a.RemCopies,a.RemCopDif,a.InvCopies,a.InvCopDif,
+		a.RemObsAdicionales1,a.RemObsAdicionales2,
+		a.RemObsAdicionales3,a.RemObsAdicionales4,
+		a.InvObsAdicionales1,a.InvObsAdicionales2,
+		a.InvObsAdicionales3,a.InvObsAdicionales4,
+		OrdObsAdicionales1='',OrdObsAdicionales2='',
+		OrdObsAdicionales3='',OrdObsAdicionales4='',
 		b.DocID,b.DesTyp,b.DesID,b.PurchaseOrder,b.ShipNote,
 		b.DeliveryPayment,b.Fragile,b.LargeVolumes,b.Note,
+		NoteHeader=case when rtrim(b.PurchaseOrder)<>'' then 
+			'ORDEN DE COMPRA: '+b.PurchaseOrder else '' end,
+		NoteFooter='',
 		c.ProductID,c.ExpDate,c.Quantity,
 		ItemNote=d.Note,d.Item,e.Serialized,e.Units,e.Power,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
@@ -111,7 +125,7 @@ As
 			when isnull(y.Disc1,0)>0 then y.Disc1
 			else case when e.HTypeID=2 
 			then a.Discount3 else a.Discount1 end end,
-		Disc2=case when a.Disc2>-1 then d.Disc2
+		Disc2=case when d.Disc2>-1 then d.Disc2
 			--fuerzo a que tome el dto del pedido
 			when a.FixPrice=3 then d.Disc2
 			when isnull(x.Disc2,0)>0 then x.Disc2

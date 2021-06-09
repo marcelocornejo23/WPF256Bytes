@@ -2025,6 +2025,7 @@ namespace EdlDRO
         #endregion
 
         #region Precio
+        public bool IsTotalPrice;
         private int _decprice = 2;
         private decimal _unitprice;
         private decimal _disc1;
@@ -2287,6 +2288,7 @@ namespace EdlDRO
         #endregion
 
         #region Precio
+        public bool IsTotalPrice;
         private string _pricetype="";
         private bool _utiprice;
         private bool _uniprice;

@@ -369,7 +369,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region cmDocDevOrder
-    public class cmDocDevOrder : cmOrder
+    public class cmDocDevOrder : cmDevOrder
     {
         #region Detail
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
