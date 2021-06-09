@@ -427,6 +427,7 @@ namespace EdlDRO.Ventas
                 if (Edl256.Helper.ConvertToBool(InEdition))
                 {
                     Amount = amount;
+                    RaisePropertyChanged("AmountFinc");
                 }
             }
         }

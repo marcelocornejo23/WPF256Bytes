@@ -58,6 +58,16 @@ namespace BrlDRO
                         oWorkOrder.CustCuit = dr["CustCuit"].ToString().Trim();
                         oWorkOrder.CustIvaID = Bdl256.fnHelper.ConvertToInt32(dr["CustIvaID"]);
                         oWorkOrder.CustIvaName = dr["CustIvaName"].ToString().Trim();
+                        oWorkOrder.InvCustomerName = dr["InvCustomerName"].ToString().Trim();
+                        oWorkOrder.InvCityName = dr["InvCityName"].ToString().Trim();
+                        oWorkOrder.InvProvCode = dr["InvProvCode"].ToString().Trim();
+                        oWorkOrder.InvProvinceName = dr["InvProvinceName"].ToString().Trim();
+                        oWorkOrder.InvAddress = dr["InvAddress"].ToString().Trim();
+                        oWorkOrder.InvPostalCode = dr["InvPostalCode"].ToString().Trim();
+                        oWorkOrder.InvCuit = dr["InvCuit"].ToString().Trim();
+                        oWorkOrder.InvIvaID = Bdl256.fnHelper.ConvertToInt32(dr["InvIvaID"]);
+                        oWorkOrder.InvIvaName = dr["InvIvaName"].ToString().Trim();
+                        oWorkOrder.FCE= Bdl256.fnHelper.ConvertToBool(dr["FCE"]);
                         oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                         oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
                         oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
@@ -109,6 +119,8 @@ namespace BrlDRO
                         oWorkOrder.InvObsAdicionales2 = dr["InvObsAdicionales2"].ToString().Trim();
                         oWorkOrder.InvObsAdicionales3 = dr["InvObsAdicionales3"].ToString().Trim();
                         oWorkOrder.InvObsAdicionales4 = dr["InvObsAdicionales4"].ToString().Trim();
+                        oWorkOrder.InvObsAdicionales5 = dr["InvObsAdicionales5"].ToString().Trim();
+                        oWorkOrder.InvObsAdicionales6 = dr["InvObsAdicionales6"].ToString().Trim();
                         if (oWorkOrder.InvPrn) GenInvoices = true;
                     }
                     if (FlagOrderID != Bdl256.fnHelper.ConvertToInt32(dr["DocID"]))

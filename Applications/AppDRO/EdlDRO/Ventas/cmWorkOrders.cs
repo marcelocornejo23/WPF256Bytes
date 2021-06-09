@@ -780,6 +780,16 @@ namespace EdlDRO.Ventas
         public string CustCuit;
         public int CustIvaID;
         public string CustIvaName;
+        public string InvCustomerName;
+        public string InvAddress;
+        public string InvCityName;
+        public string InvProvCode;
+        public string InvProvinceName;
+        public string InvPostalCode;
+        public string InvCuit;
+        public int InvIvaID;
+        public string InvIvaName;
+        public bool FCE;
         public string AgentName;
         public int AgentCityID;
         public string AgentCityName;
@@ -837,6 +847,8 @@ namespace EdlDRO.Ventas
         public string InvObsAdicionales2;
         public string InvObsAdicionales3;
         public string InvObsAdicionales4;
+        public string InvObsAdicionales5;
+        public string InvObsAdicionales6;
         #endregion
 
         #region Orders
@@ -1738,15 +1750,16 @@ namespace EdlDRO.Ventas
             Invoice.WorkID = work.WorkID;
             Invoice.CustomerID = work.CustInvID;
             Invoice.CustPayID = work.CustPayID;
-            Invoice.CustomerName = work.CustomerName;
-            Invoice.Address = work.CustAddress;
-            Invoice.CityName = work.CustCityName;
-            Invoice.ProvCode = work.CustProvCode;
-            Invoice.ProvinceName = work.CustProvinceName;
-            Invoice.PostalCode = work.CustPostalCode;
-            Invoice.Cuit = work.CustCuit;
-            Invoice.IvaID = work.CustIvaID;
-            Invoice.IvaName = work.CustIvaName;
+            Invoice.CustomerName = work.InvCustomerName;
+            Invoice.Address = work.InvAddress;
+            Invoice.CityName = work.InvCityName;
+            Invoice.ProvCode = work.InvProvCode;
+            Invoice.ProvinceName = work.InvProvinceName;
+            Invoice.PostalCode = work.InvPostalCode;
+            Invoice.Cuit = work.InvCuit;
+            Invoice.IvaID = work.InvIvaID;
+            Invoice.IvaName = work.InvIvaName;
+            Invoice.FCE = work.FCE;
             Invoice.AgentID = work.AgentID;
             Invoice.AgentName = work.AgentName;
             Invoice.AgentAddress = work.AgentAddress;
@@ -1783,6 +1796,8 @@ namespace EdlDRO.Ventas
             Invoice.ObsAdicionales2 = work.InvObsAdicionales2;
             Invoice.ObsAdicionales3 = work.InvObsAdicionales3;
             Invoice.ObsAdicionales4 = work.InvObsAdicionales4;
+            Invoice.ObsAdicionales5 = work.InvObsAdicionales5;
+            Invoice.ObsAdicionales6 = work.InvObsAdicionales6;
         }
 
         private void GetInvDispatchDetail(rgDocInvoice Invoice, rgDocDispatchNote item, int DocID)

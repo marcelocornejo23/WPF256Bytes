@@ -32,6 +32,17 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	CustCuit=isnull(i.Cuit,''),
 	CustIvaID=isnull(i.IvaID,0),
 	CustIvaName=isnull(k.Name,''),
+	InvCustomerName=isnull(r.Name,''),
+	InvAddress=isnull(r.AddressStreet,''),
+	InvCityName=isnull(s.Name,''),
+	InvProvinceName=isnull(s.ProvinceName,''),
+	InvProvCode=isnull(s.ProvCode,''),
+	InvPostalCode=case when isnull(r.PostalCode,'')<>'' 
+		then r.PostalCode else isnull(s.PostalCode,'') end,
+	InvCuit=isnull(r.Cuit,''),
+	InvIvaID=isnull(r.IvaID,0),
+	InvIvaName=isnull(t.Name,''),
+	FCE=isnull(r.FCE,0),
 	AgentName=isnull(l.name,''),
 	AgentAddress=isnull(l.AddressStreet,''),
 	AgentAddressNote=isnull(l.AddressNote,''),
@@ -47,7 +58,8 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	RemObsAdicionales1='',RemObsAdicionales2='',
 	RemObsAdicionales3='',RemObsAdicionales4=z.ObsAdicionales4,
 	InvObsAdicionales1=z.ObsAdicionales1,InvObsAdicionales2=z.ObsAdicionales2,
-	InvObsAdicionales3=z.ObsAdicionales3,InvObsAdicionales4=z.ObsAdicionales4
+	InvObsAdicionales3=z.ObsAdicionales3,InvObsAdicionales4=z.ObsAdicionales4,
+	InvObsAdicionales5=z.ObsAdicionales5,InvObsAdicionales6=z.ObsAdicionales6
 	From [sal].[WorkOrders] a
 	Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 	Left Outer Join [sal].[FacTypes] c On a.FacTypeID=c.FacTypeID
@@ -66,6 +78,10 @@ Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
 	Left Outer Join [acc].[PaymentMethods] o On f.PayMethID=o.PayMethID
 	Left Outer Join [sto].[Stocks] p On c.StockID=p.StockID
 	Left Outer Join [acc].[ParIngBrutos] q On j.ProvinceID=q.ProvinceID
+	Left Outer Join [sal].[Customers] r On case when c.CustInvID>0 
+		then c.CustInvID else a.CustomerID end=r.CustomerID
+	Left Outer Join [gen].[vCities] s On r.CityID=s.CityID
+	Left Outer Join [acc].[Iva] t On r.IvaID=t.IvaID
 	Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
@@ -81,6 +97,9 @@ As
 		a.CustomerID,a.CustomerName,a.CustAddress,a.CustCityName,
 		a.CustPostalCode,a.CustProvCode,a.CustProvinceName,
 		a.CustCuit,a.CustIvaID,a.CustIvaName,
+		a.InvCustomerName,a.InvAddress,a.InvCityName,
+		a.InvPostalCode,a.InvProvCode,a.InvProvinceName,
+		a.InvCuit,a.InvIvaID,a.InvIvaName,a.FCE,
 		a.AgentID,a.AgentName,a.AgentAddress,a.AgentAddressNote,
 		a.AgentCityID,a.AgentCityName,a.AgentProvCode,
 		a.AgentPostalCode,a.AgentGln,a.AgentCuit,
@@ -96,6 +115,7 @@ As
 		a.RemObsAdicionales3,a.RemObsAdicionales4,
 		a.InvObsAdicionales1,a.InvObsAdicionales2,
 		a.InvObsAdicionales3,a.InvObsAdicionales4,
+		a.InvObsAdicionales5,a.InvObsAdicionales6,
 		OrdObsAdicionales1='',OrdObsAdicionales2='',
 		OrdObsAdicionales3='',OrdObsAdicionales4='',
 		b.DocID,b.DesTyp,b.DesID,b.PurchaseOrder,b.ShipNote,
