@@ -1,0 +1,467 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO
+{
+    #region dgSerReceiving
+    public class dgSerReceiving : Edl256.dgRow
+    {
+        #region Fields
+        private DateTime _credate;
+        private string _doctyp;
+        private int _docid;
+        private string _doc;
+        private string _doclet;
+        private int _docpto;
+        private int _docnum;
+        private int _qtyrec;
+        private int _qtyser;
+        private int _qtyreg;
+        #endregion
+
+        #region Properties
+        public DateTime CreDate
+        {
+            get { return _credate; }
+            set { _credate = value; RaisePropertyChanged("CreDate"); }
+        }
+        public string DocTyp
+        {
+            get { return _doctyp; }
+            set { _doctyp = value; RaisePropertyChanged("DocTyp"); }
+        }
+        public int DocID
+        {
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID"); }
+        }
+        public string Doc
+        {
+            get { return _doc; }
+            set { _doc = value; RaisePropertyChanged("Doc"); }
+        }
+        public string DocLet
+        {
+            get { return _doclet; }
+            set { _doclet = value; RaisePropertyChanged("DocLet"); }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto"); }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum");
+                RaisePropertyChanged("DocFull");
+            }
+        }
+        public string DocFull
+        {
+            get
+            {
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
+                {
+                    RetVal = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(_docnum, 8);
+                }
+                return RetVal;
+            }
+        }
+        public int QtyRec
+        {
+            get { return _qtyrec; }
+            set { _qtyrec = value; RaisePropertyChanged("QtyRec");
+                RaisePropertyChanged("QtyPen");
+                RaisePropertyChanged("QtyFal");
+            }
+        }
+        public int QtySer
+        {
+            get { return _qtyrec; }
+            set
+            {
+                _qtyrec = value; RaisePropertyChanged("QtySer");
+                RaisePropertyChanged("QtyPen");
+                RaisePropertyChanged("QtyFal");
+            }
+        }
+        public int QtyReg
+        {
+            get { return _qtyrec; }
+            set
+            {
+                _qtyrec = value; RaisePropertyChanged("QtyReg");
+                RaisePropertyChanged("QtyFal");
+            }
+        }
+        public int QtyPen
+        {
+            get
+            {
+                int RetVal = _qtyrec - _qtyser;
+                return RetVal;
+            }
+        }
+        public int QtyFal
+        {
+            get
+            {
+                int RetVal = _qtyrec - _qtyser - _qtyreg;
+                return RetVal;
+            }
+        }
+
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                retval = _qtyrec - _qtyser> _qtyreg ? _qtyreg > 0 ? "yellow" : "red" : " ";
+                return retval;
+            }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region dgSerProduct
+    public class dgSerProduct : Edl256.dgDocDetail
+    {
+        #region Producto
+        public string Gtin = "";
+        public string Gln = "";
+        public string BarCode = "";
+        private string _batch = "";
+        private DateTime _vtodate;
+        private int _serielength;
+        #endregion
+
+        #region Fields
+        private string _labelcode;
+        private int _packid;
+        private int _quantity;
+        #endregion
+
+        #region Properties
+        public string Batch
+        {
+            get { return _batch; }
+            set
+            {
+                _batch = value;
+                RaisePropertyChanged("Batch");
+                RaisePropertyChanged("BatchLength");
+            }
+        }
+        public int BatchLength
+        {
+            get
+            {
+                int RetVal = 0;
+                if (!String.IsNullOrEmpty(_batch))
+                {
+                    RetVal = _batch.Length;
+                }
+                return RetVal;
+            }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set
+            {
+                _vtodate = value;
+                RaisePropertyChanged("VtoDate");
+                RaisePropertyChanged("ExpDate");
+            }
+        }
+        public string ExpDate
+        {
+            get
+            {
+                string RetVal = "";
+                if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
+                {
+                    RetVal = Edl256.Helper.DateToYYMM(_vtodate);
+                }
+                return RetVal;
+            }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set { _labelcode = value; RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public int SerieLength
+        {
+            get { return _serielength; }
+            set
+            {
+                _serielength = value;
+                RaisePropertyChanged("SerieLength");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public string LabelGS1
+        {
+            get
+            {
+                string RetVal = "";
+                RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
+                return RetVal;
+            }
+        }
+        public string TraceCode
+        {
+            get
+            {
+                string RetVal = "";
+                RetVal = Edl256.Helper.TraceCode(_labelcode, SerieLength, BatchLength);
+                return RetVal;
+            }
+        }
+        public int PackID
+        {
+            get { return _packid; }
+            set { _packid = value; RaisePropertyChanged("PackID"); }
+        }
+        public int Quantity
+        {
+            get { return _quantity; }
+            set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region rgSerOrder
+    public class rgSerOrder: Edl256.cmRegs
+    {
+        #region Fields
+        private int _stockid;
+        private int _warehid;
+        private int _productid;
+        private string _detail;
+        private string _gtin;
+        private string _barcode;
+        private string _troquel;
+        private int _batchid;
+        private string _batch;
+        private DateTime _vtodate;
+        private DateTime _eladate;
+        private bool _sntinf;
+        private bool _genbatch;
+        private bool _genpack;
+        private int _unitpack;
+        #endregion
+
+        #region Properties
+        public int StockID
+        {
+            get { return _stockid; }
+            set { _stockid = value; RaisePropertyChanged("StockID"); }
+        }
+        public int WarehID
+        {
+            get { return _warehid; }
+            set { _warehid = value; RaisePropertyChanged("WarehID"); }
+        }
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set { _detail = value; RaisePropertyChanged("Detail"); }
+        }
+        public string Gtin
+        {
+            get { return _gtin; }
+            set { _gtin = value; RaisePropertyChanged("Gtin"); }
+        }
+        public string BarCode
+        {
+            get { return _barcode; }
+            set { _barcode = value; RaisePropertyChanged("BarCode"); }
+        }
+        public string Troquel
+        {
+            get { return _troquel; }
+            set { _troquel = value; RaisePropertyChanged("Troquel"); }
+        }
+        public string Batch
+        {
+            get { return _batch; }
+            set { _batch = value; RaisePropertyChanged("Batch"); }
+        }
+        public int BatchID
+        {
+            get { return _batchid; }
+            set { _batchid = value; RaisePropertyChanged("BatchID"); }
+        }
+        public DateTime VtoDate
+        {
+            get { return _vtodate; }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+        }
+        public DateTime ElaDate
+        {
+            get { return _eladate; }
+            set { _eladate = value; RaisePropertyChanged("ElaDate"); }
+        }
+        public bool SntInf
+        {
+            get { return _sntinf; }
+            set { _sntinf = value; RaisePropertyChanged("SntInf"); }
+        }
+        public bool GenBatch
+        {
+            get { return _genbatch; }
+            set { _genbatch = value; RaisePropertyChanged("GenBatch"); }
+        }
+        public bool GenPack
+        {
+            get { return _genpack; }
+            set { _genpack = value; RaisePropertyChanged("GenPack"); }
+        }
+        public int UnitPack
+        {
+            get { return _unitpack; }
+            set { _unitpack = value; RaisePropertyChanged("UnitPack"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region cmRegSerOrder
+    public class cmRegSerOrder: rgSerOrder
+    {
+        #region Product
+        private string _productname = "";
+        public string ProductName
+        {
+            get { return _productname; }
+            set { _productname = value; RaisePropertyChanged("ProductName"); 
+                if(String.IsNullOrEmpty(_productname))
+                {
+                    ProductID = 0;
+                    Detail = "";
+                    Gtin = "";
+                    BarCode = "";
+                    Troquel = "";
+                    BatchID = 0;
+                    Batch = "";
+                    VtoDate= new DateTime(2001, 01, 01);
+                    ElaDate= new DateTime(2001, 01, 01);
+                    SntInf = false;
+                    GenBatch = false;
+                    GenPack = false;
+                    UnitPack = 0;
+                    ResetList();
+                }
+            }
+        }
+        #endregion
+
+        public Edl256.FullObservableCollection<dgSerReceiving> Receivings = new Edl256.FullObservableCollection<dgSerReceiving>();
+        public Edl256.FullObservableCollection<dgSerProduct> Products = new Edl256.FullObservableCollection<dgSerProduct>();
+
+        private string _printerlab;
+        public string PrinterLab
+        {
+            get { return _printerlab; }
+            set { _printerlab = value; RaisePropertyChanged("PrinterLab"); }
+        }
+
+        public cmRegSerOrder()
+        {
+            Receivings.CollectionChanged += Receivings_CollectionChanged;
+            Products.CollectionChanged += Products_CollectionChanged;
+        }
+
+        #region Receivings_CollectionChanged
+        private void Receivings_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyRec");
+            RaisePropertyChanged("SumQtySer");
+            RaisePropertyChanged("SumQtyPen");
+            RaisePropertyChanged("SumQtyReg");
+            RaisePropertyChanged("SumQtyFal");
+            RaisePropertyChanged("FlagOrd");
+        }
+        public int SumQtyRec
+        {
+            get { return Receivings.Select(x => x.QtyRec).Sum(); }
+        }
+        public int SumQtySer
+        {
+            get { return Receivings.Select(x => x.QtySer).Sum(); }
+        }
+        public int SumQtyPen
+        {
+            get { return Receivings.Select(x => x.QtyPen).Sum(); }
+        }
+        public int SumQtyReg
+        {
+            get { return Receivings.Select(x => x.QtyReg).Sum(); }
+        }
+        public int SumQtyFal
+        {
+            get { return Receivings.Select(x => x.QtyFal).Sum(); }
+        }
+        public string FlagOrd
+        {
+            get
+            {
+                return Receivings.Select(x => x.QtyReg).Sum() > 0 ? 
+                    (Receivings.Select(x => x.QtyReg).Sum() == Receivings.Select(x => x.QtyReg).Sum() ? "" : "y") : "r";
+            }
+        }
+        #endregion
+
+        #region Products_CollectionChanged
+        private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SupQuantity");
+            RaisePropertyChanged("SumQuantity");
+        }
+        public int SupQuantity
+        {
+            get { return Products.GroupBy(x => x.PackID).ToList().Count; }
+        }
+        public int SumQuantity
+        {
+            get { return Products.Select(x => x.Quantity).Sum(); }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Receivings != null) Receivings.Clear();
+            if (Products != null) Products.Clear();
+        }
+        #endregion
+
+        #region ItemsList
+        public override void ItemsList()
+        {
+            for (int i = 0; i < Products.Count; i++)
+            {
+                Products[i].Item = i + 1;
+            }
+        }
+        #endregion
+    }
+    #endregion
+}

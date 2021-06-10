@@ -223,6 +223,16 @@ namespace Edl256
             return Result;
         }
 
+        public static string TraceCode(string TraceCode, int SerieLength = 0, int BatchLength = 0)
+        {
+            string Result = "";
+            try
+            {
+                Result = "";
+            }
+            catch { }
+            return Result;
+        }
         private static string GS1Part(string PartCode, int SerieLength, int BatchLength)
         {
             string Result = "";

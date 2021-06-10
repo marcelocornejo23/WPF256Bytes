@@ -22,22 +22,18 @@ namespace AppDRO
 {
     public partial class cnRegsSerOrders : Wpf256.cnRegs
     {
-        EdlDRO.cmRegDestruction objReg;
-        int _RemPto;
-        int _RemCopies;
-        int _RemCopDif;
-        private bool SelItem = false;
+        EdlDRO.cmRegSerOrder objReg;
         public cnRegsSerOrders()
         {
-            _oEntContext = new EdlDRO.cmRegDestruction();
-            EdlDRO.cmRegDestruction def = new EdlDRO.cmRegDestruction();
+            _oEntContext = new EdlDRO.cmRegSerOrder();
+            EdlDRO.cmRegSerOrder def = new EdlDRO.cmRegSerOrder();
             Edl256.InpcHelper.ResetProperties(def);
             def.StockID = 1;
-            def.NotDispatch = true;
+            def.WarehID = 7;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            objReg = (EdlDRO.cmRegDestruction)_oEntContext;
+            objReg = (EdlDRO.cmRegSerOrder)_oEntContext;
         }
 
         #region OnLoaded
@@ -72,41 +68,41 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             bool IsValid = true;
-            if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
-            {
-                if (objReg.WorkNum.Length != 13)
-                {
-                    Wpf256.CustomControls.TaskDialog.Show("EL NUMERO DE DEVOLUCION ES INCORRECTO");
-                    objReg.WorkNum = "";
-                    IsValid = false;
-                }
-            }
-            if (IsValid)
-            {
-                BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
-                try
-                {
-                    pgbBegin(4);
-                    pgbUpdate(3);
-                    oBrl.GetWorkOrdersDes(objReg, objReg.WorkNum, objReg.StockID, Wpf256.bcApplication._UserLog);
-                    if (objReg.DesOrders.Count == 0)
-                    {
-                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DESTRUCCION");
-                    }
-                    else
-                    {
+            //if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
+            //{
+            //    if (objReg.WorkNum.Length != 13)
+            //    {
+            //        Wpf256.CustomControls.TaskDialog.Show("EL NUMERO DE DEVOLUCION ES INCORRECTO");
+            //        objReg.WorkNum = "";
+            //        IsValid = false;
+            //    }
+            //}
+            //if (IsValid)
+            //{
+            //    BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
+            //    try
+            //    {
+            //        pgbBegin(4);
+            //        pgbUpdate(3);
+            //        oBrl.GetWorkOrdersDes(objReg, objReg.WorkNum, objReg.StockID, Wpf256.bcApplication._UserLog);
+            //        if (objReg.DesOrders.Count == 0)
+            //        {
+            //            Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DESTRUCCION");
+            //        }
+            //        else
+            //        {
 
-                    }
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-                finally
-                {
-                    pgbEnd();
-                }
-            }
+            //        }
+            //    }
+            //    catch (Exception exCmd)
+            //    {
+            //        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            //    }
+            //    finally
+            //    {
+            //        pgbEnd();
+            //    }
+            //}
         }
         #endregion
 
@@ -157,7 +153,7 @@ namespace AppDRO
                 InitAfterProcess = true;
                 pgbBegin(10);
                 BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
-                RetVal = oBrl.UpdWorkOrdersDes(objReg, Wpf256.bcApplication._UserLog);
+                //RetVal = oBrl.UpdWorkOrdersDes(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }
