@@ -485,6 +485,9 @@
     <Compile Include="Views\Stock\cnProductSto.xaml.cs">
       <DependentUpon>cnProductSto.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Stock\Regs\cnRegsSerOrders.xaml.cs">
+      <DependentUpon>cnRegsSerOrders.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Stock\Regs\cnRegsDestructions.xaml.cs">
       <DependentUpon>cnRegsDestructions.xaml</DependentUpon>
     </Compile>
@@ -1102,6 +1105,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Stock\cnProductSto.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Regs\cnRegsSerOrders.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

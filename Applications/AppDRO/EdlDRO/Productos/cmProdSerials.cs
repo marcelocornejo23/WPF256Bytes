@@ -388,4 +388,89 @@ namespace EdlDRO
 
     }
     #endregion
+
+    #region enGS1Sep
+    public class enGS1Sep
+    {
+        public int Pos { get; set; }
+    }
+    #endregion
+
+    #region enGS1Code
+    public class enGS1Code
+    {
+        private string gtin = "";
+        public string Gtin
+        {
+            get { return gtin; }
+            set { gtin = value; }
+        }
+        private string gln = "";
+        public string Gln
+        {
+            get { return gln; }
+            set { gln = value; }
+        }
+        private string lote = "";
+        public string Lote
+        {
+            get { return lote; }
+            set { lote = value; }
+        }
+        private string fecvto = "";
+        public string FecVto
+        {
+            get { return fecvto; }
+            set { fecvto = value; }
+        }
+        private string fecela = "";
+        public string FecEla
+        {
+            get { return fecela; }
+            set { fecela = value; }
+        }
+        private string serie = "";
+        public string Serie
+        {
+            get { return serie; }
+            set { serie = value; }
+        }
+        private int sepuno = 0;
+        public int SepUno
+        {
+            get { return sepuno; }
+            set { sepuno = value; }
+        }
+        private int sepdos = 0;
+        public int SepDos
+        {
+            get { return sepdos; }
+            set { sepdos = value; }
+        }
+        private string lectura = "";
+        public string Lectura
+        {
+            get { return lectura; }
+            set { lectura = value; }
+        }
+        private string labelcode = "";
+        public string LabelCode
+        {
+            get { return labelcode; }
+            set { labelcode = value; }
+        }
+        private string gs1code = "";
+        public string GS1Code
+        {
+            get { return gs1code; }
+            set { gs1code = value; }
+        }
+        private string tracecode = "";
+        public string TraceCode
+        {
+            get { return tracecode; }
+            set { tracecode = value; }
+        }
+    }
+    #endregion
 }
