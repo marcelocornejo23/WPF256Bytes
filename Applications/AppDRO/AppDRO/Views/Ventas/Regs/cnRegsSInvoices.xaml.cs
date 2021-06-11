@@ -168,7 +168,7 @@ namespace AppDRO
         #endregion
 
         #region btnSearch
-        private void WorkNum_RaiseLostFocuas(object sender, RoutedEventArgs e)
+        private void WorkNum_RaiseLostFocus(object sender, RoutedEventArgs e)
         {
             Search(false);
         }

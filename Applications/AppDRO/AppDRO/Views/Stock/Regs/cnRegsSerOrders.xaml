@@ -25,11 +25,14 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>                
             </Grid.RowDefinitions>
-            <cc:ccLblTextBox Grid.Row="0" x:Name="ProductName" 
+            <dro:ccTxtSearchSerie Grid.Row="0" x:Name="ProductName" 
                 Key="Producto:" lblWidth="70" 
                 valWidth="300" valBinding="True" 
                 cntMargin="10,5,0,0"
-                Style="{DynamicResource LbvTextBoxStyle}"/>
+                RaisePreSearch="ProductName_RaisePreSearch"
+                RaisePostSearch="ProductName_RaisePostSearch"
+                RaiseKeyDown="ProductName_RaiseKeyDown"
+                Style="{DynamicResource LbvTextSearchStyle}"/>
             <dro:ccCboStocks Grid.Row="0" x:Name="StockID" 
                 Key="Stock:" lblWidth="50"
                 valBinding="true" valWidth="165" 
@@ -55,7 +58,7 @@
                 txtMaxLength="20" IsEnabled="False"
                 cntMargin="190,0,0,0" 
                 Style="{DynamicResource LbvTextBoxStyle}"/>            
-            <cc:ccLblCheckBox Grid.Row="2" x:Name="SNTInf" 
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="SntInf" 
                 Key="SNT:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
@@ -84,17 +87,17 @@
                 cntMargin="450,0,5,0" 
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccCboPrinterTrays Grid.Row="4" x:Name="PrinterLab" 
-                Key="Etiquetas:" cboParameter="ETIQDESP"
+                Key="Etiquetas:" cboParameter="ETIQSERIE"
                 lblWidth="70" valBinding="True"
                 valWidth="300" cntMargin="10,0,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblCheckBox Grid.Row="4" x:Name="GenPack" 
                 Key="Pack:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
-                valBinding="True"
+                valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>
             <cc:ccLblTextBox Grid.Row="4" x:Name="UnitPack" 
-                valBinding="true"
+                valBinding="true" IsEnabled="False"
                 cntMargin="470,0,5,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
             <cc:ccLblTextBox Grid.Row="5" x:Name="LabelGS1" 

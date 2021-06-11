@@ -21,7 +21,6 @@ namespace Wpf256.CustomControls
     {
         public double OriginalWidth = 0;
         public double OriginalFont = 0;
-
         public bcTextBox()
         {
             SizeChanged += OnSizeChanged;
@@ -121,6 +120,9 @@ namespace Wpf256.CustomControls
             }
         }
         #endregion
+
+        public virtual void ValueChanged() { }
+
     }
 
     #region bcTextValid
@@ -238,6 +240,84 @@ namespace Wpf256.CustomControls
         {
             bool result = ValidatorExtensions.IsValidEmailAddress(Text);
         }
+    }
+    #endregion
+
+    #region bcTextSearch
+    public class bcTextSearch: bcTextBox
+    {
+        #region PreSearchEvent
+        public static readonly RoutedEvent PreSearchEvent = EventManager.RegisterRoutedEvent("PreSearch", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(bcTextSearch));
+        public event RoutedEventHandler PreSearch
+        {
+            add { AddHandler(PreSearchEvent, value); }
+            remove { RemoveHandler(PreSearchEvent, value); }
+        }
+        #endregion
+
+        #region PostSearchEvent
+        public static readonly RoutedEvent PostSearchEvent = EventManager.RegisterRoutedEvent("PostSearch", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(bcTextSearch));
+        public event RoutedEventHandler PostSearch
+        {
+            add { AddHandler(PostSearchEvent, value); }
+            remove { RemoveHandler(PostSearchEvent, value); }
+        }
+        #endregion
+
+        #region OnKeyDown
+        private string PreviewSearchValue = "";
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            ccLblTextSearch ctr = ControlsHelper.FindParentccLblTextSearch(this);
+            if (ctr != null)
+            {
+                if ((e.Key == Key.Return || e.Key == Key.Enter))
+                {
+                    if (this.Text == "" || this.Text == PreviewSearchValue)
+                        return;
+                    ctr.OnPreSearch();
+                    if (ctr.RetValPreSearch)
+                    {
+                        bool Success = false;
+                        if (ctr != null)
+                        {
+                            Success = ctr.Search(this.Text);
+                        }
+                        PreviewSearchValue = this.Text;
+                        ctr.OnPostSearch();
+                        if (!Success)
+                            Wpf256.CustomControls.TaskDialog.Show("LA BUSQUEDA NO OBTUVO NINGUN RESULTADO");
+                        else
+                        {
+                            // traslada el foco al proximo control
+                            FocusNavigationDirection focusDirection = FocusNavigationDirection.Next;
+                            TraversalRequest request = new TraversalRequest(focusDirection);
+                            UIElement elementWithFocus = Keyboard.FocusedElement as UIElement;
+                            if (elementWithFocus != null)
+                                elementWithFocus.MoveFocus(request);
+                            e.Handled = true;
+                        }
+                    }
+                }
+                else
+                {
+                    ctr.OnKeyDown(e.Key);
+                }
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            if(String.IsNullOrEmpty(this.Text))
+            {
+                PreviewSearchValue = "";
+            }
+        }
+        #endregion
     }
     #endregion
 }

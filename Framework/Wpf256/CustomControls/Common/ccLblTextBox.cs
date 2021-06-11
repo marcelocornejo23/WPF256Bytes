@@ -139,18 +139,83 @@ namespace Wpf256.CustomControls
         #region val_TextChanged
         private void val_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!string.IsNullOrEmpty(txtValidationRule))
+            bcTextBox val = this.Template.FindName("txt", this) as bcTextBox;
+            if (val != null)
             {
-                bcTextBox val = this.Template.FindName("txt", this) as bcTextBox;
-                if (val != null)
+                if (!string.IsNullOrEmpty(txtValidationRule))
                 {
+
                     if (Validation.GetHasError(val) == true)
                         this.valValidationError = val.ToolTip.ToString();
                     else this.valValidationError = "";
                 }
+                val.ValueChanged();
             }
             RaiseEvent(new RoutedEventArgs(ValueChangedEvent));
         }
+        #endregion
+    }
+
+    public class ccLblTextSearch : ccLblTextBox
+    {
+        public string Param1;
+        public bool RetValPreSearch = true;
+        public Key InputKey;
+
+        #region RaisePreSearchEvent
+        public static readonly RoutedEvent RaisePreSearchEvent = EventManager.RegisterRoutedEvent("RaisePreSearch", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccLblTextSearch));
+        public event RoutedEventHandler RaisePreSearch
+        {
+            add { AddHandler(RaisePreSearchEvent, value); }
+            remove { RemoveHandler(RaisePreSearchEvent, value); }
+        }
+        #endregion
+
+        #region RaisePostSearchEvent
+        public static readonly RoutedEvent RaisePostSearchEvent = EventManager.RegisterRoutedEvent("RaisePostSearch", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccLblTextSearch));
+        public event RoutedEventHandler RaisePostSearch
+        {
+            add { AddHandler(RaisePostSearchEvent, value); }
+            remove { RemoveHandler(RaisePostSearchEvent, value); }
+        }
+        #endregion
+
+        #region RaiseKeyDownEvent
+        public static readonly RoutedEvent RaiseKeyDownEvent = EventManager.RegisterRoutedEvent("RaiseKeyDown", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccLblTextSearch));
+        public event RoutedEventHandler RaiseKeyDown
+        {
+            add { AddHandler(RaiseKeyDownEvent, value); }
+            remove { RemoveHandler(RaiseKeyDownEvent, value); }
+        }
+        #endregion
+
+        #region OnPreSearch
+        public void OnPreSearch()
+        {
+            RaiseEvent(new RoutedEventArgs(RaisePreSearchEvent));
+        }
+        #endregion
+
+        #region OnPostSearch
+        public void OnPostSearch()
+        {
+            RaiseEvent(new RoutedEventArgs(RaisePostSearchEvent));
+        }
+        #endregion
+
+        #region OnKeyDown
+        public void OnKeyDown(Key Key)
+        {
+            InputKey = Key;
+            RaiseEvent(new RoutedEventArgs(RaiseKeyDownEvent));
+        }
+        #endregion
+
+        #region Search
+        public virtual bool Search(string Search) { return true; }
         #endregion
     }
 }

@@ -41,7 +41,7 @@
                     <cc:ccLblTextBox Grid.Row="1" x:Name="WorkNum" 
                         Key="Orden de Trabajo:" lblWidth="40" cntIsRequired="True"
                         valWidth="90" valBinding="true" 
-                        RaiseLostFocuas="WorkNum_RaiseLostFocuas"
+                        RaiseLostFocus="WorkNum_RaiseLostFocus"
                         txtMaxLength="13" cntMargin="0,0,0,0"
                         txtStringFormatEnabled="#############" 
                         txtStringFormatDisabled="0000000000000;;#############"     

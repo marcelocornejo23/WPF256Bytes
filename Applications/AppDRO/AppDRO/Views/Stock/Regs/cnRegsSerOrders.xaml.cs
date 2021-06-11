@@ -23,6 +23,7 @@ namespace AppDRO
     public partial class cnRegsSerOrders : Wpf256.cnRegs
     {
         EdlDRO.cmRegSerOrder objReg;
+
         public cnRegsSerOrders()
         {
             _oEntContext = new EdlDRO.cmRegSerOrder();
@@ -39,7 +40,6 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-
             Init();
         }
         #endregion
@@ -49,7 +49,9 @@ namespace AppDRO
         {
             try
             {
-
+                ProductName.IsEnabled = true;
+                StockID.IsEnabled = true;
+                btnSearch.IsEnabled = true;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -64,45 +66,216 @@ namespace AppDRO
         }
         #endregion
 
+        #region ProductName_RaisePreSearch
+        private void ProductName_RaisePreSearch(object sender, RoutedEventArgs e)
+        {
+            ProductName.RetValPreSearch = false;
+            objReg.ProductName.Replace("+", "");
+            if (objReg.ProductName.Length < 14)
+            {
+                ProductName.RetValPreSearch = true;
+                objReg.DrogSerie = true;
+                objReg.DrogGln = System.Configuration.ConfigurationManager.AppSettings["EmpresaGLN"];
+                objReg.LabelGS1 = "(414) " + objReg.DrogGln + " (21) 1234567";
+            }
+            else
+            {
+                EdlDRO.enGS1Code oGS1Code = BrlDRO.brGS1Code.ChkGS1Code(objReg.ProductName, objReg.GS1Separators);
+                objReg.LabelGS1 = oGS1Code.GS1Code;
+                if (oGS1Code.Lectura == oGS1Code.LabelCode & oGS1Code.Serie.Length != 0)
+                {
+                    if (!String.IsNullOrEmpty(oGS1Code.Gtin))
+                        ProductName.RetValPreSearch = true;
+                    else
+                    {
+                        objReg.ProductName = "";
+                        objReg.DrogSerie = true;
+                        objReg.DrogGln = oGS1Code.Gln;
+                    }
+                    if (oGS1Code.SepUno != 0) objReg.SepUno = oGS1Code.SepUno;
+                    if (oGS1Code.SepDos != 0) objReg.SepDos = oGS1Code.SepDos;
+                    if (!String.IsNullOrEmpty(oGS1Code.Lote))
+                    {
+                        Batch.IsEnabled = false;
+                        objReg.GenBatch = true;
+                        objReg.Batch = oGS1Code.Lote;
+                        objReg.Gtin = oGS1Code.Gtin;
+                        if (!String.IsNullOrEmpty(oGS1Code.FecVto))
+                        {
+                            VtoDate.IsEnabled = false;
+                            try
+                            {
+                                int year = Edl256.Helper.ConvertToInt32("20" + oGS1Code.FecVto.Substring(4, 2));
+                                int month = Edl256.Helper.ConvertToInt32(oGS1Code.FecVto.Substring(2, 2));
+                                int day = Edl256.Helper.ConvertToInt32(oGS1Code.FecVto.Substring(0, 2));
+                                objReg.VtoDate = new DateTime(year, month, day);
+                            }
+                            catch
+                            {
+                                objReg.VtoDate = new DateTime(2001, 01, 01);
+                            }
+                        }
+                        else
+                        {
+                            VtoDate.IsEnabled = true;
+                        }
+                        if (!String.IsNullOrEmpty(oGS1Code.FecEla))
+                        {
+                            try
+                            {
+                                int year = Edl256.Helper.ConvertToInt32("20" + oGS1Code.FecEla.Substring(4, 2));
+                                int month = Edl256.Helper.ConvertToInt32(oGS1Code.FecEla.Substring(2, 2));
+                                int day = Edl256.Helper.ConvertToInt32(oGS1Code.FecEla.Substring(0, 2));
+                                objReg.ElaDate = new DateTime(year, month, day);
+                            }
+                            catch
+                            {
+                                objReg.ElaDate = new DateTime(2001, 01, 01);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        Batch.IsEnabled = true;
+                    }
+                }
+                else
+                {
+                    if (oGS1Code.Serie.Length == 0)
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE PUDO OBTENER EL NUMERO DE SERIE");
+                    else
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("LECTURA: " + oGS1Code.Lectura +
+                            Environment.NewLine + Environment.NewLine +
+                            "CODIGO: " + oGS1Code.LabelCode, "DECODIFICACION ERRONEA");
+                    Init();
+                }
+            }
+        }
+        #endregion
+
+        #region ProductName_RaisePostSearch
+        private void ProductName_RaisePostSearch(object sender, RoutedEventArgs e)
+        {
+            if (ProductName.oProduct != null && ProductName.oProduct.ProductID!=0)
+            {
+                objReg.ProductID = ProductName.oProduct.ProductID;
+                objReg.ProductName = ProductName.oProduct.Name;
+                objReg.Detail = ProductName.oProduct.Detail;
+                objReg.Gtin = ProductName.oProduct.Gtin;
+                objReg.BarCode = ProductName.oProduct.BarCode;
+                objReg.Troquel = ProductName.oProduct.Troquel;
+                objReg.SntInf = ProductName.oProduct.SNTInf;
+                objReg.UnitPack = ProductName.oProduct.UnitPack;
+                if (String.IsNullOrEmpty(objReg.Batch))
+                {
+                    Batch.IsEnabled = true;
+                    VtoDate.IsEnabled = true;
+                }
+            }
+            else
+            {
+                string LabelGS1 = objReg.LabelGS1;
+                objReg.ProductName = "";
+                objReg.LabelGS1 = LabelGS1;
+            }
+        }
+        #endregion
+
+        #region ProductName_RaiseKeyDown
+        private void ProductName_RaiseKeyDown(object sender, RoutedEventArgs e)
+        {
+            if (ProductName.InputKey == Key.Oem6 || ProductName.InputKey == Key.OemPlus)
+            {
+                objReg.GS1Separators.Add(new EdlDRO.enGS1Sep()
+                {
+                    Pos = objReg.ProductName.Length
+                });
+            }
+        }
+        #endregion
+
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            bool IsValid = true;
-            //if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
-            //{
-            //    if (objReg.WorkNum.Length != 13)
-            //    {
-            //        Wpf256.CustomControls.TaskDialog.Show("EL NUMERO DE DEVOLUCION ES INCORRECTO");
-            //        objReg.WorkNum = "";
-            //        IsValid = false;
-            //    }
-            //}
-            //if (IsValid)
-            //{
-            //    BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
-            //    try
-            //    {
-            //        pgbBegin(4);
-            //        pgbUpdate(3);
-            //        oBrl.GetWorkOrdersDes(objReg, objReg.WorkNum, objReg.StockID, Wpf256.bcApplication._UserLog);
-            //        if (objReg.DesOrders.Count == 0)
-            //        {
-            //            Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DESTRUCCION");
-            //        }
-            //        else
-            //        {
+            bool IsValid = false;
+            if (objReg.ProductID == 0)
+            {
+                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL PRODUCTO");
+            }
+            else
+            {
+                if (objReg.StockID == 0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL STOCK");
+                }
+                else
+                {
+                    if (objReg.WarehID == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL DEPOSITO");
+                    }
+                    else
+                    {
+                        if (String.IsNullOrWhiteSpace(objReg.Batch))
+                        {
+                            Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL LOTE");
+                        }
+                        else
+                        {
+                            if (objReg.VtoDate == new DateTime(2001, 01, 01))
+                            {
+                                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL VENCIMIENTO");
+                            }
+                            else
+                            {
+                                if (objReg.GenPack & objReg.UnitPack < 10)
+                                {
+                                    Wpf256.CustomControls.TaskDialog.Show("LA CANTIDAD POR PACK DEBE SER MAYOR O IGUAL A DIEZ UNIDADES");
+                                }
+                                else
+                                    IsValid = true;
+                            }
+                        }
+                    }
+                }
+            }
+            if (IsValid)
+            {
+                btnSearch.IsEnabled = false;
+                ProductName.IsEnabled = false;
+                StockID.IsEnabled = false;
+                WarehID.IsEnabled = false;
+                Batch.IsEnabled = false;
+                VtoDate.IsEnabled = false;
+                ElaDate.IsEnabled = false;
+                GenPack.IsEnabled = false;
+                UnitPack.IsEnabled = false;
+                if (String.IsNullOrEmpty(objReg.PrinterLab))
+                    PrinterLab.UpdList(PrinterLab.cboParameter);
+                BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
+                try
+                {
+                    pgbBegin(4);
+                    pgbUpdate(3);
+                    //oBrl.GetWorkOrdersDes(objReg, objReg.WorkNum, objReg.StockID, Wpf256.bcApplication._UserLog);
+                    if (objReg.Receivings.Count == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE HAN ENCONTRADO NINGUN INGRESO PENDIENTE DE SERIALIZAR");
+                    }
+                    else
+                    {
 
-            //        }
-            //    }
-            //    catch (Exception exCmd)
-            //    {
-            //        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            //    }
-            //    finally
-            //    {
-            //        pgbEnd();
-            //    }
-            //}
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally
+                {
+                    pgbEnd();
+                }
+            }
         }
         #endregion
 

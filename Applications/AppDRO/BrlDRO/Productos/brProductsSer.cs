@@ -55,6 +55,38 @@ namespace BrlDRO
             return oEntities;
         }
         #endregion
+
+        #region GetByLabel
+        public EdlDRO.enProduct GetByLabel(string Search, string UserLog)
+        {
+            EdlDRO.enProduct oEntity = new EdlDRO.enProduct();
+            try
+            {
+                DalDRO.daProductsSer oDal = new DalDRO.daProductsSer();
+                DataTable dt = oDal.GetByLabel(Search, UserLog);
+                if(dt.Rows.Count==1)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
+        }
+        #endregion
     }
 
     public class brGS1Code
@@ -192,6 +224,5 @@ namespace BrlDRO
             return obj;
         }
         #endregion
-
     }
 }

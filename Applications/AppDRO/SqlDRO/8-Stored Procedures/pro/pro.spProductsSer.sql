@@ -1,4 +1,50 @@
-﻿Create Or Alter Procedure [pro].[uspGetProductsSer]
+﻿Create Or Alter Procedure [pro].[uspGetProductByLabel]
+(
+	@Search varchar(100),@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @ProductID int
+		Set @Search=UPPER(rtrim(@Search))
+		If Len(@Search)<12
+			Begin
+				If IsNumeric(@Search)=1
+					Select ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+						GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
+						From [pro].[Products]
+						Where productid=convert(int,@Search)
+				Else
+					Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+						GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
+						From [pro].[Products]
+						Where name like rtrim(@Search)+'%'
+			End			
+		If LEN(@Search)=13 or LEN(@Search)= 12 -- ensure tiene codigo de barra de 12 caracteres
+			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
+				From [pro].[Products]
+				Where BarCode=@Search
+		If LEN(@Search)=14
+			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
+				From [pro].[Products]
+				Where GTIN=@Search	
+		If Len(@Search)>16
+			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
+				From [pro].[Products]
+				Where GTIN=substring(@Search,3,14)
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Procedure [pro].[uspGetProductsSer]
 	(
 		@SearchText varchar(100),@SearchByID bit,
 		@SearchSource tinyint,@StockID int,

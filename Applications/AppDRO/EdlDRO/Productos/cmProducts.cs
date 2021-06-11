@@ -53,6 +53,7 @@ namespace EdlDRO
         public string CTempName { get; set; }
         public string CTempNote { get; set; }
         public int ExpMinMonth { get; set; }
+        public int UnitPack { get; set; }
         public string Flag
         {
             get

@@ -82,20 +82,20 @@ namespace EdlDRO
         }
         public int QtySer
         {
-            get { return _qtyrec; }
+            get { return _qtyser; }
             set
             {
-                _qtyrec = value; RaisePropertyChanged("QtySer");
+                _qtyser = value; RaisePropertyChanged("QtySer");
                 RaisePropertyChanged("QtyPen");
                 RaisePropertyChanged("QtyFal");
             }
         }
         public int QtyReg
         {
-            get { return _qtyrec; }
+            get { return _qtyreg; }
             set
             {
-                _qtyrec = value; RaisePropertyChanged("QtyReg");
+                _qtyreg = value; RaisePropertyChanged("QtyReg");
                 RaisePropertyChanged("QtyFal");
             }
         }
@@ -261,6 +261,9 @@ namespace EdlDRO
         private bool _genbatch;
         private bool _genpack;
         private int _unitpack;
+        private string _labelgs1;
+        private bool _drogserie;
+        private string _droggln;
         #endregion
 
         #region Properties
@@ -339,6 +342,23 @@ namespace EdlDRO
             get { return _unitpack; }
             set { _unitpack = value; RaisePropertyChanged("UnitPack"); }
         }
+        public string LabelGS1
+        {
+            get { return _labelgs1; }
+            set { _labelgs1 = value; RaisePropertyChanged("LabelGS1"); }
+        }
+        public bool DrogSerie
+        {
+            get { return _drogserie; }
+            set { _drogserie = value; RaisePropertyChanged("DrogSerie"); }
+        }
+        public string DrogGln
+        {
+            get { return _droggln; }
+            set { _droggln = value; RaisePropertyChanged("DrogGln"); }
+        }
+        public int SepUno;
+        public int SepDos;
         #endregion
     }
     #endregion
@@ -367,12 +387,18 @@ namespace EdlDRO
                     GenBatch = false;
                     GenPack = false;
                     UnitPack = 0;
+                    LabelGS1 = "";
+                    DrogSerie = false;
+                    DrogGln = "";
+                    SepUno = 0;
+                    SepDos = 0;
                     ResetList();
                 }
             }
         }
         #endregion
 
+        public List<EdlDRO.enGS1Sep> GS1Separators = new List<EdlDRO.enGS1Sep>();
         public Edl256.FullObservableCollection<dgSerReceiving> Receivings = new Edl256.FullObservableCollection<dgSerReceiving>();
         public Edl256.FullObservableCollection<dgSerProduct> Products = new Edl256.FullObservableCollection<dgSerProduct>();
 

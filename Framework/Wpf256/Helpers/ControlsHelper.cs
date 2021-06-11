@@ -212,6 +212,19 @@ namespace Wpf256
         }
         #endregion
 
+        #region FindParentccLblTextSearch
+        public static CustomControls.ccLblTextSearch FindParentccLblTextSearch(DependencyObject child)
+        {
+            DependencyObject parent = VisualTreeHelper.GetParent(child);
+            if (parent == null) return null;
+            CustomControls.ccLblTextSearch parentUserControl = parent as CustomControls.ccLblTextSearch;
+            if (parentUserControl != null)
+                return parentUserControl;
+            else
+                return FindParentccLblTextSearch(parent);
+        }
+        #endregion
+
         #region FindParentbcDataGrid
         public static CustomControls.bcDataGrid FindParentbcDataGrid(DependencyObject child)
         {
