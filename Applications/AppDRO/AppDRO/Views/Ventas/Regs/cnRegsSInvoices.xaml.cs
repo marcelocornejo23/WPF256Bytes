@@ -117,6 +117,9 @@ namespace AppDRO
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
+        #endregion
+
+        #region ReInit()
         public override void ReInit()
         {
             try

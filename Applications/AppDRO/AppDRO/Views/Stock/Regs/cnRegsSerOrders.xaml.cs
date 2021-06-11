@@ -252,12 +252,12 @@ namespace AppDRO
                 UnitPack.IsEnabled = false;
                 if (String.IsNullOrEmpty(objReg.PrinterLab))
                     PrinterLab.UpdList(PrinterLab.cboParameter);
-                BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
+                BrlDRO.brSerOrders oBrl = new BrlDRO.brSerOrders();
                 try
                 {
                     pgbBegin(4);
                     pgbUpdate(3);
-                    //oBrl.GetWorkOrdersDes(objReg, objReg.WorkNum, objReg.StockID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetSerReceivings(objReg, Wpf256.bcApplication._UserLog);
                     if (objReg.Receivings.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO SE HAN ENCONTRADO NINGUN INGRESO PENDIENTE DE SERIALIZAR");
@@ -311,8 +311,8 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            //if (objReg.SubQtyFal != 0)
-            //    RetVal = "TODAVIA FALTAN UNIDADES PARA COMPLETAR LA ORDEN DE TRABAJO";
+            if (objReg.SumQtyFal != 0)
+                RetVal = "*TODAVIA FALTAN UNIDADES PARA SERIALIZAR";
             return RetVal;
         }
         #endregion
@@ -323,11 +323,12 @@ namespace AppDRO
             int RetVal = 0;
             try
             {
-                InitAfterProcess = true;
+                InitAfterProcess = objReg.SumQtyFal > 0 ? false : true;
                 pgbBegin(10);
                 BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
                 //RetVal = oBrl.UpdWorkOrdersDes(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
+                Wpf256.CustomControls.TaskDialog.Show("YA GRABE");
                 pgbEnd();
             }
             catch (Exception exCmd)

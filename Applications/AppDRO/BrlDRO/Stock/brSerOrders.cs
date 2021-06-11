@@ -63,4 +63,39 @@ namespace BrlDRO
         }
         #endregion
     }
+
+    public class brSerOrders
+    {
+        #region GetSerReceivings
+        public void GetSerReceivings(EdlDRO.cmRegSerOrder objReg, string UserLog)
+        {
+            List<EdlDRO.dgSerReceiving> oCollection = new List<EdlDRO.dgSerReceiving>();
+            try
+            {
+                DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
+                DataTable dt = oDal.GetReceivings(objReg.StockID, objReg.ProductID,
+                    objReg.Batch, objReg.ExpDate, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgSerReceiving oEntity = new EdlDRO.dgSerReceiving();
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.QtyRec = Bdl256.fnHelper.ConvertToInt32(dr["QtyRec"]);
+                    oEntity.QtySer = Bdl256.fnHelper.ConvertToInt32(dr["QtySer"]);
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            objReg.Receivings.AddRange(oCollection.OrderBy(x => x.CreDate).ThenBy(x => x.DocID));
+        }
+        #endregion
+    }
 }

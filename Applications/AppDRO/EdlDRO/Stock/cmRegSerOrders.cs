@@ -126,6 +126,8 @@ namespace EdlDRO
             }
         }
         #endregion
+
+        public int BatchID;
     }
     #endregion
 
@@ -315,7 +317,21 @@ namespace EdlDRO
         public DateTime VtoDate
         {
             get { return _vtodate; }
-            set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+            set { _vtodate = value; RaisePropertyChanged("VtoDate");
+                RaisePropertyChanged("ExpDate");
+            }
+        }
+        public string ExpDate
+        {
+            get
+            {
+                string RetVal = "";
+                if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
+                {
+                    RetVal = Edl256.Helper.DateToYYMM(_vtodate);
+                }
+                return RetVal;
+            }
         }
         public DateTime ElaDate
         {
