@@ -56,7 +56,9 @@ namespace EdlDRO
         public int DocNum
         {
             get { return _docnum; }
-            set { _docnum = value; RaisePropertyChanged("DocNum");
+            set
+            {
+                _docnum = value; RaisePropertyChanged("DocNum");
                 RaisePropertyChanged("DocFull");
             }
         }
@@ -75,7 +77,9 @@ namespace EdlDRO
         public int QtyRec
         {
             get { return _qtyrec; }
-            set { _qtyrec = value; RaisePropertyChanged("QtyRec");
+            set
+            {
+                _qtyrec = value; RaisePropertyChanged("QtyRec");
                 RaisePropertyChanged("QtyPen");
                 RaisePropertyChanged("QtyFal");
             }
@@ -121,7 +125,7 @@ namespace EdlDRO
             get
             {
                 string retval = "";
-                retval = _qtyrec - _qtyser> _qtyreg ? _qtyreg > 0 ? "yellow" : "red" : " ";
+                retval = _qtyrec - _qtyser > _qtyreg ? _qtyreg > 0 ? "yellow" : "red" : " ";
                 return retval;
             }
         }
@@ -134,25 +138,46 @@ namespace EdlDRO
     #region dgSerProduct
     public class dgSerProduct : Edl256.dgDocDetail
     {
-        #region Producto
-        public string ProductGtin = "";
-        public string ProductGln = "";
-        public string ProductBatch = "";
-        public string ProductExpDate = "";
-        public string ProductSerie = "";
-        public string SerieGtin = "";
-        public string SerieGln = "";
-        public string SerieBatch = "";
-        public string SerieExpDate = "";
-        #endregion
-
         #region Fields
+        private string _productbatch;
+        private string _productserie;
         private string _labelcode;
+        private int _serialid;
         private int _packid;
         private int _quantity;
         #endregion
 
         #region Properties
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set
+            {
+                _labelcode = value; RaisePropertyChanged("LabelCode");
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public string ProductBatch
+        {
+            get { return _productbatch; }
+            set
+            {
+                _productbatch = value; RaisePropertyChanged("ProductBatch");
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
+        public string ProductSerie
+        {
+            get { return _productserie; }
+            set
+            {
+                _productserie = value; RaisePropertyChanged("ProductSerie");
+                RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("LabelGS1");
+            }
+        }
         public string LabelGS1
         {
             get
@@ -166,6 +191,11 @@ namespace EdlDRO
             {
                 return Edl256.Helper.TraceCode(_labelcode, ProductSerie.Length, ProductBatch.Length);
             }
+        }
+        public int SerialID
+        {
+            get { return _serialid; }
+            set { _serialid = value; RaisePropertyChanged("SerialID"); }
         }
         public int PackID
         {
@@ -184,7 +214,7 @@ namespace EdlDRO
         {
             get
             {
-                return LabelCode;
+                return LabelCode.ToString();
             }
         }
         #endregion
@@ -204,33 +234,11 @@ namespace EdlDRO
             return ErrorMsg;
         }
         #endregion
-
-        #region CompareColumns
-        public override StringBuilder CompareColumns(StringBuilder error)
-        {
-            if(!String.IsNullOrEmpty(ProductGtin) & !String.IsNullOrEmpty(SerieGtin) 
-                & ProductGtin!=SerieGtin)
-            {
-                error.Append((error.Length != 0 ? Environment.NewLine : "") +
-                    "NO COINCIDE EL GTIN DEL PRODUCTO CON EL GTIN DE LA SERIE");
-            }   
-            else
-            {
-                if (!String.IsNullOrEmpty(ProductGln) & !String.IsNullOrEmpty(SerieGln)
-                    & ProductGln != SerieGln)
-                {
-                    error.Append((error.Length != 0 ? Environment.NewLine : "") +
-                        "NO COINCIDE EL GLN DEL PRODUCTO CON EL GLN DE LA SERIE");
-                }
-            }
-            return error;
-        }
-        #endregion
     }
     #endregion
 
     #region rgSerOrder
-    public class rgSerOrder: Edl256.cmRegs
+    public class rgSerOrder : Edl256.cmRegs
     {
         #region Fields
         private int _stockid;
@@ -238,6 +246,7 @@ namespace EdlDRO
         private int _productid;
         private string _detail;
         private string _gtin;
+        private string _gln;
         private string _barcode;
         private string _troquel;
         private int _batchid;
@@ -247,10 +256,10 @@ namespace EdlDRO
         private bool _sntinf;
         private bool _genbatch;
         private bool _genpack;
+        private int _unititem;
         private int _unitpack;
         private string _labelgs1;
-        private bool _drogserie;
-        private string _droggln;
+        private string _serie;
         #endregion
 
         #region Properties
@@ -279,6 +288,11 @@ namespace EdlDRO
             get { return _gtin; }
             set { _gtin = value; RaisePropertyChanged("Gtin"); }
         }
+        public string Gln
+        {
+            get { return _gln; }
+            set { _gln = value; RaisePropertyChanged("Gln"); }
+        }
         public string BarCode
         {
             get { return _barcode; }
@@ -302,7 +316,9 @@ namespace EdlDRO
         public DateTime VtoDate
         {
             get { return _vtodate; }
-            set { _vtodate = value; RaisePropertyChanged("VtoDate");
+            set
+            {
+                _vtodate = value; RaisePropertyChanged("VtoDate");
                 RaisePropertyChanged("ExpDate");
             }
         }
@@ -338,6 +354,11 @@ namespace EdlDRO
             get { return _genpack; }
             set { _genpack = value; RaisePropertyChanged("GenPack"); }
         }
+        public int UnitItem
+        {
+            get { return _unititem; }
+            set { _unititem = value; RaisePropertyChanged("UnitItem"); }
+        }
         public int UnitPack
         {
             get { return _unitpack; }
@@ -348,15 +369,10 @@ namespace EdlDRO
             get { return _labelgs1; }
             set { _labelgs1 = value; RaisePropertyChanged("LabelGS1"); }
         }
-        public bool DrogSerie
+        public string Serie
         {
-            get { return _drogserie; }
-            set { _drogserie = value; RaisePropertyChanged("DrogSerie"); }
-        }
-        public string DrogGln
-        {
-            get { return _droggln; }
-            set { _droggln = value; RaisePropertyChanged("DrogGln"); }
+            get { return _serie; }
+            set { _serie = value; RaisePropertyChanged("Serie"); }
         }
         public int SepUno;
         public int SepDos;
@@ -365,15 +381,17 @@ namespace EdlDRO
     #endregion
 
     #region cmRegSerOrder
-    public class cmRegSerOrder: rgSerOrder
+    public class cmRegSerOrder : rgSerOrder
     {
         #region Product
         private string _productname = "";
         public string ProductName
         {
             get { return _productname; }
-            set { _productname = value; RaisePropertyChanged("ProductName"); 
-                if(String.IsNullOrEmpty(_productname))
+            set
+            {
+                _productname = value; RaisePropertyChanged("ProductName");
+                if (String.IsNullOrEmpty(_productname))
                 {
                     ProductID = 0;
                     Detail = "";
@@ -382,15 +400,15 @@ namespace EdlDRO
                     Troquel = "";
                     BatchID = 0;
                     Batch = "";
-                    VtoDate= new DateTime(2001, 01, 01);
-                    ElaDate= new DateTime(2001, 01, 01);
+                    VtoDate = new DateTime(2001, 01, 01);
+                    ElaDate = new DateTime(2001, 01, 01);
                     SntInf = false;
                     GenBatch = false;
                     GenPack = false;
                     UnitPack = 0;
                     LabelGS1 = "";
-                    DrogSerie = false;
-                    DrogGln = "";
+                    Serie = "";
+                    Gln = "";
                     SepUno = 0;
                     SepDos = 0;
                     ResetList();
@@ -451,7 +469,7 @@ namespace EdlDRO
         {
             get
             {
-                return Receivings.Select(x => x.QtyReg).Sum() > 0 ? 
+                return Receivings.Select(x => x.QtyReg).Sum() > 0 ?
                     (Receivings.Select(x => x.QtyReg).Sum() == Receivings.Select(x => x.QtyReg).Sum() ? "" : "y") : "r";
             }
         }
@@ -462,6 +480,10 @@ namespace EdlDRO
         {
             RaisePropertyChanged("SupQuantity");
             RaisePropertyChanged("SumQuantity");
+            if (Receivings.Count > 0 & Products.Count > 0)
+            {
+                Receivings[0].QtyReg = Products.Sum(x => x.Quantity);
+            }
         }
         public int SupQuantity
         {

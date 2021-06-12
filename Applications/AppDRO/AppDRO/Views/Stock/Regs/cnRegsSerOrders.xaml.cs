@@ -23,7 +23,7 @@ namespace AppDRO
     public partial class cnRegsSerOrders : Wpf256.cnRegs
     {
         EdlDRO.cmRegSerOrder objReg;
-
+        private bool ChkSntInf;
         public cnRegsSerOrders()
         {
             _oEntContext = new EdlDRO.cmRegSerOrder();
@@ -50,6 +50,7 @@ namespace AppDRO
         {
             try
             {
+                ChkSntInf = false;
                 ProductName.IsEnabled = true;
                 StockID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
@@ -75,9 +76,9 @@ namespace AppDRO
             if (objReg.ProductName.Length < 14)
             {
                 ProductName.RetValPreSearch = true;
-                objReg.DrogSerie = true;
-                objReg.DrogGln = System.Configuration.ConfigurationManager.AppSettings["EmpresaGLN"];
-                objReg.LabelGS1 = "(414) " + objReg.DrogGln + " (21) 1234567";
+                objReg.Gln = System.Configuration.ConfigurationManager.AppSettings["EmpresaGLN"];
+                objReg.Serie = "1234567";
+                objReg.LabelGS1 = "(414) " + objReg.Gln + " (21) " + objReg.Serie;
             }
             else
             {
@@ -90,9 +91,9 @@ namespace AppDRO
                     else
                     {
                         objReg.ProductName = "";
-                        objReg.DrogSerie = true;
-                        objReg.DrogGln = oGS1Code.Gln;
+                        objReg.Gln = oGS1Code.Gln;
                     }
+                    objReg.Serie = oGS1Code.Serie;
                     if (oGS1Code.SepUno != 0) objReg.SepUno = oGS1Code.SepUno;
                     if (oGS1Code.SepDos != 0) objReg.SepDos = oGS1Code.SepDos;
                     if (!String.IsNullOrEmpty(oGS1Code.Lote))
@@ -157,7 +158,7 @@ namespace AppDRO
         #region ProductName_RaisePostSearch
         private void ProductName_RaisePostSearch(object sender, RoutedEventArgs e)
         {
-            if (ProductName.oProduct != null && ProductName.oProduct.ProductID!=0)
+            if (ProductName.oProduct != null && ProductName.oProduct.ProductID != 0)
             {
                 objReg.ProductID = ProductName.oProduct.ProductID;
                 objReg.ProductName = ProductName.oProduct.Name;
@@ -204,7 +205,7 @@ namespace AppDRO
                 Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE DESBLOQUEAR LAS MAYUSUCLAS EN EL TECLADO ANTES DE EMPEZAR A SERIALIZAR");
             }
             else
-            { 
+            {
                 if (objReg.ProductID == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL PRODUCTO");
@@ -309,13 +310,90 @@ namespace AppDRO
         {
             try
             {
-                if(objReg.Receivings[0].QtyFal==0 & objReg.SumQtyFal>0)
+                if (objReg.Receivings[0].QtyFal == 0 & objReg.SumQtyFal > 0)
                 {
                     dtgProducts.IsReadOnly = true;
                     if (objReg.SumQtyFal > 0)
                         Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE EL PRIMER INGRESO");
                     else
                         Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
+                }
+                else
+                {
+                    EdlDRO.dgSerProduct obj = (EdlDRO.dgSerProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+                    obj.ProductBatch = objReg.Batch;
+                    obj.ProductSerie = objReg.Serie;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+
+        #region dtgProducts_DataGridCellValue
+        private void dtgProducts_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                EdlDRO.dgSerProduct obj = (EdlDRO.dgSerProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+                string MsgValid = BrlDRO.brGS1Code.ChkLabelCode(obj.LabelCode, objReg.GS1Separators,
+                    objReg.Gtin, objReg.Gln, objReg.Batch, objReg.GenBatch, objReg.SntInf, ChkSntInf);
+                if (!String.IsNullOrEmpty(MsgValid))
+                {
+                    if (MsgValid.Substring(0, 1) == "*")
+                    {
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(MsgValid.Substring(1, MsgValid.Length - 1)) == MessageBoxResult.No)
+                        {
+                            MsgValid = MsgValid.Substring(1, MsgValid.Length - 1);
+                        }
+                        else
+                        {
+                            MsgValid = "";
+                        }
+                    }
+                    else
+                    {
+                        Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgValid);
+                    }
+                    ChkSntInf = true;
+                }
+                if(String.IsNullOrEmpty(MsgValid))
+                {
+                    foreach (EdlDRO.enTraceCode item in objReg.ActSerials)
+                    {
+                        if(obj.TraceCode==item.TraceCode)
+                        {
+                            MsgValid = "ESTA SERIE YA ESTA REGISTRADA";
+                            Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgValid);
+                            break;
+                        }    
+                    }
+                }
+                if (String.IsNullOrEmpty(MsgValid))
+                {
+                    foreach (EdlDRO.dgSerProduct item in objReg.Products)
+                    {
+                        if (obj.TraceCode == item.TraceCode)
+                        {
+                            MsgValid = "ESTA SERIE YA ESTA REGISTRADA EN ESTA PANTALLA";
+                            Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgValid);
+                            break;
+                        }
+                    }
+                }
+                if (String.IsNullOrEmpty(MsgValid))
+                {
+                    obj.Quantity = objReg.UnitItem;
+                    if (objReg.Receivings[0].QtyFal == 0 & objReg.SumQtyFal > 0)
+                    {
+                        dtgProducts.IsReadOnly = true;
+                        if (objReg.SumQtyFal > 0)
+                            Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE EL PRIMER INGRESO");
+                        else
+                            Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
+                    }
                 }
             }
             catch (Exception exCmd)

@@ -10,28 +10,33 @@ Begin
 		If Len(@Search)<12
 			Begin
 				If IsNumeric(@Search)=1
-					Select ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+					Select ProductID,Name,Detail,Troquel,BarCode,
+						Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
 						GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
 						From [pro].[Products]
 						Where productid=convert(int,@Search)
 				Else
-					Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+					Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
+						Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
 						GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
 						From [pro].[Products]
 						Where name like rtrim(@Search)+'%'
 			End			
 		If LEN(@Search)=13 or LEN(@Search)= 12 -- ensure tiene codigo de barra de 12 caracteres
-			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
+				Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
 				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
 				From [pro].[Products]
 				Where BarCode=@Search
 		If LEN(@Search)=14
-			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
+				Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
 				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
 				From [pro].[Products]
 				Where GTIN=@Search	
 		If Len(@Search)>16
-			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,Active,SntInf,Serialized,Labelled,UnitPack,
+			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
+				Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
 				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
 				From [pro].[Products]
 				Where GTIN=substring(@Search,3,14)

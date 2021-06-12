@@ -64,7 +64,7 @@ namespace BrlDRO
             {
                 DalDRO.daProductsSer oDal = new DalDRO.daProductsSer();
                 DataTable dt = oDal.GetByLabel(Search, UserLog);
-                if(dt.Rows.Count==1)
+                if (dt.Rows.Count == 1)
                 {
                     DataRow dr = dt.Rows[0];
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
@@ -222,6 +222,49 @@ namespace BrlDRO
             if (obj.LabelCode.Length > 16 & obj.Serie.Length != 0)
                 obj.TraceCode = obj.LabelCode.Substring(0, 16) + "21" + obj.Serie;
             return obj;
+        }
+        #endregion
+
+        #region ChkLabelCode
+        public static string ChkLabelCode(string LabelCode, List<EdlDRO.enGS1Sep> oGS1Sep,
+            string ProductGtin, string ProductGln, string ProductBatch,
+            bool ProductGenBatch, bool ProductSntInf, bool ChkSntInf)
+        {
+            string RetVal = "";
+            try
+            {
+                EdlDRO.enGS1Code oGS1Code = ChkGS1Code(LabelCode, oGS1Sep);
+                if (LabelCode != oGS1Code.Lectura)
+                    RetVal = "DECODIFICACION ERRONEA " + LabelCode;
+                else
+                {
+                    if (ProductGtin != oGS1Code.Gtin)
+                        RetVal = "NO COINCIDE EL NUMERO DEL GTIN " + oGS1Code.Gtin;
+                    else
+                    {
+                        if (ProductGln != oGS1Code.Gln)
+                            RetVal = "NO COINCIDE EL NUMERO DE GLN" + oGS1Code.Gln;
+                        else
+                        {
+                            if (ProductGenBatch && ProductBatch != oGS1Code.Lote)
+                            {
+                                RetVal = "NO COINCIDE EL NUMERO DE LOTE" + oGS1Code.Lote;
+                            }
+                            else
+                            {
+                                if (ChkSntInf && String.IsNullOrEmpty(oGS1Code.Gln))
+                                    RetVal = "*ESTE PRODUCTO DEBE INFORMARSE A ANMAT, DEBERIA ESTAR TRAZADO POR EL LABORATORIO" +
+                                        Environment.NewLine + Environment.NewLine + "CONFIRME SI DESEA INGRESARLO CON TRAZA DE DROGUERIA";
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
         }
         #endregion
     }
