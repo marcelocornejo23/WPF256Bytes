@@ -208,6 +208,7 @@
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
                 Width="600" Height="260" IsReadOnly="True"
+                DataGridBeginEdit="dtgProducts_DataGridBeginEdit"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:0000;;#}'}"

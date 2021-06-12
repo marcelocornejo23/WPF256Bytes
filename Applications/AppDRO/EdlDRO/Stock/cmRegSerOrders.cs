@@ -135,12 +135,15 @@ namespace EdlDRO
     public class dgSerProduct : Edl256.dgDocDetail
     {
         #region Producto
-        public string Gtin = "";
-        public string Gln = "";
-        public string BarCode = "";
-        private string _batch = "";
-        private DateTime _vtodate;
-        private int _serielength;
+        public string ProductGtin = "";
+        public string ProductGln = "";
+        public string ProductBatch = "";
+        public string ProductExpDate = "";
+        public string ProductSerie = "";
+        public string SerieGtin = "";
+        public string SerieGln = "";
+        public string SerieBatch = "";
+        public string SerieExpDate = "";
         #endregion
 
         #region Fields
@@ -150,84 +153,18 @@ namespace EdlDRO
         #endregion
 
         #region Properties
-        public string Batch
-        {
-            get { return _batch; }
-            set
-            {
-                _batch = value;
-                RaisePropertyChanged("Batch");
-                RaisePropertyChanged("BatchLength");
-            }
-        }
-        public int BatchLength
-        {
-            get
-            {
-                int RetVal = 0;
-                if (!String.IsNullOrEmpty(_batch))
-                {
-                    RetVal = _batch.Length;
-                }
-                return RetVal;
-            }
-        }
-        public DateTime VtoDate
-        {
-            get { return _vtodate; }
-            set
-            {
-                _vtodate = value;
-                RaisePropertyChanged("VtoDate");
-                RaisePropertyChanged("ExpDate");
-            }
-        }
-        public string ExpDate
-        {
-            get
-            {
-                string RetVal = "";
-                if (_vtodate != null && _vtodate.ToString("dd/MM/yy") != "01/01/01")
-                {
-                    RetVal = Edl256.Helper.DateToYYMM(_vtodate);
-                }
-                return RetVal;
-            }
-        }
-        public string LabelCode
-        {
-            get { return _labelcode; }
-            set { _labelcode = value; RaisePropertyChanged("LabelCode");
-                RaisePropertyChanged("TraceCode");
-                RaisePropertyChanged("LabelGS1");
-            }
-        }
-        public int SerieLength
-        {
-            get { return _serielength; }
-            set
-            {
-                _serielength = value;
-                RaisePropertyChanged("SerieLength");
-                RaisePropertyChanged("LabelGS1");
-            }
-        }
         public string LabelGS1
         {
             get
             {
-                string RetVal = "";
-                RetVal = Edl256.Helper.GS1Code(_labelcode, SerieLength, BatchLength);
-                return RetVal;
+                return Edl256.Helper.GS1Code(_labelcode, ProductSerie.Length, ProductBatch.Length);
             }
         }
         public string TraceCode
         {
             get
             {
-                string RetVal = "";
-                RetVal = Edl256.Helper.TraceCode(_labelcode, SerieLength, BatchLength);
-                return RetVal;
+                return Edl256.Helper.TraceCode(_labelcode, ProductSerie.Length, ProductBatch.Length);
             }
         }
         public int PackID
@@ -239,6 +176,54 @@ namespace EdlDRO
         {
             get { return _quantity; }
             set { _quantity = value; RaisePropertyChanged("Quantity"); }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return LabelCode;
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "LabelCode":
+                    if (string.IsNullOrEmpty(LabelCode))
+                        ErrorMsg = "LA LECTURA DE LA ETIQUETA NO PUEDE QUEDAR VACIA";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+
+        #region CompareColumns
+        public override StringBuilder CompareColumns(StringBuilder error)
+        {
+            if(!String.IsNullOrEmpty(ProductGtin) & !String.IsNullOrEmpty(SerieGtin) 
+                & ProductGtin!=SerieGtin)
+            {
+                error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                    "NO COINCIDE EL GTIN DEL PRODUCTO CON EL GTIN DE LA SERIE");
+            }   
+            else
+            {
+                if (!String.IsNullOrEmpty(ProductGln) & !String.IsNullOrEmpty(SerieGln)
+                    & ProductGln != SerieGln)
+                {
+                    error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                        "NO COINCIDE EL GLN DEL PRODUCTO CON EL GLN DE LA SERIE");
+                }
+            }
+            return error;
         }
         #endregion
     }
@@ -415,6 +400,7 @@ namespace EdlDRO
         #endregion
 
         public List<EdlDRO.enGS1Sep> GS1Separators = new List<EdlDRO.enGS1Sep>();
+        public List<EdlDRO.enTraceCode> ActSerials = new List<EdlDRO.enTraceCode>();
         public Edl256.FullObservableCollection<dgSerReceiving> Receivings = new Edl256.FullObservableCollection<dgSerReceiving>();
         public Edl256.FullObservableCollection<dgSerProduct> Products = new Edl256.FullObservableCollection<dgSerProduct>();
 
@@ -492,6 +478,8 @@ namespace EdlDRO
         {
             if (Receivings != null) Receivings.Clear();
             if (Products != null) Products.Clear();
+            if (GS1Separators != null) GS1Separators.Clear();
+            if (ActSerials != null) ActSerials.Clear();
         }
         #endregion
 

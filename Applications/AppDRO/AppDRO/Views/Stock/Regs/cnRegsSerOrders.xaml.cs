@@ -35,6 +35,7 @@ namespace AppDRO
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.cmRegSerOrder)_oEntContext;
+            dtgReceivings.ItemsSource = objReg.Receivings;
         }
 
         #region OnLoaded
@@ -198,42 +199,49 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             bool IsValid = false;
-            if (objReg.ProductID == 0)
+            if (Keyboard.GetKeyStates(Key.CapsLock) == KeyStates.Toggled)
             {
-                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL PRODUCTO");
+                Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE DESBLOQUEAR LAS MAYUSUCLAS EN EL TECLADO ANTES DE EMPEZAR A SERIALIZAR");
             }
             else
-            {
-                if (objReg.StockID == 0)
+            { 
+                if (objReg.ProductID == 0)
                 {
-                    Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL STOCK");
+                    Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL PRODUCTO");
                 }
                 else
                 {
-                    if (objReg.WarehID == 0)
+                    if (objReg.StockID == 0)
                     {
-                        Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL DEPOSITO");
+                        Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL STOCK");
                     }
                     else
                     {
-                        if (String.IsNullOrWhiteSpace(objReg.Batch))
+                        if (objReg.WarehID == 0)
                         {
-                            Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL LOTE");
+                            Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL DEPOSITO");
                         }
                         else
                         {
-                            if (objReg.VtoDate == new DateTime(2001, 01, 01))
+                            if (String.IsNullOrWhiteSpace(objReg.Batch))
                             {
-                                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL VENCIMIENTO");
+                                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL LOTE");
                             }
                             else
                             {
-                                if (objReg.GenPack & objReg.UnitPack < 10)
+                                if (objReg.VtoDate == new DateTime(2001, 01, 01))
                                 {
-                                    Wpf256.CustomControls.TaskDialog.Show("LA CANTIDAD POR PACK DEBE SER MAYOR O IGUAL A DIEZ UNIDADES");
+                                    Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL VENCIMIENTO");
                                 }
                                 else
-                                    IsValid = true;
+                                {
+                                    if (objReg.GenPack & objReg.UnitPack < 10)
+                                    {
+                                        Wpf256.CustomControls.TaskDialog.Show("LA CANTIDAD POR PACK DEBE SER MAYOR O IGUAL A DIEZ UNIDADES");
+                                    }
+                                    else
+                                        IsValid = true;
+                                }
                             }
                         }
                     }
@@ -264,7 +272,7 @@ namespace AppDRO
                     }
                     else
                     {
-
+                        objReg.ActSerials.AddRange(oBrl.GetSerActSerials(objReg.ProductID, Wpf256.bcApplication._UserLog));
                     }
                 }
                 catch (Exception exCmd)
@@ -288,11 +296,32 @@ namespace AppDRO
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                 ucr.btnEnabled(true, true);
             }
-            //dtgProducts.ItemsSource = objReg.Products;
-            //dtgProducts.IsReadOnly = false;
-            //dtgProducts.SelectedIndex = 0;
-            //DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, 0, 0);
-            //if (FirstCell != null) FirstCell.Focus();
+            dtgProducts.ItemsSource = objReg.Products;
+            dtgProducts.IsReadOnly = false;
+            dtgProducts.SelectedIndex = 0;
+            DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, 0, 0);
+            if (FirstCell != null) FirstCell.Focus();
+        }
+        #endregion
+
+        #region dtgProducts_DataGridBeginEdit
+        private void dtgProducts_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if(objReg.Receivings[0].QtyFal==0 & objReg.SumQtyFal>0)
+                {
+                    dtgProducts.IsReadOnly = true;
+                    if (objReg.SumQtyFal > 0)
+                        Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE EL PRIMER INGRESO");
+                    else
+                        Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
         }
         #endregion
 

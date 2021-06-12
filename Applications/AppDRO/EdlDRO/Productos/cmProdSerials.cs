@@ -473,4 +473,11 @@ namespace EdlDRO
         }
     }
     #endregion
+
+    #region enTraceCode
+    public class enTraceCode
+    {
+        public string TraceCode { get; set; }
+    }
+    #endregion
 }

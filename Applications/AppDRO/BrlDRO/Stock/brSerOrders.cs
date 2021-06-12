@@ -97,5 +97,28 @@ namespace BrlDRO
             objReg.Receivings.AddRange(oCollection.OrderBy(x => x.CreDate).ThenBy(x => x.DocID));
         }
         #endregion
+
+        #region GetSerActSerials
+        public List<EdlDRO.enTraceCode> GetSerActSerials(int ProductID, string UserLog)
+        {
+            List<EdlDRO.enTraceCode> oCollection = new List<EdlDRO.enTraceCode>();
+            try
+            {
+                DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
+                DataTable dt = oDal.GetActSerials(ProductID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enTraceCode oEntity = new EdlDRO.enTraceCode();
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
     }
 }
