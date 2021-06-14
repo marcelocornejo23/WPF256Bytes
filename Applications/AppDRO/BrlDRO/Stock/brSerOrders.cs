@@ -121,5 +121,45 @@ namespace BrlDRO
             return oCollection;
         }
         #endregion
+
+        #region UpdProducts
+        public int UpdProducts(EdlDRO.cmRegSerOrder objReg, string UserLog)
+        {
+            int RetVal = 0;
+            DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
+            try
+            {
+                int Series = objReg.Products.Where(x => x.SerialID == 0).ToList().Count;
+                List<EdlDRO.dgSerProduct> oCollection = objReg.Products.Where(x => x.SerialID == 0).ToList();
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
+                string XmlPath = "ArrayOfDgSerProduct/dgSerProduct";
+                DataTable dt = oDal.UpdProducts(objReg.StockID, objReg.ProductID, objReg.BatchID,
+                    XmlPath, XmlCollection, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    int SerialID= Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    int PackID= Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    string TraceCode = dr["TraceCode"].ToString().Trim();
+                    foreach (EdlDRO.dgSerProduct item in objReg.Products.Where(x=>x.SerialID==0 & x.TraceCode==TraceCode))
+                    {
+                        item.SerialID = SerialID;
+                        item.PackID = PackID;
+                        break;
+                    }
+                }
+                if (Series == dt.Rows.Count)
+                    RetVal = Series;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
     }
 }

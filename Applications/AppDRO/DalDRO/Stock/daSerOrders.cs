@@ -94,5 +94,51 @@ namespace DalDRO
             return dt;
         }
         #endregion
+
+        #region UpdProducts
+        public DataTable UpdProducts(int StockID, int ProductID, int BatchID,
+            string XmlPath, string XmlCollection, string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sto].[uspUpdSerProducts]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
+                oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
+                oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
+                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
     }
 }

@@ -462,17 +462,11 @@ namespace AppDRO
         #endregion
 
         #region ProcPack
-        private int PackID = 0;
         private void ProcPack()
         {
             try
             {
-                PackID++;
                 Process();
-                foreach (EdlDRO.dgSerProduct item in objReg.Products.Where(x => x.PackID == 0))
-                {
-                    item.PackID = PackID;
-                }
                 objReg.PackCount = 0;
             }
             catch (Exception exCmd)
@@ -497,13 +491,20 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (objReg.GenPack)
+            if (objReg.Products.Where(x => x.SerialID == 0).ToList().Count == 0)
             {
-                if (objReg.Products.Where(x => x.PackID == 0).Sum(x => x.Quantity) > 0)
-                    RetVal = "*TODAVIA NO SE HA COMPLETADO EL PACK";
+                RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
             }
-            if (String.IsNullOrEmpty(RetVal) & objReg.SumQtyFal != 0)
-                RetVal = "*TODAVIA FALTAN UNIDADES PARA SERIALIZAR";
+            else
+            {
+                if (String.IsNullOrEmpty(RetVal) & objReg.GenPack)
+                {
+                    if (objReg.Products.Where(x => x.PackID == 0).Sum(x => x.Quantity) > 0)
+                        RetVal = "*TODAVIA NO SE HA COMPLETADO EL PACK";
+                }
+                if (String.IsNullOrEmpty(RetVal) & objReg.SumQtyFal != 0)
+                    RetVal = "*TODAVIA FALTAN UNIDADES PARA SERIALIZAR";
+            }
             return RetVal;
         }
         #endregion
@@ -516,8 +517,8 @@ namespace AppDRO
             {
                 InitAfterProcess = objReg.SumQtyFal > 0 ? false : true;
                 pgbBegin(10);
-                BrlDRO.brRegDestructions oBrl = new BrlDRO.brRegDestructions();
-                //RetVal = oBrl.UpdWorkOrdersDes(objReg, Wpf256.bcApplication._UserLog);
+                BrlDRO.brSerOrders oBrl = new BrlDRO.brSerOrders();
+                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }
