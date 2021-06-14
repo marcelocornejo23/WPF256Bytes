@@ -131,7 +131,7 @@
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocFull}"
                         Header="COMPROBANTE" Width="125" 
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <cc:dgTemplateColumn Header="REC" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -212,10 +212,7 @@
                 DataGridCellValue="dtgProducts_DataGridCellValue"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:0000;;#}'}"
-                        Header="Nº" Width="40" IsReadOnly="True" 
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <cc:dgTemplateColumn Header="NUMERO DE SERIE" Width="400">
+                    <cc:dgTemplateColumn Header="NUMERO DE SERIE" Width="423">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding LabelGS1}" 
@@ -224,7 +221,7 @@
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding LabelCode}" 
+                                <TextBox Text="{Binding LabelCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                                     Style="{DynamicResource dgTemplateTextBoxAlignToLeftStyle}"/>                               
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>

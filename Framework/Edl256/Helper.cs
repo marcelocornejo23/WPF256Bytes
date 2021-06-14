@@ -193,7 +193,7 @@ namespace Edl256
         #endregion
 
         #region GS1Code
-        public static string GS1Code(string TraceCode, int SerieLength = 0, int BatchLength = 0)
+        public static string GS1Code(string LabelCode, int SerieLength = 0, int BatchLength = 0)
         {
             /// 01077953830004352109227282, 0, 0
             /// 0107790375000097171807101116071110BPUK21BPUK001634, 0, 4
@@ -202,7 +202,7 @@ namespace Edl256
             string Result = "";
             try
             {
-                string GS1Code = TraceCode;
+                string GS1Code = LabelCode;
                 int i = 0;
                 while (true)
                 {
@@ -223,12 +223,17 @@ namespace Edl256
             return Result;
         }
 
-        public static string TraceCode(string TraceCode, int SerieLength = 0, int BatchLength = 0)
+        public static string TraceCode(string LabelCode, int SerieLength = 0, int BatchLength = 0)
         {
             string Result = "";
             try
             {
-                Result = "";
+                string gs1Code = GS1Code(LabelCode, SerieLength, BatchLength);
+                if(!String.IsNullOrEmpty(gs1Code))
+                {
+                    string Serie = gs1Code.Substring(gs1Code.IndexOf("(21)")+5, SerieLength);
+                    Result = LabelCode.Substring(0, 16) + Serie;
+                }
             }
             catch { }
             return Result;

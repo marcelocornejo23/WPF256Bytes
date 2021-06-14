@@ -141,7 +141,7 @@ namespace EdlDRO
         #region Fields
         private string _productbatch;
         private string _productserie;
-        private string _labelcode;
+        private string _labelcode = "";
         private int _serialid;
         private int _packid;
         private int _quantity;
@@ -182,14 +182,20 @@ namespace EdlDRO
         {
             get
             {
-                return Edl256.Helper.GS1Code(_labelcode, ProductSerie.Length, ProductBatch.Length);
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(ProductBatch) & !String.IsNullOrEmpty(ProductSerie))
+                    RetVal = Edl256.Helper.GS1Code(_labelcode, ProductSerie.Length, ProductBatch.Length);
+                return RetVal;
             }
         }
         public string TraceCode
         {
             get
             {
-                return Edl256.Helper.TraceCode(_labelcode, ProductSerie.Length, ProductBatch.Length);
+                string RetVal = "";
+                if (!String.IsNullOrEmpty(ProductBatch) & !String.IsNullOrEmpty(ProductSerie))
+                    RetVal = Edl256.Helper.TraceCode(_labelcode, ProductSerie.Length, ProductBatch.Length);
+                return RetVal;
             }
         }
         public int SerialID
@@ -226,9 +232,13 @@ namespace EdlDRO
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "LabelCode":
-                    if (string.IsNullOrEmpty(LabelCode))
-                        ErrorMsg = "LA LECTURA DE LA ETIQUETA NO PUEDE QUEDAR VACIA";
+                //case "LabelCode":
+                //    if (string.IsNullOrEmpty(LabelCode))
+                //        ErrorMsg = "LA LECTURA DE LA ETIQUETA NO PUEDE QUEDAR VACIA";
+                //    break;
+                case "IsInvalid":
+                    if (IsInvalid)
+                        ErrorMsg = MsgInvalid;
                     break;
             }
             return ErrorMsg;
@@ -470,7 +480,7 @@ namespace EdlDRO
             get
             {
                 return Receivings.Select(x => x.QtyReg).Sum() > 0 ?
-                    (Receivings.Select(x => x.QtyReg).Sum() == Receivings.Select(x => x.QtyReg).Sum() ? "" : "y") : "r";
+                    (Receivings.Select(x => x.QtyFal).Sum() == 0 ? "" : "y") : "r";
             }
         }
         #endregion
@@ -483,11 +493,13 @@ namespace EdlDRO
             if (Receivings.Count > 0 & Products.Count > 0)
             {
                 Receivings[0].QtyReg = Products.Sum(x => x.Quantity);
+                RaisePropertyChanged("SumQtyReg");
+                RaisePropertyChanged("SumQtyFal");
             }
         }
         public int SupQuantity
         {
-            get { return Products.GroupBy(x => x.PackID).ToList().Count; }
+            get { return Products.Where(x => x.PackID != 0).GroupBy(x => x.PackID).ToList().Count; }
         }
         public int SumQuantity
         {

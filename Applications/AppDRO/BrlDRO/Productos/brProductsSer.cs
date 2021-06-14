@@ -77,6 +77,7 @@ namespace BrlDRO
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
                 }
             }
@@ -252,7 +253,7 @@ namespace BrlDRO
                             }
                             else
                             {
-                                if (ChkSntInf && String.IsNullOrEmpty(oGS1Code.Gln))
+                                if (ChkSntInf && String.IsNullOrEmpty(oGS1Code.Gtin))
                                     RetVal = "*ESTE PRODUCTO DEBE INFORMARSE A ANMAT, DEBERIA ESTAR TRAZADO POR EL LABORATORIO" +
                                         Environment.NewLine + Environment.NewLine + "CONFIRME SI DESEA INGRESARLO CON TRAZA DE DROGUERIA";
                             }

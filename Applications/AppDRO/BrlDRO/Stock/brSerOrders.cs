@@ -84,6 +84,7 @@ namespace BrlDRO
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.QtyRec = Bdl256.fnHelper.ConvertToInt32(dr["QtyRec"]);
                     oEntity.QtySer = Bdl256.fnHelper.ConvertToInt32(dr["QtySer"]);
                     oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
