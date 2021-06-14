@@ -119,7 +119,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region ReInit()
+        #region ReInit
         public override void ReInit()
         {
             try

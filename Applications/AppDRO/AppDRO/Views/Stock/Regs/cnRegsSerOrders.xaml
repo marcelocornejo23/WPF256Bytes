@@ -210,6 +210,7 @@
                 Width="600" Height="260" IsReadOnly="True"
                 DataGridBeginEdit="dtgProducts_DataGridBeginEdit"
                 DataGridCellValue="dtgProducts_DataGridCellValue"
+                DataGridCellValid="dtgProducts_DataGridCellValid"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <cc:dgTemplateColumn Header="NUMERO DE SERIE" Width="423">

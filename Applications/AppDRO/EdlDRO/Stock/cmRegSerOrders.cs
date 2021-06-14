@@ -101,6 +101,7 @@ namespace EdlDRO
             {
                 _qtyreg = value; RaisePropertyChanged("QtyReg");
                 RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
             }
         }
         public int QtyPen
@@ -427,6 +428,8 @@ namespace EdlDRO
         }
         #endregion
 
+        public int PackCount = 0;
+
         public List<EdlDRO.enGS1Sep> GS1Separators = new List<EdlDRO.enGS1Sep>();
         public List<EdlDRO.enTraceCode> ActSerials = new List<EdlDRO.enTraceCode>();
         public Edl256.FullObservableCollection<dgSerReceiving> Receivings = new Edl256.FullObservableCollection<dgSerReceiving>();
@@ -492,9 +495,9 @@ namespace EdlDRO
             RaisePropertyChanged("SumQuantity");
             if (Receivings.Count > 0 & Products.Count > 0)
             {
-                Receivings[0].QtyReg = Products.Sum(x => x.Quantity);
                 RaisePropertyChanged("SumQtyReg");
                 RaisePropertyChanged("SumQtyFal");
+                RaisePropertyChanged("FlagOrd");
             }
         }
         public int SupQuantity
