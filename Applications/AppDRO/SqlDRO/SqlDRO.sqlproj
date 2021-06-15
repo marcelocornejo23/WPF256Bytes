@@ -270,6 +270,7 @@
     <None Include="8-Stored Procedures\sal\sal.spOrdersEval.sql" />
     <None Include="8-Stored Procedures\pla\pla.spOrdProcess.sql" />
     <None Include="8-Stored Procedures\sal\sal.spOrdersChk.sql" />
+    <None Include="8-Stored Procedures\pro\pro.spProductsSer.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
