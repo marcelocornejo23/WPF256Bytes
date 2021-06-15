@@ -984,7 +984,4 @@
   <ItemGroup>
     <None Include="2-Tables\sal\sal.tbOrdersSisCauses.sql" />
   </ItemGroup>
-  <ItemGroup>
-    <Build Include="8-Stored Procedures\pro\pro.spProductsSer.sql" />
-  </ItemGroup>
 </Project>

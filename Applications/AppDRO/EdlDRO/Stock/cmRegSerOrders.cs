@@ -233,10 +233,10 @@ namespace EdlDRO
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                //case "LabelCode":
-                //    if (string.IsNullOrEmpty(LabelCode))
-                //        ErrorMsg = "LA LECTURA DE LA ETIQUETA NO PUEDE QUEDAR VACIA";
-                //    break;
+                case "LabelCode":
+                    if (string.IsNullOrEmpty(LabelCode))
+                        ErrorMsg = "LA LECTURA DE LA ETIQUETA NO PUEDE QUEDAR VACIA";
+                    break;
                 case "IsInvalid":
                     if (IsInvalid)
                         ErrorMsg = MsgInvalid;
