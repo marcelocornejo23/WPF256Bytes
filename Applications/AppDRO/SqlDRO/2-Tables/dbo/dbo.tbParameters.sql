@@ -26,6 +26,19 @@ Alter Table dbo.Parameters
 	Add ResNum int not null default(1)
 GO
 
+Alter Table [dbo].[Parameters]
+	Add GS1CodePack varchar(3) not null default('415')
+Alter Table [dbo].[Parameters]
+	Add GS1CodeCant varchar(2) not null default('37')
+Alter Table [dbo].[Parameters]
+	Add GS1CodeSerie varchar(2) not null default('21')
+Alter Table [dbo].[Parameters]
+	Add GLN char(13) not null default('')
+GO
+Update [dbo].[Parameters] Set GLN='7798168090003'
+GO
+
+
 Update dbo.Parameters 
 	Set SNTDateIni='20170101',SNTMaxTransmits=1000,GastoAdmFactura=150,GastoAdmCheques=250,
 		SNTPassword=EncryptByPassPhrase('Serre-Montauban 24 de julio de 1916','1234*Indico')

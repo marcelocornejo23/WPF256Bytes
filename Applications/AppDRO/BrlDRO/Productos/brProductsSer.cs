@@ -79,6 +79,13 @@ namespace BrlDRO
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.HTypeID= Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
+                    oEntity.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
+                    oEntity.CTempID= Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
+                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
+                    oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
                 }
             }
             catch (Exception ex)

@@ -27,6 +27,8 @@ namespace EdlDRO
         public string Troquel { get; set; }
         public string Gtin { get; set; }
         public string Certificate { get; set; }
+        public int CTypeID { get; set; }
+        public int STypeID { get; set; }
         public int HTypeID { get; set; }
         public string HType
         {
@@ -72,9 +74,7 @@ namespace EdlDRO
         public bool TempLack { get; set; }
         public bool Fragile { get; set; }
         public int PDrugID { get; set; }
-        public int CTypeID { get; set; }
         public string CTypeName { get; set; }
-        public int STypeID { get; set; }
         public string STypeName { get; set; }
         public string Power { get; set; }
         public int MUnitID { get; set; }

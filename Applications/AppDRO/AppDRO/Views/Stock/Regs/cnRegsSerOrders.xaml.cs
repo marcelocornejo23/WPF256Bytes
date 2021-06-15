@@ -184,6 +184,7 @@ namespace AppDRO
                 objReg.Labelled = ProductName.oProduct.Labelled;
                 objReg.UnitItem = ProductName.oProduct.UnitItem;
                 objReg.UnitPack = ProductName.oProduct.UnitPack;
+                objReg.LaboratoryName = ProductName.oProduct.LaboratoryName;
                 objReg.GenPack = objReg.UnitPack >= MinUnitPack ? true : false;
                 if (String.IsNullOrEmpty(objReg.Batch))
                 {
@@ -427,10 +428,6 @@ namespace AppDRO
                             }
                         }
                         objReg.PackCount++;
-                        if (objReg.GenPack && objReg.UnitPack == objReg.PackCount)
-                        {
-                            ProcPack();
-                        }
                     }
                     obj.IsInvalid = String.IsNullOrEmpty(MsgValid) ? false : true;
                     obj.MsgInvalid = MsgValid;
@@ -449,6 +446,10 @@ namespace AppDRO
         {
             try
             {
+                if (objReg.GenPack && objReg.UnitPack == objReg.PackCount)
+                {
+                    ProcPack();
+                }
                 if (objReg.SumQtyFal == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
@@ -463,14 +464,13 @@ namespace AppDRO
         #endregion
 
         #region ProcPack
-        private bool SetPack;
         private void ProcPack()
         {
             try
             {
-                SetPack = true;
+                objReg.SetPack = true;
                 Process();
-                SetPack = false;
+                objReg.SetPack = false;
                 objReg.PackCount = 0;
             }
             catch (Exception exCmd)
@@ -495,7 +495,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (objReg.Products.Where(x => x.SerialID == 0).ToList().Count == 0)
+            if (objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).ToList().Count == 0)
             {
                 RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
             }
@@ -522,7 +522,7 @@ namespace AppDRO
                 InitAfterProcess = objReg.SumQtyFal > 0 ? false : true;
                 pgbBegin(10);
                 BrlDRO.brSerOrders oBrl = new BrlDRO.brSerOrders();
-                RetVal = oBrl.UpdSeries(objReg, SetPack, Wpf256.bcApplication._UserLog);
+                RetVal = oBrl.UpdSeries(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }

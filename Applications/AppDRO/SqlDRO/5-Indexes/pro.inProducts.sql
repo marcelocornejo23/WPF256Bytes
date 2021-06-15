@@ -59,3 +59,9 @@ CREATE NONCLUSTERED INDEX [IN_pro.ProdSerials_ActivePBSWU]
 	INCLUDE ([ProductID],[StockID],[WarehID],[UnitItem])
 GO
 
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IN_pro.ProdPacks_LabelCode' 
+    AND object_id = OBJECT_ID('[pro].[ProdPacks]'))
+	DROP INDEX [IN_pro.ProdPacks_LabelCode] ON [pro].[ProdPacks]
+CREATE NONCLUSTERED INDEX [IN_pro.ProdPacks_LabelCode]
+	ON [pro].[ProdPacks] ([LabelCode])
+GO

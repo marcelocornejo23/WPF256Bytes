@@ -123,13 +123,13 @@ namespace BrlDRO
         #endregion
 
         #region UpdSeries
-        public int UpdSeries(EdlDRO.cmRegSerOrder objReg, bool SetPack, string UserLog)
+        public int UpdSeries(EdlDRO.cmRegSerOrder objReg, string UserLog)
         {
             int RetVal = 0;
             DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
             try
             {
-                if (SetPack)
+                if (objReg.SetPack)
                 {
                     objReg.ProdPack = new EdlDRO.enProdPack()
                     {
@@ -141,11 +141,12 @@ namespace BrlDRO
                         BatchID = objReg.BatchID,
                         BatchName = objReg.Batch,
                         VtoDate = objReg.VtoDate,
-                        UnitPack = objReg.UnitPack
+                        UnitPack = objReg.UnitPack,
+                        LaboratoryName = objReg.LaboratoryName,
                     };
                 }
                 bool DatPack = false;
-                int Series = objReg.Products.Where(x => x.SerialID == 0).ToList().Count;
+                int Series = objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).ToList().Count;
                 EdlDRO.xmRegSerOrder obj = new EdlDRO.xmRegSerOrder();
                 obj.StockID = objReg.StockID;
                 obj.WarehID = objReg.WarehID;
@@ -156,7 +157,8 @@ namespace BrlDRO
                 obj.UnitPack = objReg.UnitPack;
                 obj.SntInf = objReg.SntInf;
                 obj.Labelled = objReg.Labelled;
-                obj.Products.AddRange(objReg.Products.Where(x => x.SerialID == 0).Select(y => new EdlDRO.enProdSeries
+                obj.SetPack = objReg.SetPack;
+                obj.Products.AddRange(objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).Select(y => new EdlDRO.enProdSeries
                 {
                     LabelCode = y.LabelCode.ToString(),
                     TraceCode = y.TraceCode.ToString(),
@@ -175,7 +177,7 @@ namespace BrlDRO
                     string LabelPack = dr["LabelPack"].ToString().Trim();
                     string StockName = dr["StockName"].ToString().Trim();
                     string WarehName = dr["WarehName"].ToString().Trim();
-                    if (SetPack & !DatPack)
+                    if (objReg.SetPack & !DatPack)
                     {
                         DatPack = true;
                         objReg.ProdPack.LabelCode = LabelPack;

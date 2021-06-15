@@ -47,8 +47,8 @@ CREATE TABLE [pro].[ProdPacks](
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,	
 	[WarehID] [sto].[WarehID] NOT NULL,	
-	[LabelCode] [pro].[LabelCode] NOT NULL,	
 	[UnitPack] [pro].[UnitPack] NOT NULL,
+	[LabelCode] [pro].[LabelCode] NOT NULL Default(''),	
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
@@ -117,3 +117,5 @@ GO
 CREATE NONCLUSTERED INDEX IX_proProdPackSerials_ID_PERIOD_COLUMNS   
    ON his.proProdPackSerials (ValidFrom, ValidTo, PackID, SerialID);   
 GO
+
+

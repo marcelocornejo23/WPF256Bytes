@@ -8,6 +8,8 @@ namespace EdlDRO
     #region enProdPack
     public class enProdPack: Edl256.cmBaseINPC
     {
+        public string LaboratoryName { get; set; }
+
         private string _productname;
         private string _detail;
         private DateTime _vtodate;

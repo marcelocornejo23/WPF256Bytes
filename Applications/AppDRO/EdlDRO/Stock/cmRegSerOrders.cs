@@ -268,6 +268,7 @@ namespace EdlDRO
         private bool _labelled;
         private bool _genbatch;
         private bool _genpack;
+        private bool _setpack;
         private int _unititem;
         private int _unitpack;
         private string _labelgs1;
@@ -371,6 +372,11 @@ namespace EdlDRO
             get { return _genpack; }
             set { _genpack = value; RaisePropertyChanged("GenPack"); }
         }
+        public bool SetPack
+        {
+            get { return _setpack; }
+            set { _setpack = value; RaisePropertyChanged("SetPack"); }
+        }
         public int UnitItem
         {
             get { return _unititem; }
@@ -397,8 +403,153 @@ namespace EdlDRO
         public int SepUno;
         public int SepDos;
         #endregion
+
+        #region Varios
+        private int _htypeid;
+        private int _ctypeid;
+        private int _stypeid;
+        private int _ctempid;
+        private string _ctempname;
+        private string _ctempnote;
+        public string LaboratoryName { get; set; }
+        public int HTypeID
+        {
+            get { return _htypeid; }
+            set
+            {
+                _htypeid = value;
+                RaisePropertyChanged("HTypeID");
+                RaisePropertyChanged("SaleType");
+            }
+        }
+        public string SaleType
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_htypeid)
+                {
+                    case 1:
+                        RetVal = "E";
+                        break;
+                    case 2:
+                        RetVal = "H";
+                        break;
+                    case 3:
+                        RetVal = "I";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set
+            {
+                _ctempid = value;
+                RaisePropertyChanged("CTempID");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set
+            {
+                _ctempname = value;
+                RaisePropertyChanged("CTempName");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctempid)
+                {
+                    case 1:
+                        RetVal = "N";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
+        }
+        public int STypeID
+        {
+            get { return _stypeid; }
+            set { _stypeid = value; RaisePropertyChanged("STypeID"); }
+        }
+        public int CTypeID
+        {
+            get { return _ctypeid; }
+            set
+            {
+                _ctypeid = value;
+                RaisePropertyChanged("CTypeID");
+                RaisePropertyChanged("PscLet");
+                RaisePropertyChanged("EstLet");
+            }
+        }
+        public string PscLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 2:
+                        RetVal = "II";
+                        break;
+                    case 3:
+                        RetVal = "III";
+                        break;
+                    case 4:
+                        RetVal = "IV";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string EstLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctypeid)
+                {
+                    case 5:
+                        RetVal = "I";
+                        break;
+                    case 6:
+                        RetVal = "II";
+                        break;
+                    case 7:
+                        RetVal = "III";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        #endregion
     }
-    #endregion
+#endregion
 
     #region cmRegSerOrder
     public class cmRegSerOrder : rgSerOrder

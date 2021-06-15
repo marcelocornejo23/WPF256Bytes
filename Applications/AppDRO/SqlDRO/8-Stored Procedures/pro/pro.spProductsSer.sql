@@ -1,4 +1,18 @@
-﻿Create Or Alter Procedure [pro].[uspGetProductByLabel]
+﻿Create or Alter View [pro].[vProductsLabel]
+As
+	Select a.ProductID,a.Name,a.Detail,a.Troquel,a.BarCode,
+		a.Active,a.SntInf,a.Serialized,a.Labelled,a.UnitItem,
+		a.UnitPack,a.CTempID,a.CTempNote,
+		a.HTypeID,a.CTypeID,a.STypeID,
+		GTIN=case when gtin='' and a.barcode<>'' 
+			then '0'+a.BarCode else a.GTIN end,
+		LaboratoryName=isnull(b.Name,''),CTempName=isnull(c.Name,'')
+		From [pro].[Products] a
+		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+		Left Outer Join [pro].[ConservationTemps] c On a.CTempID=c.CTempID
+GO
+
+Create Or Alter Procedure [pro].[uspGetProductByLabel]
 (
 	@Search varchar(100),@UserLog varchar(20)
 )
@@ -10,35 +24,20 @@ Begin
 		If Len(@Search)<12
 			Begin
 				If IsNumeric(@Search)=1
-					Select ProductID,Name,Detail,Troquel,BarCode,
-						Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
-						GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
-						From [pro].[Products]
+					Select * From [pro].[vProductsLabel]
 						Where productid=convert(int,@Search)
 				Else
-					Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
-						Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
-						GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
-						From [pro].[Products]
+					Select Top 1 * From [pro].[vProductsLabel]
 						Where name like rtrim(@Search)+'%'
 			End			
 		If LEN(@Search)=13 or LEN(@Search)= 12 -- ensure tiene codigo de barra de 12 caracteres
-			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
-				Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
-				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
-				From [pro].[Products]
+			Select Top 1 * From [pro].[vProductsLabel]
 				Where BarCode=@Search
 		If LEN(@Search)=14
-			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
-				Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
-				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
-				From [pro].[Products]
+			Select Top 1 * From [pro].[vProductsLabel]
 				Where GTIN=@Search	
 		If Len(@Search)>16
-			Select Top 1 ProductID,Name,Detail,Troquel,BarCode,
-				Active,SntInf,Serialized,Labelled,UnitItem,UnitPack,
-				GTIN=case when gtin='' and barcode<>'' then '0'+BarCode else GTIN end
-				From [pro].[Products]
+			Select Top 1 * From [pro].[vProductsLabel]
 				Where GTIN=substring(@Search,3,14)
 	End Try
 	Begin Catch
@@ -48,6 +47,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create or Alter  Procedure [pro].[uspGetProductsSer]
 (
@@ -82,7 +82,8 @@ Begin
 				Set @SearchSource=1
 				If Len(@SearchText)>13
 					Begin
-						If substring(@SearchText,1,2)='02'
+						--substring(@SearchText,1,2)='02'
+						If substring(@SearchText,1,3)='415'
 							Set @SearchSource=3
 						Else
 							Set @SearchSource=2
