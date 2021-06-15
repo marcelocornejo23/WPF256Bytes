@@ -95,9 +95,9 @@ namespace DalDRO
         }
         #endregion
 
-        #region UpdProducts
-        public DataTable UpdProducts(int StockID, int ProductID, int BatchID,
-            string XmlPath, string XmlCollection, string UserLog)
+        #region UpdSeries
+        public DataTable UpdSeries(string XmlPath, string XmlEntity, 
+            string XmlPathSeries, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -106,11 +106,9 @@ namespace DalDRO
                 SqlCommand oCmd = new SqlCommand("[sto].[uspUpdSerProducts]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@StockID", SqlDbType.Int).Value = StockID;
-                oCmd.Parameters.Add("@ProductID", SqlDbType.Int).Value = ProductID;
-                oCmd.Parameters.Add("@BatchID", SqlDbType.Int).Value = BatchID;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
-                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathSeries", SqlDbType.VarChar).Value = XmlPathSeries;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

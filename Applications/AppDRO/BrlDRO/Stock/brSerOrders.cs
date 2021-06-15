@@ -122,25 +122,67 @@ namespace BrlDRO
         }
         #endregion
 
-        #region UpdProducts
-        public int UpdProducts(EdlDRO.cmRegSerOrder objReg, string UserLog)
+        #region UpdSeries
+        public int UpdSeries(EdlDRO.cmRegSerOrder objReg, bool SetPack, string UserLog)
         {
             int RetVal = 0;
             DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
             try
             {
+                if (SetPack)
+                {
+                    objReg.ProdPack = new EdlDRO.enProdPack()
+                    {
+                        StockID = objReg.StockID,
+                        WarehID = objReg.WarehID,
+                        ProductID = objReg.ProductID,
+                        ProductName = objReg.ProductName,
+                        Detail = objReg.Detail,
+                        BatchID = objReg.BatchID,
+                        BatchName = objReg.Batch,
+                        VtoDate = objReg.VtoDate,
+                        UnitPack = objReg.UnitPack
+                    };
+                }
+                bool DatPack = false;
                 int Series = objReg.Products.Where(x => x.SerialID == 0).ToList().Count;
-                List<EdlDRO.dgSerProduct> oCollection = objReg.Products.Where(x => x.SerialID == 0).ToList();
-                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
-                string XmlPath = "ArrayOfDgSerProduct/dgSerProduct";
-                DataTable dt = oDal.UpdProducts(objReg.StockID, objReg.ProductID, objReg.BatchID,
-                    XmlPath, XmlCollection, UserLog);
+                EdlDRO.xmRegSerOrder obj = new EdlDRO.xmRegSerOrder();
+                obj.StockID = objReg.StockID;
+                obj.WarehID = objReg.WarehID;
+                obj.ProductID = objReg.ProductID;
+                obj.BatchID = objReg.BatchID;
+                obj.Serie = objReg.Serie;
+                obj.UnitItem = objReg.UnitItem;
+                obj.UnitPack = objReg.UnitPack;
+                obj.SntInf = objReg.SntInf;
+                obj.Labelled = objReg.Labelled;
+                obj.Products.AddRange(objReg.Products.Where(x => x.SerialID == 0).Select(y => new EdlDRO.enProdSeries
+                {
+                    LabelCode = y.LabelCode.ToString(),
+                    TraceCode = y.TraceCode.ToString(),
+                    DocTyp = y.DocTyp.ToString(),
+                    DocID = y.DocID
+                }).ToList());
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                string XmlPath = "xmRegSerOrder";
+                string XmlPathSeries = XmlPath + "/Products/enProdSeries";
+                DataTable dt = oDal.UpdSeries(XmlPath, XmlEntity, XmlPathSeries, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    int SerialID= Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
-                    int PackID= Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
+                    int SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    int PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     string TraceCode = dr["TraceCode"].ToString().Trim();
-                    foreach (EdlDRO.dgSerProduct item in objReg.Products.Where(x=>x.SerialID==0 & x.TraceCode==TraceCode))
+                    string LabelPack = dr["LabelPack"].ToString().Trim();
+                    string StockName = dr["StockName"].ToString().Trim();
+                    string WarehName = dr["WarehName"].ToString().Trim();
+                    if (SetPack & !DatPack)
+                    {
+                        DatPack = true;
+                        objReg.ProdPack.LabelCode = LabelPack;
+                        objReg.ProdPack.StockName = StockName;
+                        objReg.ProdPack.WarehName = WarehName;
+                    }
+                    foreach (EdlDRO.dgSerProduct item in objReg.Products.Where(x => x.SerialID == 0 & x.TraceCode == TraceCode))
                     {
                         item.SerialID = SerialID;
                         item.PackID = PackID;

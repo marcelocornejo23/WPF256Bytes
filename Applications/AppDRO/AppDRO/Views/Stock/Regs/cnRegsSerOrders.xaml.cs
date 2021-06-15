@@ -24,7 +24,7 @@ namespace AppDRO
     {
         EdlDRO.cmRegSerOrder objReg;
         private bool ChkSntInf;
-        private int MinUnitPack = 1;
+        private int MinUnitPack = 3;
         public cnRegsSerOrders()
         {
             _oEntContext = new EdlDRO.cmRegSerOrder();
@@ -181,6 +181,7 @@ namespace AppDRO
                 objReg.BarCode = ProductName.oProduct.BarCode;
                 objReg.Troquel = ProductName.oProduct.Troquel;
                 objReg.SntInf = ProductName.oProduct.SNTInf;
+                objReg.Labelled = ProductName.oProduct.Labelled;
                 objReg.UnitItem = ProductName.oProduct.UnitItem;
                 objReg.UnitPack = ProductName.oProduct.UnitPack;
                 objReg.GenPack = objReg.UnitPack >= MinUnitPack ? true : false;
@@ -426,7 +427,7 @@ namespace AppDRO
                             }
                         }
                         objReg.PackCount++;
-                        if (objReg.GenBatch && objReg.UnitPack == objReg.PackCount)
+                        if (objReg.GenPack && objReg.UnitPack == objReg.PackCount)
                         {
                             ProcPack();
                         }
@@ -462,11 +463,14 @@ namespace AppDRO
         #endregion
 
         #region ProcPack
+        private bool SetPack;
         private void ProcPack()
         {
             try
             {
+                SetPack = true;
                 Process();
+                SetPack = false;
                 objReg.PackCount = 0;
             }
             catch (Exception exCmd)
@@ -518,7 +522,7 @@ namespace AppDRO
                 InitAfterProcess = objReg.SumQtyFal > 0 ? false : true;
                 pgbBegin(10);
                 BrlDRO.brSerOrders oBrl = new BrlDRO.brSerOrders();
-                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
+                RetVal = oBrl.UpdSeries(objReg, SetPack, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }

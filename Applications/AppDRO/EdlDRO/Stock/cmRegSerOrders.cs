@@ -265,6 +265,7 @@ namespace EdlDRO
         private DateTime _vtodate;
         private DateTime _eladate;
         private bool _sntinf;
+        private bool _labelled;
         private bool _genbatch;
         private bool _genpack;
         private int _unititem;
@@ -355,6 +356,11 @@ namespace EdlDRO
             get { return _sntinf; }
             set { _sntinf = value; RaisePropertyChanged("SntInf"); }
         }
+        public bool Labelled
+        {
+            get { return _labelled; }
+            set { _labelled = value; RaisePropertyChanged("Labelled"); }
+        }
         public bool GenBatch
         {
             get { return _genbatch; }
@@ -383,8 +389,11 @@ namespace EdlDRO
         public string Serie
         {
             get { return _serie; }
-            set { _serie = value; RaisePropertyChanged("Serie"); }
+            set { _serie = value; RaisePropertyChanged("Serie");
+                RaisePropertyChanged("SerieLength");
+            }
         }
+
         public int SepUno;
         public int SepDos;
         #endregion
@@ -434,6 +443,7 @@ namespace EdlDRO
         public List<EdlDRO.enTraceCode> ActSerials = new List<EdlDRO.enTraceCode>();
         public Edl256.FullObservableCollection<dgSerReceiving> Receivings = new Edl256.FullObservableCollection<dgSerReceiving>();
         public Edl256.FullObservableCollection<dgSerProduct> Products = new Edl256.FullObservableCollection<dgSerProduct>();
+        public EdlDRO.enProdPack ProdPack = new enProdPack();
 
         private string _printerlab;
         public string PrinterLab
@@ -529,6 +539,20 @@ namespace EdlDRO
             }
         }
         #endregion
+    }
+    #endregion
+
+    #region xmRegSerOrder
+    public class enProdSeries
+    {
+        public string LabelCode { get; set; }
+        public string TraceCode { get; set; }
+        public string DocTyp { get; set; }
+        public int DocID { get; set; }
+    }
+    public class xmRegSerOrder : rgSerOrder
+    {
+        public List<enProdSeries> Products = new List<enProdSeries>();
     }
     #endregion
 }
