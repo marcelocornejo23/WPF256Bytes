@@ -30,6 +30,7 @@ namespace AppDRO
                             IdInt = oEntity.StockID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
+                            ValInt0 = oEntity.NumLabel,
                         });
                     }
                 }

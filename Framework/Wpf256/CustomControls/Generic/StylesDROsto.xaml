@@ -151,6 +151,49 @@
         <Setter Property="value3Path" Value="vtodate"/>
     </Style>
 
+    <Style x:Key="proProdSerialRegStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboSerStyle}">
+        <Setter Property="cboIsPreLoaded" Value="false"/>
+        <Setter Property="cboIsEnterSearch" Value="True"/>
+        <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Iniciarse Ingresando El Número De Serie o Todos Los Carácteres De La Etiqueta De Trazabilidad Seguido De Enter"/>
+        <Setter Property="valWidth" Value="250"/>
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="Key" Value="Serie:"/>
+        <Setter Property="lblWidth" Value="60"/>
+        <Setter Property="valWidth" Value="300"/>
+
+        <Setter Property="Key1" Value="Prod:"/>
+        <Setter Property="val1Path" Value="ValStr1"/>
+        <Setter Property="lbl1Width" Value="90"/>
+        <Setter Property="val1Width" Value="270"/>
+
+        <Setter Property="Key2" Value="Lote:"/>
+        <Setter Property="val2Path" Value="ValStr2"/>
+        <Setter Property="lbl2Width" Value="90"/>
+        <Setter Property="val2Width" Value="190"/>
+
+
+        <Setter Property="Key3" Value="Vto:"/>
+        <Setter Property="val3Path" Value="ValStr3"/>
+        <Setter Property="lbl3Width" Value="25"/>
+        <Setter Property="val3Width" Value="50"/>
+        <Setter Property="val3HorizontalAlignment" Value="Center"/>
+
+        <Setter Property="col0Header" Value="serie"/>
+        <Setter Property="col1Header" Value="producto"/>
+        <Setter Property="col2Header" Value="lote"/>
+        <Setter Property="col3Header" Value="vto"/>
+        <Setter Property="col0Width" Value="250"/>
+        <Setter Property="col1Width" Value="180"/>
+        <Setter Property="col2Width" Value="100"/>
+        <Setter Property="col3Width" Value="55"/>
+
+        <Setter Property="value0Path" Value="tracecode"/>
+        <Setter Property="value1Path" Value="productname"/>
+        <Setter Property="value2Path" Value="batchname"/>
+        <Setter Property="value3Path" Value="vtodate"/>
+    </Style>
+
     <Style x:Key="prodgBatchFullStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>

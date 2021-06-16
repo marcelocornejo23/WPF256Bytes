@@ -248,8 +248,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region rgSerOrder
-    public class rgSerOrder : Edl256.cmRegs
+    #region rgProdSerial
+    public class rgProdSerial : Edl256.cmRegs
     {
         #region Fields
         private int _stockid;
@@ -549,10 +549,10 @@ namespace EdlDRO
         }
         #endregion
     }
-#endregion
+    #endregion
 
-    #region cmRegSerOrder
-    public class cmRegSerOrder : rgSerOrder
+    #region cmRegProdSerial
+    public class cmRegProdSerial : rgProdSerial
     {
         #region Product
         private string _productname = "";
@@ -603,7 +603,7 @@ namespace EdlDRO
             set { _printerlab = value; RaisePropertyChanged("PrinterLab"); }
         }
 
-        public cmRegSerOrder()
+        public cmRegProdSerial()
         {
             Receivings.CollectionChanged += Receivings_CollectionChanged;
             Products.CollectionChanged += Products_CollectionChanged;
@@ -693,7 +693,7 @@ namespace EdlDRO
     }
     #endregion
 
-    #region xmRegSerOrder
+    #region xmRegProdSerial
     public class enProdSeries
     {
         public string LabelCode { get; set; }
@@ -701,7 +701,7 @@ namespace EdlDRO
         public string DocTyp { get; set; }
         public int DocID { get; set; }
     }
-    public class xmRegSerOrder : rgSerOrder
+    public class xmRegProdSerial : rgProdSerial
     {
         public List<enProdSeries> Products = new List<enProdSeries>();
     }

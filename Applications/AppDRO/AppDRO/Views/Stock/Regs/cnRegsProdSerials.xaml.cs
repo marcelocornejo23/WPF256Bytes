@@ -20,22 +20,22 @@ using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnRegsSerOrders : Wpf256.cnRegs
+    public partial class cnRegsProdSerials : Wpf256.cnRegs
     {
-        EdlDRO.cmRegSerOrder objReg;
+        EdlDRO.cmRegProdSerial objReg;
         private bool ChkSntInf;
         private int MinUnitPack = 3;
-        public cnRegsSerOrders()
+        public cnRegsProdSerials()
         {
-            _oEntContext = new EdlDRO.cmRegSerOrder();
-            EdlDRO.cmRegSerOrder def = new EdlDRO.cmRegSerOrder();
+            _oEntContext = new EdlDRO.cmRegProdSerial();
+            EdlDRO.cmRegProdSerial def = new EdlDRO.cmRegProdSerial();
             Edl256.InpcHelper.ResetProperties(def);
             def.StockID = 1;
             def.WarehID = 7;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            objReg = (EdlDRO.cmRegSerOrder)_oEntContext;
+            objReg = (EdlDRO.cmRegProdSerial)_oEntContext;
             dtgReceivings.ItemsSource = objReg.Receivings;
         }
 
@@ -62,6 +62,7 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
+                dtgProducts.ItemsSource = "";
             }
             catch (Exception exCmd)
             {
@@ -280,7 +281,7 @@ namespace AppDRO
             {
                 if (String.IsNullOrEmpty(objReg.PrinterLab))
                     PrinterLab.UpdList(PrinterLab.cboParameter);
-                BrlDRO.brSerOrders oBrl = new BrlDRO.brSerOrders();
+                BrlDRO.brRegProdSerials oBrl = new BrlDRO.brRegProdSerials();
                 try
                 {
                     if (objReg.SepUno != 0 & objReg.GS1Separators.Count == 0)
@@ -310,7 +311,7 @@ namespace AppDRO
                         UnitPack.IsEnabled = false;
                         objReg.ActSerials.AddRange(oBrl.GetSerActSerials(objReg.ProductID, Wpf256.bcApplication._UserLog));
                         if (objReg.GenPack)
-                            Wpf256.CustomControls.TaskDialog.Show("SE GENERARAN PACK CADA " + objReg.UnitPack.ToString() + " UNIDADES");
+                            Wpf256.CustomControls.TaskDialog.Show("SE GENERARAN PACKS CADA " + objReg.UnitPack.ToString() + " UNIDADES");
                         BeginWorkOrder();
                     }
                 }
@@ -446,14 +447,24 @@ namespace AppDRO
         {
             try
             {
+                bool setpack = false;
                 if (objReg.GenPack && objReg.UnitPack == objReg.PackCount)
                 {
                     ProcPack();
+                    setpack = true;
                 }
                 if (objReg.SumQtyFal == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
-                    dtgProducts.IsReadOnly = true;
+                    if (setpack)
+                    {
+                        Init();
+                        Edl256.InpcHelper.CopyObject(_oDefContext, _oEntContext);
+                    }
+                    else
+                    {
+                        dtgProducts.IsReadOnly = true;
+                    }
                 }
             }
             catch (Exception exCmd)
@@ -470,8 +481,23 @@ namespace AppDRO
             {
                 objReg.SetPack = true;
                 Process();
+                PrintPack();
                 objReg.SetPack = false;
                 objReg.PackCount = 0;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+
+        #region PrintPack
+        private void PrintPack()
+        {
+            try
+            {
+                Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LA ETIQUETA DEL PACK");
             }
             catch (Exception exCmd)
             {
@@ -521,8 +547,8 @@ namespace AppDRO
             {
                 InitAfterProcess = objReg.SumQtyFal > 0 ? false : true;
                 pgbBegin(10);
-                BrlDRO.brSerOrders oBrl = new BrlDRO.brSerOrders();
-                RetVal = oBrl.UpdSeries(objReg, Wpf256.bcApplication._UserLog);
+                BrlDRO.brRegProdSerials oBrl = new BrlDRO.brRegProdSerials();
+                RetVal = oBrl.UpdProdSerials(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }

@@ -10,7 +10,7 @@ namespace EdlDRO
     {
         private string _productname;
         private string _detail;
-        private string _vtodate;
+        private DateTime _vtodate;
         private string _tracecode;
         private string _labelcode;
         private string _batchname;
@@ -78,7 +78,7 @@ namespace EdlDRO
                 RaisePropertyChanged("LabelGS1");
             }
         }
-        public string VtoDate
+        public DateTime VtoDate
         {
             get { return _vtodate; }
             set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
@@ -131,8 +131,68 @@ namespace EdlDRO
         public string BarCode { get; set; }
         public string Gtin { get; set; }
         public int UnitItem { get; set; }
+        public int UnitPack { get; set; }
         public string LaboratoryName { get; set; }
         public string DrugName { get; set; }
+
+        private int _htypeid;
+        private int _ctempid;
+        private string _ctempname;
+        private string _ctempnote;
+        private int _ctypeid;
+        private int _stypeid;
+        public int HTypeID
+        {
+            get { return _htypeid; }
+            set
+            {
+                _htypeid = value;
+                RaisePropertyChanged("HTypeID");
+                RaisePropertyChanged("SaleType");
+            }
+        }
+        public string SaleType
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_htypeid)
+                {
+                    case 2:
+                        RetVal = "H";
+                        break;
+                    case 3:
+                        RetVal = "I";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set { _ctempid = value; RaisePropertyChanged("CTempID"); }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set { _ctempname = value; RaisePropertyChanged("CTempName"); }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
+        }
+        public int CTypeID
+        {
+            get { return _ctypeid; }
+            set { _ctypeid = value; RaisePropertyChanged("CTypeID"); }
+        }
+        public int STypeID
+        {
+            get { return _stypeid; }
+            set { _stypeid = value; RaisePropertyChanged("STypeID"); }
+        }
     }
 
     #endregion

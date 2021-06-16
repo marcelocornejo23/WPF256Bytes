@@ -11,6 +11,7 @@ namespace EdlDRO
         public int StockID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
+        public int NumLabel { get; set; }
     }
     #endregion
 
@@ -22,6 +23,7 @@ namespace EdlDRO
         private bool? _active;
         private bool? _enabled;
         private int _expminmonth;
+        private int _numlabel;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int StockID
@@ -48,6 +50,11 @@ namespace EdlDRO
         {
             get { return _expminmonth; }
             set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
+        }
+        public int NumLabel
+        {
+            get { return _numlabel; }
+            set { _numlabel = value; RaisePropertyChanged("NumLabel"); }
         }
         public string Flag
         {

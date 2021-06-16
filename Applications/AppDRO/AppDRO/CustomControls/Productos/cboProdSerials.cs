@@ -8,11 +8,40 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using Wpf256.CustomControls;
 
 namespace AppDRO
 {
     public class ccCboProdSerials : Wpf256.CustomControls.ccLblComboMul
     {
+        public List<EdlDRO.enProdSerial> oEntities = new List<EdlDRO.enProdSerial>();
+        public EdlDRO.enProdSerial oProdSerial;
+
+        #region OnApplyTemplate
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val != null)
+            {
+                val.ValueChanged += Val_ValueChanged;
+            }
+        }
+        #endregion
+
+        #region val_ValueChanged
+        private void Val_ValueChanged(object sender, RoutedEventArgs e)
+        {
+            oProdSerial = new EdlDRO.enProdSerial();
+            bcComboBox val = this.Template.FindName("cbo", this) as bcComboBox;
+            if (val.SelectedIndex != -1)
+            {
+                oProdSerial = oEntities[val.SelectedIndex - val.FirstItem];
+                RaiseEvent(new RoutedEventArgs(HandlerValueChangedEvent));
+            }
+        }
+        #endregion
+
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
@@ -24,7 +53,7 @@ namespace AppDRO
                 {
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        List<EdlDRO.enProdSerial> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         foreach (EdlDRO.enProdSerial oEntity in oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.LabelCode))
                         {
                             val._oItems.Add(new Edl256.edComboBox()
@@ -35,7 +64,7 @@ namespace AppDRO
                                 ValStr0 = oEntity.TraceGS1.ToString(),
                                 ValStr1 = oEntity.Description.ToString(),
                                 ValStr2 = oEntity.BatchName.ToString(),
-                                ValStr3 = oEntity.VtoDate,
+                                ValStr3 = Bdl256.fnHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
                             });
                         }
                     }

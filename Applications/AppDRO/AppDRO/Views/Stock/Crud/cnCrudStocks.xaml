@@ -18,27 +18,34 @@
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StockID" 
-                    cntTabOrder="1"
-                    valWidth="25" txtMaxLength="2"
-                    txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
-                    Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
+            cntTabOrder="1"
+            valWidth="25" txtMaxLength="2"
+            txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     
+            Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
-                    cntTabOrder="2" 
-                    cntMargin="240,0,10,0"
-                    valBinding="True"      
-                    cntIsGridQuery="true"                             
-                    Style="{DynamicResource wpfActiveStyle}"/>
+            cntTabOrder="2" 
+            cntMargin="240,0,10,0"
+            valBinding="True"      
+            cntIsGridQuery="true"                             
+            Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
-                    Key="Nombre:" cntTabOrder="2"
-                    cntIsGridQuery="true"     
-                    valWidth="200" txtCharacterCasing="Upper" 
-                    cntIsRequired="true"     
-                    valBinding="True"      
-                    Style="{DynamicResource LbvTextBoxStyle}"/>
+            Key="Nombre:" cntTabOrder="2"
+            cntIsGridQuery="true"     
+            valWidth="200" txtCharacterCasing="Upper" 
+            cntIsRequired="true"     
+            valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="ExpMinMonth" 
             cntTabOrder="11"
-            valBinding="true"
-            cntIsRequired="true"  
+            valBinding="true" cntIsRequired="true" 
             Style="{DynamicResource proExpMinMonthStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="NumLabel" 
+            cntTabOrder="12" valBinding="true"
+            Key="Próxima Etiqueta:" lblWidth="90" 
+            valWidth="55" cntMargin="155,0,0,0"
+            cntIsRequired="true" txtMaxLength="7"
+            txtStringFormatEnabled="#######" 
+            txtStringFormatDisabled="0000000;;#######"   
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
     </Grid>
 </ui:cnCRUD>

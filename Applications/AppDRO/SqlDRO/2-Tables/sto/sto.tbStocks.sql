@@ -9,6 +9,7 @@ CREATE TABLE [sto].[Stocks](
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[ExpMinMonth] [tinyint] NOT NULL DEFAULT (12),
+	[NumLabel] [int] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

@@ -6,9 +6,14 @@ Select a.SerialID,a.Active,a.Enabled,a.PackID,a.ProductID,
 	a.SerieLength,BatchLength=len(Rtrim(c.Batch)),
 	a.StockID,StockName=d.Name,a.WarehID,WarehName=e.Name,
 	a.TraceCode,a.LabelCode,a.SNTInf,a.Labelled,a.Doc,a.IngID,
-	c.Gtin,c.Troquel,c.BarCode,a.UnitItem,
+	c.Gtin,c.Troquel,c.BarCode,a.UnitItem,b.UnitPack,
 	a.CreUser,a.CreDate,a.UpdUser,a.UpdDate,
-	LaboratoryName=ISNULL(f.Name,''),DrugName=ISNULL(g.Name,'')
+	LaboratoryName=ISNULL(f.Name,''),DrugName=ISNULL(g.Name,''),
+	CTempID=isnull(b.CTempID,0),CTempName=isnull(h.Name,''),
+	CTempNote=isnull(b.CTempNote,''),
+	HTypeID=isnull(b.HTypeID,0),
+	CTypeID=isnull(b.CTypeID,0),
+	STypeID=isnull(b.STypeID,0)	
 	From [pro].[ProdSerials] a
 	Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 	Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
@@ -16,6 +21,7 @@ Select a.SerialID,a.Active,a.Enabled,a.PackID,a.ProductID,
 	Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 	Left Outer Join [alf].[Laboratories] f On b.LaboratoryID=f.LaboratoryID
 	Left Outer Join [alf].[Drugs] g On b.DrugID=g.DrugID
+	Left Outer Join [pro].[ConservationTemps] h On b.CTempID=h.CTempID
 GO
 
 Create Or Alter View [pro].[vProdSeries]

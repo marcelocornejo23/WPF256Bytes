@@ -35,7 +35,7 @@ namespace AppDRO
                                 ValStr0 = oEntity.TraceGS1.ToString(),
                                 ValStr1 = oEntity.Description.ToString(),
                                 ValStr2 = oEntity.BatchName.ToString(),
-                                ValStr3 = oEntity.VtoDate,
+                                ValStr3 = Bdl256.fnHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
                             });
                         }
                     }
