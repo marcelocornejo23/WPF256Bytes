@@ -57,11 +57,10 @@ Begin
 					i.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf
 			Union
 			Select a.DocTyp,i.DocID,a.StockID,i.WarehID,i.ProductID,i.BatchID,
-				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf,c.UnitItem*-1
+				b.SerialID,i.PackID,a.DocTyp,i.DocID,a.CreDate,i.SNTInf,b.UnitItem*-1
 				From Inserted i
 				Left Outer Join [sto].[Destructions] a On i.DocID=a.DocID
-				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
-				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
+				Left Outer Join [pro].[ProdSerials] b On i.PackID=b.PackID
 				Where i.PackID<>0
 		Update [sto].[DesOrdersDetail]
 			Set QtyDes=y.QtyDes+z.Quantity

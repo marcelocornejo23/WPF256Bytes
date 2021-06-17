@@ -48,11 +48,10 @@ Begin
 				Where i.PackID=0
 			Union
 			Select a.DocTyp,i.DocID,i.StockID,i.WarehID,i.ProductID,i.BatchID,
-				b.SerialID,i.PackID,a.CreDate,c.UnitItem*-1
+				b.SerialID,i.PackID,a.CreDate,b.UnitItem*-1
 				From Inserted i
 				Left Outer Join [sto].[DesOrders] a On i.DocID=a.DocID
-				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
-				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
+				Left Outer Join [pro].[ProdSerials] b On i.PackID=b.PackID
 				Where i.PackID<>0
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,PackID,UpdDate,Quantity)
@@ -63,11 +62,10 @@ Begin
 				Where i.PackID=0
 			Union
 			Select a.DocTyp,i.DocID,i.StockID,a.WarehID,i.ProductID,i.BatchID,
-				b.SerialID,i.PackID,a.CreDate,c.UnitItem
+				b.SerialID,i.PackID,a.CreDate,b.UnitItem
 				From Inserted i
 				Left Outer Join [sto].[DesOrders] a On i.DocID=a.DocID
-				Left Outer Join [pro].[ProdPackSerials] b On i.PackID=b.PackID
-				Left Outer Join [pro].[ProdSerials] c On b.SerialID=c.SerialID
+				Left Outer Join [pro].[ProdSerials] b On i.PackID=b.PackID
 				Where i.PackID<>0
 		Insert Into [pur].[DevOrdersCancel] 
 			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)

@@ -135,7 +135,17 @@ Begin
 				Where a.Doc='IC'
 				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
-				and y.BatchID=z.BatchID			
+				and y.BatchID=z.BatchID		
+		If Update(PackID)
+			Update [pro].[ProdPacks]
+				Set UnitPack=z.UnitPack
+				From [pro].[ProdPacks] y,
+				(Select d.PackID,UnitPack=isnull(sum(p.UnitItem),0)
+					From Deleted d 
+					Left Outer Join [pro].[ProdSerials] p On d.PackID=p.PackID
+					Where d.PackID<>0
+					Group By d.PackID) z
+				Where y.PackID=z.PackID				
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -161,6 +171,17 @@ Begin
 					Where PackID<>0
 					Group By PackID,StockID,WarehID,Active) b
 				Where a.PackID=b.PackID	
+		If Update(PackID)
+			Update [pro].[ProdPacks]
+				Set UnitPack=z.UnitPack
+				From [pro].[ProdPacks] y,
+				(Select d.PackID,UnitPack=isnull(sum(p.UnitItem),0)
+					From Inserted i
+					Left Outer Join Deleted d On i.PackID=d.PackID
+					Left Outer Join [pro].[ProdSerials] p On d.PackID=p.PackID
+					Where i.PackID=0 and d.PackID<>0
+					Group By d.PackID) z
+				Where y.PackID=z.PackID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -170,6 +191,7 @@ Begin
 	End Catch
 End
 GO
+
 
 
 
