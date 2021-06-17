@@ -33,13 +33,9 @@ Begin
 				Where SerialID In (Select SerialID
 				From OpenXml (@iDoc,@XmlPathSeries,2) 
 					With (SerialID int))
-			Select a.SerialID,a.PackID,
-				LabelPack=isnull(b.LabelCode,''),
-				StockName=isnull(c.Name,''),WarehName=isnull(d.Name,'')
+			Select a.SerialID,a.PackID,LabelPack=isnull(b.LabelCode,'')
 				From [pro].[ProdSerials] a
 					Left Outer Join [pro].[ProdPacks] b On a.PackID=b.PackID
-					Left Outer Join [sto].[Stocks] c On b.StockID=c.StockID
-					Left Outer Join [sto].[WareHouses] d On b.WarehID=d.WarehID
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Commit Transaction
 	End Try

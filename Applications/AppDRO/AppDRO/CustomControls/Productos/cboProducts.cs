@@ -38,7 +38,6 @@ namespace AppDRO
         }
         #endregion
 
-
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {

@@ -232,7 +232,7 @@ namespace Edl256
                 if(!String.IsNullOrEmpty(gs1Code))
                 {
                     string Serie = gs1Code.Substring(gs1Code.IndexOf("(21)")+5, SerieLength);
-                    Result = LabelCode.Substring(0, 16) + Serie;
+                    Result = LabelCode.Substring(0, 16) + "21" + Serie;
                 }
             }
             catch { }

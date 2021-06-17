@@ -51,7 +51,9 @@ namespace EdlDRO
     {
         #region Fields
         private int _stockid;
+        private string _stockname;
         private int _warehid;
+        private string _warehname;
         private int _productid;
         private string _productname;
         private string _detail;
@@ -59,7 +61,6 @@ namespace EdlDRO
         private string _batch;
         private DateTime _vtodate;
         private bool _genpack;
-        private bool _setpack;
         private int _unitpack;
         #endregion
 
@@ -69,10 +70,20 @@ namespace EdlDRO
             get { return _stockid; }
             set { _stockid = value; RaisePropertyChanged("StockID"); }
         }
+        public string StockName
+        {
+            get { return _stockname; }
+            set { _stockname = value; RaisePropertyChanged("StockName"); }
+        }
         public int WarehID
         {
             get { return _warehid; }
             set { _warehid = value; RaisePropertyChanged("WarehID"); }
+        }
+        public string WarehName
+        {
+            get { return _warehname; }
+            set { _warehname = value; RaisePropertyChanged("WarehName"); }
         }
         public int ProductID
         {
@@ -124,11 +135,6 @@ namespace EdlDRO
         {
             get { return _genpack; }
             set { _genpack = value; RaisePropertyChanged("GenPack"); }
-        }
-        public bool SetPack
-        {
-            get { return _setpack; }
-            set { _setpack = value; RaisePropertyChanged("SetPack"); }
         }
         public int UnitPack
         {

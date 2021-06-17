@@ -94,7 +94,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Binding="{Binding PackID, StringFormat='{}{0:0000000;;#}'}"
+                    <DataGridTextColumn Binding="{Binding SerialPackID, StringFormat='{}{0:0000000;;#}'}"
                         Header="Nº DE PACK" Width="70" IsReadOnly="True" 
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <cc:dgTemplateColumn Header="CANTIDAD" Width="60" IsReadOnly="True">

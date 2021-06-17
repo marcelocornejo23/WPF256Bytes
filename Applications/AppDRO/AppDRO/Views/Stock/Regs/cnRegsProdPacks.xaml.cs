@@ -89,7 +89,9 @@ namespace AppDRO
             objReg.VtoDate = SerialID.oProdSerial.VtoDate;
             objReg.LaboratoryName = SerialID.oProdSerial.LaboratoryName;
             objReg.StockID = SerialID.oProdSerial.StockID;
+            objReg.StockName = SerialID.oProdSerial.StockName;
             objReg.WarehID = SerialID.oProdSerial.WarehID;
+            objReg.WarehName = SerialID.oProdSerial.WarehName;
             objReg.UnitPack = SerialID.oProdSerial.UnitPack;
             UnitPack.IsEnabled = objReg.ProductID == 0 ? false : true;
         }
@@ -157,7 +159,6 @@ namespace AppDRO
         {
             EdlDRO.dgSerProdSerial obj = (EdlDRO.dgSerProdSerial)dtgProducts.Items[dtgProducts.SelectedIndex];
             obj.Quantity = obj.UnitItem;
-            obj.IsLocked = obj.IsValid;
         }
         #endregion
 
@@ -202,11 +203,9 @@ namespace AppDRO
         {
             try
             {
-                bool setpack = false;
                 if (objReg.UnitPack == objReg.PackCount)
                 {
                     ProcPack();
-                    setpack = true;
                 }
             }
             catch (Exception exCmd)
@@ -221,10 +220,8 @@ namespace AppDRO
         {
             try
             {
-                objReg.SetPack = true;
                 Process();
                 PrintPack();
-                objReg.SetPack = false;
                 objReg.PackCount = 0;
             }
             catch (Exception exCmd)
@@ -263,7 +260,7 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (objReg.Products.Where(x => x.PackID == 0 & x.SerialID != 0).ToList().Count == 0)
+            if (objReg.Products.Where(x => x.SerialPackID == 0 & x.SerialID != 0).ToList().Count == 0)
             {
                 RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
             }
@@ -271,7 +268,7 @@ namespace AppDRO
             {
                 if (String.IsNullOrEmpty(RetVal))
                 {
-                    if (objReg.Products.Where(x => x.PackID == 0).Sum(x => x.Quantity) > 0)
+                    if (objReg.Products.Where(x => x.SerialPackID == 0).Sum(x => x.Quantity) > 0)
                         RetVal = "TODAVIA NO SE HA COMPLETADO EL PACK";
                 }
             }

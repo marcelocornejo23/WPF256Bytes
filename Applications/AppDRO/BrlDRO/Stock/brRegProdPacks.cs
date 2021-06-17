@@ -29,16 +29,18 @@ namespace BrlDRO
                     VtoDate = objReg.VtoDate,
                     UnitPack = objReg.UnitPack,
                     LaboratoryName = objReg.LaboratoryName,
+                    StockName = objReg.StockName,
+                    WarehName = objReg.WarehName,
                 };
                 bool DatPack = false;
-                int Series = objReg.Products.Where(x => x.PackID == 0).ToList().Count;
+                int Series = objReg.Products.Where(x => x.SerialPackID == 0).ToList().Count;
                 EdlDRO.xmRegProdPack obj = new EdlDRO.xmRegProdPack();
                 obj.StockID = objReg.StockID;
                 obj.WarehID = objReg.WarehID;
                 obj.ProductID = objReg.ProductID;
                 obj.BatchID = objReg.BatchID;
                 obj.UnitPack = objReg.UnitPack;
-                obj.Products.AddRange(objReg.Products.Where(x => x.PackID == 0).Select(y => new EdlDRO.enProdPacks
+                obj.Products.AddRange(objReg.Products.Where(x => x.SerialPackID == 0).Select(y => new EdlDRO.enProdPacks
                 {
                     SerialID = y.SerialID
                 }).ToList());
@@ -51,19 +53,15 @@ namespace BrlDRO
                     int SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
                     int PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     string LabelPack = dr["LabelPack"].ToString().Trim();
-                    string StockName = dr["StockName"].ToString().Trim();
-                    string WarehName = dr["WarehName"].ToString().Trim();
                     if (!DatPack)
                     {
                         DatPack = true;
                         objReg.ProdPack.PackID = PackID;
                         objReg.ProdPack.LabelCode = LabelPack;
-                        objReg.ProdPack.StockName = StockName;
-                        objReg.ProdPack.WarehName = WarehName;
                     }
                     foreach (EdlDRO.dgSerProdSerial item in objReg.Products.Where(x => x.PackID == 0 & x.SerialID == SerialID))
                     {
-                        item.PackID = PackID;
+                        item.SerialPackID = PackID;
                         break;
                     }
                 }
