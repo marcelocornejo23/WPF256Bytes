@@ -10,42 +10,12 @@ namespace EdlDRO
     public class dgSerProdSerial : EdlDRO.dgProdSerDetail
     {
         private int _quantity;
-        private bool _approvedpro;
-        private bool _approvedexp;
-        private bool _approvedqty;
-        private bool _qtyfocus;
-        private int _qtydes;
 
         #region Properties
         public int Quantity
         {
             get { return _quantity; }
             set { _quantity = value; RaisePropertyChanged("Quantity"); }
-        }
-        public int QtyDes
-        {
-            get { return _qtydes; }
-            set { _qtydes = value; RaisePropertyChanged("QtyDes"); }
-        }
-        public bool ApprovedPro
-        {
-            get { return _approvedpro; }
-            set { _approvedpro = value; RaisePropertyChanged("ApprovedPro"); }
-        }
-        public bool ApprovedExp
-        {
-            get { return _approvedexp; }
-            set { _approvedexp = value; RaisePropertyChanged("ApprovedExp"); }
-        }
-        public bool ApprovedQty
-        {
-            get { return _approvedqty; }
-            set { _approvedqty = value; RaisePropertyChanged("ApprovedQty"); }
-        }
-        public bool QtyFocus
-        {
-            get { return _qtyfocus; }
-            set { _qtyfocus = value; RaisePropertyChanged("QtyFocus"); }
         }
         #endregion
 
@@ -55,41 +25,9 @@ namespace EdlDRO
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "ProductID":
-                    if (ProductID == 0)
-                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
-                    break;
-                case "BatchID":
-                    if (BatchID == 0 & ProductID != 0)
-                        ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
-                    break;
-                case "WarehID":
-                    if (WarehID > 0)
-                    {
-                        if (WarehID == 7 || WarehID == 8)
-                        {
-                            // distribucion y automatico
-                        }
-                        else
-                            ErrorMsg = "DEBE PERTENECER AL DEPOSITO DE DISTRIBUCION";
-                    }
-                    break;
-                case "Quantity":
-                    if (ApprovedExp & QtyFocus & (Quantity > QtyDisp || Quantity < 1))
-                        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO " + Environment.NewLine + "Y MENOR O IGUAL AL STOCK DISPONIBLE";
-                    break;
-                case "ApprovedPro":
-                    if (!ApprovedPro & Quantity > 0)
-                        ErrorMsg = "ESTE PRODUCTO NO FUE SOLICITADO";
-                    break;
-                case "ApprovedExp":
-                    if (!ApprovedExp & Quantity > 0)
-                        ErrorMsg = "ESTE VENCIMIENTO NO FUE SOLICITADO";
-                    break;
-                case "ApprovedQty":
-                    if (ApprovedExp & QtyFocus & !ApprovedQty & Quantity > 0)
-                        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
-                            "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
+                case "SerialID":
+                    if (SerialID == 0)
+                        ErrorMsg = "DEBE LEER EL NUMERO DE SERIE DEL PRODUCTO";
                     break;
             }
             return ErrorMsg;
@@ -101,20 +39,7 @@ namespace EdlDRO
         {
             get
             {
-                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" +
-                    (SerialID != 0 ? SerialID.ToString() : Item.ToString());
-            }
-        }
-        #endregion
-
-        #region Unique
-        public string Unique
-        {
-            get
-            {
-                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+                return SerialID.ToString();
             }
         }
         #endregion

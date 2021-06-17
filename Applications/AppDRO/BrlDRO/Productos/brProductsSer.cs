@@ -36,6 +36,7 @@ namespace BrlDRO
                     oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oEntity.WarehName = dr["WarehName"].ToString().Trim();
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.SerialPackID = Bdl256.fnHelper.ConvertToInt32(dr["SerialPackID"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);

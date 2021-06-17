@@ -189,4 +189,159 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class dgCboProdPackSer : Wpf256.CustomControls.dgComboMul
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboProductsSer));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.brProductsSer oBrl = new BrlDRO.brProductsSer();
+            try
+            {
+                int SearchSource = 2;   //busqueda de series
+                EdlDRO.cmRegProdPack objParent = (EdlDRO.cmRegProdPack)ucParent._oEntContext;
+                int StockProdID = objParent.StockID;
+                List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, StockProdID, Wpf256.bcApplication._UserLog);
+                if (oEntities.Count == 1)
+                {
+                    if(oEntities[0].ProductID!=objParent.ProductID)
+                    {
+                        ValidMsg = "CORRESPONDE AL PRODUCTO " + oEntities[0].ProdDesc;
+                    }
+                    else
+                    {
+                        if(oEntities[0].BatchID!=objParent.BatchID)
+                        {
+                            ValidMsg = "LOTE " + oEntities[0].Batch;
+                        }
+                        else
+                        {
+                            if (!oEntities[0].Active)
+                            {
+                                ValidMsg = "NO SE ENCUENTRA ACTIVA";
+                            }
+                            else
+                            {
+                                if (oEntities[0].SerialPackID != 0)
+                                {
+                                    ValidMsg = "YA SE ENCUENTRA INCLUIDA EN EL PACK " + Edl256.Helper.StrZero(oEntities[0].SerialPackID, 7);
+                                }
+                                else
+                                {
+                                    if(oEntities[0].StockID!=objParent.StockID)
+                                    {
+                                        ValidMsg = "PERTENECE AL STOCK " + oEntities[0].StockName;
+                                    }
+                                    else
+                                    {
+                                        if(oEntities[0].WarehID!=objParent.WarehID)
+                                        {
+                                            ValidMsg = "PERTENECE AL DEPOSITO " + oEntities[0].WarehName;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if(!String.IsNullOrEmpty(ValidMsg))
+                    {
+                        ValidMsg = oEntities[0].LabelGS1 + Environment.NewLine + Environment.NewLine + ValidMsg;
+                    }
+                }
+                if (String.IsNullOrEmpty(ValidMsg))
+                {
+                    var SortedList = oEntities.OrderBy(x => x.ProductName).ToList();
+                    foreach (EdlDRO.dgProdSerDetail oEntity in SortedList)
+                    {
+                        _oItems.Add(new Edl256.edComboBox()
+                        {
+                            IdInt = oEntity.ProductID,
+                            IdStr = oEntity.ProductID.ToString(),
+                            Name = oEntity.ProductName.ToString(),
+                            Active = oEntity.Active,
+                            ValStr0 = oEntity.ProductID.ToString(),
+                            ValStr1 = oEntity.ProductName.ToString(),
+                            ValStr2 = oEntity.Detail.ToString(),
+                            ValStr3 = oEntity.Batch.ToString(),
+                            ValStr4 = Wpf256.BaseHelper.ConvertToDD_MM_YY(oEntity.VtoDate),
+                            ValStr5 = oEntity.BarCode.ToString(),
+                            ValStr6 = oEntity.Troquel.ToString(),
+                            ValStr7 = oEntity.Gtin.ToString(),
+                            ValStr8 = oEntity.StockName.ToString(),
+                            ValStr9 = oEntity.WarehName.ToString(),
+                            ValStrc = oEntity.TraceCode.ToString(),
+                            ValStrd = oEntity.LabelCode.ToString(),
+                            ValStre = oEntity.LabelPack.ToString(),
+                            ValStrf = oEntity.LabelGS1.ToString(),
+                            ValInt0 = oEntity.PackID,
+                            ValInt1 = oEntity.SerialID,
+                            ValInt2 = oEntity.BatchID,
+                            ValInt3 = oEntity.SerieLength,
+                            ValInt4 = oEntity.StockID,
+                            ValInt5 = oEntity.WarehID,
+                            ValInt6 = oEntity.UnitItem,
+                            ValInt9 = oEntity.QtyDisp,
+                            ValLog0 = oEntity.SNTInf,
+                            ValLog1 = oEntity.Serialized,
+                            ValLog2 = oEntity.Labelled,
+                            ValDte0 = oEntity.VtoDate
+                        });
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            EdlDRO.dgProdSerDetail obj = (EdlDRO.dgProdSerDetail)dgParent.Items[dgParent.SelectedIndex];
+            obj.ProductID = (int)oEntity.IdInt;
+            obj.ProductName = oEntity.ValStr1;
+            obj.Detail = oEntity.ValStr2;
+            obj.BarCode = oEntity.ValStr5;
+            obj.Troquel = oEntity.ValStr6;
+            obj.Gtin = oEntity.ValStr7;
+            obj.Active = (bool)oEntity.Active;
+            obj.StockName = oEntity.ValStr8;
+            obj.WarehName = oEntity.ValStr9;
+            obj.TraceCode = oEntity.ValStrc;
+            obj.LabelCode = oEntity.ValStrd;
+            obj.LabelPack = oEntity.ValStre;
+            obj.PackID = oEntity.ValInt0;
+            obj.SerialID = oEntity.ValInt1;
+            obj.SerieLength = oEntity.ValInt3;
+            obj.StockID = oEntity.ValInt4;
+            obj.WarehID = oEntity.ValInt5;
+            obj.SNTInf = oEntity.ValLog0;
+            obj.Serialized = oEntity.ValLog1;
+            obj.Labelled = oEntity.ValLog2;
+            obj.QtyDisp = oEntity.ValInt9;
+            obj.UnitItem = oEntity.ValInt6;
+            obj.Batch = oEntity.ValStr3;
+            obj.BatchID = oEntity.ValInt2;
+            obj.VtoDate = oEntity.ValDte0;
+            obj.ExpDate = Wpf256.BaseHelper.ConvertToYYMM(oEntity.ValDte0);
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+    }
 }

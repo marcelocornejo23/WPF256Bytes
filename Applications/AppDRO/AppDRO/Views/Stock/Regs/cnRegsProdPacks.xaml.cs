@@ -131,10 +131,6 @@ namespace AppDRO
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
-                finally
-                {
-                    pgbEnd();
-                }
             }
         }
         #endregion
@@ -156,18 +152,12 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgProducts_DataGridBeginEdit
-        private void dtgProducts_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        #region ProductID_RaiseValueChanged
+        private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            try
-            {
-                EdlDRO.dgSerProduct obj = (EdlDRO.dgSerProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
+            EdlDRO.dgSerProdSerial obj = (EdlDRO.dgSerProdSerial)dtgProducts.Items[dtgProducts.SelectedIndex];
+            obj.Quantity = obj.UnitItem;
+            obj.IsLocked = obj.IsValid;
         }
         #endregion
 
@@ -176,7 +166,7 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.dgSerProduct obj = (EdlDRO.dgSerProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
+                EdlDRO.dgSerProdSerial obj = (EdlDRO.dgSerProdSerial)dtgProducts.Items[dtgProducts.SelectedIndex];
                 if (!String.IsNullOrEmpty(obj.LabelCode))
                 {
                     string MsgValid = "";
@@ -295,7 +285,7 @@ namespace AppDRO
             int RetVal = 0;
             try
             {
-                //InitAfterProcess = objReg.SumQtyFal > 0 ? false : true;
+                InitAfterProcess = false;
                 pgbBegin(10);
                 BrlDRO.brRegProdPacks oBrl = new BrlDRO.brRegProdPacks();
                 RetVal = oBrl.UpdProdPacks(objReg, Wpf256.bcApplication._UserLog);

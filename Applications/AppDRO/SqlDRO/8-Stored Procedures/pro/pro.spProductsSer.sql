@@ -99,7 +99,7 @@ Begin
 						a.ProductID,ProductName=a.Name,a.Detail,
 						BatchID=0,Batch='',VtoDate='',
 						a.BarCode,a.Troquel,a.Gtin,
-						a.SNTInf,a.Serialized,a.Labelled,
+						a.SNTInf,a.Serialized,a.Labelled,SerialPackID=0,
 						SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
 						UnitItem=0,QtyDisp=isnull(b.Units,0)
 						From [pro].[Products] a
@@ -117,7 +117,7 @@ Begin
 								a.ProductID,ProductName=a.Name,a.Detail,
 								BatchID=0,Batch='',VtoDate='',
 								a.BarCode,a.Troquel,a.Gtin,
-								a.SNTInf,a.Serialized,a.Labelled,
+								a.SNTInf,a.Serialized,a.Labelled,SerialPackID=0,
 								SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
 								UnitItem=0,QtyDisp=isnull(b.Units,0)
 								From [pro].[Products] a
@@ -133,7 +133,7 @@ Begin
 								a.ProductID,ProductName=a.Name,a.Detail,
 								BatchID=0,Batch='',VtoDate='',
 								a.BarCode,a.Troquel,a.Gtin,
-								a.SNTInf,a.Serialized,a.Labelled,
+								a.SNTInf,a.Serialized,a.Labelled,SerialPackID=0,
 								SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
 								UnitItem=0,QtyDisp=isnull(b.Units,0)
 								From [pro].[Products] a
@@ -156,6 +156,7 @@ Begin
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
 						Gtin=IsNull(c.Gtin,''),a.SNTInf,Serialized=1,a.Labelled,
+						SerialPackID=a.PackID,
 						a.SerialID,a.TraceCode,a.LabelCode,a.SerieLength,
 						a.UnitItem,QtyDisp=a.UnitItem
 						From [pro].[ProdSerials] a
@@ -172,6 +173,7 @@ Begin
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
 						Gtin=IsNull(c.Gtin,''),a.SNTInf,Serialized=1,a.Labelled,
+						SerialPackID=a.PackID,
 						a.SerialID,a.TraceCode,a.LabelCode,a.SerieLength,
 						a.UnitItem,QtyDisp=a.UnitItem
 						From [pro].[ProdSerials] a
@@ -192,6 +194,7 @@ Begin
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
 						Gtin=IsNull(c.Gtin,''),SNTInf=0,Serialized=0,Labelled=0,
+						SerialPackID=0,
 						SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
 						UnitItem=a.UnitPack,QtyDisp=a.UnitPack
 						From [pro].[ProdPacks] a
@@ -208,6 +211,7 @@ Begin
 						a.BatchID,Batch=IsNull(c.Batch,''),VtoDate=IsNull(c.VtoDate,''),
 						BarCode=IsNull(c.BarCode,''),Troquel=IsNull(c.Troquel,''),
 						Gtin=IsNull(c.Gtin,''),SNTInf=0,Serialized=0,Labelled=0,
+						SerialPackID=0,
 						SerialID=0,TraceCode='',LabelCode='',SerieLength=0,
 						UnitItem=a.UnitPack,QtyDisp=a.UnitPack
 						From [pro].[ProdPacks] a
@@ -226,4 +230,5 @@ Begin
 	End Catch
 End
 GO
+
 

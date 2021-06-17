@@ -76,22 +76,21 @@
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
                 Width="600" Height="420" IsReadOnly="True"
-                DataGridBeginEdit="dtgProducts_DataGridBeginEdit"
                 DataGridCellValue="dtgProducts_DataGridCellValue"
                 DataGridCellValid="dtgProducts_DataGridCellValid"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
-                    <cc:dgTemplateColumn Header="NUMERO DE SERIE" Width="433">
+                    <cc:dgTemplateColumn Header="NUMERO DE SERIE" Width="433" IsReadOnly="False">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding LabelGS1}" 
-                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                                <TextBlock Text="{Binding LabelGS1}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <TextBox Text="{Binding LabelCode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
-                                    Style="{DynamicResource dgTemplateTextBoxAlignToLeftStyle}"/>                               
+                                <dro:dgCboProdPackSer x:Name="cbo" 
+                                    Style="{DynamicResource prodgProductSerStyle}"
+                                    RaiseValueChanged="ProductID_RaiseValueChanged"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>

@@ -1594,6 +1594,7 @@ namespace EdlDRO
         private Int64 _transnum;
         private int _serielength;
         private int _unititem;
+        private int _serialpackid;
         public int SerialID
         {
             get { return _serialid; }
@@ -1617,6 +1618,11 @@ namespace EdlDRO
                 RaisePropertyChanged("SerieLength");
                 RaisePropertyChanged("LabelGS1");
             }
+        }
+        public int SerialPackID
+        {
+            get { return _serialpackid; }
+            set { _serialpackid = value; RaisePropertyChanged("SerialPackID"); }
         }
         public int UnitItem
         {
