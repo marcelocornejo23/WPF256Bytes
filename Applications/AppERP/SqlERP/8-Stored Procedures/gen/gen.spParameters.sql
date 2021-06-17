@@ -31,7 +31,8 @@ Begin
 		a.AccSirID,AccSirName=isnull(m.Name,''),
 		a.AccCrgID,AccCrgName=isnull(n.Name,''),
 		BExpCdpID,BExpCdtID,BExpIdcID,a.DaysTol,
-		a.PercExp,a.ValDateMin,a.ValDateMax
+		a.PercExp,a.ValDateMin,a.ValDateMax,
+		a.StopFacturas
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'
 		Left Outer Join [acc].[Taxes] c On c.Name='IVA CREDITO FISCAL'
@@ -69,6 +70,7 @@ Begin
 			a.IvaTasaID,a.IvaTasa,a.wsAfipFElect,a.SirTasa,
 			IvaTaxIDSal=b.TaxID,IvaTaxIDPur=c.TaxID,a.IdcTasa,
 			a.DaysTol,a.PercExp,a.ValDateMin,a.ValDateMax,
+			a.StopFacturas,
 			a.AccDeuID,AccDeuName=isnull(f.Name,''),
 			a.AccAcrID,AccAcrName=isnull(g.Name,''),
 			a.AccCheID,AccCheName=isnull(d.Name,''),
@@ -128,7 +130,8 @@ Begin
 					BExpCdpID=x.BExpCdpID,BExpCdtID=x.BExpCdtID,
 					BExpIdcID=x.BExpIdcID,
 					DaysTol=x.DaysTol,PercExp=x.PercExp,
-					ValDateMin=x.ValDateMin,ValDateMax=x.ValDateMax
+					ValDateMin=x.ValDateMin,ValDateMax=x.ValDateMax,
+					StopFacturas=x.StopFacturas
 				From [dbo].[Parameters] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (AccDeuID char(7),AccAcrID char(7),
@@ -140,7 +143,8 @@ Begin
 						SirTasa smallmoney,AccCrgID char(7),
 						BExpCdpID int,BExpCdtID int,BExpIdcID int,
 						DaysTol int,PercExp smallmoney,
-						ValDateMin datetime,ValDateMax datetime) x
+						ValDateMin datetime,ValDateMax datetime,
+						StopFacturas bit) x
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

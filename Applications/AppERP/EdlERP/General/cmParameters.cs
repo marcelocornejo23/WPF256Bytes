@@ -81,6 +81,7 @@ namespace EdlERP
         private decimal _percexp;
         private DateTime _valdatemin;
         private DateTime _valdatemax;
+        private bool _stopfacturas;
         public string AccDeuID
         {
             get { return _accdeuid; }
@@ -240,6 +241,11 @@ namespace EdlERP
         {
             get { return _valdatemax; }
             set { _valdatemax = value; RaisePropertyChanged("ValDateMax"); }
+        }
+        public bool StopFacturas
+        {
+            get { return _stopfacturas; }
+            set { _stopfacturas = value; RaisePropertyChanged("StopFacturas"); }
         }
     }
     #endregion

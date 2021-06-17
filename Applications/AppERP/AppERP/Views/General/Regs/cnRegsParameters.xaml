@@ -32,6 +32,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <erp:ccCboAccounts Grid.Row="2" x:Name="AccDeuID" 
             Key="Cuenta Deudora:" lblWidth="200"
@@ -105,7 +106,11 @@
         <cc:ccLblDatePicker Grid.Row="19" x:Name="ValDateMax" 
             Key="Valores Fecha(Máx):" lblWidth="200"
             valBinding="True" 
-            Style="{DynamicResource wpfDateStyle}"/>        
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="20" x:Name="StopFacturas" 
+            Key="Stop Facturacion:" HorizontalAlignment="Left"
+            valBinding="True" lblWidth="100"
+            Style="{DynamicResource wpfActiveStyle}"/>
     </Grid>
 </ui:cnRegs>
   

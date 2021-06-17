@@ -191,6 +191,7 @@ namespace BrlERP
                     oEntity.PercExp = Bdl256.fnHelper.ConvertToDecimal(dr["PercExp"]);
                     oEntity.ValDateMin = Bdl256.fnHelper.ConvertToDateTime(dr["ValDateMin"]);
                     oEntity.ValDateMax = Bdl256.fnHelper.ConvertToDateTime(dr["ValDateMax"]);
+                    oEntity.StopFacturas= Bdl256.fnHelper.ConvertToBool(dr["StopFacturas"]);
                 }
             }
             catch (Exception ex)
