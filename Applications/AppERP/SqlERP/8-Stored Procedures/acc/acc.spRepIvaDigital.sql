@@ -8,7 +8,7 @@ Begin
 	Begin Try
 		Select a.DocDate,RegDate=a.DocDate,a.DueDate,
 			a.CbteTipo,a.Doc,a.DocLet,a.DocPto,a.DocNum,
-			IvaTasas=case when a.IvaTasas=0 then 1 else a.IvaTasas end,
+			IvaTasas=a.IvaTasas,
 			Cuit=isnull(b.Cuit,''),TaxName=isnull(b.Name,''),
 			a.Amount,a.AmountGrav,a.AmountNGra,a.AmountIva,
 			a.AmountOTri,a.AmountIInt,
@@ -67,12 +67,13 @@ Begin
 	Begin Try
 		Select a.DocDate,a.RegDate,a.DueDate,
 			a.CbteTipo,a.Doc,a.DocLet,a.DocPto,a.DocNum,
-			IvaTasas=case when a.IvaTasas=0 then 1 else a.IvaTasas end,
+			a.IvaTasas,
 			Cuit=isnull(b.Cuit,''),TaxName=isnull(b.Name,''),
 			a.Amount,a.AmountGrav,a.AmountIva,
 			a.AmountOTri,a.AmountIInt,
 			a.AmountPIBr,a.AmountPIva,a.AmountPMun,
-			AmountNGra=case when a.DocLet='A' then a.AmountNGra
+			AmountNGra=case when a.IvaTasas=0 then 0
+				when a.DocLet='A' then a.AmountNGra
 				else a.Amount-a.AmountOTri-a.AmountIInt-
 				a.AmountPMun-a.AmountPIBr-a.AmountPIva-
 				a.AmountNGra-a.AmountGrav-a.AmountIva end,
