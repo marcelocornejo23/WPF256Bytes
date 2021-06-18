@@ -75,7 +75,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
-                Width="600" Height="420" IsReadOnly="True"
+                Width="600" Height="400" IsReadOnly="True"
                 DataGridCellValue="dtgProducts_DataGridCellValue"
                 DataGridCellValid="dtgProducts_DataGridCellValid"
                 Style="{DynamicResource DataGridEditErrorStyle}">

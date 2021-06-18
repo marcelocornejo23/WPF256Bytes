@@ -30,10 +30,13 @@ namespace BrlDRO.Compras
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.FCE = Bdl256.fnHelper.ConvertToBoolean(dr["FCE"]);
                     oEntity.Trans = Bdl256.fnHelper.ConvertToInt32(dr["Trans"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.DueDate = Bdl256.fnHelper.ConvertToDateTime(dr["DueDate"]);
                     oEntity.FinDate = Bdl256.fnHelper.ConvertToDateTime(dr["FinDate"]);
+                    oEntity.RegDate = Bdl256.fnHelper.ConvertToDateTime(dr["RegDate"]);
+                    oEntity.RecDate = Bdl256.fnHelper.ConvertToDateTime(dr["RecDate"]);
                     oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oEntity.DiscDue = Bdl256.fnHelper.ConvertToDecimal(dr["DiscDue"]);
                     oEntity.DaysFin = Bdl256.fnHelper.ConvertToInt32(dr["DaysFin"]);
@@ -73,19 +76,15 @@ namespace BrlDRO.Compras
                     oEntity.Ticket = dr["Ticket"].ToString().Trim();
                     oEntity.TicketID = Bdl256.fnHelper.ConvertToInt32(dr["TicketID"]);
                     oEntity.Closed = Bdl256.fnHelper.ConvertToBool(dr["Closed"]);
-                    oEntity.Copies = Bdl256.fnHelper.ConvertToInt32(dr["Copies"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
                     oEntity.DaysVal = Bdl256.fnHelper.ConvertToInt32(dr["DaysVal"]);
-
                     oEntity.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                     oEntity.CityName = dr["CityName"].ToString().Trim();
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
-
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
-                    oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
                     oEntity.PurchaseOrder = Bdl256.fnHelper.ConvertToInt32(dr["PurchaseOrder"].ToString().Trim());
                     oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntity.AgentName = dr["AgentName"].ToString().Trim();
@@ -123,32 +122,19 @@ namespace BrlDRO.Compras
                     oEntity.DesTyp = dr["DesTyp"].ToString().Trim();
                     oEntity.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
                     oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
-                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
-                    oEntity.LabelPack = dr["LabelPack"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
-                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
                     oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oEntity.Batch = dr["Batch"].ToString().Trim();
                     oEntity.VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
-                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
-                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
-                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
-                    oEntity.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
-                    oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
-                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
-                    oEntity.TransNum = Bdl256.fnHelper.ConvertToInt64(dr["TransNum"]);
 
                     oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
-                    oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
-                    oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
 
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);

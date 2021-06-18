@@ -150,6 +150,7 @@
     <Compile Include="CustomControls\Productos\cboProdSerials.cs" />
     <Compile Include="CustomControls\Productos\cboProductGroups.cs" />
     <Compile Include="CustomControls\Productos\txtSearchSerie.cs" />
+    <Compile Include="CustomControls\Stock\cboProcLabels.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboAnmat.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboErpProdSerials.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboSNTDocs.cs" />
@@ -488,6 +489,9 @@
     </Compile>
     <Compile Include="Views\Stock\cnProductSto.xaml.cs">
       <DependentUpon>cnProductSto.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Stock\Regs\cnRegsSerLabels.xaml.cs">
+      <DependentUpon>cnRegsSerLabels.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Stock\Regs\cnRegsProdPacks.xaml.cs">
       <DependentUpon>cnRegsProdPacks.xaml</DependentUpon>
@@ -1116,6 +1120,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Stock\cnProductSto.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Stock\Regs\cnRegsSerLabels.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

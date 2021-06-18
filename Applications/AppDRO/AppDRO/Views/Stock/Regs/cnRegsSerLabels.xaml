@@ -1,0 +1,76 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsSerLabels"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <dro:ccCboStocks Grid.Row="0" x:Name="StockID" 
+            Key="Stock:" lblWidth="50"
+            HandlerValueChanged="StockID_HandlerValueChanged"
+            valBinding="true" valWidth="140" 
+            cntMargin="10,0,10,0" IsEnabled="False"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="NumLabel" 
+            Key="Próxima:" valBinding="True" lblWidth="60"
+            cntMargin="200,0,0,0" cntIsEnabled="False"
+            txtStringFormatEnabled="0000000" valWidth="60"
+            txtStringFormatDisabled="0000000;;#######"
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="QtyLabel" 
+            Key="Cantidad:" valBinding="True" 
+            cntMargin="330,0,10,0" lblWidth="60"
+            txtStringFormatEnabled="0000000" valWidth="60"
+            txtStringFormatDisabled="0000000;;#######"                         
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <dro:ccCboProcLabels Grid.Row="1" x:Name="ProcID" 
+            Key="Proceso:" lblWidth="50"
+            HandlerValueChanged="ProcID_HandlerValueChanged"
+            valBinding="true" valWidth="140" 
+            cntMargin="10,0,10,0" IsEnabled="False"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="IniLabel" 
+            Key="Inicial:" valBinding="True" lblWidth="60"
+            cntMargin="200,0,0,0" cntIsEnabled="False"
+            txtStringFormatEnabled="0000000" valWidth="60"
+            txtStringFormatDisabled="0000000;;#######"                         
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="1" x:Name="EndLabel" 
+            Key="Final:" valBinding="True" lblWidth="60"
+            cntMargin="330,0,10,0" cntIsEnabled="False"
+            txtStringFormatEnabled="0000000" valWidth="60"
+            txtStringFormatDisabled="0000000;;#######"  
+            txtTextAlignment="Right"
+            Style="{DynamicResource LbvTextBlockStyle}"/>
+        <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterLab" 
+            Key="Etiquetas:" cboParameter="ETIQSERIE"
+            lblWidth="50" valBinding="True"
+            valWidth="260" cntMargin="10,0,0,0"
+            Style="{DynamicResource wpfPrinterTrayStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="Gln" 
+            cntMargin="320,0,0,0" valBinding="true" 
+            cntIsEnabled="False"
+            Style="{DynamicResource proGlnStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="IniLabelGS1" 
+            Key="Etiqueta Inical:" lblWidth="80"
+            valBinding="True" valWidth="360"
+            cntMargin="10,10,0,0" txtTextAlignment="Center"
+            Style="{DynamicResource proLabelGS1Style}"/>
+        <cc:ccLblTextBlock Grid.Row="4" x:Name="EndLabelGS1" 
+            Key="Etiqueta Final:" lblWidth="80"
+            valBinding="True" valWidth="360"
+            cntMargin="10,0,0,0" txtTextAlignment="Center"
+            Style="{DynamicResource proLabelGS1Style}"/>
+    </Grid>
+</ui:cnRegs>

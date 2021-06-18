@@ -274,6 +274,7 @@
     <None Include="3-Check Constraints\pro.ckProdPacks.sql" />
     <None Include="8-Stored Procedures\sto\sto.spRegProdSerials.sql" />
     <None Include="8-Stored Procedures\sto\sto.spRegProdPacks.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spInvoices.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

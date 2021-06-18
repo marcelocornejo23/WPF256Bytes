@@ -144,18 +144,12 @@ namespace EdlDRO.Compras
     public class cmInvoice : EdlERP.Acreedores.cmInvoice
     {
         #region Fields
-        private int _eventtypeid;
         private int _stockid;
         private int _templateid;
         private int _agentid;
         #endregion
 
         #region Properties
-        public int EventTypeID
-        {
-            get { return _eventtypeid; }
-            set { _eventtypeid = value; RaisePropertyChanged("EventTypID"); }
-        }
         public int StockID
         {
             get { return _stockid; }

@@ -117,7 +117,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ccDataGrid x:Name="dtgReceivings" Grid.Row="0"
-                Width="600" Height="80" IsReadOnly="True"
+                Width="600" Height="60" IsReadOnly="True"
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding CreDate, StringFormat=\{0:dd/MM/yy\}}" 
@@ -207,7 +207,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="0"
-                Width="600" Height="260" IsReadOnly="True"
+                Width="600" Height="240" IsReadOnly="True"
                 DataGridBeginEdit="dtgProducts_DataGridBeginEdit"
                 DataGridCellValue="dtgProducts_DataGridCellValue"
                 DataGridCellValid="dtgProducts_DataGridCellValid"

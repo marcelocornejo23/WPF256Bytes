@@ -37,6 +37,11 @@
             Key="Localidad:" cntTabOrder="10" Visibility="Collapsed"
             valWidth="120" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="Amount" 
+            Key="Importe:" Visibility="Collapsed"
+            cntTabOrder="11" valBinding="True" 
+            cntIsGridQuery="true" cntIsRequired="True"
+            Style="{DynamicResource wpfAmount2DecStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
             Key="Estado:" Visibility="Collapsed" 
             valWidth="20" valBinding="True" cntIsGridQuery="true" 
@@ -536,8 +541,8 @@
                 Height="20" PopPlacementMode="Top"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>            
             <cc:ccPopupExpander 
-                CntMain="AppERP.cnTotSAmountDoc,AppERP"
-                CntChild="AppDRO.cnTotSAmountDet,AppDRO"
+                CntMain="AppERP.cnTotPAmountDoc,AppERP"
+                CntChild="AppDRO.cnTotPAmountDet,AppDRO"
                 ChildTop="True" PopType="1"
                 Height="20" PopPlacementMode="Top"
                 HorizontalAlignment="Right" VerticalAlignment="Top"/>

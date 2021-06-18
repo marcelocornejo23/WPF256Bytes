@@ -555,7 +555,6 @@ namespace Edl256
         }
         #endregion
         public virtual string ValidLocked() { return ""; }
-
     }
     #endregion
 
