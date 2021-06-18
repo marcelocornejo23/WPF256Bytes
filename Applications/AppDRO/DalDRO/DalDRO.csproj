@@ -64,6 +64,7 @@
     <Compile Include="Compras\daPReceivings.cs" />
     <Compile Include="Compras\daPTemplates.cs" />
     <Compile Include="Compras\daRegPDevolutions.cs" />
+    <Compile Include="Compras\daPInvoices.cs" />
     <Compile Include="Deudores\daAccountsManagers.cs" />
     <Compile Include="Deudores\daCustomers.cs" />
     <Compile Include="Deudores\daRegsREClipper.cs" />

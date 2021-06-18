@@ -77,6 +77,7 @@
     <Compile Include="Compras\brPProducts.cs" />
     <Compile Include="Compras\brPTemplates.cs" />
     <Compile Include="Compras\brRegPDevolutions.cs" />
+    <Compile Include="Compras\brPInvoices.cs" />
     <Compile Include="Deudores\brAccountsManagers.cs" />
     <Compile Include="Deudores\brCustomers.cs" />
     <Compile Include="Planificacion\brOrdProcess.cs" />

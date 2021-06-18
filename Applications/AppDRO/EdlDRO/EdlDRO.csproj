@@ -63,6 +63,7 @@
     <Compile Include="Compras\cmPDispatchNotes.cs" />
     <Compile Include="Compras\cmPReceiving.cs" />
     <Compile Include="Compras\cmRegPDevolution.cs" />
+    <Compile Include="Compras\cmPDocInvoices.cs" />
     <Compile Include="Deudores\cmAccountsManagers.cs" />
     <Compile Include="Deudores\cdCustomers.cs" />
     <Compile Include="Deudores\cmRegsREClipper.cs" />
