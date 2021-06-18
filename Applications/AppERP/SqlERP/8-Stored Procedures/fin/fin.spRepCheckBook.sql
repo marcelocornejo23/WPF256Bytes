@@ -182,9 +182,9 @@ Begin
 End
 GO
 
-Create Procedure [fin].[uspRepCheckTCust]
+Create or Alter Procedure [fin].[uspRepCheckTCust]
 (
-	@CustomerID int,
+	@CustomerID int,@CityID int,@BankID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -201,6 +201,9 @@ Begin
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and substring(a.DocI,1,2)='RE'
 				and (@CustomerID=0 or b.CustomerID=@CustomerID)
+				and (@CityID=0 or a.CityID=@CityID)
+				and (@BankID=0 or a.BankID=@BankID)
+
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -262,9 +265,9 @@ Begin
 End
 GO
 
-Create Procedure [fin].[uspRepCheckTPend]
+Create or Alter Procedure [fin].[uspRepCheckTPend]
 (
-	@CustomerID int,
+	@CustomerID int,@CityID int,@BankID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -282,6 +285,8 @@ Begin
 			Where a.CheckDate>=@DateIni and a.CheckDate<dateadd(dd,1,@DateEnd)
 				and a.DocIDO=0 and a.StdID=''
 				and (@CustomerID=0 or case when b.CustomerID is null then a.CustomerID else b.CustomerID end=@CustomerID)
+				and (@CityID=0 or a.CityID=@CityID)
+				and (@BankID=0 or a.BankID=@BankID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -291,9 +296,9 @@ Begin
 End
 GO
 
-Create Procedure [fin].[uspRepCheckTRech]
+Create or Alter Procedure [fin].[uspRepCheckTRech]
 (
-	@CustomerID int,
+	@CustomerID int,@CityID int,@BankID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -315,6 +320,8 @@ Begin
 				and substring(a.DocI,1,2)='RE' 
 				and a.StdID<>' ' 
 				and (@CustomerID=0 or b.CustomerID=@CustomerID)
+				and (@CityID=0 or a.CityID=@CityID)
+				and (@BankID=0 or a.BankID=@BankID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -324,9 +331,9 @@ Begin
 End
 GO
 
-Create Procedure [fin].[uspRepCheckTRPen]
+Create or Alter Procedure [fin].[uspRepCheckTRPen]
 (
-	@CustomerID int,
+	@CustomerID int,@CityID int,@BankID int,
 	@DateIni char(8),@DateEnd char(8),
 	@UserLog varchar(20)
 )
@@ -345,6 +352,8 @@ Begin
 				and substring(a.DocI,1,2)='RE' 
 				and a.StdID='R' 
 				and (@CustomerID=0 or b.CustomerID=@CustomerID)
+				and (@CityID=0 or a.CityID=@CityID)
+				and (@BankID=0 or a.BankID=@BankID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

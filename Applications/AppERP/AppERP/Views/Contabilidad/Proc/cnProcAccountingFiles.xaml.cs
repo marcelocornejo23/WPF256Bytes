@@ -775,8 +775,8 @@ namespace AppERP
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmIvaDigital item in oCollection)
                 {
-                    string CuitEmisor= System.Configuration.ConfigurationManager.AppSettings.Get("EmpresaCUIT");
-                    string DenominacionEmisor= System.Configuration.ConfigurationManager.AppSettings.Get("EmpresaRazonSocial");
+                    string CuitEmisor= "";
+                    string DenominacionEmisor= "";
                     int DocumentoTipo = 80;
                     string DocumentoNumero = "000000000" + item.Cuit;
                     string DespachoImportacion = "                ";

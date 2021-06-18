@@ -201,14 +201,14 @@ namespace BrlERP
 
 
         #region RepCheckTCust
-        public List<EdlERP.rpCheckBook> RepChecKTCust(int CustomerID,
+        public List<EdlERP.rpCheckBook> RepChecKTCust(int CustomerID, int CityID, int BankID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
                 DalERP.daRepChecks oDal = new DalERP.daRepChecks();
-                DataTable dt = oDal.RepCheckTCust(CustomerID,
+                DataTable dt = oDal.RepCheckTCust(CustomerID, CityID, BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -315,14 +315,14 @@ namespace BrlERP
         #endregion
 
         #region RepCheckTPend
-        public List<EdlERP.rpCheckBook> RepCheckTPend(int CustomerID,
+        public List<EdlERP.rpCheckBook> RepCheckTPend(int CustomerID, int CityID, int BankID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
                 DalERP.daRepChecks oDal = new DalERP.daRepChecks();
-                DataTable dt = oDal.RepCheckTPend(CustomerID,
+                DataTable dt = oDal.RepCheckTPend(CustomerID, CityID, BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -350,14 +350,14 @@ namespace BrlERP
         #endregion
 
         #region RepCheckTRech
-        public List<EdlERP.rpCheckBook> RepCheckTRech(int CustomerID,
+        public List<EdlERP.rpCheckBook> RepCheckTRech(int CustomerID, int CityID, int BankID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
                 DalERP.daRepChecks oDal = new DalERP.daRepChecks();
-                DataTable dt = oDal.RepCheckTRech(CustomerID,
+                DataTable dt = oDal.RepCheckTRech(CustomerID, CityID, BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)
@@ -390,14 +390,14 @@ namespace BrlERP
         #endregion
 
         #region RepCheckTRPen
-        public List<EdlERP.rpCheckBook> RepCheckTRPen(int CustomerID,
+        public List<EdlERP.rpCheckBook> RepCheckTRPen(int CustomerID, int CityID, int BankID,
             DateTime DateIni, DateTime DateEnd, string UserLog)
         {
             List<EdlERP.rpCheckBook> oCollection = new List<EdlERP.rpCheckBook>();
             try
             {
                 DalERP.daRepChecks oDal = new DalERP.daRepChecks();
-                DataTable dt = oDal.RepCheckTRPen(CustomerID,
+                DataTable dt = oDal.RepCheckTRPen(CustomerID, CityID, BankID,
                     Bdl256.fnHelper.DateToYYYYMMDD(DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(DateEnd), UserLog);
                 foreach (DataRow dr in dt.Rows)

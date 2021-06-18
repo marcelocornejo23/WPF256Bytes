@@ -53,6 +53,10 @@ namespace AppERP
             CustomerID.Visibility = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 10 || obj.Report == 11 ? Visibility.Visible : Visibility.Collapsed;
             SupplierID.IsEnabled = obj.Report == 7 || obj.Report == 8 ? true : false;
             SupplierID.Visibility = obj.Report == 7 || obj.Report == 8 ? Visibility.Visible : Visibility.Collapsed;
+            CityID.IsEnabled = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 10 || obj.Report == 11 ? true : false;
+            CityID.Visibility = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 10 || obj.Report == 11 ? Visibility.Visible : Visibility.Collapsed;
+            BantID.IsEnabled = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 10 || obj.Report == 11 ? true : false;
+            BantID.Visibility = obj.Report == 0 || obj.Report == 1 || obj.Report == 5 || obj.Report == 10 || obj.Report == 11 ? Visibility.Visible : Visibility.Collapsed;
         }
         #endregion
 
@@ -69,7 +73,7 @@ namespace AppERP
                 {
                     case 0:
                         #region CheckTPend
-                        List<EdlERP.rpCheckBook> oCol0 = oBiz.RepCheckTPend(obj.CustomerID,
+                        List<EdlERP.rpCheckBook> oCol0 = oBiz.RepCheckTPend(obj.CustomerID, obj.CityID, obj.BantID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList0 = oCol0.OrderBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList0)
@@ -90,7 +94,7 @@ namespace AppERP
                     #endregion
                     case 1:
                         #region CheckTPend
-                        List<EdlERP.rpCheckBook> oCol9 = oBiz.RepCheckTPend(obj.CustomerID,
+                        List<EdlERP.rpCheckBook> oCol9 = oBiz.RepCheckTPend(obj.CustomerID, obj.CityID, obj.BantID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList9 = oCol9.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList9)
@@ -173,7 +177,7 @@ namespace AppERP
                     #endregion
                     case 5:
                         #region CheckTCust
-                        List<EdlERP.rpCheckBook> oCol3 = oBiz.RepChecKTCust(obj.CustomerID,
+                        List<EdlERP.rpCheckBook> oCol3 = oBiz.RepChecKTCust(obj.CustomerID, obj.CityID, obj.BantID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList3 = oCol3.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList3)
@@ -275,7 +279,7 @@ namespace AppERP
                     #endregion
                     case 10:
                         #region CheckTRech
-                        List<EdlERP.rpCheckBook> oCol7 = oBiz.RepCheckTRech(obj.CustomerID,
+                        List<EdlERP.rpCheckBook> oCol7 = oBiz.RepCheckTRech(obj.CustomerID, obj.CityID, obj.BantID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList7 = oCol7.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList7)
@@ -295,7 +299,7 @@ namespace AppERP
                     #endregion
                     case 11:
                         #region CheckTRPen
-                        List<EdlERP.rpCheckBook> oCol8 = oBiz.RepCheckTRPen(obj.CustomerID,
+                        List<EdlERP.rpCheckBook> oCol8 = oBiz.RepCheckTRPen(obj.CustomerID, obj.CityID, obj.BantID,
                             obj.DateIni, obj.DateEnd, Wpf256.bcApplication._UserLog);
                         var SortedList8 = oCol8.OrderBy(x => x.EntityName).ThenBy(x => x.CheckDate);
                         foreach (EdlERP.rpCheckBook item in SortedList8)

@@ -12,6 +12,8 @@ namespace EdlERP
         public int CustomerID { get; set; }
         public int SupplierID { get; set; }
         public int BankID { get; set; }
+        public int BantID { get; set; }
+        public int CityID { get; set; }
     }
     #endregion
 

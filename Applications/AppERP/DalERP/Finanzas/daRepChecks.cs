@@ -216,7 +216,7 @@ namespace DalERP
 
 
         #region RepCheckTCust
-        public DataTable RepCheckTCust(int CustomerID,
+        public DataTable RepCheckTCust(int CustomerID, int CityID, int BankID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -227,6 +227,8 @@ namespace DalERP
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -338,7 +340,7 @@ namespace DalERP
         #endregion
 
         #region RepCheckTPend
-        public DataTable RepCheckTPend(int CustomerID,
+        public DataTable RepCheckTPend(int CustomerID, int CityID, int BankID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -349,6 +351,8 @@ namespace DalERP
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -379,7 +383,7 @@ namespace DalERP
         #endregion
 
         #region RepCheckTRech
-        public DataTable RepCheckTRech(int CustomerID,
+        public DataTable RepCheckTRech(int CustomerID, int CityID, int BankID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -390,6 +394,8 @@ namespace DalERP
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
@@ -420,7 +426,7 @@ namespace DalERP
         #endregion
 
         #region RepCheckTRPen
-        public DataTable RepCheckTRPen(int CustomerID,
+        public DataTable RepCheckTRPen(int CustomerID, int CityID, int BankID,
             string DateIni, string DateEnd, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -431,6 +437,8 @@ namespace DalERP
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("@CityID", SqlDbType.Int).Value = CityID;
+                oCmd.Parameters.Add("@BankID", SqlDbType.Int).Value = BankID;
                 oCmd.Parameters.Add("@DateIni", SqlDbType.Char, 8).Value = DateIni;
                 oCmd.Parameters.Add("@DateEnd", SqlDbType.Char, 8).Value = DateEnd;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;

@@ -15,7 +15,9 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <my:ccCboBankCtaRep Grid.Row="1" x:Name="BankID" 
             Style="{DynamicResource repCboBankAccountStyle}"/>        
@@ -24,11 +26,17 @@
             Style="{DynamicResource gerCustomerStyle}"/>
         <my:ccCboSuppliers Grid.Row="3" x:Name="SupplierID" 
             valBinding="true" 
-            Style="{DynamicResource gerSupplierStyle}"/>        
-        <cc:ccLblDatePicker Grid.Row="4" x:Name="DateIni" 
+            Style="{DynamicResource gerSupplierStyle}"/>
+        <my:ccCboCities Grid.Row="4" x:Name="CityID" 
+            valBinding="true" 
+            Style="{DynamicResource genCities1Style}"/>
+        <my:ccCboBanks Grid.Row="5" x:Name="BantID" 
+            valBinding="true" valWidth="250"
+            Style="{DynamicResource finBankStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="6" x:Name="DateIni" 
             Key="Desde:" valBinding="True"
             Style="{DynamicResource wpfDateStyle}"/>
-        <cc:ccLblDatePicker Grid.Row="4" x:Name="DateEnd" 
+        <cc:ccLblDatePicker Grid.Row="6" x:Name="DateEnd" 
             Key="Hasta:" valBinding="True"
             cntMargin="235,0,0,0"
             Style="{DynamicResource wpfDateNowStyle}"/>
