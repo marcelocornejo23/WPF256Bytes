@@ -131,6 +131,7 @@
     <None Include="Procesar\00-VERIFICAR.sql" />
     <None Include="Procesar\91-ControlStock.sql" />
     <None Include="Store Procedures\Docs\14-salWorkOrders.sql" />
+    <None Include="Store Procedures\Docs\21-genAjustes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
