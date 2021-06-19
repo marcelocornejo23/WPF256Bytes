@@ -71,13 +71,13 @@
             Style="{DynamicResource LbvTextBoxStyle}"/>        
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="6" 
             CanUserAddRows="False" CanUserSortColumns="False" CanUserDeleteRows="False"
-            Width="320" Height="420" Margin="10,5,10,10" 
+            Width="320" Height="380" Margin="10,5,10,10" 
             MouseDoubleClick="dtgParent_MouseDoubleClick"
             RowStyle="{DynamicResource DataGridRowEditAlternatingRowPathStyle}"           
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding Descrip}"
-                    Header="DESCRIPCION" Width="250" IsReadOnly="True"
+                    Header="DESCRIPCION" Width="248" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTemplateColumn Header="COL" Width="50" CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}">
                     <DataGridTemplateColumn.CellTemplate>

@@ -708,6 +708,11 @@ namespace EdlDRO.Compras
     #region cmDocPPricesList
     public class cmDocPPricesList : cmPPricesList
     {
+        public override void Init()
+        {
+            DocTyp = "PL";
+        }
+
         #region Products
         public Edl256.FullObservableCollection<dgPricesListProducts> Products = new Edl256.FullObservableCollection<dgPricesListProducts>();
 

@@ -91,17 +91,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region btnExit
-        private void btnExit_Click(object sender, RoutedEventArgs e)
-        {
-            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
-            {
-                chw.Close();
-            }
-        }
-        #endregion
-
         #region ValidBeginProcess
         public override string ValidBeginProcess()
         {
@@ -158,7 +147,7 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LAS ETIQUETAS");
+                //Wpf256.CustomControls.TaskDialog.Show("IMPRIMO LAS ETIQUETAS");
             }
             catch (Exception exCmd)
             {

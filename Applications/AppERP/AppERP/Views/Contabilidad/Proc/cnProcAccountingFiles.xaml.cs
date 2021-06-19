@@ -775,7 +775,7 @@ namespace AppERP
                 int Index = 0;
                 foreach (EdlERP.Contabilidad.cmIvaDigital item in oCollection)
                 {
-                    string CuitEmisor= "";
+                    string CuitEmisor= "00000000000";
                     string DenominacionEmisor= "";
                     int DocumentoTipo = 80;
                     string DocumentoNumero = "000000000" + item.Cuit;
