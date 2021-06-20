@@ -15,39 +15,40 @@ As
 		ProvCode=isnull(b.ProvCode,''),
 		CityName=isnull(b.CityName,''),
 		PostalCode=isnull(b.PostalCode,''),
-		Cuit=isnull(b.cuit,''),
+		Cuit=isnull(b.cuit,''),FCE=isnull(b.FCE,0),
 		IvaName=isnull(b.IvaName,''),
 		PayTypeName=isnull(e.Name,''),
 		PayMethName=isnull(f.name,''),
 		AgentName=isnull(c.name,''),
 		AgentAddress=isnull(c.AddressStreet,''),
 		AgentAddressNote=isnull(c.AddressNote,''),
+		AgentProvinceID=isnull(c.ProvinceID,0),
 		AgentProvCode=isnull(c.ProvCode,''),
 		AgentCityName=isnull(c.CityName,''),
 		AgentPostalCode=isnull(c.PostalCode,''),
 		AgentCuit=isnull(c.cuit,''),
 		AgentGln=isnull(c.Gln,''),
-		AgentTypeName=isnull(c.ATypeName,''),
-		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(x.name,''),
-		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
-		ShipDate=y.UpdDate
+		AgentTypeName=isnull(c.ATypeName,'')
 		From [sal].[DispatchNotes] a
 		Left Outer Join [sal].[vCustomers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [snt].[vAgents] c On a.AgentID=c.AgentID
 		Left Outer Join [acc].[PaymentTypes] e On a.PayTypeID=e.PayTypeID
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
-		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
-		Left Outer Join [log].[Carriers] x On w.CarrierID=x.CarrierID
-		Left Outer Join [log].[Shipments] y On w.ShipID=y.ShipID
 GO
 
 Create Or Alter View [sal].[vDocDispatchNotes]
 As
 	Select a.*,
+		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(c.name,''),
+		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
+		ShipDate=s.UpdDate,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
 		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
 		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0)
 		From [sal].[vDispatchNotes] a
+		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
+		Left Outer Join [log].[Carriers] c On w.CarrierID=c.CarrierID
+		Left Outer Join [log].[Shipments] s On w.ShipID=s.ShipID
 		Left Outer Join [qms].[vDetourDocs] x On a.DocTyp=x.DocTyp and a.DocID=x.DocID
 		Left Outer Join [qms].[vComplaintDocs] y On a.DocTyp=y.DocTyp and a.DocID=y.DocID
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID

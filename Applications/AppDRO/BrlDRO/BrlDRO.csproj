@@ -152,6 +152,7 @@
     <Compile Include="Vendedores\brBusinessAgents.cs" />
     <Compile Include="Vendedores\brBusinessAgentTypes.cs" />
     <Compile Include="Ventas\brRegSDevRejected.cs" />
+    <Compile Include="Ventas\brRegSDispacthNotes.cs" />
     <Compile Include="Ventas\brSBudGets.cs" />
     <Compile Include="Ventas\brSDispatchNotes.cs" />
     <Compile Include="Ventas\brSOrders.cs" />

@@ -51,10 +51,7 @@ As
 		AgentPostalCode=isnull(h.PostalCode,''),
 		AgentCuit=isnull(h.cuit,''),
 		AgentGln=isnull(h.Gln,''),
-		AgentTypeName=isnull(h.ATypeName,''),
-		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(x.name,''),
-		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
-		ShipDate=y.UpdDate
+		AgentTypeName=isnull(h.ATypeName,'')
 		From [sal].[Invoices] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -63,25 +60,28 @@ As
 		Left Outer Join [acc].[PaymentMethods] f On a.PayMethID=f.PayMethID
 		Left Outer Join [sal].[Invoices] g On a.AsocDocID=g.DocID
 		Left Outer Join [snt].[vAgents] h On a.AgentID=h.AgentID
-		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
-		Left Outer Join [log].[Carriers] x On w.CarrierID=x.CarrierID
-		Left Outer Join [log].[Shipments] y On w.ShipID=y.ShipID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 GO
 
 Create Or Alter View [sal].[vDocInvoices]
 As
 	Select a.*,
+		CarrierID=isnull(w.CarrierID,0),CarrierName=isnull(c.name,''),
+		PackID=isnull(w.PackID,0),ShipID=isnull(w.ShipID,0),
+		ShipDate=s.UpdDate,
 		Detour=isnull(x.Detour,''),DetourID=isnull(x.DetourID,0),
 		Complaint=isnull(y.ComplaintID,''),ComplaintID=isnull(y.ComplaintID,0),
 		Ticket=isnull(z.Ticket,''),TicketID=isnull(z.TicketID,0),
-		StdDoc=case when w.DocID is null then '' else w.Doc+w.DocLet+
-			Right('00000'+Convert(varchar(5),w.DocPto),5)+
-			Right('00000000'+Convert(varchar(8),w.DocNum),8)+' '+ 
-			Convert(varchar,w.DocDate,105)end
+		StdDoc=case when q.DocID is null then '' else q.Doc+q.DocLet+
+			Right('00000'+Convert(varchar(5),q.DocPto),5)+
+			Right('00000000'+Convert(varchar(8),q.DocNum),8)+' '+ 
+			Convert(varchar,q.DocDate,105)end
 		From [sal].[vInvoices] a
+		Left Outer Join [sal].[WorkOrders] w On a.WorkID=w.WorkID
+		Left Outer Join [log].[Carriers] c On w.CarrierID=c.CarrierID
+		Left Outer Join [log].[Shipments] s On w.ShipID=s.ShipID
 		Left Outer Join [qms].[vDetourDocs] x On a.DocTyp=x.DocTyp and a.DocID=x.DocID
 		Left Outer Join [qms].[vComplaintDocs] y On a.DocTyp=y.DocTyp and a.DocID=y.DocID
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
-		Left Outer Join [sal].[Invoices] w On a.StdDocID=w.DocID
+		Left Outer Join [sal].[Invoices] q On a.StdDocID=q.DocID
 GO

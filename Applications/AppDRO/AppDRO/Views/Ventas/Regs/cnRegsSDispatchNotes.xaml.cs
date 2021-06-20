@@ -70,60 +70,29 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            bool IsValid = false;
-
-            DateIni.IsEnabled = false;
-            DateEnd.IsEnabled = false;
-            InvTypeID.IsEnabled = false;
-            CustomerID.IsEnabled = false;
-            btnSearch.IsEnabled = false;
-
-            //if (objReg.ProductID == 0)
-            //{
-            //    Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL PRODUCTO");
-            //}
-            //else
-            //{
-            //    if (objReg.UnitPack < MinUnitPack)
-            //    {
-            //        Wpf256.CustomControls.TaskDialog.Show("LA CANTIDAD POR PACK DEBE SER MAYOR O IGUAL A " + MinUnitPack.ToString() + " UNIDADES");
-            //    }
-            //    else
-            //    {
-            //        IsValid = true;
-            //    }
-            //}
-            //if (IsValid)
-            //{
-            //    if (String.IsNullOrEmpty(objReg.PrinterLab))
-            //        PrinterLab.UpdList(PrinterLab.cboParameter);
-            //    BrlDRO.brRegProdPacks oBrl = new BrlDRO.brRegProdPacks();
-            //    try
-            //    {
-            //        btnBegin.IsEnabled = false;
-            //        SerialID.IsEnabled = false;
-            //        UnitPack.IsEnabled = false;
-            //        Wpf256.CustomControls.TaskDialog.Show("SE GENERARAN PACKS CADA " + objReg.UnitPack.ToString() + " UNIDADES");
-            //        BeginWorkOrder();
-            //    }
-            //    catch (Exception exCmd)
-            //    {
-            //        Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            //    }
-            //}
-        }
-        #endregion
-
-        #region BeginWorkOrder
-        public void BeginWorkOrder()
-        {
-            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
+            if (String.IsNullOrEmpty(objReg.PrinterDoc))
+                PrinterDoc.UpdList(PrinterDoc.cboParameter);
+            BrlDRO.brRegSDispacthNotes oBrl = new BrlDRO.brRegSDispacthNotes();
+            try
             {
-                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                ucr.btnEnabled(true, true);
+                oBrl.GetDispatchNotes(objReg, Wpf256.bcApplication._UserLog);
+                if(objReg.DispatchNotes.Count==0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRARON REMITOS PENDIENTES PARA FACTURAR");
+                }
+                else
+                {
+                    DateIni.IsEnabled = false;
+                    DateEnd.IsEnabled = false;
+                    InvTypeID.IsEnabled = false;
+                    CustomerID.IsEnabled = false;
+                    btnSearch.IsEnabled = false;
+                }    
             }
-            //dtgProducts.ItemsSource = objReg.Products;
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
         }
         #endregion
 
