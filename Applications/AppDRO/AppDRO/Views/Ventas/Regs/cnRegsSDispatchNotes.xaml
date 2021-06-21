@@ -51,6 +51,7 @@
             </Grid.RowDefinitions>
             <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" 
                 Width="976" Height="460" 
+                CanUserAddRows="False" CanUserSortColumns="False"
                 MouseDoubleClick="dtgParent_MouseDoubleClick" 
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
@@ -60,13 +61,13 @@
                     <DataGridTextColumn Binding="{Binding CustomerName}" 
                         Header="CLIENTE" Width="210" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
+                    <DataGridTextColumn Binding="{Binding RemDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="FECHA" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Header="NUMERO" Width="60" IsReadOnly="True"
                         Binding="{Binding RemNum, StringFormat='{}{0:00000000;;#}'}" 
                         CellStyle="{DynamicResource DataGridAlignToCenterRowStyle}"/>
-                    <DataGridTextColumn Header="AGENTE SANITARIO" Width="221"
+                    <DataGridTextColumn Header="AGENTE SANITARIO" Width="227"
                         Binding="{Binding AgentName}" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftRowStyle}"/>
                     <DataGridTextColumn Header="LOCALIDAD" Width="165"
@@ -76,7 +77,7 @@
                         Header="IMPORTE" Width="100" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToRightCellStyle}"/>
                     <DataGridCheckBoxColumn Header="SEL" Width="30" IsReadOnly="False"
-                     Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}">
+                     Binding="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                         <DataGridCheckBoxColumn.CellStyle>
                             <Style>
                                 <EventSetter Event="CheckBox.Click" Handler="CheckBox_Events"/>
@@ -84,9 +85,9 @@
                         </DataGridCheckBoxColumn.CellStyle>
                     </DataGridCheckBoxColumn>
                     <DataGridTextColumn Header="FACTURA" Width="50" IsReadOnly="True"
-                    Binding="{Binding DocNum, StringFormat='{}{0:00000000;;#}', 
-                        Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        Binding="{Binding DocNum, StringFormat='{}{0:00000000;;#}', 
+                            Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Flag}" 
                         Header="E" Width="8" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
@@ -96,14 +97,18 @@
                 Key="Facturas:" lblWidth="50" valBinding="True"
                 valWidth="200" cntMargin="0,5,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
-                valWidth="55" cntMargin="790,5,0,0" valBinding="True"
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQuantity" 
+                valWidth="50" cntMargin="705,5,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
-                valWidth="100" cntMargin="857,5,0,0" valBinding="True"
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubTotal" 
+                valWidth="100" cntMargin="768,5,0,0" valBinding="True"
                 txtStringFormatDisabled="0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
+                valWidth="50" cntMargin="900,5,0,0" valBinding="True"
+                txtStringFormatDisabled="0;;#"               
+                Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>
     </Grid>
 </ui:cnRegs>

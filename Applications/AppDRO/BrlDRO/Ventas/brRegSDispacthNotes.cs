@@ -15,21 +15,20 @@ namespace BrlDRO
             DalDRO.daRegSDispatchNotes oDal = new DalDRO.daRegSDispatchNotes();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.Ventas.dgDispatchNote> oEntities = new Edl256.FullObservableCollection<EdlDRO.Ventas.dgDispatchNote>();
                 DataTable dt = oDal.GetDispatchNotesPen(Bdl256.fnHelper.DateToYYYYMMDD(objReg.DateIni),
                     Bdl256.fnHelper.DateToYYYYMMDD(objReg.DateEnd), objReg.InvTypeID, objReg.CustomerID, UserLog);
                 dt = Bdl256.bdHelper.SortDataTable(dt, "DocNum ASC, DocID ASC");
-                int FlagWorkID = 0;
+                int FlagDocID = 0;
                 EdlDRO.Ventas.dgDispatchNote oDispatchNote = new EdlDRO.Ventas.dgDispatchNote();
                 foreach (DataRow dr in dt.Rows)
                 {
-                    if (FlagWorkID != Bdl256.fnHelper.ConvertToInt32(dr["DocID"]))
+                    if (FlagDocID != Bdl256.fnHelper.ConvertToInt32(dr["DocID"]))
                     {
                         if (oDispatchNote.CustomerName != null)
                         {
-                            oEntities.Add(oDispatchNote);
+                            objReg.DispatchNotes.Add(oDispatchNote);
                         }
-                        FlagWorkID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                        FlagDocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                         oDispatchNote = new EdlDRO.Ventas.dgDispatchNote();
                         oDispatchNote.RemID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                         oDispatchNote.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
@@ -126,11 +125,11 @@ namespace BrlDRO
                     oDispatchNoteDetail.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
                     oDispatchNoteDetail.TraceCode = dr["TraceCode"].ToString().Trim();
                     oDispatchNoteDetail.LabelCode = dr["LabelCode"].ToString().Trim();
-                    oDispatchNoteDetail.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerialLength"]);
+                    oDispatchNoteDetail.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oDispatchNoteDetail.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SntInf"]);
 
                     oDispatchNoteDetail.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
-                    oDispatchNoteDetail.LabelCode = dr["LabelCode"].ToString().Trim();
+                    oDispatchNoteDetail.LabelPack = dr["LabelCode"].ToString().Trim();
 
                     oDispatchNoteDetail.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oDispatchNoteDetail.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
@@ -143,9 +142,8 @@ namespace BrlDRO
                 }
                 if (oDispatchNote.CustomerName != null)
                 {
-                    oEntities.Add(oDispatchNote);
+                    objReg.DispatchNotes.Add(oDispatchNote);
                 }
-                objReg.DispatchNotes.AddRange(oEntities);
             }
             catch (Exception ex)
             {

@@ -33,6 +33,7 @@ namespace AppDRO
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegDispatchNote)_oEntContext;
+            dtgParent.ItemsSource = objReg.DispatchNotes;
         }
 
         #region OnLoaded
@@ -58,7 +59,6 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                dtgParent.ItemsSource = "";
             }
             catch (Exception exCmd)
             {
@@ -75,8 +75,12 @@ namespace AppDRO
             BrlDRO.brRegSDispacthNotes oBrl = new BrlDRO.brRegSDispacthNotes();
             try
             {
+                pgbBegin(10);
+                pgbUpdate(3);
                 oBrl.GetDispatchNotes(objReg, Wpf256.bcApplication._UserLog);
-                if(objReg.DispatchNotes.Count==0)
+                pgbUpdate(8);
+                pgbEnd();
+                if (objReg.DispatchNotes.Count==0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRARON REMITOS PENDIENTES PARA FACTURAR");
                 }
@@ -87,6 +91,7 @@ namespace AppDRO
                     InvTypeID.IsEnabled = false;
                     CustomerID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
+                    BeginWorkOrder();
                 }    
             }
             catch (Exception exCmd)
@@ -112,12 +117,29 @@ namespace AppDRO
                 if (columnHeader.Content.ToString() == "SEL")
                 {
                     objReg.IsSelected = !objReg.IsSelected;
+                    objReg.DispatchNotes.Update(x => x.IsSelected = objReg.IsSelected);
                 }
             }
         }
         private void CheckBox_Events(object sender, RoutedEventArgs e)
         {
+            int i = dtgParent.SelectedIndex;
+            if (i > -1)
+            {
+                objReg.DispatchNotes[i].IsSelected = !objReg.DispatchNotes[i].IsSelected;
+            }
+        }
+        #endregion
 
+        #region BeginWorkOrder
+        public void BeginWorkOrder()
+        {
+            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                ucr.btnEnabled(true, true);
+            }
         }
         #endregion
 
@@ -125,18 +147,10 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            //if (objReg.Products.Where(x => x.SerialPackID == 0 & x.SerialID != 0).ToList().Count == 0)
-            //{
-            //    RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
-            //}
-            //else
-            //{
-            //    if (String.IsNullOrEmpty(RetVal))
-            //    {
-            //        if (objReg.Products.Where(x => x.SerialPackID == 0).Sum(x => x.Quantity) > 0)
-            //            RetVal = "TODAVIA NO SE HA COMPLETADO EL PACK";
-            //    }
-            //}
+            if (objReg.DispatchNotes.Where(x => x.IsSelected).ToList().Count == 0)
+            {
+                RetVal = "NO SE HA SELECCIONADO NINGUN REMITO PARA FACTURAR";
+            }
             return RetVal;
         }
         #endregion

@@ -217,7 +217,7 @@ namespace EdlDRO.Ventas
         #endregion
     }
 
-    public class cmDispatchNoteDetail: Edl256.cmBaseINot
+    public class cmDispatchNoteDetail : Edl256.cmBaseINot
     {
         #region Comprobante
         public int DocID { get; set; }
@@ -541,6 +541,11 @@ namespace EdlDRO.Ventas
             get { return _packid; }
             set { _packid = value; RaisePropertyChanged("PackID"); }
         }
+        public string LabelPack
+        {
+            get { return _labelpack; }
+            set { _labelpack = value; RaisePropertyChanged("LabelPack"); }
+        }
         public int SerieLength
         {
             get { return _serielength; }
@@ -626,7 +631,6 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Precio
-        public bool IsTotalPrice;
         private int _decprice = 2;
         private decimal _unitprice;
         private decimal _disc1;
@@ -752,6 +756,7 @@ namespace EdlDRO.Ventas
         {
             RaisePropertyChanged("SubQuantity");
             RaisePropertyChanged("SubTotal");
+            RaisePropertyChanged("SumQuantity");
         }
         public int SubQuantity
         {
@@ -760,6 +765,19 @@ namespace EdlDRO.Ventas
         public decimal SubTotal
         {
             get { return DispatchNotes.Where(x => x.IsSelected).Sum(x => x.Amount); }
+        }
+        public int SumQuantity
+        {
+            get { return DispatchNotes.Where(x => x.DocNum > 0).ToList().Count; }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (DispatchNotes != null) DispatchNotes.Clear();
+            if (DispatchNotesDetail != null) DispatchNotesDetail.Clear();
+            if (Invoices != null) Invoices.Clear();
         }
         #endregion
     }

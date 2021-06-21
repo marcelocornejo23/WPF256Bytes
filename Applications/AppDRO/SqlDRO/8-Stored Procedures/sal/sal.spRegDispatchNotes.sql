@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [sal].[vDispatchNotesPen]
 As
-Select a.DocID,a.DocLet,a.DocPto,a.DocNum,
+Select a.DocID,a.WorkID,a.DocLet,a.DocPto,a.DocNum,
 	a.InvTypeID,a.FacTypeID,a.FacItemID,
 	a.CustomerID,a.AgentID,a.StockID,a.DocDate,
 	CustInvID=case when c.CustInvID>0 
@@ -81,11 +81,12 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.*,
+		Select a.*,b.DesTyp,b.DesID,b.OrdID,
 			b.Item,b.ProductID,b.BatchID,b.SerialID,b.PackID,
 			ItemNote=b.Note,b.WarehID,b.SntInf,b.Quantity,
 			ProductName=isnull(c.Name,''),Detail=isnull(c.Detail,''),
-			c.CTempID,c.CTempNote,c.HTypeID,c.CTypeID,c.Certificate,
+			c.CTempID,c.CTempNote,c.HTypeID,c.CTypeID,
+			c.Certificate,c.Power,
 			d.Batch,d.VtoDate,d.Troquel,d.BarCode,c.Units,
 			TraceCode=isnull(e.TraceCode,''),LabelCode=isnull(e.LabelCode,''),
 			PackCode=isnull(f.LabelCode,''),e.SerieLength,
