@@ -211,4 +211,17 @@ namespace EdlERP
         public decimal AmountRet { get; set; }
     }
     #endregion
+
+    #region enPerIngBrutos
+    public class enPerIngBrutos
+    {
+        public int CustomerID { get; set; }
+        public int TaxID { get; set; }
+        public string TaxName { get; set; }
+        public decimal Tasa { get; set; }
+        public DateTime ExcIniDate { get; set; }
+        public DateTime ExcEndDate { get; set; }
+        public decimal ExcPercent { get; set; }
+    }
+    #endregion
 }

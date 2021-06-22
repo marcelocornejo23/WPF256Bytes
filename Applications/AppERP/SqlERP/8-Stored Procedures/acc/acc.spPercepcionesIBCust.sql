@@ -82,3 +82,39 @@ Begin
 End
 Return @Flag
 GO
+
+Create or Alter Procedure [acc].[uspGetPercepcionesIBCust] 
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @iDoc int,@XmlDoc varchar(max)	
+		Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Select b.CustomerID,b.TaxID,TaxName=isnull(c.Name,''),
+			b.Tasa,b.ExcIniDate,b.ExcEndDate,ExcPercent=isnull(b.ExcPercent,0)
+			From OpenXml (@iDoc,@XmlPath,2) With (KeyID int) a
+			Left Outer Join [acc].[PercepcionesIBCust] b On a.KeyID=b.CustomerID
+			Left Outer Join [acc].[Taxes] c On b.TaxID=c.TaxID
+			Where b.TaxID is not null and b.Tasa>0 and c.Active=1
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+

@@ -1269,6 +1269,13 @@ namespace Edl256
     }
     #endregion
 
+    #region enKeys
+    public class enKey
+    {
+        public int KeyID { get; set; }
+    }
+    #endregion
+
     #region enKeyBinding
     public class enKeyBinding: Edl256.cmBaseINPC
     {

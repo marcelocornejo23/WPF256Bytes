@@ -124,4 +124,38 @@ namespace BrlERP
         }
         #endregion
     }
+
+    public class brPerIngBrutos
+    {
+        #region GetData
+        public List<EdlERP.enPerIngBrutos> GetData(List<Edl256.enKey> oKeyCollection, string UserLog)
+        {
+            string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oKeyCollection);
+            string XmlPath = "ArrayOfEnKey/enKey";
+            List<EdlERP.enPerIngBrutos> oCollection = new List<EdlERP.enPerIngBrutos>();
+            try
+            {
+                DalERP.daPerIngBrutos oDal = new DalERP.daPerIngBrutos();
+                DataTable dt = oDal.GetData(XmlPath, XmlCollection, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlERP.enPerIngBrutos oEntity = new EdlERP.enPerIngBrutos();
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.TaxID = Bdl256.fnHelper.ConvertToInt32(dr["TaxID"]);
+                    oEntity.TaxName = dr["TaxName"].ToString().Trim();
+                    oEntity.Tasa = Bdl256.fnHelper.ConvertToDecimal(dr["Tasa"]);
+                    oEntity.ExcIniDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcIniDate"]);
+                    oEntity.ExcEndDate = Bdl256.fnHelper.ConvertToDateTime(dr["ExcEndDate"]);
+                    oEntity.ExcPercent = Bdl256.fnHelper.ConvertToDecimal(dr["ExcPercent"]);
+                    oCollection.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oCollection;
+        }
+        #endregion
+    }
 }
