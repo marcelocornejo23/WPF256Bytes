@@ -226,6 +226,7 @@ namespace EdlDRO.Ventas
     #region rgDocInvoice
     public class rgDocInvoice : cmInvoice
     {
+        public int FacID;
         public bool IsTotalPrice;
 
         #region SubTotales

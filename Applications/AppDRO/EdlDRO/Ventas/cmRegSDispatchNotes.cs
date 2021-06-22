@@ -32,7 +32,6 @@ namespace EdlDRO.Ventas
         public int RemNum { get; set; }
         public DateTime RemDate { get; set; }
         public string RemNote { get; set; }
-        public int DocTypeID { get; set; }
         public int StockID { get; set; }
         public int InvTypeID { get; set; }
         public string InvTypeName { get; set; }
@@ -47,6 +46,39 @@ namespace EdlDRO.Ventas
         public int TemplateID { get; set; }
         public string AccDeuID { get; set; }
         public string AccAcrID { get; set; }
+        #endregion
+
+        #region DocType
+        //11	SIN REMITO, FACTURA X PEDIDO  
+        //12	SIN REMITO, FACTURA GLOBAL    
+        //13	RTO X PED, FAC GLOBAL DIF     
+        //14	RTO X PED, FAC GLOBAL DIR     
+        //15	RTO X PED, FACT X RTO DIF     
+        //16	RTO X PED, FACT X RTO DIR     
+        //17	RTO GLOBAL, FAC X RTO DIF     
+        //18	RTO GLOBAL, FAC X RTO DIR     
+        //19	RTO X PED, FAC SERVICIO DIF
+        private int _doctypeid;
+        public int DocTypeID
+        {
+            get { return _doctypeid; }
+            set
+            {
+                _doctypeid = value;
+                RaisePropertyChanged("DocTypeID");
+                RaisePropertyChanged("RemPrn");
+            }
+        }
+        public bool InvGlobal
+        {
+            get
+            {
+                bool RetVal = false;
+                if (DocTypeID == 12 || DocTypeID == 13 || DocTypeID == 14)
+                    RetVal = true;
+                return RetVal;
+            }
+        }
         #endregion
 
         #region Cliente
@@ -190,6 +222,7 @@ namespace EdlDRO.Ventas
 
     public class cmDispatchNoteDetail : Edl256.cmBaseINot
     {
+        public int FacID;
         public bool IsTotalPrice;
         public decimal IvaTasa;
         public int IvaTasaID;
@@ -815,17 +848,34 @@ namespace EdlDRO.Ventas
             item.AmountNGra = Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
 
             List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
-                List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
-                Select(y => new EdlERP.enTaxBook
-                {
-                    TaxID = item.IvaTaxID,
-                    Tasa = y.First().IvaTasa,
-                    AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * item.DiscountG / 100, 2)),
-                    AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * item.DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
-                }).ToList();
-                // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
+            List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+            Select(y => new EdlERP.enTaxBook
+            {
+                TaxID = item.IvaTaxID,
+                Tasa = y.First().IvaTasa,
+                AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * item.DiscountG / 100, 2)),
+                AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * item.DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
+            }).ToList();
+            // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
+            oTaxes = (from Col1 in TaxIva
+                      join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                      select new EdlERP.enTaxBook
+                      {
+                          TaxID = Col1.TaxID,
+                          TaxName = Col2.ShortName,
+                          TaxTypeID = Col2.TaxTypeID,
+                          AmountGrav = Col1.AmountGrav,
+                          Tasa = Col1.Tasa,
+                          AmountTax = Col1.AmountTax,
+                          AccountID = Col2.AccountID,
+                          AccountName = Col2.AccountName,
+                          ShortName = Col2.ShortName
+                      }).ToList();
+            // en altas la tasa esta en cero por eso la consulta anterior falla y se vuelve a vincular sin incluir la tasa
+            if (oTaxes.Count == 0)
+            {
                 oTaxes = (from Col1 in TaxIva
-                          join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                          join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
                           select new EdlERP.enTaxBook
                           {
                               TaxID = Col1.TaxID,
@@ -838,55 +888,38 @@ namespace EdlDRO.Ventas
                               AccountName = Col2.AccountName,
                               ShortName = Col2.ShortName
                           }).ToList();
-                // en altas la tasa esta en cero por eso la consulta anterior falla y se vuelve a vincular sin incluir la tasa
-                if (oTaxes.Count == 0)
-                {
-                    oTaxes = (from Col1 in TaxIva
-                              join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
-                              select new EdlERP.enTaxBook
-                              {
-                                  TaxID = Col1.TaxID,
-                                  TaxName = Col2.ShortName,
-                                  TaxTypeID = Col2.TaxTypeID,
-                                  AmountGrav = Col1.AmountGrav,
-                                  Tasa = Col1.Tasa,
-                                  AmountTax = Col1.AmountTax,
-                                  AccountID = Col2.AccountID,
-                                  AccountName = Col2.AccountName,
-                                  ShortName = Col2.ShortName
-                              }).ToList();
-                }
+            }
 
-                List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
-                {
-                    TaxID = y.TaxID,
-                    TaxTypeID = y.TaxTypeID,
-                    AmountGrav = subtotal,
-                    Tasa = y.Tasa,
-                    AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
-                }).ToList();
-                oTaxes.AddRange((from Col1 in TaxVar
-                                 join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
-                                 select new EdlERP.enTaxBook
-                                 {
-                                     TaxID = Col1.TaxID,
-                                     TaxName = Col2.ShortName,
-                                     TaxTypeID = Col2.TaxTypeID,
-                                     AmountGrav = Col1.AmountGrav,
-                                     Tasa = Col1.Tasa,
-                                     AmountTax = Col1.AmountTax,
-                                     AccountID = Col2.AccountID,
-                                     AccountName = Col2.AccountName,
-                                     ShortName = Col2.ShortName
-                                 }).Where(x => x.AmountTax > 0).ToList());
+            List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
+            {
+                TaxID = y.TaxID,
+                TaxTypeID = y.TaxTypeID,
+                AmountGrav = subtotal,
+                Tasa = y.Tasa,
+                AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
+            }).ToList();
+            oTaxes.AddRange((from Col1 in TaxVar
+                             join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                             select new EdlERP.enTaxBook
+                             {
+                                 TaxID = Col1.TaxID,
+                                 TaxName = Col2.ShortName,
+                                 TaxTypeID = Col2.TaxTypeID,
+                                 AmountGrav = Col1.AmountGrav,
+                                 Tasa = Col1.Tasa,
+                                 AmountTax = Col1.AmountTax,
+                                 AccountID = Col2.AccountID,
+                                 AccountName = Col2.AccountName,
+                                 ShortName = Col2.ShortName
+                             }).Where(x => x.AmountTax > 0).ToList());
 
-                item.AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
-                item.AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
-                item.AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
-                item.AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
-                item.AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
-                item.AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
-                item.AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
+            item.AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
+            item.AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
+            item.AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
+            item.AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
+            item.AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
+            item.AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
+            item.AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
 
             item.TaxBook = oTaxes;
 
@@ -928,7 +961,54 @@ namespace EdlDRO.Ventas
         #region SetInvoices
         public void SetInvoices()
         {
+            #region Agrupar Remitos
+            int FacID = 0;
+            int InvTypeID = 0;
+            int FacTypeID = 0;
+            int FacItemID = 0;
+            int CustInvID = 0;
+            int CustPayID = 0;
+            int DocTypeID = 0;
+            foreach (dgDispatchNote item in DispatchNotes.Where(x => x.IsSelected).OrderBy(x => x.InvTypeID).ThenBy(x => x.FacTypeID)
+                .ThenBy(x => x.FacItemID).ThenBy(x => x.CustInvID).ThenBy(x => x.CustPayID).ThenBy(x => x.DocTypeID).ThenBy(x => x.DocNum))
+            {
+                if (item.InvGlobal & item.InvTypeID == InvTypeID & item.FacTypeID == FacTypeID & item.FacItemID == FacItemID &
+                    item.DocTypeID == DocTypeID & item.CustInvID == CustInvID & item.CustPayID == CustPayID)
+                {
+                    //nada
+                }
+                else
+                {
+                    FacID++;
+                    InvTypeID = item.InvTypeID;
+                    FacTypeID = item.FacTypeID;
+                    FacItemID = item.FacItemID;
+                    DocTypeID = item.DocTypeID;
+                    CustInvID = item.CustInvID;
+                    CustPayID = item.CustPayID;
+                }
+                item.FacID = FacID;
+            }
+            foreach (dgDispatchNote item in DispatchNotes)
+            {
+                foreach (cmDispatchNoteDetail itep in DispatchNotesDetail.Where(x => x.DocID == item.RemID))
+                {
+                    itep.FacID = item.FacID;
+                }
+            }
+            #endregion
 
+            #region Facturas
+            Invoices.AddRange(DispatchNotes.Where(x => x.IsSelected).GroupBy(x => new
+            {
+                x.FacID
+            })
+                .Select(y => new rgDocInvoice
+                {
+                    FacID = y.First().FacID
+                }).ToList()
+            );
+            #endregion
         }
         #endregion
 
@@ -939,7 +1019,7 @@ namespace EdlDRO.Ventas
             if (DispatchNotesDetail != null) DispatchNotesDetail.Clear();
             if (Invoices != null) Invoices.Clear();
             if (IvaTasas != null) IvaTasas.Clear();
-            if (Taxes!= null) Taxes.Clear();
+            if (Taxes != null) Taxes.Clear();
             if (PerIBCust != null) PerIBCust.Clear();
         }
         #endregion
