@@ -76,9 +76,31 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                pgbUpdate(3);
+                pgbUpdate(2);
                 oBrl.GetDispatchNotes(objReg, Wpf256.bcApplication._UserLog);
-                pgbUpdate(8);
+                pgbUpdate(4);
+                if (objReg.DispatchNotes.Count != 0)
+                {
+                    BrlERP.brParameters oBip = new BrlERP.brParameters();
+                    objReg.Parameters = (EdlERP.enParameters)oBip.GetParameters("1FVFC");
+                    EdlERP.enParameters par = (EdlERP.enParameters)objReg.Parameters;
+                    objReg.wsAfipFElect = par.wsAfipFElect;
+                    objReg.IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
+                    objReg.IvaTasas = par.IvaTasas;
+                    objReg.Taxes = par.Taxes;
+                    oBip = null;
+                    pgbUpdate(6);
+                    BrlERP.brPerIngBrutos oBiz = new BrlERP.brPerIngBrutos();
+                    List<Edl256.enKey> oKeyCollection = new List<Edl256.enKey>();
+                    oKeyCollection.AddRange(objReg.DispatchNotes.GroupBy(x => x.CustInvID).Select(y => new Edl256.enKey { KeyID = y.First().CustInvID }).ToList());
+                    objReg.PerIBCust = oBiz.GetData(oKeyCollection, Wpf256.bcApplication._UserLog);
+                    oBiz = null;
+                    pgbUpdate(7);
+                    objReg.SetDispatchNotes();
+                    pgbUpdate(8);
+                    objReg.SetInvoices();
+                }
+                pgbUpdate(9);
                 pgbEnd();
                 if (objReg.DispatchNotes.Count==0)
                 {

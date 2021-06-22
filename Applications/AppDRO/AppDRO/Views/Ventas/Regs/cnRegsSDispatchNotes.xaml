@@ -103,7 +103,7 @@
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubTotal" 
                 valWidth="100" cntMargin="768,5,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"               
+                txtStringFormatDisabled="###,###,###.00;;#"             
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
                 valWidth="50" cntMargin="900,5,0,0" valBinding="True"
