@@ -95,27 +95,27 @@ Begin
 			DosageName=isnull(k.Name,''),
 			DosageUnit=case when isnull(k.singular,'')='' 
 				then isnull(j.name,'') else k.singular end,
-			UnitPrice=case when a.FixPrice<>1 then b.UnitPrice 
+			UnitPrice=case when b.FixPrice>=2 and a.FixPrice=b.FixPrice then b.UnitPrice 
 				when isnull(x.PTope,0)>0 and x.PTope<c.PPrice then x.PTope
 				when isnull(y.PTope,0)>0 and y.PTope<c.PPrice then y.PTope
 				else c.PPrice end,
 			Disc1=case when b.Disc1>-1 then b.Disc1	
 				--fuerzo a que tome el dto del pedido
-				when a.FixPrice<>1 then b.Disc1
+				when b.FixPrice>=2 and a.FixPrice=b.FixPrice then b.Disc1
 				when isnull(x.Disc1,0)>0 then x.Disc1
 				when isnull(y.Disc1,0)>0 then y.Disc1
 				else case when c.HTypeID=2 
 				then a.Discount3 else a.Discount1 end end,
 			Disc2=case when b.Disc2>-1 then b.Disc2
 				--fuerzo a que tome el dto del pedido
-				when a.FixPrice<>1 then b.Disc2
+				when b.FixPrice>=2 and a.FixPrice=b.FixPrice then b.Disc2
 				when isnull(x.Disc2,0)>0 then x.Disc2
 				when isnull(y.Disc2,0)>0 then y.Disc2
 				else case when c.HTypeID=2 
 				then a.Discount4 else a.Discount2 end end,
-			UnitPCost=case when a.FixPrice<>1 then b.UnitPCost
+			UnitPCost=case when b.FixPrice>=2 and a.FixPrice=b.FixPrice then b.UnitPCost
 				else c.LastCost end,
-			AverageCost=case when a.FixPrice<>1 then b.AverageCost
+			AverageCost=case when b.FixPrice>=2 and a.FixPrice=b.FixPrice then b.AverageCost
 				else c.AverageCost end
 			From [sal].[vDispatchNotesPen] a
 			Left Outer Join [sal].[DispatchNotesDetail] b On a.DocID=b.DocID
@@ -146,3 +146,4 @@ Begin
 End
 Return @Flag
 GO
+
