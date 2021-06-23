@@ -29,6 +29,7 @@ namespace AppDRO
             EdlDRO.Ventas.cmRegDispatchNote def = new EdlDRO.Ventas.cmRegDispatchNote();
             Edl256.InpcHelper.ResetProperties(def);
             def.DateEnd = DateTime.Now;
+            def.EmpresaIvaID = bcApplication.IvaID;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

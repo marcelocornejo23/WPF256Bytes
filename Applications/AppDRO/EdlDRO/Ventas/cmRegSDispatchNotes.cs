@@ -192,6 +192,7 @@ namespace EdlDRO.Ventas
 
         #region Totales
         public int IvaTasas;
+        public List<EdlERP.enTaxes> Taxes = new List<EdlERP.enTaxes>();
         public List<EdlERP.enTaxBook> TaxBook = new List<EdlERP.enTaxBook>();
         public int IvaTaxID;
         public decimal SubTotal;
@@ -780,7 +781,7 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<rgDocInvoice> Invoices = new Edl256.FullObservableCollection<rgDocInvoice>();
 
         public bool wsAfipFElect = false;
-        public int SubDiaID = 3;
+        public int EmpresaIvaID;
         public int IvaTasaID = 0;
         public int CustIvaID = 0;
         public int IvaTaxID = 1;
@@ -832,15 +833,29 @@ namespace EdlDRO.Ventas
         {
             foreach (dgDispatchNote item in DispatchNotes)
             {
+                item.Taxes = Taxes;
+                for (int i = 0; i < item.Taxes.Count; i++)
+                {
+                    if (item.Taxes[i].TaxTypeID == 3)
+                    {
+                        decimal tasa = 0;
+                        foreach (EdlERP.enPerIngBrutos itep in PerIBCust.Where(x => x.CustomerID == item.CustInvID & x.TaxID == item.Taxes[i].TaxID))
+                        {
+                            tasa = itep.Tasa;
+                            break;
+                        }
+                        item.Taxes[i].Tasa = tasa;
+                    }
+                }
                 List<cmDispatchNoteDetail> Detail = new List<cmDispatchNoteDetail>();
                 Detail.AddRange(DispatchNotesDetail.Where(x => x.DocID == item.RemID).ToList());
-                GetTotalDispatchNote(item, Taxes, Detail);
+                GetTotalDispatchNote(item, Detail);
             }
         }
         #endregion
 
         #region GetTotalDispachtNote
-        private void GetTotalDispatchNote(dgDispatchNote item, List<EdlERP.enTaxes> Taxes, List<cmDispatchNoteDetail> Detail)
+        private void GetTotalDispatchNote(dgDispatchNote item, List<cmDispatchNoteDetail> Detail)
         {
             decimal subtotal = Detail.Where(x => x.ProductID != 0).Select(x => x.TotProd - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
             item.AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.TotProd - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
@@ -860,7 +875,7 @@ namespace EdlDRO.Ventas
             }).ToList();
             // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
             oTaxes = (from Col1 in TaxIva
-                      join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                      join Col2 in item.Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
                       select new EdlERP.enTaxBook
                       {
                           TaxID = Col1.TaxID,
@@ -877,7 +892,7 @@ namespace EdlDRO.Ventas
             if (oTaxes.Count == 0)
             {
                 oTaxes = (from Col1 in TaxIva
-                          join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
+                          join Col2 in item.Taxes on Col1.TaxID equals Col2.TaxID
                           select new EdlERP.enTaxBook
                           {
                               TaxID = Col1.TaxID,
@@ -892,7 +907,7 @@ namespace EdlDRO.Ventas
                           }).ToList();
             }
 
-            List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
+            List<EdlERP.enTaxBook> TaxVar = item.Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
             {
                 TaxID = y.TaxID,
                 TaxTypeID = y.TaxTypeID,
@@ -901,7 +916,7 @@ namespace EdlDRO.Ventas
                 AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
             }).ToList();
             oTaxes.AddRange((from Col1 in TaxVar
-                             join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                             join Col2 in item.Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
                              select new EdlERP.enTaxBook
                              {
                                  TaxID = Col1.TaxID,
@@ -1025,27 +1040,35 @@ namespace EdlDRO.Ventas
                 .Select(y => new rgDocInvoice
                 {
                     FacID = y.First().FacID,
-
+                    Doc = "FC",
+                    DocLet = Edl256.Helper.GetDocLet(EmpresaIvaID, 1, y.First().InvIvaID),
                     FCE = y.First().FCE,
                     DocDate = DateTime.Now,
                     DueDate = DateTime.Now.AddDays(y.First().DaysDue),
 
                     CustomerID = y.First().CustInvID,
                     CustPayID = y.First().CustPayID,
-                    CustomerName= y.First().InvCustomerName,
-                    Cuit= y.First().InvCuit,
-                    IvaID= y.First().InvIvaID,
+                    CustomerName = y.First().InvCustomerName,
+                    Cuit = y.First().InvCuit,
+                    IvaID = y.First().InvIvaID,
                     IvaName = y.First().InvIvaName,
-                    Address= y.First().InvAddress,
-                    CityName= y.First().InvCityName,
-                    ProvCode= y.First().InvProvCode,
+                    Address = y.First().InvAddress,
+                    CityName = y.First().InvCityName,
+                    ProvCode = y.First().InvProvCode,
+                    AccAcrID = y.First().AccAcrID,
+                    AccDeuID = y.First().AccDeuID,
+                    Concepto = y.First().ConceptoID,
+                    TemplateID = y.First().TemplateID,
 
                     InvTypeID = y.First().InvTypeID,
                     FacTypeID = y.First().FacTypeID,
                     FacItemID = y.First().FacItemID,
                     DocTypeID = y.First().DocTypeID,
+                    FDiscount = y.First().FDiscount,
                     PayTypeID = y.First().PayTypeID,
+                    PayTypeName = y.First().PayTypeName,
                     PayMethID = y.First().PayMethID,
+                    PayMethName = y.First().PayMethName,
                     DaysVal = y.First().DaysVal,
                     SPersonID = y.First().SPersonID,
                     PerSale = y.First().PerSale,
@@ -1053,15 +1076,44 @@ namespace EdlDRO.Ventas
                     StockID = y.First().StockID,
                     Copies = y.First().InvCopies,
                     CopDif = y.First().InvCopDif,
+                    ObsAdicionales1 = y.First().ObsAdicionales1,
+                    ObsAdicionales2 = y.First().ObsAdicionales2,
+                    ObsAdicionales3 = y.First().ObsAdicionales3,
+                    ObsAdicionales4 = y.First().ObsAdicionales4,
+                    ObsAdicionales5 = y.First().ObsAdicionales5,
+                    ObsAdicionales6 = y.First().ObsAdicionales6,
 
-                    PurchaseOrder = y.First().InvGlobal ? "" : y.First().PurchaseOrder
+                    PurchaseOrder = y.First().InvGlobal ? "" : y.First().PurchaseOrder,
+                    WorkID = y.First().InvGlobal ? 0 : y.First().WorkID,
+                    AgentID = y.First().InvGlobal ? 0 : y.First().AgentID,
+                    AgentName = y.First().InvGlobal ? "" : y.First().AgentName,
+                    AgentAddress = y.First().InvGlobal ? "" : y.First().AgentAddress,
+                    AgentCityName = y.First().InvGlobal ? "" : y.First().AgentCityName,
+                    AgentCuit = y.First().InvGlobal ? "" : y.First().AgentCuit,
+                    AgentGln = y.First().InvGlobal ? "" : y.First().AgentGln,
+                    AgentPostalCode = y.First().InvGlobal ? "" : y.First().AgentPostalCode,
+                    AgentProvCode = y.First().InvGlobal ? "" : y.First().AgentProvCode
                 }).ToList()
              );
             #endregion
 
-            #region Productos
+            #region Productos y Totales
             foreach (rgDocInvoice item in Invoices)
             {
+                item.Taxes = Taxes;
+                for (int i = 0; i < item.Taxes.Count; i++)
+                {
+                    if (item.Taxes[i].TaxTypeID == 3)
+                    {
+                        decimal tasa = 0;
+                        foreach (EdlERP.enPerIngBrutos itep in PerIBCust.Where(x => x.CustomerID == item.CustomerID & x.TaxID == item.Taxes[i].TaxID))
+                        {
+                            tasa = itep.Tasa;
+                            break;
+                        }
+                        item.Taxes[i].Tasa = tasa;
+                    }
+                }
                 foreach (cmDispatchNoteDetail itep in DispatchNotesDetail.Where(x => x.FacID == item.FacID).ToList())
                 {
                     item.Detail.Add(new dgInvoiceDetail()
@@ -1091,7 +1143,6 @@ namespace EdlDRO.Ventas
                         LaboratoryName = itep.LaboratoryName,
                         DrugName = itep.DrugName,
                         Units = itep.Units,
-
                         PackID = itep.PackID,
                         BatchID = itep.BatchID,
                         SerialID = itep.SerialID,
@@ -1107,16 +1158,16 @@ namespace EdlDRO.Ventas
                         UnitItem = itep.UnitItem
                     });
                 }
-                GetTotalInvoices(item, Taxes);
+                GetTotalInvoices(item);
             }
             #endregion
         }
         #endregion
 
         #region GetTotalInvoices
-        private void GetTotalInvoices(rgDocInvoice item, List<EdlERP.enTaxes> Taxes)
+        private void GetTotalInvoices(rgDocInvoice item)
         {
-            decimal subtotal = item.Detail.Where(x => x.ProductID != 0).Select(x => x.TotProd - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
+            item.subtotal = item.Detail.Where(x => x.ProductID != 0).Select(x => x.TotProd - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
             item.AmountGrav = item.Detail.Where(x => x.IvaTasa > 0).Select(x => x.TotProd - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
             if (item.AmountGrav > 0)
                 item.IvaTasas = item.Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
@@ -1134,7 +1185,7 @@ namespace EdlDRO.Ventas
             }).ToList();
             // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
             oTaxes = (from Col1 in TaxIva
-                      join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                      join Col2 in item.Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
                       select new EdlERP.enTaxBook
                       {
                           TaxID = Col1.TaxID,
@@ -1151,7 +1202,7 @@ namespace EdlDRO.Ventas
             if (oTaxes.Count == 0)
             {
                 oTaxes = (from Col1 in TaxIva
-                          join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
+                          join Col2 in item.Taxes on Col1.TaxID equals Col2.TaxID
                           select new EdlERP.enTaxBook
                           {
                               TaxID = Col1.TaxID,
@@ -1166,16 +1217,16 @@ namespace EdlDRO.Ventas
                           }).ToList();
             }
 
-            List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
+            List<EdlERP.enTaxBook> TaxVar = item.Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
             {
                 TaxID = y.TaxID,
                 TaxTypeID = y.TaxTypeID,
-                AmountGrav = subtotal,
+                AmountGrav = item.subtotal,
                 Tasa = y.Tasa,
-                AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
+                AmountTax = Math.Round(item.subtotal * y.Tasa / 100, 2)
             }).ToList();
             oTaxes.AddRange((from Col1 in TaxVar
-                             join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                             join Col2 in item.Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
                              select new EdlERP.enTaxBook
                              {
                                  TaxID = Col1.TaxID,

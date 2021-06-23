@@ -721,6 +721,44 @@ namespace Edl256
             return System.Text.Encoding.UTF8.GetString(base64EncodedBytes);
         }
         #endregion
+
+        #region GetDocLet
+        public static string GetDocLet(int EmpresaIvaID, int TaxGroupID, int IvaID)
+        {
+            string RetVal = "";
+            if (TaxGroupID == 1)
+            {
+                switch (EmpresaIvaID)
+                {
+                    case 1:
+                        if (IvaID == 1 || IvaID == 2)
+                            RetVal = "A";
+                        else
+                            RetVal = "C";
+                        break;
+                    default:
+                        RetVal = "C";
+                        break;
+                }
+            }
+            else
+            {
+                switch (IvaID)
+                {
+                    case 1:
+                        if (EmpresaIvaID == 1)
+                            RetVal = "A";
+                        else
+                            RetVal = "B";
+                        break;
+                    default:
+                        RetVal = "C";
+                        break;
+                }
+            }
+            return RetVal;
+        }
+        #endregion
     }
 
     public class InpcHelper

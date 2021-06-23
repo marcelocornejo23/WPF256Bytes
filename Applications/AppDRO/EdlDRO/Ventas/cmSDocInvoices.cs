@@ -454,7 +454,7 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region UpdEntry
-        private decimal subtotal = 0;
+        public decimal subtotal = 0;
         public override void UpdEntry()
         {
             // Subdiario Ventas
