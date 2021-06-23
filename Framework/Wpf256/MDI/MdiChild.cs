@@ -349,7 +349,7 @@ namespace Wpf256
             if (debugButton != null)
             {
                 debugButton.Click += new RoutedEventHandler(debugButton_Click);
-                if (!bcApplication.Testing) debugButton.Visibility = Visibility.Collapsed;
+                if (!bcApplication.DebugTesting) debugButton.Visibility = Visibility.Collapsed;
             }
 
             if (sliSize != null)

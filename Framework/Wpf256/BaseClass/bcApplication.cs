@@ -21,7 +21,8 @@ namespace Wpf256
     public class bcApplication : System.Windows.Application
     {
         #region Properties
-        public static bool Testing = false;
+        public static bool AppTesting = System.Configuration.ConfigurationManager.AppSettings["apptesting"] == "false" ? false : true;
+        public static bool DebugTesting = false;
         public static bool IsLoadMenu = false;
         public static string _UserLog = "";
         public static string _Theme = "";
@@ -162,7 +163,8 @@ namespace Wpf256
                 if (Environment.UserDomainName.ToUpper() == System.Configuration.ConfigurationManager.AppSettings["testdomain"]
                     || Environment.UserDomainName.ToUpper() == "PCMARSHALL")
                 {
-                    Testing = true;
+                    DebugTesting = true;
+                    AppTesting = true;
                 }
 
 

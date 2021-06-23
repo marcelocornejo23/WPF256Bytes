@@ -2200,7 +2200,7 @@ namespace Wpf256.CustomControls
             var txtUserName = (Wpf256.CustomControls.ccLblTextBox)FindName("username");
             var txtPassword = (Wpf256.CustomControls.ccPasswordBox)FindName("Password");
             ADHelper ad = new ADHelper();
-            //if (!bcApplication.Testing)
+            //if (!bcApplication.DebugTesting)
             //{
             //    if (ad.AuthenticateUser(txtDomain.Value.ToString(),
             //          txtUserName.Value.ToString(), txtPassword.Value.ToString()))

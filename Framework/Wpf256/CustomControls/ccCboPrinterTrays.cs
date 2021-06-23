@@ -31,7 +31,7 @@ namespace Wpf256.CustomControls
             if (String.IsNullOrWhiteSpace(PdfPrinter))
                 PdfPrinter = "NO";
 
-            if (bcApplication.Testing)
+            if (bcApplication.AppTesting || System.Configuration.ConfigurationManager.AppSettings["apppdf"] == "true")
                 PdfPrinter = "YES";
 
 
