@@ -95,6 +95,8 @@ namespace BrlDRO
                     oDispatchNoteDetail.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oDispatchNoteDetail.DesTyp = dr["DesTyp"].ToString().Trim();
                     oDispatchNoteDetail.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
+                    oDispatchNoteDetail.OrdID = Bdl256.fnHelper.ConvertToInt32(dr["OrdID"]);
+                    oDispatchNoteDetail.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
                     oDispatchNoteDetail.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
 
                     oDispatchNoteDetail.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
@@ -126,6 +128,7 @@ namespace BrlDRO
                     oDispatchNoteDetail.TraceCode = dr["TraceCode"].ToString().Trim();
                     oDispatchNoteDetail.LabelCode = dr["LabelCode"].ToString().Trim();
                     oDispatchNoteDetail.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
+                    oDispatchNoteDetail.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oDispatchNoteDetail.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SntInf"]);
 
                     oDispatchNoteDetail.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);

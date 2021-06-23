@@ -95,10 +95,8 @@ namespace AppDRO
                     oKeyCollection.AddRange(objReg.DispatchNotes.GroupBy(x => x.CustInvID).Select(y => new Edl256.enKey { KeyID = y.First().CustInvID }).ToList());
                     objReg.PerIBCust = oBiz.GetData(oKeyCollection, Wpf256.bcApplication._UserLog);
                     oBiz = null;
-                    pgbUpdate(7);
-                    objReg.SetDispatchNotes();
                     pgbUpdate(8);
-                    objReg.SetInvoices();
+                    objReg.SetDispatchNotes();
                 }
                 pgbUpdate(9);
                 pgbEnd();
@@ -183,9 +181,10 @@ namespace AppDRO
             int RetVal = 0;
             try
             {
-                InitAfterProcess = false;
+                InitAfterProcess = true;
                 pgbBegin(10);
-                BrlDRO.brRegProdPacks oBrl = new BrlDRO.brRegProdPacks();
+                objReg.SetInvoices();
+                BrlDRO.brRegSDispacthNotes oBrl = new BrlDRO.brRegSDispacthNotes();
                 //RetVal = oBrl.UpdProdPacks(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();

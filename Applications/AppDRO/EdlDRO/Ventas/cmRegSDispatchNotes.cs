@@ -232,6 +232,7 @@ namespace EdlDRO.Ventas
         public string DesTyp { get; set; }
         public int DesID { get; set; }
         public int OrdID { get; set; }
+        public int WarehID { get; set; }
         #endregion
 
         #region Producto
@@ -538,6 +539,7 @@ namespace EdlDRO.Ventas
         private string _labelpack;
         private bool _sntinf;
         private int _serielength;
+        public int UnitItem;
         public int SerialID
         {
             get { return _serialid; }
@@ -1001,14 +1003,233 @@ namespace EdlDRO.Ventas
             #region Facturas
             Invoices.AddRange(DispatchNotes.Where(x => x.IsSelected).GroupBy(x => new
             {
-                x.FacID
+                x.FacID,
+                x.InvTypeID,
+                x.FacTypeID,
+                x.FacItemID,
+                x.DocTypeID,
+                x.CustInvID,
+                x.CustPayID,
+                x.PayTypeID,
+                x.DaysDue,
+                x.PayMethID,
+                x.DaysVal,
+                x.SPersonID,
+                x.PerSale,
+                x.PerPaid,
+                x.StockID,
+                x.FCE,
+                x.InvCopies,
+                x.InvCopDif
             })
                 .Select(y => new rgDocInvoice
                 {
-                    FacID = y.First().FacID
+                    FacID = y.First().FacID,
+
+                    FCE = y.First().FCE,
+                    DocDate = DateTime.Now,
+                    DueDate = DateTime.Now.AddDays(y.First().DaysDue),
+
+                    CustomerID = y.First().CustInvID,
+                    CustPayID = y.First().CustPayID,
+                    CustomerName= y.First().InvCustomerName,
+                    Cuit= y.First().InvCuit,
+                    IvaID= y.First().InvIvaID,
+                    IvaName = y.First().InvIvaName,
+                    Address= y.First().InvAddress,
+                    CityName= y.First().InvCityName,
+                    ProvCode= y.First().InvProvCode,
+
+                    InvTypeID = y.First().InvTypeID,
+                    FacTypeID = y.First().FacTypeID,
+                    FacItemID = y.First().FacItemID,
+                    DocTypeID = y.First().DocTypeID,
+                    PayTypeID = y.First().PayTypeID,
+                    PayMethID = y.First().PayMethID,
+                    DaysVal = y.First().DaysVal,
+                    SPersonID = y.First().SPersonID,
+                    PerSale = y.First().PerSale,
+                    PerPaid = y.First().PerPaid,
+                    StockID = y.First().StockID,
+                    Copies = y.First().InvCopies,
+                    CopDif = y.First().InvCopDif,
+
+                    PurchaseOrder = y.First().InvGlobal ? "" : y.First().PurchaseOrder
                 }).ToList()
-            );
+             );
             #endregion
+
+            #region Productos
+            foreach (rgDocInvoice item in Invoices)
+            {
+                foreach (cmDispatchNoteDetail itep in DispatchNotesDetail.Where(x => x.FacID == item.FacID).ToList())
+                {
+                    item.Detail.Add(new dgInvoiceDetail()
+                    {
+                        FacID = itep.FacID,
+                        DisID = itep.DocID,
+                        OrdID = itep.OrdID,
+                        DesTyp = itep.DesTyp,
+                        DesID = itep.DesID,
+                        Item = itep.Item,
+                        ProductID = itep.ProductID,
+                        UnitPrice = itep.UnitPrice,
+                        Disc1 = itep.Disc1,
+                        Disc2 = itep.Disc2,
+                        DecPrice = itep.DecPrice,
+                        UnitPCost = itep.UnitPCost,
+                        AverageCost = itep.AverageCost,
+                        Note = itep.ItemNote,
+                        ProductName = itep.ProductName,
+                        Detail = itep.Detail,
+                        Certificate = itep.Certificate,
+                        CTypeID = itep.CTypeID,
+                        HTypeID = itep.HTypeID,
+                        CTempID = itep.CTempID,
+                        CTempName = itep.CTempName,
+                        CTempNote = itep.CTempNote,
+                        LaboratoryName = itep.LaboratoryName,
+                        DrugName = itep.DrugName,
+                        Units = itep.Units,
+
+                        PackID = itep.PackID,
+                        BatchID = itep.BatchID,
+                        SerialID = itep.SerialID,
+                        WarehID = itep.WarehID,
+                        Batch = itep.Batch,
+                        VtoDate = itep.VtoDate,
+                        BarCode = itep.BarCode,
+                        Troquel = itep.Troquel,
+                        Quantity = itep.Quantity,
+                        SNTInf = itep.SNTInf,
+                        TraceCode = itep.TraceCode,
+                        SerieLength = itep.SerieLength,
+                        UnitItem = itep.UnitItem
+                    });
+                }
+                GetTotalInvoices(item, Taxes);
+            }
+            #endregion
+        }
+        #endregion
+
+        #region GetTotalInvoices
+        private void GetTotalInvoices(rgDocInvoice item, List<EdlERP.enTaxes> Taxes)
+        {
+            decimal subtotal = item.Detail.Where(x => x.ProductID != 0).Select(x => x.TotProd - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
+            item.AmountGrav = item.Detail.Where(x => x.IvaTasa > 0).Select(x => x.TotProd - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
+            if (item.AmountGrav > 0)
+                item.IvaTasas = item.Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
+            else item.IvaTasas = 0;
+            item.AmountNGra = item.Detail.Where(x => x.IvaTasa == 0 & x.IvaTasaID != 0).Select(x => x.Total - Math.Round(x.TotProd * item.DiscountG / 100, 2)).Sum();
+
+            List<EdlERP.enTaxBook> oTaxes = new List<EdlERP.enTaxBook>();
+            List<EdlERP.enTaxBook> TaxIva = item.Detail.Where(x => x.ProductID != 0 & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+            Select(y => new EdlERP.enTaxBook
+            {
+                TaxID = item.IvaTaxID,
+                Tasa = y.First().IvaTasa,
+                AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * item.DiscountG / 100, 2)),
+                AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * item.DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
+            }).ToList();
+            // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
+            oTaxes = (from Col1 in TaxIva
+                      join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                      select new EdlERP.enTaxBook
+                      {
+                          TaxID = Col1.TaxID,
+                          TaxName = Col2.ShortName,
+                          TaxTypeID = Col2.TaxTypeID,
+                          AmountGrav = Col1.AmountGrav,
+                          Tasa = Col1.Tasa,
+                          AmountTax = Col1.AmountTax,
+                          AccountID = Col2.AccountID,
+                          AccountName = Col2.AccountName,
+                          ShortName = Col2.ShortName
+                      }).ToList();
+            // en altas la tasa esta en cero por eso la consulta anterior falla y se vuelve a vincular sin incluir la tasa
+            if (oTaxes.Count == 0)
+            {
+                oTaxes = (from Col1 in TaxIva
+                          join Col2 in Taxes on Col1.TaxID equals Col2.TaxID
+                          select new EdlERP.enTaxBook
+                          {
+                              TaxID = Col1.TaxID,
+                              TaxName = Col2.ShortName,
+                              TaxTypeID = Col2.TaxTypeID,
+                              AmountGrav = Col1.AmountGrav,
+                              Tasa = Col1.Tasa,
+                              AmountTax = Col1.AmountTax,
+                              AccountID = Col2.AccountID,
+                              AccountName = Col2.AccountName,
+                              ShortName = Col2.ShortName
+                          }).ToList();
+            }
+
+            List<EdlERP.enTaxBook> TaxVar = Taxes.Where(x => x.TaxID != IvaTaxID).Select(y => new EdlERP.enTaxBook
+            {
+                TaxID = y.TaxID,
+                TaxTypeID = y.TaxTypeID,
+                AmountGrav = subtotal,
+                Tasa = y.Tasa,
+                AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
+            }).ToList();
+            oTaxes.AddRange((from Col1 in TaxVar
+                             join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }
+                             select new EdlERP.enTaxBook
+                             {
+                                 TaxID = Col1.TaxID,
+                                 TaxName = Col2.ShortName,
+                                 TaxTypeID = Col2.TaxTypeID,
+                                 AmountGrav = Col1.AmountGrav,
+                                 Tasa = Col1.Tasa,
+                                 AmountTax = Col1.AmountTax,
+                                 AccountID = Col2.AccountID,
+                                 AccountName = Col2.AccountName,
+                                 ShortName = Col2.ShortName
+                             }).Where(x => x.AmountTax > 0).ToList());
+
+            item.AmountIva = oTaxes.Where(z => z.TaxTypeID == 1).Select(z => z.AmountTax).Sum();
+            item.AmountPIva = oTaxes.Where(z => z.TaxTypeID == 2).Select(z => z.AmountTax).Sum();
+            item.AmountPIBr = oTaxes.Where(z => z.TaxTypeID == 3).Select(z => z.AmountTax).Sum();
+            item.AmountPMun = oTaxes.Where(z => z.TaxTypeID == 4).Select(z => z.AmountTax).Sum();
+            item.AmountIInt = oTaxes.Where(z => z.TaxTypeID == 5).Select(z => z.AmountTax).Sum();
+            item.AmountOTri = oTaxes.Where(z => z.TaxTypeID == 6).Select(z => z.AmountTax).Sum();
+            item.AmountIFac = oTaxes.Where(z => z.TaxTypeID == 8).Select(z => z.AmountTax).Sum();
+
+            item.TaxBook = oTaxes;
+
+            decimal ZumTotal = item.Detail.Where(x => x.ProductID != 0).Select(x => x.Total).Sum();
+            if (ZumTotal > 0)
+            {
+                decimal amountdisc1 = 0;
+                decimal amountdisc2 = 0;
+                if (!IsTotalPrice)
+                {
+                    amountdisc1 = item.Detail.Select(x => Math.Round(x.Total * x.Disc1 / 100, 2)).Sum();
+                    amountdisc2 = item.Detail.Select(x => (x.Total - Math.Round(x.Total * x.Disc1 / 100, 2)) * x.Disc2 / 100).Sum();
+                }
+                if (item.FDiscount)
+                {
+                    item.AmountDisc1 = 0;
+                    item.AmountDisc2 = 0;
+                    item.AmountDiscG = 0;
+                    item.SubTotal = ZumTotal;
+                    item.Amount = SubTotal + item.AmountIva + item.AmountPIva + item.AmountPIBr + item.AmountPMun + item.AmountIInt + item.AmountOTri;
+                    decimal amountdiscg = Math.Round((ZumTotal - amountdisc1 - amountdisc2) * item.DiscountG / 100, 2);
+                    decimal amountdiscf = amountdisc1 + amountdisc2 + amountdiscg;
+                    item.DiscFinc = Math.Round(amountdiscf * 100 / SubTotal, 2);
+                }
+                else
+                {
+                    item.AmountDisc1 = amountdisc1;
+                    item.AmountDisc2 = amountdisc2;
+                    item.AmountDiscG = Math.Round((ZumTotal - item.AmountDisc1 - item.AmountDisc2) * item.DiscountG / 100, 2);
+                    item.SubTotal = ZumTotal - item.AmountDisc1 - item.AmountDisc2 - item.AmountDiscG;
+                    item.Amount = item.SubTotal + item.AmountIva + item.AmountPIva + item.AmountPIBr + item.AmountPMun + item.AmountIInt + item.AmountOTri;
+                    item.DiscFinc = 0;
+                }
+            }
         }
         #endregion
 

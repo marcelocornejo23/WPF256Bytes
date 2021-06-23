@@ -66,6 +66,7 @@ namespace EdlDRO.Ventas
                 _quantity = value;
                 RaisePropertyChanged("Quantity");
                 RaisePropertyChanged("Total");
+                RaisePropertyChanged("TotProd");
             }
         }
         public override void UpdTotPrice()
@@ -77,6 +78,14 @@ namespace EdlDRO.Ventas
             get
             {
                 decimal RetVal = IsTotalPrice ? Math.Round(Price * Quantity, DecPrice) : Math.Round(UnitPrice * Quantity, DecPrice);
+                return RetVal;
+            }
+        }
+        public decimal TotProd
+        {
+            get
+            {
+                decimal RetVal = Math.Round(Price * Quantity, DecPrice);
                 return RetVal;
             }
         }
@@ -133,6 +142,8 @@ namespace EdlDRO.Ventas
             }
         }
         #endregion
+
+        public int FacID;
 
         public DateTime RemDate;
         public int RemPto;
