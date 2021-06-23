@@ -101,7 +101,7 @@ namespace AppDRO
                 }
                 pgbUpdate(9);
                 pgbEnd();
-                if (objReg.DispatchNotes.Count==0)
+                if (objReg.DispatchNotes.Count == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRARON REMITOS PENDIENTES PARA FACTURAR");
                 }
@@ -113,7 +113,7 @@ namespace AppDRO
                     CustomerID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     BeginWorkOrder();
-                }    
+                }
             }
             catch (Exception exCmd)
             {
@@ -185,6 +185,7 @@ namespace AppDRO
                 InitAfterProcess = true;
                 pgbBegin(10);
                 objReg.SetInvoices();
+                AfipAutorizar();
                 BrlDRO.brRegSDispacthNotes oBrl = new BrlDRO.brRegSDispacthNotes();
                 //RetVal = oBrl.UpdProdPacks(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
@@ -195,6 +196,40 @@ namespace AppDRO
                 throw (exCmd);
             }
             return RetVal.ToString();
+        }
+        #endregion
+
+        #region AfipAutorizar
+        private void AfipAutorizar()
+        {
+            foreach (EdlDRO.Ventas.rgDocInvoice item in objReg.Invoices.Where(x => x.DocNum == 0))
+            {
+                item.AfipError = GetAutorizacion(item);
+            }
+        }
+        private string GetAutorizacion(EdlDRO.Ventas.rgDocInvoice objDoc)
+        {
+            string RetVal = "";
+            if (objReg.wsAfipFElect)
+            {
+                try
+                {
+                    if (objDoc.AsocDocNum == 0) objDoc.ResetAsocDoc();
+                    BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                    objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
+                    oBrl = null;
+                    if (String.IsNullOrEmpty(objDoc.Cai))
+                    {
+                        BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                        RetVal = oBiz.GetCae(objDoc, Wpf256.bcApplication._UserLog);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    RetVal = ex.Message;
+                }
+            }
+            return RetVal;
         }
         #endregion
 

@@ -138,7 +138,7 @@ namespace AppDRO
                 if (objTrans.Count > 0)
                 {
                     SntDRO.brTransUpd oBrl = new SntDRO.brTransUpd();
-                    oBrl.InfData(ProcType, objTrans, Wpf256.bcApplication._UserLog);
+                    oBrl.InfData(ProcType, objTrans, Wpf256.bcApplication.AppTesting, Wpf256.bcApplication._UserLog);
                     EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
                     for (int i = 0; i < objTrans.Count; i++)
                     {

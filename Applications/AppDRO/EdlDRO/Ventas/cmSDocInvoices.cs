@@ -239,6 +239,7 @@ namespace EdlDRO.Ventas
     {
         public int FacID;
         public bool IsTotalPrice;
+        public string AfipError;
 
         #region SubTotales
         public decimal ZumTotal;
@@ -465,6 +466,20 @@ namespace EdlDRO.Ventas
             {
                 SetEntry(Doc, Amount, subtotal, 0, TaxBook);
             }
+        }
+        #endregion
+
+        #region ResetAsocDoc
+        public void ResetAsocDoc()
+        {
+            AsocCbteFch = new DateTime(2001, 01, 01);
+            AsocCbteTipo = 0;
+            AsocDoc = "";
+            AsocDocID = 0;
+            AsocDocLet = "";
+            AsocDocPto = 0;
+            AsocDocNum = 0;
+            AsocFCE = null;
         }
         #endregion
     }

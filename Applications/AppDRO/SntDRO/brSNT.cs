@@ -147,7 +147,7 @@ namespace SntDRO
     {
         #region InfData
         public void InfData(string ProcType, List<dgTransmission> objTrans,
-            string UserLog)
+            bool Testing, string UserLog)
         {
             string[] Result = new string[2];
             string RetVal = "";
@@ -174,7 +174,7 @@ namespace SntDRO
                     medicamentos[index] = medicamento;
                     index += 1;
                 }
-                Result = WsSNTHelper.SendTransc(medicamentos);
+                Result = WsSNTHelper.SendTransc(medicamentos, Testing);
                 foreach (dgTransmission obj in objTrans)
                 {
                     obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
@@ -198,7 +198,7 @@ namespace SntDRO
 
         #region AnuData
         public void AnuData(List<dgTransmission> objTrans,
-            string UserLog)
+            bool Testing, string UserLog)
         {
             string[] Result = new string[2];
             string RetVal = "";
@@ -206,7 +206,7 @@ namespace SntDRO
             {
                 foreach (dgTransmission obj in objTrans)
                 {
-                    Result = WsSNTHelper.CancTransc(Convert.ToInt64(obj.TransNum));
+                    Result = WsSNTHelper.CancTransc(Convert.ToInt64(obj.TransNum), Testing);
                     obj.InfTransNum = Bdl256.fnHelper.ConvertToInt64(Result[0]);
                     obj.InfErrMsg = Result[1];
                 }

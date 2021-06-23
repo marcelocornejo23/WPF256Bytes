@@ -11,7 +11,7 @@ namespace SntDRO
     public class WsSNTHelper
     {
         #region SendTransc
-        public static string[] SendTransc(medicamentosDTO[] parametros)
+        public static string[] SendTransc(medicamentosDTO[] parametros, bool Testing)
         {
             string[] Result = new string[2];
             string TransNum = "";
@@ -19,7 +19,7 @@ namespace SntDRO
             try
             {
                 edParameter oParameter = brTransHelper.GetParameters();
-                if (System.Configuration.ConfigurationManager.AppSettings["SntTesting"] == "False")
+                if (!Testing)
                 {
                     WslSNT.Service client = new WslSNT.Service(
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
@@ -57,7 +57,7 @@ namespace SntDRO
         #endregion
 
         #region CancTransc
-        public static string[] CancTransc(long TransNum)
+        public static string[] CancTransc(long TransNum, bool Testing)
         {
             string[] Result = new string[2];
             string AnnTransNum = "";
@@ -65,7 +65,7 @@ namespace SntDRO
             try
             {
                 edParameter oParameter = brTransHelper.GetParameters();
-                if (System.Configuration.ConfigurationManager.AppSettings["SntTesting"] == "False")
+                if (!Testing)
                 {
                     WslSNT.Service client = new WslSNT.Service(
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
