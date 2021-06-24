@@ -182,7 +182,8 @@ namespace AppDRO
                         Price = Invoice.Amount - Invoice.AmountPIBr,
                     };
                     Invoice.Detail.Add(Detail);
-                    AfipMsg = oBiz.Autorizar(Invoice, _wsAfipParams, Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
+                    AfipMsg = oBiz.Autorizar(Invoice, _wsAfipParams, Wpf256.bcApplication.Service,
+                        Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
                     obj.Invoices[Counter].NCDocNum = Invoice.DocNum;
                     obj.Invoices[Counter].NCCai = Invoice.Cai;
                     obj.Invoices[Counter].NCCaiExp = Invoice.CaiExp;
