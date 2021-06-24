@@ -184,14 +184,6 @@
     <Folder Include="Clipper\TEST\" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\Applications\AppSRV\BrlSRV\BrlSRV.csproj">
-      <Project>{956ce6c7-d748-420f-bfbc-2b414fda8956}</Project>
-      <Name>BrlSRV</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\..\Applications\AppSRV\EdlSRV\EdlSRV.csproj">
-      <Project>{be01ecb5-8f52-4e3d-aab9-c66232d7c611}</Project>
-      <Name>EdlSRV</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">
       <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
       <Name>Bdl256</Name>

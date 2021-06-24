@@ -17,7 +17,7 @@ namespace FacEClip
         }
 
         #region GetFacturas
-        public void GetFacturas(int TmpPto, int ServiceID, bool Automatic, List<EdlSRV.ServiceProcess> SrvInProc, List<EdlSRV.ServiceProcess> SrvProces)
+        public void GetFacturas(int TmpPto, int ServiceID, bool Automatic, List<Edl256.Srv.ServiceProcess> SrvInProc, List<Edl256.Srv.ServiceProcess> SrvProces)
         {
             try
             {
@@ -143,7 +143,7 @@ namespace FacEClip
                             // solo aplica este control si el servicio se ejecuta en modo automatico
                             if (Automatic)
                             {
-                                foreach (EdlSRV.ServiceProcess item in SrvInProc)
+                                foreach (Edl256.Srv.ServiceProcess item in SrvInProc)
                                 {
                                     if (ItemID == item.ItemID)
                                     {
@@ -154,7 +154,7 @@ namespace FacEClip
                             }
                             if (!InProcess)
                             {
-                                EdlSRV.ServiceProcess oEntity = new EdlSRV.ServiceProcess();
+                                Edl256.Srv.ServiceProcess oEntity = new Edl256.Srv.ServiceProcess();
                                 oEntity.ServiceID = ServiceID;
                                 oEntity.ItemID = ItemID;
                                 SrvProces.Add(oEntity);

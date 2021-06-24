@@ -58,6 +58,7 @@
     <Compile Include="brMenuUsers.cs" />
     <Compile Include="brPrinterTrays.cs" />
     <Compile Include="brProcess.cs" />
+    <Compile Include="brServices.cs" />
     <Compile Include="brTemplates.cs" />
     <Compile Include="brThemes.cs" />
     <Compile Include="brUsers.cs" />

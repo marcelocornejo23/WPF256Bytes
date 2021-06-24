@@ -19,7 +19,7 @@ namespace FacEClip
                     index++;
                     if (item.Cai == "")
                     {
-                        EdlSRV.ServiceLog SrvLog = new EdlSRV.ServiceLog();
+                        Edl256.Srv.ServiceLog SrvLog = new Edl256.Srv.ServiceLog();
                         SrvLog.ServiceID = Program.Service.ServiceID;
                         SrvLog.Params = item.Doc + item.DocLet + Bdl256.fnHelper.StrZero(item.DocPto, 5) + Bdl256.fnHelper.StrZero(item.DocNum, 8) + Environment.NewLine +
                             "CLIENTE: " + Bdl256.fnHelper.StrZero(item.CustomerID, 5) + Environment.NewLine +
@@ -73,7 +73,7 @@ namespace FacEClip
                             }
                         }
 
-                        BrlSRV.brServices oBiz = new BrlSRV.brServices();
+                        Brl256.Srv.brServices oBiz = new Brl256.Srv.brServices();
                         oBiz.UpdServiceLog(Program.Service, SrvLog, Program._UserLog);
                         Program._SendMail = true;
                     }

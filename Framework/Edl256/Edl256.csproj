@@ -65,6 +65,7 @@
     <Compile Include="edPrinterTray.cs" />
     <Compile Include="edProcess.cs" />
     <Compile Include="edScreenResolution.cs" />
+    <Compile Include="edServices.cs" />
     <Compile Include="edTemplate.cs" />
     <Compile Include="edTheme.cs" />
     <Compile Include="edUser.cs" />
