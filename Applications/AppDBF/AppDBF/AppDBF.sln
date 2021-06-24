@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.421
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31402.337
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDBF", "AppDBF\AppDBF.csproj", "{7D995A71-6572-4B2C-BC9C-DCC52CEF06AE}"
 EndProject
@@ -20,10 +20,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalDBF", "DalDBF\DalDBF.csproj", "{13042762-3843-4BD9-898F-6B079762B3B4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SrvDBF", "..\SrvDBF\SrvDBF.csproj", "{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlSRV", "..\..\AppSRV\EdlSRV\EdlSRV.csproj", "{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlSRV", "..\..\AppSRV\BrlSRV\BrlSRV.csproj", "{956CE6C7-D748-420F-BFBC-2B414FDA8956}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UpdDBF", "..\UpdDBF\UpdDBF.csproj", "{5160A450-57D0-4FB6-BB15-E562D252DA49}"
 EndProject
@@ -75,14 +71,6 @@ Global
 		{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EB43EE67-E320-4B46-BC76-BE7A42FD10A3}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Release|Any CPU.Build.0 = Release|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.Build.0 = Release|Any CPU
 		{5160A450-57D0-4FB6-BB15-E562D252DA49}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{5160A450-57D0-4FB6-BB15-E562D252DA49}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5160A450-57D0-4FB6-BB15-E562D252DA49}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -103,7 +91,7 @@ Global
 		SolutionGuid = {2AF9A41E-8DC6-4FA2-B5F3-9C520D8D7793}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 15
+		SccNumberOfProjects = 13
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -134,20 +122,14 @@ Global
 		SccProjectUniqueName9 = ..\\SrvDBF\\SrvDBF.csproj
 		SccProjectName9 = ../SrvDBF
 		SccLocalPath9 = ..\\SrvDBF
-		SccProjectUniqueName10 = ..\\..\\AppSRV\\EdlSRV\\EdlSRV.csproj
-		SccProjectName10 = ../../AppSRV/EdlSRV
-		SccLocalPath10 = ..\\..\\AppSRV\\EdlSRV
-		SccProjectUniqueName11 = ..\\..\\AppSRV\\BrlSRV\\BrlSRV.csproj
-		SccProjectName11 = ../../AppSRV/BrlSRV
-		SccLocalPath11 = ..\\..\\AppSRV\\BrlSRV
-		SccProjectUniqueName12 = ..\\UpdDBF\\UpdDBF.csproj
-		SccProjectName12 = ../UpdDBF
-		SccLocalPath12 = ..\\UpdDBF
-		SccProjectUniqueName13 = EdlDBF\\EdlDBF.csproj
-		SccProjectName13 = EdlDBF
-		SccLocalPath13 = EdlDBF
-		SccProjectUniqueName14 = BrlDBF\\BrlDBF.csproj
-		SccProjectName14 = BrlDBF
-		SccLocalPath14 = BrlDBF
+		SccProjectUniqueName10 = ..\\UpdDBF\\UpdDBF.csproj
+		SccProjectName10 = ../UpdDBF
+		SccLocalPath10 = ..\\UpdDBF
+		SccProjectUniqueName11 = EdlDBF\\EdlDBF.csproj
+		SccProjectName11 = EdlDBF
+		SccLocalPath11 = EdlDBF
+		SccProjectUniqueName12 = BrlDBF\\BrlDBF.csproj
+		SccProjectName12 = BrlDBF
+		SccLocalPath12 = BrlDBF
 	EndGlobalSection
 EndGlobal

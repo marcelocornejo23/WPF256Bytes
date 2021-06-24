@@ -11,12 +11,12 @@ namespace UpdDBF
     class Program
     {
         public static string _UserLog = "SRV";
-        public static EdlSRV.Service Service = new EdlSRV.Service();
-        public static EdlSRV.ServiceLog SrvLog = new EdlSRV.ServiceLog();
+        public static Edl256.Srv.Service Service = new Edl256.Srv.Service();
+        public static Edl256.Srv.ServiceLog SrvLog = new Edl256.Srv.ServiceLog();
         // registros en proceso en otras instancias
-        public static List<EdlSRV.ServiceProcess> SrvInProc = new List<EdlSRV.ServiceProcess>();
+        public static List<Edl256.Srv.ServiceProcess> SrvInProc = new List<Edl256.Srv.ServiceProcess>();
         // registro a procesar en esta instancia
-        public static List<EdlSRV.ServiceProcess> SrvProces = new List<EdlSRV.ServiceProcess>();
+        public static List<Edl256.Srv.ServiceProcess> SrvProces = new List<Edl256.Srv.ServiceProcess>();
         public static bool _SendMail = false;
         [DllImport("kernel32.dll")]
         static extern bool AllocConsole();
@@ -28,7 +28,7 @@ namespace UpdDBF
         {
             string Result = "PROCESO TERMINADO EXITOSAMENTE";
             string Errors = "";
-            BrlSRV.brServices oSrv = new BrlSRV.brServices();
+            Brl256.Srv.brServices oSrv = new Brl256.Srv.brServices();
             try
             {
                 #region Inicializar Servicio

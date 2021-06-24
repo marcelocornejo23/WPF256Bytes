@@ -74,14 +74,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\AppSRV\BrlSRV\BrlSRV.csproj">
-      <Project>{956ce6c7-d748-420f-bfbc-2b414fda8956}</Project>
-      <Name>BrlSRV</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\AppSRV\EdlSRV\EdlSRV.csproj">
-      <Project>{be01ecb5-8f52-4e3d-aab9-c66232d7c611}</Project>
-      <Name>EdlSRV</Name>
-    </ProjectReference>
     <ProjectReference Include="..\AppDBF\DalDBF\DalDBF.csproj">
       <Project>{13042762-3843-4bd9-898f-6b079762b3b4}</Project>
       <Name>DalDBF</Name>

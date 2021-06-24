@@ -56,14 +56,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\AppSRV\BrlSRV\BrlSRV.csproj">
-      <Project>{956ce6c7-d748-420f-bfbc-2b414fda8956}</Project>
-      <Name>BrlSRV</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\AppSRV\EdlSRV\EdlSRV.csproj">
-      <Project>{be01ecb5-8f52-4e3d-aab9-c66232d7c611}</Project>
-      <Name>EdlSRV</Name>
-    </ProjectReference>
     <ProjectReference Include="..\AppDBF\BrlDBF\BrlDBF.csproj">
       <Project>{cf4a33e3-8d4e-4ca2-a39d-0bcdf4aaf7c1}</Project>
       <Name>BrlDBF</Name>
