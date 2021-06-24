@@ -99,3 +99,56 @@ Begin
 End
 Return @Flag
 GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'FCETesting' AND TABLE_SCHEMA = 'afi')
+    DROP TABLE  [afi].[FCETesting]
+GO
+
+CREATE TABLE [afi].[FCETesting](
+	[PtoVta] [int] NOT NULL,
+	[FCNro] [int] NOT NULL,
+	[NDNro] [int] NOT NULL,
+	[NCNro] [int] NOT NULL,
+	[CAE] [char](14) NOT NULL,
+	[CAEVto] [char](8) NOT NULL
+) ON [PRIMARY]
+GO
+
+Insert Into [afi].[FCETesting]
+	(PtoVta,FCNro,NDNro,NCNro,CAE,CAEVto) Values (999,20000,1000,5000,'12345678901234','20211231')
+GO
+
+IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
+	OBJECT_ID(N'[afi].[uspGetFCETesting]') AND type in (N'P', N'PC'))
+	DROP PROCEDURE [afi].[uspGetFCETesting]
+GO
+Create Procedure [afi].[uspGetFCETesting] 
+(
+	@Doc varchar(2),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @CbteNro int=(Select Top 1 case 
+			when @Doc='FC' then FCNro
+			when @Doc='ND' then NDNro
+			when @Doc='NC' then NCNro end 
+			From [afi].[FCETesting]) 
+		Update [afi].[FCETesting] Set 
+			FCNro=case when @Doc='FC' then FCNro+1 else FCNro end,
+			NDNro=case when @Doc='ND' then NDNro+1 else NDNro end,
+			NCNro=case when @Doc='NC' then NCNro+1 else NCNro end
+		Select PtoVta,CbteNro=@CbteNro,CAE,CAEVto
+			From [afi].[FCETesting]
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

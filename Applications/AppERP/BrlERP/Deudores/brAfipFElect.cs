@@ -6,33 +6,57 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 
-namespace BrlERP.Deudores
+namespace BrlERP.Afip
 {
-    public class brAfipFElect
+    public class brFacElect
     {
-        #region GetCae
-        public string GetCae(EdlERP.Deudores.cmInvoice Invoice, string UserLog)
+        #region Autorizar
+        public string Autorizar(EdlERP.Deudores.cmInvoice Invoice,
+            List<EdlERP.cmVarParams> wsAfipParams,
+            bool AfipTesting, string UserLog)
         {
             string RetVal = "";
+            try
+            {
+                EdlERP.Afip.enFCERespuesta Respuesta = GetCae(Invoice, wsAfipParams, AfipTesting, UserLog);
+                Invoice.Cai = Respuesta.CAE;
+                Invoice.CaiExp = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(Respuesta.CAEVto);
+                Invoice.DocPto = Respuesta.PtoVta;
+                Invoice.DocNum = Respuesta.CbteNro;
+                Invoice.CbteTipo = Respuesta.CbteTipo;
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region GetCae
+        private EdlERP.Afip.enFCERespuesta GetCae(EdlERP.Deudores.cmInvoice Invoice,
+            List<EdlERP.cmVarParams> wsAfipParams,
+            bool AfipTesting, string UserLog)
+        {
+            EdlERP.Afip.enFCERespuesta RetVal = new EdlERP.Afip.enFCERespuesta();
             bool AfipAutorizado = false;
             try
             {
                 #region Parametros WebService Afip
-                BrlERP.brVarParams oPar = new brVarParams();
-                List<EdlERP.cmVarParams> ColVarParams = oPar.GetVarParams("WsAfip", UserLog);
-                bool wsTesting = ColVarParams.Where(x => x.ParamName == "Testing").First().ParamValue.ToString() == "1" ? true : false;
-                string wsCuitEmisor = ColVarParams.Where(x => x.ParamName == "Cuit").First().ParamValue.ToString();
-                int wsIvaID = Convert.ToInt32(ColVarParams.Where(x => x.ParamName == "IvaID").First().ParamValue.ToString());
-                int wsPtoVta = Convert.ToInt32(ColVarParams.Where(x => x.ParamName == "PtoVta").First().ParamValue.ToString());
-                string wsCertificatePath = ColVarParams.Where(x => x.ParamName == "CertificatePath").First().ParamValue.ToString();
-                string wsCertificatePathTest = ColVarParams.Where(x => x.ParamName == "CertificatePathTest").First().ParamValue.ToString();
-                bool wsAfipFCE = ColVarParams.Where(x => x.ParamName == "FCE").First().ParamValue.ToString() == "1" ? true : false;
-                string wsFCECBU = ColVarParams.Where(x => x.ParamName == "FCECBU").First().ParamValue.ToString();
-                string wsFCECBUAlias = ColVarParams.Where(x => x.ParamName == "FCECBUAlias").First().ParamValue.ToString();
-                string wsFCESistema = ColVarParams.Where(x => x.ParamName == "FCESistema").First().ParamValue.ToString();
-                oPar = null;
+                bool wsTesting = wsAfipParams.Where(x => x.ParamName == "Testing").First().ParamValue.ToString() == "1" ? true : false;
+                string wsCuitEmisor = wsAfipParams.Where(x => x.ParamName == "Cuit").First().ParamValue.ToString();
+                int wsIvaID = Convert.ToInt32(wsAfipParams.Where(x => x.ParamName == "IvaID").First().ParamValue.ToString());
+                int wsPtoVta = Convert.ToInt32(wsAfipParams.Where(x => x.ParamName == "PtoVta").First().ParamValue.ToString());
+                string wsCertificatePath = wsAfipParams.Where(x => x.ParamName == "CertificatePath").First().ParamValue.ToString();
+                string wsCertificatePathTest = wsAfipParams.Where(x => x.ParamName == "CertificatePathTest").First().ParamValue.ToString();
+                bool wsAfipFCE = wsAfipParams.Where(x => x.ParamName == "FCE").First().ParamValue.ToString() == "1" ? true : false;
+                string wsFCECBU = wsAfipParams.Where(x => x.ParamName == "FCECBU").First().ParamValue.ToString();
+                string wsFCECBUAlias = wsAfipParams.Where(x => x.ParamName == "FCECBUAlias").First().ParamValue.ToString();
+                string wsFCESistema = wsAfipParams.Where(x => x.ParamName == "FCESistema").First().ParamValue.ToString();
                 #endregion
 
+                #region Varios
                 Invoice.Cai = "";
                 Invoice.CaiExp = DateTime.ParseExact("20010101", "yyyyMMdd", null);
                 Invoice.DocNum = 0;
@@ -68,6 +92,7 @@ namespace BrlERP.Deudores
                 Det.ImpOpEx = Invoice.DocLet == "C" ? 0 : Invoice.AmountExen;
                 Det.MonId = "PES";
                 Det.MonCotiz = (decimal)1;
+                #endregion
 
                 #region Impuestos
                 if (Invoice.TaxBook != null)
@@ -195,44 +220,61 @@ namespace BrlERP.Deudores
 
                 #region WebService GetCae
                 WslAfipFElect.enRespuestaCAE wsRetVal = null;
-                if (wsTesting)
+                if (AfipTesting)
                 {
-                    WslAfipFElect.ClientTest client = new WslAfipFElect.ClientTest(
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
-                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
-                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrlTest"),
-                        wsCertificatePathTest, wsTesting, wsCuitEmisor, UserLog);
-                    wsRetVal = client.GetCae(Facturas);
-                }
-                else
-                {
-                    WslAfipFElect.Client client = new WslAfipFElect.Client(
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
-                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
-                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrl"),
-                        wsCertificatePath, wsTesting, wsCuitEmisor, UserLog);
-                    wsRetVal = client.GetCae(Facturas);
-                }
-
-                if (wsRetVal.Autorizado)
-                {
-                    Invoice.Cai = wsRetVal.CAE;
-                    Invoice.CaiExp = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(wsRetVal.CAEVto);
-                    Invoice.DocNum = wsRetVal.CbteNro;
-                    Invoice.CbteTipo = wsRetVal.CbteTipo;
+                    EdlERP.Afip.enFCETesting oCAE = GetFCETesting(Invoice.Doc, UserLog);
+                    wsRetVal = new WslAfipFElect.enRespuestaCAE();
+                    wsRetVal.CAE = oCAE.CAE;
+                    wsRetVal.CAEVto = oCAE.CAEVto;
+                    wsRetVal.CbteNro = oCAE.CbteNro;
+                    wsRetVal.CbteTipo = Invoice.CbteTipo;
+                    RetVal.PtoVta = oCAE.PtoVta;
                     AfipAutorizado = true;
                 }
                 else
                 {
-                    RetVal = "WEBSERVICE AFIP" + Environment.NewLine + "NO SE PUDO AUTORIZAR ESTE COMPROBANTE│";
+                    if (wsTesting)
+                    {
+                        WslAfipFElect.ClientTest client = new WslAfipFElect.ClientTest(
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
+                            System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
+                            System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrlTest"),
+                            wsCertificatePathTest, wsTesting, wsCuitEmisor, UserLog);
+                        wsRetVal = client.GetCae(Facturas);
+                        AfipAutorizado = wsRetVal.Autorizado;
+                    }
+                    else
+                    {
+                        WslAfipFElect.Client client = new WslAfipFElect.Client(
+                        System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsfe"),
+                            System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaa"),
+                            System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrl"),
+                            wsCertificatePath, wsTesting, wsCuitEmisor, UserLog);
+                        wsRetVal = client.GetCae(Facturas);
+                        AfipAutorizado = wsRetVal.Autorizado;
+                    }
+                }
+
+                if (AfipAutorizado)
+                {
+                    RetVal.CAE = wsRetVal.CAE;
+                    RetVal.CAEVto = wsRetVal.CAEVto;
+                    RetVal.CbteNro = wsRetVal.CbteNro;
+                    RetVal.CbteTipo = wsRetVal.CbteTipo;
+                    RetVal.Autorizado = true;
+                    AfipAutorizado = true;
+                }
+                else
+                {
+                    RetVal.Errores = "WEBSERVICE AFIP" + Environment.NewLine + "NO SE PUDO AUTORIZAR ESTE COMPROBANTE│";
                     if (wsRetVal.Errores != null)
                     {
                         if (wsRetVal.Errores.Count > 0)
                         {
-                            RetVal += "ERRORES: " + Environment.NewLine + Environment.NewLine;
+                            RetVal.Errores += "ERRORES: " + Environment.NewLine + Environment.NewLine;
                             foreach (WslAfipFElect.enRespuestaError err in wsRetVal.Errores)
                             {
-                                RetVal += err.Code + " " + err.Msg + Environment.NewLine;
+                                RetVal.Errores += err.Code + " " + err.Msg + Environment.NewLine;
                             }
                         }
                     }
@@ -240,10 +282,10 @@ namespace BrlERP.Deudores
                     {
                         if (wsRetVal.Observaciones.Count > 0)
                         {
-                            RetVal += "OBSERVACIONES: " + Environment.NewLine + Environment.NewLine;
+                            RetVal.Observaciones += "OBSERVACIONES: " + Environment.NewLine + Environment.NewLine;
                             foreach (WslAfipFElect.enRespuestaObs obs in wsRetVal.Observaciones)
                             {
-                                RetVal += obs.Obs + Environment.NewLine;
+                                RetVal.Observaciones += obs.Obs + Environment.NewLine;
                             }
                         }
                     }
@@ -254,9 +296,13 @@ namespace BrlERP.Deudores
             {
                 if (!AfipAutorizado)
                 {
-                    RetVal = "AFIP - NO SE PUDO AUTORIZAR ESTE COMPROBANTE│";
+                    RetVal.Errores = "AFIP - NO SE PUDO AUTORIZAR ESTE COMPROBANTE│";
                 }
-                RetVal += ex.Message;
+                RetVal.Errores += ex.Message;
+            }
+            finally
+            {
+                RetVal.Autorizado = AfipAutorizado;
             }
             return RetVal;
         }
@@ -344,6 +390,31 @@ namespace BrlERP.Deudores
                     break;
             }
             return RetVal;
+        }
+        #endregion
+
+        #region GetFCETesting
+        private EdlERP.Afip.enFCETesting GetFCETesting(string Doc, string UserLog)
+        {
+            EdlERP.Afip.enFCETesting oEntity = new EdlERP.Afip.enFCETesting();
+            DalERP.Afip.daFacElect oDal = new DalERP.Afip.daFacElect();
+            try
+            {
+                DataTable dt = oDal.GetFCETesting(Doc, UserLog);
+                if (dt.Rows.Count == 1)
+                {
+                    DataRow dr = dt.Rows[0];
+                    oEntity.PtoVta = Bdl256.fnHelper.ConvertToInt32(dr["PtoVta"]);
+                    oEntity.CbteNro = Bdl256.fnHelper.ConvertToInt32(dr["CbteNro"]);
+                    oEntity.CAE = dr["CAE"].ToString().Trim();
+                    oEntity.CAEVto = dr["CAEVto"].ToString().Trim();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntity;
         }
         #endregion
     }

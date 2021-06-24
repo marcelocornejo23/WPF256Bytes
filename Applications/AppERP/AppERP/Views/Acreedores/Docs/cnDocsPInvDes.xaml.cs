@@ -249,7 +249,7 @@ namespace AppERP
             string RetVal = "";
             try
             {
-                BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                BrlERP.Afip.brFacElect oBrl = new BrlERP.Afip.brFacElect();
                 objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
             }
             catch (Exception ex)

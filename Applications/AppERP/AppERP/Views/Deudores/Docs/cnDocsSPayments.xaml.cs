@@ -27,6 +27,7 @@ namespace AppERP
         private EdlERP.Deudores.cmDocPayments objDoc;
         private bool IsExistNCFinc = false;
         private int SubDiaID = 2;
+        private List<EdlERP.cmVarParams> _wsAfipParams = new List<EdlERP.cmVarParams>();
         public cnDocsSPayments()
         {
             _IsCnDocs = true;
@@ -44,6 +45,8 @@ namespace AppERP
         #region GetParameters
         public override void GetParameters()
         {
+            BrlERP.brVarParams oPar = new BrlERP.brVarParams();
+            _wsAfipParams = oPar.GetVarParams("WsAfip", Wpf256.bcApplication._UserLog);
             IsExistNCFinc = false;
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1RERE");
@@ -712,7 +715,7 @@ namespace AppERP
                     }
                 }
             }
-            BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+            BrlERP.Afip.brFacElect oBiz = new BrlERP.Afip.brFacElect();
             objDoc.CbteTipo = oBiz.GetCbteTipo(false, objDoc.DocLet, objDoc.Doc);
         }
         #endregion
@@ -743,8 +746,9 @@ namespace AppERP
                         {
                             if (String.IsNullOrEmpty(objNC.Cai))
                             {
-                                BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                                RetVal = oBiz.GetCae(objNC, Wpf256.bcApplication._UserLog);
+                                BrlERP.Afip.brFacElect oBiz = new BrlERP.Afip.brFacElect();
+                                RetVal = oBiz.Autorizar(objNC, _wsAfipParams,
+                                    Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
                             }
                         }
                         catch (Exception ex)

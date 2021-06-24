@@ -82,6 +82,7 @@
     <Compile Include="Contabilidad\daTaxGroups.cs" />
     <Compile Include="Contabilidad\daTaxTypes.cs" />
     <Compile Include="Contabilidad\daAppFiles.cs" />
+    <Compile Include="Deudores\daAfipFElect.cs" />
     <Compile Include="Deudores\daSInvDocs.cs" />
     <Compile Include="Deudores\daCustomerGroups.cs" />
     <Compile Include="Deudores\daSFacTypesEntGen.cs" />

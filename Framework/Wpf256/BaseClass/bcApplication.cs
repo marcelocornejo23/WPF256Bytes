@@ -23,6 +23,7 @@ namespace Wpf256
         #region Properties
         public static bool AppTesting = System.Configuration.ConfigurationManager.AppSettings["apptesting"] == "false" ? false : true;
         public static bool DebugTesting = false;
+        public static bool AfipTesting = false;
         public static bool IsLoadMenu = false;
         public static string _UserLog = "";
         public static string _Theme = "";
@@ -166,7 +167,10 @@ namespace Wpf256
                     DebugTesting = true;
                     AppTesting = true;
                 }
-
+                if (System.Configuration.ConfigurationManager.AppSettings["SQLconstring"].Contains("Database=256ERP"))
+                    AfipTesting = false;
+                else
+                    AfipTesting = AppTesting;
 
                 //if(System.Configuration.ConfigurationManager.AppSettings["appsplash"] != "")
                 //{

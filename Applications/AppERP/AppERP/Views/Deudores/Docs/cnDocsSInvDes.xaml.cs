@@ -30,6 +30,7 @@ namespace AppERP
         private int _CustIvaID = 0;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
+        private List<EdlERP.cmVarParams> _wsAfipParams = new List<EdlERP.cmVarParams>();
         public cnDocsSInvDes()
         {
             _IsCnDocs = true;
@@ -57,6 +58,8 @@ namespace AppERP
         #region GetParameters
         public override void GetParameters()
         {
+            BrlERP.brVarParams oPar = new BrlERP.brVarParams();
+            _wsAfipParams= oPar.GetVarParams("WsAfip", Wpf256.bcApplication._UserLog);
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
@@ -264,7 +267,7 @@ namespace AppERP
                 {
                     objDoc.AsocDocLet = string.IsNullOrEmpty(objDoc.AsocDocLet) ? objDoc.DocLet : objDoc.AsocDocLet;
                     objDoc.AsocDocPto = objDoc.AsocDocPto == 0 ? objDoc.DocPto : objDoc.AsocDocPto;
-                    BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                    BrlERP.Afip.brFacElect oBiz = new BrlERP.Afip.brFacElect();
                     objDoc.AsocCbteTipo = oBiz.GetCbteTipo(objDoc.AsocFCE == null ? false : (bool)objDoc.AsocFCE, objDoc.AsocDocLet, objDoc.AsocDoc);
                     BrlERP.Deudores.brDocsInvoices oBrl = new BrlERP.Deudores.brDocsInvoices();
                     try
@@ -591,14 +594,14 @@ namespace AppERP
                 try
                 {
                     if (objDoc.AsocDocNum == 0) objDoc.ResetAsocDoc();
-                    BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                    BrlERP.Afip.brFacElect oBrl = new BrlERP.Afip.brFacElect();
                     objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
-                    oBrl = null;
                     if (String.IsNullOrEmpty(objDoc.Cai))
                     {
-                        BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
-                        RetVal = oBiz.GetCae(objDoc, Wpf256.bcApplication._UserLog);
+                        RetVal = oBrl.Autorizar(objDoc, _wsAfipParams,
+                            Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
                     }
+                    oBrl = null;
                 }
                 catch (Exception ex)
                 {
