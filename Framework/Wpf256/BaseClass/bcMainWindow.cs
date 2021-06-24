@@ -186,6 +186,8 @@ namespace Wpf256
                 {
                     bcApplication.Service.ServiceID = ServiceID;
                     oSrv.GetServiceParams(bcApplication.Service, bcApplication._UserLog);
+                    if (bcApplication.AppTesting)
+                        bcApplication.Service.Testing = bcApplication.AppTesting;
                 }
                 catch (Exception ex)
                 {

@@ -70,6 +70,7 @@ namespace BrlERP.Afip
                             Invoice.CbteTipo = Respuesta.CbteTipo;
                             SrvLog.Response = "CAE: " + Invoice.Cai + Environment.NewLine +
                                 "CAEVTO: " + Respuesta.CAEVto + Environment.NewLine +
+                                "PTOVTA: " + Bdl256.fnHelper.StrZero(Invoice.DocPto, 5) + Environment.NewLine +
                                 "CBTENRO: " + Bdl256.fnHelper.StrZero(Invoice.DocNum, 8) + Environment.NewLine +
                                 "CBTETIPO: " + Bdl256.fnHelper.StrZero(Invoice.CbteTipo, 3);
                         }

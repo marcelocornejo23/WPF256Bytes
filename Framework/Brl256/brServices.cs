@@ -109,7 +109,8 @@ namespace Brl256.Srv
                     }
                 }
 
-                string Subject = ObjSrv.ServiceName + " - SERVICIO PROCESADO " + (ObjLog.ProcOk ? "SATISFACTORIAMENTE " : "CON ERRORES ");
+                string Subject = (ObjSrv.Testing ? "TESTING - " : "") +
+                    ObjSrv.ServiceName + " - SERVICIO PROCESADO " + (ObjLog.ProcOk ? "SATISFACTORIAMENTE " : "CON ERRORES ");
                 string Body = ObjLog.Params + Environment.NewLine + ObjLog.Response + Environment.NewLine + ObjLog.Msg;
                 string Priority = "N";
                 switch (ObjSrv.Prioridad)
