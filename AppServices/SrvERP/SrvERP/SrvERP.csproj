@@ -43,11 +43,11 @@
     <Reference Include="Bdl256">
       <HintPath>..\..\..\Applications\AppSRV\BrlSRV\bin\Debug\Bdl256.dll</HintPath>
     </Reference>
-    <Reference Include="BrlSRV">
-      <HintPath>..\..\..\Applications\AppSRV\BrlSRV\bin\Debug\BrlSRV.dll</HintPath>
+    <Reference Include="Brl256">
+      <HintPath>..\..\..\Applications\AppERP\BrlERP\bin\Debug\Brl256.dll</HintPath>
     </Reference>
-    <Reference Include="EdlSRV">
-      <HintPath>..\..\..\Applications\AppSRV\EdlSRV\bin\Debug\EdlSRV.dll</HintPath>
+    <Reference Include="Edl256">
+      <HintPath>..\..\..\Applications\AppERP\BrlERP\bin\Debug\Edl256.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
