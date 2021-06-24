@@ -66,6 +66,8 @@ namespace Wpf256
             catch { }
             Title = System.Configuration.ConfigurationManager.AppSettings["appname"] +
                 (String.IsNullOrEmpty(AppVersion) ? "" : " (Version: " + AppVersion.Replace("1.1.1.", "") + ")");
+            if (bcApplication.AppTesting)
+                Title += " (M O D O  D E  P R U E B A)";
             Tag = System.Configuration.ConfigurationManager.AppSettings["companyname"];
             GetThemeByUser(bcApplication.GetEnviromentUser());
             SetService(Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("ServiceID")));

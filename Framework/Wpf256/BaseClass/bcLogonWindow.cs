@@ -33,6 +33,8 @@ namespace Wpf256
             Loaded += OnLoaded;
             GetResources();
             Title = System.Configuration.ConfigurationManager.AppSettings["appname"];
+            if (bcApplication.AppTesting)
+                Title += " (MODO DE PRUEBA)";
         }
         #endregion
 
