@@ -33,6 +33,7 @@ namespace Wpf256
         public static List<Edl256.edPermission> _oPermissions = new List<Edl256.edPermission>();
         public static List<Edl256.enKeyBinding> _oKeyBindings = new List<Edl256.enKeyBinding>();
         public static List<Edl256.edFileTypeMe> _oFileTypesMe = new List<Edl256.edFileTypeMe>();
+        public static Edl256.Srv.Service Service = new Edl256.Srv.Service();
         public static int _OpenForms = 0;
         public static bool _ShowLogin = false;
         public static bool _Login = false;

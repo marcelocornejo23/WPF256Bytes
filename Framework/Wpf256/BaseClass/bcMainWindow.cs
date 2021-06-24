@@ -68,6 +68,7 @@ namespace Wpf256
                 (String.IsNullOrEmpty(AppVersion) ? "" : " (Version: " + AppVersion.Replace("1.1.1.", "") + ")");
             Tag = System.Configuration.ConfigurationManager.AppSettings["companyname"];
             GetThemeByUser(bcApplication.GetEnviromentUser());
+            SetService(Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("ServiceID")));
         }
         #endregion
 
@@ -170,6 +171,29 @@ namespace Wpf256
             ResourceDictionary them = new ResourceDictionary();
             them.Source = new Uri(@"/Wpf256;component/Themes/ThemeBase.xaml", UriKind.Relative);
             Application.Current.Resources.MergedDictionaries[1] = them;
+        }
+        #endregion
+
+        #region Servicio
+        private void SetService(int ServiceID)
+        {
+            if(ServiceID!=0)
+            {
+                Brl256.Srv.brServices oSrv = new Brl256.Srv.brServices();
+                try
+                {
+                    bcApplication.Service.ServiceID = ServiceID;
+                    oSrv.GetServiceParams(bcApplication.Service, bcApplication._UserLog);
+                }
+                catch (Exception ex)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(ex);
+                }
+                finally
+                {
+                    oSrv = null;
+                }
+            }
         }
         #endregion
 

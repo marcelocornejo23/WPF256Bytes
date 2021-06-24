@@ -747,7 +747,7 @@ namespace AppERP
                             if (String.IsNullOrEmpty(objNC.Cai))
                             {
                                 BrlERP.Afip.brFacElect oBiz = new BrlERP.Afip.brFacElect();
-                                RetVal = oBiz.Autorizar(objNC, _wsAfipParams,
+                                RetVal = oBiz.Autorizar(objNC, _wsAfipParams, Wpf256.bcApplication.Service,
                                     Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
                             }
                         }

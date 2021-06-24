@@ -424,7 +424,7 @@ namespace AppERP
                     objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
                     if (String.IsNullOrEmpty(objDoc.Cai))
                     {
-                        RetVal = oBrl.Autorizar(objDoc, _wsAfipParams,
+                        RetVal = oBrl.Autorizar(objDoc, _wsAfipParams, Wpf256.bcApplication.Service,
                             Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
                     }
                     oBrl = null;
