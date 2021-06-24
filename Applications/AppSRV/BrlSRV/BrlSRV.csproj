@@ -54,14 +54,6 @@
       <Project>{c7219317-b07a-405c-9d6f-459c9958e447}</Project>
       <Name>Bdl256</Name>
     </ProjectReference>
-    <ProjectReference Include="..\DalSRV\DalSRV.csproj">
-      <Project>{2f3f4978-b2f6-4fa6-843e-ac117641aa73}</Project>
-      <Name>DalSRV</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\EdlSRV\EdlSRV.csproj">
-      <Project>{be01ecb5-8f52-4e3d-aab9-c66232d7c611}</Project>
-      <Name>EdlSRV</Name>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

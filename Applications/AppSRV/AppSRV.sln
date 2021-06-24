@@ -1,15 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28307.421
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30320.27
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppSRV", "AppSRV\AppSRV.csproj", "{3362BDA3-AA91-41C9-AAF1-D09EE5062BB1}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BrlSRV", "BrlSRV\BrlSRV.csproj", "{956CE6C7-D748-420F-BFBC-2B414FDA8956}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DalSRV", "DalSRV\DalSRV.csproj", "{2F3F4978-B2F6-4FA6-843E-AC117641AA73}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EdlSRV", "EdlSRV\EdlSRV.csproj", "{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}"
 EndProject
 Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlSRV", "SqlSRV\SqlSRV.sqlproj", "{65F57361-5579-4867-B0AE-2F3FEFEA55FD}"
 EndProject
@@ -25,18 +19,6 @@ Global
 		{3362BDA3-AA91-41C9-AAF1-D09EE5062BB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3362BDA3-AA91-41C9-AAF1-D09EE5062BB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3362BDA3-AA91-41C9-AAF1-D09EE5062BB1}.Release|Any CPU.Build.0 = Release|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{956CE6C7-D748-420F-BFBC-2B414FDA8956}.Release|Any CPU.Build.0 = Release|Any CPU
-		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2F3F4978-B2F6-4FA6-843E-AC117641AA73}.Release|Any CPU.Build.0 = Release|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{BE01ECB5-8F52-4E3D-AAB9-C66232D7C611}.Release|Any CPU.Build.0 = Release|Any CPU
 		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
@@ -55,27 +37,23 @@ Global
 		SolutionGuid = {9E7D96BD-51D3-45C2-8F2A-8FF4F06F21B9}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 7
+		SccNumberOfProjects = 3
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
-		SccProjectUniqueName0 = AppSRV\\AppSRV.csproj
-		SccProjectName0 = AppSRV
-		SccLocalPath0 = AppSRV
-		SccProjectUniqueName1 = BrlSRV\\BrlSRV.csproj
-		SccProjectName1 = BrlSRV
-		SccLocalPath1 = BrlSRV
-		SccProjectUniqueName2 = DalSRV\\DalSRV.csproj
-		SccProjectName2 = DalSRV
-		SccLocalPath2 = DalSRV
-		SccProjectUniqueName3 = EdlSRV\\EdlSRV.csproj
-		SccProjectName3 = EdlSRV
-		SccLocalPath3 = EdlSRV
-		SccProjectUniqueName4 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
-		SccProjectName4 = ../../Framework/Bdl256
-		SccLocalPath4 = ..\\..\\Framework\\Bdl256
-		SccProjectUniqueName5 = SqlSRV\\SqlSRV.sqlproj
-		SccProjectName5 = SqlSRV
-		SccLocalPath5 = SqlSRV
-		SccLocalPath6 = .
+		SccProjectUniqueName0 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
+		SccProjectName0 = ../../Framework/Bdl256
+		SccAuxPath0 = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = ..\\..\\Framework\\Bdl256
+		SccProvider0 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccProjectUniqueName1 = AppSRV\\AppSRV.csproj
+		SccProjectName1 = AppSRV
+		SccAuxPath1 = https://dev.azure.com/256bytesarg
+		SccLocalPath1 = AppSRV
+		SccProvider1 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccProjectUniqueName2 = SqlSRV\\SqlSRV.sqlproj
+		SccProjectName2 = SqlSRV
+		SccAuxPath2 = https://dev.azure.com/256bytesarg
+		SccLocalPath2 = SqlSRV
+		SccProvider2 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 	EndGlobalSection
 EndGlobal
