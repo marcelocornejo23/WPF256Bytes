@@ -173,10 +173,11 @@ namespace DalDRO
         #endregion
 
         #region UpdWorkOrdersInv
-        public DataTable UpdWorkOrdersInv(string XmlPath, string XmlPathDetail,
+        public int UpdWorkOrdersInv(string XmlPath, string XmlPathDetail,
+            string XmlPathEntry, string XmlPathTaxes,
             string XmlCollection, string UserLog)
         {
-            DataTable dt = new DataTable();
+            int Flag = -1;
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
@@ -185,6 +186,8 @@ namespace DalDRO
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
+                oCmd.Parameters.Add("@XmlPathEntry", SqlDbType.VarChar).Value = XmlPathEntry;
+                oCmd.Parameters.Add("@XmlPathTaxes", SqlDbType.VarChar).Value = XmlPathTaxes;
                 oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
@@ -193,8 +196,8 @@ namespace DalDRO
                 try
                 {
                     oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
                 }
                 catch (Exception exCmd)
                 {
@@ -212,7 +215,7 @@ namespace DalDRO
             {
                 throw ex;
             }
-            return dt;
+            return Flag;
         }
         #endregion
     }

@@ -189,8 +189,9 @@ namespace AppDRO
                 pgbBegin(10);
                 objReg.SetInvoices();
                 AfipAutorizar();
-                BrlDRO.brRegSDispacthNotes oBrl = new BrlDRO.brRegSDispacthNotes();
-                //RetVal = oBrl.UpdProdPacks(objReg, Wpf256.bcApplication._UserLog);
+                BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
+                oBrl.UpdWorkOrdersInv(objReg.Invoices.Where(x => !String.IsNullOrEmpty(x.Cai)).ToList(), 
+                    Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }

@@ -341,7 +341,7 @@ namespace BrlDRO
             {
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
                 string XmlPath = "ArrayOfRgDocDispatchNote/rgDocDispatchNote";
-                string XmlPathDetail = "ArrayOfRgDocDispatchNote/rgDocDispatchNote/Detail/dgDispatchNoteDetail";
+                string XmlPathDetail = XmlPath + "/Detail/dgDispatchNoteDetail";
                 DataTable dt = oDal.UpdWorkOrdersDis(XmlPath, XmlPathDetail, XmlCollection, UserLog);
                 if (dt.Rows.Count > 0)
                 {
@@ -378,47 +378,19 @@ namespace BrlDRO
         #endregion
 
         #region UpdWorkOrdersAut
-        public void UpdWorkOrdersAut(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
+        public void UpdWorkOrdersAut(List<EdlDRO.Ventas.rgDocInvoice> oCollection,
+            List<EdlERP.cmVarParams> wsAfipParams, Edl256.Srv.Service Service,
+            bool AfipTesting, string UserLog)
         {
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
+                BrlERP.Afip.brFacElect oBrl = new BrlERP.Afip.brFacElect();
                 foreach (EdlDRO.Ventas.rgDocInvoice item in oCollection)
                 {
-                    item.CbteTipo = 11;
-                    item.DocLet = "C";
-                    item.DocNum = item.DocID;
-                    item.Cai = "12345678901234";
-                    item.CaiExp = DateTime.Now;
+                    string RetVal = oBrl.Autorizar(item, wsAfipParams, Service,
+                        AfipTesting, UserLog);
                 }
-
-
-                //string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
-                //string XmlPath = "ArrayOfRgDocInvoice/rgDocInvoice";
-                //string XmlPathDetail = "ArrayOfRgDocInvoice/rgDocInvoice/Detail/dgInvoiceDetail";
-                //DataTable dt = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail, XmlCollection, UserLog);
-                //if (dt.Rows.Count > 0)
-                //{
-                //    int DocQty = oCollection.Count;
-                //    int DocBas = Bdl256.fnHelper.ConvertToInt32(dt.Rows[0]["DocNum"]);
-                //    foreach (DataRow dr in dt.Rows)
-                //    {
-                //        int DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                //        int DocID = DocNum - DocBas + 1;
-                //        foreach (EdlDRO.Ventas.rgDocInvoice item in oCollection.Where(x => x.DocID == DocID))
-                //        {
-                //            item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                //            item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                //            item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                //            item.Cai = dr["Cai"].ToString().Trim();
-                //            item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
-                //            foreach (EdlDRO.Ventas.dgInvoiceDetail itep in item.Detail)
-                //            {
-                //                itep.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                //            }
-                //        }
-                //    }
-                //}
             }
             catch (Exception ex)
             {
@@ -432,15 +404,20 @@ namespace BrlDRO
         #endregion
 
         #region UpdWorkOrdersInv
-        public void UpdWorkOrdersInv(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
+        public int UpdWorkOrdersInv(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
         {
+            int RetVal = 0;
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
                 string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
                 string XmlPath = "ArrayOfRgDocInvoice/rgDocInvoice";
-                string XmlPathDetail = "ArrayOfRgDocInvoice/rgDocInvoice/Detail/dgInvoiceDetail";
-                DataTable dt = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail, XmlCollection, UserLog);
+                string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
+                string XmlPathTaxes = XmlPath + "/TaxBook/enTaxBook";
+                string XmlPathDetail = XmlPath + "/Detail/dgInvoiceDetail";
+                RetVal = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail, 
+                    XmlPathEntry, XmlPathTaxes,
+                    XmlCollection, UserLog);
             }
             catch (Exception ex)
             {
@@ -450,6 +427,7 @@ namespace BrlDRO
             {
                 oDal = null;
             }
+            return RetVal;
         }
         #endregion
     }

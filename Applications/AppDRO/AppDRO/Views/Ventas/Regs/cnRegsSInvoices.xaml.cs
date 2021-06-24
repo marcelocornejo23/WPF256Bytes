@@ -460,16 +460,21 @@ namespace AppDRO
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
                 if (objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList().Count > 0)
                 {
-                    //oBrl.UpdWorkOrdersDis(objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList(), Wpf256.bcApplication._UserLog);
+                    oBrl.UpdWorkOrdersDis(objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList(),
+                        Wpf256.bcApplication._UserLog);
                     PrintRem(objReg.DispatchNotes.Where(x => x.WorkID == objReg.WorkID).ToList());
                 }
                 pgbUpdate(5);
                 objReg.SetInvoices();
                 if (objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList().Count > 0)
                 {
-                    oBrl.UpdWorkOrdersAut(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList(), Wpf256.bcApplication._UserLog);
-                    //oBrl.UpdWorkOrdersInv(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID & x.Cai != null).ToList(), Wpf256.bcApplication._UserLog);
-                    PrintInv(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID & x.Cai != null).ToList());
+                    oBrl.UpdWorkOrdersAut(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID).ToList(),
+                        _wsAfipParams, Wpf256.bcApplication.Service, Wpf256.bcApplication.AfipTesting,
+                        Wpf256.bcApplication._UserLog);
+                    oBrl.UpdWorkOrdersInv(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID &
+                        !String.IsNullOrEmpty(x.Cai)).ToList(), Wpf256.bcApplication._UserLog);
+                    PrintInv(objReg.Invoices.Where(x => x.WorkID == objReg.WorkID &
+                        !String.IsNullOrEmpty(x.Cai)).ToList());
                 }
                 pgbUpdate(9);
                 for (int i = 0; i < objReg.dgWorkOrders.Count; i++)
