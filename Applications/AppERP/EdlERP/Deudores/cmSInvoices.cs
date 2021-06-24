@@ -37,6 +37,7 @@ namespace EdlERP.Deudores
 
         public int IvaTaxID=1;   // Iva Debito Fiscal
         public bool FDiscount;
+        public bool Autorizado;
 
         public List<enCbteAsoc> CbtesAsoc = new List<enCbteAsoc>();
 

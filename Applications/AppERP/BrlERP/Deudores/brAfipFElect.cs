@@ -18,12 +18,56 @@ namespace BrlERP.Afip
             string RetVal = "";
             try
             {
+                Edl256.Srv.Service Service = new Edl256.Srv.Service();
+                Edl256.Srv.ServiceLog SrvLog = new Edl256.Srv.ServiceLog();
+                SrvLog.ServiceID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings.Get("AfipServiceID"));
+                SrvLog.Params = Invoice.Doc + Invoice.DocLet + Bdl256.fnHelper.StrZero(Invoice.DocPto, 5) + 
+                    Bdl256.fnHelper.StrZero(Invoice.DocNum, 8) + Environment.NewLine +
+                    "CLIENTE: " + Bdl256.fnHelper.StrZero(Invoice.CustomerID, 5) + Environment.NewLine +
+                    "CUIT: " + Invoice.Cuit + Environment.NewLine +
+                    "FECHA: " + Invoice.DocDate.ToShortDateString() + Environment.NewLine +
+                    "IMPORTE PERIB: " + Invoice.AmountPIBr.ToString() + Environment.NewLine +
+                    "IMPORTE TOTAL: " + Invoice.Amount.ToString();
+                SrvLog.Msg = "";
+                SrvLog.Response = "";
+                SrvLog.ProcOk = true;
+
                 EdlERP.Afip.enFCERespuesta Respuesta = GetCae(Invoice, wsAfipParams, AfipTesting, UserLog);
-                Invoice.Cai = Respuesta.CAE;
-                Invoice.CaiExp = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(Respuesta.CAEVto);
-                Invoice.DocPto = Respuesta.PtoVta;
-                Invoice.DocNum = Respuesta.CbteNro;
-                Invoice.CbteTipo = Respuesta.CbteTipo;
+
+                if (Respuesta.Autorizado)
+                {
+                    if (string.IsNullOrEmpty(Respuesta.CAE.Trim()))
+                    {
+                        SrvLog.ProcOk = false;
+                        SrvLog.Response = "NO SE OBTUVO EL CAE PARA ESTE COMPROBANTE";
+                    }
+                    else
+                    {
+                        Invoice.Cai = Respuesta.CAE;
+                        Invoice.CaiExp = Bdl256.fnHelper.ConvertToYYYYMMDDDateTime(Respuesta.CAEVto);
+                        Invoice.DocPto = Respuesta.PtoVta;
+                        Invoice.DocNum = Respuesta.CbteNro;
+                        Invoice.CbteTipo = Respuesta.CbteTipo;
+                        SrvLog.Response = "CAE: " + Invoice.Cai + Environment.NewLine +
+                            "CAEVTO: " + Respuesta.CAEVto + Environment.NewLine +
+                            "CBTENRO: " + Bdl256.fnHelper.StrZero(Invoice.DocNum, 8) + Environment.NewLine +
+                            "CBTETIPO: " + Bdl256.fnHelper.StrZero(Invoice.CbteTipo, 3);
+                    }
+                }
+                else
+                {
+                    SrvLog.ProcOk = false;
+                    if(!String.IsNullOrEmpty(Respuesta.Errores))
+                    {
+                        SrvLog.Response = "ERRORES: " + Environment.NewLine + Respuesta.Errores;
+                    }
+                    if (!String.IsNullOrEmpty(Respuesta.Observaciones))
+                    {
+                        SrvLog.Response = "OBSERVACIONES: " + Environment.NewLine + Respuesta.Observaciones;
+                    }
+                }
+                Brl256.Srv.brServices oBiz = new Brl256.Srv.brServices();
+                oBiz.UpdServiceLog(Service, SrvLog, UserLog);
             }
             catch (Exception)
             {

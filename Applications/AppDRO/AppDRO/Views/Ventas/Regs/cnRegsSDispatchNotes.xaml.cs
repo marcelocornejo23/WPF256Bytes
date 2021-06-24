@@ -220,12 +220,12 @@ namespace AppDRO
                     if (objDoc.AsocDocNum == 0) objDoc.ResetAsocDoc();
                     BrlERP.Afip.brFacElect oBrl = new BrlERP.Afip.brFacElect();
                     objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
-                    oBrl = null;
                     if (String.IsNullOrEmpty(objDoc.Cai))
                     {
-                        BrlERP.Afip.brFacElect oBiz = new BrlERP.Afip.brFacElect();
-                        RetVal = oBiz.GetCae(objDoc, Wpf256.bcApplication._UserLog);
+                        RetVal = oBrl.Autorizar(objDoc, _wsAfipParams,
+                            Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
                     }
+                    oBrl = null;
                 }
                 catch (Exception ex)
                 {
