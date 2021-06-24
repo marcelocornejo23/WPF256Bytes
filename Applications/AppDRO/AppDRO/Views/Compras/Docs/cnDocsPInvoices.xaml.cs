@@ -19,10 +19,8 @@ namespace AppDRO
     public partial class cnDocsPInvoices : Wpf256.cnDocs
     {
         private EdlDRO.Compras.cmDocInvoice objDoc;
-        private bool _wsAfipFElect = false;
         private int SubDiaID = 1;
         private int _IvaTasaID = 0;
-        private int _CustIvaID = 0;
         private List<EdlERP.enIvaTasa> _IvaTasas = new List<EdlERP.enIvaTasa>();
         private List<EdlERP.enTaxes> _Taxes = new List<EdlERP.enTaxes>();
         private bool SelItem;
@@ -47,7 +45,6 @@ namespace AppDRO
             BrlERP.brParameters oBiz = new BrlERP.brParameters();
             _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FCFC");
             EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
-            _wsAfipFElect = par.wsAfipFElect;
             _IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
             _IvaTasas = par.IvaTasas;
             _Taxes = par.Taxes;

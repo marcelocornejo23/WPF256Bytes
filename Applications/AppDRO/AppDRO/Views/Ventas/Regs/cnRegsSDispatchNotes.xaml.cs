@@ -23,6 +23,7 @@ namespace AppDRO
     public partial class cnRegsSDispatchNotes : Wpf256.cnRegs
     {
         EdlDRO.Ventas.cmRegDispatchNote objReg;
+        private List<EdlERP.cmVarParams> _wsAfipParams = new List<EdlERP.cmVarParams>();
         public cnRegsSDispatchNotes()
         {
             _oEntContext = new EdlDRO.Ventas.cmRegDispatchNote();
@@ -40,6 +41,8 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            BrlERP.brVarParams oPar = new BrlERP.brVarParams();
+            _wsAfipParams = oPar.GetVarParams("WsAfip", Wpf256.bcApplication._UserLog);
             Init();
         }
         #endregion
@@ -215,12 +218,12 @@ namespace AppDRO
                 try
                 {
                     if (objDoc.AsocDocNum == 0) objDoc.ResetAsocDoc();
-                    BrlERP.Deudores.brAfipFElect oBrl = new BrlERP.Deudores.brAfipFElect();
+                    BrlERP.Afip.brFacElect oBrl = new BrlERP.Afip.brFacElect();
                     objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
                     oBrl = null;
                     if (String.IsNullOrEmpty(objDoc.Cai))
                     {
-                        BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                        BrlERP.Afip.brFacElect oBiz = new BrlERP.Afip.brFacElect();
                         RetVal = oBiz.GetCae(objDoc, Wpf256.bcApplication._UserLog);
                     }
                 }

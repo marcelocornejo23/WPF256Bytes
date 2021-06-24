@@ -19,6 +19,7 @@ namespace AppDRO
 {
     public partial class cnRegsNCFactAnul : Wpf256.cnRegs
     {
+        private List<EdlERP.cmVarParams> _wsAfipParams = new List<EdlERP.cmVarParams>();
         public cnRegsNCFactAnul()
         {
             _oEntContext = new EdlDRO.Deudores.cmRegsNCClipper();
@@ -39,6 +40,8 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            BrlERP.brVarParams oPar = new BrlERP.brVarParams();
+            _wsAfipParams = oPar.GetVarParams("WsAfip", Wpf256.bcApplication._UserLog);
             Init();
         }
         #endregion
@@ -118,7 +121,7 @@ namespace AppDRO
             try
             {
                 BrlERP.Deudores.brDocsInvDes oBrl = new BrlERP.Deudores.brDocsInvDes();
-                BrlERP.Deudores.brAfipFElect oBiz = new BrlERP.Deudores.brAfipFElect();
+                BrlERP.Afip.brFacElect oBiz = new BrlERP.Afip.brFacElect();
                 EdlDRO.Deudores.cmRegsNCClipper obj = (EdlDRO.Deudores.cmRegsNCClipper)_oEntContext;
                 pgbBegin(obj.Invoices.Count);
                 int Counter = 0;
@@ -182,7 +185,7 @@ namespace AppDRO
                         Price = Invoice.Amount - Invoice.AmountPIBr,
                     };
                     Invoice.Detail.Add(Detail);
-                    AfipMsg = oBiz.GetCae(Invoice, Wpf256.bcApplication._UserLog);
+                    AfipMsg = oBiz.Autorizar(Invoice, _wsAfipParams, Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
                     obj.Invoices[Counter].NCDocNum = Invoice.DocNum;
                     obj.Invoices[Counter].NCCai = Invoice.Cai;
                     obj.Invoices[Counter].NCCaiExp = Invoice.CaiExp;

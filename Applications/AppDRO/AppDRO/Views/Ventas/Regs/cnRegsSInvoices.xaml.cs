@@ -24,6 +24,7 @@ namespace AppDRO
     public partial class cnRegsSInvoices : Wpf256.cnRegs
     {
         EdlDRO.Ventas.cmRegWorkOrder objReg;
+        private List<EdlERP.cmVarParams> _wsAfipParams = new List<EdlERP.cmVarParams>();
         string _InvLet;
         int _InvPto;
         int _RemPto;
@@ -58,6 +59,8 @@ namespace AppDRO
         {
             try
             {
+                BrlERP.brVarParams oPar = new BrlERP.brVarParams();
+                _wsAfipParams = oPar.GetVarParams("WsAfip", Wpf256.bcApplication._UserLog);
                 BrlERP.brAppDocTyp oBrl = new BrlERP.brAppDocTyp();
                 List<EdlERP.enAppDocTyp> oAppDocTypR = oBrl.GetList("RV", "", Wpf256.bcApplication._UserLog);
                 if (oAppDocTypR.Count > 0)
