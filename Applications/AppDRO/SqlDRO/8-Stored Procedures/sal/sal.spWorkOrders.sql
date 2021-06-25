@@ -421,3 +421,71 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sal].[uspUpdWorkOrdersInv]
+(
+	@XmlPath varchar(250),@XmlPathDetail varchar(250),
+	@XmlPathEntry varchar(100),@XmlPathTaxes varchar(100),
+	@XmlCollection nvarchar(max),@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
+			Insert Into [gen].[Documents]
+				(Doc,CbteTipo,EntityID,YDocDate)
+				Select DocFull,CbteTipo,EntityID=0,
+					YDocDate=substring(str(year(DocDate)),3,2)
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocFull char(16),CbteTipo int,DocDate datetime)
+
+			Insert Into [acc].[Entries]
+				(EntDate,EntDesc,SubDiaID,DocID,CreUser)
+				Select x.DocDate,x.EntDesc,SubDiaID=3,z.DocID,@UserLog
+				From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocFull char(16),CbteTipo int,DocDate datetime,
+						EntDesc varchar(100)) x
+				Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
+					and x.CbteTipo=z.CbteTipo and z.EntityID=0
+
+			Insert Into [acc].[EntriesDetail]
+				(EntryID,AccountID,Amount)
+				Select y.EntryID,x.AccountID,x.Amount
+				From OpenXml (@iDoc,@XmlPathEntry,2) 
+					With (DocFull char(16),CbteTipo int,
+						AccountID char(7),Amount money) x
+				Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
+					and x.CbteTipo=z.CbteTipo and z.EntityID=0
+				Left Outer Join [acc].[Entries] y On z.DocID=y.DocID
+
+			Insert Into [acc].[TaxBook]
+				(DocID,TaxID,Tasa,Coeficiente,AmountGrav,AmountTax)
+				Select z.DocID,x.TaxID,x.Tasa,x.Coeficiente,
+					x.AmountGrav,x.AmountTax
+				From OpenXml (@iDoc,@XmlPathTaxes,2) 
+					With (DocFull char(16),CbteTipo int,TaxID int,
+					Tasa money,Coeficiente money,
+					AmountGrav money,AmountTax money) x
+				Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
+					and x.CbteTipo=z.CbteTipo and z.EntityID=0
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

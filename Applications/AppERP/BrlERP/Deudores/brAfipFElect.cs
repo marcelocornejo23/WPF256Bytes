@@ -46,8 +46,8 @@ namespace BrlERP.Afip
                         "CLIENTE: " + Bdl256.fnHelper.StrZero(Invoice.CustomerID, 5) + Environment.NewLine +
                         "CUIT: " + Invoice.Cuit + Environment.NewLine +
                         "FECHA: " + Invoice.DocDate.ToShortDateString() + Environment.NewLine +
-                        "IMPORTE PERIB: " + Invoice.AmountPIBr.ToString() + Environment.NewLine +
-                        "IMPORTE TOTAL: " + Invoice.Amount.ToString();
+                        "IMPORTE PERIB: " + Invoice.AmountPIBr.ToString("##,###,###.00;;#") + Environment.NewLine +
+                        "IMPORTE TOTAL: " + Invoice.Amount.ToString("##,###,###.00;;#");
                     SrvLog.Msg = "";
                     SrvLog.Response = "";
                     SrvLog.ProcOk = true;

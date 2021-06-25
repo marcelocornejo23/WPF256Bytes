@@ -24,7 +24,7 @@ namespace BrlDRO.Ventas
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Ventas.cmInvoice oEntity = new EdlDRO.Ventas.cmInvoice();
+                    EdlDRO.Ventas.xmInvoice oEntity = new EdlDRO.Ventas.xmInvoice();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.Doc = dr["Doc"].ToString().Trim();

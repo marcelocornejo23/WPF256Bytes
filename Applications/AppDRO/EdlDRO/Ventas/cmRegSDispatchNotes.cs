@@ -1092,7 +1092,18 @@ namespace EdlDRO.Ventas
                     AgentCuit = y.First().InvGlobal ? "" : y.First().AgentCuit,
                     AgentGln = y.First().InvGlobal ? "" : y.First().AgentGln,
                     AgentPostalCode = y.First().InvGlobal ? "" : y.First().AgentPostalCode,
-                    AgentProvCode = y.First().InvGlobal ? "" : y.First().AgentProvCode
+                    AgentProvCode = y.First().InvGlobal ? "" : y.First().AgentProvCode,
+
+                    AccAcrName="",
+                    AccDeuName="",
+                    AccNgrID="",
+                    AccNgrName="",
+                    CarrierName="",
+                    FacTypeName="",
+                    Gln="",
+                    Note="",
+                    NoteHeader="",
+                    NoteFooter=""
                 }).ToList()
              );
             #endregion

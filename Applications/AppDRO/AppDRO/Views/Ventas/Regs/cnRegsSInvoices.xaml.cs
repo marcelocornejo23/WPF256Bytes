@@ -838,10 +838,9 @@ namespace AppDRO
                 PrintReport(new Reports.Deudores.rpDocFactura(), dsSource, dsSort, GroupCopy,
                     objReg.PrinterInv);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-
-                throw;
+                throw ex;
             }
         }
         #endregion

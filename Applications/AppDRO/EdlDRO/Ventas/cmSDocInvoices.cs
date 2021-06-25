@@ -152,7 +152,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region cmInvoice
-    public class cmInvoice : EdlERP.Deudores.cmInvoice
+    public class xmInvoice : EdlERP.Deudores.cmInvoice
     {
         #region Fields
         private int _eventtypeid;
@@ -235,7 +235,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region rgDocInvoice
-    public class rgDocInvoice : cmInvoice
+    public class rgDocInvoice : xmInvoice
     {
         public int FacID;
         public bool IsTotalPrice;

@@ -169,6 +169,7 @@ namespace EdlERP.Deudores
             set { _docpto = value; RaisePropertyChanged("DocPto"); }
         }
 
+        private string _docfull;
         public string DocFull
         {
             get
@@ -179,6 +180,14 @@ namespace EdlERP.Deudores
                     RetVal = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(DocNum, 8);
                 }
                 return RetVal;
+            }
+            set
+            {
+                string _docfull = "";
+                if (!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
+                {
+                    _docfull = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(DocNum, 8);
+                }
             }
         }
         public int CbteTipo
