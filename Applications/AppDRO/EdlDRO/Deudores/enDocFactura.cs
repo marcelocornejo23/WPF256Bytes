@@ -67,6 +67,9 @@ namespace EdlDRO.Deudores
         public List<EdlERP.Deudores.enFacturaTributo> Iva = new List<EdlERP.Deudores.enFacturaTributo>();
         public List<EdlERP.Deudores.enFacturaTributo> Tributos = new List<EdlERP.Deudores.enFacturaTributo>();
         public List<enFacturaDesProd> Productos = new List<enFacturaDesProd>();
+
+        public int Copies { get; set; }
+        public int CopDif { get; set; }
     }
     #endregion
 

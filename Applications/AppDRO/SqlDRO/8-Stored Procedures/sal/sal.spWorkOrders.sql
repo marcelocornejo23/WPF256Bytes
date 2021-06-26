@@ -455,10 +455,10 @@ Begin
 					and x.CbteTipo=z.CbteTipo and z.EntityID=0
 
 			Insert Into [acc].[EntriesDetail]
-				(EntryID,AccountID,Amount)
-				Select y.EntryID,x.AccountID,x.Amount
+				(EntryID,AccountID,IsDebit,Amount)
+				Select y.EntryID,x.AccountID,x.IsDebit,x.Amount
 				From OpenXml (@iDoc,@XmlPathEntry,2) 
-					With (DocFull char(16),CbteTipo int,
+					With (DocFull char(16),CbteTipo int,IsDebit bit,
 						AccountID char(7),Amount money) x
 				Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
 					and x.CbteTipo=z.CbteTipo and z.EntityID=0
@@ -472,6 +472,74 @@ Begin
 					With (DocFull char(16),CbteTipo int,TaxID int,
 					Tasa money,Coeficiente money,
 					AmountGrav money,AmountTax money) x
+				Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
+					and x.CbteTipo=z.CbteTipo and z.EntityID=0
+
+			Insert Into [sal].[Invoices]
+				(DocID,InvTypeID,FacTypeID,FacItemID,DocTypeID,
+					DocLet,Doc,DocPto,DocNum,CbteTipo,Trans,
+					CustomerID,CustPayID,DocDate,DueDate,FinDate,
+					DiscDue,DiscFin,PayTypeID,PayMethID,DaysVal,
+					SPersonID,PerSale,PerPaid,Concepto,
+					Amount,AmountGrav,AmountNGra,AmountIva,IvaTasas,
+					AmountPIva,AmountPIBr,AmountPMun,AmountIInt,
+					AmountOtri,AmountIFac,DiscountG,DiscFinc,Cai,CaiExp,
+					WorkID,StockID,EventTypeID,AgentID,TemplateID,PurchaseOrder,
+					Note,NoteHeader,NoteFooter,Copies,CreUser)
+				Select z.DocID,x.InvTypeID,x.FacTypeID,x.FacItemID,x.DocTypeID,
+					x.DocLet,x.Doc,x.DocPto,x.DocNum,x.CbteTipo,x.Trans,
+					x.CustomerID,x.CustPayID,x.DocDate,x.DueDate,x.FinDate,
+					x.DiscDue,x.DiscFin,x.PayTypeID,x.PayMethID,x.DaysVal,
+					x.SPersonID,x.PerSale,x.PerPaid,x.Concepto,
+					x.Amount,x.AmountGrav,x.AmountNGra,x.AmountIva,
+					x.IvaTasas,x.AmountPIva,x.AmountPIBr,x.AmountPMun,
+					x.AmountIInt,x.AmountOtri,x.AmountIFac,x.DiscountG,x.DiscFinc,
+					x.Cai,x.CaiExp,x.WorkID,x.StockID,x.EventTypeID,x.AgentID,
+					x.TemplateID,x.PurchaseOrder,x.Note,x.NoteHeader,x.NoteFooter,
+					x.Copies,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (InvTypeID tinyint,FacTypeID int,FacItemID int,
+						DocTypeID tinyint,DocFull char(16),CbteTipo int,
+						DocLet char(1),Doc char(2),DocPto int,DocNum int,
+						DocDate smalldatetime,DueDate smalldatetime,
+						FinDate smalldatetime,PayTypeID tinyint,
+						PayMethID tinyint,DaysVal int,Trans int,
+						DiscDue smallmoney,DiscFin smallmoney,
+						SPersonID int,PerSale smallmoney,PerPaid smallmoney,
+						CustomerID int,CustPayID int,Amount money,IvaTasas int,
+						AmountGrav money,AmountNGra money,AmountIva money,
+						AmountPIva money,AmountPIBr money,AmountPMun money,
+						AmountIInt money,AmountOtri money,AmountIFac money,
+						DiscountG smallmoney,DiscFinc smallmoney,
+						Cai char(14),CaiExp smalldatetime,Note varchar(250),
+						NoteHeader varchar(250),NoteFooter varchar(250),
+						Copies tinyint,Concepto int,WorkID int,StockID int,
+						EventTypeID int,AgentID int,TemplateID int,
+						PurchaseOrder varchar(20)) x
+					Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
+						and x.CbteTipo=z.CbteTipo and z.EntityID=0
+
+			Insert Into [sal].[InvoicesDetail]
+				(DocID,DisID,OrdID,DesTyp,DesID,Item,PackID,ProductID,BatchID,
+					SerialID,WarehID,UnitPrice,Disc1,Disc2,DecPrice,UnitPCost,
+					AverageCost,Quantity,SNTInf,Note)
+				Select z.DocID,x.DisID,x.OrdID,x.DesTyp,x.DesID,x.Item,x.PackID,
+					x.ProductID,x.BatchID,x.SerialID,x.WarehID,x.UnitPrice,x.Disc1,
+					x.Disc2,x.DecPrice,x.UnitPCost,x.AverageCost,x.Quantity,
+					x.SNTInf,x.Note
+				From OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (DocFull char(16),CbteTipo int,DisID int,OrdID int,
+						DesTyp char(2),DesID int,Item int,PackID int,ProductID int,
+						BatchID int,SerialID int,WarehID int,UnitPrice money,
+						Disc1 decimal(9,7),Disc2 decimal(9,2),DecPrice int,
+						UnitPCost money,AverageCost money,Quantity int,
+						SNTInf bit,Note varchar(250)) x
+					Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
+						and x.CbteTipo=z.CbteTipo and z.EntityID=0
+
+			Select z.DocID,x.DocFull,x.CbteTipo
+				From OpenXml (@iDoc,@XmlPath,2) 
+				With (DocFull char(16),CbteTipo int) x
 				Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc
 					and x.CbteTipo=z.CbteTipo and z.EntityID=0
 			Set @Flag=@@Rowcount
@@ -489,3 +557,5 @@ Begin
 End
 Return @Flag
 GO
+
+

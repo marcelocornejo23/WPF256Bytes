@@ -248,8 +248,8 @@ namespace AppDRO
                 Reports.Deudores.dsComFactura.dtTributosDataTable dtTributos = new Reports.Deudores.dsComFactura.dtTributosDataTable();
                 Reports.Deudores.dsComFactura.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComFactura.dtComprobanteDataTable();
 
-                //FALTA CARGAR LOS COMPROBANTES AUTORIZADOS, GRABADOS Y QUE NO FUERON IMPRESOS
                 List<EdlDRO.Ventas.rgDocInvoice> objDocs = new List<EdlDRO.Ventas.rgDocInvoice>();
+                objDocs.AddRange(objReg.Invoices.Where(x => x.DocID != 0 & !x.Printed));
 
                 BrlDRO.Ventas.brDocFactura oBiz = new BrlDRO.Ventas.brDocFactura();
                 List<EdlDRO.Deudores.enDocFactura> Comprobantes = oBiz.GetComprobantes(objDocs);
@@ -257,7 +257,7 @@ namespace AppDRO
                 #region DataTables
                 foreach (EdlDRO.Deudores.enDocFactura item in Comprobantes)
                 {
-                    string[] CopList = Edl256.Helper.GetDocCopiesNames(objDocs[0].Copies, objDocs[0].CopDif, 0);
+                    string[] CopList = Edl256.Helper.GetDocCopiesNames(item.Copies, item.CopDif, 0);
                     string copies = CopList[1].ToString();
                     System.Drawing.Bitmap qrBitmap = Wpf256.ControlsHelper.GenQRBitmap(item.CAECodigoQR);
                     MemoryStream stream = new MemoryStream();
@@ -384,6 +384,14 @@ namespace AppDRO
                 ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
                 PrintReport(new Reports.Deudores.rpDocFactura(), dsSource, dsSort, GroupCopy,
                     objReg.PrinterDoc);
+                foreach (EdlDRO.Ventas.rgDocInvoice item in objDocs)
+                {
+                    foreach (EdlDRO.Ventas.rgDocInvoice itex in objReg.Invoices.Where(x=>x.DocID==item.DocID))
+                    {
+                        itex.Printed = true;
+                        break;
+                    }
+                }
             }
             catch (Exception exCmd)
             {

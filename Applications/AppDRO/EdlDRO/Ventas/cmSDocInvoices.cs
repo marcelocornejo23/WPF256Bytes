@@ -240,6 +240,7 @@ namespace EdlDRO.Ventas
         public int FacID;
         public bool IsTotalPrice;
         public string AfipError;
+        public bool Printed;
 
         #region SubTotales
         public decimal ZumTotal;
@@ -736,6 +737,118 @@ namespace EdlDRO.Ventas
                 }
             }
         }
+        #endregion
+    }
+    #endregion
+
+    #region xgDocInvoice
+    public class xnEntriesDetail
+    {
+        #region
+        public string DocFull { get; set; }
+        public int CbteTipo { get; set; }
+        public string AccountID { get; set; }
+        public bool IsDebit { get; set; }
+        public decimal Amount { get; set; }
+        #endregion
+    }
+    public class xnTaxBook
+    {
+        #region
+        public string DocFull { get; set; }
+        public int CbteTipo { get; set; }
+        public int TaxID { get; set; }
+        public decimal Tasa { get; set; }
+        public decimal Coeficiente { get; set; }
+        public decimal AmountGrav { get; set; }
+        public decimal AmountTax { get; set; }
+        #endregion
+    }
+    public class xgInvoiceDetail
+    {
+        #region
+        public string DocFull { get; set; }
+        public int CbteTipo { get; set; }
+        public int DisID { get; set; }
+        public int OrdID { get; set; }
+        public string DesTyp { get; set; }
+        public int DesID { get; set; }
+        public int Item { get; set; }
+        public int PackID { get; set; }
+        public int ProductID { get; set; }
+        public int BatchID { get; set; }
+        public int SerialID { get; set; }
+        public int WarehID { get; set; }
+        public decimal UnitPrice { get; set; }
+        public decimal Disc1 { get; set; }
+        public decimal Disc2 { get; set; }
+        public int DecPrice { get; set; }
+        public decimal UnitPCost { get; set; }
+        public decimal AverageCost { get; set; }
+        public int Quantity { get; set; }
+        public bool SNTInf { get; set; }
+        public string Note { get; set; }
+        #endregion
+    }
+    public class xgDocInvoice
+    {
+        public string DocFull { get; set; }
+        public int CbteTipo { get; set; }
+
+        public List<xnEntriesDetail> EntriesDetail = new List<xnEntriesDetail>();
+        public List<xnTaxBook> TaxBook = new List<xnTaxBook>();
+        public List<xgInvoiceDetail> Detail = new List<xgInvoiceDetail>();
+
+        #region
+        public int InvTypeID { get; set; }
+        public int FacTypeID { get; set; }
+        public int FacItemID { get; set; }
+        public int DocTypeID { get; set; }
+        public string DocLet { get; set; }
+        public string Doc { get; set; }
+        public int DocPto { get; set; }
+        public int DocNum { get; set; }
+        public int Trans { get; set; }
+        public int CustomerID { get; set; }
+        public int CustPayID { get; set; }
+        public DateTime DocDate { get; set; }
+        public DateTime DueDate { get; set; }
+        public DateTime FinDate { get; set; }
+        public decimal DiscDue { get; set; }
+        public decimal DiscFin { get; set; }
+        public string EntDesc { get; set; }
+        public int PayTypeID { get; set; }
+        public int PayMethID { get; set; }
+        public int DaysVal { get; set; }
+        public int SPersonID { get; set; }
+        public decimal PerSale { get; set; }
+        public decimal PerPaid { get; set; }
+        public int Concepto { get; set; }
+        public decimal Amount { get; set; }
+        public decimal AmountGrav { get; set; }
+        public decimal AmountNGra { get; set; }
+        public decimal AmountIva { get; set; }
+        public int IvaTasas { get; set; }
+        public decimal AmountPIva { get; set; }
+        public decimal AmountPIBr { get; set; }
+        public decimal AmountPMun { get; set; }
+        public decimal AmountIInt { get; set; }
+        public decimal AmountOtri { get; set; }
+        public decimal AmountIFac { get; set; }
+        public decimal DiscountG { get; set; }
+        public decimal DiscFinc { get; set; }
+        public string Cai { get; set; }
+        public DateTime CaiExp { get; set; }
+        public int WorkID { get; set; }
+        public int StockID { get; set; }
+        public int EventTypeID { get; set; }
+        public int AgentID { get; set; }
+        public int TemplateID { get; set; }
+        public string PurchaseOrder { get; set; }
+        public string Note { get; set; }
+        public string NoteHeader { get; set; }
+        public string NoteFooter { get; set; }
+        public int Copies { get; set; }
         #endregion
     }
     #endregion

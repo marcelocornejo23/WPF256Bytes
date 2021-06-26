@@ -67,7 +67,7 @@ namespace BrlDRO
                         oWorkOrder.InvCuit = dr["InvCuit"].ToString().Trim();
                         oWorkOrder.InvIvaID = Bdl256.fnHelper.ConvertToInt32(dr["InvIvaID"]);
                         oWorkOrder.InvIvaName = dr["InvIvaName"].ToString().Trim();
-                        oWorkOrder.FCE= Bdl256.fnHelper.ConvertToBool(dr["FCE"]);
+                        oWorkOrder.FCE = Bdl256.fnHelper.ConvertToBool(dr["FCE"]);
                         oWorkOrder.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                         oWorkOrder.AgentName = dr["AgentName"].ToString().Trim();
                         oWorkOrder.AgentCityName = dr["AgentCityName"].ToString().Trim();
@@ -95,8 +95,8 @@ namespace BrlDRO
                         oWorkOrder.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
                         oWorkOrder.FixPrice = Bdl256.fnHelper.ConvertToInt32(dr["FixPrice"]);
                         oWorkOrder.FinPrice = Bdl256.fnHelper.ConvertToBool(dr["FinPrice"]);
-                        oWorkOrder.DiscountG= Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
-                        oWorkOrder.FDiscount= Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
+                        oWorkOrder.DiscountG = Bdl256.fnHelper.ConvertToDecimal(dr["DiscountG"]);
+                        oWorkOrder.FDiscount = Bdl256.fnHelper.ConvertToBool(dr["FDiscount"]);
                         oWorkOrder.TemplateID = Bdl256.fnHelper.ConvertToInt32(dr["TemplateID"]);
                         oWorkOrder.AccDeuID = dr["AccDeuID"].ToString().Trim();
                         oWorkOrder.AccAcrID = dr["AccAcrID"].ToString().Trim();
@@ -222,13 +222,13 @@ namespace BrlDRO
         public string GetWorkOrderChk(int WorkID, string UserLog)
         {
             string RetVal = "";
-            string MsgWork = "LA ORDEN DE TRABAJO "+ Edl256.Helper.StrZero(WorkID, 10)+" ";
+            string MsgWork = "LA ORDEN DE TRABAJO " + Edl256.Helper.StrZero(WorkID, 10) + " ";
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
                 EdlDRO.Ventas.enWorkOrder oWorkOrder = new EdlDRO.Ventas.enWorkOrder();
                 DataTable dt = oDal.GetWorkOrderChk(WorkID, UserLog);
-                if(dt.Rows.Count==1)
+                if (dt.Rows.Count == 1)
                 {
                     DataRow dr = dt.Rows[0];
                     oWorkOrder.PrnDate = Bdl256.fnHelper.ConvertToDateTime(dr["PrnDate"]);
@@ -237,14 +237,14 @@ namespace BrlDRO
                     oWorkOrder.PreUser = dr["PreUser"].ToString().Trim();
                     oWorkOrder.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
                     oWorkOrder.UpdUser = dr["UpdUser"].ToString().Trim();
-                    oWorkOrder.Orders= Bdl256.fnHelper.ConvertToInt32(dr["Orders"]);
+                    oWorkOrder.Orders = Bdl256.fnHelper.ConvertToInt32(dr["Orders"]);
                     RetVal = "ESTA REGISTRADA CON ERRORES";
                     if (!String.IsNullOrEmpty(oWorkOrder.UpdUser))
-                        RetVal = "YA FUE FACTURADA POR " + oWorkOrder.UpdUser.Trim() + " " + 
+                        RetVal = "YA FUE FACTURADA POR " + oWorkOrder.UpdUser.Trim() + " " +
                             Edl256.Helper.DateToDD_MM_YY_HH_MM(oWorkOrder.UpdDate);
                     else
                     {
-                        if(oWorkOrder.Orders==0)
+                        if (oWorkOrder.Orders == 0)
                             RetVal = "NO TIENE PEDIDOS PENDIENTES PARA FACTURAR";
                         else
                         {
@@ -265,7 +265,7 @@ namespace BrlDRO
                                 }
                             }
                         }
-                    }    
+                    }
                 }
                 else
                 {
@@ -351,7 +351,7 @@ namespace BrlDRO
                     {
                         int DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                         int DocID = DocNum - DocBas + 1;
-                        foreach (EdlDRO.Ventas.rgDocDispatchNote item in oCollection.Where(x => x.DocID==DocID))
+                        foreach (EdlDRO.Ventas.rgDocDispatchNote item in oCollection.Where(x => x.DocID == DocID))
                         {
                             item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                             item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
@@ -404,20 +404,152 @@ namespace BrlDRO
         #endregion
 
         #region UpdWorkOrdersInv
-        public int UpdWorkOrdersInv(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
+        public void UpdWorkOrdersInv(List<EdlDRO.Ventas.rgDocInvoice> oCollection, string UserLog)
         {
-            int RetVal = 0;
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
-                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oCollection);
-                string XmlPath = "ArrayOfRgDocInvoice/rgDocInvoice";
-                string XmlPathEntry = XmlPath + "/EntriesDetail/enEntriesDetail";
-                string XmlPathTaxes = XmlPath + "/TaxBook/enTaxBook";
-                string XmlPathDetail = XmlPath + "/Detail/dgInvoiceDetail";
-                RetVal = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail, 
-                    XmlPathEntry, XmlPathTaxes,
-                    XmlCollection, UserLog);
+                List<EdlDRO.Ventas.xgDocInvoice> xCollection = new List<EdlDRO.Ventas.xgDocInvoice>();
+                foreach (EdlDRO.Ventas.rgDocInvoice item in oCollection)
+                {
+                    EdlDRO.Ventas.xgDocInvoice itex = new EdlDRO.Ventas.xgDocInvoice();
+                    itex.DocFull = item.DocFull;
+                    itex.CbteTipo = item.CbteTipo;
+
+                    #region Properties
+                    itex.InvTypeID = item.InvTypeID;
+                    itex.FacTypeID = item.FacTypeID;
+                    itex.FacItemID = item.FacItemID;
+                    itex.DocTypeID = item.DocTypeID;
+                    itex.DocLet = item.DocLet;
+                    itex.Doc = item.Doc;
+                    itex.DocPto = item.DocPto;
+                    itex.DocNum = item.DocNum;
+                    itex.Trans = item.Trans;
+                    itex.EntDesc = item.Doc + item.DocLet + Edl256.Helper.StrZero(item.DocPto, 5) + 
+                        Edl256.Helper.StrZero(item.DocNum, 8) + " (" + 
+                        Edl256.Helper.StrZero(item.CustomerID, 5) + ") " + item.CustomerName;
+                    itex.CustomerID = item.CustomerID;
+                    itex.CustPayID = item.CustPayID;
+                    itex.DocDate = item.DocDate;
+                    itex.DueDate = item.DueDate;
+                    itex.FinDate = item.FinDate;
+                    itex.DiscDue = item.DiscDue;
+                    itex.DiscFin = item.DiscFin;
+                    itex.PayTypeID = item.PayTypeID;
+                    itex.PayMethID = item.PayMethID;
+                    itex.DaysVal = item.DaysVal;
+                    itex.SPersonID = item.SPersonID;
+                    itex.PerSale = item.PerSale;
+                    itex.PerPaid = item.PerPaid;
+                    itex.Concepto = item.Concepto;
+                    itex.Amount = item.Amount;
+                    itex.AmountGrav = item.AmountGrav;
+                    itex.AmountIFac = item.AmountIFac;
+                    itex.AmountIInt = item.AmountIInt;
+                    itex.AmountIva = item.AmountIva;
+                    itex.AmountNGra = item.AmountNGra;
+                    itex.AmountOtri = item.AmountOTri;
+                    itex.AmountPIBr = item.AmountPIBr;
+                    itex.AmountPIva = item.AmountPIva;
+                    itex.AmountPMun = item.AmountPMun;
+                    itex.IvaTasas = item.IvaTasas;
+                    itex.DiscountG = item.DiscountG;
+                    itex.DiscFinc = item.DiscFinc;
+                    itex.Cai = item.Cai;
+                    itex.CaiExp = item.CaiExp;
+                    itex.WorkID = item.WorkID;
+                    itex.StockID = item.StockID;
+                    itex.EventTypeID = item.EventTypeID;
+                    itex.AgentID = item.AgentID;
+                    itex.TemplateID = item.TemplateID;
+                    itex.PurchaseOrder = item.PurchaseOrder;
+                    itex.Note = item.Note;
+                    itex.NoteHeader = item.NoteHeader;
+                    itex.NoteFooter = item.NoteFooter;
+                    itex.Copies = item.Copies;
+                    #endregion
+
+                    #region EntriesDetail
+                    foreach (EdlERP.enEntriesDetail itec in item.EntriesDetail)
+                    {
+                        itex.EntriesDetail.Add(new EdlDRO.Ventas.xnEntriesDetail 
+                        {
+                            DocFull = item.DocFull,
+                            CbteTipo = item.CbteTipo,
+                            AccountID=itec.AccountID,
+                            IsDebit=itec.IsDebit,
+                            Amount=itec.Amount
+                        });
+                    }
+                    #endregion
+
+                    #region TaxBook
+                    foreach (EdlERP.enTaxBook itet in item.TaxBook)
+                    {
+                        itex.TaxBook.Add(new EdlDRO.Ventas.xnTaxBook
+                        {
+                            DocFull = item.DocFull,
+                            CbteTipo = item.CbteTipo,
+                            TaxID=itet.TaxID,
+                            Tasa=itet.Tasa,
+                            Coeficiente=itet.Coeficiente,
+                            AmountGrav=itet.AmountGrav,
+                            AmountTax=itet.AmountTax
+                        });
+                    }
+                    #endregion
+
+                    #region Detail
+                    foreach (EdlDRO.Ventas.dgInvoiceDetail itep in item.Detail)
+                    {
+                        itex.Detail.Add(new EdlDRO.Ventas.xgInvoiceDetail 
+                        { 
+                            DocFull=item.DocFull,
+                            CbteTipo=item.CbteTipo,
+                            DisID=itep.DisID,
+                            OrdID=itep.OrdID,
+                            DesTyp=itep.DesTyp,
+                            DesID=itep.DesID,
+                            Item=itep.Item,
+                            PackID=itep.PackID,
+                            ProductID=itep.ProductID,
+                            BatchID=itep.BatchID,
+                            SerialID=itep.SerialID,
+                            WarehID=itep.WarehID,
+                            UnitPrice=itep.UnitPrice,
+                            Disc1=itep.Disc1,
+                            Disc2=itep.Disc2,
+                            UnitPCost=itep.UnitPCost,
+                            AverageCost=itep.AverageCost,
+                            Quantity=itep.Quantity,
+                            SNTInf=itep.SNTInf,
+                            Note=itep.Note
+                        });
+                    }
+                    #endregion
+
+                    xCollection.Add(itex);
+                }
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(xCollection);
+                string XmlPath = "ArrayOfXgDocInvoice/xgDocInvoice";
+                string XmlPathEntry = XmlPath + "/EntriesDetail/xnEntriesDetail";
+                string XmlPathTaxes = XmlPath + "/TaxBook/xnTaxBook";
+                string XmlPathDetail = XmlPath + "/Detail/xgInvoiceDetail";
+                DataTable dt = oDal.UpdWorkOrdersInv(XmlPath, XmlPathDetail,
+                    XmlPathEntry, XmlPathTaxes, XmlCollection, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    string DocFull = dr["DocFull"].ToString().Trim();
+                    int CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
+                    int DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    foreach (EdlDRO.Ventas.rgDocInvoice item in 
+                        oCollection.Where(x => x.DocFull == DocFull & x.CbteTipo == CbteTipo))
+                    {
+                        item.DocID = DocID;
+                        break;
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -427,7 +559,6 @@ namespace BrlDRO
             {
                 oDal = null;
             }
-            return RetVal;
         }
         #endregion
     }

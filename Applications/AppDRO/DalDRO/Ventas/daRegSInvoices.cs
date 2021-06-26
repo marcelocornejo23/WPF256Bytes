@@ -173,11 +173,11 @@ namespace DalDRO
         #endregion
 
         #region UpdWorkOrdersInv
-        public int UpdWorkOrdersInv(string XmlPath, string XmlPathDetail,
+        public DataTable UpdWorkOrdersInv(string XmlPath, string XmlPathDetail,
             string XmlPathEntry, string XmlPathTaxes,
             string XmlCollection, string UserLog)
         {
-            int Flag = -1;
+            DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
@@ -196,8 +196,8 @@ namespace DalDRO
                 try
                 {
                     oCon.Open();
-                    oCmd.ExecuteNonQuery();
-                    Flag = (int)parReturn.Value;
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
                 }
                 catch (Exception exCmd)
                 {
@@ -215,7 +215,7 @@ namespace DalDRO
             {
                 throw ex;
             }
-            return Flag;
+            return dt;
         }
         #endregion
     }

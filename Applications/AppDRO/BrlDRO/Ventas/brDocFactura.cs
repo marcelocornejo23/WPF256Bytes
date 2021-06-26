@@ -28,6 +28,8 @@ namespace BrlDRO.Ventas
                     EdlDRO.Deudores.enDocFactura Comprobante = new EdlDRO.Deudores.enDocFactura()
                     {
                         DocID = item.DocID,
+                        Copies = item.Copies,
+                        CopDif = item.CopDif,
                         ComprobanteConcepto = item.Concepto,
                         Comprobante = item.Doc,
                         ComprobanteLetra = item.DocLet,
