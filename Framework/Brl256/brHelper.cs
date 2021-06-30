@@ -164,6 +164,8 @@ namespace Brl256
                     xmlText = new UTF8Encoding().GetString(memoryStream.ToArray());
                     memoryStream.Dispose();
                     xmlText = xmlText.Replace("utf-8", "ISO-8859-1");
+                    xmlText = xmlText.Replace("-03:00</", "</");
+                    // <DocDate>2021-06-30T10:36:27.2745609-03:00</DocDate>
                     return xmlText;
                 }
             }
@@ -212,6 +214,8 @@ namespace Brl256
                     xmlText = new UTF8Encoding().GetString(memoryStream.ToArray());
                     memoryStream.Dispose();
                     xmlText = xmlText.Replace("utf-8", "ISO-8859-1");
+                    xmlText = xmlText.Replace("-03:00</", "</");
+                    // <DocDate>2021-06-30T10:36:27.2745609-03:00</DocDate>
                 }
                 return xmlText;
             }

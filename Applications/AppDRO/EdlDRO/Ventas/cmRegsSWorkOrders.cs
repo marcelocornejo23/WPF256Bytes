@@ -1811,6 +1811,7 @@ namespace EdlDRO.Ventas
                     OrdID = itep.OrdID,
                     DesTyp = itep.DesTyp,
                     DesID = itep.DesID,
+
                     Item = itep.Item,
                     ProductID = itep.ProductID,
                     UnitPrice = itep.UnitPrice,
