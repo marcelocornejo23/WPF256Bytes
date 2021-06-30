@@ -25,6 +25,7 @@ namespace AppDRO
     {
         EdlDRO.Ventas.cmRegDispatchNote objReg;
         private List<EdlERP.cmVarParams> _wsAfipParams = new List<EdlERP.cmVarParams>();
+        private string MsgError = "";
         public cnRegsSDispatchNotes()
         {
             _oEntContext = new EdlDRO.Ventas.cmRegDispatchNote();
@@ -53,6 +54,7 @@ namespace AppDRO
         {
             try
             {
+                MsgError = "";
                 DateIni.IsEnabled = true;
                 DateEnd.IsEnabled = true;
                 InvTypeID.IsEnabled = true;
@@ -69,6 +71,13 @@ namespace AppDRO
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
+        }
+        #endregion
+
+        #region ReInit
+        public override void ReInit()
+        {
+            Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgError);
         }
         #endregion
 
@@ -186,14 +195,32 @@ namespace AppDRO
             int RetVal = 0;
             try
             {
-                InitAfterProcess = true;
                 pgbBegin(10);
                 objReg.SetInvoices();
                 AfipAutorizar();
                 BrlDRO.brRegSInvoices oBrl = new BrlDRO.brRegSInvoices();
-                oBrl.UpdWorkOrdersInv(objReg.Invoices.Where(x => !String.IsNullOrEmpty(x.Cai)).ToList(), 
+                oBrl.UpdWorkOrdersInv(objReg.Invoices.Where(x => !String.IsNullOrEmpty(x.Cai)).ToList(),
                     Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
+                foreach (EdlDRO.Ventas.rgDocInvoice item in objReg.Invoices)
+                {
+                    foreach (EdlDRO.Ventas.dgDispatchNote iter in objReg.DispatchNotes.Where(x => x.FacID == item.FacID))
+                    {
+                        iter.DocNum = item.DocNum;
+                        iter.DocID = item.DocID;
+                        break;
+                    }
+                }
+                int qtysel = objReg.DispatchNotes.Where(x => x.IsSelected).Count();
+                int qtyaut = objReg.DispatchNotes.Where(x => x.IsSelected & x.DocNum != 0).Count();
+                int qtysav = objReg.DispatchNotes.Where(x => x.IsSelected & x.DocID != 0).Count();
+                InitAfterProcess = qtysel == qtyaut & qtysel == qtysav ? true : false;
+                if (!InitAfterProcess)
+                {
+                    MsgError = "REMITOS SELECCIONADOS: " + qtysel.ToString() + Environment.NewLine +
+                                "REMITOS AUTORIZADOS  : " + qtyaut.ToString() + Environment.NewLine +
+                                "REMITOS FACTURADOS   :" + qtysav.ToString() + Environment.NewLine;
+                }
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -386,7 +413,7 @@ namespace AppDRO
                     objReg.PrinterDoc);
                 foreach (EdlDRO.Ventas.rgDocInvoice item in objDocs)
                 {
-                    foreach (EdlDRO.Ventas.rgDocInvoice itex in objReg.Invoices.Where(x=>x.DocID==item.DocID))
+                    foreach (EdlDRO.Ventas.rgDocInvoice itex in objReg.Invoices.Where(x => x.DocID == item.DocID))
                     {
                         itex.Printed = true;
                         break;
@@ -400,6 +427,21 @@ namespace AppDRO
         }
         #endregion
 
+        #region EndProcess
+        public override void EndProcess()
+        {
+            foreach (EdlDRO.Ventas.rgDocInvoice item in objReg.Invoices)
+            {
+                foreach (EdlDRO.Ventas.dgDispatchNote iter in objReg.DispatchNotes.Where(x => x.FacID == item.FacID))
+                {
+                    iter.DocNum = item.DocNum;
+                    iter.DocID = item.DocID;
+                    break;
+                }
+            }
+            Wpf256.CustomControls.TaskDialog.Show("PROCESO FINALIZADO");
+        }
+        #endregion
         public override void Debug()
         {
         }

@@ -13,14 +13,57 @@ namespace EdlDRO.Ventas
         public bool IsSelected
         {
             get { return _isselected; }
-            set { _isselected = value; RaisePropertyChanged("IsSelected"); }
+            set
+            {
+                _isselected = value; RaisePropertyChanged("IsSelected");
+                RaisePropertyChanged("Flag");
+            }
         }
 
         private int _docnum;
         public int DocNum
         {
             get { return _docnum; }
-            set { _docnum = value; RaisePropertyChanged("DocNum"); }
+            set
+            {
+                _docnum = value; RaisePropertyChanged("DocNum");
+                RaisePropertyChanged("Flag");
+            }
+        }
+
+        private int _docid;
+        public int DocID
+        {
+            get { return _docid; }
+            set
+            {
+                _docid = value; RaisePropertyChanged("DocID");
+                RaisePropertyChanged("Flag");
+            }
+        }
+
+        public string Flag
+        {
+            get
+            {
+                string retval = "";
+                if (DocID != 0)
+                {
+                    retval = "green";
+                }
+                else
+                {
+                    if (DocNum != 0)
+                    {
+                        retval = "yellow";
+                    }
+                }
+                if (IsSelected & DocID == 0 & DocNum == 0)
+                {
+                    retval = "red";
+                }
+                return retval;
+            }
         }
 
         public int FacID;
@@ -121,6 +164,8 @@ namespace EdlDRO.Ventas
                 return RetVal;
             }
         }
+        public string InvPostalCode { get; set; }
+        public string InvProvinceName { get; set; }
         public bool FCE { get; set; }
         #endregion
 
@@ -227,6 +272,9 @@ namespace EdlDRO.Ventas
         public bool IsTotalPrice;
         public decimal IvaTasa;
         public int IvaTasaID;
+        public DateTime RemDate;
+        public int RemPto;
+        public int RemNum;
 
         #region Comprobante
         public int DocID { get; set; }
@@ -1055,6 +1103,8 @@ namespace EdlDRO.Ventas
                     Address = y.First().InvAddress,
                     CityName = y.First().InvCityName,
                     ProvCode = y.First().InvProvCode,
+                    PostalCode = y.First().InvPostalCode,
+                    ProvinceName = y.First().InvProvinceName,
                     AccAcrID = y.First().AccAcrID,
                     AccDeuID = y.First().AccDeuID,
                     Concepto = y.First().ConceptoID,
@@ -1093,17 +1143,18 @@ namespace EdlDRO.Ventas
                     AgentGln = y.First().InvGlobal ? "" : y.First().AgentGln,
                     AgentPostalCode = y.First().InvGlobal ? "" : y.First().AgentPostalCode,
                     AgentProvCode = y.First().InvGlobal ? "" : y.First().AgentProvCode,
+                    DocSource = y.First().InvGlobal ? "" : "RVX" + Edl256.Helper.StrZero(y.First().RemPto, 5) + Edl256.Helper.StrZero(y.First().RemNum, 8),
 
-                    AccAcrName="",
-                    AccDeuName="",
-                    AccNgrID="",
-                    AccNgrName="",
-                    CarrierName="",
-                    FacTypeName="",
-                    Gln="",
-                    Note="",
-                    NoteHeader="",
-                    NoteFooter=""
+                    AccAcrName = "",
+                    AccDeuName = "",
+                    AccNgrID = "",
+                    AccNgrName = "",
+                    CarrierName = "",
+                    FacTypeName = "",
+                    Gln = "",
+                    Note = "",
+                    NoteHeader = "",
+                    NoteFooter = ""
                 }).ToList()
              );
             #endregion
@@ -1134,6 +1185,9 @@ namespace EdlDRO.Ventas
                         OrdID = itep.OrdID,
                         DesTyp = itep.DesTyp,
                         DesID = itep.DesID,
+                        RemPto = itep.RemPto,
+                        RemNum = itep.RemNum,
+                        RemDate = itep.RemDate,
                         Item = itep.Item,
                         ProductID = itep.ProductID,
                         UnitPrice = itep.UnitPrice,

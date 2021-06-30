@@ -41,8 +41,7 @@ namespace BrlERP.Afip
                     #region Servicio
                     Edl256.Srv.ServiceLog SrvLog = new Edl256.Srv.ServiceLog();
                     SrvLog.ServiceID = Service.ServiceID;
-                    SrvLog.Params = Invoice.Doc + Invoice.DocLet + Bdl256.fnHelper.StrZero(Invoice.DocPto, 5) +
-                        Bdl256.fnHelper.StrZero(Invoice.DocNum, 8) + Environment.NewLine +
+                    SrvLog.Params = (String.IsNullOrEmpty(Invoice.DocSource) ? "" : Invoice.DocSource + Environment.NewLine) +
                         "CLIENTE: " + Bdl256.fnHelper.StrZero(Invoice.CustomerID, 5) + Environment.NewLine +
                         "CUIT: " + Invoice.Cuit + Environment.NewLine +
                         "FECHA: " + Invoice.DocDate.ToShortDateString() + Environment.NewLine +

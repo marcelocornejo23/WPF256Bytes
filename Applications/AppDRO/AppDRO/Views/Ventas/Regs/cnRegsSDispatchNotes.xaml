@@ -67,7 +67,7 @@
                     <DataGridTextColumn Header="NUMERO" Width="60" IsReadOnly="True"
                         Binding="{Binding RemNum, StringFormat='{}{0:00000000;;#}'}" 
                         CellStyle="{DynamicResource DataGridAlignToCenterRowStyle}"/>
-                    <DataGridTextColumn Header="AGENTE SANITARIO" Width="227"
+                    <DataGridTextColumn Header="AGENTE SANITARIO" Width="217"
                         Binding="{Binding AgentName}" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftRowStyle}"/>
                     <DataGridTextColumn Header="LOCALIDAD" Width="165"
@@ -84,7 +84,7 @@
                             </Style>
                         </DataGridCheckBoxColumn.CellStyle>
                     </DataGridCheckBoxColumn>
-                    <DataGridTextColumn Header="FACTURA" Width="50" IsReadOnly="True"
+                    <DataGridTextColumn Header="FACTURA" Width="60" IsReadOnly="True"
                         Binding="{Binding DocNum, StringFormat='{}{0:00000000;;#}', 
                             Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -98,15 +98,15 @@
                 valWidth="200" cntMargin="0,5,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQuantity" 
-                valWidth="50" cntMargin="705,5,0,0" valBinding="True"
+                valWidth="50" cntMargin="695,5,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubTotal" 
-                valWidth="100" cntMargin="768,5,0,0" valBinding="True"
+                valWidth="100" cntMargin="758,5,0,0" valBinding="True"
                 txtStringFormatDisabled="###,###,###.00;;#"             
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
-                valWidth="50" cntMargin="900,5,0,0" valBinding="True"
+                valWidth="60" cntMargin="890,5,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>

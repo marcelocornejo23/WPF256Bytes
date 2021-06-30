@@ -57,7 +57,9 @@ namespace BrlDRO
                         oDispatchNote.CustomerName = dr["CustomerName"].ToString().Trim();
                         oDispatchNote.InvCustomerName = dr["InvCustomerName"].ToString().Trim();
                         oDispatchNote.InvCityName = dr["InvCityName"].ToString().Trim();
+                        oDispatchNote.InvPostalCode = dr["InvPostalCode"].ToString().Trim();
                         oDispatchNote.InvProvCode = dr["InvProvCode"].ToString().Trim();
+                        oDispatchNote.InvProvinceName = dr["InvProvinceName"].ToString().Trim();
                         oDispatchNote.InvAddress = dr["InvAddress"].ToString().Trim();
                         oDispatchNote.InvCuit = dr["InvCuit"].ToString().Trim();
                         oDispatchNote.InvIvaID = Bdl256.fnHelper.ConvertToInt32(dr["InvIvaID"]);
@@ -97,8 +99,11 @@ namespace BrlDRO
                     oDispatchNoteDetail.DesID = Bdl256.fnHelper.ConvertToInt32(dr["DesID"]);
                     oDispatchNoteDetail.OrdID = Bdl256.fnHelper.ConvertToInt32(dr["OrdID"]);
                     oDispatchNoteDetail.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
-                    oDispatchNoteDetail.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
+                    oDispatchNoteDetail.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oDispatchNoteDetail.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oDispatchNoteDetail.RemDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
 
+                    oDispatchNoteDetail.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oDispatchNoteDetail.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oDispatchNoteDetail.ProductName = dr["ProductName"].ToString().Trim();
                     oDispatchNoteDetail.Detail = dr["Detail"].ToString().Trim();

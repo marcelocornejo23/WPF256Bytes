@@ -575,6 +575,8 @@ namespace EdlERP.Deudores
         }
         #endregion
 
+        public string DocSource;
+
         private int _tmpnum;
         public int TmpNum
         {
