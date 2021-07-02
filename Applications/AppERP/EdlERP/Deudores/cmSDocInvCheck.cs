@@ -238,8 +238,9 @@ namespace EdlERP.Deudores
         {
             get
             {
+                decimal subtotalexp= Detail.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.AmountExp - Math.Round(x.AmountExp * DiscountG / 100, 2)).Sum();
                 subtotal = Detail.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum)).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
-                AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.Total - Math.Round(x.Total * DiscountG / 100, 2)).Sum();
+                AmountGrav = Detail.Where(x => x.IvaTasa > 0).Select(x => x.AmountExp - Math.Round(x.AmountExp * DiscountG / 100, 2)).Sum();
                 if (AmountGrav > 0)
                     IvaTasas = Detail.Where(x => x.IvaTasa > 0).GroupBy(g => g.IvaTasa).Count();
                 else IvaTasas = 0;
@@ -250,13 +251,13 @@ namespace EdlERP.Deudores
                     List<enTaxBook> oTaxes = new List<enTaxBook>();
                     if (Taxes != null)
                     {
-                        List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum) & x.IvaTasa != 0).GroupBy(g => g.IvaTasa).
+                        List<EdlERP.enTaxBook> TaxIva = Detail.Where(x => !String.IsNullOrWhiteSpace(x.CheckNum) & x.IvaTasa != 0 & x.AmountExp>0).GroupBy(g => g.IvaTasa).
                         Select(y => new EdlERP.enTaxBook
                         {
                             TaxID = IvaTaxID,
                             Tasa = y.First().IvaTasa,
-                            AmountGrav = y.Sum(z => z.Total - Math.Round(z.Total * DiscountG / 100, 2)),
-                            AmountTax = y.Sum(z => Math.Round((z.Total - Math.Round(z.Total * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
+                            AmountGrav = y.Sum(z => z.AmountExp - Math.Round(z.AmountExp * DiscountG / 100, 2)),
+                            AmountTax = y.Sum(z => Math.Round((z.AmountExp - Math.Round(z.AmountExp * DiscountG / 100, 2)) * z.IvaTasa / 100, 2))
                         }).ToList();
                         // en consultas taxes tiene las tasas de iva por eso se vincula incluyendo la tasa
                         oTaxes = (from Col1 in TaxIva
@@ -296,9 +297,9 @@ namespace EdlERP.Deudores
                         {
                             TaxID = y.TaxID,
                             TaxTypeID = y.TaxTypeID,
-                            AmountGrav = subtotal,
+                            AmountGrav = subtotalexp,
                             Tasa = y.Tasa,
-                            AmountTax = Math.Round(subtotal * y.Tasa / 100, 2)
+                            AmountTax = Math.Round(subtotalexp * y.Tasa / 100, 2)
                         }).ToList();
                         oTaxes.AddRange((from Col1 in TaxVar
                                          join Col2 in Taxes on new { Col1.TaxID, Col1.Tasa } equals new { Col2.TaxID, Col2.Tasa }

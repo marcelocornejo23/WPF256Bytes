@@ -358,8 +358,8 @@ namespace AppERP
                 objDoc.DueDate = objDoc.DocDate.AddDays(FacTipoID.oEntity.DaysDue);
                 objDoc.FinDate = objDoc.DocDate.AddDays(FacTipoID.oEntity.DaysFin == 0 ? FacTipoID.oEntity.DaysDue : FacTipoID.oEntity.DaysFin);
                 objDoc.SPersonID = FacTipoID.oEntity.SPersonID;
-                objDoc.PerSale = FacTipoID.oEntity.PerSale;
-                objDoc.PerPaid = FacTipoID.oEntity.PerPaid;
+                objDoc.PerSale = 0;
+                objDoc.PerPaid = 0;
                 InvTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : objDoc.CustomerID, FacTipoID.oEntity.InvTypeID, true);
                 PayTypeID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayTypeID, true);
                 PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
