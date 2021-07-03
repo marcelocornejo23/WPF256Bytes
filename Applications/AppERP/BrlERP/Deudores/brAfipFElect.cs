@@ -24,7 +24,7 @@ namespace BrlERP.Afip
                     EdlERP.Afip.enFCERespuesta Respuesta = GetCae(Invoice, wsAfipParams, AfipTesting, UserLog);
                     if (!Respuesta.Autorizado || string.IsNullOrEmpty(Respuesta.CAE.Trim()))
                     {
-                        RetVal = "NO SE OBTUVO EL CAE PARA ESTE COMPROBANTE";
+                        RetVal = "NO SE OBTUVO EL CAE PARA ESTE COMPROBANTE│";
                     }
                     else
                     {
@@ -58,7 +58,7 @@ namespace BrlERP.Afip
                         if (string.IsNullOrEmpty(Respuesta.CAE.Trim()))
                         {
                             SrvLog.ProcOk = false;
-                            SrvLog.Response = "NO SE OBTUVO EL CAE PARA ESTE COMPROBANTE";
+                            SrvLog.Response = "NO SE OBTUVO EL CAE PARA ESTE COMPROBANTE│";
                         }
                         else
                         {
@@ -79,20 +79,22 @@ namespace BrlERP.Afip
                         SrvLog.ProcOk = false;
                         if (!String.IsNullOrEmpty(Respuesta.Errores))
                         {
-                            SrvLog.Response = "ERRORES: " + Environment.NewLine + Respuesta.Errores;
+                            SrvLog.Response += Environment.NewLine + Respuesta.Errores;
                         }
                         if (!String.IsNullOrEmpty(Respuesta.Observaciones))
                         {
-                            SrvLog.Response = "OBSERVACIONES: " + Environment.NewLine + Respuesta.Observaciones;
+                            SrvLog.Response += Environment.NewLine + Respuesta.Observaciones;
                         }
-                        RetVal = "NO SE PUDO AUTORIZAR ESTE COMPROBANTE";
                         if(!String.IsNullOrEmpty(SrvLog.Response))
                         {
-                            RetVal += Environment.NewLine + Environment.NewLine + 
-                                SrvLog.Response.Replace("NO SE PUDO AUTORIZAR ESTE COMPROBANTE", "");
+                            RetVal = SrvLog.Response;
                         }
                     }
                     Brl256.Srv.brServices oBiz = new Brl256.Srv.brServices();
+                    if (!String.IsNullOrEmpty(SrvLog.Response))
+                    {
+                        SrvLog.Response = SrvLog.Response.Replace("│", "");
+                    }
                     oBiz.UpdServiceLog(Service, SrvLog, UserLog);
                     #endregion
                 }
@@ -211,6 +213,12 @@ namespace BrlERP.Afip
                     Asoc1.Tipo = Invoice.AsocCbteTipo;
                     Asoc1.CbteFch = Invoice.AsocCbteFch;
                     Det.CbtesAsoc.Add(Asoc1);
+                    if(Asoc1.Tipo>200 & !(bool)Invoice.FCE)
+                    {
+                        Invoice.FCE = true;
+                        Facturas.Cab.FCE = (bool)Invoice.FCE;
+                        Facturas.Cab.CbteTipo = GetCbteTipo((bool)Invoice.FCE, Invoice.DocLet, Invoice.Doc);
+                    }
                     if (Invoice.CbtesAsoc.Count > 0)
                     {
                         foreach (EdlERP.Deudores.enCbteAsoc item in Invoice.CbtesAsoc.Where(x => x.DocNum != Invoice.AsocDocNum))

@@ -126,7 +126,7 @@ namespace WslAfipFElect
                     }
                     if (item.Concepto > 1 || Facturas.Cab.FCE)
                     {
-                        if ((Facturas.Cab.FCE & Facturas.Cab.Comprobante == "NC"))
+                        if ((Facturas.Cab.FCE & Facturas.Cab.Comprobante != "FC"))
                             item.FchVtoPago = null;
                         else
                             item.FchVtoPago = WslAfipLogin.BaseHelper.DateToYYYYMMDD(Facturas.Det[i].FchVtoPago);
