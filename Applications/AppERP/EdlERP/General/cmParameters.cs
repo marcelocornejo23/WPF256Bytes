@@ -39,6 +39,13 @@ namespace EdlERP
 
         public DateTime ValDateMin { get; set; }
         public DateTime ValDateMax { get; set; }
+
+        public string ObsAdicionales1 { get; set; }
+        public string ObsAdicionales2 { get; set; }
+        public string ObsAdicionales3 { get; set; }
+        public string ObsAdicionales4 { get; set; }
+        public string ObsAdicionales5 { get; set; }
+        public string ObsAdicionales6 { get; set; }
         public bool StopFacturas { get; set; }
 
         public List<enDocNum> DocNums = new List<enDocNum>();

@@ -66,6 +66,12 @@ namespace BrlERP
                     oEntity.PercExp = Bdl256.fnHelper.ConvertToDecimal(dp["PercExp"]);
                     oEntity.ValDateMin = Bdl256.fnHelper.ConvertToDateTime(dp["ValDateMin"]);
                     oEntity.ValDateMax = Bdl256.fnHelper.ConvertToDateTime(dp["ValDateMax"]);
+                    oEntity.ObsAdicionales1 = dp["ObsAdicionales1"].ToString().Trim();
+                    oEntity.ObsAdicionales2 = dp["ObsAdicionales2"].ToString().Trim();
+                    oEntity.ObsAdicionales3 = dp["ObsAdicionales3"].ToString().Trim(); 
+                    oEntity.ObsAdicionales4 = dp["ObsAdicionales4"].ToString().Trim();
+                    oEntity.ObsAdicionales5 = dp["ObsAdicionales5"].ToString().Trim();
+                    oEntity.ObsAdicionales6 = dp["ObsAdicionales6"].ToString().Trim();
                     oEntity.StopFacturas = Bdl256.fnHelper.ConvertToBool(dp["StopFacturas"]);
                 }
                 DalERP.daDocNums oDan = new DalERP.daDocNums();

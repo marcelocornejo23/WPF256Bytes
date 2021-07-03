@@ -32,6 +32,8 @@ Begin
 		a.AccCrgID,AccCrgName=isnull(n.Name,''),
 		BExpCdpID,BExpCdtID,BExpIdcID,a.DaysTol,
 		a.PercExp,a.ValDateMin,a.ValDateMax,
+		a.ObsAdicionales1,a.ObsAdicionales2,a.ObsAdicionales3,
+		a.ObsAdicionales4,a.ObsAdicionales5,a.ObsAdicionales6,
 		a.StopFacturas
 		From [dbo].[Parameters] a
 		Left Outer Join [acc].[Taxes] b On b.Name='IVA DEBITO FISCAL'

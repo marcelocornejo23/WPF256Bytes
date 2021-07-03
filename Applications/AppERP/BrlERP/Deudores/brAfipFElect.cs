@@ -306,6 +306,7 @@ namespace BrlERP.Afip
                             System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrlTest"),
                             wsCertificatePathTest, wsTesting, wsCuitEmisor, UserLog);
                         wsRetVal = client.GetCae(Facturas);
+                        RetVal.PtoVta = wsRetVal.PtoVta;
                         AfipAutorizado = wsRetVal.Autorizado;
                     }
                     else
@@ -316,6 +317,7 @@ namespace BrlERP.Afip
                             System.Configuration.ConfigurationManager.AppSettings.Get("wsAfipWsaaUrl"),
                             wsCertificatePath, wsTesting, wsCuitEmisor, UserLog);
                         wsRetVal = client.GetCae(Facturas);
+                        RetVal.PtoVta = wsRetVal.PtoVta;
                         AfipAutorizado = wsRetVal.Autorizado;
                     }
                 }

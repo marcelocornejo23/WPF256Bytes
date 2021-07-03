@@ -79,6 +79,12 @@ namespace AppERP
                 def.PerSerIni = DateTime.Now;
                 def.PerSerEnd = DateTime.Now;
                 GetDocNum(def, 1);
+                def.ObsAdicionales1 = par.ObsAdicionales1;
+                def.ObsAdicionales2 = par.ObsAdicionales2;
+                def.ObsAdicionales3 = par.ObsAdicionales3;
+                def.ObsAdicionales4 = par.ObsAdicionales4;
+                def.ObsAdicionales5 = par.ObsAdicionales5;
+                def.ObsAdicionales6 = par.ObsAdicionales6;
             }
             _oDefContext = def;
             _oNewContext = def;
