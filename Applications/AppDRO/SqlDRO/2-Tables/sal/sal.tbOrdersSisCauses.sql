@@ -64,6 +64,9 @@ Insert Into [sal].[OrdersSisCauses]
 	(SisCauseID,Name,Active) Values (36,'PROD REPOSICION PENDIENTE',0)
 Insert Into [sal].[OrdersSisCauses]
 	(SisCauseID,Name,Active) Values (37,'PROD PREPARADO PENDIENTE',0)
+
+Insert Into [sal].[OrdersSisCauses]
+	(SisCauseID,Name,Active) Values (40,'AFIP SERVICIO SUSPENDIDO',0)
 Set Identity_Insert [sal].[OrdersSisCauses] Off
 GO
 

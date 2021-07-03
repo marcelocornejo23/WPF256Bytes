@@ -36,6 +36,7 @@ namespace BrlDRO
                             oOrder.FacTypeName = null;
                         }
                         FlagWorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
+                        oWorkOrder.StopFacturas = objReg.StopFacturas;
                         oWorkOrder = new EdlDRO.Ventas.cmWorkOrder();
                         oWorkOrder.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                         oWorkOrder.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);

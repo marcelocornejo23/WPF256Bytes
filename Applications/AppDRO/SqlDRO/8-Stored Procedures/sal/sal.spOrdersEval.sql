@@ -397,6 +397,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Exec [sal].[uspOrdersEvalFacCre] @Keys,@UserLog,@SisCauseID Output
+		If @SisCauseID=0 or @Global=1 Select @SisCauseID=case when StopFacturas=1 then 40 else 0 end
+			From [dbo].[Parameters] Where ParameterID=1
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacAge] @Keys,@ShipDate,@UserLog,@SisCauseID Output
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCar] @Keys,@ShipDate,@UserLog,@SisCauseID Output
 		If @SisCauseID=0 or @Global=1 Exec [sal].[uspOrdersEvalFacCon] @Keys,@UserLog,@SisCauseID Output

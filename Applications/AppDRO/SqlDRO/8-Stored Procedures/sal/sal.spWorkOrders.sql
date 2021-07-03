@@ -171,7 +171,10 @@ As
 			and a.CustomerID=x.CustomerID and c.ProductID=x.ProductID
 		Left Outer Join [sal].[ProductsPricesLis] y On a.PListID=y.PListID
 			and c.ProductID=y.ProductID
+		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 		Where a.UpdUser=''
+			and case when z.StopFacturas=1 
+				and (a.DocTypeID=11 or a.DocTypeID=12) then 0 else 1 end=1
 			and (a.PrepType=2 or a.PreUser<>'')
 			and c.DocID is not null
 GO

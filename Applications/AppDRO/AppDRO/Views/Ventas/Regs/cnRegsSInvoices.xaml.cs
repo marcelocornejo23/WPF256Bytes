@@ -76,6 +76,7 @@ namespace AppDRO
                 BrlERP.brParameters oBiz = new BrlERP.brParameters();
                 _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1FVFC");
                 EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                objReg.StopFacturas = par.StopFacturas;
                 objReg.wsAfipFElect = par.wsAfipFElect;
                 objReg.IvaTasaID = bcApplication.IvaID == 1 ? par.IvaTasaID : 0;
                 _IvaTasas = par.IvaTasas;

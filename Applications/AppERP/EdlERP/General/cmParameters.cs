@@ -39,6 +39,7 @@ namespace EdlERP
 
         public DateTime ValDateMin { get; set; }
         public DateTime ValDateMax { get; set; }
+        public bool StopFacturas { get; set; }
 
         public List<enDocNum> DocNums = new List<enDocNum>();
         public List<enIvaTasa> IvaTasas = new List<enIvaTasa>();

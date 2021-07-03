@@ -590,6 +590,7 @@ namespace EdlDRO.Ventas
         private int _rempto;
         private int _invpto;
         private string _invlet;
+        private bool _stopfacturas;
         #endregion
 
         #region Properties
@@ -660,6 +661,18 @@ namespace EdlDRO.Ventas
             set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
         }
 
+        public bool StopFacturas
+        {
+            get { return _stopfacturas; }
+            set
+            {
+                _stopfacturas = value;
+                RaisePropertyChanged("InvPrn");
+                RaisePropertyChanged("InvOrd");
+                RaisePropertyChanged("InvRem");
+            }
+        }
+
         //11	SIN REMITO, FACTURA X PEDIDO  
         //12	SIN REMITO, FACTURA GLOBAL    
         //13	RTO X PED, FAC GLOBAL DIF     
@@ -708,8 +721,11 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 11 || DocTypeID == 12 || DocTypeID == 14 || DocTypeID == 16 || DocTypeID == 18)
-                    RetVal = true;
+                if (!StopFacturas)
+                {
+                    if (DocTypeID == 11 || DocTypeID == 12 || DocTypeID == 14 || DocTypeID == 16 || DocTypeID == 18)
+                        RetVal = true;
+                }
                 return RetVal;
             }
         }
@@ -718,8 +734,11 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 11)
-                    RetVal = true;
+                if (!StopFacturas)
+                {
+                    if (DocTypeID == 11)
+                        RetVal = true;
+                }
                 return RetVal;
             }
         }
@@ -728,8 +747,11 @@ namespace EdlDRO.Ventas
             get
             {
                 bool RetVal = false;
-                if (DocTypeID == 15 || DocTypeID == 16 || DocTypeID == 17 || DocTypeID == 18)
-                    RetVal = true;
+                if (!StopFacturas)
+                {
+                    if (DocTypeID == 15 || DocTypeID == 16 || DocTypeID == 17 || DocTypeID == 18)
+                        RetVal = true;
+                }
                 return RetVal;
             }
         }
@@ -1811,6 +1833,9 @@ namespace EdlDRO.Ventas
                     OrdID = itep.OrdID,
                     DesTyp = itep.DesTyp,
                     DesID = itep.DesID,
+                    RemPto = item.DocPto,
+                    RemNum = item.DocNum,
+                    RemDate = item.DocDate,
 
                     Item = itep.Item,
                     ProductID = itep.ProductID,
