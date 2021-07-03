@@ -85,6 +85,12 @@ namespace BrlERP.Afip
                         {
                             SrvLog.Response = "OBSERVACIONES: " + Environment.NewLine + Respuesta.Observaciones;
                         }
+                        RetVal = "NO SE PUDO AUTORIZAR ESTE COMPROBANTE";
+                        if(!String.IsNullOrEmpty(SrvLog.Response))
+                        {
+                            RetVal += Environment.NewLine + Environment.NewLine + 
+                                SrvLog.Response.Replace("NO SE PUDO AUTORIZAR ESTE COMPROBANTE", "");
+                        }
                     }
                     Brl256.Srv.brServices oBiz = new Brl256.Srv.brServices();
                     oBiz.UpdServiceLog(Service, SrvLog, UserLog);
