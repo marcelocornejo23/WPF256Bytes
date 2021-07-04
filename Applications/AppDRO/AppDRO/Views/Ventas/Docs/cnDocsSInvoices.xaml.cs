@@ -1,5 +1,8 @@
-﻿using System;
+﻿using CrystalDecisions.CrystalReports.Engine;
+using System;
 using System.Collections.Generic;
+using System.Data;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -158,7 +161,145 @@ namespace AppDRO
         {
             try
             {
-                Wpf256.CustomControls.TaskDialog.Show("NO ESTA IMPLEMENTADA LA IMPRESION");
+                string dsSort = "ComprobanteNumero ASC";
+                Reports.Deudores.dsComFactura.dtProductoDataTable dtProducts = new Reports.Deudores.dsComFactura.dtProductoDataTable();
+                Reports.Deudores.dsComFactura.dtTributosDataTable dtTributos = new Reports.Deudores.dsComFactura.dtTributosDataTable();
+                Reports.Deudores.dsComFactura.dtComprobanteDataTable dtParent = new Reports.Deudores.dsComFactura.dtComprobanteDataTable();
+
+                List<EdlDRO.Ventas.rgDocInvoice> objDocs = new List<EdlDRO.Ventas.rgDocInvoice>();
+                objDocs.Add(objDoc);
+                BrlDRO.Ventas.brDocFactura oBiz = new BrlDRO.Ventas.brDocFactura();
+                List<EdlDRO.Deudores.enDocFactura> Comprobantes = oBiz.GetComprobantes(objDocs);
+
+                #region DataTables
+                foreach (EdlDRO.Deudores.enDocFactura item in Comprobantes)
+                {
+                    System.Drawing.Bitmap qrBitmap = Wpf256.ControlsHelper.GenQRBitmap(item.CAECodigoQR);
+                    MemoryStream stream = new MemoryStream();
+                    qrBitmap.Save(stream, System.Drawing.Imaging.ImageFormat.Bmp);
+                    Byte[] QRCodigo = stream.ToArray();
+
+                    dtParent.AdddtComprobanteRow(
+                        item.DocID,
+                        "",
+                        item.EmpresaRazonSocial,
+                        item.EmpresaNombreFantasia,
+                        item.EmpresaDomicilio,
+                        item.EmpresaLocalidad,
+                        item.EmpresaProvincia,
+                        item.EmpresaCodigoPostal,
+                        item.EmpresaCondicionIva,
+                        item.EmpresaCUIT,
+                        item.EmpresaGLN,
+                        item.EmpresaCondicionIngresosBrutos,
+                        item.EmpresaInscripcionIngresosBrutos,
+                        item.EmpresaFechaInicioActividades,
+                        item.EmpresaLogoCabecera,
+                        item.EmpresaLogoDetalle,
+                        item.ComprobanteConcepto,
+                        item.ComprobanteCopia,
+                        item.ComprobanteLetra,
+                        item.ComprobanteCodigo,
+                        item.Comprobante,
+                        item.ComprobantePuntoVenta,
+                        item.ComprobanteNumero,
+                        item.ComprobanteCodigoBarras,
+                        item.FechaEmision,
+                        item.FechaVencimiento,
+                        item.CondicionVenta,
+                        item.PlazoVencimiento,
+                        item.FormaPago,
+                        item.PlazoValores,
+                        item.FechaPeriodoDesde,
+                        item.FechaPeriodoHasta,
+                        item.ClienteCodigo,
+                        item.ClienteCondicionIva,
+                        item.ClienteCuit,
+                        item.ClienteGln,
+                        item.ClienteRazonSocial,
+                        item.ClienteDomicilio,
+                        item.ClienteLocalidad,
+                        item.ClienteProvincia,
+                        item.ClienteCodigoPostal,
+                        item.ObservacionesCabecera,
+                        item.ObservacionesPie,
+                        item.SubTotalDetalle,
+                        item.DescuentoFinanciero,
+                        item.DescuentoFinancieroImporte,
+                        item.DescuentoFinancieroLeyenda,
+                        item.DescuentoImporte1,
+                        item.DescuentoImporte2,
+                        item.DescuentoGeneral,
+                        item.DescuentoGeneralImporte,
+                        item.SubTotal,
+                        item.IvaTasa1,
+                        item.IvaImporte1,
+                        item.IvaTasa2,
+                        item.IvaImporte2,
+                        item.PercepcionIva,
+                        item.PercepcionIngresosBrutos,
+                        item.PercepcionMunicipal,
+                        item.OtrosTributos,
+                        item.Total,
+                        item.CAE,
+                        item.CAEFechaVencimiento,
+                        item.CAECodificado,
+                        item.CAECodigoBarras,
+                        QRCodigo,
+                        item.DetalleTipo,
+                        item.ObsAdicionales1,
+                        item.ObsAdicionales2,
+                        item.ObsAdicionales3,
+                        item.ObsAdicionales4,
+                        item.ObsAdicionales5,
+                        item.ObsAdicionales6,
+                        item.Anulado,
+                        item.Remito);
+                    foreach (EdlERP.Deudores.enFacturaTributo det in item.Tributos)
+                    {
+                        dtTributos.AdddtTributosRow(
+                            det.DocID,
+                            det.Descripcion,
+                            det.Observaciones,
+                            det.BaseImponible,
+                            det.Alicuota,
+                            det.Importe);
+                    }
+                    foreach (EdlDRO.Deudores.enFacturaDesProd det in item.Productos)
+                    {
+                        dtProducts.AdddtProductoRow(
+                            det.DocID,
+                            det.DisID,
+                            det.RemDate,
+                            det.RemPto,
+                            det.RemNum,
+                            det.Item,
+                            det.ProductID,
+                            det.Producto,
+                            det.Laboratorio,
+                            det.Obs,
+                            det.Lote,
+                            det.Vto,
+                            det.PrecioBase,
+                            det.Dto1,
+                            det.Dto2,
+                            det.PrecioUnitario,
+                            det.Cantidad,
+                            det.Total);
+                    }
+                }
+                #endregion
+
+                DataSet dsSource = new DataSet();
+                dsSource.Tables.Add(dtParent);
+                dsSource.Tables.Add(dtTributos);
+                dsSource.Tables.Add(dtProducts);
+
+                string Reporte = System.Configuration.ConfigurationManager.AppSettings["ReporteFactura"];
+                Type type = Type.GetType(Reporte);
+                ReportClass Report = (ReportClass)Activator.CreateInstance(type, true);
+                FormRep.BuildReport(Report, objDoc.DocNum, dsSource,
+                    dsSort, objDoc.PrnDocCopie, true);
             }
             catch (Exception exCmd)
             {

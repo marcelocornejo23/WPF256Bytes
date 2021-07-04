@@ -17,9 +17,9 @@ namespace EdlDRO.Compras
         private string _destyp;
         private int _desid;
         private int _quantity;
-        private int _disdocpto;
-        private int _disdocnum;
-        private DateTime _disdocdate;
+        private int _rempto;
+        private int _remnum;
+        private DateTime _remdate;
         #endregion
 
         #region Properties
@@ -81,41 +81,41 @@ namespace EdlDRO.Compras
             }
         }
 
-        public int DisDocPto
+        public int RemPto
         {
-            get { return _disdocpto; }
+            get { return _rempto; }
             set
             {
-                _disdocpto = value;
-                RaisePropertyChanged("DisDocPto");
-                RaisePropertyChanged("DisDocDesc");
+                _rempto = value;
+                RaisePropertyChanged("RemPto");
+                RaisePropertyChanged("RemDesc");
             }
         }
-        public int DisDocNum
+        public int RemNum
         {
-            get { return _disdocnum; }
+            get { return _remnum; }
             set
             {
-                _disdocnum = value;
-                RaisePropertyChanged("DisDocNum");
-                RaisePropertyChanged("DisDocDesc");
+                _remnum = value;
+                RaisePropertyChanged("RemNum");
+                RaisePropertyChanged("RemDesc");
             }
         }
-        public DateTime DisDocDate
+        public DateTime RemDate
         {
-            get { return _disdocdate; }
+            get { return _remdate; }
             set
             {
-                _disdocdate = value;
-                RaisePropertyChanged("DisDocDate");
-                RaisePropertyChanged("DisDocDesc");
+                _remdate = value;
+                RaisePropertyChanged("RemDate");
+                RaisePropertyChanged("RemDesc");
             }
         }
-        public string DisDocDesc
+        public string RemDesc
         {
             get
             {
-                string RetVal = DisDocNum == 0 ? "" : "RVX" + Edl256.Helper.StrZero(DisDocPto, 5) + Edl256.Helper.StrZero(DisDocNum, 8) + Edl256.Helper.DateToDDMMYY(DisDocDate);
+                string RetVal = RemNum == 0 ? "" : "RVX" + Edl256.Helper.StrZero(RemPto, 5) + Edl256.Helper.StrZero(RemNum, 8) + Edl256.Helper.DateToDDMMYY(RemDate);
                 return RetVal;
             }
         }
@@ -133,10 +133,6 @@ namespace EdlDRO.Compras
             }
         }
         #endregion
-
-        public DateTime RemDate;
-        public int RemPto;
-        public int RemNum;
     }
     #endregion
 
@@ -454,9 +450,9 @@ namespace EdlDRO.Compras
                             CTypeID = y.First().CTypeID,
                             Certificate = y.First().Certificate,
                             Note = y.First().Note,
-                            DisDocDate = y.First().DisDocDate,
-                            DisDocPto = y.First().DisDocPto,
-                            DisDocNum = y.First().DisDocNum,
+                            RemDate = y.First().RemDate,
+                            RemPto = y.First().RemPto,
+                            RemNum = y.First().RemNum,
                             Quantity = y.Sum(z => z.Quantity)
                         }).ToList());
                 if (Detail.Count > 0 && Detail[0].Item == 0)
@@ -487,9 +483,9 @@ namespace EdlDRO.Compras
                             CTypeID = y.First().CTypeID,
                             Certificate = y.First().Certificate,
                             Note = y.First().Note,
-                            DisDocDate = y.First().DisDocDate,
-                            DisDocPto = y.First().DisDocPto,
-                            DisDocNum = y.First().DisDocNum,
+                            RemDate = y.First().RemDate,
+                            RemPto = y.First().RemPto,
+                            RemNum = y.First().RemNum,
                             Batch = y.First().Batch,
                             VtoDate = y.First().VtoDate,
                             Quantity = y.Sum(z => z.Quantity)

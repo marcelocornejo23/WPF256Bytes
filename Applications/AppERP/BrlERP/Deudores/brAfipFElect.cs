@@ -306,7 +306,7 @@ namespace BrlERP.Afip
                     wsRetVal.CAE = oCAE.CAE;
                     wsRetVal.CAEVto = oCAE.CAEVto;
                     wsRetVal.CbteNro = oCAE.CbteNro;
-                    wsRetVal.CbteTipo = Invoice.CbteTipo;
+                    wsRetVal.CbteTipo = Facturas.Cab.CbteTipo;
                     RetVal.PtoVta = oCAE.PtoVta;
                     AfipAutorizado = true;
                 }

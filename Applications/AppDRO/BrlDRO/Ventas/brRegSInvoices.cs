@@ -13,6 +13,7 @@ namespace BrlDRO
         #region GetWorkOrders
         public void GetWorkOrders(EdlDRO.Ventas.cmRegWorkOrder objReg, string UserLog)
         {
+            bool StopFacturas = objReg.StopFacturas;
             DalDRO.daRegSInvoices oDal = new DalDRO.daRegSInvoices();
             try
             {
@@ -36,8 +37,8 @@ namespace BrlDRO
                             oOrder.FacTypeName = null;
                         }
                         FlagWorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
-                        oWorkOrder.StopFacturas = objReg.StopFacturas;
                         oWorkOrder = new EdlDRO.Ventas.cmWorkOrder();
+                        oWorkOrder.StopFacturas = StopFacturas;
                         oWorkOrder.WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
                         oWorkOrder.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                         oWorkOrder.InvTypeName = dr["InvTypeName"].ToString().Trim();
@@ -193,6 +194,7 @@ namespace BrlDRO
                 objReg.WorkOrders.AddRange(oEntities.OrderBy(x => x.WorkID == WorkID ? 0 : 1).ThenBy(x => x.WorkID).ToList());
                 if (oEntities.Count > 0)
                 {
+                    objReg.StopFacturas = StopFacturas;
                     objReg.WorkID = objReg.WorkOrders[0].WorkID;
                     objReg.InvTypeID = objReg.WorkOrders[0].InvTypeID;
                     objReg.FacTypeID = objReg.WorkOrders[0].FacTypeID;

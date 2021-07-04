@@ -620,14 +620,13 @@ namespace AppERP
                 try
                 {
                     if (objDoc.AsocDocNum == 0) objDoc.ResetAsocDoc();
-                    BrlERP.Afip.brFacElect oBrl = new BrlERP.Afip.brFacElect();
-                    objDoc.CbteTipo = oBrl.GetCbteTipo(objDoc.FCE == null ? false : (bool)objDoc.FCE, objDoc.DocLet, objDoc.Doc);
                     if (String.IsNullOrEmpty(objDoc.Cai))
                     {
+                        BrlERP.Afip.brFacElect oBrl = new BrlERP.Afip.brFacElect();
                         RetVal = oBrl.Autorizar(objDoc, _wsAfipParams, Wpf256.bcApplication.Service,
                             Wpf256.bcApplication.AfipTesting, Wpf256.bcApplication._UserLog);
+                        oBrl = null;
                     }
-                    oBrl = null;
                 }
                 catch (Exception ex)
                 {

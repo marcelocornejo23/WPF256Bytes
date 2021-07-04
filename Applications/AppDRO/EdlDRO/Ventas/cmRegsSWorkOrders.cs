@@ -1650,6 +1650,7 @@ namespace EdlDRO.Ventas
                 Invoice.Note = item.Note;
                 Invoice.NoteHeader = item.NoteHeader;
                 Invoice.NoteFooter = item.NoteFooter;
+                Invoice.DocSource = "PVX" + Edl256.Helper.StrZero(item.DocID, 8);
             }
             else
             {
@@ -1657,6 +1658,7 @@ namespace EdlDRO.Ventas
                 Invoice.Note = "";
                 Invoice.NoteHeader = "";
                 Invoice.NoteFooter = "";
+                Invoice.DocSource = "";
             }
         }
         private void GetInvOrderDetail(rgDocInvoice Invoice, cmDocOrder item, int DocID)
@@ -1751,6 +1753,7 @@ namespace EdlDRO.Ventas
                 Invoice.Note = item.Note;
                 Invoice.NoteHeader = item.NoteHeader;
                 Invoice.NoteFooter = item.NoteFooter;
+                Invoice.DocSource = "RVX" + Edl256.Helper.StrZero(item.DocPto, 5) + Edl256.Helper.StrZero(item.DocNum, 8);
             }
             else
             {
@@ -1758,6 +1761,7 @@ namespace EdlDRO.Ventas
                 Invoice.Note = "";
                 Invoice.NoteHeader = "";
                 Invoice.NoteFooter = "";
+                Invoice.DocSource = "";
             }
         }
 

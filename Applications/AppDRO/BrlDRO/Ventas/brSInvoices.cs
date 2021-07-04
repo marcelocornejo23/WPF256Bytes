@@ -30,6 +30,7 @@ namespace BrlDRO.Ventas
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.CbteTipo = Bdl256.fnHelper.ConvertToInt32(dr["CbteTipo"]);
                     oEntity.FCE = Bdl256.fnHelper.ConvertToBoolean(dr["FCE"]);
                     oEntity.Trans = Bdl256.fnHelper.ConvertToInt32(dr["Trans"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
@@ -188,9 +189,9 @@ namespace BrlDRO.Ventas
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
 
-                    oEntity.DisDocPto = Bdl256.fnHelper.ConvertToInt32(dr["DisDocPto"]);
-                    oEntity.DisDocNum = Bdl256.fnHelper.ConvertToInt32(dr["DisDocNum"]);
-                    oEntity.DisDocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DisDocDate"]);
+                    oEntity.RemPto = Bdl256.fnHelper.ConvertToInt32(dr["DisDocPto"]);
+                    oEntity.RemNum = Bdl256.fnHelper.ConvertToInt32(dr["DisDocNum"]);
+                    oEntity.RemDate = Bdl256.fnHelper.ConvertToDateTime(dr["DisDocDate"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item));
