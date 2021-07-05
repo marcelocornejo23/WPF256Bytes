@@ -37,6 +37,7 @@
         BasedOn="{StaticResource LbhComboBoxStyle}">
         <Setter Property="Key" Value="Temas:"/>
         <Setter Property="lblWidth" Value="40"/>
+        <Setter Property="cboMaxItemsCollection" Value="100"/>
     </Style>
 
     <Style x:Key="wpfScreenResolutionsStyle" TargetType="{x:Type cc:ccLblComboBox}" 

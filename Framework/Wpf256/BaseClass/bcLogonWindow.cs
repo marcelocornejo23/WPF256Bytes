@@ -89,7 +89,7 @@ namespace Wpf256
         {
             string themeXamlFileName = System.Configuration.ConfigurationManager.AppSettings["apptheme"];
             ResourceDictionary skin = new ResourceDictionary();
-            skin.Source = new Uri(@"/Wpf256;component/Themes/Skins/" + themeXamlFileName + ".xaml", UriKind.Relative);
+            skin.Source = new Uri(@"/Wpf256;component/Themes/Skins/Skin" + themeXamlFileName + ".xaml", UriKind.Relative);
             Application.Current.Resources.MergedDictionaries[0] = skin;
             bcApplication._Theme = themeXamlFileName;
             ResourceDictionary them = new ResourceDictionary();

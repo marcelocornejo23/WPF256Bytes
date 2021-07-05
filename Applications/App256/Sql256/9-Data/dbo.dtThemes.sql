@@ -4,93 +4,93 @@ IF @@ROWCOUNT>0
 GO
 
 Insert Into dbo.Themes 
-	(name,skin) values ('Logo 256Bytes','SkinLogo256Bytes')
+	(name,skin) values ('Logo 256Bytes',Logo256Bytes')
 GO
 
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Azul','SkinBaseBlue')
+	(name,skin) values ('Base Azul',BaseBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Oro','SkinBaseGold')
+	(name,skin) values ('Base Oro',BaseGold')
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Gris','SkinBaseGray')
+	(name,skin) values ('Base Gris',BaseGray')
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Verde','SkinBaseGreen')
+	(name,skin) values ('Base Verde',BaseGreen')
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Granate','SkinBaseMaroon')
+	(name,skin) values ('Base Granate',BaseMaroon')
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Naranja','SkinBaseOrange')
+	(name,skin) values ('Base Naranja',BaseOrange')
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Rojo','SkinBaseRed')	
+	(name,skin) values ('Base Rojo',BaseRed')	
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Cielo','SkinBaseSkyBlue')
+	(name,skin) values ('Base Cielo',BaseSkyBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Base Violeta','SkinBaseViolet')
+	(name,skin) values ('Base Violeta',BaseViolet')
 GO
 
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Azul','SkinBlackBlue')
+	(name,skin) values ('Negro Azul',BlackBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Oro','SkinBlackGold')
+	(name,skin) values ('Negro Oro',BlackGold')
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Verde','SkinBlackGreen')
+	(name,skin) values ('Negro Verde',BlackGreen')
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Granate','SkinBlackMaroon')
+	(name,skin) values ('Negro Granate',BlackMaroon')
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Naranja','SkinBlackOrange')
+	(name,skin) values ('Negro Naranja',BlackOrange')
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Rojo','SkinBlackRed')	
+	(name,skin) values ('Negro Rojo',BlackRed')	
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Cielo','SkinBlackSkyBlue')
+	(name,skin) values ('Negro Cielo',BlackSkyBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Negro Violeta','SkinBlackViolet')
+	(name,skin) values ('Negro Violeta',BlackViolet')
 GO
 
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Azul','SkinGrayBlue')
+	(name,skin) values ('Gris Azul',GrayBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Oro','SkinGrayGold')
+	(name,skin) values ('Gris Oro',GrayGold')
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Verde','SkinGrayGreen')
+	(name,skin) values ('Gris Verde',GrayGreen')
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Granate','SkinGrayMaroon')
+	(name,skin) values ('Gris Granate',GrayMaroon')
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Naranja','SkinGrayOrange')
+	(name,skin) values ('Gris Naranja',GrayOrange')
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Rojo','SkinGrayRed')	
+	(name,skin) values ('Gris Rojo',GrayRed')	
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Cielo','SkinGraySkyBlue')
+	(name,skin) values ('Gris Cielo',GraySkyBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Gris Violeta','SkinGrayViolet')
+	(name,skin) values ('Gris Violeta',GrayViolet')
 GO
 
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Azul','SkinWhiteBlue')
+	(name,skin) values ('Blanco Azul',WhiteBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Oro','SkinWhiteGold')
+	(name,skin) values ('Blanco Oro',WhiteGold')
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Verde','SkinWhiteGreen')
+	(name,skin) values ('Blanco Verde',WhiteGreen')
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Granate','SkinWhiteMaroon')
+	(name,skin) values ('Blanco Granate',WhiteMaroon')
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Naranja','SkinWhiteOrange')
+	(name,skin) values ('Blanco Naranja',WhiteOrange')
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Rojo','SkinWhiteRed')	
+	(name,skin) values ('Blanco Rojo',WhiteRed')	
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Cielo','SkinWhiteSkyBlue')
+	(name,skin) values ('Blanco Cielo',WhiteSkyBlue')
 Insert Into dbo.Themes 
-	(name,skin) values ('Blanco Violeta','SkinWhiteViolet')
+	(name,skin) values ('Blanco Violeta',WhiteViolet')
 GO
 
 Insert Into dbo.Themes 
-	(name,skin) values ('Bandera Argentina','SkinFlagArgentina')
+	(name,skin) values ('Bandera Argentina',FlagArgentina')
 Insert Into dbo.Themes 
-	(name,skin) values ('Bandera Francia','SkinFlagFrance')
+	(name,skin) values ('Bandera Francia',FlagFrance')
 Insert Into dbo.Themes 
-	(name,skin) values ('Bandera Mexico','SkinFlagMexico')	
+	(name,skin) values ('Bandera Mexico',FlagMexico')	
 GO
 
 Insert Into dbo.Themes 
-	(name,skin) values ('Logo Bosch','SkinLogoBosch')
+	(name,skin) values ('Logo Bosch',LogoBosch')
 GO
 
 Select * From dbo.Themes
