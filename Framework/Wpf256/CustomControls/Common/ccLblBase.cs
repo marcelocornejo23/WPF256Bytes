@@ -281,6 +281,13 @@ namespace Wpf256.CustomControls
             get { return (Int32)base.GetValue(txtMaxLengthProperty); }
             set { SetValue(txtMaxLengthProperty, value); }
         }
+        public static DependencyProperty txtMaxHeightProperty =
+            DependencyProperty.Register("txtMaxHeight", typeof(Int32), typeof(ccLblBase));
+        public Int32 txtMaxHeight
+        {
+            get { return (Int32)base.GetValue(txtMaxHeightProperty); }
+            set { SetValue(txtMaxHeightProperty, value); }
+        }
         public static DependencyProperty txtDataTypeProperty =
             DependencyProperty.Register("txtDataType", typeof(Wpf256.CustomControls.TextDataType), typeof(ccLblBase), new UIPropertyMetadata(Wpf256.CustomControls.TextDataType.Character));
         public Wpf256.CustomControls.TextDataType txtDataType

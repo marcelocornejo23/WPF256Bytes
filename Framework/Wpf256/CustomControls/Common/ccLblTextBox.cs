@@ -87,6 +87,8 @@ namespace Wpf256.CustomControls
                 val.CharacterCasing = txtCharacterCasing;
                 if (txtMaxLength != 0)
                     val.MaxLength = txtMaxLength;
+                if (txtMaxHeight != 0)
+                    val.MaxHeight = txtMaxHeight;
                 val.TextChanged += val_TextChanged;
                 val.OriginalWidth = val.Width;
                 val.OriginalFont = val.FontSize;
