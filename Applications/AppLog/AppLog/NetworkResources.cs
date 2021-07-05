@@ -18,11 +18,11 @@ namespace AppLog
     {
         public static void GetResources(Wpf256.bcLogonWindow MainWindow)
         {
-            enResources oDat= (enResources)MainWindow.DataContext;
+            enResources oDat = (enResources)MainWindow.DataContext;
             Wpf256.CustomControls.ccProgressBar pgb = (Wpf256.CustomControls.ccProgressBar)MainWindow.FindName("pgbProcess");
             Wpf256.CustomControls.ccLblTextBox LogicalDisks = (Wpf256.CustomControls.ccLblTextBox)MainWindow.FindName("LogicalDisks");
             Wpf256.CustomControls.ccLblTextBox Printers = (Wpf256.CustomControls.ccLblTextBox)MainWindow.FindName("Printers");
-            Button btnContinue=(Button)MainWindow.FindName("btnContinue");
+            Button btnContinue = (Button)MainWindow.FindName("btnContinue");
 
             bool IsReSizeDisks = false;
             bool IsReSizePrinters = false;
@@ -116,7 +116,7 @@ namespace AppLog
                     throw ex;
                 }
                 #endregion
-                IsReSizeDisks = ReSizeWindow(MainWindow, 
+                IsReSizeDisks = ReSizeWindow(MainWindow,
                     CountLogicalDisks, CountPrinters,
                     LogicalDisks, null);
                 pgb.Update(40);
@@ -164,10 +164,10 @@ namespace AppLog
             }
             catch (Exception ex)
             {
-                if(!IsReSizeDisks || !IsReSizePrinters)
+                if (!IsReSizeDisks || !IsReSizePrinters)
                     ReSizeWindow(MainWindow,
-                        !IsReSizeDisks?CountLogicalDisks:0, CountPrinters,
-                        !IsReSizeDisks ? LogicalDisks:null, Printers);
+                        !IsReSizeDisks ? CountLogicalDisks : 0, CountPrinters,
+                        !IsReSizeDisks ? LogicalDisks : null, Printers);
                 Wpf256.CustomControls.TaskDialog.ShowException(ex);
             }
             finally
@@ -178,8 +178,8 @@ namespace AppLog
         }
 
         #region ReSizeWindow
-        private static bool ReSizeWindow(Wpf256.bcLogonWindow MainWindow, 
-            int CountLogicalDisks, int CountPrinters, 
+        private static bool ReSizeWindow(Wpf256.bcLogonWindow MainWindow,
+            int CountLogicalDisks, int CountPrinters,
             Wpf256.CustomControls.ccLblTextBox LogicalDisks,
             Wpf256.CustomControls.ccLblTextBox Printers)
         {
@@ -194,7 +194,8 @@ namespace AppLog
             {
                 Printers.txtHeight = Printers.txtHeight + (CountPrinters * RowHeight);
                 Printers.OnApplyTemplate();
-                Printers.Height = Printers.txtHeight + 20;
+                if (Printers.txtHeight + 20 < Printers.txtMaxHeight)
+                    Printers.Height = Printers.txtHeight + 20;
             }
             MainWindow.Height = MainWindow.Height + (CountLogicalDisks * RowHeight) + (CountPrinters * RowHeight);
             return true;
@@ -311,7 +312,7 @@ namespace AppLog
                             {
                                 oColPrinters.Add(new enPrinter()
                                 {
-                                    Name=uPrinters,
+                                    Name = uPrinters,
                                     Printer = uPrinters
                                 });
                             }
@@ -323,7 +324,7 @@ namespace AppLog
                                 IsLocalPrinterDefault = true;
                                 oColPrinters.Add(new enPrinter()
                                 {
-                                    Name=uPrinters,
+                                    Name = uPrinters,
                                     Printer = uPrinters,
                                     IsDefaultPrinter = IsLocalPrinterDefault
                                 });

@@ -49,7 +49,7 @@
             valBinding="true" Key="Windows Printers:" 
             IsEnabled="False" txtFontWeight="Bold" 
             valWidth="310" txtHeight="40" 
-            cntMargin="20,0,0,0" txtMaxHeight="200"
+            cntMargin="20,0,0,0" txtMaxHeight="300"
             Style="{DynamicResource genNoteHStyle}"/>
         <cc:ccProgressBar Grid.Row="8" x:Name="pgbProcess" 
             Width="310" Margin="15,10,10,10" 

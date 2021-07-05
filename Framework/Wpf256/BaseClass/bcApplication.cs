@@ -168,7 +168,8 @@ namespace Wpf256
                     DebugTesting = true;
                     AppTesting = true;
                 }
-                if (System.Configuration.ConfigurationManager.AppSettings["SQLconstring"].Contains("Database=256ERP"))
+                string SQLconstring = System.Configuration.ConfigurationManager.AppSettings["SQLconstring"];
+                if (!String.IsNullOrEmpty(SQLconstring) &&  SQLconstring.Contains("Database=256ERP"))
                     AfipTesting = false;
                 else
                     AfipTesting = AppTesting;
