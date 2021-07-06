@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>413</ApplicationRevision>
+    <ApplicationRevision>414</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -161,6 +161,7 @@
     <Compile Include="CustomControls\Trazabilidad\cboEventGroups.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboTransTypes.cs" />
     <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
+    <Compile Include="CustomControls\Ventas\cboSDevDocs.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSOrdersSisCauses.cs" />
     <Compile Include="CustomControls\Ventas\cboSTemplates.cs" />

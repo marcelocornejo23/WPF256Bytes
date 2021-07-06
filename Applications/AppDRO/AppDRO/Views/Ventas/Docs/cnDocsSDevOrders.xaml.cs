@@ -54,6 +54,13 @@ namespace AppDRO
         }
         #endregion
 
+        #region AgentID
+        private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true, true);
+        }
+        #endregion
+
         #region ItemDetail
         public override void ItemDetailShow()
         {
