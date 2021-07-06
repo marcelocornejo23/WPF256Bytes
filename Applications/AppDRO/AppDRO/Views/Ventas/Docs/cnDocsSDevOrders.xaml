@@ -11,7 +11,7 @@
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc" 
              cntAllowBtnState="True" cntAllowBtnReport="True"
-             cntAllowBtnAudit="True"
+             cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -54,7 +54,7 @@
                 </Grid.RowDefinitions>
                 <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,5"   
                     IsEntity="True" Height="75"              
-                    BarTitle="    C L I E N T E"   
+                    BarTitle="    C L I E N T E"  
                     CntMain="AppERP.cnEntCustomerDoc,AppERP"     
                     CntChild="AppERP.cnEntCustomerDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
@@ -94,7 +94,7 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboEventTypes Grid.Row="3" x:Name="EventTypeID" 
                     Key="Evento:" cntMargin="0,0,0,0"
-                    valBinding="true" 
+                    valBinding="true" cntIsReadOnly="True"
                     valWidth="420" cntIsRequired="true"
                     lblWidth="40" cboParameter="PD"   
                     Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -117,7 +117,6 @@
                     Key="Fecha:" lblWidth="55" cntMargin="0,0,0,0"
                     cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
-                    cntIsEnabled="False"
                     Style="{DynamicResource wpfDateStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" 
@@ -125,12 +124,12 @@
                     cntMargin="240,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>                
                 <dro:ccCboSAgentCust Grid.Row="1" x:Name="AgentID" 
-                    cntTabOrder="4"  valBinding="true" 
+                    cntTabOrder="4"  valBinding="true" cntIsReadOnly="True"
                     cntIsRequired="true" cntMargin="0,0,0,0" 
                     RaiseValueChanged="AgentID_RaiseValueChanged"
                     Style="{DynamicResource snvAgentStyle}"/>
                 <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
-                    Key="Transporte:" lblWidth="55"
+                    Key="Transporte:" lblWidth="55" cntIsReadOnly="True"
                     valBinding="true" cntMargin="0,5,0,0" 
                     valWidth="295" cntIsRequired="true"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -150,7 +149,7 @@
                             cntMargin="0,0,0,0" 
                             Style="{DynamicResource genPriorityStyle}"/>
                         <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
-                            Key="Stock:" lblWidth="55" cntIsEnabled="False"
+                            Key="Stock:" lblWidth="55" cntIsReadOnly="True"
                             valBinding="true" cntMargin="0,0,10,0"
                             valWidth="100" cntIsRequired="true"
                             Style="{DynamicResource LbvComboBoxStyle}"/>
