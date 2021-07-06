@@ -192,10 +192,11 @@ namespace AppLog
             }
             if (Printers != null)
             {
+                if (Printers.txtMaxHeight / 20 < CountPrinters)
+                    CountPrinters = Printers.txtMaxHeight / 20;
                 Printers.txtHeight = Printers.txtHeight + (CountPrinters * RowHeight);
                 Printers.OnApplyTemplate();
-                if (Printers.txtHeight + 20 < Printers.txtMaxHeight)
-                    Printers.Height = Printers.txtHeight + 20;
+                Printers.Height = Printers.txtHeight + 20;
             }
             MainWindow.Height = MainWindow.Height + (CountLogicalDisks * RowHeight) + (CountPrinters * RowHeight);
             return true;
