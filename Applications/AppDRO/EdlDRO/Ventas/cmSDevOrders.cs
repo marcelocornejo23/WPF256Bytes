@@ -20,9 +20,13 @@ namespace EdlDRO.Ventas
     #region cmDevOrder
     public class cmDevOrder : EdlDRO.cmDocsStock
     {
+        public override void Init()
+        {
+            DocTyp = "PD";
+        }
+
         #region Properties
         private int _eventtypeid;
-        public string Doc = "PV";
         private int _custinvid;
         private int _custpayid;
         private int _agentid;
