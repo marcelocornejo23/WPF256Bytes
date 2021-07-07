@@ -48,6 +48,7 @@ namespace AppDRO
                     Edl256.edComboBox oEntity2 = new Edl256.edComboBox();
                     oEntity2.IdStr = "FC";
                     oEntity2.Name = " F A C T U R A";
+                    val._oItems.Add(oEntity2);
                     Edl256.edComboBox oEntity3 = new Edl256.edComboBox();
                     oEntity3.IdStr = "AN";
                     oEntity3.Name = " AJUSTE NEGATIVO";

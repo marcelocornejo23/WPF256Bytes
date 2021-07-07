@@ -26,26 +26,14 @@ namespace EdlDRO.Ventas
         }
 
         #region Properties
-        private int _eventtypeid;
-        private int _custinvid;
-        private int _custpayid;
+        private int _customerid;
         private int _agentid;
-        private int _priority;
-        private string _purchaseorder;
-        private int _templateid;
-        private int _coldtype;
         private int _carrierid;
-        private bool _fixcarrier;
-        private bool _fragile;
-        private bool _signdispatchnotes;
-        private bool _deliverypayment;
-        private bool _notdispatch;
-        private bool _largevolumes;
-        private int _preptype;
-        private bool _prepman;
-        private bool _pordman;
-        private int _resnum;
-        private int _workid;
+        private int _priority;
+        private int _dordtypeid;
+        private int _doccauseid;
+        private int _eventtypeid;
+        private bool _docserial;
         private string _filename;
 
         public int EventTypeID
@@ -53,100 +41,41 @@ namespace EdlDRO.Ventas
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
-        public int CustInvID
+        public int CustomerID
         {
-            get { return _custinvid; }
-            set { _custinvid = value; RaisePropertyChanged("CustInvID"); }
-        }
-        public int CustPayID
-        {
-            get { return _custpayid; }
-            set { _custpayid = value; RaisePropertyChanged("CustPayID"); }
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
         }
         public int AgentID
         {
             get { return _agentid; }
             set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
-        public int Priority
-        {
-            get { return _priority; }
-            set { _priority = value; RaisePropertyChanged("Priority"); }
-        }
-        public string PurchaseOrder
-        {
-            get { return _purchaseorder; }
-            set { _purchaseorder = value; RaisePropertyChanged("PurchaseOrder"); }
-        }
-        public int TemplateID
-        {
-            get { return _templateid; }
-            set { _templateid = value; RaisePropertyChanged("TemplateID"); }
-        }
-        public int ColdType
-        {
-            get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
         public int CarrierID
         {
             get { return _carrierid; }
             set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
         }
-        public bool FixCarrier
+        public int Priority
         {
-            get { return _fixcarrier; }
-            set { _fixcarrier = value; RaisePropertyChanged("FixCarrier"); }
+            get { return _priority; }
+            set { _priority = value; RaisePropertyChanged("Priority"); }
         }
-        public bool SignDispatchNotes
+        public int DOrdTypeID
         {
-            get { return _signdispatchnotes; }
-            set { _signdispatchnotes = value; RaisePropertyChanged("SignDispatchNotes"); }
+            get { return _dordtypeid; }
+            set { _dordtypeid = value; RaisePropertyChanged("DOrdTypeID"); }
         }
-        public bool DeliveryPayment
+        public int DocCauseID
         {
-            get { return _deliverypayment; }
-            set { _deliverypayment = value; RaisePropertyChanged("DeliveryPayment"); }
+            get { return _doccauseid; }
+            set { _doccauseid = value; RaisePropertyChanged("DocCauseID"); }
         }
-        public bool NotDispatch
+
+        public bool DocSerial
         {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
-        public bool LargeVolumes
-        {
-            get { return _largevolumes; }
-            set { _largevolumes = value; RaisePropertyChanged("LargeVolumes"); }
-        }
-        public bool Fragile
-        {
-            get { return _fragile; }
-            set { _fragile = value; RaisePropertyChanged("Fragile"); }
-        }
-        public int PrepType
-        {
-            get { return _preptype; }
-            set { _preptype = value; RaisePropertyChanged("PrepType"); }
-        }
-        public bool PrepMan
-        {
-            get { return _prepman; }
-            set { _prepman = value; RaisePropertyChanged("PrepMan"); }
-        }
-        public bool POrdMan
-        {
-            get { return _pordman; }
-            set { _pordman = value; RaisePropertyChanged("POrdMan"); }
-        }
-        public int ResNum
-        {
-            get { return _resnum; }
-            set { _resnum = value; RaisePropertyChanged("ResNum"); }
-        }
-        public int WorkID
-        {
-            get { return _workid; }
-            set { _workid = value; RaisePropertyChanged("WorkID"); }
+            get { return _docserial; }
+            set { _docserial = value; RaisePropertyChanged("DocSerial"); }
         }
         public string FileName
         {
@@ -222,17 +151,43 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgDevOrderDetail
-    public class dgDevOrderDetail : EdlDRO.dgProdStoDetail
+    public class dgDevOrderDetail : EdlDRO.dgProdSerDetail
     {
+        private int _qtydoc;
+        private int _qtydev;
         private int _qtyord;
-        private int _qtyres;
-        private int _qtypro;
-        private int _qtyinv;
-        private bool _fixprice;
-        private decimal _averagecost;
-        private decimal _lastcost;
+        private int _qtying;
 
         #region Properties
+        public int QtyDoc
+        {
+            get { return _qtydoc; }
+            set
+            {
+                _qtydoc = value;
+                RaisePropertyChanged("QtyDoc");
+                RaisePropertyChanged("QtyDis");
+            }
+        }
+        public int QtyDev
+        {
+            get { return _qtydev; }
+            set
+            {
+                _qtydev = value;
+                RaisePropertyChanged("QtyDev");
+                RaisePropertyChanged("QtyDis");
+            }
+        }
+
+        public int QtyDis
+        {
+            get
+            {
+                int RetVal = QtyDoc - QtyDev;
+                return RetVal;
+            }
+        }
         public int QtyOrd
         {
             get { return _qtyord; }
@@ -242,79 +197,25 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("QtyOrd");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
-                RaisePropertyChanged("TotOrd");
             }
         }
-        public int QtyRes
+        public int QtyIng
         {
-            get { return _qtyres; }
+            get { return _qtying; }
             set
             {
-                _qtyres = value;
-                RaisePropertyChanged("QtyRes");
+                _qtying = value;
+                RaisePropertyChanged("QtyIng");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
-            }
-        }
-        public int QtyPro
-        {
-            get { return _qtypro; }
-            set { _qtypro = value; RaisePropertyChanged("QtyPro"); }
-        }
-        public int QtyInv
-        {
-            get { return _qtyinv; }
-            set
-            {
-                _qtyinv = value;
-                RaisePropertyChanged("QtyInv");
-                RaisePropertyChanged("QtyFal");
-                RaisePropertyChanged("Flag");
-                RaisePropertyChanged("TotInv");
             }
         }
 
-        public bool FixPrice
-        {
-            get { return _fixprice; }
-            set { _fixprice = value; RaisePropertyChanged("FixPrice"); }
-        }
-        public decimal AverageCost
-        {
-            get { return _averagecost; }
-            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
-        }
-        public decimal LastCost
-        {
-            get { return _lastcost; }
-            set { _lastcost = value; RaisePropertyChanged("LastCost"); }
-        }
-        //public override void UpdTotPrice()
-        //{
-        //    RaisePropertyChanged("TotOrd");
-        //    RaisePropertyChanged("TotInv");
-        //}
-        //public decimal TotOrd
-        //{
-        //    get
-        //    {
-        //        decimal RetVal = Math.Round(UnitPrice * QtyOrd, DecPrice);
-        //        return RetVal;
-        //    }
-        //}
-        //public decimal TotInv
-        //{
-        //    get
-        //    {
-        //        decimal RetVal = Math.Round(UnitPrice * QtyInv, DecPrice);
-        //        return RetVal;
-        //    }
-        //}
         public int QtyFal
         {
             get
             {
-                int RetVal = QtyOrd - QtyInv - QtyRes;
+                int RetVal = QtyOrd - QtyIng;
                 return RetVal;
             }
         }
@@ -323,9 +224,9 @@ namespace EdlDRO.Ventas
             get
             {
                 string retval = "";
-                if (DocID > 0 & ProductID != 0 & QtyOrd - QtyInv > QtyRes)
+                if (DocID > 0 & ProductID != 0 & QtyOrd > 0)
                 {
-                    if (QtyRes > 0) retval = "yellow"; else retval = "red";
+                    if (QtyIng > 0) retval = "yellow"; else retval = "red";
                 }
                 return retval;
             }
@@ -338,22 +239,10 @@ namespace EdlDRO.Ventas
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "DrugID":
-                    if (DrugID == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE SELECCIONAR LA DROGA";
+                case "QtyOrd":
+                    if (QtyOrd > QtyDis)
+                        ErrorMsg = "NO SE PUEDE SUPERAR LA CANTIDAD DISPONIBLE";
                     break;
-                //case "MUnitID":
-                //    if (MUnitID == 0 & QtyOrd > 0)
-                //        ErrorMsg = "DEBE ESPECIFICAR LA UNIDAD DE MEDIDA";
-                //    break;
-                //case "DosageID":
-                //    if (DosageID == 0 & QtyOrd > 0)
-                //        ErrorMsg = "DEBE SELECCIONAR LA FORMA FARAMCEUTICA";
-                //    break;
-                    //case "QtyOrd":
-                    //    if (QtyOrd <= 0)
-                    //        ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
-                    //    break;
             }
             return ErrorMsg;
         }
@@ -364,7 +253,8 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return ProductID.ToString();
+                return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                    BatchID.ToString() + "*" + SerialID.ToString();
             }
         }
         #endregion
@@ -377,35 +267,42 @@ namespace EdlDRO.Ventas
     {
         #region Detail
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
+        public Edl256.FullObservableCollection<dgDevOrderDetail> PGroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public cmDocDevOrder()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            RaisePropertyChanged("SumQtyDoc");
+            RaisePropertyChanged("SumQtyDev");
+            RaisePropertyChanged("SumQtyDis");
             RaisePropertyChanged("SumQtyOrd");
-            RaisePropertyChanged("SumQtyInv");
+            RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyFal");
-            RaisePropertyChanged("SumTotOrd");
         }
         #endregion
 
         #region SubTotales
+        public int SumQtyDoc
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDoc).Sum(); }
+        }
+        public int SumQtyDev
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
+        }
+        public int SumQtyDis
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDis).Sum(); }
+        }
         public int SumQtyOrd
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
         }
-        //public decimal SumTotOrd
-        //{
-        //    get { return Detail.Where(x => x.ProductID != 0).Select(x => x.TotOrd).Sum(); }
-        //}
-        public int SumQtyRes
+        public int SumQtyIng
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRes).Sum(); }
-        }
-        public int SumQtyInv
-        {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyInv).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
         public int SumQtyFal
         {
@@ -417,61 +314,7 @@ namespace EdlDRO.Ventas
         public override void ResetList()
         {
             if (Detail != null) Detail.Clear();
-        }
-        #endregion
-
-        #region DeleteItemList
-        public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
-        {
-            Detail.RemoveAt(currIndex);
-        }
-        #endregion
-
-        #region RemoveInvalidItems
-        public override void RemoveInvalidItems()
-        {
-            List<Edl256.dgRow> dgRow = new List<Edl256.dgRow>();
-            dgRow.AddRange(Detail.Select(x => new Edl256.dgRow { RowInvalid = !x.IsValid || x.RowInvalid || x.RowEmpty ? true : false }));
-            int j = 0;
-            for (int i = 0; i < dgRow.Count; i++)
-            {
-                if (dgRow[i].RowInvalid)
-                {
-                    Detail.RemoveAt(j);
-                    j--;
-                }
-                j++;
-            }
-        }
-        #endregion
-
-        #region ItemsList
-        public override void ItemsList()
-        {
-            if (Edl256.Helper.ConvertToBool(InEdition))
-            {
-                for (int i = 0; i < Detail.Count; i++)
-                {
-                    Detail[i].Item = i + 1;
-                }
-            }
-        }
-        #endregion
-
-        #region ChildrenQueryCondition
-        public override string ChildrenQueryCondition()
-        {
-            string retval = "";
-            for (int i = 0; i < Detail.Count; i++)
-            {
-                if (Detail[i].ProductID != 0)
-                {
-                    retval = "ProductID=" + Detail[i].ProductID.ToString();
-                    break;
-                }
-
-            }
-            return retval;
+            if (PGroup != null) PGroup.Clear();
         }
         #endregion
     }

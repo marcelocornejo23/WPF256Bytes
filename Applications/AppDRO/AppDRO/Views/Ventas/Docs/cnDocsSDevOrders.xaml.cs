@@ -54,10 +54,22 @@ namespace AppDRO
         }
         #endregion
 
+        #region GetEntity
+        public override void GetEntity(Edl256.cmBaseINPC oEntity)
+        {
+            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+            objDoc.Entity = oCustomer;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+            }
+        }
+        #endregion
+
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true, true);
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
         }
         #endregion
 
