@@ -155,6 +155,7 @@
     <Compile Include="Ventas\brRegSDispacthNotes.cs" />
     <Compile Include="Ventas\brSBudGets.cs" />
     <Compile Include="Ventas\brSDispatchNotes.cs" />
+    <Compile Include="Ventas\brSDevOrders.cs" />
     <Compile Include="Ventas\brSOrders.cs" />
     <Compile Include="Ventas\brRegSInvoices.cs" />
     <Compile Include="Ventas\brSDevOrderTypes.cs" />

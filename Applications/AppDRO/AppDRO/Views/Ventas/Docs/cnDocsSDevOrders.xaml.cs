@@ -26,12 +26,12 @@ namespace AppDRO
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             _oEntContext = new EdlDRO.Ventas.cmDocDevOrder();
-            _oBrl = new BrlDRO.brDocsAdjustmentsNeg();
+            _oBrl = new BrlDRO.Ventas.brDocsDevOrders();
             InitializeComponent();
             objDoc = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
-            dtgDetail.ItemsSource = objDoc.Detail;
+            dtgDetail.ItemsSource = objDoc.PGroup;
             //dtgDViewP.ItemsSource = objDoc.Pgroup;
-            dtgDViewL.ItemsSource = objDoc.Detail;
+            //dtgDViewL.ItemsSource = objDoc.Detail;
             //dtgDViewR.ItemsSource = objDoc.Series;
         }
 
@@ -43,13 +43,16 @@ namespace AppDRO
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
+                dtgDetail.CanUserAddRows = true;
                 EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
                 Edl256.InpcHelper.ResetProperties(def);
-                def.DocTyp="PD";
-                def.StockID = 1;
-                //def.WarehID = 11;
-                //def.DocDate = DateTime.Now;
+                def.DocTyp = "PD";
+                def.DocDate = DateTime.Now;
+                def.Priority = 3;
                 _oNewContext = def;
+                dtgDetail.CanUserAddRows = true;
+                dtgDetail.CanUserDeleteRows = true;
+                btnSearch.IsEnabled = true;
             }
         }
         #endregion
@@ -59,6 +62,7 @@ namespace AppDRO
         {
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             objDoc.Entity = oCustomer;
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
                 AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
@@ -78,12 +82,10 @@ namespace AppDRO
         {
             if (objDoc.DocID != 0)
             {
-                BrlDRO.brDocsAdjustmentsNeg oBrl = new BrlDRO.brDocsAdjustmentsNeg();
+                BrlDRO.Ventas.brDocsDevOrders oBrl = new BrlDRO.Ventas.brDocsDevOrders();
                 try
                 {
-                    //oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    BrlDRO.brDocSeries sBrl = new BrlDRO.brDocSeries();
-                    //sBrl.GetSeries(objDoc.Series, objDoc.Doc, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -96,7 +98,50 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-
+            int SerialID = 0;
+            if (objDoc.PGroup.Count > 0)
+                SerialID = objDoc.PGroup[0].SerialID;
+            if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
+            {
+                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
+            }
+            else
+            {
+                BrlDRO.Ventas.brDocsDevOrders oBrl = new BrlDRO.Ventas.brDocsDevOrders();
+                try
+                {
+                    oBrl.GetDevOrdersDoc(objDoc, SerialID, Wpf256.bcApplication._UserLog);
+                    if (objDoc.DevID == 0)
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN COMPROBANTE");
+                    }
+                    else
+                    {
+                        foreach (AppERP.ccCboDocCustomers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboDocCustomers>(EntityID))
+                        {
+                            ctrl.UpdList(objDoc.CustomerID);
+                        }
+                        AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+                        CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
+                        EntityID.SetCtrEnabled(objDoc.DevLet == "X" ? true : false);
+                        AgentID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+                        CarrierID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+                        StockID.IsEnabled = false;
+                        DevLet.IsEnabled = false;
+                        DevDoc.IsEnabled = false;
+                        DevFCE.IsEnabled = false;
+                        DevPto.IsEnabled = false;
+                        DevNum.IsEnabled = false;
+                        dtgDetail.CanUserAddRows = false;
+                        dtgDetail.CanUserDeleteRows = false;
+                        btnSearch.IsEnabled = false;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
         }
         #endregion
 
@@ -125,6 +170,21 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
+        }
+
+        private void dtgDetail_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
+        {
+
+        }
+
+        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+
+        }
+
+        private void dtgDetail_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+
         }
     }
 }

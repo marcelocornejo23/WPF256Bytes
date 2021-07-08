@@ -26,9 +26,7 @@ namespace EdlDRO.Ventas
         }
 
         #region Properties
-        private int _customerid;
-        private int _agentid;
-        private int _carrierid;
+        private DateTime _docdate;
         private int _priority;
         private int _dordtypeid;
         private int _doccauseid;
@@ -41,20 +39,10 @@ namespace EdlDRO.Ventas
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
-        public int CustomerID
+        public DateTime DocDate
         {
-            get { return _customerid; }
-            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
-        }
-        public int AgentID
-        {
-            get { return _agentid; }
-            set { _agentid = value; RaisePropertyChanged("AgentID"); }
-        }
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
         public int Priority
         {
@@ -84,67 +72,192 @@ namespace EdlDRO.Ventas
         }
         #endregion
 
-        #region Properties
-        private int _decprice;
-        private bool _druprice;
-        private bool _uniprice;
-        private bool _utiprice;
-        private bool _enabledpbase;
-        private bool _enableddisc1;
-        private bool _enableddisc2;
-        private bool _enabledprice;
-        private bool _enabledpcost;
-        private bool _enabledputil;
+        #region Customer
+        private int _customerid;
+        private string _customername;
+        private string _provcode;
+        private string _cityname;
+        private string _cuit;
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public string CustomerName
+        {
+            get { return _customername; }
+            set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+        public string CityName
+        {
+            get { return _cityname; }
+            set { _cityname = value; RaisePropertyChanged("CityName"); }
+        }
+        public string ProvCode
+        {
+            get { return _provcode; }
+            set { _provcode = value; RaisePropertyChanged("ProvCode"); }
+        }
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        #endregion
 
-        public int DecPrice
+        #region DevDoc
+        private int _devid;
+        private string _devlet;
+        private string _devdoc;
+        private bool? _devfce;
+        private int _devpto;
+        private int _devnum;
+        public int DevID
         {
-            get { return _decprice; }
-            set { _decprice = value; RaisePropertyChanged("DecPrice"); }
+            get { return _devid; }
+            set { _devid = value; RaisePropertyChanged("DevID"); }
         }
-        public bool DruPrice
+        public string DevLet
         {
-            get { return _druprice; }
-            set { _druprice = value; RaisePropertyChanged("DruPrice"); }
+            get { return _devlet; }
+            set { _devlet = value;
+                if (String.IsNullOrEmpty(_devdoc) & !String.IsNullOrEmpty(_devlet))
+                {
+                    switch (_devlet)
+                    {
+                        case "R":
+                            _devdoc = "RV";
+                            break;
+                        case "X":
+                            _devdoc = "AN";
+                            break;
+                        default:
+                            _devdoc = "FC";
+                            break;
+                    }
+                }
+                RaisePropertyChanged("DevLet");
+                RaisePropertyChanged("DevDoc");
+            }
         }
-        public bool UniPrice
+        public string DevDoc
         {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
+            get { return _devdoc; }
+            set { _devdoc = value; 
+                if(String.IsNullOrEmpty(_devlet) & !String.IsNullOrEmpty(_devdoc))
+                {
+                    switch(_devdoc)
+                    {
+                        case "RV":
+                            _devlet = "R";
+                            break;
+                        case "AN":
+                            _devlet = "X";
+                            break;
+                        default:
+                            _devlet = "C";
+                            break;
+                    }
+                }
+                RaisePropertyChanged("DevDoc");
+                RaisePropertyChanged("DevLet");
+            }
         }
-        public bool UtiPrice
+        public bool? DevFCE
         {
-            get { return _utiprice; }
-            set { _utiprice = value; RaisePropertyChanged("UtiPrice"); }
+            get { return _devfce; }
+            set { _devfce = value; RaisePropertyChanged("DevFCE"); }
         }
-        public bool EnabledPBase
+        public int DevPto
         {
-            get { return _enabledpbase; }
-            set { _enabledpbase = value; RaisePropertyChanged("EnabledPBase"); }
+            get { return _devpto; }
+            set { _devpto = value; RaisePropertyChanged("DevPto"); }
         }
-        public bool EnabledDisc1
+        public int DevNum
         {
-            get { return _enableddisc1; }
-            set { _enableddisc1 = value; RaisePropertyChanged("EnabledDisc1"); }
+            get { return _devnum; }
+            set { _devnum = value; RaisePropertyChanged("DevNum"); }
         }
-        public bool EnabledDisc2
+        #endregion
+
+        #region Agente
+        private int _agentid;
+        public int AgentID
         {
-            get { return _enableddisc2; }
-            set { _enableddisc2 = value; RaisePropertyChanged("EnabledDisc2"); }
+            get { return _agentid; }
+            set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
-        public bool EnabledPrice
+        private string _agentname;
+        public string AgentName
         {
-            get { return _enabledprice; }
-            set { _enabledprice = value; RaisePropertyChanged("EnabledPrice"); }
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
         }
-        public bool EnabledPCost
+        private string _agentcuit;
+        public string AgentCuit
         {
-            get { return _enabledpcost; }
-            set { _enabledpcost = value; RaisePropertyChanged("EnabledPCost"); }
+            get { return _agentcuit; }
+            set { _agentcuit = value; RaisePropertyChanged("AgentCuit"); }
         }
-        public bool EnabledPUtil
+
+        private string _agentgln;
+        public string AgentGln
         {
-            get { return _enabledputil; }
-            set { _enabledputil = value; RaisePropertyChanged("EnabledPUtil"); }
+            get { return _agentgln; }
+            set { _agentgln = value; RaisePropertyChanged("AgentGln"); }
+        }
+        private string _agenttypename;
+        public string AgentTypeName
+        {
+            get { return _agenttypename; }
+            set { _agenttypename = value; RaisePropertyChanged("AgentTypeName"); }
+        }
+        private string _agentaddress;
+        public string AgentAddress
+        {
+            get { return _agentaddress; }
+            set { _agentaddress = value; RaisePropertyChanged("AgentAddress"); }
+        }
+        private string _agentaddressnote;
+        public string AgentAddressNote
+        {
+            get { return _agentaddressnote; }
+            set { _agentaddressnote = value; RaisePropertyChanged("AgentAddressNote"); }
+        }
+        private string _agentcityname;
+        public string AgentCityName
+        {
+            get { return _agentcityname; }
+            set { _agentcityname = value; RaisePropertyChanged("AgentCityName"); }
+        }
+
+        private string _agentprovcode;
+        public string AgentProvCode
+        {
+            get { return _agentprovcode; }
+            set { _agentprovcode = value; RaisePropertyChanged("AgentProvCode"); }
+        }
+
+        private string _agentpostalcode;
+        public string AgentPostalCode
+        {
+            get { return _agentpostalcode; }
+            set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
+        }
+        #endregion
+
+        #region Carrier
+        private int _carrierid;
+        private string _carriername;
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
+        public string CarrierName
+        {
+            get { return _carriername; }
+            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
         }
         #endregion
     }
@@ -239,6 +352,10 @@ namespace EdlDRO.Ventas
             string ErrorMsg = "";
             switch (ColumnName)
             {
+                case "ProductID":
+                    if (ProductID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
                 case "QtyOrd":
                     if (QtyOrd > QtyDis)
                         ErrorMsg = "NO SE PUEDE SUPERAR LA CANTIDAD DISPONIBLE";
@@ -274,12 +391,32 @@ namespace EdlDRO.Ventas
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQtyDoc");
-            RaisePropertyChanged("SumQtyDev");
-            RaisePropertyChanged("SumQtyDis");
-            RaisePropertyChanged("SumQtyOrd");
-            RaisePropertyChanged("SumQtyIng");
-            RaisePropertyChanged("SumQtyFal");
+            if (DevID != 0)
+            {
+                PGroup.Clear();
+                PGroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate })
+                        .Select(y => new dgDevOrderDetail
+                        {
+                            DocID = y.First().DocID,
+                            Item = y.First().Item,
+                            ProductID = y.First().ProductID,
+                            ProductName = y.First().ProductName,
+                            Detail = y.First().Detail,
+                            BatchID = y.First().BatchID,
+                            Batch = y.First().Batch,
+                            VtoDate = y.First().VtoDate,
+                            QtyDoc = y.Sum(z => z.QtyDoc),
+                            QtyDev = y.Sum(z => z.QtyDev),
+                            QtyOrd = y.Sum(z => z.QtyOrd),
+                            QtyIng = y.Sum(z => z.QtyIng)
+                        }).ToList());
+                RaisePropertyChanged("SumQtyDoc");
+                RaisePropertyChanged("SumQtyDev");
+                RaisePropertyChanged("SumQtyDis");
+                RaisePropertyChanged("SumQtyOrd");
+                RaisePropertyChanged("SumQtyIng");
+                RaisePropertyChanged("SumQtyFal");
+            }
         }
         #endregion
 

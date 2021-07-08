@@ -31,6 +31,7 @@ namespace AppDRO
             {
                 int SearchSource = 0;
                 EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
+                bool ChkActive = objParent.DocTyp == "PD" ? false : true;
                 int StockProdID = objParent.StockID;
                 if(objParent.DocTyp=="TR")
                 {
@@ -44,12 +45,12 @@ namespace AppDRO
                     {
                         if (oEntities[0].PackID != 0 || oEntities[0].SerialID != 0)
                         {
-                            if (!oEntities[0].Active)
+                            if (!oEntities[0].Active & ChkActive)
                                 ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK NO SE ENCUENTRA ACTIVO" : "ESTA SERIE NO SE ENCUENTRA ACTIVA" +
                                     Environment.NewLine + oEntities[0].LabelGS1;
                             else
                             {
-                                if (StockProdID != oEntities[0].StockID)
+                                if (StockProdID != oEntities[0].StockID & ChkActive)
                                 {
                                     ValidMsg = oEntities[0].PackID != 0 ? "ESTA PACK PERTENECE AL STOCK " : "ESTA SERIE PERTENECE AL STOCK " +
                                         oEntities[0].StockName + Environment.NewLine + oEntities[0].LabelGS1;
@@ -91,7 +92,7 @@ namespace AppDRO
                         }
                         else
                         {
-                            if (oEntities[0].QtyDisp == 0)
+                            if (oEntities[0].QtyDisp == 0 & ChkActive)
                             {
                                 ValidMsg = "EL PRODUCTO " + oEntities[0].ProdDesc + " NO TIENE STOCK DISPONIBLE";
                             }
