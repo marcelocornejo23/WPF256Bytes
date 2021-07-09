@@ -19,8 +19,9 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccDataGrid x:Name="dtgSeries" Grid.Row="0"
-                    Width="805" Height="160" Margin="0,0,0,0"
+                <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="0"
+                    Width="805" Height="260" Margin="0,0,0,0"
+                    CanUserAddRows="False" CanUserDeleteRows="False"
                     HorizontalAlignment="Left" 
                     VerticalScrollBarVisibility="Visible"
                     Style="{DynamicResource DataGridAlternatingTotalStyle}">>
@@ -36,7 +37,7 @@
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding TraceGS1}"
                             Header="CODIGO DE BARRAS / SERIE" Width="243" IsReadOnly="True"
-                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>                        
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/> 
                         <cc:dgTemplateColumn Header="CAN.ENV" Width="50" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
@@ -77,6 +78,110 @@
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="EmailTemplate">
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="0" HorizontalAlignment="Left"
+                    Width="359" Height="120" Margin="149,0,0,0" 
+                    cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
+                    CanUserAddRows="True" CanUserDeleteRows="True"
+                    cntCustomRowDelete="True"
+                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    <DataGrid.Columns>
+                        <cc:dgTemplateColumn Header="EMAIL" Width="294">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Email}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxStyle}" >
+                                        <TextBox.Text>
+                                            <Binding Path="Email" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                        </TextBox.Text>
+                                    </cc:dgTextBox>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridCheckBoxColumn Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}" 
+                            CellStyle="{DynamicResource DataGridTabNotAlignToCenterCellStyle}"
+                            Header="ACT" Width="30"/>
+                    </DataGrid.Columns>
+                </cc:ceDataGrid>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="RugeriTemplate">
+            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ceDataGrid x:Name="dtgEmails" Grid.Row="0" HorizontalAlignment="Left"
+                    Width="805" Height="120" Margin="0,0,0,0" 
+                    cntBorderThickness="1,0,1,0"  cntCornerRadius="0"
+                    CanUserAddRows="True" CanUserDeleteRows="True"
+                    cntCustomRowDelete="True"
+                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding ProdDesc}"
+                            Header="PRODUCTO" Width="220" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding Batch}"
+                            Header="LOTE" Width="80" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding ExpDate}"
+                            Header="VTO" Width="40" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding TraceGS1}"
+                            Header="CODIGO DE BARRAS / SERIE" Width="243" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="CAN.ENV" Width="50" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyDoc, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="CAN.DEV" Width="50" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyDev, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="CAN.DIS" Width="50" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyDis, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="CAN.PED" Width="50" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxInteger MaxLength="6"   
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                            Text="{Binding Path=QtyOrd, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding Flag}" 
+                            Header=" " IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ceDataGrid>
             </Grid>
         </DataTemplate>
     </UserControl.Resources>    
@@ -148,7 +253,7 @@
                     cntMargin="320,0,0,0" cntIsReadOnly="False"
                     Style="{DynamicResource genDocNumStyle}"/>
                 <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
-                    Content="BUSCAR" ToolTip="Buscar"  
+                    Content="BUSCAR" ToolTip="Buscar" IsEnabled="False"
                     Click="btnSearch_Click" HorizontalAlignment="Right"
                     Width="70" Margin="0,-3,0,0" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>
@@ -246,14 +351,16 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="0"
-                        Width="840" Height="300"
+                    <cc:ceDataGrid x:Name="dtgPGroup" Grid.Row="0"
+                        Width="840" Height="100" 
+                        CanUserAddRows="False" CanUserDeleteRows="False"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
-                        RowDetailsTemplate="{StaticResource DetailTemplate}"
-                        RowDetailsVisibilityChanged="dtgDetail_RowDetailsVisibilityChanged"
-                        MouseDoubleClick="dtgDetail_MouseDoubleClick"
-                        MouseRightButtonUp="dtgDetail_MouseRightButtonUp"
+                        RowDetailsTemplate="{StaticResource RugeriTemplate}"
+                        RowDetailsVisibilityChanged="dtgPGroup_RowDetailsVisibilityChanged"
+                        MouseDoubleClick="dtgPGroup_MouseDoubleClick"
+                        MouseRightButtonUp="dtgPGroup_MouseRightButtonUp"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <cc:dgTemplateColumn Header="PRODUCTO" Width="240" IsReadOnly="False">
@@ -335,6 +442,31 @@
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
+
+                <cc:ceDataGrid x:Name="dtgNotifications" Grid.Row="2" Margin="10,10,10,10" 
+                            Width="530" MinHeight="80" MaxHeight="280"
+                            RowStyle="{StaticResource DataGridRowBaseStyle}"
+                            CanUserAddRows="False" CanUserDeleteRows="False"
+                            HorizontalScrollBarVisibility="Hidden" 
+                            RowDetailsTemplate="{StaticResource EmailTemplate}" 
+                            RowDetailsVisibilityChanged="dtgNotifications_RowDetailsVisibilityChanged"  
+                            Style="{DynamicResource DataGridEditErrorStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding InfName}" 
+                                Header="COMPROBANTE" Width="150" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding EmailAddresses}" 
+                                Header="EMAILS" Width="343" IsReadOnly="True" 
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style>
+                                    <Setter Property="TextBlock.TextWrapping" Value="Wrap" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </cc:ceDataGrid>
+
             </ui:bcStackPanel>
             <ui:bcStackPanel x:Name="stkViewP" Visibility="Hidden">
                 <Grid>
