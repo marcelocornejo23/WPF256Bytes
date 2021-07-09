@@ -30,8 +30,6 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
             dtgPGroup.ItemsSource = objDoc.PGroup;
-            //dtgNotifications.ItemsSource = objDoc.PGroup;
-            dtgNotifications.ItemsSource = objDoc.Notifications;
         }
 
         #region GetParameters
@@ -110,13 +108,6 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDevOrdersDoc(objDoc, SerialID, Wpf256.bcApplication._UserLog);
-                    objDoc.Rugeri.Add(new EdlDRO.Ventas.dgDevOrderDetail() { ProductName = "PROD", Detail = "WW", ProductID=1, BatchID=1, SerialID=1 });
-                    objDoc.Rugeri.Add(new EdlDRO.Ventas.dgDevOrderDetail() { ProductName = "PROD3", Detail = "WW2", ProductID = 1, BatchID = 1, SerialID = 2 });
-                    objDoc.Rugeri.Add(new EdlDRO.Ventas.dgDevOrderDetail() { ProductName = "PROD2", Detail = "WW3", ProductID = 1, BatchID = 1, SerialID = 3 });
-                    objDoc.Notifications.Add(new EdlERP.dgEntityContact());
-                    objDoc.Notifications[0].Emails.Add(new EdlERP.dgEmailContact() { Email="toto@pepe.com"});
-                    objDoc.Notifications[0].Emails.Add(new EdlERP.dgEmailContact() { Email = "toto3@pepe.com" });
-                    objDoc.Notifications[0].Emails.Add(new EdlERP.dgEmailContact() { Email = "toto2@pepe.com" });
                     if (objDoc.DevID == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN COMPROBANTE");
@@ -192,20 +183,6 @@ namespace AppDRO
                 }
                 catch { }
             }
-            //foreach (DataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
-            //{
-            //    dtg.ItemsSource = objDoc.Series;
-            //}
-            //DataGrid dgp = (DataGrid)sender;
-            //foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
-            //{
-            //    try
-            //    {
-            //        dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-            //        dtg.ItemsSource = objDoc.PGroup[dtgPGroup.SelectedIndex].Series;
-            //    }
-            //    catch { }
-            //}
         }
         #endregion
 
@@ -220,39 +197,6 @@ namespace AppDRO
         private void dtgPGroup_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
 
-        }
-        #endregion
-
-        #region dtgNotications_RowDetailsVisibilityChanged
-        private void dtgNotifications_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
-        {
-            //objDoc.Series.Clear();
-            //int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
-            //int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
-            //objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID));
-            DataGrid dgp = (DataGrid)sender;
-            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
-            {
-                try
-                {
-                    dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = objDoc.Rugeri;
-                }
-                catch { }
-            }
-        }
-        private void dtgNotifications_RowDetailsVisibilityChangedq(object sender, DataGridRowDetailsEventArgs e)
-        {
-            DataGrid dgp = (DataGrid)sender;
-            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
-            {
-                try
-                {
-                    dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = objDoc.Notifications[dtgNotifications.SelectedIndex].Emails;
-                }
-                catch { }
-            }
         }
         #endregion
         public override void Debug()
