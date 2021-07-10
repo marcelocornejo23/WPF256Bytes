@@ -18,6 +18,8 @@ namespace AppDRO
 {
     public partial class cnDocsSDevOrders : Wpf256.cnDocs
     {
+        private int _rowheightmin = 20;
+        private int _rowheightmax = 200;
         private EdlDRO.Ventas.cmDocDevOrder objDoc;
         public cnDocsSDevOrders()
         {
@@ -35,20 +37,20 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
+            btnSearch.IsEnabled = false;
             BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
             _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("PD");
             EdlDRO.enParameters par = (EdlDRO.enParameters)_oParameters;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                //dtgPGroup.CanUserAddRows = true;
                 EdlDRO.Ventas.cmDocDevOrder def = new EdlDRO.Ventas.cmDocDevOrder();
                 Edl256.InpcHelper.ResetProperties(def);
                 def.DocTyp = "PD";
                 def.DocDate = DateTime.Now;
                 def.Priority = 3;
                 _oNewContext = def;
-                //dtgPGroup.CanUserAddRows = true;
-                //dtgPGroup.CanUserDeleteRows = true;
+                dtgPGroup.CanUserAddRows = true;
+                dtgPGroup.Columns[0].IsReadOnly = false;
                 btnSearch.IsEnabled = true;
             }
         }
@@ -95,9 +97,10 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            int SerialID = 100617782;
-            //if (objDoc.PGroup.Count > 0)
-            //    SerialID = objDoc.PGroup[0].SerialID;
+            int SerialID = 0;
+            if (objDoc.PGroup.Count > 0)
+                SerialID = objDoc.PGroup[0].SerialID;
+            SerialID = 100617782;
             if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
@@ -131,6 +134,7 @@ namespace AppDRO
                         DevNum.IsEnabled = false;
                         dtgPGroup.CanUserAddRows = false;
                         dtgPGroup.CanUserDeleteRows = false;
+                        dtgPGroup.Columns[0].IsReadOnly = true;
                         btnSearch.IsEnabled = false;
                     }
                 }
@@ -169,20 +173,56 @@ namespace AppDRO
         #region dtgPGroup_RowDetailsVisibilityChanged
         private void dtgPGroup_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            objDoc.Series.Clear();
-            int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
-            int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
-            objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID));
-            DataGrid dgp = (DataGrid)sender;
-            foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+            var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgPGroup);
+            foreach (DataGridRow row in rows)
             {
-                try
-                {
-                    dtg.SetCtrls(FormAction, dgp.IsReadOnly);
-                    dtg.ItemsSource = objDoc.Series;
-                }
-                catch { }
+                row.Height = _rowheightmin;
             }
+            if (dtgPGroup.SelectedIndex != -1 & dtgPGroup.RowDetailVisible)
+            {
+                objDoc.Series.Clear();
+                int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
+                int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
+                objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
+                if (objDoc.Series.Count > 0)
+                {
+                    int rowheightser = objDoc.Series.Count * _rowheightmin;
+                    int rowheightmax = rowheightser < _rowheightmax ? rowheightser : _rowheightmax;
+                    DataGrid dgp = (DataGrid)sender;
+                    foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+                    {
+                        try
+                        {
+                            dtg.SetCtrls(FormAction, dgp.IsReadOnly);
+                            dtg.ItemsSource = objDoc.Series;
+                            if (rowheightser <= _rowheightmax)
+                            {
+                                dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
+                                dtg.Columns[7].Width = 50;
+                                dtg.Columns[8].Width = 7;
+                            }
+                            else
+                            {
+                                dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
+                                dtg.Columns[7].Width = 36;
+                                dtg.Columns[8].Width = 0;
+                            }
+                        }
+                        catch { }
+                    }
+                    foreach (DataGridRow row in rows)
+                    {
+                        row.Height = dtgPGroup.SelectedIndex != row.GetIndex() ? _rowheightmin : rowheightmax;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region dtgPGroup_SelectionChanged
+        private void dtgPGroup_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
         }
         #endregion
 

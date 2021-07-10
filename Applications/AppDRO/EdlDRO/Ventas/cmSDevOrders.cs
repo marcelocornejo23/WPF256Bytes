@@ -264,15 +264,6 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgDevOrderDetail
-    public class dgDevOrderSerie: Edl256.dgRow
-    {
-        private string _tracecgs1;
-        public string TraceCGS1
-        {
-            get { return _tracecgs1; }
-            set { _tracecgs1 = value; RaisePropertyChanged("TraceCGS1"); }
-        }
-    }
     public class dgDevOrderDetail : EdlDRO.dgProdSerDetail
     {
         private int _qtydoc;
@@ -384,8 +375,6 @@ namespace EdlDRO.Ventas
             }
         }
         #endregion
-
-        //public Edl256.FullObservableCollection<dgDevOrderSerie> Series = new Edl256.FullObservableCollection<dgDevOrderSerie>();
     }
 
     #endregion
@@ -397,8 +386,6 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> PGroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> Series = new Edl256.FullObservableCollection<dgDevOrderDetail>();
-        public Edl256.FullObservableCollection<dgDevOrderDetail> Rugeri = new Edl256.FullObservableCollection<dgDevOrderDetail>();
-        public Edl256.FullObservableCollection<EdlERP.dgEntityContact> Notifications = new Edl256.FullObservableCollection<EdlERP.dgEntityContact>();
         public cmDocDevOrder()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
@@ -466,6 +453,7 @@ namespace EdlDRO.Ventas
         {
             if (Detail != null) Detail.Clear();
             if (PGroup != null) PGroup.Clear();
+            if (Series != null) PGroup.Clear();
         }
         #endregion
     }
