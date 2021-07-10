@@ -19,7 +19,7 @@ namespace AppDRO
     public partial class cnDocsSDevOrders : Wpf256.cnDocs
     {
         private int _rowheightmin = 20;
-        private int _rowheightmax = 200;
+        private int _rowheightmax = 100;
         private EdlDRO.Ventas.cmDocDevOrder objDoc;
         public cnDocsSDevOrders()
         {
