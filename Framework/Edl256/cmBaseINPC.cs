@@ -1071,6 +1071,13 @@ namespace Edl256
             set { _islocked = value; RaisePropertyChanged("IsLocked"); }
         }
 
+        private bool _notexpand;
+        public bool NotExpand
+        {
+            get { return _notexpand; }
+            set { _notexpand = value; RaisePropertyChanged("NotExpand"); }
+        }
+
         private string _msglocked;
         public string MsgLocked
         {

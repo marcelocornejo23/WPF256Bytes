@@ -108,6 +108,7 @@ namespace BrlDRO.Ventas
                     oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.NotExpand = oEntity.SerialID == 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));
@@ -218,6 +219,7 @@ namespace BrlDRO.Ventas
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.QtyDoc = Bdl256.fnHelper.ConvertToInt32(dr["QtyDoc"]);
                     oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
+                    oEntity.NotExpand = oEntity.SerialID == 0 ? true : false;
                     objDoc.Detail.Add(oEntity);
                 }
 

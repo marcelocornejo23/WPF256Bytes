@@ -945,6 +945,7 @@ namespace Wpf256.CustomControls
             string RowHeaderTemplate = "RowHeaderTemplateDefault";
             bool IsValid = true;
             bool IsLocked = false;
+            bool NotExpand = false;
             if (dgRow.Item != CollectionView.NewItemPlaceholder)
             {
                 Edl256.dgRow obj = (Edl256.dgRow)dgRow.Item;
@@ -952,6 +953,7 @@ namespace Wpf256.CustomControls
                 {
                     IsLocked = obj.IsLocked;
                     IsValid = obj.IsValid;
+                    NotExpand = obj.NotExpand;
                 }
             }
             if (!IsValid)
@@ -992,7 +994,7 @@ namespace Wpf256.CustomControls
                 }
             }
             dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowDetailsTemplate != null & RowHeaderTemplate != "RowHeaderTemplateAdd" &
-                cntRowHeaderTemplateExpanderVisible ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
+                cntRowHeaderTemplateExpanderVisible  & !NotExpand ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
             try
             {
                 dgRow.UpdateLayout();

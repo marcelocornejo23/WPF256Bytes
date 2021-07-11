@@ -395,7 +395,7 @@ namespace EdlDRO.Ventas
             if (DevID != 0)
             {
                 PGroup.Clear();
-                PGroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate })
+                PGroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate, x.NotExpand })
                         .Select(y => new dgDevOrderDetail
                         {
                             DocID = y.First().DocID,
@@ -406,6 +406,7 @@ namespace EdlDRO.Ventas
                             BatchID = y.First().BatchID,
                             Batch = y.First().Batch,
                             VtoDate = y.First().VtoDate,
+                            NotExpand= y.First().NotExpand,
                             QtyDoc = y.Sum(z => z.QtyDoc),
                             QtyDev = y.Sum(z => z.QtyDev),
                             QtyOrd = y.Sum(z => z.QtyOrd),

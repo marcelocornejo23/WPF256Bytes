@@ -26,10 +26,12 @@
                     Margin="0,0,0,0" HorizontalAlignment="Left"
                     cntBorderThickness="1,0,1,0" cntCornerRadius="0"
                     CanUserAddRows="False" CanUserDeleteRows="False"
+                    MouseDoubleClick="dtgDetail_MouseDoubleClick"
+                    MouseRightButtonUp="dtgDetail_MouseRightButtonUp"   
                     Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ProdDesc}"
-                            Header="PRODUCTO" Width="240" IsReadOnly="True"
+                            Header="PRODUCTO" Width="239" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding Batch}"
                             Header="LOTE" Width="80" IsReadOnly="True"
@@ -256,7 +258,6 @@
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         RowDetailsTemplate="{StaticResource DetailTemplate}"
                         RowDetailsVisibilityChanged="dtgPGroup_RowDetailsVisibilityChanged"
-                        SelectionChanged="dtgPGroup_SelectionChanged"
                         MouseDoubleClick="dtgPGroup_MouseDoubleClick"
                         MouseRightButtonUp="dtgPGroup_MouseRightButtonUp"
                         Style="{DynamicResource DataGridEditErrorStyle}">

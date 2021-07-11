@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -100,7 +101,7 @@ namespace AppDRO
             int SerialID = 0;
             if (objDoc.PGroup.Count > 0)
                 SerialID = objDoc.PGroup[0].SerialID;
-            SerialID = 100617782;
+            SerialID = 100010445; //100617782;
             if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
@@ -219,24 +220,115 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgPGroup_SelectionChanged
-        private void dtgPGroup_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        #region dtgDetail_Click
+        private bool IsDetailClick = false;
+        private void dtgDetail_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-
+            dtgDetail_Click(true, e);
+        }
+        private void dtgDetail_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            dtgDetail_Click(false, e);
+        }
+        private void dtgDetail_Click(bool IsLeftClick, MouseButtonEventArgs e)
+        {
+            IsDetailClick = true;
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridCell)
+            {
+                DataGridCell cell = dep as DataGridCell;
+                if (cell != null)
+                {
+                    int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
+                    if (cell.Column.Header.ToString() == "CAN.PED")
+                    {
+                        objDoc.Series[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.Series[IndexRow].QtyDis;
+                        int ProductID = objDoc.Series[IndexRow].ProductID;
+                        int BatchID = objDoc.Series[IndexRow].BatchID;
+                        int SerialID = objDoc.Series[IndexRow].SerialID;
+                        int QtyOrd = objDoc.Series[IndexRow].QtyOrd;
+                        objDoc.Detail.Where(x => x.SerialID == SerialID).Update(x => x.QtyOrd = QtyOrd);
+                        //objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyOrd = objDoc.Series.Sum(y => y.QtyOrd));
+                    }
+                }
+            }
         }
         #endregion
 
-        #region dtgPGroup_MouseDoubleClick
+        #region dtgPGroup_Click
         private void dtgPGroup_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-
+            dtgGroup_Click(true, e);
         }
-        #endregion
-
-        #region dtgPGroup_MouseRightButtonUp
         private void dtgPGroup_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
-
+            dtgGroup_Click(false, e);
+        }
+        private void dtgGroup_Click(bool IsLeftClick, MouseButtonEventArgs e)
+        {
+            if (IsDetailClick)
+            {
+                IsDetailClick = false;
+            }
+            else
+            {
+                DependencyObject dep = (DependencyObject)e.OriginalSource;
+                while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+                {
+                    dep = VisualTreeHelper.GetParent(dep);
+                }
+                if (dep == null)
+                    return;
+                if (dep is DataGridColumnHeader)
+                {
+                    DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                    if (columnHeader.Content.ToString() == "CAN.PED")
+                    {
+                        if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
+                        {
+                            objDoc.PGroup.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                            if (IsLeftClick)
+                                objDoc.Detail.Update(x => x.QtyOrd = 0);
+                        }
+                        else
+                        {
+                            objDoc.PGroup.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                            objDoc.Detail.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                        }
+                    }
+                }
+                else
+                {
+                    if (dep is DataGridCell)
+                    {
+                        DataGridCell cell = dep as DataGridCell;
+                        if (cell != null)
+                        {
+                            int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
+                            if (cell.Column.Header.ToString() == "CAN.PED")
+                            {
+                                if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
+                                {
+                                    objDoc.PGroup[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
+                                }
+                                else
+                                {
+                                    objDoc.PGroup[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
+                                    int ProductID = objDoc.PGroup[IndexRow].ProductID;
+                                    int BatchID = objDoc.PGroup[IndexRow].BatchID;
+                                    objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
         #endregion
         public override void Debug()
