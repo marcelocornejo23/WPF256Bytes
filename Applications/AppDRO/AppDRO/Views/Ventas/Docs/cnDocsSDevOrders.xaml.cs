@@ -33,6 +33,7 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.Ventas.cmDocDevOrder)_oEntContext;
             dtgPGroup.ItemsSource = objDoc.PGroup;
+            dtgPGroup.NotReSizeRow = true;
         }
 
         #region GetParameters
@@ -177,13 +178,14 @@ namespace AppDRO
         #region dtgPGroup_RowDetailsVisibilityChanged
         private void dtgPGroup_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
+            Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
+            //dgp.IsReadOnly = dgp.RowDetailVisible;
             if (dtgPGroup.SelectedIndex != -1)
             {
                 objDoc.Series.Clear();
                 int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
                 int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
-                objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
-                DataGrid dgp = (DataGrid)sender;
+                objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0).OrderBy(x => x.TraceGS1));
                 foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
                 {
                     try
@@ -205,7 +207,6 @@ namespace AppDRO
                 {
                     int rowheightser = objDoc.Series.Count * _rowheightmin;
                     int rowheightmax = rowheightser < _rowheightmax ? rowheightser : _rowheightmax;
-                    DataGrid dgp = (DataGrid)sender;
                     foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
                     {
                         try
@@ -307,17 +308,8 @@ namespace AppDRO
                     DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                     if (columnHeader.Content.ToString() == "CAN.PED")
                     {
-                        if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
-                        {
-                            objDoc.PGroup.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
-                            if (IsLeftClick)
-                                objDoc.Detail.Update(x => x.QtyOrd = 0);
-                        }
-                        else
-                        {
-                            objDoc.PGroup.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
-                            objDoc.Detail.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
-                        }
+                        objDoc.PGroup.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                        objDoc.Detail.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
                     }
                 }
                 else
@@ -330,17 +322,10 @@ namespace AppDRO
                             int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
                             if (cell.Column.Header.ToString() == "CAN.PED")
                             {
-                                if (Keyboard.IsKeyDown(Key.LeftCtrl) || Keyboard.IsKeyDown(Key.RightCtrl))
-                                {
-                                    objDoc.PGroup[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
-                                }
-                                else
-                                {
-                                    objDoc.PGroup[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
-                                    int ProductID = objDoc.PGroup[IndexRow].ProductID;
-                                    int BatchID = objDoc.PGroup[IndexRow].BatchID;
-                                    objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
-                                }
+                                objDoc.PGroup[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
+                                int ProductID = objDoc.PGroup[IndexRow].ProductID;
+                                int BatchID = objDoc.PGroup[IndexRow].BatchID;
+                                objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
                             }
                         }
                     }

@@ -422,6 +422,7 @@ namespace Wpf256.CustomControls
         public double OriginalLeft = 0;
         public double OriginalRowHeight = 0;
         public double SFactor = 1;
+        public bool NotReSizeRow = false;
 
         public ccDataGrid()
         {
@@ -445,7 +446,8 @@ namespace Wpf256.CustomControls
         {
             if (cntRowExpand)
                 e.Row.HeaderTemplate = (DataTemplate)this.FindResource("RowHeaderTemplateExpander");
-            ReSizeRow();
+            if(!NotReSizeRow)
+                ReSizeRow();
         }
         #endregion
 
