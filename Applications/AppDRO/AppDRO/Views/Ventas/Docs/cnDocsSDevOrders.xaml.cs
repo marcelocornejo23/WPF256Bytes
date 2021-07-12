@@ -20,7 +20,7 @@ namespace AppDRO
     public partial class cnDocsSDevOrders : Wpf256.cnDocs
     {
         private int _rowheightmin = 20;
-        private int _rowheightmax = 100;
+        private int _rowheightmax = 200;
         private EdlDRO.Ventas.cmDocDevOrder objDoc;
         public cnDocsSDevOrders()
         {
@@ -52,6 +52,7 @@ namespace AppDRO
                 _oNewContext = def;
                 dtgPGroup.CanUserAddRows = true;
                 dtgPGroup.Columns[0].IsReadOnly = false;
+                dtgPGroup.Columns[7].IsReadOnly = true;
                 btnSearch.IsEnabled = true;
             }
         }
@@ -137,6 +138,7 @@ namespace AppDRO
                         dtgPGroup.CanUserAddRows = false;
                         dtgPGroup.CanUserDeleteRows = false;
                         dtgPGroup.Columns[0].IsReadOnly = true;
+                        dtgPGroup.Columns[7].IsReadOnly = false;
                         btnSearch.IsEnabled = false;
                     }
                 }
@@ -181,24 +183,6 @@ namespace AppDRO
                 int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
                 int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
                 objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
-                //foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0))
-                //{
-                //    objDoc.Series.Add(new EdlDRO.Ventas.dgDevOrderSerie() { 
-                //        ProductID=item.ProductID,
-                //        BatchID=item.BatchID,
-                //        SerialID=item.SerialID,
-                //        ProdDesc=item.ProdDesc,
-                //        Batch=item.Batch,
-                //        ExpDate=item.ExpDate,
-                //        TraceGS1=item.TraceGS1,
-                //        QtyDoc=item.QtyDoc,
-                //        QtyDev=item.QtyDev,
-                //        QtyDis=item.QtyDis,
-                //        QtyOrd=item.QtyOrd,
-                //        QtyIng=item.QtyIng
-                //    });
-                //}
-                //objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
                 DataGrid dgp = (DataGrid)sender;
                 foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
                 {
@@ -217,10 +201,6 @@ namespace AppDRO
             }
             if (dtgPGroup.RowDetailVisible)
             {
-                //objDoc.Series.Clear();
-                //int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
-                //int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
-                //objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
                 if (objDoc.Series.Count > 0)
                 {
                     int rowheightser = objDoc.Series.Count * _rowheightmin;

@@ -305,7 +305,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <cc:dgTemplateColumn Header="CAN.PED" Width="50" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="CAN.PED" Width="50" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>

@@ -264,82 +264,6 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgDevOrderDetail
-    public class dgDevOrderSerie: Edl256.dgRow
-    {
-        private int _productid;
-        private int _batchid;
-        private int _serialid;
-        private string _proddesc;
-        private string _batch;
-        private string _expdate;
-        private string _tracegs1;
-        private int _qtydoc;
-        private int _qtydev;
-        private int _qtydis;
-        private int _qtyord;
-        private int _qtying;
-
-        public int ProductID
-        {
-            get { return _productid; }
-            set { _productid = value; RaisePropertyChanged("ProductID"); }
-        }
-        public int BatchID
-        {
-            get { return _batchid; }
-            set { _batchid = value; RaisePropertyChanged("BatchID"); }
-        }
-        public int SerialID
-        {
-            get { return _serialid; }
-            set { _serialid = value; RaisePropertyChanged("SerialID"); }
-        }
-        public string ProdDesc
-        {
-            get { return _proddesc; }
-            set { _proddesc = value; RaisePropertyChanged("ProdDesc"); }
-        }
-        public string Batch
-        {
-            get { return _batch; }
-            set { _batch = value; RaisePropertyChanged("BatchID"); }
-        }
-        public string ExpDate
-        {
-            get { return _expdate; }
-            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
-        }
-        public string TraceGS1
-        {
-            get { return _tracegs1; }
-            set { _tracegs1 = value; RaisePropertyChanged("TraceGS1"); }
-        }
-        public int QtyDoc
-        {
-            get { return _qtydoc; }
-            set { _qtydoc = value; RaisePropertyChanged("QtyDoc"); }
-        }
-        public int QtyDev
-        {
-            get { return _qtydev; }
-            set { _qtydev = value; RaisePropertyChanged("QtyDev"); }
-        }
-        public int QtyDis
-        {
-            get { return _qtydis; }
-            set { _qtydis = value; RaisePropertyChanged("QtyDis"); }
-        }
-        public int QtyOrd
-        {
-            get { return _qtyord; }
-            set { _qtyord = value; RaisePropertyChanged("QtyOrd"); }
-        }
-        public int QtyIng
-        {
-            get { return _qtying; }
-            set { _qtying = value; RaisePropertyChanged("QtyIng"); }
-        }
-    }
     public class dgDevOrderDetail : EdlDRO.dgProdSerDetail
     {
         private int _qtydoc;
@@ -462,12 +386,11 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> PGroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> Series = new Edl256.FullObservableCollection<dgDevOrderDetail>();
-        public Edl256.FullObservableCollection<dgDevOrderSerie> Seriesx = new Edl256.FullObservableCollection<dgDevOrderSerie>();
         public cmDocDevOrder()
         {
-            Detail.CollectionChanged += Detail_CollectionChanged;
+            PGroup.CollectionChanged += PGroup_CollectionChanged;
         }
-        private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        private void PGroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyDoc");
             RaisePropertyChanged("SumQtyDev");
@@ -481,7 +404,8 @@ namespace EdlDRO.Ventas
         #region SetPGroup
         public void SetPGroup()
         {
-            PGroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate, x.NotExpand })
+            List<dgDevOrderDetail> oCollection = new List<dgDevOrderDetail>();
+            oCollection.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate, x.NotExpand })
                     .Select(y => new dgDevOrderDetail
                     {
                         DocID = y.First().DocID,
@@ -497,34 +421,53 @@ namespace EdlDRO.Ventas
                         QtyDev = y.Sum(z => z.QtyDev),
                         QtyOrd = y.Sum(z => z.QtyOrd),
                         QtyIng = y.Sum(z => z.QtyIng)
-                    }).ToList());
+                    }));
+            foreach (dgDevOrderDetail item in oCollection)
+            {
+                PGroup.Add(new EdlDRO.Ventas.dgDevOrderDetail()
+                {
+                    DocID = item.DocID,
+                    Item = item.Item,
+                    ProductID = item.ProductID,
+                    ProductName = item.ProductName,
+                    Detail = item.Detail,
+                    BatchID = item.BatchID,
+                    Batch = item.Batch,
+                    VtoDate = item.VtoDate,
+                    NotExpand = item.NotExpand,
+                    QtyDoc = item.QtyDoc,
+                    QtyDev = item.QtyDev,
+                    QtyOrd = item.QtyOrd,
+                    QtyIng = item.QtyIng
+                });
+            }
         }
         #endregion
 
         #region SubTotales
         public int SumQtyDoc
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDoc).Sum(); }
+            get { return PGroup.Where(x => x.ProductID != 0).Select(x => x.QtyDoc).Sum(); }
         }
         public int SumQtyDev
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
+            get { return PGroup.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
         public int SumQtyDis
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDis).Sum(); }
+            get { return PGroup.Where(x => x.ProductID != 0).Select(x => x.QtyDis).Sum(); }
         }
         public int SumQtyOrd
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
+            get { return PGroup.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
         }
         public int SumQtyIng
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
+            get { return PGroup.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
         public int SumQtyFal
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
+            get { return PGroup.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
         }
         #endregion
 
