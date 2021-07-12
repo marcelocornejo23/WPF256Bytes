@@ -994,7 +994,7 @@ namespace Wpf256.CustomControls
                 }
             }
             dgRow.HeaderTemplate = (DataTemplate)this.FindResource(RowDetailsTemplate != null & RowHeaderTemplate != "RowHeaderTemplateAdd" &
-                cntRowHeaderTemplateExpanderVisible  & !NotExpand ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
+                cntRowHeaderTemplateExpanderVisible & !NotExpand ? "RowHeaderTemplateExpander" : RowHeaderTemplate);
             try
             {
                 dgRow.UpdateLayout();

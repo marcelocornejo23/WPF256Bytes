@@ -222,7 +222,7 @@ namespace BrlDRO.Ventas
                     oEntity.NotExpand = oEntity.SerialID == 0 ? true : false;
                     objDoc.Detail.Add(oEntity);
                 }
-
+                objDoc.SetPGroup();
             }
             catch (Exception ex)
             {

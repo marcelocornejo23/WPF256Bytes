@@ -264,6 +264,82 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgDevOrderDetail
+    public class dgDevOrderSerie: Edl256.dgRow
+    {
+        private int _productid;
+        private int _batchid;
+        private int _serialid;
+        private string _proddesc;
+        private string _batch;
+        private string _expdate;
+        private string _tracegs1;
+        private int _qtydoc;
+        private int _qtydev;
+        private int _qtydis;
+        private int _qtyord;
+        private int _qtying;
+
+        public int ProductID
+        {
+            get { return _productid; }
+            set { _productid = value; RaisePropertyChanged("ProductID"); }
+        }
+        public int BatchID
+        {
+            get { return _batchid; }
+            set { _batchid = value; RaisePropertyChanged("BatchID"); }
+        }
+        public int SerialID
+        {
+            get { return _serialid; }
+            set { _serialid = value; RaisePropertyChanged("SerialID"); }
+        }
+        public string ProdDesc
+        {
+            get { return _proddesc; }
+            set { _proddesc = value; RaisePropertyChanged("ProdDesc"); }
+        }
+        public string Batch
+        {
+            get { return _batch; }
+            set { _batch = value; RaisePropertyChanged("BatchID"); }
+        }
+        public string ExpDate
+        {
+            get { return _expdate; }
+            set { _expdate = value; RaisePropertyChanged("ExpDate"); }
+        }
+        public string TraceGS1
+        {
+            get { return _tracegs1; }
+            set { _tracegs1 = value; RaisePropertyChanged("TraceGS1"); }
+        }
+        public int QtyDoc
+        {
+            get { return _qtydoc; }
+            set { _qtydoc = value; RaisePropertyChanged("QtyDoc"); }
+        }
+        public int QtyDev
+        {
+            get { return _qtydev; }
+            set { _qtydev = value; RaisePropertyChanged("QtyDev"); }
+        }
+        public int QtyDis
+        {
+            get { return _qtydis; }
+            set { _qtydis = value; RaisePropertyChanged("QtyDis"); }
+        }
+        public int QtyOrd
+        {
+            get { return _qtyord; }
+            set { _qtyord = value; RaisePropertyChanged("QtyOrd"); }
+        }
+        public int QtyIng
+        {
+            get { return _qtying; }
+            set { _qtying = value; RaisePropertyChanged("QtyIng"); }
+        }
+    }
     public class dgDevOrderDetail : EdlDRO.dgProdSerDetail
     {
         private int _qtydoc;
@@ -386,39 +462,42 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> PGroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> Series = new Edl256.FullObservableCollection<dgDevOrderDetail>();
+        public Edl256.FullObservableCollection<dgDevOrderSerie> Seriesx = new Edl256.FullObservableCollection<dgDevOrderSerie>();
         public cmDocDevOrder()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            if (DevID != 0)
-            {
-                PGroup.Clear();
-                PGroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate, x.NotExpand })
-                        .Select(y => new dgDevOrderDetail
-                        {
-                            DocID = y.First().DocID,
-                            Item = y.First().Item,
-                            ProductID = y.First().ProductID,
-                            ProductName = y.First().ProductName,
-                            Detail = y.First().Detail,
-                            BatchID = y.First().BatchID,
-                            Batch = y.First().Batch,
-                            VtoDate = y.First().VtoDate,
-                            NotExpand= y.First().NotExpand,
-                            QtyDoc = y.Sum(z => z.QtyDoc),
-                            QtyDev = y.Sum(z => z.QtyDev),
-                            QtyOrd = y.Sum(z => z.QtyOrd),
-                            QtyIng = y.Sum(z => z.QtyIng)
-                        }).ToList());
-                RaisePropertyChanged("SumQtyDoc");
-                RaisePropertyChanged("SumQtyDev");
-                RaisePropertyChanged("SumQtyDis");
-                RaisePropertyChanged("SumQtyOrd");
-                RaisePropertyChanged("SumQtyIng");
-                RaisePropertyChanged("SumQtyFal");
-            }
+            RaisePropertyChanged("SumQtyDoc");
+            RaisePropertyChanged("SumQtyDev");
+            RaisePropertyChanged("SumQtyDis");
+            RaisePropertyChanged("SumQtyOrd");
+            RaisePropertyChanged("SumQtyIng");
+            RaisePropertyChanged("SumQtyFal");
+        }
+        #endregion
+
+        #region SetPGroup
+        public void SetPGroup()
+        {
+            PGroup.AddRange(Detail.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.BatchID, x.Batch, x.VtoDate, x.NotExpand })
+                    .Select(y => new dgDevOrderDetail
+                    {
+                        DocID = y.First().DocID,
+                        Item = y.First().Item,
+                        ProductID = y.First().ProductID,
+                        ProductName = y.First().ProductName,
+                        Detail = y.First().Detail,
+                        BatchID = y.First().BatchID,
+                        Batch = y.First().Batch,
+                        VtoDate = y.First().VtoDate,
+                        NotExpand = y.First().NotExpand,
+                        QtyDoc = y.Sum(z => z.QtyDoc),
+                        QtyDev = y.Sum(z => z.QtyDev),
+                        QtyOrd = y.Sum(z => z.QtyOrd),
+                        QtyIng = y.Sum(z => z.QtyIng)
+                    }).ToList());
         }
         #endregion
 

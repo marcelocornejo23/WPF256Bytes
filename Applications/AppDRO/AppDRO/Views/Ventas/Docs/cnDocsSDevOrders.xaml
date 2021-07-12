@@ -21,7 +21,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="0" 
-                    Width="805" Height="200" 
+                    Width="805" Height="100" 
                     HeadersVisibility="None"
                     Margin="0,0,0,0" HorizontalAlignment="Left"
                     cntBorderThickness="1,0,1,0" cntCornerRadius="0"

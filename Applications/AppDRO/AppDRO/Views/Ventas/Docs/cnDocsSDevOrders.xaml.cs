@@ -86,6 +86,7 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.SetPGroup();
                 }
                 catch (Exception exCmd)
                 {
@@ -174,17 +175,52 @@ namespace AppDRO
         #region dtgPGroup_RowDetailsVisibilityChanged
         private void dtgPGroup_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgPGroup);
-            foreach (DataGridRow row in rows)
-            {
-                row.Height = _rowheightmin;
-            }
-            if (dtgPGroup.SelectedIndex != -1 & dtgPGroup.RowDetailVisible)
+            if (dtgPGroup.SelectedIndex != -1)
             {
                 objDoc.Series.Clear();
                 int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
                 int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
                 objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
+                //foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0))
+                //{
+                //    objDoc.Series.Add(new EdlDRO.Ventas.dgDevOrderSerie() { 
+                //        ProductID=item.ProductID,
+                //        BatchID=item.BatchID,
+                //        SerialID=item.SerialID,
+                //        ProdDesc=item.ProdDesc,
+                //        Batch=item.Batch,
+                //        ExpDate=item.ExpDate,
+                //        TraceGS1=item.TraceGS1,
+                //        QtyDoc=item.QtyDoc,
+                //        QtyDev=item.QtyDev,
+                //        QtyDis=item.QtyDis,
+                //        QtyOrd=item.QtyOrd,
+                //        QtyIng=item.QtyIng
+                //    });
+                //}
+                //objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
+                DataGrid dgp = (DataGrid)sender;
+                foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+                {
+                    try
+                    {
+                        dtg.SetCtrls(FormAction, dgp.IsReadOnly);
+                        dtg.ItemsSource = objDoc.Series;
+                    }
+                    catch { }
+                }
+            }
+            var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgPGroup);
+            foreach (DataGridRow row in rows)
+            {
+                row.Height = _rowheightmin;
+            }
+            if (dtgPGroup.RowDetailVisible)
+            {
+                //objDoc.Series.Clear();
+                //int ProductID = objDoc.PGroup[dtgPGroup.SelectedIndex].ProductID;
+                //int BatchID = objDoc.PGroup[dtgPGroup.SelectedIndex].BatchID;
+                //objDoc.Series.AddRange(objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0));
                 if (objDoc.Series.Count > 0)
                 {
                     int rowheightser = objDoc.Series.Count * _rowheightmin;
@@ -254,7 +290,8 @@ namespace AppDRO
                         int SerialID = objDoc.Series[IndexRow].SerialID;
                         int QtyOrd = objDoc.Series[IndexRow].QtyOrd;
                         objDoc.Detail.Where(x => x.SerialID == SerialID).Update(x => x.QtyOrd = QtyOrd);
-                        //objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyOrd = objDoc.Series.Sum(y => y.QtyOrd));
+                        objDoc.PGroup.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).
+                            Update(x => x.QtyOrd = objDoc.Detail.Where(y => y.ProductID == ProductID & y.BatchID == BatchID).Sum(y => y.QtyOrd));
                     }
                 }
             }
