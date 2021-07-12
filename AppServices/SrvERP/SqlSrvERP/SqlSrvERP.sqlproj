@@ -130,6 +130,7 @@
     <None Include="Procesar\00-VERIFICAR.sql" />
     <None Include="Procesar\91-ControlStock.sql" />
     <None Include="Store Procedures\Docs\21-genAjustes.sql" />
+    <None Include="Store Procedures\Docs\14-salDevOrders.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
@@ -221,7 +222,5 @@
   </ItemGroup>
   <ItemGroup>
     <Build Include="0-ERPBosch\04-GetGLN.sql" />
-    <Build Include="Store Procedures\Docs\12-salOrders.sql" />
-    <Build Include="Store Procedures\Docs\13-salWorkOrders.sql" />
   </ItemGroup>
 </Project>
