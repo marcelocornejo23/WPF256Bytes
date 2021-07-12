@@ -31,7 +31,7 @@ namespace EdlDRO.Ventas
         private int _dordtypeid;
         private int _doccauseid;
         private int _eventtypeid;
-        private bool _docserial;
+        private bool _sntcancel;
         private string _filename;
 
         public int EventTypeID
@@ -60,10 +60,10 @@ namespace EdlDRO.Ventas
             set { _doccauseid = value; RaisePropertyChanged("DocCauseID"); }
         }
 
-        public bool DocSerial
+        public bool SNTCancel
         {
-            get { return _docserial; }
-            set { _docserial = value; RaisePropertyChanged("DocSerial"); }
+            get { return _sntcancel; }
+            set { _sntcancel = value; RaisePropertyChanged("SNTCancel"); }
         }
         public string FileName
         {

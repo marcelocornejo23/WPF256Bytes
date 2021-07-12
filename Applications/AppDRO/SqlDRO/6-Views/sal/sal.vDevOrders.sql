@@ -1,21 +1,34 @@
 ﻿Create Or Alter View [sal].[vDevOrders]
 As
 	Select a.DocID,a.DocTyp,a.DevLet,a.DevID,a.StockID,a.DocDate,
-		a.CustomerID,a.DOrdTypeID,a.EventTypeID,a.DocCauseID,
-		a.DocSerial,a.FileName,a.Note,
+		a.CustomerID,a.AgentID,a.CarrierID,a.DOrdTypeID,a.EventTypeID,
+		a.DocCauseID,a.SNTCancel,a.FileName,a.Note,
 		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
 		CustomerName=isnull(b.Name,''),
 		ProvCode=isnull(c.ProvCode,''),
-		CityName=isnull(c.name,''),	DocLet=a.DevLet,
-		DocPto=case when a.DevLet='R' then d.DocPto else e.DocPto end,
-		DocNum=case when a.DevLet='R' then d.DocPto else e.DocNum end,
-		AgentID=case when a.DevLet='R' then d.AgentID else e.AgentID end
+		CityName=isnull(c.name,''),	
+		AgentName=isnull(g.name,''),
+		AgentAddress=isnull(g.AddressStreet,''),
+		AgentAddressNote=isnull(g.AddressNote,''),
+		AgentProvinceID=isnull(g.ProvinceID,0),
+		AgentProvCode=isnull(g.ProvCode,''),
+		AgentCityName=isnull(g.CityName,''),
+		AgentPostalCode=isnull(g.PostalCode,''),
+		AgentCuit=isnull(g.cuit,''),
+		AgentGln=isnull(g.Gln,''),
+		CarrierName=isnull(h.Name,''),
+		DevFCE=case when a.DevLet In ('A','B','C') then case when e.CbteTipo<200 then 1 else 0 end else 0 end,
+		DevPto=case when a.DevLet='R' then d.DocPto when a.DevLet='X' then 0 else e.DocPto end,
+		DevNum=case when a.DevLet='R' then d.DocPto when a.DevLet='X' then f.DocID  else e.DocNum end
 		From [sal].[DevOrders] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
 		Left Outer Join [sal].[DispatchNotes] d On a.DevID=d.DocID and a.DevLet='R'
-		Left Outer Join [sal].[Invoices] e On a.DevID=e.DocID and a.DevLet<>'R'
+		Left Outer Join [sal].[Invoices] e On a.DevID=e.DocID and a.DevLet In ('A','B','C')
+		Left Outer Join [sto].[AdjustmentsNeg] f On a.DevID=e.DocID and a.DevLet='X'
+		Left Outer Join [snt].[vAgents] g On a.AgentID=g.AgentID
+		Left Outer Join [log].[Carriers] h On a.CarrierID=h.CarrierID
 GO
 
 Create Or Alter View [sal].[vDocDevOrders]

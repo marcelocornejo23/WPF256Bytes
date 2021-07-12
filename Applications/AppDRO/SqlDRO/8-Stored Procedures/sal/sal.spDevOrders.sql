@@ -21,7 +21,7 @@ Begin
 				From [sto].[Transactions] a
 				Left Outer Join [sal].[DispatchNotes] b On a.Doc='RV' and a.DocID=b.DocID
 				Left Outer Join [sal].[Invoices] c On a.Doc='FV' and a.DocID=c.DocID
-				Left Outer Join [sto].[AdjustmentsNeg] d On a.Doc='RV' and a.DocID=d.DocID
+				Left Outer Join [sto].[AdjustmentsNeg] d On a.Doc='AN' and a.DocID=d.DocID
 				Where a.SerialID=@SerialID
 					and a.Doc In ('RV','FV','AN')
 				Order By a.UpdDate Desc
