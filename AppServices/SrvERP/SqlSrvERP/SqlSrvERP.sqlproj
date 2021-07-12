@@ -223,6 +223,5 @@
     <Build Include="0-ERPBosch\04-GetGLN.sql" />
     <Build Include="Store Procedures\Docs\12-salOrders.sql" />
     <Build Include="Store Procedures\Docs\13-salWorkOrders.sql" />
-    <Build Include="Store Procedures\Docs\14-salDevOrders.sql" />
   </ItemGroup>
 </Project>
