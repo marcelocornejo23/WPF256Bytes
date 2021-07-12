@@ -108,7 +108,6 @@
     <None Include="Helpers\fox.Comprobantes.sql" />
     <None Include="Procesar\22-Verificar Tablas.sql" />
     <None Include="Procesar\23-Procesar.sql" />
-    <None Include="Store Procedures\Docs\13-salOrders.sql" />
     <None Include="Store Procedures\Docs\16-salInvoices.sql" />
     <None Include="Store Procedures\Docs\Script1.sql" />
     <None Include="Store Procedures\Docs\17-salDispatchInvoices.sql" />
@@ -130,7 +129,6 @@
     <None Include="Procesar\12-TrazaControl3.sql" />
     <None Include="Procesar\00-VERIFICAR.sql" />
     <None Include="Procesar\91-ControlStock.sql" />
-    <None Include="Store Procedures\Docs\14-salWorkOrders.sql" />
     <None Include="Store Procedures\Docs\21-genAjustes.sql" />
   </ItemGroup>
   <ItemGroup>
@@ -148,9 +146,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\08-log.spReEntries.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Store Procedures\Docs\12-salDevOrders.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="1-SRV\3-erp.vAnmatTransc.sql" />
@@ -226,5 +221,8 @@
   </ItemGroup>
   <ItemGroup>
     <Build Include="0-ERPBosch\04-GetGLN.sql" />
+    <Build Include="Store Procedures\Docs\12-salOrders.sql" />
+    <Build Include="Store Procedures\Docs\13-salWorkOrders.sql" />
+    <Build Include="Store Procedures\Docs\14-salDevOrders.sql" />
   </ItemGroup>
 </Project>
