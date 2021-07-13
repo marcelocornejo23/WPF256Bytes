@@ -87,8 +87,7 @@ namespace AppDRO
                 BrlDRO.Ventas.brDocsDevOrders oBrl = new BrlDRO.Ventas.brDocsDevOrders();
                 try
                 {
-                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                    objDoc.SetPGroup();
+                    oBrl.GetDetail(objDoc, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {

@@ -386,6 +386,7 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevOrderDetail> Detail = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> PGroup = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public Edl256.FullObservableCollection<dgDevOrderDetail> Series = new Edl256.FullObservableCollection<dgDevOrderDetail>();
+        public Edl256.FullObservableCollection<dgDevOrderDetail> DetSav = new Edl256.FullObservableCollection<dgDevOrderDetail>();
         public cmDocDevOrder()
         {
             PGroup.CollectionChanged += PGroup_CollectionChanged;
@@ -477,6 +478,7 @@ namespace EdlDRO.Ventas
             if (Detail != null) Detail.Clear();
             if (PGroup != null) PGroup.Clear();
             if (Series != null) PGroup.Clear();
+            if (DetSav != null) DetSav.Clear();
         }
         #endregion
     }

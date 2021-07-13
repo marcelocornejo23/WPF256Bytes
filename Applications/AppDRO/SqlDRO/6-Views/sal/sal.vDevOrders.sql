@@ -42,3 +42,11 @@ As
 		Left Outer Join [qms].[vComplaintDocs] y On a.DocTyp=y.DocTyp and a.DocID=y.DocID
 		Left Outer Join [qms].[vTicketDocs] z On a.DocTyp=z.DocTyp 	and a.DocID=z.DocID
 GO
+
+Create Or Alter View [sal].[vDopDevOrders]
+As
+	Select a.DocID,b.ProductID,b.BatchID,b.SerialID
+		From [sal].[DevOrders] a
+		Left Outer Join [sal].[DevOrdersDetail] b On a.DocID=b.DocID
+		Group By a.DocID,b.ProductID,b.BatchID,b.SerialID
+GO

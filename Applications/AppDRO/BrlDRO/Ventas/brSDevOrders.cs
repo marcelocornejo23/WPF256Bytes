@@ -81,18 +81,18 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region GetDetail
-        public void GetDetail(Edl256.FullObservableCollection<EdlDRO.Ventas.dgDevOrderDetail> oCollection, int DocID, string UserLog)
+        public void GetDetail(EdlDRO.Ventas.cmDocDevOrder objDoc, string UserLog)
         {
             DalDRO.Ventas.daDevOrders oDal = new DalDRO.Ventas.daDevOrders();
             try
             {
+                List<EdlDRO.Ventas.dgDevOrderDetail> oCollection = new List<EdlDRO.Ventas.dgDevOrderDetail>();
                 Edl256.FullObservableCollection<EdlDRO.Ventas.dgDevOrderDetail> oEntities = new Edl256.FullObservableCollection<EdlDRO.Ventas.dgDevOrderDetail>();
-                DataTable dt = oDal.GetDetail(DocID, UserLog);
+                DataTable dt = oDal.GetDetail(objDoc.DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Ventas.dgDevOrderDetail oEntity = new EdlDRO.Ventas.dgDevOrderDetail();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    oEntity.Item = Bdl256.fnHelper.ConvertToInt32(dr["Item"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
@@ -108,10 +108,38 @@ namespace BrlDRO.Ventas
                     oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    int QtpDev = Bdl256.fnHelper.ConvertToInt32(dr["QtpDev"]);
+                    int QtpOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtpOrd"]);
+                    int QtpIng = Bdl256.fnHelper.ConvertToInt32(dr["QtpIng"]);
+                    bool IsFound = false;
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail item in oCollection.Where(x=>x.ProductID==oEntity.ProductID & x.BatchID==oEntity.BatchID))
+                    {
+                        IsFound = true;
+                    }
+                    if(!IsFound)
+                    {
+                        oCollection.Add(new EdlDRO.Ventas.dgDevOrderDetail() { 
+                            ProductID=oEntity.ProductID,
+                            BatchID=oEntity.BatchID,
+                            QtyOrd=QtpOrd,
+                            QtyIng=QtpIng,
+                            QtyDev=QtpDev
+                        });
+                    }
                     oEntity.NotExpand = oEntity.SerialID == 0 ? true : false;
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.Item).ThenBy(x => x.ProdDesc));
+                objDoc.Detail.AddRange(oEntities.OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x=>x.TraceGS1));
+                objDoc.SetPGroup();
+                foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup)
+                {
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail itep in oCollection.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID))
+                    {
+                        item.QtyDev += itep.QtyDev;
+                        item.QtyOrd += itep.QtyOrd;
+                        item.QtyIng += itep.QtyIng;
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -131,7 +159,7 @@ namespace BrlDRO.Ventas
                 obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathDetail = XmlPath + "/Detail/dgDevOrderDetail";
+                string XmlPathDetail = XmlPath + "/DetSav/dgDevOrderDetail";
                 RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
             }
             catch (Exception ex)
@@ -153,7 +181,7 @@ namespace BrlDRO.Ventas
                 obj.Entity = null;
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathDetail = XmlPath + "/Detail/dgDevOrderDetail";
+                string XmlPathDetail = XmlPath + "/DetSav/dgDevOrderDetail";
                 RetVal = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
             }
             catch (Exception ex)
