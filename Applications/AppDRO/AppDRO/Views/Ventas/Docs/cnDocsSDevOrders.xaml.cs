@@ -150,6 +150,48 @@ namespace AppDRO
         }
         #endregion
 
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            try
+            {
+                if (objDoc.SumQtyOrd == 0)
+                {
+                    RetVal = "NO SE HA SOLICITADO NINGUN PRODUCTO";
+                }
+                else
+                {
+                    string Msg = "";
+                    if (objDoc.SNTCancel)
+                    {
+                        Msg = "SE ANULARAN LAS TRANSACCIONES DE VENTAS INFORMADAS AL SNT";
+                    }
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup.Where(x => x.NotExpand == false))
+                    {
+                        int Series = objDoc.Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID).Sum(x => x.QtyOrd);
+                        if (Series == 0)
+                        {
+                            Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
+                                "NO SE HAN ESPECIFICADO TODAS LAS SERIES SOLICITADAS";
+                            break;
+                        }
+                    }
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                        Msg + Environment.NewLine + Environment.NewLine + "DESEA CONTINUAR") == MessageBoxResult.No)
+                    {
+                        RetVal = "NODIALOG";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                RetVal = ex.Message;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region AfterAddItem
         public override void AfterAddItem()
         {

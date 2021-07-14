@@ -160,7 +160,7 @@
                     Click="btnSearch_Click" HorizontalAlignment="Right"
                     Width="70" Margin="0,-3,0,0" Height="20"
                     Style="{DynamicResource ButtonStyle}"/>
-                <dro:ccCboPDevOrderTypes Grid.Row="2" x:Name="DOrdTypeID" 
+                <dro:ccCboSDevOrderTypes Grid.Row="2" x:Name="DOrdTypeID" 
                     Key="Tipo:" lblWidth="40"
                     valBinding="true" valWidth="185"  
                     cntMargin="0,0,0,0" cntIsRequired="true"
@@ -173,7 +173,7 @@
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <dro:ccCboEventTypes Grid.Row="3" x:Name="EventTypeID" 
                     Key="Evento:" cntMargin="0,0,0,0"
-                    valBinding="true" cntIsReadOnly="True"
+                    valBinding="true" 
                     valWidth="420" cntIsRequired="true"
                     lblWidth="40" cboParameter="PD"   
                     Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -196,6 +196,10 @@
                     cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
                     Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="0" x:Name="SNTCancel" 
+                    Key="Cancelar SNT:" lblWidth="70"
+                    valBinding="True" cntMargin="150,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" 
                     cntTabOrder="2" valBinding="True" 

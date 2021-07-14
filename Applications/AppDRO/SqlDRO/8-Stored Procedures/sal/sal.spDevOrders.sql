@@ -127,6 +127,7 @@ End
 Return @Flag
 GO
 
+
 Create Or Alter Procedure [sal].[uspAddDocsDevOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -146,13 +147,15 @@ Begin
 			Declare @DocID int
 			Insert Into [sal].[DevOrders]
 				(DevLet,DevID,DocDate,StockID,CustomerID,AgentID,CarrierID,
-					DOrdTypeID,EventTypeID,DocCauseID,SNTCancel,FileName,Note,CreUser)
+					DOrdTypeID,EventTypeID,DocCauseID,Priority,SNTCancel,
+					FileName,Note,CreUser)
 				Select DevLet,DevID,DocDate,StockID,CustomerID,AgentID,CarrierID,
-					DOrdTypeID,EventTypeID,DocCauseID,SNTCancel,FileName,Note,@UserLog
+					DOrdTypeID,EventTypeID,DocCauseID,Priority,SNTCancel,
+					FileName,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DevLet char(1),DevID int,DocDate datetime,StockID int,
 						CustomerID int,AgentID int,CarrierID int,DOrdTypeID int,
-						EventTypeID int,DocCauseID int,SNTCancel bit,
+						EventTypeID int,DocCauseID int,Priority int,SNTCancel bit,
 						FileName varchar(50),Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())	
 			Set @RetVal=Convert(char(12),@DocID)
@@ -192,8 +195,9 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[DevOrders]
 				Set DevLet=x.DevLet,DevID=x.DevID,DocDate=x.DocDate,
-					StockID=x.StockID,CustomerID=x.CustomerID,AgentID=x.AgentID,
-					CarrierID=x.CarrierID,DOrdTypeID=x.DOrdTypeID,
+					StockID=x.StockID,CustomerID=x.CustomerID,
+					AgentID=x.AgentID,CarrierID=x.CarrierID,
+					DOrdTypeID=x.DOrdTypeID,Priority=x.Priority,
 					SNTCancel=x.SNTCancel,DocCauseID=x.DocCauseID,
 					FileName=x.FileName,StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -202,7 +206,8 @@ Begin
 					With (DocID int,DevLet char(1),DevID int,DocDate datetime,
 						StockID int,CustomerID int,AgentID int,CarrierID int,
 						DOrdTypeID int,EventTypeID int,DocCauseID int,SNTCancel bit,
-						FileName varchar(50),Note varchar(250),StdID char(1))  x
+						Priority int,FileName varchar(50),
+						Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

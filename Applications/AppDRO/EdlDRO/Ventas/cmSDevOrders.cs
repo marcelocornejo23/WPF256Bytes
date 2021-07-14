@@ -120,7 +120,9 @@ namespace EdlDRO.Ventas
         public string DevLet
         {
             get { return _devlet; }
-            set { _devlet = value;
+            set
+            {
+                _devlet = value;
                 if (String.IsNullOrEmpty(_devdoc) & !String.IsNullOrEmpty(_devlet))
                 {
                     switch (_devlet)
@@ -143,10 +145,12 @@ namespace EdlDRO.Ventas
         public string DevDoc
         {
             get { return _devdoc; }
-            set { _devdoc = value; 
-                if(String.IsNullOrEmpty(_devlet) & !String.IsNullOrEmpty(_devdoc))
+            set
+            {
+                _devdoc = value;
+                if (String.IsNullOrEmpty(_devlet) & !String.IsNullOrEmpty(_devdoc))
                 {
-                    switch(_devdoc)
+                    switch (_devdoc)
                     {
                         case "RV":
                             _devlet = "R";
@@ -359,6 +363,11 @@ namespace EdlDRO.Ventas
                 case "QtyOrd":
                     if (QtyOrd > QtyDis)
                         ErrorMsg = "NO SE PUEDE SUPERAR LA CANTIDAD DISPONIBLE";
+                    else
+                    {
+                        if (QtyOrd < QtyIng)
+                            ErrorMsg = "LA CANTIDAD PEDIDA NO PUEDE SER MENOR A LA YA INGRESADA";
+                    }
                     break;
             }
             return ErrorMsg;
@@ -399,6 +408,15 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("SumQtyOrd");
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyFal");
+            DetSav.Clear();
+            foreach (dgDevOrderDetail item in PGroup.Where(x => x.QtyOrd > 0))
+            {
+                int Series = Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID).Sum(x => x.QtyOrd);
+                if (Series == 0)
+                    DetSav.Add(item);
+                else
+                    DetSav.AddRange(Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID & x.QtyOrd > 0));
+            }
         }
         #endregion
 

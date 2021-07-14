@@ -60,6 +60,7 @@ CREATE TABLE [sal].[DevOrders](
 	[DOrdTypeID] [sal].[DOrdTypeID] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[DocCauseID] [gen].[StdCauseID],
+	[Priority] [tinyint] NOT NULL DEFAULT(3),
 	[SNTCancel] [bit] NOT NULL DEFAULT(0),
 	[FileName] [gen].[FileName] NOT NULL,
 	[StdID] [gen].[StdID],
