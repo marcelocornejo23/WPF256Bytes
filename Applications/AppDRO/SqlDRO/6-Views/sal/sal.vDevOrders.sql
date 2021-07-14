@@ -20,7 +20,7 @@ As
 		CarrierName=isnull(h.Name,''),
 		DevFCE=case when a.DevLet In ('A','B','C') then case when e.CbteTipo<200 then 1 else 0 end else 0 end,
 		DevPto=case when a.DevLet='R' then d.DocPto when a.DevLet='X' then 0 else e.DocPto end,
-		DevNum=case when a.DevLet='R' then d.DocPto when a.DevLet='X' then f.DocID  else e.DocNum end
+		DevNum=case when a.DevLet='R' then d.DocNum when a.DevLet='X' then f.DocID  else e.DocNum end
 		From [sal].[DevOrders] a
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [gen].[vCities] c On b.CityID=c.CityID

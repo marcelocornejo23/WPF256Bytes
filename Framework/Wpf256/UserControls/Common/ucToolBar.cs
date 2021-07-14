@@ -418,6 +418,7 @@ namespace Wpf256
                     if (uc.IsVisible)
                         uc.SetView(FormAction);
                 }
+                cnChild.CustomCtrEnabled(FormAction, ctrlsEnabled);
             }
         }
         #endregion

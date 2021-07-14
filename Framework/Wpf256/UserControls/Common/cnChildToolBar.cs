@@ -241,6 +241,7 @@ namespace Wpf256
             obj.InEdition = true;
         }
         public virtual void SetCtrEnabled(Forms.Action FormAction, bool ctrlsEnabled) { }
+        public virtual void CustomCtrEnabled(Forms.Action FormAction, bool ctrlsEnabled) { }
         public virtual void InitCtrls() { }
         public virtual void TabFocus() { }
         public virtual void AfterAddItem() { }

@@ -56,6 +56,10 @@ namespace AppDRO
                 dtgPGroup.Columns[7].IsReadOnly = true;
                 btnSearch.IsEnabled = true;
             }
+            else
+            {
+                dtgPGroup.CanUserAddRows = false;
+            }
         }
         #endregion
 
@@ -65,10 +69,7 @@ namespace AppDRO
             EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
             objDoc.Entity = oCustomer;
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
-            {
-                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
-            }
+            AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
         }
         #endregion
 
@@ -163,22 +164,22 @@ namespace AppDRO
                 else
                 {
                     string Msg = "";
-                    if (objDoc.SNTCancel)
-                    {
-                        Msg = "SE ANULARAN LAS TRANSACCIONES DE VENTAS INFORMADAS AL SNT";
-                    }
-                    foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup.Where(x => x.NotExpand == false))
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup.Where(x => x.NotExpand == false & x.QtyOrd > 0))
                     {
                         int Series = objDoc.Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID).Sum(x => x.QtyOrd);
                         if (Series == 0)
                         {
-                            Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
-                                "NO SE HAN ESPECIFICADO TODAS LAS SERIES SOLICITADAS";
+                            Msg = "NO SE HAN ESPECIFICADO TODAS LAS SERIES SOLICITADAS";
                             break;
                         }
                     }
+                    if ((bool)objDoc.SNTCancel)
+                    {
+                        Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") + 
+                            "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT";
+                    }
                     if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                        Msg + Environment.NewLine + Environment.NewLine + "DESEA CONTINUAR") == MessageBoxResult.No)
+                        Msg + Environment.NewLine + Environment.NewLine + "CONFIRME SI DESEA GRABAR ESTE COMPROBANTE") == MessageBoxResult.No)
                     {
                         RetVal = "NODIALOG";
                     }
@@ -216,11 +217,22 @@ namespace AppDRO
         }
         #endregion
 
+        #region CustomCtrEnabled
+        public override void CustomCtrEnabled(Wpf256.Forms.Action FormAction, bool ctrlsEnabled)
+        {
+            AgentID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+            CarrierID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+        }
+        #endregion
+
         #region dtgPGroup_RowDetailsVisibilityChanged
         private void dtgPGroup_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
-            //dgp.IsReadOnly = dgp.RowDetailVisible;
+            foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcDataGrid>(e.DetailsElement))
+            {
+                dtg.IsReadOnly = dgp.IsReadOnly;
+            }
             if (dtgPGroup.SelectedIndex != -1)
             {
                 objDoc.Series.Clear();
@@ -246,7 +258,7 @@ namespace AppDRO
             {
                 if (objDoc.Series.Count > 0)
                 {
-                    int rowheightser = objDoc.Series.Count * _rowheightmin;
+                    int rowheightser = (objDoc.Series.Count + 1) * _rowheightmin;
                     int rowheightmax = rowheightser < _rowheightmax ? rowheightser : _rowheightmax;
                     foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
                     {
@@ -301,7 +313,7 @@ namespace AppDRO
             if (dep is DataGridCell)
             {
                 DataGridCell cell = dep as DataGridCell;
-                if (cell != null)
+                if (cell != null && !dtgPGroup.IsReadOnly)
                 {
                     int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
                     if (cell.Column.Header.ToString() == "CAN.PED")
@@ -331,42 +343,45 @@ namespace AppDRO
         }
         private void dtgGroup_Click(bool IsLeftClick, MouseButtonEventArgs e)
         {
-            if (IsDetailClick)
+            if (!dtgPGroup.IsReadOnly)
             {
-                IsDetailClick = false;
-            }
-            else
-            {
-                DependencyObject dep = (DependencyObject)e.OriginalSource;
-                while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+                if (IsDetailClick)
                 {
-                    dep = VisualTreeHelper.GetParent(dep);
-                }
-                if (dep == null)
-                    return;
-                if (dep is DataGridColumnHeader)
-                {
-                    DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                    if (columnHeader.Content.ToString() == "CAN.PED")
-                    {
-                        objDoc.PGroup.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
-                        objDoc.Detail.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
-                    }
+                    IsDetailClick = false;
                 }
                 else
                 {
-                    if (dep is DataGridCell)
+                    DependencyObject dep = (DependencyObject)e.OriginalSource;
+                    while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
                     {
-                        DataGridCell cell = dep as DataGridCell;
-                        if (cell != null)
+                        dep = VisualTreeHelper.GetParent(dep);
+                    }
+                    if (dep == null)
+                        return;
+                    if (dep is DataGridColumnHeader)
+                    {
+                        DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                        if (columnHeader.Content.ToString() == "CAN.PED")
                         {
-                            int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
-                            if (cell.Column.Header.ToString() == "CAN.PED")
+                            objDoc.PGroup.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                            objDoc.Detail.Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                        }
+                    }
+                    else
+                    {
+                        if (dep is DataGridCell)
+                        {
+                            DataGridCell cell = dep as DataGridCell;
+                            if (cell != null)
                             {
-                                objDoc.PGroup[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
-                                int ProductID = objDoc.PGroup[IndexRow].ProductID;
-                                int BatchID = objDoc.PGroup[IndexRow].BatchID;
-                                objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                                int IndexRow = Wpf256.DataGridHelper.GetRowIndex(cell);
+                                if (cell.Column.Header.ToString() == "CAN.PED")
+                                {
+                                    objDoc.PGroup[IndexRow].QtyOrd = IsLeftClick ? 0 : objDoc.PGroup[IndexRow].QtyDis;
+                                    int ProductID = objDoc.PGroup[IndexRow].ProductID;
+                                    int BatchID = objDoc.PGroup[IndexRow].BatchID;
+                                    objDoc.Detail.Where(x => x.ProductID == ProductID & x.BatchID == BatchID).Update(x => x.QtyOrd = IsLeftClick ? 0 : x.QtyDis);
+                                }
                             }
                         }
                     }

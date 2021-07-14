@@ -22,7 +22,6 @@
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="0" 
                     Width="805" Height="100" 
-                    HeadersVisibility="None"
                     Margin="0,0,0,0" HorizontalAlignment="Left"
                     cntBorderThickness="1,0,1,0" cntCornerRadius="0"
                     CanUserAddRows="False" CanUserDeleteRows="False"
@@ -131,15 +130,15 @@
                     CntChild="AppERP.cnEntCustomerDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
                 <erp:ccCboDocLet Grid.Row="1" x:Name="DevLet" 
-                    cntTabOrder="4" valBinding="True"
+                    cntTabOrder="3" valBinding="True"
                     lblWidth="70" 
-                    cntIsRequired="True" cntIsGridQuery="True"
+                    cntIsRequired="True" 
                     cntMargin="0,0,0,0" cntIsEnabled="False"
                     Style="{DynamicResource genDocLetStyle}"/>
                 <dro:ccCboDevDocs Grid.Row="1" x:Name="DevDoc" 
-                    cntTabOrder="2" valBinding="True"
+                    cntTabOrder="4" valBinding="True"
                     cntMargin="125,0,0,0" valWidth="120"
-                    cntIsGridQuery="true" cntIsRequired="True"
+                    cntIsRequired="True" cntIsGridQuery="True"
                     Style="{DynamicResource genDocsStyle}"/>
                 <cc:ccLblCheckBox Grid.Row="1" x:Name="DevFCE" 
                     Key="FacCred:" valBinding="True"  
@@ -201,7 +200,7 @@
                     valBinding="True" cntMargin="150,0,0,0"
                     Style="{DynamicResource LblCheckBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
-                    Key="Número:" 
+                    Key="Número:" cntIsGridQuery="true" 
                     cntTabOrder="2" valBinding="True" 
                     cntMargin="240,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>
@@ -227,7 +226,7 @@
                         </Grid.RowDefinitions>
                         <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
                             cntTabOrder="1" valBinding="true" 
-                            cntIsRequired="True" cntIsReadOnly="False"
+                            cntIsRequired="True" 
                             cntMargin="0,0,0,0" 
                             Style="{DynamicResource genPriorityStyle}"/>
                         <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
