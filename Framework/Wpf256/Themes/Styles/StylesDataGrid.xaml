@@ -55,7 +55,7 @@
 					        CornerRadius="{Binding cntCornerRadius, RelativeSource={RelativeSource AncestorType={x:Type cc:bcDataGrid}}}"
 					        Padding="{TemplateBinding Padding}"
 					        SnapsToDevicePixels="True">
-                        <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false">                        
+                        <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false">
                             <ScrollViewer.Template>
                                 <ControlTemplate TargetType="{x:Type ScrollViewer}">
                                     <Grid>
@@ -131,8 +131,8 @@
         <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
         <Setter Property="RowStyle" Value="{StaticResource DataGridRowBaseStyle}"/>
         <Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderEditStyle}"/>
-    </Style>    
-    
+    </Style>
+
     <Style x:Key="DataGridQueryStyle" TargetType="{x:Type DataGrid}"
         BasedOn="{StaticResource DataGridStyle}">
         <Setter Property="RowHeaderWidth" Value="0"/>
@@ -200,7 +200,7 @@
             <Setter.Value>
                 <ControlTemplate>
                     <Border Style="{DynamicResource DataGridBorRowHeaderStyle}">
-                        <TextBlock  Width="15"
+                        <TextBlock Width="15"
                             ToolTip="{Binding RelativeSource={RelativeSource
                                 FindAncestor, AncestorType={x:Type DataGridRow}},
                                 Path=(Validation.Errors)[0].ErrorContent}">
@@ -243,7 +243,7 @@
     </Style>
 
     <Style x:Key="DataGridTemplateBaseStyle" TargetType="{x:Type DataGrid}">
-        <Setter Property="MinRowHeight" Value="20"/>        
+        <Setter Property="MinRowHeight" Value="20"/>
         <Setter Property="VerticalAlignment" Value="Top"/>
         <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Hidden"/>
@@ -261,19 +261,19 @@
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource GridLines}"/>
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridTemplateHeaderStyle}"/>
         <Setter Property="MinRowHeight" Value="20"/>
-    </Style>    
-    
+    </Style>
+
     <Style x:Key="DataGridRowDetailTempBaseStyle" TargetType="{x:Type DataGrid}"
         BasedOn="{StaticResource DataGridBaseStyle}">
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DatagridColumnHeaderTemplateStyle}"/>
         <Setter Property="VerticalScrollBarVisibility" Value="Visible"/>
     </Style>
-    
+
     <Style x:Key="DataGridRowDetailTempEditStyle" TargetType="{x:Type DataGrid}"
         BasedOn="{StaticResource DataGridRowDetailTempBaseStyle}">
         <Setter Property="VerticalScrollBarVisibility" Value="Hidden"/>
-        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>        
+        <Setter Property="HorizontalScrollBarVisibility" Value="Hidden"/>
         <Setter Property="Height" Value="40"/>
-    </Style>    
+    </Style>
 
 </ResourceDictionary>

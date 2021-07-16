@@ -15,13 +15,13 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
         <DataTemplate x:Key="DetailTemplate">
-            <Grid Background="LightGray" HorizontalAlignment="Stretch">
+            <Grid Background="LightGray" HorizontalAlignment="Left">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="0" 
-                    Width="805" Height="100" 
+                    Width="805" Height="40"
+                    VerticalScrollBarVisibility="Hidden"
                     Margin="0,0,0,0" HorizontalAlignment="Left"
                     cntBorderThickness="1,0,1,0" cntCornerRadius="0"
                     CanUserAddRows="False" CanUserDeleteRows="False"
@@ -62,7 +62,7 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
-                        <cc:dgTemplateColumn Header="CAN.PED" Width="36" IsReadOnly="True">
+                        <cc:dgTemplateColumn Header="CAN.PED" Width="50" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
@@ -70,7 +70,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                             <DataGridTemplateColumn.CellEditingTemplate>
                                 <DataTemplate>
-                                    <cc:dgTextBoxInteger MaxLength="6"   
+                                    <cc:dgTextBoxInteger
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
                                             Text="{Binding Path=QtyOrd, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                 </DataTemplate>

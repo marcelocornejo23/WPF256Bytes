@@ -322,8 +322,20 @@ namespace Wpf256.CustomControls
             KeyUp += OnKeyUp;
         }
 
+        //public override void OnApplyTemplate()
+        //{NO FUNCIONA DEJA EL TEXBOX SIN PODER EDITAR
+        //    Binding newBinding = new Binding();
+        //    Binding curBinding = BindingOperations.GetBinding(this, TextBox.TextProperty);
+        //    newBinding.Delay = 1000;
+        //    newBinding.Path = curBinding.Path;
+        //    newBinding.Mode = curBinding.Mode;
+        //    newBinding.StringFormat = curBinding.StringFormat;
+        //    newBinding.UpdateSourceTrigger = curBinding.UpdateSourceTrigger;
+        //    BindingOperations.SetBinding(this, TextBox.TextProperty, newBinding);
+        //}
+
         #region PreviewTextInput
-        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+            private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
         {
             bool approvedDecimalPoint = false;
 
@@ -335,8 +347,6 @@ namespace Wpf256.CustomControls
             }
             if (e.Text != "-" && !(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
                 e.Handled = true;
-
-
         }
         #endregion
 

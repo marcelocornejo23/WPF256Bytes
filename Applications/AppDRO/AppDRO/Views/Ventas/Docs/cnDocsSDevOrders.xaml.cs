@@ -104,7 +104,7 @@ namespace AppDRO
             int SerialID = 0;
             if (objDoc.PGroup.Count > 0)
                 SerialID = objDoc.PGroup[0].SerialID;
-            SerialID = 100010445; //100617782;
+            //SerialID = 100010445; //100617782;
             if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
@@ -225,7 +225,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgPGroup_RowDetailsVisibilityChanged
+        #region dtgPGroup_RowDetailsVisibilityChanged   
         private void dtgPGroup_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
             Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
@@ -258,26 +258,28 @@ namespace AppDRO
             {
                 if (objDoc.Series.Count > 0)
                 {
-                    int rowheightser = (objDoc.Series.Count + 1) * _rowheightmin;
-                    int rowheightmax = rowheightser < _rowheightmax ? rowheightser : _rowheightmax;
+                    int rowheightser = (objDoc.Series.Count + (dtgPGroup.SelectedIndex == 0 ? 0 : 1)) * _rowheightmin;
+                    int rowheightmax = (rowheightser < _rowheightmax ? rowheightser : _rowheightmax);
                     foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
                     {
                         try
                         {
+                            dtg.HeadersVisibility = dtgPGroup.SelectedIndex == 0 ? DataGridHeadersVisibility.None : DataGridHeadersVisibility.All;
+                            dtg.Height = rowheightmax;
                             dtg.SetCtrls(FormAction, dgp.IsReadOnly);
                             dtg.ItemsSource = objDoc.Series;
-                            if (rowheightser <= _rowheightmax)
-                            {
-                                dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
-                                dtg.Columns[7].Width = 50;
-                                dtg.Columns[8].Width = 7;
-                            }
-                            else
-                            {
-                                dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
-                                dtg.Columns[7].Width = 36;
-                                dtg.Columns[8].Width = 0;
-                            }
+                            //if (rowheightser <= _rowheightmax)
+                            //{
+                            //    dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
+                            //    dtg.Columns[7].Width = 50;
+                            //    dtg.Columns[8].Width = 7;
+                            //}
+                            //else
+                            //{
+                            //    dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
+                            //    dtg.Columns[7].Width = 36;
+                            //    dtg.Columns[8].Width = 0;
+                            //}
                         }
                         catch { }
                     }

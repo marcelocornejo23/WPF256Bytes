@@ -84,7 +84,7 @@
                         <DataTemplate>
                             <cc:dgTextBoxDecNeg MaxLength="2"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
-                                Text="{Binding DefCopies, StringFormat={}{0:0;-0;#},
+                                Text="{Binding DefCopies, StringFormat={}{0:0;-0;#}, Delay=500,
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                             </cc:dgTextBoxDecNeg>
                         </DataTemplate>

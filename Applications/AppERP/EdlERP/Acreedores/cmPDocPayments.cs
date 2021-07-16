@@ -123,7 +123,7 @@ namespace EdlERP.Acreedores
                 AmountRetGcia = 0;
                 decimal AmountGrav = 0;
                 decimal Tasa = 0;
-                if (oSupplier.GciaInscID != GciaInscIDExento)
+                if (oSupplier.GciaInscID != GciaInscIDExento & oSupplier.SupplierID != 0)
                 {
                     bool GciaAutoRetencion = (bool)oSupplier.GciaAutoRetencion;
                     DateTime ExcIni = Edl256.Helper.ConvertToDateTime(oSupplier.GciaExcIni);
