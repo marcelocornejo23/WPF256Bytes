@@ -55,10 +55,28 @@ namespace AppDRO
                 dtgPGroup.Columns[0].IsReadOnly = false;
                 dtgPGroup.Columns[7].IsReadOnly = true;
                 btnSearch.IsEnabled = true;
+                dtgPGroup.Columns[0].Width = 243;
+                dtgPGroup.Columns[1].Width = 190;
+                dtgPGroup.Columns[8].Visibility = Visibility.Collapsed;
+                dtgPGroup.Columns[9].Width = 0;
+                SumQtyDoc.Margin = new Thickness(622, 0, 0, 0);
+                SumQtyDev.Margin = new Thickness(672, 0, 0, 0);
+                SumQtyDis.Margin = new Thickness(722, 0, 0, 0);
+                SumQtyOrd.Margin = new Thickness(772, 0, 0, 0);
+                SumQtyIng.Width = 0;
             }
             else
             {
                 dtgPGroup.CanUserAddRows = false;
+                dtgPGroup.Columns[0].Width = 210;
+                dtgPGroup.Columns[1].Width = 170;
+                dtgPGroup.Columns[8].Visibility = Visibility.Visible;
+                dtgPGroup.Columns[9].Width = 7;
+                SumQtyDoc.Margin = new Thickness(565, 0, 0, 0);
+                SumQtyDev.Margin = new Thickness(615, 0, 0, 0);
+                SumQtyDis.Margin = new Thickness(665, 0, 0, 0);
+                SumQtyOrd.Margin = new Thickness(715, 0, 0, 0);
+                SumQtyIng.Width = 50;
             }
         }
         #endregion
@@ -104,7 +122,7 @@ namespace AppDRO
             int SerialID = 0;
             if (objDoc.PGroup.Count > 0)
                 SerialID = objDoc.PGroup[0].SerialID;
-            //SerialID = 100010445; //100617782;
+            SerialID = 100010445; //100617782;
             if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
@@ -245,6 +263,21 @@ namespace AppDRO
                     {
                         dtg.SetCtrls(FormAction, dgp.IsReadOnly);
                         dtg.ItemsSource = objDoc.Series;
+                        dtg.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
+                        if (FormAction == Wpf256.Forms.Action.Insert)
+                        {
+                            dtg.Columns[0].Width = 242;
+                            dtg.Columns[3].Width = 240;
+                            dtg.Columns[8].Width = 0;
+                            dtg.Columns[9].Width = 0;
+                        }
+                        else
+                        {
+                            dtg.Columns[0].Width = 189;
+                            dtg.Columns[3].Width = 240;
+                            dtg.Columns[8].Width = 50;
+                            dtg.Columns[9].Width = 7;
+                        }
                     }
                     catch { }
                 }
@@ -268,18 +301,6 @@ namespace AppDRO
                             dtg.Height = rowheightmax;
                             dtg.SetCtrls(FormAction, dgp.IsReadOnly);
                             dtg.ItemsSource = objDoc.Series;
-                            //if (rowheightser <= _rowheightmax)
-                            //{
-                            //    dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
-                            //    dtg.Columns[7].Width = 50;
-                            //    dtg.Columns[8].Width = 7;
-                            //}
-                            //else
-                            //{
-                            //    dtg.VerticalScrollBarVisibility = ScrollBarVisibility.Hidden;
-                            //    dtg.Columns[7].Width = 36;
-                            //    dtg.Columns[8].Width = 0;
-                            //}
                         }
                         catch { }
                     }

@@ -30,7 +30,7 @@
                     Style="{DynamicResource DataGridStyle}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Binding="{Binding ProdDesc}"
-                            Header="PRODUCTO" Width="239" IsReadOnly="True"
+                            Header="PRODUCTO" Width="246" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding Batch}"
                             Header="LOTE" Width="80" IsReadOnly="True"
@@ -76,7 +76,14 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
-                        <DataGridTextColumn Binding="{Binding Flag}" 
+                        <cc:dgTemplateColumn Header="CAN.ING" Width="50" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyIng, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding Flag}"
                             Header=" " IsReadOnly="True" Width="0"
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                     </DataGrid.Columns>
@@ -268,7 +275,7 @@
                         MouseRightButtonUp="dtgPGroup_MouseRightButtonUp"
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="240" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="247" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -325,8 +332,15 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
+                            <cc:dgTemplateColumn Header="CAN.ING" Width="50" IsReadOnly="True">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding QtyIng, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </cc:dgTemplateColumn>
                             <DataGridTextColumn Binding="{Binding Flag}" 
-                                Header=" " IsReadOnly="True"
+                                Header=" " IsReadOnly="True" Width="0"
                                 CellStyle="{StaticResource DataGridFlagStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
@@ -346,6 +360,10 @@
                         valWidth="50" cntMargin="765,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyIng"
+                        valWidth="50" cntMargin="765,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#"               
+                        Style="{DynamicResource LbvDGTotRightStyle}"/>                    
                 </Grid>
             </ui:bcStackPanel>
         </Grid>
