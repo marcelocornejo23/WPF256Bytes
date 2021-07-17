@@ -4,10 +4,10 @@
     <!--Window-->
     <Color x:Key="WindowBackgroudGradient1Color">#FFDFDFDF</Color>
     <Color x:Key="WindowBackgroudGradient2Color">#FFC2C2C2</Color>
-    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="Maroon"/>
+    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="#FFF441A1"/>
     <SolidColorBrush x:Key="WindowBarTitleForegroundBrush" Color="White"/>
     <!--Menu-->
-    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="Maroon"/>
+    <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="#FFF441A1"/>
     <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="White"/>
     <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="Black"/>
     <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="White"/>
@@ -28,7 +28,7 @@
     <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#FFD8D8D8"/>
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
     <!--Controls-->
-    <Color x:Key="FocusedBackgroundColor">Maroon</Color>
+    <Color x:Key="FocusedBackgroundColor">#FFF441A1</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
     <Color x:Key="SelectedBackgroundColor">DarkGray</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>

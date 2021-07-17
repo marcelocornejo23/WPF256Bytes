@@ -204,6 +204,7 @@ namespace BrlDRO.Ventas
                 bool DevFCE = false;
                 if (objDoc.DevFCE != null)
                     DevFCE = (bool)objDoc.DevFCE;
+                List<EdlDRO.Ventas.dgDevOrderDetail> oCollection = new List<EdlDRO.Ventas.dgDevOrderDetail>();
                 DalDRO.Ventas.daDevOrders oDal = new DalDRO.Ventas.daDevOrders();
                 DataTable dt = oDal.GetDevOrdersDoc(objDoc.DevLet, objDoc.DevPto,
                     objDoc.DevNum, DevFCE, SerialID, UserLog);
@@ -247,10 +248,32 @@ namespace BrlDRO.Ventas
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.QtyDoc = Bdl256.fnHelper.ConvertToInt32(dr["QtyDoc"]);
                     oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
+                    int QtpDev = Bdl256.fnHelper.ConvertToInt32(dr["QtpDev"]);
+                    bool IsFound = false;
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail item in oCollection.Where(x => x.ProductID == oEntity.ProductID & x.BatchID == oEntity.BatchID))
+                    {
+                        IsFound = true;
+                    }
+                    if (!IsFound)
+                    {
+                        oCollection.Add(new EdlDRO.Ventas.dgDevOrderDetail()
+                        {
+                            ProductID = oEntity.ProductID,
+                            BatchID = oEntity.BatchID,
+                            QtyDev = QtpDev
+                        });
+                    }
                     oEntity.NotExpand = oEntity.SerialID == 0 ? true : false;
                     objDoc.Detail.Add(oEntity);
                 }
                 objDoc.SetPGroup();
+                foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup)
+                {
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail itep in oCollection.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID))
+                    {
+                        item.QtyDev += itep.QtyDev;
+                    }
+                }
             }
             catch (Exception ex)
             {

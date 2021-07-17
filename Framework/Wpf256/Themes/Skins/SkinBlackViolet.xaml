@@ -1,38 +1,38 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <!--Window-->
-    <Color x:Key="WindowBackgroudGradient1Color">#FF7C16D4</Color>
+    <Color x:Key="WindowBackgroudGradient1Color">#FF4B0081</Color>
     <Color x:Key="WindowBackgroudGradient2Color">White</Color>
-    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="#FF7C16D4"/>
+    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="#FF4B0081"/>
     <SolidColorBrush x:Key="WindowBarTitleForegroundBrush" Color="White"/> 
     <!--Menu-->
     <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="Black"/>
     <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="White"/>
     <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="Black"/>
     <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="White"/>    
-    <SolidColorBrush x:Key="MenuIcon2" Color="#FF7C16D4"/>
+    <SolidColorBrush x:Key="MenuIcon2" Color="#FF4B0081"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--PanelSet-->
-    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="#FF7C16D4"/>
+    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="#FF4B0081"/>
     <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="White"/>
     <!--View-->
     <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="#ABABAB"/>
     <SolidColorBrush x:Key="ViewBarTitleForegroundBrush" Color="Black"/>
     <SolidColorBrush x:Key="ViewLabelForegroundBrush" Color="White"/>
-    <Color x:Key="ViewBackgroudGradient1Color">#FF7C16D4</Color>
+    <Color x:Key="ViewBackgroudGradient1Color">#FF4B0081</Color>
     <Color x:Key="ViewBackgroudGradient2Color">White</Color>    
     <!--Entity-->
     <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
     <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>
     <!--Dialog-->
-    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#FF7C16D4"/>
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#FF4B0081"/>
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="White"/>
     <!--Control-->    
     <Color x:Key="FocusedBackgroundColor">Black</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
-    <Color x:Key="SelectedBackgroundColor">#FF7C16D4</Color>
+    <Color x:Key="SelectedBackgroundColor">#FF4B0081</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
-    <Color x:Key="PressedBackgroundColor">#FF7C16D4</Color>
+    <Color x:Key="PressedBackgroundColor">#FF4B0081</Color>
     <Color x:Key="PressedForegroundColor">White</Color>
     <Color x:Key="MouseOverBackgroundColor">Black</Color>
     <Color x:Key="MouseOverForegroundColor">White</Color>
@@ -40,7 +40,7 @@
     <Color x:Key="DisabledForegroundColor">Black</Color>
     <!--Gradient-->
     <Color x:Key="GradientLightColor">#FFDFDFDE</Color>
-    <Color x:Key="GradientMediumColor">#FF7C16D4</Color>
+    <Color x:Key="GradientMediumColor">#FF4B0081</Color>
     <Color x:Key="GradientDarkColor">#FF727164</Color>
 
 </ResourceDictionary>      
