@@ -21,7 +21,6 @@
         </Grid.RowDefinitions>
         <cc:ccDataGrid x:Name="dtgWorkDocs" Grid.Row="0" Margin="0,20,0,0"
             Width="392" Height="100" CanUserAddRows="False"
-            MouseDoubleClick="dtgWorkDocs_MouseDoubleClick"
             RowStyle="{StaticResource DataGridRowAlternatingStyle}"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>

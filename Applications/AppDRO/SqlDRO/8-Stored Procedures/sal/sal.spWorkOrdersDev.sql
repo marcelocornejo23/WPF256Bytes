@@ -1,6 +1,6 @@
 ﻿Create Or Alter Function [sal].[ufnGetWorkOrdersDev] 
 (
-	@DocID int
+	@CustomerID int,@AgentID int,@DocID int
 )
 Returns Table
 As
@@ -23,17 +23,26 @@ Return
 		Select a.DocID,a.DevID,b.PackID,b.ProductID,b.BatchID,b.SerialID,b.SNTInf,QtyDoc=b.Quantity
 			From [sal].[DevOrders] a
 			Left Outer Join [sal].[DispatchNotesDetail] b On a.DevID=b.DocID
-			Where a.DocID=@DocID and a.DevLet='R'
+			Where a.DevLet='R'
+				and (a.CustomerID=@CustomerID or @CustomerID=0)
+				and (a.AgentID=@AgentID or @AgentID=0)
+				and (a.DocID=@DocID or @DocID=0)
 		Union
 		Select a.DocID,a.DevID,b.PackID,b.ProductID,b.BatchID,b.SerialID,b.SNTInf,QtyDoc=b.Quantity
 			From [sal].[DevOrders] a
 			Left Outer Join [sal].[InvoicesDetail] b On a.DevID=b.DocID
-			Where a.DocID=@DocID and a.DevLet In ('A','B','C')
+			Where a.DevLet In ('A','B','C')
+				and (a.CustomerID=@CustomerID or @CustomerID=0)
+				and (a.AgentID=@AgentID or @AgentID=0)
+				and (a.DocID=@DocID or @DocID=0)
 		Union
 		Select a.DocID,a.DevID,b.PackID,b.ProductID,b.BatchID,b.SerialID,SNTInf=0,QtyDoc=b.QtyNeg
 			From [sal].[DevOrders] a
 			Left Outer Join [sto].[AdjustmentsNegDetail] b On a.DevID=b.DocID
-			Where a.DocID=@DocID and a.DevLet='X'
+			Where a.DevLet='X'
+				and (a.CustomerID=@CustomerID or @CustomerID=0)
+				and (a.AgentID=@AgentID or @AgentID=0)
+				and (a.DocID=@DocID or @DocID=0)
 		) x
 	Left Outer Join [pro].[Products] a On x.ProductID=a.ProductID
 	Left Outer Join [pro].[Batchs] b On x.BatchID=b.BatchID
@@ -60,6 +69,7 @@ GO
 
 Create Or Alter Procedure [sal].[uspGetWorkOrdersDev] 
 (
+	@CustomerID int,@AgentID int,
 	@DocID int,@UserLog varchar(20)
 )
 As
@@ -71,11 +81,11 @@ Begin
 			b.DocDate,b.StockID,b.Recall,b.SNTCancel,b.Priority,
 			b.CustomerID,b.CustomerName,b.ProvCode,b.CityName,
 			b.AgentID,b.AgentName,b.AgentAddress,
-			b.AgentCityName,b.AgentProvCode,
+			b.AgentCityID,b.AgentCityName,b.AgentProvCode,
 			b.AgentCuit,b.AgentGln,b.CarrierID,b.CarrierName,
 			b.DOrdTypeID,DOrdTypeName=isnull(c.Name,''),
 			b.DocCauseID,DocCauseName=isnull(d.Name,''),a.*
-			From [sal].[ufnGetWorkOrdersDev](@DocID) a
+			From [sal].[ufnGetWorkOrdersDev](@CustomerID,@AgentID,@DocID) a
 			Left Outer Join [sal].[vDevOrders] b On a.DocID=b.DocID
 			Left Outer Join [sal].[DevOrderTypes] c On b.DOrdTypeID=c.DOrdTypeID
 			Left Outer Join [gen].[StdCauses] d On b.DocCauseID=d.StdCauseID
@@ -91,4 +101,3 @@ Begin
 End
 Return @Flag
 GO
-

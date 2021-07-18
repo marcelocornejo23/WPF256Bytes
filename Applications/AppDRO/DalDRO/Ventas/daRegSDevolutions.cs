@@ -10,7 +10,7 @@ namespace DalDRO.Ventas
     public class daRegDevolutions
     {
         #region GetWorkOrdersDev
-        public DataTable GetWorkOrdersDev(int DocID, string UserLog)
+        public DataTable GetWorkOrdersDev(int CustomerID, int AgentID, int DocID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -19,6 +19,8 @@ namespace DalDRO.Ventas
                 SqlCommand oCmd = new SqlCommand("[sal].[uspGetWorkOrdersDev]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("CustomerID", SqlDbType.Int).Value = CustomerID;
+                oCmd.Parameters.Add("AgentID", SqlDbType.Int).Value = AgentID;
                 oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try

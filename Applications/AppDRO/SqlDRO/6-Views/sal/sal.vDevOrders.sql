@@ -13,6 +13,7 @@ As
 		AgentAddressNote=isnull(g.AddressNote,''),
 		AgentProvinceID=isnull(g.ProvinceID,0),
 		AgentProvCode=isnull(g.ProvCode,''),
+		AgentCityID=isnull(g.CityID,0),
 		AgentCityName=isnull(g.CityName,''),
 		AgentPostalCode=isnull(g.PostalCode,''),
 		AgentCuit=isnull(g.cuit,''),

@@ -53,9 +53,15 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>                
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0">
+            <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,5"   
+                IsEntity="True" Height="75" x:Name="EntityID"           
+                BarTitle="    C L I E N T E" InitEnabled="True"  
+                CntMain="AppERP.cnEntCustomerRed,AppERP"     
+                CntChild="AppERP.cnEntCustomerDet,AppERP"           
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Grid Grid.Row="1">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
@@ -63,37 +69,28 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Grid Grid.Column="0" HorizontalAlignment="Left">
+                <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="10"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:ccLblTextBox Grid.Row="1" x:Name="WorkNum" 
-                        Key="Pedido Devolucion:" lblWidth="40"
-                        cntIsRequired="True"
-                        valWidth="95" valBinding="true" 
-                        RaiseLostFocus="WorkNum_RaiseLostFocus"
-                        txtMaxLength="13" cntMargin="0,0,0,0"
-                        txtStringFormatEnabled="#############" 
-                        txtStringFormatDisabled="0000000000000;;#############"     
-                        Style="{DynamicResource LbhTextBoxIntegerStyle}"/>
-                    <cc:ccButton Grid.Row="2" x:Name="btnSearch"
-                        Content="BUSCAR" Click="btnSearch_Click"
-                        Width="95" Margin="0,15,0,0" 
-                        Height="25" HorizontalContentAlignment="Center"          
-                        Style="{DynamicResource ButtonStyle}"/>
-                    <cc:ccButton Grid.Row="3" x:Name="btnExit"
-                        Content="SALIR" Click="btnExit_Click" 
-                        Width="95" Margin="0,15,0,0" 
-                        Height="25" HorizontalContentAlignment="Center"          
-                        Style="{DynamicResource ButtonStyle}"/>
+                    <dro:ccCboSAgentCust Grid.Row="1" x:Name="AgentID" 
+                        valBinding="true" Key="Agente:" 
+                        cntIsRequired="true" cntMargin="-10,0,0,0"
+                        RaiseValueChanged="AgentID_RaiseValueChanged"
+                        Style="{DynamicResource sntAgentStyle}"/>
+                    <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
+                        Key="Transporte:" lblWidth="70"
+                        valBinding="true" valWidth="270" 
+                        cntIsRequired="true" cntMargin="0,0,0,0"
+                        RaiseValueChanged="CarrierID_RaiseValueChanged"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
-                <Grid Grid.Column="1" HorizontalAlignment="Left" Width="5"/>
+                <Grid Grid.Column="1" HorizontalAlignment="Left" Width="14"/>
                 <Grid Grid.Column="2" HorizontalAlignment="Left" Background="LightGray" Width="1"/>
-                <Grid Grid.Column="3" HorizontalAlignment="Left" Width="13"/>
+                <Grid Grid.Column="3" HorizontalAlignment="Left" Width="14"/>
                 <Grid Grid.Column="4" HorizontalAlignment="Left">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -101,28 +98,25 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <erp:ccCboCustomers Grid.Row="0" x:Name="CustomerID" 
-                        valBinding="true" cntIsEnabled="False"
-                        Key="Cliente:" cntMargin="0,0,0,0"
-                        Style="{DynamicResource regCustomerStyle}"/>
-                    <dro:ccCboSWorAgents Grid.Row="1" x:Name="AgentID" 
-                        valBinding="true" cntIsEnabled="False"
-                        cntIsRequired="true" cntMargin="0,0,0,0"
-                        Style="{DynamicResource worAgentStyle}"/>
-                    <dro:ccCboCarriers Grid.Row="2" x:Name="CarrierID" 
-                        Key="Transporte:" lblWidth="70" 
-                        cboMaxItemsCollection="999"
-                        valBinding="true" valWidth="270" 
-                        cntIsEnabled="False" cntMargin="0,0,0,0"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>
-                    <dro:ccCboStocks Grid.Row="3" x:Name="StockID" 
-                        Key="Stock:" lblWidth="70"
-                        valBinding="true" valWidth="270" 
-                        cntIsEnabled="False" cntMargin="0,0,0,0"
-                        Style="{DynamicResource LbvComboBoxStyle}"/>                    
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="WorkNum" 
+                        Key="Nº de Devolucion:" lblWidth="40" 
+                        valWidth="90" valBinding="true"
+                        txtMaxLength="13" cntMargin="0,0,0,0"
+                        txtStringFormatEnabled="#############" 
+                        txtStringFormatDisabled="0000000000000;;#############"     
+                        Style="{DynamicResource LbhTextBoxIntegerStyle}"/>
+                    <cc:ccButton Grid.Row="2" x:Name="btnSearch"
+                        Content="BUSCAR" Click="btnSearch_Click"
+                        Width="90" Margin="0,15,0,0" 
+                        Height="25" HorizontalContentAlignment="Center"          
+                        Style="{DynamicResource ButtonStyle}"/>
+                    <cc:ccButton Grid.Row="3" x:Name="btnExit"
+                        Content="SALIR" Click="btnExit_Click" 
+                        Width="90" Margin="0,15,0,0" 
+                        Height="25" HorizontalContentAlignment="Center"          
+                        Style="{DynamicResource ButtonStyle}"/>
                 </Grid>
             </Grid>
-
             <Grid Grid.Row="2" Margin="2,5,0,0">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -177,7 +171,7 @@
                                         Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
-                        </cc:dgTemplateColumn>                        
+                        </cc:dgTemplateColumn>
                         <DataGridTextColumn Binding="{Binding Flag}" 
                             Header=" " IsReadOnly="True"
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
@@ -190,12 +184,14 @@
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyFal" 
                     valWidth="50" cntMargin="384,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
-                    Style="{DynamicResource LbvDGTotRightStyle}"/>                
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagOrd" 
                     cntMargin="434,0,0,0" valBinding="True"
                     Style="{DynamicResource LbvDGFlagOrdStyle}"/>
             </Grid>
         </Grid>
+
+
         <Grid Grid.Column="1" Margin="0,0,10,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -299,10 +295,6 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <cc:ccCboPrinterTrays Grid.Column="0" x:Name="PrinterDoc" 
-                    Key="Impresora:" valBinding="True"
-                    valWidth="250" cntMargin="-10,5,0,0"
-                    Style="{DynamicResource wpfPrinterTrayStyle}"/>
                 <cc:ccButton x:Name="bntProdLoad" Grid.Column="1" 
                     Height="20" Width="120" Content="CARGAR PRODUCTOS"
                     Click="btnProdLoad_Click" Margin="20,0,0,0"

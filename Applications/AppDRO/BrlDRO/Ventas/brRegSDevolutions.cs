@@ -12,7 +12,7 @@ namespace BrlDRO.Ventas
     {
         #region GetWorkOrdersDev
         public void GetWorkOrdersDev(EdlDRO.Ventas.cmRegDevolution oEntity,
-            string WorkNum, string UserLog)
+            string WorkNum, int CustomerID, int AgentID, string UserLog)
         {
             int DocID = 0;
             if (!String.IsNullOrWhiteSpace(WorkNum))
@@ -23,7 +23,7 @@ namespace BrlDRO.Ventas
             try
             {
                 oEntity.DevOrders.Clear();
-                DataTable dt = oDal.GetWorkOrdersDev(DocID, UserLog);
+                DataTable dt = oDal.GetWorkOrdersDev(CustomerID, AgentID, DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Ventas.enWorkOrderDev oItem = new EdlDRO.Ventas.enWorkOrderDev();
@@ -38,6 +38,7 @@ namespace BrlDRO.Ventas
                     oItem.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oItem.AgentName = dr["AgentName"].ToString().Trim();
                     oItem.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                    oItem.AgentCityID = Bdl256.fnHelper.ConvertToInt32(dr["AgentCityID"]);
                     oItem.AgentCityName = dr["AgentCityName"].ToString().Trim();
                     oItem.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
                     oItem.AgentCuit = dr["AgentCuit"].ToString().Trim();
@@ -116,9 +117,7 @@ namespace BrlDRO.Ventas
                 obj.ColdType = objReg.ColdType;
                 obj.Priority = objReg.Priority;
                 obj.Fragile = objReg.Fragile;
-                obj.NotDispatch = objReg.NotDispatch;
                 obj.LargeVolumes = objReg.LargeVolumes;
-                obj.RemPto = objReg.RemPto;
                 obj.Remitos = objReg.Remitos;
                 obj.Devolutions.AddRange(objReg.Devolutions);
                 obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);

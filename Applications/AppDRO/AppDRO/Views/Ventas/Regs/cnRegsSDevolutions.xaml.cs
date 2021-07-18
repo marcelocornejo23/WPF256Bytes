@@ -23,9 +23,6 @@ namespace AppDRO
     public partial class cnRegsSDevolutions : Wpf256.cnRegs
     {
         EdlDRO.Ventas.cmRegDevolution objReg;
-        int _RemPto;
-        int _RemCopies;
-        int _RemCopDif;
         private bool SelItem = false;
         public cnRegsSDevolutions()
         {
@@ -43,31 +40,9 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            GetParameters();
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
             bntProdLoad.Visibility = UserLevelID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
-        }
-        #endregion
-
-        #region GetParameters
-        private void GetParameters()
-        {
-            try
-            {
-                BrlERP.brAppDocTyp oBrl = new BrlERP.brAppDocTyp();
-                List<EdlERP.enAppDocTyp> oAppDocTyp = oBrl.GetList("RX", "", Wpf256.bcApplication._UserLog);
-                if (oAppDocTyp.Count > 0)
-                {
-                    _RemPto = oAppDocTyp[0].DocPto;
-                    _RemCopies = oAppDocTyp[0].MaxCopies;
-                    _RemCopDif = oAppDocTyp[0].DifCopies;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-            }
         }
         #endregion
 
@@ -76,14 +51,12 @@ namespace AppDRO
         {
             try
             {
-                objReg.RemPto = _RemPto;
-                objReg.RemCopDif = _RemCopDif;
+                EntityID.SetCtrEnabled(true);
                 WorkNum.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 btnExit.IsEnabled = true;
                 btnPanel.IsEnabled = false;
                 bntProdLoad.IsEnabled = false;
-                PrinterDoc.IsEnabled = false;
                 WorkNum.Focus();
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -97,6 +70,56 @@ namespace AppDRO
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
+        }
+        #endregion
+
+        #region GetEntity
+        public override void GetEntity(Edl256.cmBaseINPC oEntity)
+        {
+            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+            if (oCustomer.Name != null)
+            {
+                objReg.CustomerID = oCustomer.CustomerID;
+                objReg.CustomerName = oCustomer.Name;
+                objReg.CityName = oCustomer.CityName;
+                objReg.ProvCode = oCustomer.ProvCode;
+                objReg.Cuit = oCustomer.Cuit;
+                AgentID.UpdList(objReg.CustomerID, objReg.AgentID, true, SelItem);
+                AgentID.IsEnabled = true;
+            }
+            else
+            {
+                objReg.AgentID = 0;
+                objReg.CarrierID = 0;
+                AgentID.IsEnabled = false;
+                CarrierID.IsEnabled = false;
+            }
+        }
+        #endregion
+
+        #region AgentID_RaiseValueChanged
+        private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            objReg.AgentAddress = AgentID.oEntity.AgentAddress;
+            objReg.AgentAddressNote = AgentID.oEntity.AgentAddressNote;
+            objReg.AgentCityID = AgentID.oEntity.CityID;
+            objReg.AgentCityName = AgentID.oEntity.AgentCityName;
+            objReg.AgentCuit = AgentID.oEntity.AgentCuit;
+            objReg.AgentGln = AgentID.oEntity.AgentGln;
+            objReg.AgentName = AgentID.oEntity.AgentName;
+            objReg.AgentPostalCode = AgentID.oEntity.AgentPostalCode;
+            objReg.AgentProvCode = AgentID.oEntity.AgentProvCode;
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, false, true, SelItem);
+            objReg.CarrierName = CarrierID.oEntity.CarrierName;
+            CarrierID.IsEnabled = true;
+        }
+        #endregion
+
+        #region CarrierID_RaiseValueChanged
+        private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            objReg.CarrierID = CarrierID.oEntity.CarrierID;
+            objReg.CarrierName = CarrierID.oEntity.CarrierName;
         }
         #endregion
 
@@ -125,21 +148,17 @@ namespace AppDRO
         #region btnSearch
         private void WorkNum_RaiseLostFocus(object sender, RoutedEventArgs e)
         {
-            if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
-            {
-                Search();
-            }
+            Search(false);
         }
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            Search();
+            Search(true);
         }
-        private void Search()
+        private void Search(bool IsValid)
         {
-            bool IsValid = true;
-            if (String.IsNullOrWhiteSpace(objReg.WorkNum))
+            if (String.IsNullOrWhiteSpace(objReg.WorkNum) & objReg.CustomerID==0 & objReg.AgentID==0)
             {
-                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL NUMERO DE PEDIDO DE DEVOLUCION");
+                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR LOS PARAMETROS DE BUSQUEDA"+Environment.NewLine+"CLIENTE, AGENTE, NUMERO DE PEDIDO DE DEVOLUCION");
                 IsValid = false;
             }
             if (IsValid)
@@ -149,7 +168,8 @@ namespace AppDRO
                 {
                     pgbBegin(4);
                     pgbUpdate(3);
-                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, Wpf256.bcApplication._UserLog);
+                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, 
+                        objReg.CustomerID, objReg.AgentID, Wpf256.bcApplication._UserLog);
                     if (objReg.DevOrders.Count == 0)
                     {
                         Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN PEDIDOS DE DEVOLUCION PENDIENTES");
@@ -157,16 +177,15 @@ namespace AppDRO
                     }
                     else
                     {
-                        CustomerID.UpdList(objReg.CustomerID);
-                        AgentID.UpdList(objReg.AgentID);
-                        PrinterDoc.UpdList(PrinterDoc.cboParameter);
-                        PrinterDoc.IsEnabled = true;
-                        objReg.RemPto = _RemPto;
+                        //CustomerID.UpdList(objReg.CustomerID);
+                        AgentID.UpdList(objReg.CustomerID, objReg.AgentID, true, true);
+                        CarrierID.UpdList(objReg.AgentID, objReg.AgentCityID, objReg.CarrierID, false, true, SelItem);
+                        EntityID.SetCtrEnabled(false);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
                         btnPanel.IsEnabled = true;
-                        popWorkOrders.Expand();
+                        //popWorkOrders.Expand();
                     }
                 }
                 catch (Exception exCmd)
@@ -479,28 +498,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region EndProcess
-        public override void EndProcess()
-        {
-            bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
-            {
-                Window win = ControlsHelper.FindParentWindow(chw);
-                if (win != null)
-                {
-                    wiWorkSDevolutions winLabel = new wiWorkSDevolutions();
-                    winLabel.cnReg = this;
-                    win.DataContext = this.DataContext;
-                    objReg.SetWorkDocs();
-                    winLabel.dtgBoxLabel.ItemsSource = objReg.dgBoxLabel;
-                    winLabel.dtgWorkDocs.ItemsSource = objReg.Devolutions;
-                    winLabel.SetDataContext(objReg);
-                    winLabel.Owner = win;
-                    winLabel.ShowDialog();
-                }
-            }
-        }
-        #endregion
         public override void Debug()
         {
         }

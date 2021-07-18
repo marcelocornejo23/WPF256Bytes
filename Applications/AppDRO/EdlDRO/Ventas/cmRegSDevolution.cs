@@ -21,6 +21,7 @@ namespace EdlDRO.Ventas
         public int AgentID;
         public string AgentName;
         public string AgentAddress;
+        public int AgentCityID;
         public string AgentCityName;
         public string AgentProvCode;
         public string AgentCuit;
@@ -824,26 +825,6 @@ namespace EdlDRO.Ventas
             get { return _notedoc; }
             set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
         }
-        public int RemCopies
-        {
-            get { return _remcopies; }
-            set { _remcopies = value; RaisePropertyChanged("RemCopies"); }
-        }
-        public int RemCopDif
-        {
-            get { return _remcopdif; }
-            set { _remcopdif = value; RaisePropertyChanged("RemCopDif"); }
-        }
-        public int RemPto
-        {
-            get { return _rempto; }
-            set { _rempto = value; RaisePropertyChanged("RemPto"); }
-        }
-        public bool NotDispatch
-        {
-            get { return _notdispatch; }
-            set { _notdispatch = value; RaisePropertyChanged("NotDispatch"); }
-        }
         #endregion
 
         #region Varios
@@ -864,8 +845,6 @@ namespace EdlDRO.Ventas
         public string AgentGln;
         public string AgentProvCode;
         public string CarrierName;
-        public int CarrierZoneID;
-        public string CarrierZoneName;
         #endregion
     }
     #endregion
@@ -874,11 +853,10 @@ namespace EdlDRO.Ventas
     public class cmRegDevolution : rgDevolution
     {
         public bool OrdProc;
-        public int WarehID = 11;
-        public int EventTypeIDDev = 5;
-        public int EventTypeIDVto = 18;
-        public int EventTypeIDPro = 20;
-        public int ShipTypeID = 2;
+        public int WarehID = 9;
+        public int EventTypeIDDev = 6;
+        public int EventTypeIDVto = 19;
+        public int EventTypeIDPro = 21;
 
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
@@ -889,27 +867,6 @@ namespace EdlDRO.Ventas
         public List<dgDevolutionDetail> DevolutionDetails = new List<dgDevolutionDetail>();
         public Edl256.FullObservableCollection<dgBoxLabel> dgBoxLabel = new Edl256.FullObservableCollection<dgBoxLabel>();
         public rgPackage Package = new rgPackage();
-
-        private string _printerdoc;
-        public string PrinterDoc
-        {
-            get { return _printerdoc; }
-            set { _printerdoc = value; RaisePropertyChanged("PrinterDoc"); }
-        }
-
-        private string _printerlab;
-        public string PrinterLab
-        {
-            get { return _printerlab; }
-            set { _printerlab = value; RaisePropertyChanged("PrinterLab"); }
-        }
-
-        private int _boxes;
-        public int Boxes
-        {
-            get { return _boxes; }
-            set { _boxes = value; RaisePropertyChanged("Boxes"); }
-        }
 
         public cmRegDevolution()
         {
@@ -973,18 +930,12 @@ namespace EdlDRO.Ventas
                         break;
                 }
             }
-            string[] CopList = Edl256.Helper.GetDocCopiesNames(RemCopies, RemCopDif, 0);
-            string Copies = CopList[1].ToString();
             Devolutions.Clear();
             if (QtyDev > 0) Devolutions.Add(new dgDevolution
             {
                 DocTip = "RD",
                 DocLet = "R",
                 StockID = StockID,
-                DocPto = RemPto,
-                MaxCopies = RemCopies,
-                DifCopies = RemCopDif,
-                Copies = Copies,
                 DocID = 1,
                 Description = "DEVOLUCION GENERAL",
                 EventTypeID = EventTypeIDDev,
@@ -997,10 +948,6 @@ namespace EdlDRO.Ventas
                 DocTip = "RD",
                 DocLet = "R",
                 StockID = StockID,
-                DocPto = RemPto,
-                MaxCopies = RemCopies,
-                DifCopies = RemCopDif,
-                Copies = Copies,
                 DocID = 2,
                 Description = "DEVOLUCION POR VENCIMIENTO",
                 EventTypeID = EventTypeIDVto,
@@ -1013,10 +960,6 @@ namespace EdlDRO.Ventas
                 DocTip = "RD",
                 DocLet = "R",
                 StockID = StockID,
-                DocPto = RemPto,
-                MaxCopies = RemCopies,
-                DifCopies = RemCopDif,
-                Copies = Copies,
                 DocID = 3,
                 Description = "DEVOLUCION POR PROHIBICION",
                 EventTypeID = EventTypeIDPro,
@@ -1116,65 +1059,6 @@ namespace EdlDRO.Ventas
                     HTypeID=y.First().HTypeID,
                     QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
-        }
-        #endregion
-
-        #region SetWorkDocs
-        public void SetWorkDocs()
-        {
-            Boxes = 1;
-            for (int i = 0; i < Devolutions.Count; i++)
-            {
-                if (Devolutions[i].ColdType > 1 || Devolutions[i].QtyFal == 0)
-                {
-                    Boxes = 2;
-                }
-            }
-            dgBoxLabel.Clear();
-            dgBoxLabel oLab = new dgBoxLabel();
-            oLab.CarrierID = CarrierID;
-            oLab.CarrierName = CarrierName;
-            oLab.Boxes = Boxes;
-            oLab.Print = true;
-            dgBoxLabel.Add(oLab);
-
-            int alternationindex = 0;
-            int index = 0;
-            foreach (dgDevolution item in Devolutions)
-            {
-                index++;
-                item.Item = index;
-                item.AlternationIndex = alternationindex;
-                alternationindex = alternationindex == 0 ? 1 : 0;
-            }
-            RaisePropertyChanged("SubQtyRem");
-        }
-        #endregion
-
-        #region SetPackage
-        public void SetPackage()
-        {
-            Package.Boxes = Boxes;
-            Package.EntityName = CustomerName;
-            Package.ShipTypeID = ShipTypeID;
-
-            Package.CarrierID = CarrierID;
-            Package.CarrierName = CarrierName;
-            Package.CarrierZoneID = CarrierZoneID;
-            Package.CarrierZoneName = CarrierZoneName;
-
-            Package.Priority = Priority;
-            Package.ColdType = ColdType;
-            Package.Note = Note;
-
-            Package.AgentID = AgentID;
-            Package.AgentName = AgentName;
-            Package.Address = AgentAddress;
-            Package.AddressNote = AgentAddressNote;
-            Package.CityID = AgentCityID;
-            Package.CityName = AgentCityName;
-            Package.PostalCode = AgentPostalCode;
-            Package.ProvCode = AgentProvCode;
         }
         #endregion
 
