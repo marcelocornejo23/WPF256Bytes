@@ -37,19 +37,28 @@ namespace AppDRO
                 }
                 else
                 {
-                    if (cnChild.FormID.Contains("Devolution"))
+                    if (cnChild.FormID.Contains("PDevolution"))
                     {
-                        EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)cnChild._oEntContext;
+                        EdlDRO.Compras.cmRegDevolution obj = (EdlDRO.Compras.cmRegDevolution)cnChild._oEntContext;
                         if (obj != null)
                             dtgProductsReEnt.ItemsSource = obj.ProdReEnt;
                     }
                     else
                     {
-                        if (cnChild.FormID.Contains("Destruction"))
+                        if (cnChild.FormID.Contains("SDevolution"))
                         {
-                            EdlDRO.cmRegDestruction obj = (EdlDRO.cmRegDestruction)cnChild._oEntContext;
+                            EdlDRO.Ventas.cmRegDevolution obj = (EdlDRO.Ventas.cmRegDevolution)cnChild._oEntContext;
                             if (obj != null)
                                 dtgProductsReEnt.ItemsSource = obj.ProdReEnt;
+                        }
+                        else
+                        {
+                            if (cnChild.FormID.Contains("Destruction"))
+                            {
+                                EdlDRO.cmRegDestruction obj = (EdlDRO.cmRegDestruction)cnChild._oEntContext;
+                                if (obj != null)
+                                    dtgProductsReEnt.ItemsSource = obj.ProdReEnt;
+                            }
                         }
                     }
                 }
@@ -100,9 +109,9 @@ namespace AppDRO
                 }
                 else
                 {
-                    if (cnChild.FormID.Contains("Devolution"))
+                    if (cnChild.FormID.Contains("PDevolution"))
                     {
-                        EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)cnChild._oEntContext;
+                        EdlDRO.Compras.cmRegDevolution obj = (EdlDRO.Compras.cmRegDevolution)cnChild._oEntContext;
                         #region Packages
                         if (obj != null)
                         {
@@ -137,9 +146,9 @@ namespace AppDRO
                     }
                     else
                     {
-                        if (cnChild.FormID.Contains("Destruction"))
+                        if (cnChild.FormID.Contains("SDevolution"))
                         {
-                            EdlDRO.cmRegDestruction obj = (EdlDRO.cmRegDestruction)cnChild._oEntContext;
+                            EdlDRO.Ventas.cmRegDevolution obj = (EdlDRO.Ventas.cmRegDevolution)cnChild._oEntContext;
                             #region Packages
                             if (obj != null)
                             {
@@ -171,6 +180,44 @@ namespace AppDRO
                                 }
                             }
                             #endregion
+                        }
+                        else
+                        {
+                            if (cnChild.FormID.Contains("Destruction"))
+                            {
+                                EdlDRO.cmRegDestruction obj = (EdlDRO.cmRegDestruction)cnChild._oEntContext;
+                                #region Packages
+                                if (obj != null)
+                                {
+                                    string Unique = obj.ProdReEnt[obj.ProdReEnt.Count - 1].Unique.ToString();
+                                    dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO ESTA SOLICITADO EN ESTE REGISTRO";
+                                    for (int i = 0; i < obj.ProdOrders.Count; i++)
+                                    {
+                                        if (Unique == obj.ProdOrders[i].UniqueID)
+                                        {
+                                            dtgProductsReEnt.ValidErrorMsg = "";
+                                            break;
+                                        }
+                                    }
+                                    if (dtgProductsReEnt.ValidErrorMsg == "")
+                                    {
+                                        dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO HA SIDO INGRESADO";
+                                        for (int i = 0; i < obj.Products.Count; i++)
+                                        {
+                                            if (Unique == obj.Products[i].Unique)
+                                            {
+                                                int Quantity = obj.Products[i].Quantity;
+                                                obj.Products.RemoveAt(i);
+                                                dtgProductsReEnt.ValidErrorMsg = "";
+                                                obj.ProdReEnt[obj.ProdReEnt.Count - 1].Quantity = Quantity;
+                                                obj.ProdReEnt[obj.ProdReEnt.Count - 1].IsLocked = true;
+                                                break;
+                                            }
+                                        }
+                                    }
+                                }
+                                #endregion
+                            }
                         }
                     }
                 }

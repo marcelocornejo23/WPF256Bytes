@@ -750,8 +750,8 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region rgPDevolution
-    public class rgPDevolution : EdlDRO.cmDocsStock
+    #region rgDevolution
+    public class rgDevolution : EdlDRO.cmDocsStock
     {
         public int Priority;
         public bool Fragile;
@@ -859,8 +859,8 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region cmRegPDevolution
-    public class cmRegPDevolution : rgPDevolution
+    #region cmRegDevolution
+    public class cmRegDevolution : rgDevolution
     {
         public bool OrdProc;
         public int WarehID = 11;
@@ -900,7 +900,7 @@ namespace EdlDRO.Compras
             set { _boxes = value; RaisePropertyChanged("Boxes"); }
         }
 
-        public cmRegPDevolution()
+        public cmRegDevolution()
         {
             Products.CollectionChanged += Products_CollectionChanged;
             ProdOrders.CollectionChanged += ProdOrders_CollectionChanged;
@@ -1275,8 +1275,8 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region xmRegPDevolution
-    public class xmRegPDevolution : rgPDevolution
+    #region xmRegDevolution
+    public class xmRegDevolution : rgDevolution
     {
         public int Remitos;
         public Edl256.FullObservableCollection<dgDevolution> Devolutions = new Edl256.FullObservableCollection<dgDevolution>();

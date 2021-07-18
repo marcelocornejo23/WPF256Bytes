@@ -22,22 +22,22 @@ namespace AppDRO
 {
     public partial class cnRegsPDevolutions : Wpf256.cnRegs
     {
-        EdlDRO.Compras.cmRegPDevolution objReg;
+        EdlDRO.Compras.cmRegDevolution objReg;
         int _RemPto;
         int _RemCopies;
         int _RemCopDif;
         private bool SelItem = false;
         public cnRegsPDevolutions()
         {
-            _oEntContext = new EdlDRO.Compras.cmRegPDevolution();
-            EdlDRO.Compras.cmRegPDevolution def = new EdlDRO.Compras.cmRegPDevolution();
+            _oEntContext = new EdlDRO.Compras.cmRegDevolution();
+            EdlDRO.Compras.cmRegDevolution def = new EdlDRO.Compras.cmRegDevolution();
             Edl256.InpcHelper.ResetProperties(def);
             def.StockID = 1;
             def.NotDispatch = true;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            objReg = (EdlDRO.Compras.cmRegPDevolution)_oEntContext;
+            objReg = (EdlDRO.Compras.cmRegDevolution)_oEntContext;
             dtgProdOrders.ItemsSource = objReg.ProdOrders;
             dtgProducts.ItemsSource = objReg.Products;
         }
@@ -196,7 +196,7 @@ namespace AppDRO
             }
             if (IsValid)
             {
-                BrlDRO.brRegPDevolutions oBrl = new BrlDRO.brRegPDevolutions();
+                BrlDRO.Compras.brRegDevolutions oBrl = new BrlDRO.Compras.brRegDevolutions();
                 try
                 {
                     pgbBegin(4);
@@ -517,7 +517,7 @@ namespace AppDRO
             {
                 InitAfterProcess = true;
                 pgbBegin(10);
-                BrlDRO.brRegPDevolutions oBrl = new BrlDRO.brRegPDevolutions();
+                BrlDRO.Compras.brRegDevolutions oBrl = new BrlDRO.Compras.brRegDevolutions();
                 RetVal = oBrl.UpdWorkOrdersDev(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
@@ -539,7 +539,7 @@ namespace AppDRO
                 Window win = ControlsHelper.FindParentWindow(chw);
                 if (win != null)
                 {
-                    wiWorkDevolutions winLabel = new wiWorkDevolutions();
+                    wiWorkPDevolutions winLabel = new wiWorkPDevolutions();
                     winLabel.cnReg = this;
                     win.DataContext = this.DataContext;
                     objReg.SetWorkDocs();

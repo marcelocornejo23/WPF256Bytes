@@ -1,0 +1,119 @@
+﻿<UserControl x:Class="AppDRO.cnWorkPDevolutions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:local="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccDataGrid x:Name="dtgWorkOrders" Grid.Row="0"
+            Width="460" Height="80" IsReadOnly="True"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding DocID, StringFormat='{}{0:00000000;;#}'}"
+                    Header="Nº ORDEN" Width="60" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding Description}"
+                    Header="TIPO DE DEVOLUCION" Width="270" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="PED" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="FAL" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Binding="{Binding Flag}" 
+                    Header=" " IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
+            </DataGrid.Columns>
+        </cc:ccDataGrid>        
+        <cc:ceDataGrid x:Name="dtgOrders" Grid.Row="1" Margin="0,10,0,0"
+            Width="460" Height="180" CanUserAddRows="False"
+            MouseDoubleClick="dtgOrders_MouseDoubleClick"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding DocID, StringFormat='{}{0:00000000;;#}'}"
+                    Header="Nº PEDIDO" Width="60" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
+                <DataGridTextColumn Binding="{Binding Description}"
+                    Header="DESCRIPCION" Width="240" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateCheckBox Header="SEL" Width="30">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Proc}" 
+                                HorizontalAlignment="Center" IsHitTestVisible="False"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Proc, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                                HorizontalAlignment="Center" Checked="dtgOrders_CheckBox" Unchecked="dtgOrders_CheckBox"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateCheckBox>               
+                <cc:dgTemplateColumn Header="PED" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="FAL" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Binding="{Binding Flag}" 
+                    Header=" " IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+        <cc:ccButton x:Name="btnCancel" 
+            Grid.Row="2" HorizontalAlignment="Left"
+            Content="CANCELAR" ToolTip="Cancelar"
+            Width="70" Margin="0,5,0,5"
+            Click="btnCancel_Click"    
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton x:Name="btnProcess"
+            Grid.Row="2" HorizontalAlignment="Left"
+            Content="COMENZAR" ToolTip="Comenzar"
+            Width="70" Margin="80,5,0,5"
+            Click="btnProcess_Click"     
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQtyOrd" 
+            valWidth="50" cntMargin="331,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="SubQtyFal" 
+            valWidth="50" cntMargin="381,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="2" x:Name="FlagOrd" 
+            cntMargin="431,0,0,0" valBinding="True"
+            Style="{DynamicResource LbvDGFlagOrdStyle}"/>
+    </Grid>
+</UserControl>

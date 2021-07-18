@@ -413,8 +413,8 @@
     <Compile Include="Views\Compras\Docs\cnDocsPInvoices.xaml.cs">
       <DependentUpon>cnDocsPInvoices.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Regs\cnWorkDevolutions.xaml.cs">
-      <DependentUpon>cnWorkDevolutions.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Regs\cnWorkPDevolutions.xaml.cs">
+      <DependentUpon>cnWorkPDevolutions.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\Templates\cnGridPProducts.xaml.cs">
       <DependentUpon>cnGridPProducts.xaml</DependentUpon>
@@ -431,8 +431,8 @@
     <Compile Include="Views\Compras\Regs\cnDevsOrders.xaml.cs">
       <DependentUpon>cnDevsOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Regs\wiWorkDevolutions.xaml.cs">
-      <DependentUpon>wiWorkDevolutions.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Regs\wiWorkPDevolutions.xaml.cs">
+      <DependentUpon>wiWorkPDevolutions.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\cnDocsSInvProdc.xaml.cs">
       <DependentUpon>cnDocsSInvProdc.xaml</DependentUpon>
@@ -887,6 +887,9 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTotSOrderDet.xaml.cs">
       <DependentUpon>cnTotSOrderDet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Regs\cnRegsSDevolutions.xaml.cs">
+      <DependentUpon>cnRegsSDevolutions.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Regs\cnRegsSDispatchNotes.xaml.cs">
       <DependentUpon>cnRegsSDispatchNotes.xaml</DependentUpon>
     </Compile>
@@ -908,11 +911,17 @@
     <Compile Include="Views\Ventas\Docs\Templates\ucDocViewsTender.xaml.cs">
       <DependentUpon>ucDocViewsTender.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Regs\cnWorkSDevolutions.xaml.cs">
+      <DependentUpon>cnWorkSDevolutions.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Regs\ucPanelProducts.xaml.cs">
       <DependentUpon>ucPanelProducts.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Ventas\Regs\wiWorkOrders.xaml.cs">
       <DependentUpon>wiWorkOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Regs\wiWorkSDevolutions.xaml.cs">
+      <DependentUpon>wiWorkSDevolutions.xaml</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1023,7 +1032,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\Regs\cnWorkDevolutions.xaml">
+    <Page Include="Views\Compras\Regs\cnWorkPDevolutions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1047,7 +1056,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\Regs\wiWorkDevolutions.xaml">
+    <Page Include="Views\Compras\Regs\wiWorkPDevolutions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1655,6 +1664,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Ventas\Regs\cnRegsSDevolutions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Regs\cnRegsSDispatchNotes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1683,6 +1696,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Ventas\Regs\cnWorkSDevolutions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Regs\ucPanelProducts.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -1690,6 +1707,10 @@
     <Page Include="Views\Ventas\Regs\wiWorkOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Ventas\Regs\wiWorkSDevolutions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
   </ItemGroup>
   <ItemGroup>

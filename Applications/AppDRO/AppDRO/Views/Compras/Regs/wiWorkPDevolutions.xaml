@@ -1,0 +1,166 @@
+﻿<Window x:Class="AppDRO.wiWorkPDevolutions"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        WindowStartupLocation="CenterOwner"
+        xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+        xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"        
+        xmlns:dro="clr-namespace:AppDRO"
+        mc:Ignorable="d" ResizeMode="NoResize" Style="{DynamicResource SkinWindowBaseStyle}"
+        Title="           I M P R E S I O N  D E  C O M P R O B A N T E S" Height="320" Width="420">
+    <!--ui:WindowBehavior.HideCloseButton="True"-->
+    <Grid Background="{DynamicResource DocEntBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccDataGrid x:Name="dtgWorkDocs" Grid.Row="0" Margin="0,20,0,0"
+            Width="392" Height="100" CanUserAddRows="False"
+            MouseDoubleClick="dtgWorkDocs_MouseDoubleClick"
+            RowStyle="{StaticResource DataGridRowAlternatingStyle}"
+            Style="{DynamicResource DataGridStyle}">
+            <DataGrid.Columns>
+                <cc:dgTemplateColumn Header="Nº" Width="20" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Item, StringFormat={}{00:00;;##}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="NUMERO" Width="80" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DocID, StringFormat={}{00000000:00000000;;########}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridTextColumn Binding="{Binding DocTip}"
+                    Header="DOC" Width="40" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding DocLet}"
+                    Header="L" Width="20" 
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <cc:dgTemplateColumn Header="PTO" Width="50" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DocPto, StringFormat={}{0000:0000;;####}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="REMITO" Width="80" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding DocNum, StringFormat={}{00000000:00000000;;########}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="COPIAS" Width="80" IsReadOnly="False">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Copies}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgCboPrinterCops Style="{DynamicResource ComboBoxGridStyle}"  
+                                SelectedValue="{Binding Path=Copies, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+            </DataGrid.Columns>
+        </cc:ccDataGrid>
+
+        <cc:ceDataGrid x:Name="dtgBoxLabel" Grid.Row="1" Margin="0,10,0,10"
+                Width="392" Height="40" CanUserAddRows="False"
+                VerticalScrollBarVisibility="Hidden" 
+                Style="{DynamicResource DataGridEditBaseStyle}">
+            <DataGrid.Columns>
+                <cc:dgTemplateColumn Header="TRANSPORTE" Width="250" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding CarrierName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <dro:dgCboCarriers Style="{DynamicResource ComboBoxGridStyle}"  
+                                cboParentName="CarrierName"
+                                SelectedValue="{Binding Path=CarrierID, Mode=TwoWay, 
+                                UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="Nº DE GUIA" Width="80">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding PackID, StringFormat={}{00000000:00000000;;########}}" Style="{DynamicResource dgTemplateTextBlockNumCentStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="BULTOS" Width="40">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Boxes, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                    <DataGridTemplateColumn.CellEditingTemplate>
+                        <DataTemplate>
+                            <cc:dgTextBoxInteger MaxLength="3"   
+                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}">
+                                <Binding Path="Boxes" 
+                                    StringFormat="{}{0:0;;#}" Mode="TwoWay"
+                                    ValidatesOnExceptions="True"
+                                    UpdateSourceTrigger="PropertyChanged">
+                                    <Binding.ValidationRules>
+                                        <cc:NumericIsNullOrZeroValidationRule 
+                                            ErrorMessage="LA CANTIDAD DE BULTOS DEBE SER MAYOR QUE CERO"/>
+                                    </Binding.ValidationRules>
+                                </Binding>
+                            </cc:dgTextBoxInteger>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellEditingTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Binding="{Binding Print, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="I" Width="20"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+
+
+        <cc:ccCboPrinterTrays Grid.Row="2" x:Name="PrinterDoc" 
+            Key="Remitos:" 
+             valBinding="True"
+            valWidth="250" cntMargin="30,0,0,0"
+            Style="{DynamicResource wpfPrinterTrayStyle}"/>
+        <cc:ccCboPrinterTrays Grid.Row="3" x:Name="PrinterLab" 
+            Key="Etiquetas:" cboParameter="ETIQDESP"
+            cntIsRequired="true" valBinding="True"
+            valWidth="250" cntMargin="30,0,0,0"
+            Style="{DynamicResource wpfPrinterTrayStyle}"/>
+
+        <cc:ccButton Grid.Row="4" x:Name="btnFinalize" 
+            HorizontalAlignment="Left"
+            Content="FINALIZAR" ToolTip="Finalizar"       
+            Width="70" Margin="115,10,0,10"
+            Click="btnFinalize_Click" FontSize="9"
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton Grid.Row="4" x:Name="btnLabel" 
+            HorizontalAlignment="Left"  
+            Content="ETIQUETA" ToolTip="Imprimir Etiqueta"         
+            Width="70" Margin="195,10,0,10"
+            Click="btnLabel_Click"
+            Style="{DynamicResource ButtonStyle}"/>
+        <cc:ccButton Grid.Row="4" x:Name="btnPrint" 
+            HorizontalAlignment="Left"  
+            Content="REIMPRIMIR" ToolTip="ReImprimir"         
+            Width="70" Margin="275,10,0,10"
+            Click="btnPrint_Click" 
+            Style="{DynamicResource ButtonStyle}"/>
+    </Grid>
+</Window>

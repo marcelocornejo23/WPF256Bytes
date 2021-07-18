@@ -6,12 +6,12 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 
-namespace BrlDRO
+namespace BrlDRO.Compras
 {
-    public class brRegPDevolutions
+    public class brRegDevolutions
     {
         #region GetWorkOrdersDev
-        public void GetWorkOrdersDev(EdlDRO.Compras.cmRegPDevolution oEntity,
+        public void GetWorkOrdersDev(EdlDRO.Compras.cmRegDevolution oEntity,
             string WorkNum, int SupplierID, int StockID, string UserLog)
         {
             int DocID = 0;
@@ -19,7 +19,7 @@ namespace BrlDRO
             {
                 DocID = Convert.ToInt32(WorkNum);
             }
-            DalDRO.daRegPDevolutions oDal = new DalDRO.daRegPDevolutions();
+            DalDRO.Compras.daRegDevolutions oDal = new DalDRO.Compras.daRegDevolutions();
             try
             {
                 oEntity.DevOrders.Clear();
@@ -87,14 +87,14 @@ namespace BrlDRO
         #endregion
 
         #region UpdWorkOrdersDev
-        public int UpdWorkOrdersDev(EdlDRO.Compras.cmRegPDevolution oEntity, string UserLog)
+        public int UpdWorkOrdersDev(EdlDRO.Compras.cmRegDevolution oEntity, string UserLog)
         {
             int RetVal = 0;
-            DalDRO.daRegPDevolutions oDal = new DalDRO.daRegPDevolutions();
+            DalDRO.Compras.daRegDevolutions oDal = new DalDRO.Compras.daRegDevolutions();
             try
             {
-                EdlDRO.Compras.cmRegPDevolution objReg = (EdlDRO.Compras.cmRegPDevolution)oEntity;
-                EdlDRO.Compras.xmRegPDevolution obj = new EdlDRO.Compras.xmRegPDevolution();
+                EdlDRO.Compras.cmRegDevolution objReg = (EdlDRO.Compras.cmRegDevolution)oEntity;
+                EdlDRO.Compras.xmRegDevolution obj = new EdlDRO.Compras.xmRegDevolution();
                 obj.SupplierID = objReg.SupplierID;
                 obj.AgentID = objReg.AgentID;
                 obj.CarrierID = objReg.CarrierID;
@@ -109,7 +109,7 @@ namespace BrlDRO
                 obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);
                 obj.ProdReEnt.AddRange(objReg.ProdReEnt);
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
-                string XmlPath = "xmRegPDevolution";
+                string XmlPath = "xmRegDevolution";
                 string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
                 string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
                 string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";

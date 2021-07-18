@@ -17,12 +17,12 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class wiWorkDevolutions : Window
+    public partial class wiWorkPDevolutions : Window
     {
-        EdlDRO.Compras.cmRegPDevolution objReg;
+        EdlDRO.Compras.cmRegDevolution objReg;
         public Wpf256.cnRegs cnReg;
         private string Copies = "";
-        public wiWorkDevolutions()
+        public wiWorkPDevolutions()
         {
             InitializeComponent();
             Loaded += OnLoaded;
@@ -31,7 +31,7 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            objReg = (EdlDRO.Compras.cmRegPDevolution)DataContext;
+            objReg = (EdlDRO.Compras.cmRegDevolution)DataContext;
             objReg.Devolutions.Update(x => x.Copies = Copies);
             PrinterDoc.UpdList(PrinterDoc.cboParameter);
             PrinterLab.UpdList(PrinterLab.cboParameter);

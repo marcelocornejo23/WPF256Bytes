@@ -1,0 +1,316 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsSDevolutions"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"           
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"           
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <UserControl.Resources>
+        <DataTemplate x:Key="ProdOrdersTemplate">
+            <Grid Background="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <cc:ccLblTextBlock x:Name="TraceGS1" 
+                        Key="CODIGO DE BARRAS / SERIE" cntMargin="20,5,15,5"
+                        valBinding="true" valWidth="400"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="ProductsTemplate">
+            <Grid Background="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <cc:ccLblTextBlock x:Name="ProdDesc" 
+                        Key="PRODUCTO" cntMargin="5,5,0,5"
+                        valBinding="true" valWidth="300"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>                    
+                    <cc:ccLblTextBlock x:Name="TraceGS1" 
+                        Key="CODIGO DE BARRAS / SERIE" cntMargin="305,5,0,5"
+                        valBinding="true" valWidth="400"
+                        Style="{DynamicResource GrdTextBlockStyle}"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>        
+    </UserControl.Resources>
+    <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0" Margin="10,0,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>                
+            </Grid.RowDefinitions>
+            <cc:ccPopupExpander Grid.Row="0" Margin="0,0,0,5"   
+                IsEntity="True" Height="75" x:Name="EntityID"           
+                BarTitle="    C L I E N T E" InitEnabled="True"  
+                CntMain="AppERP.cnEntCustomerRed,AppERP"     
+                CntChild="AppERP.cnEntCustomerDet,AppERP"           
+                HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
+                        Key="Stock:" lblWidth="70"
+                        valBinding="true" valWidth="270" 
+                        cntIsRequired="true" cntMargin="0,0,0,0" 
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <dro:ccCboPAgentSupp Grid.Row="2" x:Name="AgentID" 
+                        valBinding="true" Key="Agente:" 
+                        cntIsRequired="true" cntMargin="-10,0,0,0"
+                        RaiseValueChanged="AgentID_RaiseValueChanged"
+                        Style="{DynamicResource sntAgentStyle}"/>
+                    <dro:ccCboCarriersDest Grid.Row="3" x:Name="CarrierID" 
+                        Key="Transporte:" lblWidth="70"
+                        valBinding="true" valWidth="270" 
+                        cntIsRequired="true" cntMargin="0,0,0,0"
+                        RaiseValueChanged="CarrierID_RaiseValueChanged"
+                        Style="{DynamicResource LbvComboBoxStyle}"/>
+                </Grid>
+                <Grid Grid.Column="1" HorizontalAlignment="Left" Width="14"/>
+                <Grid Grid.Column="2" HorizontalAlignment="Left" Background="LightGray" Width="1"/>
+                <Grid Grid.Column="3" HorizontalAlignment="Left" Width="14"/>                
+                <Grid Grid.Column="4" HorizontalAlignment="Left">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <cc:ccLblTextBox Grid.Row="1" x:Name="WorkNum" 
+                        Key="Nº de Devolucion:" lblWidth="40" 
+                        valWidth="90" valBinding="true"
+                        txtMaxLength="13" cntMargin="0,0,0,0"
+                        txtStringFormatEnabled="#############" 
+                        txtStringFormatDisabled="0000000000000;;#############"     
+                        Style="{DynamicResource LbhTextBoxIntegerStyle}"/>
+                    <cc:ccButton Grid.Row="2" x:Name="btnSearch"
+                        Content="BUSCAR" Click="btnSearch_Click"
+                        Width="90" Margin="0,15,0,0" 
+                        Height="25" HorizontalContentAlignment="Center"          
+                        Style="{DynamicResource ButtonStyle}"/>
+                    <cc:ccButton Grid.Row="3" x:Name="btnExit"
+                        Content="SALIR" Click="btnExit_Click" 
+                        Width="90" Margin="0,15,0,0" 
+                        Height="25" HorizontalContentAlignment="Center"          
+                        Style="{DynamicResource ButtonStyle}"/>
+                </Grid>
+            </Grid>
+            <Grid Grid.Row="2" Margin="2,5,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccPopupExpander x:Name="popWorkOrders"
+                    BarTitle="  D E V O L U C I O N E S  P E N D I E N T E S"   
+                    CntMain="AppDRO.cnWorkSDevolutions,AppDRO"  
+                    CntChild="AppDRO.cnWorkSDevolutions,AppDRO"   
+                    Width="460" Height="95"                                    
+                    HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            </Grid>
+            <Grid Grid.Row="3" Margin="0,5,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccDataGrid x:Name="dtgProdOrders" Grid.Row="0"
+                    Width="460" Height="220" IsReadOnly="True"
+                    RowStyle="{StaticResource DataGridRowBaseStyle}"
+                    RowDetailsTemplate="{StaticResource ProdOrdersTemplate}" 
+                    MouseDoubleClick="dtgProdOrders_MouseDoubleClick" 
+                    RowDetailsVisibilityMode="Collapsed"   
+                    Style="{DynamicResource DataGridStyle}">
+                    <DataGrid.Columns>
+                        <cc:dgTemplateColumn Header="T" Width="20">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CTempLet}" ToolTipService.ToolTip="{Binding CTempNote}"
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToCenterStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding ProdDesc}"
+                            Header="PRODUCTO" Width="230" 
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <DataGridTextColumn Binding="{Binding Batch}"
+                            Header="LOTE" Width="80" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="PED" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="FAL" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>                        
+                        <DataGridTextColumn Binding="{Binding Flag}" 
+                            Header=" " IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyOrd" 
+                    valWidth="50" cntMargin="334,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyFal" 
+                    valWidth="50" cntMargin="384,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>                
+                <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagOrd" 
+                    cntMargin="434,0,0,0" valBinding="True"
+                    Style="{DynamicResource LbvDGFlagOrdStyle}"/>
+            </Grid>
+        </Grid>
+        <Grid Grid.Column="1" Margin="0,0,10,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>                
+            </Grid.RowDefinitions>
+            <cc:ccBtnPanelGrid Grid.Row="0" x:Name="btnPanel"
+                cntLblTitle1="P R O D U C T O S  A  E N V I A R"
+                cntLblTitle2="C A N C E L A C I O N  D E  E N V I O S"
+                BtnClick="btnPanel_Click" cntWidth="745"
+                Style="{DynamicResource BtnPanelGridStyle}"/>
+            <Grid Grid.Row="1">
+                <ui:ucPanelFly x:Name="ucPanel" Panel.ZIndex="2"
+                    panUserControl="AppDRO.ucPanelProducts,AppDRO" 
+                    panType="T" panHeight="500" panWidth="745" 
+                    panBorderBrush="Transparent" panHeightAdjust="0"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"/>
+                <cc:ceDataGrid x:Name="dtgProducts"
+                    Width="745" Height="500"
+                    UniqueErrorMsg="NO PUEDEN REPETIRSE LOS MISMOS PRODUCTOS, LOTES O SERIES"  
+                    DataGridCellValue="dtgProducts_DataGridCellValue"
+                    DataGridCellValid="dtgProducts_DataGridCellValid"  
+                    DataGridColumnEdit="dtgProducts_DataGridColumnEdit"    
+                    RowStyle="{StaticResource DataGridRowBaseStyle}"
+                    RowDetailsTemplate="{StaticResource ProductsTemplate}"
+                    MouseDoubleClick="dtgProducts_MouseDoubleClick" 
+                    RowDetailsVisibilityMode="Collapsed"         
+                    cntRowHeaderTemplateExpanderVisible="False"
+                    Style="{DynamicResource DataGridEditErrorStyle}">
+                    <DataGrid.Columns>
+                        <cc:dgTemplateColumn Header="PRODUCTO" Width="220" IsReadOnly="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <dro:dgCboProductsSer x:Name="cbo" 
+                                        Style="{DynamicResource prodgProductSerStyle}"
+                                        RaiseValueChanged="ProductID_RaiseValueChanged"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding TraceGS1}"
+                                Header="CODIGO DE BARRAS / SERIE" Width="218" IsReadOnly="True"
+                                CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="LOTE" Width="110" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Batch}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <dro:dgCboBatchs x:Name="cbo" 
+                                        Style="{DynamicResource prodgBatchStyle}"
+                                        RaiseValueChanged="BatchID_RaiseValueChanged"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding ExpDate}"
+                            Header="VTO" Width="40" IsReadOnly="True"
+                            CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                        <cc:dgTemplateColumn Header="DEPOSITO" Width="70" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding WarehName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <dro:dgCboWarehouses x:Name="cbo" 
+                                        Style="{DynamicResource prodgWarehousestyle}"
+                                        RaiseValueChanged="WarehID_RaiseValueChanged"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="CANT" Width="50" IsReadOnly="True">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                            <DataGridTemplateColumn.CellEditingTemplate>
+                                <DataTemplate>
+                                    <cc:dgTextBoxInteger MaxLength="6"   
+                                        Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                        Text="{Binding Path=Quantity, StringFormat={}{0:0;;#}, 
+                                        Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellEditingTemplate>
+                        </cc:dgTemplateColumn>
+                    </DataGrid.Columns>
+                </cc:ceDataGrid>
+            </Grid>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <cc:ccCboPrinterTrays Grid.Column="0" x:Name="PrinterDoc" 
+                    Key="Impresora:" valBinding="True"
+                    valWidth="250" cntMargin="-10,5,0,0"
+                    Style="{DynamicResource wpfPrinterTrayStyle}"/>
+                <cc:ccButton x:Name="bntProdLoad" Grid.Column="1" 
+                    Height="20" Width="120" Content="CARGAR PRODUCTOS"
+                    Click="btnProdLoad_Click" Margin="20,0,0,0"
+                    Style="{DynamicResource ButtonStyle}"/>
+                <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="2"
+                    valWidth="50" cntMargin="230,0,0,0" valBinding="True"
+                    txtStringFormatDisabled="0;;#"               
+                    Style="{DynamicResource LbvDGTotRightStyle}"/>
+            </Grid>
+        </Grid>
+    </Grid>
+</ui:cnRegs>

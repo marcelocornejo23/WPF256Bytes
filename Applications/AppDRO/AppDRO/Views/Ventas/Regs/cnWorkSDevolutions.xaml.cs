@@ -16,9 +16,9 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnWorkDevolutions : UserControl
+    public partial class cnWorkSDevolutions : UserControl
     {
-        public cnWorkDevolutions()
+        public cnWorkSDevolutions()
         {
             InitializeComponent();
             Loaded += OnLoaded;
@@ -27,13 +27,13 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
+            EdlDRO.Ventas.cmRegDevolution obj = (EdlDRO.Ventas.cmRegDevolution)this.DataContext;
             dtgWorkOrders.ItemsSource = obj.Devolutions;
             dtgOrders.ItemsSource = obj.Orders;
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                cnRegsSDevolutions cnReg = (cnRegsSDevolutions)ucp.ucParent;
                 if (cnReg != null)
                 {
                     btnCancel.IsEnabled = cnReg.btnSearch.IsEnabled ? false : !cnReg.dtgProducts.IsReadOnly;
@@ -58,7 +58,7 @@ namespace AppDRO
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 if (columnHeader.Content.ToString() == "SEL")
                 {
-                    EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
+                    EdlDRO.Ventas.cmRegDevolution obj = (EdlDRO.Ventas.cmRegDevolution)this.DataContext;
                     obj.OrdProc = !obj.OrdProc;
                     obj.Orders.ToList().ForEach(x => x.Proc = obj.OrdProc);
                     obj.SetOrders();
@@ -72,7 +72,7 @@ namespace AppDRO
         {
             if (dtgOrders.SelectedIndex != -1)
             {
-                EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
+                EdlDRO.Ventas.cmRegDevolution obj = (EdlDRO.Ventas.cmRegDevolution)this.DataContext;
                 obj.SetOrders();
             }
         }
@@ -84,7 +84,7 @@ namespace AppDRO
             Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
             if (ucp != null)
             {
-                cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                cnRegsSDevolutions cnReg = (cnRegsSDevolutions)ucp.ucParent;
                 if (cnReg != null)
                 {
                     Edl256.InpcHelper.ResetProperties(cnReg._oEntContext);
@@ -98,7 +98,7 @@ namespace AppDRO
         #region btnProcess
         private void btnProcess_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmRegPDevolution obj = (EdlDRO.Compras.cmRegPDevolution)this.DataContext;
+            EdlDRO.Ventas.cmRegDevolution obj = (EdlDRO.Ventas.cmRegDevolution)this.DataContext;
             if (obj.Devolutions.Count == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("NO HA SELECCIONADO NINGUNA ORDEN");
@@ -108,7 +108,7 @@ namespace AppDRO
                 Wpf256.ucPopup ucp = Wpf256.ControlsHelper.FindParentucPopup(this);
                 if (ucp != null)
                 {
-                    cnRegsPDevolutions cnReg = (cnRegsPDevolutions)ucp.ucParent;
+                    cnRegsSDevolutions cnReg = (cnRegsSDevolutions)ucp.ucParent;
                     if (cnReg != null)
                     {
                         cnReg.pgbBegin(4);

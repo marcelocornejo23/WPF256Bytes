@@ -5,9 +5,9 @@ using System.Text;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace DalDRO
+namespace DalDRO.Compras
 {
-    public class daRegPDevolutions
+    public class daRegDevolutions
     {
         #region GetWorkOrdersDev
         public DataTable GetWorkOrdersDev(int DocID, int SupplierID, int StockID, string UserLog)

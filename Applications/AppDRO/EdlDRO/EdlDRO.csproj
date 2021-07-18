@@ -151,6 +151,8 @@
     <Compile Include="Vendedores\cmBusinessAgentTypes.cs" />
     <Compile Include="Ventas\cmDevOrderTypes.cs" />
     <Compile Include="Ventas\cmDocSal.cs" />
+    <Compile Include="Ventas\cmRegSDevolution.cs" />
+    <Compile Include="Ventas\cmSDevolutions.cs" />
     <Compile Include="Ventas\cmRegSDispatchNotes.cs" />
     <Compile Include="Ventas\cmSDevRejected.cs" />
     <Compile Include="Ventas\cmRegSDevRejected.cs" />
