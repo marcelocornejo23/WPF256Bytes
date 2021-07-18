@@ -1,7 +1,7 @@
 ﻿Create Or Alter View [sal].[vDevOrders]
 As
 	Select a.DocID,a.DocTyp,a.DevLet,a.DevID,a.StockID,a.DocDate,
-		a.CustomerID,a.AgentID,a.CarrierID,a.DOrdTypeID,a.EventTypeID,
+		a.CustomerID,a.AgentID,a.CarrierID,a.DOrdTypeID,a.Recall,
 		a.DocCauseID,a.Priority,a.SNTCancel,a.FileName,a.Note,
 		a.StdID,a.StdCauseID,a.StdNote,a.StdWFlowID,
 		a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,

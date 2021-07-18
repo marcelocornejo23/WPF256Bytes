@@ -32,8 +32,6 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Ventas.cmRegDevolution();
             EdlDRO.Ventas.cmRegDevolution def = new EdlDRO.Ventas.cmRegDevolution();
             Edl256.InpcHelper.ResetProperties(def);
-            def.StockID = 1;
-            def.NotDispatch = true;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -79,14 +77,10 @@ namespace AppDRO
             try
             {
                 objReg.RemPto = _RemPto;
-                objReg.RemCopies = _RemCopies;
                 objReg.RemCopDif = _RemCopDif;
-                EntityID.SetCtrEnabled(true);
                 WorkNum.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 btnExit.IsEnabled = true;
-                AgentID.IsEnabled = false;
-                CarrierID.IsEnabled = false;
                 btnPanel.IsEnabled = false;
                 bntProdLoad.IsEnabled = false;
                 PrinterDoc.IsEnabled = false;
@@ -103,58 +97,6 @@ namespace AppDRO
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
-        }
-        #endregion
-
-        #region GetEntity
-        public override void GetEntity(Edl256.cmBaseINPC oEntity)
-        {
-            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
-            if (oCustomer.Name != null)
-            {
-                objReg.CustomerID = oCustomer.CustomerID;
-                objReg.CustomerName = oCustomer.Name;
-                objReg.CityName = oCustomer.CityName;
-                objReg.ProvCode = oCustomer.ProvCode;
-                objReg.Cuit = oCustomer.Cuit;
-                AgentID.UpdList(objReg.CustomerID, objReg.AgentID, true, SelItem);
-                AgentID.IsEnabled = true;
-            }
-            else
-            {
-                objReg.AgentID = 0;
-                objReg.CarrierID = 0;
-                AgentID.IsEnabled = false;
-                CarrierID.IsEnabled = false;
-            }
-        }
-        #endregion
-
-        #region AgentID_RaiseValueChanged
-        private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            objReg.AgentAddress = AgentID.oEntity.AgentAddress;
-            objReg.AgentAddressNote = AgentID.oEntity.AgentAddressNote;
-            objReg.AgentCityID = AgentID.oEntity.CityID;
-            objReg.AgentCityName = AgentID.oEntity.AgentCityName;
-            objReg.AgentCuit = AgentID.oEntity.AgentCuit;
-            objReg.AgentGln = AgentID.oEntity.AgentGln;
-            objReg.AgentName = AgentID.oEntity.AgentName;
-            objReg.AgentPostalCode = AgentID.oEntity.AgentPostalCode;
-            objReg.AgentProvCode = AgentID.oEntity.AgentProvCode;
-            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objReg.CarrierID, objReg.NotDispatch, true, SelItem);
-            objReg.CarrierName = CarrierID.oEntity.CarrierName;
-            CarrierID.IsEnabled = true;
-        }
-        #endregion
-
-        #region CarrierID_RaiseValueChanged
-        private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            objReg.CarrierID = CarrierID.oEntity.CarrierID;
-            objReg.CarrierName = CarrierID.oEntity.CarrierName;
-            objReg.CarrierZoneID = CarrierID.oEntity.CarrierZoneID;
-            objReg.CarrierZoneName = CarrierID.oEntity.CarrierZoneName;
         }
         #endregion
 
@@ -181,18 +123,24 @@ namespace AppDRO
         #endregion
 
         #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        private void WorkNum_RaiseLostFocus(object sender, RoutedEventArgs e)
         {
-            bool IsValid = true;
             if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
             {
-                if (objReg.WorkNum.Length != 13)
-                {
-                    Wpf256.CustomControls.TaskDialog.Show("EL NUMERO DE DEVOLUCION ES INCORRECTO");
-                    objReg.WorkNum = "";
-                    WorkNum.Focus();
-                    IsValid = false;
-                }
+                Search();
+            }
+        }
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            Search();
+        }
+        private void Search()
+        {
+            bool IsValid = true;
+            if (String.IsNullOrWhiteSpace(objReg.WorkNum))
+            {
+                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL NUMERO DE PEDIDO DE DEVOLUCION");
+                IsValid = false;
             }
             if (IsValid)
             {
@@ -201,18 +149,19 @@ namespace AppDRO
                 {
                     pgbBegin(4);
                     pgbUpdate(3);
-                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.CustomerID, objReg.StockID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, Wpf256.bcApplication._UserLog);
                     if (objReg.DevOrders.Count == 0)
                     {
-                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DEVOLUCION");
+                        Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN PEDIDOS DE DEVOLUCION PENDIENTES");
                         WorkNum.Focus();
                     }
                     else
                     {
+                        CustomerID.UpdList(objReg.CustomerID);
+                        AgentID.UpdList(objReg.AgentID);
                         PrinterDoc.UpdList(PrinterDoc.cboParameter);
                         PrinterDoc.IsEnabled = true;
                         objReg.RemPto = _RemPto;
-                        EntityID.SetCtrEnabled(false);
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
@@ -383,8 +332,8 @@ namespace AppDRO
             if (String.IsNullOrEmpty(obj.Error) & (obj.PackID != 0 || obj.SerialID != 0))
             {
                 obj.QtyFocus = true;
-                obj.QtyDes = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
-                obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
+                obj.QtyIng = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
+                obj.ApprovedQty = obj.Quantity == obj.QtyIng ? true : false;
                 obj.IsLocked = obj.IsValid;
             }
         }
@@ -437,8 +386,8 @@ namespace AppDRO
                 if (obj.PackID == 0 & obj.SerialID == 0)
                 {
                     obj.QtyFocus = true;
-                    obj.QtyDes = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
-                    obj.ApprovedQty = obj.Quantity == obj.QtyDes ? true : false;
+                    obj.QtyIng = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
+                    obj.ApprovedQty = obj.Quantity == obj.QtyIng ? true : false;
                     obj.IsLocked = obj.IsValid;
                 }
             }
@@ -451,11 +400,11 @@ namespace AppDRO
             {
                 if (objReg.ProdOrders[j].ProductID == ProductID &
                     objReg.ProdOrders[j].BatchID == BatchID &
-                    objReg.ProdOrders[j].QtyOrd > objReg.ProdOrders[j].QtyDes)
+                    objReg.ProdOrders[j].QtyOrd > objReg.ProdOrders[j].QtyIng)
                 {
-                    int QtyDes = objReg.ProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdOrders[j].QtyFal;
-                    Quantity = Quantity - QtyDes;
-                    RetVal = RetVal + QtyDes;
+                    int QtyIng = objReg.ProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdOrders[j].QtyFal;
+                    Quantity = Quantity - QtyIng;
+                    RetVal = RetVal + QtyIng;
                     if (Quantity == 0)
                         break;
                 }

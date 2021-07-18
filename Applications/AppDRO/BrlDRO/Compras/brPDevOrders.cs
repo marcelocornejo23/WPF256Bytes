@@ -37,6 +37,7 @@ namespace BrlDRO.Compras
                     oEntity.ProvCode = dr["ProvCode"].ToString().Trim();
                     oEntity.IngDoc = dr["IngDoc"].ToString().Trim();
                     oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
+                    oEntity.Recall = Bdl256.fnHelper.ConvertToBool(dr["Recall"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     if (oEntity.StdID.Length == 0) oEntity.StdID = " ";

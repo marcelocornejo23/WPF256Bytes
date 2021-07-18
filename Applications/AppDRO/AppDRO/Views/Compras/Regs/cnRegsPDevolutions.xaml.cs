@@ -186,7 +186,7 @@ namespace AppDRO
             bool IsValid = true;
             if (!String.IsNullOrWhiteSpace(objReg.WorkNum))
             {
-                if (objReg.WorkNum.Length != 13)
+                if (objReg.WorkNum.Length > 13)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("EL NUMERO DE DEVOLUCION ES INCORRECTO");
                     objReg.WorkNum = "";

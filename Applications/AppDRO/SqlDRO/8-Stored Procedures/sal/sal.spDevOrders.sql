@@ -290,15 +290,15 @@ Begin
 			Declare @DocID int
 			Insert Into [sal].[DevOrders]
 				(DevLet,DevID,DocDate,StockID,CustomerID,AgentID,CarrierID,
-					DOrdTypeID,EventTypeID,DocCauseID,Priority,SNTCancel,
+					DOrdTypeID,Recall,DocCauseID,Priority,SNTCancel,
 					FileName,Note,CreUser)
 				Select DevLet,DevID,DocDate,StockID,CustomerID,AgentID,CarrierID,
-					DOrdTypeID,EventTypeID,DocCauseID,Priority,SNTCancel,
+					DOrdTypeID,Recall,DocCauseID,Priority,SNTCancel,
 					FileName,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DevLet char(1),DevID int,DocDate datetime,StockID int,
 						CustomerID int,AgentID int,CarrierID int,DOrdTypeID int,
-						EventTypeID int,DocCauseID int,Priority int,SNTCancel bit,
+						Recall bit,DocCauseID int,Priority int,SNTCancel bit,
 						FileName varchar(50),Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())	
 			Set @RetVal=Convert(char(12),@DocID)
@@ -348,7 +348,7 @@ Begin
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DevLet char(1),DevID int,DocDate datetime,
 						StockID int,CustomerID int,AgentID int,CarrierID int,
-						DOrdTypeID int,EventTypeID int,DocCauseID int,SNTCancel bit,
+						DOrdTypeID int,Recall bit,DocCauseID int,SNTCancel bit,
 						Priority int,FileName varchar(50),
 						Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	

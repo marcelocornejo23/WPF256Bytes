@@ -177,16 +177,10 @@
                     cntIsRequired="true"
                     cntMargin="235,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <dro:ccCboEventTypes Grid.Row="3" x:Name="EventTypeID" 
-                    Key="Evento:" cntMargin="0,0,0,0"
-                    valBinding="true" 
-                    valWidth="420" cntIsRequired="true"
-                    lblWidth="40" cboParameter="PD"   
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="4" x:Name="Note" 
+                <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
                     valBinding="True" 
                     Key="Obs:" lblWidth="40"
-                    valWidth="420" txtHeight="45" 
+                    valWidth="420" txtHeight="70" 
                     cntMargin="0,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
@@ -236,6 +230,10 @@
                             cntIsRequired="True" 
                             cntMargin="0,0,0,0" 
                             Style="{DynamicResource genPriorityStyle}"/>
+                        <cc:ccLblCheckBox Grid.Row="0" x:Name="Recall" 
+                            Key="Recall:" lblWidth="50"
+                            valBinding="True" cntMargin="90,0,0,0"
+                            Style="{DynamicResource LblCheckBoxStyle}"/>
                         <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
                             Key="Stock:" lblWidth="55" cntIsReadOnly="True"
                             valBinding="true" cntMargin="0,0,10,0"

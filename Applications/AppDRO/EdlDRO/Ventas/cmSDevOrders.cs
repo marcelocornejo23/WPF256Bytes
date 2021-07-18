@@ -30,15 +30,10 @@ namespace EdlDRO.Ventas
         private int _priority;
         private int _dordtypeid;
         private int _doccauseid;
-        private int _eventtypeid;
+        private bool? _recall;
         private bool? _sntcancel;
         private string _filename;
 
-        public int EventTypeID
-        {
-            get { return _eventtypeid; }
-            set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
-        }
         public DateTime DocDate
         {
             get { return _docdate; }
@@ -59,7 +54,11 @@ namespace EdlDRO.Ventas
             get { return _doccauseid; }
             set { _doccauseid = value; RaisePropertyChanged("DocCauseID"); }
         }
-
+        public bool? Recall
+        {
+            get { return _recall; }
+            set { _recall = value; RaisePropertyChanged("Recall"); }
+        }
         public bool? SNTCancel
         {
             get { return _sntcancel; }

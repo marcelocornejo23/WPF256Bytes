@@ -12,7 +12,7 @@ namespace BrlDRO.Ventas
     {
         #region GetWorkOrdersDev
         public void GetWorkOrdersDev(EdlDRO.Ventas.cmRegDevolution oEntity,
-            string WorkNum, int CustomerID, int StockID, string UserLog)
+            string WorkNum, string UserLog)
         {
             int DocID = 0;
             if (!String.IsNullOrWhiteSpace(WorkNum))
@@ -23,7 +23,7 @@ namespace BrlDRO.Ventas
             try
             {
                 oEntity.DevOrders.Clear();
-                DataTable dt = oDal.GetWorkOrdersDev(DocID, CustomerID, StockID, UserLog);
+                DataTable dt = oDal.GetWorkOrdersDev(DocID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.Ventas.enWorkOrderDev oItem = new EdlDRO.Ventas.enWorkOrderDev();
@@ -34,13 +34,20 @@ namespace BrlDRO.Ventas
                     oItem.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
                     oItem.CustomerName = dr["CustomerName"].ToString().Trim();
                     oItem.CityName = dr["CityName"].ToString().Trim();
-                    oItem.Address = dr["Address"].ToString().Trim();
-                    oItem.PostalCode = dr["PostalCode"].ToString().Trim();
-                    oItem.Cuit = dr["Cuit"].ToString().Trim();
-                    oItem.IvaName = dr["IvaName"].ToString().Trim();
+                    oItem.ProvCode = dr["ProvCode"].ToString().Trim();
+                    oItem.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
+                    oItem.AgentName = dr["AgentName"].ToString().Trim();
+                    oItem.AgentAddress = dr["AgentAddress"].ToString().Trim();
+                    oItem.AgentCityName = dr["AgentCityName"].ToString().Trim();
+                    oItem.AgentProvCode = dr["AgentProvCode"].ToString().Trim();
+                    oItem.AgentCuit = dr["AgentCuit"].ToString().Trim();
+                    oItem.AgentGln = dr["AgentGln"].ToString().Trim();
+                    oItem.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
+                    oItem.CarrierName = dr["CarrierName"].ToString().Trim();
                     oItem.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oItem.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oItem.Recall = Bdl256.fnHelper.ConvertToBool(dr["Recall"]);
+                    oItem.SNTCancel = Bdl256.fnHelper.ConvertToBool(dr["SNTCancel"]);
                     oItem.DOrdTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DOrdTypeID"]);
                     oItem.DOrdTypeName = dr["DOrdTypeName"].ToString().Trim();
                     oItem.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
@@ -57,7 +64,7 @@ namespace BrlDRO.Ventas
                     oItem.LabelCode = dr["LabelCode"].ToString().Trim();
                     oItem.SerieLength = Bdl256.fnHelper.ConvertToInt32(dr["SerieLength"]);
                     oItem.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
-                    oItem.LaboratoryID= Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oItem.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oItem.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oItem.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oItem.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
@@ -66,8 +73,16 @@ namespace BrlDRO.Ventas
                     oItem.CTypeID = Bdl256.fnHelper.ConvertToInt32(dr["CTypeID"]);
                     oItem.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oItem.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
+                    oItem.QtyDoc = Bdl256.fnHelper.ConvertToInt32(dr["QtyDoc"]);
                     oItem.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
+                    oItem.QtpOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtpOrd"]);
+                    oItem.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
+                    oItem.QtpDev = Bdl256.fnHelper.ConvertToInt32(dr["QtpDev"]);
                     oEntity.DevOrders.Add(oItem);
+                    oEntity.CustomerID = oItem.CustomerID;
+                    oEntity.AgentID = oItem.AgentID;
+                    oEntity.CarrierID = oItem.CarrierID;
+                    oEntity.StockID = oItem.StockID;
                 }
                 oEntity.Orders.Clear();
                 oEntity.Orders.AddRange(oEntity.DevOrders.GroupBy(x => new { x.DocID })
@@ -135,7 +150,7 @@ namespace BrlDRO.Ventas
                     }
                 }
                 objReg.Package.Detail.Clear();
-                objReg.Package.Detail.Add(new EdlDRO.enPackageDetail() { SendID=WorkID });
+                objReg.Package.Detail.Add(new EdlDRO.enPackageDetail() { SendID = WorkID });
                 RetVal = dt.Rows.Count;
             }
             catch (Exception ex)

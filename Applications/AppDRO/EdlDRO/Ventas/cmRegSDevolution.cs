@@ -17,13 +17,20 @@ namespace EdlDRO.Ventas
         public int CustomerID;
         public string CustomerName;
         public string CityName;
-        public string Address;
-        public string PostalCode;
-        public string Cuit;
-        public string IvaName;
+        public string ProvCode;
+        public int AgentID;
+        public string AgentName;
+        public string AgentAddress;
+        public string AgentCityName;
+        public string AgentProvCode;
+        public string AgentCuit;
+        public string AgentGln;
+        public int CarrierID;
+        public string CarrierName;
         public int StockID;
         public int Priority;
         public bool Recall;
+        public bool SNTCancel;
         public int DOrdTypeID;
         public string DOrdTypeName;
         public int PackID;
@@ -49,8 +56,12 @@ namespace EdlDRO.Ventas
         public int CTypeID;
         public int HTypeID;
         public int STypeID;
+        public int QtyDoc;
         public int QtyOrd;
-        public int QtyDes;
+        public int QtpOrd;
+        public int QtyDev;
+        public int QtpDev;
+        public int QtyIng;
         public int EventTypeID;
     }
     #endregion
@@ -72,7 +83,7 @@ namespace EdlDRO.Ventas
         private int _priority;
         private int _coldtype;
         private int _qtyord;
-        private int _qtydes;
+        private int _qtying;
         #endregion
 
         #region Properties
@@ -112,13 +123,13 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Flag");
             }
         }
-        public int QtyDes
+        public int QtyIng
         {
-            get { return _qtydes; }
+            get { return _qtying; }
             set
             {
-                _qtydes = value;
-                RaisePropertyChanged("QtyDes");
+                _qtying = value;
+                RaisePropertyChanged("QtyIng");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
             }
@@ -127,7 +138,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                int RetVal = _qtyord - _qtydes;
+                int RetVal = _qtyord - _qtying;
                 return RetVal;
             }
         }
@@ -137,7 +148,7 @@ namespace EdlDRO.Ventas
             get
             {
                 string retval = "";
-                retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                retval = _qtyord > _qtying ? _qtying > 0 ? "yellow" : "red" : " ";
                 return retval;
             }
         }
@@ -153,7 +164,7 @@ namespace EdlDRO.Ventas
         private bool _recall;
         private bool _proc;
         private int _qtyord;
-        private int _qtydes;
+        private int _qtying;
         public int DocID
         {
             get { return _docid; }
@@ -205,13 +216,13 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Flag");
             }
         }
-        public int QtyDes
+        public int QtyIng
         {
-            get { return _qtydes; }
+            get { return _qtying; }
             set
             {
-                _qtydes = value;
-                RaisePropertyChanged("QtyDes");
+                _qtying = value;
+                RaisePropertyChanged("QtyIng");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
             }
@@ -220,7 +231,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                int RetVal = _proc ? _qtyord - _qtydes : 0;
+                int RetVal = _proc ? _qtyord - _qtying : 0;
                 return RetVal;
             }
         }
@@ -231,7 +242,7 @@ namespace EdlDRO.Ventas
             {
                 string retval = "";
                 if (_proc)
-                    retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                    retval = _qtyord > _qtying ? _qtying > 0 ? "yellow" : "red" : " ";
                 else
                     retval = "gray";
                 return retval;
@@ -245,7 +256,7 @@ namespace EdlDRO.Ventas
     {
         public int WarehID = 11;
         private int _qtyord;
-        private int _qtydes;
+        private int _qtying;
 
         #region Products
         private int _productid;
@@ -600,13 +611,13 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Flag");
             }
         }
-        public int QtyDes
+        public int QtyIng
         {
-            get { return _qtydes; }
+            get { return _qtying; }
             set
             {
-                _qtydes = value;
-                RaisePropertyChanged("QtyDes");
+                _qtying = value;
+                RaisePropertyChanged("QtyIng");
                 RaisePropertyChanged("QtyFal");
                 RaisePropertyChanged("Flag");
             }
@@ -615,7 +626,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                int RetVal = _qtyord - _qtydes;
+                int RetVal = _qtyord - _qtying;
                 return RetVal;
             }
         }
@@ -625,7 +636,7 @@ namespace EdlDRO.Ventas
             get
             {
                 string retval = "";
-                retval = _qtyord > _qtydes ? _qtydes > 0 ? "yellow" : "red" : " ";
+                retval = _qtyord > _qtying ? _qtying > 0 ? "yellow" : "red" : " ";
                 return retval;
             }
         }
@@ -641,7 +652,7 @@ namespace EdlDRO.Ventas
         private bool _approvedser;
         private bool _approvedqty;
         private bool _qtyfocus;
-        private int _qtydes;
+        private int _qtying;
 
         #region Properties
         public int Quantity
@@ -649,10 +660,10 @@ namespace EdlDRO.Ventas
             get { return _quantity; }
             set { _quantity = value; RaisePropertyChanged("Quantity"); }
         }
-        public int QtyDes
+        public int QtyIng
         {
-            get { return _qtydes; }
-            set { _qtydes = value; RaisePropertyChanged("QtyDes"); }
+            get { return _qtying; }
+            set { _qtying = value; RaisePropertyChanged("QtyIng"); }
         }
         public bool ApprovedPro
         {
@@ -717,7 +728,7 @@ namespace EdlDRO.Ventas
                     break;
                 case "ApprovedQty":
                     if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
-                        ErrorMsg = QtyDes == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
+                        ErrorMsg = QtyIng == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
                             "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
                     break;
             }
@@ -1028,24 +1039,24 @@ namespace EdlDRO.Ventas
                     StockID = y.First().StockID,
                     PackID = y.First().PackID,
                     ProductID = y.First().ProductID,
-                    ProductName=y.First().ProductName,
-                    Detail=y.First().Detail,
-                    LaboratoryName=y.First().LaboratoryName,
+                    ProductName = y.First().ProductName,
+                    Detail = y.First().Detail,
+                    LaboratoryName = y.First().LaboratoryName,
                     BatchID = y.First().BatchID,
-                    Batch=y.First().BatchName,
-                    VtoDate=y.First().VtoDate,
-                    SerieLength=y.First().SerieLength,
-                    UnitItem=y.First().UnitItem,
+                    Batch = y.First().BatchName,
+                    VtoDate = y.First().VtoDate,
+                    SerieLength = y.First().SerieLength,
+                    UnitItem = y.First().UnitItem,
                     SerialID = y.First().SerialID,
-                    LabelPack=y.First().LabelPack,
-                    BarCode=y.First().BarCode,
-                    TraceCode=y.First().TraceCode,
-                    LabelCode=y.First().LabelCode,
+                    LabelPack = y.First().LabelPack,
+                    BarCode = y.First().BarCode,
+                    TraceCode = y.First().TraceCode,
+                    LabelCode = y.First().LabelCode,
                     OrdID = y.First().DocID,
                     SNTInf = y.First().SNTInf,
-                    CTempID=y.First().CTempID,
-                    CTempName=y.First().CTempName,
-                    CTempNote=y.First().CTempNote,
+                    CTempID = y.First().CTempID,
+                    CTempName = y.First().CTempName,
+                    CTempNote = y.First().CTempNote,
                     Quantity = y.Sum(z => z.QtyOrd)
                 }).ToList();
             DevolutionDetails.AddRange(oCol);
@@ -1070,8 +1081,8 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                return Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyDes).Sum() ?
-                  Orders.Select(x => x.QtyDes).Sum() > 0 ? "y" : "r" : "";
+                return Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum() > Orders.Select(x => x.QtyIng).Sum() ?
+                  Orders.Select(x => x.QtyIng).Sum() > 0 ? "y" : "r" : "";
             }
         }
         #endregion
@@ -1188,7 +1199,7 @@ namespace EdlDRO.Ventas
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SubQuantity");
-            ProdOrders.ToList().ForEach(x => x.QtyDes = 0);
+            ProdOrders.ToList().ForEach(x => x.QtyIng = 0);
             if (Products.Count != 0)
             {
                 for (int i = 0; i < Products.Count; i++)
@@ -1199,15 +1210,15 @@ namespace EdlDRO.Ventas
                     {
                         ProdOrders.Where(x => x.ProductID == Products[i].ProductID &
                             x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID).
-                            ToList().ForEach(x => x.QtyDes = x.QtyDes + Products[i].Quantity);
+                            ToList().ForEach(x => x.QtyIng = x.QtyIng + Products[i].Quantity);
                     }
                 }
                 RaisePropertyChanged("SupQtyOrd");
                 RaisePropertyChanged("SupQtyFal");
                 RaisePropertyChanged("FlapOrd");
 
-                Orders.ToList().ForEach(x => x.QtyDes = 0);
-                DevOrders.ToList().ForEach(x => x.QtyDes = 0);
+                Orders.ToList().ForEach(x => x.QtyIng = 0);
+                DevOrders.ToList().ForEach(x => x.QtyIng = 0);
                 for (int i = 0; i < Products.Count; i++)
                 {
                     if (String.IsNullOrEmpty(Products[i].Error) & Products[i].ApprovedPro &
@@ -1218,22 +1229,22 @@ namespace EdlDRO.Ventas
                         foreach (enWorkOrderDev item in DevOrders.Where(x => x.Proc == true &
                             x.ProductID == Products[i].ProductID &
                             x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID &
-                            x.QtyOrd > x.QtyDes))
+                            x.QtyOrd > x.QtyIng))
                         {
-                            int QtyDes = Quantity <= item.QtyOrd - item.QtyDes ? Quantity : item.QtyOrd - item.QtyDes;
-                            item.QtyDes += QtyDes;
-                            Quantity -= QtyDes;
-                            Orders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.QtyDes += QtyDes);
+                            int QtyIng = Quantity <= item.QtyOrd - item.QtyIng ? Quantity : item.QtyOrd - item.QtyIng;
+                            item.QtyIng += QtyIng;
+                            Quantity -= QtyIng;
+                            Orders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.QtyIng += QtyIng);
                             if (Quantity == 0) break;
                         }
                     }
                 }
-                int QtyDev = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDDev).Select(x => x.QtyDes).Sum();
-                int QtyVto = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDVto).Select(x => x.QtyDes).Sum();
-                int QtyPro = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDPro).Select(x => x.QtyDes).Sum();
-                Devolutions.Where(x => x.EventTypeID == EventTypeIDDev).ToList().ForEach(x => x.QtyDes = QtyDev);
-                Devolutions.Where(x => x.EventTypeID == EventTypeIDVto).ToList().ForEach(x => x.QtyDes = QtyVto);
-                Devolutions.Where(x => x.EventTypeID == EventTypeIDPro).ToList().ForEach(x => x.QtyDes = QtyPro);
+                int QtyDev = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDDev).Select(x => x.QtyIng).Sum();
+                int QtyVto = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDVto).Select(x => x.QtyIng).Sum();
+                int QtyPro = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDPro).Select(x => x.QtyIng).Sum();
+                Devolutions.Where(x => x.EventTypeID == EventTypeIDDev).ToList().ForEach(x => x.QtyIng = QtyDev);
+                Devolutions.Where(x => x.EventTypeID == EventTypeIDVto).ToList().ForEach(x => x.QtyIng = QtyVto);
+                Devolutions.Where(x => x.EventTypeID == EventTypeIDPro).ToList().ForEach(x => x.QtyIng = QtyPro);
                 RaisePropertyChanged("SubQtyOrd");
                 RaisePropertyChanged("SubQtyFal");
                 RaisePropertyChanged("FlagOrd");
