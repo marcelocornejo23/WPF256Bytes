@@ -17,7 +17,7 @@ Begin
 			Set Identity_Insert [256DRO].[sal].[DevOrders] On
 			Insert Into [256DRO].[sal].[DevOrders]
 				(DocID,DevLet,DevID,StockID,DocDate,CustomerID,
-					AgentID,CarrierID,DOrdTypeID,DocCauseID,EventTypeID,
+					AgentID,CarrierID,DOrdTypeID,DocCauseID,
 					Note,FileName,CreUser,CreDate)
 				Select a.DocID,DevLet=a.DevL,a.DevID,a.StockID,a.DocDate,a.CustomerID,
 					AgentID=case when d.AgentID is not null then d.AgentID
@@ -25,7 +25,6 @@ Begin
 						when a.DevL<>'R' then isnull(x.LogAgentID,88888) else 0 end,
 					CarrierID=isnull(d.CarrierID,0),
 					a.DOrdTypeID,DocCauseID=a.CauseID,
-					[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
 					a.Note,FileName='',a.UpdUser,a.UpdDate
 					From [ERPBosch].[Sales].[DevOrders] a
 					Left Outer Join [ERPBosch].[Sales].[Remits] b On a.DevID=b.DocID
