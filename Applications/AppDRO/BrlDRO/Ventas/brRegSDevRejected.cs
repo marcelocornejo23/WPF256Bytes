@@ -8,10 +8,10 @@ using System.Linq;
 
 namespace BrlDRO.Ventas
 {
-    public class brRegSDevRejected
+    public class brRegDevRejected
     {
         #region GetWorkOrdersRej
-        public void GetWorkOrdersDev(EdlDRO.Ventas.cmRegSDevRejected oEntity,
+        public void GetWorkOrdersDev(EdlDRO.Ventas.cmRegDevRejected oEntity,
             string WorkNum, int CustomerID, int StockID, string UserLog)
         {
             int DocID = 0;
@@ -19,7 +19,7 @@ namespace BrlDRO.Ventas
             {
                 DocID = Convert.ToInt32(WorkNum);
             }
-            DalDRO.daRegSDevRejected oDal = new DalDRO.daRegSDevRejected();
+            DalDRO.Ventas.daRegDevRejected oDal = new DalDRO.Ventas.daRegDevRejected();
             try
             {
                 oEntity.RejOrders.Clear();
@@ -82,14 +82,14 @@ namespace BrlDRO.Ventas
         #endregion
 
         #region UpdWorkOrdersRej
-        public int UpdWorkOrdersRej(EdlDRO.Ventas.cmRegSDevRejected oEntity, string UserLog)
+        public int UpdWorkOrdersRej(EdlDRO.Ventas.cmRegDevRejected oEntity, string UserLog)
         {
             int RetVal = 0;
-            DalDRO.daRegSDevRejected oDal = new DalDRO.daRegSDevRejected();
+            DalDRO.Ventas.daRegDevRejected oDal = new DalDRO.Ventas.daRegDevRejected();
             try
             {
-                EdlDRO.Ventas.cmRegSDevRejected objReg = (EdlDRO.Ventas.cmRegSDevRejected)oEntity;
-                EdlDRO.Ventas.xmRegSDevRejected obj = new EdlDRO.Ventas.xmRegSDevRejected();
+                EdlDRO.Ventas.cmRegDevRejected objReg = (EdlDRO.Ventas.cmRegDevRejected)oEntity;
+                EdlDRO.Ventas.xmRegDevRejected obj = new EdlDRO.Ventas.xmRegDevRejected();
                 obj.CustomerID = objReg.CustomerID;
                 obj.AgentID = objReg.AgentID;
                 obj.CarrierID = objReg.CarrierID;
@@ -100,12 +100,12 @@ namespace BrlDRO.Ventas
                 obj.LargeVolumes = objReg.LargeVolumes;
                 obj.RemPto = objReg.RemPto;
                 obj.Remitos = objReg.Remitos;
-                obj.DevRejecteds.AddRange(objReg.DevRejecteds);
+                obj.DevRejected.AddRange(objReg.DevRejected);
                 obj.DevRejectedDetails.AddRange(objReg.DevRejectedDetails);
                 obj.ProdReEnt.AddRange(objReg.ProdReEnt);
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = "xmRegSDevRejected";
-                string XmlPathDocs = XmlPath + "/DevRejecteds/dgDevRejected";
+                string XmlPathDocs = XmlPath + "/DevRejected/dgDevRejected";
                 string XmlPathDetail = XmlPath + "/DevRejectedDetails/dgDevRejectedDetail";
                 string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
                 DataTable dt = oDal.UpdWorkOrdersRej(XmlPath, XmlEntity, XmlPathDocs,
@@ -115,7 +115,7 @@ namespace BrlDRO.Ventas
                 {
                     int EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
                     WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
-                    foreach (EdlDRO.Ventas.dgDevRejected item in oEntity.DevRejecteds.Where(x => x.EventTypeID == EventTypeID))
+                    foreach (EdlDRO.Ventas.dgDevRejected item in oEntity.DevRejected.Where(x => x.EventTypeID == EventTypeID))
                     {
                         item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                         item.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);

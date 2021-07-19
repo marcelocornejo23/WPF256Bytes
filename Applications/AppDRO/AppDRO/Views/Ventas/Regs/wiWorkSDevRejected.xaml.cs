@@ -17,12 +17,12 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class wiWorkSDevolutions : Window
+    public partial class wiWorkSDevRejected : Window
     {
-        EdlDRO.Ventas.cmRegDevolution objReg;
+        EdlDRO.Ventas.cmRegDevRejected objReg;
         public Wpf256.cnRegs cnReg;
         private string Copies = "";
-        public wiWorkSDevolutions()
+        public wiWorkSDevRejected()
         {
             InitializeComponent();
             Loaded += OnLoaded;
@@ -31,8 +31,8 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
-            objReg = (EdlDRO.Ventas.cmRegDevolution)DataContext;
-            objReg.Devolutions.Update(x => x.Copies = Copies);
+            objReg = (EdlDRO.Ventas.cmRegDevRejected)DataContext;
+            objReg.DevRejected.Update(x => x.Copies = Copies);
             PrinterDoc.UpdList(PrinterDoc.cboParameter);
             PrinterLab.UpdList(PrinterLab.cboParameter);
         }
@@ -73,7 +73,7 @@ namespace AppDRO
         private void btnPrint_Click(object sender, RoutedEventArgs e)
         {
             string Copies = "";
-            foreach (EdlDRO.Ventas.dgDevolution item in objReg.Devolutions.Where(x => !String.IsNullOrWhiteSpace(x.Copies)))
+            foreach (EdlDRO.Ventas.dgDevRejected item in objReg.DevRejected.Where(x => !String.IsNullOrWhiteSpace(x.Copies)))
             {
                 Copies = item.Copies;
                 break;

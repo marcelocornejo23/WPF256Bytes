@@ -57,8 +57,8 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region rgSDevRejected
-    public class rgSDevRejected : EdlDRO.cmDocsStock
+    #region rgDevRejected
+    public class rgDevRejected : EdlDRO.cmDocsStock
     {
         public int Priority;
         public bool Fragile;
@@ -850,8 +850,8 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region cmRegSDevRejected
-    public class cmRegSDevRejected : rgSDevRejected
+    #region cmRegDevRejected
+    public class cmRegDevRejected : rgDevRejected
     {
         public bool OrdProc;
         public int WarehID = 15;
@@ -860,7 +860,7 @@ namespace EdlDRO.Ventas
         public List<enWorkOrderRej> RejOrders = new List<enWorkOrderRej>();
         public Edl256.FullObservableCollection<dgWorkOrdRejProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdRejProduct>();
         public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
-        public Edl256.FullObservableCollection<dgDevRejected> DevRejecteds = new Edl256.FullObservableCollection<dgDevRejected>();
+        public Edl256.FullObservableCollection<dgDevRejected> DevRejected = new Edl256.FullObservableCollection<dgDevRejected>();
         public Edl256.FullObservableCollection<dgOrdRej> Orders = new Edl256.FullObservableCollection<dgOrdRej>();
         public Edl256.FullObservableCollection<dgProdOrdRej> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdRej>();
         public List<dgDevRejectedDetail> DevRejectedDetails = new List<dgDevRejectedDetail>();
@@ -874,7 +874,7 @@ namespace EdlDRO.Ventas
             set { _boxes = value; RaisePropertyChanged("Boxes"); }
         }
 
-        public cmRegSDevRejected()
+        public cmRegDevRejected()
         {
             Products.CollectionChanged += Products_CollectionChanged;
             ProdOrders.CollectionChanged += ProdOrders_CollectionChanged;
@@ -900,8 +900,8 @@ namespace EdlDRO.Ventas
                 if (PriDev == 0 || item.Priority < PriDev)
                     PriDev = item.Priority;
             }
-            DevRejecteds.Clear();
-            if (QtyDev > 0) DevRejecteds.Add(new dgDevRejected
+            DevRejected.Clear();
+            if (QtyDev > 0) DevRejected.Add(new dgDevRejected
             {
                 DocTip = "RD",
                 DocLet = "R",
@@ -915,7 +915,7 @@ namespace EdlDRO.Ventas
                 Priority = PriDev,
                 QtyOrd = QtyDev
             }); ; ;
-            foreach (dgDevRejected item in DevRejecteds)
+            foreach (dgDevRejected item in DevRejected)
             {
                 Priority = Priority == 0 || item.Priority < Priority ? item.Priority : Priority;
                 ColdType = ColdType == 0 ? item.ColdType : (ColdType != item.ColdType ? 3 : ColdType);
@@ -957,7 +957,7 @@ namespace EdlDRO.Ventas
 
         public int Remitos
         {
-            get { return DevRejecteds.Count(); }
+            get { return DevRejected.Count(); }
         }
         public int SubQtyOrd
         {
@@ -1010,9 +1010,9 @@ namespace EdlDRO.Ventas
         public void SetWorkDocs()
         {
             Boxes = 1;
-            for (int i = 0; i < DevRejecteds.Count; i++)
+            for (int i = 0; i < DevRejected.Count; i++)
             {
-                if (DevRejecteds[i].ColdType > 1 || DevRejecteds[i].QtyFal == 0)
+                if (DevRejected[i].ColdType > 1 || DevRejected[i].QtyFal == 0)
                 {
                     Boxes = 2;
                 }
@@ -1027,7 +1027,7 @@ namespace EdlDRO.Ventas
 
             int alternationindex = 0;
             int index = 0;
-            foreach (dgDevRejected item in DevRejecteds)
+            foreach (dgDevRejected item in DevRejected)
             {
                 index++;
                 item.Item = index;
@@ -1127,7 +1127,7 @@ namespace EdlDRO.Ventas
                     }
                 }
                 int QtyDev = RejOrders.Where(x => x.Proc).Select(x => x.QtyDes).Sum();
-                DevRejecteds.ToList().ForEach(x => x.QtyDes = QtyDev);
+                DevRejected.ToList().ForEach(x => x.QtyDes = QtyDev);
                 RaisePropertyChanged("SubQtyOrd");
                 RaisePropertyChanged("SubQtyFal");
                 RaisePropertyChanged("FlagOrd");
@@ -1145,7 +1145,7 @@ namespace EdlDRO.Ventas
         #region ResetList
         public override void ResetList()
         {
-            if (DevRejecteds != null) DevRejecteds.Clear();
+            if (DevRejected != null) DevRejected.Clear();
             if (Orders != null) Orders.Clear();
             if (ProdOrders != null) ProdOrders.Clear();
             if (Products != null) Products.Clear();
@@ -1168,11 +1168,11 @@ namespace EdlDRO.Ventas
     }
     #endregion
 
-    #region xmRegSDevRejected
-    public class xmRegSDevRejected : rgSDevRejected
+    #region xmRegDevRejected
+    public class xmRegDevRejected : rgDevRejected
     {
         public int Remitos;
-        public Edl256.FullObservableCollection<dgDevRejected> DevRejecteds = new Edl256.FullObservableCollection<dgDevRejected>();
+        public Edl256.FullObservableCollection<dgDevRejected> DevRejected = new Edl256.FullObservableCollection<dgDevRejected>();
         public List<dgDevRejectedDetail> DevRejectedDetails = new List<dgDevRejectedDetail>();
         public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
     }

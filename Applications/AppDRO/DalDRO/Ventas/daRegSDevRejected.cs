@@ -5,9 +5,9 @@ using System.Text;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace DalDRO
+namespace DalDRO.Ventas
 {
-    public class daRegSDevRejected
+    public class daRegDevRejected
     {
         #region GetWorkOrdersRej
         public DataTable GetWorkOrdersRej(int DocID, int CustomerID, int StockID, string UserLog)

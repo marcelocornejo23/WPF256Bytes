@@ -887,6 +887,9 @@
     <Compile Include="Views\Ventas\Docs\Templates\cnTotSOrderDet.xaml.cs">
       <DependentUpon>cnTotSOrderDet.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Regs\cnRegsSDevRejected.xaml.cs">
+      <DependentUpon>cnRegsSDevRejected.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Regs\cnRegsSDevolutions.xaml.cs">
       <DependentUpon>cnRegsSDevolutions.xaml</DependentUpon>
     </Compile>
@@ -911,6 +914,9 @@
     <Compile Include="Views\Ventas\Docs\Templates\ucDocViewsTender.xaml.cs">
       <DependentUpon>ucDocViewsTender.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Regs\cnWorkSDevRejected.xaml.cs">
+      <DependentUpon>cnWorkSDevRejected.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Regs\cnWorkSDevolutions.xaml.cs">
       <DependentUpon>cnWorkSDevolutions.xaml</DependentUpon>
     </Compile>
@@ -920,8 +926,8 @@
     <Compile Include="Views\Ventas\Regs\wiWorkOrders.xaml.cs">
       <DependentUpon>wiWorkOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Regs\wiWorkSDevolutions.xaml.cs">
-      <DependentUpon>wiWorkSDevolutions.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Regs\wiWorkSDevRejected.xaml.cs">
+      <DependentUpon>wiWorkSDevRejected.xaml</DependentUpon>
     </Compile>
     <Page Include="Main.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -1664,6 +1670,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Ventas\Regs\cnRegsSDevRejected.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Regs\cnRegsSDevolutions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1696,6 +1706,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Ventas\Regs\cnWorkSDevRejected.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Regs\cnWorkSDevolutions.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1708,7 +1722,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Ventas\Regs\wiWorkSDevolutions.xaml">
+    <Page Include="Views\Ventas\Regs\wiWorkSDevRejected.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

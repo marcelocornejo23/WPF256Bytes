@@ -85,6 +85,16 @@ namespace BrlDRO.Ventas
                     oEntity.CarrierID = oItem.CarrierID;
                     oEntity.StockID = oItem.StockID;
                 }
+                oEntity.DevQtpOrd.Clear();
+                oEntity.DevQtpOrd.AddRange(oEntity.DevOrders.GroupBy(x => new { x.DocID, x.ProductID, x.CTempID, x.BatchID, x.QtpOrd })
+                    .Select(y => new EdlDRO.Ventas.enWorkOrderDev
+                    {
+                        DocID = y.First().DocID,
+                        ProductID = y.First().ProductID,
+                        CTempID = y.First().CTempID,
+                        BatchID = y.First().BatchID,
+                        QtpOrd = y.First().QtpOrd
+                    }).ToList());
                 oEntity.Orders.Clear();
                 oEntity.Orders.AddRange(oEntity.DevOrders.GroupBy(x => new { x.DocID })
                     .Select(y => new EdlDRO.Ventas.dgOrdDev
@@ -92,7 +102,8 @@ namespace BrlDRO.Ventas
                         DocID = y.First().DocID,
                         Description = y.First().DocCauseName,
                         Recall = y.First().Recall,
-                        QtyOrd = oEntity.DevOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)
+                        QtyOrd = oEntity.DevOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)+
+                            oEntity.DevQtpOrd.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtpOrd)
                     }).ToList().OrderBy(x => x.DocID));
             }
             catch (Exception ex)

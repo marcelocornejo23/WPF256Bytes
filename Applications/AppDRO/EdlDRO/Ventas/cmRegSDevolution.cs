@@ -855,6 +855,7 @@ namespace EdlDRO.Ventas
         public int EventTypeIDPro = 21;
 
         public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
+        public List<enWorkOrderDev> DevQtpOrd = new List<enWorkOrderDev>();
         public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
         public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
         public Edl256.FullObservableCollection<dgDevolution> Devolutions = new Edl256.FullObservableCollection<dgDevolution>();
@@ -890,18 +891,25 @@ namespace EdlDRO.Ventas
             {
                 if (item.Recall)
                 {
-                    QtyPro += DevOrders.Where(x => x.DocID == item.DocID).Sum(x => x.QtyOrd);
-                    NatPro += DevOrders.Where(x => x.DocID == item.DocID & x.CTempID == 1).Sum(x => x.QtyOrd);
-                    ColPro += DevOrders.Where(x => x.DocID == item.DocID & x.CTempID != 1).Sum(x => x.QtyOrd);
+                    QtyPro += DevOrders.Where(x => x.DocID == item.DocID).Sum(x => x.QtyOrd) +
+                        DevQtpOrd.Where(x => x.DocID == item.DocID).Sum(x => x.QtpOrd);
+                    NatPro += DevOrders.Where(x => x.DocID == item.DocID & x.CTempID == 1).Sum(x => x.QtyOrd)+
+                         DevQtpOrd.Where(x => x.DocID == item.DocID & x.CTempID == 1).Sum(x => x.QtpOrd);
+                    ColPro += DevOrders.Where(x => x.DocID == item.DocID & x.CTempID != 1).Sum(x => x.QtyOrd)+
+                         DevQtpOrd.Where(x => x.DocID == item.DocID & x.CTempID != 1).Sum(x => x.QtpOrd);
                     DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.Proc = true);
                     DevOrders.Where(x => x.DocID == item.DocID).ToList().ForEach(x => x.EventTypeID = EventTypeIDPro);
                 }
                 else
                 {
-                    QtyDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).Sum(x => x.QtyOrd);
-                    NatDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID == 1).Sum(x => x.QtyOrd);
-                    ColDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID != 1).Sum(x => x.QtyOrd);
-                    QtyVto += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).Sum(x => x.QtyOrd);
+                    QtyDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).Sum(x => x.QtyOrd)+
+                        DevQtpOrd.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).Sum(x => x.QtpOrd);
+                    NatDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID == 1).Sum(x => x.QtyOrd)+
+                        DevQtpOrd.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID == 1).Sum(x => x.QtpOrd); ;
+                    ColDev += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID != 1).Sum(x => x.QtyOrd)+
+                        DevQtpOrd.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now & x.CTempID != 1).Sum(x => x.QtpOrd);
+                    QtyVto += DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).Sum(x => x.QtyOrd)+
+                        DevQtpOrd.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).Sum(x => x.QtpOrd);
                     DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).ToList().ForEach(x => x.Proc = true);
                     DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate <= DateTime.Now).ToList().ForEach(x => x.Proc = true);
                     DevOrders.Where(x => x.DocID == item.DocID && x.VtoDate > DateTime.Now).ToList().ForEach(x => x.EventTypeID = EventTypeIDDev);
@@ -1050,8 +1058,9 @@ namespace EdlDRO.Ventas
                     STypeID = y.First().STypeID,
                     HTypeID = y.First().HTypeID,
                     NotExpand = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID != 0).ToList().Count == 0 ? true : false,
-                    QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID).Sum(x => x.QtyOrd)
-                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch)); ;
+                    QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID).Sum(x => x.QtyOrd)+
+                        DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID).ToList().First().QtpOrd
+                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch));
             ProdSerOrders.Clear();
             ProdSerOrders.AddRange(DevOrders.Where(x => x.Proc).GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
                 .Select(y => new dgProdOrdDev
@@ -1073,9 +1082,9 @@ namespace EdlDRO.Ventas
                     TraceCode = y.First().TraceCode,
                     SerieLength = y.First().SerieLength,
                     UnitItem = y.First().UnitItem,
-                    CTypeID= y.First().CTypeID,
-                    STypeID=y.First().STypeID,
-                    HTypeID=y.First().HTypeID,
+                    CTypeID = y.First().CTypeID,
+                    STypeID = y.First().STypeID,
+                    HTypeID = y.First().HTypeID,
                     QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
         }
