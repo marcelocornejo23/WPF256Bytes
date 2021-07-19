@@ -24,22 +24,34 @@ namespace EdlDRO.Ventas
         {
             DocTyp = "RD";
         }
-
+        #region Properties
+        private int _workid;
+        private int _disid;
         private int _eventtypeid;
+        private string _eventtypename;
         private int _warehid;
         private DateTime _docdate;
-        private int _Customerid;
-        private string _Customername;
-        private string _provcode;
-        private string _cityname;
-        private int _agentid;
 
+        public int WorkID
+        {
+            get { return _workid; }
+            set { _workid = value; RaisePropertyChanged("WorkID"); }
+        }
+        public int DisID
+        {
+            get { return _disid; }
+            set { _disid = value; RaisePropertyChanged("DisID"); }
+        }
         public int EventTypeID
         {
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
         }
-
+        public string EventTypeName
+        {
+            get { return _eventtypename; }
+            set { _eventtypename = value; RaisePropertyChanged("EventTypeName"); }
+        }
         public int WarehID
         {
             get { return _warehid; }
@@ -50,15 +62,22 @@ namespace EdlDRO.Ventas
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
+        #endregion
+
+        #region Entidad
+        private int _customerid;
+        private string _customername;
+        private string _provcode;
+        private string _cityname;
         public int CustomerID
         {
-            get { return _Customerid; }
-            set { _Customerid = value; RaisePropertyChanged("CustomerID"); }
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
         }
         public string CustomerName
         {
-            get { return _Customername; }
-            set { _Customername = value; RaisePropertyChanged("CustomerName"); }
+            get { return _customername; }
+            set { _customername = value; RaisePropertyChanged("CustomerName"); }
         }
         public string ProvCode
         {
@@ -70,12 +89,105 @@ namespace EdlDRO.Ventas
             get { return _cityname; }
             set { _cityname = value; RaisePropertyChanged("CityName"); }
         }
+        private string _cuit;
+        public string Cuit
+        {
+            get { return _cuit; }
+            set { _cuit = value; RaisePropertyChanged("Cuit"); }
+        }
+        private string _ivaname;
+        public string IvaName
+        {
+            get { return _ivaname; }
+            set { _ivaname = value; RaisePropertyChanged("IvaName"); }
+        }
 
+        private string _address;
+        public string Address
+        {
+            get { return _address; }
+            set { _address = value; RaisePropertyChanged("Address"); }
+        }
+        private string _postalcode;
+        public string PostalCode
+        {
+            get { return _postalcode; }
+            set { _postalcode = value; RaisePropertyChanged("PostalCode"); }
+        }
+
+        private string _provincename;
+        public string ProvinceName
+        {
+            get { return _provincename; }
+            set { _provincename = value; RaisePropertyChanged("ProvinceName"); }
+        }
+        #endregion
+
+        #region Agente
+        private int _agentid;
         public int AgentID
         {
             get { return _agentid; }
             set { _agentid = value; RaisePropertyChanged("AgentID"); }
         }
+        private string _agentname;
+        public string AgentName
+        {
+            get { return _agentname; }
+            set { _agentname = value; RaisePropertyChanged("AgentName"); }
+        }
+        private string _agentcuit;
+        public string AgentCuit
+        {
+            get { return _agentcuit; }
+            set { _agentcuit = value; RaisePropertyChanged("AgentCuit"); }
+        }
+
+        private string _agentgln;
+        public string AgentGln
+        {
+            get { return _agentgln; }
+            set { _agentgln = value; RaisePropertyChanged("AgentGln"); }
+        }
+        private string _agenttypename;
+        public string AgentTypeName
+        {
+            get { return _agenttypename; }
+            set { _agenttypename = value; RaisePropertyChanged("AgentTypeName"); }
+        }
+        private string _agentaddress;
+        public string AgentAddress
+        {
+            get { return _agentaddress; }
+            set { _agentaddress = value; RaisePropertyChanged("AgentAddress"); }
+        }
+        private string _agentaddressnote;
+        public string AgentAddressNote
+        {
+            get { return _agentaddressnote; }
+            set { _agentaddressnote = value; RaisePropertyChanged("AgentAddressNote"); }
+        }
+        private string _agentcityname;
+        public string AgentCityName
+        {
+            get { return _agentcityname; }
+            set { _agentcityname = value; RaisePropertyChanged("AgentCityName"); }
+        }
+
+        private string _agentprovcode;
+        public string AgentProvCode
+        {
+            get { return _agentprovcode; }
+            set { _agentprovcode = value; RaisePropertyChanged("AgentProvCode"); }
+        }
+
+        private string _agentpostalcode;
+        public string AgentPostalCode
+        {
+            get { return _agentpostalcode; }
+            set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
+        }
+        #endregion
 
         #region DispatchNote
         private string _doclet;
@@ -173,6 +285,40 @@ namespace EdlDRO.Ventas
                         Edl256.Helper.StrZero(PackID, 9);
                 return retval;
             }
+        }
+        #endregion
+
+        #region Observaciones
+        private string _noteheader = "";
+        public string NoteHeader
+        {
+            get { return _noteheader; }
+            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
+        }
+        private string _notefooter = "";
+        public string NoteFooter
+        {
+            get { return _notefooter; }
+            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
+        }
+
+        private string _obsadicionales1 = "";
+        public string ObsAdicionales1
+        {
+            get { return _obsadicionales1; }
+            set { _obsadicionales1 = value; RaisePropertyChanged("ObsAdicionales1"); }
+        }
+        private string _obsadicionales2 = "";
+        public string ObsAdicionales2
+        {
+            get { return _obsadicionales2; }
+            set { _obsadicionales2 = value; RaisePropertyChanged("ObsAdicionales2"); }
+        }
+        private string _obsadicionales3 = "";
+        public string ObsAdicionales3
+        {
+            get { return _obsadicionales3; }
+            set { _obsadicionales3 = value; RaisePropertyChanged("ObsAdicionales3"); }
         }
         #endregion
     }

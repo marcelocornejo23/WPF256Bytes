@@ -25,6 +25,7 @@ namespace EdlDRO.Ventas
             DocTyp = "DC";
         }
 
+        #region Properties
         private int _workid;
         private int _disid;
         private int _eventtypeid;
@@ -62,6 +63,7 @@ namespace EdlDRO.Ventas
             get { return _docdate; }
             set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
+        #endregion
 
         #region Entidad
         private int _customerid;

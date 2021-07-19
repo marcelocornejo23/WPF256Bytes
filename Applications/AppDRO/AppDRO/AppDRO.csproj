@@ -791,6 +791,15 @@
     <Compile Include="Views\Vendedores\cnCrudBusinessAgentTypes.xaml.cs">
       <DependentUpon>cnCrudBusinessAgentTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Docs\cnDocsSDevRejected.xaml.cs">
+      <DependentUpon>cnDocsSDevRejected.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\cnDocsSDevolutions.xaml.cs">
+      <DependentUpon>cnDocsSDevolutions.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Ventas\Docs\cnDocsSDevCredits.xaml.cs">
+      <DependentUpon>cnDocsSDevCredits.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\Templates\cnTempWOrdDet.xaml.cs">
       <DependentUpon>cnTempWOrdDet.xaml</DependentUpon>
     </Compile>
@@ -1541,6 +1550,18 @@
     <Page Include="Views\Vendedores\cnCrudBusinessAgentTypes.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Ventas\Docs\cnDocsSDevRejected.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\cnDocsSDevolutions.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Ventas\Docs\cnDocsSDevCredits.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Ventas\Docs\Templates\cnTempWOrdDet.xaml">
       <Generator>MSBuild:Compile</Generator>
