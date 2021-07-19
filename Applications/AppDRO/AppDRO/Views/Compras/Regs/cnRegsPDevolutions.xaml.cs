@@ -22,6 +22,8 @@ namespace AppDRO
 {
     public partial class cnRegsPDevolutions : Wpf256.cnRegs
     {
+        private int _rowheightmin = 20;
+        private int _rowheightmax = 140;
         EdlDRO.Compras.cmRegDevolution objReg;
         int _RemPto;
         int _RemCopies;
@@ -38,7 +40,7 @@ namespace AppDRO
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Compras.cmRegDevolution)_oEntContext;
-            dtgProdOrders.ItemsSource = objReg.ProdOrders;
+            dtgProdOrders.ItemsSource = objReg.ProductOrders;
             dtgProducts.ItemsSource = objReg.Products;
         }
 
@@ -82,6 +84,7 @@ namespace AppDRO
                 objReg.RemCopies = _RemCopies;
                 objReg.RemCopDif = _RemCopDif;
                 EntityID.SetCtrEnabled(true);
+                StockID.IsEnabled = true;
                 WorkNum.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 btnExit.IsEnabled = true;
@@ -212,7 +215,9 @@ namespace AppDRO
                         PrinterDoc.UpdList(PrinterDoc.cboParameter);
                         PrinterDoc.IsEnabled = true;
                         objReg.RemPto = _RemPto;
+                        EntityID.UpdList(objReg.SupplierID);
                         EntityID.SetCtrEnabled(false);
+                        StockID.IsEnabled = false;
                         WorkNum.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         btnExit.IsEnabled = false;
@@ -299,26 +304,57 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgProdOrders_MouseDoubleClick
-        private void dtgProdOrders_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        #region dtgProdOrders_RowDetailsVisibilityChanged
+
+        private void dtgProdOrders_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) && !(dep is DataGridRow))
+            List<EdlDRO.Compras.dgProdOrdDev> Series = new List<EdlDRO.Compras.dgProdOrdDev>();
+            Wpf256.CustomControls.ceDataGrid dgp = (Wpf256.CustomControls.ceDataGrid)sender;
+            foreach (Wpf256.CustomControls.bcDataGrid dtg in ControlsHelper.FindVisualChildren<Wpf256.CustomControls.bcDataGrid>(e.DetailsElement))
             {
-                dep = VisualTreeHelper.GetParent(dep);
+                dtg.IsReadOnly = dgp.IsReadOnly;
             }
-            if (dep != null && dep is DataGridRow)
+            if (dtgProdOrders.SelectedIndex != -1)
             {
-                DataGridRow row = dep as DataGridRow;
-                if (row.DetailsVisibility == Visibility.Collapsed)
+                int ProductID = objReg.ProductOrders[dtgProdOrders.SelectedIndex].ProductID;
+                int BatchID = objReg.ProductOrders[dtgProdOrders.SelectedIndex].BatchID;
+                Series.AddRange(objReg.ProdSerOrders.Where(x => x.ProductID == ProductID & x.BatchID == BatchID & x.SerialID != 0).OrderBy(x => x.TraceGS1));
+                foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
                 {
-                    row.Height = 70;
-                    row.DetailsVisibility = Visibility.Visible;
+                    try
+                    {
+                        dtg.ItemsSource = Series;
+                        dtg.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
+                    }
+                    catch { }
                 }
-                else
+            }
+            var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgProdOrders);
+            foreach (DataGridRow row in rows)
+            {
+                row.Height = _rowheightmin;
+            }
+            if (dtgProdOrders.RowDetailVisible)
+            {
+                if (Series.Count > 0)
                 {
-                    row.Height = 20;
-                    row.DetailsVisibility = Visibility.Collapsed;
+                    int rowheightser = (Series.Count + (dtgProdOrders.SelectedIndex == 0 ? 0 : 1)) * _rowheightmin;
+                    int rowheightmax = (rowheightser < _rowheightmax ? rowheightser : _rowheightmax);
+                    foreach (Wpf256.CustomControls.bcDataGrid dtg in Wpf256.ControlsHelper.FindVisualChildren<DataGrid>(e.DetailsElement))
+                    {
+                        try
+                        {
+                            dtg.HeadersVisibility = dtgProdOrders.SelectedIndex == 0 ? DataGridHeadersVisibility.None : DataGridHeadersVisibility.All;
+                            dtg.Height = rowheightmax;
+                            dtg.SetCtrls(FormAction, dgp.IsReadOnly);
+                            dtg.ItemsSource = Series;
+                        }
+                        catch { }
+                    }
+                    foreach (DataGridRow row in rows)
+                    {
+                        row.Height = dtgProdOrders.SelectedIndex != row.GetIndex() ? _rowheightmin : rowheightmax;
+                    }
                 }
             }
         }
@@ -361,16 +397,16 @@ namespace AppDRO
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            for (int j = 0; j < objReg.ProdOrders.Count; j++)
+            for (int j = 0; j < objReg.ProdSerOrders.Count; j++)
             {
-                if (objReg.ProdOrders[j].ProductID == obj.ProductID)
+                if (objReg.ProdSerOrders[j].ProductID == obj.ProductID)
                 {
                     obj.ApprovedPro = true;
                     if ((obj.PackID != 0 || obj.SerialID != 0) &
-                        (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].BatchID) == obj.BatchID))
+                        (Edl256.Helper.ConvertToInt32(objReg.ProdSerOrders[j].BatchID) == obj.BatchID))
                     {
                         obj.ApprovedBat = true;
-                        if (objReg.ProdOrders[j].SerialID == obj.SerialID)
+                        if (objReg.ProdSerOrders[j].SerialID == obj.SerialID)
                         {
                             obj.ApprovedSer = true;
                             break;
@@ -396,11 +432,11 @@ namespace AppDRO
             EdlDRO.Compras.dgWorkOrdDevProduct obj = (EdlDRO.Compras.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             if (obj.BatchID != 0)
             {
-                for (int j = 0; j < objReg.ProdOrders.Count; j++)
+                for (int j = 0; j < objReg.ProdSerOrders.Count; j++)
                 {
-                    if (objReg.ProdOrders[j].ProductID == obj.ProductID)
+                    if (objReg.ProdSerOrders[j].ProductID == obj.ProductID)
                     {
-                        if (Edl256.Helper.ConvertToInt32(objReg.ProdOrders[j].BatchID) == obj.BatchID)
+                        if (Edl256.Helper.ConvertToInt32(objReg.ProdSerOrders[j].BatchID) == obj.BatchID)
                         {
                             obj.ApprovedBat = true;
                             break;
@@ -447,13 +483,13 @@ namespace AppDRO
         private int CheckQty(int ProductID, int BatchID, int Quantity)
         {
             int RetVal = 0;
-            for (int j = 0; j < objReg.ProdOrders.Count; j++)
+            for (int j = 0; j < objReg.ProdSerOrders.Count; j++)
             {
-                if (objReg.ProdOrders[j].ProductID == ProductID &
-                    objReg.ProdOrders[j].BatchID == BatchID &
-                    objReg.ProdOrders[j].QtyOrd > objReg.ProdOrders[j].QtyDes)
+                if (objReg.ProdSerOrders[j].ProductID == ProductID &
+                    objReg.ProdSerOrders[j].BatchID == BatchID &
+                    objReg.ProdSerOrders[j].QtyOrd > objReg.ProdSerOrders[j].QtyDes)
                 {
-                    int QtyDes = objReg.ProdOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdOrders[j].QtyFal;
+                    int QtyDes = objReg.ProdSerOrders[j].QtyFal >= Quantity ? Quantity : objReg.ProdSerOrders[j].QtyFal;
                     Quantity = Quantity - QtyDes;
                     RetVal = RetVal + QtyDes;
                     if (Quantity == 0)

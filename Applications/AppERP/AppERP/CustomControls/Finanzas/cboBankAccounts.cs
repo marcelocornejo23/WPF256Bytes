@@ -84,7 +84,7 @@ namespace AppERP
     public class ccCboBankAccounts : Wpf256.CustomControls.ccLblComboMul
     {
         #region UpdList
-        public void UpdList(int EntityID)
+        public override void UpdList(int EntityID)
         {
             BrlERP.brBankAccounts oBrl = new BrlERP.brBankAccounts();
             try

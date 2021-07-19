@@ -233,6 +233,20 @@ namespace Wpf256.CustomControls
         }
         #endregion
 
+        #region UpdList
+        public void UpdList(int EntityID)
+        {
+            try
+            {
+                foreach (Wpf256.CustomControls.ccLblComboMul ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblComboMul>(this))
+                {
+                    ctrl.UpdList(EntityID);
+                }
+            }
+            catch { }
+        }
+        #endregion
+
         #region SetParam2
         public void SetParam2(int Param2)
         {

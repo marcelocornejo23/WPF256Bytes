@@ -68,6 +68,8 @@ namespace BrlDRO.Compras
                     oItem.STypeID = Bdl256.fnHelper.ConvertToInt32(dr["STypeID"]);
                     oItem.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.DevOrders.Add(oItem);
+                    oEntity.SupplierID = oItem.SupplierID;
+                    oEntity.StockID = oItem.StockID;
                 }
                 oEntity.Orders.Clear();
                 oEntity.Orders.AddRange(oEntity.DevOrders.GroupBy(x => new { x.DocID })

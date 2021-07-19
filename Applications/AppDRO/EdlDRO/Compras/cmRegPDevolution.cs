@@ -862,23 +862,24 @@ namespace EdlDRO.Compras
     #region cmRegDevolution
     public class cmRegDevolution : rgDevolution
     {
+        public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
+        public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
+        public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
+        public Edl256.FullObservableCollection<dgDevolution> Devolutions = new Edl256.FullObservableCollection<dgDevolution>();
+        public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
+        public Edl256.FullObservableCollection<dgProdOrdDev> ProductOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+        public Edl256.FullObservableCollection<dgProdOrdDev> ProdSerOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
+        public List<dgDevolutionDetail> DevolutionDetails = new List<dgDevolutionDetail>();
+        public Edl256.FullObservableCollection<dgBoxLabel> dgBoxLabel = new Edl256.FullObservableCollection<dgBoxLabel>();
+        public rgPackage Package = new rgPackage();
+
+        #region Varios
         public bool OrdProc;
         public int WarehID = 11;
         public int EventTypeIDDev = 5;
         public int EventTypeIDVto = 18;
         public int EventTypeIDPro = 20;
         public int ShipTypeID = 2;
-
-        public List<enWorkOrderDev> DevOrders = new List<enWorkOrderDev>();
-        public Edl256.FullObservableCollection<dgWorkOrdDevProduct> Products = new Edl256.FullObservableCollection<dgWorkOrdDevProduct>();
-        public Edl256.FullObservableCollection<dgProductReEnt> ProdReEnt = new Edl256.FullObservableCollection<dgProductReEnt>();
-        public Edl256.FullObservableCollection<dgDevolution> Devolutions = new Edl256.FullObservableCollection<dgDevolution>();
-        public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
-        public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        public List<dgDevolutionDetail> DevolutionDetails = new List<dgDevolutionDetail>();
-        public Edl256.FullObservableCollection<dgBoxLabel> dgBoxLabel = new Edl256.FullObservableCollection<dgBoxLabel>();
-        public rgPackage Package = new rgPackage();
-
         private string _printerdoc;
         public string PrinterDoc
         {
@@ -899,11 +900,12 @@ namespace EdlDRO.Compras
             get { return _boxes; }
             set { _boxes = value; RaisePropertyChanged("Boxes"); }
         }
+        #endregion
 
         public cmRegDevolution()
         {
             Products.CollectionChanged += Products_CollectionChanged;
-            ProdOrders.CollectionChanged += ProdOrders_CollectionChanged;
+            ProductOrders.CollectionChanged += ProdOrders_CollectionChanged;
         }
 
         #region SetOrders
@@ -1079,8 +1081,30 @@ namespace EdlDRO.Compras
         #region SetProdOrders
         public void SetProdOrders()
         {
-            ProdOrders.Clear();
-            ProdOrders.AddRange(DevOrders.Where(x => x.Proc).GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
+            ProductOrders.Clear();
+            ProductOrders.AddRange(DevOrders.Where(x => x.Proc).GroupBy(x => new { x.ProductID, x.BatchID })
+                .Select(y => new dgProdOrdDev
+                {
+                    PackID = y.First().PackID,
+                    LabelPack = y.First().LabelPack,
+                    ProductID = y.First().ProductID,
+                    ProductName = y.First().ProductName,
+                    Detail = y.First().Detail,
+                    BarCode = y.First().BarCode,
+                    CTempID = y.First().CTempID,
+                    CTempName = y.First().CTempName,
+                    CTempNote = y.First().CTempNote,
+                    BatchID = y.First().BatchID,
+                    Batch = y.First().BatchName,
+                    VtoDate = y.First().VtoDate,
+                    CTypeID = y.First().CTypeID,
+                    STypeID = y.First().STypeID,
+                    HTypeID = y.First().HTypeID,
+                    NotExpand = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID != 0).ToList().Count == 0 ? true : false,
+                    QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID).Sum(x => x.QtyOrd)
+                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch));
+            ProdSerOrders.Clear();
+            ProdSerOrders.AddRange(DevOrders.Where(x => x.Proc).GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
                 .Select(y => new dgProdOrdDev
                 {
                     PackID = y.First().PackID,
@@ -1100,11 +1124,13 @@ namespace EdlDRO.Compras
                     TraceCode = y.First().TraceCode,
                     SerieLength = y.First().SerieLength,
                     UnitItem = y.First().UnitItem,
-                    CTypeID= y.First().CTypeID,
-                    STypeID=y.First().STypeID,
-                    HTypeID=y.First().HTypeID,
+                    CTypeID = y.First().CTypeID,
+                    STypeID = y.First().STypeID,
+                    HTypeID = y.First().HTypeID,
                     QtyOrd = DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
                 }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1));
+
+
         }
         #endregion
 
@@ -1176,11 +1202,11 @@ namespace EdlDRO.Compras
         }
         public int SupQtyOrd
         {
-            get { return ProdOrders.Select(x => x.QtyOrd).Sum(); }
+            get { return ProductOrders.Select(x => x.QtyOrd).Sum(); }
         }
         public int SupQtyFal
         {
-            get { return ProdOrders.Select(x => x.QtyFal).Sum(); }
+            get { return ProductOrders.Select(x => x.QtyFal).Sum(); }
         }
         #endregion
 
@@ -1188,7 +1214,8 @@ namespace EdlDRO.Compras
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SubQuantity");
-            ProdOrders.ToList().ForEach(x => x.QtyDes = 0);
+            ProductOrders.ToList().ForEach(x => x.QtyDes = 0);
+            ProdSerOrders.ToList().ForEach(x => x.QtyDes = 0);
             if (Products.Count != 0)
             {
                 for (int i = 0; i < Products.Count; i++)
@@ -1197,8 +1224,11 @@ namespace EdlDRO.Compras
                         Products[i].ApprovedBat & Products[i].ApprovedQty &
                         (Products[i].ApprovedSer || Products[i].SerialID == 0))
                     {
-                        ProdOrders.Where(x => x.ProductID == Products[i].ProductID &
+                        ProdSerOrders.Where(x => x.ProductID == Products[i].ProductID &
                             x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID).
+                            ToList().ForEach(x => x.QtyDes = x.QtyDes + Products[i].Quantity);
+                        ProductOrders.Where(x => x.ProductID == Products[i].ProductID &
+                            x.BatchID == Products[i].BatchID).
                             ToList().ForEach(x => x.QtyDes = x.QtyDes + Products[i].Quantity);
                     }
                 }
@@ -1253,7 +1283,8 @@ namespace EdlDRO.Compras
         {
             if (Devolutions != null) Devolutions.Clear();
             if (Orders != null) Orders.Clear();
-            if (ProdOrders != null) ProdOrders.Clear();
+            if (ProductOrders != null) ProductOrders.Clear();
+            if (ProdSerOrders != null) ProdSerOrders.Clear();
             if (Products != null) Products.Clear();
             if (ProdReEnt != null) ProdReEnt.Clear();
         }

@@ -730,7 +730,7 @@ namespace Wpf256.CustomControls
                     else
                     {
                         //cboPriority esta en falso para que no se despliegue el combo al recibir el foco
-                        if(IsTabStop)
+                        if (IsTabStop)
                             IsDropDownOpen = Items.Count > FirstItem ? true : false;
                     }
 

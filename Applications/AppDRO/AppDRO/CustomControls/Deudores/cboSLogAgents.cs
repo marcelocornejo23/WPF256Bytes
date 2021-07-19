@@ -14,7 +14,7 @@ namespace AppDRO
     public class ccCboSWorAgents : Wpf256.CustomControls.ccLblComboMul
     {
         #region UpdList
-        public void UpdList(int EntityID)
+        public override void UpdList(int EntityID)
         {
             BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try
@@ -102,7 +102,7 @@ namespace AppDRO
     public class ccCboSAgents : Wpf256.CustomControls.ccLblComboMul
     {
         #region UpdList
-        public void UpdList(int EntityID)
+        public override void UpdList(int EntityID)
         {
             BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
             try

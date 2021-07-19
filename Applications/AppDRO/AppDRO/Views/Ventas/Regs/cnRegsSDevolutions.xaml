@@ -12,18 +12,52 @@
              d:DesignHeight="300" d:DesignWidth="300">
     <UserControl.Resources>
         <DataTemplate x:Key="ProdOrdersTemplate">
-            <Grid Background="LightGray">
+            <Grid Background="LightGray" HorizontalAlignment="Left">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Grid Grid.Row="0">
-                    <cc:ccLblTextBlock x:Name="TraceGS1" 
-                        Key="CODIGO DE BARRAS / SERIE" cntMargin="20,5,15,5"
-                        valBinding="true" valWidth="400"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                </Grid>
+                <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="0" 
+                    Width="460" Height="40"
+                    VerticalScrollBarVisibility="Hidden"
+                    Margin="0,0,0,0" HorizontalAlignment="Left"
+                    cntBorderThickness="1,0,1,0" cntCornerRadius="0"
+                    CanUserAddRows="False" CanUserDeleteRows="False"
+                    Style="{DynamicResource DataGridStyle}">
+                    <DataGrid.Columns>
+                        <cc:dgTemplateColumn Header="T" Width="15">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding CTempLet}" ToolTipService.ToolTip="{Binding CTempNote}"
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToCenterStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding TraceGS1}"
+                            Header="SERIE" Width="300" 
+                            CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                        <cc:dgTemplateColumn Header="PED" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <cc:dgTemplateColumn Header="FAL" Width="50">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
+                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding Flag}" 
+                            Header=" " IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    </DataGrid.Columns>
+                </cc:ccDataGrid>
             </Grid>
-        </DataTemplate>
+        </DataTemplate>        
         <DataTemplate x:Key="ProductsTemplate">
             <Grid Background="LightGray">
                 <Grid.RowDefinitions>
@@ -78,13 +112,13 @@
                     </Grid.RowDefinitions>
                     <dro:ccCboSAgentCust Grid.Row="1" x:Name="AgentID" 
                         valBinding="true" Key="Agente:" 
-                        cntIsRequired="true" cntMargin="-10,0,0,0"
+                        cntIsRequired="true" cntMargin="-10,-5,0,0"
                         RaiseValueChanged="AgentID_RaiseValueChanged"
                         Style="{DynamicResource sntAgentStyle}"/>
                     <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
                         Key="Transporte:" lblWidth="70"
                         valBinding="true" valWidth="270" 
-                        cntIsRequired="true" cntMargin="0,0,0,0"
+                        cntIsEnabled="False" cntMargin="0,0,0,0"
                         RaiseValueChanged="CarrierID_RaiseValueChanged"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
                 </Grid>
@@ -107,12 +141,12 @@
                         Style="{DynamicResource LbhTextBoxIntegerStyle}"/>
                     <cc:ccButton Grid.Row="2" x:Name="btnSearch"
                         Content="BUSCAR" Click="btnSearch_Click"
-                        Width="90" Margin="0,15,0,0" 
+                        Width="90" Margin="0,5,0,0" 
                         Height="25" HorizontalContentAlignment="Center"          
                         Style="{DynamicResource ButtonStyle}"/>
                     <cc:ccButton Grid.Row="3" x:Name="btnExit"
                         Content="SALIR" Click="btnExit_Click" 
-                        Width="90" Margin="0,15,0,0" 
+                        Width="90" Margin="0,5,0,0" 
                         Height="25" HorizontalContentAlignment="Center"          
                         Style="{DynamicResource ButtonStyle}"/>
                 </Grid>
@@ -134,15 +168,14 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <cc:ccDataGrid x:Name="dtgProdOrders" Grid.Row="0"
+                <cc:ceDataGrid x:Name="dtgProdOrders" Grid.Row="0"
                     Width="460" Height="220" IsReadOnly="True"
                     RowStyle="{StaticResource DataGridRowBaseStyle}"
                     RowDetailsTemplate="{StaticResource ProdOrdersTemplate}" 
-                    MouseDoubleClick="dtgProdOrders_MouseDoubleClick" 
-                    RowDetailsVisibilityMode="Collapsed"   
-                    Style="{DynamicResource DataGridStyle}">
+                    RowDetailsVisibilityChanged="dtgProdOrders_RowDetailsVisibilityChanged"
+                    Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
-                        <cc:dgTemplateColumn Header="T" Width="20">
+                        <cc:dgTemplateColumn Header="T" Width="16">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding CTempLet}" ToolTipService.ToolTip="{Binding CTempNote}"
@@ -151,7 +184,7 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </cc:dgTemplateColumn>
                         <DataGridTextColumn Binding="{Binding ProdDesc}"
-                            Header="PRODUCTO" Width="230" 
+                            Header="PRODUCTO" Width="220" 
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <DataGridTextColumn Binding="{Binding Batch}"
                             Header="LOTE" Width="80" IsReadOnly="True"
@@ -176,7 +209,7 @@
                             Header=" " IsReadOnly="True"
                             CellStyle="{StaticResource DataGridFlagStyle}"/>
                     </DataGrid.Columns>
-                </cc:ccDataGrid>
+                </cc:ceDataGrid>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyOrd" 
                     valWidth="50" cntMargin="334,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               

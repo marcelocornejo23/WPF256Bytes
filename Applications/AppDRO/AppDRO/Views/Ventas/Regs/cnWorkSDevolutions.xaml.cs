@@ -40,6 +40,11 @@ namespace AppDRO
                     btnProcess.IsEnabled = cnReg.btnSearch.IsEnabled ? false : !cnReg.dtgProducts.IsReadOnly;
                 }
             }
+            if(obj.Orders.Count==1)
+            {
+                obj.Orders[0].Proc = true;
+                obj.SetOrders();
+            }
         }
         #endregion
 

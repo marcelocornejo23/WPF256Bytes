@@ -117,9 +117,9 @@ namespace AppDRO
                         {
                             string Unique = obj.ProdReEnt[obj.ProdReEnt.Count - 1].Unique.ToString();
                             dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO ESTA SOLICITADO EN ESTE REGISTRO";
-                            for (int i = 0; i < obj.ProdOrders.Count; i++)
+                            for (int i = 0; i < obj.ProdSerOrders.Count; i++)
                             {
-                                if (Unique == obj.ProdOrders[i].UniqueID)
+                                if (Unique == obj.ProdSerOrders[i].UniqueID)
                                 {
                                     dtgProductsReEnt.ValidErrorMsg = "";
                                     break;
@@ -154,9 +154,9 @@ namespace AppDRO
                             {
                                 string Unique = obj.ProdReEnt[obj.ProdReEnt.Count - 1].Unique.ToString();
                                 dtgProductsReEnt.ValidErrorMsg = "ESTE PRODUCTO NO ESTA SOLICITADO EN ESTE REGISTRO";
-                                for (int i = 0; i < obj.ProdOrders.Count; i++)
+                                for (int i = 0; i < obj.ProdSerOrders.Count; i++)
                                 {
-                                    if (Unique == obj.ProdOrders[i].UniqueID)
+                                    if (Unique == obj.ProdSerOrders[i].UniqueID)
                                     {
                                         dtgProductsReEnt.ValidErrorMsg = "";
                                         break;

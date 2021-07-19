@@ -242,6 +242,7 @@ namespace Wpf256.CustomControls
 
         #region RoutedEvents
         public virtual void GetList(object sender, RoutedEventArgs e) { }
+        public virtual void UpdList(int EntityID) { }
         /// <summary>
         /// RoutedEventHandler ValueChanged
         /// </summary>

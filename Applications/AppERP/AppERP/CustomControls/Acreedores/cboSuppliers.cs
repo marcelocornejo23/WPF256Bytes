@@ -14,7 +14,7 @@ namespace AppERP
     public class ccCboSuppliers : Wpf256.CustomControls.ccLblComboMul
     {
         #region UpdList
-        public void UpdList(int EntityID)
+        public override void UpdList(int EntityID)
         {
             BrlERP.brSuppliers oBrl = new BrlERP.brSuppliers();
             try
