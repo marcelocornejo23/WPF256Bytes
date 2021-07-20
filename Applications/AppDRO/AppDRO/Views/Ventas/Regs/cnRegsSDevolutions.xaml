@@ -232,8 +232,8 @@
                 <RowDefinition Height="Auto"/>                
             </Grid.RowDefinitions>
             <cc:ccBtnPanelGrid Grid.Row="0" x:Name="btnPanel"
-                cntLblTitle1="P R O D U C T O S  A  E N V I A R"
-                cntLblTitle2="C A N C E L A C I O N  D E  E N V I O S"
+                cntLblTitle1="P R O D U C T O S  A  I N G R E S A R"
+                cntLblTitle2="C A N C E L A C I O N  D E  I N G R E S O S"
                 BtnClick="btnPanel_Click" cntWidth="745"
                 Style="{DynamicResource BtnPanelGridStyle}"/>
             <Grid Grid.Row="1">

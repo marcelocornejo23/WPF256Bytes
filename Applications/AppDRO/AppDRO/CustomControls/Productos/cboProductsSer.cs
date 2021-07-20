@@ -31,14 +31,20 @@ namespace AppDRO
             {
                 int SearchSource = 0;
                 EdlDRO.cmDocsStock objParent = (EdlDRO.cmDocsStock)ucParent._oEntContext;
-                bool ChkActive = objParent.DocTyp == "PD" ? false : true;
+                bool ChkActive = objParent.DocTyp == "PD" || objParent.DocTyp == "ID" ? false : true;
                 int StockProdID = objParent.StockID;
-                if(objParent.DocTyp=="TR")
+                if (objParent.DocTyp == "TR")
                 {
                     EdlDRO.cmDocTransfers objDoc = (EdlDRO.cmDocTransfers)ucParent._oEntContext;
                     StockProdID = objDoc.StockProdID;
                 }
                 List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, StockProdID, Wpf256.bcApplication._UserLog);
+                if (objParent.DocTyp == "ID")
+                {
+                    //oEntities.ToList().ForEach(x => x.WarehID = 9);
+                    oEntities.Update(x => x.WarehID = 9).ToList();
+                    oEntities.Update(x => x.WarehName = "DEV.VENTAS").ToList();
+                }
                 if ((dgParent._Action == Wpf256.Forms.Action.Insert || dgParent._Action == Wpf256.Forms.Action.Update) & !SearchByID)
                 {
                     if (oEntities.Count == 1)
@@ -215,13 +221,13 @@ namespace AppDRO
                 List<EdlDRO.dgProdSerDetail> oEntities = oBrl.GetList(SearchText, SearchByID, SearchSource, StockProdID, Wpf256.bcApplication._UserLog);
                 if (oEntities.Count == 1)
                 {
-                    if(oEntities[0].ProductID!=objParent.ProductID)
+                    if (oEntities[0].ProductID != objParent.ProductID)
                     {
                         ValidMsg = "CORRESPONDE AL PRODUCTO " + oEntities[0].ProdDesc;
                     }
                     else
                     {
-                        if(oEntities[0].BatchID!=objParent.BatchID)
+                        if (oEntities[0].BatchID != objParent.BatchID)
                         {
                             ValidMsg = "LOTE " + oEntities[0].Batch;
                         }
@@ -239,13 +245,13 @@ namespace AppDRO
                                 }
                                 else
                                 {
-                                    if(oEntities[0].StockID!=objParent.StockID)
+                                    if (oEntities[0].StockID != objParent.StockID)
                                     {
                                         ValidMsg = "PERTENECE AL STOCK " + oEntities[0].StockName;
                                     }
                                     else
                                     {
-                                        if(oEntities[0].WarehID!=objParent.WarehID)
+                                        if (oEntities[0].WarehID != objParent.WarehID)
                                         {
                                             ValidMsg = "PERTENECE AL DEPOSITO " + oEntities[0].WarehName;
                                         }
@@ -254,7 +260,7 @@ namespace AppDRO
                             }
                         }
                     }
-                    if(!String.IsNullOrEmpty(ValidMsg))
+                    if (!String.IsNullOrEmpty(ValidMsg))
                     {
                         ValidMsg = oEntities[0].LabelGS1 + Environment.NewLine + Environment.NewLine + ValidMsg;
                     }

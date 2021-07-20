@@ -105,6 +105,7 @@ namespace Wpf256
                 bcChildWindow ucParentChildWindow = ControlsHelper.FindParentChildWindow(ucParentToolBar);
                 if (ucParentChildWindow != null)
                 {
+                    
                     if ((!cnChild.cntAllowBtnNew & !cnChild.cntAllowBtnEdit) ||
                         (ucParentChildWindow._oPermission.IsEnabledI == false & ucParentChildWindow._oPermission.IsEnabledU == false))
                         btnVisibilitySave = Visibility.Collapsed;

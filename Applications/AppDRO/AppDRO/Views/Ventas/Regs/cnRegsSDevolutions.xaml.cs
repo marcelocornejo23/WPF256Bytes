@@ -135,9 +135,9 @@ namespace AppDRO
         }
         private void Search(bool IsValid)
         {
-            if (String.IsNullOrWhiteSpace(objReg.WorkNum) & objReg.CustomerID==0 & objReg.AgentID==0)
+            if (String.IsNullOrWhiteSpace(objReg.WorkNum) & objReg.CustomerID == 0 & objReg.AgentID == 0)
             {
-                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR LOS PARAMETROS DE BUSQUEDA"+Environment.NewLine+"CLIENTE, AGENTE, NUMERO DE PEDIDO DE DEVOLUCION");
+                Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR LOS PARAMETROS DE BUSQUEDA" + Environment.NewLine + "CLIENTE, AGENTE, NUMERO DE PEDIDO DE DEVOLUCION");
                 IsValid = false;
             }
             if (IsValid)
@@ -147,7 +147,7 @@ namespace AppDRO
                 {
                     pgbBegin(4);
                     pgbUpdate(3);
-                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, 
+                    oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum,
                         objReg.CustomerID, objReg.AgentID, Wpf256.bcApplication._UserLog);
                     if (objReg.DevOrders.Count == 0)
                     {
@@ -338,6 +338,7 @@ namespace AppDRO
         #region ProductID_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            int index = 0;
             EdlDRO.Ventas.dgWorkOrdDevProduct obj = (EdlDRO.Ventas.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
             for (int j = 0; j < objReg.ProdSerOrders.Count; j++)
             {
@@ -351,6 +352,7 @@ namespace AppDRO
                         if (objReg.ProdSerOrders[j].SerialID == obj.SerialID)
                         {
                             obj.ApprovedSer = true;
+                            index = j;
                             break;
                         }
                     }
@@ -362,6 +364,19 @@ namespace AppDRO
             {
                 obj.QtyFocus = true;
                 obj.QtyIng = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
+                if (obj.QtyIng == 0 & objReg.ProdSerOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID).Sum(x => x.QtyOrd) == 0)
+                {
+                    foreach (EdlDRO.Ventas.dgProdOrdDev item in objReg.ProductOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID))
+                    {
+                        if (item.QtyFal >= obj.Quantity)
+                        {
+                            item.QtyIng = obj.Quantity;
+                            objReg.ProdSerOrders[index].QtyOrd = obj.Quantity;
+                            objReg.ProdSerOrders[index].QtyIng = obj.Quantity;
+                            obj.QtyIng = obj.Quantity;
+                        }
+                    }
+                }
                 obj.ApprovedQty = obj.Quantity == obj.QtyIng ? true : false;
                 obj.IsLocked = obj.IsValid;
             }

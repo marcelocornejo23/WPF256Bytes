@@ -9,7 +9,7 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntAllowBtnDelete="False" cntAllowBtnDuplicate="False"
-             cntAllowBtnEdit="False" cntAllowBtnNew="False"
+             cntAllowBtnEdit="False" cntAllowBtnNew="True"
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc" 
              cntAllowBtnState="True" cntAllowBtnReport="True"

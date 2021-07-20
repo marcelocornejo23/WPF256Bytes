@@ -663,11 +663,14 @@ namespace Wpf256.CustomControls
                             {
                                 if (_oItems.Count > 0 & Items.Count == 0)
                                 {
-                                    ExecSelectionChanged = false;
+                                    //--ANULO ExecSelectionChanged false y true porque dgBatcth 
+                                    //--con un solo item no ejecutaba valuechanged
+                                    //ExecSelectionChanged = false;
                                     LoadItems(_oItems, false);
                                     if (SelectedIndex < 0)
                                         SelectedIndex = FirstItem;
-                                    ExecSelectionChanged = true;
+                                    //ExecSelectionChanged = true;
+                                    //-- ------------------------------------------------------
                                     // siempre elijo el primer item porque si le doy enter ya me carga el primero de la lista
                                     if (_oItems.Count == 1)
                                         ControlsHelper.SendKey(Key.Tab);
