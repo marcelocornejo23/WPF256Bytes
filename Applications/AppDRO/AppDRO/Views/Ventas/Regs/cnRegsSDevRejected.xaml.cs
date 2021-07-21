@@ -326,39 +326,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgProducts_MouseDoubleClick
-        private void dtgProducts_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            try
-            {
-                EdlDRO.Ventas.dgWorkOrdDevProduct obj = (EdlDRO.Ventas.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-                if (obj.ProductID != 0)
-                {
-                    DependencyObject dep = (DependencyObject)e.OriginalSource;
-                    while ((dep != null) && !(dep is DataGridRow))
-                    {
-                        dep = VisualTreeHelper.GetParent(dep);
-                    }
-                    if (dep != null && dep is DataGridRow)
-                    {
-                        DataGridRow row = dep as DataGridRow;
-                        if (row.DetailsVisibility == Visibility.Collapsed)
-                        {
-                            row.Height = 70;
-                            row.DetailsVisibility = Visibility.Visible;
-                        }
-                        else
-                        {
-                            row.Height = 20;
-                            row.DetailsVisibility = Visibility.Collapsed;
-                        }
-                    }
-                }
-            }
-            catch { }
-        }
-        #endregion
-
         #region ProductID_RaiseValueChanged
         private void ProductID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {

@@ -708,10 +708,6 @@ namespace EdlDRO.Ventas
                     if (BatchID == 0 & ProductID != 0)
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
-                //case "Quantity":
-                //    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & Quantity < 1)
-                //        ErrorMsg = "LA CANTIDAD DEBE SER MAYOR QUE CERO ";
-                //    break;
                 case "ApprovedPro":
                     if (!ApprovedPro & Quantity > 0)
                         ErrorMsg = "ESTE PRODUCTO NO FUE SOLICITADO";
@@ -731,6 +727,16 @@ namespace EdlDRO.Ventas
                     break;
             }
             return ErrorMsg;
+        }
+
+        public override StringBuilder CompareColumns(StringBuilder error)
+        {
+            if (Quantity < 1 & ProductID != 0 & BatchID != 0 & SerialID == 0)
+            {
+                error.Append((error.Length != 0 ? Environment.NewLine : "") +
+                    "DEBE INGRESAR LA CANTIDAD DE UNIDADES");
+            }
+            return error;
         }
         #endregion
 
@@ -1168,25 +1174,26 @@ namespace EdlDRO.Ventas
                 Devolutions.Where(x => x.EventTypeID == EventTypeIDVto).ToList().ForEach(x => x.QtyIng = QtyVto);
                 Devolutions.Where(x => x.EventTypeID == EventTypeIDPro).ToList().ForEach(x => x.QtyIng = QtyPro);
             }
-            foreach (dgProdOrdDev item in ProdSerOrders.Where(x=>!x.SerieOrder))
+            foreach (dgProdOrdDev item in ProdSerOrders.Where(x => !x.SerieOrder))
             {
                 bool isfound = false;
-                foreach (dgWorkOrdDevProduct itep in Products.Where(x=>x.SerialID==item.SerialID))
+                foreach (dgWorkOrdDevProduct itep in Products.Where(x => x.SerialID == item.SerialID))
                 {
                     isfound = true;
                 }
-                if(!isfound)
+                if (!isfound)
                 {
                     item.QtyOrd = 0;
                     item.QtyIng = 0;
                 }
             }
+            RaisePropertyChanged("SubQuantity");
         }
         public int SubQuantity
         {
             get
             {
-                return Products.Where(x => x.ApprovedPro & x.ApprovedBat & x.ApprovedSer & x.ApprovedQty).Select(x => x.Quantity).Sum();
+                return Products.Where(x => x.ApprovedPro & x.ApprovedBat & x.ApprovedQty).Select(x => x.Quantity).Sum();
             }
         }
         #endregion

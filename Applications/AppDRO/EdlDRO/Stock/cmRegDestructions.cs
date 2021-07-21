@@ -1228,7 +1228,7 @@ namespace EdlDRO
         {
             get
             {
-                return Products.Where(x => x.ApprovedPro & x.ApprovedBat & x.ApprovedSer & x.ApprovedQty).Select(x => x.Quantity).Sum();
+                return Products.Where(x => x.ApprovedPro & x.ApprovedBat & x.ApprovedQty).Select(x => x.Quantity).Sum();
             }
         }
         #endregion

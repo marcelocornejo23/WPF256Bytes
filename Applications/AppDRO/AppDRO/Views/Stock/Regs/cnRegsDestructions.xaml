@@ -24,23 +24,6 @@
                 </Grid>
             </Grid>
         </DataTemplate>
-        <DataTemplate x:Key="ProductsTemplate">
-            <Grid Background="LightGray">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <Grid Grid.Row="0">
-                    <cc:ccLblTextBlock x:Name="ProdDesc" 
-                        Key="PRODUCTO" cntMargin="5,5,0,5"
-                        valBinding="true" valWidth="300"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>                    
-                    <cc:ccLblTextBlock x:Name="TraceGS1" 
-                        Key="CODIGO DE BARRAS / SERIE" cntMargin="305,5,0,5"
-                        valBinding="true" valWidth="400"
-                        Style="{DynamicResource GrdTextBlockStyle}"/>
-                </Grid>
-            </Grid>
-        </DataTemplate>        
     </UserControl.Resources>
     <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
         <Grid.ColumnDefinitions>
@@ -218,11 +201,6 @@
                     DataGridCellValue="dtgProducts_DataGridCellValue"
                     DataGridCellValid="dtgProducts_DataGridCellValid"  
                     DataGridColumnEdit="dtgProducts_DataGridColumnEdit"    
-                    RowStyle="{StaticResource DataGridRowBaseStyle}"
-                    RowDetailsTemplate="{StaticResource ProductsTemplate}"
-                    MouseDoubleClick="dtgProducts_MouseDoubleClick" 
-                    RowDetailsVisibilityMode="Collapsed"         
-                    cntRowHeaderTemplateExpanderVisible="False"
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="PRODUCTO" Width="220" IsReadOnly="False">
