@@ -1,4 +1,61 @@
-﻿Create Or Alter Procedure [sal].[uspGetDocsTendersDetail]
+﻿Create Or Alter Procedure [sal].[uspGetDocsTenderProduct]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathPliego varchar(100),@XmlPathDetail varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Nocount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)
+	Begin Try
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Select x.DocID,x.Item,x.DrugID,x.DrugName,x.Power,
+				x.MUnitID,x.MUnitName,x.DosageID,x.DosageName,
+				x.DosageUnit,x.DecPrice,x.QtyOrd,
+				y.ProductID,y.ProductName,y.Detail,
+				UnitPrice=y.PPrice,Disc1=0,Disc2=0,UnitPCost=y.LastCost,
+				y.AverageCost,y.SNTInf,y.Troquel,y.Certificate,
+				y.BarCode,y.Gtin,y.Serialized,y.Labelled,y.ExpMinMonth,
+				y.Units,y.TempLack,y.Fragile,y.PDrugID,
+				y.CTempID,y.CTempNote,y.CTempName,
+				y.LaboratoryID,y.LaboratoryName,
+				y.HTypeID,y.HTypeName,
+				y.CTypeID,y.CTypeName,
+				y.STypeID,y.STypeName,
+				y.UTypeID,y.UTypeName
+				From OpenXml (@iDoc,@XmlPathPliego,2)	
+				With (DocID int,Item int,DrugID int,DrugName varchar(50),
+					Power char(16),MUnitID int,MUnitName varchar(50),
+					DosageID int,DosageName varchar(50),DosageUnit varchar(50),
+					DecPrice int,QtyOrd int) x
+				Left Outer Join [pro].[vProductsInf] y On x.DrugID=y.DrugID
+					and x.Power=y.Power and x.MUnitID=y.MUnitID
+					and x.DosageID=y.DosageID
+				Left Outer Join OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (ProductID int) z On y.ProductID=z.ProductID
+				Where z.ProductID is null
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+
+
+Create Or Alter Procedure [sal].[uspGetDocsTendersDetail]
 (
 	@DocID int,@UserLog varchar(20)
 )

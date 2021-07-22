@@ -22,6 +22,11 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="TenderNum" 
+            Key="Nº:" lblWidth="20" cntTabOrder="4"
+            valBinding="True" valWidth="100"
+            Visibility="Collapsed" cntIsGridQuery="True"
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
         <cc:ccLblTextBox Grid.Row="0" x:Name="CustomerName" 
             Key="Cliente:" cntTabOrder="8" Visibility="Collapsed" 
             valWidth="200" valBinding="True" cntIsGridQuery="true" 
@@ -140,7 +145,7 @@
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" lblWidth="50" 
                     cntTabOrder="4" valBinding="True" 
-                    cntMargin="250,0,0,0" cntIsGridQuery="True"
+                    cntMargin="250,0,0,0" cntIsGridQuery="False"
                     Style="{DynamicResource genDocIDStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1" x:Name="Template"  
                     IsEntity="False" Height="50" Margin="10,0,0,5"     

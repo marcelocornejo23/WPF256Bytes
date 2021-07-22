@@ -353,7 +353,7 @@ namespace EdlDRO.Ventas
         #region ResetList
         public override void ResetList()
         {
-            if (Pliego != null) Detail.Clear();
+            if (Pliego != null) Pliego.Clear();
             if (Detail != null) Detail.Clear();
         }
         #endregion
@@ -393,16 +393,16 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region ItemsList
-        public override void ItemsList()
-        {
-            if (Edl256.Helper.ConvertToBool(InEdition))
-            {
-                for (int i = 0; i < Detail.Count; i++)
-                {
-                    Detail[i].Item = i + 1;
-                }
-            }
-        }
+        //public override void ItemsList()
+        //{
+        //    if (Edl256.Helper.ConvertToBool(InEdition))
+        //    {
+        //        for (int i = 0; i < Detail.Count; i++)
+        //        {
+        //            Detail[i].Item = i + 1;
+        //        }
+        //    }
+        //}
         #endregion
 
         #region ChildrenQueryCondition

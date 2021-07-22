@@ -41,6 +41,8 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
+            BrlERP.brParameters oBiz = new BrlERP.brParameters();
+            _oParameters = (EdlERP.enParameters)oBiz.GetParameters("1LI");
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
                 EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
@@ -55,6 +57,7 @@ namespace AppDRO
                 def.CreDate = DateTime.Now;
                 _oNewContext = def;
             }
+            btnProducts.IsEnabled = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
         }
         public override void SetParameters()
         {
@@ -137,7 +140,43 @@ namespace AppDRO
         #region btnProducts
         private void btnProducts_Click(object sender, RoutedEventArgs e)
         {
-
+            if (objDoc.Pliego.Count > 0)
+            {
+                try
+                {
+                    btnProducts.IsEnabled = false;
+                    dtgViewP.ItemsSource = "";
+                    dtgViewD.ItemsSource = "";
+                    BrlDRO.Ventas.brDocsTenders oBrl = new BrlDRO.Ventas.brDocsTenders();
+                    int RetVal=oBrl.GetProducts(objDoc, Wpf256.bcApplication._UserLog);
+                    switch(RetVal)
+                    {
+                        case 0:
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE AGREGARON PRODUCTOS");
+                            break;
+                        case 1:
+                            Wpf256.CustomControls.TaskDialog.Show("SE AGREGO UN PRODUCTO");
+                            break;
+                        default:
+                            Wpf256.CustomControls.TaskDialog.Show("SE AGREGARON "+RetVal.ToString().Trim()+" PRODUCTOS");
+                            break;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally
+                {
+                    dtgViewP.ItemsSource = objDoc.Detail;
+                    dtgViewD.ItemsSource = objDoc.Detail;
+                    btnProducts.IsEnabled = true;
+                }
+            }
+            else
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("TODAVIA NO SE HA CARGADO NINGUN RENGLON");
+            }
         }
         #endregion
 
@@ -153,15 +192,15 @@ namespace AppDRO
                     objDoc.Pliego.AddRange(objDoc.Detail.GroupBy(x => new { x.DrugID, x.Power, x.MUnitID, x.DosageID })
                         .Select(y => new EdlDRO.Ventas.dgTenderPliego
                         {
-                            Item=y.First().Item,
-                            DrugID=y.First().DrugID,
-                            DrugName= y.First().DrugName,
-                            Power= y.First().Power,
-                            MUnitID= y.First().MUnitID,
-                            MUnitName= y.First().MUnitName,
-                            DosageID= y.First().DosageID,
-                            DosageName= y.First().DosageName,
-                            QtyOrd= y.First().QtyOrd
+                            Item = y.First().Item,
+                            DrugID = y.First().DrugID,
+                            DrugName = y.First().DrugName,
+                            Power = y.First().Power,
+                            MUnitID = y.First().MUnitID,
+                            MUnitName = y.First().MUnitName,
+                            DosageID = y.First().DosageID,
+                            DosageName = y.First().DosageName,
+                            QtyOrd = y.First().QtyOrd
                         }).ToList().OrderBy(x => x.Item));
                 }
                 catch (Exception exCmd)
@@ -185,7 +224,7 @@ namespace AppDRO
         #region dtgViewL_DataGridCellValue
         private void dtgViewL_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtgViewL.Items[dtgViewL.SelectedIndex];
+            EdlDRO.Ventas.dgTenderPliego objDet = (EdlDRO.Ventas.dgTenderPliego)dtgViewL.Items[dtgViewL.SelectedIndex];
             objDet.ProductID = 0;
         }
         #endregion
@@ -248,7 +287,7 @@ namespace AppDRO
             else
             {
                 var rv = (dgDrugDosagePowerRowValidationRule)dtg.RowValidationRules[dtg.RowValidationRules.Count - 1];
-                rv.Collection = dtg.ItemsSource.Cast<EdlDRO.Ventas.dgTenderDetail>().ToList();
+                rv.Collection = dtg.ItemsSource.Cast<EdlDRO.Ventas.dgTenderBase>().ToList();
             }
         }
         #endregion
@@ -268,8 +307,10 @@ namespace AppDRO
         }
         private void RvcEntity(Wpf256.CustomControls.bcDataGrid dtg)
         {
-            EdlDRO.Ventas.cmDocTender objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
-            objDoc.Detail[dtg.SelectedIndex].DecPrice = objDoc.DecPrice;
+            if (dtg.Name == "dtgViewL")
+                objDoc.Pliego[dtg.SelectedIndex].DecPrice = objDoc.DecPrice;
+            else
+                objDoc.Detail[dtg.SelectedIndex].DecPrice = objDoc.DecPrice;
         }
         #endregion
 
@@ -618,19 +659,19 @@ namespace AppDRO
                 (string.IsNullOrEmpty(ErrorMsg) ? "" : Environment.NewLine + ErrorMsg);
         }
 
-        public List<EdlDRO.Ventas.dgTenderDetail> Collection;
+        public List<EdlDRO.Ventas.dgTenderBase> Collection;
         private string ErrMsg;
         public override ValidationResult Validate(object value,
                     System.Globalization.CultureInfo cultureInfo)
         {
             if (value != null & Collection != null)
             {
-                EdlDRO.Ventas.dgTenderDetail curValue = new EdlDRO.Ventas.dgTenderDetail();
+                EdlDRO.Ventas.dgTenderBase curValue = new EdlDRO.Ventas.dgTenderBase();
                 BindingGroup group = (BindingGroup)value;
                 foreach (var item in group.Items)
                 {
                     IDataErrorInfo info = item as IDataErrorInfo;
-                    curValue = (EdlDRO.Ventas.dgTenderDetail)info;
+                    curValue = (EdlDRO.Ventas.dgTenderBase)info;
                     break;
                 }
 
