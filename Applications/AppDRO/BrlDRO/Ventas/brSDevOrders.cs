@@ -41,6 +41,7 @@ namespace BrlDRO.Ventas
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.Recall = Bdl256.fnHelper.ConvertToBool(dr["Recall"]);
                     oEntity.SNTCancel = Bdl256.fnHelper.ConvertToBool(dr["SNTCancel"]);
+                    oEntity.InTransit = Bdl256.fnHelper.ConvertToBool(dr["InTransit"]);
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oEntity.FileName = dr["FileName"].ToString().Trim();
                     oEntity.Note = dr["Note"].ToString().Trim();

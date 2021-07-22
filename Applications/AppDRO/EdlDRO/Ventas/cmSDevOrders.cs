@@ -32,6 +32,7 @@ namespace EdlDRO.Ventas
         private int _doccauseid;
         private bool? _recall;
         private bool? _sntcancel;
+        private bool? _intransit;
         private string _filename;
 
         public DateTime DocDate
@@ -63,6 +64,11 @@ namespace EdlDRO.Ventas
         {
             get { return _sntcancel; }
             set { _sntcancel = value; RaisePropertyChanged("SNTCancel"); }
+        }
+        public bool? InTransit
+        {
+            get { return _intransit; }
+            set { _intransit = value; RaisePropertyChanged("InTransit"); }
         }
         public string FileName
         {

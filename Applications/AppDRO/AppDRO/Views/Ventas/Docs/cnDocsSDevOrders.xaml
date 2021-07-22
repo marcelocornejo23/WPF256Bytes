@@ -177,10 +177,22 @@
                     cntIsRequired="true"
                     cntMargin="235,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="3" x:Name="Note" 
+                <cc:ccLblCheckBox Grid.Row="3" x:Name="InTransit" 
+                    Key="Productos en posesion del Transporte:" lblWidth="213"
+                    valBinding="True" cntMargin="0,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="3" x:Name="SNTCancel" 
+                    Key="Cancelar SNT:" lblWidth="70"
+                    valBinding="True" cntMargin="275,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblCheckBox Grid.Row="3" x:Name="Recall" 
+                    Key="Recall:" lblWidth="50"
+                    valBinding="True" cntMargin="395,0,0,0"
+                    Style="{DynamicResource LblCheckBoxStyle}"/>
+                <cc:ccLblTextBox Grid.Row="4" x:Name="Note" 
                     valBinding="True" 
                     Key="Obs:" lblWidth="40"
-                    valWidth="420" txtHeight="70" 
+                    valWidth="420" txtHeight="50" 
                     cntMargin="0,0,0,0"           
                     Style="{DynamicResource genNoteStyle}"/>
             </Grid>
@@ -196,10 +208,6 @@
                     cntTabOrder="1" cntIsRequired="True" 
                     valBinding="True" cntIsGridQuery="True"
                     Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblCheckBox Grid.Row="0" x:Name="SNTCancel" 
-                    Key="Cancelar SNT:" lblWidth="70"
-                    valBinding="True" cntMargin="150,0,0,0"
-                    Style="{DynamicResource LblCheckBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
                     Key="Número:" cntIsGridQuery="true" 
                     cntTabOrder="2" valBinding="True" 
@@ -230,10 +238,6 @@
                             cntIsRequired="True" 
                             cntMargin="0,0,0,0" 
                             Style="{DynamicResource genPriorityStyle}"/>
-                        <cc:ccLblCheckBox Grid.Row="0" x:Name="Recall" 
-                            Key="Recall:" lblWidth="50"
-                            valBinding="True" cntMargin="90,0,0,0"
-                            Style="{DynamicResource LblCheckBoxStyle}"/>
                         <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
                             Key="Stock:" lblWidth="55" cntIsReadOnly="True"
                             valBinding="true" cntMargin="0,0,10,0"

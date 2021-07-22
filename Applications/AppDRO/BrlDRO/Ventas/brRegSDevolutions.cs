@@ -49,6 +49,7 @@ namespace BrlDRO.Ventas
                     oItem.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oItem.Recall = Bdl256.fnHelper.ConvertToBool(dr["Recall"]);
                     oItem.SNTCancel = Bdl256.fnHelper.ConvertToBool(dr["SNTCancel"]);
+                    oItem.InTransit = Bdl256.fnHelper.ConvertToBool(dr["InTransit"]);
                     oItem.DOrdTypeID = Bdl256.fnHelper.ConvertToInt32(dr["DOrdTypeID"]);
                     oItem.DOrdTypeName = dr["DOrdTypeName"].ToString().Trim();
                     oItem.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);

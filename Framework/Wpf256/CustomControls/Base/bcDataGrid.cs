@@ -929,9 +929,13 @@ namespace Wpf256.CustomControls
         {
             if (RowValidationRules.Count > 0)
             {
-                var rv = (CustomControls.dgUniqueRowValidationRule)RowValidationRules[RowValidationRules.Count > 1 ? 1 : 0];
-                rv.Collection = ItemsSource.Cast<Edl256.dgRow>().ToList();
-                RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
+                try
+                {
+                    var rv = (CustomControls.dgUniqueRowValidationRule)RowValidationRules[RowValidationRules.Count > 1 ? 1 : 0];
+                    rv.Collection = ItemsSource.Cast<Edl256.dgRow>().ToList();
+                    RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
+                }
+                catch {}
             }
             if (FirstColumnEditable == -1)
                 GetFirstColumnEditable();

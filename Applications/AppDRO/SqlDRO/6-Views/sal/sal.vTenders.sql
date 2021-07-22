@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [sal].[vTenders]
 As
-	Select a.docid,a.doctyp,
+	Select a.docid,a.doctyp,a.docdate,
 		a.invtypeid,a.factypeid,a.facitemid,
 		a.CustomerID,a.CustInvID,a.CustPayID,a.SPersonID,
 		a.stockid,a.purchaseorder,a.templateid,a.Priority,
@@ -41,10 +41,10 @@ GO
 
 Create Or Alter View [sal].[vDopTenders]
 As
-	Select a.DocID,b.ProductID
+	Select a.DocID,b.DrugID,b.Power,b.MUnitID,b.DosageID,b.ProductID
 		From [sal].[Tenders] a
 		Left Outer Join [sal].[TendersDetail] b On a.DocID=b.DocID
-		Group By a.DocID,b.ProductID
+		Group By a.DocID,b.DrugID,b.Power,b.MUnitID,b.DosageID,b.ProductID
 GO
 
 Create Or Alter Procedure [sal].[uspGetDocsTenders] 

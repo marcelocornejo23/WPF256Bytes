@@ -16,6 +16,7 @@ namespace EdlDRO.Ventas
         }
 
         #region Fields
+        private DateTime _docdate;
         private int _priority;
         private int _tendertypeid;
         private string _tendernum;
@@ -36,6 +37,11 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Properties
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
         public int Priority
         {
             get { return _priority; }
@@ -144,7 +150,7 @@ namespace EdlDRO.Ventas
     #endregion
 
     #region dgTenderDetail
-    public class dgTenderDetail : EdlDRO.dgProdInfDetail
+    public class dgTenderBase : EdlDRO.dgProdInfDetail
     {
         #region Fields
         private int _subitem;
@@ -228,10 +234,10 @@ namespace EdlDRO.Ventas
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "RowNum":
-                    if (RowNum == 0 & QtyOrd > 0)
-                        ErrorMsg = "DEBE INGRESAR EL NUMERO DE RENGLON";
-                    break;
+                //case "RowNum":
+                //    if (RowNum == 0 & QtyOrd > 0)
+                //        ErrorMsg = "DEBE INGRESAR EL NUMERO DE RENGLON";
+                //    break;
                 case "DrugID":
                     if (DrugID == 0 & QtyOrd > 0)
                         ErrorMsg = "DEBE SELECCIONAR LA DROGA";
@@ -248,27 +254,42 @@ namespace EdlDRO.Ventas
                     if (QtyOrd <= 0 & DrugID != 0)
                         ErrorMsg = "DEBE INGRESAR LA CANTIDAD PEDIDA";
                     break;
-                case "QtyTen":
-                    if (ProductID != 0 & QtyOrd > 0)
-                    {
-                        if (QtyTen == 0)
-                            ErrorMsg = "DEBE INGRESAR LA CANTIDAD OFRECIDA";
-                        else
-                        {
-                            if (!Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
-                            {
-                                ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
-                                    + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD PEDIDA NO LO SEA"
-                                    + Environment.NewLine + "SE PERMITIRA UNA CANTIDAD APROXIMADA";
-                            }
-                        }
-                    }
-                    break;
+                //case "QtyTen":
+                //    if (ProductID != 0 & QtyOrd > 0)
+                //    {
+                //        if (QtyTen == 0)
+                //            ErrorMsg = "DEBE INGRESAR LA CANTIDAD OFRECIDA";
+                //        else
+                //        {
+                //            if (!Edl256.Helper.IsDivisbleAndApproximate(QtyTen, QtyOrd, Units))
+                //            {
+                //                ErrorMsg = "LA CANTIDAD OFRECIDA DEBE SER MULTIPLO DE LAS UNIDADES DEL PRODUCTO"
+                //                    + Environment.NewLine + "EN CASO DE QUE LA CANTIDAD PEDIDA NO LO SEA"
+                //                    + Environment.NewLine + "SE PERMITIRA UNA CANTIDAD APROXIMADA";
+                //            }
+                //        }
+                //    }
+                //    break;
             }
             return ErrorMsg;
         }
         #endregion
-
+    }
+    public class dgTenderPliego: dgTenderBase
+    {
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return DrugID.ToString() + "*" + (string.IsNullOrEmpty(Power) ? "" : Power.ToString()) + "*" +
+                    MUnitID.ToString() + "*" + DosageID.ToString();
+            }
+        }
+        #endregion
+    }
+    public class dgTenderDetail : dgTenderBase
+    {
         #region Validation Unique
         public override string UniqueID
         {
@@ -280,17 +301,22 @@ namespace EdlDRO.Ventas
         }
         #endregion
     }
-
     #endregion
 
     #region cmDocTender
     public class cmDocTender : cmTender
     {
         #region Detail
+        public Edl256.FullObservableCollection<dgTenderPliego> Pliego = new Edl256.FullObservableCollection<dgTenderPliego>();
         public Edl256.FullObservableCollection<dgTenderDetail> Detail = new Edl256.FullObservableCollection<dgTenderDetail>();
         public cmDocTender()
         {
+            Pliego.CollectionChanged += Pliego_CollectionChanged;
             Detail.CollectionChanged += Detail_CollectionChanged;
+        }
+        private void Pliego_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            RaisePropertyChanged("SumQtyPli");
         }
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
@@ -302,6 +328,10 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region SubTotales
+        public int SumQtyPli
+        {
+            get { return Pliego.Select(x => x.QtyOrd).Sum(); }
+        }
         public int SumQtyOrd
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyOrd).Sum(); }
@@ -323,6 +353,7 @@ namespace EdlDRO.Ventas
         #region ResetList
         public override void ResetList()
         {
+            if (Pliego != null) Detail.Clear();
             if (Detail != null) Detail.Clear();
         }
         #endregion
@@ -330,7 +361,16 @@ namespace EdlDRO.Ventas
         #region DeleteItemList
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
-            Detail.RemoveAt(currIndex);
+            Type type = oRow.GetType();
+            switch (type.Name)
+            {
+                case "dgTenderPliego":
+                    Pliego.RemoveAt(currIndex);
+                    break;
+                case "dgTenderDetail":
+                    Detail.RemoveAt(currIndex);
+                    break;
+            }
         }
         #endregion
 

@@ -25,6 +25,7 @@ namespace BrlDRO.Ventas
                 {
                     EdlDRO.Ventas.cmTender oEntity = new EdlDRO.Ventas.cmTender();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
                     oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oEntity.FacTypeID = Bdl256.fnHelper.ConvertToInt32(dr["FacTypeID"]);
                     oEntity.FacItemID = Bdl256.fnHelper.ConvertToInt32(dr["FacItemID"]);

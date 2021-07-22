@@ -61,6 +61,7 @@ CREATE TABLE [sal].[DevOrders](
 	[DocCauseID] [gen].[StdCauseID],
 	[Priority] [tinyint] NOT NULL DEFAULT(3),
 	[Recall] [bit] NOT NULL default(0),
+	[InTransit] [bit] NOT NULL DEFAULT(0),
 	[SNTCancel] [bit] NOT NULL DEFAULT(0),
 	[FileName] [gen].[FileName] NOT NULL,
 	[StdID] [gen].[StdID],

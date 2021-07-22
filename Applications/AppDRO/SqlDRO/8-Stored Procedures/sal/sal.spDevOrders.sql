@@ -290,15 +290,16 @@ Begin
 			Declare @DocID int
 			Insert Into [sal].[DevOrders]
 				(DevLet,DevID,DocDate,StockID,CustomerID,AgentID,CarrierID,
-					DOrdTypeID,Recall,DocCauseID,Priority,SNTCancel,
+					DOrdTypeID,Recall,DocCauseID,Priority,SNTCancel,InTransit,
 					FileName,Note,CreUser)
 				Select DevLet,DevID,DocDate,StockID,CustomerID,AgentID,CarrierID,
-					DOrdTypeID,Recall,DocCauseID,Priority,SNTCancel,
+					DOrdTypeID,Recall,DocCauseID,Priority,SNTCancel,InTransit,
 					FileName,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DevLet char(1),DevID int,DocDate datetime,StockID int,
 						CustomerID int,AgentID int,CarrierID int,DOrdTypeID int,
-						Recall bit,DocCauseID int,Priority int,SNTCancel bit,
+						Recall bit,DocCauseID int,Priority int,
+						SNTCancel bit,InTransit bit,
 						FileName varchar(50),Note varchar(250))		
 			Set @DocID=(Select Scope_Identity())	
 			Set @RetVal=Convert(char(12),@DocID)
@@ -341,15 +342,16 @@ Begin
 					StockID=x.StockID,CustomerID=x.CustomerID,
 					AgentID=x.AgentID,CarrierID=x.CarrierID,
 					DOrdTypeID=x.DOrdTypeID,Priority=x.Priority,
-					SNTCancel=x.SNTCancel,DocCauseID=x.DocCauseID,
-					FileName=x.FileName,StdID=x.StdID,Note=x.Note,
+					SNTCancel=x.SNTCancel,InTransit=x.InTransit,
+					DocCauseID=x.DocCauseID,FileName=x.FileName,
+					StdID=x.StdID,Note=x.Note,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[DevOrders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,DevLet char(1),DevID int,DocDate datetime,
 						StockID int,CustomerID int,AgentID int,CarrierID int,
 						DOrdTypeID int,Recall bit,DocCauseID int,SNTCancel bit,
-						Priority int,FileName varchar(50),
+						InTransit bit,Priority int,FileName varchar(50),
 						Note varchar(250),StdID char(1))  x
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
@@ -366,38 +368,6 @@ Begin
 		Declare @ErrorID int,@RaisError bit=1
 		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [sal].[uspDelDocsDevOrders] 
-(
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Declare @iDoc int,@XmlDoc varchar(max)	
-	Begin Try
-		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [sal].[DevOrders]
-			Where DocID In (Select DocID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int))
-		Set @Flag=@@Rowcount
-		Exec sp_xml_removedocument @iDoc
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		If @idoc is not null Exec sp_xml_removedocument @idoc
-		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End
@@ -428,6 +398,38 @@ Begin
 	End Try
 	Begin Catch
 		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspDelDocsDevOrders] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Delete From [sal].[DevOrders]
+			Where DocID In (Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

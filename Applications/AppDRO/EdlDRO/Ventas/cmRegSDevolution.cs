@@ -32,6 +32,7 @@ namespace EdlDRO.Ventas
         public int Priority;
         public bool Recall;
         public bool SNTCancel;
+        public bool InTransit;
         public int DOrdTypeID;
         public string DOrdTypeName;
         public int PackID;

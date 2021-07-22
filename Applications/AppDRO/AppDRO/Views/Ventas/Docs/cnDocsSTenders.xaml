@@ -205,14 +205,14 @@
                             <cc:dgTemplateColumn Header="RENG" Width="30">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding RowNum, StringFormat={}{0:000;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding Item, StringFormat={}{0:000;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxInteger MaxLength="3"   
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
-                                            Text="{Binding Path=RowNum, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                            Text="{Binding Path=Item, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -264,9 +264,14 @@
                     </cc:ceDataGrid>
                     <dro:ucDocViewsTender x:Name="DocViewL" Grid.Row="1"
                         cntViewDef="stkViewL"/>
+                    <cc:ccButton Grid.Row="1" x:Name="btnProducts"
+                        Content="PRODUCTOS" Click="btnProducts_Click"
+                        Width="90" Margin="560,2,0,0" 
+                        Height="25" HorizontalContentAlignment="Center"
+                        Style="{DynamicResource ButtonStyle}"/>                    
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyPli" 
-                        valWidth="55" cntMargin="405,0,0,0" valBinding="True"
-                        txtStringFormatDisabled="0;;#"               
+                        valWidth="70" cntMargin="754,0,0,0" valBinding="True"
+                        txtStringFormatDisabled="0;;#" Height="20"               
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
@@ -293,14 +298,14 @@
                             <cc:dgTemplateColumn Header="RENG" Width="30">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding RowNum, StringFormat={}{0:000;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding Item, StringFormat={}{0:000;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxInteger MaxLength="3"   
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
-                                            Text="{Binding Path=RowNum, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                            Text="{Binding Path=Item, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -680,14 +685,14 @@
                             <cc:dgTemplateColumn Header="RENG" Width="30">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding RowNum, StringFormat={}{0:000;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding Item, StringFormat={}{0:000;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxInteger MaxLength="3"  
                                             Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
-                                            Text="{Binding Path=RowNum, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                            Text="{Binding Path=Item, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

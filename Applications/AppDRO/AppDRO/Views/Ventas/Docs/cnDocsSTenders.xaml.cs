@@ -35,7 +35,7 @@ namespace AppDRO
             objDoc = (EdlDRO.Ventas.cmDocTender)_oEntContext;
             dtgViewP.ItemsSource = objDoc.Detail;
             dtgViewD.ItemsSource = objDoc.Detail;
-            dtgViewL.ItemsSource = objDoc.Detail;
+            dtgViewL.ItemsSource = objDoc.Pliego;
         }
 
         #region GetParameters
@@ -45,6 +45,7 @@ namespace AppDRO
             {
                 EdlDRO.Ventas.cmDocTender def = new EdlDRO.Ventas.cmDocTender();
                 Edl256.InpcHelper.ResetProperties(def);
+                def.DocDate = DateTime.Now;
                 def.StockID = 1;
                 def.Priority = 3;
                 def.DecPrice = 3;
@@ -133,20 +134,40 @@ namespace AppDRO
         }
         #endregion
 
+        #region btnProducts
+        private void btnProducts_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+        #endregion
+
         #region ItemDetail
         public override void ItemDetailShow()
         {
             if (objDoc.DocID != 0)
             {
-                //BrlDRO.Ventas.brDocsOrders oBrl = new BrlDRO.Ventas.brDocsOrders();
-                //try
-                //{
-                //    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
-                //}
-                //catch (Exception exCmd)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                //}
+                BrlDRO.Ventas.brDocsTenders oBrl = new BrlDRO.Ventas.brDocsTenders();
+                try
+                {
+                    oBrl.GetDetail(objDoc.Detail, objDoc.DocID, Wpf256.bcApplication._UserLog);
+                    objDoc.Pliego.AddRange(objDoc.Detail.GroupBy(x => new { x.DrugID, x.Power, x.MUnitID, x.DosageID })
+                        .Select(y => new EdlDRO.Ventas.dgTenderPliego
+                        {
+                            Item=y.First().Item,
+                            DrugID=y.First().DrugID,
+                            DrugName= y.First().DrugName,
+                            Power= y.First().Power,
+                            MUnitID= y.First().MUnitID,
+                            MUnitName= y.First().MUnitName,
+                            DosageID= y.First().DosageID,
+                            DosageName= y.First().DosageName,
+                            QtyOrd= y.First().QtyOrd
+                        }).ToList().OrderBy(x => x.Item));
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
             }
         }
         #endregion

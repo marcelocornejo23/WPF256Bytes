@@ -123,7 +123,8 @@ CREATE TABLE [sal].[TendersDetail](
 	[FixPrice] [bit] NOT NULL Default(0),
 	[UnitPCost] [money] NOT NULL,
 	[AverageCost] [money] NOT NULL,
-	[Quantity] [int] NOT NULL,
+	[QtyOrd] [int] NOT NULL,
+	[QtyTen] [int] NOT NULL,
 	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.TendersDetail] PRIMARY KEY CLUSTERED 

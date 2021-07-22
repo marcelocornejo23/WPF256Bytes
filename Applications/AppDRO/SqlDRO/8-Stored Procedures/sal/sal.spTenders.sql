@@ -29,7 +29,7 @@ Begin
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
 			a.DecPrice,a.FixPrice,
 			a.AverageCost,a.UnitPCost,
-			a.Quantity,a.Note
+			a.QtyOrd,a.QtyTen,a.Note
 			From [sal].[TendersDetail] a
 			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -79,7 +79,7 @@ Begin
 					UnitPrice=z.UnitPrice,Disc1=z.Disc1,Disc2=z.Disc2,
 					DecPrice=z.DecPrice,FixPrice=z.FixPrice,
 					AverageCost=z.AverageCost,UnitPCost=z.UnitPCost,
-					Quantity=z.Quantity,SubItem=z.SubItem
+					QtyOrd=z.QtyOrd,QtyTen=z.QtyTen,SubItem=z.SubItem
 				From [sal].[TendersDetail] y,
 				(Select DocID=@DocID,ProductID=x.ProductID,
 					DrugID=x.DrugID,Power=x.Power,
@@ -88,7 +88,7 @@ Begin
 					Disc1=x.Disc1,Disc2=x.Disc2,
 					DecPrice=x.DecPrice,FixPrice=x.FixPrice,
 					AverageCost=x.AverageCost,UnitPCost=x.UnitPCost,
-					Quantity=x.Quantity,SubItem=x.SubItem,
+					QtyOrd=x.QtyOrd,QtyTen=x.QtyTen,SubItem=x.SubItem,
 					Item=x.Item,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DrugID int,Power varchar(16),
@@ -97,7 +97,7 @@ Begin
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						Quantity int,FixPrice bit,SubItem int,
+						QtyOrd int,QtyTen int,FixPrice bit,SubItem int,
 						Note varchar(250)) x) z
 				Where y.DocID=z.DocID 
 					and y.DrugID=z.DrugID
@@ -110,13 +110,13 @@ Begin
 					ProductID,SubItem,ExpDate,
 					UnitPrice,Disc1,Disc2,
 					DecPrice,FixPrice,AverageCost,UnitPCost,
-					Quantity,Note)
+					QtyOrd,QtyTen,Note)
 				Select @DocID,x.Item,x.DrugID,x.Power,
 					x.DosageID,x.MUnitID,
 					x.ProductID,x.SubItem,x.ExpDate,
 					x.UnitPrice,x.Disc1,x.Disc2,
 					x.DecPrice,x.FixPrice,x.AverageCost,x.UnitPCost,
-					x.Quantity,x.Note
+					x.QtyOrd,x.QtyTen,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DrugID int,Power varchar(16),
 						DosageID int,MUnitID int,ProductID int,
@@ -124,7 +124,7 @@ Begin
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
 						AverageCost money,UnitPCost money,
-						Quantity int,FixPrice bit,SubItem int,
+						QtyOrd int,QtyTen int,FixPrice bit,SubItem int,
 						Note varchar(250)) x
 					Left Outer Join [sal].[TendersDetail] y On @DocID=y.DocID
 						and x.DrugID=y.DrugID
@@ -168,7 +168,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [sal].[Tenders]
-				(InvTypeID,FacTypeID,FacItemID,
+				(InvTypeID,FacTypeID,FacItemID,DocDate,
 					CustomerID,CustInvID,CustPayID,
 					SPersonID,StockID,PurchaseOrder,TemplateID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
@@ -179,7 +179,7 @@ Begin
 					NoteHeader,NoteFooter,
 					NoteDispatch,NoteInvoice,
 					Note,CreUser)
-				Select InvTypeID,FacTypeID,FacItemID,
+				Select InvTypeID,FacTypeID,FacItemID,DocDate,
 					CustomerID,CustInvID,CustPayID,
 					SPersonID,StockID,PurchaseOrder,TemplateID,
 					PayTypeID,PayMethID,DaysVal,DaysDue,
@@ -192,7 +192,7 @@ Begin
 					Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
-						CustomerID int,CustInvID int,CustPayID int,
+						CustomerID int,CustInvID int,CustPayID int,DocDate smalldatetime,
 						SPersonID int,StockID int,PurchaseOrder varchar(20),TemplateID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,
@@ -244,7 +244,7 @@ Begin
 			Update [sal].[Tenders]
 				Set InvTypeID=x.InvTypeID,FacTypeID=x.FacTypeID,FacItemID=x.FacItemID,
 					CustomerID=x.CustomerID,CustInvID=x.CustInvID,CustPayID=x.CustPayID,
-					SPersonID=x.SPersonID,StockID=x.StockID,
+					SPersonID=x.SPersonID,StockID=x.StockID,DocDate=x.DocDate,
 					PurchaseOrder=x.PurchaseOrder,TemplateID=x.TemplateID,
 					PayTypeID=x.PayTypeID,PayMethID=x.PayMethID,DaysVal=x.DaysVal,
 					DaysDue=x.DaysDue,FixPrice=x.FixPrice,DecPrice=x.DecPrice,
@@ -260,7 +260,7 @@ Begin
 				From [sal].[Tenders] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,InvTypeID tinyint,FacTypeID int,FacItemID tinyint,
-						CustomerID int,CustInvID int,CustPayID int,
+						CustomerID int,CustInvID int,CustPayID int,DocDate smalldatetime,
 						SPersonID int,StockID int,PurchaseOrder varchar(20),TemplateID int,
 						PayTypeID tinyint,PayMethID tinyint,DaysVal int,DaysDue int,
 						FixPrice int,DecPrice tinyint,FDiscount bit,DiscountG smallmoney,

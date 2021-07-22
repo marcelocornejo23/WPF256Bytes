@@ -77,7 +77,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select b.DevLet,b.DevFCE,b.DevPto,b.DevNum,
+		Select b.DevLet,b.DevFCE,b.DevPto,b.DevNum,b.InTransit,
 			b.DocDate,b.StockID,b.Recall,b.SNTCancel,b.Priority,
 			b.CustomerID,b.CustomerName,b.ProvCode,b.CityName,
 			b.AgentID,b.AgentName,b.AgentAddress,
