@@ -656,6 +656,8 @@ namespace EdlDRO.Ventas
         private bool _approvedqty;
         private bool _qtyfocus;
         private int _qtying;
+        private string _alertmsg;
+        private string _note;
 
         #region Properties
         public int Quantity
@@ -693,6 +695,25 @@ namespace EdlDRO.Ventas
             get { return _qtyfocus; }
             set { _qtyfocus = value; RaisePropertyChanged("QtyFocus"); }
         }
+        public string AlertMsg
+        {
+            get { return _alertmsg; }
+            set { _alertmsg = value; RaisePropertyChanged("AlertMsg");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
+        public string Flag
+        {
+            get
+            {
+                return String.IsNullOrEmpty(AlertMsg) ? "" : "yellow";
+            }
+        }
         #endregion
 
         #region IDataErrorInfo
@@ -710,19 +731,19 @@ namespace EdlDRO.Ventas
                         ErrorMsg = "DEBE ESPECIFICAR EL LOTE";
                     break;
                 case "ApprovedPro":
-                    if (!ApprovedPro & Quantity > 0)
+                    if ((!ApprovedPro & Quantity > 0) & String.IsNullOrEmpty(AlertMsg))
                         ErrorMsg = "ESTE PRODUCTO NO FUE SOLICITADO";
                     break;
                 case "ApprovedBat":
-                    if (!ApprovedBat & Quantity > 0)
+                    if ((!ApprovedBat & Quantity > 0) & String.IsNullOrEmpty(AlertMsg))
                         ErrorMsg = "ESTE LOTE NO FUE SOLICITADO";
                     break;
                 case "ApprovedSer":
-                    if ((!ApprovedSer & SerialID > 0) & Quantity > 0)
+                    if (((!ApprovedSer & SerialID > 0) & Quantity > 0) & String.IsNullOrEmpty(AlertMsg))
                         ErrorMsg = "ESTE SERIE NO FUE SOLICITADA";
                     break;
                 case "ApprovedQty":
-                    if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
+                    if ((((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0) & String.IsNullOrEmpty(AlertMsg))
                         ErrorMsg = QtyIng == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
                             "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
                     break;
@@ -760,6 +781,31 @@ namespace EdlDRO.Ventas
             {
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
                     BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
+            }
+        }
+        #endregion
+
+        #region AlertMsg
+        public void CheckAlert()
+        {
+            AlertMsg = "";
+            if (!ApprovedPro & Quantity > 0)
+                AlertMsg = "ESTE PRODUCTO NO FUE SOLICITADO";
+            else
+            {
+                if (!ApprovedBat & Quantity > 0)
+                    AlertMsg = "ESTE LOTE NO FUE SOLICITADO";
+                else
+                {
+                    if ((!ApprovedSer & SerialID > 0) & Quantity > 0)
+                        AlertMsg = "ESTE SERIE NO FUE SOLICITADA";
+                    else
+                    {
+                        if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
+                            AlertMsg = QtyIng == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
+                                "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
+                    }
+                }
             }
         }
         #endregion

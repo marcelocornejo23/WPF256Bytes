@@ -43,7 +43,6 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             dtgProducts._Action = Wpf256.Forms.Action.Insert;
-            bntProdLoad.Visibility = UserLevelID == 1 ? Visibility.Visible : Visibility.Hidden;
             Init();
         }
         #endregion
@@ -59,7 +58,6 @@ namespace AppDRO
                 btnSearch.IsEnabled = true;
                 btnExit.IsEnabled = true;
                 btnPanel.IsEnabled = false;
-                bntProdLoad.IsEnabled = false;
                 WorkNum.Focus();
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
@@ -184,7 +182,6 @@ namespace AppDRO
         public void BeginWorkOrder()
         {
             objReg.SetProdOrders();
-            bntProdLoad.IsEnabled = true;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -196,43 +193,6 @@ namespace AppDRO
             dtgProducts.SelectedIndex = 0;
             DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, 0, 0);
             if (FirstCell != null) FirstCell.Focus();
-        }
-        #endregion
-
-        #region btnProdLoad
-        private void btnProdLoad_Click(object sender, RoutedEventArgs e)
-        {
-            objReg.Products.Clear();
-            objReg.Products.AddRange(objReg.DevOrders.Where(x => x.Proc).GroupBy(x => new { x.ProductID, x.BatchID, x.SerialID })
-                .Select(y => new EdlDRO.Ventas.dgWorkOrdDevProduct
-                {
-                    ApprovedPro = true,
-                    ApprovedBat = true,
-                    ApprovedSer = true,
-                    ApprovedQty = true,
-                    WarehID = 11,
-                    WarehName = "DEV.COMPRAS",
-                    IsLocked = true,
-                    PackID = y.First().PackID,
-                    LabelPack = y.First().LabelPack,
-                    ProductID = y.First().ProductID,
-                    ProductName = y.First().ProductName,
-                    Detail = y.First().Detail,
-                    BarCode = y.First().BarCode,
-                    CTempID = y.First().CTempID,
-                    CTempName = y.First().CTempName,
-                    CTempNote = y.First().CTempNote,
-                    BatchID = y.First().BatchID,
-                    Batch = y.First().BatchName,
-                    VtoDate = y.First().VtoDate,
-                    SerialID = y.First().SerialID,
-                    LabelCode = y.First().LabelCode,
-                    TraceCode = y.First().TraceCode,
-                    SerieLength = y.First().SerieLength,
-                    UnitItem = y.First().UnitItem,
-                    QtyDisp = objReg.DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd),
-                    Quantity = objReg.DevOrders.Where(x => x.ProductID == y.First().ProductID & x.BatchID == y.First().BatchID & x.SerialID == y.First().SerialID).Sum(x => x.QtyOrd)
-                }).ToList().OrderBy(x => x.ProdDesc).ThenBy(x => x.Batch).ThenBy(x => x.TraceGS1)); ;
         }
         #endregion
 
@@ -326,6 +286,7 @@ namespace AppDRO
                 }
             }
             obj.MsgLocked = "DEBE INGRESARLO EN CANCELACION DE INGRESOS";
+            obj.NotExpand = true;
             obj.Quantity = obj.UnitItem;
             if (String.IsNullOrEmpty(obj.Error) & (obj.PackID != 0 || obj.SerialID != 0))
             {
@@ -400,6 +361,18 @@ namespace AppDRO
                     obj.QtyIng = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
                     obj.ApprovedQty = obj.Quantity == obj.QtyIng ? true : false;
                     obj.IsLocked = obj.IsValid;
+                }
+            }
+            obj.CheckAlert();
+            if(!String.IsNullOrEmpty(obj.AlertMsg))
+            {
+                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.AlertMsg, "DESEA APROBAR ESTE INGRESO") == MessageBoxResult.No)
+                {
+                    obj.AlertMsg = "";
+                }
+                else
+                {
+                    obj.NotExpand = false;
                 }
             }
         }

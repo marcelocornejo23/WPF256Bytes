@@ -57,7 +57,24 @@
                     </DataGrid.Columns>
                 </cc:ccDataGrid>
             </Grid>
-        </DataTemplate>        
+        </DataTemplate>
+        <DataTemplate x:Key="ProductsTemplate">
+            <Grid Background="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <cc:ccLblTextBlock x:Name="AlertMsg" Grid.Row="0"
+                    Key="ALERTA" cntMargin="5,5,0,5"
+                    valBinding="true" valWidth="698"
+                    Style="{DynamicResource GrdTextBlockStyle}"/>
+                <cc:ccLblTextBox x:Name="Note" Grid.Row="1"
+                    Key="OBSERVACIONES" cntMargin="5,5,0,5"
+                    valBinding="true" valWidth="698"
+                    txtHeight="50"
+                    Style="{DynamicResource GrdTextBoxStyle}"/>
+            </Grid>
+        </DataTemplate>
     </UserControl.Resources>
     <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
         <Grid.ColumnDefinitions>
@@ -231,6 +248,8 @@
                     DataGridCellValue="dtgProducts_DataGridCellValue"
                     DataGridCellValid="dtgProducts_DataGridCellValid"  
                     DataGridColumnEdit="dtgProducts_DataGridColumnEdit"    
+                    RowStyle="{StaticResource DataGridRowBaseStyle}"
+                    RowDetailsTemplate="{StaticResource ProductsTemplate}"                                
                     Style="{DynamicResource DataGridEditErrorStyle}">
                     <DataGrid.Columns>
                         <cc:dgTemplateColumn Header="PRODUCTO" Width="220" IsReadOnly="False">
@@ -248,7 +267,7 @@
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
                         <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                Header="CODIGO DE BARRAS / SERIE" Width="218" IsReadOnly="True"
+                                Header="CODIGO DE BARRAS / SERIE" Width="211" IsReadOnly="True"
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                         <cc:dgTemplateColumn Header="LOTE" Width="110" IsReadOnly="True">
                             <DataGridTemplateColumn.CellTemplate>
@@ -297,6 +316,9 @@
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
+                        <DataGridTextColumn Binding="{Binding Flag}" 
+                            Header=" " IsReadOnly="True"
+                            CellStyle="{StaticResource DataGridFlagStyle}"/>                        
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
             </Grid>
@@ -306,10 +328,10 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <cc:ccButton x:Name="bntProdLoad" Grid.Column="1" 
+                <!--<cc:ccButton x:Name="bntProdLoad" Grid.Column="1" 
                     Height="20" Width="120" Content="CARGAR PRODUCTOS"
                     Click="btnProdLoad_Click" Margin="20,0,0,0"
-                    Style="{DynamicResource ButtonStyle}"/>
+                    Style="{DynamicResource ButtonStyle}"/>-->
                 <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="2"
                     valWidth="50" cntMargin="530,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
