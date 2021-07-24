@@ -191,15 +191,23 @@ namespace AppDRO
                             break;
                         }
                     }
-                    if ((bool)objDoc.SNTCancel)
+                    if (objDoc.SNTCancel!=null && (bool)objDoc.SNTCancel)
                     {
                         Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") + 
                             "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT";
                     }
-                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                        Msg + Environment.NewLine + Environment.NewLine + "CONFIRME SI DESEA GRABAR ESTE COMPROBANTE") == MessageBoxResult.No)
+                    if (objDoc.InTransit != null && (bool)objDoc.InTransit)
                     {
-                        RetVal = "NODIALOG";
+                        Msg = Msg + (!String.IsNullOrEmpty(Msg) ? Environment.NewLine + Environment.NewLine : "") +
+                            "SE ANULARAN LAS TRANSACCIONES DE VENTA INFORMADAS AL SNT DEBIDO A QUE LOS PRODUCTOS SE ENCUENTRAN EN EL TRANSPORTE";
+                    }
+                    if (!String.IsNullOrEmpty(Msg))
+                    {
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                            Msg + Environment.NewLine + Environment.NewLine + "CONFIRME SI DESEA GRABAR ESTE COMPROBANTE") == MessageBoxResult.No)
+                        {
+                            RetVal = "NODIALOG";
+                        }
                     }
                 }
             }

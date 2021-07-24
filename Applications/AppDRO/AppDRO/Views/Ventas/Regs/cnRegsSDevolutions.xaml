@@ -328,12 +328,8 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <!--<cc:ccButton x:Name="bntProdLoad" Grid.Column="1" 
-                    Height="20" Width="120" Content="CARGAR PRODUCTOS"
-                    Click="btnProdLoad_Click" Margin="20,0,0,0"
-                    Style="{DynamicResource ButtonStyle}"/>-->
                 <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="2"
-                    valWidth="50" cntMargin="530,0,0,0" valBinding="True"
+                    valWidth="50" cntMargin="665,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>

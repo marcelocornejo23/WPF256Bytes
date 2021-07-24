@@ -308,6 +308,35 @@ namespace AppDRO
                 obj.ApprovedQty = obj.Quantity == obj.QtyIng ? true : false;
                 obj.IsLocked = obj.IsValid;
             }
+            if (obj.SerialID > 0 & obj.ApprovedSer)
+            {
+                int QtyOrd = 0;
+                foreach (EdlDRO.Ventas.enWorkOrderDev item in objReg.DevOrders.Where(x => x.SerialID == obj.SerialID))
+                {
+                    QtyOrd = item.QtyOrd > 0 ? item.QtyOrd : (item.QtpOrd > 0 ? obj.Quantity : 0);
+                }
+                obj.CheckAlert(QtyOrd);
+                if (!String.IsNullOrEmpty(obj.AlertMsg))
+                {
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.AlertMsg, "DESEA ACEPTAR ESTE INGRESO") == MessageBoxResult.No)
+                    {
+                        obj.AlertMsg = "";
+                        obj.ApprovedSer = false;
+                    }
+                    else
+                    {
+                        obj.NotExpand = false;
+                        //foreach (EdlDRO.Ventas.dgProdOrdDev item in objReg.ProdSerOrders.Where(x => x.SerialID == obj.SerialID))
+                        //{
+                        //    item.QtyOrd = obj.Quantity;
+                        //}
+                        //foreach (EdlDRO.Ventas.dgProdOrdDev item in objReg.ProductOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID))
+                        //{
+                        //    item.QtyOrd += obj.Quantity;
+                        //}
+                    }
+                }
+            }
         }
         #endregion
 
@@ -363,16 +392,19 @@ namespace AppDRO
                     obj.IsLocked = obj.IsValid;
                 }
             }
-            obj.CheckAlert();
-            if(!String.IsNullOrEmpty(obj.AlertMsg))
+            if (obj.SerialID == 0)
             {
-                if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.AlertMsg, "DESEA APROBAR ESTE INGRESO") == MessageBoxResult.No)
+                obj.CheckAlert(0);
+                if (!String.IsNullOrEmpty(obj.AlertMsg))
                 {
-                    obj.AlertMsg = "";
-                }
-                else
-                {
-                    obj.NotExpand = false;
+                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes(obj.AlertMsg, "DESEA ACEPTAR ESTE INGRESO") == MessageBoxResult.No)
+                    {
+                        obj.AlertMsg = "";
+                    }
+                    else
+                    {
+                        obj.NotExpand = false;
+                    }
                 }
             }
         }

@@ -629,7 +629,7 @@ namespace EdlDRO.Ventas
         {
             get
             {
-                int RetVal = _qtyord - _qtying;
+                int RetVal = _qtyord > 0 ? _qtyord - _qtying : 0;
                 return RetVal;
             }
         }
@@ -639,7 +639,7 @@ namespace EdlDRO.Ventas
             get
             {
                 string retval = "";
-                retval = _qtyord > _qtying ? _qtying > 0 ? "yellow" : "red" : " ";
+                retval = _qtyord == 0 & _qtying > 0 ? "yellow" : (_qtyord > _qtying ? _qtying > 0 ? "yellow" : "red" : " ");
                 return retval;
             }
         }
@@ -698,7 +698,9 @@ namespace EdlDRO.Ventas
         public string AlertMsg
         {
             get { return _alertmsg; }
-            set { _alertmsg = value; RaisePropertyChanged("AlertMsg");
+            set
+            {
+                _alertmsg = value; RaisePropertyChanged("AlertMsg");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -786,7 +788,7 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region AlertMsg
-        public void CheckAlert()
+        public void CheckAlert(int QtyOrd)
         {
             AlertMsg = "";
             if (!ApprovedPro & Quantity > 0)
@@ -804,6 +806,11 @@ namespace EdlDRO.Ventas
                         if (((ApprovedSer & SerialID > 0) || (ApprovedBat & SerialID == 0)) & QtyFocus & !ApprovedQty & Quantity > 0)
                             AlertMsg = QtyIng == 0 ? "ESTE PRODUCTO YA FUE COMPLETADO" :
                                 "LAS CANTIDAD INGRESADA SUPERA A LAS UNIDADES PENDIENTES DE ESTE PRODUCTO";
+                        else
+                        {
+                            if (ApprovedSer & SerialID > 0 & Quantity > QtyOrd)
+                                AlertMsg = "ESTA SERIE FUE ENVIADA AL CLIENTE, PERO NO FUE SOLICITADA";
+                        }
                     }
                 }
             }
