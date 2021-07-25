@@ -101,3 +101,66 @@ Begin
 End
 Return @Flag
 GO
+
+Create Or Alter Procedure [sal].[uspUpdWorkOrdersDev] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@XmlPathDocs varchar(100),@XmlPathDetail varchar(100),
+	@XmlPathProdReEnt varchar(100),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)
+	Begin Try
+		Set @Flag=1
+		--Set @RetVal=''
+		Begin Transaction
+			Declare @WorkID int,@DocDate smalldatetime=getdate()
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Insert Into [sal].[WorkOrdersDev]
+				(CustomerID,AgentID,CreUser)
+				Select CustomerID,AgentID,@UserLog
+				From OpenXml (@iDoc,@XmlPath,2) 
+					With (CustomerID int,AgentID int)
+			Set @WorkID=(Select Scope_Identity())
+			Insert Into [sal].[WorkOrdersDevReEnt]
+				(WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity)
+				Select @WorkID,Item,PackID,ProductID,BatchID,StockID,WarehID,SerialID,Quantity
+					From OpenXml (@iDoc,@XmlPathProdReEnt,2) 
+					With (Item int,PackID int,ProductID int,BatchID int,
+						StockID int,WarehID int,SerialID int,Quantity int)
+			Insert Into [sal].[DevReceivings]
+				(WorkID,OrdID,StockID,DocDate,EventTypeID,CreUser)
+				Select @WorkID,x.OrdID,x.StockID,@DocDate,x.EventTypeID,@UserLog
+					From OpenXml (@iDoc,@XmlPathDocs,2) 
+					With (OrdID int,StockID int,EventTypeID int) x
+			Insert Into [sal].[DevReceivingsDetail]
+				(DocID,PackID,ProductID,BatchID,SerialID,Quantity,SNTInf,AlertMsg,Note)
+				Select y.DocID,x.PackID,x.ProductID,x.BatchID,x.SerialID,
+					x.Quantity,x.SNTInf,x.AlertMsg,x.Note
+					From OpenXml (@iDoc,@XmlPathDetail,2) 
+					With (OrdID int,PackID int,ProductID int,BatchID int,
+						WarehID int,SerialID int,Quantity int,SNTInf bit,
+						AlertMsg varchar(250),Note varchar(250)) x
+					Left Outer Join [sal].[DevReceivings] y On x.OrdID=y.DocID
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

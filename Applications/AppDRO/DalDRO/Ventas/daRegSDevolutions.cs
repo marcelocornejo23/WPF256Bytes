@@ -50,11 +50,11 @@ namespace DalDRO.Ventas
         #endregion
 
         #region UpdWorkOrdersDev
-        public DataTable UpdWorkOrdersDev(string XmlPath, string XmlEntity, string XmlPathDocs,
+        public int UpdWorkOrdersDev(string XmlPath, string XmlEntity, string XmlPathDocs,
             string XmlPathDetail, string XmlPathProdReEnt,
             string UserLog)
         {
-            DataTable dt = new DataTable();
+            int Flag = -1;
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
@@ -67,11 +67,14 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("@XmlPathDetail", SqlDbType.VarChar).Value = XmlPathDetail;
                 oCmd.Parameters.Add("@XmlPathProdReEnt", SqlDbType.VarChar).Value = XmlPathProdReEnt;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
                 try
                 {
                     oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
                 }
                 catch (Exception exCmd)
                 {
@@ -89,7 +92,7 @@ namespace DalDRO.Ventas
             {
                 throw ex;
             }
-            return dt;
+            return Flag;
         }
         #endregion
     }

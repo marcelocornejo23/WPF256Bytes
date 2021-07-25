@@ -278,6 +278,7 @@
     <None Include="8-Stored Procedures\sal\sal.spRegDispatchNotes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spDevOrders.sql" />
     <None Include="8-Stored Procedures\sal\sal.spWorkOrdersDev.sql" />
+    <None Include="2-Tables\sal\sal.tbWorkOrdersDev.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

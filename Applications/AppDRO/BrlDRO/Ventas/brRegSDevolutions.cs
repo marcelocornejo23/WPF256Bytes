@@ -103,7 +103,7 @@ namespace BrlDRO.Ventas
                         DocID = y.First().DocID,
                         Description = y.First().DocCauseName,
                         Recall = y.First().Recall,
-                        QtyOrd = oEntity.DevOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd)+
+                        QtyOrd = oEntity.DevOrders.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtyOrd) +
                             oEntity.DevQtpOrd.Where(x => x.DocID == y.First().DocID).Sum(x => x.QtpOrd)
                     }).ToList().OrderBy(x => x.DocID));
             }
@@ -139,30 +139,8 @@ namespace BrlDRO.Ventas
                 string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
                 string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
                 string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
-                DataTable dt = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
+                RetVal = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
                     XmlPathDetail, XmlPathProdReEnt, UserLog);
-                int WorkID = 0;
-                foreach (DataRow dr in dt.Rows)
-                {
-                    int EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
-                    WorkID = Bdl256.fnHelper.ConvertToInt32(dr["WorkID"]);
-                    foreach (EdlDRO.Ventas.dgDevolution item in oEntity.Devolutions.Where(x => x.EventTypeID == EventTypeID))
-                    {
-                        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                        item.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                        item.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                        item.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                        item.Cai = dr["Cai"].ToString().Trim();
-                        item.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
-                    }
-                    foreach (EdlDRO.Ventas.dgDevolutionDetail item in oEntity.DevolutionDetails.Where(x => x.EventTypeID == EventTypeID))
-                    {
-                        item.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
-                    }
-                }
-                objReg.Package.Detail.Clear();
-                objReg.Package.Detail.Add(new EdlDRO.enPackageDetail() { SendID = WorkID });
-                RetVal = dt.Rows.Count;
             }
             catch (Exception ex)
             {

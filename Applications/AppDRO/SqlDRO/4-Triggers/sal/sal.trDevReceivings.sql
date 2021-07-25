@@ -24,10 +24,6 @@ Begin
 					(Select i.DocID From Inserted i
 						Left Outer Join Deleted d On i.DocID=d.DocID
 						Where i.StdID='A' and d.StdID<>'A')
-				Delete From [sto].[Transactions] Where DocTyp='ID' and DocID In
-					(Select i.DocID From Inserted i
-						Left Outer Join Deleted d On i.DocID=d.DocID
-						Where i.StdID='A' and d.StdID<>'A')
 			End
 	End Try
 	Begin Catch
@@ -43,34 +39,14 @@ Create Or Alter Trigger [sal].[fiDevReceivingsDetail] On [sal].[DevReceivingsDet
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		-- productos no trazados que van directamente al deposito de devolucion para su control
-		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')
-		-- productos trazados que deben ser transmitidos por el proveedor
-		Declare @WRetSnvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetSnv')
-		-- productos rechazados que posteriormente se devolveran al cliente
-		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,a.StockID,@WRetDevID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.QtyDev	From Inserted i 
+			Select a.DocTyp,i.DocID,a.StockID,a.WarehID,i.ProductID,i.BatchID,i.SerialID,
+				a.CreDate,i.Quantity From Inserted i 
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
-				Where i.QtyDev>0
-			Union
-			Select a.DocTyp,i.DocID,a.StockID,@WRetRdvID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.QtyRdv	From Inserted i 
-				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
-				Where i.QtyRdv>0
-		Insert Into [sto].[Transactions]
-			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity,DocTyp,DocTypID,SNTInf)
-			Select a.DocTyp,i.DocID,a.StockID,@WRetSnvID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.QtySnv,a.DocTyp,i.DocID,SNTInf=1
-				From Inserted i 
-				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
-				Where i.QtySnv>0
 		Insert Into [sal].[DevOrdersCancel] 
 			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)
-			Select a.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialPD,
-				i.QtyRdv+i.QtySnv+i.QtyDev
+			Select a.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialID,i.Quantity
 				From Inserted i
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
 	End Try
@@ -97,13 +73,13 @@ Begin
 				and y.SerialID=z.SerialID
 		Delete From [sal].[DevOrdersCancel] 
 			From [sal].[DevOrdersCancel] y,
-			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialPD
+			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialID
 				From Deleted d
-				Group By d.DocID,d.ProductID,d.BatchID,d.SerialPD) z
+				Group By d.DocID,d.ProductID,d.BatchID,d.SerialID) z
 			Where y.Doc='ID' and y.DocID=z.DocID 
 				and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID 
-				and y.SerialID=z.SerialPD
+				and y.SerialID=z.SerialID
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -113,4 +89,3 @@ Begin
 	End Catch
 End
 GO
-

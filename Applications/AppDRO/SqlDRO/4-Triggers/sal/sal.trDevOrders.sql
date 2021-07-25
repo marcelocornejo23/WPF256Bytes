@@ -47,10 +47,21 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Update [sal].[DevOrdersDetail]
-			Set QtyIng=y.QtyIng+z.Quantity
+			Set QtyIng=case when y.QtyIng+z.Quantity>y.QtyOrd then y.QtyOrd
+				else y.QtyIng+z.Quantity end
 			From [sal].[DevOrdersDetail] y,Inserted z
 			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID and y.SerialID=z.SerialID
+		Update [sal].[DevOrdersDetail]
+			Set QtyIng=case when y.QtyIng+z.Quantity>y.QtyOrd then y.QtyOrd
+				else y.QtyIng+z.Quantity end
+			From [sal].[DevOrdersDetail] y,
+			(Select OrdID,ProductID,BatchID,Quantity=sum(Quantity)
+				From Inserted
+				Where SerialID>0
+				Group By OrdID,ProductID,BatchID) z
+			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
+				and y.BatchID=z.BatchID and y.SerialID=0
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -66,10 +77,21 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Update [sal].[DevOrdersDetail]
-			Set QtyIng=y.QtyIng-z.Quantity
+			Set QtyIng=case when y.QtyIng-z.Quantity<0 then 0 
+				else y.QtyIng-z.Quantity end
 			From [sal].[DevOrdersDetail] y,Deleted z
 			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
 				and y.BatchID=z.BatchID and y.SerialID=z.SerialID
+		Update [sal].[DevOrdersDetail]
+			Set QtyIng=case when y.QtyIng-z.Quantity<0 then 0 
+				else y.QtyIng-z.Quantity end
+			From [sal].[DevOrdersDetail] y,
+			(Select OrdID,ProductID,BatchID,Quantity=sum(Quantity)
+				From Deleted
+				Where SerialID>0
+				Group By OrdID,ProductID,BatchID) z
+			Where y.DocID=z.OrdID and y.ProductID=z.ProductID
+				and y.BatchID=z.BatchID and y.SerialID=0
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
