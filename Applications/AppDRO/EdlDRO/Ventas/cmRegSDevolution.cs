@@ -260,6 +260,7 @@ namespace EdlDRO.Ventas
         public bool SerieOrder = false;
         private int _qtyord;
         private int _qtying;
+        private int _quantity;
 
         #region Products
         private int _productid;
@@ -625,6 +626,16 @@ namespace EdlDRO.Ventas
                 RaisePropertyChanged("Flag");
             }
         }
+        public int Quantity
+        {
+            get { return _quantity; }
+            set
+            {
+                _quantity = value;
+                RaisePropertyChanged("Quantity");
+                RaisePropertyChanged("Flag");
+            }
+        }
         public int QtyFal
         {
             get
@@ -639,7 +650,7 @@ namespace EdlDRO.Ventas
             get
             {
                 string retval = "";
-                retval = _qtyord == 0 & _qtying > 0 ? "yellow" : (_qtyord > _qtying ? _qtying > 0 ? "yellow" : "red" : " ");
+                retval = _qtyord == 0 & _quantity > 0 ? "yellow" : (_qtyord > _qtying ? _qtying > 0 ? "yellow" : "red" : " ");
                 return retval;
             }
         }
@@ -769,9 +780,11 @@ namespace EdlDRO.Ventas
         {
             get
             {
+                //return PackID.ToString() + "*" + ProductID.ToString() + "*" +
+                //    BatchID.ToString() + "*" + WarehID.ToString() + "*" +
+                //    (SerialID != 0 ? SerialID.ToString() : Item.ToString());
                 return PackID.ToString() + "*" + ProductID.ToString() + "*" +
-                    BatchID.ToString() + "*" + WarehID.ToString() + "*" +
-                    (SerialID != 0 ? SerialID.ToString() : Item.ToString());
+                    BatchID.ToString() + "*" + WarehID.ToString() + "*" + SerialID.ToString();
             }
         }
         #endregion
@@ -809,7 +822,7 @@ namespace EdlDRO.Ventas
                         else
                         {
                             if (ApprovedSer & SerialID > 0 & Quantity > QtyOrd)
-                                AlertMsg = "ESTA SERIE FUE ENVIADA AL CLIENTE, PERO NO FUE SOLICITADA";
+                                AlertMsg = "ESTA SERIE ESTA INCLUIDA EN ESTA VENTA, PERO NO FUE SOLICITADA";
                         }
                     }
                 }
@@ -1189,10 +1202,13 @@ namespace EdlDRO.Ventas
                     {
                         ProdSerOrders.Where(x => x.ProductID == Products[i].ProductID &
                             x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID).
-                            ToList().ForEach(x => x.QtyIng = x.QtyIng + Products[i].Quantity);
+                            ToList().ForEach(x => x.Quantity = Products[i].Quantity);
+                        ProdSerOrders.Where(x => x.ProductID == Products[i].ProductID &
+                            x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID).
+                            ToList().ForEach(x => x.QtyIng = Products[i].QtyIng);
                         ProductOrders.Where(x => x.ProductID == Products[i].ProductID &
                             x.BatchID == Products[i].BatchID).
-                            ToList().ForEach(x => x.QtyIng = x.QtyIng + Products[i].Quantity);
+                            ToList().ForEach(x => x.QtyIng = x.QtyIng + Products[i].QtyIng);
                     }
                 }
                 RaisePropertyChanged("SupQtyOrd");

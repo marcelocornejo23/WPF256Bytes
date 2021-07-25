@@ -68,11 +68,11 @@
                     Key="ALERTA" cntMargin="5,5,0,5"
                     valBinding="true" valWidth="698"
                     Style="{DynamicResource GrdTextBlockStyle}"/>
-                <cc:ccLblTextBox x:Name="Note" Grid.Row="1"
+                <!--<cc:ccLblTextBox x:Name="Note" Grid.Row="1"
                     Key="OBSERVACIONES" cntMargin="5,5,0,5"
                     valBinding="true" valWidth="698"
                     txtHeight="50"
-                    Style="{DynamicResource GrdTextBoxStyle}"/>
+                    Style="{DynamicResource GrdTextBoxStyle}"/>-->
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
@@ -295,8 +295,7 @@
                             <DataGridTemplateColumn.CellEditingTemplate>
                                 <DataTemplate>
                                     <dro:dgCboWarehouses x:Name="cbo" 
-                                        Style="{DynamicResource prodgWarehousestyle}"
-                                        RaiseValueChanged="WarehID_RaiseValueChanged"/>
+                                        Style="{DynamicResource prodgWarehousestyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellEditingTemplate>
                         </cc:dgTemplateColumn>
@@ -329,7 +328,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <cc:ccLblTextBlock x:Name="SubQuantity" Grid.Column="2"
-                    valWidth="50" cntMargin="665,0,0,0" valBinding="True"
+                    valWidth="50" cntMargin="668,0,0,0" valBinding="True"
                     txtStringFormatDisabled="0;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>

@@ -34,9 +34,10 @@ GO
 CREATE TABLE [sal].[DevReceivings](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('ID'),
+	[WorkID] [gen].[WorkID] NOT NULL,
 	[OrdID] [gen].[DocID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WarehID] [sto].[WarehID] NOT NULL default(15),
+	[WarehID] [sto].[WarehID] NOT NULL default(9),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[CustomerID] [sal].[CustomerID] NOT NULL,
 	[DOrdTypeID] [sal].[DOrdTypeID] NOT NULL,
@@ -75,11 +76,10 @@ CREATE TABLE [sal].[DevReceivingsDetail](
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[QtyRdv] [int] NOT NULL,
-	[QtySnv] [int] NOT NULL,
-	[QtyDev] [int] NOT NULL,
-	[SerialPD] [pro].[SerialID] NOT NULL,
+	[Quantity] [int] NOT NULL,
 	[SNTInf] [bit] NOT NULL default(0),
+	[AlertMsg] [gen].[Note],
+	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevReceivingsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)

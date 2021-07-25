@@ -322,18 +322,13 @@ namespace AppDRO
                     {
                         obj.AlertMsg = "";
                         obj.ApprovedSer = false;
+                        obj.IsLocked = obj.IsValid;
                     }
                     else
                     {
                         obj.NotExpand = false;
-                        //foreach (EdlDRO.Ventas.dgProdOrdDev item in objReg.ProdSerOrders.Where(x => x.SerialID == obj.SerialID))
-                        //{
-                        //    item.QtyOrd = obj.Quantity;
-                        //}
-                        //foreach (EdlDRO.Ventas.dgProdOrdDev item in objReg.ProductOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID))
-                        //{
-                        //    item.QtyOrd += obj.Quantity;
-                        //}
+                        obj.QtyIng = 0;
+                        obj.ApprovedQty = true;
                     }
                 }
             }
@@ -367,17 +362,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region WarehID_RaiseValueChanged
-        private void WarehID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Ventas.dgWorkOrdDevProduct obj = (EdlDRO.Ventas.dgWorkOrdDevProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
-            if (obj.WarehID == 0)
-            {
-                obj.Quantity = 0;
-            }
-        }
-        #endregion
-
         #region dtgProducts_DataGridCellValue
         private void dtgProducts_DataGridCellValue(object sender, RoutedEventArgs e)
         {
@@ -403,6 +387,7 @@ namespace AppDRO
                     }
                     else
                     {
+                        obj.ApprovedQty = true;
                         obj.NotExpand = false;
                     }
                 }
@@ -452,12 +437,9 @@ namespace AppDRO
         private void SetDataGridColumnEdit(EdlDRO.Ventas.dgWorkOrdDevProduct obj)
         {
             dtgProducts.Columns[2].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
-            dtgProducts.Columns[4].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
             dtgProducts.Columns[5].IsReadOnly = obj.PackID != 0 || obj.SerialID != 0 || obj.ProductID == 0 ? true : false;
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtgProducts, dtgProducts.SelectedIndex);
             DataGridCell cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, 2);
-            cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
-            cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, 4);
             cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
             cell = Wpf256.DataGridHelper.GetCell(dtgProducts, row, 5);
             cell.IsTabStop = obj.PackID != 0 || obj.SerialID != 0 ? false : true;
@@ -474,6 +456,14 @@ namespace AppDRO
             {
                 if (objReg.SubQtyFal != 0)
                     RetVal = "*TODAVIA FALTAN UNIDADES PARA COMPLETAR LA DEVOLUCION";
+                else
+                {
+                    if(objReg.SubQuantity>objReg.SupQtyOrd)
+                    {
+                        RetVal = "*SE INGRESARON MAS PRODUCTOS QUE LOS SOLICITADOS";
+                    }
+
+                }
             }
             return RetVal;
         }
