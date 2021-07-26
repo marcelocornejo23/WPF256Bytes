@@ -35,7 +35,6 @@ CREATE TABLE [sal].[DevReceivings](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('ID'),
 	[WorkID] [gen].[WorkID] NOT NULL,
-	[OrdID] [gen].[DocID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
 	[WarehID] [sto].[WarehID] NOT NULL default(9),
 	[DocDate] [gen].[DocDate] NOT NULL,
@@ -67,6 +66,7 @@ GO
 
 CREATE TABLE [sal].[DevReceivingsDetail](
 	[DocID] [gen].[DocID] NOT NULL,
+	[OrdID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
@@ -77,7 +77,7 @@ CREATE TABLE [sal].[DevReceivingsDetail](
 	[Note] [gen].[Note],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevReceivingsDetail] PRIMARY KEY CLUSTERED 
-	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
+	([DocID] ASC, [OrdID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_sal.DevReceivingsDetail] UNIQUE NONCLUSTERED 

@@ -37,13 +37,6 @@ namespace BrlDRO.Ventas
                     oEntity.Cuit = dr["Cuit"].ToString().Trim();
                     oEntity.EventTypeID = Bdl256.fnHelper.ConvertToInt32(dr["EventTypeID"]);
                     oEntity.EventTypeName = dr["EventTypeName"].ToString().Trim();
-                    oEntity.NoteHeader = oEntity.EventTypeName + " Nº: " + Edl256.Helper.StrZero(oEntity.DocID, 8);
-
-                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
-                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
-                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                    oEntity.Cai = dr["Cai"].ToString().Trim();
-                    oEntity.CaiExp = Bdl256.fnHelper.ConvertToDateTime(dr["CaiExp"]);
 
                     oEntity.AgentID = Bdl256.fnHelper.ConvertToInt32(dr["AgentID"]);
                     oEntity.AgentName = dr["AgentName"].ToString().Trim();
@@ -55,15 +48,6 @@ namespace BrlDRO.Ventas
                     oEntity.AgentCuit = dr["AgentCuit"].ToString().Trim();
                     oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
                     oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
-
-                    oEntity.ShipTypeID = Bdl256.fnHelper.ConvertToInt32(dr["ShipTypeID"]);
-                    oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
-                    oEntity.ColdType = Bdl256.fnHelper.ConvertToInt32(dr["ColdType"]);
-                    oEntity.CarrierID = Bdl256.fnHelper.ConvertToInt32(dr["CarrierID"]);
-                    oEntity.CarrierName = dr["CarrierName"].ToString().Trim();
-                    oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
-                    oEntity.ShipID = Bdl256.fnHelper.ConvertToInt32(dr["ShipID"]);
-                    oEntity.ShipDate = Bdl256.fnHelper.ConvertToDateTime(dr["ShipDate"]);
 
                     oEntity.Note = dr["Note"].ToString().Trim();
                     oEntity.StdID = dr["StdID"].ToString().Trim();

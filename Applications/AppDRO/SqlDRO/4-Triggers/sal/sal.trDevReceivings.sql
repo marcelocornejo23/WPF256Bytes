@@ -46,7 +46,7 @@ Begin
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
 		Insert Into [sal].[DevOrdersCancel] 
 			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)
-			Select a.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialID,i.Quantity
+			Select i.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialID,i.Quantity
 				From Inserted i
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
 	End Try

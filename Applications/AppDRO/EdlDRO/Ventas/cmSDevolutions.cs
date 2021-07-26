@@ -22,7 +22,7 @@ namespace EdlDRO.Ventas
     {
         public override void Init()
         {
-            DocTyp = "DC";
+            DocTyp = "DV";
         }
 
         #region Properties
@@ -189,139 +189,6 @@ namespace EdlDRO.Ventas
             set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
         }
         #endregion
-
-        #region DispatchNote
-        private string _doclet;
-        private int _docpto;
-        private string _cai;
-        private DateTime _caiexp;
-        public string DocLet
-        {
-            get { return _doclet; }
-            set { _doclet = value; RaisePropertyChanged("DocLet"); }
-        }
-        public int DocPto
-        {
-            get { return _docpto; }
-            set { _docpto = value; RaisePropertyChanged("DocPto"); }
-        }
-        public string Cai
-        {
-            get { return _cai; }
-            set { _cai = value; RaisePropertyChanged("Cai"); }
-        }
-        public DateTime CaiExp
-        {
-            get { return _caiexp; }
-            set { _caiexp = value; RaisePropertyChanged("CaiExp"); }
-        }
-        #endregion
-
-        #region DispatchCarrier
-        private int _shiptypeid;
-        private int _priority;
-        private int _coldtype;
-        private int _carrierid;
-        private string _carriername;
-        private int _packid;
-        private int _shipid;
-        private DateTime _shipdate;
-        public int ShipTypeID
-        {
-            get { return _shiptypeid; }
-            set
-            {
-                _shiptypeid = value;
-                RaisePropertyChanged("ShipTypeID");
-                RaisePropertyChanged("PackCode");
-            }
-        }
-        public int Priority
-        {
-            get { return _priority; }
-            set { _priority = value; RaisePropertyChanged("Priority"); }
-        }
-        public int ColdType
-        {
-            get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
-        public int CarrierID
-        {
-            get { return _carrierid; }
-            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
-        }
-        public string CarrierName
-        {
-            get { return _carriername; }
-            set { _carriername = value; RaisePropertyChanged("CarrierName"); }
-        }
-        public int PackID
-        {
-            get { return _packid; }
-            set
-            {
-                _packid = value;
-                RaisePropertyChanged("PackID");
-                RaisePropertyChanged("PackCode");
-            }
-        }
-        public int ShipID
-        {
-            get { return _shipid; }
-            set { _shipid = value; RaisePropertyChanged("ShipID"); }
-        }
-        public DateTime ShipDate
-        {
-            get { return _shipdate; }
-            set { _shipdate = value; RaisePropertyChanged("ShipDate"); }
-        }
-        public string PackCode
-        {
-            get
-            {
-                string retval = "";
-                if (ShipTypeID != 0 & PackID != 0)
-                    retval = Edl256.Helper.StrZero(ShipTypeID, 1) +
-                        Edl256.Helper.StrZero(PackID, 9);
-                return retval;
-            }
-        }
-        #endregion
-
-        #region Observaciones
-        private string _noteheader = "";
-        public string NoteHeader
-        {
-            get { return _noteheader; }
-            set { _noteheader = value; RaisePropertyChanged("NoteHeader"); }
-        }
-        private string _notefooter = "";
-        public string NoteFooter
-        {
-            get { return _notefooter; }
-            set { _notefooter = value; RaisePropertyChanged("NoteFooter"); }
-        }
-
-        private string _obsadicionales1 = "";
-        public string ObsAdicionales1
-        {
-            get { return _obsadicionales1; }
-            set { _obsadicionales1 = value; RaisePropertyChanged("ObsAdicionales1"); }
-        }
-        private string _obsadicionales2 = "";
-        public string ObsAdicionales2
-        {
-            get { return _obsadicionales2; }
-            set { _obsadicionales2 = value; RaisePropertyChanged("ObsAdicionales2"); }
-        }
-        private string _obsadicionales3 = "";
-        public string ObsAdicionales3
-        {
-            get { return _obsadicionales3; }
-            set { _obsadicionales3 = value; RaisePropertyChanged("ObsAdicionales3"); }
-        }
-        #endregion
     }
     #endregion
 
@@ -441,7 +308,7 @@ namespace EdlDRO.Ventas
         }
         public int SumQuantity
         {
-            get { return Detail.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
         public string FlagSnt
         {
@@ -472,7 +339,7 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevolutionDetail> Pgroup = new Edl256.FullObservableCollection<dgDevolutionDetail>();
         public int SupQuantity
         {
-            get { return Pgroup.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
         #endregion
 
@@ -480,7 +347,7 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgDevolutionDetail> Lgroup = new Edl256.FullObservableCollection<dgDevolutionDetail>();
         public int SulQuantity
         {
-            get { return Lgroup.Where(x => x.ProductID!=0).Select(x => x.Quantity).Sum(); }
+            get { return Lgroup.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
         #endregion
 

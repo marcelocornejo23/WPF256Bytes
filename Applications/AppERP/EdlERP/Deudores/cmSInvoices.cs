@@ -183,7 +183,7 @@ namespace EdlERP.Deudores
             }
             set
             {
-                string _docfull = "";
+                _docfull = "";
                 if (!String.IsNullOrEmpty(_doc) & !String.IsNullOrEmpty(_doclet))
                 {
                     _docfull = _doc + _doclet + Edl256.Helper.StrZero(_docpto, 5) + Edl256.Helper.StrZero(DocNum, 8);

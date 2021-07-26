@@ -1151,6 +1151,33 @@ namespace Edl256
     }
     #endregion
 
+    #region dgRowDoc
+    public class dgRowDoc : Edl256.dgRow
+    {
+        private int _docid;
+        private int _item;
+        private DateTime _docdate;
+
+        #region Properties
+        public int DocID
+        {
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID"); }
+        }
+        public int Item
+        {
+            get { return _item; }
+            set { _item = value; RaisePropertyChanged("Item"); }
+        }
+        public DateTime DocDate
+        {
+            get { return _docdate; }
+            set { _docdate = value; RaisePropertyChanged("DocDate"); }
+        }
+        #endregion
+    }
+    #endregion
+
     #region dgDocDetail
     public class dgDocDetail : dgRow
     {
@@ -1168,15 +1195,12 @@ namespace Edl256
     #endregion
 
     #region dgRowDocPrn
-    public class dgRowDocPrn : Edl256.dgRow
+    public class dgRowDocPrn : Edl256.dgRowDoc
     {
-        private int _docid;
-        private int _item;
         private string _doclet;
         private string _doctip;
         private int _docpto;
         private int _docnum;
-        private DateTime _docdate;
         private int _maxcopies;
         private int _defcopies;
         private int _difcopies;
@@ -1186,16 +1210,6 @@ namespace Edl256
         private DateTime _caiexp;
 
         #region Properties
-        public int DocID
-        {
-            get { return _docid; }
-            set { _docid = value; RaisePropertyChanged("DocID"); }
-        }
-        public int Item
-        {
-            get { return _item; }
-            set { _item = value; RaisePropertyChanged("Item"); }
-        }
         public string DocLet
         {
             get { return _doclet; }
@@ -1215,11 +1229,6 @@ namespace Edl256
         {
             get { return _docnum; }
             set { _docnum = value; RaisePropertyChanged("DocNum"); }
-        }
-        public DateTime DocDate
-        {
-            get { return _docdate; }
-            set { _docdate = value; RaisePropertyChanged("DocDate"); }
         }
         public int MaxCopies
         {
