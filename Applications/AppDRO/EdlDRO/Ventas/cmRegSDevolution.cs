@@ -908,10 +908,6 @@ namespace EdlDRO.Ventas
             DocTyp = "ID";
         }
 
-        public int Priority;
-        public bool Fragile;
-        public bool LargeVolumes;
-
         #region Fields
         private int _customerid;
         private string _worknum;
@@ -919,8 +915,6 @@ namespace EdlDRO.Ventas
         private int _agentid;
         private int _carrierid;
         private int _eventtypeid;
-        private int _coldtype;
-        private string _notedoc;
         #endregion
 
         #region Properties
@@ -953,16 +947,6 @@ namespace EdlDRO.Ventas
         {
             get { return _eventtypeid; }
             set { _eventtypeid = value; RaisePropertyChanged("EventTypeID"); }
-        }
-        public int ColdType
-        {
-            get { return _coldtype; }
-            set { _coldtype = value; RaisePropertyChanged("ColdType"); }
-        }
-        public string NoteDoc
-        {
-            get { return _notedoc; }
-            set { _notedoc = value; RaisePropertyChanged("NoteDoc"); }
         }
         #endregion
 
@@ -1005,7 +989,6 @@ namespace EdlDRO.Ventas
         public Edl256.FullObservableCollection<dgOrdDev> Orders = new Edl256.FullObservableCollection<dgOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> ProductOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
         public Edl256.FullObservableCollection<dgProdOrdDev> ProdSerOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
-        public Edl256.FullObservableCollection<dgProdOrdDev> ProdOrders = new Edl256.FullObservableCollection<dgProdOrdDev>();
         public List<dgDevReceivingDetail> DevolutionDetails = new List<dgDevReceivingDetail>();
 
         public cmRegDevolution()
@@ -1108,58 +1091,7 @@ namespace EdlDRO.Ventas
                 Priority = PriPro,
                 QtyOrd = QtyPro
             });
-            foreach (dgDevolution item in Devolutions)
-            {
-                Priority = Priority == 0 || item.Priority < Priority ? item.Priority : Priority;
-                ColdType = ColdType == 0 ? item.ColdType : (ColdType != item.ColdType ? 3 : ColdType);
-            }
-            //DevolutionDetails.Clear();
-            //List<dgDevolutionDetail> oCol = DevOrders.Where(x => x.Proc == true).GroupBy(x => new { x.DocID, x.PackID, x.ProductID, x.BatchID, x.SerialID, x.SNTInf })
-            //    .Select(y => new dgDevolutionDetail
-            //    {
-            //        DocID = y.First().EventTypeID == EventTypeIDDev ? 1 : (y.First().EventTypeID == EventTypeIDVto ? 2 : 3),
-            //        EventTypeID = y.First().EventTypeID,
-            //        WarehID = WarehID,
-            //        StockID = y.First().StockID,
-            //        PackID = y.First().PackID,
-            //        ProductID = y.First().ProductID,
-            //        ProductName = y.First().ProductName,
-            //        Detail = y.First().Detail,
-            //        LaboratoryName = y.First().LaboratoryName,
-            //        BatchID = y.First().BatchID,
-            //        Batch = y.First().BatchName,
-            //        VtoDate = y.First().VtoDate,
-            //        SerieLength = y.First().SerieLength,
-            //        UnitItem = y.First().UnitItem,
-            //        SerialID = y.First().SerialID,
-            //        LabelPack = y.First().LabelPack,
-            //        BarCode = y.First().BarCode,
-            //        TraceCode = y.First().TraceCode,
-            //        LabelCode = y.First().LabelCode,
-            //        OrdID = y.First().DocID,
-            //        SNTInf = y.First().SNTInf,
-            //        CTempID = y.First().CTempID,
-            //        CTempName = y.First().CTempName,
-            //        CTempNote = y.First().CTempNote,
-            //        Quantity = y.Sum(z => z.QtyOrd)
-            //    }).ToList();
-            //DevolutionDetails.AddRange(oCol);
-            RaisePropertyChanged("SubQtyOrd");
-            RaisePropertyChanged("SubQtyFal");
             RaisePropertyChanged("FlagOrd");
-        }
-
-        public int Remitos
-        {
-            get { return Devolutions.Count(); }
-        }
-        public int SubQtyOrd
-        {
-            get { return Orders.Where(x => x.Proc).Select(x => x.QtyOrd).Sum(); }
-        }
-        public int SubQtyFal
-        {
-            get { return Orders.Where(x => x.Proc).Select(x => x.QtyFal).Sum(); }
         }
         public string FlagOrd
         {
@@ -1255,9 +1187,6 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("FlapOrd");
             if (Products.Count != 0)
             {
-                // detalle ordid + productid + batchid + serialid
-                ProdOrders.Clear();
-
                 for (int i = 0; i < Products.Count; i++)
                 {
                     if (String.IsNullOrEmpty(Products[i].Error) & Products[i].ApprovedPro &
@@ -1291,10 +1220,10 @@ namespace EdlDRO.Ventas
                         (Products[i].ApprovedSer || Products[i].SerialID == 0))
                     {
                         int Quantity = Products[i].Quantity;
+                        int Quantitz = 0;
                         foreach (enWorkOrderDev item in DevOrders.Where(x => x.Proc == true &
                             x.ProductID == Products[i].ProductID &
-                            x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID &
-                            x.QtyOrd > x.QtyIng))
+                            x.BatchID == Products[i].BatchID & x.SerialID == Products[i].SerialID))
                         {
                             int QtyIng = Quantity <= item.QtyOrd - item.QtyIng ? Quantity : item.QtyOrd - item.QtyIng;
                             item.QtyIng += QtyIng;
@@ -1304,22 +1233,41 @@ namespace EdlDRO.Ventas
                             {
                                 DocID = item.EventTypeID == EventTypeIDDev ? 1 : (item.EventTypeID == EventTypeIDVto ? 2 : 3),
                                 OrdID = item.DocID,
+                                EventTypeID=item.EventTypeID,
                                 PackID = Products[i].PackID,
                                 ProductID = Products[i].ProductID,
                                 BatchID = Products[i].BatchID,
                                 SerialID = Products[i].SerialID,
-                                Quantity = QtyIng,
-                                AlertMsg = String.IsNullOrEmpty(Products[i].AlertMsg) ? "" : Products[i].AlertMsg,
-                                Note = String.IsNullOrEmpty(Products[i].Note) ? "" : Products[i].Note,
+                                Quantity = Products[i].SerialID != 0 ? Products[i].Quantity : QtyIng,
+                                AlertMsg = String.IsNullOrEmpty(Products[i].AlertMsg) || Products[i].SerialID==0 ? "" : Products[i].AlertMsg,
+                                Note = String.IsNullOrEmpty(Products[i].Note) || Products[i].SerialID == 0 ? "" : Products[i].Note,
                                 SNTInf = item.InTransit || item.SNTCancel ? false : Products[i].SNTInf
                             });
+                            Quantitz += Products[i].SerialID != 0 ? Products[i].Quantity : QtyIng;
                             if (Quantity == 0) break;
+                        }
+                        if(Products[i].Quantity > Quantitz)
+                        {
+                            DevolutionDetails.Add(new dgDevReceivingDetail
+                            {
+                                DocID = Devolutions[0].DocID,
+                                OrdID = 0,
+                                EventTypeID = Devolutions[0].EventTypeID,
+                                PackID = Products[i].PackID,
+                                ProductID = Products[i].ProductID,
+                                BatchID = Products[i].BatchID,
+                                SerialID = Products[i].SerialID,
+                                Quantity = Products[i].Quantity - Quantitz,
+                                AlertMsg = String.IsNullOrEmpty(Products[i].AlertMsg) ? "" : Products[i].AlertMsg,
+                                Note = String.IsNullOrEmpty(Products[i].Note) ? "" : Products[i].Note,
+                                SNTInf = false
+                            });
                         }
                     }
                 }
-                int QtyDev = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDDev).Select(x => x.QtyIng).Sum();
-                int QtyVto = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDVto).Select(x => x.QtyIng).Sum();
-                int QtyPro = DevOrders.Where(x => x.Proc & x.EventTypeID == EventTypeIDPro).Select(x => x.QtyIng).Sum();
+                int QtyDev = DevolutionDetails.Where(x => x.EventTypeID == EventTypeIDDev & String.IsNullOrEmpty(x.AlertMsg)).Select(x => x.Quantity).Sum();
+                int QtyVto = DevolutionDetails.Where(x => x.EventTypeID == EventTypeIDVto & String.IsNullOrEmpty(x.AlertMsg)).Select(x => x.Quantity).Sum();
+                int QtyPro = DevolutionDetails.Where(x => x.EventTypeID == EventTypeIDPro & String.IsNullOrEmpty(x.AlertMsg)).Select(x => x.Quantity).Sum();
                 Devolutions.Where(x => x.EventTypeID == EventTypeIDDev).ToList().ForEach(x => x.QtyIng = QtyDev);
                 Devolutions.Where(x => x.EventTypeID == EventTypeIDVto).ToList().ForEach(x => x.QtyIng = QtyVto);
                 Devolutions.Where(x => x.EventTypeID == EventTypeIDPro).ToList().ForEach(x => x.QtyIng = QtyPro);

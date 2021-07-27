@@ -134,19 +134,19 @@ Begin
 					With (Item int,PackID int,ProductID int,BatchID int,
 						StockID int,WarehID int,SerialID int,Quantity int)
 			Insert Into [sal].[DevReceivings]
-				(WorkID,OrdID,StockID,DocDate,EventTypeID,CreUser)
-				Select @WorkID,x.OrdID,x.StockID,@DocDate,x.EventTypeID,@UserLog
+				(WorkID,StockID,DocDate,EventTypeID,CreUser)
+				Select @WorkID,x.StockID,@DocDate,x.EventTypeID,@UserLog
 					From OpenXml (@iDoc,@XmlPathDocs,2) 
-					With (OrdID int,StockID int,EventTypeID int) x
+					With (StockID int,EventTypeID int) x
 			Insert Into [sal].[DevReceivingsDetail]
-				(DocID,PackID,ProductID,BatchID,SerialID,Quantity,SNTInf,AlertMsg,Note)
-				Select y.DocID,x.PackID,x.ProductID,x.BatchID,x.SerialID,
+				(DocID,OrdID,PackID,ProductID,BatchID,SerialID,Quantity,SNTInf,AlertMsg,Note)
+				Select y.DocID,x.OrdID,x.PackID,x.ProductID,x.BatchID,x.SerialID,
 					x.Quantity,x.SNTInf,x.AlertMsg,x.Note
 					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (OrdID int,PackID int,ProductID int,BatchID int,
 						WarehID int,SerialID int,Quantity int,SNTInf bit,
-						AlertMsg varchar(250),Note varchar(250)) x
-					Left Outer Join [sal].[DevReceivings] y On x.OrdID=y.DocID
+						EventTypeID int,AlertMsg varchar(250),Note varchar(250)) x
+					Left Outer Join [sal].[DevReceivings] y On x.EventTypeID=y.EventTypeID
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
@@ -164,3 +164,4 @@ Begin
 End
 Return @Flag
 GO
+

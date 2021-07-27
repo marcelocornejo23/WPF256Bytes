@@ -188,6 +188,12 @@ namespace EdlDRO.Ventas
             get { return _agentpostalcode; }
             set { _agentpostalcode = value; RaisePropertyChanged("AgentPostalCode"); }
         }
+        private int _carrierid;
+        public int CarrierID
+        {
+            get { return _carrierid; }
+            set { _carrierid = value; RaisePropertyChanged("CarrierID"); }
+        }
         #endregion
     }
     #endregion

@@ -454,7 +454,7 @@ namespace AppDRO
                 RetVal = "NO SE HA INGRESADO NINGUN PRODUCTO";
             else
             {
-                if (objReg.SubQtyFal != 0)
+                if (objReg.SupQtyFal != 0)
                     RetVal = "*TODAVIA FALTAN UNIDADES PARA COMPLETAR LA DEVOLUCION";
                 else
                 {

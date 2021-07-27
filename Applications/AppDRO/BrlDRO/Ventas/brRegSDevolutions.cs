@@ -126,18 +126,13 @@ namespace BrlDRO.Ventas
                 obj.CustomerID = objReg.CustomerID;
                 obj.AgentID = objReg.AgentID;
                 obj.CarrierID = objReg.CarrierID;
-                obj.ColdType = objReg.ColdType;
-                obj.Priority = objReg.Priority;
-                obj.Fragile = objReg.Fragile;
-                obj.LargeVolumes = objReg.LargeVolumes;
-                obj.Remitos = objReg.Remitos;
                 obj.Devolutions.AddRange(objReg.Devolutions);
                 obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);
                 obj.ProdReEnt.AddRange(objReg.ProdReEnt);
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = "xmRegDevolution";
                 string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
-                string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevolutionDetail";
+                string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevReceivingDetail";
                 string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
                 RetVal = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
                     XmlPathDetail, XmlPathProdReEnt, UserLog);

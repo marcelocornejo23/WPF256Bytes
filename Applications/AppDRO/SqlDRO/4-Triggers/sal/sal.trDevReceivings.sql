@@ -42,8 +42,10 @@ Begin
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,a.WarehID,i.ProductID,i.BatchID,i.SerialID,
-				a.CreDate,i.Quantity From Inserted i 
+				a.CreDate,sum(i.Quantity) From Inserted i 
 				Left Outer Join [sal].[DevReceivings] a On i.DocID=a.DocID
+				Group By a.DocTyp,i.DocID,a.StockID,a.WarehID,i.ProductID,i.BatchID,i.SerialID,
+				a.CreDate
 		Insert Into [sal].[DevOrdersCancel] 
 			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)
 			Select i.OrdID,a.DocTyp,i.DocID,i.ProductID,i.BatchID,i.SerialID,i.Quantity
