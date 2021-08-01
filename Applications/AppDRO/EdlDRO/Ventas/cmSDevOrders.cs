@@ -346,7 +346,7 @@ namespace EdlDRO.Ventas
             get
             {
                 string retval = "";
-                if (DocID > 0 & ProductID != 0 & QtyOrd > 0)
+                if (DocID > 0 & ProductID != 0 & QtyOrd > 0 & QtyIng < QtyOrd)
                 {
                     if (QtyIng > 0) retval = "yellow"; else retval = "red";
                 }

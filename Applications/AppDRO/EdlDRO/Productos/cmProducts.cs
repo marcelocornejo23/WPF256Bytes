@@ -1008,11 +1008,22 @@ namespace EdlDRO
     }
     #endregion
 
+    #region dgProductPre
+    public class dgProductPre : Edl256.dgRow
+    {
+        public DateTime PPriceDate { get; set; }
+        public decimal PPrice { get; set; }
+        public decimal PerGra { get; set; }
+        public decimal PerVar { get; set; }
+    }
+    #endregion
+
     #region cmCrudProduct
     public class cmCrudProduct : cmProduct
     {
         public Edl256.FullObservableCollection<dgProductSto> Stock = new Edl256.FullObservableCollection<dgProductSto>();
         public Edl256.FullObservableCollection<dgProductCos> Costs = new Edl256.FullObservableCollection<dgProductCos>();
+        public Edl256.FullObservableCollection<dgProductPre> Price = new Edl256.FullObservableCollection<dgProductPre>();
         public Edl256.FullObservableCollection<dgProductStockDetail> StockDetail = new Edl256.FullObservableCollection<dgProductStockDetail>();
 
         public int StockIndex = -1;
@@ -1022,6 +1033,7 @@ namespace EdlDRO
         {
             if (Stock != null) Stock.Clear();
             if (Costs != null) Costs.Clear();
+            if (Price != null) Price.Clear();
         }
         #endregion
 

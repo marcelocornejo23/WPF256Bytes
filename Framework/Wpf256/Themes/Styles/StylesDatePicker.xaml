@@ -257,8 +257,13 @@
     <Style x:Key="TextBlockNCCaiExpStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding NCCaiExp, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
-    </Style>    
-    
+    </Style>
+
+    <Style x:Key="TextBlockPPriceDateStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="Text" Value="{Binding PPriceDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+    </Style>
+
     <Style x:Key="dgTextDateStyle"  TargetType="{x:Type TextBox}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="HorizontalContentAlignment" Value="Center"/>

@@ -57,12 +57,62 @@ namespace AppDRO
         }
         #endregion
 
+        #region GetEntity
+        public override void GetEntity(Edl256.cmBaseINPC oEntity)
+        {
+            EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+            objDoc.Entity = oCustomer;
+            btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Search || FormAction == Wpf256.Forms.Action.Query ? false : true;
+            if (FormAction == Wpf256.Forms.Action.Search)
+                AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+        }
+        #endregion
+
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
+        }
+        #endregion
+
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.Ventas.brDocsDevOrders oBrl = new BrlDRO.Ventas.brDocsDevOrders();
+            try
             {
-                CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, true, true, SelItem);
+                //oBrl.GetDevOrdersDoc(objDoc, SerialID, Wpf256.bcApplication._UserLog);
+                //if (objDoc.DevID == 0)
+                //{
+                //    Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRO NINGUN COMPROBANTE");
+                //}
+                //else
+                //{
+                //    foreach (AppERP.ccCboDocCustomers ctrl in Wpf256.ControlsHelper.FindLogicalChildren<AppERP.ccCboDocCustomers>(EntityID))
+                //    {
+                //        ctrl.UpdList(objDoc.CustomerID);
+                //    }
+                //    AgentID.UpdList(objDoc.CustomerID, objDoc.AgentID, true, true);
+                //    CarrierID.UpdList(AgentID.oEntity.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false, true, true);
+                //    EntityID.SetCtrEnabled(objDoc.DevLet == "X" ? true : false);
+                //    AgentID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+                //    CarrierID.IsEnabled = objDoc.DevLet == "X" ? true : false;
+                //    StockID.IsEnabled = false;
+                //    DevLet.IsEnabled = false;
+                //    DevDoc.IsEnabled = false;
+                //    DevFCE.IsEnabled = false;
+                //    DevPto.IsEnabled = false;
+                //    DevNum.IsEnabled = false;
+                //    dtgPGroup.CanUserAddRows = false;
+                //    dtgPGroup.CanUserDeleteRows = false;
+                //    dtgPGroup.Columns[0].IsReadOnly = true;
+                //    dtgPGroup.Columns[7].IsReadOnly = false;
+                //    btnSearch.IsEnabled = false;
+                //}
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
         }
         #endregion

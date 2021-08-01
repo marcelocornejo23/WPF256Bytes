@@ -394,58 +394,109 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="ProdUnit" 
                                 Key="Descrip x Unidad:" valWidth="325" 
                                 valBinding="True" cntIsReadOnly="True"
                                 Style="{DynamicResource LbvTextBoxStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="2" x:Name="PriceList" 
+                    <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
+                        Content="ACTUALIZAR" ToolTip="Buscar" IsEnabled="False"
+                        Click="btnSearch_Click" HorizontalAlignment="Right"
+                        Width="80" Margin="0,-3,10,0" Height="20"
+                        Style="{DynamicResource ButtonStyle}"/>
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <cc:ccLblCheckBox Grid.Row="2" x:Name="PriceList" 
                                 Key="Lista de Precios:" lblWidth="100"
                                 cntTabOrder="2" 
                                 valBinding="True" cntIsGridQuery="False" 
                                 Style="{DynamicResource wpfActiveStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="2" x:Name="TempLack" 
+                            <cc:ccLblCheckBox Grid.Row="2" x:Name="TempLack" 
                                 Key="Falta Temporal:" lblWidth="80"
                                 cntTabOrder="2" 
                                 cntMargin="208,0,10,0"
                                 valBinding="True"  cntIsGridQuery="False"     
                                 Style="{DynamicResource wpfActiveStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="3" x:Name="x_UPrice" 
+                            <cc:ccLblTextBox Grid.Row="3" x:Name="x_UPrice" 
                                 Key="Precio Base:" lblWidth="80"
                                 cntTabOrder="2" 
                                 valBinding="True"
                                 Style="{DynamicResource genPrice2DecStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="3" x:Name="x_UPriceDate" 
+                            <cc:ccLblDatePicker Grid.Row="3" x:Name="x_UPriceDate" 
                                 Key="Fecha:" lblWidth="50"
                                 cntTabOrder="2" 
                                 valBinding="True"
                                 cntMargin="175,0,10,0"      
                                 Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="4" x:Name="LastCost" 
+                            <cc:ccLblTextBox Grid.Row="4" x:Name="LastCost" 
                                 Key="Ultimo Costo:" lblWidth="80"
                                 cntTabOrder="2" 
                                 valBinding="True"
                                 Style="{DynamicResource genPrice2DecStyle}"/>
-                    <cc:ccLblDatePicker Grid.Row="4" x:Name="LastCostDate" 
+                            <cc:ccLblDatePicker Grid.Row="4" x:Name="LastCostDate" 
                                 Key="Fecha:" lblWidth="50"
                                 cntTabOrder="2" 
                                 valBinding="True"
                                 cntMargin="175,0,10,0"      
                                 Style="{DynamicResource wpfDateStyle}"/>
-                    <cc:ccLblTextBox Grid.Row="5" x:Name="AverageCost" 
+                            <cc:ccLblTextBox Grid.Row="5" x:Name="AverageCost" 
                                 Key="Costo Promedio:" lblWidth="90"
                                 cntTabOrder="2" 
                                 valBinding="True"
                                 Style="{DynamicResource genPrice2DecStyle}"/>
-
-                    <cc:bcDataGrid x:Name="dtgProductCosts" Grid.Row="8" Width="596" Height="80" 
+                        </Grid>
+                        <cc:bcDataGrid x:Name="dtgProductPrice" Grid.Column="1" Width="256" Height="160" Margin="30,0,10,5" 
+                            Style="{DynamicResource DataGridStyle}">
+                            <DataGrid.Columns>
+                                <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Style="{DynamicResource TextBlockPPriceDateStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgDatePickerColumn>
+                                <cc:dgTemplateColumn Header="PUBLICO" Width="80" IsReadOnly="True">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding PPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="% GRAL" Width="50" IsReadOnly="True">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding PerGra, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="% VAR" Width="50" IsReadOnly="True">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding PerVar, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>
+                            </DataGrid.Columns>
+                        </cc:bcDataGrid>
+                    </Grid>
+                    <cc:bcDataGrid x:Name="dtgProductCosts" Grid.Row="3" Width="596" Height="80" Margin="10,0,10,0"
                         Style="{DynamicResource DataGridStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding CostName}" 

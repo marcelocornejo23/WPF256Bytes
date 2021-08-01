@@ -104,6 +104,43 @@ namespace DalDRO
         }
         #endregion
 
+        #region GetProductStockDetail
+        public DataTable GetProductStockDetail(string UserLog)
+        {
+            DataTable dt = new DataTable();
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[sto].[uspGetProductStockDetail]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                try
+                {
+                    oCon.Open();
+                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
+                    da.Fill(dt);
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return dt;
+        }
+        #endregion
+
         #region GetProductStock
         public DataTable GetProductStock(int ProductID, string UserLog)
         {
@@ -142,16 +179,17 @@ namespace DalDRO
         }
         #endregion
 
-        #region GetProductStockDetail
-        public DataTable GetProductStockDetail(string UserLog)
+        #region GetProductCosts
+        public DataTable GetProductCosts(int ProductID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[sto].[uspGetProductStockDetail]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductCost]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -179,17 +217,17 @@ namespace DalDRO
         }
         #endregion
 
-        #region GetProductCosts
-        public DataTable GetProductCosts(int ProductID, string UserLog)
+        #region GetProductPrice
+        public DataTable GetProductPrice(int AlfaBetaID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetProductCost]", oCon);
+                SqlCommand oCmd = new SqlCommand("[alf].[uspGetProductPrice]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("ProductID", SqlDbType.Int).Value = ProductID;
+                oCmd.Parameters.Add("AlfaBetaID", SqlDbType.Int).Value = AlfaBetaID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

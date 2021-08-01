@@ -33,6 +33,7 @@ namespace AppDRO
             objDat = (EdlDRO.cmCrudProduct)_oEntContext;
             dtgProductStock.ItemsSource = objDat.Stock;
             dtgProductCosts.ItemsSource = objDat.Costs;
+            dtgProductPrice.ItemsSource = objDat.Price;
             Loaded += OnLoaded;
         }
 
@@ -54,6 +55,7 @@ namespace AppDRO
         #region TabFocus
         public override void TabFocus()
         {
+            btnSearch.IsEnabled = objDat.AlfaBetaID != 0 ? true : false;
             if (FormAction != Wpf256.Forms.Action.Search)
                 ItemDetailShow();
         }
@@ -70,22 +72,47 @@ namespace AppDRO
             if (objDat.ProductID != 0)
             {
                 BrlDRO.brCrudProducts oBrl = new BrlDRO.brCrudProducts();
-                switch (TabName)
+                try
                 {
-                    case "Tab0":
-                        if (!Tab0Refresh)
-                        {
-                            Tab0Refresh = true;
-                            oBrl.GetProductStock(objDat.Stock, objDat.ProductID, Wpf256.bcApplication._UserLog);
-                        }
-                        break;
-                    case "Tab2":
-                        if (!Tab2Refresh)
-                        {
-                            Tab2Refresh = true;
-                            oBrl.GetProductCosts(objDat.Costs, objDat.ProductID, Wpf256.bcApplication._UserLog);
-                        }
-                        break;
+                    switch (TabName)
+                    {
+                        case "Tab0":
+                            if (!Tab0Refresh)
+                            {
+                                Tab0Refresh = true;
+                                oBrl.GetProductStock(objDat.Stock, objDat.ProductID, Wpf256.bcApplication._UserLog);
+                            }
+                            break;
+                        case "Tab2":
+                            if (!Tab2Refresh)
+                            {
+                                Tab2Refresh = true;
+                                oBrl.GetProductCosts(objDat.Costs, objDat.ProductID, Wpf256.bcApplication._UserLog);
+                            }
+                            break;
+                    }
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        #endregion
+
+        #region btnSearch
+        private void btnSearch_Click(object sender, RoutedEventArgs e)
+        {
+            if (objDat.AlfaBetaID != 0)
+            {
+                BrlDRO.brCrudProducts oBrl = new BrlDRO.brCrudProducts();
+                try
+                {
+                    oBrl.GetProductPrice(objDat.Price, objDat.AlfaBetaID, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }
         }

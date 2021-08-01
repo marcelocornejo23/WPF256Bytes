@@ -10,8 +10,8 @@
              mc:Ignorable="d" 
              cntPrimaryKey="DocID"
              cntQueryOrder="DocDate Desc" 
-             cntAllowBtnNew="False" cntAllowBtnEdit="False"           
-             cntAllowBtnState="True" cntAllowBtnReport="True"
+             cntAllowBtnNew="True" cntAllowBtnEdit="True"           
+             cntAllowBtnState="True" cntAllowBtnReport="False"
              cntAllowBtnAudit="True" cntAllowBtnDuplicate="False"          
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
@@ -38,7 +38,7 @@
             Key="Estado:" Visibility="Collapsed" 
             valWidth="20" valBinding="True" cntIsGridQuery="true" 
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <Grid Grid.Row="0" Margin="10,5,10,5">
+        <Grid Grid.Row="0" Margin="10,5,10,0">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
@@ -58,21 +58,17 @@
                     CntMain="AppERP.cnEntCustomerDoc,AppERP"     
                     CntChild="AppERP.cnEntCustomerDet,AppERP"           
                     HorizontalAlignment="Left" VerticalAlignment="Top"/>
-                <cc:ccLblTextBlock Grid.Row="0" Width="0"
-                    Style="{DynamicResource LbvTextBlockStyle}"/>                
                 <dro:ccCboEventTypes Grid.Row="1" x:Name="EventTypeID" 
-                    Key="Evento:" 
-                    valBinding="true" 
-                    valWidth="430" cntIsRequired="true"
+                    Key="Evento:" valBinding="true" 
+                    valWidth="330" cntIsRequired="true"
                     cntMargin="-20,0,0,0" lblWidth="50"  
-                    cboParameter="DC"
-                    Style="{DynamicResource LbvComboBoxStyle}"/>                
-                <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
-                    valBinding="True" 
-                    Key="Obs:" lblWidth="50"
-                    valWidth="430" txtHeight="40" 
-                    cntMargin="-20,0,0,0"           
-                    Style="{DynamicResource genNoteStyle}"/>
+                    cboParameter="DV" cntIsReadOnly="True"
+                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
+                    Content="BUSCAR" ToolTip="Buscar" IsEnabled="False"
+                    Click="btnSearch_Click" HorizontalAlignment="Right"
+                    Width="70" Margin="0,-3,10,0" Height="20"
+                    Style="{DynamicResource ButtonStyle}"/>
             </Grid>
             <Grid Grid.Column="1">
                 <Grid.RowDefinitions>
@@ -83,42 +79,20 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <dro:ccCboSAgentCust Grid.Row="0" x:Name="AgentID" 
-                    cntTabOrder="4"  valBinding="true" Key="Agente:"
+                    cntTabOrder="4"  valBinding="true" Key="Agente:" 
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
                     RaiseValueChanged="AgentID_RaiseValueChanged"
+                    cntIsReadOnly="True"
                     Style="{DynamicResource sntAgentStyle}"/>
-                <dro:ccCboColdTypes Grid.Row="1" x:Name="ColdType" 
-                    Key="Cadena Frio:" 
-                    lblWidth="80" cntMargin="-25,0,0,0"
-                    valBinding="true" valWidth="80"
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
-                <erp:ccCboPriority Grid.Row="1" x:Name="Priority" 
-                    cntTabOrder="1" valBinding="true"
-                    cntIsRequired="True" cntIsReadOnly="False"
-                    cntMargin="225,0,0,0" Key="Prioridad:"  
-                    Style="{DynamicResource genPriorityStyle}"/>
-                <dro:ccCboCarriersDest Grid.Row="2" x:Name="CarrierID" 
+                <dro:ccCboCarriersDest Grid.Row="1" x:Name="CarrierID" 
                     Key="Transporte:" cntTabOrder="1" lblWidth="80"
                     valBinding="true" valWidth="270" 
                     cntIsRequired="true" cntMargin="-25,0,0,0" 
+                    cntIsReadOnly="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <cc:ccLblTextBox Grid.Row="3" x:Name="PackID" 
-                    Key="Nº de Guia:" lblWidth="80"
-                    cntMargin="-25,0,0,0" valBinding="True"
-                    Style="{DynamicResource genDocPacStyle}"/>
-                <cc:ccLblDatePicker Grid.Row="3" x:Name="ShipDate" 
-                    Key="Despacho:" valBinding="True"
-                    cntMargin="115,0,0,0" lblWidth="65"
-                    Style="{DynamicResource wpfDateStyle}"/>
-                <cc:ccLblTextBox Grid.Row="3" x:Name="ShipID" 
-                    valBinding="True"
-                    lblWidth="0" cntMargin="260,0,0,0" 
-                    Style="{DynamicResource genDocPacStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
@@ -134,32 +108,13 @@
                     cntTabOrder="2" valBinding="True" 
                     cntMargin="130,0,0,0" lblWidth="50" 
                     Style="{DynamicResource genDocIDStyle}"/>
-                <erp:ccCboDocLet Grid.Row="1" x:Name="DocLet" 
-                    cntTabOrder="6" valBinding="True"
-                    Key="Remito:" cntIsEnabled="False"
-                    cntMargin="-5,0,0,0" lblWidth="60"  
-                    Style="{DynamicResource genDocLetStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="DocPto" 
-                    cntTabOrder="7" valBinding="True"
-                    cntMargin="135,0,0,0"
-                    Style="{DynamicResource genDocPtoStyle}"/>
-                <cc:ccLblTextBox Grid.Row="1" x:Name="DocNum" 
-                    cntTabOrder="8" valBinding="True"
-                    cntMargin="180,0,0,0" cntKeyQuery="Remito"
-                    cntIsGridQuery="True"    
-                    Style="{DynamicResource genDocNumStyle}"/>                
-                <dro:ccCboStocks Grid.Row="2" x:Name="StockID" 
+                <dro:ccCboStocks Grid.Row="1" x:Name="StockID" 
                     Key="Stock:" cntTabOrder="1" lblWidth="45"
                     valBinding="true" valWidth="185" 
                     cntIsRequired="true"
-                    cntMargin="10,0,0,0" 
+                    cntMargin="10,0,0,0" cntIsReadOnly="True"
                     Style="{DynamicResource LbvComboBoxStyle}"/>
-                <dro:ccCboWarehouses Grid.Row="3" x:Name="WarehID" 
-                    Key="Deposito:" cntTabOrder="2" 
-                    valBinding="true" valWidth="185"  lblWidth="45"
-                    cntMargin="10,0,0,0" cntIsEnabled="False"
-                    Style="{DynamicResource LbvComboBoxStyle}"/>               
-                <cc:ccPopupExpander Grid.Row="4"
+                <cc:ccPopupExpander Grid.Row="2"
                     CntMain="AppERP.cnStdDocStd,AppERP"  
                     CntMain2="AppERP.cnStdDocSum,AppERP"     
                     CntChild="AppERP.cnStdDocDet,AppERP"         
@@ -168,7 +123,15 @@
                     HorizontalAlignment="Right" VerticalAlignment="Top"/>
             </Grid>            
         </Grid>
-        <Grid Grid.Row="1" Margin="10,5,10,5">
+        <Grid Row="1" Margin="10,0,10,0">
+            <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 
+                valBinding="True" 
+                Key="Obs:" lblWidth="50"
+                valWidth="1015" txtHeight="20" 
+                cntMargin="-20,0,0,0"           
+                Style="{DynamicResource genNoteStyle}"/>
+        </Grid>
+        <Grid Grid.Row="2" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>

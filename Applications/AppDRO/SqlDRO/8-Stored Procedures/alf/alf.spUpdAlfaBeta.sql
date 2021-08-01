@@ -1,4 +1,26 @@
-﻿Create Or Alter Procedure [alf].[uspAddProcTherapeuticClass]
+﻿Create Or Alter Procedure [alf].[uspGetProductPrice]
+(
+	@AlfaBetaID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PPriceDate,a.PPrice
+			From [alf].[UpdPrices] a
+			Where a.AlfaBetaID=@AlfaBetaID
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [alf].[uspAddProcTherapeuticClass]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
