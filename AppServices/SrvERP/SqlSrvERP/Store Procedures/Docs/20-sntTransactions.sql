@@ -67,6 +67,8 @@ Begin
 					and case when a.ErrMsg='' and w.rn>1 then 0 else 1 end=1
 					and y.transno is null
 					and z.SerialID is null
+					and case when a.DocTyp='IC' and a.DocTypID=23439 
+						and rtrim(a.UpdUser)='ROBERTO.CALERI' then 1 else 0 end=0
 
 			Insert Into [256DRO].[snt].[TransacAnn]
 				(Doc,DocID,SerialID,CreDate,CreUser,TransNum,AnnTransNum,ErrMsg)

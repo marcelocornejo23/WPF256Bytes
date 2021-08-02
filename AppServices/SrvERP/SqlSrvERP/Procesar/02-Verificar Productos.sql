@@ -1,5 +1,6 @@
 ﻿--PRODUCTOS QUE TIENEN EL MISMO TROQUEL QUE PRODUCTOS DE ALFABETA
---SE DEBEN AGREGAR     Insert Into [256SRV].[erp].[Products]	(ERPProductID,ProductID)
+--SE DEBEN AGREGAR     
+--Insert Into [256SRV].[erp].[Products] (ERPProductID,ProductID) Values (56899,100112) 
 Select ProductID=x.productid,ERPProductID=a.ProductID,b.Name,b.Detail,b.Active,b.BarCode,b.Gtin,
 	Troquel=case when b.Troquel=0 then '' else convert(char(7),b.Troquel) end,
 	Certificate=case when b.Certificate=0 then '' else convert(char(7),b.Certificate) end,
@@ -52,7 +53,8 @@ Select ProductID=x.productid,ERPProductID=a.ProductID,b.Name,b.Detail,b.Active,b
 	b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,
 	b.LCost,b.DateLCost,b.ACost,b.UpdUser,b.UpdDate,x.productid
 
---Insert Into [256SRV].[erp].[Products] (ERPProductID,ProductID) Values (99423,57797)
+--Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (58619,100105)
+--Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (58620,100113)
 
 
 Select a.ProductID,a.name,a.detail,a.troquel,a.barcode,a.gtin,b.productid,b.name,b.detail,b.troquel,b.barcode,b.gtin,d.name,e.name
@@ -65,13 +67,13 @@ Where a.ProductID<>b.ProductID and b.ProductID is not null
 and a.productid>60000 and c.ERPProductID is null
 order by a.name 
 
--- 304 ver troqueles cortos en rosfar, ver sntinf en products y gtin en blanco
+-- 330 ver troqueles cortos en rosfar, ver sntinf en products y gtin en blanco
 Select a.ProductID,a.Name,a.Detail,a.BarCode,a.Gtin,a.troquel,a.SNTInf,b.BarCode,b.Gtin,b.troquel,b.name,b.detail,b.InfAnmat 
 From [256DRO].[pro].[Products] a
 Left Outer Join [ERPRosfar].[Products].[Products] b On a.ProductID=b.ProductID
 Where a.gtin='' and b.gtin<>'' and a.barcode=''
 
---111
+--106
 Select a.ProductID,a.Name,a.Detail,a.BarCode,a.Gtin,a.troquel,a.SNTInf,b.BarCode,b.Gtin,b.troquel,b.name,b.detail,b.InfAnmat 
 From [256DRO].[pro].[Products] a
 Left Outer Join [ERPRosfar].[Products].[Products] b On a.ProductID=b.ProductID

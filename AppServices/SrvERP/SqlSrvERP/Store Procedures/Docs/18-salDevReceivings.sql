@@ -1,7 +1,4 @@
-﻿Use [256SRV]
-GO
-
-Create Or Alter Procedure [sal].[uspUpdFromErpDevReceivings]
+﻿Create Or Alter Procedure [sal].[uspUpdFromErpDevReceivings]
 (
 	@UserLog varchar(20)
 )
@@ -12,15 +9,9 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Set Identity_Insert [256DRO].[sal].[DevReceivings] On
-			Insert Into [256DRO].[sal].[DevReceivings]
-				(DocID,OrdID,StockID,DocDate,CustomerID,AgentID,
-					DOrdTypeID,EventTypeID,DocCauseID,
-					Note,CreUser,CreDate)
-				Select a.DocID,a.OrdID,a.StockID,a.UpdDate,
-					a.CustomerID,AgentID=isnull(y.LogAgentID,88888),
-					b.DOrdTypeID,[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
-					DocCauseID=a.CauseID,a.Note,a.UpdUser,
+			Insert Into [256DRO].[sal].[WorkOrdersDev]
+				(CustomerID,AgentID,CreUser,CreDate)
+				Select a.CustomerID,AgentID=isnull(y.LogAgentID,88888),a.UpdUser,
 					CreDate=case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end
 					From [ERPBosch].[Sales].[Devolutions] a
 					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
@@ -30,18 +21,39 @@ Begin
 						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
 						From [ERPBosch].[Products].[StockItems] a Where a.Doc='DV') as w 
 							On a.DocID=w.DocID
+					Group By a.CustomerID,isnull(y.LogAgentID,88888),a.UpdUser,
+						case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end
+			Set Identity_Insert [256DRO].[sal].[DevReceivings] On
+			Insert Into [256DRO].[sal].[DevReceivings]
+				(DocID,StockID,DocDate,EventTypeID,CreUser,CreDate,WorkID)
+				Select a.DocID,a.StockID,a.UpdDate,[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
+					a.UpdUser,CreDate=case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end,
+					x.WorkID
+					From [ERPBosch].[Sales].[Devolutions] a
+					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
+					Left Outer Join [256SRV].[sal].[vLogAgentDV] y On a.DocID=y.DocID
+					Left Outer Join [256DRO].[sal].[DevReceivings] z On a.DocID=z.DocID
+					Left Outer Join (Select a.DocID,a.UpdDate,row_number()
+						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
+						From [ERPBosch].[Products].[StockItems] a Where a.Doc='DV') as w 
+							On a.DocID=w.DocID
+					Left Outer Join [256DRO].[sal].[WorkOrdersDev] x On 
+						x.CustomerID=a.CustomerID and
+						x.AgentID=isnull(y.LogAgentID,88888) 
+						and	x.CreDate=case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end 
+						and x.CreUser=a.UpdUser
 					Where z.DocID Is Null and (w.rn=1 or w.rn is null)
 			Set Identity_Insert [256DRO].[sal].[DevReceivings] Off
 			Insert Into [256DRO].[sal].[DevReceivingsDetail]
-				(DocID,PackID,ProductID,BatchID,SerialID,SerialPD,QtyRdv,QtySnv,QtyDev)
-				Select a.DocID,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,a.ItemID,a.ItemID,QtyRdv=0,
-					QtySnv=case when b.Anmat=0 then 0 else a.QtySeg+a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli end,
-					QtyDev=case when b.Anmat=1 then 0 else a.QtySeg+a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli end
+				(DocID,OrdID,PackID,ProductID,BatchID,SerialID,Quantity,SNTInf,AlertMsg,Note)
+				Select a.DocID,x.OrdID,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,a.ItemID,Quantity=a.QtySeg+a.QtyMan+a.QtyVal+a.QtyPsc+a.QtyDev+a.QtyCli,
+					b.Anmat,'',''
 					From [ERPBosch].[Sales].[DevolutionDetails] a
 					Left Outer Join [ERPBosch].[Products].[ProdItems] b On a.ItemID=b.ItemID
 					Left Outer Join [256DRO].[sal].[DevReceivingsDetail] z On a.DocID=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+					Left Outer Join [ERPBosch].[Sales].[Devolutions] x On a.DocID=x.DocID
 					Where z.DocID is null
 			Update [256DRO].[sal].[DevReceivings]
 				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
