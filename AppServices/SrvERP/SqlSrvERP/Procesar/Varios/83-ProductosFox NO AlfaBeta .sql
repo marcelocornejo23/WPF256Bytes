@@ -1,4 +1,4 @@
-﻿--601
+﻿--652
 Select a.ProductID,a.Name,a.Detail,a.Troquel,a.Certificate,a.BarCode,a.Gtin,a.SNTInf,
 	a.HTypeID,TipoVenta=isnull(n.Name,''),
 	a.CTempID,Temperatura=isnull(b.Name,''),

@@ -1,4 +1,4 @@
-﻿-- 2553 CLIPPER-ALFABETA
+﻿-- 2711 CLIPPER-ALFABETA
 Select Fecha=convert(date,h.DocDate),h.Doc,h.DocPto,h.DocNum,
 	h.CustomerID,Remito=isnull(i.DocNum,0),
 	ClipProductID=a.ProductID,ClipDescription=a.ProdDesc,
@@ -43,7 +43,7 @@ Group By a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,
 Order By a.ProdDesc
 
 
--- 385 CLIPPER NO RELACIONADOS CON ALFABETA
+-- 496 CLIPPER NO RELACIONADOS CON ALFABETA
 Select Fecha=convert(date,h.DocDate),h.Doc,h.DocPto,h.DocNum,
 	h.CustomerID,Remito=isnull(i.DocNum,0),
 	ClipProductID=a.ProductID,ClipDescription=a.ProdDesc,

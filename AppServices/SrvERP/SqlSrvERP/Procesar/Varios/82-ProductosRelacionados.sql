@@ -1,4 +1,4 @@
-﻿--Productos Relacionados 109
+﻿--Productos Relacionados 104
 Select Ingreso=isnull(u.DocID,0),
 	Remito=isnull(v.DocNum,0),
 	Factura=isnull(r.DocNum,0),
