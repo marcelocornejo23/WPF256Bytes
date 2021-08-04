@@ -77,6 +77,8 @@ CREATE TABLE [pro].[Products](
 	[TasaIva] [smallmoney] NOT NULL DEFAULT (0),
 	[TasaImpInt] [smallmoney] NOT NULL DEFAULT (0),
 	[ExpMinMonth] [tinyint] NOT NULL DEFAULT (3),
+	[ProdCliID] [int] NOT NULL DEFAULT (0),
+	[ProdFoxID] [int] NOT NULL DEFAULT (0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

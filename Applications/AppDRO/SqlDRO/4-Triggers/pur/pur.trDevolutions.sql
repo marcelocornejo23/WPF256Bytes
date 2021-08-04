@@ -63,8 +63,8 @@ Begin
 				Left Outer Join [pro].[ProdSerials] b On i.PackID=b.PackID
 				Where i.PackID<>0
 		Insert Into [pur].[DevOrdersCancel] 
-			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,StockID,Quantity)
-			Select i.OrdID,'DC',i.DocID,i.ProductID,i.BatchID,i.SerialID,a.StockID,i.Quantity
+			(OrdID,Doc,DocID,ProductID,BatchID,SerialID,Quantity)
+			Select i.OrdID,'DC',i.DocID,i.ProductID,i.BatchID,i.SerialID,i.Quantity
 				From Inserted i
 				Left Outer Join [pur].[Devolutions] a On i.DocID=a.DocID
 	End Try

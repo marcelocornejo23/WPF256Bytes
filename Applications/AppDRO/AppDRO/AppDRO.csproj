@@ -33,7 +33,7 @@
     <InstallUrl>\\VSBOSCH02\Applications%24\AppDRO\</InstallUrl>
     <ProductName>ERP Drogueria</ProductName>
     <PublisherName>256Bytes</PublisherName>
-    <ApplicationRevision>420</ApplicationRevision>
+    <ApplicationRevision>421</ApplicationRevision>
     <ApplicationVersion>1.1.1.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <CreateDesktopShortcut>true</CreateDesktopShortcut>
@@ -475,6 +475,18 @@
     </Compile>
     <Compile Include="Views\Productos\Crud\cnCrudProductGroups.xaml.cs">
       <DependentUpon>cnCrudProductGroups.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Productos\Crud\cnCrudProductsTab3.xaml.cs">
+      <DependentUpon>cnCrudProductsTab3.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Productos\Crud\cnCrudProductsTab2.xaml.cs">
+      <DependentUpon>cnCrudProductsTab2.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Productos\Crud\cnCrudProductsTab1.xaml.cs">
+      <DependentUpon>cnCrudProductsTab1.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Productos\Crud\cnCrudProductsTab0.xaml.cs">
+      <DependentUpon>cnCrudProductsTab0.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Productos\Crud\cnProductStock.xaml.cs">
       <DependentUpon>cnProductStock.xaml</DependentUpon>
@@ -1130,6 +1142,22 @@
     <Page Include="Views\Productos\Crud\cnCrudProductGroups.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnCrudProductsTab3.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnCrudProductsTab2.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnCrudProductsTab1.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnCrudProductsTab0.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Productos\Crud\cnProductStock.xaml">
       <Generator>MSBuild:Compile</Generator>

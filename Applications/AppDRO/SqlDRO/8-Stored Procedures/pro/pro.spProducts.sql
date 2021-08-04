@@ -96,7 +96,8 @@ Begin
 					AverageCost,EspecialCost,EspecialCostDate,Discontinued,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
-					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,CreUser)
+					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
+					ProdCliID,ProdFoxID,CreUser)
 				Select Name,Detail,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
@@ -107,7 +108,8 @@ Begin
 					AverageCost,EspecialCost,EspecialCostDate,Discontinued,
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
-					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,@UserLog
+					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
+					ProdCliID,ProdFoxID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -122,7 +124,7 @@ Begin
 						LastCost money,LastCostDate date,PTypeID int,
 						AverageCost money,EspecialCost money,EspecialCostDate date,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,
-						Imported bit,ExpMinMonth int,
+						Imported bit,ExpMinMonth int,ProdCliID int,ProdFoxID int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
@@ -180,6 +182,7 @@ Begin
 					SizeWeight=x.SizeWeight,SizeWidth=x.SizeWidth,
 					PriceUnit=x.PriceUnit,ExpMinMonth=x.ExpMinMonth,
 					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,
+					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
 				    OpenXml (@iDoc,@XmlPath,2) 
@@ -192,7 +195,7 @@ Begin
 						CTempNote varchar(50),Units int,UnitFrac int,UnitItem int,
 						UnitPack int,DisposicionID int,SNTInf bit,IvaTasaID int,
 						PriceList bit,PPrice money,PPriceDate date,
-						UPrice money,UPriceDate date,
+						UPrice money,UPriceDate date,ProdCliID int,ProdFoxID int,
 						LastCost money,LastCostDate date,ExpMinMonth int,
 						EspecialCost money,EspecialCostDate date,HTypeID int,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
@@ -348,7 +351,7 @@ Begin
 			AverageCost,EspecialCost,EspecialCostDate,Discontinued,TempLack,Labelled,Serialized,
 			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
 			laboratoryname,drugname,dosagename,dosageunit,munitname,priceunit,
-			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,
+			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,ProdCliID,ProdFoxID,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

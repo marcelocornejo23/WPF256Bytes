@@ -25,15 +25,17 @@ namespace AppDRO
         {
             EdlDRO.cmCrudProduct def = new EdlDRO.cmCrudProduct();
             Edl256.InpcHelper.ResetProperties(def);
-            def.Active = true;
-            _oNewContext = def;
+            _oDefContext = def;
+            EdlDRO.cmCrudProduct ndf = new EdlDRO.cmCrudProduct();
+            Edl256.InpcHelper.ResetProperties(ndf);
+            ndf.Active = true;
+            ndf.UnitItem = 1;
+            ndf.ExpMinMonth = 12;
+            _oNewContext = ndf;
             _oEntContext = new EdlDRO.cmCrudProduct();
             _oBrl = new BrlDRO.brCrudProducts();
             InitializeComponent();
             objDat = (EdlDRO.cmCrudProduct)_oEntContext;
-            dtgProductStock.ItemsSource = objDat.Stock;
-            dtgProductCosts.ItemsSource = objDat.Costs;
-            dtgProductPrice.ItemsSource = objDat.Price;
             Loaded += OnLoaded;
         }
 
@@ -55,7 +57,13 @@ namespace AppDRO
         #region TabFocus
         public override void TabFocus()
         {
-            btnSearch.IsEnabled = objDat.AlfaBetaID != 0 ? true : false;
+            foreach (Wpf256.CustomControls.ccButton btn in Wpf256.ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccButton>(this))
+            {
+                if (btn.Name == "btnUpdPrice")
+                { 
+                    btn.IsEnabled = objDat.AlfaBetaID != 0 ? true : false;
+                }
+            }
             if (FormAction != Wpf256.Forms.Action.Search)
                 ItemDetailShow();
         }
@@ -97,47 +105,6 @@ namespace AppDRO
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }
-        }
-        #endregion
-
-        #region btnSearch
-        private void btnSearch_Click(object sender, RoutedEventArgs e)
-        {
-            if (objDat.AlfaBetaID != 0)
-            {
-                BrlDRO.brCrudProducts oBrl = new BrlDRO.brCrudProducts();
-                try
-                {
-                    oBrl.GetProductPrice(objDat.Price, objDat.AlfaBetaID, Wpf256.bcApplication._UserLog);
-                }
-                catch (Exception exCmd)
-                {
-                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
-                }
-            }
-        }
-        #endregion
-
-        #region dtgProductStock_MouseDoubleClick
-        private void dtgProductStock_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) && !(dep is DataGridRow))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep != null && dep is DataGridRow)
-            {
-                DataGridRow row = dep as DataGridRow;
-
-            }
-        }
-        #endregion
-
-        #region dtgProductStock_SelectionChanged
-        private void dtgProductStock_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            objDat.StockIndex = dtgProductStock.SelectedIndex;
         }
         #endregion
         public override void Debug()

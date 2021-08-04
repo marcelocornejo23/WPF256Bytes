@@ -413,15 +413,6 @@ namespace EdlDRO.Ventas
             RaisePropertyChanged("SumQtyOrd");
             RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyFal");
-            DetSav.Clear();
-            foreach (dgDevOrderDetail item in PGroup.Where(x => x.QtyOrd > 0))
-            {
-                int Series = Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID).Sum(x => x.QtyOrd);
-                if (Series == 0)
-                    DetSav.Add(item);
-                else
-                    DetSav.AddRange(Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID & x.QtyOrd > 0));
-            }
         }
         #endregion
 

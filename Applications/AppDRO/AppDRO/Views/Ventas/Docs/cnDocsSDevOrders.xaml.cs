@@ -122,7 +122,6 @@ namespace AppDRO
             int SerialID = 0;
             if (objDoc.PGroup.Count > 0)
                 SerialID = objDoc.PGroup[0].SerialID;
-            //SerialID = 100010445; //100617782;
             if ((String.IsNullOrEmpty(objDoc.DevLet) || objDoc.DevPto == 0 || objDoc.DevNum == 0) & SerialID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE INGRESAR EL COMPROBANTE O UNA DE LAS SERIES DESPACHADAS");
@@ -181,6 +180,15 @@ namespace AppDRO
                 }
                 else
                 {
+                    objDoc.DetSav.Clear();
+                    foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup.Where(x => x.QtyOrd > 0))
+                    {
+                        int Series = objDoc.Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID).Sum(x => x.QtyOrd);
+                        if (Series == 0)
+                            objDoc.DetSav.Add(item);
+                        else
+                            objDoc.DetSav.AddRange(objDoc.Detail.Where(x => x.ProductID == item.ProductID & x.BatchID == item.BatchID & x.QtyOrd > 0));
+                    }
                     string Msg = "";
                     foreach (EdlDRO.Ventas.dgDevOrderDetail item in objDoc.PGroup.Where(x => x.NotExpand == false & x.QtyOrd > 0))
                     {

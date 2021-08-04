@@ -292,7 +292,7 @@ namespace AppDRO
             {
                 obj.QtyFocus = true;
                 obj.QtyIng = CheckQty(obj.ProductID, obj.BatchID, obj.Quantity);
-                if (obj.QtyIng == 0 & objReg.ProdSerOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID).Sum(x => x.QtyOrd) == 0)
+                if (obj.QtyIng == 0 & objReg.ProdSerOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID).Sum(x => x.QtyOrd) < objReg.ProductOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID).Sum(x => x.QtyOrd))
                 {
                     foreach (EdlDRO.Ventas.dgProdOrdDev item in objReg.ProductOrders.Where(x => x.ProductID == obj.ProductID & x.BatchID == obj.BatchID))
                     {

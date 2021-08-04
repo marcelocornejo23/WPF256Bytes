@@ -364,104 +364,108 @@ namespace Wpf256.CustomControls
             string name = this.Name;
             Thickness margin = this.Margin;
             Grid grd = this.Template.FindName("grd", this) as Grid;
-            if (cntVerticalOrientation)
+            try
             {
-                double KeyWidth = 0;
-                ColumnDefinition col = this.Template.FindName("col1", this) as ColumnDefinition;
-                if (col != null)
+                if (cntVerticalOrientation)
                 {
-                    if ((lblWidth > 5 || lblWidth == 0) & lblBackground == Brushes.Transparent)
-                        col.Width = new GridLength(lblWidth + cntLeftMargin, GridUnitType.Star);
-                    else
-                        col.Width = new GridLength(lblWidth, GridUnitType.Star);
+                    double KeyWidth = 0;
+                    ColumnDefinition col = this.Template.FindName("col1", this) as ColumnDefinition;
+                    if (col != null)
+                    {
+                        if ((lblWidth > 5 || lblWidth == 0) & lblBackground == Brushes.Transparent)
+                            col.Width = new GridLength(lblWidth + cntLeftMargin, GridUnitType.Star);
+                        else
+                            col.Width = new GridLength(lblWidth, GridUnitType.Star);
+                    }
+                    col = this.Template.FindName("col2", this) as ColumnDefinition;
+                    if (col != null)
+                        col.Width = new GridLength(valWidth, GridUnitType.Star);
+                    bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
+                    if (lbl != null)
+                    {
+                        KeyWidth = lblWidth;
+                        lbl.Height = cntHeight;
+                        lbl.Width = lblWidth;
+                        if (lblTextAlignment == TextAlignment.Justify)
+                            lbl.TextAlignment = TextAlignment.Right;
+                        else
+                            lbl.TextAlignment = lblTextAlignment;
+                        lbl.FontWeight = lblFontWeight;
+                        lbl.FontSize = lblFontSize;
+                        lbl.FontStyle = lblFontStyle;
+                        if (this.Name != "LblTabHeader")
+                            lbl.Foreground = lblForeground;
+                        lbl.Background = lblBackground;
+                        lbl.IsEnabled = cntIsEnabled;
+                        lbl.OriginalWidth = lbl.Width;
+                        lbl.OriginalFont = lbl.FontSize;
+                        if (cntLeftMargin == 0)
+                            lbl.Margin = new Thickness(0, 0, 0, 0);
+                        // soluciona el error que sucede cuando la longitud
+                        lbl.TextWrapping = TextWrapping.Wrap;
+                        // del texto es mayor que width
+                    }
+                    if (grd != null)
+                    {
+                        grd.Height = cntHeight + txtHeight - _valHeight + cntBottomMargin;
+                        if (KeyWidth == 1)
+                            grd.Width = 1 + valWidth;
+                        else
+                            grd.Width = KeyWidth == 0 ? cntLeftMargin + valWidth : (lblBackground == Brushes.Transparent ? cntLeftMargin : 0) + KeyWidth + valWidth;
+                        grd.HorizontalAlignment = HorizontalAlignment.Left;
+                        if (cntMargin == new Thickness(-1, -1, -1, -1))
+                            this.Margin = new Thickness(KeyWidth == 0 ? 0 : 105 - KeyWidth - 5, 0, 10, 0);
+                        else
+                            this.Margin = cntMargin;
+                        OriginalHeight = grd.Height;
+                        OriginalWidth = grd.Width;
+                        OriginalLeft = this.Margin.Left;
+                    }
                 }
-                col = this.Template.FindName("col2", this) as ColumnDefinition;
-                if (col != null)
-                    col.Width = new GridLength(valWidth, GridUnitType.Star);
-                bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
-                if (lbl != null)
+                else
                 {
-                    KeyWidth = lblWidth;
-                    lbl.Height = cntHeight;
-                    lbl.Width = lblWidth;
-                    if (lblTextAlignment == TextAlignment.Justify)
-                        lbl.TextAlignment = TextAlignment.Right;
-                    else
-                        lbl.TextAlignment = lblTextAlignment;
-                    lbl.FontWeight = lblFontWeight;
-                    lbl.FontSize = lblFontSize;
-                    lbl.FontStyle = lblFontStyle;
-                    if (this.Name != "LblTabHeader")
+                    if (grd != null)
+                    {
+                        grd.Height = _cntHorizontalHeight + txtHeight - _valHeight + cntBottomMargin;
+                        grd.Width = valWidth;
+                        grd.HorizontalAlignment = HorizontalAlignment.Left;
+                        grd.VerticalAlignment = VerticalAlignment.Top;
+                        if (cntMargin == new Thickness(-1, -1, -1, -1))
+                            this.Margin = new Thickness(105, 0, 10, 0);
+                        else
+                            this.Margin = cntMargin;
+                        OriginalHeight = grd.Height;
+                        OriginalWidth = grd.Width;
+                        OriginalLeft = this.Margin.Left;
+                    }
+                    RowDefinition row = this.Template.FindName("row1", this) as RowDefinition;
+                    if (row != null)
+                        row.Height = new GridLength(_lblHorizontalHeight, GridUnitType.Star);
+                    row = this.Template.FindName("row2", this) as RowDefinition;
+                    if (row != null)
+                        row.Height = new GridLength(txtHeight, GridUnitType.Star);
+                    bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
+                    if (lbl != null)
+                    {
+                        lbl.Height = _lblHorizontalHeight;
+                        lbl.Width = valWidth;
+                        if (lblTextAlignment == TextAlignment.Justify)
+                            lbl.TextAlignment = TextAlignment.Left;
+                        else
+                            lbl.TextAlignment = lblTextAlignment;
+                        lbl.FontSize = lblFontSize;
+                        lbl.FontStyle = lblFontStyle;
                         lbl.Foreground = lblForeground;
-                    lbl.Background = lblBackground;
-                    lbl.IsEnabled = cntIsEnabled;
-                    lbl.OriginalWidth = lbl.Width;
-                    lbl.OriginalFont = lbl.FontSize;
-                    if (cntLeftMargin == 0)
-                        lbl.Margin = new Thickness(0, 0, 0, 0);
-                    // soluciona el error que sucede cuando la longitud
-                    lbl.TextWrapping = TextWrapping.Wrap;
-                    // del texto es mayor que width
-                }
-                if (grd != null)
-                {
-                    grd.Height = cntHeight + txtHeight - _valHeight + cntBottomMargin;
-                    if (KeyWidth == 1)
-                        grd.Width = 1 + valWidth;
-                    else
-                        grd.Width = KeyWidth == 0 ? cntLeftMargin + valWidth : (lblBackground == Brushes.Transparent ? cntLeftMargin : 0) + KeyWidth + valWidth;
-                    grd.HorizontalAlignment = HorizontalAlignment.Left;
-                    if (cntMargin == new Thickness(-1, -1, -1, -1))
-                        this.Margin = new Thickness(KeyWidth == 0 ? 0 : 105 - KeyWidth - 5, 0, 10, 0);
-                    else
-                        this.Margin = cntMargin;
-                    OriginalHeight = grd.Height;
-                    OriginalWidth = grd.Width;
-                    OriginalLeft = this.Margin.Left;
+                        lbl.Background = lblBackground;
+                        lbl.OriginalWidth = lbl.Width;
+                        lbl.OriginalFont = lbl.FontSize;
+                        // soluciona el error que sucede cuando la longitud
+                        lbl.TextWrapping = TextWrapping.Wrap;
+                        // del texto es mayor que width
+                    }
                 }
             }
-            else
-            {
-                if (grd != null)
-                {
-                    grd.Height = _cntHorizontalHeight + txtHeight - _valHeight + cntBottomMargin;
-                    grd.Width = valWidth;
-                    grd.HorizontalAlignment = HorizontalAlignment.Left;
-                    grd.VerticalAlignment = VerticalAlignment.Top;
-                    if (cntMargin == new Thickness(-1, -1, -1, -1))
-                        this.Margin = new Thickness(105, 0, 10, 0);
-                    else
-                        this.Margin = cntMargin;
-                    OriginalHeight = grd.Height;
-                    OriginalWidth = grd.Width;
-                    OriginalLeft = this.Margin.Left;
-                }
-                RowDefinition row = this.Template.FindName("row1", this) as RowDefinition;
-                if (row != null)
-                    row.Height = new GridLength(_lblHorizontalHeight, GridUnitType.Star);
-                row = this.Template.FindName("row2", this) as RowDefinition;
-                if (row != null)
-                    row.Height = new GridLength(txtHeight, GridUnitType.Star);
-                bcTextBlock lbl = this.Template.FindName("lbl", this) as bcTextBlock;
-                if (lbl != null)
-                {
-                    lbl.Height = _lblHorizontalHeight;
-                    lbl.Width = valWidth;
-                    if (lblTextAlignment == TextAlignment.Justify)
-                        lbl.TextAlignment = TextAlignment.Left;
-                    else
-                        lbl.TextAlignment = lblTextAlignment;
-                    lbl.FontSize = lblFontSize;
-                    lbl.FontStyle = lblFontStyle;
-                    lbl.Foreground = lblForeground;
-                    lbl.Background = lblBackground;
-                    lbl.OriginalWidth = lbl.Width;
-                    lbl.OriginalFont = lbl.FontSize;
-                    // soluciona el error que sucede cuando la longitud
-                    lbl.TextWrapping = TextWrapping.Wrap;
-                    // del texto es mayor que width
-                }
-            }
+            catch { }
         }
         #endregion
 

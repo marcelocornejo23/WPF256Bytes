@@ -925,6 +925,7 @@ namespace Edl256
                             break;
                     }
                 }
+                if(item.Name == "Active") item.SetValue(obj, true);
             }
         }
         #endregion

@@ -239,6 +239,8 @@ namespace EdlDRO
         private decimal _tasaiva;
         private decimal _tasaimpint;
         private int _expminmonth;
+        private int _prodcliid;
+        private int _prodfoxid;
         #endregion
 
         #region Properties
@@ -333,6 +335,7 @@ namespace EdlDRO
             get { return _drugname; }
             set { _drugname = value; RaisePropertyChanged("DrugName"); }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int AlfaBetaID
         {
             get { return _alfabetaid; }
@@ -361,16 +364,22 @@ namespace EdlDRO
                 return retval;
             }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string Troquel
         {
             get { return _troquel; }
             set { _troquel = value; RaisePropertyChanged("Troquel"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string BarCode
         {
             get { return _barcode; }
             set { _barcode = value; RaisePropertyChanged("BarCode"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string Gtin
         {
             get { return _gtin; }
@@ -386,6 +395,8 @@ namespace EdlDRO
             get { return _ptypeid; }
             set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int HTypeID
         {
             get { return _htypeid; }
@@ -491,6 +502,8 @@ namespace EdlDRO
             get { return _utypename; }
             set { _utypename = value; RaisePropertyChanged("UTypeName"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int ZTypeID
         {
             get { return _ztypeid; }
@@ -526,6 +539,8 @@ namespace EdlDRO
             get { return _ivatasaid; }
             set { _ivatasaid = value; RaisePropertyChanged("IvaTasaID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int Units
         {
             get { return _units; }
@@ -550,31 +565,43 @@ namespace EdlDRO
             get { return _unititem; }
             set { _unititem = value; RaisePropertyChanged("UnitItem"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? SNTInf
         {
             get { return _sntinf; }
             set { _sntinf = value; RaisePropertyChanged("SNTInf"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int DisposicionID
         {
             get { return _disposicionid; }
             set { _disposicionid = value; RaisePropertyChanged("DisposicionID"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? Discontinued
         {
             get { return _discontinued; }
             set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? TempLack
         {
             get { return _templack; }
             set { _templack = value; RaisePropertyChanged("TempLack"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? Serialized
         {
             get { return _serialized; }
             set { _serialized = value; RaisePropertyChanged("Serialized"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? Labelled
         {
             get { return _labelled; }
@@ -590,87 +617,114 @@ namespace EdlDRO
             get { return _fragile; }
             set { _fragile = value; RaisePropertyChanged("Fragile"); }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? PriceList
         {
             get { return _pricelist; }
             set { _pricelist = value; RaisePropertyChanged("PriceList"); }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal PPrice
         {
             get { return _pprice; }
             set { _pprice = value; RaisePropertyChanged("PPrice"); }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime PPriceDate
         {
             get { return _ppricedate; }
             set { _ppricedate = value; RaisePropertyChanged("PPriceDate"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal UPrice
         {
             get { return _uprice; }
             set { _uprice = value; RaisePropertyChanged("UPrice"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime UPriceDate
         {
             get { return _upricedate; }
             set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal LastCost
         {
             get { return _lastcost; }
             set { _lastcost = value; RaisePropertyChanged("LastCost"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime LastCostDate
         {
             get { return _lastcostdate; }
             set { _lastcostdate = value; RaisePropertyChanged("LastCostDate"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal AverageCost
         {
             get { return _averagecost; }
             set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal EspecialCost
         {
             get { return _especialcost; }
             set { _especialcost = value; RaisePropertyChanged("EspecialCost"); }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime EspecialCostDate
         {
             get { return _especialcostdate; }
             set { _especialcostdate = value; RaisePropertyChanged("EspecialCostDate"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int SizeHeight
         {
             get { return _sizeheight; }
             set { _sizeheight = value; RaisePropertyChanged("SizeHeight"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int SizeLength
         {
             get { return _sizelength; }
             set { _sizelength = value; RaisePropertyChanged("SizeLength"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int SizeWeight
         {
             get { return _sizeweight; }
             set { _sizeweight = value; RaisePropertyChanged("SizeWeight"); }
         }
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public int SizeWidth
         {
             get { return _sizewidth; }
             set { _sizewidth = value; RaisePropertyChanged("SizeWidth"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public string AlfUser
         {
             get { return _alfuser; }
             set { _alfuser = value; RaisePropertyChanged("AlfUser"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime AlfDate
         {
             get { return _alfdate; }
             set { _alfdate = value; RaisePropertyChanged("AlfDate"); }
         }
-
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? PriceUnit
         {
             get { return _priceunit; }
@@ -690,6 +744,19 @@ namespace EdlDRO
         {
             get { return _expminmonth; }
             set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int ProdCliID
+        {
+            get { return _prodcliid; }
+            set { _prodcliid = value; RaisePropertyChanged("ProdCliID"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int ProdFoxID
+        {
+            get { return _prodfoxid; }
+            set { _prodfoxid = value; RaisePropertyChanged("ProdFoxID"); }
         }
         #endregion
     }
