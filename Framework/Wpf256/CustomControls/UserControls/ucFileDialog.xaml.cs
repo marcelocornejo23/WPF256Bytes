@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -22,16 +23,18 @@ namespace Wpf256.CustomControls
             new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
         public static DependencyProperty DescriptionProperty = DependencyProperty.Register("Description", typeof(string),
             typeof(ucFileDialog), new PropertyMetadata(null));
-
         public string Text { get { return GetValue(TextProperty) as string; } set { SetValue(TextProperty, value); } }
-
         public string Description { get { return GetValue(DescriptionProperty) as string; } set { SetValue(DescriptionProperty, value); } }
+        public byte[] dataBinary;
 
         public ucFileDialog()
         {
             InitializeComponent();
+            txt.Drop += txt_Drop;
+            txt.PreviewDragOver += txt_PreviewDragOver;
         }
 
+        #region BrowseFolder
         private void BrowseFolder(object sender, RoutedEventArgs e)
         {
             using (OpenFileDialog dlg = new OpenFileDialog())
@@ -56,5 +59,36 @@ namespace Wpf256.CustomControls
                 }
             }
         }
+        #endregion
+
+        #region Drag and Drop
+        private void txt_PreviewDragOver(object sender, System.Windows.DragEventArgs e)
+        {
+            e.Handled = true;
+        }
+
+        private void txt_Drop(object sender, System.Windows.DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(System.Windows.DataFormats.FileDrop))
+            {
+                // Se pueden obtener mas de un archivo
+                string[] files = (string[])e.Data.GetData(System.Windows.DataFormats.FileDrop);
+                // var file = files[0];
+                Text = files[0];
+            }
+            else
+            {
+                if (e.Data.GetDataPresent("FileGroupDescriptorW")) // Outlook
+                {
+                    // Se pueden obtener mas de un archivo
+                    var oOutLookObj = new Wpf256.Helpers.OutlookDataObject(e.Data);
+                    string[] files = (string[])oOutLookObj.GetData("FileGroupDescriptorW");
+                    Text = files[0];
+                    MemoryStream[] ms = (MemoryStream[])oOutLookObj.GetData("FileContents");
+                    dataBinary = ms[0].ToArray();
+                }
+            }
+        }
+        #endregion
     }
 }

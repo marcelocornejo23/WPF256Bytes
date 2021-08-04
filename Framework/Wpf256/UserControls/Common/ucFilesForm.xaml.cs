@@ -106,10 +106,13 @@ namespace Wpf256
                     }
                     else
                     {
+                        if (ucFile.dataBinary != null)
+                            filePath = ucFile.Text;
+                        else
+                            ucFile.dataBinary = File.ReadAllBytes(filePath);
                         string name = System.IO.Path.GetFileNameWithoutExtension(filePath);
                         string fileName = System.IO.Path.GetFileName(filePath);
                         string extension = System.IO.Path.GetExtension(filePath).Replace(".", "").ToLower();
-                        byte[] dataBinary = File.ReadAllBytes(filePath);
                         string fileTypeName = FileTypeID.oEntity.Name;
                         oAttachmentFile.Files.Add(new Edl256.dgFile()
                         {
@@ -123,10 +126,11 @@ namespace Wpf256
                             Name = name,
                             Extension = extension,
                             FileName = fileName,
-                            DataBinary = dataBinary,
+                            DataBinary = ucFile.dataBinary,
                             NotDeleteAfterSave = oAttachmentFile.NotDeleteAfterSave
                         });
                         ucFile.Text = "Archivo";
+                        ucFile.dataBinary = null;
                     }
                 }
             }

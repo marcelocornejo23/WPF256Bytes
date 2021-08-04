@@ -25,6 +25,8 @@ namespace App256
             Emisor = new CAE.enEmisor();
             InitializeComponent();
             Loaded += OnLoaded;
+            RtbInputFile.Drop += RtbInputFile_Drop;
+            RtbInputFile.PreviewDragOver += RtbInputFile_PreviewDragOver;
         }
 
         #region Loaded
@@ -115,5 +117,28 @@ namespace App256
             }
         }
         #endregion
+
+        private void RtbInputFile_PreviewDragOver(object sender, DragEventArgs e)
+        {
+            e.Handled = true;
+        }
+
+        private void RtbInputFile_Drop(object sender, DragEventArgs e)
+        {
+            if (e.Data.GetDataPresent(DataFormats.FileDrop))
+            {
+                // Note that you can have more than one file.
+                string[] files = (string[])e.Data.GetData(DataFormats.FileDrop);
+                var file = files[0];
+                //HandleFile(file);
+            }
+            if (e.Data.GetDataPresent("FileGroupDescriptorW")) // Outlook
+            {
+                var oOutLookObj = new Wpf256.Helpers.OutlookDataObject(e.Data);
+                string[] StrFiles = (string[])oOutLookObj.GetData("FileGroupDescriptorW");
+                MemoryStream[] contentStream = (MemoryStream[])oOutLookObj.GetData("FileContents");
+                // Do intended work...
+            }
+        }
     }
 }

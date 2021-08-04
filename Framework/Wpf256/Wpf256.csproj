@@ -155,6 +155,7 @@
     <Compile Include="Helpers\EmailHelper.cs" />
     <Compile Include="Helpers\FilesHelper.cs" />
     <Compile Include="Helpers\KeyBindingsHelper.cs" />
+    <Compile Include="Helpers\OutlookDataObject.cs" />
     <Compile Include="Helpers\ReportHelper.cs" />
     <Compile Include="Helpers\ScreenHelper..cs" />
     <Compile Include="Helpers\ZPLHelper.cs" />

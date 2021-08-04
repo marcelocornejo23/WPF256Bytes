@@ -151,6 +151,7 @@ namespace Wpf256
                     //    ScreenHeight = scrheight;
                 }
             }
+            AddScreenResolutions(ScreenWidth, ScreenHeight, 2560, 1080);
             AddScreenResolutions(ScreenWidth, ScreenHeight, 1920, 1080);
             AddScreenResolutions(ScreenWidth, ScreenHeight, 1768, 992);
             AddScreenResolutions(ScreenWidth, ScreenHeight, 1680, 1200);
@@ -183,8 +184,8 @@ namespace Wpf256
                 WinHeight = WindowHeight,
                 WinWidth = WindowWidth,
             });
-            if (ScreenWidth < WindowWidth || ScreenHeight < WindowHeight)
-                return;
+            //if (ScreenWidth < WindowWidth || ScreenHeight < WindowHeight)
+            //    return;
             bcApplication.ScreenResolutions.Add(new Edl256.edScreenResolution
             {
                 Name = WindowResolution,

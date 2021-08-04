@@ -29,6 +29,10 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
+        <TextBox AllowDrop="True" x:Name="RtbInputFile"      
+            HorizontalAlignment="Stretch"  Grid.Row="1" 
+            HorizontalScrollBarVisibility="Visible"  
+            VerticalScrollBarVisibility="Visible" />
         <cc:ccLblTextBox Grid.Row="3" x:Name="DocLet" 
             Key="Comprobante:" valWidth="20" valBinding="True"
             txtTextAlignment="Center" txtMaxLength="1"

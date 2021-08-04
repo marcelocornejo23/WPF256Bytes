@@ -96,8 +96,11 @@ namespace Wpf256
                         grid.ScrollIntoView(row, grid.Columns[column]);
                         presenter = GetVisualChild<DataGridCellsPresenter>(row);
                     }
-                    DataGridCell cell = (DataGridCell)presenter.ItemContainerGenerator.ContainerFromIndex(column);
-                    return cell;
+                    if (presenter != null)
+                    {
+                        DataGridCell cell = (DataGridCell)presenter.ItemContainerGenerator.ContainerFromIndex(column);
+                        return cell;
+                    }
                 }
             }
             catch (Exception exCmd)
