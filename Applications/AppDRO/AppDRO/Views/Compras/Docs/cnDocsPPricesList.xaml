@@ -78,7 +78,6 @@
                     Key=" + "  lblWidth="20" valWidth="40"  
                     valBinding="True" cntMargin="260,0,0,0"     
                     Style="{DynamicResource wpfDisc2DecStyle}"/>                
-
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
@@ -458,7 +457,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <dro:ucDocViewsPPrice x:Name="DocViewL" Grid.Row="1"
-                        Margin="0,5,0,0" cntViewDef="0"/>
+                        Margin="0,5,0,0" cntViewDef="stkViewL"/>
                     <cc:ccLblTextBox Grid.Row="1" x:Name="DocID" 
                         Key="Número:" cntIsGridQuery="true"
                         cntTabOrder="1" valBinding="True" 
@@ -638,7 +637,7 @@
                         </DataGrid.Columns>
                     </cc:ceDataGrid>                    
                     <dro:ucDocViewsPPrice x:Name="DocViewP" Grid.Row="1"
-                        Margin="0,5,0,0" cntViewDef="1"/>
+                        Margin="0,5,0,0" cntViewDef="stkViewP"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotPre" 
                         valWidth="40" cntMargin="1383,0,0,0" valBinding="True"
                         txtStringFormatDisabled="0;;#"               

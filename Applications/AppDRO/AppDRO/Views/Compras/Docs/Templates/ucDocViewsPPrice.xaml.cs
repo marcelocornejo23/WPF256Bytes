@@ -17,36 +17,27 @@ namespace AppDRO
 {
     public partial class ucDocViewsPPrice : Wpf256.ucDocViewsBase
     {
-        #region Properties
-        public static DependencyProperty cntViewDefProperty =
-            DependencyProperty.Register("cntViewDef", typeof(int), typeof(ucDocViewsPPrice), new UIPropertyMetadata(0));
-        public int cntViewDef
-        {
-            get { return (int)base.GetValue(cntViewDefProperty); }
-            set { SetValue(cntViewDefProperty, value); }
-        }
-        #endregion
         public ucDocViewsPPrice()
         {
             InitializeComponent();
         }
 
         #region SetView
-        public void SetView(Wpf256.Forms.Action Action)
+        public override void SetView(Wpf256.Forms.Action Action)
         {
             Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
                 StackPanel sp = (StackPanel)ucParent.FindName("stkViewL");
-                if (sp != null) sp.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef == 0 ? Visibility.Visible : Visibility.Collapsed;
+                if (sp != null) sp.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef == "stkViewL" ? Visibility.Visible : Visibility.Collapsed;
                 sp = (StackPanel)ucParent.FindName("stkViewP");
-                if (sp != null) sp.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef != 1 ? Visibility.Collapsed : Visibility.Visible;
+                if (sp != null) sp.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef != "stkViewP" ? Visibility.Collapsed : Visibility.Visible;
 
 
                 DataGrid dg = (DataGrid)ucParent.FindName("dtgViewL");
-                if (dg != null) dg.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef == 0 ? Visibility.Visible : Visibility.Collapsed;
+                if (dg != null) dg.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef == "stkViewL" ? Visibility.Visible : Visibility.Collapsed;
                 dg = (DataGrid)ucParent.FindName("dtgViewP");
-                if (dg != null) dg.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef != 1 ? Visibility.Collapsed : Visibility.Visible;
+                if (dg != null) dg.Visibility = Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Init || cntViewDef != "stkViewP" ? Visibility.Collapsed : Visibility.Visible;
             }
             btnViewL.Visibility = Action == Wpf256.Forms.Action.Query || Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
             btnViewP.Visibility = Action == Wpf256.Forms.Action.Query || Action == Wpf256.Forms.Action.Insert || Action == Wpf256.Forms.Action.Update ? Visibility.Visible : Visibility.Hidden;
