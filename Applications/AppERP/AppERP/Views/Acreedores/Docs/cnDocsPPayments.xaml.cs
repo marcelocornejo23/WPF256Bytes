@@ -421,6 +421,7 @@ namespace AppERP
                 GetRetenciones(objDoc);
             }
             RetManual.SetCtrEnabled(false);
+            UpdFilesAttachments(objDoc.DocID);
         }
         #endregion
 

@@ -143,6 +143,7 @@ namespace AppDRO
             {
                 objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
+            UpdFilesAttachments(objDoc.DocID);
         }
         #endregion
         public override void Debug()

@@ -240,6 +240,7 @@ namespace AppERP
             {
                 objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
+            UpdFilesAttachments(objDoc.DocID);
         }
         #endregion
 

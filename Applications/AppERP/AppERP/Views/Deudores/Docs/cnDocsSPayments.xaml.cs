@@ -414,6 +414,7 @@ namespace AppERP
                 objDoc.DocID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
                 objDoc.DocNum = Convert.ToInt32(_AddRetVal.Substring(12, 8));
             }
+            UpdFilesAttachments(objDoc.DocID);
         }
         #endregion
 

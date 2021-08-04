@@ -301,6 +301,7 @@ namespace AppDRO
                     }
                 }
                 UpdStages();
+                UpdFilesAttachments(objDoc.DocID);
             }
             catch (Exception exCmd)
             {
