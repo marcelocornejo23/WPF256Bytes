@@ -446,7 +446,7 @@ namespace Wpf256.CustomControls
         {
             if (cntRowExpand)
                 e.Row.HeaderTemplate = (DataTemplate)this.FindResource("RowHeaderTemplateExpander");
-            if(!NotReSizeRow)
+            if (!NotReSizeRow)
                 ReSizeRow();
         }
         #endregion
@@ -935,7 +935,7 @@ namespace Wpf256.CustomControls
                     rv.Collection = ItemsSource.Cast<Edl256.dgRow>().ToList();
                     RaiseEvent(new RoutedEventArgs(DataGridAddRowValEvent));
                 }
-                catch {}
+                catch { }
             }
             if (FirstColumnEditable == -1)
                 GetFirstColumnEditable();
@@ -1181,8 +1181,10 @@ namespace Wpf256.CustomControls
                             //esto lo utilizo en la grilla de los archivos adjuntos
                             if (IsExistNewRow || !CanUserAddRows)
                             {
-                                if (CustomControls.TaskDialog.ShowNoYes("DESEA ELIMINAR ESTE RENGLON") == MessageBoxResult.Yes)
+                                string Msg = obj.IsDelete ? "DESEA REVERTIR LA ELIMINACION DE ESTE RENGLON" : "DESEA ELIMINAR ESTE RENGLON";
+                                if (CustomControls.TaskDialog.ShowNoYes(Msg) == MessageBoxResult.Yes)
                                 {
+                                    obj.IsDelete = !obj.IsDelete;
                                     // se ucFilesForm donde se marca para eliminar pero luego en otro poceso se borra
                                     if (cntCustomRowDelete)
                                         RaiseEvent(new RoutedEventArgs(DataGridRowDeleteEvent));

@@ -25,7 +25,7 @@ namespace Wpf256.CustomControls
             typeof(ucFileDialog), new PropertyMetadata(null));
         public string Text { get { return GetValue(TextProperty) as string; } set { SetValue(TextProperty, value); } }
         public string Description { get { return GetValue(DescriptionProperty) as string; } set { SetValue(DescriptionProperty, value); } }
-        public byte[] dataBinary;
+        public List<Edl256.enFileAttachment> FileAttachments = new List<Edl256.enFileAttachment>();
 
         public ucFileDialog()
         {
@@ -69,23 +69,35 @@ namespace Wpf256.CustomControls
 
         private void txt_Drop(object sender, System.Windows.DragEventArgs e)
         {
+            FileAttachments.Clear();
             if (e.Data.GetDataPresent(System.Windows.DataFormats.FileDrop))
             {
-                // Se pueden obtener mas de un archivo
                 string[] files = (string[])e.Data.GetData(System.Windows.DataFormats.FileDrop);
-                // var file = files[0];
                 Text = files[0];
+                for (int i = 0; i < files.Length; i++)
+                {
+                    FileAttachments.Add(new Edl256.enFileAttachment()
+                    {
+                        File = files[i]
+                    });
+                }
             }
             else
             {
                 if (e.Data.GetDataPresent("FileGroupDescriptorW")) // Outlook
                 {
-                    // Se pueden obtener mas de un archivo
                     var oOutLookObj = new Wpf256.Helpers.OutlookDataObject(e.Data);
                     string[] files = (string[])oOutLookObj.GetData("FileGroupDescriptorW");
                     Text = files[0];
                     MemoryStream[] ms = (MemoryStream[])oOutLookObj.GetData("FileContents");
-                    dataBinary = ms[0].ToArray();
+                    for (int i = 0; i < files.Length; i++)
+                    {
+                        FileAttachments.Add(new Edl256.enFileAttachment()
+                        {
+                            File = files[i],
+                            dataBinary=ms[i].ToArray()
+                        });
+                    }
                 }
             }
         }

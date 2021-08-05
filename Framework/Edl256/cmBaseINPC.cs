@@ -1124,6 +1124,7 @@ namespace Edl256
         {
             get { return ""; }
         }
+        public bool IsDelete;
     }
     #endregion
 
@@ -1289,6 +1290,14 @@ namespace Edl256
     public class enKey
     {
         public int KeyID { get; set; }
+    }
+    #endregion
+
+    #region enFileAttatchment
+    public class enFileAttachment
+    {
+        public string File { get; set; }
+        public byte[] dataBinary { get; set; }
     }
     #endregion
 

@@ -30,7 +30,7 @@
                 Style="{DynamicResource btnToolBarStyle}"/>            
         </Grid>
         <cc:ceDataGrid x:Name="dtgParent" Grid.Row="1"
-           Width="720" Height="80" Margin="5,5,5,5" 
+            Width="720" Height="80" Margin="5,5,5,5" 
             CanUserAddRows="False" CanUserResizeColumns="True"
             cntCustomRowDelete="True"
             DataGridRowDelete="dtgParent_DataGridRowDelete"
@@ -69,10 +69,10 @@
                 <DataGridTextColumn Header="TIPO" Width="170" IsReadOnly="True"
                     Binding="{Binding FileTypeName}" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Header="USUARIO" Width="143" IsReadOnly="True"
+                <DataGridTextColumn Header="USUARIO" Width="141" IsReadOnly="True"
                     Binding="{Binding CreUser}" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <cc:dgTemplateColumn Header="DBF" Width="30">
+                <cc:dgTemplateColumn Header="EXT" Width="30">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <Button Click="ExtractFile" Style="{DynamicResource btnExtractStyle}"/>
@@ -104,7 +104,7 @@
                 Style="{DynamicResource LbvTextBlockTitStyle}"/>
             <cc:ucFolderDialog Grid.Column="1" x:Name="ucFolder" 
                 Margin="0,0,0,0" Width="337"/>
-            <cc:ccLblCheckBox Grid.Column="2" x:Name="NotDeleteAfterSave" 
+            <cc:ccLblCheckBox Grid.Column="2" x:Name="DeleteAfterSave" 
                 HorizontalAlignment="Left" valBinding="True" 
                 Key="Eliminar Archivo Original:" 
                 lblWidth="130" cntMargin="10,0,0,0"

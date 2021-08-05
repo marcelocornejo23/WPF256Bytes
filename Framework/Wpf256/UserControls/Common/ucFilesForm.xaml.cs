@@ -106,31 +106,47 @@ namespace Wpf256
                     }
                     else
                     {
-                        if (ucFile.dataBinary != null)
-                            filePath = ucFile.Text;
-                        else
-                            ucFile.dataBinary = File.ReadAllBytes(filePath);
-                        string name = System.IO.Path.GetFileNameWithoutExtension(filePath);
-                        string fileName = System.IO.Path.GetFileName(filePath);
-                        string extension = System.IO.Path.GetExtension(filePath).Replace(".", "").ToLower();
-                        string fileTypeName = FileTypeID.oEntity.Name;
-                        oAttachmentFile.Files.Add(new Edl256.dgFile()
+                        string MsgErr = "";
+                        for (int i = 0; i < ucFile.FileAttachments.Count; i++)
                         {
-                            FilePath = filePath,
-                            CreDate = DateTime.Now,
-                            CreUser = bcApplication._UserLog,
-                            MenuID = oAttachmentFile.MenuID,
-                            ParentID = this.ParentID,
-                            FileTypeID = oAttachmentFile.FileTypeID,
-                            FileTypeName = fileTypeName,
-                            Name = name,
-                            Extension = extension,
-                            FileName = fileName,
-                            DataBinary = ucFile.dataBinary,
-                            NotDeleteAfterSave = oAttachmentFile.NotDeleteAfterSave
-                        });
+                            filePath = ucFile.FileAttachments[i].File;
+                            try
+                            {
+                                if (ucFile.FileAttachments[i].dataBinary != null)
+                                    filePath = ucFile.Text;
+                                else
+                                    ucFile.FileAttachments[i].dataBinary = File.ReadAllBytes(filePath);
+                                string name = System.IO.Path.GetFileNameWithoutExtension(filePath);
+                                string fileName = System.IO.Path.GetFileName(filePath);
+                                string extension = System.IO.Path.GetExtension(filePath).Replace(".", "").ToLower();
+                                string fileTypeName = FileTypeID.oEntity.Name;
+                                oAttachmentFile.Files.Add(new Edl256.dgFile()
+                                {
+                                    FilePath = filePath,
+                                    CreDate = DateTime.Now,
+                                    CreUser = bcApplication._UserLog,
+                                    MenuID = oAttachmentFile.MenuID,
+                                    ParentID = this.ParentID,
+                                    FileTypeID = oAttachmentFile.FileTypeID,
+                                    FileTypeName = fileTypeName,
+                                    Name = name,
+                                    Extension = extension,
+                                    FileName = fileName,
+                                    DataBinary = ucFile.FileAttachments[i].dataBinary,
+                                    DeleteAfterSave = oAttachmentFile.DeleteAfterSave
+                                });
+                            }
+                            catch 
+                            {
+                                MsgErr += MsgErr.Length > 0 ? Environment.NewLine : "" + filePath;
+                            }
+                        }
+                        if(!String.IsNullOrEmpty(MsgErr))
+                        {
+                            Wpf256.CustomControls.TaskDialog.ShowWarning("NO SE PUDIERON ADJUNTAR LOS SIGUIENTES ARCHIVOS", MsgErr);
+                        }
+                        ucFile.FileAttachments.Clear();
                         ucFile.Text = "Archivo";
-                        ucFile.dataBinary = null;
                     }
                 }
             }
@@ -155,7 +171,7 @@ namespace Wpf256
                 }
                 if(deletefiles>0)
                 {
-                    if(Wpf256.CustomControls.TaskDialog.ShowNoYes("CONFIRMA LA " + (deletefiles == 1 ? "DEL ARCHIVO MARCADO EN ROJO" : "DE LOS ARCHIVOS MARCADOS EN ROJO")) == MessageBoxResult.No)
+                    if(Wpf256.CustomControls.TaskDialog.ShowNoYes("CONFIRMA LA ELIMINACION " + (deletefiles == 1 ? "DEL ARCHIVO MARCADO EN ROJO" : "DE LOS ARCHIVOS MARCADOS EN ROJO")) == MessageBoxResult.No)
                     {
                         process = false;
                     }
@@ -165,11 +181,14 @@ namespace Wpf256
                     Brl256.brFiles oBrl = new Brl256.brFiles();
                     oBrl.UpdFiles(oAttachmentFile.Files, bcApplication._UserLog);
                     oBrl = null;
-                    for (int i = 0; i < oAttachmentFile.Files.Count; i++)
+                    while (oAttachmentFile.Files.Where(x => x.FlagDelete).ToList().Count > 0)
                     {
-                        if(oAttachmentFile.Files[i].FlagDelete)
+                        for (int i = 0; i < oAttachmentFile.Files.Count; i++)
                         {
-                            oAttachmentFile.Files.RemoveAt(i);
+                            if (oAttachmentFile.Files[i].FlagDelete)
+                            {
+                                oAttachmentFile.Files.RemoveAt(i);
+                            }
                         }
                     }
                     Wpf256.CustomControls.TaskDialog.Show("SE ACTUALIZARON LOS ARCHIVOS EN LA BASE DE DATOS");

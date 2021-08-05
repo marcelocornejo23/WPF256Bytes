@@ -255,7 +255,7 @@ namespace Wpf256
                                     {
                                         FilePath = oFiles[j].FullPath,
                                         FileName = oFiles[j].FileName,
-                                        NotDeleteAfterSave = false
+                                        DeleteAfterSave = true
                                     });
                             }
                             prf.UpdFilesAttachments(0);

@@ -66,7 +66,7 @@ namespace Brl256
                 }
                 foreach (Edl256.dgFile obj in oFiles)
                 {
-                    if (!obj.NotDeleteAfterSave)
+                    if (obj.DeleteAfterSave)
                     {
                         Edl256.Helper.DeleteFile(obj.FilePath);
                     }
@@ -139,7 +139,7 @@ namespace Brl256
                 {
                     try
                     {
-                        if (!obj.NotDeleteAfterSave)
+                        if (obj.DeleteAfterSave)
                             Edl256.Helper.DeleteFile(obj.FilePath);
                     }
                     catch (Exception ex)
