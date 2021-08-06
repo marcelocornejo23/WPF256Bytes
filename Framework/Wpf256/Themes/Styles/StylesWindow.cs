@@ -220,8 +220,13 @@ namespace Wpf256
                 GridLength borderWidth = (GridLength)window.FindResource("BorderWidth");
                 if (borderWidth != null)
                 {
-                    window.MaxHeight = SystemParameters.WorkArea.Height + borderWidth.Value * 2;
-                    window.MaxWidth = SystemParameters.WorkArea.Width + borderWidth.Value * 2;
+                    if(bcApplication.ScreenWorkAreaHeight==0)
+                    {
+                        bcApplication.ScreenWorkAreaHeight = SystemParameters.WorkArea.Height;
+                        bcApplication.ScreenWorkAreaWidth = SystemParameters.WorkArea.Width;
+                    }
+                    window.MaxHeight = bcApplication.ScreenWorkAreaHeight + borderWidth.Value * 2;
+                    window.MaxWidth = bcApplication.ScreenWorkAreaWidth + borderWidth.Value * 2;
                 }
             }
         }

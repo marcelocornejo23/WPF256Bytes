@@ -66,12 +66,36 @@ namespace Wpf256
                     Win.Visibility = Visibility.Hidden;
                     double ScreenWidth = System.Windows.SystemParameters.PrimaryScreenWidth;
                     double ScreenHeight = System.Windows.SystemParameters.PrimaryScreenHeight;
-                    Win.Width = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth -
+                    foreach (var screen in System.Windows.Forms.Screen.AllScreens)
+                    {
+                        double screewidth = screen.Bounds.Size.Width;
+                        double screenheight = screen.Bounds.Size.Height;
+                        if (screewidth > ScreenWidth) ScreenWidth = screewidth;
+                        if (screenheight > ScreenHeight) ScreenHeight = screenheight;
+                    }
+
+                    // cuando se abre la aplicacion por primera vez intenta hacerlo en el monitor identificado como principal
+                    bool IsSetting = SetWinResolution(Win, ScreenHeight, ScreenWidth, !bcApplication._Login, bcApplication.ScreenNumber);
+                    // sino puede buscara el monitor que tenga capacidad para la resolucion selecctionada
+                    if (!IsSetting)
+                    {
+                        IsSetting = SetWinResolution(Win, ScreenHeight, ScreenWidth, false, 0);
+                    }
+
+                    double WinWidth = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth -
                         bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinLeftMargin -
                         bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinRightMargin;
-                    Win.Height = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight -
+                    double WinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight -
                         bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinTopMargin -
                         bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinBottomMargin;
+                    if(Win.MaxHeight<WinHeight)
+                        Win.MaxHeight = bcApplication.ScreenWorkAreaHeight + 20;
+                    if(Win.MaxWidth<WinWidth)
+                        Win.MaxWidth = bcApplication.ScreenWorkAreaWidth + 20;
+
+                    Win.Width = WinWidth;
+                    Win.Height = WinHeight;
+
                     if(Win.Height<bcApplication.PanelFlyHeight)
                     {
                         bcApplication.PanelFlyHeight = Win.Height - 30;
@@ -83,20 +107,7 @@ namespace Wpf256
                             bcApplication.PanelFlyHeight = Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["MenuFlyHeight"]);
                         }
                     }
-                    // abre la aplicacion en el monitor identificado como principal
-                    foreach (var screen in System.Windows.Forms.Screen.AllScreens)
-                    {
-                        if (screen.Primary)
-                        {
-                            System.Drawing.Rectangle r1 = screen.WorkingArea;
-                            double WinTopFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight < ScreenHeight ?
-                                (ScreenHeight - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight) / 2 : 0;
-                            double WinLeftFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth < ScreenWidth ?
-                                (ScreenWidth - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth) / 2 : 0;
-                            Win.Top = r1.Top + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinTopMargin + WinTopFactor;
-                            Win.Left = r1.Left + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinLeftMargin + WinLeftFactor;
-                        }
-                    }
+                    //
                     var Men = (ucMenuTop)Win.FindName("ucMainMenu");
                     if (Men != null)
                     {
@@ -111,6 +122,37 @@ namespace Wpf256
                 }
             }
             catch { }
+        }
+
+        private static bool SetWinResolution(bcMainWindow Win, double ScreenHeight, double ScreenWidth, bool IsPrimary, int ScreenNumber)
+        {
+            bool RetVal = false;
+            int Index = 0;
+            foreach (var screen in System.Windows.Forms.Screen.AllScreens)
+            {
+                Index++;
+                double screenwidth = screen.Bounds.Size.Width;
+                double screenheight = screen.Bounds.Size.Height;
+                bool ok = IsPrimary ? (screen.Primary ? true : false) : true;
+                ok = ScreenNumber > 0 & ScreenNumber != Index ? false : ok;
+                if (bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight > screenheight) ok = false;
+                if (bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth > screenwidth) ok = false;
+                if (ok)
+                {
+                    bcApplication.ScreenWorkAreaHeight = screen.WorkingArea.Height;
+                    bcApplication.ScreenWorkAreaWidth = screen.WorkingArea.Width;
+                    bcApplication.ScreenNumber = Index;
+                    System.Drawing.Rectangle r1 = screen.WorkingArea;
+                    double WinTopFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight < ScreenHeight ?
+                        (screenheight - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight) / 2 : 0;
+                    double WinLeftFactor = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth < ScreenWidth ?
+                        (screenwidth - bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinWidth) / 2 : 0;
+                    Win.Top = r1.Top + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinTopMargin + WinTopFactor;
+                    Win.Left = r1.Left + bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinLeftMargin + WinLeftFactor;
+                    RetVal = true;
+                }
+            }
+            return RetVal;
         }
         private static void SetCboScreenResolutions(bcMainWindow Win)
         {
@@ -136,20 +178,12 @@ namespace Wpf256
         {
             double ScreenWidth = System.Windows.SystemParameters.PrimaryScreenWidth;
             double ScreenHeight = System.Windows.SystemParameters.PrimaryScreenHeight;
-
             foreach (var screen in System.Windows.Forms.Screen.AllScreens)
             {
-                if (screen.Primary)
-                {
-                    string scrsize = screen.WorkingArea.Size.ToString();
-                    //string swidth = scrsize.Substring(scrsize.LastIndexOf("=") + 1, scrsize.Length - 2 - scrsize.LastIndexOf("="));
-                    double scrwidth = Convert.ToDouble(scrsize.Substring(7, scrsize.IndexOf(",") - 7));
-                    double scrheight = Convert.ToDouble(scrsize.Substring(scrsize.LastIndexOf("=") + 1, scrsize.Length - 2 - scrsize.LastIndexOf("=")));
-                    //if (ScreenWidth > scrwidth)
-                    //    ScreenWidth = scrwidth;
-                    //if (ScreenHeight > scrheight)
-                    //    ScreenHeight = scrheight;
-                }
+                double screenwidth = screen.Bounds.Size.Width;
+                double screenheight = screen.Bounds.Size.Height;
+                if (screenwidth > ScreenWidth) ScreenWidth = screenwidth;
+                if (screenheight > ScreenHeight) ScreenHeight = screenheight;
             }
             AddScreenResolutions(ScreenWidth, ScreenHeight, 2560, 1080);
             AddScreenResolutions(ScreenWidth, ScreenHeight, 1920, 1080);
@@ -184,8 +218,8 @@ namespace Wpf256
                 WinHeight = WindowHeight,
                 WinWidth = WindowWidth,
             });
-            //if (ScreenWidth < WindowWidth || ScreenHeight < WindowHeight)
-            //    return;
+            if (ScreenWidth < WindowWidth || ScreenHeight < WindowHeight)
+                return;
             bcApplication.ScreenResolutions.Add(new Edl256.edScreenResolution
             {
                 Name = WindowResolution,

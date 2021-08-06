@@ -59,6 +59,9 @@ namespace Wpf256
         public static System.Windows.Media.Brush ReportHeaderBackground = System.Windows.Media.Brushes.Black;
         public static System.Windows.Media.Brush ReportHeaderForeground = System.Windows.Media.Brushes.White;
         public static int MilliSecondHumanKeyPress = 60;
+        public static double ScreenWorkAreaHeight;
+        public static double ScreenWorkAreaWidth;
+        public static int ScreenNumber;
         #endregion
 
         /// <summary>

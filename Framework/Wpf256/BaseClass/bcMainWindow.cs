@@ -341,8 +341,8 @@ namespace Wpf256
                                 Wpf256.CustomControls.TaskDialog.ShowWarning("ESTE USUARIO SE ENCUENTRA DESHABILITADO PARA INGRESAR A ESTE SISTEMA");
                                 this.Close();
                             }
-                            bcApplication._Login = true;
                             ScreenHelper.SetWindowResolution(this);
+                            bcApplication._Login = true;
                         }
                     }
                 }
