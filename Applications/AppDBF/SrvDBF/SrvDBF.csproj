@@ -56,6 +56,16 @@
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Brl256">
+      <HintPath>..\..\AppERP\BrlERP\bin\Debug\Brl256.dll</HintPath>
+    </Reference>
+    <Reference Include="Edl256">
+      <HintPath>..\..\AppERP\BrlERP\bin\Debug\Edl256.dll</HintPath>
+    </Reference>
+    <Reference Include="EdlSRV, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\AppSRV\EdlSRV\bin\Debug\EdlSRV.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Core" />

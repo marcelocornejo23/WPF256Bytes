@@ -126,6 +126,11 @@ namespace Wpf256
 
         private static bool SetWinResolution(bcMainWindow Win, double ScreenHeight, double ScreenWidth, bool IsPrimary, int ScreenNumber)
         {
+            double ScreenPrimaryWidth = 0;
+            foreach (var screen in System.Windows.Forms.Screen.AllScreens.Where(x=>x.Primary))
+            {
+                ScreenPrimaryWidth = screen.WorkingArea.Width;
+            }
             bool RetVal = false;
             int Index = 0;
             foreach (var screen in System.Windows.Forms.Screen.AllScreens)
