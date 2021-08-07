@@ -69,6 +69,42 @@ Begin
 End
 GO
 
+Create Or Alter Procedure [pro].[uspGetCrudProducts] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(1000)
+		Set @Source='[pro].[vProducts]'
+		Set @Columns='productid,Name,Detail,Active,Enabled,Troquel,BarCode,Gtin,
+			Certificate,AlfaBetaID,LaboratoryID,DrugID,DosageID,AMethID,
+			TClassID,MUnitID,CTypeID,STypeID,UTypeID,ZTypeID,Power,CTempID,
+			CTempNote,Units,UnitFrac,UnitPack,UnitItem,DisposicionID,SNTInf,IvaTasaID,
+			PriceList,PPrice,PPriceDate,UPrice,UPriceDate,LastCost,LastCostDate,
+			AverageCost,EspecialCost,EspecialCostDate,Discontinued,TempLack,Labelled,Serialized,
+			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
+			laboratoryname,drugname,dosagename,dosageunit,munitname,priceunit,
+			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockPerCri,ProdUpdDays,
+			StockMin,LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,ProdCliID,ProdFoxID,
+			alfuser,alfdate,upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [pro].[uspAddCrudProducts]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
@@ -97,6 +133,8 @@ Begin
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
+					StockPerCri,ProdUpdDays,StockMin,
+					LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,CreUser)
 				Select Name,Detail,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
@@ -109,6 +147,8 @@ Begin
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
+					StockPerCri,ProdUpdDays,StockMin,
+					LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),Active bit,
@@ -126,7 +166,10 @@ Begin
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,
 						Imported bit,ExpMinMonth int,ProdCliID int,ProdFoxID int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
-						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney)
+						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney,
+						StockPerCri int,ProdUpdDays int,StockMin int,
+						LabAllowChg bit,LabQuoteReq bit,InfNote varchar(250),
+						InfUser varchar(20),InfDate datetime)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -182,6 +225,10 @@ Begin
 					SizeWeight=x.SizeWeight,SizeWidth=x.SizeWidth,
 					PriceUnit=x.PriceUnit,ExpMinMonth=x.ExpMinMonth,
 					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,
+					StockPerCri=x.StockPerCri,ProdUpdDays=x.ProdUpdDays,
+					StockMin=x.StockMin,LabAllowChg=x.LabAllowChg,
+					LabQuoteReq=x.LabQuoteReq,InfNote=x.InfNote,
+					InfUser=x.InfUser,InfDate=x.InfDate,
 					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
@@ -200,7 +247,10 @@ Begin
 						EspecialCost money,EspecialCostDate date,HTypeID int,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
-						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney) x
+						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney,
+						StockPerCri int,ProdUpdDays int,StockMin int,
+						LabAllowChg bit,LabQuoteReq bit,InfNote varchar(250),
+						InfUser varchar(20),InfDate datetime) x
 				Where a.ProductID=x.ProductID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -324,41 +374,6 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO
-
-Create Or Alter Procedure [pro].[uspGetCrudProducts] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(1000)
-		Set @Source='[pro].[vProducts]'
-		Set @Columns='productid,Name,Detail,Active,Enabled,Troquel,BarCode,Gtin,
-			Certificate,AlfaBetaID,LaboratoryID,DrugID,DosageID,AMethID,
-			TClassID,MUnitID,CTypeID,STypeID,UTypeID,ZTypeID,Power,CTempID,
-			CTempNote,Units,UnitFrac,UnitPack,UnitItem,DisposicionID,SNTInf,IvaTasaID,
-			PriceList,PPrice,PPriceDate,UPrice,UPriceDate,LastCost,LastCostDate,
-			AverageCost,EspecialCost,EspecialCostDate,Discontinued,TempLack,Labelled,Serialized,
-			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
-			laboratoryname,drugname,dosagename,dosageunit,munitname,priceunit,
-			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,ProdCliID,ProdFoxID,
-			alfuser,alfdate,upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

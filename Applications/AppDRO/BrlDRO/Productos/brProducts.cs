@@ -170,6 +170,14 @@ namespace BrlDRO
                     oEntity.SizeWeight = Bdl256.fnHelper.ConvertToInt32(dr["SizeWeight"]);
                     oEntity.SizeWidth = Bdl256.fnHelper.ConvertToInt32(dr["SizeWidth"]);
                     oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
+                    oEntity.StockPerCri = Bdl256.fnHelper.ConvertToInt32(dr["StockPerCri"]);
+                    oEntity.ProdUpdDays = Bdl256.fnHelper.ConvertToInt32(dr["ProdUpdDays"]);
+                    oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);
+                    oEntity.LabAllowChg = Bdl256.fnHelper.ConvertToBool(dr["LabAllowChg"]);
+                    oEntity.LabQuoteReq = Bdl256.fnHelper.ConvertToBool(dr["LabQuoteReq"]);
+                    oEntity.InfNote = dr["InfNote"].ToString().Trim();
+                    oEntity.InfUser = dr["InfUser"].ToString().Trim();
+                    oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
                     oEntity.ProdCliID = Bdl256.fnHelper.ConvertToInt32(dr["ProdCliID"]);
                     oEntity.ProdFoxID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFoxID"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

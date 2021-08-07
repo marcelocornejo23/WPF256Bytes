@@ -239,6 +239,14 @@ namespace EdlDRO
         private decimal _tasaiva;
         private decimal _tasaimpint;
         private int _expminmonth;
+        private int _stockpercri;
+        private int _produpddays;
+        private int _stockmin;
+        private bool? _laballowchg;
+        private bool? _labquotereq;
+        private string _infnote;
+        private string _infuser;
+        private DateTime _infdate;
         private int _prodcliid;
         private int _prodfoxid;
         #endregion
@@ -745,7 +753,49 @@ namespace EdlDRO
             get { return _expminmonth; }
             set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
         }
-
+        public int StockPerCri
+        {
+            get { return _stockpercri; }
+            set { _stockpercri = value; RaisePropertyChanged("StockPerCri"); }
+        }
+        public int ProdUpdDays
+        {
+            get { return _produpddays; }
+            set { _produpddays = value; RaisePropertyChanged("ProdUpdDays"); }
+        }
+        public int StockMin
+        {
+            get { return _stockmin; }
+            set { _stockmin = value; RaisePropertyChanged("StockMin"); }
+        }
+        public bool? LabAllowChg
+        {
+            get { return _laballowchg; }
+            set { _laballowchg = value; RaisePropertyChanged("LabAllowChg"); }
+        }
+        public bool? LabQuoteReq
+        {
+            get { return _labquotereq; }
+            set { _labquotereq = value; RaisePropertyChanged("LabQuoteReq"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public string InfNote
+        {
+            get { return _infnote; }
+            set { _infnote = value; RaisePropertyChanged("InfNote"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public string InfUser
+        {
+            get { return _infuser; }
+            set { _infuser = value; RaisePropertyChanged("InfUser"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public DateTime InfDate
+        {
+            get { return _infdate; }
+            set { _infdate = value; RaisePropertyChanged("InfDate"); }
+        }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public int ProdCliID
         {
