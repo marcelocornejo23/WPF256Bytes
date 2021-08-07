@@ -88,21 +88,21 @@ namespace Wpf256
                     double WinHeight = bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinHeight -
                         bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinTopMargin -
                         bcApplication.ScreenResolutions[bcApplication.ScreenResolutionIndex].WinBottomMargin;
-                    if(Win.MaxHeight<WinHeight)
+                    if (Win.MaxHeight < WinHeight)
                         Win.MaxHeight = bcApplication.ScreenWorkAreaHeight + 20;
-                    if(Win.MaxWidth<WinWidth)
+                    if (Win.MaxWidth < WinWidth)
                         Win.MaxWidth = bcApplication.ScreenWorkAreaWidth + 20;
 
                     Win.Width = WinWidth;
                     Win.Height = WinHeight;
 
-                    if(Win.Height<bcApplication.PanelFlyHeight)
+                    if (Win.Height < bcApplication.PanelFlyHeight)
                     {
                         bcApplication.PanelFlyHeight = Win.Height - 30;
                     }
                     else
                     {
-                        if(Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["MenuFlyHeight"]) <Win.Height)
+                        if (Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["MenuFlyHeight"]) < Win.Height)
                         {
                             bcApplication.PanelFlyHeight = Convert.ToDouble(System.Configuration.ConfigurationManager.AppSettings["MenuFlyHeight"]);
                         }
@@ -126,13 +126,44 @@ namespace Wpf256
 
         private static bool SetWinResolution(bcMainWindow Win, double ScreenHeight, double ScreenWidth, bool IsPrimary, int ScreenNumber)
         {
-            double ScreenPrimaryWidth = 0;
-            foreach (var screen in System.Windows.Forms.Screen.AllScreens.Where(x=>x.Primary))
-            {
-                ScreenPrimaryWidth = screen.WorkingArea.Width;
-            }
-            bool RetVal = false;
             int Index = 0;
+            #region Busca el Monitor Actual
+            if (ScreenNumber > 0)
+            {
+                double ScreenPrimaryWidth = 0;
+                foreach (var screen in System.Windows.Forms.Screen.AllScreens.Where(x => x.Primary))
+                {
+                    ScreenPrimaryWidth = screen.WorkingArea.Width;
+                }
+                foreach (var screen in System.Windows.Forms.Screen.AllScreens)
+                {
+                    Index++;
+                    if (Win.Left > 0 & Win.Left < ScreenPrimaryWidth & screen.WorkingArea.Location.X == 0)
+                    {
+                        ScreenNumber = Index;
+                        break;
+                    }
+                    else
+                    {
+                        if (Win.Left > 0 & Win.Left > ScreenPrimaryWidth & screen.WorkingArea.Location.X > ScreenPrimaryWidth)
+                        {
+                            ScreenNumber = Index;
+                            break;
+                        }
+                        else
+                        {
+                            if (Win.Left < 0 & screen.WorkingArea.Location.X < 0)
+                            {
+                                ScreenNumber = Index;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            #endregion
+            bool RetVal = false;
+            Index = 0;
             foreach (var screen in System.Windows.Forms.Screen.AllScreens)
             {
                 Index++;
@@ -233,5 +264,5 @@ namespace Wpf256
             });
         }
         #endregion
-   }
+    }
 }
