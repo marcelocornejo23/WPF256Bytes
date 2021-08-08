@@ -11,7 +11,7 @@ using System.Windows.Controls;
 
 namespace AppERP
 {
-    public class ccCboCustomerGroupTypes : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboCustomerGroupsTypes : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)

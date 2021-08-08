@@ -557,6 +557,9 @@
     <Compile Include="Views\Acreedores\Crud\cnCrudSuppliers.xaml.cs">
       <DependentUpon>cnCrudSuppliers.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Acreedores\Crud\cnCrudSupplierGroupsTypes.xaml.cs">
+      <DependentUpon>cnCrudSupplierGroupsTypes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Acreedores\Crud\cnCrudSupplierTypes.xaml.cs">
       <DependentUpon>cnCrudSupplierTypes.xaml</DependentUpon>
     </Compile>
@@ -634,6 +637,9 @@
     </Compile>
     <Compile Include="Views\Deudores\Crud\cnCrudCustomerGroupsEnt.xaml.cs">
       <DependentUpon>cnCrudCustomerGroupsEnt.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Deudores\Crud\cnCrudCustomerGroupsTypes.xaml.cs">
+      <DependentUpon>cnCrudCustomerGroupsTypes.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\Docs\cnDocsSInvDocs.xaml.cs">
       <DependentUpon>cnDocsSInvDocs.xaml</DependentUpon>
@@ -1056,6 +1062,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
+    <Page Include="Views\Acreedores\Crud\cnCrudSupplierGroupsTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Acreedores\Crud\cnCrudSupplierTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1157,6 +1167,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Deudores\Crud\cnCrudCustomerGroupsEnt.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Deudores\Crud\cnCrudCustomerGroupsTypes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
