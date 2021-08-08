@@ -279,6 +279,8 @@
     <None Include="8-Stored Procedures\sal\sal.spDevOrders.sql" />
     <None Include="8-Stored Procedures\sal\sal.spWorkOrdersDev.sql" />
     <None Include="2-Tables\sal\sal.tbWorkOrdersDev.sql" />
+    <None Include="9-Data\Productos Enabled Active.sql" />
+    <None Include="8-Stored Procedures\pro\pro.spProductGroupsTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

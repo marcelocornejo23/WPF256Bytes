@@ -247,6 +247,9 @@ namespace EdlDRO
         private string _infnote;
         private string _infuser;
         private DateTime _infdate;
+        private bool? _inpricelist;
+        private decimal _discount1;
+        private decimal _discount2;
         private int _prodcliid;
         private int _prodfoxid;
         #endregion
@@ -795,6 +798,24 @@ namespace EdlDRO
         {
             get { return _infdate; }
             set { _infdate = value; RaisePropertyChanged("InfDate"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public bool? InPriceList
+        {
+            get { return _inpricelist; }
+            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal Discount1
+        {
+            get { return _discount1; }
+            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal Discount2
+        {
+            get { return _discount2; }
+            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public int ProdCliID

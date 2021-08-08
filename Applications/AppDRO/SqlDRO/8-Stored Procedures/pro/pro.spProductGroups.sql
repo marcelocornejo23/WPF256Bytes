@@ -1,27 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetCrudProductGroupsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetCrudProductGroupsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspUpdCrudProductGroupsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspUpdCrudProductGroupsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspAddCrudProductGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspAddCrudProductGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspUpdCrudProductGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspUpdCrudProductGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspDelCrudProductGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspDelCrudProductGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspActCrudProductGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspActCrudProductGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pro].[uspGetCrudProductGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pro].[uspGetCrudProductGroups]
-GO
-
-Create Or Alter Procedure [pro].[uspGetCrudProductGroupsDetail] 
+﻿Create Or Alter Procedure [pro].[uspGetCrudProductGroupsDetail] 
 (
 	@EntityID int,@UserLog varchar(20)
 )
@@ -129,10 +106,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pro].[ProductGroups]
-				(Name,Active,UpdUser,CreUser)
-				Select Name,Active,@UserLog,@UserLog
+				(GroupTypeID,Name,Active,UpdUser,CreUser)
+				Select GroupTypeID,Name,Active,@UserLog,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit)
+					With (GroupTypeID int,Name char(30),Active bit)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -168,11 +145,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[ProductGroups]
-				Set Name=x.Name,Active=x.Active,
+				Set GroupTypeID=x.GroupTypeID,
+					Name=x.Name,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[ProductGroups] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (GroupID int,Name char(30),Active bit) x
+					With (GroupID int,GroupTypeID int,Name char(30),Active bit) x
 				Where a.GroupID=x.GroupID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select GroupID 
@@ -194,10 +172,10 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [pro].[uspDelCrudProductGroups] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
-	)
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -225,9 +203,45 @@ End
 Return @Flag
 GO
 
+Create or Alter Procedure [pro].[uspActCrudProductGroups] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@Active bit,@Enabled bit,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [pro].[ProductGroups]
+			Set Active=case when @Active is null then Active else @Active end,
+				Enabled=case when @Enabled is null then Enabled else @Enabled end,
+			UpdUser=@UserLog,UpdDate=getdate() 
+			From [pro].[ProductGroups]
+			Where GroupID In (Select GroupID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (GroupID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [pro].[uspGetCrudProductGroups] 
 (
-		@Condition varchar(200),@UserLog varchar(20)
+	@Condition varchar(200),@UserLog varchar(20)
 )
 As
 Begin
@@ -236,7 +250,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pro].[ProductGroups]'
-		Set @Columns='GroupID,name,active,enabled,upduser,upddate,creuser,credate' 
+		Set @Columns='GroupID,GroupTypeID,name,active,enabled,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

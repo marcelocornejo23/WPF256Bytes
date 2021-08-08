@@ -17,6 +17,7 @@ namespace DalDRO
             spAddData = "[pro].[uspAddCrudProductGroups]";
             spUpdData = "[pro].[uspUpdCrudProductGroups]";
             spDelData = "[pro].[uspDelCrudProductGroups]";
+            spActData = "[pro].[uspActCrudProductGroups]";
         }
 
         #region GetDetail

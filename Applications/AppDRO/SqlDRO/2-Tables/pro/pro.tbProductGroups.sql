@@ -1,9 +1,38 @@
 ﻿IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'ProductGroupsTypes' AND TABLE_SCHEMA = 'pro')
+    DROP TABLE  [pro].[ProductGroupsTypes]
+GO
+CREATE TABLE [pro].[ProductGroupsTypes](
+	[GroupTypeID] [int] IDENTITY(1,1) NOT NULL,
+	[Name] [char](30) NOT NULL,
+	[Active] [dbo].[Active],
+	[Enabled] [bit] NOT NULL default (1),
+	[UpdUser] [dbo].[UpdUser],
+	[UpdDate] [dbo].[UpdDate],
+	[CreUser] [dbo].[CreUser],
+	[CreDate] [dbo].[CreDate],
+	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+ CONSTRAINT [PK_pro.ProductGroupsTypes] PRIMARY KEY CLUSTERED 
+([GroupTypeID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
+ CONSTRAINT [UQ_pro.ProductGroupsTypes] UNIQUE NONCLUSTERED 
+(	[rowguid] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [pro].[ProductGroupsTypes] ADD CONSTRAINT [DF_ProductGroupsTypes_rowguid]  
+	DEFAULT (newid()) FOR [rowguid]
+GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'ProductGroups' AND TABLE_SCHEMA = 'pro')
     DROP TABLE  [pro].[ProductGroups]
 GO
 CREATE TABLE [pro].[ProductGroups](
 	[GroupID] [int] IDENTITY(1,1) NOT NULL,
+	[GroupTypeID] [int] NOT NULL,
 	[Name] [char](30) NOT NULL,
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),

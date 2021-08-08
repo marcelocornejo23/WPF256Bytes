@@ -54,7 +54,7 @@
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
                 <erp:ccCboSupplierGroupsTypes Grid.Row="2" x:Name="GroupTypeID" 
-                    Key="Tipo:" cntTabOrder="4" 
+                    Key="Tipo:" lblWidth="70"
                     valBinding="true" 
                     valWidth="235"
                     cntIsRequired="true"

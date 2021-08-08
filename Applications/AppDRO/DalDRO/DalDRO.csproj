@@ -105,6 +105,7 @@
     <Compile Include="Productos\daProdPacks.cs" />
     <Compile Include="Productos\daProductGroups.cs" />
     <Compile Include="Productos\daProductGroupsAccess.cs" />
+    <Compile Include="Productos\daProductGroupsTypes.cs" />
     <Compile Include="Productos\daProducts.cs" />
     <Compile Include="Productos\daProductsSer.cs" />
     <Compile Include="Productos\daProductsInf.cs" />

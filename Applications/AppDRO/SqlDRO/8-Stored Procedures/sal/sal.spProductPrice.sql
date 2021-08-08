@@ -31,7 +31,8 @@ Return
 			when x.ProductID is not null then x.Disc1
 			when y.ProductID is not null then y.Disc1
 			when z.ProductID is not null then z.Disc1
-			else case when a.HTypeID>1 then t.Discount3 else t.Discount1 end
+			else case when a.Discount1>0 then a.Discount1 
+				when a.HTypeID>1 then t.Discount3 else t.Discount1 end
 			end,
 		Disc2=case 
 			when @DesTyp='LI' then isnull(v.Disc2,0)
@@ -39,7 +40,8 @@ Return
 			when x.ProductID is not null then x.Disc2
 			when y.ProductID is not null then y.Disc2
 			when z.ProductID is not null then z.Disc2
-			else case when a.HTypeID>1 then t.Discount4 else t.Discount2 end
+			else case when a.Discount2>0 then a.Discount2
+				when a.HTypeID>1 then t.Discount4 else t.Discount2 end
 			end,
 		DecPrice=isnull(s.DecPrice,2)
 		From [pro].[Products] a

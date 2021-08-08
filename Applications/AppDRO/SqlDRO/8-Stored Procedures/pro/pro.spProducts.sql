@@ -89,7 +89,8 @@ Begin
 			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
 			laboratoryname,drugname,dosagename,dosageunit,munitname,priceunit,
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockPerCri,ProdUpdDays,
-			StockMin,LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,ProdCliID,ProdFoxID,
+			StockMin,LabAllowChg,LabQuoteReq,InPriceList,Discount1,Discount2,
+			InfNote,InfUser,InfDate,ProdCliID,ProdFoxID,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -134,6 +135,7 @@ Begin
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
 					StockPerCri,ProdUpdDays,StockMin,
+					InPriceList,Discount1,Discount2,
 					LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,CreUser)
 				Select Name,Detail,Active,Troquel,BarCode,Gtin,
@@ -148,6 +150,7 @@ Begin
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
 					StockPerCri,ProdUpdDays,StockMin,
+					InPriceList,Discount1,Discount2,
 					LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
@@ -167,6 +170,7 @@ Begin
 						Imported bit,ExpMinMonth int,ProdCliID int,ProdFoxID int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney,
+						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
 						StockPerCri int,ProdUpdDays int,StockMin int,
 						LabAllowChg bit,LabQuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime)
@@ -224,7 +228,8 @@ Begin
 					SizeHeight=x.SizeHeight,SizeLength=x.SizeLength,
 					SizeWeight=x.SizeWeight,SizeWidth=x.SizeWidth,
 					PriceUnit=x.PriceUnit,ExpMinMonth=x.ExpMinMonth,
-					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,
+					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,InPriceList=x.InPriceList,
+					Discount1=x.Discount1,Discount2=x.Discount2,
 					StockPerCri=x.StockPerCri,ProdUpdDays=x.ProdUpdDays,
 					StockMin=x.StockMin,LabAllowChg=x.LabAllowChg,
 					LabQuoteReq=x.LabQuoteReq,InfNote=x.InfNote,
@@ -248,6 +253,7 @@ Begin
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
 						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney,
+						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
 						StockPerCri int,ProdUpdDays int,StockMin int,
 						LabAllowChg bit,LabQuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime) x

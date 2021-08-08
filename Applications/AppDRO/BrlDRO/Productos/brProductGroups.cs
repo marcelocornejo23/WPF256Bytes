@@ -53,6 +53,7 @@ namespace BrlDRO
                 {
                     EdlERP.cmEntityGroup oEntity = new EdlERP.cmEntityGroup();
                     oEntity.GroupID = Convert.ToInt32(dr["GroupID"].ToString());
+                    oEntity.GroupTypeID = Convert.ToInt32(dr["GroupTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);

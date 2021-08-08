@@ -81,6 +81,7 @@
     <Compile Include="Deudores\brAccountsManagers.cs" />
     <Compile Include="Deudores\brCustomers.cs" />
     <Compile Include="Planificacion\brOrdProcess.cs" />
+    <Compile Include="Productos\brProductGroupsTypes.cs" />
     <Compile Include="Stock\brDocDestruccion.cs" />
     <Compile Include="Stock\brRegProdPacks.cs" />
     <Compile Include="Stock\brRegProdSerials.cs" />

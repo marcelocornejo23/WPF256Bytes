@@ -12,7 +12,7 @@
     <Grid x:Name="grdChildForm1" Background="Transparent">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="10px"/>
+            <ColumnDefinition Width="Auto"/>
             <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
         <Grid Grid.Column="0">
@@ -137,7 +137,7 @@
                 valBinding="true" 
                 Style="{DynamicResource genNoteStyle}"/>
         </Grid>
-        <Grid Grid.Column="2">
+        <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="10px"/>
                 <RowDefinition Height="Auto"/>
@@ -187,6 +187,11 @@
                 cntTabOrder="11"
                 valBinding="true"
                 Style="{DynamicResource proAlfaBetaStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="5" x:Name="Discontinued" 
+                Key="Discontinuado:" lblWidth="80"
+                valBinding="True"
+                cntMargin="205,0,10,0" 
+                Style="{DynamicResource wpfActiveStyle}"/>            
             <cc:ccLblTextBox Grid.Row="6" x:Name="PPrice" 
                 Key="Precio Publico:" lblWidth="80"
                 cntTabOrder="2" 
@@ -223,117 +228,132 @@
                 Key="Tipos de Tamaño:" cntTabOrder="3"
                 valBinding="true" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <erp:ccCboIvaTasas Grid.Row="15" x:Name="IvaTasaID" 
+            <erp:ccCboIvaTasas Grid.Row="13" x:Name="IvaTasaID" 
                 Key="Tipo de Iva:" cntTabOrder="3"
                 valBinding="true" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="16" x:Name="ExpMinMonth" 
+            <cc:ccLblTextBox Grid.Row="14" x:Name="ExpMinMonth" 
                 valBinding="true" cntIsRequired="true"  
                 Style="{DynamicResource proExpMinMonthStyle}"/>
-            <cc:ccLblTextBox Grid.Row="16" x:Name="ProdUpdDays" 
+            <cc:ccLblTextBox Grid.Row="14" x:Name="ProdUpdDays" 
                 Key="Actualizacion (dias):"
                 valWidth="30" txtMaxLength="3" 
                 cntMargin="170,0,10,0" 
                 txtStringFormatEnabled="###" 
                 txtStringFormatDisabled="000;;###"     
-                Style="{DynamicResource LbvTextBoxStyle}"/>            
-            <cc:ccLblTextBox Grid.Row="17" x:Name="StockMin" 
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="15" x:Name="StockMin" 
                 Key="Stock Minimo:" lblWidth="100"
                 valBinding="true"
                 Style="{DynamicResource proUnitsStyle}"/>
-            <cc:ccLblTextBox Grid.Row="17" x:Name="StockPerCri" 
+            <cc:ccLblTextBox Grid.Row="15" x:Name="StockPerCri" 
                 Key="% Stock Critico:" cntMargin="170,0,10,0"
                 valWidth="30" txtMaxLength="3"
                 txtStringFormatEnabled="###" 
                 txtStringFormatDisabled="000;;###"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="18" x:Name="UnitItem" 
+            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitItem" 
                 cntTabOrder="11"
                 valBinding="true"
                 cntIsRequired="true"  
                 Style="{DynamicResource proUnitItemStyle}"/>
-            <cc:ccLblTextBox Grid.Row="18" x:Name="UnitPack" 
+            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitPack" 
                 cntTabOrder="11"
                 valBinding="true"
                 cntMargin="165,0,10,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
-            <cc:ccLblTextBox Grid.Row="19" x:Name="ProdCliID" 
+            <cc:ccLblTextBox Grid.Row="17" x:Name="ProdCliID" 
                 Key="Codigo Clipper:"
                 valWidth="50" txtMaxLength="6"
                 txtStringFormatEnabled="######" 
                 txtStringFormatDisabled="000000;;######"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="19" x:Name="ProdFoxID" 
+            <cc:ccLblTextBox Grid.Row="17" x:Name="ProdFoxID" 
                 Key="Codigo FoxPro:"
                 valWidth="50" txtMaxLength="6" 
                 cntMargin="150,0,10,0" 
                 txtStringFormatEnabled="######" 
                 txtStringFormatDisabled="000000;;######"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-
-            <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
-                Key="Serializado:" lblWidth="70"
-                cntTabOrder="2" 
-                valBinding="True" cntIsGridQuery="False"
-                cntMargin="315,0,10,0"      
+        </Grid>
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="10px"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+        <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
+                Key="Serializado:" valBinding="True"
+                lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>
             <cc:ccLblCheckBox Grid.Row="3" x:Name="Labelled" 
-                Key="Etiquetado:" lblWidth="70"
-                cntTabOrder="2" 
-                valBinding="True"
-                cntMargin="315,0,10,0" cntIsGridQuery="False"     
-                Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="5" x:Name="Discontinued" 
-                Key="Discontinuado:" lblWidth="80"
-                cntTabOrder="2" 
-                valBinding="True"
-                cntMargin="205,0,10,0"   cntIsGridQuery="False"   
+                Key="Etiquetado:" valBinding="True"
+                lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>
             <cc:ccLblCheckBox Grid.Row="4" x:Name="Imported" 
-                Key="Importado:" lblWidth="60"
-                cntTabOrder="2" 
-                valBinding="True"
-                cntMargin="325,0,10,0"  cntIsGridQuery="False"    
+                Key="Importado:" valBinding="True"
+                lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>
             <cc:ccLblTextBox Grid.Row="5" x:Name="SizeWeight" 
-                Key="Peso:"     
-                cntTabOrder="11"
-                valBinding="true"
-                cntMargin="310,0,10,0"     
+                Key="Peso:" valBinding="true"
+                cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
             <cc:ccLblTextBox Grid.Row="6" x:Name="SizeLength" 
-                Key="Longitud:"     
-                cntTabOrder="11"
-                valBinding="true"
-                cntMargin="310,0,10,0"     
+                Key="Longitud:" valBinding="true"
+                cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
             <cc:ccLblTextBox Grid.Row="7" x:Name="SizeHeight" 
-                Key="Alto:"     
-                cntTabOrder="11"
-                valBinding="true"
-                cntMargin="310,0,10,0"     
+                Key="Alto:" valBinding="true"
+                cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
             <cc:ccLblTextBox Grid.Row="8" x:Name="SizeWidth" 
-                Key="Ancho:"     
-                cntTabOrder="11"
-                valBinding="true"
-                cntMargin="310,0,10,0"     
+                Key="Ancho:" valBinding="true"
+                cntMargin="25,0,0,0"
                 Style="{DynamicResource proSizeStyle}"/>
             <cc:ccLblCheckBox Grid.Row="9" x:Name="TempLack" 
-                Key="Falta Temporal:" lblWidth="80"
-                cntMargin="305,0,10,0"
-                valBinding="True"  cntIsGridQuery="False"     
+                Key="Falta Temporal:" valBinding="True" 
+                lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>
             <cc:ccLblCheckBox Grid.Row="10" x:Name="LabAllowChg" 
-                Key="Permite Canje:" lblWidth="80"
-                cntMargin="305,0,10,0"
-                valBinding="True"  cntIsGridQuery="False"     
+                Key="Permite Canje:" valBinding="True" 
+                lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>
             <cc:ccLblCheckBox Grid.Row="11" x:Name="LabQuoteReq" 
-                Key="Cotizacion:" lblWidth="80"
-                cntMargin="305,0,10,0"
-                valBinding="True"  cntIsGridQuery="False"     
-                Style="{DynamicResource wpfActiveStyle}"/>            
+                Key="Cotizacion:" valBinding="True"  
+                lblWidth="80"
+                Style="{DynamicResource wpfActiveStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="12" x:Name="InPriceList" 
+                Key="Lista de Precio:" valBinding="True"
+                lblWidth="80"
+                Style="{DynamicResource wpfActiveStyle}"/>
+            <cc:ccLblTextBox Grid.Row="13" x:Name="Discount1" 
+                Key="1º Descto:" lblWidth="50"
+                valBinding="True" valWidth="45"
+                cntMargin="20,0,0,0"
+                Style="{DynamicResource genPrice2DecStyle}"/>
+            <cc:ccLblTextBox Grid.Row="14" x:Name="Discount2" 
+                Key="2º Descto:" lblWidth="50"
+                valBinding="True" valWidth="45"
+                cntMargin="20,0,0,0"
+                Style="{DynamicResource genPrice2DecStyle}"/>            
         </Grid>
     </Grid>
 </UserControl>
