@@ -1406,20 +1406,20 @@ Create Procedure [dbo].[uspGetMenuFly]
 	(@UserName Char(20))
 As
 Begin
-	Declare @Active bit,@UserID int,@UserGroupID tinyint,@UserLevelID tinyint
-	Select @Active=Active,@UserID=UserID,
-		@UserGroupID=UserGroupID,@UserLevelID=UserLevelID 
+	Declare @Active bit,@UserID int,@OpenMenu bit,@UserGroupID tinyint
+	Select @Active=Active,@UserID=UserID,@OpenMenu=OpenMenu,
+		@UserGroupID=UserGroupID
 		From [dbo].[Users]
 		Where RTRIM(UserName)=RTRIM(@UserName)
 	Declare @DefaultActive bit=
-		case when @UserGroupID=1 and @UserLevelID=1 then 1 else 0 end,
+		case when @UserGroupID=1 then 1 else 0 end,
 			@DefaultLevel tinyint=
-		case when @UserGroupID=1 and @UserLevelID=1 then 1 else 5 end
+		case when @UserGroupID=1 then 1 else 3 end
 	If @Active=1
-		Select a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,
+		Select UserID=@Userid,OpenMenu=@OpenMenu,a.MenuID,a.PadOrdNum,a.PadName,a.OrdNum,a.SubMenu,a.Header,d.padid,
 			a.AssemblyName,a.ParentControl,a.UserControl,a.Icon,a.Parameter,
 			IsEnabled=case when a.MenuID=0 then 1 else isnull(b.IsEnabled,@DefaultActive) end,
-			UserLevelID=case when a.MenuID=0 then @UserLevelID else isnull(b.UserLevelID,@DefaultLevel) end,
+			UserLevelID=isnull(b.UserLevelID,@DefaultLevel),
 			TemplateID=isnull(b.TemplateID,0),
 			IsEnabledQ=isnull(b.IsEnabledQ,@DefaultActive),
 			IsEnabledR=isnull(b.IsEnabledR,@DefaultActive),
@@ -1433,8 +1433,14 @@ Begin
 				and b.UserID=@UserID
 			Left Outer Join [dbo].[vPadPermissions] c On a.PadID=c.PadID
 				and c.UserID=@UserID
-			Where ((b.UserID=@UserID and b.IsVisible=1) or (@UserGroupID=1 and @UserLevelID=1))
-				OR (a.MenuID=0 and c.PadID is not null)
+			Left Outer Join [dbo].[vSubMenuPermissions] d On a.PadID=d.PadID
+				and a.Header=d.SubMenu and d.UserID=@UserID and a.Icon='SubMenu'
+			Where case 
+				when a.Icon='SubMenu' and d.PadID is not null then 1
+				when a.Icon<>'SubMenu' and
+					(((b.UserID=@UserID and b.IsVisible=1) or @UserGroupID=1)
+						OR (a.MenuID=0 and c.PadID is not null))  then 1
+				else 0 end=1
 End
 GO
 

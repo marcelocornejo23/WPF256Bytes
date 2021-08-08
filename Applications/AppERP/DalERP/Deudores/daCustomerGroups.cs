@@ -17,6 +17,7 @@ namespace DalERP
             spAddData = "[sal].[uspAddCrudCustomerGroups]";
             spUpdData = "[sal].[uspUpdCrudCustomerGroups]";
             spDelData = "[sal].[uspDelCrudCustomerGroups]";
+            spActData = "[sal].[uspActCrudCustomerGroups]";
         }
 
         #region GetDetail

@@ -1,27 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetCrudSupplierGroupsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetCrudSupplierGroupsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdCrudSupplierGroupsDetail]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdCrudSupplierGroupsDetail]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddCrudSupplierGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddCrudSupplierGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdCrudSupplierGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdCrudSupplierGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelCrudSupplierGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelCrudSupplierGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActCrudSupplierGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActCrudSupplierGroups]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetCrudSupplierGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetCrudSupplierGroups]
-GO
-
-Create Procedure [pur].[uspGetCrudSupplierGroupsDetail] 
+﻿Create or Alter Procedure [pur].[uspGetCrudSupplierGroupsDetail] 
 (
 	@EntityID int,@UserLog varchar(20)
 )
@@ -44,7 +21,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudSupplierGroupsDetail]
+Create or Alter Procedure [pur].[uspUpdCrudSupplierGroupsDetail]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -112,7 +89,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspAddCrudSupplierGroups]
+Create or Alter Procedure [pur].[uspAddCrudSupplierGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathGroupsDetail varchar(100),
@@ -129,10 +106,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[SupplierGroups]
-				(Name,Active,UpdUser,CreUser)
-				Select Name,Active,@UserLog,@UserLog
+				(GroupTypeID,Name,Active,UpdUser,CreUser)
+				Select GroupTypeID,Name,Active,@UserLog,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit)
+					With (GroupTypeID int,Name char(30),Active bit)
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -151,7 +128,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspUpdCrudSupplierGroups]
+Create or Alter Procedure [pur].[uspUpdCrudSupplierGroups]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@XmlPathGroupsDetail varchar(100),
@@ -168,11 +145,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pur].[SupplierGroups]
-				Set Name=x.Name,Active=x.Active,
+				Set GroupTypeID=x.GroupTypeID,
+					Name=x.Name,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[SupplierGroups] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (GroupID int,Name char(30),Active bit) x
+					With (GroupID int,GroupTypeID int,Name char(30),Active bit) x
 				Where a.GroupID=x.GroupID	
 			Set @Flag=@@Rowcount
 			Declare @EntityID int=(Select GroupID 
@@ -193,11 +171,11 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspDelCrudSupplierGroups] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
-	)
+Create or Alter Procedure [pur].[uspDelCrudSupplierGroups] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -225,9 +203,45 @@ End
 Return @Flag
 GO
 
-Create Procedure [pur].[uspGetCrudSupplierGroups] 
+Create or Alter Procedure [pur].[uspActCrudSupplierGroups] 
 (
-		@Condition varchar(200),@UserLog varchar(20)
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@Active bit,@Enabled bit,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Update [pur].[SupplierGroups]
+			Set Active=case when @Active is null then Active else @Active end,
+				Enabled=case when @Enabled is null then Enabled else @Enabled end,
+			UpdUser=@UserLog,UpdDate=getdate() 
+			From [pur].[SupplierGroups]
+			Where GroupID In (Select GroupID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (GroupID int))
+		Set @Flag=@@Rowcount
+		Exec sp_xml_removedocument @iDoc
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create or Alter Procedure [pur].[uspGetCrudSupplierGroups] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
 )
 As
 Begin
@@ -236,7 +250,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pur].[SupplierGroups]'
-		Set @Columns='GroupID,name,active,enabled,upduser,upddate,creuser,credate' 
+		Set @Columns='GroupID,GroupTypeID,name,active,enabled,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

@@ -6,6 +6,47 @@ using System.Threading.Tasks;
 
 namespace EdlERP
 {
+    #region enEntityGroupType
+    public class enEntityGroupType
+    {
+        public int GroupTypeID { get; set; }
+        public string Name { get; set; }
+        public bool Active { get; set; }
+    }
+    #endregion
+
+    #region cmEntityGroupType
+    public class cmEntityGroupType : Edl256.cmCRUD
+    {
+        private int _grouptypeid;
+        private string _name;
+        private bool? _active;
+        private bool? _enabled;
+
+        [Edl256.Help(HelpText = "PrimaryKey")]
+        public int GroupTypeID
+        {
+            get { return _grouptypeid; }
+            set { _grouptypeid = value; RaisePropertyChanged("GroupTypeID"); }
+        }
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public bool? Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
+        }
+        public bool? Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+    }
+    #endregion
+
     #region enEntityGroup
     public class enEntityGroup
     {
@@ -18,6 +59,7 @@ namespace EdlERP
     public class cmEntityGroup : Edl256.cmCRUD
     {
         private int _groupid;
+        private int _grouptypeid;
         private string _name;
         private bool? _active;
         private bool? _enabled;
@@ -27,6 +69,11 @@ namespace EdlERP
         {
             get { return _groupid; }
             set { _groupid = value; RaisePropertyChanged("GroupID"); }
+        }
+        public int GroupTypeID
+        {
+            get { return _grouptypeid; }
+            set { _grouptypeid = value; RaisePropertyChanged("GroupTypeID"); }
         }
         public string Name
         {

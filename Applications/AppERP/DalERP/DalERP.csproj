@@ -62,6 +62,7 @@
     <Compile Include="Acreedores\daPAccountControl.cs" />
     <Compile Include="Acreedores\daSubAccounts.cs" />
     <Compile Include="Acreedores\daSupplierGroups.cs" />
+    <Compile Include="Acreedores\daSupplierGroupsTypes.cs" />
     <Compile Include="Acreedores\daSuppliers.cs" />
     <Compile Include="Acreedores\daSupplierTypes.cs" />
     <Compile Include="Contabilidad\daAccounts.cs" />
@@ -83,6 +84,7 @@
     <Compile Include="Contabilidad\daTaxTypes.cs" />
     <Compile Include="Contabilidad\daAppFiles.cs" />
     <Compile Include="Deudores\daAfipFElect.cs" />
+    <Compile Include="Deudores\daCustomerGroupsTypes.cs" />
     <Compile Include="Deudores\daSInvDocs.cs" />
     <Compile Include="Deudores\daCustomerGroups.cs" />
     <Compile Include="Deudores\daSFacTypesEntGen.cs" />
