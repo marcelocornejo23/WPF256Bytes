@@ -159,12 +159,13 @@
     <Compile Include="Ventas\daRegSInvoices.cs" />
     <Compile Include="Ventas\daSInvoices.cs" />
     <Compile Include="Ventas\daSInvProds.cs" />
+    <Compile Include="Ventas\daSPriceListTypes.cs" />
     <Compile Include="Ventas\daSProducts.cs" />
     <Compile Include="Ventas\daSTenders.cs" />
     <Compile Include="Ventas\daSTemplates.cs" />
     <Compile Include="Ventas\daTenderTypes.cs" />
     <Compile Include="Ventas\daSDevOrderTypes.cs" />
-    <Compile Include="Ventas\daSPriceList.cs" />
+    <Compile Include="Ventas\daSPricesList.cs" />
     <Compile Include="Ventas\daSWorkOrders.cs" />
   </ItemGroup>
   <ItemGroup>

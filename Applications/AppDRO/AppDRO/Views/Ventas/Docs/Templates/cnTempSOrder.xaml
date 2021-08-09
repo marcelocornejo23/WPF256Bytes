@@ -55,7 +55,7 @@
             valBinding="True" 
             cntMargin="210,0,10,0" lblWidth="120"
             Style="{DynamicResource LblCheckBoxStyle}"/>        
-        <dro:ccCboSPriceList Grid.Row="10" x:Name="PListID" 
+        <dro:ccCboSPricesList Grid.Row="10" x:Name="PListID" 
             cntIsEnabled="False" valWidth="245"
             Key="Lista de Precio:" valBinding="true" 
             cntMargin="10,0,10,0" lblWidth="90" 

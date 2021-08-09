@@ -284,6 +284,7 @@
     <None Include="6-Views\pro\pro.vProductGroups.sql" />
     <None Include="2-Tables\sal\sal.tbPriceListTypes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spPriceListTypes.sql" />
+    <None Include="6-Views\sal\sal.vPricesList.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -333,7 +334,7 @@
     <None Include="2-Tables\sal\sal.tbBusinessAgents.sql" />
     <None Include="2-Tables\sal\sal.tbBusinessAgentTypes.sql" />
     <None Include="2-Tables\sal\sal.tbDevOrderTypes.sql" />
-    <None Include="2-Tables\sal\sal.tbPriceList.sql" />
+    <None Include="2-Tables\sal\sal.tbPricesList.sql" />
     <None Include="2-Tables\sal\sal.tbTemplates.sql" />
     <None Include="1-User Defined Types\alf.udDataTypes.sql" />
     <None Include="1-User Defined Types\gen.udDataTypes.sql" />

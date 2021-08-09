@@ -7,7 +7,7 @@ using System.Data.SqlClient;
 
 namespace BrlDRO
 {
-    public class brSPriceList
+    public class brSPricesList
     {
         #region GetList
         public List<EdlDRO.enSPriceList> GetList(string UserLog)
@@ -15,7 +15,7 @@ namespace BrlDRO
             List<EdlDRO.enSPriceList> oEntities = new List<EdlDRO.enSPriceList>();
             try
             {
-                DalDRO.daSPriceList oDal = new DalDRO.daSPriceList();
+                DalDRO.daSPricesList oDal = new DalDRO.daSPricesList();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -23,6 +23,9 @@ namespace BrlDRO
                     oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.PListTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PListTypeID"]);
+                    oEntity.PListTypeName = dr["PListTypeName"].ToString().Trim();
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -35,7 +38,7 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brPriceListCust
+    public class brPricesListCust
     {
         #region GetList
         public List<Edl256.enCollectionItems> GetList(string Filter, string UserLog)
@@ -43,7 +46,7 @@ namespace BrlDRO
             List<Edl256.enCollectionItems> oEntities = new List<Edl256.enCollectionItems>();
             try
             {
-                DalDRO.daPriceListCust oDal = new DalDRO.daPriceListCust();
+                DalDRO.daPricesListCust oDal = new DalDRO.daPricesListCust();
                 DataTable dt = oDal.GetList(Convert.ToInt32(Filter), UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
@@ -62,11 +65,11 @@ namespace BrlDRO
         }
         #endregion
     }
-    public class brCrudSPriceList : Brl256.brINPC
+    public class brCrudSPricesList : Brl256.brINPC
     {
-        public brCrudSPriceList()
+        public brCrudSPricesList()
         {
-            _oDal = new DalDRO.daSPriceList();
+            _oDal = new DalDRO.daSPricesList();
         }
 
         #region GetData
@@ -82,6 +85,11 @@ namespace BrlDRO
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                    oEntity.PListTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PListTypeID"]);
+                    oEntity.PListTypeName = dr["PListTypeName"].ToString().Trim();
+                    oEntity.PListBaseID = Bdl256.fnHelper.ConvertToInt32(dr["PListBaseID"]);
+                    oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
+                    oEntity.PerAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerAdj"]);
                     oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oEntity.ApplyPTope = Bdl256.fnHelper.ConvertToBoolean(dr["ApplyPTope"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

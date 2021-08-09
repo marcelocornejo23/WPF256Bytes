@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetPriceListCust]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetPriceListCust]
-GO
-
-Create Or Alter Procedure [sal].[uspGetPriceListCust]
+﻿Create Or Alter Procedure [sal].[uspGetPricesListCust]
 (
 	@Filter int,@UserLog varchar(20)
 )
@@ -15,7 +10,7 @@ Begin
 		Select PListID=isnull(a.PListID,100),Name=isnull(a.Name,'SIN CLASIFICAR'),
 			Items=count(z.CustomerID)
 			From [sal].[vCustomersBase] z 
-			Left Outer Join [sal].[PriceList] a On a.PListID=z.PListID
+			Left Outer Join [sal].[PricesList] a On a.PListID=z.PListID
 			Where case
 					when @Filter=0 and z.Active=1 then 1
 					when @Filter=1 and z.Active=0 then 1
@@ -32,27 +27,7 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetPriceList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspAddCrudPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspAddCrudPriceList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspUpdCrudPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspUpdCrudPriceList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspDelCrudPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspDelCrudPriceList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspActCrudPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspActCrudPriceList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetCrudPriceList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetCrudPriceList]
-GO
-
-Create Or Alter Procedure [sal].[uspGetPriceList]
+Create Or Alter Procedure [sal].[uspGetPricesList]
 (
 	@UserLog varchar(20)
 )
@@ -61,8 +36,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PListID,Name,Active
-			From [sal].[PriceList]
+		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue
+			From [sal].[vPricesList]
 			Where Enabled=1
 	End Try
 	Begin Catch
@@ -74,7 +49,7 @@ Begin
 End	
 GO
 
-Create Or Alter Procedure [sal].[uspAddCrudPriceList]
+Create Or Alter Procedure [sal].[uspAddCrudPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20),
@@ -90,11 +65,12 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Insert Into [sal].[PriceList]
-				(Name,Active,InvTypeID,ApplyPTope,CreUser)
-				Select Name,Active,InvTypeID,ApplyPTope,@UserLog
+			Insert Into [sal].[PricesList]
+				(Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,InvTypeID,ApplyPTope,CreUser)
+				Select Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,InvTypeID,ApplyPTope,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit,InvTypeID int,ApplyPTope bit)
+					With (Name char(30),Active bit,InvTypeID int,ApplyPTope bit,
+						PListTypeID int,PListBaseID int,DaysDue int,PerAdj smallmoney)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -111,7 +87,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspUpdCrudPriceList]
+Create Or Alter Procedure [sal].[uspUpdCrudPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -126,13 +102,16 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [sal].[PriceList]
+			Update [sal].[PricesList]
 				Set Name=x.Name,Active=x.Active,
+					PListTypeID=x.PListTypeID,PListBaseID=x.PListBaseID,
+					DaysDue=x.DaysDue,PerAdj=x.PerAdj,
 					InvTypeID=x.InvTypeID,ApplyPTope=x.ApplyPTope,
 					UpdUser=@UserLog,UpdDate=GETDATE()
-				From [sal].[PriceList] a,
+				From [sal].[PricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (PListID int,Name char(30),Active bit,InvTypeID int,ApplyPTope bit) x
+					With (PListID int,Name char(30),Active bit,InvTypeID int,ApplyPTope bit,
+						PListTypeID int,PListBaseID int,DaysDue int,PerAdj smallmoney) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -150,7 +129,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspDelCrudPriceList] 
+Create Or Alter Procedure [sal].[uspDelCrudPricesList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -163,7 +142,7 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [sal].[PriceList]
+		Delete From [sal].[PricesList]
 			Where PListID In (Select PListID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (PListID int))
@@ -182,7 +161,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspActCrudPriceList] 
+Create Or Alter Procedure [sal].[uspActCrudPricesList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@Active bit,@Enabled bit,@UserLog varchar(20)
@@ -195,11 +174,11 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Update [sal].[PriceList] 
+		Update [sal].[PricesList] 
 			Set Active=case when @Active is null then Active else @Active end,
 				Enabled=case when @Enabled is null then Enabled else @Enabled end,
 			UpdUser=@UserLog,UpdDate=getdate() 
-			From [sal].[PriceList]
+			From [sal].[PricesList]
 			Where PListID In (Select PListID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (PListID int))
@@ -218,18 +197,19 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspGetCrudPriceList] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+Create Or Alter Procedure [sal].[uspGetCrudPricesList] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[sal].[PriceList]'
+		Set @Source='[sal].[vPricesList]'
 		Set @Columns='PListID,name,invtypeid,applyptope,active,enabled,
+			PListTypeID,PListTypeName,PListBaseID,DaysDue,PerAdj,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

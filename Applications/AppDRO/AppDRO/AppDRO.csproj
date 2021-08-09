@@ -162,6 +162,7 @@
     <Compile Include="CustomControls\Trazabilidad\cboTransTypes.cs" />
     <Compile Include="CustomControls\Vendedores\cboBusinessAgentTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevDocs.cs" />
+    <Compile Include="CustomControls\Ventas\cboSPriceListTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSDevOrderTypes.cs" />
     <Compile Include="CustomControls\Ventas\cboSOrdersSisCauses.cs" />
     <Compile Include="CustomControls\Ventas\cboSTemplates.cs" />
@@ -806,6 +807,9 @@
     <Compile Include="Views\Vendedores\cnCrudBusinessAgentTypes.xaml.cs">
       <DependentUpon>cnCrudBusinessAgentTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Ventas\Crud\cnCrudSPriceListTypes.xaml.cs">
+      <DependentUpon>cnCrudSPriceListTypes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Ventas\Docs\cnDocsSDevRejected.xaml.cs">
       <DependentUpon>cnDocsSDevRejected.xaml</DependentUpon>
     </Compile>
@@ -833,8 +837,8 @@
     <Compile Include="Views\Ventas\Crud\cnCrudTenderTypes.xaml.cs">
       <DependentUpon>cnCrudTenderTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Ventas\Crud\cnCrudSPriceList.xaml.cs">
-      <DependentUpon>cnCrudSPriceList.xaml</DependentUpon>
+    <Compile Include="Views\Ventas\Crud\cnCrudSPricesList.xaml.cs">
+      <DependentUpon>cnCrudSPricesList.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Deudores\cnDocsSInvProds.xaml.cs">
       <DependentUpon>cnDocsSInvProds.xaml</DependentUpon>
@@ -989,7 +993,7 @@
     <Compile Include="CustomControls\Trazabilidad\cboEventTypes.cs" />
     <Compile Include="CustomControls\Vendedores\cboBusinessAgents.cs" />
     <Compile Include="CustomControls\Ventas\cboTenderTypes.cs" />
-    <Compile Include="CustomControls\Ventas\cboSPriceList.cs" />
+    <Compile Include="CustomControls\Ventas\cboSPricesList.cs" />
     <Compile Include="Main.xaml.cs">
       <DependentUpon>Main.xaml</DependentUpon>
       <SubType>Code</SubType>
@@ -1586,6 +1590,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\Ventas\Crud\cnCrudSPriceListTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Views\Ventas\Docs\cnDocsSDevRejected.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -1622,7 +1630,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Ventas\Crud\cnCrudSPriceList.xaml">
+    <Page Include="Views\Ventas\Crud\cnCrudSPricesList.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

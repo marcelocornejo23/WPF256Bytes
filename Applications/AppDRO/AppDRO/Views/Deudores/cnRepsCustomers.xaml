@@ -82,7 +82,7 @@
         <erp:ccCboSFacTypesEntFDiscount Grid.Row="10" 
            x:Name="FDiscount" Key="Descto.Financiero:" 
            Style="{DynamicResource genActGeneralStyle}"/>
-        <dro:ccCboPriceListCust Grid.Row="11" 
+        <dro:ccCboPricesListCust Grid.Row="11" 
            x:Name="PListID" Key="Lista de Precios:" 
            Style="{DynamicResource genActGeneralStyle}"/>
     </Grid>

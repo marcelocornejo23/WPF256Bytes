@@ -11,12 +11,12 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class ccCboSPriceList : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboSPricesList : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brSPriceList oBrl = new BrlDRO.brSPriceList();
+            BrlDRO.brSPricesList oBrl = new BrlDRO.brSPricesList();
             try
             {
                 List<EdlDRO.enSPriceList> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
@@ -47,7 +47,7 @@ namespace AppDRO
         #endregion
     }
 
-    public class ccCboPriceListCust : Wpf256.CustomControls.ccLblComboMul
+    public class ccCboPricesListCust : Wpf256.CustomControls.ccLblComboMul
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
@@ -59,7 +59,7 @@ namespace AppDRO
         #region UpdList
         public void UpdList()
         {
-            BrlDRO.brPriceListCust oBrl = new BrlDRO.brPriceListCust();
+            BrlDRO.brPricesListCust oBrl = new BrlDRO.brPricesListCust();
             try
             {
                 Edl256.cmReps oContext = (Edl256.cmReps)DataContext;

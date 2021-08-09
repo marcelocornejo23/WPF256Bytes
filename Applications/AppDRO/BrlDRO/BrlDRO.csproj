@@ -165,12 +165,13 @@
     <Compile Include="Ventas\brSDevOrderTypes.cs" />
     <Compile Include="Ventas\brSInvoices.cs" />
     <Compile Include="Ventas\brSInvProds.cs" />
+    <Compile Include="Ventas\brSPriceListTypes.cs" />
     <Compile Include="Ventas\brSProducts.cs" />
     <Compile Include="Ventas\brSTenders.cs" />
     <Compile Include="Ventas\brSWorkOrders.cs" />
     <Compile Include="Ventas\brTemplates.cs" />
     <Compile Include="Ventas\brTenderTypes.cs" />
-    <Compile Include="Ventas\brSPriceList.cs" />
+    <Compile Include="Ventas\brSPricesList.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Framework\Bdl256\Bdl256.csproj">

@@ -134,7 +134,7 @@
                         Key="Bonificacion General:" valBinding="True" 
                         cntMargin="185,0,0,0" lblWidth="130"
                         Style="{DynamicResource wpfDisc2DecStyle}"/>
-                    <dro:ccCboSPriceList Grid.Row="5" x:Name="PListID" 
+                    <dro:ccCboSPricesList Grid.Row="5" x:Name="PListID" 
                         Key="Lista de Precio:" valBinding="true" 
                         cntMargin="40,0,0,0" lblWidth="115"
                         Style="{DynamicResource LbvComboBoxStyle}"/>

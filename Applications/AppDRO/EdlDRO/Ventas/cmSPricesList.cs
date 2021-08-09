@@ -10,6 +10,9 @@ namespace EdlDRO
         public int PListID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
+        public int PListTypeID { get; set; }
+        public string PListTypeName { get; set; }
+        public int DaysDue { get; set; }
     }
 
     public class cmSPriceList : Edl256.cmCRUD
@@ -18,6 +21,11 @@ namespace EdlDRO
         private string _name;
         private bool? _active;
         private bool? _enabled;
+        private int _plisttypeid;
+        private string _plisttypename;
+        private int _plistbaseid;
+        private int _daysdue;
+        private decimal _peradj;
         private int _invtypeid;
         private bool? _applyptope;
 
@@ -41,6 +49,31 @@ namespace EdlDRO
         {
             get { return _enabled; }
             set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
+        public int PListTypeID
+        {
+            get { return _plisttypeid; }
+            set { _plisttypeid = value; RaisePropertyChanged("PListTypeID"); }
+        }
+        public int PListBaseID
+        {
+            get { return _plistbaseid; }
+            set { _plistbaseid = value; RaisePropertyChanged("PListBaseID"); }
+        }
+        public int DaysDue
+        {
+            get { return _daysdue; }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
+        }
+        public decimal PerAdj
+        {
+            get { return _peradj; }
+            set { _peradj = value; RaisePropertyChanged("PerAdj"); }
+        }
+        public string PListTypeName
+        {
+            get { return _plisttypename; }
+            set { _plisttypename = value; RaisePropertyChanged("PListTypeName"); }
         }
         public int InvTypeID
         {
