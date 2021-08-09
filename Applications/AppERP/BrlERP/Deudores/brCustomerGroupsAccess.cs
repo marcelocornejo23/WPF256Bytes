@@ -18,7 +18,7 @@ namespace BrlERP.Deudores
                 Edl256.FullObservableCollection<EdlERP.dgEntityGroupUserAcc> oGroups = new Edl256.FullObservableCollection<EdlERP.dgEntityGroupUserAcc>();
                 Edl256.FullObservableCollection<EdlERP.dgEntityGroupUserAcc> oProfile = new Edl256.FullObservableCollection<EdlERP.dgEntityGroupUserAcc>();
                 DalERP.Deudores.daRegsCustomerGroupsUserAcc oDal = new DalERP.Deudores.daRegsCustomerGroupsUserAcc();
-                DataTable dt = oDal.GetData(Entity.UserID, Entity.SUserID, UserLog);
+                DataTable dt = oDal.GetData(Entity.UserID, Entity.SUserID, Entity.GroupTypeID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     if (String.IsNullOrEmpty(dr["UserName"].ToString()))
@@ -26,6 +26,7 @@ namespace BrlERP.Deudores
                         EdlERP.dgEntityGroupUserAcc oEntity = new EdlERP.dgEntityGroupUserAcc();
                         oEntity.UserName = dr["UserName"].ToString().Trim();
                         oEntity.GroupID = Bdl256.fnHelper.ConvertToInt32(dr["GroupID"]);
+                        oEntity.GroupTypeName = dr["GroupTypeName"].ToString().Trim();
                         oEntity.GroupName = dr["GroupName"].ToString().Trim();
                         oEntity.Locked = Bdl256.fnHelper.ConvertToBoolean(dr["Locked"]);
                         oEntity.UnLocked = Bdl256.fnHelper.ConvertToBoolean(dr["UnLocked"]);
@@ -40,13 +41,14 @@ namespace BrlERP.Deudores
                         EdlERP.dgEntityGroupUserAcc oEntity = new EdlERP.dgEntityGroupUserAcc();
                         oEntity.UserName = dr["UserName"].ToString().Trim();
                         oEntity.GroupID = Bdl256.fnHelper.ConvertToInt32(dr["GroupID"]);
+                        oEntity.GroupTypeName = dr["GroupTypeName"].ToString().Trim();
                         oEntity.GroupName = dr["GroupName"].ToString().Trim();
                         oEntity.Locked = Bdl256.fnHelper.ConvertToBoolean(dr["Locked"]);
                         oEntity.UnLocked = Bdl256.fnHelper.ConvertToBoolean(dr["UnLocked"]);
                         oGroups.Add(oEntity);
                     }
                 }
-                Entity.Groups.AddRange(oGroups.OrderBy(x => x.GroupName));
+                Entity.Groups.AddRange(oGroups.OrderBy(x => x.GroupTypeName).ThenBy(x => x.GroupName));
             }
             catch (Exception ex)
             {
@@ -86,19 +88,20 @@ namespace BrlERP.Deudores
                 Entity.ResetList();
                 Edl256.FullObservableCollection<EdlERP.dgEntityGroupProfAcc> oGroups = new Edl256.FullObservableCollection<EdlERP.dgEntityGroupProfAcc>();
                 DalERP.Deudores.daRegsCustomerGroupsProfAcc oDal = new DalERP.Deudores.daRegsCustomerGroupsProfAcc();
-                DataTable dt = oDal.GetData(Entity.UserGroupID, Entity.UserProfileID, Entity.SUserGroupID, Entity.SUserProfileID, UserLog);
+                DataTable dt = oDal.GetData(Entity.UserGroupID, Entity.UserProfileID, Entity.SUserGroupID, Entity.SUserProfileID, Entity.GroupTypeID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlERP.dgEntityGroupProfAcc oEntity = new EdlERP.dgEntityGroupProfAcc();
                     oEntity.UserGroupID = Bdl256.fnHelper.ConvertToInt32(dr["UserGroupID"]);
                     oEntity.UserProfileID = Bdl256.fnHelper.ConvertToInt32(dr["UserProfileID"]);
                     oEntity.GroupID = Bdl256.fnHelper.ConvertToInt32(dr["GroupID"]);
+                    oEntity.GroupTypeName = dr["GroupTypeName"].ToString().Trim();
                     oEntity.GroupName = dr["GroupName"].ToString().Trim();
                     oEntity.Locked = Bdl256.fnHelper.ConvertToBoolean(dr["Locked"]);
                     oEntity.UnLocked = Bdl256.fnHelper.ConvertToBoolean(dr["UnLocked"]);
                     oGroups.Add(oEntity);
                 }
-                Entity.Groups.AddRange(oGroups.OrderBy(x => x.GroupName));
+                Entity.Groups.AddRange(oGroups.OrderBy(x => x.GroupTypeName).ThenBy(x => x.GroupName));
             }
             catch (Exception ex)
             {

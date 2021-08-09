@@ -6,7 +6,7 @@
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"
-             xmlns:my="clr-namespace:AppERP"          
+             xmlns:erp="clr-namespace:AppERP"          
              mc:Ignorable="d" 
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildProc" 
@@ -29,27 +29,35 @@
             cntMargin="10,0,0,0" cboActiveOnly="true"
             valBinding="True"
             Style="{DynamicResource RbvComboBoxStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="0" x:Name="IsCustom" 
+        <erp:ccCboCustomerGroupsTypes Grid.Row="0" x:Name="GroupTypeID" 
+            Key="Tipo:" cntMargin="260,0,0,0"
+            valBinding="true" lblWidth="40"
+            valWidth="200" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="IsCustom" 
             Key="Acceso Personalizado:" lblWidth="125"
-            cntMargin="360,0,10,0" valBinding="True" 
+            cntMargin="260,0,10,0" valBinding="True" 
             ValueChanged="IsCustom_ValueChanged"
-            Style="{DynamicResource wpfActiveStyle}"/>        
+            Style="{DynamicResource wpfActiveStyle}"/>
         <cc:ccButton Grid.Row="1" x:Name="btnSearch"  
             Content="BUSCAR" ToolTip="Buscar"         
             Width="70" Margin="435,0,10,0" 
             Click="btnSearch_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>        
         <cc:ccDataGrid x:Name="dtgGroups" Grid.Row="2" Margin="10,10,10,0"
-            Width="497" Height="300" CanUserAddRows="False" 
+            Width="497" Height="480" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24"       
             MouseDoubleClick="dtgGroups_MouseDoubleClick"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding GroupCode}"  
                     Header="CODIGO" Width="50" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding GroupTypeName}" 
+                    Header="TIPO" Width="120" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding GroupName}" 
-                    Header="DESCRIPCION" Width="340" IsReadOnly="True"
+                    Header="DESCRIPCION" Width="220" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Header="INC" Width="30" IsReadOnly="False"
                      Binding="{Binding UnLocked, UpdateSourceTrigger=PropertyChanged}">

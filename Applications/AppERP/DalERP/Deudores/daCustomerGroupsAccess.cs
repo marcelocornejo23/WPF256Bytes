@@ -17,7 +17,7 @@ namespace DalERP.Deudores
         }
 
         #region GetData
-        public DataTable GetData(int UserID, int SUserID, string UserLog)
+        public DataTable GetData(int UserID, int SUserID, int GroupTypeID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -28,6 +28,7 @@ namespace DalERP.Deudores
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@UserID", SqlDbType.Int).Value = UserID;
                 oCmd.Parameters.Add("@SUserID", SqlDbType.Int).Value = SUserID;
+                oCmd.Parameters.Add("@GroupTypeID", SqlDbType.Int).Value = GroupTypeID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
@@ -65,7 +66,7 @@ namespace DalERP.Deudores
         }
 
         #region GetData
-        public DataTable GetData(int UserGroupID, int UserProfileID, int SUserGroupID, int SUserProfileID, string UserLog)
+        public DataTable GetData(int UserGroupID, int UserProfileID, int SUserGroupID, int SUserProfileID, int GroupTypeID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -78,6 +79,7 @@ namespace DalERP.Deudores
                 oCmd.Parameters.Add("@UserProfileID", SqlDbType.Int).Value = UserProfileID;
                 oCmd.Parameters.Add("@SUserGroupID", SqlDbType.Int).Value = UserGroupID;
                 oCmd.Parameters.Add("@SUserProfileID", SqlDbType.Int).Value = SUserProfileID;
+                oCmd.Parameters.Add("@GroupTypeID", SqlDbType.Int).Value = GroupTypeID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

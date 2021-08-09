@@ -24,6 +24,7 @@ namespace BrlERP
                     EdlERP.enEntityGroup oEntity = new EdlERP.enEntityGroup();
                     oEntity.GroupID = Convert.ToInt32(dr["GroupID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.GroupTypeName = dr["GroupTypeName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }
@@ -55,6 +56,7 @@ namespace BrlERP
                     oEntity.GroupID = Convert.ToInt32(dr["GroupID"].ToString());
                     oEntity.GroupTypeID = Convert.ToInt32(dr["GroupTypeID"].ToString());
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.GroupTypeName = dr["GroupTypeName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

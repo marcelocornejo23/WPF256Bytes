@@ -52,6 +52,7 @@ namespace EdlERP
     {
         public int GroupID { get; set; }
         public string Name { get; set; }
+        public string GroupTypeName { get; set; }
     }
     #endregion
 
@@ -61,6 +62,7 @@ namespace EdlERP
         private int _groupid;
         private int _grouptypeid;
         private string _name;
+        private string _grouptypename;
         private bool? _active;
         private bool? _enabled;
 
@@ -79,6 +81,11 @@ namespace EdlERP
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string GroupTypeName
+        {
+            get { return _grouptypename; }
+            set { _grouptypename = value; RaisePropertyChanged("GroupTypeName"); }
         }
         public bool? Active
         {

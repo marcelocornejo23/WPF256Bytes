@@ -329,6 +329,8 @@
     <None Include="8-Stored Procedures\fin\fin.spTranfsTypesDocs.sql" />
     <None Include="8-Stored Procedures\pur\pur.spSupplierGroupsTypes.sql" />
     <None Include="8-Stored Procedures\sal\sal.spCustomerGroupsTypes.sql" />
+    <None Include="6-Views\sal\sal.vCustomerGroups.sql" />
+    <None Include="6-Views\pur\pur.vSupplierGroups.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\gen\gen.spRegions.sql" />

@@ -1,32 +1,4 @@
 ﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[sal].[uspGetCustomerGroups]') AND Type in (N'P', N'PC'))
-	DROP PROCEDURE [sal].[uspGetCustomerGroups]
-GO
-
-Create Procedure [sal].[uspGetCustomerGroups]
-(
-	@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Select a.GroupID,a.Name
-			From [sal].[CustomerGroups] a
-			Where a.GroupID not in 
-				(Select GroupID From [sal].[CustomerGroupsUserAccess] Where UserName=@UserLog and UnLocked=0)
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
 	OBJECT_ID(N'[sal].[uspUpdRegsCustomerGroupsUserAccess]') AND type in (N'P', N'PC'))
 	DROP PROCEDURE [sal].[uspUpdRegsCustomerGroupsUserAccess]
 IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
@@ -37,7 +9,7 @@ GO
 Create Procedure [sal].[uspGetRegsCustomerGroupsUserAccess] 
 (
 	@UserID int,@SUserID int,
-	@UserLog varchar(20)
+	@GroupTypeID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -51,15 +23,17 @@ Begin
 			@UserGroupID=UserGroupID,@UserProfileID=UserProfileID
 			From [dbo].[Users] Where UserID=@SUserID
 
-		Select UserName=@UserName,a.GroupID,GroupName=a.Name,
+		Select UserName=@UserName,a.GroupID,GroupName=a.Name,GroupTypeName=isnull(c.Name,''),
 			b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 			when b.UnLocked=1 then 0 else null end,
 			IsCustom=isnull(b.IsCustom,0)
 			From [sal].[CustomerGroups] a
 			Left Outer Join [sal].[CustomerGroupsUserAccess] b On a.GroupID=b.GroupID
 				and b.UserName=@SUserName 
+			Left Outer Join [sal].[CustomerGroupsTypes] c On a.GroupTypeID=c.GroupTypeID
+			Where @GroupTypeID=0 or @GroupTypeID=a.GroupTypeID
 		Union
-		Select UserName='',	a.GroupID,GroupName=a.Name,
+		Select UserName='',	a.GroupID,GroupName=a.Name,GroupTypeName=isnull(c.Name,''),
 			b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 			when b.UnLocked=1 then 0 else null end,
 			IsCustom=0
@@ -67,6 +41,8 @@ Begin
 			Left Outer Join [sal].[CustomerGroupsProfAccess] b On a.GroupID=b.GroupID
 				and b.UserGroupID=@UserGroupID 
 				and b.UserProfileID=@UserProfileID
+			Left Outer Join [sal].[CustomerGroupsTypes] c On a.GroupTypeID=c.GroupTypeID
+			Where @GroupTypeID=0 or @GroupTypeID=a.GroupTypeID
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
@@ -155,11 +131,11 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [sal].[uspGetRegsCustomerGroupsProfAccess]
 GO
 
-Create Procedure [sal].[uspGetRegsCustomerGroupsProfAccess] 
+Create or Alter Procedure [sal].[uspGetRegsCustomerGroupsProfAccess] 
 (
 	@UserGroupID int,@UserProfileID int,
 	@SUserGroupID int,@SUserProfileID int,
-	@UserLog varchar(20)
+	@GroupTypeID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -167,13 +143,15 @@ Begin
 	Declare @Flag int
 	Begin Try     
 		Select UserGroupID=@UserGroupID,UserProfileID=@UserProfileID,
-			a.GroupID,GroupName=a.Name,
+			a.GroupID,GroupName=a.Name,GroupTypeName=isnull(c.Name,''),
 			b.UnLocked,Locked=case when b.UnLocked=0 then 1 
 			when b.UnLocked=1 then 0 else null end
 			From [sal].[CustomerGroups] a
 			Left Outer Join [sal].[CustomerGroupsProfAccess] b On a.GroupID=b.GroupID
 				and b.UserGroupID=@SUserGroupID 
 				and b.UserProfileID=@SUserProfileID
+			Left Outer Join [sal].[CustomerGroupsTypes] c On a.GroupTypeID=c.GroupTypeID
+			Where @GroupTypeID=0 or @GroupTypeID=a.GroupTypeID
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

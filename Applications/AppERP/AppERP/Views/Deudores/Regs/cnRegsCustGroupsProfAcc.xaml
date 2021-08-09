@@ -48,16 +48,19 @@
             Click="btnSearch_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>        
         <cc:ccDataGrid x:Name="dtgGroups" Grid.Row="3" Margin="10,10,10,0"
-            Width="497" Height="300" CanUserAddRows="False" 
+            Width="497" Height="460" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24"       
             MouseDoubleClick="dtgGroups_MouseDoubleClick"
             Style="{DynamicResource DataGridEditStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding GroupCode}"  
                     Header="CODIGO" Width="50" IsReadOnly="True"
-                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                
-                <DataGridTextColumn Binding="{Binding GroupName}" 
-                    Header="DESCRIPCION" Width="350" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding GroupTypeName, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="TIPO" Width="120" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding GroupName, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="DESCRIPCION" Width="230" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding UnLocked, UpdateSourceTrigger=PropertyChanged}" 
                     Header="INC" Width="30" IsReadOnly="False"/>

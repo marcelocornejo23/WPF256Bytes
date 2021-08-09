@@ -13,6 +13,20 @@
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <Style x:Key="genEntityGroupsStyle" TargetType="{x:Type cc:ccLblComboMul}" 
+        BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="valBinding" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboMaxItemsCollection" Value="100"/>
+        <Setter Property="Key" Value="Grupo:"/>
+        <Setter Property="col0Header" Value="tipo"/>
+        <Setter Property="col1Header" Value="descripcion"/>
+        <Setter Property="col0Width" Value="100"/>
+        <Setter Property="col1Width" Value="200"/>
+        <Setter Property="value0Path" Value="Name"/>
+        <Setter Property="value1Path" Value="GroupTypeName"/>
+    </Style>
+
     <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        

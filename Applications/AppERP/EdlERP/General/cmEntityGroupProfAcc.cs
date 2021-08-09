@@ -13,6 +13,7 @@ namespace EdlERP
         private int _userprofileid;
         private int _groupid;
         private string _groupname;
+        public string _grouptypename;
         private bool? _unlocked;
         private bool? _locked;
         private bool _iscustom;
@@ -56,6 +57,11 @@ namespace EdlERP
             {
                 return IsCustom ? "red" : "";
             }
+        }
+        public string GroupTypeName
+        {
+            get { return _grouptypename; }
+            set { _grouptypename = value; RaisePropertyChanged("GroupTypeName"); }
         }
         #endregion
 
@@ -145,6 +151,7 @@ namespace EdlERP
         private int _userprofileid;
         private int _susergroupid;
         private int _suserprofileid;
+        private int _grouptypeid;
         public int UserGroupID
         {
             get { return _usergroupid; }
@@ -176,6 +183,11 @@ namespace EdlERP
         {
             get { return _suserprofileid; }
             set { _suserprofileid = value; RaisePropertyChanged("SUserProfileID"); }
+        }
+        public int GroupTypeID
+        {
+            get { return _grouptypeid; }
+            set { _grouptypeid = value; RaisePropertyChanged("GroupTypeID"); }
         }
         #endregion
 
