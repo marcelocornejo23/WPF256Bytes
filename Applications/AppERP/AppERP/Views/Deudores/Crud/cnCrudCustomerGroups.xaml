@@ -53,8 +53,8 @@
                     cntIsRequired="true"     
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
-                <erp:ccCboCustomerGroupsTypes Grid.Row="2" x:Name="GroupTypeID" 
-                    Key="Tipo:" lblWidth="70" cntMargin="0,0,0,0"
+                <erp:ccCboCustomerGroupsTypes Grid.Row="1" x:Name="GroupTypeID" 
+                    Key="Tipo:" lblWidth="70" cntMargin="280,0,0,0"
                     valBinding="true" 
                     valWidth="235"
                     cntIsRequired="true"
@@ -77,7 +77,7 @@
             CntChild="AppERP.cnCrudCustomerGroupsCit,AppERP"           
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <cc:ccDataGrid x:Name="dtgGroups" Grid.Row="5" Margin="10,0,10,0"
-            Width="697" Height="240" CanUserAddRows="False" 
+            Width="697" Height="260" CanUserAddRows="False" 
             HorizontalAlignment="Left" RowHeight="24" 
             MouseDoubleClick="dtgGroups_MouseDoubleClick"
             RowStyle="{DynamicResource DataGridRowAlternatingStyle}"

@@ -281,6 +281,9 @@
     <None Include="2-Tables\sal\sal.tbWorkOrdersDev.sql" />
     <None Include="9-Data\Productos Enabled Active.sql" />
     <None Include="8-Stored Procedures\pro\pro.spProductGroupsTypes.sql" />
+    <None Include="6-Views\pro\pro.vProductGroups.sql" />
+    <None Include="2-Tables\sal\sal.tbPriceListTypes.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spPriceListTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

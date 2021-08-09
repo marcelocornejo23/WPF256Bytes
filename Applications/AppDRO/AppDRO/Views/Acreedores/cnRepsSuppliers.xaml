@@ -28,9 +28,9 @@
             Key="Tipo de Compra:" 
             valWidth="250" valBinding="true" 
             Style="{DynamicResource genActGeneralStyle}"/>
-        <erp:ccCboCustomerGroups Grid.Row="2" x:Name="GroupID" 
+        <erp:ccCboSupplierGroups Grid.Row="2" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250" 
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource genEntityGroupsStyle}"/>
         <erp:ccCboSupplierTypesSupp Grid.Row="4" x:Name="SuppTypeID" 
             Key="Tipo de Proveedor:" 
             valWidth="250" valBinding="true" 

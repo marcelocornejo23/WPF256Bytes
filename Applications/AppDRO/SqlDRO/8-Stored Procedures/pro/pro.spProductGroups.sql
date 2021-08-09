@@ -1,4 +1,28 @@
-﻿Create Or Alter Procedure [pro].[uspGetCrudProductGroupsDetail] 
+﻿Create Or Alter Procedure [pro].[uspGetProductGroups]
+(
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.GroupID,a.Name,a.GroupTypeName
+			From [pro].[vProductGroups] a
+			Where a.GroupID not in 
+				(Select GroupID From [pro].[ProductGroupsUserAccess] Where UserName=@UserLog and UnLocked=0)
+				and a.Active=1
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [pro].[uspGetCrudProductGroupsDetail] 
 (
 	@EntityID int,@UserLog varchar(20)
 )
@@ -249,8 +273,8 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[pro].[ProductGroups]'
-		Set @Columns='GroupID,GroupTypeID,name,active,enabled,upduser,upddate,creuser,credate' 
+		Set @Source='[pro].[vProductGroups]'
+		Set @Columns='GroupID,GroupTypeID,name,GroupTypeName,active,enabled,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount

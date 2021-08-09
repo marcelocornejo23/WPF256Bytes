@@ -72,8 +72,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <my:ccCboCustomerGroups Grid.Row="8" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
-            cboMaxItemsCollection="99"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource genEntityGroupsStyle}"/>
 
         <cc:ccLblCheckBox Grid.Row="9" x:Name="ImagePrn"
             valBinding="True" Key="Impresion de Imagenes del Comprobante"     

@@ -44,7 +44,7 @@ namespace AppDRO
         }
         #endregion
     }
-    public class ccCboProductGroups : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboProductGroups : Wpf256.CustomControls.ccLblComboMul
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
@@ -62,6 +62,8 @@ namespace AppDRO
                         {
                             IdInt = oEntity.GroupID,
                             Name = oEntity.Name.ToString(),
+                            ValStr0 = oEntity.GroupTypeName,
+                            ValStr1 = oEntity.Name,
                         });
                     }
                 }

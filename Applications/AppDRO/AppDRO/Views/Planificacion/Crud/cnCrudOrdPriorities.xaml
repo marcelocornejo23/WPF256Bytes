@@ -56,6 +56,6 @@
             Style="{DynamicResource LbvSpinnerStyle}"/>
         <erp:ccCboCustomerGroups Grid.Row="3" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="200" 
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource genEntityGroupsStyle}"/>
     </Grid>
 </ui:cnCRUD>

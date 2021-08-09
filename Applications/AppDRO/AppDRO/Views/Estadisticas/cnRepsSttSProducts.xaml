@@ -51,8 +51,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <erp:ccCboCustomerGroups Grid.Row="6" x:Name="GroupCustID" 
             Key="Grupo de Cliente:" valBinding="true" valWidth="250"
-            cboMaxItemsCollection="99"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource genEntityGroupsStyle}"/>
         <dro:ccCboProducts Grid.Row="7" x:Name="ProductID" 
             Key="Producto:" valBinding="true" valWidth="250"
             Style="{DynamicResource proProductRepStyle}"/>
@@ -70,8 +69,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboProductGroups Grid.Row="11" x:Name="GroupProdID" 
             Key="Grupo de Producto:" valBinding="true" valWidth="250"
-            cboMaxItemsCollection="99"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource genEntityGroupsStyle}"/>
     </Grid>
 </ui:cnReps>
 

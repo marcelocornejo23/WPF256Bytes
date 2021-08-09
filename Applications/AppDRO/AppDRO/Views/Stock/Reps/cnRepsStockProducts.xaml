@@ -66,8 +66,7 @@
                 Style="{DynamicResource RbvComboBoxStyle}"/>
             <my:ccCboProductGroups Grid.Row="8" x:Name="GroupID" 
                 Key="Grupo:" valBinding="true" valWidth="250"
-                cboMaxItemsCollection="99"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
+                Style="{DynamicResource genEntityGroupsStyle}"/>
 
         </Grid>
 </ui:cnReps>

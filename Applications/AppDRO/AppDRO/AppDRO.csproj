@@ -476,6 +476,9 @@
     <Compile Include="Views\Productos\Crud\cnCrudProductGroups.xaml.cs">
       <DependentUpon>cnCrudProductGroups.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Productos\Crud\cnCrudProductGroupsTypes.xaml.cs">
+      <DependentUpon>cnCrudProductGroupsTypes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Productos\Crud\cnCrudProductsTab3.xaml.cs">
       <DependentUpon>cnCrudProductsTab3.xaml</DependentUpon>
     </Compile>
@@ -1142,6 +1145,10 @@
     <Page Include="Views\Productos\Crud\cnCrudProductGroups.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Productos\Crud\cnCrudProductGroupsTypes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Productos\Crud\cnCrudProductsTab3.xaml">
       <Generator>MSBuild:Compile</Generator>

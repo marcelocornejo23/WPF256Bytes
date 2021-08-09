@@ -65,7 +65,7 @@
             Style="{DynamicResource RbvComboBoxStyle}"/>        
         <erp:ccCboCustomerGroups Grid.Row="6" x:Name="GroupID" 
             Key="Grupo:" valBinding="true" valWidth="250"
-            Style="{DynamicResource RbvComboBoxStyle}"/>
+            Style="{DynamicResource genEntityGroupsStyle}"/>
         <erp:ccCboCustomerTypes Grid.Row="7" x:Name="CustTypeID" 
             Key="Tipo de Cliente:" valBinding="true" valWidth="250"
             cboMaxItemsCollection="99"
