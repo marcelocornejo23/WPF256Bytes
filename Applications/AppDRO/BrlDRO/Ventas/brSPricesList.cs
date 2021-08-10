@@ -90,8 +90,6 @@ namespace BrlDRO
                     oEntity.PListBaseID = Bdl256.fnHelper.ConvertToInt32(dr["PListBaseID"]);
                     oEntity.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oEntity.PerAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerAdj"]);
-                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
-                    oEntity.ApplyPTope = Bdl256.fnHelper.ConvertToBoolean(dr["ApplyPTope"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

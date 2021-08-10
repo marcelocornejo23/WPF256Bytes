@@ -5,7 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
-             xmlns:local="clr-namespace:AppDRO"          
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"  
+             xmlns:dro="clr-namespace:AppDRO"         
              mc:Ignorable="d" 
              cntPrimaryKey="PListTypeID" cntEmptyCondition="PListTypeID NOT IN (999)"
              cntQueryOrder="PListTypeID" cntAllowBtnState="True"   
@@ -15,6 +16,10 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="PListTypeID" 
             cntTabOrder="1"
@@ -24,10 +29,14 @@
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
             HorizontalAlignment="Left"
             cntTabOrder="2" 
-            cntMargin="240,0,10,0"
+            cntMargin="130,0,10,0"
             valBinding="True"      
             cntIsGridQuery="true"      
             Style="{DynamicResource wpfActiveStyle}"/>
+        <erp:ccCboPriority Grid.Row="0" x:Name="Priority" 
+            valBinding="true" cntMargin="200,0,10,0"
+            cntIsRequired="True" 
+            Style="{DynamicResource genPriorityStyle}"/>
         <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
             Key="Nombre:" cntTabOrder="2"
             cntIsGridQuery="true"     
@@ -35,5 +44,22 @@
             cntIsRequired="true"     
             valBinding="True"      
             Style="{DynamicResource LbvTextBoxStyle}"/>
+        <dro:ccCboProductGroups Grid.Row="2" x:Name="GroupID" 
+            Key="Grupo de Productos:" valBinding="true" 
+            valWidth="200" lblWidth="100"
+            Style="{DynamicResource genEntityGroupsStyle}"/>        
+        <erp:ccCboPInvTypes Grid.Row="3" x:Name="InvTypeID" 
+            Key="Tipo de Compra:" cntTabOrder="4"
+            valBinding="true" cntIsRequired="true"
+            valWidth="200" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="DateIni" 
+            Key="Vigencia Desde:" valBinding="True"
+            lblWidth="100"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="4" x:Name="DateEnd" 
+            Key="Hasta:" valBinding="True"
+            cntMargin="185,0,0,0"
+            Style="{DynamicResource wpfDateNowStyle}"/>
     </Grid>
 </ui:cnCRUD>

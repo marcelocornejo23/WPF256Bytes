@@ -22,6 +22,9 @@ namespace AppERP
             EdlERP.cmCustomerType def = new EdlERP.cmCustomerType();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            EdlERP.cmCustomerType ndf = new EdlERP.cmCustomerType();
+            ndf.Active = true;
+            _oNewContext = ndf;
             _oEntContext = new EdlERP.cmCustomerType();
             _oBrl = new BrlERP.brCrudCustomerTypes();
             InitializeComponent();

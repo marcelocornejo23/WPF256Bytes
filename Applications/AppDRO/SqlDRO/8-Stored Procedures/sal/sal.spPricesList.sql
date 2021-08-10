@@ -66,11 +66,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[PricesList]
-				(Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,InvTypeID,ApplyPTope,CreUser)
-				Select Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,InvTypeID,ApplyPTope,@UserLog
+				(Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,CreUser)
+				Select Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name char(30),Active bit,InvTypeID int,ApplyPTope bit,
-						PListTypeID int,PListBaseID int,DaysDue int,PerAdj smallmoney)
+					With (Name char(30),Active bit,PListTypeID int,
+						PListBaseID int,DaysDue int,PerAdj smallmoney)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -106,11 +106,10 @@ Begin
 				Set Name=x.Name,Active=x.Active,
 					PListTypeID=x.PListTypeID,PListBaseID=x.PListBaseID,
 					DaysDue=x.DaysDue,PerAdj=x.PerAdj,
-					InvTypeID=x.InvTypeID,ApplyPTope=x.ApplyPTope,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[PricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (PListID int,Name char(30),Active bit,InvTypeID int,ApplyPTope bit,
+					With (PListID int,Name char(30),Active bit,
 						PListTypeID int,PListBaseID int,DaysDue int,PerAdj smallmoney) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
@@ -121,6 +120,34 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sal].[uspGetCrudPricesList] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
+		Set @Source='[sal].[vPricesList]'
+		Set @Columns='PListID,name,active,enabled,
+			PListTypeID,PListTypeName,PListBaseID,DaysDue,PerAdj,
+			upduser,upddate,creuser,credate' 
+		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
@@ -197,30 +224,3 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sal].[uspGetCrudPricesList] 
-(
-	@Condition varchar(200),@UserLog varchar(20)
-)
-As
-Begin
-	Set Xact_Abort, NoCount On
-	Declare @Flag int
-	Begin Try
-		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
-		Set @Source='[sal].[vPricesList]'
-		Set @Columns='PListID,name,invtypeid,applyptope,active,enabled,
-			PListTypeID,PListTypeName,PListBaseID,DaysDue,PerAdj,
-			upduser,upddate,creuser,credate' 
-		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
-		Exec(@Sql)
-		Set @Flag=@@Rowcount
-	End Try
-	Begin Catch
-		Set @Flag=-1
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End
-Return @Flag
-GO

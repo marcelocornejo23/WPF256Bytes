@@ -23,8 +23,6 @@ CREATE TABLE [sal].[PricesList](
 	[Name] [char](30) NOT NULL,
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
-	[InvTypeID] [gen].[InvTypeID] NOT NULL,
-	[ApplyPTope] [bit] NOT NULL DEFAULT(0),
 	[PListTypeID] [tinyint] NOT NULL,
 	[PListBaseID] [bit] NOT NULL DEFAULT(0),
 	[DaysDue] [int] NOT NULL,

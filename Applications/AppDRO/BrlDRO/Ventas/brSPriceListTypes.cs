@@ -54,6 +54,13 @@ namespace BrlDRO.Ventas
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
+                    oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
+                    oEntity.GroupID = Bdl256.fnHelper.ConvertToInt32(dr["GroupID"]);
+                    oEntity.GroupName = dr["GroupName"].ToString().Trim();
+                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                    oEntity.ApplyPTope = Bdl256.fnHelper.ConvertToBoolean(dr["ApplyPTope"]);
+                    oEntity.DateIni = Bdl256.fnHelper.ConvertToDateTime(dr["DateIni"]);
+                    oEntity.DateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["DateEnd"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

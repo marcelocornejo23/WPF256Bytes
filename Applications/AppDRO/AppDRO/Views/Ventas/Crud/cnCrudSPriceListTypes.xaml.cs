@@ -22,6 +22,7 @@ namespace AppDRO
             EdlDRO.Ventas.cmPriceListType def = new EdlDRO.Ventas.cmPriceListType();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
+            _oDefContext = def;
             _oNewContext = def;
             _oEntContext = new EdlDRO.Ventas.cmPriceListType();
             _oBrl = new BrlDRO.Ventas.brCrudPriceListTypes();

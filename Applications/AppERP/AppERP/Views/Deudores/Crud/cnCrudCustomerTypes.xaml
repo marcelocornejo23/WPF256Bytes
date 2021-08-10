@@ -23,7 +23,7 @@
                     Style="{DynamicResource wpfIDAutoIncrementalStyle}"/>
         <cc:ccLblCheckBox Grid.Row="0" x:Name="Active" 
                     cntTabOrder="2" 
-                    cntMargin="240,0,10,0"
+                    cntMargin="190,0,10,0"
                     valBinding="True"    
                     cntIsGridQuery="true"                             
                     Style="{DynamicResource wpfActiveStyle}"/>        

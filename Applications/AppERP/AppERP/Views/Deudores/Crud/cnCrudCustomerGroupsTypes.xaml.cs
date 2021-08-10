@@ -21,7 +21,8 @@ namespace AppERP
         {
             EdlERP.cmEntityGroupType def = new EdlERP.cmEntityGroupType();
             Edl256.InpcHelper.ResetProperties(def);
-            _oDefContext = def;
+            def.Active = true;
+            _oNewContext = def;
             _oEntContext = new EdlERP.cmEntityGroupType();
             _oBrl = new BrlERP.brCrudCustomerGroupsTypes();
             InitializeComponent();

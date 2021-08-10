@@ -26,8 +26,6 @@ namespace EdlDRO
         private int _plistbaseid;
         private int _daysdue;
         private decimal _peradj;
-        private int _invtypeid;
-        private bool? _applyptope;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int PListID
@@ -74,16 +72,6 @@ namespace EdlDRO
         {
             get { return _plisttypename; }
             set { _plisttypename = value; RaisePropertyChanged("PListTypeName"); }
-        }
-        public int InvTypeID
-        {
-            get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
-        }
-        public bool? ApplyPTope
-        {
-            get { return _applyptope; }
-            set { _applyptope = value; RaisePropertyChanged("ApplyPTope"); }
         }
         public string Flag
         {

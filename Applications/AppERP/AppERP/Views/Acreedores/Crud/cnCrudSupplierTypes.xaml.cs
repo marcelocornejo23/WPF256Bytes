@@ -22,6 +22,9 @@ namespace AppERP
             EdlERP.cmSupplierType def = new EdlERP.cmSupplierType();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            EdlERP.cmSupplierType ndf = new EdlERP.cmSupplierType();
+            ndf.Active = true;
+            _oNewContext = ndf;
             _oEntContext = new EdlERP.cmSupplierType();
             _oBrl = new BrlERP.brCrudSupplierTypes();
             InitializeComponent();
