@@ -20,7 +20,7 @@ GO
 
 CREATE TABLE [sal].[PricesList](
 	[PListID] [sal].[PListID] IDENTITY(1,1) NOT NULL,
-	[Name] [char](30) NOT NULL,
+	[Name] [char](30) NULL,
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[PListTypeID] [tinyint] NOT NULL,

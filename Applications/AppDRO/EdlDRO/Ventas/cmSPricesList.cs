@@ -31,7 +31,13 @@ namespace EdlDRO
         public int PListID
         {
             get { return _plistid; }
-            set { _plistid = value; RaisePropertyChanged("PListID"); }
+            set { _plistid = value;
+                _name = (String.IsNullOrEmpty(_plisttypename) ? "" : _plisttypename.Trim() + " ") +
+                    (_daysdue == 0 ? "" : _daysdue.ToString().Trim() + " DIAS") +
+                    (_plistid == 0 ? "" : " (" + Edl256.Helper.StrZero(_plistid, 3) + ")");
+                RaisePropertyChanged("PListID");
+                RaisePropertyChanged("Name");
+            }
         }
         public string Name
         {
@@ -61,7 +67,13 @@ namespace EdlDRO
         public int DaysDue
         {
             get { return _daysdue; }
-            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
+            set { _daysdue = value;
+                _name = (String.IsNullOrEmpty(_plisttypename) ? "" : _plisttypename.Trim() + " ") +
+                    (_daysdue == 0 ? "" : _daysdue.ToString().Trim() + " DIAS") +
+                    (_plistid == 0 ? "" : " (" + Edl256.Helper.StrZero(_plistid, 3) + ")");
+                RaisePropertyChanged("DaysDue");
+                RaisePropertyChanged("Name");
+            }
         }
         public decimal PerAdj
         {
@@ -71,7 +83,15 @@ namespace EdlDRO
         public string PListTypeName
         {
             get { return _plisttypename; }
-            set { _plisttypename = value; RaisePropertyChanged("PListTypeName"); }
+            set
+            {
+                _plisttypename = value;
+                _name = (String.IsNullOrEmpty(_plisttypename) ? "" : _plisttypename.Trim() + " ") +
+                    (_daysdue == 0 ? "" : _daysdue.ToString().Trim() + " DIAS") +
+                    (_plistid == 0 ? "" : " (" + Edl256.Helper.StrZero(_plistid, 3) + ")");
+                RaisePropertyChanged("PListTypeName");
+                RaisePropertyChanged("Name");
+            }
         }
         public string Flag
         {

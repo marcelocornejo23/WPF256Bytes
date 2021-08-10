@@ -34,12 +34,11 @@
             valBinding="True"    
             cntIsGridQuery="true"                             
             Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="Name" 
+        <cc:ccLblTextBox Grid.Row="6" x:Name="Name" 
             Key="Nombre:" cntTabOrder="2"
             cntIsGridQuery="true"     
             valWidth="200" txtCharacterCasing="Upper" 
-            cntIsRequired="true"     
-            valBinding="True"      
+            valBinding="True" cntIsReadOnly="True"      
             Style="{DynamicResource LbvTextBoxStyle}"/>
         <dro:ccCboSPriceListTypes Grid.Row="3" x:Name="PListTypeID" 
             Key="Tipo de Lista:" valBinding="true" 

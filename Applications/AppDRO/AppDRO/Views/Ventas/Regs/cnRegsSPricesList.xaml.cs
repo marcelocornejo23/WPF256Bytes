@@ -49,9 +49,8 @@ namespace AppDRO
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                LaboratoryID.IsEnabled = true;
-                PTypeID.IsEnabled = true;
-                btnSearch.IsEnabled = false;
+                PListTypeID.IsEnabled = true;
+                btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
             catch (Exception exCmd)
@@ -76,8 +75,7 @@ namespace AppDRO
                         Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
                     else
                     {
-                        LaboratoryID.IsEnabled = false;
-                        PTypeID.IsEnabled = false;
+                        PListTypeID.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;

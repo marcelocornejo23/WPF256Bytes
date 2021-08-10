@@ -13,35 +13,87 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Margin="10,5,10,5">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
-                Key="Laboratorio:" cntTabOrder="1" 
-                RaiseValueChanged="LaboratoryID_RaiseValueChanged"
-                valBinding="true" cntIsRequired="true"
-                valWidth="200" lblWidth="60" cntMargin="0,0,0,0"
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <dro:ccCboProductTypes Grid.Column="1" x:Name="PTypeID" 
-                Key="Tipo:" valBinding="true" 
-                valWidth="200" lblWidth="50" cntMargin="0,0,0,0"
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccButton  Grid.Column="3" x:Name="btnSearch"  
-                Content="BUSCAR" Height="22"
-                Width="70" Margin="20,-3,0,0"
-                Click="btnSearch_Click"            
-                Style="{DynamicResource ButtonStyle}"/>
-        </Grid>
-        <Grid Grid.Row="1" Margin="10,0,10,5">
+        <dro:ccCboSPriceListTypes Grid.Row="0" x:Name="PListTypeID" 
+            Key="Tipo de Lista:" valBinding="true"
+            valWidth="200" lblWidth="70" 
+            cntMargin="0,5,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboProductGroups Grid.Row="0"  x:Name="PListGroupID" 
+            Key="Grupo Prod:" valBinding="true" 
+            valWidth="200" lblWidth="70"
+            cntMargin="280,5,0,0" cntIsEnabled="False"
+            Style="{DynamicResource genEntityGroupsStyle}"/>
+        <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
+            Content="BUSCAR" Height="22"
+            Width="70" Margin="195,2,0,0"
+            Click="btnSearch_Click"            
+            Style="{DynamicResource ButtonStyle}"/>
+
+        <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID1" 
+            Key="Lista:" valBinding="true"
+            valWidth="200" lblWidth="70" 
+            cntMargin="0,0,0,0" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID2" 
+            Key="Lista:" valBinding="true"
+            valWidth="200" lblWidth="70" 
+            cntMargin="280,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID3" 
+            Key="Lista:" valBinding="true"
+            valWidth="200" lblWidth="70" 
+            cntMargin="560,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID4" 
+            Key="Lista:" valBinding="true"
+            valWidth="200" lblWidth="70" 
+            cntMargin="840,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID5" 
+            Key="Lista:" valBinding="true"
+            valWidth="200" lblWidth="70" 
+            cntMargin="1130,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>        
+
+
+        <dro:ccCboLaboratories Grid.Row="2" x:Name="LaboratoryID" 
+            Key="Laboratorio:" valBinding="true" 
+            valWidth="200" lblWidth="70" 
+            cntMargin="0,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboDrugs Grid.Row="2" x:Name="DrugID" 
+            Key="Droga:" valBinding="true" 
+            valWidth="200" lblWidth="70" 
+            cntMargin="280,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboProductTypes Grid.Row="2" x:Name="PTypeID" 
+            Key="Tipo de Prod:" valBinding="true" 
+            cboMaxItemsCollection="99"
+            valWidth="200" lblWidth="70" 
+            cntMargin="560,0,0,0"                               
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <dro:ccCboProdSaleTypes Grid.Row="2" x:Name="HTypeID" 
+            Key="Tipo de Venta:" valBinding="true" 
+            valWidth="200" lblWidth="70" 
+            cntMargin="840,0,0,0"                                   
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboProductGroups Grid.Row="2" x:Name="GroupID" 
+            Key="Grupo Prod:" valBinding="true" 
+            valWidth="200" lblWidth="70"
+            cntMargin="1130,0,5,0" 
+            Style="{DynamicResource genEntityGroupsStyle}"/>
+
+        <Grid Grid.Row="5" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1515" Height="500" 
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1400" Height="580" 
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
