@@ -218,5 +218,8 @@ namespace AppDRO
             return RetVal;
         }
         #endregion
+        public override void Debug()
+        {
+        }
     }
 }
