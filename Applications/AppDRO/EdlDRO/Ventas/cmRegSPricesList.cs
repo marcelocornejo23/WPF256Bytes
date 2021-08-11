@@ -24,6 +24,11 @@ namespace EdlDRO.Ventas
         private int _ptypeid;
         private int _htypeid;
         private int _groupid;
+        private bool _isvisiblel1;
+        private bool _isvisiblel2;
+        private bool _isvisiblel3;
+        private bool _isvisiblel4;
+        private bool _isvisiblel5;
         #endregion
 
         #region Properties
@@ -87,6 +92,31 @@ namespace EdlDRO.Ventas
             get { return _groupid; }
             set { _groupid = value; RaisePropertyChanged("GroupID"); }
         }
+        public bool IsVisibleL1
+        {
+            get { return _isvisiblel1; }
+            set { _isvisiblel1 = value; RaisePropertyChanged("IsVisibleL1"); }
+        }
+        public bool IsVisibleL2
+        {
+            get { return _isvisiblel2; }
+            set { _isvisiblel2 = value; RaisePropertyChanged("IsVisibleL2"); }
+        }
+        public bool IsVisibleL3
+        {
+            get { return _isvisiblel3; }
+            set { _isvisiblel3 = value; RaisePropertyChanged("IsVisibleL3"); }
+        }
+        public bool IsVisibleL4
+        {
+            get { return _isvisiblel4; }
+            set { _isvisiblel4 = value; RaisePropertyChanged("IsVisibleL4"); }
+        }
+        public bool IsVisibleL5
+        {
+            get { return _isvisiblel5; }
+            set { _isvisiblel5 = value; RaisePropertyChanged("IsVisibleL5"); }
+        }
         #endregion
     }
     #endregion
@@ -146,6 +176,7 @@ namespace EdlDRO.Ventas
         private bool _l1applyptope;
         private decimal _l1ptope;
 
+        private int _l2productid;
         private decimal _l2peradj;
         private decimal _l2cost;
         private decimal _l2peruti;
@@ -156,6 +187,7 @@ namespace EdlDRO.Ventas
         private bool _l2applyptope;
         private decimal _l2ptope;
 
+        private int _l3productid;
         private decimal _l3peradj;
         private decimal _l3cost;
         private decimal _l3peruti;
@@ -166,6 +198,7 @@ namespace EdlDRO.Ventas
         private bool _l3applyptope;
         private decimal _l3ptope;
 
+        private int _l4productid;
         private decimal _l4peradj;
         private decimal _l4cost;
         private decimal _l4peruti;
@@ -176,6 +209,7 @@ namespace EdlDRO.Ventas
         private bool _l4applyptope;
         private decimal _l4ptope;
 
+        private int _l5productid;
         private decimal _l5peradj;
         private decimal _l5cost;
         private decimal _l5peruti;
@@ -306,11 +340,7 @@ namespace EdlDRO.Ventas
         public decimal L1PerUti
         {
             get { return _l1peruti; }
-            set
-            {
-                _l1peruti = value; RaisePropertyChanged("L1PerUti");
-                //RaisePropertyChanged("L1Price");
-            }
+            set { _l1peruti = value; RaisePropertyChanged("L1PerUti"); }
         }
         public decimal L1Disc1
         {
@@ -352,7 +382,11 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Properties L2
-        public int L2ProductID { get; set; }
+        public int L2ProductID
+        {
+            get { return _l2productid; }
+            set { _l2productid = value; RaisePropertyChanged("L2ProductID"); }
+        }
         public decimal L2PerAdj
         {
             get { return _l2peradj; }
@@ -386,11 +420,7 @@ namespace EdlDRO.Ventas
         public decimal L2PerUti
         {
             get { return _l2peruti; }
-            set
-            {
-                _l2peruti = value; RaisePropertyChanged("L2PerUti");
-                //RaisePropertyChanged("L2Price");
-            }
+            set { _l2peruti = value; RaisePropertyChanged("L2PerUti"); }
         }
         public decimal L2Disc1
         {
@@ -424,7 +454,11 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Properties L3
-        public int L3ProductID { get; set; }
+        public int L3ProductID
+        {
+            get { return _l3productid; }
+            set { _l3productid = value; RaisePropertyChanged("L3ProductID"); }
+        }
         public decimal L3PerAdj
         {
             get { return _l3peradj; }
@@ -458,11 +492,7 @@ namespace EdlDRO.Ventas
         public decimal L3PerUti
         {
             get { return _l3peruti; }
-            set
-            {
-                _l3peruti = value; RaisePropertyChanged("L3PerUti");
-                //RaisePropertyChanged("L3Price");
-            }
+            set { _l3peruti = value; RaisePropertyChanged("L3PerUti"); }
         }
         public decimal L3Disc1
         {
@@ -496,7 +526,11 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Properties L4
-        public int L4ProductID { get; set; }
+        public int L4ProductID
+        {
+            get { return _l4productid; }
+            set { _l4productid = value; RaisePropertyChanged("L4ProductID"); }
+        }
         public decimal L4PerAdj
         {
             get { return _l4peradj; }
@@ -530,11 +564,7 @@ namespace EdlDRO.Ventas
         public decimal L4PerUti
         {
             get { return _l4peruti; }
-            set
-            {
-                _l4peruti = value; RaisePropertyChanged("L4PerUti");
-                //RaisePropertyChanged("L4Price");
-            }
+            set { _l4peruti = value; RaisePropertyChanged("L4PerUti"); }
         }
         public decimal L4Disc1
         {
@@ -568,7 +598,11 @@ namespace EdlDRO.Ventas
         #endregion
 
         #region Properties L5
-        public int L5ProductID { get; set; }
+        public int L5ProductID
+        {
+            get { return _l5productid; }
+            set { _l5productid = value; RaisePropertyChanged("L5ProductID"); }
+        }
         public decimal L5PerAdj
         {
             get { return _l5peradj; }
@@ -602,11 +636,7 @@ namespace EdlDRO.Ventas
         public decimal L5PerUti
         {
             get { return _l5peruti; }
-            set
-            {
-                _l5peruti = value; RaisePropertyChanged("L5PerUti");
-                //RaisePropertyChanged("L5Price");
-            }
+            set { _l5peruti = value; RaisePropertyChanged("L5PerUti"); }
         }
         public decimal L5Disc1
         {

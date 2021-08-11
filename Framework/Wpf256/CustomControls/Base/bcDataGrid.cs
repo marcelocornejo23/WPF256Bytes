@@ -964,8 +964,7 @@ namespace Wpf256.CustomControls
             }
             if (!IsValid)
             {
-                RowHeaderTemplate = "RowHeaderTemplateLocked";
-                    //"RowHeaderTemplateError";
+                RowHeaderTemplate = "RowHeaderTemplateError";
             }
             else
             {

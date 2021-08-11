@@ -20,18 +20,18 @@
         </Grid.RowDefinitions>
         <dro:ccCboSPriceListTypes Grid.Row="0" x:Name="PListTypeID" 
             Key="Tipo de Lista:" valBinding="true"
-            valWidth="200" lblWidth="70" 
+            valWidth="220" lblWidth="70" 
             cntMargin="0,5,0,0"
             RaiseValueChanged="PListTypeID_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboProductGroups Grid.Row="0"  x:Name="GPListID" 
             Key="Grupo Prod:" valBinding="true" 
-            valWidth="200" lblWidth="70"
-            cntMargin="280,5,0,0" cntIsEnabled="False"
+            valWidth="220" lblWidth="70"
+            cntMargin="300,5,0,0" cntIsEnabled="False"
             Style="{DynamicResource genEntityGroupsStyle}"/>
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
             Content="BUSCAR" Height="22"
-            Width="70" Margin="195,2,0,0"
+            Width="70" Margin="215,2,0,0"
             Click="btnSearch_Click"            
             Style="{DynamicResource ButtonStyle}"/>
 
@@ -41,63 +41,87 @@
             cntMargin="0,0,0,0" 
             RaiseValueChanged="PListID1_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="IsVisibleL1" 
+            Key="L1 Visibilidad:" lblWidth="0"
+            valBinding="True" cntMargin="275,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID2" 
             Key="Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
-            cntMargin="280,0,0,0"
+            cntMargin="300,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="IsVisibleL2" 
+            Key="L2 Visibilidad:" lblWidth="0"
+            valBinding="True" cntMargin="575,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID3" 
             Key="Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
-            cntMargin="560,0,0,0"
+            cntMargin="600,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="IsVisibleL3" 
+            Key="L3 Visibilidad:" lblWidth="0"
+            valBinding="True" cntMargin="875,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>        
         <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID4" 
             Key="Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
-            cntMargin="840,0,0,0"
+            cntMargin="900,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="IsVisibleL4" 
+            Key="L4 Visibilidad:" lblWidth="0"
+            valBinding="True" cntMargin="1175,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
         <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID5" 
             Key="Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
-            cntMargin="1130,0,0,0"
-            Style="{DynamicResource LbvComboBoxStyle}"/>        
-
+            cntMargin="1200,0,0,0"
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="IsVisibleL5" 
+            Key="L5 Visibilidad:" lblWidth="0"
+            valBinding="True" cntMargin="1475,0,10,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
 
         <dro:ccCboLaboratories Grid.Row="2" x:Name="LaboratoryID" 
             Key="Laboratorio:" valBinding="true" 
-            valWidth="200" lblWidth="70" 
+            valWidth="220" lblWidth="70" 
             cntMargin="0,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboDrugs Grid.Row="2" x:Name="DrugID" 
             Key="Droga:" valBinding="true" 
-            valWidth="200" lblWidth="70" 
-            cntMargin="280,0,0,0"
+            valWidth="220" lblWidth="70" 
+            cntMargin="300,0,0,0"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboProductTypes Grid.Row="2" x:Name="PTypeID" 
             Key="Tipo de Prod:" valBinding="true" 
             cboMaxItemsCollection="99"
-            valWidth="200" lblWidth="70" 
-            cntMargin="560,0,0,0"                               
+            valWidth="220" lblWidth="70" 
+            cntMargin="600,0,0,0"                               
             Style="{DynamicResource RbvComboBoxStyle}"/>
         <dro:ccCboProdSaleTypes Grid.Row="2" x:Name="HTypeID" 
             Key="Tipo de Venta:" valBinding="true" 
-            valWidth="200" lblWidth="70" 
-            cntMargin="840,0,0,0"                                   
+            valWidth="220" lblWidth="70" 
+            cntMargin="900,0,0,0"                                   
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboProductGroups Grid.Row="2" x:Name="GroupID" 
             Key="Grupo Prod:" valBinding="true" 
-            valWidth="200" lblWidth="70"
-            cntMargin="1130,0,5,0" 
+            valWidth="220" lblWidth="70"
+            cntMargin="1200,0,0,0" 
             Style="{DynamicResource genEntityGroupsStyle}"/>
 
+        <FrameworkElement x:Name="dummyElement" Visibility="Collapsed"/>
         <Grid Grid.Row="5" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1700" Height="580" 
+            <!--1490+375-->
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1865" Height="580" HorizontalScrollBarVisibility="Auto" FrozenColumnCount="6"
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" CanUserSortColumns="True"
                 Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.Resources>
+                    <cc:BindingProxy x:Key="proxy" Data="{Binding}"/>
+                </DataGrid.Resources>
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
@@ -105,13 +129,19 @@
                     <DataGridTextColumn Binding="{Binding ProdDesc}" 
                         Header="PRODUCTO" Width="300" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding LaboratoryName}" 
+                        Header="LABORATORIO" Width="125" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding DrugName}" 
+                        Header="DROGA" Width="200" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                         Binding="{Binding SaleType}" 
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="E" IsReadOnly="True"
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>
-
+                        Header="E" IsReadOnly="True" 
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>                    
+                    
                     <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -295,63 +325,78 @@
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
 
-                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True"
+                         Visibility="{Binding DataContext.IsVisibleL4, Source={x:Reference dummyElement}}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L4Cost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4Cost, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="UTI" Width="45">
+                    <cc:dgTemplateColumn Header="UTI" Width="45"
+                        Visibility="{Binding DataContext.IsVisibleL4, Source={x:Reference dummyElement}}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L4PerUti, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4PerUti, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <cc:dgTextBoxDecimal Text="{Binding Path=L4PerUti, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                <cc:dgTextBoxDecimal Text="{Binding Path=L4PerUti, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="PRECIO BASE" Width="80" IsReadOnly="True"
+                        Visibility="{Binding DataContext.IsVisibleL4, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, Source={x:Reference dummyElement}}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L4UPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4UPrice, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DTO" Width="45">
+                    <cc:dgTemplateColumn Header="DTO" Width="45"
+                        Visibility="{Binding DataContext.IsVisibleL4, Source={x:Reference dummyElement}}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L4Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4Disc1, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <cc:dgTextBoxDecimal Text="{Binding Path=L4Disc1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                <cc:dgTextBoxDecimal Text="{Binding Path=L4Disc1, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DTO" Width="45">
+                    <cc:dgTemplateColumn Header="DTO" Width="45"
+                        Visibility="{Binding DataContext.IsVisibleL4, Source={x:Reference dummyElement}}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L4Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4Disc2, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <cc:dgTextBoxDecimal Text="{Binding Path=L4Disc2, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                <cc:dgTextBoxDecimal Text="{Binding Path=L4Disc2, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True"
+                        Visibility="{Binding DataContext.IsVisibleL4, Source={x:Reference dummyElement}}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L4Price, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4Price, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>

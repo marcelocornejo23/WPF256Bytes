@@ -28,7 +28,7 @@ namespace BrlDRO.Ventas
                     oItem.Detail = dr["Detail"].ToString().Trim();
                     oItem.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oItem.DrugName = dr["DrugName"].ToString().Trim();
-                    oItem.DrugName = dr["PTypeName"].ToString().Trim();
+                    oItem.PTypeName = dr["PTypeName"].ToString().Trim();
                     oItem.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oItem.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
                     oItem.PListBaseID = Bdl256.fnHelper.ConvertToInt32(dr["PListBaseID"]);

@@ -64,7 +64,7 @@ namespace AppDRO
                 GroupID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
-            }
+}
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
@@ -145,6 +145,13 @@ namespace AppDRO
             }
             else
             {
+                pgbBegin(10);
+                foreach (Edl256.edScreenResolution item in Wpf256.bcApplication.ScreenResolutions)
+                {
+
+                }
+
+
                 objReg.ValidList = true;
                 if (objReg.PListID2 != 0 & PListID2.oEntity.PListTypeID != objReg.PListTypeID)
                     objReg.ValidList = false;
@@ -163,6 +170,7 @@ namespace AppDRO
                         }
                     }
                 }
+                pgbUpdate(5);
                 BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
                 try
                 {
@@ -188,11 +196,21 @@ namespace AppDRO
                         dtgParent.SelectedIndex = 0;
                         DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
                         if (FirstCell != null) FirstCell.Focus();
+                        Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                        if (chw != null)
+                        {
+                            Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                            ucr.btnEnabled(true, true);
+                        }
                     }
                 }
                 catch (Exception exCmd)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+                finally
+                {
+                    pgbEnd();
                 }
             }
         }
