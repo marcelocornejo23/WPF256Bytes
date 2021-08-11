@@ -11,7 +11,7 @@ CREATE TABLE [sal].[PriceListTypes](
 	[Priority] [tinyint] NOT NULL default(9),
 	[DateIni] [date] NULL,
 	[DateEnd] [date] NULL,
-	[InvTypeID] [gen].[InvTypeID] NOT NULL,
+	[PListID] [int] NOT NULL,
 	[ApplyPTope] [bit] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],

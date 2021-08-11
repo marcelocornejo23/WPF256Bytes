@@ -29,7 +29,7 @@ GO
 
 Create Or Alter Procedure [sal].[uspGetPricesList]
 (
-	@UserLog varchar(20)
+	@EntityID int,@UserLog varchar(20)
 )
 As
 Begin
@@ -38,7 +38,8 @@ Begin
 	Begin Try
 		Select PListID,Name,Active,PListTypeID,PListTypeName,DaysDue
 			From [sal].[vPricesList]
-			Where Enabled=1
+			Where (@EntityID=0 or @EntityID=PListTypeID)
+				and Active=1
 	End Try
 	Begin Catch
 		Set @Flag=-1

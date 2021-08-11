@@ -1,0 +1,50 @@
+﻿Create Or Alter Procedure [sal].[uspGetPricesListProd]
+(
+	@GPListID int,@PListID1 int,
+	@PListID2 int,@PListID3 int,
+	@PListID4 int,@PListID5 int,
+	@LaboratoryID int,@DrugID int,
+	@PTypeID int,@HTypeID int,
+	@GroupID int,@UserLog varchar(20)
+)
+As
+--Exec [sal].[uspGetPricesListProd] 13,1,2,0,0,0,0,0,0,0,0,'mc'
+--tomar precios bases de publico o de precios formados en listas de compras
+--tomar los costos desde las listas de compras
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.PListID,PListName=a.Name,a.DaysDue,
+			a.PListBaseID,a.PerAdj,b.ApplyPTope,
+			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
+			e.HTypeID,e.UPrice,e.UPriceDate,Cost=e.LastCost,
+			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
+			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
+			PTope=isnull(d.PTope,0)
+		From [sal].[PricesList] a
+		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
+		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
+			and c.GroupID=@GPListID
+		Left Outer Join [sal].[ProductsPricesLis] d On a.PListID=d.PListID
+			and c.EntityID=d.ProductID
+		Left Outer Join [pro].[Products] e On c.EntityID=e.ProductID
+		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID
+		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
+		Where a.PListID In (@PListID1,@PListID2,@PListID3,@PListID4,@PListID5)
+			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
+			and (@DrugID=0 or @DrugID=e.DrugID)
+			and (@PTypeID=0 or @PTypeID=e.PTypeID)
+			and (@HTypeID=0 or @HTypeID=e.HTypeID)
+			and (@GroupID=0 or c.EntityID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
+			and a.Enabled=1
+			and d.ProductID is not null
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO

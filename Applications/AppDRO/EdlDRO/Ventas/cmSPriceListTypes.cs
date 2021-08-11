@@ -10,6 +10,7 @@ namespace EdlDRO.Ventas
         public int PListTypeID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
+        public int GroupID { get; set; }
     }
 
     public class cmPriceListType : Edl256.cmCRUD
@@ -23,7 +24,7 @@ namespace EdlDRO.Ventas
         private int _priority;
         private DateTime _dateini;
         private DateTime _dateend;
-        private int _invtypeid;
+        private int _plistid;
         private bool? _applyptope;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
@@ -72,10 +73,10 @@ namespace EdlDRO.Ventas
             get { return _dateend; }
             set { _dateend = value; RaisePropertyChanged("DateEnd"); }
         }
-        public int InvTypeID
+        public int PListID
         {
-            get { return _invtypeid; }
-            set { _invtypeid = value; RaisePropertyChanged("InvTypeID"); }
+            get { return _plistid; }
+            set { _plistid = value; RaisePropertyChanged("PListID"); }
         }
         public bool? ApplyPTope
         {

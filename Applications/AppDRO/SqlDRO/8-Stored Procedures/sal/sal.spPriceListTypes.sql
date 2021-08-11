@@ -7,9 +7,9 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PListTypeID,Name,Active
+		Select PListTypeID,Name,Active,GroupID
 			From [sal].[PriceListTypes]
-			Where Enabled=1
+			Where Active=1
 	End Try
 	Begin Catch
 		Set @Flag=-1
@@ -37,13 +37,13 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[PriceListTypes]
-				(Name,Active,GroupID,InvTypeID,
+				(Name,Active,GroupID,PListID,
 					ApplyPTope,Priority,DateIni,DateEnd,CreUser)
-				Select Name,Active,GroupID,InvTypeID,
+				Select Name,Active,GroupID,PListID,
 					ApplyPTope,Priority,DateIni,DateEnd,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,GroupID int,ApplyPTope bit,
-						InvTypeID int,Priority int,DateIni date,DateEnd date)
+						PListID int,Priority int,DateIni date,DateEnd date)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -77,14 +77,14 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[PriceListTypes]
 				Set Name=x.Name,Active=x.Active,GroupID=x.GroupID,
-					InvTypeID=x.InvTypeID,Priority=x.Priority,
+					PListID=x.PListID,Priority=x.Priority,
 					ApplyPTope=x.ApplyPTope,
 					DateIni=x.DateIni,DateEnd=x.DateEnd,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[PriceListTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PListTypeID int,Name char(30),
-					Active bit,GroupID int,InvTypeID int,ApplyPTope bit,
+					Active bit,GroupID int,PListID int,ApplyPTope bit,
 					Priority int,DateIni date,DateEnd date) x
 				Where a.PListTypeID=x.PListTypeID	
 			Set @Flag=@@Rowcount
@@ -146,7 +146,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[sal].[vPriceListTypes]'
-		Set @Columns='PListTypeID,name,active,enabled,groupid,groupname,invtypeid,
+		Set @Columns='PListTypeID,name,active,enabled,groupid,groupname,plistid,
 			applyptope,priority,dateini,dateend,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

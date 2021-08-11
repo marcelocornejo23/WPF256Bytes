@@ -1,0 +1,819 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace EdlDRO.Ventas
+{
+    #region rgPricesList
+    public class rgPricesList : Edl256.cmRegs
+    {
+        public bool ValidList;
+
+        #region Fields
+        private int _plisttypeid;
+        private int _gplistid;
+        private int _plistid1;
+        private int _plistid2;
+        private int _plistid3;
+        private int _plistid4;
+        private int _plistid5;
+        private int _laboratoryid;
+        private int _drugid;
+        private int _ptypeid;
+        private int _htypeid;
+        private int _groupid;
+        #endregion
+
+        #region Properties
+        public int PListTypeID
+        {
+            get { return _plisttypeid; }
+            set { _plisttypeid = value; RaisePropertyChanged("PListTypeID"); }
+        }
+        public int GPListID
+        {
+            get { return _gplistid; }
+            set { _gplistid = value; RaisePropertyChanged("GPListID"); }
+        }
+        public int PListID1
+        {
+            get { return _plistid1; }
+            set { _plistid1 = value; RaisePropertyChanged("PListID1"); }
+        }
+        public int PListID2
+        {
+            get { return _plistid2; }
+            set { _plistid2 = value; RaisePropertyChanged("PListID2"); }
+        }
+        public int PListID3
+        {
+            get { return _plistid3; }
+            set { _plistid3 = value; RaisePropertyChanged("PListID3"); }
+        }
+        public int PListID4
+        {
+            get { return _plistid4; }
+            set { _plistid4 = value; RaisePropertyChanged("PListID4"); }
+        }
+        public int PListID5
+        {
+            get { return _plistid5; }
+            set { _plistid5 = value; RaisePropertyChanged("PListID5"); }
+        }
+        public int LaboratoryID
+        {
+            get { return _laboratoryid; }
+            set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
+        }
+        public int DrugID
+        {
+            get { return _drugid; }
+            set { _drugid = value; RaisePropertyChanged("DrugID"); }
+        }
+        public int PTypeID
+        {
+            get { return _ptypeid; }
+            set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
+        }
+        public int HTypeID
+        {
+            get { return _htypeid; }
+            set { _htypeid = value; RaisePropertyChanged("HTypeID"); }
+        }
+        public int GroupID
+        {
+            get { return _groupid; }
+            set { _groupid = value; RaisePropertyChanged("GroupID"); }
+        }
+        #endregion
+    }
+    #endregion
+
+    #region enProductPricesList
+    public class enProductPricesList
+    {
+        #region Producto
+        public int ProductID { get; set; }
+        public string ProductName { get; set; }
+        public string Detail { get; set; }
+        public string LaboratoryName { get; set; }
+        public string DrugName { get; set; }
+        public string PTypeName { get; set; }
+        public int HTypeID { get; set; }
+        #endregion
+
+        #region Lista
+        public int PListID { get; set; }
+        public int DaysDue { get; set; }
+        public int PListBaseID { get; set; }
+        public decimal PerAdj { get; set; }
+        public bool ApplyPTope { get; set; }
+        public decimal Cost { get; set; }
+        public decimal UPrice { get; set; }
+        public DateTime UPriceDate { get; set; }
+        public decimal Disc1 { get; set; }
+        public decimal Disc2 { get; set; }
+        public decimal PTope { get; set; }
+        #endregion
+    }
+    #endregion
+
+    #region dgProductPricesList
+    public class dgProductPricesList : Edl256.dgRow
+    {
+        #region Fields Producto
+        public bool ValidList;
+        public int Decimals = 2;
+        private int _productid;
+        private string _productname;
+        private string _detail;
+        private string _laboratoryname;
+        private string _drugname;
+        private string _ptypename;
+        private int _htypeid;
+        #endregion
+
+        #region Fields Listas
+        private decimal _l1peradj;
+        private decimal _l1cost;
+        private decimal _l1peruti;
+        private decimal _l1uprice;
+        private DateTime _l1upricedate;
+        private decimal _l1disc1;
+        private decimal _l1disc2;
+        private bool _l1applyptope;
+        private decimal _l1ptope;
+
+        private decimal _l2peradj;
+        private decimal _l2cost;
+        private decimal _l2peruti;
+        private decimal _l2uprice;
+        private DateTime _l2upricedate;
+        private decimal _l2disc1;
+        private decimal _l2disc2;
+        private bool _l2applyptope;
+        private decimal _l2ptope;
+
+        private decimal _l3peradj;
+        private decimal _l3cost;
+        private decimal _l3peruti;
+        private decimal _l3uprice;
+        private DateTime _l3upricedate;
+        private decimal _l3disc1;
+        private decimal _l3disc2;
+        private bool _l3applyptope;
+        private decimal _l3ptope;
+
+        private decimal _l4peradj;
+        private decimal _l4cost;
+        private decimal _l4peruti;
+        private decimal _l4uprice;
+        private DateTime _l4upricedate;
+        private decimal _l4disc1;
+        private decimal _l4disc2;
+        private bool _l4applyptope;
+        private decimal _l4ptope;
+
+        private decimal _l5peradj;
+        private decimal _l5cost;
+        private decimal _l5peruti;
+        private decimal _l5uprice;
+        private DateTime _l5upricedate;
+        private decimal _l5disc1;
+        private decimal _l5disc2;
+        private bool _l5applyptope;
+        private decimal _l5ptope;
+        #endregion
+
+        #region Properties Productos
+        public int ProductID
+        {
+            get { return _productid; }
+            set
+            {
+                _productid = value; RaisePropertyChanged("ProductID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public string ProductName
+        {
+            get { return _productname; }
+            set
+            {
+                _productname = value;
+                RaisePropertyChanged("ProductName");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string Detail
+        {
+            get { return _detail; }
+            set
+            {
+                _detail = value;
+                RaisePropertyChanged("Detail");
+                RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string ProdDesc
+        {
+            get
+            {
+                return (!String.IsNullOrEmpty(_productname) ? _productname.Trim() : "") +
+                    (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
+            }
+        }
+        public string LaboratoryName
+        {
+            get { return _laboratoryname; }
+            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+        }
+        public string DrugName
+        {
+            get { return _drugname; }
+            set { _drugname = value; RaisePropertyChanged("DrugName"); }
+        }
+        public string PTypeName
+        {
+            get { return _ptypename; }
+            set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
+        }
+        public int HTypeID
+        {
+            get { return _htypeid; }
+            set
+            {
+                _htypeid = value;
+                RaisePropertyChanged("HTypeID");
+                RaisePropertyChanged("SaleType");
+            }
+        }
+        public string SaleType
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_htypeid)
+                {
+                    case 1:
+                        RetVal = "E";
+                        break;
+                    case 2:
+                        RetVal = "H";
+                        break;
+                    case 3:
+                        RetVal = "I";
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Properties L1
+        public decimal L1PerAdj
+        {
+            get { return _l1peradj; }
+            set { _l1peradj = value; RaisePropertyChanged("L1PerAdj"); }
+        }
+        public decimal L1Cost
+        {
+            get { return _l1cost; }
+            set { _l1cost = value; RaisePropertyChanged("L1Cost"); }
+        }
+        public decimal L1UPrice
+        {
+            get { return _l1uprice; }
+            set { _l1uprice = value; RaisePropertyChanged("L1UPrice"); }
+        }
+        public DateTime L1UPriceDate
+        {
+            get { return _l1upricedate; }
+            set { _l1upricedate = value; RaisePropertyChanged("L1UPriceDate"); }
+        }
+        public decimal L1PTope
+        {
+            get { return _l1ptope; }
+            set { _l1ptope = value; RaisePropertyChanged("L1PTope"); }
+        }
+        public bool L1ApplyPTope
+        {
+            get { return _l1applyptope; }
+            set { _l1applyptope = value; RaisePropertyChanged("L1ApplyPTope"); }
+        }
+        public decimal L1PerUti
+        {
+            get { return _l1peruti; }
+            set
+            {
+                _l1peruti = value; RaisePropertyChanged("L1PerUti");
+                RaisePropertyChanged("L1Price");
+            }
+        }
+        public decimal L1Disc1
+        {
+            get { return _l1disc1; }
+            set
+            {
+                _l1disc1 = value; RaisePropertyChanged("L1Disc1");
+                RaisePropertyChanged("L1Price");
+            }
+        }
+        public decimal L1Disc2
+        {
+            get { return _l1disc2; }
+            set
+            {
+                _l1disc2 = value; RaisePropertyChanged("L1Disc2");
+                RaisePropertyChanged("L1Price");
+            }
+        }
+        public decimal L1Price
+        {
+            get
+            {
+                decimal RetVal = 0;
+                RetVal = L1UPrice - Math.Round(L1UPrice * L1Disc1 / 100, Decimals) -
+                    Math.Round(L1UPrice - Math.Round(L1UPrice * L1Disc1 / 100, Decimals) * L1Disc2 / 100, Decimals);
+                L1PerUti = L1Cost == 0 ? 0 : ((100 * RetVal) - 100) / L1Cost;
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Properties L2
+        public decimal L2PerAdj
+        {
+            get { return _l2peradj; }
+            set { _l2peradj = value; RaisePropertyChanged("L2PerAdj"); }
+        }
+        public decimal L2Cost
+        {
+            get { return _l2cost; }
+            set { _l2cost = value; RaisePropertyChanged("L2Cost"); }
+        }
+        public decimal L2UPrice
+        {
+            get { return _l2uprice; }
+            set { _l2uprice = value; RaisePropertyChanged("L2UPrice"); }
+        }
+        public DateTime L2UPriceDate
+        {
+            get { return _l2upricedate; }
+            set { _l2upricedate = value; RaisePropertyChanged("L2UPriceDate"); }
+        }
+        public decimal L2PTope
+        {
+            get { return _l2ptope; }
+            set { _l2ptope = value; RaisePropertyChanged("L2PTope"); }
+        }
+        public bool L2ApplyPTope
+        {
+            get { return _l2applyptope; }
+            set { _l2applyptope = value; RaisePropertyChanged("L2ApplyPTope"); }
+        }
+        public decimal L2PerUti
+        {
+            get { return _l2peruti; }
+            set
+            {
+                _l2peruti = value; RaisePropertyChanged("L2PerUti");
+                RaisePropertyChanged("L2Price");
+            }
+        }
+        public decimal L2Disc1
+        {
+            get { return _l2disc1; }
+            set
+            {
+                _l2disc1 = value; RaisePropertyChanged("L2Disc1");
+                RaisePropertyChanged("L2Price");
+            }
+        }
+        public decimal L2Disc2
+        {
+            get { return _l2disc2; }
+            set
+            {
+                _l2disc2 = value; RaisePropertyChanged("L2Disc2");
+                RaisePropertyChanged("L2Price");
+            }
+        }
+        public decimal L2Price
+        {
+            get
+            {
+                decimal RetVal = 0;
+                RetVal = L2UPrice - Math.Round(L2UPrice * L2Disc1 / 100, Decimals) -
+                    Math.Round(L2UPrice - Math.Round(L2UPrice * L2Disc1 / 100, Decimals) * L2Disc2 / 100, Decimals);
+                L2PerUti = L2Cost == 0 ? 0 : ((100 * RetVal) - 100) / L2Cost;
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Properties L3
+        public decimal L3PerAdj
+        {
+            get { return _l3peradj; }
+            set { _l3peradj = value; RaisePropertyChanged("L3PerAdj"); }
+        }
+        public decimal L3Cost
+        {
+            get { return _l3cost; }
+            set { _l3cost = value; RaisePropertyChanged("L3Cost"); }
+        }
+        public decimal L3UPrice
+        {
+            get { return _l3uprice; }
+            set { _l3uprice = value; RaisePropertyChanged("L3UPrice"); }
+        }
+        public DateTime L3UPriceDate
+        {
+            get { return _l3upricedate; }
+            set { _l3upricedate = value; RaisePropertyChanged("L3UPriceDate"); }
+        }
+        public decimal L3PTope
+        {
+            get { return _l3ptope; }
+            set { _l3ptope = value; RaisePropertyChanged("L3PTope"); }
+        }
+        public bool L3ApplyPTope
+        {
+            get { return _l3applyptope; }
+            set { _l3applyptope = value; RaisePropertyChanged("L3ApplyPTope"); }
+        }
+        public decimal L3PerUti
+        {
+            get { return _l3peruti; }
+            set
+            {
+                _l3peruti = value; RaisePropertyChanged("L3PerUti");
+                RaisePropertyChanged("L3Price");
+            }
+        }
+        public decimal L3Disc1
+        {
+            get { return _l3disc1; }
+            set
+            {
+                _l3disc1 = value; RaisePropertyChanged("L3Disc1");
+                RaisePropertyChanged("L3Price");
+            }
+        }
+        public decimal L3Disc2
+        {
+            get { return _l3disc2; }
+            set
+            {
+                _l3disc2 = value; RaisePropertyChanged("L3Disc2");
+                RaisePropertyChanged("L3Price");
+            }
+        }
+        public decimal L3Price
+        {
+            get
+            {
+                decimal RetVal = 0;
+                RetVal = L3UPrice - Math.Round(L3UPrice * L3Disc1 / 100, Decimals) -
+                    Math.Round(L3UPrice - Math.Round(L3UPrice * L3Disc1 / 100, Decimals) * L3Disc2 / 100, Decimals);
+                L3PerUti = L3Cost == 0 ? 0 : ((100 * RetVal) - 100) / L3Cost;
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Properties L4
+        public decimal L4PerAdj
+        {
+            get { return _l4peradj; }
+            set { _l4peradj = value; RaisePropertyChanged("L4PerAdj"); }
+        }
+        public decimal L4Cost
+        {
+            get { return _l4cost; }
+            set { _l4cost = value; RaisePropertyChanged("L4Cost"); }
+        }
+        public decimal L4UPrice
+        {
+            get { return _l4uprice; }
+            set { _l4uprice = value; RaisePropertyChanged("L4UPrice"); }
+        }
+        public DateTime L4UPriceDate
+        {
+            get { return _l4upricedate; }
+            set { _l4upricedate = value; RaisePropertyChanged("L4UPriceDate"); }
+        }
+        public decimal L4PTope
+        {
+            get { return _l4ptope; }
+            set { _l4ptope = value; RaisePropertyChanged("L4PTope"); }
+        }
+        public bool L4ApplyPTope
+        {
+            get { return _l4applyptope; }
+            set { _l4applyptope = value; RaisePropertyChanged("L4ApplyPTope"); }
+        }
+        public decimal L4PerUti
+        {
+            get { return _l4peruti; }
+            set
+            {
+                _l4peruti = value; RaisePropertyChanged("L4PerUti");
+                RaisePropertyChanged("L4Price");
+            }
+        }
+        public decimal L4Disc1
+        {
+            get { return _l4disc1; }
+            set
+            {
+                _l4disc1 = value; RaisePropertyChanged("L4Disc1");
+                RaisePropertyChanged("L4Price");
+            }
+        }
+        public decimal L4Disc2
+        {
+            get { return _l4disc2; }
+            set
+            {
+                _l4disc2 = value; RaisePropertyChanged("L4Disc2");
+                RaisePropertyChanged("L4Price");
+            }
+        }
+        public decimal L4Price
+        {
+            get
+            {
+                decimal RetVal = 0;
+                RetVal = L4UPrice - Math.Round(L4UPrice * L4Disc1 / 100, Decimals) -
+                    Math.Round(L4UPrice - Math.Round(L4UPrice * L4Disc1 / 100, Decimals) * L4Disc2 / 100, Decimals);
+                L4PerUti = L4Cost == 0 ? 0 : ((100 * RetVal) - 100) / L4Cost;
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Properties L5
+        public decimal L5PerAdj
+        {
+            get { return _l5peradj; }
+            set { _l5peradj = value; RaisePropertyChanged("L5PerAdj"); }
+        }
+        public decimal L5Cost
+        {
+            get { return _l5cost; }
+            set { _l5cost = value; RaisePropertyChanged("L5Cost"); }
+        }
+        public decimal L5UPrice
+        {
+            get { return _l5uprice; }
+            set { _l5uprice = value; RaisePropertyChanged("L5UPrice"); }
+        }
+        public DateTime L5UPriceDate
+        {
+            get { return _l5upricedate; }
+            set { _l5upricedate = value; RaisePropertyChanged("L5UPriceDate"); }
+        }
+        public decimal L5PTope
+        {
+            get { return _l5ptope; }
+            set { _l5ptope = value; RaisePropertyChanged("L5PTope"); }
+        }
+        public bool L5ApplyPTope
+        {
+            get { return _l5applyptope; }
+            set { _l5applyptope = value; RaisePropertyChanged("L5ApplyPTope"); }
+        }
+        public decimal L5PerUti
+        {
+            get { return _l5peruti; }
+            set
+            {
+                _l5peruti = value; RaisePropertyChanged("L5PerUti");
+                RaisePropertyChanged("L5Price");
+            }
+        }
+        public decimal L5Disc1
+        {
+            get { return _l5disc1; }
+            set
+            {
+                _l5disc1 = value; RaisePropertyChanged("L5Disc1");
+                RaisePropertyChanged("L5Price");
+            }
+        }
+        public decimal L5Disc2
+        {
+            get { return _l5disc2; }
+            set
+            {
+                _l5disc2 = value; RaisePropertyChanged("L5Disc2");
+                RaisePropertyChanged("L5Price");
+            }
+        }
+        public decimal L5Price
+        {
+            get
+            {
+                decimal RetVal = 0;
+                RetVal = L5UPrice - Math.Round(L5UPrice * L5Disc1 / 100, Decimals) -
+                    Math.Round(L5UPrice - Math.Round(L5UPrice * L5Disc1 / 100, Decimals) * L5Disc2 / 100, Decimals);
+                L5PerUti = L5Cost == 0 ? 0 : ((100 * RetVal) - 100) / L5Cost;
+                return RetVal;
+            }
+        }
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return ProductID.ToString();
+            }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "ProductID":
+                    if (ProductID == 0)
+                        ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
+                    break;
+                case "L2PerUti":
+                case "L2Disc1":
+                case "L2Disc2":
+                    if (ValidList & L2Price < L1Price)
+                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA UNO";
+                    break;
+                case "L3PerUti":
+                case "L3Disc1":
+                case "L3Disc2":
+                    if (ValidList & L3Price < L2Price)
+                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA DOS";
+                    break;
+                case "L4PerUti":
+                case "L4Disc1":
+                case "L4Disc2":
+                    if (ValidList & L4Price < L3Price)
+                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA TRES";
+                    break;
+                case "L5PerUti":
+                case "L5Disc1":
+                case "L5Disc2":
+                    if (ValidList & L5Price < L4Price)
+                        ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA CUATRO";
+                    break;
+            }
+            return ErrorMsg;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region cmRegPricesList
+    public class cmRegPricesList : rgPricesList
+    {
+        public List<enProductPricesList> Details = new List<enProductPricesList>();
+        public Edl256.FullObservableCollection<dgProductPricesList> Products = new Edl256.FullObservableCollection<dgProductPricesList>();
+
+        #region SetProducts
+        public void SetProducts()
+        {
+            Products.Clear();
+            Products.AddRange(Details.GroupBy(x => new { x.ProductID, x.ProductName, x.Detail, x.LaboratoryName, x.DrugName, x.PTypeName, x.HTypeID })
+                .Select(y => new dgProductPricesList
+                {
+                    ProductID = y.First().ProductID,
+                    ProductName = y.First().ProductName,
+                    Detail = y.First().Detail,
+                    LaboratoryName = y.First().LaboratoryName,
+                    DrugName = y.First().DrugName,
+                    PTypeName = y.First().PTypeName,
+                    HTypeID = y.First().HTypeID,
+                    ValidList = ValidList
+                }
+                ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
+            foreach (enProductPricesList item in Details)
+            {
+                foreach (dgProductPricesList itep in Products.Where(x => x.ProductID == item.ProductID))
+                {
+                    if (item.PListID == PListID1)
+                    {
+                        itep.L1Cost = item.Cost;
+                        itep.L1UPrice = item.UPrice;
+                        itep.L1UPriceDate = item.UPriceDate;
+                        itep.L1Disc1 = item.Disc1;
+                        itep.L1Disc2 = item.Disc2;
+                        itep.L1PTope = item.PTope;
+                        itep.L1ApplyPTope = item.ApplyPTope;
+                        itep.L1PerAdj = item.PerAdj;
+                        break;
+                    }
+                    if (item.PListID == PListID2)
+                    {
+                        itep.L2Cost = item.Cost;
+                        itep.L2UPrice = item.UPrice;
+                        itep.L2UPriceDate = item.UPriceDate;
+                        itep.L2Disc1 = item.Disc1;
+                        itep.L2Disc2 = item.Disc2;
+                        itep.L2PTope = item.PTope;
+                        itep.L2ApplyPTope = item.ApplyPTope;
+                        itep.L2PerAdj = item.PerAdj;
+                        break;
+                    }
+                    if (item.PListID == PListID3)
+                    {
+                        itep.L3Cost = item.Cost;
+                        itep.L3UPrice = item.UPrice;
+                        itep.L3UPriceDate = item.UPriceDate;
+                        itep.L3Disc1 = item.Disc1;
+                        itep.L3Disc2 = item.Disc2;
+                        itep.L3PTope = item.PTope;
+                        itep.L3ApplyPTope = item.ApplyPTope;
+                        itep.L3PerAdj = item.PerAdj;
+                        break;
+                    }
+                    if (item.PListID == PListID4)
+                    {
+                        itep.L4Cost = item.Cost;
+                        itep.L4UPrice = item.UPrice;
+                        itep.L4UPriceDate = item.UPriceDate;
+                        itep.L4Disc1 = item.Disc1;
+                        itep.L4Disc2 = item.Disc2;
+                        itep.L4PTope = item.PTope;
+                        itep.L4ApplyPTope = item.ApplyPTope;
+                        itep.L4PerAdj = item.PerAdj;
+                        break;
+                    }
+                    if (item.PListID == PListID5)
+                    {
+                        itep.L5Cost = item.Cost;
+                        itep.L5UPrice = item.UPrice;
+                        itep.L5UPriceDate = item.UPriceDate;
+                        itep.L5Disc1 = item.Disc1;
+                        itep.L5Disc2 = item.Disc2;
+                        itep.L5PTope = item.PTope;
+                        itep.L5ApplyPTope = item.ApplyPTope;
+                        itep.L5PerAdj = item.PerAdj;
+                        break;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region SetDetails
+        public void SetDetails()
+        {
+            foreach (dgProductPricesList item in Products)
+            {
+                foreach (enProductPricesList ited in Details.Where(x => x.ProductID == item.ProductID))
+                {
+                    if (ited.PListID == PListID1)
+                    {
+                        ited.Disc1 = item.L1Disc1;
+                        ited.Disc2 = item.L1Disc2;
+                    }
+                    if (ited.PListID == PListID2)
+                    {
+                        ited.Disc1 = item.L2Disc1;
+                        ited.Disc2 = item.L2Disc2;
+                    }
+                    if (ited.PListID == PListID3)
+                    {
+                        ited.Disc1 = item.L3Disc1;
+                        ited.Disc2 = item.L3Disc2;
+                    }
+                    if (ited.PListID == PListID4)
+                    {
+                        ited.Disc1 = item.L4Disc1;
+                        ited.Disc2 = item.L4Disc2;
+                    }
+                    if (ited.PListID == PListID5)
+                    {
+                        ited.Disc1 = item.L5Disc1;
+                        ited.Disc2 = item.L5Disc2;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region ResetList
+        public override void ResetList()
+        {
+            if (Details != null) Details.Clear();
+            if (Products != null) Products.Clear();
+        }
+        #endregion
+    }
+    #endregion
+}

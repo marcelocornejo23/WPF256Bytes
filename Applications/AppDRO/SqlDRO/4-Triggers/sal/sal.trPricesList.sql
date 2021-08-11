@@ -6,7 +6,7 @@ Begin
 			From [sal].[PricesList] y,
 			(Select i.PListID,Name=rtrim(isnull(p.Name,''))+' '+
 				case when i.DaysDue>0 then ltrim(rtrim(str(i.DaysDue)))+' DIAS ' else '' end+
-				'('+Right('000'+Convert(varchar(3),PListID),3)+')'
+				'('+Right('000'+Convert(varchar(3),i.PListID),3)+')'
 				From Inserted i
 				Left Outer Join [sal].[PriceListTypes] p On i.PListTypeID=p.PListTypeID) z
 			Where y.PListID=z.PListID
@@ -29,7 +29,7 @@ Begin
 				From [sal].[PricesList] y,
 				(Select i.PListID,Name=rtrim(isnull(p.Name,''))+' '+
 					case when i.DaysDue>0 then ltrim(rtrim(str(i.DaysDue)))+' DIAS ' else '' end+
-					'('+Right('000'+Convert(varchar(3),PListID),3)+')'
+					'('+Right('000'+Convert(varchar(3),i.PListID),3)+')'
 					From Inserted i
 					Left Outer Join [sal].[PriceListTypes] p On i.PListTypeID=p.PListTypeID) z
 				Where y.PListID=z.PListID

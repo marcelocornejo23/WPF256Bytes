@@ -22,8 +22,9 @@
             Key="Tipo de Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
             cntMargin="0,5,0,0"
+            RaiseValueChanged="PListTypeID_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboProductGroups Grid.Row="0"  x:Name="PListGroupID" 
+        <dro:ccCboProductGroups Grid.Row="0"  x:Name="GPListID" 
             Key="Grupo Prod:" valBinding="true" 
             valWidth="200" lblWidth="70"
             cntMargin="280,5,0,0" cntIsEnabled="False"
@@ -38,6 +39,7 @@
             Key="Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
             cntMargin="0,0,0,0" 
+            RaiseValueChanged="PListID1_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID2" 
             Key="Lista:" valBinding="true"
@@ -94,7 +96,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1400" Height="580" 
-                CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
+                CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" CanUserSortColumns="True"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"

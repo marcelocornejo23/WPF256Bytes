@@ -8,11 +8,18 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
+    public class daSPriceList : Bdl256.bdENPC
+    {
+        public daSPriceList()
+        {
+            spGetList = "[sal].[uspGetPricesList]";
+        }
+
+    }
     public class daSPricesList : Bdl256.bdINPC
     {
         public daSPricesList()
         {
-            spGetList = "[sal].[uspGetPricesList]";
             spGetData = "[sal].[uspGetCrudPricesList]";
             spAddData = "[sal].[uspAddCrudPricesList]";
             spUpdData = "[sal].[uspUpdCrudPricesList]";

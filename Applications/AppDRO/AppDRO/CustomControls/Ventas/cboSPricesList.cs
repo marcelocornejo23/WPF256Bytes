@@ -13,17 +13,49 @@ namespace AppDRO
 {
     public class ccCboSPricesList : Wpf256.CustomControls.ccLblComboBox
     {
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
+        List<EdlDRO.enSPriceList> oEntities;
+        public EdlDRO.enSPriceList oEntity = new EdlDRO.enSPriceList();
+
+        #region ValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(ccCboSPricesList));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+
+        public override void ValueChanged(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+                if (EntityID == 0)
+                    oEntity = new EdlDRO.enSPriceList();
+                else
+                    oEntity = oEntities.Where(x => x.PListID == EntityID).Single();
+                RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+
+        #region UpdList
+        public override void UpdList(int PListTypeID)
         {
             BrlDRO.brSPricesList oBrl = new BrlDRO.brSPricesList();
             try
             {
-                List<EdlDRO.enSPriceList> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                oEntities.OrderBy(x => x.PListID);
+                oEntities = oBrl.GetList(PListTypeID, Wpf256.bcApplication._UserLog);
+                oEntities.OrderBy(x => x.PListID).ThenBy(x => x.DaysDue);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
+                    val._oItems.Clear();
                     foreach (EdlDRO.enSPriceList oEntity in oEntities)
                     {
                         val._oItems.Add(new Edl256.edComboBox()
@@ -33,6 +65,8 @@ namespace AppDRO
                             Active = oEntity.Active,
                         });
                     }
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
                 }
             }
             catch (Exception exCmd)
@@ -43,6 +77,13 @@ namespace AppDRO
             {
                 oBrl = null;
             }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            UpdList(0);
         }
         #endregion
     }

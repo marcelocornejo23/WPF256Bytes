@@ -18,16 +18,17 @@ namespace AppDRO
 {
     public partial class cnRegsSPricesList : Wpf256.cnRegs
     {
+        EdlDRO.Ventas.cmRegPricesList objReg;
         public cnRegsSPricesList()
         {
-            _oEntContext = new EdlDRO.Compras.cmRegsPricesBase();
-            EdlDRO.Compras.cmRegsPricesBase def = new EdlDRO.Compras.cmRegsPricesBase();
+            _oEntContext = new EdlDRO.Ventas.cmRegPricesList();
+            EdlDRO.Ventas.cmRegPricesList def = new EdlDRO.Ventas.cmRegPricesList();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
-            dtgParent.ItemsSource = obj.Products;
+            objReg = (EdlDRO.Ventas.cmRegPricesList)_oEntContext;
+            dtgParent.ItemsSource = objReg.Products;
         }
 
         #region OnLoaded
@@ -50,6 +51,17 @@ namespace AppDRO
                     ucr.btnEnabled(false, false);
                 }
                 PListTypeID.IsEnabled = true;
+                GPListID.IsEnabled = true;
+                PListID1.IsEnabled = true;
+                PListID2.IsEnabled = true;
+                PListID3.IsEnabled = true;
+                PListID4.IsEnabled = true;
+                PListID5.IsEnabled = true;
+                LaboratoryID.IsEnabled = true;
+                DrugID.IsEnabled = true;
+                PListTypeID.IsEnabled = true;
+                HTypeID.IsEnabled = true;
+                GroupID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
             }
@@ -60,22 +72,117 @@ namespace AppDRO
         }
         #endregion
 
+        #region PListTypeID_RaiseValueChanged
+        private void PListTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                //PListID1.UpdList(objReg.PListTypeID);
+                //PListID2.UpdList(objReg.PListTypeID);
+                //PListID3.UpdList(objReg.PListTypeID);
+                //PListID4.UpdList(objReg.PListTypeID);
+                //PListID5.UpdList(objReg.PListTypeID);
+                objReg.PListID1 = 0;
+                objReg.PListID2 = 0;
+                objReg.PListID3 = 0;
+                objReg.PListID4 = 0;
+                objReg.PListID5 = 0;
+                objReg.GPListID = 0;
+                if (objReg.PListTypeID != 0)
+                {
+                    objReg.GPListID = PListTypeID.oEntity.GroupID;
+                    BrlDRO.brSPricesList oBrl = new BrlDRO.brSPricesList();
+                    List<EdlDRO.enSPriceList> oEntities = new List<EdlDRO.enSPriceList>();
+                    oEntities = oBrl.GetList(objReg.PListTypeID, Wpf256.bcApplication._UserLog);
+                    int index = 0;
+                    foreach (EdlDRO.enSPriceList item in oEntities.OrderBy(x => x.DaysDue))
+                    {
+                        index++;
+                        switch (index)
+                        {
+                            case 1:
+                                objReg.PListID1 = item.PListID;
+                                break;
+                            case 2:
+                                objReg.PListID2 = item.PListID;
+                                break;
+                            case 3:
+                                objReg.PListID3 = item.PListID;
+                                break;
+                            case 4:
+                                objReg.PListID4 = item.PListID;
+                                break;
+                            case 5:
+                                objReg.PListID5 = item.PListID;
+                                break;
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+
+        #region PListID1_RaiseValueChanged
+        private void PListID1_RaiseValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (objReg.PListTypeID == 0)
+            {
+                objReg.PListTypeID = PListID1.oEntity.PListTypeID;
+            }
+        }
+        #endregion
+
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
-            if (obj.LaboratoryID != 0)
+            if(objReg.PListID1==0)
             {
-                BrlDRO.Compras.brRegsPricesBase oBrl = new BrlDRO.Compras.brRegsPricesBase();
+                Wpf256.CustomControls.TaskDialog.ShowWarning("NO HA SELECCIONADO LA PRIMER LISTA");
+            }
+            else
+            {
+                objReg.ValidList = true;
+                if (objReg.PListID2 != 0 & PListID2.oEntity.PListTypeID != objReg.PListTypeID)
+                    objReg.ValidList = false;
+                else
+                {
+                    if (objReg.PListID3 != 0 & PListID3.oEntity.PListTypeID != objReg.PListTypeID)
+                        objReg.ValidList = false;
+                    else
+                    {
+                        if (objReg.PListID4 != 0 & PListID4.oEntity.PListTypeID != objReg.PListTypeID)
+                            objReg.ValidList = false;
+                        else
+                        {
+                            if (objReg.PListID5 != 0 & PListID5.oEntity.PListTypeID != objReg.PListTypeID)
+                                objReg.ValidList = false;
+                        }
+                    }
+                }
+                BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
                 try
                 {
-                    oBrl.GetProducts(obj.Products, obj.LaboratoryID, obj.PTypeID,
-                        Wpf256.bcApplication._UserLog);
-                    if (obj.Products.Count == 0)
-                        Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
+                    oBrl.GetData(objReg, Wpf256.bcApplication._UserLog);
+                    if (objReg.Products.Count == 0)
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON PRODUCTOS");
                     else
                     {
                         PListTypeID.IsEnabled = false;
+                        GPListID.IsEnabled = false;
+                        PListID1.IsEnabled = false;
+                        PListID2.IsEnabled = false;
+                        PListID3.IsEnabled = false;
+                        PListID4.IsEnabled = false;
+                        PListID5.IsEnabled = false;
+                        LaboratoryID.IsEnabled = false;
+                        DrugID.IsEnabled = false;
+                        PListTypeID.IsEnabled = false;
+                        HTypeID.IsEnabled = false;
+                        GroupID.IsEnabled = false;
                         btnSearch.IsEnabled = false;
                         dtgParent.IsEnabled = true;
                         dtgParent.SelectedIndex = 0;
@@ -98,10 +205,10 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
+                //EdlDRO.Ventas.cmRegsPricesList obj = (EdlDRO.Ventas.cmRegsPricesList)_oEntContext;
                 pgbUpdate(5);
                 BrlDRO.Compras.brRegsPricesBase oBrl = new BrlDRO.Compras.brRegsPricesBase();
-                RetVal = oBrl.UpdProducts(obj, Wpf256.bcApplication._UserLog);
+                //RetVal = oBrl.UpdProducts(obj, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -109,21 +216,6 @@ namespace AppDRO
                 throw (exCmd);
             }
             return RetVal;
-        }
-        #endregion
-
-        #region LaboratoryID_RaiseValueChanged
-        private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
-            bool IsEnabled = obj.LaboratoryID == 0 ? false : true;
-            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
-            {
-                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                ucr.btnEnabled(IsEnabled, IsEnabled);
-            }
-            btnSearch.IsEnabled = IsEnabled;
         }
         #endregion
     }

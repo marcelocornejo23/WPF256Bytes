@@ -287,6 +287,7 @@
     <None Include="6-Views\sal\sal.vPricesList.sql" />
     <None Include="6-Views\sal\sal.vPriceListTypes.sql" />
     <None Include="4-Triggers\sal\sal.trPricesList.sql" />
+    <None Include="8-Stored Procedures\sal\sal.spRegPricesList.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

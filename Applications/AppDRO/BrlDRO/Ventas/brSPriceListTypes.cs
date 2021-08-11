@@ -22,6 +22,8 @@ namespace BrlDRO.Ventas
                     EdlDRO.Ventas.enPriceListType oEntity = new EdlDRO.Ventas.enPriceListType();
                     oEntity.PListTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PListTypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.GroupID = Bdl256.fnHelper.ConvertToInt32(dr["GroupID"]);
                     oEntities.Add(oEntity);
                 }
             }
@@ -57,7 +59,7 @@ namespace BrlDRO.Ventas
                     oEntity.Priority = Bdl256.fnHelper.ConvertToInt32(dr["Priority"]);
                     oEntity.GroupID = Bdl256.fnHelper.ConvertToInt32(dr["GroupID"]);
                     oEntity.GroupName = dr["GroupName"].ToString().Trim();
-                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
                     oEntity.ApplyPTope = Bdl256.fnHelper.ConvertToBoolean(dr["ApplyPTope"]);
                     oEntity.DateIni = Bdl256.fnHelper.ConvertToDateTime(dr["DateIni"]);
                     oEntity.DateEnd = Bdl256.fnHelper.ConvertToDateTime(dr["DateEnd"]);
