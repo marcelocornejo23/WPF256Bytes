@@ -115,8 +115,8 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <!--1490+375-->
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1865" Height="580" HorizontalScrollBarVisibility="Auto" FrozenColumnCount="6"
+            <!--1490+375  1865-->
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="2555" Height="580" HorizontalScrollBarVisibility="Auto" FrozenColumnCount="6"
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" CanUserSortColumns="True"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Resources>
@@ -195,10 +195,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="1-PRECIO FINAL" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L1Price, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L1Price, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
@@ -256,10 +259,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="2-PRECIO FINAL" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L2Price, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L2Price, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
@@ -317,10 +323,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="3-PRECIO FINAL" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L3Price, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L3Price, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
@@ -391,12 +400,14 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True"
+                    <cc:dgTemplateColumn Header="4-PRECIO FINAL" Width="80" IsReadOnly="True"
                         Visibility="{Binding DataContext.IsVisibleL4, Source={x:Reference dummyElement}}">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4Price, StringFormat={}{0:0.00;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
@@ -454,10 +465,13 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRECIO FINAL" Width="80" IsReadOnly="True">
+                    <cc:dgTemplateColumn Header="5-PRECIO FINAL" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L5Price, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L5Price, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Background="{DynamicResource PressedBackgroundBrush}"
+                                    Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>

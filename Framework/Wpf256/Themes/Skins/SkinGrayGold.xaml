@@ -32,7 +32,7 @@
     <Color x:Key="SelectedBackgroundColor">Gold</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
     <Color x:Key="PressedBackgroundColor">Gold</Color>
-    <Color x:Key="PressedForegroundColor">White</Color>
+    <Color x:Key="PressedForegroundColor">Black</Color>
     <Color x:Key="MouseOverBackgroundColor">Black</Color>
     <Color x:Key="MouseOverForegroundColor">White</Color>
     <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>

@@ -16,12 +16,13 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.PListID,PListName=a.Name,a.DaysDue,
-			a.PListBaseID,a.PerAdj,b.ApplyPTope,
+			a.PListBaseID,a.PerAdj,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
 			e.HTypeID,e.UPrice,e.UPriceDate,Cost=e.LastCost,
 			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
+			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
-			PTope=isnull(d.PTope,0)
+			PTope=isnull(d.PTope,0),b.ApplyPTope
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -31,6 +32,7 @@ Begin
 		Left Outer Join [pro].[Products] e On c.EntityID=e.ProductID
 		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID
 		Left Outer Join [alf].[Drugs] g On e.DrugID=g.DrugID
+		Left Outer Join [pro].[ProductTypes] h On e.PTypeID=h.PTypeID
 		Where a.PListID In (@PListID1,@PListID2,@PListID3,@PListID4,@PListID5)
 			and (@LaboratoryID=0 or @LaboratoryID=e.LaboratoryID)
 			and (@DrugID=0 or @DrugID=e.DrugID)

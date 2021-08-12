@@ -1,4 +1,4 @@
-﻿Create Or Alter Trigger [pro].[fiProducts] On [pro].[Products] For Update
+﻿Create Or Alter Trigger [pro].[fiProducts] On [pro].[Products] For Insert
 As
 Begin
 	Set Xact_Abort, NoCount On
