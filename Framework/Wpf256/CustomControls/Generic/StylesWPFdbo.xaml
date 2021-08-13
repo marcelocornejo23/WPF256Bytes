@@ -77,7 +77,7 @@
         BasedOn="{StaticResource LbvTextBlockNumericStyle}">
         <Setter Property="valWidth" Value="90"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
-        <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
+        <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
     </Style>
 
@@ -85,7 +85,7 @@
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
         <Setter Property="valWidth" Value="90"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
-        <Setter Property="txtStringFormatDisabled" Value="0.00;-0.00;#"/>
+        <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;0.00;#"/> 
     </Style>
 
@@ -93,7 +93,7 @@
         BasedOn="{StaticResource LbhTextBoxDecimalStyle}">
         <Setter Property="valWidth" Value="90"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
-        <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
+        <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
     </Style>
 
@@ -102,7 +102,7 @@
         <Setter Property="Key" Value="Importe:"/>
         <Setter Property="valWidth" Value="90"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
-        <Setter Property="txtStringFormatDisabled" Value="0.000;;#"/>
+        <Setter Property="txtStringFormatDisabled" Value="###,###,###.000;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.000;;0.000"/>
     </Style>
 
@@ -110,7 +110,7 @@
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
         <Setter Property="valWidth" Value="40"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
-        <Setter Property="txtStringFormatDisabled" Value="0.00;;#"/>
+        <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
     </Style>
 

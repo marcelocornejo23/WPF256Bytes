@@ -12,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
+using System.Windows.Markup;
 
 namespace Wpf256
 {
@@ -70,6 +71,18 @@ namespace Wpf256
         /// <param name="e"></param>
         protected override void OnStartup(StartupEventArgs e)
         {
+            //var vCulture = new CultureInfo("de-DE");
+
+            //Thread.CurrentThread.CurrentCulture = vCulture;
+            //Thread.CurrentThread.CurrentUICulture = vCulture;
+            //CultureInfo.DefaultThreadCurrentCulture = vCulture;
+            //CultureInfo.DefaultThreadCurrentUICulture = vCulture;
+
+            //FrameworkElement.LanguageProperty.OverrideMetadata(
+            //typeof(FrameworkElement),
+            //new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
+
+
             EventManager.RegisterClassHandler(typeof(TextBox),
                 TextBox.GotFocusEvent,
                 new RoutedEventHandler(TextBox_GotFocus));

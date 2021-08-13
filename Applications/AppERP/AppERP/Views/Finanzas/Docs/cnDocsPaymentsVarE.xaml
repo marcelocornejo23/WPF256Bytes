@@ -145,7 +145,7 @@
                         <DataGridTextColumn Binding="{Binding AccountID}" 
                             Header="CODIGO" Width="60" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                        <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="225">
+                        <cc:dgTemplateColumn Header="CUENTA CONTABLE" Width="223">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding AccountName}" 
@@ -175,7 +175,7 @@
                     </DataGrid.Columns>
                 </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountExp" 
-                valWidth="100" cntMargin="290,0,0,0" valBinding="True"
+                valWidth="100" cntMargin="300,0,0,0" valBinding="True"
                 txtStringFormatDisabled="###,###,###.00;;#"             
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>                
