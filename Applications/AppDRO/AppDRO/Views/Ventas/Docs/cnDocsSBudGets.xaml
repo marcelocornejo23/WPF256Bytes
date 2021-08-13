@@ -294,7 +294,7 @@
                     <cc:dgTemplateColumn Header="TOTAL" Width="100" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Total, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                <TextBlock Text="{Binding Total, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
@@ -306,7 +306,7 @@
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
                 valWidth="100" cntMargin="1078,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"               
+                txtStringFormatDisabled="###,###,###.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
         <Grid Grid.Row="2" Margin="10,5,10,5">

@@ -261,11 +261,11 @@
                     Style="{DynamicResource LbvDGTotLeftStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyIng" 
                     valWidth="50" cntMargin="295,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="0.00;;#"               
+                    txtStringFormatDisabled="###,###,###.00;;#"               
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyFal" 
                 valWidth="50" cntMargin="345,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"               
+                txtStringFormatDisabled="###,###,###.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
             <Grid Grid.Column="1" Margin="10,0,0,0">

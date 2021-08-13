@@ -36,7 +36,7 @@
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountDto" 
                 valWidth="100" cntMargin="260,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"               
+                txtStringFormatDisabled="###,###,###.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
 </ui:cnPopup>

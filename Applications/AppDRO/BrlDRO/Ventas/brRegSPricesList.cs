@@ -41,6 +41,10 @@ namespace BrlDRO.Ventas
                     oItem.PTope = Bdl256.fnHelper.ConvertToDecimal(dr["PTope"]);
                     oItem.ApplyPTope = Bdl256.fnHelper.ConvertToBool(dr["ApplyPTope"]);
                     oItem.PerAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerAdj"]);
+                    //if(oItem.ProductID==21955)
+                    //{
+                    //    oItem.UPrice = (decimal)99876342.58;
+                    //}
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();

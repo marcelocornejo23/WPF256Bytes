@@ -23,22 +23,24 @@
                         CellStyle="{DynamicResource DataGridAlignToCenterTotalDisabledCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding AccountName}" 
                         Header="CUENTA CONTABLE" Width="200" 
-                        CellStyle="{DynamicResource DataGridAlignToLeftTotalDisabledCellStyle}"/>                
-                <DataGridTextColumn Binding="{Binding AmountDeb, StringFormat={}{0:0.00;;#}}" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftTotalDisabledCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding AmountDeb, 
+                        StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                         Header="DEBE" Width="100" 
                         CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding AmountHab, StringFormat={}{0:0.00;;#}}" 
+                <DataGridTextColumn Binding="{Binding AmountHab, 
+                        StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
                         Header="HABER" Width="100" 
                         CellStyle="{DynamicResource DataGridAlignToRightTotalDisabledCellStyle}"/>                
             </DataGrid.Columns>
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumDeb" 
                 valWidth="100" cntMargin="260,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"              
+                txtStringFormatDisabled="###,###,###.00;;#"              
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumHab" 
                 valWidth="100" cntMargin="360,0,0,0" valBinding="True"
-                txtStringFormatDisabled="0.00;;#"               
+                txtStringFormatDisabled="###,###,###.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
 </ui:cnPopup>

@@ -48,7 +48,7 @@
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100" IsReadOnly="True">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            <TextBlock Text="{Binding Amount, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -60,7 +60,7 @@
             Style="{DynamicResource LbvDGTotCenterStyle}"/>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTranTTot" 
             valWidth="100" cntMargin="345,0,0,0" valBinding="True"
-            txtStringFormatDisabled="0.00;;#"             
+            txtStringFormatDisabled="###,###,###.00;;#"             
             Style="{DynamicResource LbvDGTotRightStyle}"/> 
     </Grid>
 </ui:ucDocExp>
