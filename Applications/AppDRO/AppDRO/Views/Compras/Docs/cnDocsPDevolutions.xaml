@@ -244,7 +244,7 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
-                                            Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                            Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -292,7 +292,8 @@
                             <cc:dgTemplateColumn Header="CANTIDAD" Width="60">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                        <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
@@ -338,7 +339,8 @@
                             <cc:dgTemplateColumn Header="CANTIDAD" Width="60">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                        <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
+                                            Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
@@ -382,21 +384,21 @@
                             <cc:dgTemplateColumn Header="TRANSACCION" Width="80">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding TransNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                        <TextBlock Text="{Binding TransNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="PACK" Width="60">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PackID, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                        <TextBlock Text="{Binding PackID, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="CANT" Width="50">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                        <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>

@@ -57,7 +57,7 @@
                 <cc:dgTemplateColumn Header="PTO" Width="30">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding DocPto, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            <TextBlock Text="{Binding DocPto, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
@@ -77,7 +77,7 @@
                 <cc:dgTemplateColumn Header="NUMERO" Width="50">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding DocNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            <TextBlock Text="{Binding DocNum, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
@@ -97,7 +97,7 @@
                 <cc:dgTemplateColumn Header="CAI" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Cai, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                            <TextBlock Text="{Binding Cai, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>

@@ -437,7 +437,7 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding DaysDue, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -626,7 +626,7 @@
                             <cc:dgTemplateColumn Header="TASA" Width="40" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Tasa, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding Tasa, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -667,7 +667,7 @@
                             <cc:dgTemplateColumn Header="%EXC" Width="40" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding ExcPercent, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding ExcPercent, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -785,7 +785,7 @@
                             <cc:dgTemplateColumn Header="% VTA" Width="40">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PerSale, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding PerSale, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -798,7 +798,7 @@
                             <cc:dgTemplateColumn Header="% COB" Width="40">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PerPaid, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding PerPaid, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -811,7 +811,7 @@
                             <cc:dgTemplateColumn Header="MINIMO VTA" Width="70">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding MinSale, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        <TextBlock Text="{Binding MinSale, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>

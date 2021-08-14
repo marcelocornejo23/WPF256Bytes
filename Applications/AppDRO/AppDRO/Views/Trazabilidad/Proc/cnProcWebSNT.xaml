@@ -50,7 +50,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Registros, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>

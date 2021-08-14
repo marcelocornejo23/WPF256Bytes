@@ -270,21 +270,21 @@
                     <cc:dgTemplateColumn Header="DTO" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="DTO" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="PRECIO" Width="90" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding UnitPrice, StringFormat={}{0:0.000;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
@@ -292,14 +292,14 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="TOTAL" Width="100" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Total, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                <TextBlock Text="{Binding Total, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>

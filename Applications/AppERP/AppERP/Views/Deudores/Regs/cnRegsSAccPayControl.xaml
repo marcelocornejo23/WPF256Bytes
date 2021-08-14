@@ -68,7 +68,7 @@
                 <cc:dgTemplateColumn Header="IMPORTE" Width="99">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Amount, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                            <TextBlock Text="{Binding Amount, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>

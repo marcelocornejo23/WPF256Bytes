@@ -49,7 +49,7 @@
                         <DataTemplate>
                             <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0;;#}}" 
                                 HorizontalAlignment="Right"
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
@@ -80,7 +80,7 @@
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount,
                                 StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>

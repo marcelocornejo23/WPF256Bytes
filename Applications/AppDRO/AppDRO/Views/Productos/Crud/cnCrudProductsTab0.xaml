@@ -129,7 +129,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding Units, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -137,7 +137,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CantRet, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -145,7 +145,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtySSeg, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -153,7 +153,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtySRes, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -162,7 +162,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtyDisp, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -170,7 +170,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CantPre, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -179,7 +179,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding CantVta, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>

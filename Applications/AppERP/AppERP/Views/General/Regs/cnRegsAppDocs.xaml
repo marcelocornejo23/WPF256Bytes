@@ -60,7 +60,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding MaxCopies, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
@@ -77,7 +77,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DefCopies, StringFormat={}{0:0;-0;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
@@ -95,7 +95,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding DifCopies, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
@@ -112,7 +112,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding PosCopies, StringFormat={}{0:0;;#}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>

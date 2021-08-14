@@ -71,17 +71,16 @@ namespace Wpf256
         /// <param name="e"></param>
         protected override void OnStartup(StartupEventArgs e)
         {
-            //var vCulture = new CultureInfo("de-DE");
-
-            //Thread.CurrentThread.CurrentCulture = vCulture;
-            //Thread.CurrentThread.CurrentUICulture = vCulture;
-            //CultureInfo.DefaultThreadCurrentCulture = vCulture;
-            //CultureInfo.DefaultThreadCurrentUICulture = vCulture;
-
-            //FrameworkElement.LanguageProperty.OverrideMetadata(
-            //typeof(FrameworkElement),
-            //new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
-
+            #region SetCulture
+            var vCulture = new CultureInfo("de-DE");
+            Thread.CurrentThread.CurrentCulture = vCulture;
+            Thread.CurrentThread.CurrentUICulture = vCulture;
+            CultureInfo.DefaultThreadCurrentCulture = vCulture;
+            CultureInfo.DefaultThreadCurrentUICulture = vCulture;
+            FrameworkElement.LanguageProperty.OverrideMetadata(
+            typeof(FrameworkElement),
+            new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(CultureInfo.CurrentCulture.IetfLanguageTag)));
+            #endregion
 
             EventManager.RegisterClassHandler(typeof(TextBox),
                 TextBox.GotFocusEvent,

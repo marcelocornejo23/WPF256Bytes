@@ -101,7 +101,7 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Quantity, StringFormat={}{0:0;;#}}" 
-                                        Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                        Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>

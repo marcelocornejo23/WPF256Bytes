@@ -117,7 +117,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <!--1490+375  1790*760 2520*780-->
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1790" Height="760" HorizontalScrollBarVisibility="Auto" FrozenColumnCount="6"
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1880" Height="760" HorizontalScrollBarVisibility="Auto" FrozenColumnCount="6"
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" CanUserSortColumns="True"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Resources>
@@ -141,7 +141,7 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding SaleType}" 
                                     HorizontalAlignment="Center" Width="20"
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"
                                     Background="LightGray"
                                     Foreground="Black"/>
                             </DataTemplate>
@@ -154,7 +154,8 @@
                     <cc:dgTemplateColumn Header="%BASE" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L1UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L1UtiCost, StringFormat={}{0:0.00;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -169,14 +170,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1Cost, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="%UTI" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L1UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L1UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -191,14 +192,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1UPrice, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L1Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L1Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -211,7 +212,7 @@
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L1Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L1Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -226,7 +227,7 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L1Price, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
                                     Background="{DynamicResource PressedBackgroundBrush}"
                                     Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
@@ -243,7 +244,7 @@
                     <cc:dgTemplateColumn Header="%BASE" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L2UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L2UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -258,14 +259,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2Cost, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="%UTI" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L2UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L2UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -280,14 +281,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2UPrice, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L2Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L2Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -300,7 +301,7 @@
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L2Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L2Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -315,7 +316,7 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L2Price, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
                                     Background="{DynamicResource PressedBackgroundBrush}"
                                     Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
@@ -332,7 +333,7 @@
                     <cc:dgTemplateColumn Header="%BASE" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L3UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L3UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -347,14 +348,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3Cost, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="%UTI" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L3UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L3UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -369,14 +370,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3UPrice, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L3Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L3Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -389,7 +390,7 @@
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L3Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L3Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -404,7 +405,7 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L3Price, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
                                     Background="{DynamicResource PressedBackgroundBrush}"
                                     Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
@@ -421,7 +422,7 @@
                     <cc:dgTemplateColumn Header="%BASE" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L4UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -436,14 +437,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4Cost, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="%UTI" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L4UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -458,14 +459,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4UPrice, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L4Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -478,7 +479,7 @@
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L4Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L4Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -493,7 +494,7 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L4Price, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
                                     Background="{DynamicResource PressedBackgroundBrush}"
                                     Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>
@@ -510,7 +511,7 @@
                     <cc:dgTemplateColumn Header="%BASE" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L5UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L5UtiCost, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -525,14 +526,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5Cost, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="%UTI" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L5UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L5UtiPrice, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -547,14 +548,14 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5UPrice, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
-                                <TextBlock Text="{Binding L5Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L5Disc1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -567,7 +568,7 @@
                     <cc:dgTemplateColumn Header="% DTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding L5Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                <TextBlock Text="{Binding L5Disc2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -582,7 +583,7 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5Price, 
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockNumericStyle}"
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"
                                     Background="{DynamicResource PressedBackgroundBrush}"
                                     Foreground="{DynamicResource PressedForegroundBrush}"/>
                             </DataTemplate>

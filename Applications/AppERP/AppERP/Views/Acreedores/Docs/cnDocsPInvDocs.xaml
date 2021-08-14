@@ -182,7 +182,7 @@
                             <DataTemplate>
                                 <TextBlock Text="{Binding Amount ,
                                     StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                    Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>

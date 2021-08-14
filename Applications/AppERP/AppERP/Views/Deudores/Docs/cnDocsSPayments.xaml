@@ -306,7 +306,7 @@
                                 <DataTemplate>
                                     <TextBlock Text="{Binding AmountPag, 
                                         StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                        Style="{DynamicResource dgTemplateTextBlockNumericStyle}"/>
+                                        Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                 </DataTemplate>
                             </DataGridTemplateColumn.CellTemplate>
                             <DataGridTemplateColumn.CellEditingTemplate>

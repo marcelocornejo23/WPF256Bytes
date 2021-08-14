@@ -17,6 +17,7 @@ using System.Drawing;
 using System.Collections.ObjectModel;
 using System.Windows.Threading;
 using System.Windows.Markup;
+using System.Threading;
 
 namespace Wpf256.CustomControls
 {
@@ -213,20 +214,30 @@ namespace Wpf256.CustomControls
         {
             PreviewTextInput += OnPreviewTextInput;
             KeyUp += OnKeyUp;
+            KeyDown += OnKeyDown;
+        }
+
+        private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Decimal)
+            {
+                var txt = sender as TextBox;
+                int caretPos = txt.CaretIndex;
+                //txb.Text = txb.Text.Insert(txb.CaretIndex, System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator);
+                txt.CaretIndex = caretPos + 1;
+                e.Handled = true;
+            }
         }
 
         #region PreviewTextInput
+        private static readonly Regex _regex = new Regex("[^0-9.-]+");
+        private static bool IsTextAllowed(string text)
+        {
+            return !_regex.IsMatch(text);
+        }
         private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
         {
-            bool approvedDecimalPoint = false;
-
-            if (e.Text == ".")
-            {
-                if (!((TextBox)sender).Text.Contains("."))
-                    approvedDecimalPoint = true;
-                ControlsHelper.SendKey(Key.Right);
-            }
-            if (!(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
+            if (!IsTextAllowed(e.Text))
                 e.Handled = true;
         }
         #endregion
@@ -335,7 +346,7 @@ namespace Wpf256.CustomControls
         //}
 
         #region PreviewTextInput
-            private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
         {
             bool approvedDecimalPoint = false;
 
@@ -475,4 +486,55 @@ namespace Wpf256.CustomControls
         #endregion
     }
     #endregion
+
+    public class originaldgTextBoxDecimal : dgTextBox
+    {
+        public originaldgTextBoxDecimal()
+        {
+            PreviewTextInput += OnPreviewTextInput;
+            KeyUp += OnKeyUp;
+        }
+
+        #region PreviewTextInput
+        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            bool approvedDecimalPoint = false;
+
+            if (e.Text == ".")
+            {
+                if (!((TextBox)sender).Text.Contains("."))
+                    approvedDecimalPoint = true;
+                ControlsHelper.SendKey(Key.Right);
+            }
+            if (!(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
+                e.Handled = true;
+        }
+        #endregion
+
+        #region OnKeyUp
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            var uiElement = e.OriginalSource as UIElement;
+            switch (e.Key)
+            {
+                case Key.Left:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
+                    break;
+                case Key.Right:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+                    break;
+                case Key.Up:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
+                    break;
+                case Key.Down:
+                    e.Handled = true;
+                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
+                    break;
+            }
+        }
+        #endregion
+    }
 }

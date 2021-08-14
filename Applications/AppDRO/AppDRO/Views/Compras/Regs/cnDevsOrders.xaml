@@ -44,7 +44,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtyOrd, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
@@ -52,7 +52,7 @@
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
                             <TextBlock Text="{Binding QtyFal, StringFormat={}{0:0;;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockTotalStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
