@@ -217,6 +217,7 @@ namespace Wpf256.CustomControls
             KeyDown += OnKeyDown;
         }
 
+        #region OnKeyDown
         private void OnKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Decimal)
@@ -228,6 +229,7 @@ namespace Wpf256.CustomControls
                 e.Handled = true;
             }
         }
+        #endregion
 
         #region PreviewTextInput
         private static readonly Regex _regex = new Regex("[^0-9.-]+");
@@ -237,171 +239,17 @@ namespace Wpf256.CustomControls
         }
         private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
         {
+            if (e.Text == "*")
+            {
+                var txt = sender as TextBox;
+                if (!String.IsNullOrEmpty(txt.Text))
+                {
+                    decimal value = Edl256.Helper.ConvertToDecimal(txt.Text) / 100;
+                    txt.Text = value.ToString();
+                }
+            }
             if (!IsTextAllowed(e.Text))
                 e.Handled = true;
-        }
-        #endregion
-
-        #region OnKeyUp
-        private void OnKeyUp(object sender, KeyEventArgs e)
-        {
-            var uiElement = e.OriginalSource as UIElement;
-            switch (e.Key)
-            {
-                case Key.Left:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
-                    break;
-                case Key.Right:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
-                    break;
-                case Key.Up:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
-                    break;
-                case Key.Down:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
-                    break;
-            }
-        }
-        #endregion
-    }
-    #endregion
-
-    #region dgTextBoxNegative
-    public class dgTextBoxNegative : dgTextBox
-    {
-        public dgTextBoxNegative()
-        {
-            PreviewTextInput += OnPreviewTextInput;
-            KeyUp += OnKeyUp;
-        }
-
-        #region PreviewTextInput
-        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            bool approvedDecimalPoint = false;
-            if (e.Text == ".")
-            {
-                if (!((TextBox)sender).Text.Contains("."))
-                    approvedDecimalPoint = true;
-                ControlsHelper.SendKey(Key.Right);
-            }
-            if ((e.Text != "-" && !char.IsDigit(e.Text[0])) || approvedDecimalPoint)
-            {
-                e.Handled = true;
-            }
-        }
-        #endregion
-
-        #region OnKeyUp
-        private void OnKeyUp(object sender, KeyEventArgs e)
-        {
-            var uiElement = e.OriginalSource as UIElement;
-            switch (e.Key)
-            {
-                case Key.Left:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
-                    break;
-                case Key.Right:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
-                    break;
-                case Key.Up:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
-                    break;
-                case Key.Down:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
-                    break;
-            }
-        }
-        #endregion
-    }
-    #endregion
-
-    #region dgTextBoxDecNeg
-    public class dgTextBoxDecNeg : TextBox
-    {
-        public dgTextBoxDecNeg()
-        {
-            PreviewTextInput += OnPreviewTextInput;
-            KeyUp += OnKeyUp;
-        }
-
-        //public override void OnApplyTemplate()
-        //{NO FUNCIONA DEJA EL TEXBOX SIN PODER EDITAR
-        //    Binding newBinding = new Binding();
-        //    Binding curBinding = BindingOperations.GetBinding(this, TextBox.TextProperty);
-        //    newBinding.Delay = 1000;
-        //    newBinding.Path = curBinding.Path;
-        //    newBinding.Mode = curBinding.Mode;
-        //    newBinding.StringFormat = curBinding.StringFormat;
-        //    newBinding.UpdateSourceTrigger = curBinding.UpdateSourceTrigger;
-        //    BindingOperations.SetBinding(this, TextBox.TextProperty, newBinding);
-        //}
-
-        #region PreviewTextInput
-        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            bool approvedDecimalPoint = false;
-
-            if (e.Text == ".")
-            {
-                if (!((TextBox)sender).Text.Contains("."))
-                    approvedDecimalPoint = true;
-                ControlsHelper.SendKey(Key.Right);
-            }
-            if (e.Text != "-" && !(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
-                e.Handled = true;
-        }
-        #endregion
-
-        #region OnKeyUp
-        private void OnKeyUp(object sender, KeyEventArgs e)
-        {
-            var uiElement = e.OriginalSource as UIElement;
-            switch (e.Key)
-            {
-                case Key.Left:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
-                    break;
-                case Key.Right:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
-                    break;
-                case Key.Up:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
-                    break;
-                case Key.Down:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
-                    break;
-            }
-        }
-        #endregion
-    }
-    #endregion
-
-    #region dgTextBoxInteger
-    public class dgTextBoxDecNegative : dgTextBox
-    {
-        public dgTextBoxDecNegative()
-        {
-            PreviewTextInput += OnPreviewTextInput;
-            KeyUp += OnKeyUp;
-        }
-
-        #region PreviewTextInput
-        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            e.Handled = new Regex("[^0-9.-]+").IsMatch(e.Text);
         }
         #endregion
 
@@ -486,55 +334,4 @@ namespace Wpf256.CustomControls
         #endregion
     }
     #endregion
-
-    public class originaldgTextBoxDecimal : dgTextBox
-    {
-        public originaldgTextBoxDecimal()
-        {
-            PreviewTextInput += OnPreviewTextInput;
-            KeyUp += OnKeyUp;
-        }
-
-        #region PreviewTextInput
-        private void OnPreviewTextInput(object sender, TextCompositionEventArgs e)
-        {
-            bool approvedDecimalPoint = false;
-
-            if (e.Text == ".")
-            {
-                if (!((TextBox)sender).Text.Contains("."))
-                    approvedDecimalPoint = true;
-                ControlsHelper.SendKey(Key.Right);
-            }
-            if (!(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
-                e.Handled = true;
-        }
-        #endregion
-
-        #region OnKeyUp
-        private void OnKeyUp(object sender, KeyEventArgs e)
-        {
-            var uiElement = e.OriginalSource as UIElement;
-            switch (e.Key)
-            {
-                case Key.Left:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Previous));
-                    break;
-                case Key.Right:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
-                    break;
-                case Key.Up:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Up));
-                    break;
-                case Key.Down:
-                    e.Handled = true;
-                    uiElement.MoveFocus(new TraversalRequest(FocusNavigationDirection.Down));
-                    break;
-            }
-        }
-        #endregion
-    }
 }

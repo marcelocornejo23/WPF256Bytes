@@ -46,16 +46,11 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <!--<cc:dgTextBoxDecNeg
-                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
-                                Text="{Binding Amount, StringFormat={}{0:0.00;-0.00;#}, Delay=500,
-                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            </cc:dgTextBoxDecNeg>-->
-                            <cc:dgTextBoxDecNeg
+                            <cc:dgTextBoxDecimal
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
                                 Text="{Binding Amount, StringFormat={}{0:0.00;-0.00;#},
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            </cc:dgTextBoxDecNeg>                            
+                            </cc:dgTextBoxDecimal>                            
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

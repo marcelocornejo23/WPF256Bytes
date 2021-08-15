@@ -84,7 +84,7 @@ namespace Wpf256.CustomControls
             switch (e.Key)
             {
                 case Key.Escape:
-                    if (this.Text.Length==8 && this.Text.Substring(2,1)=="/" && this.Text.Substring(5,1)=="/")
+                    if (this.Text.Length == 8 && this.Text.Substring(2, 1) == "/" && this.Text.Substring(5, 1) == "/")
                         this.Text = "01/01/01";
                     else
                         this.Text = "";
@@ -175,14 +175,49 @@ namespace Wpf256.CustomControls
         public bcTextBoxDecimal()
         {
             Tag = "0";
+            KeyDown += OnKeyDown;
             PreviewTextInput += OnPreviewTextInput;
         }
+
+        #region OnKeyDown
+        private void OnKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Decimal)
+            {
+                var txt = sender as TextBox;
+                int caretPos = txt.CaretIndex;
+                //txb.Text = txb.Text.Insert(txb.CaretIndex, System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator);
+                txt.CaretIndex = caretPos + 1;
+                e.Handled = true;
+            }
+        }
+        #endregion
+
+        #region OnKeyDown
+        private void OnKeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Multiply)
+            {
+                var txt = sender as TextBox;
+                string s = txt.Text;
+                txt.Text.Replace("*", "");
+            }
+        }
+        #endregion
 
         #region PreviewTextInput
         private void OnPreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
         {
+            if(e.Text == "*")
+            {
+                var txt = sender as TextBox;
+                if (!String.IsNullOrEmpty(txt.Text))
+                {
+                    decimal value = Edl256.Helper.ConvertToDecimal(txt.Text) / 100;
+                    txt.Text = value.ToString();
+                }
+            }
             bool approvedDecimalPoint = false;
-
             if (e.Text == ".")
             {
                 if (!((TextBox)sender).Text.Contains("."))
@@ -244,7 +279,7 @@ namespace Wpf256.CustomControls
     #endregion
 
     #region bcTextSearch
-    public class bcTextSearch: bcTextBox
+    public class bcTextSearch : bcTextBox
     {
         #region PreSearchEvent
         public static readonly RoutedEvent PreSearchEvent = EventManager.RegisterRoutedEvent("PreSearch", RoutingStrategy.Bubble,
@@ -312,7 +347,7 @@ namespace Wpf256.CustomControls
         #region ValueChanged
         public override void ValueChanged()
         {
-            if(String.IsNullOrEmpty(this.Text))
+            if (String.IsNullOrEmpty(this.Text))
             {
                 PreviewSearchValue = "";
             }

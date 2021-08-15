@@ -86,7 +86,7 @@
         <Setter Property="valWidth" Value="90"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
-        <Setter Property="txtStringFormatEnabled" Value="0.00;0.00;#"/> 
+        <Setter Property="txtStringFormatEnabled" Value="0.00;0.00;#"/>
     </Style>
 
     <Style x:Key="wpfAmount2DehStyle" TargetType="{x:Type cc:ccLblTextBox}" 

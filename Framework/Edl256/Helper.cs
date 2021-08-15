@@ -403,6 +403,20 @@ namespace Edl256
         }
         #endregion
 
+        #region ConvertToDecimal
+        public static Decimal ConvertToDecimal(string Value)
+        {
+            Decimal Result = 0;
+            try
+            {
+                if (!String.IsNullOrEmpty(Value))
+                    Result = Convert.ToDecimal(Value.ToString());
+            }
+            catch { }
+            return Result;
+        }
+        #endregion
+
         #region ConverToBoolean
         public static bool? ConvertToBoolean(object Value)
         {

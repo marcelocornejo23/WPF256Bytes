@@ -294,6 +294,7 @@ namespace EdlERP.Acreedores
         }
         public decimal Amount
         {
+            //get { return Math.Round(_amount,2); }
             get { return _amount; }
             set
             {

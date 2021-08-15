@@ -82,11 +82,11 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecNeg MaxLength="2"   
+                            <cc:dgTextBoxInteger MaxLength="2"   
                                 Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
                                 Text="{Binding DefCopies, StringFormat={}{0:0;-0;#}, Delay=500,
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            </cc:dgTextBoxDecNeg>
+                            </cc:dgTextBoxInteger>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
