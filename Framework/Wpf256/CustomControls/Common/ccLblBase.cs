@@ -117,6 +117,97 @@ namespace Wpf256.CustomControls
             get { return (bool)base.GetValue(cntIsReadOnlyProperty); }
             set { SetValue(cntIsReadOnlyProperty, value); }
         }
+        public static DependencyProperty txtHeightProperty =
+            DependencyProperty.Register("txtHeight", typeof(double), typeof(ccLblBase), new PropertyMetadata(20.0));
+        public double txtHeight
+        {
+            get { return (double)base.GetValue(txtHeightProperty); }
+            set { SetValue(txtHeightProperty, value); }
+        }
+        public static DependencyProperty txtCharacterCasingProperty =
+             DependencyProperty.Register("txtCharacterCasing", typeof(CharacterCasing), typeof(ccLblBase),
+             new UIPropertyMetadata(CharacterCasing.Normal));
+        public CharacterCasing txtCharacterCasing
+        {
+            get { return (CharacterCasing)GetValue(txtCharacterCasingProperty); }
+            set { SetValue(txtCharacterCasingProperty, value); }
+        }
+        public static DependencyProperty txtMaxLengthProperty =
+            DependencyProperty.Register("txtMaxLength", typeof(Int32), typeof(ccLblBase));
+        public Int32 txtMaxLength
+        {
+            get { return (Int32)base.GetValue(txtMaxLengthProperty); }
+            set { SetValue(txtMaxLengthProperty, value); }
+        }
+        public static DependencyProperty txtMaxHeightProperty =
+            DependencyProperty.Register("txtMaxHeight", typeof(Int32), typeof(ccLblBase));
+        public Int32 txtMaxHeight
+        {
+            get { return (Int32)base.GetValue(txtMaxHeightProperty); }
+            set { SetValue(txtMaxHeightProperty, value); }
+        }
+        public static DependencyProperty txtDataTypeProperty =
+            DependencyProperty.Register("txtDataType", typeof(Wpf256.CustomControls.TextDataType), typeof(ccLblBase), new UIPropertyMetadata(Wpf256.CustomControls.TextDataType.Character));
+        public Wpf256.CustomControls.TextDataType txtDataType
+        {
+            get { return (Wpf256.CustomControls.TextDataType)base.GetValue(txtDataTypeProperty); }
+            set { SetValue(txtDataTypeProperty, value); }
+        }
+        public static DependencyProperty txtMaskProperty =
+            DependencyProperty.Register("txtMask", typeof(string), typeof(ccLblBase));
+        public string txtMask
+        {
+            get { return (string)base.GetValue(txtMaskProperty); }
+            set { SetValue(txtMaskProperty, value); }
+        }
+
+        public static DependencyProperty txtStringFormatEnabledProperty =
+            DependencyProperty.Register("txtStringFormatEnabled", typeof(string), typeof(ccLblBase),
+            new UIPropertyMetadata(""));
+        public string txtStringFormatEnabled
+        {
+            get { return (string)base.GetValue(txtStringFormatEnabledProperty); }
+            set { SetValue(txtStringFormatEnabledProperty, value); }
+        }
+        public static DependencyProperty txtStringFormatDisabledProperty =
+            DependencyProperty.Register("txtStringFormatDisabled", typeof(string), typeof(ccLblBase),
+            new UIPropertyMetadata(""));
+        public string txtStringFormatDisabled
+        {
+            get { return (string)base.GetValue(txtStringFormatDisabledProperty); }
+            set { SetValue(txtStringFormatDisabledProperty, value); }
+        }
+        public static DependencyProperty txtValidationRuleProperty =
+            DependencyProperty.Register("txtValidationRule", typeof(string), typeof(ccLblBase),
+            new UIPropertyMetadata(""));
+        public string txtValidationRule
+        {
+            get { return (string)base.GetValue(txtValidationRuleProperty); }
+            set { SetValue(txtValidationRuleProperty, value); }
+        }
+        public static DependencyProperty txtTextAlignmentProperty =
+            DependencyProperty.Register("txtTextAlignment", typeof(TextAlignment), typeof(ccLblBase),
+            new PropertyMetadata(TextAlignment.Left));
+        public TextAlignment txtTextAlignment
+        {
+            get { return (TextAlignment)GetValue(txtTextAlignmentProperty); }
+            set { SetValue(txtTextAlignmentProperty, value); }
+        }
+        public static DependencyProperty txtFontWeightProperty =
+            DependencyProperty.Register("txtFontWeight", typeof(FontWeight), typeof(ccLblBase), new PropertyMetadata(FontWeights.Normal));
+        public FontWeight txtFontWeight
+        {
+            get { return (FontWeight)GetValue(txtFontWeightProperty); }
+            set { SetValue(txtFontWeightProperty, value); }
+        }
+
+        public static DependencyProperty txtDecimalsProperty =
+            DependencyProperty.Register("txtDecimals", typeof(int), typeof(ccLblBase), new PropertyMetadata(2));
+        public int txtDecimals
+        {
+            get { return (int)base.GetValue(txtDecimalsProperty); }
+            set { SetValue(txtDecimalsProperty, value); }
+        }
         #endregion
 
         #region cntIsRequiredChanged
@@ -265,89 +356,6 @@ namespace Wpf256.CustomControls
         {
             get { return (string)GetValue(valValidationErrorProperty); }
             set { SetValue(valValidationErrorProperty, value); }
-        }
-        public static DependencyProperty txtCharacterCasingProperty =
-             DependencyProperty.Register("txtCharacterCasing", typeof(CharacterCasing), typeof(ccLblBase),
-             new UIPropertyMetadata(CharacterCasing.Normal));
-        public CharacterCasing txtCharacterCasing
-        {
-            get { return (CharacterCasing)GetValue(txtCharacterCasingProperty); }
-            set { SetValue(txtCharacterCasingProperty, value); }
-        }
-        public static DependencyProperty txtMaxLengthProperty =
-            DependencyProperty.Register("txtMaxLength", typeof(Int32), typeof(ccLblBase));
-        public Int32 txtMaxLength
-        {
-            get { return (Int32)base.GetValue(txtMaxLengthProperty); }
-            set { SetValue(txtMaxLengthProperty, value); }
-        }
-        public static DependencyProperty txtMaxHeightProperty =
-            DependencyProperty.Register("txtMaxHeight", typeof(Int32), typeof(ccLblBase));
-        public Int32 txtMaxHeight
-        {
-            get { return (Int32)base.GetValue(txtMaxHeightProperty); }
-            set { SetValue(txtMaxHeightProperty, value); }
-        }
-        public static DependencyProperty txtDataTypeProperty =
-            DependencyProperty.Register("txtDataType", typeof(Wpf256.CustomControls.TextDataType), typeof(ccLblBase), new UIPropertyMetadata(Wpf256.CustomControls.TextDataType.Character));
-        public Wpf256.CustomControls.TextDataType txtDataType
-        {
-            get { return (Wpf256.CustomControls.TextDataType)base.GetValue(txtDataTypeProperty); }
-            set { SetValue(txtDataTypeProperty, value); }
-        }
-        public static DependencyProperty txtMaskProperty =
-            DependencyProperty.Register("txtMask", typeof(string), typeof(ccLblBase));
-        public string txtMask
-        {
-            get { return (string)base.GetValue(txtMaskProperty); }
-            set { SetValue(txtMaskProperty, value); }
-        }
-
-        public static DependencyProperty txtStringFormatEnabledProperty =
-            DependencyProperty.Register("txtStringFormatEnabled", typeof(string), typeof(ccLblBase),
-            new UIPropertyMetadata(""));
-        public string txtStringFormatEnabled
-        {
-            get { return (string)base.GetValue(txtStringFormatEnabledProperty); }
-            set { SetValue(txtStringFormatEnabledProperty, value); }
-        }
-        public static DependencyProperty txtStringFormatDisabledProperty =
-            DependencyProperty.Register("txtStringFormatDisabled", typeof(string), typeof(ccLblBase),
-            new UIPropertyMetadata(""));
-        public string txtStringFormatDisabled
-        {
-            get { return (string)base.GetValue(txtStringFormatDisabledProperty); }
-            set { SetValue(txtStringFormatDisabledProperty, value); }
-        }
-        public static DependencyProperty txtValidationRuleProperty =
-            DependencyProperty.Register("txtValidationRule", typeof(string), typeof(ccLblBase),
-            new UIPropertyMetadata(""));
-        public string txtValidationRule
-        {
-            get { return (string)base.GetValue(txtValidationRuleProperty); }
-            set { SetValue(txtValidationRuleProperty, value); }
-        }
-        public static DependencyProperty txtTextAlignmentProperty =
-            DependencyProperty.Register("txtTextAlignment", typeof(TextAlignment), typeof(ccLblBase),
-            new PropertyMetadata(TextAlignment.Left));
-        public TextAlignment txtTextAlignment
-        {
-            get { return (TextAlignment)GetValue(txtTextAlignmentProperty); }
-            set { SetValue(txtTextAlignmentProperty, value); }
-        }
-        public static DependencyProperty txtHeightProperty =
-            DependencyProperty.Register("txtHeight", typeof(double), typeof(ccLblBase), new PropertyMetadata(20.0));
-        public double txtHeight
-        {
-            get { return (double)base.GetValue(txtHeightProperty); }
-            set { SetValue(txtHeightProperty, value); }
-        }
-        public static DependencyProperty txtFontWeightProperty =
-            DependencyProperty.Register("txtFontWeight", typeof(FontWeight), typeof(ccLblBase), new PropertyMetadata(FontWeights.Normal));
-        public FontWeight txtFontWeight
-        {
-            get { return (FontWeight)GetValue(txtFontWeightProperty); }
-            set { SetValue(txtFontWeightProperty, value); }
         }
         #endregion
 

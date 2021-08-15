@@ -172,12 +172,23 @@ namespace Wpf256.CustomControls
     #region bcTextBoxDecimal
     public class bcTextBoxDecimal : bcTextBox
     {
+        private int Decimals = 2;
         public bcTextBoxDecimal()
         {
             Tag = "0";
             KeyDown += OnKeyDown;
             PreviewTextInput += OnPreviewTextInput;
+            Loaded += OnLoaded;
         }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            KeyBindingsHelper.AddKeyBinding(this, new WriteTextBoxCommand());
+            ccLblBase ctr = ControlsHelper.FindParentccLblBase(this);
+            if (ctr != null) Decimals = Edl256.Helper.ConvertToInt32(ctr.txtDecimals);
+        }
+        #endregion
 
         #region OnKeyDown
         private void OnKeyDown(object sender, KeyEventArgs e)
@@ -226,6 +237,17 @@ namespace Wpf256.CustomControls
             }
             if (!(char.IsDigit(e.Text, e.Text.Length - 1) || approvedDecimalPoint))
                 e.Handled = true;
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            if (!String.IsNullOrEmpty(Text))
+            {
+                decimal value = Math.Round(Edl256.Helper.ConvertToDecimal(Text), Decimals);
+                Text = value.ToString();
+            }
         }
         #endregion
     }

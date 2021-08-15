@@ -163,10 +163,6 @@
                 Key="Orden de Compra:" lblWidth="100"
                 valBinding="True" cntMargin="240,0,0,0" 
                 Style="{DynamicResource genDocNumStyle}"/>
-            <TextBox Grid.Row="4" Margin="0,5,0,5"
-                Text="{Binding Amount, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                Width="200" Height="20">
-            </TextBox>
         </Grid>
 
         <Grid Grid.Row="6" Margin="50,0,10,5">
@@ -195,7 +191,6 @@
                                 <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount">
                                     <TextBox.Text>
                                         <Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}"/>
-                                        <!--<Binding Path="Amount" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}" Delay="500"/>-->                                        
                                     </TextBox.Text>
                                 </cc:dgTextBoxDecimal>
                             </DataTemplate>

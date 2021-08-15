@@ -194,7 +194,7 @@
                             <cc:dgTemplateColumn Header="DROG S/IVA" Width="80" IsReadOnly="True" Visibility="Hidden">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PriceDroSI, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PriceDroSI, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -207,7 +207,7 @@
                             <cc:dgTemplateColumn Header="DROG C/IVA" Width="80" IsReadOnly="True" Visibility="Hidden">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PriceDroCI, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PriceDroCI, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -220,7 +220,7 @@
                             <cc:dgTemplateColumn Header="PUBLICO S/IVA" Width="80" IsReadOnly="True" Visibility="Hidden">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PricePubSI, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PricePubSI, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -233,7 +233,7 @@
                             <cc:dgTemplateColumn Header="PUBLICO C/IVA" Width="80" IsReadOnly="True" Visibility="Visible">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PricePubCI, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PricePubCI, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -246,7 +246,7 @@
                             <cc:dgTemplateColumn Header="COSTO S/IVA" Width="80" IsReadOnly="True" Visibility="Hidden">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PricePurSI, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PricePurSI, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -259,7 +259,7 @@
                             <cc:dgTemplateColumn Header="COSTO C/IVA" Width="80" IsReadOnly="True" Visibility="Visible">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PricePurCI, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PricePurCI, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -272,26 +272,26 @@
                             <cc:dgTemplateColumn Header="UNID S/IVA" Width="80" IsReadOnly="True" Visibility="Hidden">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PriceUniSI, StringFormat={}{0:0.000;;#.###}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PriceUniSI, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxDecimal Text="{Binding Path=PriceUniSI, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                            txtDecimals="3" Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
                             <cc:dgTemplateColumn Header="UNID C/IVA" Width="80" IsReadOnly="True" Visibility="Visible">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding PriceUniCI, StringFormat={}{0:0.000;;#.###}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        <TextBlock Text="{Binding PriceUniCI, StringFormat={StaticResource FormatdgTextBlockThousandSepN3}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxDecimal Text="{Binding Path=PriceUniCI, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                            txtDecimals="3" Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -304,7 +304,7 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxDecimal Text="{Binding Path=PriceUnlSI, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                            txtDecimals="3" Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -317,7 +317,7 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxDecimal Text="{Binding Path=PriceUnlCI, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.000;;#.###}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                            txtDecimals="3" Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -382,7 +382,7 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxDecimal Text="{Binding Path=Iva, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>
@@ -395,7 +395,7 @@
                                 <DataGridTemplateColumn.CellEditingTemplate>
                                     <DataTemplate>
                                         <cc:dgTextBoxDecimal Text="{Binding Path=ImpInt, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
+                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellEditingTemplate>
                             </cc:dgTemplateColumn>

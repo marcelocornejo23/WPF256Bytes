@@ -210,12 +210,32 @@ namespace Wpf256.CustomControls
     #region dgTextBoxDecimal
     public class dgTextBoxDecimal : dgTextBox
     {
+        public static DependencyProperty txtDecimalsProperty =
+            DependencyProperty.Register("txtDecimals", typeof(int), typeof(dgTextBoxDecimal), new PropertyMetadata(2));
+        public int txtDecimals
+        {
+            get { return (int)base.GetValue(txtDecimalsProperty); }
+            set { SetValue(txtDecimalsProperty, value); }
+        }
+
         public dgTextBoxDecimal()
         {
             PreviewTextInput += OnPreviewTextInput;
             KeyUp += OnKeyUp;
             KeyDown += OnKeyDown;
+            TextChanged += OnTextChanged;
         }
+
+        #region OnTextChanged
+        private void OnTextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (!String.IsNullOrEmpty(Text))
+            {
+                decimal value = Math.Round(Edl256.Helper.ConvertToDecimal(Text), txtDecimals);
+                Text = value.ToString();
+            }
+        }
+        #endregion
 
         #region OnKeyDown
         private void OnKeyDown(object sender, KeyEventArgs e)

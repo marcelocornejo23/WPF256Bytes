@@ -84,6 +84,7 @@
     <Style x:Key="wpfAmount2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
         <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtDecimals" Value="2"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;0.00;#"/>
@@ -92,6 +93,7 @@
     <Style x:Key="wpfAmount2DehStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbhTextBoxDecimalStyle}">
         <Setter Property="valWidth" Value="90"/>
+        <Setter Property="txtDecimals" Value="2"/>        
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>
@@ -100,6 +102,7 @@
     <Style x:Key="wpfAmount3DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
         <Setter Property="Key" Value="Importe:"/>
+        <Setter Property="txtDecimals" Value="3"/>        
         <Setter Property="valWidth" Value="90"/>
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="txtStringFormatDisabled" Value="###,###,###.000;;#"/>
@@ -109,6 +112,7 @@
     <Style x:Key="wpfDisc2DecStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxDecimalStyle}">
         <Setter Property="valWidth" Value="40"/>
+        <Setter Property="txtDecimals" Value="2"/>        
         <Setter Property="txtTextAlignment" Value="Right"/>
         <Setter Property="txtStringFormatDisabled" Value="###,###,###.00;;#"/>
         <Setter Property="txtStringFormatEnabled" Value="0.00;;#"/>

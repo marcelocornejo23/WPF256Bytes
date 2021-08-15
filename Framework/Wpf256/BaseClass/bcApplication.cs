@@ -72,7 +72,7 @@ namespace Wpf256
         protected override void OnStartup(StartupEventArgs e)
         {
             #region SetCulture
-            var vCulture = new CultureInfo("de-DE");
+            var vCulture = new CultureInfo("es-AR");
             Thread.CurrentThread.CurrentCulture = vCulture;
             Thread.CurrentThread.CurrentUICulture = vCulture;
             CultureInfo.DefaultThreadCurrentCulture = vCulture;
