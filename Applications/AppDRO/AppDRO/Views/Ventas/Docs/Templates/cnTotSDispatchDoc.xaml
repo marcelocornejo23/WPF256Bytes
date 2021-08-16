@@ -13,7 +13,7 @@
             valBinding="True" valWidth="100"
             Key="TOTAL REMITO" cntMargin="0,0,0,0"
             lblWidth="140" lblBackground="White" 
-            txtStringFormatDisabled="###,###,###.00;;#" valFontSize="12"
+            txtStringFormatDisabled="###,###,##0.00;;#" valFontSize="12"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
     </Grid>
 </ui:cnPopup>

@@ -105,15 +105,15 @@
             </cc:ccDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumDeb" 
                 valWidth="100" cntMargin="444,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"             
+                txtStringFormatDisabled="###,###,##0.00;;#"             
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumHab" 
                 valWidth="100" cntMargin="544,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"               
+                txtStringFormatDisabled="###,###,##0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumAmount" 
                 valWidth="100" cntMargin="644,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"              
+                txtStringFormatDisabled="###,###,##0.00;;#"              
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>
     </Grid>

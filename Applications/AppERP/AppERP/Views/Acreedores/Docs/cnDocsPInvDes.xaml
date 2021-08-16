@@ -36,7 +36,7 @@
             valBinding="True" valWidth="90" Visibility="Collapsed"
             Key="Importe:" cntIsGridQuery="true" 
             txtTextAlignment="Right"
-            txtStringFormatDisabled="###,###,###.00;;#" cntTabOrder="11"
+            txtStringFormatDisabled="###,###,##0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
             Key="Estado:" Visibility="Collapsed" 
@@ -258,7 +258,7 @@
                     <cc:dgTemplateColumn Header="PRECIO" Width="80">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmounStyle}"/>
+                                <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -297,7 +297,7 @@
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
                 valWidth="100" cntMargin="765,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"               
+                txtStringFormatDisabled="###,###,##0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
         <Grid Grid.Row="3" Margin="10,0,10,5">

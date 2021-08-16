@@ -277,7 +277,7 @@
                             <cc:dgTemplateColumn Header="PRECIO FINAL" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmounStyle}"/>
+                                        <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
@@ -312,7 +312,7 @@
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
                         valWidth="100" cntMargin="1077,0,0,0" valBinding="True"
-                        txtStringFormatDisabled="###,###,###.00;;#"               
+                        txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
@@ -411,7 +411,7 @@
                             <cc:dgTemplateColumn Header="PRECIO FINAL" Width="75">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmounStyle}"/>
+                                        <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                                 <DataGridTemplateColumn.CellEditingTemplate>
@@ -477,7 +477,7 @@
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumTotOrd" 
                         valWidth="100" cntMargin="1077,0,0,0" valBinding="True"
-                        txtStringFormatDisabled="###,###,###.00;;#"               
+                        txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </ui:bcStackPanel>            

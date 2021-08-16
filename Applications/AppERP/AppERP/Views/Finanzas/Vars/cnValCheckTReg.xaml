@@ -80,16 +80,14 @@
                         <DataTemplate>
                             <TextBlock Text="{Binding Amount,
                                 StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecimal   
-                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
-                                Text="{Binding Path=Amount, 
-                                StringFormat={StaticResource FormatdgTextBoxThousandSepN2}, 
-                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>                            
+                            <cc:dgTextBoxDecimal x:Name="dgAmount" Text="{Binding Path=Amount, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
@@ -101,7 +99,7 @@
             Style="{DynamicResource LbvDGTotCenterStyle}"/>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumChecTTot" 
             valWidth="100" cntMargin="345,0,0,0" valBinding="True"
-            txtStringFormatDisabled="###,###,###.00;;#"             
+            txtStringFormatDisabled="###,###,##0.00;;#"             
             Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
 </ui:ucDocExp>

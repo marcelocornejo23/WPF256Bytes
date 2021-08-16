@@ -237,7 +237,7 @@
                     Style="{DynamicResource LbvDGTotCenterStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumChecTTot" 
                     valWidth="100" cntMargin="428,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
             <Grid Grid.Column="1" Margin="10,0,0,0">
@@ -323,19 +323,19 @@
                 </cc:ccDataGrid>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountDoc" 
                     valWidth="98" cntMargin="311,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPar" 
                     valWidth="98" cntMargin="409,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountSal" 
                     valWidth="98" cntMargin="507,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountFin" 
                     valWidth="98" cntMargin="605,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"     
+                    txtStringFormatDisabled="###,###,##0.00;;#"     
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
             </Grid>
         </Grid>

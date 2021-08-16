@@ -662,7 +662,7 @@
                         Style="{DynamicResource LbvDGTotLeftStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotOrd" 
                         valWidth="100" cntMargin="152,0,0,0" valBinding="True"
-                        txtStringFormatDisabled="###,###,###.00;;#"               
+                        txtStringFormatDisabled="###,###,##0.00;;#"               
                         Style="{DynamicResource LbvDGTotRightStyle}"/>
                 </Grid>
             </ui:bcStackPanel>

@@ -36,11 +36,11 @@
         </cc:ccDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumDeb" 
                 valWidth="100" cntMargin="260,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"              
+                txtStringFormatDisabled="###,###,##0.00;;#"              
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumHab" 
                 valWidth="100" cntMargin="360,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"               
+                txtStringFormatDisabled="###,###,##0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
 </ui:cnPopup>

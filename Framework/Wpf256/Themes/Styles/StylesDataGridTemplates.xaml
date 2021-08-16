@@ -4,26 +4,8 @@
     xmlns:cc="clr-namespace:Wpf256.CustomControls"
     xmlns:s="clr-namespace:System;assembly=mscorlib">
 
-    <s:String x:Key="FormatdgTextBlockThousandSepN2">###,###,###.00;;#</s:String>
-    <s:String x:Key="FormatdgTextBoxThousandSepN2">0:0.00;;#</s:String>
-    <s:String x:Key="FormatdgTextBlockThousandSepN3">###,###,###.000;;#</s:String>
-    <s:String x:Key="FormatdgTextBoxThousandSepN3">0:0.000;;#</s:String>    
-
-
-    <!--<Style x:Key="EditCellStyleError" TargetType="{x:Type TextBox}">
-        <Style.Triggers>
-            <Trigger Property="Validation.HasError" Value="true">
-                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>
-    <Style x:Key="CellStyleError" TargetType="{x:Type TextBlock}">
-        <Style.Triggers>
-            <Trigger Property="Validation.HasError" Value="true">
-                <Setter Property="ToolTip" Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}"/>
-            </Trigger>
-        </Style.Triggers>
-    </Style>-->
+    <s:String x:Key="FormatdgTextBlockThousandSepN2">###,###,##0.00;;#</s:String>
+    <s:String x:Key="FormatdgTextBlockThousandSepN3">###,###,##0.000;;#</s:String>
 
     <Style x:Key="GridColumnTotalStyle" TargetType="{x:Type TextBox}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
@@ -69,7 +51,7 @@
     
     <Style x:Key="dgTemplateTextBlockAmountStyle" TargetType="{x:Type TextBlock}"
            BasedOn="{StaticResource dgTemplateTextBlockStyle}">
-        <Setter Property="Padding" Value="0,0,0,0"/>
+        <Setter Property="Padding" Value="0,0,5,0"/>
         <Setter Property="TextAlignment" Value="Right"/>
     </Style>
 

@@ -40,25 +40,24 @@
                 <cc:dgTemplateColumn Header="IMPORTE" Width="100">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Amount, StringFormat={}{0:0.00;-0.00;#}}" 
-                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            <TextBlock Text="{Binding Amount,
+                                StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" 
+                                Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecimal
-                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
-                                Text="{Binding Amount, StringFormat={}{0:0.00;-0.00;#},
-                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                            </cc:dgTextBoxDecimal>                            
+                            <cc:dgTextBoxDecimal x:Name="dgAmount" Text="{Binding Path=Amount, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;-0.00;#}}"
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>
+                </cc:dgTemplateColumn>                
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="1" x:Name="SumCashsTot" 
             valWidth="100" cntMargin="105,0,0,0" valBinding="True"
-            txtStringFormatDisabled="###,###,###.00;;#"             
+            txtStringFormatDisabled="###,###,##0.00;;#"             
             Style="{DynamicResource LbvDGTotRightStyle}"/> 
     </Grid>
 </ui:ucDocExp>

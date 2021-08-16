@@ -36,7 +36,7 @@
             valBinding="True" valWidth="90" Visibility="Collapsed"
             Key="Importe:" cntIsGridQuery="true" 
             txtTextAlignment="Right"
-            txtStringFormatDisabled="###,###,###.00;;#" cntTabOrder="11"
+            txtStringFormatDisabled="###,###,##0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
             Key="Estado:" Visibility="Collapsed" 
@@ -339,7 +339,7 @@
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
                 valWidth="100" cntMargin="765,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"             
+                txtStringFormatDisabled="###,###,##0.00;;#"             
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
 

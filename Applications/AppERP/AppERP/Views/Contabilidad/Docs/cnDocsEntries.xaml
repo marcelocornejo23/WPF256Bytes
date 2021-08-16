@@ -104,11 +104,11 @@
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumDeb" 
                 valWidth="100" cntMargin="315,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"              
+                txtStringFormatDisabled="###,###,##0.00;;#"              
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
         <cc:ccLblTextBlock Grid.Row="2" x:Name="SumHab" 
                 valWidth="100" cntMargin="415,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"               
+                txtStringFormatDisabled="###,###,##0.00;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
     </Grid>

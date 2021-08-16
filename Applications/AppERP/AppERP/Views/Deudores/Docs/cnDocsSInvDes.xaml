@@ -36,7 +36,7 @@
             valBinding="True" valWidth="90" Visibility="Collapsed"
             Key="Importe:" cntIsGridQuery="true" 
             txtTextAlignment="Right"
-            txtStringFormatDisabled="###,###,###.00;;#" cntTabOrder="11"
+            txtStringFormatDisabled="###,###,##0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
             Key="Estado:" Visibility="Collapsed" 
@@ -298,7 +298,7 @@
                     <cc:dgTemplateColumn Header="PRECIO" Width="80">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmounStyle}"/>
+                                <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -306,18 +306,18 @@
                                 <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgPrice">
                                     <TextBox.Text>
                                         <Binding Path="Price" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
-                                            <!--<Binding.ValidationRules>
+                                            <Binding.ValidationRules>
                                                 <cc:NumericIsNullOrZeroValidationRule
                                                     ErrorMessage="EL PRECIO DEBE SER MAYOR QUE CERO" >
                                                     <cc:CheckerIsFormEditingValue Value="{Binding Data, Source={StaticResource TargetProxyEditing}}" 
                                                         BindingToTrigger="{Binding Data, Source={StaticResource SourceProxyPrice}}"/>
                                                 </cc:NumericIsNullOrZeroValidationRule>
-                                            </Binding.ValidationRules>-->
+                                            </Binding.ValidationRules>
                                         </Binding>
                                     </TextBox.Text>
-                                </cc:dgTextBoxDecimal>                                
-                                
-                                <!--<cc:dgTextBoxDecimal Text="{Binding Path=Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                </cc:dgTextBoxDecimal>
+
+                                <!--<cc:dgTextBoxDecimal x:Name="dgPrice" Text="{Binding Path=Price, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>-->
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
@@ -365,7 +365,7 @@
                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumTotal" 
                 valWidth="100" cntMargin="765,0,0,0" valBinding="True"
-                txtStringFormatDisabled="###,###,###.00;;#"             
+                txtStringFormatDisabled="###,###,##0.00;;#"             
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
 

@@ -210,6 +210,7 @@ namespace Wpf256.CustomControls
     #region dgTextBoxDecimal
     public class dgTextBoxDecimal : dgTextBox
     {
+        #region Properties
         public static DependencyProperty txtDecimalsProperty =
             DependencyProperty.Register("txtDecimals", typeof(int), typeof(dgTextBoxDecimal), new PropertyMetadata(2));
         public int txtDecimals
@@ -217,6 +218,7 @@ namespace Wpf256.CustomControls
             get { return (int)base.GetValue(txtDecimalsProperty); }
             set { SetValue(txtDecimalsProperty, value); }
         }
+        #endregion
 
         public dgTextBoxDecimal()
         {
@@ -229,7 +231,7 @@ namespace Wpf256.CustomControls
         #region OnTextChanged
         private void OnTextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!String.IsNullOrEmpty(Text))
+            if (!String.IsNullOrEmpty(Text) && Text.ToString().Trim()!="-")
             {
                 decimal value = Math.Round(Edl256.Helper.ConvertToDecimal(Text), txtDecimals);
                 Text = value.ToString();

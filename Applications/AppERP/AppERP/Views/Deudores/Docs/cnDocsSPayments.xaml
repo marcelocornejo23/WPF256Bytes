@@ -65,7 +65,7 @@
             valBinding="True" valWidth="90" Visibility="Collapsed"
             Key="Importe:" cntIsGridQuery="true" 
             txtTextAlignment="Right"
-            txtStringFormatDisabled="###,###,###.00;;#" cntTabOrder="11"
+            txtStringFormatDisabled="###,###,##0.00;;#" cntTabOrder="11"
             Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
             Key="Estado:" Visibility="Collapsed" 
@@ -328,23 +328,23 @@
                     valBinding="True" valWidth="100" 
                     Key="" cntMargin="0,0,0,0"
                     lblWidth="0" lblBackground="White" 
-                    txtStringFormatDisabled="###,###,###.00;;#" valFontSize="12"
+                    txtStringFormatDisabled="###,###,##0.00;;#" valFontSize="12"
                     Style="{DynamicResource LbvTextBlockTotDocStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountDoc" 
                     valWidth="93" cntMargin="292,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPar" 
                     valWidth="93" cntMargin="385,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountSal" 
                     valWidth="93" cntMargin="478,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                 <cc:ccLblTextBlock Grid.Row="2" x:Name="SumAmountPag" 
                     valWidth="93" cntMargin="571,0,0,0" valBinding="True"
-                    txtStringFormatDisabled="###,###,###.00;;#"             
+                    txtStringFormatDisabled="###,###,##0.00;;#"             
                     Style="{DynamicResource LbvDGTotRightStyle}"/>
                
                 <Grid Grid.Row="3" Margin="0,10,0,0">
