@@ -1,24 +1,24 @@
-﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purPricesListProducts_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[purPricesListProducts]'))
-	DROP INDEX [IX_purPricesListProducts_ID_PERIOD_COLUMNS] ON [his].[purPricesListProducts]
+﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purLabPricesListProducts_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[purLabPricesListProducts]'))
+	DROP INDEX [IX_purLabPricesListProducts_ID_PERIOD_COLUMNS] ON [his].[purLabPricesListProducts]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PricesListProducts' AND TABLE_SCHEMA = 'pur')
+	WHERE TABLE_NAME = 'LabPricesListProducts' AND TABLE_SCHEMA = 'pur')
 	BEGIN
-		ALTER TABLE [pur].[PricesListProducts] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[PricesListProducts]
+		ALTER TABLE [pur].[LabPricesListProducts] SET (SYSTEM_VERSIONING = OFF) 
+		DROP TABLE  [pur].[LabPricesListProducts]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'purPricesListProducts' AND TABLE_SCHEMA = 'his')
-    DROP TABLE  [his].[purPricesListProducts]
+	WHERE TABLE_NAME = 'purLabPricesListProducts' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[purLabPricesListProducts]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PricesListProducts' AND TABLE_SCHEMA = 'pur')
-    DROP TABLE  [pur].[PricesListProducts]
+	WHERE TABLE_NAME = 'LabPricesListProducts' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[LabPricesListProducts]
 GO
 
-CREATE TABLE [pur].[PricesListProducts](
+CREATE TABLE [pur].[LabPricesListProducts](
 	[DocID] [int] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[ProductID] [int] NOT NULL Default(0),
@@ -70,49 +70,49 @@ CREATE TABLE [pur].[PricesListProducts](
 	[LPriceFix] [money] NOT NULL Default(0),
 	[UpdPrice] [bit] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_pur.PricesListProducts] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_pur.LabPricesListProducts] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [ProductID] ASC, [AlfaBetaID] ASC, [LabCode] ASC,
 		[DisCode] ASC, [BarCode] ASC, [Troquel] ASC, [Gtin] ASC,
 		[LabProduct] ASC, [LabDetail] ASC, [DatAdic] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.PricesListProducts] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_pur.LabPricesListProducts] UNIQUE NONCLUSTERED 
 	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[PricesListProducts] ADD CONSTRAINT [DF_PPricesListProducts_rowguid]  
+ALTER TABLE [pur].[LabPricesListProducts] ADD CONSTRAINT [DF_PLabPricesListProducts_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[PricesListProducts]
+ALTER TABLE [pur].[LabPricesListProducts]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
    ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
    ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
 GO
   
-ALTER TABLE [pur].[PricesListProducts]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purPricesListProducts))   
+ALTER TABLE [pur].[LabPricesListProducts]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purLabPricesListProducts))   
 GO
 
-CREATE NONCLUSTERED INDEX IX_purPricesListProducts_ID_PERIOD_COLUMNS   
-   ON his.purPricesListProducts (ValidFrom, ValidTo, DocID, ProductID);   
+CREATE NONCLUSTERED INDEX IX_purLabPricesListProducts_ID_PERIOD_COLUMNS   
+   ON his.purLabPricesListProducts (ValidFrom, ValidTo, DocID, ProductID);   
 GO
 
-Create Or Alter Trigger [pur].[fiPricesListProducts] On [pur].[PricesListProducts] For Insert As
+Create Or Alter Trigger [pur].[fiLabPricesListProducts] On [pur].[LabPricesListProducts] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [pur].[PricesListLabProds]
+		Delete From [pur].[LabPricesListLabProds]
 			Where Convert(char(5),AlfaBetaID)+'*'+LabCode+'*'+DisCode+'*'+
 				BarCode+'*'+Troquel+'*'+Gtin+'*'+LabProduct+'*'+LabDetail+'*'+DatAdic In 
 				(Select Convert(char(5),AlfaBetaID)+'*'+LabCode+'*'+DisCode+'*'+
 					BarCode+'*'+Troquel+'*'+Gtin+'*'+LabProduct+'*'+LabDetail+'*'+DatAdic
 					From Deleted Where ProductID=0)
-		Update [pur].[PricesListLabProds]
+		Update [pur].[LabPricesListLabProds]
 			Set AlfaBetaID=case when z.AlfaBetaID=0 then y.AlfaBetaID else z.AlfaBetaID end,
 				LabCode=case when z.LabCode='' then y.LabCode else z.LabCode end,
 				DisCode=case when z.DisCode='' then y.DisCode else z.DisCode end,
@@ -122,26 +122,26 @@ Begin
 				LabProduct=case when z.LabProduct='' then y.LabProduct else z.LabProduct end,
 				LabDetail=case when z.LabDetail='' then y.LabDetail else z.LabDetail end,
 				DatAdic=case when z.DatAdic='' then y.DatAdic else z.DatAdic end
-			From [pur].[PricesListLabProds] y,
+			From [pur].[LabPricesListLabProds] y,
 			(Select b.LaboratoryID,a.ProductID,a.AlfaBetaID,
 				a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,
 				a.LabProduct,a.LabDetail,a.DatAdic
 				From Inserted a
-				Left Outer Join [pur].[PricesList] b On a.DocID=b.DocID
+				Left Outer Join [pur].[LabPricesList] b On a.DocID=b.DocID
 				Group By b.LaboratoryID,a.ProductID,a.AlfaBetaID,
 					a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,
 					a.LabProduct,a.LabDetail,a.DatAdic) z
 			Where y.LaboratoryID=z.LaboratoryID
 				and y.ProductID=z.ProductID
-		Insert Into [pur].[PricesListLabProds] 
+		Insert Into [pur].[LabPricesListLabProds] 
 			(LaboratoryID,ProductID,AlfaBetaID,LabCode,DisCode,
 				BarCode,Troquel,Gtin,LabProduct,LabDetail,DatAdic)
 			Select b.LaboratoryID,a.ProductID,a.AlfaBetaID,
 				a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,
 				a.LabProduct,a.LabDetail,a.DatAdic
 				From Inserted a
-				Left Outer Join [pur].[PricesList] b On a.DocID=b.DocID
-				Left Outer Join [pur].[PricesListLabProds] c On 
+				Left Outer Join [pur].[LabPricesList] b On a.DocID=b.DocID
+				Left Outer Join [pur].[LabPricesListLabProds] c On 
 					b.LaboratoryID=c.LaboratoryID and a.ProductID=c.ProductID
 				Where a.ProductID<>0 and c.ProductID Is Null
 				Group By b.LaboratoryID,a.ProductID,a.AlfaBetaID,

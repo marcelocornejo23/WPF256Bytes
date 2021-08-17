@@ -1,58 +1,58 @@
-﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purPriceList_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[purPriceList]'))
-	DROP INDEX [IX_purPriceList_ID_PERIOD_COLUMNS] ON [his].[purPriceList]
-IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purPriceListCols_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[purPriceListCols]'))
-	DROP INDEX [IX_purPriceListCols_ID_PERIOD_COLUMNS] ON [his].[purPriceListCols]
-IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purPriceListColumns_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[purPriceListColumns]'))
-	DROP INDEX [IX_purPriceListColumns_ID_PERIOD_COLUMNS] ON [his].[purPriceListColumns]
+﻿IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purLabPriceList_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[purLabPriceList]'))
+	DROP INDEX [IX_purLabPriceList_ID_PERIOD_COLUMNS] ON [his].[purLabPriceList]
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purLabPriceListCols_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[purLabPriceListCols]'))
+	DROP INDEX [IX_purLabPriceListCols_ID_PERIOD_COLUMNS] ON [his].[purLabPriceListCols]
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_purLabPriceListColumns_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[purLabPriceListColumns]'))
+	DROP INDEX [IX_purLabPriceListColumns_ID_PERIOD_COLUMNS] ON [his].[purLabPriceListColumns]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PriceListColumns' AND TABLE_SCHEMA = 'pur')
+	WHERE TABLE_NAME = 'LabPriceListColumns' AND TABLE_SCHEMA = 'pur')
 	BEGIN
-		ALTER TABLE [pur].[PriceListColumns] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[PriceListColumns]
+		ALTER TABLE [pur].[LabPriceListColumns] SET (SYSTEM_VERSIONING = OFF) 
+		DROP TABLE  [pur].[LabPriceListColumns]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PriceListCols' AND TABLE_SCHEMA = 'pur')
+	WHERE TABLE_NAME = 'LabPriceListCols' AND TABLE_SCHEMA = 'pur')
 	BEGIN
-		ALTER TABLE [pur].[PriceListCols] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[PriceListCols]
+		ALTER TABLE [pur].[LabPriceListCols] SET (SYSTEM_VERSIONING = OFF) 
+		DROP TABLE  [pur].[LabPriceListCols]
 	END
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PriceList' AND TABLE_SCHEMA = 'pur')
+	WHERE TABLE_NAME = 'LabPriceList' AND TABLE_SCHEMA = 'pur')
 	BEGIN
-		ALTER TABLE [pur].[PriceList] SET (SYSTEM_VERSIONING = OFF) 
-		DROP TABLE  [pur].[PriceList]
+		ALTER TABLE [pur].[LabPriceList] SET (SYSTEM_VERSIONING = OFF) 
+		DROP TABLE  [pur].[LabPriceList]
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'purPriceListColumns' AND TABLE_SCHEMA = 'his')
-    DROP TABLE  [his].[purPriceListColumns]
+	WHERE TABLE_NAME = 'purLabPriceListColumns' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[purLabPriceListColumns]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'purPriceListCols' AND TABLE_SCHEMA = 'his')
-    DROP TABLE  [his].[purPriceListCols]
+	WHERE TABLE_NAME = 'purLabPriceListCols' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[purLabPriceListCols]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'purPriceList' AND TABLE_SCHEMA = 'his')
-    DROP TABLE  [his].[purPriceList]
+	WHERE TABLE_NAME = 'purLabPriceList' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[purLabPriceList]
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PriceListColumns' AND TABLE_SCHEMA = 'pur')
-    DROP TABLE  [pur].[PriceListColumns]
+	WHERE TABLE_NAME = 'LabPriceListColumns' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[LabPriceListColumns]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PriceList' AND TABLE_SCHEMA = 'pur')
-    DROP TABLE  [pur].[PriceList]
+	WHERE TABLE_NAME = 'LabPriceList' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[LabPriceList]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'PriceListCols' AND TABLE_SCHEMA = 'pur')
-    DROP TABLE  [pur].[PriceListCols]
+	WHERE TABLE_NAME = 'LabPriceListCols' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[LabPriceListCols]
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'ListTypes' AND TABLE_SCHEMA = 'pur')
-    DROP TABLE  [pur].[ListTypes]
+	WHERE TABLE_NAME = 'LabListTypes' AND TABLE_SCHEMA = 'pur')
+    DROP TABLE  [pur].[LabListTypes]
 GO
 
-CREATE TABLE [pur].[ListTypes](
+CREATE TABLE [pur].[LabListTypes](
 	[LTypeID] [tinyint] IDENTITY(1,1) NOT NULL,
 	[Name] [char](30) NOT NULL,
 	[UpdUser] [dbo].[UpdUser],
@@ -60,59 +60,59 @@ CREATE TABLE [pur].[ListTypes](
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_pur.ListTypes] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_pur.LabListTypes] PRIMARY KEY CLUSTERED 
 	([LTypeID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.ListTypes] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_pur.LabListTypes] UNIQUE NONCLUSTERED 
 	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[ListTypes] ADD CONSTRAINT [DF_PListTypes_rowguid]  
+ALTER TABLE [pur].[LabListTypes] ADD CONSTRAINT [DF_PLabListTypes_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-CREATE TABLE [pur].[PriceListCols](
+CREATE TABLE [pur].[LabPriceListCols](
 	[ColID] [tinyint] NOT NULL,
 	[Name] [varchar](20) NOT NULL,
 	[Descrip] [varchar](50) NOT NULL,
 	[ColWid] [int] NOT NULL,
 	[ColOrd] [int] NOT NULL,
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_pur.PriceListCols] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_pur.LabPriceListCols] PRIMARY KEY CLUSTERED 
 	([ColID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.PriceListCols] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_pur.LabPriceListCols] UNIQUE NONCLUSTERED 
 	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[PriceListCols] ADD CONSTRAINT [DF_PPriceListCols_rowguid]  
+ALTER TABLE [pur].[LabPriceListCols] ADD CONSTRAINT [DF_PLabPriceListCols_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[PriceListCols]
+ALTER TABLE [pur].[LabPriceListCols]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
    ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
    ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
 GO
   
-ALTER TABLE [pur].[PriceListCols]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purPriceListCols))   
+ALTER TABLE [pur].[LabPriceListCols]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purLabPriceListCols))   
 GO
 
-CREATE NONCLUSTERED INDEX IX_purPriceListCols_ID_PERIOD_COLUMNS   
-   ON his.purPriceListCols (ValidFrom, ValidTo, ColID);   
+CREATE NONCLUSTERED INDEX IX_purLabPriceListCols_ID_PERIOD_COLUMNS   
+   ON his.purLabPriceListCols (ValidFrom, ValidTo, ColID);   
 GO
 
-CREATE TABLE [pur].[PriceList](
+CREATE TABLE [pur].[LabPriceList](
 	[PListID] [int] IDENTITY(1,1) NOT NULL,
 	[Name] [char](30) NOT NULL,
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
@@ -127,86 +127,86 @@ CREATE TABLE [pur].[PriceList](
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_pur.PriceList] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_pur.LabPriceList] PRIMARY KEY CLUSTERED 
 	([PListID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UN_pur.PriceList] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UN_pur.LabPriceList] UNIQUE NONCLUSTERED 
 (	[LaboratoryID] ASC, [Name] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.PriceList] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_pur.LabPriceList] UNIQUE NONCLUSTERED 
 	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[PriceList] ADD CONSTRAINT [DF_PPriceList_rowguid]  
+ALTER TABLE [pur].[LabPriceList] ADD CONSTRAINT [DF_PLabPriceList_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[PriceList]
+ALTER TABLE [pur].[LabPriceList]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
    ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
    ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
 GO
   
-ALTER TABLE [pur].[PriceList]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purPriceList))   
+ALTER TABLE [pur].[LabPriceList]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purLabPriceList))   
 GO
 
-CREATE NONCLUSTERED INDEX IX_purPriceList_ID_PERIOD_COLUMNS   
-   ON his.purPriceList (ValidFrom, ValidTo, PListID);   
+CREATE NONCLUSTERED INDEX IX_purLabPriceList_ID_PERIOD_COLUMNS   
+   ON his.purLabPriceList (ValidFrom, ValidTo, PListID);   
 GO
 
-CREATE TABLE [pur].[PriceListColumns](
+CREATE TABLE [pur].[LabPriceListColumns](
 	[PListID] [int] NOT NULL,
 	[ColID] [tinyint] NOT NULL,
 	[ColNro] [tinyint] NOT NULL Default(0),
 	[ColOrd] [tinyint] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_pur.PriceListColumns] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_pur.LabPriceListColumns] PRIMARY KEY CLUSTERED 
 	([PListID] ASC,[ColID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.PriceListColumns] UNIQUE NONCLUSTERED 
+ CONSTRAINT [UQ_pur.LabPriceListColumns] UNIQUE NONCLUSTERED 
 	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[PriceListColumns] ADD CONSTRAINT [DF_PPriceListColumns_rowguid]  
+ALTER TABLE [pur].[LabPriceListColumns] ADD CONSTRAINT [DF_PLabPriceListColumns_rowguid]  
 	DEFAULT (newid()) FOR [rowguid]
 GO
 
-ALTER TABLE [pur].[PriceListColumns]
+ALTER TABLE [pur].[LabPriceListColumns]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
    ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
    ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
 GO
   
-ALTER TABLE [pur].[PriceListColumns]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purPriceListColumns))   
+ALTER TABLE [pur].[LabPriceListColumns]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.purLabPriceListColumns))   
 GO
 
-CREATE NONCLUSTERED INDEX IX_purPriceListColumns_ID_PERIOD_COLUMNS   
-   ON his.purPriceListColumns (ValidFrom, ValidTo, PListID, ColID);   
+CREATE NONCLUSTERED INDEX IX_purLabPriceListColumns_ID_PERIOD_COLUMNS   
+   ON his.purLabPriceListColumns (ValidFrom, ValidTo, PListID, ColID);   
 GO
 
 
-Create Or Alter Trigger [pur].[fiPriceList] On [pur].[PriceList] For Insert As
+Create Or Alter Trigger [pur].[fiLabPriceList] On [pur].[LabPriceList] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Insert Into [pur].[PriceListColumns] 
+		Insert Into [pur].[LabPriceListColumns] 
 			(PListID,ColID)
 			Select a.PListID,b.ColID
 				From Inserted a
-				Left Outer Join [pur].[PriceListCols] b On b.ColID<>0
+				Left Outer Join [pur].[LabPriceListCols] b On b.ColID<>0
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -217,11 +217,11 @@ Begin
 End
 GO
 
-Create Or Alter Trigger [pur].[fdPriceList] On [pur].[PriceList] For Delete As
+Create Or Alter Trigger [pur].[fdLabPriceList] On [pur].[LabPriceList] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [pur].[PriceListColumns] Where PListID In 
+		Delete From [pur].[LabPriceListColumns] Where PListID In 
 			(Select PListID From Deleted)
 	End Try
 	Begin Catch

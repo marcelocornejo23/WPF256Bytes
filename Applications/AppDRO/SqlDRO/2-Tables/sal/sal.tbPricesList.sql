@@ -24,7 +24,7 @@ CREATE TABLE [sal].[PricesList](
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[PListTypeID] [tinyint] NOT NULL,
-	[PListBaseID] [bit] NOT NULL DEFAULT(0),
+	[BasListID] [bit] NOT NULL DEFAULT(0),
 	[DaysDue] [int] NOT NULL,
 	[PerAdj] [smallmoney] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[UpdUser],

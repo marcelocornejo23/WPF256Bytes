@@ -1,38 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsPricesListProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsPricesListProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsPricesListProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsPricesListProducts]
-GO	
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetPricesList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetPricesList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspAddDocsPricesList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspAddDocsPricesList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdDocsPricesList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdDocsPricesList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspDelDocsPricesList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspDelDocsPricesList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspActDocsPricesList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspActDocsPricesList]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsPricesList]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsPricesList]
-GO
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsPricesListProds]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetDocsPricesListProds]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetDocsPricesListPFile]') AND type in (N'P', N'PC'))
-    DROP PROCEDURE [pur].[uspGetDocsPricesListPFile]
-GO
-
-Create Or Alter Procedure [pur].[uspGetDocsPricesListProducts]
+﻿Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProducts]
 	(
 		@DocID int,@UserLog varchar(20)
 	)
@@ -54,7 +20,7 @@ Begin
 			a.PQtyIng,a.PQtyPay,a.PPriceFix,
 			a.LPriceLis,a.LDisc1,a.LDisc2,a.LDisc3,a.LDisc4,
 			a.LQtyIng,a.LQtyPay,a.LPriceFix,a.UpdPrice
-			From [pur].[PricesListProducts] a
+			From [pur].[LabPricesListProducts] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Where a.DocID=@DocID
 		Set @Flag=@@Rowcount
@@ -69,7 +35,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspUpdDocsPricesListProducts]
+Create Or Alter Procedure [pur].[uspUpdDocsLabPricesListProducts]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@DocID int,@UserLog varchar(20)
@@ -84,9 +50,9 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [pur].[PricesListProducts]
+			Delete From [pur].[LabPricesListProducts]
 				Where DocID=@DocID
-			Insert Into [pur].[PricesListProducts]
+			Insert Into [pur].[LabPricesListProducts]
 				(DocID,Item,ProductID,LabProdID,AlfaBetaID,LabCode,DisCode,
 					BarCode,Troquel,Gtin,Certificate,LabProduct,
 					LabDetail,UnitPack,Iva,ImpInt,
@@ -155,7 +121,7 @@ Return @Flag
 GO
 
 
-Create Or Alter Procedure [pur].[uspGetDocsPricesListProds]
+Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProds]
 (
 	@LaboratoryID int,@CostID int
 )
@@ -181,7 +147,7 @@ Select a.ProductID,ProductName=a.Name,a.Detail,a.AlfaBetaID,a.Troquel,
 		--and a.Active=1
 GO
 
-Create Or Alter Procedure [pur].[uspGetDocsPricesListPFile]
+Create Or Alter Procedure [pur].[uspGetDocsLabPricesListPFile]
 (
 	@CostID int,@XmlPath varchar(50),@XmlCollection nvarchar(max)
 )
@@ -224,7 +190,7 @@ Begin
 				case when a.AlfaBetaID<>0 and a.AlfaBetaID=b.AlfaBetaID then 1 else 0 end=1	Or
 				case when b.BarCode<>'' and isnull(a.BarCode,'')=b.BarCode then 1 else 0 end=1 Or
 				case when b.Gtin<>'' and isnull(a.Gtin,'')=b.Gtin then 1 else 0 end=1
-			Left Outer Join [pur].[PricesListLabProds] c On c.LaboratoryID=a.LaboratoryID and
+			Left Outer Join [pur].[LabPricesListLabProds] c On c.LaboratoryID=a.LaboratoryID and
 				((case when c.LabCode<>'' and isnull(a.LabCode,'')=c.LabCode then 1 else 0 end=1 Or
 					case when c.DisCode<>'' and isnull(a.DisCode,'')=c.DisCode then 1 else 0 end=1 Or
 					case when c.BarCode<>'' and isnull(a.BarCode,'')=c.BarCode then 1 else 0 end=1 Or
@@ -251,15 +217,15 @@ Begin
 End
 GO
 
-Create Or Alter Procedure [pur].[uspGetPricesList]
+Create Or Alter Procedure [pur].[uspGetLabPricesList]
 As
 Begin
 	Select a.*
-		From [pur].[vPricesList] a
+		From [pur].[vLabPricesList] a
 End	
 GO
 
-Create Or Alter Procedure [pur].[uspAddDocsPricesList]
+Create Or Alter Procedure [pur].[uspAddDocsLabPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -276,7 +242,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
-			Insert Into [pur].[PricesList]
+			Insert Into [pur].[LabPricesList]
 				(LaboratoryID,PTypeID,PListID,CostID,DocDate,ListNum,
 					Disc1,Disc2,Disc3,Disc4,Formula,Note,CreUser)
 				Select LaboratoryID,PTypeID,PListID,CostID,DocDate,ListNum,
@@ -290,7 +256,7 @@ Begin
 			Set @DocID=(Select Scope_Identity())								
 			Set @RetVal=Convert(char(12),@DocID)
 			Exec sp_xml_removedocument @iDoc
-			Exec [pur].[uspUpdDocsPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			Exec [pur].[uspUpdDocsLabPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -308,7 +274,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspUpdDocsPricesList]
+Create Or Alter Procedure [pur].[uspUpdDocsLabPricesList]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathDetail varchar(100),
@@ -326,13 +292,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int))
-			Update [pur].[PricesList]
+			Update [pur].[LabPricesList]
 				Set LaboratoryID=x.LaboratoryID,PTypeID=x.PTypeID,
 					PListID=x.PListID,CostID=x.CostID,DocDate=x.DocDate,
 					Disc1=x.Disc1,Disc2=x.Disc2,Disc3=x.Disc3,Disc4=x.Disc4,
 					Formula=x.Formula,Note=x.Note,
 					StdID=x.StdID,UpdUser=@UserLog,UpdDate=GETDATE()
-				From [pur].[PricesList] a,
+				From [pur].[LabPricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,LaboratoryID int,PTypeID int,PListID int,
 						CostID int,DocDate date,ListNum varchar(20),
@@ -342,7 +308,7 @@ Begin
 				Where a.DocID=x.DocID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
-			Exec [pur].[uspUpdDocsPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+			Exec [pur].[uspUpdDocsLabPricesListProducts] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -360,7 +326,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspDelDocsPricesList] 
+Create Or Alter Procedure [pur].[uspDelDocsLabPricesList] 
 	(
 		@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@UserLog varchar(20)
@@ -373,7 +339,7 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [pur].[PricesList]
+		Delete From [pur].[LabPricesList]
 			Where DocID In (Select DocID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int))
@@ -392,7 +358,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspGetDocsPricesList] 
+Create Or Alter Procedure [pur].[uspGetDocsLabPricesList] 
 	(
 		@Condition varchar(200),@UserLog varchar(20)
 	)
@@ -402,7 +368,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Declare @Source varchar(100),@Sql varchar(1000)
-		Set @Source='[pur].[vPricesList]'
+		Set @Source='[pur].[vLabPricesList]'
 		Set @Sql='Select * From '+@Source+' Where '+@Condition
 		Exec(@Sql)
 		Set @Flag=@@Rowcount
@@ -417,7 +383,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspActDocsPricesList] 
+Create Or Alter Procedure [pur].[uspActDocsLabPricesList] 
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 	@StdID char(1),@UserLog varchar(20)
@@ -430,9 +396,9 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Update [pur].[PricesList] 
+		Update [pur].[LabPricesList] 
 			Set StdID=@StdID,UpdUser=@UserLog,UpdDate=getdate() 
-			From [pur].[PricesList]
+			From [pur].[LabPricesList]
 			Where DocID In (Select DocID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int))

@@ -44,6 +44,7 @@ namespace Wpf256
         //}
     }
     #endregion
+
     #region CaseConverter
     public class CaseConverter : IValueConverter
     {
@@ -106,6 +107,7 @@ namespace Wpf256
     //Foreground="{Binding Background, Converter={StaticResource myColorConverter}}"
     #endregion
 
+    #region VisbilityToBooleanConverter
     public class VisbilityToBooleanConverter : IValueConverter
     {
         #region IValueConverter Members
@@ -122,6 +124,7 @@ namespace Wpf256
 
         #endregion
     }
+    #endregion
 
     [ValueConversion(typeof(bool), typeof(bool))]
     public class InvertBoolConverter : IValueConverter

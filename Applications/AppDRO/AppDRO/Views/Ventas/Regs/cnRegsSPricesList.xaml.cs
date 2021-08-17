@@ -25,6 +25,7 @@ namespace AppDRO
             EdlDRO.Ventas.cmRegPricesList def = new EdlDRO.Ventas.cmRegPricesList();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
+            def.SetUtiCost = true;
             Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegPricesList)_oEntContext;
@@ -64,7 +65,8 @@ namespace AppDRO
                 GroupID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
-}
+                SetColums();
+            }
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
@@ -139,7 +141,7 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            if(objReg.PListID1==0)
+            if (objReg.PListID1 == 0)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning("NO HA SELECCIONADO LA PRIMER LISTA");
             }
@@ -151,25 +153,6 @@ namespace AppDRO
 
                 }
 
-
-                objReg.ValidList = true;
-                if (objReg.PListID2 != 0 & PListID2.oEntity.PListTypeID != objReg.PListTypeID)
-                    objReg.ValidList = false;
-                else
-                {
-                    if (objReg.PListID3 != 0 & PListID3.oEntity.PListTypeID != objReg.PListTypeID)
-                        objReg.ValidList = false;
-                    else
-                    {
-                        if (objReg.PListID4 != 0 & PListID4.oEntity.PListTypeID != objReg.PListTypeID)
-                            objReg.ValidList = false;
-                        else
-                        {
-                            if (objReg.PListID5 != 0 & PListID5.oEntity.PListTypeID != objReg.PListTypeID)
-                                objReg.ValidList = false;
-                        }
-                    }
-                }
                 pgbUpdate(5);
                 BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
                 try
@@ -179,6 +162,7 @@ namespace AppDRO
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON PRODUCTOS");
                     else
                     {
+                        SetColums();
                         PListTypeID.IsEnabled = false;
                         GPListID.IsEnabled = false;
                         PListID1.IsEnabled = false;
@@ -213,6 +197,46 @@ namespace AppDRO
                     pgbEnd();
                 }
             }
+        }
+        #endregion
+
+        #region SetColumns
+        private void SetColums()
+        {
+            int Col = 5;
+            dtgParent.Columns[Col + 1].Visibility = objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            Col = 12;
+            dtgParent.Columns[Col + 1].Visibility = objReg.PListID2 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 2].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 3].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 4].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 5].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 6].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 7].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            Col += 7;
+            dtgParent.Columns[Col + 1].Visibility = objReg.PListID3 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 2].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 3].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 4].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 5].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 6].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 7].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            Col += 7;
+            dtgParent.Columns[Col + 1].Visibility = objReg.PListID4 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 2].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 3].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 4].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 5].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 6].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 7].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            Col += 7;
+            dtgParent.Columns[Col + 1].Visibility = objReg.PListID5 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 2].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 3].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 4].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 5].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 6].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 7].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
         }
         #endregion
 

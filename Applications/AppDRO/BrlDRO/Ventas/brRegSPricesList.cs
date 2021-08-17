@@ -31,7 +31,8 @@ namespace BrlDRO.Ventas
                     oItem.PTypeName = dr["PTypeName"].ToString().Trim();
                     oItem.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oItem.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
-                    oItem.PListBaseID = Bdl256.fnHelper.ConvertToInt32(dr["PListBaseID"]);
+                    oItem.BasListID = Bdl256.fnHelper.ConvertToInt32(dr["BasListID"]);
+                    oItem.PurListID = Bdl256.fnHelper.ConvertToInt32(dr["PurListID"]);
                     oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["DaysDue"]);
                     oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["Cost"]);
                     oItem.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
@@ -41,10 +42,6 @@ namespace BrlDRO.Ventas
                     oItem.PTope = Bdl256.fnHelper.ConvertToDecimal(dr["PTope"]);
                     oItem.ApplyPTope = Bdl256.fnHelper.ConvertToBool(dr["ApplyPTope"]);
                     oItem.PerAdj = Bdl256.fnHelper.ConvertToDecimal(dr["PerAdj"]);
-                    //if(oItem.ProductID==21955)
-                    //{
-                    //    oItem.UPrice = (decimal)99876342.58;
-                    //}
                     objReg.Details.Add(oItem);
                 }
                 objReg.SetProducts();

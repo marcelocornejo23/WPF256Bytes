@@ -23,7 +23,7 @@ namespace EdlDRO
         private bool? _enabled;
         private int _plisttypeid;
         private string _plisttypename;
-        private int _plistbaseid;
+        private int _baslistid;
         private int _daysdue;
         private decimal _peradj;
 
@@ -59,10 +59,10 @@ namespace EdlDRO
             get { return _plisttypeid; }
             set { _plisttypeid = value; RaisePropertyChanged("PListTypeID"); }
         }
-        public int PListBaseID
+        public int BasListID
         {
-            get { return _plistbaseid; }
-            set { _plistbaseid = value; RaisePropertyChanged("PListBaseID"); }
+            get { return _baslistid; }
+            set { _baslistid = value; RaisePropertyChanged("BasListID"); }
         }
         public int DaysDue
         {

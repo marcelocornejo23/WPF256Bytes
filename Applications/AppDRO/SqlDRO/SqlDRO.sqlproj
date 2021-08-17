@@ -165,7 +165,7 @@
     <None Include="4-Triggers\pro\pro.trProducts.sql" />
     <None Include="8-Stored Procedures\alf\alf.spProductDrugs.sql" />
     <None Include="0-Data Base\256DRO.FileGroup.sql" />
-    <None Include="2-Tables\pur\pur.tbPricesListLabProds.sql" />
+    <None Include="2-Tables\pur\pur.tbLabPricesListLabProds.sql" />
     <None Include="8-Stored Procedures\pur\pur.spPricesBase.sql" />
     <None Include="2-Tables\pur\pur.tbCosts.sql" />
     <None Include="8-Stored Procedures\pur\pur.spCosts.sql" />
@@ -317,8 +317,8 @@
     <None Include="8-Stored Procedures\sal\sal.spDevOrderTypes.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="8-Stored Procedures\pur\pur.spPriceList.sql" />
-    <None Include="8-Stored Procedures\pur\pur.spPricesList.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spLabPriceList.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spLabPricesList.sql" />
     <None Include="8-Stored Procedures\pur\pur.spReceivings.sql" />
     <None Include="8-Stored Procedures\pur\pur.spOrders.sql" />
     <None Include="8-Stored Procedures\pur\pur.spFacTypes.sql" />
@@ -328,9 +328,9 @@
     <None Include="2-Tables\pur\pur.tbFacTypes.sql" />
     <None Include="2-Tables\pur\pur.tbLaboratoriesSupp.sql" />
     <None Include="2-Tables\pur\pur.tbOrders.sql" />
-    <None Include="2-Tables\pur\pur.tbPriceList.sql" />
-    <None Include="2-Tables\pur\pur.tbPricesList.sql" />
-    <None Include="2-Tables\pur\pur.tbPricesListProducts.sql" />
+    <None Include="2-Tables\pur\pur.tbLabPriceList.sql" />
+    <None Include="2-Tables\pur\pur.tbLabPricesList.sql" />
+    <None Include="2-Tables\pur\pur.tbLabPricesListProducts.sql" />
     <None Include="2-Tables\pur\pur.tbReceivings.sql" />
     <None Include="2-Tables\pur\pur.tbSuppliers.sql" />
     <None Include="2-Tables\sal\sal.tbTenderTypes.sql" />
@@ -348,7 +348,7 @@
     <None Include="1-User Defined Types\snt.udDataTypes.sql" />
     <None Include="1-User Defined Types\sto.udDataTypes.sql" />
     <None Include="6-Views\pur\pur.vOrders.sql" />
-    <None Include="6-Views\pur\pur.vPricesList.sql" />
+    <None Include="6-Views\pur\pur.vLabPricesList.sql" />
     <None Include="6-Views\pur\pur.vReceivings.sql" />
     <None Include="6-Views\pur\pur.vSuppliers.sql" />
   </ItemGroup>

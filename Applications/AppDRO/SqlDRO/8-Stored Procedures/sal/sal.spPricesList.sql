@@ -67,11 +67,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [sal].[PricesList]
-				(Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,CreUser)
-				Select Name,Active,PListTypeID,PListBaseID,DaysDue,PerAdj,@UserLog
+				(Name,Active,PListTypeID,BasListID,DaysDue,PerAdj,CreUser)
+				Select Name,Active,PListTypeID,BasListID,DaysDue,PerAdj,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,PListTypeID int,
-						PListBaseID int,DaysDue int,PerAdj smallmoney)
+						BasListID int,DaysDue int,PerAdj smallmoney)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -105,13 +105,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [sal].[PricesList]
 				Set Name=x.Name,Active=x.Active,
-					PListTypeID=x.PListTypeID,PListBaseID=x.PListBaseID,
+					PListTypeID=x.PListTypeID,BasListID=x.BasListID,
 					DaysDue=x.DaysDue,PerAdj=x.PerAdj,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [sal].[PricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (PListID int,Name char(30),Active bit,
-						PListTypeID int,PListBaseID int,DaysDue int,PerAdj smallmoney) x
+						PListTypeID int,BasListID int,DaysDue int,PerAdj smallmoney) x
 				Where a.PListID=x.PListID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -141,7 +141,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[sal].[vPricesList]'
 		Set @Columns='PListID,name,active,enabled,
-			PListTypeID,PListTypeName,PListBaseID,DaysDue,PerAdj,
+			PListTypeID,PListTypeName,BasListID,DaysDue,PerAdj,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

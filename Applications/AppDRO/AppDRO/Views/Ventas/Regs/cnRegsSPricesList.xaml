@@ -111,18 +111,16 @@
             Style="{DynamicResource genEntityGroupsStyle}"/>
 
         <FrameworkElement x:Name="dummyElement" Visibility="Collapsed"/>
+
         <Grid Grid.Row="5" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <!--1490+375  1790*760 2520*780-->
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1880" Height="760" HorizontalScrollBarVisibility="Auto" FrozenColumnCount="6"
+            <!--1490+375  1880*760 2520*780-->
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1560" Height="600" HorizontalScrollBarVisibility="Auto" FrozenColumnCount="7"
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" CanUserSortColumns="True"
                 Style="{DynamicResource DataGridEditErrorStyle}">
-                <DataGrid.Resources>
-                    <cc:BindingProxy x:Key="proxy" Data="{Binding}"/>
-                </DataGrid.Resources>
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
@@ -150,7 +148,6 @@
                     <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
                         Header="E" IsReadOnly="True" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
-
                     <cc:dgTemplateColumn Header="%BASE" Width="45">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate >
@@ -165,6 +162,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
+                    
                     <cc:dgTemplateColumn Header="COSTO" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -578,7 +576,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="1-PRECIO FINAL" Width="80">
+                    <cc:dgTemplateColumn Header="5-PRECIO FINAL" Width="80">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding L5Price, 
