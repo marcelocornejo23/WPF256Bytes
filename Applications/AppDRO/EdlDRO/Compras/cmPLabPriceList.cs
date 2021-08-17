@@ -5,10 +5,10 @@ using System.Text;
 
 namespace EdlDRO
 {
-    #region enPPriceList
-    public class enPPriceList
+    #region enPLabPriceList
+    public class enPLabPriceList
     {
-        public int PListID { get; set; }
+        public int LListID { get; set; }
         public string Name { get; set; }
         public bool Active { get; set; }
         public bool ProcFile { get; set; }
@@ -16,27 +16,27 @@ namespace EdlDRO
         public string LaboratoryName { get; set; }
         public int LTypeID { get; set; }
         public string LTypeName { get; set; }
-        public int CostID { get; set; }
-        public string CostName { get; set; }
+        public int PListID { get; set; }
+        public string PListName { get; set; }
     }
     #endregion
 
-    #region dgPPriceList
-    public class dgPPriceList : Edl256.dgRowCrud
+    #region dgPLabPriceList
+    public class dgPLabPriceList : Edl256.dgRowCrud
     {
-        private int _plistid;
+        private int _llistid;
         private string _name;
         private string _ltypename;
         private bool _active;
 
         #region Validation Unique
-        public int PListID
+        public int LListID
         {
-            get { return _plistid; }
+            get { return _llistid; }
             set
             {
-                _plistid = value;
-                RaisePropertyChanged("PListID");
+                _llistid = value;
+                RaisePropertyChanged("LListID");
                 RaisePropertyChanged("UniqueID");
             }
         }
@@ -44,7 +44,7 @@ namespace EdlDRO
         {
             get
             {
-                return PListID.ToString();
+                return LListID.ToString();
             }
         }
         #endregion
@@ -69,8 +69,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region dgPPriceListCol
-    public class dgPPriceListCol : Edl256.dgRowCrud
+    #region dgPLabPriceListCol
+    public class dgPLabPriceListCol : Edl256.dgRowCrud
     {
         private int _colid;
         private string _name;
@@ -122,10 +122,10 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmPPriceList
-    public class cmPPriceList : Edl256.cmCRUD
+    #region cmPLabPriceList
+    public class cmPLabPriceList : Edl256.cmCRUD
     {
-        private int _plistid;
+        private int _llistid;
         private string _name;
         private bool? _active;
         private bool? _enabled;
@@ -134,15 +134,15 @@ namespace EdlDRO
         private string _laboratoryname;
         private int _ltypeid;
         private string _ltypename;
-        private int _costid;
-        private string _costname;
+        private int _plistid;
+        private string _plistname;
         private string _formula;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
-        public int PListID
+        public int LListID
         {
-            get { return _plistid; }
-            set { _plistid = value; RaisePropertyChanged("PListID"); }
+            get { return _llistid; }
+            set { _llistid = value; RaisePropertyChanged("LListID"); }
         }
         public string Name
         {
@@ -197,15 +197,15 @@ namespace EdlDRO
             get { return _ltypename; }
             set { _ltypename = value; RaisePropertyChanged("LTypeName"); }
         }
-        public int CostID
+        public int PListID
         {
-            get { return _costid; }
-            set { _costid = value; RaisePropertyChanged("CostID"); }
+            get { return _plistid; }
+            set { _plistid = value; RaisePropertyChanged("PListID"); }
         }
-        public string CostName
+        public string PListName
         {
-            get { return _costname; }
-            set { _costname = value; RaisePropertyChanged("CostName"); }
+            get { return _plistname; }
+            set { _plistname = value; RaisePropertyChanged("PListName"); }
         }
         public string Formula
         {
@@ -215,11 +215,11 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmCrudPPriceList
-    public class cmCrudPPriceList : cmPPriceList
+    #region cmCrudPLabPriceList
+    public class cmCrudPLabPriceList : cmPLabPriceList
     {
-        public Edl256.FullObservableCollection<dgPPriceListCol> Cols = new Edl256.FullObservableCollection<dgPPriceListCol>();
-        public cmCrudPPriceList()
+        public Edl256.FullObservableCollection<dgPLabPriceListCol> Cols = new Edl256.FullObservableCollection<dgPLabPriceListCol>();
+        public cmCrudPLabPriceList()
         {
             Cols.CollectionChanged += Cols_CollectionChanged;
         }
@@ -258,8 +258,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region enPPriceListCol
-    public class enPPriceListCol
+    #region enPLabPriceListCol
+    public class enPLabPriceListCol
     {
         public int ColID;
         public string Name;
@@ -268,14 +268,14 @@ namespace EdlDRO
         public int ColOrd;
         public int ColNro;
     }
-    public class enPPriceListLab: enPPriceList
+    public class enPLabPriceListLab: enPLabPriceList
     {
-        public List<enPPriceListCol> Cols = new List<enPPriceListCol>();
+        public List<enPLabPriceListCol> Cols = new List<enPLabPriceListCol>();
     }
     #endregion
 
-    #region cmPListType
-    public class cmPListType : Edl256.cmCRUD
+    #region cmPLabListType
+    public class cmPLabListType : Edl256.cmCRUD
     {
         private int _ltypeid;
         private string _name;

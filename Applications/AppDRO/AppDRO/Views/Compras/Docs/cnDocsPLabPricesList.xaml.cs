@@ -15,10 +15,10 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnDocsPPricesList : Wpf256.cnDocs
+    public partial class cnDocsPLabPricesList : Wpf256.cnDocs
     {
         #region Constants
-        private List<EdlDRO.enPPriceListCol> ColsDef = new List<EdlDRO.enPPriceListCol>();
+        private List<EdlDRO.enPLabPriceListCol> ColsDef = new List<EdlDRO.enPLabPriceListCol>();
         private bool ReadFile;
         private int LeftColsWidth = 30 + 40 + 200 + 8;
         private int ColumnListIni = 4;
@@ -31,18 +31,18 @@ namespace AppDRO
         private double BarScrollWidth = 36;
         #endregion
 
-        public cnDocsPPricesList()
+        public cnDocsPLabPricesList()
         {
             _IsCnDocs = true;
-            EdlDRO.Compras.cmDocPPricesList def = new EdlDRO.Compras.cmDocPPricesList();
+            EdlDRO.Compras.cmDocPLabPricesList def = new EdlDRO.Compras.cmDocPLabPricesList();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             def.TasIva = (decimal)21;
             def.DiscDrog = (decimal)31.03;
-            _oEntContext = new EdlDRO.Compras.cmDocPPricesList();
-            _oBrl = new BrlDRO.Compras.brDocsPPricesList();
+            _oEntContext = new EdlDRO.Compras.cmDocPLabPricesList();
+            _oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
             InitializeComponent();
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             dtgViewL.ItemsSource = obj.Products;
             dtgViewP.ItemsSource = obj.Products;
             Loaded += OnLoaded;
@@ -53,8 +53,8 @@ namespace AppDRO
         {
             try
             {
-                BrlDRO.Compras.brDocsPPricesList oBrl = new BrlDRO.Compras.brDocsPPricesList();
-                oBrl.GetPricesListCols(ColsDef);
+                BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
+                oBrl.GetLabPricesListCols(ColsDef);
                 SetGrid(ColsDef, 0);
             }
             catch (Exception exCmd)
@@ -70,7 +70,7 @@ namespace AppDRO
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {
-                EdlDRO.Compras.cmDocPPricesList def = new EdlDRO.Compras.cmDocPPricesList();
+                EdlDRO.Compras.cmDocPLabPricesList def = new EdlDRO.Compras.cmDocPLabPricesList();
                 Edl256.InpcHelper.ResetProperties(def);
                 def.LabFilter = true;
                 _oNewContext = def;
@@ -84,19 +84,19 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             ReadFile = String.IsNullOrWhiteSpace(ucFile.Text.ToString()) || ucFile.Text.ToString() == "Archivo" ? false : true;
-            //if (PListID.oEntity.ProcFile & !ReadFile)
+            //if (LListID.oEntity.ProcFile & !ReadFile)
             //{
             //    Wpf256.CustomControls.TaskDialog.ShowWarning("SE REQUIERE QUE SELECCIONE UN ARCHIVO PARA PROCESAR");
             //    return;
             //}
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             if (obj.DocDate == new DateTime(2001, 01, 01))
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE INGRESAR LA FECHA DE VIGENCIA DE LA LISTA DE PRECIOS");
             }
             else
             {
-                if (ReadFile & obj.PListID == 0 & ReadFile)
+                if (ReadFile & obj.LListID == 0 & ReadFile)
                 {
                     Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE ESPECIFICAR EL TIPO DE LISTA QUE VA A PROCESAR");
                 }
@@ -106,24 +106,24 @@ namespace AppDRO
                     ucFile.IsEnabled = false;
                     LaboratoryID.IsEnabled = false;
                     DocDate.IsEnabled = false;
-                    PListID.IsEnabled = false;
+                    LListID.IsEnabled = false;
                     dtgViewL.GetFirstColumnEditable();
-                    BrlDRO.Compras.brDocsPPricesList oBrl = new BrlDRO.Compras.brDocsPPricesList();
+                    BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
                     pgbProcess.Begin(40);
                     try
                     {
                         if (!ReadFile)
                         {
-                            obj.CostID = obj.PListID == 0 ? 1 : obj.CostID;
-                            oBrl.GetPricesListProds(obj.Products, obj.LaboratoryID, obj.CostID);
+                            obj.PListID = obj.LListID == 0 ? 1 : obj.PListID;
+                            oBrl.GetLabPricesListProds(obj.Products, obj.LaboratoryID, obj.PListID);
                         }
                         else
                         {
                             #region Leer Excel
                             pgbProcess.Update(10);
-                            oBrl.GetPricesListExcel(obj.Products, ucFile.Text.ToString(),
-                                PListID.oEntity.Cols.Where(x => x.ColNro != 0).ToList());
-                            List<EdlDRO.Compras.enPricesListLab> oPricesListLab = obj.Products.Select(x => new EdlDRO.Compras.enPricesListLab
+                            oBrl.GetLabPricesListExcel(obj.Products, ucFile.Text.ToString(),
+                                LListID.oEntity.Cols.Where(x => x.ColNro != 0).ToList());
+                            List<EdlDRO.Compras.enLabPricesListLab> oLabPricesListLab = obj.Products.Select(x => new EdlDRO.Compras.enLabPricesListLab
                             {
                                 LaboratoryID = obj.LaboratoryID,
                                 Item = x.Item,
@@ -141,26 +141,26 @@ namespace AppDRO
 
                             #region Identificar Productos
                             pgbProcess.Update(20);
-                            List<EdlDRO.Compras.enPricesListProd> oPricesListProd = oBrl.GetPricesListPFile(obj.CostID, oPricesListLab);
-                            for (int y = 0; y < oPricesListProd.Count; y++)
+                            List<EdlDRO.Compras.enLabPricesListProd> oLabPricesListProd = oBrl.GetLabPricesListPFile(obj.PListID, oLabPricesListLab);
+                            for (int y = 0; y < oLabPricesListProd.Count; y++)
                             {
                                 for (int z = 0; z < obj.Products.Count; z++)
                                 {
-                                    if (oPricesListProd[y].Item == obj.Products[z].Item)
+                                    if (oLabPricesListProd[y].Item == obj.Products[z].Item)
                                     {
-                                        obj.Products[z].LabProdID = oPricesListProd[y].ProductID;
-                                        obj.Products[z].ProductID = oPricesListProd[y].ProductID;
-                                        obj.Products[z].ProductName = oPricesListProd[y].ProductName;
-                                        obj.Products[z].Detail = oPricesListProd[y].Detail;
-                                        obj.Products[z].Units = oPricesListProd[y].Units;
-                                        obj.Products[z].PPriceLis = oPricesListProd[y].PriceLis;
-                                        obj.Products[z].PDisc1 = oPricesListProd[y].Disc1;
-                                        obj.Products[z].PDisc2 = oPricesListProd[y].Disc2;
-                                        obj.Products[z].PDisc3 = oPricesListProd[y].Disc3;
-                                        obj.Products[z].PDisc4 = oPricesListProd[y].Disc4;
-                                        obj.Products[z].PQtyIng = oPricesListProd[y].QtyIng;
-                                        obj.Products[z].PQtyPay = oPricesListProd[y].QtyPay;
-                                        obj.Products[z].PPriceFix = oPricesListProd[y].PriceFix;
+                                        obj.Products[z].LabProdID = oLabPricesListProd[y].ProductID;
+                                        obj.Products[z].ProductID = oLabPricesListProd[y].ProductID;
+                                        obj.Products[z].ProductName = oLabPricesListProd[y].ProductName;
+                                        obj.Products[z].Detail = oLabPricesListProd[y].Detail;
+                                        obj.Products[z].Units = oLabPricesListProd[y].Units;
+                                        obj.Products[z].PPriceLis = oLabPricesListProd[y].PriceLis;
+                                        obj.Products[z].PDisc1 = oLabPricesListProd[y].Disc1;
+                                        obj.Products[z].PDisc2 = oLabPricesListProd[y].Disc2;
+                                        obj.Products[z].PDisc3 = oLabPricesListProd[y].Disc3;
+                                        obj.Products[z].PDisc4 = oLabPricesListProd[y].Disc4;
+                                        obj.Products[z].PQtyIng = oLabPricesListProd[y].QtyIng;
+                                        obj.Products[z].PQtyPay = oLabPricesListProd[y].QtyPay;
+                                        obj.Products[z].PPriceFix = oLabPricesListProd[y].PriceFix;
                                         break;
                                     }
                                 }
@@ -187,13 +187,13 @@ namespace AppDRO
         #region ItemDetail
         public override void ItemDetailShow()
         {
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             if (obj.DocID != 0)
             {
-                BrlDRO.Compras.brDocsPPricesList oBrl = new BrlDRO.Compras.brDocsPPricesList();
+                BrlDRO.Compras.brDocsPLabPricesList oBrl = new BrlDRO.Compras.brDocsPLabPricesList();
                 try
                 {
-                    oBrl.GetDocPricesListProds(obj.Products, obj.DocID, Wpf256.bcApplication._UserLog);
+                    oBrl.GetDocLabPricesListProds(obj.Products, obj.DocID, Wpf256.bcApplication._UserLog);
                 }
                 catch (Exception exCmd)
                 {
@@ -204,7 +204,7 @@ namespace AppDRO
         #endregion
 
         #region SetGrid
-        private void SetGrid(List<EdlDRO.enPPriceListCol> Cols, int PListID)
+        private void SetGrid(List<EdlDRO.enPLabPriceListCol> Cols, int LListID)
         {
             #region Visualizar Columnas
             ScrollBarVisibility HorizontalScroll = ScrollBarVisibility.Hidden;
@@ -236,9 +236,9 @@ namespace AppDRO
                     if (Header == "dis") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 2 - ColumnListIni);
                     if (Header == "datos varios 1") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 1 - ColumnListIni);
                     if (Header == "datos varios 2") Cols.Where(x => x.ColID == ColID).ToList().ForEach(x => x.ColOrd = dtgViewL.Columns.Count - 0 - ColumnListIni);
-                    if (Header == "publico/lista" || Header == "publico c/iva") item.Header = PListID == 0 ? "PUBLICO/LISTA" : "PUBLICO C/IVA";
-                    if (Header == "costo final" || Header == "costo c/iva") item.Header = PListID == 0 ? "COSTO FINAL" : "COSTO C/IVA";
-                    if (Header == "costo x unid" || Header == "unid c/iva") item.Header = PListID == 0 ? "COSTO X UNID" : "UNID C/IVA";
+                    if (Header == "publico/lista" || Header == "publico c/iva") item.Header = LListID == 0 ? "PUBLICO/LISTA" : "PUBLICO C/IVA";
+                    if (Header == "costo final" || Header == "costo c/iva") item.Header = LListID == 0 ? "COSTO FINAL" : "COSTO C/IVA";
+                    if (Header == "costo x unid" || Header == "unid c/iva") item.Header = LListID == 0 ? "COSTO X UNID" : "UNID C/IVA";
                 }
                 i++;
             }
@@ -246,7 +246,7 @@ namespace AppDRO
             #endregion
 
             #region Dimensionar Columnas
-            dtgWidth = PListID == 0 ? dtgWidth - DescWidth - FlagWidth: dtgWidth ;
+            dtgWidth = LListID == 0 ? dtgWidth - DescWidth - FlagWidth: dtgWidth ;
             double adjdesc = dtgViewL.Width - dtgWidth - BarScrollWidth;
             double adjnote = 0;
             if(adjdesc<0)
@@ -264,12 +264,12 @@ namespace AppDRO
             }
             double adjprod = adjdesc / 2;
             double adjpres = adjdesc / 2;
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             i = 0;
             foreach (var item in dtgViewL.Columns)
             {
                 string Header = item.Header.ToString().ToLower();
-                if (PListID == 0)
+                if (LListID == 0)
                 {
                     if (Header == "descripcion") dtgViewL.Columns[i].Visibility = Visibility.Hidden;
                     if (Header == "e") dtgViewL.Columns[i].Visibility = Visibility.Hidden;
@@ -318,23 +318,23 @@ namespace AppDRO
         #region GetEntity
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             if (FormAction != Wpf256.Forms.Action.Query & LaboratoryID.IsEnabled)
-                obj.PListID = 0;
-            PListID.UpdList(obj.LaboratoryID, true);
+                obj.LListID = 0;
+            LListID.UpdList(obj.LaboratoryID, true);
         }
-        private void PListID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        private void LListID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             dtgViewL.HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden;
-            if (PListID.oEntity.PListID != 0)
+            if (LListID.oEntity.LListID != 0)
             {
-                obj.CostID = PListID.oEntity.CostID;
-                SetGrid(PListID.oEntity.Cols, PListID.oEntity.PListID);
+                obj.PListID = LListID.oEntity.PListID;
+                SetGrid(LListID.oEntity.Cols, LListID.oEntity.LListID);
             }
             else
             {
-                obj.CostID = 0;
+                obj.PListID = 0;
                 SetGrid(ColsDef, 0);
             }
         }
@@ -345,9 +345,9 @@ namespace AppDRO
         {
             if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
             {
-                EdlDRO.Compras.dgPricesListProducts obj = (EdlDRO.Compras.dgPricesListProducts)dtgViewL.Items[dtgViewL.SelectedIndex];
+                EdlDRO.Compras.dgLabPricesListProducts obj = (EdlDRO.Compras.dgLabPricesListProducts)dtgViewL.Items[dtgViewL.SelectedIndex];
                 dtgViewL.Columns[ColDescOrd].IsReadOnly = false;
-                EdlDRO.Compras.cmDocPPricesList objParent = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+                EdlDRO.Compras.cmDocPLabPricesList objParent = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
                 objParent.UpdPriceLis();
             }
         }
@@ -358,7 +358,7 @@ namespace AppDRO
         {
             string RetVal = "";
             string ProRep = "";
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
             for (int i = 0; i < obj.Products.Count; i++)
             {
                 int productid = obj.Products[i].ProductID;
@@ -432,7 +432,7 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
-            EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)_oEntContext;
+            EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)_oEntContext;
         }
     }
 }

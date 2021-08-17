@@ -15,19 +15,19 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnCrudPPriceList : Wpf256.cnCRUD
+    public partial class cnCrudPLabPricesList : Wpf256.cnCRUD
     {
-        private EdlDRO.cmCrudPPriceList objDat;
-        public cnCrudPPriceList()
+        private EdlDRO.cmCrudPLabPriceList objDat;
+        public cnCrudPLabPricesList()
         {
-            EdlDRO.cmCrudPPriceList def = new EdlDRO.cmCrudPPriceList();
+            EdlDRO.cmCrudPLabPriceList def = new EdlDRO.cmCrudPLabPriceList();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
-            _oEntContext = new EdlDRO.cmCrudPPriceList();
-            _oBrl = new BrlDRO.brCrudPPriceList();
+            _oEntContext = new EdlDRO.cmCrudPLabPriceList();
+            _oBrl = new BrlDRO.brCrudPLabPriceList();
             InitializeComponent();
-            objDat = (EdlDRO.cmCrudPPriceList)_oEntContext;
+            objDat = (EdlDRO.cmCrudPLabPriceList)_oEntContext;
             dtgParent.ItemsSource = objDat.Cols;
         }
 
@@ -36,8 +36,8 @@ namespace AppDRO
         {
             try
             {
-                BrlDRO.brCrudPPriceList oBrl = new BrlDRO.brCrudPPriceList();
-                oBrl.GetPriceListColumns(objDat.Cols, 0);
+                BrlDRO.brCrudPLabPriceList oBrl = new BrlDRO.brCrudPLabPriceList();
+                oBrl.GetLabPriceListColumns(objDat.Cols, 0);
                 objDat.Cols.Select(x => x.ColOrd = x.ColID).ToList();
                 objDat.Cols.Select(x => x.AlternationIndex = 0).ToList();
                 Wpf256.DataGridHelper.SortDataGrid(dtgParent, 2, System.ComponentModel.ListSortDirection.Ascending);
@@ -49,10 +49,10 @@ namespace AppDRO
         }
         public override void ItemDetailShow()
         {
-            if (objDat.PListID != 0)
+            if (objDat.LListID != 0)
             {
-                BrlDRO.brCrudPPriceList oBrl = new BrlDRO.brCrudPPriceList();
-                oBrl.GetPriceListColumns(objDat.Cols, objDat.PListID);
+                BrlDRO.brCrudPLabPriceList oBrl = new BrlDRO.brCrudPLabPriceList();
+                oBrl.GetLabPriceListColumns(objDat.Cols, objDat.LListID);
                 GridSort();
             }
         }
@@ -64,7 +64,7 @@ namespace AppDRO
             Boolean Flag = false;
             if (ValidSave())
             {
-                BrlDRO.brCrudPPriceList oBrl = new BrlDRO.brCrudPPriceList();
+                BrlDRO.brCrudPLabPriceList oBrl = new BrlDRO.brCrudPLabPriceList();
                 try
                 {
                     if (Index > _oEntCollection.Count - 1)

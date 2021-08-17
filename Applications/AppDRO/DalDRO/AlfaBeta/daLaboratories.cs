@@ -20,14 +20,14 @@ namespace DalDRO.AlfaBeta
             spActData = "[alf].[uspActCrudLaboratories]";
         }
 
-        #region GetPriceList
-        public DataTable GetPriceList(int EntityID)
+        #region GetLabPriceList
+        public DataTable GetLabPriceList(int EntityID)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[alf].[uspGetCrudPriceList]", oCon);
+                SqlCommand oCmd = new SqlCommand("[alf].[uspGetCrudLabPriceList]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
@@ -58,7 +58,7 @@ namespace DalDRO.AlfaBeta
         #endregion
 
         #region AddData
-        public string AddData(string XmlPath, string XmlEntity, string XmlPathPriceList, string UserLog)
+        public string AddData(string XmlPath, string XmlEntity, string XmlPathLabPriceList, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -70,7 +70,7 @@ namespace DalDRO.AlfaBeta
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathPriceList", SqlDbType.VarChar).Value = XmlPathPriceList;
+                oCmd.Parameters.Add("@XmlPathLabPriceList", SqlDbType.VarChar).Value = XmlPathLabPriceList;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -106,7 +106,7 @@ namespace DalDRO.AlfaBeta
         #endregion
 
         #region UpdData
-        public int UpdData(string XmlPath, string XmlEntity, string XmlPathPriceList, string UserLog)
+        public int UpdData(string XmlPath, string XmlEntity, string XmlPathLabPriceList, string UserLog)
         {
             int Flag = -1;
             try
@@ -117,7 +117,7 @@ namespace DalDRO.AlfaBeta
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathPriceList", SqlDbType.VarChar).Value = XmlPathPriceList;
+                oCmd.Parameters.Add("@XmlPathLabPriceList", SqlDbType.VarChar).Value = XmlPathLabPriceList;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

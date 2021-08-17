@@ -22,8 +22,8 @@ Return
 		UnitPrice=case 
 			when @DesTyp='LI' then isnull(v.UnitPrice,0)
 			when @DesTyp='PR' and isnull(w.FixPrice,0)=1 then isnull(w.UnitPrice,0)
-			when u.ApplyPTope=1 and @PBase=0 and isnull(z.PTope,0)>0 and z.PTope<a.UPrice then z.PTope
-			when u.ApplyPTope=1 and @PBase=1 and isnull(z.PBase,0)>0 and z.PBase<a.UPrice then z.PBase
+			when l.ApplyPTope=1 and @PBase=0 and isnull(z.PTope,0)>0 and z.PTope<a.UPrice then z.PTope
+			when l.ApplyPTope=1 and @PBase=1 and isnull(z.PBase,0)>0 and z.PBase<a.UPrice then z.PBase
 			else a.UPrice end,
 		Disc1=case 
 			when @DesTyp='LI' then isnull(v.Disc1,0)
@@ -50,16 +50,17 @@ Return
 				and r.FacItemID=@FacItemID
 		Left Outer Join [sal].[FacTypes] s On r.FacTypeID=s.FacTypeID
 		Left Outer Join [sal].[FacCommercials] t On r.FacComID=t.FacComID
-		Left Outer Join [sal].[PriceList] u On t.PListID=u.PListID
+		Left Outer Join [sal].[PricesList] u On t.PListID=u.PListID
+		Left Outer Join [sal].[PriceListTypes] l On u.PListTypeID=l.PListTypeID
 		Left Outer Join [sal].[TendersDetail] v On @DesTyp='LI'
 			and a.ProductID=v.ProductID	and v.DocID=@DesID 
 		Left Outer Join [sal].[BudGetsDetail] w On @DesTyp='PR'
 			and a.ProductID=w.ProductID	and w.DocID=@DesID 
-		Left Outer Join [sal].[ProductsPricesEsp] x On a.ProductID=x.ProductID
+		Left Outer Join [sal].[PricesCustProducts] x On a.ProductID=x.ProductID
 			and x.InvTypeID=s.InvTypeID and x.CustomerID=@EntityID
-		Left Outer Join [sal].[ProductsPricesEsp] y On a.ProductID=y.ProductID
+		Left Outer Join [sal].[PricesCustProducts] y On a.ProductID=y.ProductID
 			and y.InvTypeID=s.InvTypeID and y.CustomerID=0
-		Left Outer Join [sal].[ProductsPricesLis] z On a.ProductID=z.ProductID
+		Left Outer Join [sal].[PricesListProducts] z On a.ProductID=z.ProductID
 			and z.PListID=t.PListID
 )
 GO

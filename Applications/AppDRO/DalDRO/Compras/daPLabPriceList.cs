@@ -8,33 +8,33 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
-    public class daPListTypes : Bdl256.bdINPC
+    public class daPLabListTypes : Bdl256.bdINPC
     {
-        public daPListTypes()
+        public daPLabListTypes()
         {
-            spGetList = "[pur].[uspGetListTypes]";
+            spGetList = "[pur].[uspGetLabListTypes]";
         }
     }
-    public class daPPriceList : Bdl256.bdINPC
+    public class daPLabPriceList : Bdl256.bdINPC
     {
-        public daPPriceList()
+        public daPLabPriceList()
         {
-            spGetList = "[pur].[uspGetPriceList]";
-            spGetData = "[pur].[uspGetCrudPriceList]";
-            spAddData = "[pur].[uspAddCrudPriceList]";
-            spUpdData = "[pur].[uspUpdCrudPriceList]";
-            spDelData = "[pur].[uspDelCrudPriceList]";
-            spActData = "[pur].[uspActCrudPriceList]";
+            spGetList = "[pur].[uspGetLabPriceList]";
+            spGetData = "[pur].[uspGetCrudLabPriceList]";
+            spAddData = "[pur].[uspAddCrudLabPriceList]";
+            spUpdData = "[pur].[uspUpdCrudLabPriceList]";
+            spDelData = "[pur].[uspDelCrudLabPriceList]";
+            spActData = "[pur].[uspActCrudLabPriceList]";
         }
 
-        #region GetPriceListColumns
-        public DataTable GetPriceListColumns(int EntityID)
+        #region GetLabPriceListColumns
+        public DataTable GetLabPriceListColumns(int EntityID)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetCrudPriceListColumns]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetCrudLabPriceListColumns]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("EntityID", SqlDbType.Int).Value = EntityID;
@@ -65,7 +65,7 @@ namespace DalDRO
         #endregion
 
         #region AddData
-        public string AddData(string XmlPath, string XmlEntity, string XmlPathPriceListColumns, string UserLog)
+        public string AddData(string XmlPath, string XmlEntity, string XmlPathLabPriceListColumns, string UserLog)
         {
             string RetVal = "";
             int Flag = -1;
@@ -77,7 +77,7 @@ namespace DalDRO
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathPriceListColumns", SqlDbType.VarChar).Value = XmlPathPriceListColumns;
+                oCmd.Parameters.Add("@XmlPathLabPriceListColumns", SqlDbType.VarChar).Value = XmlPathLabPriceListColumns;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 100);
                 parRetVal.Direction = ParameterDirection.Output;
@@ -113,7 +113,7 @@ namespace DalDRO
         #endregion
 
         #region UpdData
-        public int UpdData(string XmlPath, string XmlEntity, string XmlPathPriceListColumns, string UserLog)
+        public int UpdData(string XmlPath, string XmlEntity, string XmlPathLabPriceListColumns, string UserLog)
         {
             int Flag = -1;
             try
@@ -124,7 +124,7 @@ namespace DalDRO
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
-                oCmd.Parameters.Add("@XmlPathPriceListColumns", SqlDbType.VarChar).Value = XmlPathPriceListColumns;
+                oCmd.Parameters.Add("@XmlPathLabPriceListColumns", SqlDbType.VarChar).Value = XmlPathLabPriceListColumns;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
@@ -155,14 +155,14 @@ namespace DalDRO
         }
         #endregion
 
-        #region GetPriceListLab
-        public DataTable GetPriceListLab(int LaboratoryID)
+        #region GetLabPriceListLab
+        public DataTable GetLabPriceListLab(int LaboratoryID)
         {
             DataTable dt = new DataTable();
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetDocsPriceListLab]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetDocsLabPriceListLab]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;

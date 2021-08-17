@@ -1,12 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspGetRegsPricesBaseProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspGetRegsPricesBaseProducts]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[pur].[uspUpdRegsPricesBaseProducts]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [pur].[uspUpdRegsPricesBaseProducts]
-GO
-
-Create Or Alter Procedure [pur].[uspGetRegsPricesBaseProducts]
+﻿Create Or Alter Procedure [pur].[uspGetPricesListProd]
 	(
 		@LaboratoryID int,@PTypeID int,@UserLog varchar(20)
 	)
@@ -35,7 +27,7 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [pur].[uspUpdRegsPricesBaseProducts]
+Create Or Alter Procedure [pur].[uspUpdPricesListProd]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathProducts varchar(100),

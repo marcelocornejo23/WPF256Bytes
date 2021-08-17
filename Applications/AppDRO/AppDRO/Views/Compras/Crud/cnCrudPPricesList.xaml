@@ -1,4 +1,4 @@
-﻿<ui:cnCRUD x:Class="AppDRO.cnCrudCosts"
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudPPricesList"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -16,7 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="CostID" 
+        <cc:ccLblTextBox Grid.Row="0" x:Name="PListID" 
                     cntTabOrder="1"
                     valWidth="25" txtMaxLength="2"
                     txtStringFormatEnabled="##" txtStringFormatDisabled="00;;##"     

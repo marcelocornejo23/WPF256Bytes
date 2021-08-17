@@ -1,4 +1,4 @@
-﻿<ui:cnCRUD x:Class="AppDRO.cnCrudPPriceList"
+﻿<ui:cnCRUD x:Class="AppDRO.cnCrudPLabPricesList"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -21,7 +21,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="0" x:Name="PListID" 
+        <cc:ccLblTextBox Grid.Row="0" x:Name="LListID" 
             cntTabOrder="1" 
             valWidth="30" txtMaxLength="3"
             cntMargin="10,0,0,0" lblWidth="70"             
@@ -52,13 +52,13 @@
             valWidth="230" txtCharacterCasing="Upper" 
             cntIsRequired="true"     
             Style="{DynamicResource LbvTextBoxStyle}"/>
-        <dro:ccCboCosts Grid.Row="3" x:Name="CostID" 
+        <dro:ccCboPPricesList Grid.Row="3" x:Name="PListID" 
             Key="Tipo de Costo:" cntTabOrder="4" 
             valBinding="true" valWidth="230"
             cntMargin="10,0,0,0" lblWidth="70"
             cntIsRequired="true" cntIsGridQuery="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>        
-        <dro:ccCboPListTypes Grid.Row="4" x:Name="LTypeID" 
+        <dro:ccCboPLabListTypes Grid.Row="4" x:Name="LTypeID" 
             Key="Tipo de Lista:" cntTabOrder="4" 
             valBinding="true" valWidth="230"
             cntMargin="10,0,0,0" lblWidth="70"
@@ -82,7 +82,7 @@
                 <DataGridTemplateColumn Header="COL" Width="50" CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}">
                     <DataGridTemplateColumn.CellTemplate>
                         <DataTemplate>
-                            <dro:dgCboPPriceListCol IsReadOnly="True"
+                            <dro:dgCboPLabPriceListCol IsReadOnly="True"
                                 Style="{DynamicResource ComboBoxGridStyle}"  
                                 SelectedValue="{Binding Path=ColNro, 
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>

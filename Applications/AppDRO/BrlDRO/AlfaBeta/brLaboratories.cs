@@ -71,25 +71,25 @@ namespace BrlDRO.AlfaBeta
         }
         #endregion
 
-        #region GetPriceList
-        public void GetPriceList(Edl256.FullObservableCollection<EdlDRO.dgPPriceList> oCollection, int EntityID)
+        #region GetLabPriceList
+        public void GetLabPriceList(Edl256.FullObservableCollection<EdlDRO.dgPLabPriceList> oCollection, int EntityID)
         {
             DalDRO.AlfaBeta.daLaboratories oDal = new DalDRO.AlfaBeta.daLaboratories();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.dgPPriceList> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPPriceList>();
-                DataTable dt = oDal.GetPriceList(EntityID);
+                Edl256.FullObservableCollection<EdlDRO.dgPLabPriceList> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPLabPriceList>();
+                DataTable dt = oDal.GetLabPriceList(EntityID);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.dgPPriceList oEntity = new EdlDRO.dgPPriceList();
+                    EdlDRO.dgPLabPriceList oEntity = new EdlDRO.dgPLabPriceList();
                     oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
-                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.LListID = Bdl256.fnHelper.ConvertToInt32(dr["LListID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.LTypeName = dr["LTypeName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.PListID));
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.LListID));
             }
             catch (Exception ex)
             {
@@ -107,8 +107,8 @@ namespace BrlDRO.AlfaBeta
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathPriceList = XmlPath + "/PriceList/dgPPriceList";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathPriceList, UserLog);
+                string XmlPathLabPriceList = XmlPath + "/LabPriceList/dgPLabPriceList";
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathLabPriceList, UserLog);
             }
             catch (Exception ex)
             {
@@ -127,8 +127,8 @@ namespace BrlDRO.AlfaBeta
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathPriceList = XmlPath + "/PriceList/dgPPriceList";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathPriceList, UserLog);
+                string XmlPathLabPriceList = XmlPath + "/LabPriceList/dgPLabPriceList";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathLabPriceList, UserLog);
             }
             catch (Exception ex)
             {

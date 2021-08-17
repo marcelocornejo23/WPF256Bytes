@@ -28,7 +28,7 @@ Begin
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
 			and c.GroupID=@GPListID
-		Left Outer Join [sal].[ProductsPricesLis] d On a.PListID=d.PListID
+		Left Outer Join [sal].[PricesListProducts] d On a.PListID=d.PListID
 			and c.EntityID=d.ProductID
 		Left Outer Join [pro].[Products] e On c.EntityID=e.ProductID
 		Left Outer Join [alf].[Laboratories] f On e.LaboratoryID=f.LaboratoryID

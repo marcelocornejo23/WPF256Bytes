@@ -37,7 +37,7 @@ namespace AppDRO
             if (objDat.LaboratoryID != 0)
             {
                 BrlDRO.AlfaBeta.brCrudLaboratories oBrl = new BrlDRO.AlfaBeta.brCrudLaboratories();
-                oBrl.GetPriceList(objDat.PriceList, objDat.LaboratoryID);
+                oBrl.GetLabPriceList(objDat.PriceList, objDat.LaboratoryID);
             }
         }
         #endregion

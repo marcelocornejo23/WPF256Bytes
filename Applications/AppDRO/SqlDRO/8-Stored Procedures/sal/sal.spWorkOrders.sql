@@ -167,9 +167,9 @@ As
 		Left Outer Join [pro].[ConservationTemps] h On e.CTempID=h.CTempID
 		Left Outer Join [alf].[UnitsOfMeasurement] i On e.MUnitID=i.MUnitID
 		Left Outer Join [alf].[DosageForms] j On e.DosageID=j.DosageID
-		Left Outer Join [sal].[ProductsPricesEsp] x On a.InvTypeID=X.InvTypeID
+		Left Outer Join [sal].[PricesCustProducts] x On a.InvTypeID=X.InvTypeID
 			and a.CustomerID=x.CustomerID and c.ProductID=x.ProductID
-		Left Outer Join [sal].[ProductsPricesLis] y On a.PListID=y.PListID
+		Left Outer Join [sal].[PricesListProducts] y On a.PListID=y.PListID
 			and c.ProductID=y.ProductID
 		Left Outer Join [dbo].[Parameters] z On z.ParameterID=1
 		Where a.UpdUser=''

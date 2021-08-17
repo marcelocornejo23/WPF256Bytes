@@ -15,16 +15,16 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnCrudCosts : Wpf256.cnCRUD
+    public partial class cnCrudPPricesList : Wpf256.cnCRUD
     {
-        public cnCrudCosts()
+        public cnCrudPPricesList()
         {
-            EdlDRO.cmCost def = new EdlDRO.cmCost();
+            EdlDRO.cmPPriceList def = new EdlDRO.cmPPriceList();
             Edl256.InpcHelper.ResetProperties(def);
             def.Active = true;
             _oNewContext = def;
-            _oEntContext = new EdlDRO.cmCost();
-            _oBrl = new BrlDRO.brCrudCosts();
+            _oEntContext = new EdlDRO.cmPPriceList();
+            _oBrl = new BrlDRO.brCrudPPricesList();
             InitializeComponent();
         }
     }

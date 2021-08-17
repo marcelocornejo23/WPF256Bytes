@@ -1,18 +1,18 @@
-﻿Create Or Alter Procedure [alf].[uspGetCrudPriceList] 
+﻿Create Or Alter Procedure [alf].[uspGetCrudLabPriceList] 
 (
 		@EntityID int
 )
 As
 Begin
-	Select a.PListID,a.Name,a.Active,a.ProcFile,
+	Select a.LListID,a.Name,a.Active,a.ProcFile,
 		a.LaboratoryID,LTypeName=isnull(b.Name,'')
-		From [pur].[PriceList] a
-		Left Outer Join [pur].[ListTypes] b On a.LTypeID=b.LTypeID
+		From [pur].[LabPriceList] a
+		Left Outer Join [pur].[LabListTypes] b On a.LTypeID=b.LTypeID
 		Where a.LaboratoryID=@EntityID
 End
 GO
 
-Create Or Alter Procedure [alf].[uspUpdCrudPriceList]
+Create Or Alter Procedure [alf].[uspUpdCrudLabPriceList]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -27,12 +27,12 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Update [pur].[PriceList]
+			Update [pur].[LabPriceList]
 				Set Active=x.Active
-				From [pur].[PriceList] a,
+				From [pur].[LabPriceList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (PListID int,Active bit) x
-				Where a.LaboratoryID=@EntityID and a.PListID=x.PListID
+					With (LListID int,Active bit) x
+				Where a.LaboratoryID=@EntityID and a.LListID=x.LListID
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -72,7 +72,7 @@ GO
 
 Create Or Alter Procedure [alf].[uspAddCrudLaboratories]
 (
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathPriceList varchar(50),
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathLabPriceList varchar(50),
 		@UserLog varchar(20),
 		@RetVal Varchar(100) output
 )
@@ -95,7 +95,7 @@ Begin
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
-			Exec [alf].[uspUpdCrudPriceList] @XmlPathPriceList,@XmlEntity,@EntityID,@UserLog
+			Exec [alf].[uspUpdCrudLabPriceList] @XmlPathLabPriceList,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -115,7 +115,7 @@ GO
 
 Create Or Alter Procedure [alf].[uspUpdCrudLaboratories]
 (
-	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathPriceList varchar(50),
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),@XmlPathLabPriceList varchar(50),
 		@UserLog varchar(20)
 )
 As
@@ -141,7 +141,7 @@ Begin
 			Declare @EntityID int=(Select LaboratoryID 
 				From OpenXml (@iDoc,@XmlPath,2) With (LaboratoryID int))
 			Exec sp_xml_removedocument @iDoc
-			Exec [alf].[uspUpdCrudPriceList] @XmlPathPriceList,@XmlEntity,@EntityID,@UserLog
+			Exec [alf].[uspUpdCrudLabPriceList] @XmlPathLabPriceList,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
 	End Try
 	Begin Catch

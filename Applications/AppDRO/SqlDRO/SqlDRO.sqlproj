@@ -166,7 +166,7 @@
     <None Include="8-Stored Procedures\alf\alf.spProductDrugs.sql" />
     <None Include="0-Data Base\256DRO.FileGroup.sql" />
     <None Include="2-Tables\pur\pur.tbLabPricesListLabProds.sql" />
-    <None Include="8-Stored Procedures\pur\pur.spPricesBase.sql" />
+    <None Include="8-Stored Procedures\pur\pur.spRegPricesList.sql" />
     <None Include="8-Stored Procedures\pur\pur.spCosts.sql" />
     <None Include="2-Tables\pur\pur.tbPricesListProducts.sql" />
     <None Include="6-Views\pur\pur.vPricesListProducts.sql" />

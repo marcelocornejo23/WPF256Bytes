@@ -1,4 +1,4 @@
-﻿<ui:cnDocs x:Class="AppDRO.cnDocsPPricesList"
+﻿<ui:cnDocs x:Class="AppDRO.cnDocsPLabPricesList"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
@@ -98,11 +98,11 @@
                 </Grid.RowDefinitions>
                 <cc:ucFileDialog Grid.Row="0" x:Name="ucFile" 
                     Margin="10,0,10,0" Width="400"/>
-                <dro:ccCboPPriceListLab Grid.Row="1" x:Name="PListID" 
+                <dro:ccCboPLabPriceListLab Grid.Row="1" x:Name="LListID" 
                     Key="Lista de Precio:" cntTabOrder="1" 
                     valBinding="true" cboActiveOnly="True" cntIsGridQuery="true" 
                     valWidth="260" lblWidth="75" cntMargin="10,0,10,0"
-                    RaiseValueChanged="PListID_RaiseValueChanged"  
+                    RaiseValueChanged="LListID_RaiseValueChanged"  
                     Style="{DynamicResource LbvComboBoxStyle}"/>
                 <cc:ccButton  Grid.Row="1" x:Name="btnSearch"  
                     Content="BUSCAR" Height="22"

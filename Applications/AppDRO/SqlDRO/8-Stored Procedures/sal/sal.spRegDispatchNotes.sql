@@ -128,9 +128,9 @@ Begin
 			Left Outer Join [pro].[ConservationTemps] i On c.CTempID=i.CTempID
 			Left Outer Join [alf].[UnitsOfMeasurement] j On c.MUnitID=j.MUnitID
 			Left Outer Join [alf].[DosageForms] k On c.DosageID=k.DosageID
-			Left Outer Join [sal].[ProductsPricesEsp] x On a.InvTypeID=X.InvTypeID
+			Left Outer Join [sal].[PricesCustProducts] x On a.InvTypeID=X.InvTypeID
 				and a.CustomerID=x.CustomerID and b.ProductID=x.ProductID
-			Left Outer Join [sal].[ProductsPricesLis] y On a.PListID=y.PListID
+			Left Outer Join [sal].[PricesListProducts] y On a.PListID=y.PListID
 				and b.ProductID=y.ProductID
 			Where a.DocDate>=@DateIni and a.DocDate<dateadd(dd,1,@DateEnd)
 				and (@InvTypeID=0 or @InvTypeID=a.InvTypeID)

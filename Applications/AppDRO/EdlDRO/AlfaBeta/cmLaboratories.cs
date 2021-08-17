@@ -75,7 +75,7 @@ namespace EdlDRO.AlfaBeta
     #region cmCrudLaboratory
     public class cmCrudLaboratory: cmLaboratory
     {
-        public Edl256.FullObservableCollection<EdlDRO.dgPPriceList> PriceList = new Edl256.FullObservableCollection<EdlDRO.dgPPriceList>();
+        public Edl256.FullObservableCollection<EdlDRO.dgPLabPriceList> PriceList = new Edl256.FullObservableCollection<EdlDRO.dgPLabPriceList>();
 
         #region ResetList
         public override void ResetList()

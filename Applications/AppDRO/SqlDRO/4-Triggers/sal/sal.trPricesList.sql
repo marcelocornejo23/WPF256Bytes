@@ -47,7 +47,7 @@ Create Or Alter Trigger [sal].[fdPricesList] On [sal].[PricesList] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete [sal].[ProductsPricesLis]
+		Delete [sal].[PricesListProducts]
 			Where PListID In (Select PListID From Deleted)
 	End Try
 	Begin Catch

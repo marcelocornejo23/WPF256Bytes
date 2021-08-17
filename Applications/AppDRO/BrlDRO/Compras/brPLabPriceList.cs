@@ -8,19 +8,19 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brPListTypes
+    public class brPLabListTypes
     {
         #region GetList
-        public List<EdlDRO.cmPListType> GetList(string UserLog)
+        public List<EdlDRO.cmPLabListType> GetList(string UserLog)
         {
-            List<EdlDRO.cmPListType> oEntities = new List<EdlDRO.cmPListType>();
+            List<EdlDRO.cmPLabListType> oEntities = new List<EdlDRO.cmPLabListType>();
             try
             {
-                DalDRO.daPListTypes oDal = new DalDRO.daPListTypes();
+                DalDRO.daPLabListTypes oDal = new DalDRO.daPLabListTypes();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.cmPListType oEntity = new EdlDRO.cmPListType();
+                    EdlDRO.cmPLabListType oEntity = new EdlDRO.cmPLabListType();
                     oEntity.LTypeID = Bdl256.fnHelper.ConvertToInt32(dr["LTypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntities.Add(oEntity);
@@ -34,20 +34,20 @@ namespace BrlDRO
         }
         #endregion
     }
-    public class brPPriceList
+    public class brPLabPriceList
     {
         #region GetList
-        public List<EdlDRO.enPPriceList> GetList(string UserLog)
+        public List<EdlDRO.enPLabPriceList> GetList(string UserLog)
         {
-            List<EdlDRO.enPPriceList> oEntities = new List<EdlDRO.enPPriceList>();
+            List<EdlDRO.enPLabPriceList> oEntities = new List<EdlDRO.enPLabPriceList>();
             try
             {
-                DalDRO.daPPriceList oDal = new DalDRO.daPPriceList();
+                DalDRO.daPLabPriceList oDal = new DalDRO.daPLabPriceList();
                 DataTable dt = oDal.GetList(UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.enPPriceList oEntity = new EdlDRO.enPPriceList();
-                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    EdlDRO.enPLabPriceList oEntity = new EdlDRO.enPLabPriceList();
+                    oEntity.LListID = Bdl256.fnHelper.ConvertToInt32(dr["LListID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntities.Add(oEntity);
@@ -62,25 +62,25 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brPPriceListLab
+    public class brPLabPriceListLab
     {
         #region GetList
-        public List<EdlDRO.enPPriceListLab> GetList(int LaboratoryID)
+        public List<EdlDRO.enPLabPriceListLab> GetList(int LaboratoryID)
         {
-            int PListID = 0;
-            List<EdlDRO.enPPriceListLab> oEntities = new List<EdlDRO.enPPriceListLab>();
-            EdlDRO.enPPriceListLab oEntity = new EdlDRO.enPPriceListLab();
-            EdlDRO.enPPriceListCol oCol = new EdlDRO.enPPriceListCol();
+            int LListID = 0;
+            List<EdlDRO.enPLabPriceListLab> oEntities = new List<EdlDRO.enPLabPriceListLab>();
+            EdlDRO.enPLabPriceListLab oEntity = new EdlDRO.enPLabPriceListLab();
+            EdlDRO.enPLabPriceListCol oCol = new EdlDRO.enPLabPriceListCol();
             try
             {
-                DalDRO.daPPriceList oDal = new DalDRO.daPPriceList();
-                DataTable ds = oDal.GetPriceListLab(LaboratoryID);
+                DalDRO.daPLabPriceList oDal = new DalDRO.daPLabPriceList();
+                DataTable ds = oDal.GetLabPriceListLab(LaboratoryID);
                 DataView dv = new DataView(ds);
-                dv.Sort = "PListID";
+                dv.Sort = "LListID";
                 DataTable dt = dv.ToTable();
                 foreach (DataRow dr in dt.Rows)
                 {
-                    if (PListID != Bdl256.fnHelper.ConvertToInt32(dr["PListID"]))
+                    if (LListID != Bdl256.fnHelper.ConvertToInt32(dr["LListID"]))
                     {
                         if (oEntity.Name != null)
                         {
@@ -104,17 +104,17 @@ namespace BrlDRO
                             }
                             oEntities.Add(oEntity);
                         }
-                        oEntity = new EdlDRO.enPPriceListLab();
-                        oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                        oEntity = new EdlDRO.enPLabPriceListLab();
+                        oEntity.LListID = Bdl256.fnHelper.ConvertToInt32(dr["LListID"]);
                         oEntity.Name = dr["Name"].ToString().Trim();
                         oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                         oEntity.ProcFile = Bdl256.fnHelper.ConvertToBool(dr["ProcFile"]);
                         oEntity.LTypeID = Bdl256.fnHelper.ConvertToInt32(dr["LTypeID"]);
-                        oEntity.CostID = Bdl256.fnHelper.ConvertToInt32(dr["CostID"]);
-                        oEntity.Cols = new List<EdlDRO.enPPriceListCol>();
-                        PListID = oEntity.PListID;
+                        oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                        oEntity.Cols = new List<EdlDRO.enPLabPriceListCol>();
+                        LListID = oEntity.LListID;
                     }
-                    oCol = new EdlDRO.enPPriceListCol();
+                    oCol = new EdlDRO.enPLabPriceListCol();
                     oCol.ColID = Bdl256.fnHelper.ConvertToInt32(dr["ColID"]);
                     oCol.ColNro = Bdl256.fnHelper.ConvertToInt32(dr["ColNro"]);
                     oEntity.Cols.Add(oCol);
@@ -151,11 +151,11 @@ namespace BrlDRO
         #endregion
     }
 
-    public class brCrudPPriceList : Brl256.brINPC
+    public class brCrudPLabPriceList : Brl256.brINPC
     {
-        public brCrudPPriceList()
+        public brCrudPLabPriceList()
         {
-            _oDal = new DalDRO.daPPriceList();
+            _oDal = new DalDRO.daPLabPriceList();
         }
 
         #region GetData
@@ -166,16 +166,16 @@ namespace BrlDRO
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.cmPPriceList oEntity = new EdlDRO.cmPPriceList();
-                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    EdlDRO.cmPLabPriceList oEntity = new EdlDRO.cmPLabPriceList();
+                    oEntity.LListID = Bdl256.fnHelper.ConvertToInt32(dr["LListID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBool(dr["Enabled"]);
                     oEntity.ProcFile = Bdl256.fnHelper.ConvertToBool(dr["ProcFile"]);
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
-                    oEntity.CostID = Bdl256.fnHelper.ConvertToInt32(dr["CostID"]);
-                    oEntity.CostName = dr["CostName"].ToString().Trim();
+                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.PListName = dr["PListName"].ToString().Trim();
                     oEntity.LTypeID = Bdl256.fnHelper.ConvertToInt32(dr["LTypeID"]);
                     oEntity.LTypeName = dr["LTypeName"].ToString().Trim();
                     oEntity.Formula = dr["Formula"].ToString().Trim();
@@ -194,19 +194,19 @@ namespace BrlDRO
         }
         #endregion
 
-        #region GetPriceListColumns
-        public void GetPriceListColumns(Edl256.FullObservableCollection<EdlDRO.dgPPriceListCol> oCollection, int EntityID)
+        #region GetLabPriceListColumns
+        public void GetLabPriceListColumns(Edl256.FullObservableCollection<EdlDRO.dgPLabPriceListCol> oCollection, int EntityID)
         {
-            DalDRO.daPPriceList oDal = new DalDRO.daPPriceList();
+            DalDRO.daPLabPriceList oDal = new DalDRO.daPLabPriceList();
             try
             {
                 oCollection.Clear();
-                Edl256.FullObservableCollection<EdlDRO.dgPPriceListCol> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPPriceListCol>();
-                DataTable dt = oDal.GetPriceListColumns(EntityID);
+                Edl256.FullObservableCollection<EdlDRO.dgPLabPriceListCol> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgPLabPriceListCol>();
+                DataTable dt = oDal.GetLabPriceListColumns(EntityID);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.dgPPriceListCol oEntity = new EdlDRO.dgPPriceListCol();
-                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    EdlDRO.dgPLabPriceListCol oEntity = new EdlDRO.dgPLabPriceListCol();
+                    oEntity.EntityID = Bdl256.fnHelper.ConvertToInt32(dr["LListID"]);
                     oEntity.ColID = Bdl256.fnHelper.ConvertToInt32(dr["ColID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Descrip = dr["Descrip"].ToString().Trim();
@@ -226,14 +226,14 @@ namespace BrlDRO
         #region AddData
         public new string AddData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.daPPriceList oDal = new DalDRO.daPPriceList();
+            DalDRO.daPLabPriceList oDal = new DalDRO.daPLabPriceList();
             string RetVal = "";
             try
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathPriceListColumns = XmlPath + "/Cols/dgPPriceListCol";
-                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathPriceListColumns, UserLog);
+                string XmlPathLabPriceListColumns = XmlPath + "/Cols/dgPLabPriceListCol";
+                RetVal = oDal.AddData(XmlPath, XmlEntity, XmlPathLabPriceListColumns, UserLog);
             }
             catch (Exception ex)
             {
@@ -246,14 +246,14 @@ namespace BrlDRO
         #region UpdData
         public new int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.daPPriceList oDal = new DalDRO.daPPriceList();
+            DalDRO.daPLabPriceList oDal = new DalDRO.daPLabPriceList();
             int Flag = -1;
             try
             {
                 string XmlEntity = Brl256.brHelper.SerializeINPCToXML(oEntity);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathPriceListColumns = XmlPath + "/Cols/dgPPriceListCol";
-                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathPriceListColumns, UserLog);
+                string XmlPathLabPriceListColumns = XmlPath + "/Cols/dgPLabPriceListCol";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathLabPriceListColumns, UserLog);
             }
             catch (Exception ex)
             {

@@ -16,7 +16,7 @@ namespace DalDRO.Compras
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspGetRegsPricesBaseProducts]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspGetPricesListProd]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
@@ -57,7 +57,7 @@ namespace DalDRO.Compras
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[log].[uspUpdRegsPricesBaseProducts]", oCon);
+                SqlCommand oCmd = new SqlCommand("[log].[uspUpdPricesListProd]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;

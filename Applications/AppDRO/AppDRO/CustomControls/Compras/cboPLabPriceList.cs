@@ -11,20 +11,20 @@ using System.Windows.Controls;
 
 namespace AppDRO
 {
-    public class ccCboPListTypes : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboPLabListTypes : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brPListTypes oBrl = new BrlDRO.brPListTypes();
+            BrlDRO.brPLabListTypes oBrl = new BrlDRO.brPLabListTypes();
             try
             {
-                List<EdlDRO.cmPListType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlDRO.cmPLabListType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 oEntities.OrderBy(x => x.LTypeID);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.cmPListType oEntity in oEntities)
+                    foreach (EdlDRO.cmPLabListType oEntity in oEntities)
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
@@ -47,24 +47,24 @@ namespace AppDRO
         }
         #endregion
     }
-    public class ccCboPPriceList : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboPLabPriceList : Wpf256.CustomControls.ccLblComboBox
     {
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            BrlDRO.brPPriceList oBrl = new BrlDRO.brPPriceList();
+            BrlDRO.brPLabPriceList oBrl = new BrlDRO.brPLabPriceList();
             try
             {
-                List<EdlDRO.enPPriceList> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
-                oEntities.OrderBy(x => x.PListID);
+                List<EdlDRO.enPLabPriceList> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                oEntities.OrderBy(x => x.LListID);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.enPPriceList oEntity in oEntities)
+                    foreach (EdlDRO.enPLabPriceList oEntity in oEntities)
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.PListID,
+                            IdInt = oEntity.LListID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
                         });
@@ -85,10 +85,10 @@ namespace AppDRO
         #endregion
     }
 
-    #region dgCboPPriceListCol
-    public class dgCboPPriceListCol : ComboBox
+    #region dgCboPLabPriceListCol
+    public class dgCboPLabPriceListCol : ComboBox
     {
-        public dgCboPPriceListCol()
+        public dgCboPLabPriceListCol()
         {
             try
             {
@@ -138,16 +138,16 @@ namespace AppDRO
         //{
         //    Items.Clear();
         //    int EntityID = -1;
-        //    List<EdlDRO.dgPPriceListCol> oItems = new List<EdlDRO.dgPPriceListCol>();
+        //    List<EdlDRO.dgPLabPriceListCol> oItems = new List<EdlDRO.dgPLabPriceListCol>();
         //    Wpf256.CustomControls.bcDataGrid dgParent = Wpf256.ControlsHelper.FindParentbcDataGrid(this);
         //    if (dgParent != null)
         //    {
         //        if (dgParent.SelectedIndex >= 0)
         //        {
-        //            EdlDRO.dgPPriceListCol obj = (EdlDRO.dgPPriceListCol)dgParent.Items[dgParent.SelectedIndex];
+        //            EdlDRO.dgPLabPriceListCol obj = (EdlDRO.dgPLabPriceListCol)dgParent.Items[dgParent.SelectedIndex];
         //            EntityID = obj.ColID;
         //        }
-        //        foreach (EdlDRO.dgPPriceListCol oEntity in dgParent.Items)
+        //        foreach (EdlDRO.dgPLabPriceListCol oEntity in dgParent.Items)
         //        {
         //            oItems.Add(oEntity);
         //        }
@@ -255,14 +255,14 @@ namespace AppDRO
     }
     #endregion
 
-    public class ccCboPPriceListLab : Wpf256.CustomControls.ccLblComboBox
+    public class ccCboPLabPriceListLab : Wpf256.CustomControls.ccLblComboBox
     {
-        List<EdlDRO.enPPriceListLab> oEntities;
-        public EdlDRO.enPPriceListLab oEntity = new EdlDRO.enPPriceListLab();
+        List<EdlDRO.enPLabPriceListLab> oEntities;
+        public EdlDRO.enPLabPriceListLab oEntity = new EdlDRO.enPLabPriceListLab();
 
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
-            typeof(RoutedEventHandler), typeof(ccCboPPriceListLab));
+            typeof(RoutedEventHandler), typeof(ccCboPLabPriceListLab));
         public event RoutedEventHandler RaiseValueChanged
         {
             add { AddHandler(RaiseValueChangedEvent, value); }
@@ -275,8 +275,8 @@ namespace AppDRO
             int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
             if (ucParent != null)
             {
-                EdlDRO.Compras.cmDocPPricesList obj = (EdlDRO.Compras.cmDocPPricesList)ucParent._oEntContext;
-                EntityID = obj.PListID;
+                EdlDRO.Compras.cmDocPLabPricesList obj = (EdlDRO.Compras.cmDocPLabPricesList)ucParent._oEntContext;
+                EntityID = obj.LListID;
             }
             if (EntityID == 0 & val.SelectedIndex != -1)
             {
@@ -284,14 +284,14 @@ namespace AppDRO
                 {
                     if (i == val.SelectedIndex)
                     {
-                        EntityID = oEntities[i].PListID;
+                        EntityID = oEntities[i].LListID;
                     }
                 }
             }
             if (EntityID == 0 || oEntities.Count == 0)
-                oEntity = new EdlDRO.enPPriceListLab();
+                oEntity = new EdlDRO.enPLabPriceListLab();
             else
-                oEntity = oEntities.Where(x => x.PListID == EntityID).First();
+                oEntity = oEntities.Where(x => x.LListID == EntityID).First();
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -299,7 +299,7 @@ namespace AppDRO
         #region UpdList
         public void UpdList(int LaboratoryID, bool UpdList)
         {
-            BrlDRO.brPPriceListLab oBrl = new BrlDRO.brPPriceListLab();
+            BrlDRO.brPLabPriceListLab oBrl = new BrlDRO.brPLabPriceListLab();
             try
             {
                 oEntities = oBrl.GetList(LaboratoryID);
@@ -307,11 +307,11 @@ namespace AppDRO
                 if (val != null)
                 {
                     val._oItems.Clear();
-                    foreach (EdlDRO.enPPriceListLab oEntity in oEntities.OrderBy(x => x.Name))
+                    foreach (EdlDRO.enPLabPriceListLab oEntity in oEntities.OrderBy(x => x.Name))
                     {
                         val._oItems.Add(new Edl256.edComboBox()
                         {
-                            IdInt = oEntity.PListID,
+                            IdInt = oEntity.LListID,
                             Name = oEntity.Name.ToString(),
                             Active = oEntity.Active,
                         });

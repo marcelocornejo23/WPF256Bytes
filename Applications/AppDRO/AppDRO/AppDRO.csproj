@@ -132,8 +132,8 @@
     <Compile Include="CustomControls\Acreedores\cboPLogAgents.cs" />
     <Compile Include="CustomControls\AlfaBeta\cboDrugDosagePower.cs" />
     <Compile Include="CustomControls\Compras\cboPProductsLab.cs" />
-    <Compile Include="CustomControls\Compras\cboCosts.cs" />
-    <Compile Include="CustomControls\Compras\cboPPriceList.cs" />
+    <Compile Include="CustomControls\Compras\cboPPricesList.cs" />
+    <Compile Include="CustomControls\Compras\cboPLabPriceList.cs" />
     <Compile Include="CustomControls\Compras\cboPTemplates.cs" />
     <Compile Include="CustomControls\Deudores\cboAccountsManagers.cs" />
     <Compile Include="CustomControls\Deudores\cboSalesManagers.cs" />
@@ -579,8 +579,8 @@
     <Compile Include="Views\Compras\Crud\cnCrudPDevOrderTypes.xaml.cs">
       <DependentUpon>cnCrudPDevOrderTypes.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Crud\cnCrudCosts.xaml.cs">
-      <DependentUpon>cnCrudCosts.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Crud\cnCrudPPricesList.xaml.cs">
+      <DependentUpon>cnCrudPPricesList.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\cnDocsPDevolutions.xaml.cs">
       <DependentUpon>cnDocsPDevolutions.xaml</DependentUpon>
@@ -591,14 +591,14 @@
     <Compile Include="Views\Compras\Docs\cnDocsPQuoteRequest.xaml.cs">
       <DependentUpon>cnDocsPQuoteRequest.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Crud\cnCrudPPriceList.xaml.cs">
-      <DependentUpon>cnCrudPPriceList.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Crud\cnCrudPLabPricesList.xaml.cs">
+      <DependentUpon>cnCrudPLabPricesList.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\cnDocsPOrders.xaml.cs">
       <DependentUpon>cnDocsPOrders.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Docs\cnDocsPPricesList.xaml.cs">
-      <DependentUpon>cnDocsPPricesList.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Docs\cnDocsPLabPricesList.xaml.cs">
+      <DependentUpon>cnDocsPLabPricesList.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\cnDocsPReceivings.xaml.cs">
       <DependentUpon>cnDocsPReceivings.xaml</DependentUpon>
@@ -1289,7 +1289,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\Crud\cnCrudCosts.xaml">
+    <Page Include="Views\Compras\Crud\cnCrudPPricesList.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -1305,7 +1305,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Views\Compras\Crud\cnCrudPPriceList.xaml">
+    <Page Include="Views\Compras\Crud\cnCrudPLabPricesList.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -1313,7 +1313,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\Docs\cnDocsPPricesList.xaml">
+    <Page Include="Views\Compras\Docs\cnDocsPLabPricesList.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -2107,12 +2107,12 @@
   <ItemGroup>
     <PublishFile Include="log4net">
       <Visible>False</Visible>
+      <PublishState>Include</PublishState>
+      <IncludeHash>True</IncludeHash>
       <Group>
       </Group>
       <TargetPath>
       </TargetPath>
-      <PublishState>Include</PublishState>
-      <IncludeHash>True</IncludeHash>
       <FileType>Assembly</FileType>
     </PublishFile>
   </ItemGroup>
