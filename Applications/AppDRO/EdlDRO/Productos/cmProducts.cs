@@ -1129,8 +1129,8 @@ namespace EdlDRO
     #region dgProductCos
     public class dgProductCos : Edl256.dgRow
     {
-        public int CostID { get; set; }
-        public string CostName { get; set; }
+        public int PListID { get; set; }
+        public string PListName { get; set; }
         public int ProductID { get; set; }
         public int Units { get; set; }
         public decimal PriceLis { get; set; }

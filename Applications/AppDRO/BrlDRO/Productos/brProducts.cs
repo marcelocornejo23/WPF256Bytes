@@ -291,8 +291,8 @@ namespace BrlDRO
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgProductCos oEntity = new EdlDRO.dgProductCos();
-                    oEntity.CostID = Bdl256.fnHelper.ConvertToInt32(dr["CostID"]);
-                    oEntity.CostName = dr["CostName"].ToString().Trim();
+                    oEntity.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
+                    oEntity.PListName = dr["PListName"].ToString().Trim();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.PriceLis = Bdl256.fnHelper.ConvertToDecimal(dr["PriceLis"]);
@@ -307,7 +307,7 @@ namespace BrlDRO
                     oEntity.PriceUni = Bdl256.fnHelper.ConvertToDecimal(dr["PriceUni"]);
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderBy(x => x.CostID));
+                oCollection.AddRange(oEntities.OrderBy(x => x.PListID));
             }
             catch (Exception ex)
             {

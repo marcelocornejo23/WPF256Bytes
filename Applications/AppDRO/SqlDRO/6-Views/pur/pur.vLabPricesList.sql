@@ -7,7 +7,7 @@ Select a.LListID,a.Name,a.Active,a.Enabled,a.ProcFile,a.Formula,
 	a.PListID,PListName=isnull(d.Name,'')
 	From [pur].[LabPriceList] a
 	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
-	Left Outer Join [pur].[ListTypes] c On a.LTypeID=c.LTypeID
+	Left Outer Join [pur].[LabListTypes] c On a.LTypeID=c.LTypeID
 	Left Outer Join [pur].[PricesList] d On a.PListID=d.PListID
 GO
 

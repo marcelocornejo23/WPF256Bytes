@@ -204,7 +204,6 @@ namespace EdlDRO.Ventas
         public int EventTypeID;
         private int _quantity;
         private int _ordid;
-        private int _costid;
 
         #region Properties
         public int Quantity
@@ -216,11 +215,6 @@ namespace EdlDRO.Ventas
         {
             get { return _ordid; }
             set { _ordid = value; RaisePropertyChanged("OrdID"); }
-        }
-        public int CostID
-        {
-            get { return _costid; }
-            set { _costid = value; RaisePropertyChanged("CostID"); }
         }
         #endregion
 

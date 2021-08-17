@@ -287,7 +287,7 @@ Begin
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pur].[vLabPriceList]'
 		Set @Columns='LListID,name,active,enabled,procfile,formula,
-			laboratoryid,laboratoryname,ltypeid,ltypename,PListID,costname,
+			laboratoryid,laboratoryname,ltypeid,ltypename,plistid,plistname,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

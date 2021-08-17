@@ -121,7 +121,7 @@
         <cc:bcDataGrid x:Name="dtgProductCosts" Grid.Row="3" Width="596" Height="80" Margin="10,0,10,0"
             Style="{DynamicResource DataGridStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding CostName}" 
+                <DataGridTextColumn Binding="{Binding PListName}" 
                 Header="COSTO" Width="55" IsReadOnly="True"
                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <cc:dgTemplateColumn Header="PUBLICO/LISTA" Width="80" IsReadOnly="True">

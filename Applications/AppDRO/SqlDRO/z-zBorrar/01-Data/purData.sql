@@ -1,14 +1,14 @@
-﻿Delete From [pur].[Costs]
+﻿Delete From [pur].[PricesList]
 If @@ROWCOUNT>0
-	DBCC CHECKIDENT ('[pur].[Costs]', RESEED, 0);
-Set Identity_Insert [pur].[Costs] On
-Insert Into [pur].[Costs]
-	(CostID,Name,Active) Values (1,'GENERAL',1)
-Insert Into [pur].[Costs]
-	(CostID,Name,Active) Values (2,'INSTITUCIONAL',1)
-Insert Into [pur].[Costs]
-	(CostID,Name,Active) Values (3,'LICITACIONES',1)
-Set Identity_Insert [pur].[Costs] Off
+	DBCC CHECKIDENT ('[pur].[PricesList]', RESEED, 0);
+Set Identity_Insert [pur].[PricesList] On
+Insert Into [pur].[PricesList]
+	(PListID,Name,Active) Values (1,'GENERAL',1)
+Insert Into [pur].[PricesList]
+	(PListID,Name,Active) Values (2,'INSTITUCIONAL',1)
+Insert Into [pur].[PricesList]
+	(PListID,Name,Active) Values (3,'LICITACIONES',1)
+Set Identity_Insert [pur].[PricesList] Off
 GO
 
 Delete From [pur].[ListTypes]

@@ -111,12 +111,12 @@ Begin
 						and r.DocPto=@RemPto and @RemNum>0
 						and r.DocNum=@RemNum+y.RowNum-1
 			Insert Into [pur].[DevolutionsDetail]
-				(OrdID,PackID,ProductID,BatchID,WarehID,SerialID,CostID,Item,Quantity,SNTInf,DocID)
-				Select x.OrdID,x.PackID,x.ProductID,x.BatchID,x.WarehID,x.SerialID,x.CostID,x.Item,
+				(OrdID,PackID,ProductID,BatchID,WarehID,SerialID,PListID,Item,Quantity,SNTInf,DocID)
+				Select x.OrdID,x.PackID,x.ProductID,x.BatchID,x.WarehID,x.SerialID,x.PListID,x.Item,
 					x.Quantity,x.SNTInf,y.DocID
 					From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (EventTypeID int,OrdID int,PackID int,ProductID int,BatchID int,
-						WarehID int,SerialID int,CostID int,Item int,Quantity int,SNTInf bit) x
+						WarehID int,SerialID int,PListID int,Item int,Quantity int,SNTInf bit) x
 					Left Outer Join [pur].[Devolutions] y On x.EventTypeID=y.EventTypeID
 						and y.DocDate=@DocDate
 			Exec sp_xml_removedocument @iDoc

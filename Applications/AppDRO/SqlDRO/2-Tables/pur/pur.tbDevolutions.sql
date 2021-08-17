@@ -73,7 +73,7 @@ CREATE TABLE [pur].[DevolutionsDetail](
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[WarehID] [sto].[WarehID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
-	[CostID] [pur].[CostID] NOT NULL,
+	[PListID] [int] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[Quantity] [int] NOT NULL,
 	[SNTInf] [bit] NOT NULL default(0),

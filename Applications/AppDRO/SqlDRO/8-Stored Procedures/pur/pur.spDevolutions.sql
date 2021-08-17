@@ -16,7 +16,7 @@ Begin
 			CTypeID=isnull(c.CTypeID,0),
 			STypeID=isnull(c.STypeID,0),
 			a.BatchID,Batch=isnull(d.Batch,''),VtoDate=d.VtoDate,
-			a.SerialID,a.CostID,
+			a.SerialID,a.PListID,
 			TraceCode='',LabelCode='',SerieLength=0,
 			UnitItem=0,a.Quantity,a.SNTInf,a.OrdID,
 			TransNum=0
@@ -35,7 +35,7 @@ Begin
 			CTypeID=isnull(c.CTypeID,0),
 			STypeID=isnull(c.STypeID,0),
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
-			a.SerialID,a.CostID,
+			a.SerialID,a.PListID,
 			c.TraceCode,c.LabelCode,c.SerieLength,
 			c.UnitItem,a.Quantity,a.SNTInf,a.OrdID,
 			TransNum=isnull(z.TransNum,0)
@@ -55,7 +55,7 @@ Begin
 			CTypeID=isnull(c.CTypeID,0),
 			STypeID=isnull(c.STypeID,0),
 			a.BatchID,Batch=c.BatchName,c.VtoDate,
-			a.SerialID,a.CostID,
+			a.SerialID,a.PListID,
 			TraceCode='',LabelCode='',SerieLength=0,
 			UnitItem=UnitPack,a.Quantity,a.SNTInf,a.OrdID,
 			TransNum=isnull(z.TransNum,0)
