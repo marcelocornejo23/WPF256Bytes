@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Compras
 {
-    #region cmPricesBase
-    public class cmPricesBase : Edl256.cmBaseINPC
+    #region cmPricesList
+    public class cmPricesList : Edl256.cmBaseINPC
     {
         private int _laboratoryid;
         private string _laboratoryname;
@@ -36,8 +36,8 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region dgPricesBaseProduct
-    public class dgPricesBaseProduct : EdlDRO.dgProductDetail
+    #region dgPricesListProduct
+    public class dgPricesListProduct : EdlDRO.dgProductDetail
     {
         private DateTime _upricedate;
         private decimal _uprice;
@@ -152,10 +152,10 @@ namespace EdlDRO.Compras
     }
     #endregion
 
-    #region cmRegsPricesBase
-    public class cmRegsPricesBase : cmPricesBase
+    #region cmRegPricesList
+    public class cmRegPricesList : cmPricesList
     {
-        public Edl256.FullObservableCollection<dgPricesBaseProduct> Products = new Edl256.FullObservableCollection<dgPricesBaseProduct>();
+        public Edl256.FullObservableCollection<dgPricesListProduct> Products = new Edl256.FullObservableCollection<dgPricesListProduct>();
 
         #region ResetList
         public override void ResetList()

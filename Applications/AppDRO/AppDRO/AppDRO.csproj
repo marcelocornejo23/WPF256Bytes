@@ -603,8 +603,8 @@
     <Compile Include="Views\Compras\Docs\cnDocsPReceivings.xaml.cs">
       <DependentUpon>cnDocsPReceivings.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Compras\Regs\cnRegsPPriceBase.xaml.cs">
-      <DependentUpon>cnRegsPPriceBase.xaml</DependentUpon>
+    <Compile Include="Views\Compras\Regs\cnRegsPPricesList.xaml.cs">
+      <DependentUpon>cnRegsPPricesList.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Compras\Docs\Templates\cnTemOPTenders.xaml.cs">
       <DependentUpon>cnTemOPTenders.xaml</DependentUpon>
@@ -1321,7 +1321,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Compras\Regs\cnRegsPPriceBase.xaml">
+    <Page Include="Views\Compras\Regs\cnRegsPPricesList.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

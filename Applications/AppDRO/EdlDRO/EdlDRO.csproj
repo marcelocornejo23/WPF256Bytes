@@ -56,7 +56,7 @@
     <Compile Include="Compras\cmPDevolutions.cs" />
     <Compile Include="Compras\cmPDevOrders.cs" />
     <Compile Include="Compras\cmPOrder.cs" />
-    <Compile Include="Compras\cmPPricesBase.cs" />
+    <Compile Include="Compras\cmRegPPricesList.cs" />
     <Compile Include="Compras\cmPLabPriceList.cs" />
     <Compile Include="Compras\cmPLabPricesList.cs" />
     <Compile Include="Compras\cmPQuoteRequest.cs" />

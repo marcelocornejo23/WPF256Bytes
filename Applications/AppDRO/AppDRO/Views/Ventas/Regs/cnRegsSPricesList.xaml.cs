@@ -249,7 +249,7 @@ namespace AppDRO
                 pgbBegin(10);
                 //EdlDRO.Ventas.cmRegsPricesList obj = (EdlDRO.Ventas.cmRegsPricesList)_oEntContext;
                 pgbUpdate(5);
-                BrlDRO.Compras.brRegsPricesBase oBrl = new BrlDRO.Compras.brRegsPricesBase();
+                BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
                 //RetVal = oBrl.UpdProducts(obj, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }

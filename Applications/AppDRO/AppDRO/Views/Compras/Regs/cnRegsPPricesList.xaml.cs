@@ -16,17 +16,17 @@ using System.Windows.Shapes;
 
 namespace AppDRO
 {
-    public partial class cnRegsPPricesBase : Wpf256.cnRegs
+    public partial class cnRegsPPricesList : Wpf256.cnRegs
     {
-        public cnRegsPPricesBase()
+        public cnRegsPPricesList()
         {
-            _oEntContext = new EdlDRO.Compras.cmRegsPricesBase();
-            EdlDRO.Compras.cmRegsPricesBase def = new EdlDRO.Compras.cmRegsPricesBase();
+            _oEntContext = new EdlDRO.Compras.cmRegPricesList();
+            EdlDRO.Compras.cmRegPricesList def = new EdlDRO.Compras.cmRegPricesList();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
+            EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
             dtgParent.ItemsSource = obj.Products;
         }
 
@@ -64,10 +64,10 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
+            EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
             if (obj.LaboratoryID != 0)
             {
-                BrlDRO.Compras.brRegsPricesBase oBrl = new BrlDRO.Compras.brRegsPricesBase();
+                BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
                 try
                 {
                     oBrl.GetProducts(obj.Products, obj.LaboratoryID, obj.PTypeID,
@@ -100,9 +100,9 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
+                EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
                 pgbUpdate(5);
-                BrlDRO.Compras.brRegsPricesBase oBrl = new BrlDRO.Compras.brRegsPricesBase();
+                BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
                 RetVal = oBrl.UpdProducts(obj, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
@@ -117,7 +117,7 @@ namespace AppDRO
         #region LaboratoryID_RaiseValueChanged
         private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)_oEntContext;
+            EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
             bool IsEnabled = obj.LaboratoryID == 0 ? false : true;
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)

@@ -7,7 +7,7 @@ using System.Data.SqlClient;
 
 namespace DalDRO.Compras
 {
-    public class daRegsPricesBase
+    public class daRegPricesList
     {
         #region GetProducts
         public DataTable GetProducts(int LaboratoryID, int PTypeID, string UserLog)

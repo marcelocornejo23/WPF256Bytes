@@ -8,20 +8,20 @@ using System.Linq;
 
 namespace BrlDRO.Compras
 {
-    public class brRegsPricesBase
+    public class brRegPricesList
     {
         #region GetProducts
-        public void GetProducts(Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesBaseProduct> oCollection,
+        public void GetProducts(Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesListProduct> oCollection,
             int LaboratoryID, int PTypeID, string UserLog)
         {
-            DalDRO.Compras.daRegsPricesBase oDal = new DalDRO.Compras.daRegsPricesBase();
+            DalDRO.Compras.daRegPricesList oDal = new DalDRO.Compras.daRegPricesList();
             try
             {
-                Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesBaseProduct> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesBaseProduct>();
+                Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesListProduct> oEntities = new Edl256.FullObservableCollection<EdlDRO.Compras.dgPricesListProduct>();
                 DataTable dt = oDal.GetProducts(LaboratoryID, PTypeID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.Compras.dgPricesBaseProduct oEntity = new EdlDRO.Compras.dgPricesBaseProduct();
+                    EdlDRO.Compras.dgPricesListProduct oEntity = new EdlDRO.Compras.dgPricesListProduct();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
@@ -54,14 +54,14 @@ namespace BrlDRO.Compras
         #region UpdProducts
         public string UpdProducts(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.Compras.daRegsPricesBase oDal = new DalDRO.Compras.daRegsPricesBase();
+            DalDRO.Compras.daRegPricesList oDal = new DalDRO.Compras.daRegPricesList();
             string RetVal = "";
             try
             {
-                EdlDRO.Compras.cmRegsPricesBase obj = (EdlDRO.Compras.cmRegsPricesBase)oEntity;
+                EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)oEntity;
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
-                string XmlPathProducts = XmlPath + "/Products/dgPricesBaseProduct";
+                string XmlPathProducts = XmlPath + "/Products/dgPricesListProduct";
                 RetVal = oDal.UpdProducts(XmlPath, XmlEntity, XmlPathProducts, UserLog);
             }
             catch (Exception ex)
