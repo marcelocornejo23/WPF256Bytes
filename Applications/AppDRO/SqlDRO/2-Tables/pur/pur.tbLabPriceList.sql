@@ -113,10 +113,10 @@ CREATE NONCLUSTERED INDEX IX_purLabPriceListCols_ID_PERIOD_COLUMNS
 GO
 
 CREATE TABLE [pur].[LabPriceList](
-	[PListID] [int] IDENTITY(1,1) NOT NULL,
+	[LListID] [int] IDENTITY(1,1) NOT NULL,
 	[Name] [char](30) NOT NULL,
 	[LaboratoryID] [alf].[LaboratoryID] NOT NULL,
-	[CostID] [tinyint] NOT NULL,
+	[PListID] [int] NOT NULL,
 	[LTypeID] [tinyint] NOT NULL,
 	[Active] [dbo].[Active],
 	[ProcFile] [dbo].[Active],
@@ -128,7 +128,7 @@ CREATE TABLE [pur].[LabPriceList](
 	[CreDate] [dbo].[CreDate],
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.LabPriceList] PRIMARY KEY CLUSTERED 
-	([PListID] ASC)
+	([LListID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UN_pur.LabPriceList] UNIQUE NONCLUSTERED 
@@ -158,17 +158,17 @@ ALTER TABLE [pur].[LabPriceList]
 GO
 
 CREATE NONCLUSTERED INDEX IX_purLabPriceList_ID_PERIOD_COLUMNS   
-   ON his.purLabPriceList (ValidFrom, ValidTo, PListID);   
+   ON his.purLabPriceList (ValidFrom, ValidTo, LListID);   
 GO
 
 CREATE TABLE [pur].[LabPriceListColumns](
-	[PListID] [int] NOT NULL,
+	[LListID] [int] NOT NULL,
 	[ColID] [tinyint] NOT NULL,
 	[ColNro] [tinyint] NOT NULL Default(0),
 	[ColOrd] [tinyint] NOT NULL Default(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.LabPriceListColumns] PRIMARY KEY CLUSTERED 
-	([PListID] ASC,[ColID] ASC)
+	([LListID] ASC,[ColID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UQ_pur.LabPriceListColumns] UNIQUE NONCLUSTERED 
@@ -194,7 +194,7 @@ ALTER TABLE [pur].[LabPriceListColumns]
 GO
 
 CREATE NONCLUSTERED INDEX IX_purLabPriceListColumns_ID_PERIOD_COLUMNS   
-   ON his.purLabPriceListColumns (ValidFrom, ValidTo, PListID, ColID);   
+   ON his.purLabPriceListColumns (ValidFrom, ValidTo, LListID, ColID);   
 GO
 
 
@@ -203,8 +203,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Insert Into [pur].[LabPriceListColumns] 
-			(PListID,ColID)
-			Select a.PListID,b.ColID
+			(LListID,ColID)
+			Select a.LListID,b.ColID
 				From Inserted a
 				Left Outer Join [pur].[LabPriceListCols] b On b.ColID<>0
 	End Try
@@ -221,8 +221,8 @@ Create Or Alter Trigger [pur].[fdLabPriceList] On [pur].[LabPriceList] For Delet
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Delete From [pur].[LabPriceListColumns] Where PListID In 
-			(Select PListID From Deleted)
+		Delete From [pur].[LabPriceListColumns] Where LListID In 
+			(Select LListID From Deleted)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

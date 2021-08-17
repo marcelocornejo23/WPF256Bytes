@@ -1,7 +1,7 @@
 ﻿Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProducts]
-	(
-		@DocID int,@UserLog varchar(20)
-	)
+(
+	@DocID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -123,7 +123,7 @@ GO
 
 Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProds]
 (
-	@LaboratoryID int,@CostID int
+	@LaboratoryID int,@PListID int
 )
 As
 Select a.ProductID,ProductName=a.Name,a.Detail,a.AlfaBetaID,a.Troquel,
@@ -142,14 +142,14 @@ Select a.ProductID,ProductName=a.Name,a.Detail,a.AlfaBetaID,a.Troquel,
 	LPriceLis=0,LDisc1=0,LDisc2=0,LDisc3=0,LDisc4=0,
 	LQtyIng=0,LQtyPay=0,PPriceFix=0,UpdPrice=0
 	From [pro].[Products] a
-	Left Outer Join [pur].[ProductCost] b On a.ProductID=b.ProductID and b.CostID=@CostID
+	Left Outer Join [pur].[PricesListProducts] b On a.ProductID=b.ProductID and b.PListID=@PListID
 	Where a.LaboratoryID=@LaboratoryID 
 		--and a.Active=1
 GO
 
 Create Or Alter Procedure [pur].[uspGetDocsLabPricesListPFile]
 (
-	@CostID int,@XmlPath varchar(50),@XmlCollection nvarchar(max)
+	@PListID int,@XmlPath varchar(50),@XmlCollection nvarchar(max)
 )
 As
 Begin
@@ -172,7 +172,7 @@ Begin
 				case when a.AlfaBetaID<>0 and a.AlfaBetaID=b.AlfaBetaID then 1 else 0 end=1	Or
 				case when b.BarCode<>'' and isnull(a.BarCode,'')=b.BarCode then 1 else 0 end=1 Or
 				case when b.Gtin<>'' and isnull(a.Gtin,'')=b.Gtin then 1 else 0 end=1
-			Left Outer Join [pur].[vProductCost] e On b.ProductID=e.ProductID and e.CostID=@CostID
+			Left Outer Join [pur].[vPricesListProducts] e On b.ProductID=e.ProductID and e.PListID=@PListID
 			Where b.ProductID is not null	
 		Union
 		Select a.Item,d.ProductID,ProductName=d.Name,d.Detail,d.Troquel,
@@ -204,7 +204,7 @@ Begin
 					and ISNULL(a.LabProduct,'')=c.LabProduct 
 					and isnull(a.LabDetail,'')=c.LabDetail))
 			Left Outer Join [pro].[Products] d On c.ProductID=d.ProductID
-			Left Outer Join [pur].[vProductCost] e On d.ProductID=e.ProductID and e.CostID=@CostID
+			Left Outer Join [pur].[vPricesListProducts] e On d.ProductID=e.ProductID and e.PListID=@PListID
 			Where b.ProductID is null and d.ProductID is not null
 		Exec sp_xml_removedocument @iDoc		
 	End Try
@@ -243,13 +243,13 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[LabPricesList]
-				(LaboratoryID,PTypeID,PListID,CostID,DocDate,ListNum,
+				(LaboratoryID,PTypeID,LListID,PListID,DocDate,ListNum,
 					Disc1,Disc2,Disc3,Disc4,Formula,Note,CreUser)
-				Select LaboratoryID,PTypeID,PListID,CostID,DocDate,ListNum,
+				Select LaboratoryID,PTypeID,LListID,PListID,DocDate,ListNum,
 					Disc1,Disc2,Disc3,Disc4,Formula,Note,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (LaboratoryID int,PTypeID int,PListID int,
-						CostID int,DocDate date,ListNum varchar(20),
+					With (LaboratoryID int,PTypeID int,LListID int,
+						PListID int,DocDate date,ListNum varchar(20),
 						Disc1 smallmoney,Disc2 smallmoney,
 						Disc3 smallmoney,Disc4 smallmoney,
 						Formula varchar(250),Note varchar(250))		
@@ -294,14 +294,14 @@ Begin
 					With (DocID int))
 			Update [pur].[LabPricesList]
 				Set LaboratoryID=x.LaboratoryID,PTypeID=x.PTypeID,
-					PListID=x.PListID,CostID=x.CostID,DocDate=x.DocDate,
+					LListID=x.LListID,PListID=x.PListID,DocDate=x.DocDate,
 					Disc1=x.Disc1,Disc2=x.Disc2,Disc3=x.Disc3,Disc4=x.Disc4,
 					Formula=x.Formula,Note=x.Note,
 					StdID=x.StdID,UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[LabPricesList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,LaboratoryID int,PTypeID int,PListID int,
-						CostID int,DocDate date,ListNum varchar(20),
+					With (DocID int,LaboratoryID int,PTypeID int,LListID int,
+						PListID int,DocDate date,ListNum varchar(20),
 						Disc1 smallmoney,Disc2 smallmoney,
 						Disc3 smallmoney,Disc4 smallmoney,
 						StdID char(1),Formula varchar(250),Note varchar(250))  x
@@ -327,10 +327,10 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [pur].[uspDelDocsLabPricesList] 
-	(
-		@XmlPath varchar(50),@XmlEntity nvarchar(max),
-		@UserLog varchar(20)
-	)
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -359,9 +359,9 @@ Return @Flag
 GO
 
 Create Or Alter Procedure [pur].[uspGetDocsLabPricesList] 
-	(
-		@Condition varchar(200),@UserLog varchar(20)
-	)
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On

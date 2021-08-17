@@ -1,27 +1,27 @@
 ﻿Create Or Alter View [pur].[vLabPriceList]
 As
-Select a.PListID,a.Name,a.Active,a.Enabled,a.ProcFile,a.Formula,
+Select a.LListID,a.Name,a.Active,a.Enabled,a.ProcFile,a.Formula,
 	a.UpdUser,a.UpdDate,a.CreUser,a.CreDate,
 	a.LaboratoryID,LaboratoryName=ISNULL(b.Name,''),
 	a.LTypeID,LTypeName=ISNULL(c.Name,''),
-	a.CostID,CostName=isnull(d.Name,'')
+	a.PListID,PListName=isnull(d.Name,'')
 	From [pur].[LabPriceList] a
 	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 	Left Outer Join [pur].[ListTypes] c On a.LTypeID=c.LTypeID
-	Left Outer Join [pur].[Costs] d On a.CostID=d.CostID
+	Left Outer Join [pur].[PricesList] d On a.PListID=d.PListID
 GO
 
 Create Or Alter View [pur].[vLabPricesList]
 As
 Select a.*,LaboratoryName=ISNULL(b.Name,''),
 	PTypeName=ISNULL(c.Name,''),
-	PListName=ISNULL(d.Name,''),
-	CostName=isnull(e.Name,'')
+	LListName=ISNULL(d.Name,''),
+	PListName=isnull(e.Name,'')
 	From [pur].[LabPricesList] a
 	Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 	Left Outer Join [pro].[ProductTypes] c On a.PTypeID=c.PTypeID
-	Left Outer Join [pur].[LabPriceList] d On a.PListID=d.PListID
-	Left Outer Join [pur].[Costs] e On a.CostID=e.CostID
+	Left Outer Join [pur].[LabPriceList] d On a.LListID=d.LListID
+	Left Outer Join [pur].[PricesList] e On a.PListID=e.PListID
 GO
 
 Create Or Alter View [pur].[vLabPricesListProducts]
@@ -43,3 +43,4 @@ Select a.DocID,a.ProductID,a.LabProdID,a.AlfaBetaID,
 	From [pur].[LabPricesListProducts] a
 	Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 GO
+

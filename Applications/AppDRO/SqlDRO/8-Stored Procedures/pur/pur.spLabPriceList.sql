@@ -36,7 +36,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select PListID,Name,Active,ProcFile,LTypeID,CostID
+		Select LListID,Name,Active,ProcFile,LTypeID,PListID
 			From [pur].[LabPriceList]
 			Where Enabled=1
 	End Try
@@ -55,11 +55,11 @@ Create Or Alter Procedure [pur].[uspGetCrudLabPriceListColumns]
 	)
 As
 Begin
-	Select PListID=isnull(b.PListID,0),a.ColID,a.Name,a.Descrip,
+	Select LListID=isnull(b.LListID,0),a.ColID,a.Name,a.Descrip,
 		ColNro=isnull(b.ColNro,0),ColOrd=isnull(b.ColOrd,0)
 		From [pur].[LabPriceListCols] a
 		Left Outer Join [pur].[LabPriceListColumns] b On a.ColID=b.ColID
-			and b.PListID=@EntityID
+			and b.LListID=@EntityID
 End
 GO
 
@@ -69,11 +69,11 @@ Create Or Alter Procedure [pur].[uspGetDocsLabPriceListLab]
 	)
 As
 Begin
-	Select a.PListID,a.Name,a.Active,a.ProcFile,a.LTypeID,a.CostID,b.ColID,
+	Select a.LListID,a.Name,a.Active,a.ProcFile,a.LTypeID,a.PListID,b.ColID,
 		ColNro=ISNULL(c.ColNro,0),ColOrd=ISNULL(c.ColOrd,0)
 		From [pur].[LabPriceList] a
 		Left Outer Join [pur].[LabPriceListCols] b On b.ColID<>0
-		Left Outer Join [pur].[LabPriceListColumns] c On a.PListID=c.PListID
+		Left Outer Join [pur].[LabPriceListColumns] c On a.LListID=c.LListID
 			and b.ColID=c.ColID
 		Where a.LaboratoryID=@LaboratoryID 
 End	
@@ -94,9 +94,9 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-			Delete From [pur].[LabPriceListColumns] Where PListID=@EntityID
+			Delete From [pur].[LabPriceListColumns] Where LListID=@EntityID
 			Insert Into [pur].[LabPriceListColumns]
-				(PListID,ColID,ColNro,ColOrd)
+				(LListID,ColID,ColNro,ColOrd)
 				Select @EntityID,ColID,ColNro,ColOrd
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ColID int,ColNro int,ColOrd int)
@@ -133,11 +133,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pur].[LabPriceList]
-				(Name,Active,ProcFile,LaboratoryID,LTypeID,CostID,Formula,CreUser)
-				Select Name,Active,ProcFile,LaboratoryID,LTypeID,CostID,Formula,@UserLog
+				(Name,Active,ProcFile,LaboratoryID,LTypeID,PListID,Formula,CreUser)
+				Select Name,Active,ProcFile,LaboratoryID,LTypeID,PListID,Formula,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,ProcFile bit,
-						LaboratoryID int,LTypeID int,CostID int,Formula varchar(250))
+						LaboratoryID int,LTypeID int,PListID int,Formula varchar(250))
 			Declare @EntityID int=(Select Scope_Identity())
 			Set @RetVal=Convert(varchar(100),@EntityID)
 			Exec sp_xml_removedocument @iDoc
@@ -177,17 +177,17 @@ Begin
 			Update [pur].[LabPriceList]
 				Set Name=x.Name,Active=x.Active,ProcFile=x.ProcFile,
 					LaboratoryID=x.LaboratoryID,Formula=x.Formula,
-					CostID=x.CostID,LTypeID=x.LTypeID,
+					PListID=x.PListID,LTypeID=x.LTypeID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pur].[LabPriceList] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (PListID int,Name char(30),Active bit,
+					With (LListID int,Name char(30),Active bit,
 						ProcFile bit,LaboratoryID int,
-						LTypeID int,CostID int,Formula varchar(250)) x
-				Where a.PListID=x.PListID	
+						LTypeID int,PListID int,Formula varchar(250)) x
+				Where a.LListID=x.LListID	
 			Set @Flag=@@Rowcount
-			Declare @EntityID int=(Select PListID 
-				From OpenXml (@iDoc,@XmlPath,2) With (PListID int))
+			Declare @EntityID int=(Select LListID 
+				From OpenXml (@iDoc,@XmlPath,2) With (LListID int))
 			Exec sp_xml_removedocument @iDoc
 			Exec [pur].[uspUpdCrudLabPriceListColumns] @XmlPathLabPriceListColumns,@XmlEntity,@EntityID,@UserLog
 		Commit Transaction
@@ -221,9 +221,9 @@ Begin
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Delete From [pur].[LabPriceList]
-			Where PListID In (Select PListID From 
+			Where LListID In (Select LListID From 
 				OpenXml (@iDoc,@XmlPath,2) 
-				With (PListID int))
+				With (LListID int))
 		Set @Flag=@@Rowcount
 		Exec sp_xml_removedocument @iDoc
 	End Try
@@ -257,9 +257,9 @@ Begin
 				Enabled=case when @Enabled is null then Enabled else @Enabled end,
 			UpdUser=@UserLog,UpdDate=getdate() 
 			From [pur].[LabPriceList]
-			Where PListID In (Select PListID From 
+			Where LListID In (Select LListID From 
 				OpenXml (@iDoc,@XmlPath,2) 
-				With (PListID int))
+				With (LListID int))
 		Set @Flag=@@Rowcount
 		Exec sp_xml_removedocument @iDoc
 	End Try
@@ -286,8 +286,8 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[pur].[vLabPriceList]'
-		Set @Columns='PListID,name,active,enabled,procfile,formula,
-			laboratoryid,laboratoryname,ltypeid,ltypename,costid,costname,
+		Set @Columns='LListID,name,active,enabled,procfile,formula,
+			laboratoryid,laboratoryname,ltypeid,ltypename,PListID,costname,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

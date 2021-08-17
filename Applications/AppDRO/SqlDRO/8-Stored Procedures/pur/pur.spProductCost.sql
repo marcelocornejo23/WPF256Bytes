@@ -7,10 +7,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.ProductID,a.CostID,a.CostName,a.Units,a.PriceLis,
+		Select a.ProductID,a.PListID,a.PListName,a.Units,a.PriceLis,
 			a.Disc1,a.Disc2,a.Disc3,a.Disc4,a.QtyIng,a.QtyPay,
 			a.PriceFix,a.PricePur,a.PriceUni
-			From [pur].[vProductCost] a
+			From [pur].[vPricesListProducts] a
 			Where a.ProductID=@ProductID
 	End Try
 	Begin Catch

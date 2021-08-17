@@ -50,9 +50,9 @@ Begin
 End
 GO
 
-Create Or Alter View [pur].[vProductCost]
+Create Or Alter View [pur].[vPricesListProducts]
 As
-Select c.CostID,CostName=c.Name,a.ProductID,a.Units,PriceLis=case when isnull(b.PriceLis,0)=0 then a.PPrice else b.PriceLis end,
+Select c.PListID,PListName=c.Name,a.ProductID,a.Units,PriceLis=case when isnull(b.PriceLis,0)=0 then a.PPrice else b.PriceLis end,
 	Disc1=ISNULL(b.Disc1,0),Disc2=ISNULL(b.Disc2,0),Disc3=ISNULL(b.Disc3,0),Disc4=ISNULL(b.Disc4,0),
 	QtyIng=ISNULL(b.QtyIng,0),QtyPay=ISNULL(b.QtyPay,0),PriceFix=ISNULL(b.PriceFix,0),
 	PricePur=[pur].[ufnGetProductPricePur](case when isnull(b.PriceLis,0)=0 then a.PPrice else b.PriceLis end,
@@ -60,17 +60,18 @@ Select c.CostID,CostName=c.Name,a.ProductID,a.Units,PriceLis=case when isnull(b.
 	PriceUni=[pur].[ufnGetProductPriceUni](a.Units,case when isnull(b.PriceLis,0)=0 then a.PPrice else b.PriceLis end,
 		b.Disc1,b.Disc2,b.Disc3,b.Disc4,b.QtyIng,b.QtyPay,b.PriceFix)
 	From [pro].[Products] a
-	Left Outer Join [pur].[ProductCost] b On a.ProductID=b.ProductID and b.CostID=1
-	Left Outer Join [pur].[Costs] c On c.CostID=1
+	Left Outer Join [pur].[PricesListProducts] b On a.ProductID=b.ProductID and b.PListID=1
+	Left Outer Join [pur].[PricesList] c On c.PListID=1
 Union
-Select a.CostID,CostName=c.Name,a.ProductID,b.Units,PriceLis=case when isnull(a.PriceLis,0)=0 then b.PPrice else a.PriceLis end,
+Select a.PListID,PListName=c.Name,a.ProductID,b.Units,PriceLis=case when isnull(a.PriceLis,0)=0 then b.PPrice else a.PriceLis end,
 	a.Disc1,a.Disc2,a.Disc3,a.Disc4,a.QtyIng,a.QtyPay,a.PriceFix,
 	PricePur=[pur].[ufnGetProductPricePur](case when isnull(a.PriceLis,0)=0 then b.PPrice else a.PriceLis end,
 		a.Disc1,a.Disc2,a.Disc3,a.Disc4,a.QtyIng,a.QtyPay,a.PriceFix),
 	PriceUni=[pur].[ufnGetProductPriceUni](b.Units,case when isnull(a.PriceLis,0)=0 then b.PPrice else a.PriceLis end,
 		a.Disc1,a.Disc2,a.Disc3,a.Disc4,a.QtyIng,a.QtyPay,a.PriceFix)
-	From [pur].[ProductCost] a
+	From [pur].[PricesListProducts] a
 	Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
-	Left Outer Join [pur].[Costs] c On a.CostID=c.CostID
-	Where a.CostID>1
+	Left Outer Join [pur].[PricesList] c On a.PListID=c.PListID
+	Where a.PListID>1
 GO
+

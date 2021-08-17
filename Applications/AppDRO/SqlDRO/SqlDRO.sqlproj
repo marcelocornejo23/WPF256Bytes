@@ -167,10 +167,9 @@
     <None Include="0-Data Base\256DRO.FileGroup.sql" />
     <None Include="2-Tables\pur\pur.tbLabPricesListLabProds.sql" />
     <None Include="8-Stored Procedures\pur\pur.spPricesBase.sql" />
-    <None Include="2-Tables\pur\pur.tbCosts.sql" />
     <None Include="8-Stored Procedures\pur\pur.spCosts.sql" />
-    <None Include="2-Tables\pur\pur.tbProductCost.sql" />
-    <None Include="6-Views\pur\pur.vProductCost.sql" />
+    <None Include="2-Tables\pur\pur.tbPricesListProducts.sql" />
+    <None Include="6-Views\pur\pur.vPricesListProducts.sql" />
     <None Include="2-Tables\alf\alf.tbUpdPrices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spInvProds.sql" />
     <None Include="6-Views\sal\sal.vInvoices.sql" />
@@ -288,6 +287,7 @@
     <None Include="6-Views\sal\sal.vPriceListTypes.sql" />
     <None Include="4-Triggers\sal\sal.trPricesList.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRegPricesList.sql" />
+    <None Include="2-Tables\pur\pur.tbPricesList.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -969,7 +969,7 @@
     <None Include="8-Stored Procedures\sal\sal.spProductPrice.sql" />
     <None Include="8-Stored Procedures\pur\pur.spProductPrice.sql" />
     <None Include="2-Tables\sal\sal.tbProductsPricesLis.sql" />
-    <None Include="2-Tables\sal\sal.tbProductsPricesEsp.sql" />
+    <None Include="2-Tables\sal\sal.tbPricesCustProducts.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="8-Stored Procedures\sal\sal.spOrders.sql" />
