@@ -53,6 +53,7 @@ Begin
 					Left Outer Join [ERPBosch].[Products].[ProdItems] b On a.ItemID=b.ItemID
 					Left Outer Join [256DRO].[sal].[DevReceivingsDetail] z On a.DocID=z.DocID
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
+						and a.BatchID=z.BatchID and a.ItemID=z.SerialID
 					Left Outer Join [ERPBosch].[Sales].[Devolutions] x On a.DocID=x.DocID
 					Where z.DocID is null
 			Update [256DRO].[sal].[DevReceivings]

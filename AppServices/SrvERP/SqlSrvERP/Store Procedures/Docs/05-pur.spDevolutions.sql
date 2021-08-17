@@ -49,10 +49,10 @@ Begin
 			Set Identity_Insert [256DRO].[pur].[Devolutions] Off
 			Insert Into [256DRO].[pur].[DevolutionsDetail]
 				(DocID,ProductID,BatchID,WarehID,PackID,
-					SerialID,CostID,Quantity,SNTInf,OrdID)
+					SerialID,PListID,Quantity,SNTInf,OrdID)
 				Select DocID=b.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
 					a.BatchID,WarehID=[256SRV].[erp].[ufnGetWarehID](a.SDepID),PackID=0,
-					SerialID=a.ItemID,CostID=0,Quantity=a.QtyDev,
+					SerialID=a.ItemID,PListID=0,Quantity=a.QtyDev,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0),
 					OrdID=isnull(f.DocNo,0)
