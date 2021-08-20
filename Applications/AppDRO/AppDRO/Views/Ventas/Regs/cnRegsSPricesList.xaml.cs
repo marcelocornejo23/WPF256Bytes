@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnRegsSPricesList : Wpf256.cnRegs
     {
+        private bool SelPListID1 = false;
         EdlDRO.Ventas.cmRegPricesList objReg;
         public cnRegsSPricesList()
         {
@@ -65,6 +66,7 @@ namespace AppDRO
                 GroupID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
+                SelPListID1 = false;
                 SetColums();
             }
             catch (Exception exCmd)
@@ -79,12 +81,8 @@ namespace AppDRO
         {
             try
             {
-                //PListID1.UpdList(objReg.PListTypeID);
-                //PListID2.UpdList(objReg.PListTypeID);
-                //PListID3.UpdList(objReg.PListTypeID);
-                //PListID4.UpdList(objReg.PListTypeID);
-                //PListID5.UpdList(objReg.PListTypeID);
-                objReg.PListID1 = 0;
+                if(!SelPListID1) objReg.PListID1 = 0;
+                SelPListID1 = false;
                 objReg.PListID2 = 0;
                 objReg.PListID3 = 0;
                 objReg.PListID4 = 0;
@@ -93,32 +91,39 @@ namespace AppDRO
                 if (objReg.PListTypeID != 0)
                 {
                     objReg.GPListID = PListTypeID.oEntity.GroupID;
-                    BrlDRO.brSPricesList oBrl = new BrlDRO.brSPricesList();
-                    List<EdlDRO.enSPriceList> oEntities = new List<EdlDRO.enSPriceList>();
-                    oEntities = oBrl.GetList(objReg.PListTypeID, Wpf256.bcApplication._UserLog);
-                    int index = 0;
-                    foreach (EdlDRO.enSPriceList item in oEntities.OrderBy(x => x.DaysDue))
+                    if (objReg.SetBasList)
                     {
-                        index++;
-                        switch (index)
+                        BrlDRO.brSPricesList oBrl = new BrlDRO.brSPricesList();
+                        List<EdlDRO.enSPriceList> oEntities = new List<EdlDRO.enSPriceList>();
+                        oEntities = oBrl.GetList(objReg.PListTypeID, Wpf256.bcApplication._UserLog);
+                        int index = 0;
+                        foreach (EdlDRO.enSPriceList item in oEntities.OrderBy(x => x.DaysDue))
                         {
-                            case 1:
-                                objReg.PListID1 = item.PListID;
-                                break;
-                            case 2:
-                                objReg.PListID2 = item.PListID;
-                                break;
-                            case 3:
-                                objReg.PListID3 = item.PListID;
-                                break;
-                            case 4:
-                                objReg.PListID4 = item.PListID;
-                                break;
-                            case 5:
-                                objReg.PListID5 = item.PListID;
-                                break;
+                            index++;
+                            switch (index)
+                            {
+                                case 1:
+                                    objReg.PListID1 = item.PListID;
+                                    break;
+                                case 2:
+                                    objReg.PListID2 = item.PListID;
+                                    break;
+                                case 3:
+                                    objReg.PListID3 = item.PListID;
+                                    break;
+                                case 4:
+                                    objReg.PListID4 = item.PListID;
+                                    break;
+                                case 5:
+                                    objReg.PListID5 = item.PListID;
+                                    break;
+                            }
                         }
                     }
+                }
+                else
+                {
+                    objReg.PListID1 = 0;
                 }
             }
             catch (Exception exCmd)
@@ -131,6 +136,7 @@ namespace AppDRO
         #region PListID1_RaiseValueChanged
         private void PListID1_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            SelPListID1 = true;
             if (objReg.PListTypeID == 0)
             {
                 objReg.PListTypeID = PListID1.oEntity.PListTypeID;

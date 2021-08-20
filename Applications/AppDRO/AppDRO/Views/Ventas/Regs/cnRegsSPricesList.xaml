@@ -18,24 +18,32 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <dro:ccCboSPriceListTypes Grid.Row="0" x:Name="PListTypeID" 
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>                
+            </Grid.ColumnDefinitions>
+            <dro:ccCboSPriceListTypes Grid.Column="0" x:Name="PListTypeID" 
             Key="Tipo de Lista:" valBinding="true"
             valWidth="220" lblWidth="70" 
             cntMargin="0,5,0,0"
             RaiseValueChanged="PListTypeID_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
-        <dro:ccCboProductGroups Grid.Row="0"  x:Name="GPListID" 
+            <dro:ccCboProductGroups Grid.Column="0"  x:Name="GPListID" 
             Key="Grupo Prod:" valBinding="true" 
             valWidth="220" lblWidth="70"
             cntMargin="300,5,0,0" cntIsEnabled="False"
             Style="{DynamicResource genEntityGroupsStyle}"/>
-        <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="SetBasList" 
+            Key="Obtener Listas Derivadas:" valBinding="True"
+            lblWidth="160" cntMargin="715,5,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccButton Grid.Column="1" x:Name="btnSearch"  
             Content="BUSCAR" Height="22"
-            Width="70" Margin="20,2,0,0"
+            Width="70" Margin="230,2,0,0"
             Click="btnSearch_Click"            
             Style="{DynamicResource ButtonStyle}"/>
-        <!--215 390-->
-
+        </Grid>
         <dro:ccCboSPricesList Grid.Row="1" x:Name="PListID1" 
             Key="Lista:" valBinding="true"
             valWidth="200" lblWidth="70" 
