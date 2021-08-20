@@ -32,8 +32,8 @@
     <Color x:Key="FocusedForegroundColor">White</Color>
     <Color x:Key="SelectedBackgroundColor">#FF009688</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
-    <Color x:Key="PressedBackgroundColor">#FF009688</Color>
-    <Color x:Key="PressedForegroundColor">White</Color>
+    <Color x:Key="PressedBackgroundColor">#FF7B8F77</Color>
+    <Color x:Key="PressedForegroundColor">Black</Color>
     <Color x:Key="MouseOverBackgroundColor">Black</Color>
     <Color x:Key="MouseOverForegroundColor">White</Color>
     <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>

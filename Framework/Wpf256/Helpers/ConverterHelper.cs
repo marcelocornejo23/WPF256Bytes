@@ -82,29 +82,61 @@ namespace Wpf256
     }
     #endregion
 
-    #region ConverterExample
-    public class dgDecimalColorConverter : IValueConverter
+    #region BoolColorConverter
+    public class BoolColorConverter : IValueConverter
     {
-        public Color ZeroColor { get; set; }
-        public Color NoZeroColor { get; set; }
-
-        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        public System.Windows.Media.Color TrueColor { get; set; }
+        public System.Windows.Media.Color FalseColor { get; set; }
+        public bool Invert { get; set; }
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
-            if ((System.Drawing.Color)value == System.Drawing.Color.Azure)
-                return NoZeroColor;
-
-            return ZeroColor;
+            var v = (bool)value;
+            if (Invert) v = !v;
+            if (v)
+                return new System.Windows.Media.SolidColorBrush(TrueColor);
+            else
+                return new System.Windows.Media.SolidColorBrush(FalseColor);
         }
 
-        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
         {
             throw new NotImplementedException();
         }
     }
-    //<DataGrid.Resources>
-    //    <cc:dgDecimalColorConverter x:Key="myColorConverter" ZeroColor="Yellow" NoZeroColor="Orange" />
-    //</DataGrid.Resources>
-    //Foreground="{Binding Background, Converter={StaticResource myColorConverter}}"
+    #endregion
+
+    #region ColorForegroundToBooleanConverter
+    public class ColorForegroundToBooleanConverter : IValueConverter
+    {
+        #region IValueConverter Members
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return (System.Windows.Media.SolidColorBrush)value == System.Windows.Media.Brushes.Black;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return (bool)value ? System.Windows.Media.Brushes.White : System.Windows.Media.Brushes.Black;
+        }
+        #endregion
+    }
+    #endregion
+
+    #region ColorBackgroundToBooleanConverter
+    public class ColorBackgroundToBooleanConverter : IValueConverter
+    {
+        #region IValueConverter Members
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return (System.Windows.Media.SolidColorBrush)value == System.Windows.Media.Brushes.White;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return (bool)value ? System.Windows.Media.Brushes.Red : System.Windows.Media.Brushes.White;
+        }
+        #endregion
+    }
     #endregion
 
     #region VisbilityToBooleanConverter
@@ -125,20 +157,4 @@ namespace Wpf256
         #endregion
     }
     #endregion
-
-    [ValueConversion(typeof(bool), typeof(bool))]
-    public class InvertBoolConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            bool booleanValue = (bool)value;
-            return !booleanValue;
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            bool booleanValue = (bool)value;
-            return !booleanValue;
-        }
-    }
 }

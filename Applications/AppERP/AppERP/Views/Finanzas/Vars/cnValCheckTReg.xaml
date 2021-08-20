@@ -55,7 +55,7 @@
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
                             <cc:dgTextBoxInteger MaxLength="8" 
-                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
                                     Text="{Binding Path=CheckNum, StringFormat={}{0:0;;#}, 
                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>

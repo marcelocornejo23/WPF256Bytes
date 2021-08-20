@@ -6,15 +6,13 @@
 
 
     <Color x:Key="BackgroundColor">Transparent</Color>
-    <Color x:Key="ScrollBarBackgroundStart">White</Color>
-    <Color x:Key="ScrollBarBackgroundEnd">WhiteSmoke</Color>
-    <SolidColorBrush x:Key="StandardBrush" Color="{DynamicResource SelectedBackgroundColor}"/>
+    <SolidColorBrush x:Key="StandardBrush" Color="{DynamicResource FocusedBackgroundColor}"/>
     <SolidColorBrush x:Key="HoverBrush" Color="{DynamicResource MouseOverBackgroundColor}"/>
-    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource FocusedBackgroundColor}" />
     <LinearGradientBrush x:Key="ScrollBarBackgroundBrush" StartPoint="0,0" EndPoint="1,0">
         <LinearGradientBrush.GradientStops>
-            <GradientStop Offset="0" Color="{StaticResource ScrollBarBackgroundStart}" />
-            <GradientStop Offset="1" Color="{StaticResource ScrollBarBackgroundEnd}" />
+            <GradientStop Offset="0" Color="{DynamicResource GradientMediumColor}" />
+            <GradientStop Offset="1" Color="{DynamicResource GradientLightColor}" />
         </LinearGradientBrush.GradientStops>
     </LinearGradientBrush>
 
@@ -25,11 +23,11 @@
                 <ControlTemplate TargetType="{x:Type RepeatButton}">
                     <Border Name="Border" Background="Transparent">
                         <ContentPresenter Name="ContentPresenter"
-						                  HorizontalAlignment="Center"
-						                  VerticalAlignment="Center"
-						                  Content="{TemplateBinding Content}"
-						                  ContentTemplate="{TemplateBinding ContentTemplate}"
-						                  ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" />
+						    HorizontalAlignment="Center"
+						    VerticalAlignment="Center"
+						    Content="{TemplateBinding Content}"
+						    ContentTemplate="{TemplateBinding ContentTemplate}"
+						    ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -48,24 +46,25 @@
 						           VerticalAlignment="Stretch"
 						           Fill="Transparent" />
                         <Rectangle Name="Rectangle1"
-						           Width="7"
-						           Height="Auto"
+						           Width="15"
+						           Height="15"
 						           HorizontalAlignment="Stretch"
 						           VerticalAlignment="Stretch"
 						           Fill="{TemplateBinding Background}"
-						           RadiusX="4"
-						           RadiusY="4" />
+						           RadiusX="1"
+						           RadiusY="1" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Tag" Value="Horizontal">
                             <Setter TargetName="Rectangle1" Property="Width" Value="Auto" />
-                            <Setter TargetName="Rectangle1" Property="Height" Value="7" />
+                            <Setter TargetName="Rectangle1" Property="Height" Value="15" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
+    
     <!--  Scrollbar  -->
     <Style x:Key="MyScrollBar" TargetType="{x:Type ScrollBar}">
         <Setter Property="Stylus.IsFlicksEnabled" Value="false" />
@@ -84,9 +83,9 @@
                             <RowDefinition MaxHeight="18" />
                         </Grid.RowDefinitions>
                         <RepeatButton x:Name="DecreaseRepeat"
-						              Command="ScrollBar.LineUpCommand"
-						              Foreground="{StaticResource StandardBrush}"
-						              Style="{DynamicResource ScrollButtons}">
+						    Command="ScrollBar.LineUpCommand"
+						    Foreground="{StaticResource StandardBrush}"
+						    Style="{DynamicResource ScrollButtons}">
                             <Path x:Name="DecreaseArrow"
 							      HorizontalAlignment="Center"
 							      VerticalAlignment="Center"
@@ -103,27 +102,27 @@
 						       IsDirectionReversed="true">
                             <Track.Thumb>
                                 <Thumb x:Name="Thumb"
-								       Background="{DynamicResource ButtonDefaultBrush}"
-								       Style="{DynamicResource ScrollThumbs}" />
+								    Background="{DynamicResource ButtonDefaultBrush}"
+								    Style="{DynamicResource ScrollThumbs}" />
                             </Track.Thumb>
                             <Track.IncreaseRepeatButton>
                                 <RepeatButton x:Name="PageUp"
-								              Command="ScrollBar.PageDownCommand"
-								              Focusable="false"
-								              Opacity="0" />
+								    Command="ScrollBar.PageDownCommand"
+								    Focusable="false"
+								    Opacity="0" />
                             </Track.IncreaseRepeatButton>
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton x:Name="PageDown"
-								              Command="ScrollBar.PageUpCommand"
-								              Focusable="false"
-								              Opacity="0" />
+								    Command="ScrollBar.PageUpCommand"
+								    Focusable="false"
+								    Opacity="0" />
                             </Track.DecreaseRepeatButton>
                         </Track>
                         <RepeatButton x:Name="IncreaseRepeat"
-						              Grid.Row="2"
-						              Command="ScrollBar.LineDownCommand"
-						              Foreground="{DynamicResource StandardBrush}"
-						              Style="{DynamicResource ScrollButtons}">
+						    Grid.Row="2"
+						    Command="ScrollBar.LineDownCommand"
+						    Foreground="{DynamicResource StandardBrush}"
+						    Style="{DynamicResource ScrollButtons}">
                             <Path x:Name="IncreaseArrow"
 							      HorizontalAlignment="Center"
 							      VerticalAlignment="Center"
@@ -137,7 +136,6 @@
                     </Grid>
 
                     <ControlTemplate.Triggers>
-
                         <Trigger SourceName="IncreaseRepeat" Property="IsMouseOver" Value="true">
                             <Setter TargetName="IncreaseArrow" Property="Fill" Value="{StaticResource HoverBrush}" />
                         </Trigger>

@@ -48,12 +48,10 @@
                     </DataGridTemplateColumn.CellTemplate>
                     <DataGridTemplateColumn.CellEditingTemplate>
                         <DataTemplate>
-                            <cc:dgTextBoxDecimal Style="{DynamicResource dgTemplateTextBoxNumericStyle}" x:Name="dgAmount" MaxLength="8">
-                                <TextBox.Text>
-                                    <Binding Path="CheckNum" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" StringFormat="{}{0:0.00;;#}">
-                                    </Binding>
-                                </TextBox.Text>
-                            </cc:dgTextBoxDecimal>
+                            <cc:dgTextBoxInteger MaxLength="8" 
+                                Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
+                                Text="{Binding Path=CheckNum, StringFormat={}{0:0;;#}, 
+                                Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>

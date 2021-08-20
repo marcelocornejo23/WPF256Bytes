@@ -32,10 +32,10 @@
     <Color x:Key="FocusedForegroundColor">White</Color>
     <Color x:Key="SelectedBackgroundColor">#FF006847</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
-    <Color x:Key="PressedBackgroundColor">#FFCE1126</Color>
-    <Color x:Key="PressedForegroundColor">White</Color>
-    <Color x:Key="MouseOverBackgroundColor">Teal</Color>
-    <Color x:Key="MouseOverForegroundColor">Black</Color>
+    <Color x:Key="PressedBackgroundColor">Teal</Color>
+    <Color x:Key="PressedForegroundColor">Black</Color>
+    <Color x:Key="MouseOverBackgroundColor">#FFCE1126</Color>
+    <Color x:Key="MouseOverForegroundColor">White</Color>
     <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>
     <Color x:Key="DisabledForegroundColor">Black</Color>
     <!--Gradient-->

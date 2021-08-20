@@ -414,11 +414,6 @@
     <Style x:Key="DataGridAlignToCenterTotalDisabledCellStyle" TargetType="{x:Type DataGridCell}"
         BasedOn="{StaticResource DataGridAlignToCenterTotalCellStyle}">
         <Setter Property="IsEnabled" Value="False"/>
-        <Style.Triggers>
-            <Trigger Property="IsSelected" Value="true">
-                <Setter Property="Foreground" Value="White"/>
-            </Trigger>
-        </Style.Triggers>        
     </Style>
     <Style x:Key="DataGridAlignToRightTotalCellStyle" TargetType="{x:Type DataGridCell}"
         BasedOn="{StaticResource DataGridTotalCellStyle}">
@@ -427,10 +422,5 @@
     <Style x:Key="DataGridAlignToRightTotalDisabledCellStyle" TargetType="{x:Type DataGridCell}"
         BasedOn="{StaticResource DataGridAlignToRightTotalCellStyle}">
         <Setter Property="IsEnabled" Value="False"/>
-        <Style.Triggers>
-            <Trigger Property="IsSelected" Value="true">
-                <Setter Property="Foreground" Value="White"/>
-            </Trigger>
-        </Style.Triggers>
     </Style>
 </ResourceDictionary>

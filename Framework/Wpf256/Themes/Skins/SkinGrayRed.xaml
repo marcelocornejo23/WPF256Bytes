@@ -4,17 +4,17 @@
     <!--Window-->
     <Color x:Key="WindowBackgroudGradient1Color">#FFDFDFDE</Color>
     <Color x:Key="WindowBackgroudGradient2Color">#FF727164</Color>
-    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="Red"/>
+    <SolidColorBrush x:Key="WindowBarTitleBackgroundBrush" Color="#FFF10A0A"/>
     <SolidColorBrush x:Key="WindowBarTitleForegroundBrush" Color="White"/>
     <!--Menu-->
     <SolidColorBrush x:Key="TouchMenuBackgroundBrush" Color="LightGray"/>
-    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="Red"/>
+    <SolidColorBrush x:Key="TouchMenuForegroundBrush" Color="#FFF10A0A"/>
     <SolidColorBrush x:Key="MenuTopBackgroundBrush" Color="White"/>
-    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="Red"/>
-    <SolidColorBrush x:Key="MenuIcon2" Color="#FF009688"/>
+    <SolidColorBrush x:Key="MenuTopForegroundBrush" Color="#FFF10A0A"/>
+    <SolidColorBrush x:Key="MenuIcon2" Color="Tomato"/>
     <SolidColorBrush x:Key="MenuIcon3" Color="Gray"/>
     <!--PanelSet-->
-    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="Red"/>
+    <SolidColorBrush x:Key="PanelSetBackgroundBrush" Color="#FFF10A0A"/>
     <SolidColorBrush x:Key="PanelSetForegroundBrush" Color="White"/>
     <!--View-->
     <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="#ABABAB"/>
@@ -25,22 +25,22 @@
     <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
     <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>
     <!--Dialog-->
-    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="Red"/>
+    <SolidColorBrush x:Key="DialogBackgroundBrush" Color="#FFF10A0A"/>
     <SolidColorBrush x:Key="DialogForegroundBrush" Color="Black"/>
     <!--Controls-->
-    <Color x:Key="FocusedBackgroundColor">Red</Color>
+    <Color x:Key="FocusedBackgroundColor">#FFF10A0A</Color>
     <Color x:Key="FocusedForegroundColor">White</Color>
     <Color x:Key="SelectedBackgroundColor">DarkGray</Color>
     <Color x:Key="SelectedForegroundColor">White</Color>
-    <Color x:Key="PressedBackgroundColor">Red</Color>
-    <Color x:Key="PressedForegroundColor">White</Color>
+    <Color x:Key="PressedBackgroundColor">#FFDF6767</Color>
+    <Color x:Key="PressedForegroundColor">Black</Color>
     <Color x:Key="MouseOverBackgroundColor">Black</Color>
     <Color x:Key="MouseOverForegroundColor">White</Color>
     <Color x:Key="DisabledBackgroundColor">WhiteSmoke</Color>
     <Color x:Key="DisabledForegroundColor">Black</Color>
     <!--Gradient-->
     <Color x:Key="GradientLightColor">#FFDFDFDE</Color>
-    <Color x:Key="GradientMediumColor">Red</Color>
+    <Color x:Key="GradientMediumColor">#FFF10A0A</Color>
     <Color x:Key="GradientDarkColor">#FF727164</Color>
 
 </ResourceDictionary>

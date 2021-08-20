@@ -89,6 +89,10 @@ namespace AppERP
             }
             else
             {
+                objDoc.AccDeuID = oCustomer.AccDeuID;
+                objDoc.AccDeuName = oCustomer.AccDeuName;
+                objDoc.AccAcrID = oCustomer.AccAcrID;
+                objDoc.AccAcrName = oCustomer.AccAcrName;
                 FacTipoID.UpdList(objDoc.CustomerID, true, false);
             }
         }

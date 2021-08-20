@@ -206,6 +206,7 @@ namespace EdlDRO.Ventas
         private DateTime _l3upricedate;
         private decimal _l3disc1;
         private decimal _l3disc2;
+        private decimal _l3price;
         private bool _l3applyptope;
         private decimal _l3ptope;
 
@@ -219,6 +220,7 @@ namespace EdlDRO.Ventas
         private DateTime _l4upricedate;
         private decimal _l4disc1;
         private decimal _l4disc2;
+        private decimal _l4price;
         private bool _l4applyptope;
         private decimal _l4ptope;
 
@@ -232,6 +234,7 @@ namespace EdlDRO.Ventas
         private DateTime _l5upricedate;
         private decimal _l5disc1;
         private decimal _l5disc2;
+        private decimal _l5price;
         private bool _l5applyptope;
         private decimal _l5ptope;
         #endregion
@@ -484,6 +487,15 @@ namespace EdlDRO.Ventas
             set
             {
                 _l2price = value; RaisePropertyChanged("L2Price");
+                RaisePropertyChanged("L2IsInvalid");
+            }
+        }
+
+        public bool L2IsInvalid
+        {
+            get
+            {
+                return ValidList && L2ProductID > 0 && L2Price < L1Price ? true : false;
             }
         }
         #endregion
@@ -567,6 +579,19 @@ namespace EdlDRO.Ventas
                 L3UtiCost = L3Cost == 0 ? 0 : (100 * RetVal / L3Cost - 100);
                 return RetVal;
             }
+            set
+            {
+                _l2price = value; RaisePropertyChanged("L3Price");
+                RaisePropertyChanged("L3IsInvalid");
+            }
+        }
+
+        public bool L3IsInvalid
+        {
+            get
+            {
+                return ValidList && L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price) ? true : false;
+            }
         }
         #endregion
 
@@ -648,6 +673,19 @@ namespace EdlDRO.Ventas
                     Math.Round((L4UPrice - Math.Round(L4UPrice * L4Disc1 / 100, Decimals)) * L4Disc2 / 100, Decimals);
                 L4UtiCost = L4Cost == 0 ? 0 : (100 * RetVal / L4Cost - 100);
                 return RetVal;
+            }
+            set
+            {
+                _l4price = value; RaisePropertyChanged("L4Price");
+                RaisePropertyChanged("L4IsInvalid");
+            }
+        }
+
+        public bool L4IsInvalid
+        {
+            get
+            {
+                return ValidList && L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price) ? true : false;
             }
         }
         #endregion
@@ -731,6 +769,19 @@ namespace EdlDRO.Ventas
                 L5UtiCost = L5Cost == 0 ? 0 : (100 * RetVal / L5Cost - 100);
                 return RetVal;
             }
+            set
+            {
+                _l5price = value; RaisePropertyChanged("L5Price");
+                RaisePropertyChanged("L5IsInvalid");
+            }
+        }
+
+        public bool L5IsInvalid
+        {
+            get
+            {
+                return ValidList && L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price) ? true : false;
+            }
         }
         #endregion
 
@@ -772,19 +823,19 @@ namespace EdlDRO.Ventas
                 case "L3UtiCost":
                 case "L3Disc1":
                 case "L3Disc2":
-                    if (ValidList && L3ProductID > 0 && L3Price < L2Price)
+                    if (ValidList && L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price))
                         ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA DOS";
                     break;
                 case "L4UtiCost":
                 case "L4Disc1":
                 case "L4Disc2":
-                    if (ValidList && L4ProductID > 0 && L4Price < L3Price)
+                    if (ValidList && L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price))
                         ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA TRES";
                     break;
                 case "L5UtiCost":
                 case "L5Disc1":
                 case "L5Disc2":
-                    if (ValidList && L5ProductID > 0 && L5Price < L4Price)
+                    if (ValidList && L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price))
                         ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA CUATRO";
                     break;
             }
