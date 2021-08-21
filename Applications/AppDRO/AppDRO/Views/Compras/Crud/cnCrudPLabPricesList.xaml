@@ -44,7 +44,7 @@
             valBinding="true" valWidth="230"
             cntMargin="10,0,0,0" lblWidth="70"
             cntIsRequired="true" cntIsGridQuery="True"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource alfLaboratoryStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Name" 
             Key="Nombre:" cntTabOrder="3"
             cntIsGridQuery="true" valBinding="True"   

@@ -12,7 +12,23 @@
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBlock.xaml"/>
         <ResourceDictionary Source="/Wpf256;component/CustomControls/Common/StylesLblTextBox.xaml"/>
     </ResourceDictionary.MergedDictionaries>
-   
+
+    <Style x:Key="alfLaboratoryStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Laboratorio:"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="cboMinLengthToSearch" Value="1"/>
+    </Style>
+
+    <Style x:Key="alfDrugStyle" TargetType="{x:Type cc:ccLblComboBox}" 
+        BasedOn="{StaticResource LbvComboBoxStyle}">
+        <Setter Property="Key" Value="Droga:"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsNumericSearch" Value="True"/>
+        <Setter Property="cboMinLengthToSearch" Value="1"/>
+    </Style>
+
     <Style x:Key="prodgPowerDosageStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboMinLengthToSearch" Value="0"/>

@@ -53,12 +53,12 @@
             valBinding="true" valWidth="220"
             cntIsRequired="true" 
             cntIsGridQuery="true" valQueryWidth="100"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource alfLaboratoryStyle}"/>
         <dro:ccCboDrugs Grid.Row="6" x:Name="DrugID" 
             Key="Droga:" cntTabOrder="6"
             valBinding="true" valWidth="220"
-            cntIsRequired="true" cboIsPreLoaded="False"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            cntIsRequired="true" 
+            Style="{DynamicResource alfDrugStyle}"/>
         <dro:ccCboProductTypes Grid.Row="7" x:Name="PTypeID" 
             Key="Tipo de Producto:" cntTabOrder="6"
             valBinding="true" valWidth="220"

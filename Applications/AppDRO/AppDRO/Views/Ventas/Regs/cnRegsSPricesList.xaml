@@ -92,15 +92,13 @@
             Style="{DynamicResource LblCheckBoxStyle}"/>
 
         <dro:ccCboLaboratories Grid.Row="2" x:Name="LaboratoryID" 
-            Key="Laboratorio:" valBinding="true" 
+            valBinding="true" cntMargin="0,0,0,0"
             valWidth="220" lblWidth="70" 
-            cntMargin="0,0,0,0"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource alfLaboratoryStyle}"/>
         <dro:ccCboDrugs Grid.Row="2" x:Name="DrugID" 
-            Key="Droga:" valBinding="true" 
+            valBinding="true" cntMargin="300,0,0,0"
             valWidth="220" lblWidth="70" 
-            cntMargin="300,0,0,0"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource alfDrugStyle}"/>
         <dro:ccCboProductTypes Grid.Row="2" x:Name="PTypeID" 
             Key="Tipo de Prod:" valBinding="true" 
             cboMaxItemsCollection="99"

@@ -35,18 +35,21 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brLaboratories oBrl = new BrlDRO.AlfaBeta.brLaboratories();
             try
             {
-                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    foreach (EdlDRO.AlfaBeta.enLaboratory oEntity in oEntities.OrderBy(x => x.Name))
+                    if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        val._oItems.Add(new Edl256.edComboBox()
+                        List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.AlfaBeta.enLaboratory oEntity in oEntities.OrderBy(x => x.Name))
                         {
-                            IdInt = oEntity.LaboratoryID,
-                            Name = oEntity.Name.ToString(),
-                            Active = oEntity.Active,
-                        });
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdInt = oEntity.LaboratoryID,
+                                Name = oEntity.Name.ToString(),
+                                Active = oEntity.Active,
+                            });
+                        }
                     }
                 }
             }
@@ -70,7 +73,7 @@ namespace AppDRO
             BrlDRO.AlfaBeta.brLaboratories oBrl = new BrlDRO.AlfaBeta.brLaboratories();
             try
             {
-                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                List<EdlDRO.AlfaBeta.enLaboratory> oEntities = oBrl.GetList(SearchText, SearchByID, Wpf256.bcApplication._UserLog);
                 var SortedList = oEntities.OrderBy(x => x.Name).ToList();
                 foreach (EdlDRO.AlfaBeta.enLaboratory oEntity in SortedList)
                 {

@@ -6,39 +6,52 @@ using System.Threading.Tasks;
 
 namespace EdlDRO.Compras
 {
-    #region cmPricesList
-    public class cmPricesList : Edl256.cmBaseINPC
+    #region rgPricesList
+    public class rgPricesList : Edl256.cmBaseINPC
     {
+        #region Fields
         private int _laboratoryid;
-        private string _laboratoryname;
+        private int _drugid;
         private int _ptypeid;
-        private string _ptypename;
+        private int _htypeid;
+        private int _groupid;
+        #endregion
+
+        #region Properties
         public int LaboratoryID
         {
             get { return _laboratoryid; }
             set { _laboratoryid = value; RaisePropertyChanged("LaboratoryID"); }
         }
-        public string LaboratoryName
+        public int DrugID
         {
-            get { return _laboratoryname; }
-            set { _laboratoryname = value; RaisePropertyChanged("LaboratoryName"); }
+            get { return _drugid; }
+            set { _drugid = value; RaisePropertyChanged("DrugID"); }
         }
         public int PTypeID
         {
             get { return _ptypeid; }
             set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
         }
-        public string PTypeName
+        public int HTypeID
         {
-            get { return _ptypename; }
-            set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
+            get { return _htypeid; }
+            set { _htypeid = value; RaisePropertyChanged("HTypeID"); }
         }
+        public int GroupID
+        {
+            get { return _groupid; }
+            set { _groupid = value; RaisePropertyChanged("GroupID"); }
+        }
+        #endregion
     }
     #endregion
 
     #region dgPricesListProduct
     public class dgPricesListProduct : EdlDRO.dgProductDetail
     {
+        #region Fields
+        private string _ptypename;
         private DateTime _upricedate;
         private decimal _uprice;
         private decimal _discount1;
@@ -51,8 +64,14 @@ namespace EdlDRO.Compras
         private string _labnote;
         private bool _discontinued;
         private bool _templack;
+        #endregion
 
         #region Properties
+        public string PTypeName
+        {
+            get { return _ptypename; }
+            set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
+        }
         public override void UpdateProductID()
         {
             RaisePropertyChanged("UniqueID");
@@ -153,7 +172,7 @@ namespace EdlDRO.Compras
     #endregion
 
     #region cmRegPricesList
-    public class cmRegPricesList : cmPricesList
+    public class cmRegPricesList : rgPricesList
     {
         public Edl256.FullObservableCollection<dgPricesListProduct> Products = new Edl256.FullObservableCollection<dgPricesListProduct>();
 

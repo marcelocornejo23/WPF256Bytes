@@ -38,7 +38,7 @@
                     valBinding="true" cntIsRequired="true"
                     valWidth="200" lblWidth="60" cntMargin="0,0,0,0"
                     RaiseValueChanged="LaboratoryID_RaiseValueChanged"           
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                    Style="{DynamicResource alfLaboratoryStyle}"/>
                 <cc:ccLblCheckBox Grid.Row="1" x:Name="LabFilter" 
                     HorizontalAlignment="Left"
                     cntTabOrder="9" Key="Filtrar Busqueda de Productos por Laboratorio:"

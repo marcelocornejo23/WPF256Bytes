@@ -18,6 +18,7 @@ namespace AppDRO
 {
     public partial class cnRegsPPricesList : Wpf256.cnRegs
     {
+        EdlDRO.Compras.cmRegPricesList objReg;
         public cnRegsPPricesList()
         {
             _oEntContext = new EdlDRO.Compras.cmRegPricesList();
@@ -26,8 +27,8 @@ namespace AppDRO
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
-            dtgParent.ItemsSource = obj.Products;
+            objReg = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
+            dtgParent.ItemsSource = objReg.Products;
         }
 
         #region OnLoaded
@@ -50,8 +51,11 @@ namespace AppDRO
                     ucr.btnEnabled(false, false);
                 }
                 LaboratoryID.IsEnabled = true;
+                DrugID.IsEnabled = true;
                 PTypeID.IsEnabled = true;
-                btnSearch.IsEnabled = false;
+                HTypeID.IsEnabled = true;
+                GroupID.IsEnabled = true;
+                btnSearch.IsEnabled =true;
                 dtgParent.IsEnabled = false;
             }
             catch (Exception exCmd)
@@ -64,16 +68,15 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
-            if (obj.LaboratoryID != 0)
+            if (objReg.LaboratoryID != 0 || objReg.DrugID != 0 || objReg.PTypeID != 0 ||
+                objReg.HTypeID != 0 || objReg.GroupID != 0)
             {
                 BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
                 try
                 {
-                    oBrl.GetProducts(obj.Products, obj.LaboratoryID, obj.PTypeID,
-                        Wpf256.bcApplication._UserLog);
-                    if (obj.Products.Count == 0)
-                        Wpf256.CustomControls.TaskDialog.Show("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
+                    oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
+                    if (objReg.Products.Count == 0)
+                        Wpf256.CustomControls.TaskDialog.ShowWarning("REGISTRO DE PRECIOS BASES", "NO EXISTEN PRODUCTOS");
                     else
                     {
                         LaboratoryID.IsEnabled = false;
@@ -90,6 +93,10 @@ namespace AppDRO
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }
+            else
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE INGRESAR ALGUN PARAMETRO DE BUSQUEDA");
+            }
         }
         #endregion
 
@@ -100,10 +107,9 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
                 pgbUpdate(5);
                 BrlDRO.Compras.brRegPricesList oBrl = new BrlDRO.Compras.brRegPricesList();
-                RetVal = oBrl.UpdProducts(obj, Wpf256.bcApplication._UserLog);
+                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -111,21 +117,6 @@ namespace AppDRO
                 throw (exCmd);
             }
             return RetVal;
-        }
-        #endregion
-
-        #region LaboratoryID_RaiseValueChanged
-        private void LaboratoryID_RaiseValueChanged(object sender, RoutedEventArgs e)
-        {
-            EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)_oEntContext;
-            bool IsEnabled = obj.LaboratoryID == 0 ? false : true;
-            Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-            if (chw != null)
-            {
-                Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                ucr.btnEnabled(IsEnabled, IsEnabled);
-            }
-            btnSearch.IsEnabled = IsEnabled;
         }
         #endregion
     }

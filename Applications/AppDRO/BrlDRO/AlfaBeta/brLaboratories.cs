@@ -11,13 +11,13 @@ namespace BrlDRO.AlfaBeta
     public class brLaboratories
     {
         #region GetList
-        public List<EdlDRO.AlfaBeta.enLaboratory> GetList(string UserLog)
+        public List<EdlDRO.AlfaBeta.enLaboratory> GetList(string SearchText, bool SearchByID, string UserLog)
         {
             List<EdlDRO.AlfaBeta.enLaboratory> oEntities = new List<EdlDRO.AlfaBeta.enLaboratory>();
             try
             {
                 DalDRO.AlfaBeta.daLaboratories oDal = new DalDRO.AlfaBeta.daLaboratories();
-                DataTable dt = oDal.GetList(UserLog);
+                DataTable dt = oDal.GetList(SearchText, SearchByID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.AlfaBeta.enLaboratory oEntity = new EdlDRO.AlfaBeta.enLaboratory();

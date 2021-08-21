@@ -23,11 +23,11 @@
         <my:ccCboLaboratories Grid.Row="1" x:Name="LaboratoryID" 
                 Key="Laboratorio:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="10000"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
+                Style="{DynamicResource alfLaboratoryStyle}"/>
         <my:ccCboDrugs Grid.Row="2" x:Name="DrugID" 
-                Key="Droga:" valBinding="true" cboIsPreLoaded="False"
+                Key="Droga:" valBinding="true" 
                 valWidth="250" cboUnClassifiedID="10000"
-                Style="{DynamicResource RbvComboBoxStyle}"/>
+                Style="{DynamicResource alfDrugStyle}"/>
         <my:ccCboProductTypes Grid.Row="3" x:Name="PTypeID" 
                 Key="Tipo de Producto:" valBinding="true" 
                 cboMaxItemsCollection="99"

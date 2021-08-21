@@ -40,8 +40,8 @@
         <local:ccCboDrugs Grid.Row="1" x:Name="DrugID" 
             Key="MonoDroga:" 
             valBinding="true" valWidth="220"
-            cntIsRequired="true" cboIsPreLoaded="False"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            cntIsRequired="true" 
+            Style="{DynamicResource alfDrugStyle}"/>
         <cc:ccLblTextBox Grid.Row="2" x:Name="Power" 
             Key="Potencia:" cntTabOrder="4" 
             valWidth="60" txtCharacterCasing="Upper" 
@@ -72,7 +72,7 @@
             Key="Laboratorio:" 
             valBinding="true" valWidth="220"
             cntIsRequired="true"
-            Style="{DynamicResource LbvComboBoxStyle}"/>
+            Style="{DynamicResource alfLaboratoryStyle}"/>
 
         <cc:ccLblTextBox Grid.Row="6" x:Name="BarCode" 
             valBinding="true"

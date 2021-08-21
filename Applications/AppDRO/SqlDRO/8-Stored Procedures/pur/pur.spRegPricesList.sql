@@ -1,7 +1,9 @@
 ﻿Create Or Alter Procedure [pur].[uspGetPricesListProd]
-	(
-		@LaboratoryID int,@PTypeID int,@UserLog varchar(20)
-	)
+(
+	@LaboratoryID int,@DrugID int,
+	@PTypeID int,@HTypeID int,
+	@GroupID int,@UserLog varchar(20)
+)
 As
 Begin
 	Set Xact_Abort, NoCount On
@@ -11,10 +13,19 @@ Begin
 			ProductName=isnull(a.Name,''),Detail=isnull(a.detail,''),
 			a.Units,Discount1=0,Discount2=0,Discount3=0,
 			UPrice=a.PPrice,UPriceDate=a.PPriceDate,a.HTypeID,PerAdjust=0,
-			PricePur=0,CostBas=0,CostUni=0,LabNote=''
+			PricePur=0,CostBas=0,CostUni=0,LabNote='',
+			LaboratoryName=isnull(b.Name,''),DrugName=isnull(b.Name,''),
+			PTypeName=isnull(d.Name,'')
 			From [pro].[Products] a
-			Where a.LaboratoryID=@LaboratoryID and
-				(@PTypeID=0 or a.PTypeID=@PTypeID)
+			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+			Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)
+			and (@DrugID=0 or @DrugID=a.DrugID)
+			and (@PTypeID=0 or @PTypeID=a.PTypeID)
+			and (@HTypeID=0 or @HTypeID=a.HTypeID)
+			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
+			and a.Enabled=1
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

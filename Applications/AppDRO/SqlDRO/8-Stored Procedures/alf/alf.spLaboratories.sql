@@ -47,19 +47,28 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [alf].[uspGetLaboratories]
 (
+	@SearchText varchar(100),@SearchByID bit,
 	@UserLog varchar(20)
 )
 As
+--exec [alf].[uspGetLaboratories] '8',1,'marcelo'
+--exec [alf].[uspGetLaboratories] 'C',0,'marcelo'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select LaboratoryID,Name,Active
-			From [alf].[Laboratories]
-			Where Enabled=1
+		Set @SearchByID=IsNumeric(@SearchText)
+		If @SearchByID=0
+			Select LaboratoryID,Name,Active
+				From [alf].[Laboratories]
+				Where Substring(Name,1,len(@SearchText))=@SearchText
+					and Enabled=1
+		Else
+			Select LaboratoryID,Name,Active
+				From [alf].[Laboratories]
+				Where LaboratoryID=Convert(int,@SearchText)
 	End Try
 	Begin Catch
 		Set @Flag=-1

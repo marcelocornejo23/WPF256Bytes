@@ -44,7 +44,7 @@
                     Key="Laboratorio:" cntTabOrder="2" 
                     valBinding="true" valWidth="200"  
                     cntMargin="-35,0,0,0" 
-                    Style="{DynamicResource LbvComboBoxStyle}"/>
+                    Style="{DynamicResource alfLaboratoryStyle}"/>
             </Grid>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>

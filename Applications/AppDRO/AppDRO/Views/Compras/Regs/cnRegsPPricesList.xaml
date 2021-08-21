@@ -13,47 +13,79 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Margin="10,5,10,5">
+        <dro:ccCboLaboratories Grid.Row="0" x:Name="LaboratoryID" 
+            valBinding="true" cntMargin="0,5,0,0"
+            valWidth="220" lblWidth="70" 
+            Style="{DynamicResource alfLaboratoryStyle}"/>
+        <dro:ccCboDrugs Grid.Row="0" x:Name="DrugID" 
+            valBinding="true" cntMargin="300,5,0,0"
+            valWidth="220" lblWidth="70" 
+            Style="{DynamicResource alfDrugStyle}"/>
+        <dro:ccCboProductTypes Grid.Row="0" x:Name="PTypeID" 
+            Key="Tipo de Prod:" valBinding="true" 
+            cboMaxItemsCollection="99"
+            valWidth="220" lblWidth="70" 
+            cntMargin="600,5,0,0"                               
+            Style="{DynamicResource RbvComboBoxStyle}"/>
+        <dro:ccCboProdSaleTypes Grid.Row="0" x:Name="HTypeID" 
+            Key="Tipo de Venta:" valBinding="true" 
+            valWidth="220" lblWidth="70" 
+            cntMargin="900,5,0,0"                                   
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <dro:ccCboProductGroups Grid.Row="0" x:Name="GroupID" 
+            Key="Grupo Prod:" valBinding="true" 
+            valWidth="220" lblWidth="70"
+            cntMargin="1200,5,0,0" 
+            Style="{DynamicResource genEntityGroupsStyle}"/>
+
+        <Grid Grid.Row="1" Margin="10,5,10,5">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
-                Key="Laboratorio:" cntTabOrder="1" 
-                RaiseValueChanged="LaboratoryID_RaiseValueChanged"
-                valBinding="true" cntIsRequired="true"
-                valWidth="200" lblWidth="60" cntMargin="0,0,0,0"
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <dro:ccCboProductTypes Grid.Column="1" x:Name="PTypeID" 
-                Key="Tipo:" valBinding="true" 
-                valWidth="200" lblWidth="50" cntMargin="0,0,0,0"
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccButton  Grid.Column="3" x:Name="btnSearch"  
+            <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
                 Width="70" Margin="20,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
-        <Grid Grid.Row="1" Margin="10,0,10,5">
+
+        <Grid Grid.Row="3" Margin="5,5,5,5">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1515" Height="500" 
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1560" Height="600" 
                 CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
+                HorizontalScrollBarVisibility="Auto" FrozenColumnCount="7"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding ProductName}" 
-                        Header="PRODUCTO" Width="225" IsReadOnly="True"
+                    <DataGridTextColumn Binding="{Binding ProdDesc}" 
+                        Header="PRODUCTO" Width="260" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding Detail}" 
-                        Header="PRESENTACION" Width="200" IsReadOnly="True"
+                    <DataGridTextColumn Binding="{Binding LaboratoryName}" 
+                        Header="LABORATORIO" Width="125" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding DrugName}" 
+                        Header="DROGA" Width="186" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <cc:dgTemplateColumn Header="T" Width="20" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding SaleType}" 
+                                    HorizontalAlignment="Center" Width="20"
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"
+                                    Background="LightGray"
+                                    Foreground="Black"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="UNID" Width="40" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -61,9 +93,11 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
-                                 Binding="{Binding SaleType}" 
-                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="E" IsReadOnly="True" 
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
+                    
+                    
                     <DataGridTextColumn Binding="{Binding UPriceDate, StringFormat=\{0:dd/MM/yy\}}" 
                         Header="VIGENCIA" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -80,7 +114,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DCTO" Width="50">
+                    <cc:dgTemplateColumn Header="DCTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Discount1, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -93,7 +127,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DCTO" Width="50">
+                    <cc:dgTemplateColumn Header="DCTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Discount2, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -106,7 +140,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DCTO" Width="50">
+                    <cc:dgTemplateColumn Header="DCTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Discount3, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -172,15 +206,16 @@
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>                    
                     <DataGridTextColumn Binding="{Binding LabNote}" 
-                        Header="OBSERVACIONES" Width="300" 
+                        Header="OBSERVACIONES" Width="230" 
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding Discontinued}" 
                        Header="DIS" Width="30" IsReadOnly="False"/>
                     <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
                         Header="FAL" Width="30" IsReadOnly="False"/>
-                    <DataGridTextColumn Binding="{Binding Flag, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="E" IsReadOnly="True"
-                        CellStyle="{StaticResource DataGridFlagStyle}"/>                    
+                    <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="CJE" Width="30" IsReadOnly="False"/>
+                    <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="COT" Width="30" IsReadOnly="False"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>
