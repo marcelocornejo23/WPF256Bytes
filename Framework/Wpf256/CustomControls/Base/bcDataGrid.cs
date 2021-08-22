@@ -423,6 +423,7 @@ namespace Wpf256.CustomControls
         public double OriginalRowHeight = 0;
         public double SFactor = 1;
         public bool NotReSizeRow = false;
+        public bool NotReSize = false;
 
         public ccDataGrid()
         {
@@ -454,31 +455,34 @@ namespace Wpf256.CustomControls
         #region SizeChanged
         private void OnSizeChanged(object sender, SizeChangedEventArgs e)
         {
-            try
+            if (!NotReSize)
             {
-                double PreviewSFactor = SFactor;
-                Control tmp = sender as Control;
-                if (OriginalWidth == 0 & e.PreviousSize.Width != 0)
+                try
                 {
-                    OriginalWidth = e.PreviousSize.Width;
-                    OriginalFont = tmp.FontSize;
+                    double PreviewSFactor = SFactor;
+                    Control tmp = sender as Control;
+                    if (OriginalWidth == 0 & e.PreviousSize.Width != 0)
+                    {
+                        OriginalWidth = e.PreviousSize.Width;
+                        OriginalFont = tmp.FontSize;
+                    }
+                    if (OriginalWidth != 0)
+                    {
+                        double sChange = e.NewSize.Width / OriginalWidth;
+                        double PreviousSize = tmp.FontSize;
+                        tmp.FontSize = OriginalFont * sChange;
+                        SFactor = tmp.FontSize / PreviousSize;
+                    }
+                    if (PreviewSFactor != SFactor)
+                    {
+                        ReSizeRow();
+                        ReSizeCol();
+                    }
                 }
-                if (OriginalWidth != 0)
+                catch (Exception oEx)
                 {
-                    double sChange = e.NewSize.Width / OriginalWidth;
-                    double PreviousSize = tmp.FontSize;
-                    tmp.FontSize = OriginalFont * sChange;
-                    SFactor = tmp.FontSize / PreviousSize;
+                    CustomControls.TaskDialog.ShowException("RESIZE ERROR BCDATAGRID", oEx);
                 }
-                if (PreviewSFactor != SFactor)
-                {
-                    ReSizeRow();
-                    ReSizeCol();
-                }
-            }
-            catch (Exception oEx)
-            {
-                CustomControls.TaskDialog.ShowException("RESIZE ERROR BCDATAGRID", oEx);
             }
         }
         public void ReSizeRow()

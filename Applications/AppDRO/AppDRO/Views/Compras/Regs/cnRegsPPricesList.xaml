@@ -67,7 +67,7 @@
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ProdDesc}" 
-                        Header="PRODUCTO" Width="260" IsReadOnly="True"
+                        Header="PRODUCTO" Width="270" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding LaboratoryName}" 
                         Header="LABORATORIO" Width="125" IsReadOnly="True"
@@ -98,9 +98,6 @@
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                     
                     
-                    <DataGridTextColumn Binding="{Binding UPriceDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="VIGENCIA" Width="55" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <cc:dgTemplateColumn Header="PREC LISTA/PUB" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -169,12 +166,12 @@
                     <cc:dgTemplateColumn Header="AJUST" Width="50">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding PerAdjust, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                <TextBlock Text="{Binding PerDis, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
-                                <cc:dgTextBoxDecimal Text="{Binding Path=PerAdjst, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
+                                <cc:dgTextBoxDecimal Text="{Binding Path=PerDis, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged, StringFormat={}{0:0.00;;#}}"
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
@@ -204,18 +201,83 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <DataGridTextColumn Binding="{Binding LabNote}" 
-                        Header="OBSERVACIONES" Width="230" 
-                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridCheckBoxColumn Binding="{Binding Discontinued}" 
+                    </cc:dgTemplateColumn>     
+                    
+                    <cc:dgTemplateColumn Header="STOMIN" Width="50">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding StockMin, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="5"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=StockMin, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="CRI" Width="30">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding StockPerCri, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="3"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=StockPerCri, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="STODIS" Width="50" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding StockDis, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgTemplateColumn>   
+                    
+                    <DataGridCheckBoxColumn Binding="{Binding Discontinued, UpdateSourceTrigger=PropertyChanged}" 
                        Header="DIS" Width="30" IsReadOnly="False"/>
                     <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
                         Header="FAL" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
+                    <DataGridCheckBoxColumn Binding="{Binding LabAllowChg, UpdateSourceTrigger=PropertyChanged}" 
                         Header="CJE" Width="30" IsReadOnly="False"/>
-                    <DataGridCheckBoxColumn Binding="{Binding TempLack, UpdateSourceTrigger=PropertyChanged}" 
-                        Header="COT" Width="30" IsReadOnly="False"/>                    
+                    <DataGridCheckBoxColumn Binding="{Binding LabQuoteReq, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="COT" Width="30" IsReadOnly="False"/>
+                    
+                    <DataGridTextColumn Binding="{Binding InfNote}" 
+                        Header="OBSERVACIONES" Width="250" 
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <cc:dgTemplateColumn Header="ACT" Width="30">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding InfDays, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="3"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=InfDays, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding InfUser}" 
+                        Header="USUARIO" Width="130" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding InfDate, StringFormat=\{0:dd/MM/yy\}}" 
+                        Header="FECHA" Width="55" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>

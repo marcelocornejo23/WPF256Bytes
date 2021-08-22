@@ -20,7 +20,7 @@
     <SolidColorBrush x:Key="ViewBarTitleBackgroundBrush" Color="#ABABAB"/>
     <SolidColorBrush x:Key="ViewBarTitleForegroundBrush" Color="Black"/>
     <Color x:Key="ViewBackgroudGradient1Color">#FFD8D8D8</Color>
-    <Color x:Key="ViewBackgroudGradient2Color">#FFD8D8D8</Color>
+    <Color x:Key="ViewBackgroudGradient2Color">LightGray</Color>
     <!--Entity-->
     <Color x:Key="EntityBackgroudGradient1Color">#FFDFDFDE</Color>
     <Color x:Key="EntityBackgroudGradient2Color">#FF727164</Color>

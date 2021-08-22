@@ -18,7 +18,10 @@ namespace AppDRO
 {
     public partial class cnRegsSPricesList : Wpf256.cnRegs
     {
+        private int ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
+        private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
         private bool SelPListID1 = false;
+        private double dtgParentWidth = 0;
         EdlDRO.Ventas.cmRegPricesList objReg;
         public cnRegsSPricesList()
         {
@@ -31,12 +34,14 @@ namespace AppDRO
             InitializeComponent();
             objReg = (EdlDRO.Ventas.cmRegPricesList)_oEntContext;
             dtgParent.ItemsSource = objReg.Products;
+            dtgParent.NotReSize = true;
         }
 
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParentWidth = dtgParent.Width;
             Init();
         }
         #endregion
@@ -81,7 +86,7 @@ namespace AppDRO
         {
             try
             {
-                if(!SelPListID1) objReg.PListID1 = 0;
+                if (!SelPListID1) objReg.PListID1 = 0;
                 SelPListID1 = false;
                 objReg.PListID2 = 0;
                 objReg.PListID3 = 0;
@@ -154,10 +159,7 @@ namespace AppDRO
             else
             {
                 pgbBegin(10);
-                foreach (Edl256.edScreenResolution item in Wpf256.bcApplication.ScreenResolutions)
-                {
 
-                }
 
                 pgbUpdate(5);
                 BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
@@ -209,9 +211,16 @@ namespace AppDRO
         #region SetColumns
         private void SetColums()
         {
-            int Col = 5;
+            double Col1Width = 270;
+            double Col2Width = 125;
+            double Col3Width = 186;
+            dtgParent.Columns[1].Width = Col1Width;
+            dtgParent.Columns[2].Width = Col2Width;
+            dtgParent.Columns[3].Width = Col3Width;
+            int Col = 6;
             dtgParent.Columns[Col + 1].Visibility = objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
-            Col = 12;
+            dtgParent.Columns[Col + 8].Visibility = objReg.PListID1 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            Col = 14;
             dtgParent.Columns[Col + 1].Visibility = objReg.PListID2 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 2].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 3].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -219,7 +228,8 @@ namespace AppDRO
             dtgParent.Columns[Col + 5].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 6].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 7].Visibility = objReg.PListID2 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            Col += 7;
+            dtgParent.Columns[Col + 8].Visibility = objReg.PListID2 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            Col += 8;
             dtgParent.Columns[Col + 1].Visibility = objReg.PListID3 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 2].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 3].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -227,7 +237,8 @@ namespace AppDRO
             dtgParent.Columns[Col + 5].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 6].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 7].Visibility = objReg.PListID3 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            Col += 7;
+            dtgParent.Columns[Col + 8].Visibility = objReg.PListID3 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            Col += 8;
             dtgParent.Columns[Col + 1].Visibility = objReg.PListID4 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 2].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 3].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -235,7 +246,8 @@ namespace AppDRO
             dtgParent.Columns[Col + 5].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 6].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 7].Visibility = objReg.PListID4 != 0 ? Visibility.Visible : Visibility.Collapsed;
-            Col += 7;
+            dtgParent.Columns[Col + 8].Visibility = objReg.PListID4 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+            Col += 8;
             dtgParent.Columns[Col + 1].Visibility = objReg.PListID5 != 0 & !objReg.ValidPList & objReg.SetUtiCost ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 2].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 3].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -243,6 +255,53 @@ namespace AppDRO
             dtgParent.Columns[Col + 5].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 6].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 7].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
+            dtgParent.Columns[Col + 8].Visibility = objReg.PListID5 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
+
+            int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
+            double ActWidth = dtgParentWidth;
+            double AdjWidth = 40;
+            double MaxWidth = 36;
+            double DtgWidth = dtgParent.Width;
+            for (int i = 0; i < dtgParent.Columns.Count; i++)
+            {
+                if (dtgParent.Columns[i].Visibility == Visibility.Visible)
+                    MaxWidth += dtgParent.Columns[i].ActualWidth;
+            }
+            if (ScreenWidth != Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth & MaxWidth < ScreenWidth)
+            {
+                DtgWidth = ActWidth;
+                Wpf256.bcApplication.ScreenResolutionIndex = ScreenIndex;
+            }
+            else
+            {
+                if (MaxWidth > ScreenWidth)
+                {
+                    int index = 0;
+                    for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
+                    {
+                        if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
+                        {
+                            index = i;
+                        }
+                    }
+                    Wpf256.bcApplication.ScreenResolutionIndex = index;
+                    double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
+                    DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
+                }
+            }
+            if (dtgParent.Width > MaxWidth)
+            {
+                double ColAdjWidth = Math.Round((dtgParent.Width - MaxWidth) / 3, 0);
+                dtgParent.Columns[1].Width = Col1Width + ColAdjWidth;
+                dtgParent.Columns[2].Width = Col2Width + ColAdjWidth;
+                dtgParent.Columns[3].Width = Col3Width + dtgParentWidth - MaxWidth - ColAdjWidth - ColAdjWidth;
+            }
+            if (ActScrIndex != Wpf256.bcApplication.ScreenResolutionIndex)
+            {
+                Wpf256.bcMainWindow Win = Window.GetWindow(this) as Wpf256.bcMainWindow;
+                Wpf256.ScreenHelper.SetWindowResolution(Win);
+            }
+            dtgParent.Width = DtgWidth;
         }
         #endregion
 
