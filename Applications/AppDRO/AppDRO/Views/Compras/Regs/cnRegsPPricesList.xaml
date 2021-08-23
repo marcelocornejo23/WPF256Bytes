@@ -41,14 +41,34 @@
             cntMargin="1200,5,0,0" 
             Style="{DynamicResource genEntityGroupsStyle}"/>
 
-        <Grid Grid.Row="1" Margin="10,5,10,5">
+        <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="InfNote" 
+                Key="Observaciones:" valBinding="True"
+                lblWidth="70" cntMargin="75,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="StockCri" 
+                Key="Stock Critico:" valBinding="True"
+                lblWidth="70" cntMargin="205,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="TempLack" 
+                Key="Falta Temporal:" valBinding="True"
+                lblWidth="80" cntMargin="370,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="LabAllowChg" 
+                Key="Permite Canje:" valBinding="True"
+                lblWidth="70" cntMargin="505,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="LabQuoteReq" 
+                Key="Solicitar Cotizacion:" valBinding="True"
+                lblWidth="110" cntMargin="765,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="20,-3,0,0"
+                Width="70" Margin="235,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
@@ -137,7 +157,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DCTO" Width="40">
+                    <!--<cc:dgTemplateColumn Header="DCTO" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Discount3, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -149,7 +169,7 @@
                                     Style="{DynamicResource dgTemplateTextBoxNumericStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
+                    </cc:dgTemplateColumn>-->                    
                     <cc:dgTemplateColumn Header="COSTO COMPRA" Width="80" IsReadOnly="True">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
