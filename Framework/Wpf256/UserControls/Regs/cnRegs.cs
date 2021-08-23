@@ -203,6 +203,27 @@ namespace Wpf256
                 pgb.End();
             });
         }
+
+        public double pgbGetWidth()
+        {
+            double RetVal = 0;
+            bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                pgb = (CustomControls.ccProgressBar)chw.FindName("pgbProcess");
+                if (pgb != null) RetVal = pgb.Width;
+            }
+            return RetVal;
+        }
+        public void pgbSetWidth(double Width)
+        {
+            bcChildWindow chw = ControlsHelper.FindParentChildWindow(this);
+            if (chw != null)
+            {
+                pgb = (CustomControls.ccProgressBar)chw.FindName("pgbProcess");
+                if (pgb != null) pgb.Width = Width;
+            }
+        }
         #endregion
 
         #region ValidBeginProcess
@@ -335,7 +356,7 @@ namespace Wpf256
                                         else
                                         {
                                             dsDat.Tables[0].ImportRow(dsDat.Tables[0].Rows[t]);
-                                            dsDat.Tables[0].Rows[dsDat.Tables[0].Rows.Count-1]["ComprobanteCopia"] = i;
+                                            dsDat.Tables[0].Rows[dsDat.Tables[0].Rows.Count - 1]["ComprobanteCopia"] = i;
                                         }
                                         break;
                                     }

@@ -22,6 +22,10 @@ namespace AppDRO
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
         private bool SelPListID1 = false;
         private double dtgParentWidth = 0;
+        private double pgbWidth = 0;
+        private double Col1Width = 270;
+        private double Col2Width = 125;
+        private double Col3Width = 186;
         EdlDRO.Ventas.cmRegPricesList objReg;
         public cnRegsSPricesList()
         {
@@ -42,6 +46,7 @@ namespace AppDRO
         {
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
+            pgbWidth = pgbGetWidth();
             Init();
         }
         #endregion
@@ -211,9 +216,9 @@ namespace AppDRO
         #region SetColumns
         private void SetColums()
         {
-            double Col1Width = 270;
-            double Col2Width = 125;
-            double Col3Width = 186;
+            Col1Width = 270;
+            Col2Width = 125;
+            Col3Width = 186;
             dtgParent.Columns[1].Width = Col1Width;
             dtgParent.Columns[2].Width = Col2Width;
             dtgParent.Columns[3].Width = Col3Width;
@@ -257,6 +262,13 @@ namespace AppDRO
             dtgParent.Columns[Col + 7].Visibility = objReg.PListID5 != 0 ? Visibility.Visible : Visibility.Collapsed;
             dtgParent.Columns[Col + 8].Visibility = objReg.PListID5 != 0 & objReg.SetPreUnit ? Visibility.Visible : Visibility.Collapsed;
 
+            SetResolution();
+        }
+        #endregion
+
+        #region Resolucion
+        private void SetResolution()
+        {
             int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
             double ActWidth = dtgParentWidth;
             double AdjWidth = 40;
@@ -288,6 +300,15 @@ namespace AppDRO
                     double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
                     DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
                 }
+                else
+                {
+                    if (MaxWidth > DtgWidth) DtgWidth = MaxWidth;
+                    else
+                    {
+                        if (MaxWidth <= DtgWidth)
+                            DtgWidth = MaxWidth > dtgParentWidth ? MaxWidth : dtgParentWidth;
+                    }
+                }
             }
             if (dtgParent.Width > MaxWidth)
             {
@@ -302,6 +323,8 @@ namespace AppDRO
                 Wpf256.ScreenHelper.SetWindowResolution(Win);
             }
             dtgParent.Width = DtgWidth;
+            double pgbwidth = DtgWidth <= dtgParentWidth ? pgbWidth : pgbWidth + DtgWidth - dtgParentWidth;
+            pgbSetWidth(pgbwidth);
         }
         #endregion
 
