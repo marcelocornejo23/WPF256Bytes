@@ -20,6 +20,7 @@ namespace AppDRO
     {
         private int ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
+        private bool ChgResolution = false;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
         private double Col1Width = 270;
@@ -42,10 +43,12 @@ namespace AppDRO
         #region OnLoaded
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
+            ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
             dtgParent._Action = Wpf256.Forms.Action.Insert;
             dtgParentWidth = dtgParent.Width;
             pgbWidth = pgbGetWidth();
-            //SetResolution();
+            SetResolution();
             Init();
         }
         #endregion
@@ -117,7 +120,7 @@ namespace AppDRO
             int ActScrIndex = Wpf256.bcApplication.ScreenResolutionIndex;
             double ActWidth = dtgParentWidth;
             double AdjWidth = 40;
-            double MaxWidth = 44;
+            double MaxWidth = 36;
             double DtgWidth = dtgParent.Width;
             for (int i = 0; i < dtgParent.Columns.Count; i++)
             {
@@ -129,17 +132,20 @@ namespace AppDRO
                 DtgWidth = ActWidth;
                 Wpf256.bcApplication.ScreenResolutionIndex = ScreenIndex;
             }
-            if (MaxWidth > ScreenWidth)
+            if (MaxWidth > ScreenWidth - AdjWidth)
             {
-                int index = 0;
-                for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
+                if (ChgResolution)
                 {
-                    if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
+                    int index = 0;
+                    for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
                     {
-                        index = i;
+                        if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
+                        {
+                            index = i;
+                        }
                     }
+                    Wpf256.bcApplication.ScreenResolutionIndex = index;
                 }
-                Wpf256.bcApplication.ScreenResolutionIndex = index;
                 double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
                 DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
             }

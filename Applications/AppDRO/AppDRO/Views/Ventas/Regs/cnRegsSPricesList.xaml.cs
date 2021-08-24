@@ -20,6 +20,7 @@ namespace AppDRO
     {
         private int ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
         private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
+        private bool ChgResolution = false;
         private bool SelPListID1 = false;
         private double dtgParentWidth = 0;
         private double pgbWidth = 0;
@@ -56,6 +57,8 @@ namespace AppDRO
         {
             try
             {
+                ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
+                ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -288,15 +291,18 @@ namespace AppDRO
             {
                 if (MaxWidth > ScreenWidth)
                 {
-                    int index = 0;
-                    for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
+                    if (ChgResolution)
                     {
-                        if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
+                        int index = 0;
+                        for (int i = 0; i < Wpf256.bcApplication.ScreenResolutions.Count; i++)
                         {
-                            index = i;
+                            if (Wpf256.bcApplication.ScreenResolutions[i].WinWidth >= MaxWidth + AdjWidth)
+                            {
+                                index = i;
+                            }
                         }
+                        Wpf256.bcApplication.ScreenResolutionIndex = index;
                     }
-                    Wpf256.bcApplication.ScreenResolutionIndex = index;
                     double ScrWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth - AdjWidth;
                     DtgWidth = MaxWidth < ScrWidth ? MaxWidth : ScrWidth;
                 }
