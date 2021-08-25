@@ -239,11 +239,11 @@ namespace EdlDRO
         private decimal _tasaiva;
         private decimal _tasaimpint;
         private int _expminmonth;
-        private int _stockpercri;
+        private int _stockcri;
         private int _produpddays;
         private int _stockmin;
-        private bool? _laballowchg;
-        private bool? _labquotereq;
+        private bool? _allowchg;
+        private bool? _quotereq;
         private string _infnote;
         private string _infuser;
         private DateTime _infdate;
@@ -756,30 +756,30 @@ namespace EdlDRO
             get { return _expminmonth; }
             set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
         }
-        public int StockPerCri
+        public int StockCri
         {
-            get { return _stockpercri; }
-            set { _stockpercri = value; RaisePropertyChanged("StockPerCri"); }
+            get { return _stockcri; }
+            set { _stockcri = value; RaisePropertyChanged("StockCri"); }
         }
-        public int ProdUpdDays
+        public int InfDays
         {
             get { return _produpddays; }
-            set { _produpddays = value; RaisePropertyChanged("ProdUpdDays"); }
+            set { _produpddays = value; RaisePropertyChanged("InfDays"); }
         }
         public int StockMin
         {
             get { return _stockmin; }
             set { _stockmin = value; RaisePropertyChanged("StockMin"); }
         }
-        public bool? LabAllowChg
+        public bool? AllowChg
         {
-            get { return _laballowchg; }
-            set { _laballowchg = value; RaisePropertyChanged("LabAllowChg"); }
+            get { return _allowchg; }
+            set { _allowchg = value; RaisePropertyChanged("AllowChg"); }
         }
-        public bool? LabQuoteReq
+        public bool? QuoteReq
         {
-            get { return _labquotereq; }
-            set { _labquotereq = value; RaisePropertyChanged("LabQuoteReq"); }
+            get { return _quotereq; }
+            set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
         }
         [Edl256.Help(HelpText = "NotDuplicate")]
         public string InfNote

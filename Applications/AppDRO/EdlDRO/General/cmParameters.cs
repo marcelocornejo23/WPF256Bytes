@@ -10,8 +10,8 @@ namespace EdlDRO
     public class enParameters : Edl256.enDocParams
     {
        public DateTime SntDateIni { get; set; }
-       public int StockPerCri { get; set; }
-       public int ProdUpdDays { get; set; }
+       public int StockCri { get; set; }
+       public int InfDays { get; set; }
     }
     #endregion
 }

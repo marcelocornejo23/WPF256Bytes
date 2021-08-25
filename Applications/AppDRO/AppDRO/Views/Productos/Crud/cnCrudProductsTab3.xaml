@@ -235,7 +235,7 @@
             <cc:ccLblTextBox Grid.Row="14" x:Name="ExpMinMonth" 
                 valBinding="true" cntIsRequired="true"  
                 Style="{DynamicResource proExpMinMonthStyle}"/>
-            <cc:ccLblTextBox Grid.Row="14" x:Name="ProdUpdDays" 
+            <cc:ccLblTextBox Grid.Row="14" x:Name="InfDays" 
                 Key="Actualizacion (dias):"
                 valWidth="30" txtMaxLength="3" 
                 cntMargin="170,0,10,0" 
@@ -246,7 +246,7 @@
                 Key="Stock Minimo:" lblWidth="100"
                 valBinding="true"
                 Style="{DynamicResource proUnitsStyle}"/>
-            <cc:ccLblTextBox Grid.Row="15" x:Name="StockPerCri" 
+            <cc:ccLblTextBox Grid.Row="15" x:Name="StockCri" 
                 Key="% Stock Critico:" cntMargin="170,0,10,0"
                 valWidth="30" txtMaxLength="3"
                 txtStringFormatEnabled="###" 
@@ -332,11 +332,11 @@
                 Key="Falta Temporal:" valBinding="True" 
                 lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="10" x:Name="LabAllowChg" 
+            <cc:ccLblCheckBox Grid.Row="10" x:Name="AllowChg" 
                 Key="Permite Canje:" valBinding="True" 
                 lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="11" x:Name="LabQuoteReq" 
+            <cc:ccLblCheckBox Grid.Row="11" x:Name="QuoteReq" 
                 Key="Cotizacion:" valBinding="True"  
                 lblWidth="80"
                 Style="{DynamicResource wpfActiveStyle}"/>

@@ -15,6 +15,12 @@ namespace EdlDRO.Compras
         private int _ptypeid;
         private int _htypeid;
         private int _groupid;
+        private bool _infnote;
+        private bool _infdays;
+        private bool _stockcri;
+        private bool _templack;
+        private bool _allowchg;
+        private bool _quotereq;
         #endregion
 
         #region Properties
@@ -43,6 +49,36 @@ namespace EdlDRO.Compras
             get { return _groupid; }
             set { _groupid = value; RaisePropertyChanged("GroupID"); }
         }
+        public bool InfNote
+        {
+            get { return _infnote; }
+            set { _infnote = value; RaisePropertyChanged("InfNote"); }
+        }
+        public bool InfDays
+        {
+            get { return _infdays; }
+            set { _infdays = value; RaisePropertyChanged("InfDays"); }
+        }
+        public bool StockCri
+        {
+            get { return _stockcri; }
+            set { _stockcri = value; RaisePropertyChanged("StockCri"); }
+        }
+        public bool TempLack
+        {
+            get { return _templack; }
+            set { _templack = value; RaisePropertyChanged("TempLack"); }
+        }
+        public bool AllowChg
+        {
+            get { return _allowchg; }
+            set { _allowchg = value; RaisePropertyChanged("AllowChg"); }
+        }
+        public bool QuoteReq
+        {
+            get { return _quotereq; }
+            set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
+        }
         #endregion
     }
     #endregion
@@ -54,16 +90,25 @@ namespace EdlDRO.Compras
         private string _ptypename;
         private DateTime _upricedate;
         private decimal _uprice;
+
+        private decimal _pricepur;
         private decimal _discount1;
         private decimal _discount2;
         private decimal _discount3;
-        private decimal _pricepur;
-        private decimal _peradjust;
-        private decimal _costbas;
-        private decimal _costuni;
-        private string _labnote;
+
+        private decimal _lastcost;
+        private decimal _padjcost;
+        private int _stockmin;
+        private int _stockcri;
+        private int _stockdis;
         private bool _discontinued;
         private bool _templack;
+        private bool _allowchg;
+        private bool _quotereq;
+        private string _infnote;
+        private int _infdays;
+        private string _infuser;
+        private DateTime _infdate;
         #endregion
 
         #region Properties
@@ -106,25 +151,46 @@ namespace EdlDRO.Compras
             get { return _discount3; }
             set { _discount3 = value; RaisePropertyChanged("Discount3"); }
         }
-        public decimal CostBas
+        public decimal LastCost
         {
-            get { return _costbas; }
-            set { _costbas = value; RaisePropertyChanged("CostBas"); }
+            get { return _lastcost; }
+            set { _lastcost = value; RaisePropertyChanged("LastCost"); }
         }
-        public decimal CostUni
+        public decimal PAdjCost
         {
-            get { return _costuni; }
-            set { _costuni = value; RaisePropertyChanged("CostUni"); }
+            get { return _padjcost; }
+            set { _padjcost = value; RaisePropertyChanged("PAdjCost"); }
         }
-        public decimal PerAdjust
+
+        public decimal CostBase
         {
-            get { return _peradjust; }
-            set { _peradjust = value; RaisePropertyChanged("PerAdjust"); }
+            get 
+            {
+                return LastCost + Math.Round(LastCost * PAdjCost / 100, 2);
+            }
         }
-        public string LabNote
+        public decimal CostUnit
         {
-            get { return _labnote; }
-            set { _labnote = value; RaisePropertyChanged("LabNote"); }
+            get
+            {
+                return Math.Round((LastCost + Math.Round(LastCost * PAdjCost / 100, 2)) / Units, 2);
+            }
+        }
+
+        public int StockMin
+        {
+            get { return _stockmin; }
+            set { _stockmin = value; RaisePropertyChanged("StockMin"); }
+        }
+        public int StockCri
+        {
+            get { return _stockcri; }
+            set { _stockcri = value; RaisePropertyChanged("StockCri"); }
+        }
+        public int StockDis
+        {
+            get { return _stockdis; }
+            set { _stockdis = value; RaisePropertyChanged("StockDis"); }
         }
         public bool Discountinued
         {
@@ -136,7 +202,36 @@ namespace EdlDRO.Compras
             get { return _templack; }
             set { _templack = value; RaisePropertyChanged("TempLack"); }
         }
-
+        public bool AllowChg
+        {
+            get { return _allowchg; }
+            set { _allowchg = value; RaisePropertyChanged("AllowChg"); }
+        }
+        public bool QuoteReq
+        {
+            get { return _quotereq; }
+            set { _quotereq = value; RaisePropertyChanged("QuoteReq"); }
+        }
+        public string InfNote
+        {
+            get { return _infnote; }
+            set { _infnote = value; RaisePropertyChanged("InfNote"); }
+        }
+        public int InfDays
+        {
+            get { return _infdays; }
+            set { _infdays = value; RaisePropertyChanged("InfDays"); }
+        }
+        public string InfUser
+        {
+            get { return _infuser; }
+            set { _infuser = value; RaisePropertyChanged("InfUser"); }
+        }
+        public DateTime InfDate
+        {
+            get { return _infdate; }
+            set { _infdate = value; RaisePropertyChanged("InfDate"); }
+        }
         public string Flag
         {
             get

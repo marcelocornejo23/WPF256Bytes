@@ -34,7 +34,7 @@ As
 			then isnull(i.name,'') else i.singular end,
 		a.UTypeID,UTypeName=isnull(j.Name,''),
 		a.UPrice,a.LastCost,a.AverageCost,
-		a.LabAllowChg,a.LabQuoteReq,a.InfNote
+		a.AllowChg,a.QuoteReq,a.InfNote
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

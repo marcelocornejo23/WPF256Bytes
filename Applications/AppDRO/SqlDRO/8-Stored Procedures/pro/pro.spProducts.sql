@@ -88,8 +88,8 @@ Begin
 			AverageCost,EspecialCost,EspecialCostDate,Discontinued,TempLack,Labelled,Serialized,
 			Imported,SizeHeight,SizeLength,SizeWeight,SizeWidth,PTypeID,
 			laboratoryname,drugname,dosagename,dosageunit,munitname,priceunit,
-			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockPerCri,ProdUpdDays,
-			StockMin,LabAllowChg,LabQuoteReq,InPriceList,Discount1,Discount2,
+			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,InfDays,
+			StockMin,AllowChg,QuoteReq,InPriceList,Discount1,Discount2,
 			InfNote,InfUser,InfDate,ProdCliID,ProdFoxID,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -134,9 +134,9 @@ Begin
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
-					StockPerCri,ProdUpdDays,StockMin,
+					StockCri,InfDays,StockMin,
 					InPriceList,Discount1,Discount2,
-					LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,
+					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,CreUser)
 				Select Name,Detail,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
@@ -149,9 +149,9 @@ Begin
 					TempLack,Labelled,Serialized,Imported,PTypeID,
 					SizeHeight,SizeLength,SizeWeight,SizeWidth,HTypeID,
 					PriceUnit,TasaIva,TasaImpInt,ExpMinMonth,
-					StockPerCri,ProdUpdDays,StockMin,
+					StockCri,InfDays,StockMin,
 					InPriceList,Discount1,Discount2,
-					LabAllowChg,LabQuoteReq,InfNote,InfUser,InfDate,
+					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),Active bit,
@@ -171,8 +171,8 @@ Begin
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
-						StockPerCri int,ProdUpdDays int,StockMin int,
-						LabAllowChg bit,LabQuoteReq bit,InfNote varchar(250),
+						StockCri int,InfDays int,StockMin int,
+						AllowChg bit,QuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
@@ -230,9 +230,9 @@ Begin
 					PriceUnit=x.PriceUnit,ExpMinMonth=x.ExpMinMonth,
 					TasaIva=x.TasaIva,TasaImpInt=x.TasaImpInt,InPriceList=x.InPriceList,
 					Discount1=x.Discount1,Discount2=x.Discount2,
-					StockPerCri=x.StockPerCri,ProdUpdDays=x.ProdUpdDays,
-					StockMin=x.StockMin,LabAllowChg=x.LabAllowChg,
-					LabQuoteReq=x.LabQuoteReq,InfNote=x.InfNote,
+					StockCri=x.StockCri,InfDays=x.InfDays,
+					StockMin=x.StockMin,AllowChg=x.AllowChg,
+					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
 					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
 					UpdUser=@UserLog,UpdDate=GETDATE()
@@ -254,8 +254,8 @@ Begin
 						SizeHeight int,	SizeLength int,SizeWeight int,SizeWidth int,
 						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
-						StockPerCri int,ProdUpdDays int,StockMin int,
-						LabAllowChg bit,LabQuoteReq bit,InfNote varchar(250),
+						StockCri int,InfDays int,StockMin int,
+						AllowChg bit,QuoteReq bit,InfNote varchar(250),
 						InfUser varchar(20),InfDate datetime) x
 				Where a.ProductID=x.ProductID	
 			Set @Flag=@@Rowcount

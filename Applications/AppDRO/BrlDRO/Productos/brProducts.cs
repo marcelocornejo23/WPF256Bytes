@@ -173,11 +173,11 @@ namespace BrlDRO
                     oEntity.SizeWeight = Bdl256.fnHelper.ConvertToInt32(dr["SizeWeight"]);
                     oEntity.SizeWidth = Bdl256.fnHelper.ConvertToInt32(dr["SizeWidth"]);
                     oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
-                    oEntity.StockPerCri = Bdl256.fnHelper.ConvertToInt32(dr["StockPerCri"]);
-                    oEntity.ProdUpdDays = Bdl256.fnHelper.ConvertToInt32(dr["ProdUpdDays"]);
+                    oEntity.StockCri = Bdl256.fnHelper.ConvertToInt32(dr["StockCri"]);
+                    oEntity.InfDays = Bdl256.fnHelper.ConvertToInt32(dr["InfDays"]);
                     oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);
-                    oEntity.LabAllowChg = Bdl256.fnHelper.ConvertToBool(dr["LabAllowChg"]);
-                    oEntity.LabQuoteReq = Bdl256.fnHelper.ConvertToBool(dr["LabQuoteReq"]);
+                    oEntity.AllowChg = Bdl256.fnHelper.ConvertToBool(dr["AllowChg"]);
+                    oEntity.QuoteReq = Bdl256.fnHelper.ConvertToBool(dr["QuoteReq"]);
                     oEntity.InfNote = dr["InfNote"].ToString().Trim();
                     oEntity.InfUser = dr["InfUser"].ToString().Trim();
                     oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);

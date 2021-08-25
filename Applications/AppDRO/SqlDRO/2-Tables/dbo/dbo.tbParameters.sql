@@ -63,10 +63,10 @@ Update dbo.Parameters
 GO
 
 Alter Table [dbo].[Parameters]
-	Add [StockPerCri] [int] NOT NULL DEFAULT(0)
+	Add [StockCri] [int] NOT NULL DEFAULT(0)
 Alter Table [dbo].[Parameters]
-	Add [ProdUpdDays] [int] NOT NULL DEFAULT(0)
+	Add [InfDays] [int] NOT NULL DEFAULT(0)
 GO
 
-Update dbo.Parameters Set StockPerCri=10,ProUpdDays=30
+Update dbo.Parameters Set StockCri=10,ProUpdDays=30
 GO
