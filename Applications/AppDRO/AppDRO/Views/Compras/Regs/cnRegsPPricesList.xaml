@@ -283,9 +283,13 @@
                     <DataGridTextColumn Binding="{Binding InfUser}" 
                         Header="USUARIO" Width="130" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <DataGridTextColumn Binding="{Binding InfDate, StringFormat=\{0:dd/MM/yy\}}" 
-                        Header="FECHA" Width="55" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockInfDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
         </Grid>

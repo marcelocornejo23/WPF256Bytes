@@ -67,6 +67,8 @@ namespace AppDRO
         #region GetParameters
         public override void GetParameters()
         {
+            BrlDRO.brParameters oBiz = new BrlDRO.brParameters();
+            _oParameters = (EdlDRO.enParameters)oBiz.GetParameters("PL");
             btnSearch.IsEnabled = FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
             if (FormAction == Wpf256.Forms.Action.Insert)
             {

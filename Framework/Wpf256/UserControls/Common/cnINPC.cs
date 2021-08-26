@@ -600,7 +600,7 @@ namespace Wpf256
                         Edl256.InpcHelper.CopyObject(_oEntContext, obj);
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         _oEntCollection.Add(obj);
-                        if (_IsCnDocs && oPar.PrintAfterInsert)
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterInsert)
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)
@@ -613,7 +613,7 @@ namespace Wpf256
                         // actualiza la coleccion de items buscados para que mantenga los datos actualizados
                         Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                         AfterUpdItem();
-                        if (_IsCnDocs && oPar.PrintAfterUpdate)
+                        if (oPar != null && _IsCnDocs && oPar.PrintAfterUpdate)
                         {
                             ItemPrint(oPar.PrintPreview);
                             if (_IsPrintOtherDocs & !oPar.PrintPreview & _IsExistPrintOtherDocs)

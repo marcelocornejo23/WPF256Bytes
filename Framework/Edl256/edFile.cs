@@ -38,7 +38,7 @@ namespace Edl256
         private int _menuid;
         private int _filetypeid;
         private string _filetypename;
-        private bool _deleteaftersave;
+        private bool _deleteaftersave = true;
         public int MenuID
         {
             get { return _menuid; }
@@ -57,7 +57,7 @@ namespace Edl256
         public bool DeleteAfterSave
         {
             get { return _deleteaftersave; }
-            set { _deleteaftersave = value; RaisePropertyChanged("NotDeleteAfterSave"); }
+            set { _deleteaftersave = value; RaisePropertyChanged("DeleteAfterSave"); }
         }
     }
     #endregion
@@ -78,7 +78,7 @@ namespace Edl256
         private byte[] _databinary;
         private string _creuser;
         private DateTime _credate;
-        private bool _deleteaftersave;
+        private bool _deleteaftersave = true;
         private bool _flagdelete;
 
         #region Properties
@@ -145,7 +145,7 @@ namespace Edl256
         public bool DeleteAfterSave
         {
             get { return _deleteaftersave; }
-            set { _deleteaftersave = value; RaisePropertyChanged("NotDeleteAfterSave"); }
+            set { _deleteaftersave = value; RaisePropertyChanged("DeleteAfterSave"); }
         }
         public bool FlagDelete
         {
