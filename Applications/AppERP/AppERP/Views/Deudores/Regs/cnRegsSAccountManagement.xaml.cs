@@ -132,45 +132,6 @@ namespace AppERP
         }
         #endregion
 
-        #region dtgParent_MouseClick
-        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            EdlERP.Deudores.cmAccountManagement obj = (EdlERP.Deudores.cmAccountManagement)_oEntContext;
-            DependencyObject dep = (DependencyObject)e.OriginalSource;
-            while ((dep != null) & !(dep is DataGridColumnHeader) & !(dep is DataGridRow))
-            {
-                dep = VisualTreeHelper.GetParent(dep);
-            }
-            if (dep == null)
-                return;
-            if (dep is DataGridColumnHeader)
-            {
-                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
-                if (columnHeader.DisplayIndex == dtgParent.Columns.Count - 2)
-                {
-                    obj.Docs.ToList().ForEach(i => i.Selected = !i.Selected);
-                }
-            }
-            else
-            {
-                if (dep != null && dep is DataGridRow)
-                {
-                    DataGridRow row = dep as DataGridRow;
-                    if (row.DetailsVisibility == Visibility.Collapsed)
-                    {
-                        row.Height = 200;
-                        row.DetailsVisibility = Visibility.Visible;
-                    }
-                    else
-                    {
-                        row.Height = 20;
-                        row.DetailsVisibility = Visibility.Collapsed;
-                    }
-                }
-            }
-        }
-        #endregion
-
         #region dtgParent_RowDetailsVisibilityChanged
         private void dtgParent_RowDetailsVisibilityChanged(object sender, DataGridRowDetailsEventArgs e)
         {

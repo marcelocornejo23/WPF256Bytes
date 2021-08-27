@@ -26,7 +26,7 @@ namespace EdlERP.Deudores
     #endregion
 
     #region cmAccountManagementDoc
-    public class cmAccountManagementDoc : EdlERP.Deudores.cmAccount
+    public class cmAccountManagementDoc : EdlERP.Deudores.dgAccount
     {
         public List<dgAccountManagementHis> History = new List<dgAccountManagementHis>();
 

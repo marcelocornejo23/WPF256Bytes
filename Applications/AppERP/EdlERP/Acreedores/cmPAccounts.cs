@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace EdlERP.Acreedores
 {
-    #region cmAccount
-    public class cmAccount : Edl256.cmBaseINPC
+    #region dgAccount
+    public class dgAccount : Edl256.dgRow
     {
         private int _docid;
         private string _doc;

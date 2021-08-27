@@ -191,7 +191,7 @@
                 Key="Discontinuado:" lblWidth="80"
                 valBinding="True"
                 cntMargin="205,0,10,0" 
-                Style="{DynamicResource wpfActiveStyle}"/>            
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccLblTextBox Grid.Row="6" x:Name="PPrice" 
                 Key="Precio Publico:" lblWidth="80"
                 cntTabOrder="2" 
@@ -303,15 +303,15 @@
         <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
                 Key="Serializado:" valBinding="True"
                 lblWidth="80"
-                Style="{DynamicResource wpfActiveStyle}"/>
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Row="3" x:Name="Labelled" 
                 Key="Etiquetado:" valBinding="True"
                 lblWidth="80"
-                Style="{DynamicResource wpfActiveStyle}"/>
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Row="4" x:Name="Imported" 
                 Key="Importado:" valBinding="True"
                 lblWidth="80"
-                Style="{DynamicResource wpfActiveStyle}"/>
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblTextBox Grid.Row="5" x:Name="SizeWeight" 
                 Key="Peso:" valBinding="true"
                 cntMargin="25,0,0,0"
@@ -331,19 +331,19 @@
             <cc:ccLblCheckBox Grid.Row="9" x:Name="TempLack" 
                 Key="Falta Temporal:" valBinding="True" 
                 lblWidth="80"
-                Style="{DynamicResource wpfActiveStyle}"/>
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Row="10" x:Name="AllowChg" 
                 Key="Permite Canje:" valBinding="True" 
                 lblWidth="80"
-                Style="{DynamicResource wpfActiveStyle}"/>
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Row="11" x:Name="QuoteReq" 
                 Key="Cotizacion:" valBinding="True"  
                 lblWidth="80"
-                Style="{DynamicResource wpfActiveStyle}"/>
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Row="12" x:Name="InPriceList" 
                 Key="Lista de Precio:" valBinding="True"
                 lblWidth="80"
-                Style="{DynamicResource wpfActiveStyle}"/>
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblTextBox Grid.Row="13" x:Name="Discount1" 
                 Key="1º Descto:" lblWidth="50"
                 valBinding="True" valWidth="45"
