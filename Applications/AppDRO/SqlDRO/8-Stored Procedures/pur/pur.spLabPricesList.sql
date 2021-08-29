@@ -217,6 +217,53 @@ Begin
 End
 GO
 
+Create or Alter Function [pur].[ufnGetDocsLabPricesListPNote]
+(
+	@LaboratoryID int,@LListID int
+)
+Returns Table
+As
+Return
+(
+	Select z.LaboratoryID,z.LListID,
+		z.AlfaBetaID,z.LabCode,z.DisCode,z.BarCode,z.Troquel,z.Gtin,z.LabProduct,z.LabDetail,z.Note
+	From (Select b.LaboratoryID,b.LListID,
+		a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,a.LabProduct,a.LabDetail,a.Note,
+		row_number() over (partition by a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,a.LabProduct,a.LabDetail
+			order by a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,a.LabProduct,a.LabDetail,b.CreDate Desc) as r
+	From [pur].[LabPricesListProducts] a
+	Left Outer Join [pur].[LabPricesList] b On a.DocID=b.DocID
+	Group By b.LaboratoryID,b.LListID,b.CreDate,
+		a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,a.LabProduct,a.LabDetail,a.Note
+	) z
+	Where z.LaboratoryID=@LaboratoryID 
+		and z.Note<>''
+		--and z.LListID=@LListID
+		and z.r=1
+)
+GO
+
+Create Or Alter Procedure [pur].[uspGetDocsLabPricesListPNote]
+(
+	@LaboratoryID int,@LListID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try	
+		Select a.AlfaBetaID,a.LabCode,a.DisCode,a.BarCode,a.Troquel,
+			a.Gtin,a.LabProduct,a.LabDetail,a.Note
+			From [pur].[ufnGetDocsLabPricesListPNote](@LaboratoryID,@LListID) a
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch			
+End
+GO
+
 Create Or Alter Procedure [pur].[uspGetLabPricesList]
 As
 Begin

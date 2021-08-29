@@ -37,7 +37,7 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ccLblTextBox Grid.Row="1" x:Name="ProductID" 
-                cntTabOrder="1"
+                cntTabOrder="1" cntIsGridQuery="false"
                 valWidth="45" txtMaxLength="5"
                 txtStringFormatEnabled="#####" 
                 txtStringFormatDisabled="00000;;#####"     
@@ -263,13 +263,13 @@
                 cntMargin="165,0,10,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
             <cc:ccLblTextBox Grid.Row="17" x:Name="ProdCliID" 
-                Key="Codigo Clipper:"
+                Key="Codigo Clipper:" valBinding="true"
                 valWidth="50" txtMaxLength="6"
                 txtStringFormatEnabled="######" 
                 txtStringFormatDisabled="000000;;######"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
             <cc:ccLblTextBox Grid.Row="17" x:Name="ProdFoxID" 
-                Key="Codigo FoxPro:"
+                Key="Codigo FoxPro:" valBinding="true"
                 valWidth="50" txtMaxLength="6" 
                 cntMargin="150,0,10,0" 
                 txtStringFormatEnabled="######" 

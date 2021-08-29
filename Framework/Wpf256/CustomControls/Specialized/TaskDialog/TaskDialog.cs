@@ -2222,4 +2222,40 @@ namespace Wpf256.CustomControls
         }
         #endregion
     }
+
+    public class AutoMsgBox
+    {
+        #region AutoClossingMessageBox
+        System.Threading.Timer _timeoutTimer;
+        string _caption;
+        System.Windows.Forms.DialogResult _result;
+        System.Windows.Forms.DialogResult _timerResult;
+        AutoMsgBox(string text, string caption, int timeout, System.Windows.Forms.MessageBoxButtons buttons = System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.DialogResult timerResult = System.Windows.Forms.DialogResult.None)
+        {
+            _caption = !String.IsNullOrEmpty(caption) ? caption: System.Configuration.ConfigurationManager.AppSettings["appname"];
+            _timeoutTimer = new System.Threading.Timer(OnTimerElapsed,
+                null, timeout, System.Threading.Timeout.Infinite);
+            _timerResult = timerResult;
+            using (_timeoutTimer)
+                _result = System.Windows.Forms.MessageBox.Show(text, caption, buttons);
+        }
+        public static System.Windows.Forms.DialogResult Show(string text, string caption, int timeout, System.Windows.Forms.MessageBoxButtons buttons = System.Windows.Forms.MessageBoxButtons.OK, System.Windows.Forms.DialogResult timerResult = System.Windows.Forms.DialogResult.None)
+        {
+            return new AutoMsgBox(text, caption, timeout, buttons, timerResult)._result;
+        }
+        void OnTimerElapsed(object state)
+        {
+            IntPtr mbWnd = FindWindow("#32770", _caption); // lpClassName is #32770 for MessageBox
+            if (mbWnd != IntPtr.Zero)
+                SendMessage(mbWnd, WM_CLOSE, IntPtr.Zero, IntPtr.Zero);
+            _timeoutTimer.Dispose();
+            _result = _timerResult;
+        }
+        const int WM_CLOSE = 0x0010;
+        [System.Runtime.InteropServices.DllImport("user32.dll", SetLastError = true)]
+        static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Auto)]
+        static extern IntPtr SendMessage(IntPtr hWnd, UInt32 Msg, IntPtr wParam, IntPtr lParam);
+        #endregion
+    }
 }

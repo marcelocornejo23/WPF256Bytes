@@ -141,6 +141,8 @@ namespace AppDRO
                             }).ToList();
                             #endregion
 
+                            //Wpf256.CustomControls.AutoMsgBox.Show("RELACIONANDO PRODUCTOS CON LA BASE DE DATOS", "", 3000);
+
                             #region Identificar Productos
                             pgbProcess.Update(20);
                             List<EdlDRO.Compras.enLabPricesListProd> oLabPricesListProd = oBrl.GetLabPricesListPFile(obj.PListID, oLabPricesListLab);
@@ -169,6 +171,10 @@ namespace AppDRO
                             }
                             obj.UpdPriceLis();
                             pgbProcess.Update(30);
+                            #endregion
+
+                            #region Note
+                            oBrl.GetLabPricesListPNote(obj.LaboratoryID, obj.LListID, obj.Products, Wpf256.bcApplication._UserLog);
                             #endregion
                         }
                     }

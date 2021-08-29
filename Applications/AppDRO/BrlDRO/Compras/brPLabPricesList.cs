@@ -457,6 +457,48 @@ namespace BrlDRO.Compras
         }
         #endregion
 
+        #region GetLabPricesListPNote
+        public void GetLabPricesListPNote(int LaboratoryID, int LListID, 
+            Edl256.FullObservableCollection<EdlDRO.Compras.dgLabPricesListProducts> oCollection, string UserLog)
+        {
+            List<EdlDRO.Compras.dgLabPricesListProducts> oEntities = new List<EdlDRO.Compras.dgLabPricesListProducts>();
+            DalDRO.daPLabPricesList oDal = new DalDRO.daPLabPricesList();
+            try
+            {
+                DataTable dt = oDal.GetLabPricesListPNote(LaboratoryID, LListID, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Compras.dgLabPricesListProducts oEntity = new EdlDRO.Compras.dgLabPricesListProducts();
+                    oEntity.AlfaBetaID = Bdl256.fnHelper.ConvertToInt32(dr["AlfaBetaID"]);
+                    oEntity.LabCode = dr["LabCode"].ToString().Trim();
+                    oEntity.DisCode = dr["DisCode"].ToString().Trim();
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.LabProduct = dr["LabProduct"].ToString().Trim();
+                    oEntity.LabDetail = dr["LabDetail"].ToString().Trim();
+                    oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+                foreach (EdlDRO.Compras.dgLabPricesListProducts item in oEntities)
+                {
+                    //foreach (EdlDRO.Compras.dgLabPricesListProducts itep in oCollection.Where(x=>x.AlfaBetaID==item.AlfaBetaID &
+                    //    x.LabCode==item.LabCode & x.DisCode==item.DisCode & x.BarCode==item.BarCode &
+                    //    x.Troquel==item.Troquel & x.Gtin==item.Gtin & x.LabProduct==item.LabProduct & x.LabDetail==item.LabDetail))
+                    foreach (EdlDRO.Compras.dgLabPricesListProducts itep in oCollection.Where(x => x.LabProduct == item.LabProduct & x.LabDetail == item.LabDetail))
+                    {
+                        itep.Note = item.Note;
+                        break;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+        #endregion
+
         #region GetLabPricesListProds
         public void GetLabPricesListProds(Edl256.FullObservableCollection<EdlDRO.Compras.dgLabPricesListProducts> oCollection, int LaboratoryID, int PListID)
         {

@@ -31,6 +31,7 @@ namespace AppDRO
             ndf.Active = true;
             ndf.UnitItem = 1;
             ndf.ExpMinMonth = 12;
+            ndf.Units = 1;
             _oNewContext = ndf;
             _oEntContext = new EdlDRO.cmCrudProduct();
             _oBrl = new BrlDRO.brCrudProducts();
