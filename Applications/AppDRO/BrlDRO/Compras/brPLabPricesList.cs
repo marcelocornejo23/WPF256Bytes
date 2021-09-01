@@ -39,6 +39,49 @@ namespace BrlDRO.Compras
         #endregion
     }
 
+    public class brPLabPricesProd
+    {
+        #region GetList
+        public List<EdlDRO.enProduct> GetList(int LaboratoryID, string SearchText, string UserLog)
+        {
+            List<EdlDRO.enProduct> oEntities = new List<EdlDRO.enProduct>();
+            try
+            {
+                DalDRO.daPLabPricesProd oDal = new DalDRO.daPLabPricesProd();
+                DataTable dt = oDal.GetList(LaboratoryID, SearchText, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.enProduct oEntity = new EdlDRO.enProduct();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.BarCode = dr["BarCode"].ToString().Trim();
+                    oEntity.Troquel = dr["Troquel"].ToString().Trim();
+                    oEntity.Gtin = dr["Gtin"].ToString().Trim();
+                    oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
+                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
+                    oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
+                    oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
+                    oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.ExpMinMonth = Bdl256.fnHelper.ConvertToInt32(dr["ExpMinMonth"]);
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
+    }
     public class brDocsPLabPricesList : Brl256.brINPC
     {
         public brDocsPLabPricesList()

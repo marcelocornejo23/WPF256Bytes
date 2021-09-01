@@ -1,4 +1,72 @@
-﻿Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProducts]
+﻿Create Or Alter Procedure [pur].[uspGetLabPricesProd]
+(
+	@LaboratoryID int,@SearchText varchar(100),
+	@UserLog varchar(20)
+)
+As
+--exec [pro].[uspGetProducts] 0,'671','mc'
+--exec [pro].[uspGetProducts] 0,'7793742009594','mc'
+--exec [pro].[uspGetProducts] 0,'07790375000578','mc'
+--exec [pro].[uspGetProducts] 0,'L','mc'
+--exec [pro].[uspGetProducts] 0,'644068','mc'
+--exec [pro].[uspGetProducts] 202,'','mc'
+Begin
+	Begin Try
+		If IsNumeric(@SearchText)=0
+			Select a.ProductID,a.Name,a.Detail,
+				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+				a.DrugID,DrugName=isnull(c.name,''),a.Active,
+				a.BarCode,a.Troquel,a.Gtin,
+				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
+				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+				From [pro].[Products] a
+				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+				Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+				Where (@SearchText='' 
+					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+		Else
+			Begin
+				If Len(@SearchText)<6
+					Select a.ProductID,a.Name,a.Detail,
+						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+						a.DrugID,DrugName=isnull(c.name,''),a.Active,
+						a.BarCode,a.Troquel,a.Gtin,
+						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
+						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						From [pro].[Products] a
+						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Where Convert(int,@SearchText)=a.ProductID
+							and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+				Else
+					Select a.ProductID,a.Name,a.Detail,
+						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+						a.DrugID,DrugName=isnull(c.name,''),a.Active,
+						a.BarCode,a.Troquel,a.Gtin,
+						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
+						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID,a.ExpMinMonth
+						From [pro].[Products] a
+						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Where ((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
+							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
+							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
+							and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+			End
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Procedure [pur].[uspGetDocsLabPricesListProducts]
 (
 	@DocID int,@UserLog varchar(20)
 )

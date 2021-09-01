@@ -147,6 +147,8 @@ Begin
 				Group By b.LaboratoryID,a.ProductID,a.AlfaBetaID,
 					a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,
 					a.LabProduct,a.LabDetail,a.DatAdic
+			Update [pro].[Products] Set Enabled=1
+				Where ProductID In (Select ProductID From Inserted)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

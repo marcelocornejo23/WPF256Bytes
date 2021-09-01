@@ -24,7 +24,8 @@ namespace AppDRO
         #region GetList
         public override void GetList()
         {
-            BrlDRO.brProducts oBrl = new BrlDRO.brProducts();
+            //Trae Productos que tambien esten deshabilitados
+            BrlDRO.Compras.brPLabPricesProd oBrl = new BrlDRO.Compras.brPLabPricesProd();
             try
             {
                 EdlDRO.Compras.cmDocPLabPricesList ent = (EdlDRO.Compras.cmDocPLabPricesList)ucParent._oEntContext;
