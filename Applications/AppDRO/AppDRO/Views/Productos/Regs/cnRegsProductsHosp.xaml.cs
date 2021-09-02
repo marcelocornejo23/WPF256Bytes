@@ -24,11 +24,23 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmRegProductsHosp();
             EdlDRO.cmRegProductsHosp def = new EdlDRO.cmRegProductsHosp();
             Edl256.InpcHelper.ResetProperties(def);
+            def.FilterLab = true;
+            def.FilterDro = true;
             _oDefContext = def;
+            Loaded += OnLoaded;
             InitializeComponent();
             objReg = (EdlDRO.cmRegProductsHosp)_oEntContext;
             dtgParent.ItemsSource = objReg.Products;
         }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            dtgParent._Action = Wpf256.Forms.Action.Insert;
+            dtgParent.IsReadOnly = false;
+            Init();
+        }
+        #endregion
 
         #region Init
         public override void Init()
@@ -65,9 +77,16 @@ namespace AppDRO
                 else
                 {
                     LaboratoryID.IsEnabled = false;
+                    DrugID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
                     dtgParent.SelectedIndex = 0;
+                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                    if (chw != null)
+                    {
+                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                        ucr.btnEnabled(true, true);
+                    }
                     DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
                     if (FirstCell != null) FirstCell.Focus();
                 }
@@ -100,6 +119,7 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
+
         }
     }
 }

@@ -39,7 +39,7 @@ Begin
 			Left Outer Join [sal].[vFacComPayMeths] h On a.PayMethID=h.PayMethID
 			Left Outer Join [sal].[vFacComDaysDue] i On a.DaysDue=i.DaysDue
 			Left Outer Join [sal].[vFacComFDiscount] j On Convert(int,a.FDiscount)=j.FDiscount
-			Left Outer Join [sal].[PriceList] k On a.PListID=k.PListID
+			Left Outer Join [sal].[PricesList] k On a.PListID=k.PListID
 			Left Outer Join [256DRO].[sal].[Payments] y On a.CustomerID=y.CustomerID
 			Left Outer Join [256DRO].[fin].[CheckTBook] z On y.DocID=z.DocIDI
 				and z.DocIDO=0 and z.StdID<>'R'
@@ -122,7 +122,7 @@ Begin
 			Left Outer Join [acc].[GciasRegimenes] g On a.GciaTypeID=g.GciaTypeID
 			Left Outer Join [dbo].[Users] w On a.SManagerID=w.UserID
 			Left Outer Join [dbo].[Users] x On a.AManagerID=x.UserID
-			Left Outer Join [sal].[PriceList] y On a.PListID=y.PListID
+			Left Outer Join [sal].[PricesList] y On a.PListID=y.PListID
 			Left Outer Join [sal].[InvTypes] h On a.InvTypeID=h.InvTypeID
 			Where case when @Filter=0 and a.Active=1 then 1
 				when @Filter=1 and a.Active=0 then 1

@@ -1,4 +1,44 @@
-﻿Create Or Alter Procedure [pro].[uspGetProductsFox]
+﻿Create Or Alter Procedure [pro].[uspGetProductsCli]
+(
+	@LaboratoryID int,@DrugID int,
+	@Pendientes bit,@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select ProdCliID=x.ProductID,ProdCliDesc=x.ProdDesc,
+			LabCliID=x.LaboratoryID,LabCliName=x.LaboratoryName,
+			DrugCliID=x.DrugID,DrugCliName=x.DrugName,
+			ProdFoxID=isnull(f.ProductID,0),
+			ProdFoxDesc=rtrim(rtrim(isnull(f.name,''))+' '+rtrim(isnull(f.detail,''))),
+			ProductID=isnull(y.ProductID,0),
+			ProductName=isnull(y.name,''),Detail=isnull(y.detail,''),
+			InPriceList=case when z.EntityID is null then 0 else 1 end From (
+		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
+			row_number() over (partition by a.ProductID
+				order by a.ProductID,b.CreDate Desc) as r
+		From [sal].[InvDesProds] a
+		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
+		Where a.ProductID>70000 and b.CreDate>'20181101' 
+			and substring(a.ProdDesc,1,1) not in ('-','*')) x
+		Left Outer Join [pro].[Products] y On x.ProductID=y.ProdCliID
+		Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=13
+			and z.GroupName='PRODUCTOS' and x.ProductID=z.EntityID
+		Left Outer Join [ERPBosch].[Products].[Products] f On y.ProdFoxID=f.ProductID
+		Where x.r=1
+			and (@LaboratoryID=0 or x.LaboratoryID=@LaboratoryID)
+			and (@DrugID=0 or x.DrugID=@DrugID)
+			and (@Pendientes=0 or (y.ProdCliID is null or y.ProdFoxID=0))
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Procedure [pro].[uspGetProductsFox]
 (
 	@LaboratoryID int,@DrugID int,
 	@SearchText varchar(100),@UserLog varchar(20)
@@ -55,35 +95,62 @@ Begin
 End
 GO
 
-Create Or Alter Procedure [pro].[uspGetProductsCli]
+Create Or Alter Procedure [pro].[uspGetProductsHos]
 (
 	@LaboratoryID int,@DrugID int,
-	@Pendientes bit,@UserLog varchar(20)
+	@SearchText varchar(100),@UserLog varchar(20)
 )
 As
 Begin
 	Begin Try
-		Select ProdCliID=x.ProductID,ProdCliDesc=x.ProdDesc,
-			LabCliID=x.LaboratoryID,LabCliName=x.LaboratoryName,
-			DrugCliID=x.DrugID,DrugCliName=x.DrugName,
-			ProdFoxID=isnull(f.ProductID,0),
-			ProdFoxDesc=rtrim(rtrim(isnull(f.name,''))+' '+rtrim(isnull(f.detail,''))),
-			ProductID=isnull(y.ProductID,0),
-			ProductName=isnull(y.name,''),Detail=isnull(y.detail,''),
-			InPriceList=case when z.EntityID is null then 0 else 1 end From (
-		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
-			row_number() over (partition by a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName
-				order by a.ProductID,b.CreDate Desc) as r
-		From [sal].[InvDesProds] a
-		Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
-		Where a.ProductID>70000 and b.CreDate>'20181101' 
-			and substring(a.ProdDesc,1,1) not in ('-','*')) x
-		Left Outer Join [pro].[Products] y On x.ProductID=y.ProdCliID
-		Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=13
-			and z.GroupName='PRODUCTOS' and x.ProductID=z.EntityID
-		Left Outer Join [ERPBosch].[Products].[Products] f On y.ProdFoxID=f.ProductID
-		Where x.r=1
-			and (@Pendientes=0 or (y.ProdCliID is null or y.ProdFoxID=0))
+		If IsNumeric(@SearchText)=0
+			Select a.ProductID,a.Name,a.Detail,
+				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+				a.DrugID,DrugName=isnull(c.name,''),a.Active,
+				a.BarCode,a.Troquel,a.Gtin,
+				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
+				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+				From [pro].[Products] a
+				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+				Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+				Where (@SearchText='' 
+					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+					and (@DrugID=0 or a.DrugID=@DrugID)
+		Else
+			Begin
+				If Len(@SearchText)<6
+					Select a.ProductID,a.Name,a.Detail,
+						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+						a.DrugID,DrugName=isnull(c.name,''),a.Active,
+						a.BarCode,a.Troquel,a.Gtin,
+						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
+						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+						From [pro].[Products] a
+						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Where Convert(int,@SearchText)=a.ProductID
+							and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+							and (@DrugID=0 or a.DrugID=@DrugID)
+				Else
+						Select a.ProductID,a.Name,a.Detail,
+							a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+							a.DrugID,DrugName=isnull(c.name,''),a.Active,
+							a.BarCode,a.Troquel,a.Gtin,
+							a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
+							a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+						From [pro].[Products] a
+						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+						Left Outer Join [pro].[ConservationTemps] d On a.CTempID=d.CTempID
+						Where ((Len(@SearchText)<9 and Substring(a.Troquel,1,len(@SearchText))=@SearchText)
+							or (Len(@SearchText)=13 and a.BarCode=@SearchText)
+							or (Len(@SearchText)=14 and a.Gtin=@SearchText))
+							and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+							and (@DrugID=0 or a.DrugID=@DrugID)
+			End
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -93,7 +160,7 @@ Begin
 End
 GO
 
-Create Or Alter Procedure [pur].[uspUpdProductsHos]
+Create Or Alter Procedure [pro].[uspUpdProductsHos]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -107,6 +174,7 @@ Begin
 		Set @Flag=1
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
 				Set ProdCliID=z.ProdCliID,ProdFoxID=z.ProdFoxID,
 					InPriceList=z.InPriceList
@@ -115,8 +183,11 @@ Begin
 					ProductID=x.ProductID,InPriceList=x.InPriceList
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProdCliID int,ProdFoxID int,
-						ProductID int,InPriceList bit) x) z
-				Where y.ProductID=z.ProductID
+						ProductID int,InPriceList bit) x
+					Where x.ProductID>0) z
+				Where y.ProductID=z.ProductID and (y.ProdCliID<>z.ProdCliID 
+					or y.ProdFoxID<>z.ProdFoxID or y.InPriceList<>z.InPriceList)
+			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -133,3 +204,4 @@ Begin
 End
 Return @Flag
 GO
+

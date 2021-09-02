@@ -149,6 +149,7 @@
     <Compile Include="CustomControls\Logistica\cboServiceTypes.cs" />
     <Compile Include="CustomControls\Productos\cboProdSerials.cs" />
     <Compile Include="CustomControls\Productos\cboProductGroups.cs" />
+    <Compile Include="CustomControls\Productos\cboProductsHos.cs" />
     <Compile Include="CustomControls\Productos\txtSearchSerie.cs" />
     <Compile Include="CustomControls\Stock\cboProcLabels.cs" />
     <Compile Include="CustomControls\Trazabilidad\cboAnmat.cs" />

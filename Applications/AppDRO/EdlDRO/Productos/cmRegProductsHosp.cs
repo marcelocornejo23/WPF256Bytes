@@ -13,8 +13,8 @@ namespace EdlDRO
         private int _laboratoryid;
         private int _drugid;
         private bool _pendientes;
-        private bool _filterfoxlab;
-        private bool _filterfoxdro;
+        private bool _filterlab;
+        private bool _filterdro;
         #endregion
 
         #region Properties
@@ -33,15 +33,15 @@ namespace EdlDRO
             get { return _pendientes; }
             set { _pendientes = value; RaisePropertyChanged("Pendientes"); }
         }
-        public bool FilterFoxLab
+        public bool FilterLab
         {
-            get { return _filterfoxlab; }
-            set { _filterfoxlab = value; RaisePropertyChanged("FilterFoxLab"); }
+            get { return _filterlab; }
+            set { _filterlab = value; RaisePropertyChanged("FilterLab"); }
         }
-        public bool FilterFoxDro
+        public bool FilterDro
         {
-            get { return _filterfoxdro; }
-            set { _filterfoxdro = value; RaisePropertyChanged("FilterFoxDro"); }
+            get { return _filterdro; }
+            set { _filterdro = value; RaisePropertyChanged("FilterDro"); }
         }
         #endregion
     }

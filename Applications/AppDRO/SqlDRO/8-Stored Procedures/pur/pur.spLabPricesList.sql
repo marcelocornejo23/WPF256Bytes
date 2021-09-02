@@ -354,7 +354,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @DocID int
 			Insert Into [pur].[LabPricesList]

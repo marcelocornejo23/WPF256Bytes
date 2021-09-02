@@ -1331,7 +1331,7 @@ namespace Bdl256
             System.Data.DataTable dtSchema = conexion.GetOleDbSchemaTable(OleDbSchemaGuid.Tables, null);
             foreach (DataRow item in dtSchema.Rows)
             {
-                if (item["TABLE_NAME"].ToString().Contains("$"))//checks whether row contains '_xlnm#_FilterDatabase' or sheet name(i.e. sheet name always ends with $ sign)
+                if (item["TABLE_NAME"].ToString().Contains("$"))//checks whether row contains '_xlnm#_filterDatabase' or sheet name(i.e. sheet name always ends with $ sign)
                 {
                     Sheet1 = item["TABLE_NAME"].ToString();
                     break;
