@@ -1,0 +1,121 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsProductsHosp"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <dro:ccCboLaboratories Grid.Column="0" x:Name="LaboratoryID" 
+                valBinding="true" cntMargin="0,5,0,0"
+                valWidth="220" lblWidth="70" 
+                Style="{DynamicResource alfLaboratoryStyle}"/>
+            <dro:ccCboDrugs Grid.Column="0" x:Name="DrugID" 
+                valBinding="true" cntMargin="300,5,0,0"
+                valWidth="220" lblWidth="70" 
+                Style="{DynamicResource alfDrugStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="Pendientes" 
+                Key="Pendiente de Relacionar:" valBinding="True"
+                lblWidth="130" cntMargin="600,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="FilterFoxLab" 
+                Key="Filtrar Fox x Laboratorio:" valBinding="True"
+                lblWidth="130" cntMargin="800,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="FilterFoxDro" 
+                Key="Filtrar Fox x Droga:" valBinding="True"
+                lblWidth="130" cntMargin="950,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
+                Content="BUSCAR" Height="22"
+                Width="70" Margin="35,-3,0,0"
+                Click="btnSearch_Click"            
+                Style="{DynamicResource ButtonStyle}"/>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="5,5,5,5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1200" Height="600" 
+                CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeColumns="True" 
+                HorizontalScrollBarVisibility="Auto" FrozenColumnCount="7"
+                Style="{DynamicResource DataGridEditErrorStyle}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding ProdCliID, StringFormat='{}{0:00000;;#}'}"
+                        Header="CODIGO" Width="50" IsReadOnly="True"  
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding ProdCliDesc}" 
+                        Header="PRODUCTO CLIPPER" Width="270" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding LabCliName}" 
+                        Header="LABORATORIO" Width="130" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding DrugCliName}" 
+                        Header="DROGA" Width="190" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <cc:dgTemplateColumn Header="PRODUCTO FOXPRO" Width="244" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ProdFoxDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboProductsFox x:Name="cbo" 
+                                   cboParentName="ProductName,Detail"
+                                   cboAllowInactiveEditAction="True" 
+                                   Style="{DynamicResource prodgProductStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="PRODUCTO HOSPITALARIO" Width="250" IsReadOnly="True">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboPriceProdLab x:Name="cbo" 
+                                   cboParentName="ProductName,Detail"
+                                   cboAllowInactiveEditAction="True" 
+                                   Style="{DynamicResource prodgProductStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridCheckBoxColumn Binding="{Binding InPriceList, UpdateSourceTrigger=PropertyChanged}" 
+                        Header="LIS" Width="30" IsReadOnly="False"/>
+                </DataGrid.Columns>
+            </cc:ceDataGrid>
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
+                valWidth="60" cntMargin="677,0,0,0" valBinding="True"
+                txtStringFormatDisabled="0;;#"                   
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyHos" 
+                valWidth="60" cntMargin="777,0,0,0" valBinding="True"
+                txtStringFormatDisabled="0;;#"                   
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
+                valWidth="60" cntMargin="877,0,0,0" valBinding="True"
+                txtStringFormatDisabled="0;;#"                   
+                Style="{DynamicResource LbvDGTotRightStyle}"/>            
+        </Grid>
+    </Grid>
+</ui:cnRegs>

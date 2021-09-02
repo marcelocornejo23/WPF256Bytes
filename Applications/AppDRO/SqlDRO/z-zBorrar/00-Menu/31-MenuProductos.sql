@@ -75,4 +75,7 @@ Insert Into dbo.Menu
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (31,89,'Tipos de Tamaños','AppDRO','ucCrud','cnCrudSizeTypes','Crud','AlfaBeta')
+Insert Into dbo.Menu	
+	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
+	Values (31,90,'Productos Hospitalarios','AppDRO','ucRegs','cnRegsProductsHosp','Pills','AlfaBeta')
 GO

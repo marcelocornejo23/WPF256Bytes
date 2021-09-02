@@ -148,7 +148,7 @@ Begin
 					a.LabCode,a.DisCode,a.BarCode,a.Troquel,a.Gtin,
 					a.LabProduct,a.LabDetail,a.DatAdic
 			Update [pro].[Products] Set Enabled=1
-				Where ProductID In (Select ProductID From Inserted)
+				Where ProductID In (Select ProductID From Inserted Where ProductID>0)
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

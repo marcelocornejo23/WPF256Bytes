@@ -288,6 +288,7 @@
     <None Include="4-Triggers\sal\sal.trPricesList.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRegPricesList.sql" />
     <None Include="2-Tables\pur\pur.tbPricesList.sql" />
+    <None Include="8-Stored Procedures\pro\pro.spRegProductsHosp.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

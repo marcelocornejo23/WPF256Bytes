@@ -269,4 +269,92 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class dgCboProductsFox : Wpf256.CustomControls.dgComboMul
+    {
+        #region RaiseValueChanged
+        public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
+            typeof(RoutedEventHandler), typeof(dgCboProducts));
+        public event RoutedEventHandler RaiseValueChanged
+        {
+            add { AddHandler(RaiseValueChangedEvent, value); }
+            remove { RemoveHandler(RaiseValueChangedEvent, value); }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.brRegProductsHosp oBrl = new BrlDRO.brRegProductsHosp();
+            try
+            {
+                EdlDRO.cmRegProductsHosp ent = (EdlDRO.cmRegProductsHosp)ucParent._oEntContext;
+                int LaboratoryID = ent.LaboratoryID;
+                int DrugID = ent.FilterFoxDro ? 1062 : 0;
+                List<EdlDRO.enProduct> oEntities = oBrl.GetProductsFox(LaboratoryID, DrugID, 
+                    SearchText, Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.enProduct oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.ProductID,
+                        IdStr = oEntity.ProductID.ToString(),
+                        Name = oEntity.Name.ToString(),
+                        Active = oEntity.Active,
+                        ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.ProductID, 5),
+                        ValStr1 = oEntity.Name.ToString(),
+                        ValStr2 = oEntity.Detail.ToString(),
+                        ValStrh = oEntity.Detail,
+                        ValInt3 = oEntity.LaboratoryID,
+                        ValStr3 = oEntity.LaboratoryName.ToString(),
+                        ValInt4 = oEntity.DrugID,
+                        ValStr4 = oEntity.DrugName.ToString(),
+                        ValStr7 = oEntity.Gtin.ToString(),
+                        ValStr8 = oEntity.BarCode.ToString(),
+                        ValStr9 = oEntity.Troquel.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region ValueChanged
+        public override void ValueChanged()
+        {
+            this.contador = this.contador + 1;
+            if (this.contador > 1)
+            {
+                int a = 1;
+            }
+            EdlDRO.dgProductDetail obj = (EdlDRO.dgProductDetail)dgParent.Items[dgParent.SelectedIndex];
+            obj.ProductName = oEntity.ValStr1;
+            // mostraba el titulo presentacion y despues detail
+            obj.Detail = oEntity.ValStrh;
+            obj.LaboratoryID = oEntity.ValInt3;
+            obj.LaboratoryName = oEntity.ValStr3;
+            obj.DrugID = oEntity.ValInt4;
+            obj.DrugName = oEntity.ValStr4;
+            obj.CTempID = oEntity.ValInt5;
+            obj.CTempName = oEntity.ValStr5;
+            obj.CTempNote = oEntity.ValStr6;
+            obj.HTypeID = oEntity.ValInt6;
+            obj.Gtin = oEntity.ValStr7;
+            obj.BarCode = oEntity.ValStr8;
+            obj.Troquel = oEntity.ValStr9;
+            obj.SNTInf = oEntity.ValLog0;
+            obj.Serialized = oEntity.ValLog1;
+            obj.Labelled = oEntity.ValLog2;
+            RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
+        }
+        #endregion
+    }
 }
