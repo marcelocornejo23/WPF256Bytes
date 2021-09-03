@@ -13,7 +13,8 @@ Begin
 			ProdFoxDesc=rtrim(rtrim(isnull(f.name,''))+' '+rtrim(isnull(f.detail,''))),
 			ProductID=isnull(y.ProductID,0),
 			ProductName=isnull(y.name,''),Detail=isnull(y.detail,''),
-			InPriceList=case when z.EntityID is null then 0 else 1 end From (
+			InPriceList=case when z.EntityID is null then 0 else 1 end,
+			HTypeID=isnull(y.HTypeID,0) From (
 		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
 			row_number() over (partition by a.ProductID
 				order by a.ProductID,b.CreDate Desc) as r
@@ -25,10 +26,38 @@ Begin
 		Left Outer Join [pro].[ProductGroupsDetail] z On z.GroupID=13
 			and z.GroupName='PRODUCTOS' and x.ProductID=z.EntityID
 		Left Outer Join [ERPBosch].[Products].[Products] f On y.ProdFoxID=f.ProductID
-		Where x.r=1
+		Where x.r=1 
 			and (@LaboratoryID=0 or x.LaboratoryID=@LaboratoryID)
 			and (@DrugID=0 or x.DrugID=@DrugID)
 			and (@Pendientes=0 or (y.ProdCliID is null or y.ProdFoxID=0))
+		Union
+		Select ProdCliID=a.ProdCliID,ProdCliDesc=case when a.ProdCliID=0 
+				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
+			LabCliID=a.LaboratoryID,LabCliName=isnull(b.Name,''),
+			DrugCliID=a.DrugID,DrugName=isnull(c.Name,''),
+			ProdFoxID=a.ProdFoxID,ProdFoxDesc=case when a.ProdFoxID=0 
+				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(e.Name,'') end,
+			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,a.HTypeID
+			From [pro].[Products] a
+			Left Outer Join [alf].[Laboratories] b  On a.LaboratoryID=b.LaboratoryID
+			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On a.ProdCliID=d.COD
+			Left Outer Join [ERPBosch].[Products].[Products] e On a.ProdFoxID=e.ProductID
+			Where a.ProductID>70000 and a.ProductID Not In 
+				(Select y.ProductID
+					From [sal].[InvDesProds] a
+					Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
+					Left Outer Join [pro].[Products] y On a.ProductID=y.ProdCliID
+					Where a.ProductID>70000 and b.CreDate>'20181101' 
+						and substring(a.ProdDesc,1,1) not in ('-','*')
+						and y.ProductID is not null
+					Group By y.ProductID)
+				and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
+				and (@DrugID=0 or a.DrugID=@DrugID)
+				and @Pendientes=0
+			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
+				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,
+				a.InPriceList,a.HTypeID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

@@ -54,14 +54,14 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="1300" Height="600" 
- 
+                DataGridCellValue="dtgParent_DataGridCellValue"  
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProdCliID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ProdCliDesc}" 
-                        Header="PRODUCTO CLIPPER" Width="270" IsReadOnly="True"
+                        Header="PRODUCTO CLIPPER" Width="260" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding LabCliName}" 
                         Header="LABORATORIO" Width="130" IsReadOnly="True"
@@ -69,7 +69,7 @@
                     <DataGridTextColumn Binding="{Binding DrugCliName}" 
                         Header="DROGA" Width="190" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgTemplateColumn Header="PRODUCTO FOXPRO" Width="244">
+                    <cc:dgTemplateColumn Header="PRODUCTO FOXPRO" Width="234">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding ProdFoxDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -106,22 +106,11 @@
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <!--<cc:dgTemplateColumn Header="CANTIDAD" Width="55">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding ProdFoxID, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <cc:dgTextBoxInteger MaxLength="6"   
-                                            Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
-                                            Text="{Binding Path=ProdFoxID, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>-->
                     <DataGridCheckBoxColumn Binding="{Binding InPriceList, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
                         Header="LIS" Width="30" IsReadOnly="False"/>
+                    <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
+                        Binding="{Binding SaleType}" 
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 

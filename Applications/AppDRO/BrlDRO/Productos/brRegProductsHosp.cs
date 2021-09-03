@@ -32,6 +32,7 @@ namespace BrlDRO
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     oEntity.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
+                    oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProdCliDesc));

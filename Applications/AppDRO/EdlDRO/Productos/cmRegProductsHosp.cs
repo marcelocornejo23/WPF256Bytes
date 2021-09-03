@@ -135,6 +135,11 @@ namespace EdlDRO
         #region Products_CollectionChanged
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
+            UpdTotal();
+        }
+
+        public void UpdTotal()
+        {
             RaisePropertyChanged("SubQtyTot");
             RaisePropertyChanged("SubQtyHos");
             RaisePropertyChanged("SubQtyPen");
@@ -150,14 +155,14 @@ namespace EdlDRO
         {
             get
             {
-                return Products.Where(x => x.ProductID > 0 & x.ProdFoxID > 0).Count();
+                return Products.Where(x => x.ProductID > 0).Count();
             }
         }
         public int SubQtyPen
         {
             get
             {
-                return Products.Count() - Products.Where(x => x.ProductID > 0 & x.ProdFoxID > 0).Count();
+                return Products.Count() - Products.Where(x => x.ProductID > 0).Count();
             }
         }
         #endregion

@@ -68,9 +68,11 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
+            pgbBegin(10);
             BrlDRO.brRegProductsHosp oBrl = new BrlDRO.brRegProductsHosp();
             try
             {
+                pgbUpdate(5);
                 oBrl.GetProductsCli(objReg, Wpf256.bcApplication._UserLog);
                 if (objReg.Products.Count == 0)
                     Wpf256.CustomControls.TaskDialog.ShowWarning("NO EXISTEN PRODUCTOS");
@@ -95,6 +97,17 @@ namespace AppDRO
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
             }
+            finally
+            {
+                pgbEnd();
+            }
+        }
+        #endregion
+
+        #region dtgParent_DataGridCellValue
+        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            objReg.UpdTotal();
         }
         #endregion
 
