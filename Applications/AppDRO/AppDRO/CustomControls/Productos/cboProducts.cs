@@ -101,7 +101,7 @@ namespace AppDRO
                 EdlDRO.cmDroDocs ent = (EdlDRO.cmDroDocs)ucParent._oEntContext;
                 int LaboratoryID = ent.LaboratoryID;
                 List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID, SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
@@ -184,7 +184,7 @@ namespace AppDRO
                 int LaboratoryID = 0;
                 List<EdlDRO.enProduct> oEntities = oBrl.GetList(LaboratoryID,  
                     SearchText, Wpf256.bcApplication._UserLog);
-                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                var SortedList = oEntities.OrderBy(x => x.Name).ThenBy(x => x.Detail).ToList();
                 foreach (EdlDRO.enProduct oEntity in SortedList)
                 {
                     _oItems.Add(new Edl256.edComboBox()
