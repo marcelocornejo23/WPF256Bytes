@@ -57,6 +57,7 @@ namespace EdlDRO
         public int ExpMinMonth { get; set; }
         public int UnitItem { get; set; }
         public int UnitPack { get; set; }
+        public int Units { get; set; }
         public string Flag
         {
             get
@@ -252,6 +253,8 @@ namespace EdlDRO
         private decimal _discount2;
         private int _prodcliid;
         private int _prodfoxid;
+        private int _unitscli;
+        private int _unitsfox;
         #endregion
 
         #region Properties
@@ -828,6 +831,18 @@ namespace EdlDRO
         {
             get { return _prodfoxid; }
             set { _prodfoxid = value; RaisePropertyChanged("ProdFoxID"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int UnitsCli
+        {
+            get { return _unitscli; }
+            set { _unitscli = value; RaisePropertyChanged("UnitsCli"); }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public int UnitsFox
+        {
+            get { return _unitsfox; }
+            set { _unitsfox = value; RaisePropertyChanged("UnitsFox"); }
         }
         #endregion
     }

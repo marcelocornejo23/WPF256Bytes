@@ -13,6 +13,7 @@ namespace EdlDRO
         private int _laboratoryid;
         private int _drugid;
         private bool _pendientes;
+        private bool _alfabeta;
         private bool _filterlab;
         private bool _filterdro;
         #endregion
@@ -32,6 +33,11 @@ namespace EdlDRO
         {
             get { return _pendientes; }
             set { _pendientes = value; RaisePropertyChanged("Pendientes"); }
+        }
+        public bool AlfaBeta
+        {
+            get { return _alfabeta; }
+            set { _alfabeta = value; RaisePropertyChanged("AlfaBeta"); }
         }
         public bool FilterLab
         {
@@ -56,9 +62,11 @@ namespace EdlDRO
         private int _labcliid;
         private string _labcliname;
         private int _drugcliid;
+        private int _unitscli;
         private string _drugcliname;
         private int _prodfoxid;
         private string _prodfoxdesc;
+        private int _unitsfox;
         private bool _inpricelist;
         #endregion
 
@@ -93,6 +101,11 @@ namespace EdlDRO
             get { return _drugcliname; }
             set { _drugcliname = value; RaisePropertyChanged("DrugCliName"); }
         }
+        public int UnitsCli
+        {
+            get { return _unitscli; }
+            set { _unitscli = value; RaisePropertyChanged("UnitsCli"); }
+        }
         public int ProdFoxID
         {
             get { return _prodfoxid; }
@@ -103,10 +116,34 @@ namespace EdlDRO
             get { return _prodfoxdesc; }
             set { _prodfoxdesc = value; RaisePropertyChanged("ProdFoxDesc"); }
         }
+        public int UnitsFox
+        {
+            get { return _unitsfox; }
+            set { _unitsfox = value; RaisePropertyChanged("UnitsFox"); }
+        }
         public bool InPriceList
         {
             get { return _inpricelist; }
             set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "UntisCli":
+                    if (UnitsCli == 0 & ProdCliID>0)
+                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO CLIPPER DEBER SER MAYOR QUE CERO";
+                    break;
+                case "UntisFox":
+                    if (UnitsFox == 0 & ProdFoxID > 0)
+                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO FOXPRO DEBER SER MAYOR QUE CERO";
+                    break;
+            }
+            return ErrorMsg;
         }
         #endregion
 

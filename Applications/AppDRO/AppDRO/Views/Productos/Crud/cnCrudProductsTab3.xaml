@@ -252,29 +252,28 @@
                 txtStringFormatEnabled="###" 
                 txtStringFormatDisabled="000;;###"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitItem" 
-                cntTabOrder="11"
-                valBinding="true"
-                cntIsRequired="true"  
-                Style="{DynamicResource proUnitItemStyle}"/>
-            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitPack" 
-                cntTabOrder="11"
-                valBinding="true"
-                cntMargin="165,0,10,0"
-                Style="{DynamicResource proUnitPackStyle}"/>
-            <cc:ccLblTextBox Grid.Row="17" x:Name="ProdCliID" 
+            <cc:ccLblTextBox Grid.Row="16" x:Name="ProdCliID" 
                 Key="Codigo Clipper:" valBinding="true"
                 valWidth="50" txtMaxLength="6"
                 txtStringFormatEnabled="######" 
                 txtStringFormatDisabled="000000;;######"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="17" x:Name="ProdFoxID" 
+            <cc:ccLblTextBox Grid.Row="16" x:Name="ProdFoxID" 
                 Key="Codigo FoxPro:" valBinding="true"
                 valWidth="50" txtMaxLength="6" 
                 cntMargin="150,0,10,0" 
                 txtStringFormatEnabled="######" 
                 txtStringFormatDisabled="000000;;######"     
                 Style="{DynamicResource LbvTextBoxStyle}"/>
+            <cc:ccLblTextBox Grid.Row="17" x:Name="UnitsCli" 
+                Key="Unidades Clipper:" lblWidth="100"
+                valBinding="true"
+                Style="{DynamicResource proUnitsStyle}"/>
+            <cc:ccLblTextBox Grid.Row="17" x:Name="UnitsFox" 
+                Key="Unidades FoxPro:" lblWidth="100"
+                valBinding="true"
+                cntMargin="165,0,10,0"
+                Style="{DynamicResource proUnitsStyle}"/>            
         </Grid>
         <Grid Grid.Column="2">
             <Grid.RowDefinitions>
@@ -353,7 +352,15 @@
                 Key="2º Descto:" lblWidth="50"
                 valBinding="True" valWidth="45"
                 cntMargin="20,0,0,0"
-                Style="{DynamicResource genPrice2DecStyle}"/>            
+                Style="{DynamicResource genPrice2DecStyle}"/>
+            <cc:ccLblTextBox Grid.Row="15" x:Name="UnitItem" 
+                Key="Unidades x Serie:" lblWidth="90"
+                valBinding="true" cntMargin="-10,0,0,0"
+                Style="{DynamicResource proUnitItemStyle}"/>
+            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitPack" 
+                Key="Unidades x Pack:" lblWidth="90"
+                valBinding="true" cntMargin="-10,0,0,0"
+                Style="{DynamicResource proUnitPackStyle}"/>
         </Grid>
     </Grid>
 </UserControl>

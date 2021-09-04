@@ -183,6 +183,8 @@ namespace BrlDRO
                     oEntity.InfDate = Bdl256.fnHelper.ConvertToDateTime(dr["InfDate"]);
                     oEntity.ProdCliID = Bdl256.fnHelper.ConvertToInt32(dr["ProdCliID"]);
                     oEntity.ProdFoxID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFoxID"]);
+                    oEntity.UnitsCli = Bdl256.fnHelper.ConvertToInt32(dr["UnitsCli"]);
+                    oEntity.UnitsFox = Bdl256.fnHelper.ConvertToInt32(dr["UnitsFox"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

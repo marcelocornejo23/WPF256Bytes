@@ -16,7 +16,7 @@ namespace BrlDRO
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.dgProductHosp> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductHosp>();
-                DataTable dt = oDal.GetProductsCli(objReg.LaboratoryID, objReg.DrugID, objReg.Pendientes, UserLog);
+                DataTable dt = oDal.GetProductsCli(objReg.LaboratoryID, objReg.DrugID, objReg.Pendientes, objReg.AlfaBeta, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgProductHosp oEntity = new EdlDRO.dgProductHosp();
@@ -26,12 +26,15 @@ namespace BrlDRO
                     oEntity.LabCliName = dr["LabCliName"].ToString().Trim();
                     oEntity.DrugCliID = Bdl256.fnHelper.ConvertToInt32(dr["DrugCliID"]);
                     oEntity.DrugCliName = dr["DrugCliName"].ToString().Trim();
+                    oEntity.UnitsCli = Bdl256.fnHelper.ConvertToInt32(dr["UnitsCli"]);
                     oEntity.ProdFoxID = Bdl256.fnHelper.ConvertToInt32(dr["ProdFoxID"]);
                     oEntity.ProdFoxDesc = dr["ProdFoxDesc"].ToString().Trim();
+                    oEntity.UnitsFox = Bdl256.fnHelper.ConvertToInt32(dr["UnitsFox"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     oEntity.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntities.Add(oEntity);
                 }
@@ -108,6 +111,7 @@ namespace BrlDRO
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
                     oEntity.Labelled = Bdl256.fnHelper.ConvertToBool(dr["Labelled"]);
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntities.Add(oEntity);
                 }
             }

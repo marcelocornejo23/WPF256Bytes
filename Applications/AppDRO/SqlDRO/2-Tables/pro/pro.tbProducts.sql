@@ -92,6 +92,8 @@ CREATE TABLE [pro].[Products](
 	[InfDate] [dbo].[UpdDate],
 	[ProdCliID] [int] NOT NULL DEFAULT (0),
 	[ProdFoxID] [int] NOT NULL DEFAULT (0),
+	[UnitsCli] [int] NOT NULL DEFAULT (0),
+	[UnitsFox] [int] NOT NULL DEFAULT (0),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

@@ -112,6 +112,7 @@ namespace AppDRO
                         ValStr7 = oEntity.Gtin.ToString(),
                         ValStr8 = oEntity.BarCode.ToString(),
                         ValStr9 = oEntity.Troquel.ToString(),
+                        ValInt7 = oEntity.Units,
                         ValLog0 = (bool)oEntity.SNTInf,
                         ValLog1 = (bool)oEntity.Serialized,
                         ValLog2 = (bool)oEntity.Labelled
@@ -147,6 +148,7 @@ namespace AppDRO
             obj.Gtin = oEntity.ValStr7;
             obj.BarCode = oEntity.ValStr8;
             obj.Troquel = oEntity.ValStr9;
+            obj.Units = oEntity.ValInt7;
         }
         #endregion
     }

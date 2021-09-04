@@ -11,7 +11,7 @@ namespace DalDRO
     public class daRegProductsHosp
     {
         #region GetProductsCli
-        public DataTable GetProductsCli(int LaboratoryID, int DrugID, bool Pendientes, string UserLog)
+        public DataTable GetProductsCli(int LaboratoryID, int DrugID, bool Pendientes, bool AlfaBeta, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -23,6 +23,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("Pendientes", SqlDbType.Bit).Value = Pendientes;
+                oCmd.Parameters.Add("AlfaBeta", SqlDbType.Bit).Value = AlfaBeta;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

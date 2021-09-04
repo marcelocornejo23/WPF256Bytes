@@ -107,6 +107,14 @@ namespace AppDRO
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
+            if (dtgParent.SelectedIndex > -1)
+            {
+                EdlDRO.dgProductHosp obj = (EdlDRO.dgProductHosp)dtgParent.Items[dtgParent.SelectedIndex];
+                if (obj.ProdFoxID > 0 & obj.UnitsFox == 0 & obj.Units > 0)
+                    obj.UnitsFox = obj.Units;
+                if (obj.ProdCliID > 0 & obj.UnitsCli == 0)
+                    obj.UnitsCli = 1;
+            }
             objReg.UpdTotal();
         }
         #endregion

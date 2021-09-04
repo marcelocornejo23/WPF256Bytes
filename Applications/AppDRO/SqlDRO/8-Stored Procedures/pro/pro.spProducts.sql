@@ -90,7 +90,7 @@ Begin
 			laboratoryname,drugname,dosagename,dosageunit,munitname,priceunit,
 			codelab,codedis,tasaiva,tasaimpint,HTypeID,ExpMinMonth,StockCri,InfDays,
 			StockMin,AllowChg,QuoteReq,InPriceList,Discount1,Discount2,
-			InfNote,InfUser,InfDate,ProdCliID,ProdFoxID,
+			InfNote,InfUser,InfDate,ProdCliID,ProdFoxID,UnitsCli,UnitsFox,
 			alfuser,alfdate,upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -137,7 +137,7 @@ Begin
 					StockCri,InfDays,StockMin,
 					InPriceList,Discount1,Discount2,
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
-					ProdCliID,ProdFoxID,CreUser)
+					ProdCliID,ProdFoxID,UnitsCli,UnitsFox,CreUser)
 				Select Name,Detail,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
@@ -152,7 +152,7 @@ Begin
 					StockCri,InfDays,StockMin,
 					InPriceList,Discount1,Discount2,
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
-					ProdCliID,ProdFoxID,@UserLog
+					ProdCliID,ProdFoxID,UnitsCli,UnitsFox,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name varchar(50),Detail varchar(50),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
@@ -167,7 +167,8 @@ Begin
 						LastCost money,LastCostDate date,PTypeID int,
 						AverageCost money,EspecialCost money,EspecialCostDate date,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,
-						Imported bit,ExpMinMonth int,ProdCliID int,ProdFoxID int,
+						Imported bit,ExpMinMonth int,
+						ProdCliID int,ProdFoxID int,UnitsCli int,UnitsFox int,
 						SizeHeight int,SizeLength int,SizeWeight int,SizeWidth int,
 						PriceUnit bit,TasaIva smallmoney,TasaImpInt smallmoney,
 						InPriceList bit,Discount1 smallmoney,Discount2 smallmoney,
@@ -235,6 +236,7 @@ Begin
 					QuoteReq=x.QuoteReq,InfNote=x.InfNote,
 					InfUser=x.InfUser,InfDate=x.InfDate,
 					ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
+					UnitsCli=x.UnitsCli,UnitsFox=x.UnitsFox,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
 				    OpenXml (@iDoc,@XmlPath,2) 
@@ -247,7 +249,8 @@ Begin
 						CTempNote varchar(50),Units int,UnitFrac int,UnitItem int,
 						UnitPack int,DisposicionID int,SNTInf bit,IvaTasaID int,
 						PriceList bit,PPrice money,PPriceDate date,
-						UPrice money,UPriceDate date,ProdCliID int,ProdFoxID int,
+						UPrice money,UPriceDate date,
+						ProdCliID int,ProdFoxID int,UnitsCli int,UnitsFox int,
 						LastCost money,LastCostDate date,ExpMinMonth int,
 						EspecialCost money,EspecialCostDate date,HTypeID int,
 						Discontinued bit,TempLack bit,Labelled bit,Serialized bit,Imported bit,

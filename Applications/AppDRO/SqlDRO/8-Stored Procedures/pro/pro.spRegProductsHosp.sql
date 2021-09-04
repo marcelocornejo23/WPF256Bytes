@@ -1,7 +1,8 @@
 ﻿Create Or Alter Procedure [pro].[uspGetProductsCli]
 (
 	@LaboratoryID int,@DrugID int,
-	@Pendientes bit,@UserLog varchar(20)
+	@Pendientes bit,@AlfaBeta bit,
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -14,7 +15,8 @@ Begin
 			ProductID=isnull(y.ProductID,0),
 			ProductName=isnull(y.name,''),Detail=isnull(y.detail,''),
 			InPriceList=case when z.EntityID is null then 0 else 1 end,
-			HTypeID=isnull(y.HTypeID,0) From (
+			UnitsCli=isnull(y.UnitsCli,1),UnitsFox=isnull(y.UnitsFox,0),
+			Units=isnull(y.Units,0),HTypeID=isnull(y.HTypeID,0) From (
 		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
 			row_number() over (partition by a.ProductID
 				order by a.ProductID,b.CreDate Desc) as r
@@ -30,6 +32,7 @@ Begin
 			and (@LaboratoryID=0 or x.LaboratoryID=@LaboratoryID)
 			and (@DrugID=0 or x.DrugID=@DrugID)
 			and (@Pendientes=0 or (y.ProdCliID is null or y.ProdFoxID=0))
+			and (@AlfaBeta=0 or y.AlfaBetaID>0)
 		Union
 		Select ProdCliID=a.ProdCliID,ProdCliDesc=case when a.ProdCliID=0 
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
@@ -37,7 +40,8 @@ Begin
 			DrugCliID=a.DrugID,DrugName=isnull(c.Name,''),
 			ProdFoxID=a.ProdFoxID,ProdFoxDesc=case when a.ProdFoxID=0 
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(e.Name,'') end,
-			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,a.HTypeID
+			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,
+			a.UnitsCli,a.UnitsFox,a.Units,a.HTypeID
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b  On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -55,9 +59,10 @@ Begin
 				and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
 				and (@DrugID=0 or a.DrugID=@DrugID)
 				and @Pendientes=0
+				and @AlfaBeta=0 
 			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,
-				a.InPriceList,a.HTypeID
+				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,a.HTypeID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -138,7 +143,7 @@ Begin
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
 				a.BarCode,a.Troquel,a.Gtin,
 				a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-				a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+				a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID
 				From [pro].[Products] a
 				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -155,7 +160,7 @@ Begin
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
 						a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-						a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+						a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -169,7 +174,7 @@ Begin
 							a.DrugID,DrugName=isnull(c.name,''),a.Active,
 							a.BarCode,a.Troquel,a.Gtin,
 							a.CTempID,CTempName=isnull(d.name,''),a.CTempNote,
-							a.SNTInf,a.Serialized,a.Labelled,a.HTypeID
+							a.SNTInf,a.Serialized,a.Labelled,a.Units,a.HTypeID
 						From [pro].[Products] a
 						Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 						Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
@@ -206,13 +211,16 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
 				Set ProdCliID=z.ProdCliID,ProdFoxID=z.ProdFoxID,
+					UnitsCli=z.UnitsCli,UnitsFox=z.UnitsFox,
 					InPriceList=z.InPriceList
 				From [pro].[Products] y,
 				(Select ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
+					UnitsCli=x.UnitsCli,UnitsFox=x.UnitsFox,
 					ProductID=x.ProductID,InPriceList=x.InPriceList
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (ProdCliID int,ProdFoxID int,
-						ProductID int,InPriceList bit) x
+						ProductID int,InPriceList bit,
+						UnitsCli int,UnitsFox int) x
 					Where x.ProductID>0) z
 				Where y.ProductID=z.ProductID and (y.ProdCliID<>z.ProdCliID 
 					or y.ProdFoxID<>z.ProdFoxID or y.InPriceList<>z.InPriceList)
