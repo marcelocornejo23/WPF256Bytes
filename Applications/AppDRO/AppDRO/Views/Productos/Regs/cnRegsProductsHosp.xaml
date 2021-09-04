@@ -30,24 +30,32 @@
                 valWidth="220" lblWidth="70" 
                 Style="{DynamicResource alfDrugStyle}"/>
             <cc:ccLblCheckBox Grid.Column="0" x:Name="Pendientes" 
-                Key="Pendiente de Relacionar:" valBinding="True"
-                lblWidth="130" cntMargin="620,0,0,0"
+                Key="Pendiente:" valBinding="True"
+                lblWidth="80" cntMargin="600,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="Relacionados" 
+                Key="Relacionados:" valBinding="True"
+                lblWidth="80" cntMargin="700,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="Nuevos" 
+                Key="Productos Creados:" valBinding="True"
+                lblWidth="120" cntMargin="800,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccLblCheckBox Grid.Column="0" x:Name="AlfaBeta" 
-                Key="Relacionados con AlfaBeta:" valBinding="True"
-                lblWidth="130" cntMargin="800,0,0,0"
+                Key="Productos AlfaBeta:" valBinding="True"
+                lblWidth="120" cntMargin="940,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccLblCheckBox Grid.Column="0" x:Name="FilterLab" 
                 Key="Filtrar x Laboratorio:" valBinding="True"
-                lblWidth="130" cntMargin="1000,0,0,0"
+                lblWidth="130" cntMargin="1080,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="0" x:Name="FilterDro" 
                 Key="Filtrar x Droga:" valBinding="True"
-                lblWidth="130" cntMargin="1150,0,0,0"
+                lblWidth="100" cntMargin="1230,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="85,-3,0,0"
+                Width="70" Margin="35,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>

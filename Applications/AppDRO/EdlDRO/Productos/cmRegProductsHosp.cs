@@ -13,6 +13,8 @@ namespace EdlDRO
         private int _laboratoryid;
         private int _drugid;
         private bool _pendientes;
+        private bool _relacionados;
+        private bool _nuevos;
         private bool _alfabeta;
         private bool _filterlab;
         private bool _filterdro;
@@ -33,6 +35,16 @@ namespace EdlDRO
         {
             get { return _pendientes; }
             set { _pendientes = value; RaisePropertyChanged("Pendientes"); }
+        }
+        public bool Relacionados
+        {
+            get { return _relacionados; }
+            set { _relacionados = value; RaisePropertyChanged("Relacionados"); }
+        }
+        public bool Nuevos
+        {
+            get { return _nuevos; }
+            set { _nuevos = value; RaisePropertyChanged("Nuevos"); }
         }
         public bool AlfaBeta
         {

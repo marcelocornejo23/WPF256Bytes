@@ -1,7 +1,8 @@
 ﻿Create Or Alter Procedure [pro].[uspGetProductsCli]
 (
 	@LaboratoryID int,@DrugID int,
-	@Pendientes bit,@AlfaBeta bit,
+	@Pendientes bit,@Relacionados bit,
+	@Nuevos bit,@AlfaBeta bit,
 	@UserLog varchar(20)
 )
 As
@@ -32,6 +33,8 @@ Begin
 			and (@LaboratoryID=0 or x.LaboratoryID=@LaboratoryID)
 			and (@DrugID=0 or x.DrugID=@DrugID)
 			and (@Pendientes=0 or (y.ProdCliID is null or y.ProdFoxID=0))
+			and (@Relacionados=0 or y.ProductID>0)
+			and (@Nuevos=0 or y.ProductID>=80000)
 			and (@AlfaBeta=0 or y.AlfaBetaID>0)
 		Union
 		Select ProdCliID=a.ProdCliID,ProdCliDesc=case when a.ProdCliID=0 
@@ -47,7 +50,7 @@ Begin
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On a.ProdCliID=d.COD
 			Left Outer Join [ERPBosch].[Products].[Products] e On a.ProdFoxID=e.ProductID
-			Where a.ProductID>70000 and a.ProductID Not In 
+			Where a.ProductID>=80000 and a.ProductID Not In 
 				(Select y.ProductID
 					From [sal].[InvDesProds] a
 					Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
@@ -59,6 +62,7 @@ Begin
 				and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
 				and (@DrugID=0 or a.DrugID=@DrugID)
 				and @Pendientes=0
+				and @Relacionados=0
 				and @AlfaBeta=0 
 			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,
@@ -223,7 +227,8 @@ Begin
 						UnitsCli int,UnitsFox int) x
 					Where x.ProductID>0) z
 				Where y.ProductID=z.ProductID and (y.ProdCliID<>z.ProdCliID 
-					or y.ProdFoxID<>z.ProdFoxID or y.InPriceList<>z.InPriceList)
+					or y.ProdFoxID<>z.ProdFoxID or y.InPriceList<>z.InPriceList
+					or y.UnitsCli<>z.UnitsCli or y.UnitsFox<>z.UnitsFox)
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

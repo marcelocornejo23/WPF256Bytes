@@ -16,7 +16,8 @@ namespace BrlDRO
             try
             {
                 Edl256.FullObservableCollection<EdlDRO.dgProductHosp> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductHosp>();
-                DataTable dt = oDal.GetProductsCli(objReg.LaboratoryID, objReg.DrugID, objReg.Pendientes, objReg.AlfaBeta, UserLog);
+                DataTable dt = oDal.GetProductsCli(objReg.LaboratoryID, objReg.DrugID, objReg.Pendientes, 
+                    objReg.Relacionados, objReg.Nuevos, objReg.AlfaBeta, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgProductHosp oEntity = new EdlDRO.dgProductHosp();
