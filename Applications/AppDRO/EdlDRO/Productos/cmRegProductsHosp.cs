@@ -17,6 +17,7 @@ namespace EdlDRO
         private bool _nuevos;
         private bool _alfabeta;
         private bool _revision;
+        private bool _discontinued;
         private bool _filterlab;
         private bool _filterdro;
         #endregion
@@ -57,6 +58,11 @@ namespace EdlDRO
             get { return _revision; }
             set { _revision = value; RaisePropertyChanged("Revision"); }
         }
+        public bool Discontinued
+        {
+            get { return _discontinued; }
+            set { _discontinued = value; RaisePropertyChanged("Discontinued"); }
+        }
         public bool FilterLab
         {
             get { return _filterlab; }
@@ -86,6 +92,7 @@ namespace EdlDRO
         private string _prodfoxdesc;
         private int _unitsfox;
         private bool _inpricelist;
+        private bool _discontinued;
         #endregion
 
         #region Properties
@@ -150,6 +157,20 @@ namespace EdlDRO
         {
             get { return _inpricelist; }
             set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
+        }
+        public bool Discontinued
+        {
+            get { return _discontinued; }
+            set { _discontinued = value; RaisePropertyChanged("Discontinued");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                return Discontinued ? "gray" : "white";
+            }
         }
         #endregion
 

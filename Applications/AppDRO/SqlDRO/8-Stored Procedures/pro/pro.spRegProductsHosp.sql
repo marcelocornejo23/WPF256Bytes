@@ -3,7 +3,8 @@
 	@LaboratoryID int,@DrugID int,
 	@Pendientes bit,@Relacionados bit,
 	@Nuevos bit,@AlfaBeta bit,
-	@Revision bit,@UserLog varchar(20)
+	@Revision bit,@Discontinued bit,
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -17,7 +18,8 @@ Begin
 			ProductName=isnull(y.name,''),Detail=isnull(y.detail,''),
 			InPriceList=case when z.EntityID is null then 0 else 1 end,
 			UnitsCli=isnull(y.UnitsCli,1),UnitsFox=isnull(y.UnitsFox,0),
-			Units=isnull(y.Units,0),HTypeID=isnull(y.HTypeID,0) From (
+			Units=isnull(y.Units,0),Discontinued=isnull(y.Discontinued,0),
+			HTypeID=isnull(y.HTypeID,0) From (
 		Select a.ProductID,a.ProdDesc,a.LaboratoryID,a.LaboratoryName,a.DrugID,a.DrugName,
 			row_number() over (partition by a.ProductID
 				order by a.ProductID,b.CreDate Desc) as r
@@ -37,6 +39,7 @@ Begin
 			and (@Nuevos=0 or y.ProductID>=80000)
 			and (@AlfaBeta=0 or y.AlfaBetaID>0)
 			and (@Revision=0 or isnull(y.UnitsCli,1)=0)
+			and (@Discontinued=0 or isnull(y.Discontinued,0)=1)
 		Union
 		Select ProdCliID=a.ProdCliID,ProdCliDesc=case when a.ProdCliID=0 
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
@@ -46,13 +49,14 @@ Begin
 				then rtrim(a.Name)+' '+rtrim(a.Detail) 
 				else rtrim(e.Name)+' '+rtrim(e.Detail) end,
 			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,
-			a.UnitsCli,a.UnitsFox,a.Units,a.HTypeID
+			a.UnitsCli,a.UnitsFox,a.Units,a.Discontinued,a.HTypeID
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b  On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On a.ProdCliID=d.COD
 			Left Outer Join [ERPBosch].[Products].[Products] e On a.ProdFoxID=e.ProductID
-			Where a.ProductID>=80000 and a.ProductID Not In 
+			Where (a.ProductID>=80000 or a.ProdCliID>0)
+				and a.ProductID Not In 
 				(Select y.ProductID
 					From [sal].[InvDesProds] a
 					Left Outer Join [sal].[Invoices] b On a.DocID=b.DocID
@@ -64,12 +68,15 @@ Begin
 				and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
 				and (@DrugID=0 or a.DrugID=@DrugID)
 				and @Pendientes=0
-				and @Relacionados=0
-				and @AlfaBeta=0 
-				and @Revision=0
+				and (@Relacionados=0 or a.ProdCliID>0)
+				and	(@Nuevos=0 or a.ProductID>=80000)
+				and (@AlfaBeta=0 or a.AlfaBetaID>0)
+				and (@Revision=0 or a.UnitsCli=0)
+				and (@Discontinued=0 or a.Discontinued=1)
 			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,e.Detail,
-				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,a.HTypeID
+				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,
+				a.Discontinued,a.HTypeID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

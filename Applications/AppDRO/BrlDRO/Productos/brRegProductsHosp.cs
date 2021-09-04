@@ -17,7 +17,7 @@ namespace BrlDRO
             {
                 Edl256.FullObservableCollection<EdlDRO.dgProductHosp> oEntities = new Edl256.FullObservableCollection<EdlDRO.dgProductHosp>();
                 DataTable dt = oDal.GetProductsCli(objReg.LaboratoryID, objReg.DrugID, objReg.Pendientes, 
-                    objReg.Relacionados, objReg.Nuevos, objReg.AlfaBeta, objReg.Revision, UserLog);
+                    objReg.Relacionados, objReg.Nuevos, objReg.AlfaBeta, objReg.Revision, objReg.Discontinued, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgProductHosp oEntity = new EdlDRO.dgProductHosp();
@@ -37,6 +37,7 @@ namespace BrlDRO
                     oEntity.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.Discontinued = Bdl256.fnHelper.ConvertToBool(dr["Discontinued"]);
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProdCliDesc));

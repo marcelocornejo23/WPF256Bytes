@@ -42,24 +42,28 @@
                 lblWidth="100" cntMargin="760,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccLblCheckBox Grid.Column="0" x:Name="AlfaBeta" 
-                Key="Productos AlfaBeta:" valBinding="True"
-                lblWidth="100" cntMargin="880,0,0,0"
+                Key="AlfaBeta:" valBinding="True"
+                lblWidth="60" cntMargin="880,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="0" x:Name="Revision" 
                 Key="Revision:" valBinding="True"
-                lblWidth="60" cntMargin="1000,0,0,0"
+                lblWidth="60" cntMargin="960,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="Discontinued" 
+                Key="Discontinuados:" valBinding="True"
+                lblWidth="90" cntMargin="1035,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccLblCheckBox Grid.Column="0" x:Name="FilterLab" 
-                Key="Filtrar x Laboratorio:" valBinding="True"
-                lblWidth="110" cntMargin="1090,0,0,0"
+                Key="Filtrar x Laboratorio/Droga:" valBinding="True"
+                lblWidth="150" cntMargin="1140,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="0" x:Name="FilterDro" 
                 Key="Filtrar x Droga:" valBinding="True"
-                lblWidth="80" cntMargin="1225,0,0,0"
+                lblWidth="0" cntMargin="1310,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="10,-3,0,0"
+                Width="70" Margin="5,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
@@ -89,7 +93,7 @@
                         Header="LABORATORIO" Width="130" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DrugCliName}" 
-                        Header="DROGA" Width="150" IsReadOnly="True"
+                        Header="DROGA" Width="143" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <cc:dgTemplateColumn Header="UNID" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
@@ -173,18 +177,21 @@
                     <DataGridTextColumn Header="T" Width="14" IsReadOnly="True"
                         Binding="{Binding SaleType}" 
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridTextColumn Binding="{Binding Flag}" 
+                        Header="D"  IsReadOnly="True"
+                        CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
-                valWidth="60" cntMargin="1197,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1190,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyHos" 
-                valWidth="50" cntMargin="1257,0,0,0" valBinding="True"
+                valWidth="50" cntMargin="1250,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
-                valWidth="60" cntMargin="1307,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1300,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>

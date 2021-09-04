@@ -12,7 +12,8 @@ namespace DalDRO
     {
         #region GetProductsCli
         public DataTable GetProductsCli(int LaboratoryID, int DrugID, bool Pendientes, 
-            bool Relacionados, bool Nuevos, bool AlfaBeta, bool Revision, string UserLog)
+            bool Relacionados, bool Nuevos, bool AlfaBeta, 
+            bool Revision, bool Discontinued, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -28,6 +29,7 @@ namespace DalDRO
                 oCmd.Parameters.Add("Nuevos", SqlDbType.Bit).Value = Nuevos;
                 oCmd.Parameters.Add("AlfaBeta", SqlDbType.Bit).Value = AlfaBeta;
                 oCmd.Parameters.Add("Revision", SqlDbType.Bit).Value = Revision;
+                oCmd.Parameters.Add("Discontinued", SqlDbType.Bit).Value = Discontinued;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
