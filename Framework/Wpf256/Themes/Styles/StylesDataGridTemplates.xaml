@@ -41,6 +41,11 @@
               Path=Parent.Background}"/>
     </Style>
 
+    <Style x:Key="dgTemplateTextBlockIntCentStyle" TargetType="{x:Type TextBlock}"
+           BasedOn="{StaticResource dgTemplateTextBlockStyle}">
+        <Setter Property="TextAlignment" Value="Center"/>
+    </Style>
+
     <Style x:Key="dgTemplateTextBlockNumRightStyle" TargetType="{x:Type TextBlock}"
            BasedOn="{StaticResource dgTemplateTextBlockStyle}">
         <Setter Property="Padding" Value="0,0,5,0"/>

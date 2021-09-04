@@ -3,7 +3,7 @@
 	@LaboratoryID int,@DrugID int,
 	@Pendientes bit,@Relacionados bit,
 	@Nuevos bit,@AlfaBeta bit,
-	@UserLog varchar(20)
+	@Revision bit,@UserLog varchar(20)
 )
 As
 Begin
@@ -36,13 +36,15 @@ Begin
 			and (@Relacionados=0 or y.ProductID>0)
 			and (@Nuevos=0 or y.ProductID>=80000)
 			and (@AlfaBeta=0 or y.AlfaBetaID>0)
+			and (@Revision=0 or isnull(y.UnitsCli,1)=0)
 		Union
 		Select ProdCliID=a.ProdCliID,ProdCliDesc=case when a.ProdCliID=0 
 				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(d.NOM,'') end,
 			LabCliID=a.LaboratoryID,LabCliName=isnull(b.Name,''),
 			DrugCliID=a.DrugID,DrugName=isnull(c.Name,''),
-			ProdFoxID=a.ProdFoxID,ProdFoxDesc=case when a.ProdFoxID=0 
-				then rtrim(a.Name)+' '+rtrim(a.Detail) else isnull(e.Name,'') end,
+			ProdFoxID=a.ProdFoxID,ProdFoxDesc=case when e.Name is null
+				then rtrim(a.Name)+' '+rtrim(a.Detail) 
+				else rtrim(e.Name)+' '+rtrim(e.Detail) end,
 			a.ProductID,ProductName=a.Name,a.Detail,a.InPriceList,
 			a.UnitsCli,a.UnitsFox,a.Units,a.HTypeID
 			From [pro].[Products] a
@@ -64,8 +66,9 @@ Begin
 				and @Pendientes=0
 				and @Relacionados=0
 				and @AlfaBeta=0 
+				and @Revision=0
 			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
-				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,
+				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,e.Detail,
 				a.InPriceList,a.UnitsCli,a.UnitsFox,a.Units,a.HTypeID
 	End Try
 	Begin Catch
@@ -98,7 +101,7 @@ Begin
 					and (@DrugID=0 or a.DrugID=@DrugID)
 		Else
 			Begin
-				If Len(@SearchText)<6
+				If Len(@SearchText)<7
 					Select a.ProductID,a.Name,a.Detail,
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,

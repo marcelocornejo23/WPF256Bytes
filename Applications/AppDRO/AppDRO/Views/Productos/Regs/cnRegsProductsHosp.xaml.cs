@@ -110,10 +110,12 @@ namespace AppDRO
             if (dtgParent.SelectedIndex > -1)
             {
                 EdlDRO.dgProductHosp obj = (EdlDRO.dgProductHosp)dtgParent.Items[dtgParent.SelectedIndex];
-                if (obj.ProdFoxID > 0 & obj.UnitsFox == 0 & obj.Units > 0)
+                if (obj.ProductID == 0) obj.Units = 0;
+                if (obj.Units == 0) obj.UnitsFox = 0;
+                if (obj.ProdFoxID > 0 & obj.Units > 0 & obj.UnitsFox < obj.Units)
                     obj.UnitsFox = obj.Units;
-                if (obj.ProdCliID > 0 & obj.UnitsCli == 0)
-                    obj.UnitsCli = 1;
+                if (obj.ProdCliID > 0 & obj.UnitsCli < 0)
+                    obj.UnitsCli = 0;
             }
             objReg.UpdTotal();
         }
@@ -140,7 +142,6 @@ namespace AppDRO
         #endregion
         public override void Debug()
         {
-
         }
     }
 }

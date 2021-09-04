@@ -16,6 +16,7 @@ namespace EdlDRO
         private bool _relacionados;
         private bool _nuevos;
         private bool _alfabeta;
+        private bool _revision;
         private bool _filterlab;
         private bool _filterdro;
         #endregion
@@ -50,6 +51,11 @@ namespace EdlDRO
         {
             get { return _alfabeta; }
             set { _alfabeta = value; RaisePropertyChanged("AlfaBeta"); }
+        }
+        public bool Revision
+        {
+            get { return _revision; }
+            set { _revision = value; RaisePropertyChanged("Revision"); }
         }
         public bool FilterLab
         {
@@ -116,7 +122,14 @@ namespace EdlDRO
         public int UnitsCli
         {
             get { return _unitscli; }
-            set { _unitscli = value; RaisePropertyChanged("UnitsCli"); }
+            set { _unitscli = value; RaisePropertyChanged("UnitsCli");
+                RaisePropertyChanged("Revision");
+            }
+        }
+
+        public bool Revision
+        {
+            get { return UnitsCli == 0 ? true : false; }
         }
         public int ProdFoxID
         {
@@ -146,10 +159,6 @@ namespace EdlDRO
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "UntisCli":
-                    if (UnitsCli == 0 & ProdCliID>0)
-                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO CLIPPER DEBER SER MAYOR QUE CERO";
-                    break;
                 case "UntisFox":
                     if (UnitsFox == 0 & ProdFoxID > 0)
                         ErrorMsg = "LAS UNIDADES DEL PRODUCTO FOXPRO DEBER SER MAYOR QUE CERO";
