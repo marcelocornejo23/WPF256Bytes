@@ -105,6 +105,34 @@ namespace Wpf256
     }
     #endregion
 
+    #region IntColorConverter
+    public class IntColorConverter : IValueConverter
+    {
+        public System.Windows.Media.Color ZeroColor { get; set; }
+        public System.Windows.Media.Color OneColor { get; set; }
+        public System.Windows.Media.Color TwoColor { get; set; }
+        public bool Invert { get; set; }
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            switch((int)value)
+            {
+                case 1:
+                    return new System.Windows.Media.SolidColorBrush(OneColor);
+                case 2:
+                    return new System.Windows.Media.SolidColorBrush(TwoColor);
+                default:
+                    return new System.Windows.Media.SolidColorBrush(ZeroColor);
+            }
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+    #endregion
+
+
     #region ColorForegroundToBooleanConverter
     public class ColorForegroundToBooleanConverter : IValueConverter
     {

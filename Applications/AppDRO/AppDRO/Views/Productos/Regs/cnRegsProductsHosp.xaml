@@ -76,16 +76,34 @@
             <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
                 Width="1400" Height="560" CanUserDeleteRows="False"
                 CanUserResizeColumns="True" CanUserAddRows="False"
+                CanUserSortColumns="True"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Resources>
                     <ui:BoolColorConverter x:Key="BackgroundBoolColorConverter" TrueColor="Red" FalseColor="White"/>
                     <ui:BoolColorConverter x:Key="ForegroundBoolColorConverter" TrueColor="White" FalseColor="Black"/>
+                    <ui:IntColorConverter x:Key="BackgroundIntColorConverter" ZeroColor="White" OneColor="Red" TwoColor="Orange"/>
+                    <ui:IntColorConverter x:Key="ForegroundIntColorConverter" ZeroColor="Black" OneColor="White" TwoColor="White"/>                    
                 </DataGrid.Resources>                
                 <DataGrid.Columns>
-                    <DataGridTextColumn Binding="{Binding ProdCliID, StringFormat='{}{0:00000;;#}'}"
-                        Header="CODIGO" Width="50" IsReadOnly="True"  
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <cc:dgTemplateColumn Header="CODIGO" Width="50">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding ProdCliID, StringFormat={}{0:00000;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockIntCentStyle}"
+                                    Background="{Binding Revprodcli, Converter={StaticResource BackgroundIntColorConverter}}"
+                                    Foreground="{Binding Revprodcli, Converter={StaticResource ForegroundIntColorConverter}}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="5"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"     
+                                    Text="{Binding Path=ProdCliID, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>                    
                     <DataGridTextColumn Binding="{Binding ProdCliDesc}" 
                         Header="PRODUCTO CLIPPER" Width="240" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
@@ -101,7 +119,7 @@
                                 <TextBlock Text="{Binding UnitsCli, StringFormat={}{0:0;;#}}" 
                                     Style="{DynamicResource dgTemplateTextBlockIntCentStyle}"
                                     Background="{Binding Revision, Converter={StaticResource BackgroundBoolColorConverter}}"
-                                    Foreground="{Binding Revision, Converter={StaticResource ForegroundBoolColorConverter}}"/>                                           
+                                    Foreground="{Binding Revision, Converter={StaticResource ForegroundBoolColorConverter}}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>

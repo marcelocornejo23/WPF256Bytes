@@ -71,7 +71,7 @@ Begin
 				and (@Relacionados=0 or a.ProdCliID>0)
 				and	(@Nuevos=0 or a.ProductID>=80000)
 				and (@AlfaBeta=0 or a.AlfaBetaID>0)
-				and (@Revision=0 or a.UnitsCli=0)
+				and (@Revision=0 or ((a.UnitsCli=0 and a.ProdCliID>0) or (ProdCliID=0 and ProdFoxID>0)))
 				and (@Discontinued=0 or a.Discontinued=1)
 			Group By a.ProdCliID,a.ProdFoxID,a.ProductID,a.Name,a.Detail,
 				a.LaboratoryID,b.Name,a.DrugID,c.Name,d.Nom,e.Name,e.Detail,
@@ -226,7 +226,9 @@ Begin
 			Update [pro].[Products]
 				Set ProdCliID=z.ProdCliID,ProdFoxID=z.ProdFoxID,
 					UnitsCli=z.UnitsCli,UnitsFox=z.UnitsFox,
-					InPriceList=z.InPriceList
+					InPriceList=z.InPriceList,Enabled=1,
+					Active=case when Discontinued=1 then 0 else 1 end,
+					UpdUser=@UserLog,UpdDate=getdate()
 				From [pro].[Products] y,
 				(Select ProdCliID=x.ProdCliID,ProdFoxID=x.ProdFoxID,
 					UnitsCli=x.UnitsCli,UnitsFox=x.UnitsFox,
@@ -236,9 +238,12 @@ Begin
 						ProductID int,InPriceList bit,
 						UnitsCli int,UnitsFox int) x
 					Where x.ProductID>0) z
-				Where y.ProductID=z.ProductID and (y.ProdCliID<>z.ProdCliID 
-					or y.ProdFoxID<>z.ProdFoxID or y.InPriceList<>z.InPriceList
-					or y.UnitsCli<>z.UnitsCli or y.UnitsFox<>z.UnitsFox)
+				Where y.ProductID=z.ProductID 
+					and (y.ProdCliID<>z.ProdCliID 
+						or y.ProdFoxID<>z.ProdFoxID or y.InPriceList<>z.InPriceList
+						or y.UnitsCli<>z.UnitsCli or y.UnitsFox<>z.UnitsFox
+						or y.Enabled=0 
+						or (y.Active=0 and y.Discontinued=0))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try

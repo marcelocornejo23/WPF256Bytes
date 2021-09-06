@@ -99,7 +99,23 @@ namespace EdlDRO
         public int ProdCliID
         {
             get { return _prodcliid; }
-            set { _prodcliid = value; RaisePropertyChanged("ProdCliID"); }
+            set
+            {
+                _prodcliid = value; RaisePropertyChanged("ProdCliID");
+                RaisePropertyChanged("Revprodcli");
+            }
+        }
+        public int Revprodcli
+        {
+            get
+            {
+                int RetVal = 0;
+                if (ProdCliID == 0)
+                {
+                    RetVal = ProdFoxID > 0 ? 1 : 2;
+                }
+                return RetVal;
+            }
         }
         public string ProdCliDesc
         {
@@ -129,19 +145,24 @@ namespace EdlDRO
         public int UnitsCli
         {
             get { return _unitscli; }
-            set { _unitscli = value; RaisePropertyChanged("UnitsCli");
+            set
+            {
+                _unitscli = value; RaisePropertyChanged("UnitsCli");
                 RaisePropertyChanged("Revision");
             }
         }
-
         public bool Revision
         {
-            get { return UnitsCli == 0 ? true : false; }
+            get { return ProdCliID > 0 & UnitsCli == 0 ? true : false; }
         }
         public int ProdFoxID
         {
             get { return _prodfoxid; }
-            set { _prodfoxid = value; RaisePropertyChanged("ProdFoxID"); }
+            set
+            {
+                _prodfoxid = value; RaisePropertyChanged("ProdFoxID");
+                RaisePropertyChanged("Revprodcli");
+            }
         }
         public string ProdFoxDesc
         {
@@ -161,7 +182,9 @@ namespace EdlDRO
         public bool Discontinued
         {
             get { return _discontinued; }
-            set { _discontinued = value; RaisePropertyChanged("Discontinued");
+            set
+            {
+                _discontinued = value; RaisePropertyChanged("Discontinued");
                 RaisePropertyChanged("Flag");
             }
         }
