@@ -125,6 +125,7 @@
     <Folder Include="8-Stored Procedures\pla" />
     <Folder Include="4-Triggers\snt" />
     <Folder Include="7-Functions\pla" />
+    <Folder Include="4-Triggers\alf" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SQLDiagrams.docx" />
@@ -289,6 +290,7 @@
     <None Include="8-Stored Procedures\sal\sal.spRegPricesList.sql" />
     <None Include="2-Tables\pur\pur.tbPricesList.sql" />
     <None Include="8-Stored Procedures\pro\pro.spRegProductsHosp.sql" />
+    <None Include="4-Triggers\alf\alf.trUnitTypes.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -869,9 +871,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\99-Data\91.proProducts.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="z-zBorrar\99-Data\92-DosageForms.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="z-zBorrar\99-Data\92-PowerMUnitID.sql" />

@@ -52,6 +52,7 @@ namespace BrlDRO.AlfaBeta
                     EdlDRO.AlfaBeta.cmUnitType oEntity = new EdlDRO.AlfaBeta.cmUnitType();
                     oEntity.UTypeID = Bdl256.fnHelper.ConvertToInt32(dr["UTypeID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.UnitName = dr["UnitName"].ToString().Trim();
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();

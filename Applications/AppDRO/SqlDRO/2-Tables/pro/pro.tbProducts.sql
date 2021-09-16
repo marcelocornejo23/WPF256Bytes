@@ -22,6 +22,7 @@ CREATE TABLE [pro].[Products](
 	[ProductID] [pro].[ProductID] IDENTITY(1,1) NOT NULL,
 	[Name] [varchar](50) NOT NULL,
 	[Detail] [varchar](50) NOT NULL,
+	[UnitName] [varchar](100) NOT NULL DEFAULT(''),
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[Troquel] [pro].[Troquel] NOT NULL,

@@ -33,12 +33,12 @@
             <cc:ccLblCheckBox Grid.Row="1" x:Name="Active" 
                 cntTabOrder="2" cntMargin="130,0,10,0"
                 Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblCheckBox Grid.Row="1" x:Name="OpenMenu" 
+            <cc:ccLblCheckBox Grid.Row="1" x:Name="OpenMenu" 
                 Key="Desplegar Menu:" lblWidth="80"
                 cntMargin="210,0,10,0"
                 valBinding="True" cntIsGridQuery="False"     
                 Style="{DynamicResource wpfActiveStyle}"/>
-        <cc:ccLblTextBox Grid.Row="2" x:Name="UserName" 
+            <cc:ccLblTextBox Grid.Row="2" x:Name="UserName" 
                 Key="Nombre:" cntTabOrder="3"
                 valBinding="true" cntIsRequired="true"    
                 valWidth="150" 
@@ -57,7 +57,7 @@
                 valBinding="true" cntIsRequired="true"
                 cntIsGridQuery="true"                 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-        <my:ccCboThemes Grid.Row="5" x:Name="ThemeID" 
+            <my:ccCboThemes Grid.Row="5" x:Name="ThemeID" 
                 Key="Tema:" cntTabOrder="6"           
                 valBinding="true" cboMaxItemsCollection="100"
                 Style="{DynamicResource LbvComboBoxStyle}"/>

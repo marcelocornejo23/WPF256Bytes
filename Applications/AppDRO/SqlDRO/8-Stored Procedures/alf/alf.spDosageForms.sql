@@ -7,7 +7,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select DosageID,Name,Singular,Active
+		Select DosageID,Name,UnitName,Active
 			From [alf].[DosageForms]
 			Where Enabled=1
 	End Try
@@ -37,10 +37,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [alf].[DosageForms]
-				(Name,Singular,Active,CreUser)
-				Select Name,Singular,Active,@UserLog
+				(Name,UnitName,Active,CreUser)
+				Select Name,UnitName,Active,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50),Singular varchar(30),Active bit)
+					With (Name varchar(50),UnitName varchar(30),Active bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -73,12 +73,12 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [alf].[DosageForms]
-				Set Name=x.Name,Singular=x.Singular,Active=x.Active,
+				Set Name=x.Name,UnitName=x.UnitName,Active=x.Active,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [alf].[DosageForms] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (DosageID int,Name varchar(50),
-						Singular varchar(30),Active bit) x
+						UnitName varchar(30),Active bit) x
 				Where a.DosageID=x.DosageID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -175,7 +175,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[alf].[DosageForms]'
-		Set @Columns='DosageID,name,singular,active,enabled,
+		Set @Columns='DosageID,name,UnitName,active,enabled,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)

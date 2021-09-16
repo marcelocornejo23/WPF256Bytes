@@ -116,6 +116,7 @@ namespace BrlDRO
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.UnitName = dr["UnitName"].ToString().Trim();
                     oEntity.PTypeID = Bdl256.fnHelper.ConvertToInt32(dr["PTypeID"]);
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);

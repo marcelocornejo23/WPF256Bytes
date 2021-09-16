@@ -16,7 +16,7 @@ namespace EdlDRO.AlfaBeta
     {
         private int _dosageid;
         private string _name;
-        private string _singular;
+        private string _unitname;
         private bool? _active;
         private bool? _enabled;
 
@@ -31,10 +31,10 @@ namespace EdlDRO.AlfaBeta
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
         }
-        public string Singular
+        public string UnitName
         {
-            get { return _singular; }
-            set { _singular = value; RaisePropertyChanged("Singular"); }
+            get { return _unitname; }
+            set { _unitname = value; RaisePropertyChanged("UnitName"); }
         }
         public bool? Active
         {

@@ -6,7 +6,7 @@ GO
 CREATE TABLE [alf].[DosageForms](
 	[DosageID] [alf].[DosageID] IDENTITY(1,1) NOT NULL,
 	[Name] [varchar](50) NOT NULL,
-	[Singular] [varchar](30) NOT NULL DEFAULT(''),
+	[UnitName] [varchar](30) NOT NULL DEFAULT(''),
 	[Active] [dbo].[Active],
 	[Enabled] [bit] NOT NULL default (1),
 	[UpdUser] [dbo].[UpdUser],

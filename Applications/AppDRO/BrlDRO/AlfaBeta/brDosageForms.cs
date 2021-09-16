@@ -53,6 +53,7 @@ namespace BrlDRO.AlfaBeta
                     EdlDRO.AlfaBeta.cmDosageForm oEntity = new EdlDRO.AlfaBeta.cmDosageForm();
                     oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
                     oEntity.Name = dr["Name"].ToString().Trim();
+                    oEntity.UnitName = dr["UnitName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBoolean(dr["Active"]);
                     oEntity.Enabled = Bdl256.fnHelper.ConvertToBoolean(dr["Enabled"]);
                     oEntity.CreUser = dr["CreUser"].ToString().Trim();

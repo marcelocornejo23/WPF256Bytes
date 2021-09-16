@@ -13,7 +13,7 @@ As
 Begin
 	Begin Try
 		If IsNumeric(@SearchText)=0
-			Select a.ProductID,a.Name,a.Detail,
+			Select a.ProductID,a.Name,a.Detail,a.UnitName,
 				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 				a.DrugID,DrugName=isnull(c.name,''),a.Active,
 				a.BarCode,a.Troquel,a.Gtin,
@@ -30,7 +30,7 @@ Begin
 		Else
 			Begin
 				If Len(@SearchText)<6
-					Select a.ProductID,a.Name,a.Detail,
+					Select a.ProductID,a.Name,a.Detail,a.UnitName,
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
@@ -44,7 +44,7 @@ Begin
 							and a.Enabled=1
 							and (@LaboratoryID=0 or a.LaboratoryID=@LaboratoryID)
 				Else
-					Select a.ProductID,a.Name,a.Detail,
+					Select a.ProductID,a.Name,a.Detail,a.UnitName,
 						a.LaboratoryID,LaboratoryName=isnull(b.name,''),
 						a.DrugID,DrugName=isnull(c.name,''),a.Active,
 						a.BarCode,a.Troquel,a.Gtin,
@@ -80,7 +80,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(1000),@Sql varchar(1000)
 		Set @Source='[pro].[vProducts]'
-		Set @Columns='productid,Name,Detail,Active,Enabled,Troquel,BarCode,Gtin,
+		Set @Columns='productid,Name,Detail,UnitName,Active,Enabled,Troquel,BarCode,Gtin,
 			Certificate,AlfaBetaID,LaboratoryID,DrugID,DosageID,AMethID,
 			TClassID,MUnitID,CTypeID,STypeID,UTypeID,ZTypeID,Power,CTempID,
 			CTempNote,Units,UnitFrac,UnitPack,UnitItem,DisposicionID,SNTInf,IvaTasaID,
@@ -123,7 +123,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [pro].[Products]
-				(Name,Detail,Active,Troquel,BarCode,Gtin,
+				(Name,Detail,UnitName,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
 					STypeID,UTypeID,ZTypeID,Power,CTempID,
@@ -138,7 +138,7 @@ Begin
 					InPriceList,Discount1,Discount2,
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,UnitsCli,UnitsFox,CreUser)
-				Select Name,Detail,Active,Troquel,BarCode,Gtin,
+				Select Name,Detail,UnitName,Active,Troquel,BarCode,Gtin,
 					Certificate,AlfaBetaID,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
 					STypeID,UTypeID,ZTypeID,Power,CTempID,
@@ -154,7 +154,7 @@ Begin
 					AllowChg,QuoteReq,InfNote,InfUser,InfDate,
 					ProdCliID,ProdFoxID,UnitsCli,UnitsFox,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50),Detail varchar(50),Active bit,
+					With (Name varchar(50),Detail varchar(50),UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),
 						Certificate char(7),AlfaBetaID int,LaboratoryID int,
 						DrugID int,DosageID int,AMethID int,TClassID int,
@@ -207,7 +207,7 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set Name=x.Name,Detail=x.Detail,Active=x.Active,
+				Set Name=x.Name,Detail=x.Detail,UnitName=x.UnitName,Active=x.Active,
 					Troquel=x.Troquel,BarCode=x.BarCode,
 					Gtin=x.Gtin,Certificate=x.Certificate,
 					PTypeID=x.PTypeID,HTypeID=x.HTypeID,
@@ -240,7 +240,8 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [pro].[Products] a,
 				    OpenXml (@iDoc,@XmlPath,2) 
-					With (ProductID int,Name varchar(50),Detail varchar(50),Active bit,
+					With (ProductID int,Name varchar(50),Detail varchar(50),
+						UnitName varchar(100),Active bit,
 						Troquel char(7),BarCode char(13),Gtin char(14),PTypeID int,
 						Certificate char(7),AlfaBetaID int,LaboratoryID int,
 						DrugID int,DosageID int,AMethID int,TClassID int,

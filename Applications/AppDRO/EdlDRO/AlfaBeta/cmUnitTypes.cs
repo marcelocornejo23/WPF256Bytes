@@ -15,6 +15,7 @@ namespace EdlDRO.AlfaBeta
     {
         private int _utypeid;
         private string _name;
+        private string _unitname;
 
         [Edl256.Help(HelpText = "PrimaryKey")]
         public int UTypeID
@@ -26,6 +27,11 @@ namespace EdlDRO.AlfaBeta
         {
             get { return _name; }
             set { _name = value; RaisePropertyChanged("Name"); }
+        }
+        public string UnitName
+        {
+            get { return _unitname; }
+            set { _unitname = value; RaisePropertyChanged("UnitName"); }
         }
     }
 }

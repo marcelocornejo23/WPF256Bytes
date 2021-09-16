@@ -15,6 +15,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
         <cc:ccLblTextBox Grid.Row="0" x:Name="UTypeID" 
                     cntTabOrder="1"
@@ -27,6 +28,11 @@
                     valWidth="250" txtCharacterCasing="Upper" 
                     cntIsRequired="true"     
                     valBinding="True" txtMaxLength="40"       
+                    Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="UnitName" 
+                    Key="Nombre Unitario:" cntTabOrder="2"
+                    valWidth="200" txtCharacterCasing="Upper" 
+                    txtMaxLength="20" valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
     </Grid>
 </ui:cnCRUD>

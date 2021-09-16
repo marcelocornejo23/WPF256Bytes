@@ -68,6 +68,12 @@
             valBinding="true" valWidth="220"
             cntIsRequired="true"
             Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="4" x:Name="SaleType" 
+            Key="Tip:" cntTabOrder="7" 
+            cntIsGridQuery="true" 
+            valWidth="20" valBinding="True" 
+            Visibility="Hidden" 
+            Style="{DynamicResource LbvTextBlockStyle}"/>       
         <local:ccCboLaboratories Grid.Row="5" x:Name="LaboratoryID" 
             Key="Laboratorio:" cntTabOrder="5" 
             valBinding="true" valWidth="220"

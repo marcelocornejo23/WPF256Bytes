@@ -7,8 +7,9 @@
              xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
              xmlns:local="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
-             cntPrimaryKey="DosageID"
-             cntQueryOrder="Name" cntAllowBtnState="True"   
+             cntPrimaryKey="DosageID" cntEvalEnable="False"
+             cntQueryOrder="Name" cntAllowBtnState="True"  
+             cntEmptyCondition="DosageID NOT IN (999)"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
         Style="{DynamicResource GridChildFormStyle}">
@@ -35,8 +36,8 @@
                     cntIsRequired="true" txtMaxLength="40"      
                     valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>
-        <cc:ccLblTextBox Grid.Row="2" x:Name="Singular" 
-                    Key="Singular:" cntTabOrder="2"
+        <cc:ccLblTextBox Grid.Row="2" x:Name="UnitName" 
+                    Key="Nombre Unitario:" cntTabOrder="2"
                     valWidth="200" txtCharacterCasing="Upper" 
                     txtMaxLength="30" valBinding="True"      
                     Style="{DynamicResource LbvTextBoxStyle}"/>        

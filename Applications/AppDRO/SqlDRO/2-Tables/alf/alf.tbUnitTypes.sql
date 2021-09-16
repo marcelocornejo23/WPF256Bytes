@@ -6,6 +6,7 @@ GO
 CREATE TABLE [alf].[UnitTypes](
 	[UTypeID] [alf].[UTypeID] IDENTITY(1,1) NOT NULL,
 	[Name] [varchar](50) NOT NULL,
+	[UnitName] [varchar](20) NOT NULL DEFAULT(''),
 	[UpdUser] [dbo].[UpdUser],
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],

@@ -71,7 +71,6 @@ namespace EdlDRO
     #region enProductInf
     public class enProductInf: enProduct
     {
-        public int Units { get; set; }
         public bool TempLack { get; set; }
         public bool Fragile { get; set; }
         public int PDrugID { get; set; }
@@ -174,6 +173,7 @@ namespace EdlDRO
         private int _productid;
         private string _name;
         private string _detail;
+        private string _unitname;
         private bool? _active;
         private bool? _enabled;
         private int _laboratoryid;
@@ -283,6 +283,18 @@ namespace EdlDRO
             {
                 _detail = value;
                 RaisePropertyChanged("Detail");
+                RaisePropertyChanged("ProdDesc");
+                RaisePropertyChanged("ProdUnid");
+                RaisePropertyChanged("ProdUnit");
+            }
+        }
+        public string UnitName
+        {
+            get { return _unitname; }
+            set
+            {
+                _unitname = value;
+                RaisePropertyChanged("UnitName");
                 RaisePropertyChanged("ProdDesc");
                 RaisePropertyChanged("ProdUnid");
                 RaisePropertyChanged("ProdUnit");
@@ -428,6 +440,9 @@ namespace EdlDRO
                 string RetVal = "";
                 switch (_htypeid)
                 {
+                    //case 1:
+                    //    RetVal = "E";
+                    //    break;
                     case 2:
                         RetVal = "H";
                         break;

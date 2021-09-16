@@ -4,7 +4,7 @@ As
 		LaboratoryName=isnull(b.name,''),
 		DrugName=isnull(c.name,''),
 		DosageName=isnull(d.name,''),
-		DosageUnit=case when isnull(d.singular,'')='' then isnull(d.name,'') else d.singular end,
+		DosageUnit=case when isnull(d.unitname,'')='' then isnull(d.name,'') else d.unitname end,
 		MUnitName=isnull(e.name,''),
 		CTempName=isnull(g.Name,'')
 		From [pro].[Products] a
@@ -30,9 +30,10 @@ As
 		a.STypeID,STypeName=isnull(g.Name,''),
 		a.MUnitID,MUnitName=isnull(h.Name,''),
 		a.DosageID,DosageName=isnull(i.Name,''),
-		DosageUnit=case when isnull(i.singular,'')='' 
-			then isnull(i.name,'') else i.singular end,
+		DosageUnit=case when isnull(i.unitname,'')='' 
+			then isnull(i.name,'') else i.unitname end,
 		a.UTypeID,UTypeName=isnull(j.Name,''),
+		UTypeUnit=isnull(j.unitname,''),
 		a.UPrice,a.LastCost,a.AverageCost,
 		a.AllowChg,a.QuoteReq,a.InfNote
 		From [pro].[Products] a

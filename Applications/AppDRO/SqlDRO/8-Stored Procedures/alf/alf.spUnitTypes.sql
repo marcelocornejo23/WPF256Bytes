@@ -7,7 +7,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select UTypeID,Name
+		Select UTypeID,Name,UnitName
 			From [alf].[UnitTypes]
 	End Try
 	Begin Catch
@@ -36,10 +36,10 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Insert Into [alf].[UnitTypes]
-				(Name,CreUser)
-				Select Name,@UserLog
+				(Name,UnitName,CreUser)
+				Select Name,UnitName,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (Name varchar(50))
+					With (Name varchar(50),UnitName varchar(20))
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -72,11 +72,11 @@ Begin
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [alf].[UnitTypes]
-				Set Name=x.Name,
+				Set Name=x.Name,UnitName=x.UnitName,
 					UpdUser=@UserLog,UpdDate=GETDATE()
 				From [alf].[UnitTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (UTypeID int,Name varchar(50)) x
+					With (UTypeID int,Name varchar(50),UnitName varchar(20)) x
 				Where a.UTypeID=x.UTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -137,7 +137,7 @@ Begin
 	Begin Try
 		Declare @Source varchar(100),@Columns varchar(900),@Sql varchar(1000)
 		Set @Source='[alf].[UnitTypes]'
-		Set @Columns='UTypeID,name,
+		Set @Columns='UTypeID,name,unitname,
 			upduser,upddate,creuser,credate' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
