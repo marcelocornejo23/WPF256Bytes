@@ -45,4 +45,35 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class dgCboDosageForms : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.AlfaBeta.brDosageForms oBrl = new BrlDRO.AlfaBeta.brDosageForms();
+            try
+            {
+                List<EdlDRO.AlfaBeta.enDosageForm> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.AlfaBeta.enDosageForm oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.DosageID,
+                        Name = oEntity.Name.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
 }

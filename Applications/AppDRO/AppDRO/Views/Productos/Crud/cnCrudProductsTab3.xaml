@@ -77,7 +77,7 @@
                 cntIsGridQuery="false" txtMaxLength="100"    
                 valWidth="270" txtCharacterCasing="Upper" 
                 cntIsRequired="false"     
-                valBinding="True" 
+                valBinding="True" txtHeight="35"
                 Style="{DynamicResource LbvTextBoxStyle}"/>            
             <local:ccCboProdSaleTypes Grid.Row="5" x:Name="HTypeID" 
                 Key="Comercializacion:" cntTabOrder="6"
@@ -141,7 +141,7 @@
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccLblTextBox Grid.Row="15" x:Name="Note" 
                 cntTabOrder="18" valWidth="270"
-                valBinding="true" txtHeight="50"
+                valBinding="true" txtHeight="30"
                 Style="{DynamicResource genNoteStyle}"/>
         </Grid>
         <Grid Grid.Column="1">

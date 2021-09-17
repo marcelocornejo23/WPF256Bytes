@@ -91,6 +91,8 @@ CREATE TABLE [pro].[Products](
 	[InfNote] [varchar](250) DEFAULT(''),
 	[InfUser] [dbo].[UpdUser],
 	[InfDate] [dbo].[UpdDate],
+	[RevUser] [dbo].[UpdUser],
+	[RevDate] [dbo].[UpdDate],
 	[ProdCliID] [int] NOT NULL DEFAULT (0),
 	[ProdFoxID] [int] NOT NULL DEFAULT (0),
 	[UnitsCli] [int] NOT NULL DEFAULT (0),

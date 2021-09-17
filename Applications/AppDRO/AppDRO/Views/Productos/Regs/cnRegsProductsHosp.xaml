@@ -78,6 +78,7 @@
                 CanUserResizeColumns="True" CanUserAddRows="False"
                 CanUserSortColumns="True"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
+                ColumnHeaderStyle ="{StaticResource DatagridSortColumnHeaderStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Resources>
                     <ui:BoolColorConverter x:Key="BackgroundBoolColorConverter" TrueColor="Red" FalseColor="White"/>

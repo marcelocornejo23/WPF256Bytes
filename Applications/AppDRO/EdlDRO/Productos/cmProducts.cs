@@ -248,6 +248,8 @@ namespace EdlDRO
         private string _infnote;
         private string _infuser;
         private DateTime _infdate;
+        private string _revuser;
+        private DateTime _revdate;
         private bool? _inpricelist;
         private decimal _discount1;
         private decimal _discount2;
@@ -817,6 +819,29 @@ namespace EdlDRO
             get { return _infdate; }
             set { _infdate = value; RaisePropertyChanged("InfDate"); }
         }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public string RevUser
+        {
+            get { return _revuser; }
+            set { _revuser = value; RaisePropertyChanged("RevUser");
+                RaisePropertyChanged("Revision");
+            }
+        }
+        public bool Revision
+        {
+            get
+            {
+                return !String.IsNullOrEmpty(RevUser);
+            }
+        }
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public DateTime RevDate
+        {
+            get { return _revdate; }
+            set { _revdate = value; RaisePropertyChanged("RevDate"); }
+        }
+
         [Edl256.Help(HelpText = "NotDuplicate")]
         public bool? InPriceList
         {
@@ -1332,6 +1357,7 @@ namespace EdlDRO
         private bool _active;
         private string _productname;
         private string _detail;
+        private string _unitname;
         private int _htypeid;
         private string _troquel;
         private string _barcode;
@@ -1432,6 +1458,15 @@ namespace EdlDRO
                 _detail = value;
                 RaisePropertyChanged("Detail");
                 RaisePropertyChanged("ProdDesc");
+            }
+        }
+        public string UnitName
+        {
+            get { return _unitname; }
+            set
+            {
+                _unitname = value;
+                RaisePropertyChanged("UnitName");
             }
         }
         public string ProdDesc
