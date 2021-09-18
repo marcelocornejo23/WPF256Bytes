@@ -11,6 +11,7 @@ namespace EdlDRO
         public int ProductID { get; set; }
         public string Name { get; set; }
         public string Detail { get; set; }
+        public string UnitName { get; set; }
         public bool Active { get; set; }
         public bool SNTInf { get; set; }
         public bool Serialized { get; set; }
@@ -58,6 +59,7 @@ namespace EdlDRO
         public int UnitItem { get; set; }
         public int UnitPack { get; set; }
         public int Units { get; set; }
+        public string Power { get; set; }
         public string Flag
         {
             get
@@ -76,7 +78,6 @@ namespace EdlDRO
         public int PDrugID { get; set; }
         public string CTypeName { get; set; }
         public string STypeName { get; set; }
-        public string Power { get; set; }
         public int MUnitID { get; set; }
         public string MUnitName { get; set; }
         public int DosageID { get; set; }
@@ -208,7 +209,6 @@ namespace EdlDRO
         private string _ctempnote;
         private int _ivatasaid;
         private int _units;
-        private int _unitfrac;
         private int _unitpack;
         private int _unititem;
         private bool? _sntinf;
@@ -227,8 +227,6 @@ namespace EdlDRO
         private decimal _lastcost;
         private DateTime _lastcostdate;
         private decimal _averagecost;
-        private decimal _especialcost;
-        private DateTime _especialcostdate;
 
         private int _sizeheight;
         private int _sizelength;
@@ -248,6 +246,7 @@ namespace EdlDRO
         private string _infnote;
         private string _infuser;
         private DateTime _infdate;
+        private bool? _revision;
         private string _revuser;
         private DateTime _revdate;
         private bool? _inpricelist;
@@ -586,11 +585,6 @@ namespace EdlDRO
             get { return _unitpack; }
             set { _unitpack = value; RaisePropertyChanged("UnitPack"); }
         }
-        public int UnitFrac
-        {
-            get { return _unitfrac; }
-            set { _unitfrac = value; RaisePropertyChanged("UnitFrac"); }
-        }
         public int UnitItem
         {
             get { return _unititem; }
@@ -700,19 +694,6 @@ namespace EdlDRO
         {
             get { return _averagecost; }
             set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
-        }
-
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public decimal EspecialCost
-        {
-            get { return _especialcost; }
-            set { _especialcost = value; RaisePropertyChanged("EspecialCost"); }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public DateTime EspecialCostDate
-        {
-            get { return _especialcostdate; }
-            set { _especialcostdate = value; RaisePropertyChanged("EspecialCostDate"); }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -828,13 +809,14 @@ namespace EdlDRO
                 RaisePropertyChanged("Revision");
             }
         }
-        public bool Revision
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public bool? Revision
         {
-            get
-            {
-                return !String.IsNullOrEmpty(RevUser);
-            }
+            get { return _revision; }
+            set { _revision = value; RaisePropertyChanged("Revision"); }
         }
+
         [Edl256.Help(HelpText = "NotDuplicate")]
         public DateTime RevDate
         {

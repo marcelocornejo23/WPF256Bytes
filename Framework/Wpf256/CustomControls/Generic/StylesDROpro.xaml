@@ -111,16 +111,6 @@
         <Setter Property="txtStringFormatDisabled" Value="000000000;;#########"/>
     </Style>
 
-    <Style x:Key="proUnitFracStyle" TargetType="{x:Type cc:ccLblTextBox}" 
-        BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
-        <Setter Property="Key" Value="Unidades de Fraccionamiento:"/>
-        <Setter Property="lblWidth" Value="150"/>
-        <Setter Property="valWidth" Value="35"/>
-        <Setter Property="txtMaxLength" Value="4"/>
-        <Setter Property="txtStringFormatEnabled" Value="####"/>
-        <Setter Property="txtStringFormatDisabled" Value="####;;####"/>
-    </Style>
-
     <Style x:Key="proExpMinMonthStyle" TargetType="{x:Type cc:ccLblTextBox}" 
         BasedOn="{StaticResource LbvTextBoxIntegerStyle}">
         <Setter Property="Key" Value="Vto Mínimo (meses):"/>

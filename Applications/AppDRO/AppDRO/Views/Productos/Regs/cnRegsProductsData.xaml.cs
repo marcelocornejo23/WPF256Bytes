@@ -24,8 +24,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.cmRegProductsData();
             EdlDRO.cmRegProductsData def = new EdlDRO.cmRegProductsData();
             Edl256.InpcHelper.ResetProperties(def);
-            //def.FilterLab = true;
-            //def.FilterDro = true;
+            def.Active = true;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -64,9 +63,11 @@ namespace AppDRO
                 TClassID.IsEnabled = true;
                 CTempID.IsEnabled = true;
                 Facturados.IsEnabled = true;
-                Revision.IsEnabled = true;
+                Revisar.IsEnabled = true;
+                Revisado.IsEnabled = true;
                 Serialized.IsEnabled = true;
                 Labelled.IsEnabled = true;
+                Active.IsEnabled = true;
                 SNTInf.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 dtgParent.IsEnabled = false;
@@ -102,9 +103,11 @@ namespace AppDRO
                     TClassID.IsEnabled = false;
                     CTempID.IsEnabled = false;
                     Facturados.IsEnabled = false;
-                    Revision.IsEnabled = false;
+                    Revisar.IsEnabled = false;
+                    Revisado.IsEnabled = false;
                     Serialized.IsEnabled = false;
                     Labelled.IsEnabled = false;
+                    Active.IsEnabled = false;
                     SNTInf.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
@@ -133,16 +136,6 @@ namespace AppDRO
         #region dtgParent_DataGridCellValue
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
-            if (dtgParent.SelectedIndex > -1)
-            {
-                EdlDRO.dgProductData obj = (EdlDRO.dgProductData)dtgParent.Items[dtgParent.SelectedIndex];
-                if (obj.ProductID == 0) obj.Units = 0;
-                if (obj.Units == 0) obj.UnitsFox = 0;
-                if (obj.ProdFoxID > 0 & obj.Units > 0 & obj.UnitsFox < obj.Units)
-                    obj.UnitsFox = obj.Units;
-                if (obj.ProdCliID > 0 & obj.UnitsCli < 0)
-                    obj.UnitsCli = 0;
-            }
             objReg.UpdTotal();
         }
         #endregion

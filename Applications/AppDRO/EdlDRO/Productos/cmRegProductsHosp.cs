@@ -205,7 +205,7 @@ namespace EdlDRO
             {
                 case "UntisFox":
                     if (UnitsFox == 0 & ProdFoxID > 0)
-                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO FOXPRO DEBER SER MAYOR QUE CERO";
+                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO FOXPRO DEBE SER MAYOR QUE CERO";
                     break;
             }
             return ErrorMsg;

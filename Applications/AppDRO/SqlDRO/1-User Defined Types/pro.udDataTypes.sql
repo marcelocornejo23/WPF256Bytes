@@ -15,7 +15,6 @@ CREATE TYPE [pro].[SerialID] FROM [int] NOT NULL
 CREATE TYPE [pro].[PackID] FROM [int] NOT NULL
 CREATE TYPE [pro].[TraceCode] FROM [varchar](38) NOT NULL
 CREATE TYPE [pro].[LabelCode] FROM [varchar](100) NOT NULL
-CREATE TYPE [pro].[UnitFrac] FROM [int] NOT NULL
 CREATE TYPE [pro].[UnitPack] FROM [int] NOT NULL
 CREATE TYPE [pro].[UnitItem] FROM [int] NOT NULL
 CREATE TYPE [pro].[Fragile] FROM [bit] NOT NULL
@@ -27,7 +26,6 @@ EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[pro].[Certificat
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[pro].[BarCode]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[pro].[Gtin]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[pro].[Certificate]'
-EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[UnitFrac]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[UnitPack]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[UnitItem]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[CTempID]' 

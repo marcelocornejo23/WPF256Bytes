@@ -21,9 +21,11 @@ namespace EdlDRO
         private int _tclassid;
         private int _ctempid;
         private bool _facturados;
-        private bool _revision;
+        private bool _revisar;
+        private bool _revisado;
         private bool _serialized;
         private bool _labelled;
+        private bool _active;
         private bool _sntinf;
         #endregion
 
@@ -83,10 +85,15 @@ namespace EdlDRO
             get { return _facturados; }
             set { _facturados = value; RaisePropertyChanged("Facturados"); }
         }
-        public bool Revision
+        public bool Revisar
         {
-            get { return _revision; }
-            set { _revision = value; RaisePropertyChanged("Revision"); }
+            get { return _revisar; }
+            set { _revisar = value; RaisePropertyChanged("Revisar"); }
+        }
+        public bool Revisado
+        {
+            get { return _revisado; }
+            set { _revisado = value; RaisePropertyChanged("Revisado"); }
         }
         public bool Serialized
         {
@@ -97,6 +104,11 @@ namespace EdlDRO
         {
             get { return _labelled; }
             set { _labelled = value; RaisePropertyChanged("Labelled"); }
+        }
+        public bool Active
+        {
+            get { return _active; }
+            set { _active = value; RaisePropertyChanged("Active"); }
         }
         public bool SNTInf
         {
@@ -111,118 +123,138 @@ namespace EdlDRO
     public class dgProductData : EdlDRO.dgProductDetail
     {
         #region Fields
-        private int _prodcliid;
-        private string _prodclidesc;
-        private int _labcliid;
-        private string _labcliname;
-        private int _drugcliid;
-        private int _unitscli;
-        private string _drugcliname;
-        private int _prodfoxid;
-        private string _prodfoxdesc;
-        private int _unitsfox;
-        private bool _inpricelist;
         private bool _discontinued;
+        private string _power;
+        private bool _revision;
+        private string _revuser;
+        private DateTime _revdate;
+        private int _ptypeid;
+        private string _ptypename;
+        private int _dosageid;
+        private string _dosagename;
+        private string _dosageunit;
+        private int _munitid;
+        private string _munitname;
+        private int _utypeid;
+        private string _utypename;
+        private int _amethid;
+        private string _amethname;
+        private string _ctypename;
+        private string _stypename;
+        private int _tclassid;
+        private string _tclassname;
         #endregion
 
         #region Properties
-        public int ProdCliID
-        {
-            get { return _prodcliid; }
-            set
-            {
-                _prodcliid = value; RaisePropertyChanged("ProdCliID");
-                RaisePropertyChanged("Revprodcli");
-            }
-        }
-        public int Revprodcli
-        {
-            get
-            {
-                int RetVal = 0;
-                if (ProdCliID == 0)
-                {
-                    RetVal = ProdFoxID > 0 ? 1 : 2;
-                }
-                return RetVal;
-            }
-        }
-        public string ProdCliDesc
-        {
-            get { return _prodclidesc; }
-            set { _prodclidesc = value; RaisePropertyChanged("ProdCliDesc"); }
-        }
-        public int LabCliID
-        {
-            get { return _labcliid; }
-            set { _labcliid = value; RaisePropertyChanged("LabCliID"); }
-        }
-        public string LabCliName
-        {
-            get { return _labcliname; }
-            set { _labcliname = value; RaisePropertyChanged("LabCliName"); }
-        }
-        public int DrugCliID
-        {
-            get { return _drugcliid; }
-            set { _drugcliid = value; RaisePropertyChanged("DrugCliID"); }
-        }
-        public string DrugCliName
-        {
-            get { return _drugcliname; }
-            set { _drugcliname = value; RaisePropertyChanged("DrugCliName"); }
-        }
-        public int UnitsCli
-        {
-            get { return _unitscli; }
-            set
-            {
-                _unitscli = value; RaisePropertyChanged("UnitsCli");
-                RaisePropertyChanged("Revision");
-            }
-        }
-        public bool Revision
-        {
-            get { return ProdCliID > 0 & UnitsCli == 0 ? true : false; }
-        }
-        public int ProdFoxID
-        {
-            get { return _prodfoxid; }
-            set
-            {
-                _prodfoxid = value; RaisePropertyChanged("ProdFoxID");
-                RaisePropertyChanged("Revprodcli");
-            }
-        }
-        public string ProdFoxDesc
-        {
-            get { return _prodfoxdesc; }
-            set { _prodfoxdesc = value; RaisePropertyChanged("ProdFoxDesc"); }
-        }
-        public int UnitsFox
-        {
-            get { return _unitsfox; }
-            set { _unitsfox = value; RaisePropertyChanged("UnitsFox"); }
-        }
-        public bool InPriceList
-        {
-            get { return _inpricelist; }
-            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
-        }
         public bool Discontinued
         {
             get { return _discontinued; }
+            set { _discontinued = value; RaisePropertyChanged("Discontinued");}
+        }
+        public string Power
+        {
+            get { return _power; }
+            set { _power = value; RaisePropertyChanged("Power"); }
+        }
+        public int PTypeID
+        {
+            get { return _ptypeid; }
+            set { _ptypeid = value; RaisePropertyChanged("PTypeID"); }
+        }
+        public string PTypeName
+        {
+            get { return _ptypename; }
+            set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
+        }
+        public int DosageID
+        {
+            get { return _dosageid; }
+            set { _dosageid = value; RaisePropertyChanged("DosageID"); }
+        }
+        public string DosageName
+        {
+            get { return _dosagename; }
+            set { _dosagename = value; RaisePropertyChanged("DosageName"); }
+        }
+        public string DosageUnit
+        {
+            get { return _dosageunit; }
+            set { _dosageunit = value; RaisePropertyChanged("DosageUnit"); }
+        }
+        public int MUnitID
+        {
+            get { return _munitid; }
+            set { _munitid = value; RaisePropertyChanged("MUnitID"); }
+        }
+        public string MUnitName
+        {
+            get { return _munitname; }
+            set { _munitname = value; RaisePropertyChanged("MUnitName"); }
+        }
+        public int UTypeID
+        {
+            get { return _utypeid; }
+            set { _utypeid = value; RaisePropertyChanged("UTypeID"); }
+        }
+        public string UTypeName
+        {
+            get { return _utypename; }
+            set { _utypename = value; RaisePropertyChanged("MUnitName"); }
+        }
+        public int AMethID
+        {
+            get { return _amethid; }
+            set { _amethid = value; RaisePropertyChanged("AMethID"); }
+        }
+        public string AMethName
+        {
+            get { return _amethname; }
+            set { _amethname = value; RaisePropertyChanged("AMethName"); }
+        }
+        public string CTypeName
+        {
+            get { return _ctypename; }
+            set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
+        }
+        public string STypeName
+        {
+            get { return _stypename; }
+            set { _stypename = value; RaisePropertyChanged("STypeName"); }
+        }
+        public int TClassID
+        {
+            get { return _tclassid; }
+            set { _tclassid = value; RaisePropertyChanged("TClassID"); }
+        }
+        public string TClassName
+        {
+            get { return _tclassname; }
+            set { _tclassname = value; RaisePropertyChanged("TClassName"); }
+        }
+        public bool Revision
+        {
+            get { return _revision; }
             set
             {
-                _discontinued = value; RaisePropertyChanged("Discontinued");
+                _discontinued = value; RaisePropertyChanged("Revision");
                 RaisePropertyChanged("Flag");
             }
+        }
+        public string RevUser
+        {
+            get { return _revuser; }
+            set { _revuser = value; RaisePropertyChanged("RevUser"); }
+        }
+        public DateTime RevDate
+        {
+            get { return _revdate; }
+            set { _revdate = value; RaisePropertyChanged("RevDate"); }
         }
         public string Flag
         {
             get
             {
-                return Discontinued ? "gray" : "white";
+                return Revision ? "green" : "white";
             }
         }
         #endregion
@@ -233,9 +265,9 @@ namespace EdlDRO
             string ErrorMsg = "";
             switch (ColumnName)
             {
-                case "UntisFox":
-                    if (UnitsFox == 0 & ProdFoxID > 0)
-                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO FOXPRO DEBER SER MAYOR QUE CERO";
+                case "Untis":
+                    if (Units == 0)
+                        ErrorMsg = "LAS UNIDADES DEL PRODUCTO DEBE SER MAYOR QUE CERO";
                     break;
             }
             return ErrorMsg;
@@ -247,7 +279,7 @@ namespace EdlDRO
         {
             get
             {
-                return ProdCliID > 0 ? ProdCliID.ToString() : ProductID.ToString();
+                return ProductID.ToString();
             }
         }
         #endregion
@@ -273,7 +305,7 @@ namespace EdlDRO
         public void UpdTotal()
         {
             RaisePropertyChanged("SubQtyTot");
-            RaisePropertyChanged("SubQtyHos");
+            RaisePropertyChanged("SubQtyRev");
             RaisePropertyChanged("SubQtyPen");
         }
         public int SubQtyTot
@@ -283,18 +315,18 @@ namespace EdlDRO
                 return Products.Count();
             }
         }
-        public int SubQtyHos
+        public int SubQtyRev
         {
             get
             {
-                return Products.Where(x => x.ProductID > 0).Count();
+                return Products.Where(x => x.Revision).Count();
             }
         }
         public int SubQtyPen
         {
             get
             {
-                return Products.Count() - Products.Where(x => x.ProductID > 0).Count();
+                return Products.Where(x => !x.Revision).Count();
             }
         }
         #endregion

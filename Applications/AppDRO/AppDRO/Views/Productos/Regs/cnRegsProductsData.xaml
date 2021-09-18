@@ -30,7 +30,7 @@
                 valWidth="180" lblWidth="50" 
                 Style="{DynamicResource alfDrugStyle}"/>
             <dro:ccCboProductTypes Grid.Column="0" x:Name="PTypeID" 
-                Key="Tipo de Producto:" 
+                Key="Tipos de Producto:" 
                 valBinding="true" cntMargin="490,5,0,0"
                 valWidth="180" lblWidth="90"
                 Style="{DynamicResource LbvComboBoxStyle}"/>            
@@ -41,22 +41,24 @@
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <dro:ccCboProdSaleTypes Grid.Column="0" x:Name="HTypeID" 
                 Key="Comercializacion:" 
-                valBinding="true" cntMargin="1080,5,0,0"
-                valWidth="120" lblWidth="90" 
+                valBinding="true" cntMargin="1070,5,0,0"
+                valWidth="120" lblWidth="85" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-
-
             <cc:ccLblCheckBox Grid.Column="0" x:Name="Facturados" 
                 Key="Facturados:" valBinding="True"
-                lblWidth="80" cntMargin="1295,0,0,0"
+                lblWidth="70" cntMargin="1275,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Column="0" x:Name="Revision" 
-                Key="Revision:" valBinding="True"
-                lblWidth="80" cntMargin="1385,0,5,0"
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="Revisado" 
+                Key="Revisado:" valBinding="True"
+                lblWidth="65" cntMargin="1360,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="Revisar" 
+                Key="Revisar:" valBinding="True"
+                lblWidth="45" cntMargin="1440,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccButton  Grid.Column="1" x:Name="btnSearch"  
                 Content="BUSCAR" Height="22"
-                Width="70" Margin="5,-3,0,0"
+                Width="55" Margin="5,-3,0,0"
                 Click="btnSearch_Click"            
                 Style="{DynamicResource ButtonStyle}"/>
         </Grid>
@@ -88,18 +90,21 @@
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <dro:ccCboConservationTemps Grid.Column="0" x:Name="CTempID" 
                 Key="Conservacion:" 
-                valBinding="true" cntMargin="1080,0,0,0"
-                valWidth="120" lblWidth="90"                                          
+                valBinding="true" cntMargin="1070,0,0,0"
+                valWidth="120" lblWidth="85"                                          
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-
             <cc:ccLblCheckBox Grid.Column="0" x:Name="Serialized" 
                 Key="Serializado:" valBinding="True"
-                lblWidth="80" cntMargin="1295,0,0,0"
+                lblWidth="70" cntMargin="1275,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblCheckBox Grid.Column="0" x:Name="Labelled" 
                 Key="Etiquetado:" valBinding="True"
-                lblWidth="80" cntMargin="1385,0,0,0"
+                lblWidth="65" cntMargin="1360,0,0,0"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Column="0" x:Name="Active" 
+                Key="Activo:" valBinding="True"
+                lblWidth="45" cntMargin="1440,0,0,0"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
             <cc:ccLblCheckBox Grid.Column="0" x:Name="SNTInf" 
                 Key="SNT:" valBinding="True"
                 lblWidth="40" cntMargin="1505,0,0,0"
@@ -126,7 +131,7 @@
                     <cc:dgTemplateColumn Header="PRODUCTO" Width="200">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Name}" 
+                                <TextBlock Text="{Binding ProductName}" 
                                     Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
@@ -134,7 +139,7 @@
                             <DataTemplate>
                                 <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}" >
                                     <TextBox.Text>
-                                        <Binding Path="Name" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                        <Binding Path="ProductName" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
                                     </TextBox.Text>
                                 </cc:dgTextBox>
                             </DataTemplate>
@@ -190,7 +195,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DROGA" Width="140" IsReadOnly="False">
+                    <cc:dgTemplateColumn Header="DROGA" Width="160" IsReadOnly="False">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding DrugName}" 
@@ -271,7 +276,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="UNIDADES" Width="120" IsReadOnly="False">
+                    <cc:dgTemplateColumn Header="UNIDADES" Width="73" IsReadOnly="False">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding UTypeName}" 
@@ -281,24 +286,27 @@
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <dro:dgCboUnitTypes Style="{DynamicResource ComboBoxGridStyle}"  
-                                    cboParentName="UnitName" 
+                                    cboParentName="UTypeName" 
                                     SelectedValue="{Binding Path=UTypeID, Mode=TwoWay, 
                                     UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
+                    <DataGridTextColumn Binding="{Binding SaleType}" 
+                        Header="T" Width="20" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
-                valWidth="60" cntMargin="1190,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1370,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyHos" 
-                valWidth="50" cntMargin="1250,0,0,0" valBinding="True"
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyRev" 
+                valWidth="50" cntMargin="1430,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
-                valWidth="60" cntMargin="1300,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1480,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>            
         </Grid>

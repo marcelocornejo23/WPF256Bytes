@@ -128,12 +128,6 @@
             valBinding="true"
             cntMargin="165,0,10,0"
             Style="{DynamicResource proUnitPackStyle}"/>
-        <!--<cc:ccLblTextBox Grid.Row="18" x:Name="UnitFrac" 
-            cntTabOrder="11"
-            valBinding="true"
-            cntIsRequired="true"  
-            cntMargin="115,0,10,0"
-            Style="{DynamicResource proUnitFracStyle}"/>-->
         <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
             Key="Serializado:" lblWidth="70"
             cntTabOrder="2" 
