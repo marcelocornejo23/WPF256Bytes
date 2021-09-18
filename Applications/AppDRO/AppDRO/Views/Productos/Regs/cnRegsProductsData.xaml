@@ -117,12 +117,12 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" 
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" FrozenColumnCount="5"
                 Width="1560" Height="560" CanUserDeleteRows="False"
                 CanUserResizeColumns="True" CanUserAddRows="False"
-                CanUserSortColumns="True" HorizontalScrollBarVisibility="Auto"
+                CanUserSortColumns="False" HorizontalScrollBarVisibility="Auto"
+                MouseDoubleClick="dtgParent_MouseDoubleClick"
                 DataGridCellValue="dtgParent_DataGridCellValue"  
-                ColumnHeaderStyle ="{StaticResource DatagridSortColumnHeaderStyle}"
                 Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
@@ -162,55 +162,6 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DESCRIPCION POR UNIDAD" Width="320">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding UnitName}" 
-                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}" >
-                                    <TextBox.Text>
-                                        <Binding Path="UnitName" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
-                                    </TextBox.Text>
-                                </cc:dgTextBox>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="LABORATORIO" Width="140" IsReadOnly="False">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding LaboratoryName}" 
-                                    Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <dro:dgCboLaboratories Style="{DynamicResource ComboBoxGridStyle}"  
-                                    cboParentName="LaboratoryName" cboIsPreLoaded="False"
-                                    SelectedValue="{Binding Path=LaboratoryID, Mode=TwoWay, 
-                                    UpdateSourceTrigger=PropertyChanged}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="DROGA" Width="160" IsReadOnly="False">
-                        <DataGridTemplateColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding DrugName}" 
-                                    Style="{DynamicResource dgTemplateTextBlockStyle}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellTemplate>
-                        <DataGridTemplateColumn.CellEditingTemplate>
-                            <DataTemplate>
-                                <dro:dgCboDrugs Style="{DynamicResource ComboBoxGridStyle}"  
-                                    cboParentName="DrugName" cboIsPreLoaded="False"
-                                    SelectedValue="{Binding Path=DrugID, Mode=TwoWay, 
-                                    UpdateSourceTrigger=PropertyChanged}"/>
-                            </DataTemplate>
-                        </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="UNID" Width="40">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
@@ -226,11 +177,28 @@
                                     Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>
+                    </cc:dgTemplateColumn>                    
+                    <cc:dgTemplateColumn Header="DESCRIPCION POR UNIDAD" Width="300">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding UnitName}"
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBox Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}">
+                                    <TextBox.Text>
+                                        <Binding Path="UnitName" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                    </TextBox.Text>
+                                </cc:dgTextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>                    
                     <cc:dgTemplateColumn Header="POTENCIA" Width="70">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding Power}" 
+                                <TextBlock Text="{Binding Power}"
                                     Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
@@ -248,13 +216,13 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding MUnitName}" 
-                                    Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <dro:dgCboUnitsOfMeasurements Style="{DynamicResource ComboBoxGridStyle}"  
-                                    cboParentName="MUnitName" 
+                                    cboParentName="MUnitName" cboMaxItemsCollection="200"
                                     SelectedValue="{Binding Path=MUnitID, Mode=TwoWay, 
                                     UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
@@ -264,13 +232,13 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding DosageName}" 
-                                    Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <dro:dgCboDosageForms Style="{DynamicResource ComboBoxGridStyle}"  
-                                    cboParentName="DosagName" 
+                                    cboParentName="DosageName" cboMaxItemsCollection="200"
                                     SelectedValue="{Binding Path=DosageID, Mode=TwoWay, 
                                     UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
@@ -280,21 +248,196 @@
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding UTypeName}" 
-                                    Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
                             <DataTemplate>
                                 <dro:dgCboUnitTypes Style="{DynamicResource ComboBoxGridStyle}"  
-                                    cboParentName="UTypeName" 
+                                    cboParentName="UTypeName" cboIsPreLoaded="False"
+                                    cboMaxItemsCollection="200"
                                     SelectedValue="{Binding Path=UTypeID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="LABORATORIO" Width="140" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding LaboratoryName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboLaboratories Style="{DynamicResource ComboBoxGridStyle}"  
+                                    cboParentName="LaboratoryName" cboIsPreLoaded="False"
+                                    SelectedValue="{Binding Path=LaboratoryID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="DROGA" Width="160" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding DrugName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboDrugs Style="{DynamicResource ComboBoxGridStyle}"  
+                                    cboParentName="DrugName" cboIsPreLoaded="False"
+                                    SelectedValue="{Binding Path=DrugID, Mode=TwoWay, 
                                     UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
                     <DataGridTextColumn Binding="{Binding SaleType}" 
                         Header="T" Width="20" IsReadOnly="True"
-                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
+                        CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                    <DataGridCheckBoxColumn Header="REV" Width="20" IsReadOnly="False"
+                        Binding="{Binding Revision, UpdateSourceTrigger=PropertyChanged}"/>
+                    <cc:dgTemplateColumn Header="TROQUEL" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Troquel}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBox MaxLength="7" 
+                                    Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}" >
+                                    <TextBox.Text>
+                                        <Binding Path="Troquel" StringFormat="{}{0:0;;#}}" 
+                                            Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                    </TextBox.Text>
+                                </cc:dgTextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="COD.BARRA" Width="95">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding BarCode}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBox MaxLength="13"
+                                    Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}" >
+                                    <TextBox.Text>
+                                        <Binding Path="BarCode" StringFormat="{}{0:0;;#}}"
+                                            Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                    </TextBox.Text>
+                                </cc:dgTextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="GTIN" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Gtin}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBox MaxLength="14"
+                                    Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}" >
+                                    <TextBox.Text>
+                                        <Binding Path="Gtin" StringFormat="{}{0:0;;#}}" 
+                                            Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                    </TextBox.Text>
+                                </cc:dgTextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="CERT" Width="40">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Certificate}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBox MaxLength="5"
+                                    Style="{DynamicResource dgTemplateTextBoxUpperCaseStyle}" >
+                                    <TextBox.Text>
+                                        <Binding Path="Certificate" StringFormat="{}{0:0;;#}}" 
+                                            Mode="TwoWay" UpdateSourceTrigger="PropertyChanged"/>
+                                    </TextBox.Text>
+                                </cc:dgTextBox>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="TIPO DE PRODUCTO" Width="130" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding PTypeName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboProductTypes Style="{DynamicResource ComboBoxGridStyle}"  
+                                    cboParentName="PTypeName" cboMaxItemsCollection="200"
+                                    SelectedValue="{Binding Path=PTypeID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="TIPO DE CONTROL" Width="150" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding CTypeName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboControlTypes Style="{DynamicResource ComboBoxGridStyle}"  
+                                    cboParentName="CTypeName" cboMaxItemsCollection="200"
+                                    SelectedValue="{Binding Path=CTypeID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="TIPO DE VENTA" Width="150" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding STypeName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboSaleTypes Style="{DynamicResource ComboBoxGridStyle}"  
+                                    cboParentName="STypeName" cboMaxItemsCollection="200"
+                                    SelectedValue="{Binding Path=STypeID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="VIA DE ADMINISTRACION" Width="150" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding AMethName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboAdministrationMethods Style="{DynamicResource ComboBoxGridStyle}"  
+                                    cboParentName="AMethName" cboMaxItemsCollection="200"
+                                    SelectedValue="{Binding Path=AMethID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 

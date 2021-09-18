@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -18,13 +19,16 @@ namespace AppDRO
 {
     public partial class cnRegsProductsData : Wpf256.cnRegs
     {
+        private bool Revision = false;
+
         EdlDRO.cmRegProductsData objReg;
         public cnRegsProductsData()
         {
             _oEntContext = new EdlDRO.cmRegProductsData();
             EdlDRO.cmRegProductsData def = new EdlDRO.cmRegProductsData();
             Edl256.InpcHelper.ResetProperties(def);
-            def.Active = true;
+            def.Facturados = true;
+            //def.Active = true;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -137,6 +141,30 @@ namespace AppDRO
         private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
         {
             objReg.UpdTotal();
+        }
+        #endregion
+
+        #region dtgParent_MouseDoubleClick
+        private void dtgParent_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            DependencyObject dep = (DependencyObject)e.OriginalSource;
+            while ((dep != null) & !(dep is DataGridCell) & !(dep is DataGridColumnHeader))
+            {
+                dep = VisualTreeHelper.GetParent(dep);
+            }
+            if (dep == null)
+                return;
+            if (dep is DataGridColumnHeader)
+            {
+                DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
+                int IndexCol = columnHeader.DisplayIndex;
+                if(IndexCol==12)
+                {
+                    Revision = !Revision;
+                    objReg.Products.Update(x => x.Revision = Revision);
+                    objReg.UpdTotal();
+                }
+            }
         }
         #endregion
 

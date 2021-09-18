@@ -416,6 +416,7 @@
         <Setter Property="Foreground" Value="Black"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="IsEditable" Value="True"/>
+        <Setter Property="Padding" Value="5,0,0,0"/>
         <Setter Property="ComboBox.ItemContainerStyle">
             <Setter.Value>
                 <Style TargetType="ComboBoxItem" BasedOn="{StaticResource ComboBoxItemBaseStyle}"/>

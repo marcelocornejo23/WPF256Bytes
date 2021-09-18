@@ -135,7 +135,7 @@
                     <cc:dgTemplateColumn Header="PRODUCTO FOXPRO" Width="240">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding ProdFoxDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                <TextBlock Text="{Binding ProdFoxDesc}" Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>
@@ -169,7 +169,7 @@
                     <cc:dgTemplateColumn Header="PRODUCTO HOSPITALARIO" Width="300">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
+                                <TextBlock Text="{Binding ProdDesc}" Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                         <DataGridTemplateColumn.CellEditingTemplate>

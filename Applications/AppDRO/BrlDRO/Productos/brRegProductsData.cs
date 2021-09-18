@@ -12,7 +12,7 @@ namespace BrlDRO
         #region GetProductsDat
         public void GetProductsDat(EdlDRO.cmRegProductsData objReg, string UserLog)
         {
-            List<EdlDRO.enProduct> oEntities = new List<EdlDRO.enProduct>();
+            List<EdlDRO.dgProductData> oEntities = new List<EdlDRO.dgProductData>();
             try
             {
                 DalDRO.daRegProductsData oDal = new DalDRO.daRegProductsData();
@@ -67,8 +67,9 @@ namespace BrlDRO
                     oEntity.STypeName = dr["STypeName"].ToString().Trim();
                     oEntity.TClassID = Bdl256.fnHelper.ConvertToInt32(dr["TClassID"]);
                     oEntity.TClassName = dr["TClassName"].ToString().Trim();
-                    objReg.Products.Add(oEntity);
+                    oEntities.Add(oEntity);
                 }
+                objReg.Products.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail));
             }
             catch (Exception ex)
             {

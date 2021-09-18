@@ -120,27 +120,17 @@ namespace EdlDRO
     #endregion
 
     #region dgProductData
-    public class dgProductData : EdlDRO.dgProductDetail
+    public class dgProductData : EdlDRO.dgProdInfDetail
     {
         #region Fields
         private bool _discontinued;
-        private string _power;
         private bool _revision;
         private string _revuser;
         private DateTime _revdate;
         private int _ptypeid;
         private string _ptypename;
-        private int _dosageid;
-        private string _dosagename;
-        private string _dosageunit;
-        private int _munitid;
-        private string _munitname;
-        private int _utypeid;
-        private string _utypename;
         private int _amethid;
         private string _amethname;
-        private string _ctypename;
-        private string _stypename;
         private int _tclassid;
         private string _tclassname;
         #endregion
@@ -150,11 +140,6 @@ namespace EdlDRO
         {
             get { return _discontinued; }
             set { _discontinued = value; RaisePropertyChanged("Discontinued");}
-        }
-        public string Power
-        {
-            get { return _power; }
-            set { _power = value; RaisePropertyChanged("Power"); }
         }
         public int PTypeID
         {
@@ -166,41 +151,6 @@ namespace EdlDRO
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
         }
-        public int DosageID
-        {
-            get { return _dosageid; }
-            set { _dosageid = value; RaisePropertyChanged("DosageID"); }
-        }
-        public string DosageName
-        {
-            get { return _dosagename; }
-            set { _dosagename = value; RaisePropertyChanged("DosageName"); }
-        }
-        public string DosageUnit
-        {
-            get { return _dosageunit; }
-            set { _dosageunit = value; RaisePropertyChanged("DosageUnit"); }
-        }
-        public int MUnitID
-        {
-            get { return _munitid; }
-            set { _munitid = value; RaisePropertyChanged("MUnitID"); }
-        }
-        public string MUnitName
-        {
-            get { return _munitname; }
-            set { _munitname = value; RaisePropertyChanged("MUnitName"); }
-        }
-        public int UTypeID
-        {
-            get { return _utypeid; }
-            set { _utypeid = value; RaisePropertyChanged("UTypeID"); }
-        }
-        public string UTypeName
-        {
-            get { return _utypename; }
-            set { _utypename = value; RaisePropertyChanged("MUnitName"); }
-        }
         public int AMethID
         {
             get { return _amethid; }
@@ -210,16 +160,6 @@ namespace EdlDRO
         {
             get { return _amethname; }
             set { _amethname = value; RaisePropertyChanged("AMethName"); }
-        }
-        public string CTypeName
-        {
-            get { return _ctypename; }
-            set { _ctypename = value; RaisePropertyChanged("CTypeName"); }
-        }
-        public string STypeName
-        {
-            get { return _stypename; }
-            set { _stypename = value; RaisePropertyChanged("STypeName"); }
         }
         public int TClassID
         {
@@ -236,7 +176,7 @@ namespace EdlDRO
             get { return _revision; }
             set
             {
-                _discontinued = value; RaisePropertyChanged("Revision");
+                _revision = value; RaisePropertyChanged("Revision");
                 RaisePropertyChanged("Flag");
             }
         }

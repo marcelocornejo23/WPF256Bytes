@@ -26,6 +26,7 @@
     </Style>
     <Style x:Key="dgTemplateTextBlockAlignToLeftStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="5,0,0,0"/>
     </Style>
     <Style x:Key="dgTemplateTextBlockAlignToRightkStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Right"/>
@@ -65,6 +66,9 @@
         <Setter Property="Padding" Value="0,0,10,0"/>
         <Setter Property="TextAlignment" Value="Right"/>
     </Style>
+    
+    
+    
 
     <Style x:Key="dgTemplateTextBoxStyle" TargetType="{x:Type TextBox}">
         <Setter Property="FocusManager.FocusedElement" Value="{Binding RelativeSource={RelativeSource Self}}"/>
@@ -94,6 +98,7 @@
     <Style x:Key="dgTemplateTextBoxUpperCaseStyle" TargetType="{x:Type TextBox}"
            BasedOn="{StaticResource dgTemplateTextBoxStyle}">
         <Setter Property="CharacterCasing" Value="Upper"/>
+        <Setter Property="Padding" Value="5,0,0,0"/>
     </Style>
 
     <Style x:Key="dgTemplateTextBoxNumericStyle" TargetType="{x:Type TextBox}"
@@ -121,6 +126,7 @@
     <Style x:Key="dgTemplateTextBoxAlignToLeftStyle" TargetType="{x:Type TextBox}"
            BasedOn="{StaticResource dgTemplateTextBoxStyle}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Padding" Value="5,0,0,0"/>
     </Style>
 
     <Style x:Key="dgTemplateTextBoxNumericBindingEnabledStyle" TargetType="{x:Type TextBox}"
