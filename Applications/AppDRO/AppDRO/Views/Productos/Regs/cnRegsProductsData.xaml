@@ -298,11 +298,11 @@
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
-                valWidth="60" cntMargin="1370,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1360,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyRev" 
-                valWidth="50" cntMargin="1430,0,0,0" valBinding="True"
+                valWidth="60" cntMargin="1420,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"                   
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyPen" 
