@@ -123,6 +123,8 @@ namespace EdlDRO
     public class dgProductData : EdlDRO.dgProdInfDetail
     {
         #region Fields
+        public bool _inpricelist;
+        public bool _enabled;
         private bool _discontinued;
         private bool _revision;
         private string _revuser;
@@ -136,6 +138,16 @@ namespace EdlDRO
         #endregion
 
         #region Properties
+        public bool InPriceList
+        {
+            get { return _inpricelist; }
+            set { _inpricelist = value; RaisePropertyChanged("InPriceList"); }
+        }
+        public bool Enabled
+        {
+            get { return _enabled; }
+            set { _enabled = value; RaisePropertyChanged("Enabled"); }
+        }
         public bool Discontinued
         {
             get { return _discontinued; }
@@ -283,8 +295,8 @@ namespace EdlDRO
     public class cmRegProductsData : rgProductsData
     {
         public Edl256.FullObservableCollection<dgProductData> Products = new Edl256.FullObservableCollection<dgProductData>();
-        //public Edl256.FullObservableCollection<dgProductData> ProdBase = new Edl256.FullObservableCollection<dgProductData>();
         public List<dgProductData> ProdBase = new List<dgProductData>();
+        public List<dgProductData> ProdUpdt = new List<dgProductData>();
         public cmRegProductsData()
         {
             Products.CollectionChanged += Products_CollectionChanged;
@@ -330,6 +342,56 @@ namespace EdlDRO
         {
             if (Products != null) Products.Clear();
             if (ProdBase != null) ProdBase.Clear();
+            if (ProdUpdt != null) ProdUpdt.Clear();
+        }
+        #endregion
+
+        #region Compare
+        public bool Compare(bool Valid)
+        {
+            ProdUpdt.Clear();
+            bool RetVal = false;
+            for (int i = 0; i < Products.Count; i++)
+            {
+                if ((Products[i].ProductName != ProdBase[i].ProductName) ||
+                    (Products[i].Detail != ProdBase[i].Detail) ||
+                    (Products[i].UnitName != ProdBase[i].UnitName) ||
+                    (Products[i].Units != ProdBase[i].Units) ||
+                    (Products[i].Power != ProdBase[i].Power) ||
+                    (Products[i].MUnitID != ProdBase[i].MUnitID) ||
+                    (Products[i].UTypeID != ProdBase[i].UTypeID) ||
+                    (Products[i].DosageID != ProdBase[i].DosageID) ||
+                    (Products[i].CTempID != ProdBase[i].CTempID) ||
+                    (Products[i].HTypeID != ProdBase[i].HTypeID) ||
+                    (Products[i].CTempID != ProdBase[i].CTempID) ||
+                    (Products[i].STypeID != ProdBase[i].STypeID) ||
+                    (Products[i].AMethID != ProdBase[i].AMethID) ||
+                    (Products[i].TClassID != ProdBase[i].TClassID) ||
+                    (Products[i].PTypeID != ProdBase[i].PTypeID) ||
+                    (Products[i].LaboratoryID != ProdBase[i].LaboratoryID) ||
+                    (Products[i].DrugID != ProdBase[i].DrugID) ||
+                    (Products[i].Troquel != ProdBase[i].Troquel) ||
+                    (Products[i].BarCode != ProdBase[i].BarCode) ||
+                    (Products[i].Gtin != ProdBase[i].Gtin) ||
+                    (Products[i].Certificate != ProdBase[i].Certificate) ||
+                    (Products[i].InPriceList != ProdBase[i].InPriceList) ||
+                    (Products[i].Serialized != ProdBase[i].Serialized) ||
+                    (Products[i].Labelled != ProdBase[i].Labelled) ||
+                    (Products[i].SNTInf != ProdBase[i].SNTInf) ||
+                    (Products[i].Discontinued != ProdBase[i].Discontinued) ||
+                    (Products[i].Active != ProdBase[i].Active) ||
+                    (Products[i].Enabled != ProdBase[i].Enabled) ||
+                    (Products[i].Revision != ProdBase[i].Revision))
+                {
+                    RetVal = true;
+                    if (Valid)
+                    {
+                        break;
+                    }
+                    ProdUpdt.Add(Products[i]);
+                }
+            }
+            return RetVal;
         }
         #endregion
     }

@@ -12,8 +12,8 @@ As
 Begin
 	Begin Try
 		Select a.ProductID,a.Name,a.Detail,a.UnitName,a.Units,a.Power,
-			a.Troquel,a.BarCode,a.Gtin,a.Certificate,a.Active,
-			a.HTypeID,HTypeName=isnull(m.Name,''),
+			a.Troquel,a.BarCode,a.Gtin,a.Certificate,a.Active,a.Enabled,
+			a.HTypeID,HTypeName=isnull(m.Name,''),a.InPriceList,
 			a.CTempID,CTempName=isnull(l.Name,''),a.CTempNote,
 			a.Serialized,a.Labelled,a.SNTInf,a.Discontinued,
 			a.Revision,a.RevUser,a.RevDate,

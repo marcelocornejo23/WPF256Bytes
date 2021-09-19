@@ -173,23 +173,9 @@ namespace AppDRO
         {
             string RetVal = "";
             RetVal = dtgParent.Validate();
-            bool IsUpdate = false;
             if (String.IsNullOrEmpty(RetVal))
             {
-                for (int i = 0; i < objReg.Products.Count; i++)
-                {
-                    if ((objReg.Products[i].ProductName != objReg.ProdBase[i].ProductName) ||
-                        (objReg.Products[i].Detail != objReg.ProdBase[i].Detail) ||
-                        (objReg.Products[i].UnitName != objReg.ProdBase[i].UnitName) ||
-                        (objReg.Products[i].Units != objReg.ProdBase[i].Units) ||
-                        (objReg.Products[i].LaboratoryID != objReg.ProdBase[i].LaboratoryID) ||
-                        (objReg.Products[i].DrugID != objReg.ProdBase[i].DrugID))
-                    {
-                        IsUpdate = true;
-                        break;
-                    }
-                }
-                if (!IsUpdate)
+                if (!objReg.Compare(true))
                     RetVal = "NO SE HA ACTUALIZADO NINGUN PRODUCTO";
             }
             return RetVal;
@@ -204,8 +190,10 @@ namespace AppDRO
             {
                 pgbBegin(10);
                 pgbUpdate(5);
+                objReg.Compare(false);
+                pgbUpdate(8);
                 BrlDRO.brRegProductsData oBrl = new BrlDRO.brRegProductsData();
-                RetVal = oBrl.UpdProductsDat(objReg.Products, Wpf256.bcApplication._UserLog);
+                RetVal = oBrl.UpdProductsDat(objReg.ProdUpdt, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)

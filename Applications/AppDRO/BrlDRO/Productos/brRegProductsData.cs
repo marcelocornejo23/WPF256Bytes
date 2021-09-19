@@ -30,6 +30,8 @@ namespace BrlDRO
                     oEntity.Detail = dr["Detail"].ToString().Trim();
                     oEntity.UnitName = dr["UnitName"].ToString().Trim();
                     oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
+                    oEntity.Enabled = Bdl256.fnHelper.ConvertToBool(dr["Enabled"]);
+                    oEntity.InPriceList = Bdl256.fnHelper.ConvertToBool(dr["InPriceList"]);
                     oEntity.BarCode = dr["BarCode"].ToString().Trim();
                     oEntity.Troquel = dr["Troquel"].ToString().Trim();
                     oEntity.Gtin = dr["Gtin"].ToString().Trim();
@@ -69,7 +71,6 @@ namespace BrlDRO
                     oEntity.STypeName = dr["STypeName"].ToString().Trim();
                     oEntity.TClassID = Bdl256.fnHelper.ConvertToInt32(dr["TClassID"]);
                     oEntity.TClassName = dr["TClassName"].ToString().Trim();
-
                     oEntity.ClipID = Bdl256.fnHelper.ConvertToInt32(dr["ClipID"]);
                     oEntity.ClipName = dr["ClipName"].ToString().Trim();
                     oEntity.ClipUnit = dr["ClipUnit"].ToString().Trim();
@@ -77,7 +78,13 @@ namespace BrlDRO
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail));
-                objReg.ProdBase.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail));
+                objReg.ProdBase.Clear();
+                foreach (EdlDRO.dgProductData item in objReg.Products)
+                {
+                    EdlDRO.dgProductData iten = new EdlDRO.dgProductData();
+                    Edl256.InpcHelper.CopyObject(item, iten);
+                    objReg.ProdBase.Add(iten);
+                }
             }
             catch (Exception ex)
             {
@@ -87,7 +94,7 @@ namespace BrlDRO
         #endregion
 
         #region UpdProductsDat
-        public string UpdProductsDat(Edl256.FullObservableCollection<EdlDRO.dgProductData> oCollection, string UserLog)
+        public string UpdProductsDat(List<EdlDRO.dgProductData> oCollection, string UserLog)
         {
             DalDRO.daRegProductsData oDal = new DalDRO.daRegProductsData();
             string RetVal = "";

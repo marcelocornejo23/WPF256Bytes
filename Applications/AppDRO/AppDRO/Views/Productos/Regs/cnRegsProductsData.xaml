@@ -498,6 +498,36 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="ACCION TERAPEUTICA" Width="150" IsReadOnly="False">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding TClassName}" 
+                                    Style="{DynamicResource dgTemplateTextBlockAlignToLeftStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <dro:dgCboTherapeuticClasss Style="{DynamicResource ComboBoxGridStyle}"  
+                                    cboParentName="TClassName" cboMaxItemsCollection="200"
+                                    SelectedValue="{Binding Path=TClassID, Mode=TwoWay, 
+                                    UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
+                    <DataGridCheckBoxColumn Header="LIS" Width="20" IsReadOnly="False"
+                        Binding="{Binding InPriceList, UpdateSourceTrigger=PropertyChanged}"/>                    
+                    <DataGridCheckBoxColumn Header="SER" Width="20" IsReadOnly="False"
+                        Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridCheckBoxColumn Header="ETI" Width="20" IsReadOnly="False"
+                        Binding="{Binding Labelled, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridCheckBoxColumn Header="SNT" Width="20" IsReadOnly="False"
+                        Binding="{Binding SNTInf, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridCheckBoxColumn Header="DIS" Width="20" IsReadOnly="False"
+                        Binding="{Binding Discontinued, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridCheckBoxColumn Header="ACT" Width="20" IsReadOnly="False"
+                        Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridCheckBoxColumn Header="HAB" Width="25" IsReadOnly="False"
+                        Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}"/>                    
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 
