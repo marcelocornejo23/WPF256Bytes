@@ -527,7 +527,17 @@
                     <DataGridCheckBoxColumn Header="ACT" Width="20" IsReadOnly="False"
                         Binding="{Binding Active, UpdateSourceTrigger=PropertyChanged}"/>
                     <DataGridCheckBoxColumn Header="HAB" Width="25" IsReadOnly="False"
-                        Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}"/>                    
+                        Binding="{Binding Enabled, UpdateSourceTrigger=PropertyChanged}"/>
+                    <DataGridTextColumn Binding="{Binding RevUser}" 
+                        Header="USUARIO" Width="130" IsReadOnly="True"
+                        CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Style="{DynamicResource TextBlockRevDateStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </cc:dgDatePickerColumn>
                 </DataGrid.Columns>
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtyTot" 

@@ -28,7 +28,6 @@ namespace AppDRO
             EdlDRO.cmRegProductsData def = new EdlDRO.cmRegProductsData();
             Edl256.InpcHelper.ResetProperties(def);
             def.Facturados = true;
-            //def.Active = true;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

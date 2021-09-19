@@ -73,6 +73,80 @@ Begin
 End
 GO
 
+Create Or Alter Procedure [pro].[uspUpdProductsDat]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pro].[Products]
+				Set Name=z.ProductName,Detail=z.Detail,UnitName=z.UnitName,
+					Active=z.Active,Enabled=z.Enabled,InPriceList=z.InPriceList,
+					BarCode=z.BarCode,Troquel=z.Troquel,Gtin=z.Gtin,
+					Certificate=z.Certificate,HTypeID=z.HTypeID,CTempID=z.CTempID,
+					SNTInf=z.SNTInf,Serialized=z.Serialized,Labelled=z.Labelled,
+					Discontinued=z.Discontinued,Units=z.Units,TClassID=z.TClassID,
+					LaboratoryID=z.LaboratoryID,DrugID=z.DrugID,PTypeID=z.PTypeID,
+					DosageID=z.DosageID,MUnitID=z.MUnitID,UTypeID=z.UTypeID,
+					AMethID=z.AMethID,CTypeID=z.CTypeID,STypeID=z.STypeID,
+					RevUser=case when z.Revision=1 then @UserLog else y.RevUser end,
+					RevDate=case when z.Revision=1 then getdate() else y.RevDate end,
+					Revision=z.Revision,UpdUser=@UserLog,UpdDate=getdate()
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,ProductName=x.ProductName,
+					Detail=x.Detail,UnitName=x.UnitName,Active=x.Active,
+					Enabled=x.Enabled,InPriceList=x.InPriceList,
+					BarCode=x.BarCode,Troquel=x.Troquel,Gtin=x.Gtin,
+					Certificate=x.Certificate,HTypeID=x.HTypeID,
+					CTempID=x.CTempID,SNTInf=x.SNTInf,
+					Serialized=x.Serialized,Labelled=x.Labelled,
+					Discontinued=x.Discontinued,Units=x.Units,
+					LaboratoryID=x.LaboratoryID,DrugID=x.DrugID,
+					PTypeID=x.PTypeID,DosageID=x.DosageID,
+					MUnitID=x.MUnitID,UTypeID=x.UTypeID,
+					AMethID=x.AMethID,CTypeID=x.CTypeID,
+					STypeID=x.STypeID,TClassID=x.TClassID,
+					Revision=x.Revision
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (ProductID int,ProductName varchar(50),
+						Detail varchar(50),UnitName varchar(100),
+						Active bit,Enabled bit,InPriceList bit,
+						BarCode char(13),Troquel char(7),Power char(16),
+						Gtin char(14),Certificate char(5),
+						HTypeID int,CTempID int,SNTInf bit,
+						Serialized bit,Labelled bit,Discontinued bit,
+						Units int,LaboratoryID int,DrugID int,
+						PTypeID int,DosageID int,MUnitID int,
+						UTypeID int,AMethID int,CTypeID int,
+						STypeID int,TClassID int,Revision bit) x) z
+				Where y.ProductID=z.ProductID
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 
 
 
