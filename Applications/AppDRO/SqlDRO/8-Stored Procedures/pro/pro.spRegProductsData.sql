@@ -8,12 +8,15 @@
 	@UserLog varchar(20)
 )
 As
+--EXEC [pro].[uspGetProductsDat] 0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,'MC'
 Begin
 	Begin Try
 		Select a.ProductID,a.Name,a.Detail,a.UnitName,a.Units,a.Power,
-			a.Troquel,a.BarCode,a.Gtin,a.Certificate,a.Active,a.HTypeID,
-			a.CTempID,a.CTempNote,a.Serialized,a.Labelled,a.SNTInf,
-			a.Discontinued,	a.Revision,a.RevUser,a.RevDate,
+			a.Troquel,a.BarCode,a.Gtin,a.Certificate,a.Active,
+			a.HTypeID,HTypeName=isnull(m.Name,''),
+			a.CTempID,CTempName=isnull(l.Name,''),a.CTempNote,
+			a.Serialized,a.Labelled,a.SNTInf,a.Discontinued,
+			a.Revision,a.RevUser,a.RevDate,
 			a.LaboratoryID,LaboratoryName=isnull(b.Name,''),
 			a.DrugID,DrugName=isnull(c.Name,''),
 			a.PTypeID,PTypeName=isnull(d.Name,''),
@@ -23,7 +26,9 @@ Begin
 			a.AMethID,AMethName=isnull(h.Name,''),
 			a.CTypeID,CTypeName=isnull(i.Name,''),
 			a.STypeID,STypeName=isnull(j.Name,''),
-			a.TClassID,TClassName=isnull(k.Name,'')
+			a.TClassID,TClassName=isnull(k.Name,''),
+			ClipID=isnull(z.COD,0),ClipName=upper(isnull(z.NOM,'')),
+			ClipUnit=upper(isnull(z.DES,''))
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c on a.DrugID=c.DrugID
@@ -35,6 +40,10 @@ Begin
 			Left Outer Join [alf].[ControlTypes] i On a.CTypeID=i.CTypeID
 			Left Outer Join [alf].[SaleTypes] j On a.STypeID=j.STypeID
 			Left Outer Join [alf].[TherapeuticClass] k On a.TClassID=k.TClassID
+			Left Outer Join [pro].[ConservationTemps] l On a.CTempID=l.CTempID
+			Left Outer Join [pro].[SaleTypes] m On a.HTypeID=m.HTypeID
+			Left Outer Join [256DBF].[dbf].[prdStoBOS] z On z.COD>0 and z.COD=
+				case when z.COD<80000 then a.AlfaBetaID else a.ProdCliID end
 			Where (@Active=0 or a.Active=1)
 				and (@LaboratoryID=a.LaboratoryID or @LaboratoryID=0)
 				and (@DrugID=a.DrugID or @DrugID=0)
@@ -63,3 +72,7 @@ Begin
 	End Catch
 End
 GO
+
+
+
+

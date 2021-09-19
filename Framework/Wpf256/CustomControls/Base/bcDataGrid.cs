@@ -1300,6 +1300,23 @@ namespace Wpf256.CustomControls
             }
         }
         #endregion
+
+        #region Validate
+        public string Validate()
+        {
+            string RetVal = "";
+            List<Edl256.dgRow> obj = ItemsSource.Cast<Edl256.dgRow>().ToList();
+            for (int i = 0; i < obj.Count; i++)
+            {
+                if (!String.IsNullOrEmpty(obj[i].Error))
+                {
+                    RetVal = cntMsgRequired;
+                    break;
+                }
+            }
+            return RetVal;
+        }
+        #endregion
     }
 
     public class bcDataGridRowDetailsExpander : Expander

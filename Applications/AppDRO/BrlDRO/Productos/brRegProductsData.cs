@@ -35,7 +35,9 @@ namespace BrlDRO
                     oEntity.Gtin = dr["Gtin"].ToString().Trim();
                     oEntity.Certificate = dr["Certificate"].ToString().Trim();
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.HTypeName = dr["HTypeName"].ToString().Trim();
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
+                    oEntity.CTempName = dr["CTempName"].ToString().Trim();
                     oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oEntity.Serialized = Bdl256.fnHelper.ConvertToBool(dr["Serialized"]);
@@ -67,9 +69,15 @@ namespace BrlDRO
                     oEntity.STypeName = dr["STypeName"].ToString().Trim();
                     oEntity.TClassID = Bdl256.fnHelper.ConvertToInt32(dr["TClassID"]);
                     oEntity.TClassName = dr["TClassName"].ToString().Trim();
+
+                    oEntity.ClipID = Bdl256.fnHelper.ConvertToInt32(dr["ClipID"]);
+                    oEntity.ClipName = dr["ClipName"].ToString().Trim();
+                    oEntity.ClipUnit = dr["ClipUnit"].ToString().Trim();
+                    oEntity.NotExpand = string.IsNullOrEmpty(oEntity.ClipName) ? true : false;
                     oEntities.Add(oEntity);
                 }
                 objReg.Products.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail));
+                objReg.ProdBase.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail));
             }
             catch (Exception ex)
             {

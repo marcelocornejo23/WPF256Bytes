@@ -59,4 +59,35 @@ namespace AppDRO
         }
         #endregion
     }
+
+    public class dgCboProdSaleTypes : Wpf256.CustomControls.dgComboBox
+    {
+        #region GetList
+        public override void GetList()
+        {
+            BrlDRO.brSaleTypes oBrl = new BrlDRO.brSaleTypes();
+            try
+            {
+                List<EdlDRO.enSaleType> oEntities = oBrl.GetList(Wpf256.bcApplication._UserLog);
+                var SortedList = oEntities.OrderBy(x => x.Name).ToList();
+                foreach (EdlDRO.enSaleType oEntity in SortedList)
+                {
+                    _oItems.Add(new Edl256.edComboBox()
+                    {
+                        IdInt = oEntity.HTypeID,
+                        Name = oEntity.Name.ToString(),
+                    });
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
 }

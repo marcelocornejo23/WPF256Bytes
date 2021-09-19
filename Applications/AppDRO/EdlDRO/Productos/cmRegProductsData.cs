@@ -199,15 +199,68 @@ namespace EdlDRO
         }
         #endregion
 
+        #region Clipper
+        private int _clipid;
+        private string _clipname;
+        private string _clipunit;
+        public int ClipID
+        {
+            get { return _clipid; }
+            set { _clipid = value; RaisePropertyChanged("ClipID"); }
+        }
+        public string ClipName
+        {
+            get { return _clipname; }
+            set { _clipname = value; RaisePropertyChanged("ClipName"); }
+        }
+        public string ClipUnit
+        {
+            get { return _clipunit; }
+            set { _clipunit = value; RaisePropertyChanged("ClipUnit"); }
+        }
+        #endregion
+
         #region IDataErrorInfo
         public override string CheckColumns(string ColumnName)
         {
             string ErrorMsg = "";
             switch (ColumnName)
             {
+                case "ProductName":
+                    if (String.IsNullOrEmpty(ProductName))
+                        ErrorMsg = "EL NOMBRE DEL PRODUCTO NO PUEDE QUEDAR VACIO";
+                    break;
+                case "Detail":
+                    if (String.IsNullOrEmpty(Detail))
+                        ErrorMsg = "LA PRESENTACION DEL PRODUCTO NO PUEDE QUEDAR VACIA";
+                    break;
+                case "UnitName":
+                    if (String.IsNullOrEmpty(UnitName))
+                        ErrorMsg = "LA DESCRIPCION DEL PRODUCTO POR UNIDAD NO PUEDE QUEDAR VACIA";
+                    break;
                 case "Untis":
                     if (Units == 0)
                         ErrorMsg = "LAS UNIDADES DEL PRODUCTO DEBE SER MAYOR QUE CERO";
+                    break;
+                case "DosageID":
+                    if (DosageID == 0)
+                        ErrorMsg = "DEBE ESPECIFICAR LA FORMA FARMACEUTICA";
+                    break;
+                case "CTempID":
+                    if (CTempID == 0)
+                        ErrorMsg = "DEBE ESPECIFICAR LA TEMPERATURA";
+                    break;
+                case "HTypeID":
+                    if (HTypeID == 0)
+                        ErrorMsg = "DEBE ESPECIFICAR EL TIPO DE COMERCIALIZACION";
+                    break;
+                case "LaboratoryID":
+                    if (LaboratoryID == 0)
+                        ErrorMsg = "DEBE ESPECIFICAR EL LABORATORIO";
+                    break;
+                case "DrugID":
+                    if (DrugID == 0)
+                        ErrorMsg = "DEBE ESPECIFICAR LA DROGA";
                     break;
             }
             return ErrorMsg;
@@ -230,7 +283,8 @@ namespace EdlDRO
     public class cmRegProductsData : rgProductsData
     {
         public Edl256.FullObservableCollection<dgProductData> Products = new Edl256.FullObservableCollection<dgProductData>();
-
+        //public Edl256.FullObservableCollection<dgProductData> ProdBase = new Edl256.FullObservableCollection<dgProductData>();
+        public List<dgProductData> ProdBase = new List<dgProductData>();
         public cmRegProductsData()
         {
             Products.CollectionChanged += Products_CollectionChanged;
@@ -275,6 +329,7 @@ namespace EdlDRO
         public override void ResetList()
         {
             if (Products != null) Products.Clear();
+            if (ProdBase != null) ProdBase.Clear();
         }
         #endregion
     }

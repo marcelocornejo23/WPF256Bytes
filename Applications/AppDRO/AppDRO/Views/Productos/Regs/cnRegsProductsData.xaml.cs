@@ -158,13 +158,41 @@ namespace AppDRO
             {
                 DataGridColumnHeader columnHeader = dep as DataGridColumnHeader;
                 int IndexCol = columnHeader.DisplayIndex;
-                if(IndexCol==12)
+                if (IndexCol == 12)
                 {
                     Revision = !Revision;
                     objReg.Products.Update(x => x.Revision = Revision);
                     objReg.UpdTotal();
                 }
             }
+        }
+        #endregion
+
+        #region ValidBeginProcess
+        public override string ValidBeginProcess()
+        {
+            string RetVal = "";
+            RetVal = dtgParent.Validate();
+            bool IsUpdate = false;
+            if (String.IsNullOrEmpty(RetVal))
+            {
+                for (int i = 0; i < objReg.Products.Count; i++)
+                {
+                    if ((objReg.Products[i].ProductName != objReg.ProdBase[i].ProductName) ||
+                        (objReg.Products[i].Detail != objReg.ProdBase[i].Detail) ||
+                        (objReg.Products[i].UnitName != objReg.ProdBase[i].UnitName) ||
+                        (objReg.Products[i].Units != objReg.ProdBase[i].Units) ||
+                        (objReg.Products[i].LaboratoryID != objReg.ProdBase[i].LaboratoryID) ||
+                        (objReg.Products[i].DrugID != objReg.ProdBase[i].DrugID))
+                    {
+                        IsUpdate = true;
+                        break;
+                    }
+                }
+                if (!IsUpdate)
+                    RetVal = "NO SE HA ACTUALIZADO NINGUN PRODUCTO";
+            }
+            return RetVal;
         }
         #endregion
 
