@@ -117,7 +117,7 @@ namespace AppERP
             {
                 objDoc.CustomerID = oEntity.CustomerID;
                 objDoc.CustomerName = oEntity.Name;
-                objDoc.CustPayID = oEntity.CustomerID;
+                objDoc.CustPayID = oEntity.CustPayID;
                 objDoc.AccDeuID = oEntity.AccDeuID;
                 objDoc.AccDeuName = oEntity.AccDeuName;
                 objDoc.AccAcrID = oEntity.AccAcrID;

@@ -79,7 +79,7 @@ namespace AppERP
                 if (oSupplier.Name != null)
                 {
                     objDoc.SupplierID = oSupplier.SupplierID;
-                    objDoc.SuppPayID = oSupplier.SupplierID;
+                    objDoc.SuppPayID = oSupplier.SuppPayID;
                     objDoc.Note = oSupplier.NoteInv;
                     objDoc.Cai ="";
                     objDoc.CaiExp = new DateTime(2001, 01, 01);

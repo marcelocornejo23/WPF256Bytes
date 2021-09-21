@@ -9,11 +9,12 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [acc].[uspGetDocsTaxesCust]
 GO
 
-Create Procedure [acc].[uspGetDocsTaxesCust] 
+Create or Alter Procedure [acc].[uspGetDocsTaxesCust] 
 	(
 		@EntityID int,@DocID int, @UserLog varchar(20)
 	)
 As
+--EXEC [acc].[uspGetDocsTaxesCust] 2572,112511,'MC'
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
@@ -26,7 +27,7 @@ Begin
 			Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 			Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
 			Left Outer Join [acc].[TaxBook] d On d.DocID=@DocID and a.TaxID=d.TaxID
-			Where a.CustomerID=@EntityID
+			Where a.CustomerID=@EntityID and b.Active=1
 		Union
 		Select a.TaxID,TaxName=b.Name,Active=1,b.ShortName,b.TaxTypeID,
 			b.AccountID,AccountName=isnull(c.Name,''),
@@ -36,7 +37,9 @@ Begin
 			Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
 			Left Outer Join [acc].[Accounts] c On b.AccountID=c.AccountID
 			Where a.DocID=@DocID and a.TaxID Not In
-				(Select TaxID From [acc].[TaxesCust] Where CustomerID=@EntityID)
+				(Select a.TaxID From [acc].[TaxesCust] a 
+					Left Outer Join [acc].[Taxes] b On a.TaxID=b.TaxID
+					Where a.CustomerID=@EntityID and b.Active=1)
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
