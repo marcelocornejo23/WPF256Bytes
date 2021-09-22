@@ -83,7 +83,7 @@ namespace AppERP
                 if (oSupplier.Name != null)
                 {
                     objDoc.SupplierID = oSupplier.SupplierID;
-                    objDoc.SuppPayID = oSupplier.SuppPayID;
+                    objDoc.SuppPayID = oSupplier.SuppPayID == 0 ? oSupplier.SupplierID : oSupplier.SuppPayID;
                     objDoc.Note = oSupplier.NoteInv;
                     objDoc.Cai = "";
                     objDoc.GciaIvaM = oSupplier.GciaIvaM;

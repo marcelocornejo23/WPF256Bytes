@@ -17,7 +17,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <cc:ccLblTextBox Grid.Row="1" x:Name="ProdUnit" 
+        <cc:ccLblTextBox Grid.Row="1" x:Name="UnitName" 
             Key="Descrip x Unidad:" valWidth="325" 
             valBinding="True" cntIsReadOnly="True"
             Style="{DynamicResource LbvTextBoxStyle}"/>

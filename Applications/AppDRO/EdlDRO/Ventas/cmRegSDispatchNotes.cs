@@ -439,7 +439,7 @@ namespace EdlDRO.Ventas
                 _productname = value;
                 RaisePropertyChanged("ProductName");
                 RaisePropertyChanged("ProdDesc");
-                RaisePropertyChanged("ProdUnit");
+                //RaisePropertyChanged("ProdUnit");
             }
         }
         public string Detail
@@ -460,18 +460,18 @@ namespace EdlDRO.Ventas
                     (!String.IsNullOrEmpty(_detail) ? " " + _detail : "");
             }
         }
-        public string ProdUnit
-        {
-            get
-            {
-                string retval = "";
-                if (!string.IsNullOrEmpty(ProductName)) retval = ProductName.TrimEnd();
-                if (!string.IsNullOrEmpty(_power)) retval = retval + " " + _power.TrimEnd();
-                if (!string.IsNullOrEmpty(_munitname)) retval = retval + " " + _munitname.TrimEnd();
-                if (!string.IsNullOrEmpty(_dosageunit)) retval = retval + " " + _dosageunit.TrimEnd();
-                return retval;
-            }
-        }
+        //public string ProdUnit
+        //{
+        //    get
+        //    {
+        //        string retval = "";
+        //        if (!string.IsNullOrEmpty(ProductName)) retval = ProductName.TrimEnd();
+        //        if (!string.IsNullOrEmpty(_power)) retval = retval + " " + _power.TrimEnd();
+        //        if (!string.IsNullOrEmpty(_munitname)) retval = retval + " " + _munitname.TrimEnd();
+        //        if (!string.IsNullOrEmpty(_dosageunit)) retval = retval + " " + _dosageunit.TrimEnd();
+        //        return retval;
+        //    }
+        //}
         public string DosageName
         {
             get { return _dosagename; }
@@ -484,7 +484,7 @@ namespace EdlDRO.Ventas
             {
                 _dosageunit = value;
                 RaisePropertyChanged("DosageUnit");
-                RaisePropertyChanged("ProdUnit");
+                //RaisePropertyChanged("ProdUnit");
             }
         }
         public string Power
@@ -495,7 +495,7 @@ namespace EdlDRO.Ventas
                 _power = value;
                 RaisePropertyChanged("Power");
                 RaisePropertyChanged("PowerName");
-                RaisePropertyChanged("ProdUnit");
+                //RaisePropertyChanged("ProdUnit");
             }
         }
         public string MUnitName
@@ -506,7 +506,7 @@ namespace EdlDRO.Ventas
                 _munitname = value;
                 RaisePropertyChanged("MUnitName");
                 RaisePropertyChanged("PowerName");
-                RaisePropertyChanged("ProdUnit");
+                //RaisePropertyChanged("ProdUnit");
             }
         }
         public string PowerName

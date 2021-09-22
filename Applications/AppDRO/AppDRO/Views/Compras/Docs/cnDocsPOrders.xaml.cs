@@ -66,7 +66,7 @@ namespace AppDRO
                 if (oSupplier.Name != null)
                 {
                     objDoc.SupplierID = oSupplier.SupplierID;
-                    objDoc.SuppPayID = oSupplier.SupplierID;
+                    objDoc.SuppPayID = oSupplier.SuppPayID == 0 ? oSupplier.SupplierID : oSupplier.SuppPayID;
                     objDoc.PayTypeID = oSupplier.PayTypeID;
                     objDoc.DaysDue = oSupplier.DaysDue;
                 }

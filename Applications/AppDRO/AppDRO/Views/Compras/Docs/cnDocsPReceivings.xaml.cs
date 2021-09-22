@@ -72,7 +72,7 @@ namespace AppDRO
             {
                 if (oSupplier.Name != null)
                 {
-                    objDoc.SuppPayID = oSupplier.SupplierID;
+                    objDoc.SuppPayID = oSupplier.SuppPayID == 0 ? oSupplier.SupplierID : oSupplier.SuppPayID;
                     btnSearch.IsEnabled = true;
                 }
                 objDoc.InvLet = BrlERP.Comprobantes.ComprobanteHelper.GetDocLet(2, oSupplier.IvaID);
