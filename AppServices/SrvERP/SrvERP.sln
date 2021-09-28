@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SrvERP", "SrvERP\SrvERP.csp
 EndProject
 Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlSrvERP", "SqlSrvERP\SqlSrvERP.sqlproj", "{E8542F5F-70CE-4DFE-8225-93C8F983E136}"
 EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "SqlSRV", "..\..\Applications\AppSRV\SqlSRV\SqlSRV.sqlproj", "{65F57361-5579-4867-B0AE-2F3FEFEA55FD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,6 +25,12 @@ Global
 		{E8542F5F-70CE-4DFE-8225-93C8F983E136}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E8542F5F-70CE-4DFE-8225-93C8F983E136}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E8542F5F-70CE-4DFE-8225-93C8F983E136}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{65F57361-5579-4867-B0AE-2F3FEFEA55FD}.Release|Any CPU.Deploy.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -31,7 +39,7 @@ Global
 		SolutionGuid = {41B18BDF-5D2A-4243-AB3D-13C2A70D0BB3}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 3
+		SccNumberOfProjects = 4
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = .
@@ -41,5 +49,8 @@ Global
 		SccProjectUniqueName2 = SrvERP\\SrvERP.csproj
 		SccProjectName2 = SrvERP
 		SccLocalPath2 = SrvERP
+		SccProjectUniqueName3 = ..\\..\\Applications\\AppSRV\\SqlSRV\\SqlSRV.sqlproj
+		SccProjectName3 = ../../Applications/AppSRV/SqlSRV
+		SccLocalPath3 = ..\\..\\Applications\\AppSRV\\SqlSRV
 	EndGlobalSection
 EndGlobal
