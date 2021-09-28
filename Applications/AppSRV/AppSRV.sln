@@ -37,23 +37,18 @@ Global
 		SolutionGuid = {9E7D96BD-51D3-45C2-8F2A-8FF4F06F21B9}
 	EndGlobalSection
 	GlobalSection(TeamFoundationVersionControl) = preSolution
-		SccNumberOfProjects = 3
+		SccNumberOfProjects = 4
 		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
 		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
 		SccProjectUniqueName0 = ..\\..\\Framework\\Bdl256\\Bdl256.csproj
 		SccProjectName0 = ../../Framework/Bdl256
-		SccAuxPath0 = https://dev.azure.com/256bytesarg
 		SccLocalPath0 = ..\\..\\Framework\\Bdl256
-		SccProvider0 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccProjectUniqueName1 = AppSRV\\AppSRV.csproj
-		SccProjectName1 = AppSRV
-		SccAuxPath1 = https://dev.azure.com/256bytesarg
-		SccLocalPath1 = AppSRV
-		SccProvider1 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
-		SccProjectUniqueName2 = SqlSRV\\SqlSRV.sqlproj
-		SccProjectName2 = SqlSRV
-		SccAuxPath2 = https://dev.azure.com/256bytesarg
-		SccLocalPath2 = SqlSRV
-		SccProvider2 = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccLocalPath1 = .
+		SccProjectUniqueName2 = AppSRV\\AppSRV.csproj
+		SccProjectName2 = AppSRV
+		SccLocalPath2 = AppSRV
+		SccProjectUniqueName3 = SqlSRV\\SqlSRV.sqlproj
+		SccProjectName3 = SqlSRV
+		SccLocalPath3 = SqlSRV
 	EndGlobalSection
 EndGlobal

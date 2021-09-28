@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>SqlSRV</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{65f57361-5579-4867-b0ae-2f3fefea55fd}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>SqlSRV</RootNamespace>
+    <AssemblyName>SqlSRV</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <SccProjectName>SAK</SccProjectName>
+    <SccProvider>SAK</SccProvider>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccLocalPath>SAK</SccLocalPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="0-DataBase" />
+    <Folder Include="2-Tables" />
+    <Folder Include="1-User Defined Types" />
+    <Folder Include="z-Deploy" />
+    <Folder Include="8-Store Procedures" />
+    <Folder Include="4-Triggers" />
+    <Folder Include="2-Tables\dbo" />
+    <Folder Include="2-Tables\srv" />
+    <Folder Include="2-Tables\man" />
+    <Folder Include="8-Store Procedures\dbo" />
+    <Folder Include="8-Store Procedures\man" />
+    <Folder Include="8-Store Procedures\srv" />
+    <Folder Include="9-Data" />
+    <Folder Include="8-Store Procedures\var" />
+    <Folder Include="7-Scripts" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="0-DataBase\256SRV.Schema.sql" />
+    <None Include="0-DataBase\256SRV.DBSize.sql" />
+    <None Include="z-Deploy\256SRV.01-db.sql" />
+    <None Include="z-Deploy\256SRV.02.tes.sql" />
+    <None Include="4-Triggers\srv.trServices.sql" />
+    <None Include="2-Tables\man\man.tbParameters.sql" />
+    <None Include="2-Tables\man\man.tbSqlCommands.sql" />
+    <None Include="8-Store Procedures\man\man.spRunSqlCommands.sql" />
+    <None Include="8-Store Procedures\man\man.spRunDropTmpTables.sql" />
+    <None Include="8-Store Procedures\man\man.spRunDefragIndexes.sql" />
+    <None Include="8-Store Procedures\man\man.spRunBackupDatabase.sql" />
+    <None Include="8-Store Procedures\man\man.spRunBackupDelFiles.sql" />
+    <None Include="2-Tables\man\man.tbJobs.sql" />
+    <None Include="8-Store Procedures\man\man.spMonitorJobFailures.sql" />
+    <None Include="2-Tables\man\man.JobScript.sql" />
+    <None Include="8-Store Procedures\man\man.spRepTables.sql" />
+    <None Include="8-Store Procedures\man\man.spRepDataDictionary.sql" />
+    <None Include="8-Store Procedures\man\man.spSendMail.sql" />
+    <None Include="8-Store Procedures\man\man.spAddJob.sql" />
+    <None Include="7-Scripts\Job.Backup Delete Files-256Bytes.sql" />
+    <None Include="7-Scripts\Job.Backup Database-256Bytes.sql" />
+    <None Include="7-Scripts\Job.Monitor.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="4-Triggers\srv.trServiceLogs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256SRV.03.Tables.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="z-Deploy\256SRV.04.Sp.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\dbo\dbo.Tables.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\srv\srv.tbNotifications.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\srv\srv.tbScheduler.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\srv\srv.tbServiceLogs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\srv\srv.tbServiceParams.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\srv\srv.tbServiceProcess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\srv\srv.tbServices.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="2-Tables\srv\srv.tbServiceTypes.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Store Procedures\srv\srv.spServiceLogs.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Store Procedures\srv\srv.spServiceParams.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Store Procedures\srv\srv.spServiceProcess.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="9-Data\01-Data.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Store Procedures\var\02-spAlfaBeta.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="8-Store Procedures\dbo\dbo.spEmailConfig.sql" />
+  </ItemGroup>
+</Project>
