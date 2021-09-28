@@ -607,6 +607,24 @@ namespace Wpf256
                 RetVal = "";
             return RetVal;
         }
+
+        public static string ConvertToDD_MM_YY_HH_MM_SS(object Value)
+        {
+            string RetVal = "";
+            DateTime Date = new DateTime(2000, 01, 01);
+            try
+            {
+                if (!String.IsNullOrEmpty(Value.ToString()))
+                    Date = (DateTime)(Value);
+            }
+            catch { }
+            RetVal = StrZero(Date.Day, 2) + "/" + StrZero(Date.Month, 2) + "/" + StrZero(Date.Year, 4).Substring(2, 2);
+            if (RetVal == "01/01/00" || RetVal == "01/01/01")
+                RetVal = "";
+            else
+                RetVal += " " + StrZero(Date.Hour, 2) + ":" + StrZero(Date.Minute, 2) + ":" + StrZero(Date.Second, 2);
+            return RetVal;
+        }
         public static string ConvertToYYMM(object Value)
         {
             string RetVal = "";

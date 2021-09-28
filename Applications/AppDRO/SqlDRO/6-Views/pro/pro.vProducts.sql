@@ -19,7 +19,7 @@ Create Or Alter View [pro].[vProductsInf]
 As
 	Select a.ProductID,ProductName=a.Name,a.Detail,a.Active,a.Enabled,
 		a.BarCode,a.Troquel,a.Gtin,a.Certificate,
-		a.Units,a.Power,a.ExpMinMonth,a.PPrice,
+		a.Units,a.UnitUnid,a.Power,a.ExpMinMonth,a.PPrice,
 		a.SNTInf,a.Serialized,a.Labelled,
 		a.TempLack,a.Fragile,y.PDrugID,
 		a.LaboratoryID,LaboratoryName=isnull(b.name,''),

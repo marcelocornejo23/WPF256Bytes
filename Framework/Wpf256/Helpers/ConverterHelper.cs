@@ -11,12 +11,11 @@ using System.Globalization;
 
 namespace Wpf256
 {
-    #region DateTimeConverter
-    public class DateTimeConverter : IValueConverter
+    #region DateConverter
+    public class DateConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
         {
-            string toto = BaseHelper.ConvertToDD_MM_YY(value);
             if (BaseHelper.ConvertToDD_MM_YY(value) == "")
             {
                 return "";
@@ -42,6 +41,25 @@ namespace Wpf256
         //{
         //    throw new NotImplementedException();
         //}
+    }
+    #endregion
+
+    #region DateTimeConverter
+    public class DateTimeConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            if (BaseHelper.ConvertToDD_MM_YY_HH_MM_SS(value) == "")
+            {
+                return "";
+            }
+            return BaseHelper.ConvertToDD_MM_YY_HH_MM_SS(value);
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
+        {
+            return BaseHelper.ConvertToDD_MM_YY_HH_MM_SS(value);
+        }
     }
     #endregion
 

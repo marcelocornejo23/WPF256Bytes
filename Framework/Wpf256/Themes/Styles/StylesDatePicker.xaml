@@ -223,55 +223,57 @@
         </Setter>
     </Style>
 
-    <ui:DateTimeConverter x:Key="myDateTimeConverter"/>
+    <ui:DateConverter x:Key="myDateConverter"/>
 
     <Style x:Key="TextBlockExcIniDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding ExcIniDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding ExcIniDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
     <Style x:Key="TextBlockExcEndDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding ExcEndDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding ExcEndDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>    
 
     <Style x:Key="TextBlockDueDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding DueDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding DueDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
     <Style x:Key="TextBlockCheckDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding CheckDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding CheckDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
     <Style x:Key="TextBlockBankDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding BankDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding BankDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
     <Style x:Key="TextBlockDocDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding DocDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding DocDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
     <Style x:Key="TextBlockNCCaiExpStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding NCCaiExp, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding NCCaiExp, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
     <Style x:Key="TextBlockPPriceDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding PPriceDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding PPriceDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
     <Style x:Key="TextBlockInfDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding InfDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding InfDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
+    <ui:DateTimeConverter x:Key="myDateTimeConverter"/>    
+    
     <Style x:Key="TextBlockRevDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding RevDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding RevDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
     </Style>
 
     <Style x:Key="dgTextDateStyle"  TargetType="{x:Type TextBox}">
