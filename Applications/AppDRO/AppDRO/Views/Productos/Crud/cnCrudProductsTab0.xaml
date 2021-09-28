@@ -120,7 +120,7 @@
             Key="Fecha:" lblWidth="50"
             cntTabOrder="2" 
             valBinding="True"
-            cntMargin="175,0,10,0"      
+            cntMargin="195,0,10,0"      
             Style="{DynamicResource wpfDateStyle}"/>
         <cc:bcDataGrid x:Name="dtgProductStock" Grid.Row="12" 
             Margin="10,5,10,0" Width="441" Height="80" 

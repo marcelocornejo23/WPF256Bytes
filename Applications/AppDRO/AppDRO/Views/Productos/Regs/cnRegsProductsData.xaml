@@ -156,7 +156,7 @@
                     <DataGridTextColumn Binding="{Binding ProductID, StringFormat='{}{0:00000;;#}'}"
                         Header="CODIGO" Width="50" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <cc:dgTemplateColumn Header="PRODUCTO" Width="200">
+                    <cc:dgTemplateColumn Header="PRODUCTO" Width="190">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding ProductName}" 
@@ -173,7 +173,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="PRESENTACION" Width="200">
+                    <cc:dgTemplateColumn Header="PRESENTACION" Width="190">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding Detail}" 
@@ -206,7 +206,7 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>                    
-                    <cc:dgTemplateColumn Header="DESCRIPCION POR UNIDAD" Width="300">
+                    <cc:dgTemplateColumn Header="DESCRIPCION POR UNIDAD" Width="280">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding UnitName}"
@@ -222,7 +222,23 @@
                                 </cc:dgTextBox>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
-                    </cc:dgTemplateColumn>                    
+                    </cc:dgTemplateColumn>
+                    <cc:dgTemplateColumn Header="UNID" Width="40">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding UnitUnid, StringFormat={}{0:0;;#}}" 
+                                    Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="4"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=UnitUnid, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="POTENCIA" Width="70">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>

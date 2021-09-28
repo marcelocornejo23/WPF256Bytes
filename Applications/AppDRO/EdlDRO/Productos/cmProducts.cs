@@ -58,6 +58,7 @@ namespace EdlDRO
         public int ExpMinMonth { get; set; }
         public int UnitItem { get; set; }
         public int UnitPack { get; set; }
+        public int UnitUnid { get; set; }
         public int Units { get; set; }
         public string Power { get; set; }
         public string Flag
@@ -211,6 +212,7 @@ namespace EdlDRO
         private int _units;
         private int _unitpack;
         private int _unititem;
+        private int _unitunid;
         private bool? _sntinf;
         private int _disposicionid;
         private bool? _pricelist;
@@ -589,6 +591,11 @@ namespace EdlDRO
         {
             get { return _unititem; }
             set { _unititem = value; RaisePropertyChanged("UnitItem"); }
+        }
+        public int UnitUnid
+        {
+            get { return _unitunid; }
+            set { _unitunid = value; RaisePropertyChanged("UnitUnid"); }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -1359,6 +1366,7 @@ namespace EdlDRO
         private int _ctypeid;
         private int _stypeid;
         private int _units;
+        private int _unitunid;
         #endregion
 
         #region Validation Unique
@@ -1636,6 +1644,11 @@ namespace EdlDRO
         {
             get { return _units; }
             set { _units = value; RaisePropertyChanged("Units"); }
+        }
+        public int UnitUnid
+        {
+            get { return _unitunid; }
+            set { _unitunid = value; RaisePropertyChanged("UnitUnid"); }
         }
         public int LaboratoryID
         {

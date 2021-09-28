@@ -351,24 +351,19 @@
                 Key="Lista de Precio:" valBinding="True"
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="13" x:Name="Discount1" 
-                Key="1º Descto:" lblWidth="50"
-                valBinding="True" valWidth="45"
-                cntMargin="20,0,0,0"
-                Style="{DynamicResource genPrice2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Row="14" x:Name="Discount2" 
-                Key="2º Descto:" lblWidth="50"
-                valBinding="True" valWidth="45"
-                cntMargin="20,0,0,0"
-                Style="{DynamicResource genPrice2DecStyle}"/>
-            <cc:ccLblTextBox Grid.Row="15" x:Name="UnitItem" 
+
+            <cc:ccLblTextBox Grid.Row="14" x:Name="UnitItem" 
                 Key="Unidades x Serie:" lblWidth="90"
-                valBinding="true" cntMargin="-10,0,0,0"
+                valBinding="true" cntMargin="-10,30,0,0"
                 Style="{DynamicResource proUnitItemStyle}"/>
-            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitPack" 
+            <cc:ccLblTextBox Grid.Row="15" x:Name="UnitPack" 
                 Key="Unidades x Pack:" lblWidth="90"
                 valBinding="true" cntMargin="-10,0,0,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
+            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitUnid" 
+                Key="Unidades x Unid:" lblWidth="90"
+                valBinding="true" cntMargin="-10,0,0,0"
+                Style="{DynamicResource proUnitPackStyle}"/>            
             <cc:ccLblCheckBox Grid.Row="17" x:Name="Revision" 
                 Key="Revision:" valBinding="True"  
                 lblWidth="80"

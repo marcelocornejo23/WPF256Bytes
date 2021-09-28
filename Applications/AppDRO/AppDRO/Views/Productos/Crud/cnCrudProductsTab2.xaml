@@ -83,6 +83,15 @@
                     cntTabOrder="2" 
                     valBinding="True" txtDecimals="2"
                     Style="{DynamicResource genPrice2DecStyle}"/>
+                <cc:ccLblTextBox Grid.Row="6" x:Name="Discount1" 
+                    Key="Descuentos:" lblWidth="90"
+                    valBinding="True" valWidth="45"
+                    Style="{DynamicResource genPrice2DecStyle}"/>
+                <cc:ccLblTextBox Grid.Row="6" x:Name="Discount2" 
+                    Key=" + " lblWidth="20"
+                    valBinding="True" valWidth="45"
+                    cntMargin="150,0,0,0"
+                    Style="{DynamicResource genPrice2DecStyle}"/>
             </Grid>
             <cc:bcDataGrid x:Name="dtgProductPrice" Grid.Column="1" Width="256" Height="160" Margin="30,0,10,5" 
                 Style="{DynamicResource DataGridStyle}">

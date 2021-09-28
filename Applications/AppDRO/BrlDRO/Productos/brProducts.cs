@@ -152,6 +152,7 @@ namespace BrlDRO
                     oEntity.MUnitName = dr["MUnitName"].ToString().Trim();
                     oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oEntity.UnitUnid = Bdl256.fnHelper.ConvertToInt32(dr["UnitUnid"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oEntity.CTempNote = dr["CTempNote"].ToString().Trim();
@@ -419,6 +420,7 @@ namespace BrlDRO
                     oEntity.MUnitName = dr["MUnitName"].ToString().Trim();
                     oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
+                    oEntity.UnitUnid = Bdl256.fnHelper.ConvertToInt32(dr["UnitUnid"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.CTempID = Bdl256.fnHelper.ConvertToInt32(dr["CTempID"]);
                     oEntity.CTempNote = dr["CTempNote"].ToString().Trim();

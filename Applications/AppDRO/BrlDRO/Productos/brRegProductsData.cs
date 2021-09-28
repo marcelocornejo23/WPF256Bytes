@@ -50,6 +50,7 @@ namespace BrlDRO
                     oEntity.RevDate = Bdl256.fnHelper.ConvertToDateTime(dr["RevDate"]);
                     oEntity.Power = dr["Power"].ToString().Trim();
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.UnitUnid = Bdl256.fnHelper.ConvertToInt32(dr["UnitUnid"]);
                     oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
                     oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
