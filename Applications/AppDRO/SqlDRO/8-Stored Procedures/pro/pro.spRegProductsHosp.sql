@@ -55,7 +55,7 @@ Begin
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 			Left Outer Join [256DBF].[dbf].[prdStoBOS] d On a.ProdCliID=d.COD
 			Left Outer Join [ERPBosch].[Products].[Products] e On a.ProdFoxID=e.ProductID
-			Where (a.ProductID>=80000 or a.ProdCliID>0)
+			Where (a.ProductID>=80000 or a.ProdCliID>80000)
 				and a.ProductID Not In 
 				(Select y.ProductID
 					From [sal].[InvDesProds] a

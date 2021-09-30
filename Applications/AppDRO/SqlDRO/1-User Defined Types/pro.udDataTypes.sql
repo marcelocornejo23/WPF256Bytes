@@ -17,7 +17,6 @@ CREATE TYPE [pro].[TraceCode] FROM [varchar](38) NOT NULL
 CREATE TYPE [pro].[LabelCode] FROM [varchar](100) NOT NULL
 CREATE TYPE [pro].[UnitPack] FROM [int] NOT NULL
 CREATE TYPE [pro].[UnitItem] FROM [int] NOT NULL
-CREATE TYPE [pro].[UnitUnid] FROM [int] NOT NULL
 CREATE TYPE [pro].[Fragile] FROM [bit] NOT NULL
 CREATE TYPE [pro].[GroupID] FROM [tinyint] NOT NULL
 GO
@@ -29,7 +28,6 @@ EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[pro].[Gtin]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflChar]', @objname=N'[pro].[Certificate]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[UnitPack]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[UnitItem]'
-EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[UnitUnid]'
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[CTempID]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflOne]', @objname=N'[pro].[Units]' 
 EXEC sys.sp_bindefault @defname=N'[dbo].[dflBit]', @objname=N'[pro].[Fragile]' 

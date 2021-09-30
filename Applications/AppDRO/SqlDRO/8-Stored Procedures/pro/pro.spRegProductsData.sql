@@ -11,7 +11,7 @@ As
 --EXEC [pro].[uspGetProductsDat] 0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,'MC'
 Begin
 	Begin Try
-		Select a.ProductID,a.Name,a.Detail,a.UnitName,a.Units,a.UnitUnid,a.Power,
+		Select a.ProductID,a.Name,a.Detail,a.UnitName,a.Units,a.Power,
 			a.Troquel,a.BarCode,a.Gtin,a.Certificate,a.Active,a.Enabled,
 			a.HTypeID,HTypeName=isnull(m.Name,''),a.InPriceList,
 			a.CTempID,CTempName=isnull(l.Name,''),a.CTempNote,
@@ -94,7 +94,7 @@ Begin
 					BarCode=z.BarCode,Troquel=z.Troquel,Gtin=z.Gtin,
 					Certificate=z.Certificate,HTypeID=z.HTypeID,CTempID=z.CTempID,
 					SNTInf=z.SNTInf,Serialized=z.Serialized,Labelled=z.Labelled,
-					Discontinued=z.Discontinued,Units=z.Units,UnitUnid=z.UnitUnid,
+					Discontinued=z.Discontinued,Units=z.Units,
 					LaboratoryID=z.LaboratoryID,DrugID=z.DrugID,PTypeID=z.PTypeID,
 					DosageID=z.DosageID,MUnitID=z.MUnitID,UTypeID=z.UTypeID,
 					AMethID=z.AMethID,CTypeID=z.CTypeID,STypeID=z.STypeID,
@@ -110,8 +110,7 @@ Begin
 					Certificate=x.Certificate,HTypeID=x.HTypeID,
 					CTempID=x.CTempID,SNTInf=x.SNTInf,
 					Serialized=x.Serialized,Labelled=x.Labelled,
-					Discontinued=x.Discontinued,
-					Units=x.Units,UnitUnid=x.UnitUnid,
+					Discontinued=x.Discontinued,Units=x.Units,
 					LaboratoryID=x.LaboratoryID,DrugID=x.DrugID,
 					PTypeID=x.PTypeID,DosageID=x.DosageID,
 					MUnitID=x.MUnitID,UTypeID=x.UTypeID,
@@ -126,8 +125,7 @@ Begin
 						Gtin char(14),Certificate char(5),
 						HTypeID int,CTempID int,SNTInf bit,
 						Serialized bit,Labelled bit,Discontinued bit,
-						Units int,UnitUnid int,
-						LaboratoryID int,DrugID int,
+						Units int,LaboratoryID int,DrugID int,
 						PTypeID int,DosageID int,MUnitID int,
 						UTypeID int,AMethID int,CTypeID int,
 						STypeID int,TClassID int,Revision bit) x) z

@@ -264,13 +264,13 @@
         <Setter Property="Text" Value="{Binding PPriceDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
     </Style>
 
+    <ui:DateTimeConverter x:Key="myDateTimeConverter"/>
+
     <Style x:Key="TextBlockInfDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="Text" Value="{Binding InfDate, Converter={StaticResource myDateConverter}, StringFormat=\{0:dd/MM/yy\}}"/>
+        <Setter Property="Text" Value="{Binding InfDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>
     </Style>
 
-    <ui:DateTimeConverter x:Key="myDateTimeConverter"/>    
-    
     <Style x:Key="TextBlockRevDateStyle" TargetType="{x:Type TextBlock}">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="Text" Value="{Binding RevDate, Converter={StaticResource myDateTimeConverter}, StringFormat=\{0:dd/MM/yy HH:mm:ss\}}"/>

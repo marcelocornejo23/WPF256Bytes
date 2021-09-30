@@ -58,7 +58,6 @@ namespace EdlDRO
         public int ExpMinMonth { get; set; }
         public int UnitItem { get; set; }
         public int UnitPack { get; set; }
-        public int UnitUnid { get; set; }
         public int Units { get; set; }
         public string Power { get; set; }
         public string Flag
@@ -212,7 +211,6 @@ namespace EdlDRO
         private int _units;
         private int _unitpack;
         private int _unititem;
-        private int _unitunid;
         private bool? _sntinf;
         private int _disposicionid;
         private bool? _pricelist;
@@ -275,8 +273,6 @@ namespace EdlDRO
                 _name = value;
                 RaisePropertyChanged("Name");
                 RaisePropertyChanged("ProdDesc");
-                //RaisePropertyChanged("ProdUnid");
-                //RaisePropertyChanged("ProdUnit");
             }
         }
         public string Detail
@@ -287,21 +283,12 @@ namespace EdlDRO
                 _detail = value;
                 RaisePropertyChanged("Detail");
                 RaisePropertyChanged("ProdDesc");
-                //RaisePropertyChanged("ProdUnid");
-                //RaisePropertyChanged("ProdUnit");
             }
         }
         public string UnitName
         {
             get { return _unitname; }
-            set
-            {
-                _unitname = value;
-                RaisePropertyChanged("UnitName");
-                RaisePropertyChanged("ProdDesc");
-                //RaisePropertyChanged("ProdUnid");
-                //RaisePropertyChanged("ProdUnit");
-            }
+            set { _unitname = value; RaisePropertyChanged("UnitName"); }
         }
         public string ProdDesc
         {
@@ -313,31 +300,6 @@ namespace EdlDRO
                 return RetVal;
             }
         }
-        //public string ProdUnid
-        //{
-        //    get
-        //    {
-        //        string retval = "";
-        //        if (!string.IsNullOrEmpty(_name)) retval = _name.TrimEnd();
-        //        if (!string.IsNullOrEmpty(_power)) retval = retval + " " + _power.TrimEnd();
-        //        if (!string.IsNullOrEmpty(_munitname)) retval = retval + " " + _munitname.TrimEnd();
-        //        if (!string.IsNullOrEmpty(_units.ToString()) & _units > 0) retval = retval + " X " + _units.ToString();
-        //        if (!string.IsNullOrEmpty(_dosagename)) retval = retval + " " + _dosagename.TrimEnd();
-        //        return retval;
-        //    }
-        //}
-        //public string ProdUnit
-        //{
-        //    get
-        //    {
-        //        string retval = "";
-        //        if (!string.IsNullOrEmpty(_name)) retval = _name.TrimEnd();
-        //        if (!string.IsNullOrEmpty(_power)) retval = retval + " " + _power.TrimEnd();
-        //        if (!string.IsNullOrEmpty(_munitname)) retval = retval + " " + _munitname.TrimEnd();
-        //        if (!string.IsNullOrEmpty(_dosageunit)) retval = retval + " " + _dosageunit.TrimEnd();
-        //        return retval;
-        //    }
-        //}
         public int LaboratoryID
         {
             get { return _laboratoryid; }
@@ -489,20 +451,12 @@ namespace EdlDRO
         public string DosageName
         {
             get { return _dosagename; }
-            set
-            {
-                _dosagename = value; RaisePropertyChanged("DosageName");
-                //RaisePropertyChanged("ProdUnid");
-            }
+            set { _dosagename = value; RaisePropertyChanged("DosageName"); }
         }
         public string DosageUnit
         {
             get { return _dosageunit; }
-            set
-            {
-                _dosageunit = value; RaisePropertyChanged("DosageUnit");
-                //RaisePropertyChanged("ProdUnit");
-            }
+            set { _dosageunit = value; RaisePropertyChanged("DosageUnit"); }
         }
         public int CTypeID
         {
@@ -544,12 +498,7 @@ namespace EdlDRO
         public string Power
         {
             get { return _power; }
-            set
-            {
-                _power = value; RaisePropertyChanged("Power");
-                //RaisePropertyChanged("ProdUnid");
-                //RaisePropertyChanged("ProdUnit");
-            }
+            set { _power = value; RaisePropertyChanged("Power"); }
         }
         public int MUnitID
         {
@@ -559,12 +508,7 @@ namespace EdlDRO
         public string MUnitName
         {
             get { return _munitname; }
-            set
-            {
-                _munitname = value; RaisePropertyChanged("MUnitName");
-                //RaisePropertyChanged("ProdUnid");
-                //RaisePropertyChanged("ProdUnit");
-            }
+            set { _munitname = value; RaisePropertyChanged("MUnitName"); }
         }
         public int IvaTasaID
         {
@@ -591,11 +535,6 @@ namespace EdlDRO
         {
             get { return _unititem; }
             set { _unititem = value; RaisePropertyChanged("UnitItem"); }
-        }
-        public int UnitUnid
-        {
-            get { return _unitunid; }
-            set { _unitunid = value; RaisePropertyChanged("UnitUnid"); }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -1366,7 +1305,6 @@ namespace EdlDRO
         private int _ctypeid;
         private int _stypeid;
         private int _units;
-        private int _unitunid;
         #endregion
 
         #region Validation Unique
@@ -1644,11 +1582,6 @@ namespace EdlDRO
         {
             get { return _units; }
             set { _units = value; RaisePropertyChanged("Units"); }
-        }
-        public int UnitUnid
-        {
-            get { return _unitunid; }
-            set { _unitunid = value; RaisePropertyChanged("UnitUnid"); }
         }
         public int LaboratoryID
         {

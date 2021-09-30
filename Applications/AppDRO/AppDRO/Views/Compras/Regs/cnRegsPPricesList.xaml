@@ -283,7 +283,7 @@
                     <DataGridTextColumn Binding="{Binding InfUser}" 
                         Header="USUARIO" Width="130" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                    <cc:dgDatePickerColumn Header="FECHA" Width="55">
+                    <cc:dgDatePickerColumn Header="FECHA" Width="100">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Style="{DynamicResource TextBlockInfDateStyle}"/>

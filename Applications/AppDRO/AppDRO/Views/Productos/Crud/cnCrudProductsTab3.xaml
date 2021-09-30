@@ -78,7 +78,7 @@
                 valWidth="270" txtCharacterCasing="Upper" 
                 cntIsRequired="false"     
                 valBinding="True" txtHeight="35"
-                Style="{DynamicResource LbvTextBoxStyle}"/>            
+                Style="{DynamicResource LbvTextBoxStyle}"/>
             <local:ccCboProdSaleTypes Grid.Row="5" x:Name="HTypeID" 
                 Key="Comercializacion:" cntTabOrder="6"
                 valBinding="true" valWidth="220"
@@ -127,7 +127,7 @@
                 txtMaxLength="40"    
                 valWidth="220" txtCharacterCasing="Upper" 
                 valBinding="True"      
-                Style="{DynamicResource LbvTextBoxStyle}"/>            
+                Style="{DynamicResource LbvTextBoxStyle}"/>
             <cc:ccLblTextBox Grid.Row="14" x:Name="UPrice" 
                 Key="Precio Base:" lblWidth="80"
                 cntTabOrder="2" 
@@ -198,7 +198,7 @@
                 Key="Discontinuado:" lblWidth="80"
                 valBinding="True"
                 cntMargin="205,0,10,0" 
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
+                Style="{DynamicResource LblCheckBoxStyle}"/>
             <cc:ccLblTextBox Grid.Row="6" x:Name="PPrice" 
                 Key="Precio Publico:" lblWidth="80"
                 cntTabOrder="2" 
@@ -280,7 +280,7 @@
                 Key="Unidades FoxPro:" lblWidth="100"
                 valBinding="true"
                 cntMargin="165,0,10,0"
-                Style="{DynamicResource proUnitsStyle}"/>            
+                Style="{DynamicResource proUnitsStyle}"/>
         </Grid>
         <Grid Grid.Column="2">
             <Grid.RowDefinitions>
@@ -305,9 +305,9 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>                
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-        <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
                 Key="Serializado:" valBinding="True"
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
@@ -351,23 +351,28 @@
                 Key="Lista de Precio:" valBinding="True"
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
-
-            <cc:ccLblTextBox Grid.Row="14" x:Name="UnitItem" 
+            <cc:ccLblTextBox Grid.Row="13" x:Name="Discount1" 
+                Key="1º Descto:" lblWidth="50"
+                valBinding="True" valWidth="45"
+                cntMargin="20,0,0,0"
+                Style="{DynamicResource genPrice2DecStyle}"/>
+            <cc:ccLblTextBox Grid.Row="14" x:Name="Discount2" 
+                Key="2º Descto:" lblWidth="50"
+                valBinding="True" valWidth="45"
+                cntMargin="20,0,0,0"
+                Style="{DynamicResource genPrice2DecStyle}"/>
+            <cc:ccLblTextBox Grid.Row="15" x:Name="UnitItem" 
                 Key="Unidades x Serie:" lblWidth="90"
-                valBinding="true" cntMargin="-10,30,0,0"
+                valBinding="true" cntMargin="-10,0,0,0"
                 Style="{DynamicResource proUnitItemStyle}"/>
-            <cc:ccLblTextBox Grid.Row="15" x:Name="UnitPack" 
+            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitPack" 
                 Key="Unidades x Pack:" lblWidth="90"
                 valBinding="true" cntMargin="-10,0,0,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
-            <cc:ccLblTextBox Grid.Row="16" x:Name="UnitUnid" 
-                Key="Unidades x Unid:" lblWidth="90"
-                valBinding="true" cntMargin="-10,0,0,0"
-                Style="{DynamicResource proUnitPackStyle}"/>            
             <cc:ccLblCheckBox Grid.Row="17" x:Name="Revision" 
                 Key="Revision:" valBinding="True"  
                 lblWidth="80"
-                Style="{DynamicResource LblCheckBoxStyle}"/>            
+                Style="{DynamicResource LblCheckBoxStyle}"/>
         </Grid>
     </Grid>
 </UserControl>
