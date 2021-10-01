@@ -41,6 +41,7 @@ namespace DalERP.Estadisticas
                 SqlCommand oCmd = new SqlCommand(SpName, oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@STypes", SqlDbType.Int).Value = STypes;
                 oCmd.Parameters.Add("@CustomerID", SqlDbType.Int).Value = CustomerID;
                 oCmd.Parameters.Add("@InvTypeID", SqlDbType.Int).Value = InvTypeID;
                 oCmd.Parameters.Add("@SPersonID", SqlDbType.Int).Value = SPersonID;

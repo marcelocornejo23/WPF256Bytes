@@ -1,6 +1,6 @@
 ﻿Create or Alter Procedure [stt].[uspRepSInvoicesSum]
 (
-	@CustomerID int,
+	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
@@ -42,7 +42,7 @@ GO
 
 Create or Alter Procedure [stt].[uspRepSInvoicesMen]
 (
-	@CustomerID int,
+	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
@@ -105,7 +105,7 @@ GO
 
 Create or Alter Procedure [stt].[uspRepSInvoicesWek]
 (
-	@CustomerID int,
+	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
@@ -161,7 +161,7 @@ GO
 
 Create or Alter Procedure [stt].[uspRepSInvoicesWed]
 (
-	@CustomerID int,
+	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
@@ -219,7 +219,7 @@ GO
 
 Create or Alter Procedure [stt].[uspRepSInvoicesDay]
 (
-	@CustomerID int,
+	@STypes int,@CustomerID int,
 	@InvTypeID int,@SPersonID int,
 	@GroupID int,@CustTypeID int,
 	@ProvinceID int,
