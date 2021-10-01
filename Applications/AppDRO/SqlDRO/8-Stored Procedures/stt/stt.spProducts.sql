@@ -17,11 +17,11 @@ CREATE TABLE [stt].[ProdClips](
 GO
 
 
-IF EXISTS(SELECT 1 from sys.views where name='vInvDesProds' and type='v')
-	DROP VIEW [sal].[vInvDesProds]
+IF EXISTS(SELECT 1 from sys.views where name='vInvDesProdsDet' and type='v')
+	DROP VIEW [sal].[vInvDesProdsDet]
 GO
 
-Create Or Alter View [sal].[vInvDesProds]
+Create Or Alter View [sal].[vInvDesProdsDet]
 As
 	Select z.*,
 		Price=z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
@@ -34,6 +34,19 @@ As
 		TUnits=(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)
 		From [sal].[InvDesProds] z
 		Left Outer Join [sal].[Invoices] y On z.DocID=y.DocID
+GO
+
+Create Or Alter View [sal].[vInvDesProdsSum]
+As
+	Select z.DocID,
+		TPrice=SUM((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)),
+		TAverageCost=SUM(z.AverageCost*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end)),
+		TRent=SUM(((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice)-
+			round((z.UnitPrice-round(z.UnitPrice*z.Disc1/100,z.DecPrice))*z.Disc2/100,z.DecPrice))-z.AverageCost)*(z.Quantity/z.Units)*(case when y.Doc='NC' then -1 else 1 end))
+		From [sal].[InvDesProds] z
+		Left Outer Join [sal].[Invoices] y On z.DocID=y.DocID
+		Group By z.DocID
 GO
 
 IF EXISTS(SELECT 1 from sys.views where name='vProdClips' and type='v')

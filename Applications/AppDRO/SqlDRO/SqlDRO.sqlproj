@@ -292,6 +292,7 @@
     <None Include="8-Stored Procedures\pro\pro.spRegProductsHosp.sql" />
     <None Include="4-Triggers\alf\alf.trUnitTypes.sql" />
     <None Include="8-Stored Procedures\pro\pro.spRegProductsData.sql" />
+    <None Include="8-Stored Procedures\stt\stt.spRepSInvoices.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

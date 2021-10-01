@@ -43,7 +43,7 @@ Begin
 				when @STypes=1 then sum(z.TPrice)
 				when @STypes=2 then sum(z.TRent) end
 			From [sal].[Invoices] a
-			Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
+			Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
 			Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -120,7 +120,7 @@ Begin
 					when @STypes=1 then sum(z.TPrice)
 					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
+				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -193,7 +193,7 @@ Begin
 					when @STypes=1 then sum(z.TPrice)
 					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
+				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -267,7 +267,7 @@ Begin
 					when @STypes=1 then sum(z.TPrice)
 					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
+				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
@@ -365,7 +365,7 @@ Begin
 					when @STypes=1 then sum(z.TPrice)
 					when @STypes=2 then sum(z.TRent) end
 				From [sal].[Invoices] a
-				Left Outer Join [sal].[vInvDesProds] z On a.DocID=z.DocID
+				Left Outer Join [sal].[vInvDesProdsDet] z On a.DocID=z.DocID
 				Left Outer Join [sal].[vProdClips] y On z.ProductID=y.ProductID
 				Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 				Left Outer Join [gen].[vCities] c On b.CityID=c.CityID
