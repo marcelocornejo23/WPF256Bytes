@@ -25,8 +25,9 @@ namespace SrvDBF
         [DllImport("kernel32.dll")]
         public static extern Boolean FreeConsole();
 
-
+        //PARA QUE FUNCIONE
         //ALIBOS, FACBOS, FAVBOS,  VTABOS,  PREBOS, MSTBOS DELETE FOR YEAR(fec)<2018
+        //
 
         static void Main(string[] args)
         {
@@ -45,12 +46,12 @@ namespace SrvDBF
 
                 Errors += Process1();
                 Errors += Process2();
-                Errors += Process3();
+                //Errors += Process3();
                 Errors += Process4();
-                Errors += Process5();
-                Errors += Process6();
-                Errors += Process7();
-                Errors += Process8();
+                //Errors += Process5();
+                //Errors += Process6();
+                //Errors += Process7();
+                //Errors += Process8();
                 //Errors += Process9();
 
 
