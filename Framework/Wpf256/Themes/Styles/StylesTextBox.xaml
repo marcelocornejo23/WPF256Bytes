@@ -4,38 +4,6 @@
 
     <SolidColorBrush x:Key="TxtBorderBrush" Color="DarkGray" />
 
-    <Style x:Key="TextBlockBaseStyle" TargetType="{x:Type TextBlock}">
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Height" Value="20"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="FontSize" Value="9"/>
-        <Setter Property="Background" Value="{DynamicResource ControlBackgroundBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>
-    </Style>
-
-    <Style x:Key="TextBlockFormStyle" TargetType="{x:Type TextBlock}">
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="Height" Value="20"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
-        <Setter Property="FontSize" Value="9"/>
-        <Setter Property="Background" Value="{DynamicResource DisabledBackgroundBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource ControlForegroundBrush}"/>        
-    </Style>
-
-    <Style x:Key="TextBlockQueryStyle" TargetType="{x:Type TextBlock}">
-        <Setter Property="HorizontalAlignment" Value="Center"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="TextAlignment" Value="Center"/>
-        <Setter Property="Height" Value="20"/>
-        <Setter Property="FontWeight" Value="Normal"/>
-        <Setter Property="FontSize" Value="7"/>
-        <Setter Property="TextWrapping" Value="Wrap"/>
-        <Setter Property="Background" Value="{DynamicResource DefaultBackgroundBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource DefaultForegroundBrush}"/>
-    </Style>
-
     <Style x:Key="PasswordBoxBaseStyle" TargetType="{x:Type PasswordBox}">
         <Setter Property="HorizontalAlignment" Value="Left"/>
         <Setter Property="VerticalAlignment" Value="Center"/>

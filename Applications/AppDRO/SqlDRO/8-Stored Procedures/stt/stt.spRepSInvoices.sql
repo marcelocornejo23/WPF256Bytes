@@ -16,7 +16,11 @@ Begin
 			SPersonName=isnull(f.Name,''),InvTypeName=isnull(g.Name,''),
 			Amount=case when @STypes=0 then 
 				sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
-				when @STypes=1 then sum(z.TRent) end
+				when @STypes=1 then case 
+					when z.docid is not null then sum(z.TRent) 
+					else sum(case when a.Doc='FC' or a.Doc='ND' then a.Amount else a.Amount*-1 end)
+					end
+				end
 			From [sal].[Invoices] a
 			Left Outer Join [sal].[vCustomersBase] b On a.CustomerID=b.CustomerID
 			Left Outer Join [gen].[vCities] c On b.CityID=c.CityID

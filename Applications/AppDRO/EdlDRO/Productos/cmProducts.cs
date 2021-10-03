@@ -227,6 +227,11 @@ namespace EdlDRO
         private decimal _lastcost;
         private DateTime _lastcostdate;
         private decimal _averagecost;
+        private decimal _replcost;
+        private DateTime _replcostdate;
+        private decimal _padjcost;
+        private decimal _padjprec;
+        private decimal _puticost;
 
         private int _sizeheight;
         private int _sizelength;
@@ -523,7 +528,10 @@ namespace EdlDRO
             set
             {
                 _units = value; RaisePropertyChanged("Units");
-                RaisePropertyChanged("ProdUnid");
+                RaisePropertyChanged("LastCostUnit");
+                RaisePropertyChanged("ReplCostUnit");
+                RaisePropertyChanged("AverageCostUnit");
+                RaisePropertyChanged("UPriceUnit");
             }
         }
         public int UnitPack
@@ -611,7 +619,16 @@ namespace EdlDRO
         public decimal UPrice
         {
             get { return _uprice; }
-            set { _uprice = value; RaisePropertyChanged("UPrice"); }
+            set { _uprice = value; RaisePropertyChanged("UPrice");
+                RaisePropertyChanged("UPriceUnit");
+            }
+        }
+        public decimal UPriceUnit
+        {
+            get
+            {
+                return Units > 0 ? Math.Round(UPrice / Units, 2) : 0;
+            }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -625,7 +642,16 @@ namespace EdlDRO
         public decimal LastCost
         {
             get { return _lastcost; }
-            set { _lastcost = value; RaisePropertyChanged("LastCost"); }
+            set { _lastcost = value; RaisePropertyChanged("LastCost");
+                RaisePropertyChanged("LastCostUnit");
+            }
+        }
+        public decimal LastCostUnit
+        {
+            get
+            {
+                return Units > 0 ? Math.Round(LastCost / Units, 2) : 0;
+            }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -636,10 +662,63 @@ namespace EdlDRO
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal ReplCost
+        {
+            get { return _replcost; }
+            set { _replcost = value; RaisePropertyChanged("ReplCost");
+                RaisePropertyChanged("ReplCostUnit");
+            }
+        }
+        public decimal ReplCostUnit
+        {
+            get
+            {
+                return Units > 0 ? Math.Round(ReplCost / Units, 2) : 0;
+            }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public DateTime ReplCostDate
+        {
+            get { return _replcostdate; }
+            set { _replcostdate = value; RaisePropertyChanged("ReplCostDate"); }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
         public decimal AverageCost
         {
             get { return _averagecost; }
-            set { _averagecost = value; RaisePropertyChanged("AverageCost"); }
+            set { _averagecost = value; RaisePropertyChanged("AverageCost");
+                RaisePropertyChanged("AverageCostUnit");
+            }
+        }
+        public decimal AverageCostUnit
+        {
+            get
+            {
+                return Units > 0 ? Math.Round(AverageCost / Units, 2) : 0;
+            }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal PAdjCost
+        {
+            get { return _padjcost; }
+            set { _padjcost = value; RaisePropertyChanged("PAdjCost"); }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal PAdjPrec
+        {
+            get { return _padjprec; }
+            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+        }
+
+        [Edl256.Help(HelpText = "NotDuplicate")]
+        public decimal PUtiCost
+        {
+            get { return _puticost; }
+            set { _puticost = value; RaisePropertyChanged("PUtiCost"); }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]

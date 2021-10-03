@@ -60,6 +60,11 @@ CREATE TABLE [pro].[Products](
 	[LastCost] [money] NOT NULL DEFAULT (0),
 	[LastCostDate] [date] NULL,
 	[AverageCost] [money] NOT NULL DEFAULT (0),
+	[ReplCost] [money] NOT NULL DEFAULT (0),
+	[ReplCostDate] [date] NULL,
+	[PAdjCost] [decimal](9,7) NOT NULL DEFAULT (0),
+	[PAdjPrec] [decimal](9,7) NOT NULL DEFAULT (0),
+	[PUtiCost] [smallmoney] NOT NULL DEFAULT (0),
 	[SizeHeight] [int] NOT NULL DEFAULT (0),
 	[SizeLength] [int] NOT NULL DEFAULT (0),
 	[SizeWeight] [int] NOT NULL DEFAULT (0),
@@ -75,8 +80,6 @@ CREATE TABLE [pro].[Products](
 	[TasaIva] [smallmoney] NOT NULL DEFAULT (0),
 	[TasaImpInt] [smallmoney] NOT NULL DEFAULT (0),
 	[ExpMinMonth] [tinyint] NOT NULL DEFAULT (3),
-	[PAdjCost] [smallmoney] NOT NULL DEFAULT (0),
-	[PAdjHosp] [smallmoney] NOT NULL DEFAULT (0),
 	[StockCri] [int] NOT NULL DEFAULT(0),
 	[StockMin] [int] NOT NULL DEFAULT(0),
 	[AllowChg] [bit] NOT NULL DEFAULT(0),
@@ -129,3 +132,24 @@ CREATE NONCLUSTERED INDEX IX_proProducts_ID_PERIOD_COLUMNS
    ON his.proProducts (ValidFrom, ValidTo, ProductID);   
 GO
 
+EXEC sys.sp_addextendedproperty 
+  @name=N'MS_Description'
+ ,@value=N'Representa el Porcentaje de Distorsion entre el Ultimo Costo (LastCost) y el Costo de Reposicion (ReplCost)'
+ ,@level0type=N'SCHEMA',@level0name=N'pro'
+ ,@level1type=N'TABLE',@level1name=N'Products' 
+ ,@level2type=N'COLUMN',@level2name=N'PAdjCost'
+GO
+EXEC sys.sp_addextendedproperty 
+  @name=N'MS_Description'
+ ,@value=N'Representa el Porcentaje de Distorsion entre el Costo de Reposicion (ReplCost) y el Precio Unitario Base (UPrice)'
+ ,@level0type=N'SCHEMA',@level0name=N'pro'
+ ,@level1type=N'TABLE',@level1name=N'Products' 
+ ,@level2type=N'COLUMN',@level2name=N'PAdjPrec'
+GO
+EXEC sys.sp_addextendedproperty 
+  @name=N'MS_Description'
+ ,@value=N'Representa el Porcentaje de Utilidad que se Aplica sobre el Costo de Reposicion (ReplCost) para Obtener el Precio Final de Venta'
+ ,@level0type=N'SCHEMA',@level0name=N'pro'
+ ,@level1type=N'TABLE',@level1name=N'Products' 
+ ,@level2type=N'COLUMN',@level2name=N'PUtiCost'
+GO
