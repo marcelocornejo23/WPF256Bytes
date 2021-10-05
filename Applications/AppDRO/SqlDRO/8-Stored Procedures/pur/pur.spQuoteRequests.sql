@@ -22,8 +22,7 @@ Begin
 			b.MUnitID,b.MUnitName,
 			b.DosageID,b.DosageName,b.DosageUnit,
 			b.UTypeID,b.UTypeName,b.AverageCost,
-
-			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
+			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,
 			a.QtyOrd,a.QtyCot,a.Canceled,a.Note
 			From [pur].[QuoteRequestsDetail] a
 			Left Outer Join [pro].[vProductsInf] b On a.ProductID=b.ProductID
@@ -67,20 +66,21 @@ Begin
 					and y.Disc2=z.Disc2
 				Where DocID=@DocID and z.ProductID is null
 			Update [pur].[QuoteRequestsDetail]
-				Set Item=z.Item,DecPrice=z.DecPrice,
+				Set Item=z.Item,DecPrice=z.DecPrice,PriceUnit=z.PriceUnit,
 					QtyOrd=z.QtyOrd,QtyCot=z.QtyCot,
 					Canceled=z.Canceled,Note=z.Note
 				From [pur].[QuoteRequestsDetail] y,
 				(Select DocID=@DocID,Item=x.Item,ProductID=x.ProductID,
 					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
-					Disc1=x.Disc1,Disc2=x.Disc2,DecPrice=x.DecPrice,
+					Disc1=x.Disc1,Disc2=x.Disc2,
+					DecPrice=x.DecPrice,PriceUnit=x.PriceUnit,
 					QtyOrd=x.QtyOrd,QtyCot=x.QtyCot,
 					Canceled=x.Canceled,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
-						QtyOrd int,QtyCot int,
+						QtyOrd int,QtyCot int,PriceUnit bit,
 						Canceled bit,Note varchar(250)) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.ExpDate=z.ExpDate
@@ -89,15 +89,15 @@ Begin
 					and y.Disc2=z.Disc2
 			Insert Into [pur].[QuoteRequestsDetail]
 				(DocID,Item,ProductID,ExpDate,UnitPrice,Disc1,Disc2,
-					DecPrice,QtyOrd,QtyCot,Canceled,Note)
+					DecPrice,PriceUnit,QtyOrd,QtyCot,Canceled,Note)
 				Select @DocID,x.Item,x.ProductID,x.ExpDate,x.UnitPrice,
-					x.Disc1,x.Disc2,x.DecPrice,x.QtyOrd,x.QtyCot,
+					x.Disc1,x.Disc2,x.DecPrice,x.PriceUnit,x.QtyOrd,x.QtyCot,
 					x.Canceled,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
 						Disc2 smallmoney,DecPrice tinyint,
-						QtyOrd int,QtyCot int,
+						QtyOrd int,QtyCot int,PriceUnit bit,
 						Canceled bit,Note varchar(250)) x
 					Left Outer Join [pur].[QuoteRequestsDetail] y On @DocID=y.DocID
 						and x.ProductID=y.ProductID 

@@ -24,6 +24,7 @@ CREATE TABLE [pur].[InvoicesDetail](
 	[Disc1] [gen].[Disc1] NOT NULL,
 	[Disc2] [gen].[Disc2] NOT NULL,
 	[DecPrice] [tinyint] NOT NULL Default(2),
+	[PriceUnit] [bit] NOT NULL Default(0),
 	[Item] [int] NOT NULL default(0),
 	[OrdID] [gen].[DocID] NOT NULL,
 	[DesTyp] [gen].[DocTyp] NOT NULL default(''),

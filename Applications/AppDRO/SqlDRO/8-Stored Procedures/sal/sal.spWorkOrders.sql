@@ -126,12 +126,13 @@ As
 		c.ProductID,c.ExpDate,c.Quantity,
 		ItemNote=d.Note,d.Item,e.Serialized,e.Units,e.Power,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
+		UnitName=isnull(e.UnitName,''),
 		e.CTempID,e.CTempNote,e.HTypeID,e.CTypeID,e.Certificate,
 		LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
 		CTempName=isnull(h.Name,''),MUnitName=isnull(i.Name,''),
 		DosageName=isnull(j.Name,''),
-		DosageUnit=case when isnull(j.singular,'')='' 
-			then isnull(j.name,'') else j.singular end,
+		DosageUnit=case when isnull(j.unitname,'')='' 
+			then isnull(j.name,'') else j.unitname end,
 		--fixprice=3 fija el precio en el pedido
 		--htypeid=1 etico, 2 hospitalario 3 institucional
 		UnitPrice=case when a.FixPrice=3 then d.UnitPrice 
@@ -155,7 +156,8 @@ As
 		UnitPCost=case when a.FixPrice=3 then d.UnitPCost
 			else e.LastCost end,
 		AverageCost=case when a.FixPrice=3 then d.AverageCost
-			else e.AverageCost end
+			else e.AverageCost end,
+		d.PriceUnit
 		From [sal].[vWorkOrders] a
 		Left Outer Join [sal].[Orders] b On a.WorkID=b.WorkID and b.StdID=''
 		Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
@@ -387,17 +389,18 @@ Begin
 
 			Insert Into [sal].[DispatchNotesDetail]
 				(DocID,OrdID,DesTyp,DesID,Item,PackID,ProductID,BatchID,
-					SerialID,WarehID,UnitPrice,Disc1,Disc2,DecPrice,
+					SerialID,WarehID,UnitPrice,Disc1,Disc2,DecPrice,PriceUnit,
 					FixPrice,UnitPCost,AverageCost,Quantity,SNTInf,Note)
 				Select y.DocID,x.OrdID,x.DesTyp,x.DesID,x.Item,x.PackID,
 					x.ProductID,x.BatchID,x.SerialID,x.WarehID,x.UnitPrice,
-					x.Disc1,x.Disc2,x.DecPrice,x.FixPrice,x.UnitPCost,
+					x.Disc1,x.Disc2,x.DecPrice,x.PriceUnit,x.FixPrice,x.UnitPCost,
 					x.AverageCost,x.Quantity,x.SNTInf,x.Note
 					From OpenXml (@iDoc,@XmlPathDetail,2)	
 					With (DocID int,OrdID int,DesTyp char(2),DesID int,
 						Item int,PackID int,ProductID int,BatchID int,
 						SerialID int,WarehID int,UnitPrice money,
-						Disc1 decimal(9,7),Disc2 decimal(9,2),DecPrice int,
+						Disc1 decimal(9,7),Disc2 decimal(9,2),
+						DecPrice int,PriceUnit bit,
 						FixPrice bit,UnitPCost money,AverageCost money,
 						Quantity int,SNTInf bit,Note varchar(250)) x
 					Left Outer Join [sal].[DispatchNotes] y On y.DocPto=@DocPto
@@ -524,17 +527,17 @@ Begin
 
 			Insert Into [sal].[InvoicesDetail]
 				(DocID,DisID,OrdID,DesTyp,DesID,Item,PackID,ProductID,BatchID,
-					SerialID,WarehID,UnitPrice,Disc1,Disc2,DecPrice,UnitPCost,
+					SerialID,WarehID,UnitPrice,Disc1,Disc2,DecPrice,PriceUnit,UnitPCost,
 					AverageCost,Quantity,SNTInf,Note)
 				Select z.DocID,x.DisID,x.OrdID,x.DesTyp,x.DesID,x.Item,x.PackID,
 					x.ProductID,x.BatchID,x.SerialID,x.WarehID,x.UnitPrice,x.Disc1,
-					x.Disc2,x.DecPrice,x.UnitPCost,x.AverageCost,x.Quantity,
+					x.Disc2,x.DecPrice,x.PriceUnit,x.UnitPCost,x.AverageCost,x.Quantity,
 					x.SNTInf,x.Note
 				From OpenXml (@iDoc,@XmlPathDetail,2) 
 					With (DocFull char(16),CbteTipo int,DisID int,OrdID int,
 						DesTyp char(2),DesID int,Item int,PackID int,ProductID int,
 						BatchID int,SerialID int,WarehID int,UnitPrice money,
-						Disc1 decimal(9,7),Disc2 decimal(9,2),DecPrice int,
+						Disc1 decimal(9,7),Disc2 decimal(9,2),DecPrice int,PriceUnit bit,
 						UnitPCost money,AverageCost money,Quantity int,
 						SNTInf bit,Note varchar(250)) x
 					Left Outer Join [gen].[Documents] z On x.DocFull=z.Doc

@@ -22,9 +22,8 @@ Begin
 			b.MUnitID,b.MUnitName,
 			b.DosageID,b.DosageName,b.DosageUnit,
 			b.UTypeID,b.UTypeName,b.AverageCost,
-
 			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,
-			a.DecPrice,a.FixPrice,
+			a.DecPrice,a.PriceUnit,a.FixPrice,
 			a.AverageCost,a.UnitPCost,
 			a.Quantity,a.Note
 			From [sal].[BudGetsDetail] a
@@ -66,20 +65,20 @@ Begin
 			Update [sal].[BudGetsDetail]
 				Set Item=z.Item,Note=z.Note,ExpDate=z.ExpDate,
 					UnitPrice=z.UnitPrice,Disc1=z.Disc1,Disc2=z.Disc2,
-					DecPrice=z.DecPrice,FixPrice=z.FixPrice,
+					DecPrice=z.DecPrice,PriceUnit=z.PriceUnit,FixPrice=z.FixPrice,
 					AverageCost=z.AverageCost,UnitPCost=z.UnitPCost,
 					Quantity=z.Quantity
 				From [sal].[BudGetsDetail] y,
 				(Select DocID=@DocID,ProductID=x.ProductID,
 					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
 					Disc1=x.Disc1,Disc2=x.Disc2,
-					DecPrice=x.DecPrice,FixPrice=x.FixPrice,
+					DecPrice=x.DecPrice,PriceUnit=x.PriceUnit,FixPrice=x.FixPrice,
 					AverageCost=x.AverageCost,UnitPCost=x.UnitPCost,
 					Quantity=x.Quantity,Item=x.Item,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
 						AverageCost money,UnitPCost money,
 						Quantity int,FixPrice bit,
 						Note varchar(250)) x) z
@@ -87,16 +86,16 @@ Begin
 			Insert Into [sal].[BudGetsDetail]
 				(DocID,Item,ProductID,ExpDate,
 					UnitPrice,Disc1,Disc2,
-					DecPrice,FixPrice,AverageCost,UnitPCost,
+					DecPrice,PriceUnit,FixPrice,AverageCost,UnitPCost,
 					Quantity,Note)
 				Select @DocID,x.Item,x.ProductID,x.ExpDate,
 					x.UnitPrice,x.Disc1,x.Disc2,
-					x.DecPrice,x.FixPrice,x.AverageCost,x.UnitPCost,
+					x.DecPrice,x.PriceUnit,x.FixPrice,x.AverageCost,x.UnitPCost,
 					x.Quantity,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
 						AverageCost money,UnitPCost money,
 						Quantity int,FixPrice bit,Note varchar(250)) x
 					Left Outer Join [sal].[BudGetsDetail] y On @DocID=y.DocID

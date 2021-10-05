@@ -85,6 +85,7 @@ Begin
 			b.Item,b.ProductID,b.BatchID,b.SerialID,b.PackID,
 			ItemNote=b.Note,b.WarehID,b.SntInf,b.Quantity,
 			ProductName=isnull(c.Name,''),Detail=isnull(c.Detail,''),
+			UnitName=isnull(c.UnitName,''),
 			c.CTempID,c.CTempNote,c.HTypeID,c.CTypeID,
 			c.Certificate,c.Power,
 			d.Batch,d.VtoDate,d.Troquel,d.BarCode,c.Units,
@@ -93,8 +94,8 @@ Begin
 			LaboratoryName=isnull(g.Name,''),DrugName=isnull(h.Name,''),
 			CTempName=isnull(i.Name,''),MUnitName=isnull(j.Name,''),
 			DosageName=isnull(k.Name,''),
-			DosageUnit=case when isnull(k.singular,'')='' 
-				then isnull(j.name,'') else k.singular end,
+			DosageUnit=case when isnull(k.unitname,'')='' 
+				then isnull(j.name,'') else k.unitname end,
 			UnitPrice=case when b.FixPrice>=2 and a.FixPrice=b.FixPrice then b.UnitPrice 
 				when isnull(x.PTope,0)>0 and x.PTope<c.PPrice then x.PTope
 				when isnull(y.PTope,0)>0 and y.PTope<c.PPrice then y.PTope

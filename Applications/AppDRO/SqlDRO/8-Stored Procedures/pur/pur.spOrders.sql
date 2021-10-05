@@ -22,8 +22,7 @@ Begin
 			b.MUnitID,b.MUnitName,
 			b.DosageID,b.DosageName,b.DosageUnit,
 			b.UTypeID,b.UTypeName,b.AverageCost,
-
-			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
+			a.ExpDate,a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,
 			a.QtySeg,a.QtyRep,QtyOrd=a.QtySeg+a.QtyRep,
 			a.IngSeg,a.IngRep,IngOrd=a.IngSeg+a.IngRep,
 			a.Canceled,a.Note
@@ -76,14 +75,15 @@ Begin
 				From [pur].[OrdersDetail] y,
 				(Select DocID=@DocID,Item=x.Item,ProductID=x.ProductID,
 					ExpDate=x.ExpDate,UnitPrice=x.UnitPrice,
-					Disc1=x.Disc1,Disc2=x.Disc2,DecPrice=x.DecPrice,
+					Disc1=x.Disc1,Disc2=x.Disc2,
+					DecPrice=x.DecPrice,PriceUnit=x.PriceUnit,
 					QtySeg=x.QtySeg,QtyRep=x.QtyRep,
 					IngSeg=x.IngSeg,IngRep=x.IngRep,
 					Canceled=x.Canceled,Note=x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
 						QtySeg int,QtyRep int,IngSeg int,IngRep int,
 						Canceled bit,Note varchar(250)) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
@@ -93,14 +93,14 @@ Begin
 					and y.Disc2=z.Disc2
 			Insert Into [pur].[OrdersDetail]
 				(DocID,Item,ProductID,ExpDate,UnitPrice,Disc1,Disc2,
-					DecPrice,QtySeg,QtyRep,IngSeg,IngRep,Canceled,Note)
+					DecPrice,PriceUnit,QtySeg,QtyRep,IngSeg,IngRep,Canceled,Note)
 				Select @DocID,x.Item,x.ProductID,x.ExpDate,x.UnitPrice,
-					x.Disc1,x.Disc2,x.DecPrice,x.QtySeg,x.QtyRep,
+					x.Disc1,x.Disc2,x.DecPrice,x.PriceUnit,x.QtySeg,x.QtyRep,
 					x.IngSeg,x.IngRep,x.Canceled,x.Note
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Item int,ProductID int,ExpDate char(4),
 						UnitPrice money,Disc1 smallmoney,
-						Disc2 smallmoney,DecPrice tinyint,
+						Disc2 smallmoney,DecPrice tinyint,PriceUnit bit,
 						QtySeg int,QtyRep int,IngSeg int,IngRep int,
 						Canceled bit,Note varchar(250)) x
 					Left Outer Join [pur].[OrdersDetail] y On @DocID=y.DocID

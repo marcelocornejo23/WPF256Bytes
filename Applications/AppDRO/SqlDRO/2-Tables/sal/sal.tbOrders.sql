@@ -127,6 +127,7 @@ CREATE TABLE [sal].[OrdersDetail](
 	[Disc1] [gen].[Disc1] NOT NULL DEFAULT(0),
 	[Disc2] [gen].[Disc2] NOT NULL DEFAULT(0),
 	[DecPrice] [tinyint] NOT NULL Default(2),
+	[PriceUnit] [bit] NOT NULL Default(0),
 	[FixPrice] [bit] NOT NULL Default(0),
 	[UnitPCost] [money] NOT NULL DEFAULT(0),
 	[AverageCost] [money] NOT NULL DEFAULT(0),

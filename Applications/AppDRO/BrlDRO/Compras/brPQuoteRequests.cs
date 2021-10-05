@@ -94,6 +94,7 @@ namespace BrlDRO.Compras
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oEntity.DecPrice = Bdl256.fnHelper.ConvertToInt32(dr["DecPrice"]);
+                    oEntity.PriceUnit = Bdl256.fnHelper.ConvertToBool(dr["PriceUnit"]);
                     oEntity.QtyOrd = Bdl256.fnHelper.ConvertToInt32(dr["QtyOrd"]);
                     oEntity.QtyCot = Bdl256.fnHelper.ConvertToInt32(dr["QtyCot"]);
                     oEntity.Canceled = Bdl256.fnHelper.ConvertToBool(dr["Canceled"]);

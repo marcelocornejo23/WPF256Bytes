@@ -36,6 +36,7 @@ CREATE TABLE [sal].[InvoicesDetail](
 	[Disc1] [gen].[Disc1] NOT NULL,
 	[Disc2] [gen].[Disc2] NOT NULL,
 	[DecPrice] [tinyint] NOT NULL Default(2),
+	[PriceUnit] [bit] NOT NULL Default(0),
 	[UnitPCost] [money] NOT NULL,
 	[AverageCost] [money] NOT NULL,
 	[Quantity] [int] NOT NULL,

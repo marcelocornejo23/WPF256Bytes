@@ -67,10 +67,11 @@ Begin
 		Select a.DocID,a.Item,a.ProductID,a.SubItem,
 			ProductName=isnull(b.ProductName,''),
 			Detail=isnull(b.Detail,''),
+			UnitName=isnull(b.UnitName,''),
 			a.DrugID,DrugName=isnull(c.name,''),
 			a.DosageID,DosageName=isnull(d.name,''),
-			DosageUnit=case when isnull(d.singular,'')='' 
-				then isnull(d.name,'') else d.singular end,
+			DosageUnit=case when isnull(d.unitname,'')='' 
+				then isnull(d.name,'') else d.unitname end,
 			a.MUnitID,MUnitName=isnull(e.name,''),
 			b.CTempID,b.CTempName,b.CTempNote,
 			b.Troquel,b.Certificate,b.BarCode,b.Gtin,

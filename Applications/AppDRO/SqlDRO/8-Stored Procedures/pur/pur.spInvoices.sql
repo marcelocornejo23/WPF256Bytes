@@ -199,7 +199,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.DocID,a.IngID,a.DisID,a.ProductID,a.BatchID,a.UnitPrice,
-			a.Disc1,a.Disc2,a.DecPrice,a.Item,a.OrdID,a.DesTyp,a.DesID,
+			a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,a.Item,a.OrdID,a.DesTyp,a.DesID,
 			a.Quantity,a.Note,ProductName=isnull(b.ProductName,''),
 			Detail=isnull(b.detail,''),BarCode=isnull(b.BarCode,''),
 			a.BatchID,Batch=isnull(c.Batch,''),c.VtoDate,

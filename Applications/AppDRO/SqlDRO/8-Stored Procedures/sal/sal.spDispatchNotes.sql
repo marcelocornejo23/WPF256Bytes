@@ -19,7 +19,7 @@ Begin
 			b.Troquel,b.Certificate,
 			b.HTypeID,b.CTypeID,b.Units,
 			b.LaboratoryName,b.DrugName,
-			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
 			TransNum=isnull(s.TransNum,0)
 			From [sal].[DispatchNotesDetail] a
@@ -41,7 +41,7 @@ Begin
 			b.Troquel,c.Certificate,
 			c.HTypeID,c.CTypeID,c.Units,
 			b.LaboratoryName,b.DrugName,
-			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
 			TransNum=isnull(s.TransNum,0)
 			From [sal].[DispatchNotesDetail] a
@@ -63,7 +63,7 @@ Begin
 			c.Troquel,c.Certificate,
 			c.HTypeID,c.CTypeID,c.Units,
 			c.LaboratoryName,c.DrugName,
-			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,
+			a.UnitPrice,a.Disc1,a.Disc2,a.DecPrice,a.PriceUnit,
 			a.AverageCost,a.UnitPCost,a.Quantity,a.Note,
 			TransNum=isnull(s.TransNum,0)
 			From [sal].[DispatchNotesDetail] a

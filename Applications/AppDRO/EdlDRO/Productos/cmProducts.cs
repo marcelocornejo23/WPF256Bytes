@@ -239,7 +239,6 @@ namespace EdlDRO
         private int _sizewidth;
         private string _alfuser;
         private DateTime _alfdate;
-        private bool? _priceunit;
         private decimal _tasaiva;
         private decimal _tasaimpint;
         private int _expminmonth;
@@ -644,6 +643,12 @@ namespace EdlDRO
             get { return _lastcost; }
             set { _lastcost = value; RaisePropertyChanged("LastCost");
                 RaisePropertyChanged("LastCostUnit");
+                if(_replcost==0)
+                {
+                    _replcost = _lastcost;
+                    RaisePropertyChanged("ReplCost");
+                    RaisePropertyChanged("ReplCostUnit");
+                }
             }
         }
         public decimal LastCostUnit
@@ -667,6 +672,12 @@ namespace EdlDRO
             get { return _replcost; }
             set { _replcost = value; RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
+                if (_alfabetaid == 0 & _htypeid > 1)
+                {
+                    _uprice = _replcost + Math.Round(_replcost * _padjprec, 2);
+                    RaisePropertyChanged("UPrice");
+                    RaisePropertyChanged("UPriceUnit");
+                }
             }
         }
         public decimal ReplCostUnit
@@ -711,7 +722,14 @@ namespace EdlDRO
         public decimal PAdjPrec
         {
             get { return _padjprec; }
-            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); }
+            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); 
+                if (_alfabetaid==0 & _htypeid>1)
+                {
+                    _uprice = _replcost + Math.Round(_replcost * _padjprec, 2);
+                    RaisePropertyChanged("UPrice");
+                    RaisePropertyChanged("UPriceUnit");
+                }    
+            }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -760,12 +778,6 @@ namespace EdlDRO
         {
             get { return _alfdate; }
             set { _alfdate = value; RaisePropertyChanged("AlfDate"); }
-        }
-        [Edl256.Help(HelpText = "NotDuplicate")]
-        public bool? PriceUnit
-        {
-            get { return _priceunit; }
-            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
         public decimal TasaIva
         {
@@ -2257,6 +2269,7 @@ namespace EdlDRO
         #region Precio
         public bool IsTotalPrice;
         private int _decprice = 2;
+        private bool _priceunit;
         private decimal _unitprice;
         private decimal _disc1;
         private decimal _disc2;
@@ -2304,6 +2317,15 @@ namespace EdlDRO
                 RaisePropertyChanged("DecPrice");
                 RaisePropertyChanged("Price");
                 UpdTotPrice();
+            }
+        }
+        public bool PriceUnit
+        {
+            get { return _priceunit; }
+            set
+            {
+                _priceunit = value;
+                RaisePropertyChanged("PriceUnit");
             }
         }
         public decimal Price
@@ -2523,6 +2545,7 @@ namespace EdlDRO
         private bool _utiprice;
         private bool _uniprice;
         private int _decprice;
+        private bool _priceunit;
         private decimal _unitprice;
         private decimal _unidprice;
         private decimal _disc1;
@@ -2626,6 +2649,15 @@ namespace EdlDRO
                 RaisePropertyChanged("Price");
                 RaisePropertyChanged("PriceUnid");
                 UpdTotPrice();
+            }
+        }
+        public bool PriceUnit
+        {
+            get { return _priceunit; }
+            set
+            {
+                _priceunit = value;
+                RaisePropertyChanged("PriceUnit");
             }
         }
         public decimal UnitPCost

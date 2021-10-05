@@ -11,7 +11,33 @@ Begin
 					and i.Power=z.Power and i.MUnitID=z.MUnitID
 					and i.DosageID=z.DosageID and i.AMethID=z.AMethID
 					Where z.DrugID Is Null
-				Group By i.DrugID,i.Power,i.MUnitID,i.DosageID,i.AMethID		
+				Group By i.DrugID,i.Power,i.MUnitID,i.DosageID,i.AMethID
+
+		--CLIPPER--------------------------------------------------------------------------------------		
+		Update [pro].[Products] 
+			Set LastCost=z.LastCost,ReplCost=z.LastCost,AverageCost=z.AverageCost,
+				PUtiCost=z.PUtiCost
+			From [pro].[Products] y,
+			(Select ProductID=b.ProductID,PUtiCost=isnull(a.UTL,0),
+				LastCost=isnull(a.COS,0),AverageCost=isnull(a.CPR,0)
+				From Inserted b
+				Left Outer Join [256DBF].[dbf].[prdStoBOS] a On a.COD=b.AlfaBetaID
+				Where b.AlfaBetaID>0 and a.COD is not null) z
+			Where y.ProductID=z.ProductID
+		Update [pro].[Products] 
+			Set LastCost=z.LastCost,ReplCost=z.LastCost,AverageCost=z.AverageCost,
+				PAdjPrec=z.PAdjPrec,PUtiCost=z.PUtiCost,
+				UPrice=case when y.AlfaBetaID=0 and y.HTypeID>1 then 
+					ReplCost+round(z.LastCost*z.PAdjPrec/100,2) else UPrice end
+			From [pro].[Products] y,
+			(Select ProductID=b.ProductID,PAdjPrec=isnull(a.UTI,0),PUtiCost=isnull(a.UTL,0),
+				LastCost=round(case when b.UnitsCli=0 then 1 else b.UnitsCli end*isnull(a.COS,0),2),
+				AverageCost=round(case when b.UnitsCli=0 then 1 else b.UnitsCli end*isnull(a.CPR,0),2)
+				From Inserted b
+				Left Outer Join [256DBF].[dbf].[prdStoBOS] a On a.COD=b.ProdCliID
+				Where b.AlfaBetaID=0 and b.ProdCliID>0 and a.COD is not null) z
+			Where y.ProductID=z.ProductID
+		-----------------------------------------------------------------------------------------------
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -27,6 +53,25 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		--CLIPPER-----------------------------------------------------------------------------------------
+		If Update(ProdCliID) or Update(UnitsCli)
+			Update [pro].[Products]
+				Set LastCost=z.LastCost,ReplCost=z.LastCost,AverageCost=z.AverageCost,
+					PAdjPrec=z.PAdjPrec,PAdjCost=z.PUtiCost,
+					UPrice=case when y.AlfaBetaID=0 and y.HTypeID>1 then 
+						z.LastCost+round(z.LastCost*z.PAdjPrec/100,2) else UPrice end
+				From [pro].[Products] y,
+				(Select ProductID=i.ProductID,PAdjPrec=isnull(b.UTI,0),PUtiCost=isnull(b.UTL,0),
+					LastCost=round(case when i.UnitsCli=0 then 1 else i.UnitsCli end*isnull(b.COS,0),2),
+					AverageCost=round(case when i.UnitsCli=0 then 1 else i.UnitsCli end*isnull(b.CPR,0),2)
+					From Inserted i
+					Left Outer Join Deleted d On i.ProductID=d.ProductID
+					Left Outer Join [256DBF].[dbf].[prdStoBOS] b On i.ProdCliID=b.COD
+					Where (i.ProdCliID<>d.ProdCliID or i.UnitsCli<>d.UnitsCli)
+						and b.COD is not null) z
+				Where y.ProductID=z.ProductID
+		---------------------------------------------------------------------------------------------------
+
 		If Update(Discontinued)
 			Update [pro].[Products]
 				Set Active=z.Active

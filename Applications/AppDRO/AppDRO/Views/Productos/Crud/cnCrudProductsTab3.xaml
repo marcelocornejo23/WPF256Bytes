@@ -169,6 +169,12 @@
                 cntTabOrder="2" 
                 valBinding="True"
                 Style="{DynamicResource genPrice2DecStyle}"/>
+            <cc:ccLblTextBlock Grid.Row="16" x:Name="x_UPrice" 
+                valBinding="True" valWidth="80" 
+                Key="Precio Base:" lblWidth="80"
+                txtStringFormatDisabled="###,###,##0.00;;#" 
+                Visibility="Hidden"
+                Style="{DynamicResource LbvTextBlockNumericStyle}"/>            
             <cc:ccLblDatePicker Grid.Row="16" x:Name="UPriceDate" 
                 Key="Fecha:" lblWidth="50"
                 cntTabOrder="2" 
