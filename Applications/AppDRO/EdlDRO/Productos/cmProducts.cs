@@ -6,7 +6,7 @@ using System.Text;
 namespace EdlDRO
 {
     #region enProduct
-    public class enProduct: Edl256.cmBaseINot
+    public class enProduct : Edl256.cmBaseINot
     {
         public int ProductID { get; set; }
         public string Name { get; set; }
@@ -71,7 +71,7 @@ namespace EdlDRO
     #endregion
 
     #region enProductInf
-    public class enProductInf: enProduct
+    public class enProductInf : enProduct
     {
         public bool TempLack { get; set; }
         public bool Fragile { get; set; }
@@ -164,7 +164,7 @@ namespace EdlDRO
         public decimal UnitPCost { get; set; }
         public decimal PUnit { get; set; }
         public int StoDisp { get; set; }
-    }    
+    }
     #endregion
 
     #region cmProduct
@@ -618,7 +618,9 @@ namespace EdlDRO
         public decimal UPrice
         {
             get { return _uprice; }
-            set { _uprice = value; RaisePropertyChanged("UPrice");
+            set
+            {
+                _uprice = value; RaisePropertyChanged("UPrice");
                 RaisePropertyChanged("UPriceUnit");
             }
         }
@@ -641,9 +643,11 @@ namespace EdlDRO
         public decimal LastCost
         {
             get { return _lastcost; }
-            set { _lastcost = value; RaisePropertyChanged("LastCost");
+            set
+            {
+                _lastcost = value; RaisePropertyChanged("LastCost");
                 RaisePropertyChanged("LastCostUnit");
-                if(_replcost==0)
+                if (_replcost == 0)
                 {
                     _replcost = _lastcost;
                     RaisePropertyChanged("ReplCost");
@@ -670,14 +674,32 @@ namespace EdlDRO
         public decimal ReplCost
         {
             get { return _replcost; }
-            set { _replcost = value; RaisePropertyChanged("ReplCost");
+            set
+            {
+                _replcost = value; RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
                 if (_alfabetaid == 0 & _htypeid > 1)
                 {
-                    _uprice = _replcost + Math.Round(_replcost * _padjprec, 2);
+                    _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
                     RaisePropertyChanged("UPriceUnit");
                 }
+                RaisePropertyChanged("PricePUtiCost");
+                RaisePropertyChanged("PricePUtiCostUnit");
+            }
+        }
+        public decimal PricePUtiCost
+        {
+            get
+            {
+                return _replcost + Math.Round(_replcost * _puticost / 100, 2);
+            }
+        }
+        public decimal PricePUtiCostUnit
+        {
+            get
+            {
+                return Math.Round((_replcost + Math.Round(_replcost * _puticost / 100, 2)) / (_units == 0 ? 1 : _units), 2);
             }
         }
         public decimal ReplCostUnit
@@ -699,7 +721,9 @@ namespace EdlDRO
         public decimal AverageCost
         {
             get { return _averagecost; }
-            set { _averagecost = value; RaisePropertyChanged("AverageCost");
+            set
+            {
+                _averagecost = value; RaisePropertyChanged("AverageCost");
                 RaisePropertyChanged("AverageCostUnit");
             }
         }
@@ -722,13 +746,15 @@ namespace EdlDRO
         public decimal PAdjPrec
         {
             get { return _padjprec; }
-            set { _padjprec = value; RaisePropertyChanged("PAdjPrec"); 
-                if (_alfabetaid==0 & _htypeid>1)
+            set
+            {
+                _padjprec = value; RaisePropertyChanged("PAdjPrec");
+                if (_alfabetaid == 0 & _htypeid > 1)
                 {
-                    _uprice = _replcost + Math.Round(_replcost * _padjprec, 2);
+                    _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
                     RaisePropertyChanged("UPriceUnit");
-                }    
+                }
             }
         }
 
@@ -736,7 +762,10 @@ namespace EdlDRO
         public decimal PUtiCost
         {
             get { return _puticost; }
-            set { _puticost = value; RaisePropertyChanged("PUtiCost"); }
+            set { _puticost = value; RaisePropertyChanged("PUtiCost");
+                RaisePropertyChanged("PricePUtiCost");
+                RaisePropertyChanged("PricePUtiCostUnit");
+            }
         }
 
         [Edl256.Help(HelpText = "NotDuplicate")]
@@ -842,7 +871,9 @@ namespace EdlDRO
         public string RevUser
         {
             get { return _revuser; }
-            set { _revuser = value; RaisePropertyChanged("RevUser");
+            set
+            {
+                _revuser = value; RaisePropertyChanged("RevUser");
                 RaisePropertyChanged("Revision");
             }
         }
@@ -1621,9 +1652,9 @@ namespace EdlDRO
         public int CTypeID
         {
             get { return _ctypeid; }
-            set 
-            { 
-                _ctypeid = value; 
+            set
+            {
+                _ctypeid = value;
                 RaisePropertyChanged("CTypeID");
                 RaisePropertyChanged("PscLet");
                 RaisePropertyChanged("EstLet");
@@ -2211,7 +2242,9 @@ namespace EdlDRO
         public Int64 TransNum
         {
             get { return _transnum; }
-            set { _transnum = value; RaisePropertyChanged("TransNum");
+            set
+            {
+                _transnum = value; RaisePropertyChanged("TransNum");
                 RaisePropertyChanged("FlagSnt");
             }
         }
@@ -2371,7 +2404,7 @@ namespace EdlDRO
 
         #region Producto
         private string _htypename;
-        private string _expdate="";
+        private string _expdate = "";
         private bool _templack;
         private bool _fragile;
         private int _dosageid;
@@ -2385,7 +2418,7 @@ namespace EdlDRO
         private string _stypename;
         private int _utypeid;
         private string _utypename;
-        private string _note="";
+        private string _note = "";
         private int _qtysres;
         private int _qtysseg;
         private int _qtydisp;
@@ -2541,7 +2574,7 @@ namespace EdlDRO
 
         #region Precio
         public bool IsTotalPrice;
-        private string _pricetype="";
+        private string _pricetype = "";
         private bool _utiprice;
         private bool _uniprice;
         private int _decprice;
@@ -3032,7 +3065,7 @@ namespace EdlDRO
         }
         public decimal Total
         {
-            get 
+            get
             {
                 return Math.Round(Edl256.Helper.GetDrogPriceByDiscs(UnitPrice, Disc1, Disc2, DecPrice) * _quantity, 2);
             }
