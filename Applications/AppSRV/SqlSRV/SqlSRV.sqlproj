@@ -100,6 +100,9 @@
     <None Include="7-Scripts\Job.Backup Delete Files-256Bytes.sql" />
     <None Include="7-Scripts\Job.Backup Database-256Bytes.sql" />
     <None Include="7-Scripts\Job.Monitor.sql" />
+    <None Include="8-Store Procedures\man\man.spRunDropRowguid.sql" />
+    <None Include="8-Store Procedures\man\man.spRepIndices.sql" />
+    <None Include="8-Store Procedures\man\man.spRepConstraintDefaults.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="4-Triggers\srv.trServiceLogs.sql" />
