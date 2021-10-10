@@ -12,11 +12,11 @@
 USE [msdb]
 GO
 
-/****** Object:  Job [BackupDeleteFilesTrn]    Script Date: 9/10/2021 22:34:34 ******/
+/****** Object:  Job [BackupDeleteFilesTrn]    Script Date: 10/10/2021 19:10:32 ******/
 BEGIN TRANSACTION
 DECLARE @ReturnCode INT
 SELECT @ReturnCode = 0
-/****** Object:  JobCategory [[Uncategorized (Local)]]    Script Date: 9/10/2021 22:34:34 ******/
+/****** Object:  JobCategory [[Uncategorized (Local)]]    Script Date: 10/10/2021 19:10:32 ******/
 IF NOT EXISTS (SELECT name FROM msdb.dbo.syscategories WHERE name=N'[Uncategorized (Local)]' AND category_class=1)
 BEGIN
 EXEC @ReturnCode = msdb.dbo.sp_add_category @class=N'JOB', @type=N'LOCAL', @name=N'[Uncategorized (Local)]'
@@ -37,7 +37,7 @@ EXEC @ReturnCode =  msdb.dbo.sp_add_job @job_name=N'BackupDeleteFilesTrn',
 		@owner_login_name=N'DROGUERIABOSCH\marcelo.cornejo', 
 		@notify_email_operator_name=N'MarceloCornejo', @job_id = @jobId OUTPUT
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Delete Backup Files-256DRO]    Script Date: 9/10/2021 22:34:34 ******/
+/****** Object:  Step [Delete Backup Files-256DRO]    Script Date: 10/10/2021 19:10:32 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Delete Backup Files-256DRO', 
 		@step_id=1, 
 		@cmdexec_success_code=0, 
@@ -52,7 +52,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Delete B
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Delete Backup Files-ERPBosch]    Script Date: 9/10/2021 22:34:34 ******/
+/****** Object:  Step [Delete Backup Files-ERPBosch]    Script Date: 10/10/2021 19:10:32 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Delete Backup Files-ERPBosch', 
 		@step_id=2, 
 		@cmdexec_success_code=0, 
@@ -67,7 +67,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Delete B
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Delete Backup Files-MTSBosch]    Script Date: 9/10/2021 22:34:34 ******/
+/****** Object:  Step [Delete Backup Files-MTSBosch]    Script Date: 10/10/2021 19:10:32 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Delete Backup Files-MTSBosch', 
 		@step_id=3, 
 		@cmdexec_success_code=0, 
@@ -82,7 +82,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Delete B
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [JobMonitor]    Script Date: 9/10/2021 22:34:34 ******/
+/****** Object:  Step [JobMonitor]    Script Date: 10/10/2021 19:10:32 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'JobMonitor', 
 		@step_id=4, 
 		@cmdexec_success_code=0, 

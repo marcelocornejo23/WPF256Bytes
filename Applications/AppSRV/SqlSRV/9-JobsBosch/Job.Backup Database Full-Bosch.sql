@@ -12,11 +12,11 @@
 USE [msdb]
 GO
 
-/****** Object:  Job [BackupDatabasesFull]    Script Date: 9/10/2021 22:29:33 ******/
+/****** Object:  Job [BackupDatabasesFull]    Script Date: 10/10/2021 18:53:30 ******/
 BEGIN TRANSACTION
 DECLARE @ReturnCode INT
 SELECT @ReturnCode = 0
-/****** Object:  JobCategory [[Uncategorized (Local)]]    Script Date: 9/10/2021 22:29:33 ******/
+/****** Object:  JobCategory [[Uncategorized (Local)]]    Script Date: 10/10/2021 18:53:31 ******/
 IF NOT EXISTS (SELECT name FROM msdb.dbo.syscategories WHERE name=N'[Uncategorized (Local)]' AND category_class=1)
 BEGIN
 EXEC @ReturnCode = msdb.dbo.sp_add_category @class=N'JOB', @type=N'LOCAL', @name=N'[Uncategorized (Local)]'
@@ -37,7 +37,7 @@ EXEC @ReturnCode =  msdb.dbo.sp_add_job @job_name=N'BackupDatabasesFull',
 		@owner_login_name=N'DROGUERIABOSCH\marcelo.cornejo', 
 		@notify_email_operator_name=N'MarceloCornejo', @job_id = @jobId OUTPUT
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Backup-256DBF]    Script Date: 9/10/2021 22:29:33 ******/
+/****** Object:  Step [Backup-256DBF]    Script Date: 10/10/2021 18:53:31 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-256DBF', 
 		@step_id=1, 
 		@cmdexec_success_code=0, 
@@ -52,7 +52,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-2
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Backup-256DRO]    Script Date: 9/10/2021 22:29:33 ******/
+/****** Object:  Step [Backup-256DRO]    Script Date: 10/10/2021 18:53:31 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-256DRO', 
 		@step_id=2, 
 		@cmdexec_success_code=0, 
@@ -67,7 +67,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-2
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Backup-256SRV]    Script Date: 9/10/2021 22:29:33 ******/
+/****** Object:  Step [Backup-256SRV]    Script Date: 10/10/2021 18:53:31 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-256SRV', 
 		@step_id=3, 
 		@cmdexec_success_code=0, 
@@ -82,7 +82,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-2
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Backup-ERPBosch]    Script Date: 9/10/2021 22:29:33 ******/
+/****** Object:  Step [Backup-ERPBosch]    Script Date: 10/10/2021 18:53:31 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-ERPBosch', 
 		@step_id=4, 
 		@cmdexec_success_code=0, 
@@ -97,7 +97,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-E
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [Backup-MTSBosch]    Script Date: 9/10/2021 22:29:33 ******/
+/****** Object:  Step [Backup-MTSBosch]    Script Date: 10/10/2021 18:53:31 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-MTSBosch', 
 		@step_id=5, 
 		@cmdexec_success_code=0, 
@@ -112,7 +112,7 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'Backup-M
 		@database_name=N'master', 
 		@flags=0
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-/****** Object:  Step [JobMonitor]    Script Date: 9/10/2021 22:29:34 ******/
+/****** Object:  Step [JobMonitor]    Script Date: 10/10/2021 18:53:31 ******/
 EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'JobMonitor', 
 		@step_id=6, 
 		@cmdexec_success_code=0, 
@@ -129,19 +129,19 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobstep @job_id=@jobId, @step_name=N'JobMonit
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 EXEC @ReturnCode = msdb.dbo.sp_update_job @job_id = @jobId, @start_step_id = 1
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
-EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'Backup Diario', 
+EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'Backup Database Full', 
 		@enabled=1, 
 		@freq_type=4, 
 		@freq_interval=1, 
-		@freq_subday_type=4, 
-		@freq_subday_interval=10, 
+		@freq_subday_type=1, 
+		@freq_subday_interval=0, 
 		@freq_relative_interval=0, 
 		@freq_recurrence_factor=0, 
-		@active_start_date=20211009, 
+		@active_start_date=20211010, 
 		@active_end_date=99991231, 
-		@active_start_time=80000, 
-		@active_end_time=210000, 
-		@schedule_uid=N'41c43647-ea05-4771-8531-810e3ca67854'
+		@active_start_time=210000, 
+		@active_end_time=235959, 
+		@schedule_uid=N'faa6d61b-855d-48ee-b4e0-6abf7963a6f5'
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'(local)'
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
