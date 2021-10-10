@@ -76,6 +76,7 @@
     <Folder Include="9-Data" />
     <Folder Include="8-Store Procedures\var" />
     <Folder Include="7-Scripts" />
+    <Folder Include="9-JobsBosch" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-DataBase\256SRV.Schema.sql" />
@@ -103,6 +104,11 @@
     <None Include="8-Store Procedures\man\man.spRunDropRowguid.sql" />
     <None Include="8-Store Procedures\man\man.spRepIndices.sql" />
     <None Include="8-Store Procedures\man\man.spRepConstraintDefaults.sql" />
+    <None Include="9-JobsBosch\Job.Backup Database Full-Bosch.sql" />
+    <None Include="9-JobsBosch\Job.Backup Database Logs-Bosch.sql" />
+    <None Include="9-JobsBosch\Job.Backup DeleteFiles Bak-Bosch.sql" />
+    <None Include="9-JobsBosch\Job.Backup DeleteFiles Trn-Bosch.sql" />
+    <None Include="9-JobsBosch\Job.Maintenance Plan-Bosch.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="4-Triggers\srv.trServiceLogs.sql" />
