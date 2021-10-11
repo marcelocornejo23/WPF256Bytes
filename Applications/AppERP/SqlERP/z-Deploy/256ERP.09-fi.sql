@@ -21,21 +21,13 @@ CREATE TABLE [gen].[Files](
 	[ParentID] [int] NOT NULL Default(0),
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_gen.Files] PRIMARY KEY CLUSTERED 
 ([FileID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [SECONDARY],
- CONSTRAINT [UQ_gen.Files] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [SECONDARY]
 ) ON [SECONDARY]
 GO
 
-ALTER TABLE [gen].[Files] ADD CONSTRAINT [DF_Files_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 Create Trigger [gen].[fiFiles] On [gen].[Files] For Insert
 As

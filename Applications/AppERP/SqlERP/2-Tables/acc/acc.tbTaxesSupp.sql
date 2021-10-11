@@ -24,20 +24,11 @@ CREATE TABLE [acc].[TaxesSupp](
 	[Active] [dbo].[Active],
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_acc.TaxesSupp] PRIMARY KEY CLUSTERED 
 	([SupplierID] ASC, [TaxID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_acc.TaxesSupp] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [acc].[TaxesSupp] ADD CONSTRAINT [DF_TaxesSupp_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [acc].[TaxesSupp]

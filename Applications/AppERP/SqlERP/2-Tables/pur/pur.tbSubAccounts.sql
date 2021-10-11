@@ -10,18 +10,10 @@ CREATE TABLE [pur].[SubAccounts](
 	[OrdNum] [tinyint] NOT NULL DEFAULT(99),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.SubAccounts] PRIMARY KEY CLUSTERED 
 ([SupplierID] ASC, [SuppPayID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.SubAccounts] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[SubAccounts] ADD CONSTRAINT [DF_SubAccounts_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO

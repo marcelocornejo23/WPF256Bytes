@@ -11,20 +11,13 @@ CREATE TABLE [sal].[CustomerGroupsTypes](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.CustomerGroupsTypes] PRIMARY KEY CLUSTERED 
 ([GroupTypeID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.CustomerGroupsTypes] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-ALTER TABLE [sal].[CustomerGroupsTypes] ADD CONSTRAINT [DF_CustomerGroupsTypes_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
+
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'CustomerGroups' AND TABLE_SCHEMA = 'sal')
@@ -40,19 +33,11 @@ CREATE TABLE [sal].[CustomerGroups](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.CustomerGroups] PRIMARY KEY CLUSTERED 
 ([GroupID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.CustomerGroups] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-ALTER TABLE [sal].[CustomerGroups] ADD CONSTRAINT [DF_CustomerGroups_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -67,19 +52,11 @@ CREATE TABLE [sal].[CustomerGroupsDetail](
 	[Include] [dbo].[Active],
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.CustomerGroupsDetail] PRIMARY KEY CLUSTERED 
 ([GroupID] ASC, [GroupName] ASC, [EntityID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.CustomerGroupsDetail] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-ALTER TABLE [sal].[CustomerGroupsDetail] ADD CONSTRAINT [DF_CustomerGroupsDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
@@ -94,21 +71,13 @@ CREATE TABLE [sal].[CustomerGroupsUserAccess](
 	[IsCustom] [bit] NOT NULL default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.CustomerGroupsUserAccess] PRIMARY KEY CLUSTERED 
 ([UserName] ASC, [GroupID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.CustomerGroupsUserAccess] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sal].[CustomerGroupsUserAccess] ADD CONSTRAINT [DF_CustomerGroupsUserAccess_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'CustomerGroupsProfAccess' AND TABLE_SCHEMA = 'sal')
@@ -122,20 +91,11 @@ CREATE TABLE [sal].[CustomerGroupsProfAccess](
 	[UnLocked] [dbo].[Active],
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.CustomerGroupsProfAccess] PRIMARY KEY CLUSTERED 
 ([UserGroupID] ASC, [UserProfileID] ASC, [GroupID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.CustomerGroupsProfAccess] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [sal].[CustomerGroupsProfAccess] ADD CONSTRAINT [DF_CustomerGroupsProfAccess_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 

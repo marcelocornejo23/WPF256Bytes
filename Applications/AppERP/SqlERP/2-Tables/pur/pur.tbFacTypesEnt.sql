@@ -31,20 +31,11 @@ CREATE TABLE [pur].[FacTypesEnt](
 	[FacExtID] [int] NOT NULL default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.FacTypesEnt] PRIMARY KEY CLUSTERED 
 	([EntityID] ASC, [FacTypeID] ASC, [Description] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.FacTypesEnt] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [pur].[FacTypesEnt] ADD CONSTRAINT [DF_FacTypesEnt_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [pur].[FacTypesEnt]

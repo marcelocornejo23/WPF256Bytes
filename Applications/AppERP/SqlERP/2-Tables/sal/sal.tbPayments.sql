@@ -45,21 +45,13 @@ CREATE TABLE [sal].[Payments](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.Payments] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.Payments] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sal].[Payments] ADD CONSTRAINT [DF_Payments_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 ALTER TABLE [sal].[Payments]
    ADD   

@@ -33,7 +33,6 @@ CREATE TABLE [sal].[FacTypesEnt](
 	[FacExtID] [int] NOT NULL default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.FacTypesEnt] PRIMARY KEY CLUSTERED 
 	([EntityID] ASC, [FacTypeID] ASC, [Description] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
@@ -41,16 +40,8 @@ CREATE TABLE [sal].[FacTypesEnt](
  CONSTRAINT [UQ_sal.FacTypesDes] UNIQUE NONCLUSTERED 
 	([EntityID] ASC, [FacTypeID] ASC, [Description] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.FacTypesEnt] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [sal].[FacTypesEnt] ADD CONSTRAINT [DF_FacTypesEnt_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [sal].[FacTypesEnt]

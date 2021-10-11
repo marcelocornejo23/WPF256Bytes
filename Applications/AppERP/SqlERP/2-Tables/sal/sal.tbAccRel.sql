@@ -26,21 +26,13 @@ CREATE TABLE [sal].[AccRel](
 	[DocC] [gen].[DocAccount] NOT NULL,
 	[Amount] [gen].[Amount] NOT NULL,
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.AccRel] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [DocIDD] ASC, [DocIDC] Asc)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.AccRel] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sal].[AccRel] ADD CONSTRAINT [DF_AccRel_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 ALTER TABLE [sal].[AccRel]
    ADD   

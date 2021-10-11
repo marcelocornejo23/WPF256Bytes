@@ -9,12 +9,8 @@ CREATE TABLE [gen].[Documents](
 	[CbteTipo] [int] NOT NULL,
 	[YDocDate] [char](2) NOT NULL,
 	[EntityID] [int] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_gen.Documents] PRIMARY KEY CLUSTERED 
 (	[DocID] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_gen.Documents] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY],
  CONSTRAINT [UX_gen.Documents.Password] UNIQUE NONCLUSTERED 
 (	[Doc] ASC,
@@ -27,6 +23,4 @@ GO
 ALTER TABLE [gen].[Documents] ADD  CONSTRAINT [DF_Documents_CbteTipo]  DEFAULT ((0)) FOR [CbteTipo]
 GO
 ALTER TABLE [gen].[Documents] ADD  CONSTRAINT [DF_Documents_EntityID]  DEFAULT ((0)) FOR [EntityID]
-GO
-ALTER TABLE [gen].[Documents] ADD  CONSTRAINT [DF_Documents_rowguid]  DEFAULT (newid()) FOR [rowguid]
 GO

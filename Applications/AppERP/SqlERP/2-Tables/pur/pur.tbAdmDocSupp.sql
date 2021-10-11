@@ -26,21 +26,13 @@ CREATE TABLE [pur].[AdmDocSupp](
 	[FileID] [int] NOT NULL DEFAULT(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.AdmDocSupp] PRIMARY KEY CLUSTERED 
 	([SupplierID] ASC, [AdmDocID] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.AdmDocSupp] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[AdmDocSupp] ADD CONSTRAINT [DF_AdmDocSupp_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 ALTER TABLE [pur].[AdmDocSupp]
    ADD   

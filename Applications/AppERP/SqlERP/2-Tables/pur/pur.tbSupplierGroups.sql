@@ -11,20 +11,13 @@ CREATE TABLE [pur].[SupplierGroupsTypes](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.SupplierGroupsTypes] PRIMARY KEY CLUSTERED 
 ([GroupTypeID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.SupplierGroupsTypes] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-ALTER TABLE [pur].[SupplierGroupsTypes] ADD CONSTRAINT [DF_SupplierGroupsTypes_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
+
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'SupplierGroups' AND TABLE_SCHEMA = 'pur')
@@ -40,20 +33,13 @@ CREATE TABLE [pur].[SupplierGroups](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.SupplierGroups] PRIMARY KEY CLUSTERED 
 ([GroupID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.SupplierGroups] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-ALTER TABLE [pur].[SupplierGroups] ADD CONSTRAINT [DF_SupplierGroups_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
+
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'SupplierGroupsDetail' AND TABLE_SCHEMA = 'pur')
@@ -67,20 +53,13 @@ CREATE TABLE [pur].[SupplierGroupsDetail](
 	[Include] [dbo].[Active],
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.SupplierGroupsDetail] PRIMARY KEY CLUSTERED 
 ([GroupID] ASC, [GroupName] ASC, [EntityID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.SupplierGroupsDetail] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-ALTER TABLE [pur].[SupplierGroupsDetail] ADD CONSTRAINT [DF_SupplierGroupsDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
+
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'SupplierGroupsUserAccess' AND TABLE_SCHEMA = 'pur')
@@ -94,21 +73,13 @@ CREATE TABLE [pur].[SupplierGroupsUserAccess](
 	[IsCustom] [bit] NOT NULL default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.SupplierGroupsUserAccess] PRIMARY KEY CLUSTERED 
 ([UserName] ASC, [GroupID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.SupplierGroupsUserAccess] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [pur].[SupplierGroupsUserAccess] ADD CONSTRAINT [DF_SupplierGroupsUserAccess_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'SupplierGroupsProfAccess' AND TABLE_SCHEMA = 'pur')
@@ -122,20 +93,11 @@ CREATE TABLE [pur].[SupplierGroupsProfAccess](
 	[UnLocked] [dbo].[Active],
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.SupplierGroupsProfAccess] PRIMARY KEY CLUSTERED 
 ([UserGroupID] ASC, [UserProfileID] ASC, [GroupID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.SupplierGroupsProfAccess] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [pur].[SupplierGroupsProfAccess] ADD CONSTRAINT [DF_SupplierGroupsProfAccess_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 

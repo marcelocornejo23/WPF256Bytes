@@ -57,7 +57,6 @@ CREATE TABLE [fin].[PaymentsVarI](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_fin.PaymentsVarI] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
@@ -65,16 +64,8 @@ CREATE TABLE [fin].[PaymentsVarI](
  CONSTRAINT [UQ_fin.PaymentsVarIDocLet] UNIQUE NONCLUSTERED 
 	([DocLet] ASC, [DocPto] ASC, [DocNum] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_fin.PaymentsVarI] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [fin].[PaymentsVarI] ADD CONSTRAINT [DF_PaymentsVarI_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [fin].[PaymentsVarI]
@@ -97,20 +88,11 @@ CREATE TABLE [fin].[PaymentsVarIDetail](
 	[Item] [gen].[Item] NOT NULL,
 	[AccountID] [acc].[AccountID] NOT NULL,
 	[Amount] [gen].[Amount] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_fin.PaymentsVarIDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [Item] ASC, [AccountID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_fin.PaymentsVarIDetail] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [fin].[PaymentsVarIDetail] ADD CONSTRAINT [DF_PaymentsVarIDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [fin].[PaymentsVarIDetail]

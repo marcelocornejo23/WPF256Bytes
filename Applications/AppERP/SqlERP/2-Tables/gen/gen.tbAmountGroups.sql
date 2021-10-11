@@ -9,7 +9,6 @@ CREATE TABLE [gen].[AmountGroups](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_gen.AmountGroups] PRIMARY KEY CLUSTERED 
 ([AmountID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
@@ -19,10 +18,6 @@ CREATE TABLE [gen].[AmountGroups](
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [gen].[AmountGroups] ADD CONSTRAINT [DF_AmountGroups_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 Set Identity_Insert [gen].[AmountGroups] On

@@ -25,20 +25,11 @@ CREATE TABLE [acc].[TaxBook](
 	[AmountGrav] [gen].[Amount] NOT NULL,
 	[AmountTax] [gen].[Amount] NOT NULL,
 	[Coeficiente] [smallmoney] NOT NULL DEFAULT(0),
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_acc.TaxBook] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [TaxID] ASC, [Tasa] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_acc.TaxBook] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [acc].[TaxBook] ADD CONSTRAINT [DF_TaxBook_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [acc].[TaxBook]

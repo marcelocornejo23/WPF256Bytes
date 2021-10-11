@@ -26,21 +26,13 @@ CREATE TABLE [fin].[BankBook](
 	[BankDate] [date] NOT NULL,
 	[BankID] [fin].[BankID] NOT NULL,
 	[Amount] [gen].[Amount] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_acc.BankBook] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [TypeID] ASC, [TBankID] ASC, [IsDebit] ASC, [BankDate] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_acc.BankBook] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [fin].[BankBook] ADD CONSTRAINT [DF_BankBook_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 ALTER TABLE [fin].[BankBook]
    ADD   
