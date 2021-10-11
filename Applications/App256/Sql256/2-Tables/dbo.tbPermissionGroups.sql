@@ -50,10 +50,6 @@ GO
 ALTER TABLE [dbo].[PermissionGroups] ADD  DEFAULT ((0)) FOR [TemplateID]
 GO
 
-ALTER TABLE [dbo].[PermissionGroups] ADD  CONSTRAINT [DF_dbo.PermissionGroups_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 ALTER TABLE [dbo].[PermissionGroups]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN

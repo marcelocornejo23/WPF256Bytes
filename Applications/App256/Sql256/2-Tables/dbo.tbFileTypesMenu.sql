@@ -15,7 +15,3 @@ CREATE TABLE [dbo].[FileTypesMenu](
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-
-ALTER TABLE [dbo].[FileTypesMenu] ADD CONSTRAINT [DF_FileTypesMenu_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO

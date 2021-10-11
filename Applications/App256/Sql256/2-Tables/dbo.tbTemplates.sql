@@ -27,10 +27,6 @@ CREATE TABLE [dbo].[Templates](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[Templates] ADD CONSTRAINT [DF_dbo.Templates_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 CREATE TABLE [dbo].[TemplateDetails](
 	[TemplateID] [int] NOT NULL,
 	[PageNo] [tinyint] NOT NULL default(0),
@@ -68,10 +64,6 @@ CREATE TABLE [dbo].[TemplateDetails](
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
  ) ON [PRIMARY]
-GO
-
-ALTER TABLE [dbo].[TemplateDetails] ADD CONSTRAINT [DF_dbo.TemplateDetails_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [dbo].[TemplateDetails]

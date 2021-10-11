@@ -14,7 +14,3 @@ CREATE TABLE [dbo].[FileTablesMenu](
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-
-ALTER TABLE [dbo].[FileTablesMenu] ADD CONSTRAINT [DF_FileTablesMenu_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO

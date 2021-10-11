@@ -22,6 +22,4 @@ CREATE TABLE [dbo].[PrintServers](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[PrintServers] ADD  CONSTRAINT [DF_PrintServers_rowguid]  DEFAULT (newid()) FOR [rowguid]
-GO
 

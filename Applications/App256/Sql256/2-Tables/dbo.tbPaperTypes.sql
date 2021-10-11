@@ -20,6 +20,4 @@ CREATE TABLE [dbo].[PaperTypes](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[PaperTypes] ADD  CONSTRAINT [DF_PaperTypes_rowguid]  DEFAULT (newid()) FOR [rowguid]
-GO
 

@@ -27,6 +27,4 @@ CREATE TABLE [dbo].[Themes](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[Themes] ADD CONSTRAINT [DF_dbo.Themes_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
+

@@ -27,6 +27,3 @@ CREATE TABLE [dbo].[PrintForms](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[PrintForms] 
-	ADD CONSTRAINT [DF_PrintForms_rowguid]  DEFAULT (newid()) FOR [rowguid]
-GO

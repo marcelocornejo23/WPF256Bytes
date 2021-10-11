@@ -21,6 +21,4 @@ CREATE TABLE [dbo].[AccessFilters](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[AccessFilters] ADD CONSTRAINT [DF_dbo.AccessFilters_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
+

@@ -33,9 +33,6 @@ CREATE TABLE [dbo].[Computers](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[Computers] ADD CONSTRAINT [DF_Computers_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 CREATE TABLE [dbo].[ComputerForms](
 	[ComputerID] [tinyint] NOT NULL,
@@ -48,8 +45,4 @@ CREATE TABLE [dbo].[ComputerForms](
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [dbo].[ComputerForms] ADD CONSTRAINT [DF_ComputerForms_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO

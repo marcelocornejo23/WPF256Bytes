@@ -22,10 +22,6 @@ CREATE TABLE [dbo].[Files](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[Files] ADD CONSTRAINT [DF_Files_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 Create Trigger [dbo].[fiFiles] On [dbo].[Files] For Insert
 As
 Begin

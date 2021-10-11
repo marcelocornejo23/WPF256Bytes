@@ -46,9 +46,6 @@ ALTER TABLE [dbo].[Permissions] ADD  DEFAULT ((5)) FOR [UserLevelID]
 GO
 ALTER TABLE [dbo].[Permissions] ADD  DEFAULT ((5)) FOR [TemplateID]
 GO
-ALTER TABLE [dbo].[Permissions] ADD  CONSTRAINT [DF_dbo.Permissions_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 ALTER TABLE [dbo].[Permissions]
    ADD   

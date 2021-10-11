@@ -45,10 +45,6 @@ CREATE TABLE [dbo].[Users](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[Users] ADD CONSTRAINT [DF_dbo.Users_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 ALTER TABLE [dbo].[Users]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN

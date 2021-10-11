@@ -21,7 +21,4 @@ CREATE TABLE [dbo].[FileTypes](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[FileTypes] ADD CONSTRAINT [DF_FileTypes_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 

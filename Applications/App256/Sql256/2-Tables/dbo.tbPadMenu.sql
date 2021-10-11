@@ -20,7 +20,6 @@ CREATE TABLE [dbo].[PadMenu](
 	ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-ALTER TABLE [dbo].[PadMenu] ADD CONSTRAINT [DF_dbo.PadMenu_rowguid] DEFAULT (newid()) FOR [rowguid]
-GO
+
 ALTER TABLE [dbo].[PadMenu] ADD DEFAULT ('') FOR [Icon]
 GO

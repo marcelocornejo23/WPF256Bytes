@@ -14,5 +14,3 @@ CREATE TABLE [dbo].[KeyBindings](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[KeyBindings] ADD CONSTRAINT [DF_dbo.KeyBindings_rowguid] DEFAULT (newid()) FOR [rowguid]
-GO

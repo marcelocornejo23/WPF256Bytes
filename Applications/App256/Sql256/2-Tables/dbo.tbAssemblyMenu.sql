@@ -20,5 +20,3 @@ CREATE TABLE [dbo].[AssemblyMenu](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[AssemblyMenu] ADD  CONSTRAINT [DF_dbo.AssemblyMenu_rowguid]  DEFAULT (newid()) FOR [rowguid]
-GO

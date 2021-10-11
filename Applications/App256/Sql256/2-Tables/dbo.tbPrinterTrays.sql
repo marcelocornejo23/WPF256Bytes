@@ -22,6 +22,3 @@ CREATE TABLE [dbo].[PrinterTrays](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[PrinterTrays] 
-	ADD CONSTRAINT [DF_PrinterTrays_rowguid]  DEFAULT (newid()) FOR [rowguid]
-GO

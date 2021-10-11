@@ -23,6 +23,3 @@ GO
 ALTER TABLE [dbo].[ErrorLog] ADD CONSTRAINT [DF_ErrorLog_ErrorTime] 
 	DEFAULT (getdate()) FOR [ErrorTime]
 GO
-ALTER TABLE [dbo].[ErrorLog] ADD CONSTRAINT [DF_ErrorLog_rowguid] 
-	DEFAULT (newid()) FOR [rowguid]
-GO

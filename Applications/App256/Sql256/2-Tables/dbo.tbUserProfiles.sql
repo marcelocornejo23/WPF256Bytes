@@ -20,7 +20,3 @@ CREATE TABLE [dbo].[UserProfiles](
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-
-ALTER TABLE [dbo].[UserProfiles] ADD CONSTRAINT [DF_dbo.UserProfiles_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO

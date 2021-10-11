@@ -27,5 +27,4 @@ GO
 
 ALTER TABLE [dbo].[Menu] ADD DEFAULT ('') FOR [Icon]
 GO
-ALTER TABLE [dbo].[Menu] ADD CONSTRAINT [DF_dbo.Menu_rowguid] DEFAULT (newid()) FOR [rowguid]
-GO
+

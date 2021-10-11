@@ -28,10 +28,6 @@ CREATE TABLE [dbo].[UserGroups](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[UserGroups] ADD CONSTRAINT [DF_dbo.UserGroups_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 CREATE TABLE [dbo].[UserGroupForms](
 	[UserGroupID] [tinyint] NOT NULL,
 	[PrintFormID] [tinyint] NOT NULL,
@@ -45,7 +41,5 @@ CREATE TABLE [dbo].[UserGroupForms](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[UserGroupForms] ADD CONSTRAINT [DF_UserGroupForms_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
+
 

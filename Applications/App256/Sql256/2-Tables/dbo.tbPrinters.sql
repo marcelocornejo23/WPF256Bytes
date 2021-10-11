@@ -29,7 +29,3 @@ CREATE TABLE [dbo].[Printers](
 	ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-
-ALTER TABLE [dbo].[Printers] 
-	ADD CONSTRAINT [DF_Printers_rowguid]  DEFAULT (newid()) FOR [rowguid]
-GO

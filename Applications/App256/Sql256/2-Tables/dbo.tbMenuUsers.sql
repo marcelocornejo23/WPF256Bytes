@@ -15,5 +15,4 @@ CREATE TABLE [dbo].[MenuUsers](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [dbo].[MenuUsers] ADD CONSTRAINT [DF_dbo.MenuUsers_rowguid] DEFAULT (newid()) FOR [rowguid]
-GO
+
