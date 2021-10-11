@@ -16,13 +16,8 @@ CREATE TABLE [dbo].[Templates](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_dbo.Template] PRIMARY KEY CLUSTERED 
 (	[TemplateID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
- CONSTRAINT [UQ_dbo.Template] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
  CONSTRAINT [UX_dbo.Template] UNIQUE NONCLUSTERED 
@@ -68,15 +63,10 @@ CREATE TABLE [dbo].[TemplateDetails](
 	[TxtStringFormatEnabled] [Varchar](20) NOT NULL default (''),
 	[TxtStringFormatDisabled] [Varchar](20) NOT NULL default (''),
 	[TxtValidationRule] [Varchar](50) NOT NULL default (''),
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_dbo.TemplateDetails] PRIMARY KEY CLUSTERED 
 (	[TemplateID] ASC, [Field] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
- CONSTRAINT [UQ_dbo.TemplateDetails] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
  ) ON [PRIMARY]
 GO
 

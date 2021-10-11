@@ -35,13 +35,8 @@ CREATE TABLE [dbo].[PermissionGroups](
 	[IsEnabledS] [bit] NULL,
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_dbo.PermissionGroups] PRIMARY KEY CLUSTERED 
 (	[UserGroupID] ASC, [UserProfileID] ASC, [MenuID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY],
- CONSTRAINT [UQ_dbo.PermissionGroups] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON) ON [PRIMARY]
 ) ON [PRIMARY]
