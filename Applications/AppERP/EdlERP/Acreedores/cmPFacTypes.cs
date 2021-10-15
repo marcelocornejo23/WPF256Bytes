@@ -508,6 +508,11 @@ namespace EdlERP.Acreedores
             get { return _facitemid; }
             set { _facitemid = value; RaisePropertyChanged("FacItemID"); }
         }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value; RaisePropertyChanged("Description"); }
+        }
         public string FacTypeName
         {
             get { return _factypename; }
@@ -558,7 +563,9 @@ namespace EdlERP.Acreedores
         public int PayTypeID
         {
             get { return _paytypeid; }
-            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+            set { _paytypeid = value; RaisePropertyChanged("PayTypeID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public string PayTypeName
         {
@@ -568,7 +575,9 @@ namespace EdlERP.Acreedores
         public int PayMethID
         {
             get { return _paymethid; }
-            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+            set { _paymethid = value; RaisePropertyChanged("PayMethID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public string PayMethName
         {
@@ -578,47 +587,65 @@ namespace EdlERP.Acreedores
         public int DaysVal
         {
             get { return _daysval; }
-            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
+            set { _daysval = value; RaisePropertyChanged("DaysVal");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public int DaysDue
         {
             get { return _daysdue; }
-            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal DiscDue
         {
             get { return _discdue; }
-            set { _discdue = value; RaisePropertyChanged("DiscDue"); }
+            set { _discdue = value; RaisePropertyChanged("DiscDue");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public int DaysFin
         {
             get { return _daysfin; }
-            set { _daysfin = value; RaisePropertyChanged("DaysFin"); }
+            set { _daysfin = value; RaisePropertyChanged("DaysFin");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal DiscFin
         {
             get { return _discfin; }
-            set { _discfin = value; RaisePropertyChanged("DiscFin"); }
+            set { _discfin = value; RaisePropertyChanged("DiscFin");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public bool? FDiscount
         {
             get { return _fdiscount; }
-            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
+            set { _fdiscount = value; RaisePropertyChanged("FDiscount");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal Discount1
         {
             get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+            set { _discount1 = value; RaisePropertyChanged("Discount1");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal Discount2
         {
             get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+            set { _discount2 = value; RaisePropertyChanged("Discount2");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal DiscountG
         {
             get { return _discountg; }
-            set { _discountg = value; RaisePropertyChanged("DiscountG"); }
+            set { _discountg = value; RaisePropertyChanged("DiscountG");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         #endregion
         #endregion
@@ -644,7 +671,9 @@ namespace EdlERP.Acreedores
         public int GciaTypeID
         {
             get { return _gciatypeid; }
-            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID"); }
+            set { _gciatypeid = value; RaisePropertyChanged("GciaTypeID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public string GciaTypeName
         {
@@ -654,7 +683,9 @@ namespace EdlERP.Acreedores
         public string AccDeuID
         {
             get { return _accdeuid; }
-            set { _accdeuid = value; RaisePropertyChanged("AccDeuID"); }
+            set { _accdeuid = value; RaisePropertyChanged("AccDeuID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public string AccDeuName
         {
@@ -664,7 +695,9 @@ namespace EdlERP.Acreedores
         public string AccAcrID
         {
             get { return _accacrid; }
-            set { _accacrid = value; RaisePropertyChanged("AccAcrID"); }
+            set { _accacrid = value; RaisePropertyChanged("AccAcrID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public string AccAcrName
         {
@@ -685,22 +718,16 @@ namespace EdlERP.Acreedores
                 RaisePropertyChanged("UniqueID");
             }
         }
-
-        public string Description
-        {
-            get { return _description; }
-            set
-            {
-                _description = value;
-                RaisePropertyChanged("Description");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
         public override string UniqueID
         {
             get
             {
-                return FacTypeID.ToString() + "*" + Description.ToString(); ;
+                return FacTypeID.ToString() + "*" +
+                    PayTypeID.ToString() + "*" + PayMethID.ToString() + "*" +
+                    DaysDue.ToString() + "*" + DiscDue.ToString() + "*" + DaysVal.ToString() + "*" +
+                    DaysFin.ToString() + "*" + DiscFin.ToString() + "*" + FDiscount.ToString() + "*" +
+                    Discount1.ToString() + "*" + Discount2.ToString() + "*" + DiscountG.ToString() + "*" +
+                    GciaTypeID.ToString() + "*" + AccDeuID.ToString() + "*" + AccAcrID.ToString();
             }
         }
         #endregion

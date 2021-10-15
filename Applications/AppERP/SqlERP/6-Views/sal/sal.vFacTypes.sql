@@ -83,14 +83,14 @@ As
 		Left Outer Join [sal].[FacCommissions] f On a.FacSalID=f.FacSalID
 GO
 
-Create View [sal].[vFacTypesDef]
+Create Or Alter View [sal].[vFacTypesDef]
 As
-	Select EntityID,FacTypeID,Description
+	Select EntityID,FacTypeID,FacItemID
 	From (
-	Select a.EntityID,a.FacTypeID,a.Description,
+	Select a.EntityID,a.FacTypeID,a.FacItemID,
 		row_number() over (partition by a.EntityID Order By a.IsDefault Desc,a.Active Desc,a.OrdNum) RowNum
 		From [sal].[FacTypesEnt] a
-		Group By a.EntityID,a.FacTypeID,a.Description,a.IsDefault,a.Active,a.OrdNum) x
+		Group By a.EntityID,a.FacTypeID,a.FacItemID,a.IsDefault,a.Active,a.OrdNum) x
 	Where x.RowNum=1
 GO
 

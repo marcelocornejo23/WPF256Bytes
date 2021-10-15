@@ -547,8 +547,12 @@ namespace EdlERP
             switch (type.Name)
             {
                 case "dgFacTypesEnt":
+                    int FacItemID = FacTypes.OrderByDescending(x => x.FacItemID).First().FacItemID + 1;
                     EdlERP.Acreedores.dgFacTypesEnt obj = new EdlERP.Acreedores.dgFacTypesEnt();
                     Edl256.InpcHelper.CopyObject((EdlERP.Deudores.dgFacTypesEnt)oRow, obj);
+                    obj.FacItemID = FacItemID;
+                    obj.Description = "";
+                    obj.IsDefault = false;
                     FacTypes.Add(obj);
                     break;
             }

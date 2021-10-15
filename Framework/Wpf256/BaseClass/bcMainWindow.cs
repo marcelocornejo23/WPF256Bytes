@@ -238,7 +238,7 @@ namespace Wpf256
             {
                 this.DragMove();
             }
-            catch {}
+            catch { }
         }
         #endregion
 

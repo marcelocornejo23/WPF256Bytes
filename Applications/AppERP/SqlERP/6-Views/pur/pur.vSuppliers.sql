@@ -16,7 +16,7 @@ As
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [pur].[vFacTypesDef] y On a.SupplierID=y.EntityID
 		Left Outer Join [pur].[vFacTypesEnt] z On y.EntityID=z.EntityID 
-			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
+			and y.FacTypeID=z.FacTypeID and y.FacItemID=z.FacItemID
 GO
 
 IF EXISTS(SELECT 1 from sys.views where name='vSuppliers' and type='v')
@@ -62,5 +62,5 @@ As
 		Left Outer Join [acc].[Iva] d On a.IvaID=d.IvaID
 		Left Outer Join [pur].[vFacTypesDef] y On a.SupplierID=y.EntityID
 		Left Outer Join [pur].[vFacTypesEnt] z On y.EntityID=z.EntityID 
-			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
+			and y.FacTypeID=z.FacTypeID and y.FacItemID=z.FacItemID
 GO

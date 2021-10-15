@@ -6,7 +6,7 @@ IF EXISTS (SELECT * FROM sys.objects WHERE object_id =
 	DROP PROCEDURE [pur].[uspUpdCrudFacCommercialsEnt]
 GO
 
-Create Procedure [pur].[uspUpdCrudFacCommercialsEnt]
+Create or Alter Procedure [pur].[uspUpdCrudFacCommercialsEnt]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@UserLog varchar(20)
@@ -41,6 +41,7 @@ Begin
 						x.DaysFin=y.DaysFin and x.DiscFin=y.DiscFin and
 						x.FDiscount=y.FDiscount and x.DiscountG=y.DiscountG and
 						x.Discount1=y.Discount1 and x.Discount2=y.Discount2
+					Where y.FacComID is null
 					Group By x.PayTypeID,x.PayMethID,x.DaysVal,
 						x.DaysDue,x.DiscDue,x.DaysFin,x.DiscFin,
 						x.FDiscount,x.DiscountG,x.Discount1,x.Discount2

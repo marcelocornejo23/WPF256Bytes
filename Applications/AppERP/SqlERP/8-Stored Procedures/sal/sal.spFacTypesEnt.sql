@@ -148,7 +148,7 @@ End
 Return @Flag
 GO
 
-Create Procedure [sal].[uspUpdCrudFacTypesEnt]
+Create or Alter Procedure [sal].[uspUpdCrudFacTypesEnt]
 (
 	@XmlPath varchar(100),@XmlCollection nvarchar(max),
 	@EntityID int,@UserLog varchar(20)
@@ -169,10 +169,10 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Delete a From [sal].[FacTypesEnt] a
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2) 
-					With (FacTypeID int,Description varchar(30)) x
-					 On a.FacTypeID=x.FacTypeID
-						and a.Description=x.Description
+					With (FacTypeID int,FacItemID int) x
+					 On a.FacTypeID=x.FacTypeID	and a.FacItemID=x.FacItemID
 				Where a.EntityID=@EntityID and x.FacTypeID Is Null
+
 			Update [sal].[FacTypesEnt]
 				Set Description=x.Description,Active=x.Active,IsDefault=x.IsDefault,
 					OrdNum=x.OrdNum,UpdUser=@UserLog,UpdDate=getdate()
@@ -182,23 +182,25 @@ Begin
 						Active bit,IsDefault bit,OrdNum int) x
 				Where a.EntityID=@EntityID 
 					and a.FacTypeID=x.FacTypeID and a.FacItemID=x.FacItemID
+
 			Insert Into [sal].[FacTypesEnt]
-				(EntityID,FacTypeID,Description,Active,IsDefault,OrdNum,UpdUser)
-				Select @EntityID,x.FacTypeID,x.Description,x.Active,x.IsDefault,
+				(EntityID,FacTypeID,FacItemID,Description,Active,IsDefault,OrdNum,UpdUser)
+				Select @EntityID,x.FacTypeID,x.FacItemID,x.Description,x.Active,x.IsDefault,
 					x.OrdNum,@UserLog
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (FacTypeID int,Description varchar(30),
+					With (FacTypeID int,FacItemID int,Description varchar(30),
 						Active bit,IsDefault bit,OrdNum tinyint) x
 					Left Outer Join [sal].[FacTypesEnt] y On 
 						@EntityID=y.EntityID and x.FacTypeID=y.FacTypeID
-							and x.Description=y.Description
+							and x.FacItemID=y.FacItemID
 					Where y.EntityID Is Null
+
 			Update [sal].[FacTypesEnt]
 				Set FacComID=isnull(b.FacComID,0),FacAccID=isnull(c.FacAccID,0),
 					FacDocID=isnull(d.FacDocID,0),FacSalID=isnull(e.FacSalID,0)
 				From [sal].[FacTypesEnt] a,
 				OpenXml (@iDoc,@XmlPath,2) 
-					With (FacTypeID int,Description varchar(30),
+					With (FacTypeID int,FacItemID int,Description varchar(30),
 						PayTypeID int,PayMethID int,DaysVal int,
 						DaysDue int,DiscDue smallmoney,
 						DaysFin int,DiscFin smallmoney,
@@ -224,7 +226,7 @@ Begin
 					and x.PerSale=e.PerSale and x.PerPaid=e.PerPaid
 				Where a.EntityID=@EntityID 
 					and a.FacTypeID=x.FacTypeID
-					and a.Description=x.Description
+					and a.FacItemID=x.FacItemID
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc 
 		Commit Transaction

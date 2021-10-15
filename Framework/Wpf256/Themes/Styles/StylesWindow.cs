@@ -117,7 +117,7 @@ namespace Wpf256
                     if (System.Configuration.ConfigurationManager.AppSettings["appicon"] == "")
                         icon.Source = BaseHelper.GetImageSourceFromResource(ExecutingAssembly, "/Resources/Icon256Bytes.png");
                     else
-                        icon.Source = BaseHelper.GetImageSourceFromResource(EntryAssembly, "/Resources/"+System.Configuration.ConfigurationManager.AppSettings["appicon"]);
+                        icon.Source = BaseHelper.GetImageSourceFromResource(EntryAssembly, "/Resources/" + System.Configuration.ConfigurationManager.AppSettings["appicon"]);
                 }
                 if (System.Configuration.ConfigurationManager.AppSettings["companyicon"] != "")
                 {
@@ -140,7 +140,7 @@ namespace Wpf256
                     else btnMax.ToolTip = "Maximizar";
                 }
             }
-            catch {}
+            catch { }
         }
 
         private void OnWindowLoaded(object sender, RoutedEventArgs e)
