@@ -392,7 +392,7 @@ namespace BrlDRO
 
                     oEntities.Add(oEntity);
                 }
-                oCollection.AddRange(oEntities.OrderByDescending(x => x.Active).ThenBy(x => x.OrdNum));
+                oCollection.AddRange(oEntities.OrderByDescending(x => x.IsDefault).ThenByDescending(x => x.Active).ThenBy(x => x.OrdNum));
             }
             catch (Exception ex)
             {

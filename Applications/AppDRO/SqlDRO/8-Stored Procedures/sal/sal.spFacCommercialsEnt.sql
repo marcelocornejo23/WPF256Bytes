@@ -46,6 +46,7 @@ Begin
 						x.Discount1=y.Discount1 and x.Discount2=y.Discount2 and
 						x.Discount3=y.Discount3 and x.Discount4=y.Discount4 and
 						x.PListID=y.PListID
+					Where y.FacComID is null
 					Group By x.PayTypeID,x.PayMethID,x.DaysVal,
 						x.DaysDue,x.DiscDue,x.DaysFin,x.DiscFin,
 						x.FDiscount,x.DiscountG,x.Discount1,x.Discount2,

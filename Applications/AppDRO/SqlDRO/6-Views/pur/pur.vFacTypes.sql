@@ -93,12 +93,11 @@ GO
 
 Create Or Alter View [pur].[vFacTypesDef]
 As
-	Select EntityID,FacTypeID,Description
+	Select EntityID,FacTypeID,FacItemID
 	From (
-	Select a.EntityID,a.FacTypeID,a.Description,
+	Select a.EntityID,a.FacTypeID,a.FacItemID,
 		row_number() over (partition by a.EntityID Order By a.IsDefault Desc,a.Active Desc,a.OrdNum) RowNum
 		From [pur].[FacTypesEnt] a
-		Group By a.EntityID,a.FacTypeID,a.Description,a.IsDefault,a.Active,a.OrdNum) x
+		Group By a.EntityID,a.FacTypeID,a.FacItemID,a.IsDefault,a.Active,a.OrdNum) x
 	Where x.RowNum=1
 GO
-

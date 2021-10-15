@@ -241,8 +241,12 @@ namespace EdlDRO
             switch (type.Name)
             {
                 case "dgFacTypesEnt":
+                    int FacItemID = FacTypes.OrderByDescending(x => x.FacItemID).First().FacItemID + 1;
                     EdlDRO.Deudores.dgFacTypesEnt obj = new EdlDRO.Deudores.dgFacTypesEnt();
                     Edl256.InpcHelper.CopyObject((EdlDRO.Deudores.dgFacTypesEnt)oRow, obj);
+                    obj.FacItemID = FacItemID;
+                    obj.Description = "";
+                    obj.IsDefault = false;
                     FacTypes.Add(obj);
                     break;
             }

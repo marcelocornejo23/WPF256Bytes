@@ -15,7 +15,7 @@ As
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
 		Left Outer Join [sal].[vFacTypesEnt] z On y.EntityID=z.EntityID 
-			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
+			and y.FacTypeID=z.FacTypeID and y.FacItemID=z.FacItemID
 GO
 
 Create Or Alter View [sal].[vCustomers]
@@ -59,6 +59,6 @@ As
 		Left Outer Join [acc].[Accounts] x On w.AccVtaID=x.AccountID
 		Left Outer Join [sal].[vFacTypesDef] y On a.CustomerID=y.EntityID
 		Left Outer Join [sal].[vFacTypesEnt] z On y.EntityID=z.EntityID 
-			and y.FacTypeID=z.FacTypeID and y.Description=z.Description
+			and y.FacTypeID=z.FacTypeID and y.FacItemID=z.FacItemID
 GO
 

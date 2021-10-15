@@ -38,21 +38,13 @@ CREATE TABLE [sal].[FacCommercials](
 	[PListID] [tinyint] NOT NULL Default(0),
 	[Discount3] [smallmoney] NOT NULL Default(0),
 	[Discount4] [smallmoney] NOT NULL Default(0),
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.FacCommercials] PRIMARY KEY CLUSTERED 
 ([FacComID] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.FacCommercials] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sal].[FacCommercials] ADD CONSTRAINT [DF_FacCommercials_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
 
 ALTER TABLE [sal].[FacCommercials]
    ADD   

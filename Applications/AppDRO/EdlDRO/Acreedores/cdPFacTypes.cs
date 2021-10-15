@@ -98,6 +98,11 @@ namespace EdlDRO.Acreedores
             get { return _facitemid; }
             set { _facitemid = value; RaisePropertyChanged("FacItemID"); }
         }
+        public string Description
+        {
+            get { return _description; }
+            set { _description = value;  RaisePropertyChanged("Description"); }
+        }
         public string FacTypeName
         {
             get { return _factypename; }
@@ -148,7 +153,9 @@ namespace EdlDRO.Acreedores
         public int PayTypeID
         {
             get { return _paytypeid; }
-            set { _paytypeid = value; RaisePropertyChanged("PayTypeID"); }
+            set { _paytypeid = value; RaisePropertyChanged("PayTypeID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public string PayTypeName
         {
@@ -158,7 +165,9 @@ namespace EdlDRO.Acreedores
         public int PayMethID
         {
             get { return _paymethid; }
-            set { _paymethid = value; RaisePropertyChanged("PayMethID"); }
+            set { _paymethid = value; RaisePropertyChanged("PayMethID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public string PayMethName
         {
@@ -168,47 +177,65 @@ namespace EdlDRO.Acreedores
         public int DaysVal
         {
             get { return _daysval; }
-            set { _daysval = value; RaisePropertyChanged("DaysVal"); }
+            set { _daysval = value; RaisePropertyChanged("DaysVal");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public int DaysDue
         {
             get { return _daysdue; }
-            set { _daysdue = value; RaisePropertyChanged("DaysDue"); }
+            set { _daysdue = value; RaisePropertyChanged("DaysDue");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal DiscDue
         {
             get { return _discdue; }
-            set { _discdue = value; RaisePropertyChanged("DiscDue"); }
+            set { _discdue = value; RaisePropertyChanged("DiscDue");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public int DaysFin
         {
             get { return _daysfin; }
-            set { _daysfin = value; RaisePropertyChanged("DaysFin"); }
+            set { _daysfin = value; RaisePropertyChanged("DaysFin");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal DiscFin
         {
             get { return _discfin; }
-            set { _discfin = value; RaisePropertyChanged("DiscFin"); }
+            set { _discfin = value; RaisePropertyChanged("DiscFin");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public bool? FDiscount
         {
             get { return _fdiscount; }
-            set { _fdiscount = value; RaisePropertyChanged("FDiscount"); }
+            set { _fdiscount = value; RaisePropertyChanged("FDiscount");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal Discount1
         {
             get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+            set { _discount1 = value; RaisePropertyChanged("Discount1");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal Discount2
         {
             get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+            set { _discount2 = value; RaisePropertyChanged("Discount2");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal DiscountG
         {
             get { return _discountg; }
-            set { _discountg = value; RaisePropertyChanged("DiscountG"); }
+            set { _discountg = value; RaisePropertyChanged("DiscountG");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         #endregion
         #endregion
@@ -275,22 +302,17 @@ namespace EdlDRO.Acreedores
                 RaisePropertyChanged("UniqueID");
             }
         }
-
-        public string Description
-        {
-            get { return _description; }
-            set
-            {
-                _description = value;
-                RaisePropertyChanged("Description");
-                RaisePropertyChanged("UniqueID");
-            }
-        }
         public override string UniqueID
         {
             get
             {
-                return FacTypeID.ToString() + "*" + Description.ToString(); ;
+                return FacTypeID.ToString() + "*" +
+                    PayTypeID.ToString() + "*" + PayMethID.ToString() + "*" +
+                    DaysDue.ToString() + "*" + DiscDue.ToString() + "*" + DaysVal.ToString() + "*" +
+                    DaysFin.ToString() + "*" + DiscFin.ToString() + "*" + FDiscount.ToString() + "*" +
+                    Discount1.ToString() + "*" + Discount2.ToString() + "*" + DiscountG.ToString() + "*" +
+                    GciaTypeID.ToString() + "*" + AccDeuID.ToString() + "*" + AccAcrID.ToString() + "*" +
+                    Discount3.ToString() + "*" + Discount4.ToString() + "*";
             }
         }
         #endregion
@@ -344,12 +366,16 @@ namespace EdlDRO.Acreedores
         public decimal Discount3
         {
             get { return _discount3; }
-            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+            set { _discount3 = value; RaisePropertyChanged("Discount3");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         public decimal Discount4
         {
             get { return _discount4; }
-            set { _discount4 = value; RaisePropertyChanged("Discount4"); }
+            set { _discount4 = value; RaisePropertyChanged("Discount4");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         #endregion
     }
