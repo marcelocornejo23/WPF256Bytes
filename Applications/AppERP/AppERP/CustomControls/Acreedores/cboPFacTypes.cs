@@ -105,40 +105,43 @@ namespace AppERP
         #region ValueChanged
         public override void ValueChanged()
         {
-            EdlERP.Acreedores.dgFacTypesEnt obj = (EdlERP.Acreedores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
-            obj.FacTypeName = oEntity.Name;
-            obj.Active = (bool)oEntity.Active;
-            obj.InvTypeID = oEntity.ValInt0;
-            #region FacCommercials
-            if (obj.FacComID != oEntity.ValInt1)
+            if (dgParent.SelectedIndex > -1)
             {
-                obj.FacComID = oEntity.ValInt1;
-                obj.FacComRO = oEntity.ValLog0;
-                obj.PayTypeID = oEntity.ValInt2;
-                obj.PayMethID = oEntity.ValInt3;
-                obj.DaysVal = oEntity.ValInt4;
-                obj.FDiscount = oEntity.ValLog1;
-                obj.DaysDue = oEntity.ValInt5;
-                obj.DiscDue = oEntity.ValDec0;
-                obj.DaysFin = oEntity.ValInt6;
-                obj.DiscFin = oEntity.ValDec1;
-                obj.Discount1 = oEntity.ValDec2;
-                obj.Discount2 = oEntity.ValDec3;
-                obj.DiscountG = oEntity.ValDec4;
+                EdlERP.Acreedores.dgFacTypesEnt obj = (EdlERP.Acreedores.dgFacTypesEnt)dgParent.Items[dgParent.SelectedIndex];
+                obj.FacTypeName = oEntity.Name;
+                obj.Active = (bool)oEntity.Active;
+                obj.InvTypeID = oEntity.ValInt0;
+                #region FacCommercials
+                if (obj.FacComID != oEntity.ValInt1)
+                {
+                    obj.FacComID = oEntity.ValInt1;
+                    obj.FacComRO = oEntity.ValLog0;
+                    obj.PayTypeID = oEntity.ValInt2;
+                    obj.PayMethID = oEntity.ValInt3;
+                    obj.DaysVal = oEntity.ValInt4;
+                    obj.FDiscount = oEntity.ValLog1;
+                    obj.DaysDue = oEntity.ValInt5;
+                    obj.DiscDue = oEntity.ValDec0;
+                    obj.DaysFin = oEntity.ValInt6;
+                    obj.DiscFin = oEntity.ValDec1;
+                    obj.Discount1 = oEntity.ValDec2;
+                    obj.Discount2 = oEntity.ValDec3;
+                    obj.DiscountG = oEntity.ValDec4;
+                }
+                #endregion
+                #region FacAccounting
+                if (obj.FacAccID != oEntity.ValInt7)
+                {
+                    obj.FacAccID = oEntity.ValInt7;
+                    obj.FacAccRO = oEntity.ValLog2;
+                    obj.GciaTypeID = oEntity.ValInt8;
+                    obj.AccDeuID = oEntity.ValStr0;
+                    obj.AccDeuName = oEntity.ValStr1;
+                    obj.AccAcrID = oEntity.ValStr2;
+                    obj.AccAcrName = oEntity.ValStr3;
+                }
+                #endregion
             }
-            #endregion
-            #region FacAccounting
-            if (obj.FacAccID != oEntity.ValInt7)
-            {
-                obj.FacAccID = oEntity.ValInt7;
-                obj.FacAccRO = oEntity.ValLog2;
-                obj.GciaTypeID = oEntity.ValInt8;
-                obj.AccDeuID = oEntity.ValStr0;
-                obj.AccDeuName = oEntity.ValStr1;
-                obj.AccAcrID = oEntity.ValStr2;
-                obj.AccAcrName = oEntity.ValStr3;
-            }
-            #endregion
         }
         #endregion
     }
