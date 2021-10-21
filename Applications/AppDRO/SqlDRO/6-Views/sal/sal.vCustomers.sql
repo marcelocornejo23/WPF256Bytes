@@ -4,12 +4,12 @@ As
 		a.CityID,ProvinceID=isnull(b.ProvinceID,0),
 		InvTypeID=isnull(z.InvTypeID,0),
 		PayTypeID=isnull(z.PayTypeID,0),DaysDue=isnull(z.DaysDue,0),
-		PayMethID=isnull(z.PayMethID,0),FDiscount=isnull(z.FDiscount,0),
+		PayMethID=isnull(z.PayMethID,0),DaysVal=isnull(z.DaysVal,0),
+		FDiscount=isnull(z.FDiscount,0),PListID=isnull(z.PListID,0),
 		SPersonID=isnull(z.SPersonID,0),
-		PListID=isnull(z.PListID,0),
 		FacTypeID=isnull(z.FacTypeID,0),FacItemID=isnull(z.FacItemID,0),
 		FacComID=isnull(z.FacComID,0),FacAccID=isnull(z.FacAccID,0),
-		FalDocID=isnull(z.FacDocID,0),FacSalID=isnull(z.FacSalID,0),
+		FacDocID=isnull(z.FacDocID,0),FacSalID=isnull(z.FacSalID,0),
 		a.SManagerID,a.AManagerID
 		From [sal].[Customers] a
 		Left Outer Join [gen].[Cities] b On a.CityID=b.CityID

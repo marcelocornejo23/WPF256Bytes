@@ -67,6 +67,24 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<EdlERP.dgEntityContact> Notifications = new Edl256.FullObservableCollection<EdlERP.dgEntityContact>();
         public List<EdlERP.enEmailNotification> Emails = new List<EdlERP.enEmailNotification>();
 
+        public cmCrudCustomer()
+        {
+            FacTypes.CollectionChanged += FacTypes_CollectionChanged;
+        }
+
+        private void FacTypes_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            if (FacTypes.Where(x => x.FacItemID == 0).Count() > 0)
+            {
+                int FacTypeID = FacTypes.Where(x => x.FacItemID == 0).First().FacTypeID;
+                if (FacTypeID > 0)
+                {
+                    int FacItemID = FacTypes.Where(x => x.FacTypeID == FacTypeID).OrderByDescending(x => x.FacItemID).First().FacItemID + 1;
+                    FacTypes.Where(x => x.FacTypeID == FacTypeID & x.FacItemID == 0).First().FacItemID = FacItemID;
+                }
+            }
+        }
+
         #region SetEmails
         public void SetEmails()
         {
