@@ -632,12 +632,15 @@ namespace AppDRO
         #region dtgParent_SelectionChanged
         private void dtgParent_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            EdlDRO.Ventas.dgProductPricesList obj = (EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex];
-            dtgParent.Columns[07].IsReadOnly = obj.HTypeID < 2 ? true : false;
-            dtgParent.Columns[15].IsReadOnly = obj.HTypeID < 2 ? true : false;
-            dtgParent.Columns[23].IsReadOnly = obj.HTypeID < 2 ? true : false;
-            dtgParent.Columns[31].IsReadOnly = obj.HTypeID < 2 ? true : false;
-            dtgParent.Columns[39].IsReadOnly = obj.HTypeID < 2 ? true : false;
+            if (dtgParent.SelectedIndex > -1)
+            {
+                EdlDRO.Ventas.dgProductPricesList obj = (EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex];
+                dtgParent.Columns[07].IsReadOnly = obj.HTypeID < 2 ? true : false;
+                dtgParent.Columns[15].IsReadOnly = obj.HTypeID < 2 ? true : false;
+                dtgParent.Columns[23].IsReadOnly = obj.HTypeID < 2 ? true : false;
+                dtgParent.Columns[31].IsReadOnly = obj.HTypeID < 2 ? true : false;
+                dtgParent.Columns[39].IsReadOnly = obj.HTypeID < 2 ? true : false;
+            }
         }
         #endregion
         public override void Debug()

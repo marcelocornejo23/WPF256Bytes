@@ -41,7 +41,7 @@ namespace BrlDRO.Compras
                     //oEntity.Discount2 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount2"]);
                     //oEntity.Discount3 = Bdl256.fnHelper.ConvertToDecimal(dr["Discount3"]);
 
-                    oEntity.LastCost = Bdl256.fnHelper.ConvertToDecimal(dr["LastCost"]);
+                    oEntity.ReplCost = Bdl256.fnHelper.ConvertToDecimal(dr["ReplCost"]);
                     oEntity.PAdjCost = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjCost"]);
 
                     oEntity.StockMin = Bdl256.fnHelper.ConvertToInt32(dr["StockMin"]);

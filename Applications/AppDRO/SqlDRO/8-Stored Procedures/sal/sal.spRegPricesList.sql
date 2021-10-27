@@ -66,7 +66,36 @@ Begin
 		Set @Flag=1
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pro].[Products]
+				Set UPrice=z.UPrice,PAdjPrec=z.PAdjPrec
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,UPrice=x.UPrice,PAdjPrec=x.PAdjPrec
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,UPrice money,PAdjPrec decimal(19,7)) x
+					Group By x.ProductID,x.UPrice,x.PAdjPrec) z
+				Where y.ProductID=z.ProductID and y.HTypeID>1 
+					and (y.UPrice<>z.UPrice or y.PAdjPrec<>z.PAdjPrec)
+			Update [sal].[PricesListProducts]
+				Set Disc1=z.Disc1,Disc2=z.Disc2
+				From [sal].[PricesListProducts] y,
+				(Select PListID=x.PListID,ProductID=x.ProductID,
+					Disc1=x.Disc1,Disc2=x.Disc2
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (PListID int,ProductID int,
+						Disc1 decimal(19,7),Disc2 decimal(9,2)) x) z
+				Where y.PListID=z.PListID and y.ProductID=z.ProductID
+					and (y.Disc1<>z.Disc1 or y.Disc2<>z.Disc2)
+			Insert [sal].[PricesListProducts]
+				(PListID,ProductID,Disc1,Disc2)
+				Select z.PListID,z.ProductID,z.Disc1,z.Disc2
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (PListID int,ProductID int,
+						Disc1 decimal(19,7),Disc2 decimal(9,2)) z
+					Left Outer Join [sal].[PricesListProducts] y On 
+						y.PListID=z.PListID and y.ProductID=z.ProductID
+				Where y.ProductID is null
+			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
 	Begin Catch

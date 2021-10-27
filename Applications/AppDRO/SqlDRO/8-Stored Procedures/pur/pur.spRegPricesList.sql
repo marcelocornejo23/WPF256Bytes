@@ -17,7 +17,7 @@ Begin
 			ProductName=isnull(a.Name,''),Detail=isnull(a.detail,''),
 			UPrice=a.PPrice,UPriceDate=a.PPriceDate,
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
-			a.AllowChg,a.QuoteReq,a.PAdjCost,a.LastCost,
+			a.AllowChg,a.QuoteReq,a.PAdjCost,a.ReplCost,
 			a.InfDays,a.InfNote,a.InfUser,a.InfDate,
 			LaboratoryName=isnull(b.Name,''),DrugName=isnull(b.Name,''),
 			PTypeName=isnull(d.Name,''),
@@ -68,7 +68,37 @@ Begin
 		Set @Flag=1
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
-
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pro].[Products]
+				Set ReplCost=z.ReplCost,PAdjCost=z.PAdjCost,
+					Discontinued=z.Discontinued,TempLack=z.TempLack,
+					AllowChg=z.AllowChg,QuoteReq=z.QuoteReq,
+					StockMin=z.StockMin,StockCri=z.StockCri,
+					InfUser=@UserLog,InfDate=getdate()
+				From [pro].[Products] y,
+				(Select ProductID=x.ProductID,ReplCost=x.ReplCost,
+					PAdjCost=x.PAdjCost,Discontinued=x.Discontinued,
+					TempLack=x.TempLack,AllowChg=x.AllowChg,
+					QuoteReq=x.QuoteReq,
+					StockMin=x.StockMin,StockCri=x.StockCri,
+					InfDays=x.InfDays,InfNote=x.InfNote
+					From OpenXml (@iDoc,@XmlPathProducts,2) 
+					With (ProductID int,ReplCost money,UPrice money,
+						PAdjCost decimal(19,7),Discontinued bit,
+						TempLack bit,AllowChg bit,QuoteReq bit,
+						StockMin int,StockCri int,
+						InfDays int,InfNote varchar(250)) x) z
+				Where y.ProductID=z.ProductID and
+					(y.ReplCost<>z.ReplCost 
+						or y.PAdjCost<>z.PAdjCost 
+						or y.Discontinued<>z.Discontinued
+						or y.TempLack<>z.TempLack
+						or y.AllowChg<>z.AllowChg
+						or y.StockMin<>z.StockMin
+						or y.StockCri<>z.StockCri
+						or y.InfDays<>z.InfDays
+						or y.InfNote<>z.InfNote)
+			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
 	End Try
 	Begin Catch
@@ -85,4 +115,3 @@ Begin
 End
 Return @Flag
 GO
-

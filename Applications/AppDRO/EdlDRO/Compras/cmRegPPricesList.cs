@@ -96,7 +96,7 @@ namespace EdlDRO.Compras
         private decimal _discount2;
         private decimal _discount3;
 
-        private decimal _lastcost;
+        private decimal _replcost;
         private decimal _padjcost;
         private int _stockmin;
         private int _stockcri;
@@ -151,10 +151,10 @@ namespace EdlDRO.Compras
             get { return _discount3; }
             set { _discount3 = value; RaisePropertyChanged("Discount3"); }
         }
-        public decimal LastCost
+        public decimal ReplCost
         {
-            get { return _lastcost; }
-            set { _lastcost = value; RaisePropertyChanged("LastCost"); }
+            get { return _replcost; }
+            set { _replcost = value; RaisePropertyChanged("ReplCost"); }
         }
         public decimal PAdjCost
         {
@@ -166,14 +166,14 @@ namespace EdlDRO.Compras
         {
             get 
             {
-                return LastCost + Math.Round(LastCost * PAdjCost / 100, 2);
+                return ReplCost + Math.Round(ReplCost * PAdjCost / 100, 2);
             }
         }
         public decimal CostUnit
         {
             get
             {
-                return Math.Round((LastCost + Math.Round(LastCost * PAdjCost / 100, 2)) / Units, 2);
+                return Math.Round((ReplCost + Math.Round(ReplCost * PAdjCost / 100, 2)) / Units, 2);
             }
         }
 
