@@ -28,6 +28,8 @@ namespace AppDRO
         private double Col2Width = 125;
         private double Col3Width = 186;
         EdlDRO.Ventas.cmRegPricesList objReg;
+        EdlDRO.Ventas.dgProductPricesList objPrev = new EdlDRO.Ventas.dgProductPricesList();
+        EdlDRO.Ventas.dgProductPricesList objCurr = new EdlDRO.Ventas.dgProductPricesList();
         public cnRegsSPricesList()
         {
             _oEntContext = new EdlDRO.Ventas.cmRegPricesList();
@@ -173,7 +175,7 @@ namespace AppDRO
                 BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
                 try
                 {
-                    oBrl.GetData(objReg, Wpf256.bcApplication._UserLog);
+                    oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
                     if (objReg.Products.Count == 0)
                         Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON PRODUCTOS");
                     else
@@ -341,10 +343,9 @@ namespace AppDRO
             try
             {
                 pgbBegin(10);
-                //EdlDRO.Ventas.cmRegsPricesList obj = (EdlDRO.Ventas.cmRegsPricesList)_oEntContext;
                 pgbUpdate(5);
                 BrlDRO.Ventas.brRegPricesList oBrl = new BrlDRO.Ventas.brRegPricesList();
-                //RetVal = oBrl.UpdProducts(obj, Wpf256.bcApplication._UserLog);
+                RetVal = oBrl.UpdProducts(objReg, Wpf256.bcApplication._UserLog);
                 pgbEnd();
             }
             catch (Exception exCmd)
@@ -354,8 +355,295 @@ namespace AppDRO
             return RetVal;
         }
         #endregion
+
+        #region dtgParent_DataGridCellValue
+        private void dtgParent_DataGridCellValue(object sender, RoutedEventArgs e)
+        {
+            objCurr = (EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex];
+            DataGridCell cell = Wpf256.DataGridHelper.GetSelectedCell(dtgParent);
+            if (cell != null)
+            {
+                #region PListID1
+                if (objReg.PListID1 > 0)
+                {
+                    if (objPrev.L1PAdjPrec != objCurr.L1PAdjPrec)
+                    {
+                        objCurr.L1UPrice = objCurr.L1Cost + Math.Round(objCurr.L1Cost * objCurr.L1PAdjPrec / 100, 2);
+                        objCurr.L1Price = objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, objCurr.Decimals) -
+                            Math.Round((objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, 2)) * objCurr.L1Disc2 / 100, objCurr.Decimals);
+                        objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
+                        objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? 100 + (objCurr.L1Price * 100 / objCurr.L1Cost) : 0;
+                        if (objReg.ValidPList)
+                        {
+                            if (objReg.PListID2 > 0)
+                            {
+                                objCurr.L2PAdjPrec = objCurr.L1PAdjPrec;
+                                objCurr.L2UPrice = objCurr.L1UPrice;
+                                objCurr.L2Price = objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, objCurr.Decimals) -
+                                    Math.Round((objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, 2)) * objCurr.L2Disc2 / 100, objCurr.Decimals);
+                                objCurr.L2PriceUni = Math.Round(objCurr.L2Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? 100 + (objCurr.L2Price * 100 / objCurr.L2Cost) : 0;
+                            }
+                            if (objReg.PListID3 > 0)
+                            {
+                                objCurr.L3PAdjPrec = objCurr.L1PAdjPrec;
+                                objCurr.L3UPrice = objCurr.L1UPrice;
+                                objCurr.L3Price = objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, objCurr.Decimals) -
+                                    Math.Round((objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, 2)) * objCurr.L3Disc2 / 100, objCurr.Decimals);
+                                objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? 100 + (objCurr.L3Price * 100 / objCurr.L3Cost) : 0;
+                            }
+                            if (objReg.PListID4 > 0)
+                            {
+                                objCurr.L4PAdjPrec = objCurr.L1PAdjPrec;
+                                objCurr.L4UPrice = objCurr.L1UPrice;
+                                objCurr.L4Price = objCurr.L4UPrice - Math.Round(objCurr.L4UPrice * objCurr.L4Disc1 / 100, objCurr.Decimals) -
+                                    Math.Round((objCurr.L4UPrice - Math.Round(objCurr.L4UPrice * objCurr.L4Disc1 / 100, 2)) * objCurr.L4Disc2 / 100, objCurr.Decimals);
+                                objCurr.L4PriceUni = Math.Round(objCurr.L4Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L4UtiPrice = objCurr.L4Cost > 0 ? 100 + (objCurr.L4Price * 100 / objCurr.L4Cost) : 0;
+                            }
+                            if (objReg.PListID5 > 0)
+                            {
+                                objCurr.L5PAdjPrec = objCurr.L1PAdjPrec;
+                                objCurr.L5UPrice = objCurr.L1UPrice;
+                                objCurr.L5Price = objCurr.L5UPrice - Math.Round(objCurr.L5UPrice * objCurr.L5Disc1 / 100, objCurr.Decimals) -
+                                    Math.Round((objCurr.L5UPrice - Math.Round(objCurr.L5UPrice * objCurr.L5Disc1 / 100, 2)) * objCurr.L5Disc2 / 100, objCurr.Decimals);
+                                objCurr.L5PriceUni = Math.Round(objCurr.L5Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L5UtiPrice = objCurr.L5Cost > 0 ? 100 + (objCurr.L5Price * 100 / objCurr.L5Cost) : 0;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (objPrev.L1Disc1 != objCurr.L1Disc1 || objPrev.L1Disc2 != objCurr.L1Disc2)
+                        {
+                            objCurr.L1Price = objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, objCurr.Decimals) -
+                                Math.Round((objCurr.L1UPrice - Math.Round(objCurr.L1UPrice * objCurr.L1Disc1 / 100, 2)) * objCurr.L1Disc2 / 100, objCurr.Decimals);
+                            objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
+                            objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? 100 + (objCurr.L1Price * 100 / objCurr.L1Cost) : 0;
+                        }
+                        else
+                        {
+                            if (objPrev.L1Price != objCurr.L1Price)
+                            {
+                                objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
+                                objCurr.L1Disc2 = 0;
+                                objCurr.L1PriceUni = Math.Round(objCurr.L1Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? 100 + (objCurr.L1Price * 100 / objCurr.L1Cost) : 0;
+                            }
+                            else
+                            {
+                                if (objPrev.L1PriceUni != objCurr.L1PriceUni)
+                                {
+                                    objCurr.L1Price = Math.Round(objCurr.L1PriceUni * objCurr.Units, objCurr.Decimals);
+                                    objCurr.L1UtiPrice = objCurr.L1Cost > 0 ? 100 + (objCurr.L1Price * 100 / objCurr.L1Cost) : 0;
+                                    objCurr.L1Disc1 = 100 - (100 * objCurr.L1Price / objCurr.L1UPrice);
+                                    objCurr.L1Disc2 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                #endregion
+                #region PListID2
+                if (objReg.PListID2 > 0)
+                {
+                    if (objPrev.L2PAdjPrec != objCurr.L2PAdjPrec)
+                    {
+                        objCurr.L2UPrice = objCurr.L2Cost + Math.Round(objCurr.L2Cost * objCurr.L2PAdjPrec / 100, 2);
+                        objCurr.L2Price = objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, objCurr.Decimals) -
+                            Math.Round((objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, 2)) * objCurr.L2Disc2 / 100, objCurr.Decimals);
+                        objCurr.L2PriceUni = Math.Round(objCurr.L2Price / objCurr.Units, objCurr.Decimals);
+                        objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? 100 + (objCurr.L2Price * 100 / objCurr.L2Cost) : 0;
+                    }
+                    else
+                    {
+                        if (objPrev.L2Disc1 != objCurr.L2Disc1 || objPrev.L2Disc2 != objCurr.L2Disc2)
+                        {
+                            objCurr.L2Price = objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, objCurr.Decimals) -
+                                Math.Round((objCurr.L2UPrice - Math.Round(objCurr.L2UPrice * objCurr.L2Disc1 / 100, 2)) * objCurr.L2Disc2 / 100, objCurr.Decimals);
+                            objCurr.L2PriceUni = Math.Round(objCurr.L2Price / objCurr.Units, objCurr.Decimals);
+                            objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? 100 + (objCurr.L2Price * 100 / objCurr.L2Cost) : 0;
+                        }
+                        else
+                        {
+                            if (objPrev.L2Price != objCurr.L2Price)
+                            {
+                                objCurr.L2Disc1 = 100 - (100 * objCurr.L2Price / objCurr.L2UPrice);
+                                objCurr.L2Disc2 = 0;
+                                objCurr.L2PriceUni = Math.Round(objCurr.L2Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? 100 + (objCurr.L2Price * 100 / objCurr.L2Cost) : 0;
+                            }
+                            else
+                            {
+                                if (objPrev.L2PriceUni != objCurr.L2PriceUni)
+                                {
+                                    objCurr.L2Price = Math.Round(objCurr.L2PriceUni * objCurr.Units, objCurr.Decimals);
+                                    objCurr.L2UtiPrice = objCurr.L2Cost > 0 ? 100 + (objCurr.L2Price * 100 / objCurr.L2Cost) : 0;
+                                    objCurr.L2Disc1 = 100 - (100 * objCurr.L2Price / objCurr.L2UPrice);
+                                    objCurr.L2Disc2 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                #endregion
+                #region PListID3
+                if (objReg.PListID3 > 0)
+                {
+                    if (objPrev.L3PAdjPrec != objCurr.L3PAdjPrec)
+                    {
+                        objCurr.L3UPrice = objCurr.L3Cost + Math.Round(objCurr.L3Cost * objCurr.L3PAdjPrec / 100, 2);
+                        objCurr.L3Price = objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, objCurr.Decimals) -
+                            Math.Round((objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, 2)) * objCurr.L3Disc2 / 100, objCurr.Decimals);
+                        objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                        objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? 100 + (objCurr.L3Price * 100 / objCurr.L3Cost) : 0;
+                    }
+                    else
+                    {
+                        if (objPrev.L3Disc1 != objCurr.L3Disc1 || objPrev.L3Disc2 != objCurr.L3Disc2)
+                        {
+                            objCurr.L3Price = objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, objCurr.Decimals) -
+                                Math.Round((objCurr.L3UPrice - Math.Round(objCurr.L3UPrice * objCurr.L3Disc1 / 100, 2)) * objCurr.L3Disc2 / 100, objCurr.Decimals);
+                            objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                            objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? 100 + (objCurr.L3Price * 100 / objCurr.L3Cost) : 0;
+                        }
+                        else
+                        {
+                            if (objPrev.L3Price != objCurr.L3Price)
+                            {
+                                objCurr.L3Disc1 = 100 - (100 * objCurr.L3Price / objCurr.L3UPrice);
+                                objCurr.L3Disc2 = 0;
+                                objCurr.L3PriceUni = Math.Round(objCurr.L3Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? 100 + (objCurr.L3Price * 100 / objCurr.L3Cost) : 0;
+                            }
+                            else
+                            {
+                                if (objPrev.L3PriceUni != objCurr.L3PriceUni)
+                                {
+                                    objCurr.L3Price = Math.Round(objCurr.L3PriceUni * objCurr.Units, objCurr.Decimals);
+                                    objCurr.L3UtiPrice = objCurr.L3Cost > 0 ? 100 + (objCurr.L3Price * 100 / objCurr.L3Cost) : 0;
+                                    objCurr.L3Disc1 = 100 - (100 * objCurr.L3Price / objCurr.L3UPrice);
+                                    objCurr.L3Disc2 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                #endregion
+                #region PListID4
+                if (objReg.PListID4 > 0)
+                {
+                    if (objPrev.L4PAdjPrec != objCurr.L4PAdjPrec)
+                    {
+                        objCurr.L4UPrice = objCurr.L4Cost + Math.Round(objCurr.L4Cost * objCurr.L4PAdjPrec / 100, 2);
+                        objCurr.L4Price = objCurr.L4UPrice - Math.Round(objCurr.L4UPrice * objCurr.L4Disc1 / 100, objCurr.Decimals) -
+                            Math.Round((objCurr.L4UPrice - Math.Round(objCurr.L4UPrice * objCurr.L4Disc1 / 100, 2)) * objCurr.L4Disc2 / 100, objCurr.Decimals);
+                        objCurr.L4PriceUni = Math.Round(objCurr.L4Price / objCurr.Units, objCurr.Decimals);
+                        objCurr.L4UtiPrice = objCurr.L4Cost > 0 ? 100 + (objCurr.L4Price * 100 / objCurr.L4Cost) : 0;
+                    }
+                    else
+                    {
+                        if (objPrev.L4Disc1 != objCurr.L4Disc1 || objPrev.L4Disc2 != objCurr.L4Disc2)
+                        {
+                            objCurr.L4Price = objCurr.L4UPrice - Math.Round(objCurr.L4UPrice * objCurr.L4Disc1 / 100, objCurr.Decimals) -
+                                Math.Round((objCurr.L4UPrice - Math.Round(objCurr.L4UPrice * objCurr.L4Disc1 / 100, 2)) * objCurr.L4Disc2 / 100, objCurr.Decimals);
+                            objCurr.L4PriceUni = Math.Round(objCurr.L4Price / objCurr.Units, objCurr.Decimals);
+                            objCurr.L4UtiPrice = objCurr.L4Cost > 0 ? 100 + (objCurr.L4Price * 100 / objCurr.L4Cost) : 0;
+                        }
+                        else
+                        {
+                            if (objPrev.L4Price != objCurr.L4Price)
+                            {
+                                objCurr.L4Disc1 = 100 - (100 * objCurr.L4Price / objCurr.L4UPrice);
+                                objCurr.L4Disc2 = 0;
+                                objCurr.L4PriceUni = Math.Round(objCurr.L4Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L4UtiPrice = objCurr.L4Cost > 0 ? 100 + (objCurr.L4Price * 100 / objCurr.L4Cost) : 0;
+                            }
+                            else
+                            {
+                                if (objPrev.L4PriceUni != objCurr.L4PriceUni)
+                                {
+                                    objCurr.L4Price = Math.Round(objCurr.L4PriceUni * objCurr.Units, objCurr.Decimals);
+                                    objCurr.L4UtiPrice = objCurr.L4Cost > 0 ? 100 + (objCurr.L4Price * 100 / objCurr.L4Cost) : 0;
+                                    objCurr.L4Disc1 = 100 - (100 * objCurr.L4Price / objCurr.L4UPrice);
+                                    objCurr.L4Disc2 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                #endregion
+                #region PListID5
+                if (objReg.PListID5 > 0)
+                {
+                    if (objPrev.L5PAdjPrec != objCurr.L5PAdjPrec)
+                    {
+                        objCurr.L5UPrice = objCurr.L5Cost + Math.Round(objCurr.L5Cost * objCurr.L5PAdjPrec / 100, 2);
+                        objCurr.L5Price = objCurr.L5UPrice - Math.Round(objCurr.L5UPrice * objCurr.L5Disc1 / 100, objCurr.Decimals) -
+                            Math.Round((objCurr.L5UPrice - Math.Round(objCurr.L5UPrice * objCurr.L5Disc1 / 100, 2)) * objCurr.L5Disc2 / 100, objCurr.Decimals);
+                        objCurr.L5PriceUni = Math.Round(objCurr.L5Price / objCurr.Units, objCurr.Decimals);
+                        objCurr.L5UtiPrice = objCurr.L5Cost > 0 ? 100 + (objCurr.L5Price * 100 / objCurr.L5Cost) : 0;
+                    }
+                    else
+                    {
+                        if (objPrev.L5Disc1 != objCurr.L5Disc1 || objPrev.L5Disc2 != objCurr.L5Disc2)
+                        {
+                            objCurr.L5Price = objCurr.L5UPrice - Math.Round(objCurr.L5UPrice * objCurr.L5Disc1 / 100, objCurr.Decimals) -
+                                Math.Round((objCurr.L5UPrice - Math.Round(objCurr.L5UPrice * objCurr.L5Disc1 / 100, 2)) * objCurr.L5Disc2 / 100, objCurr.Decimals);
+                            objCurr.L5PriceUni = Math.Round(objCurr.L5Price / objCurr.Units, objCurr.Decimals);
+                            objCurr.L5UtiPrice = objCurr.L5Cost > 0 ? 100 + (objCurr.L5Price * 100 / objCurr.L5Cost) : 0;
+                        }
+                        else
+                        {
+                            if (objPrev.L5Price != objCurr.L5Price)
+                            {
+                                objCurr.L5Disc1 = 100 - (100 * objCurr.L5Price / objCurr.L5UPrice);
+                                objCurr.L5Disc2 = 0;
+                                objCurr.L5PriceUni = Math.Round(objCurr.L5Price / objCurr.Units, objCurr.Decimals);
+                                objCurr.L5UtiPrice = objCurr.L5Cost > 0 ? 100 + (objCurr.L5Price * 100 / objCurr.L5Cost) : 0;
+                            }
+                            else
+                            {
+                                if (objPrev.L5PriceUni != objCurr.L5PriceUni)
+                                {
+                                    objCurr.L5Price = Math.Round(objCurr.L5PriceUni * objCurr.Units, objCurr.Decimals);
+                                    objCurr.L5UtiPrice = objCurr.L5Cost > 0 ? 100 + (objCurr.L5Price * 100 / objCurr.L5Cost) : 0;
+                                    objCurr.L5Disc1 = 100 - (100 * objCurr.L5Price / objCurr.L5UPrice);
+                                    objCurr.L5Disc2 = 0;
+                                }
+                            }
+                        }
+                    }
+                }
+                #endregion
+                Edl256.InpcHelper.CopyObject(objCurr, objPrev);
+            }
+        }
+        #endregion
+
+        #region dtgParent_DataGridBeginEdit
+        private void dtgParent_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        {
+            Edl256.InpcHelper.CopyObject((EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex], objPrev);
+        }
+        #endregion
+
+        #region dtgParent_SelectionChanged
+        private void dtgParent_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            EdlDRO.Ventas.dgProductPricesList obj = (EdlDRO.Ventas.dgProductPricesList)dtgParent.Items[dtgParent.SelectedIndex];
+            dtgParent.Columns[07].IsReadOnly = obj.HTypeID < 2 ? true : false;
+            dtgParent.Columns[15].IsReadOnly = obj.HTypeID < 2 ? true : false;
+            dtgParent.Columns[23].IsReadOnly = obj.HTypeID < 2 ? true : false;
+            dtgParent.Columns[31].IsReadOnly = obj.HTypeID < 2 ? true : false;
+            dtgParent.Columns[39].IsReadOnly = obj.HTypeID < 2 ? true : false;
+        }
+        #endregion
         public override void Debug()
         {
         }
+
+
     }
 }

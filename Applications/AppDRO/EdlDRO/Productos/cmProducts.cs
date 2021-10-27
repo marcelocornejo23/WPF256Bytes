@@ -678,7 +678,7 @@ namespace EdlDRO
             {
                 _replcost = value; RaisePropertyChanged("ReplCost");
                 RaisePropertyChanged("ReplCostUnit");
-                if (_alfabetaid == 0 & _htypeid > 1)
+                if (_htypeid > 1)
                 {
                     _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");
@@ -749,7 +749,7 @@ namespace EdlDRO
             set
             {
                 _padjprec = value; RaisePropertyChanged("PAdjPrec");
-                if (_alfabetaid == 0 & _htypeid > 1)
+                if (_htypeid > 1)
                 {
                     _uprice = _replcost + Math.Round(_replcost * _padjprec / 100, 2);
                     RaisePropertyChanged("UPrice");

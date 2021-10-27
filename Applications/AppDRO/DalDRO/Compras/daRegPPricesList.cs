@@ -60,10 +60,9 @@ namespace DalDRO.Compras
         #endregion
 
         #region UpdProducts
-        public string UpdProducts(string XmlPath, string XmlEntity,
+        public int UpdProducts(string XmlPath, string XmlEntity,
             string XmlPathProducts, string UserLog)
         {
-            string RetVal = "";
             int Flag = -1;
             try
             {
@@ -75,9 +74,6 @@ namespace DalDRO.Compras
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathProducts", SqlDbType.VarChar).Value = XmlPathProducts;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
-                SqlParameter parRetVal = new SqlParameter("@Retval", SqlDbType.VarChar, 20);
-                parRetVal.Direction = ParameterDirection.Output;
-                oCmd.Parameters.Add(parRetVal);
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
                 oCmd.Parameters.Add(parReturn);
@@ -85,7 +81,6 @@ namespace DalDRO.Compras
                 {
                     oCon.Open();
                     oCmd.ExecuteNonQuery();
-                    RetVal = (string)parRetVal.Value;
                     Flag = (int)parReturn.Value;
                 }
                 catch (Exception exCmd)
@@ -104,7 +99,7 @@ namespace DalDRO.Compras
             {
                 throw ex;
             }
-            return RetVal;
+            return Flag;
         }
         #endregion
     }

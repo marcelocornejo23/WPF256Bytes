@@ -70,7 +70,7 @@ namespace BrlDRO.Compras
         public string UpdProducts(Edl256.cmBaseINPC oEntity, string UserLog)
         {
             DalDRO.Compras.daRegPricesList oDal = new DalDRO.Compras.daRegPricesList();
-            string RetVal = "";
+            int RetVal = 0;
             try
             {
                 EdlDRO.Compras.cmRegPricesList obj = (EdlDRO.Compras.cmRegPricesList)oEntity;
@@ -87,7 +87,7 @@ namespace BrlDRO.Compras
             {
                 oDal = null;
             }
-            return RetVal;
+            return RetVal.ToString();
         }
         #endregion
     }

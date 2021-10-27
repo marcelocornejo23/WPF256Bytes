@@ -10,13 +10,13 @@ namespace BrlDRO.Ventas
 {
     public class brRegPricesList
     {
-        #region GetData
-        public void GetData(EdlDRO.Ventas.cmRegPricesList objReg, string UserLog)
+        #region GetProducts
+        public void GetProducts(EdlDRO.Ventas.cmRegPricesList objReg, string UserLog)
         {
             DalDRO.Ventas.daRegPricesList oDal = new DalDRO.Ventas.daRegPricesList();
             try
             {
-                DataTable dt = oDal.GetData(objReg.GPListID, objReg.PListID1, objReg.PListID2, 
+                DataTable dt = oDal.GetProducts(objReg.GPListID, objReg.PListID1, objReg.PListID2, 
                     objReg.PListID3, objReg.PListID4, objReg.PListID5,
                     objReg.LaboratoryID, objReg.DrugID, objReg.PTypeID,
                     objReg.HTypeID, objReg.GroupID, UserLog);
@@ -31,11 +31,13 @@ namespace BrlDRO.Ventas
                     oItem.PTypeName = dr["PTypeName"].ToString().Trim();
                     oItem.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
                     oItem.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oItem.PAdjCost = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjCost"]);
+                    oItem.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);
                     if (oItem.Units < 1) oItem.Units = 1;
                     oItem.PListID = Bdl256.fnHelper.ConvertToInt32(dr["PListID"]);
                     oItem.BasListID = Bdl256.fnHelper.ConvertToInt32(dr["BasListID"]);
                     oItem.PurListID = Bdl256.fnHelper.ConvertToInt32(dr["PurListID"]);
-                    oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["DaysDue"]);
+                    oItem.DaysDue = Bdl256.fnHelper.ConvertToInt32(dr["DaysDue"]);
                     oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["Cost"]);
                     oItem.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
                     oItem.UPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
@@ -55,28 +57,19 @@ namespace BrlDRO.Ventas
         }
         #endregion
 
-        #region UpdWorkOrdersDev
-        public int UpdWorkOrdersDev(EdlDRO.Ventas.cmRegDevolution oEntity, string UserLog)
+        #region UpdProducts
+        public string UpdProducts(Edl256.cmBaseINPC oEntity, string UserLog)
         {
+            DalDRO.Ventas.daRegPricesList oDal = new DalDRO.Ventas.daRegPricesList();
             int RetVal = 0;
-            DalDRO.Ventas.daRegDevolutions oDal = new DalDRO.Ventas.daRegDevolutions();
             try
             {
-                EdlDRO.Ventas.cmRegDevolution objReg = (EdlDRO.Ventas.cmRegDevolution)oEntity;
-                EdlDRO.Ventas.xmRegDevolution obj = new EdlDRO.Ventas.xmRegDevolution();
-                obj.CustomerID = objReg.CustomerID;
-                obj.AgentID = objReg.AgentID;
-                obj.CarrierID = objReg.CarrierID;
-                obj.Devolutions.AddRange(objReg.Devolutions);
-                obj.DevolutionDetails.AddRange(objReg.DevolutionDetails);
-                obj.ProdReEnt.AddRange(objReg.ProdReEnt);
+                EdlDRO.Ventas.cmRegPricesList obj = (EdlDRO.Ventas.cmRegPricesList)oEntity;
+                obj.SetDetails();
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
-                string XmlPath = "xmRegDevolution";
-                string XmlPathDocs = XmlPath + "/Devolutions/dgDevolution";
-                string XmlPathDetail = XmlPath + "/DevolutionDetails/dgDevReceivingDetail";
-                string XmlPathProdReEnt = XmlPath + "/ProdReEnt/dgProductReEnt";
-                RetVal = oDal.UpdWorkOrdersDev(XmlPath, XmlEntity, XmlPathDocs,
-                    XmlPathDetail, XmlPathProdReEnt, UserLog);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathProducts = XmlPath + "/Details/enProductPricesList";
+                RetVal = oDal.UpdProducts(XmlPath, XmlEntity, XmlPathProducts, UserLog);
             }
             catch (Exception ex)
             {
@@ -86,7 +79,7 @@ namespace BrlDRO.Ventas
             {
                 oDal = null;
             }
-            return RetVal;
+            return RetVal.ToString();
         }
         #endregion
     }

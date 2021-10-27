@@ -10,8 +10,8 @@ namespace DalDRO.Ventas
 {
     public class daRegPricesList
     {
-        #region GetData
-        public DataTable GetData(int GPListID, int PListID1, int PListID2, int PListID3, int PListID4, int PListID5,
+        #region GetProducts
+        public DataTable GetProducts(int GPListID, int PListID1, int PListID2, int PListID3, int PListID4, int PListID5,
             int LaboratoryID, int DrugID, int PTypeID, int HTypeID, int GroupID, string UserLog)
         {
             DataTable dt = new DataTable();
@@ -59,11 +59,11 @@ namespace DalDRO.Ventas
         }
         #endregion
 
-        #region UpdData
-        public DataTable UpdData(string XmlPath, string XmlCollection,
-            string UserLog)
+        #region UpdProducts
+        public int UpdProducts(string XmlPath, string XmlEntity,
+            string XmlPathProducts, string UserLog)
         {
-            DataTable dt = new DataTable();
+            int Flag = -1;
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
@@ -71,13 +71,17 @@ namespace DalDRO.Ventas
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
-                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathProducts", SqlDbType.VarChar).Value = XmlPathProducts;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
                 try
                 {
                     oCon.Open();
-                    SqlDataAdapter da = new SqlDataAdapter(oCmd);
-                    da.Fill(dt);
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
                 }
                 catch (Exception exCmd)
                 {
@@ -95,7 +99,7 @@ namespace DalDRO.Ventas
             {
                 throw ex;
             }
-            return dt;
+            return Flag;
         }
         #endregion
     }

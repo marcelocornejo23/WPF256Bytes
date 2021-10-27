@@ -136,6 +136,8 @@ namespace EdlDRO.Ventas
         public string PTypeName { get; set; }
         public int HTypeID { get; set; }
         public int Units { get; set; }
+        public decimal PAdjCost { get; set; }
+        public decimal PAdjPrec { get; set; }
         #endregion
 
         #region Lista
@@ -175,7 +177,7 @@ namespace EdlDRO.Ventas
         private int _l1purlistid;
         private decimal _l1peradj;
         private decimal _l1cost;
-        private decimal _l1uticost;
+        private decimal _l1padjprec;
         private decimal _l1utiprice;
         private decimal _l1uprice;
         private DateTime _l1upricedate;
@@ -191,7 +193,7 @@ namespace EdlDRO.Ventas
         private int _l2productid;
         private decimal _l2peradj;
         private decimal _l2cost;
-        private decimal _l2uticost;
+        private decimal _l2padjprec;
         private decimal _l2utiprice;
         private decimal _l2uprice;
         private DateTime _l2upricedate;
@@ -206,7 +208,7 @@ namespace EdlDRO.Ventas
         private int _l3productid;
         private decimal _l3peradj;
         private decimal _l3cost;
-        private decimal _l3uticost;
+        private decimal _l3padjprec;
         private decimal _l3utiprice;
         private decimal _l3uprice;
         private DateTime _l3upricedate;
@@ -221,7 +223,7 @@ namespace EdlDRO.Ventas
         private int _l4productid;
         private decimal _l4peradj;
         private decimal _l4cost;
-        private decimal _l4uticost;
+        private decimal _l4padjprec;
         private decimal _l4utiprice;
         private decimal _l4uprice;
         private DateTime _l4upricedate;
@@ -236,7 +238,7 @@ namespace EdlDRO.Ventas
         private int _l5productid;
         private decimal _l5peradj;
         private decimal _l5cost;
-        private decimal _l5uticost;
+        private decimal _l5padjprec;
         private decimal _l5utiprice;
         private decimal _l5uprice;
         private DateTime _l5upricedate;
@@ -374,10 +376,10 @@ namespace EdlDRO.Ventas
             get { return _l1applyptope; }
             set { _l1applyptope = value; RaisePropertyChanged("L1ApplyPTope"); }
         }
-        public decimal L1UtiCost
+        public decimal L1PAdjPrec
         {
-            get { return _l1uticost; }
-            set { _l1uticost = value; RaisePropertyChanged("L1UtiCost"); }
+            get { return _l1padjprec; }
+            set { _l1padjprec = value; RaisePropertyChanged("L1PAdjPrec"); }
         }
         public decimal L1UtiPrice
         {
@@ -447,10 +449,10 @@ namespace EdlDRO.Ventas
             get { return _l2applyptope; }
             set { _l2applyptope = value; RaisePropertyChanged("L2ApplyPTope"); }
         }
-        public decimal L2UtiCost
+        public decimal L2PAdjPrec
         {
-            get { return _l2uticost; }
-            set { _l2uticost = value; RaisePropertyChanged("L2UtiCost"); }
+            get { return _l2padjprec; }
+            set { _l2padjprec = value; RaisePropertyChanged("L2PAdjPrec"); }
         }
         public decimal L2UtiPrice
         {
@@ -527,10 +529,10 @@ namespace EdlDRO.Ventas
             get { return _l3applyptope; }
             set { _l3applyptope = value; RaisePropertyChanged("L3ApplyPTope"); }
         }
-        public decimal L3UtiCost
+        public decimal L3PAdjPrec
         {
-            get { return _l3uticost; }
-            set { _l3uticost = value; RaisePropertyChanged("L3UtiCost"); }
+            get { return _l3padjprec; }
+            set { _l3padjprec = value; RaisePropertyChanged("L3PAdjPrec"); }
         }
         public decimal L3UtiPrice
         {
@@ -607,10 +609,10 @@ namespace EdlDRO.Ventas
             get { return _l4applyptope; }
             set { _l4applyptope = value; RaisePropertyChanged("L4ApplyPTope"); }
         }
-        public decimal L4UtiCost
+        public decimal L4PAdjPrec
         {
-            get { return _l4uticost; }
-            set { _l4uticost = value; RaisePropertyChanged("L4UtiCost"); }
+            get { return _l4padjprec; }
+            set { _l4padjprec = value; RaisePropertyChanged("L4PAdjPrec"); }
         }
         public decimal L4UtiPrice
         {
@@ -687,10 +689,10 @@ namespace EdlDRO.Ventas
             get { return _l5applyptope; }
             set { _l5applyptope = value; RaisePropertyChanged("L5ApplyPTope"); }
         }
-        public decimal L5UtiCost
+        public decimal L5PAdjPrec
         {
-            get { return _l5uticost; }
-            set { _l5uticost = value; RaisePropertyChanged("L5UtiCost"); }
+            get { return _l5padjprec; }
+            set { _l5padjprec = value; RaisePropertyChanged("L5PAdjPrec"); }
         }
         public decimal L5UtiPrice
         {
@@ -755,25 +757,25 @@ namespace EdlDRO.Ventas
                     if (ProductID == 0)
                         ErrorMsg = "DEBE SELECCIONAR EL PRODUCTO";
                     break;
-                case "L2UtiCost":
+                case "L2PAdjPrec":
                 case "L2Disc1":
                 case "L2Disc2":
                     if (ValidList && L2ProductID > 0 && L2Price < L1Price)
                         ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA UNO";
                     break;
-                case "L3UtiCost":
+                case "L3PAdjPrec":
                 case "L3Disc1":
                 case "L3Disc2":
                     if (ValidList && L3ProductID > 0 && (L3Price < L1Price || L3Price < L2Price))
                         ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA DOS";
                     break;
-                case "L4UtiCost":
+                case "L4PAdjPrec":
                 case "L4Disc1":
                 case "L4Disc2":
                     if (ValidList && L4ProductID > 0 && (L4Price < L1Price || L4Price < L2Price || L4Price < L3Price))
                         ErrorMsg = "EL PRECIO DE VENTA NO PUEDE SER MENOR AL DE LA LISTA TRES";
                     break;
-                case "L5UtiCost":
+                case "L5PAdjPrec":
                 case "L5Disc1":
                 case "L5Disc2":
                     if (ValidList && L5ProductID > 0 && (L5Price < L1Price || L5Price < L2Price || L5Price < L3Price || L5Price < L4Price))
@@ -847,6 +849,7 @@ namespace EdlDRO.Ventas
                         {
                             itep.L1PurListID = item.PurListID;
                             itep.L1Cost = item.Cost;
+                            itep.L1PAdjPrec = item.PAdjPrec;
                             itep.L1UPrice = item.UPrice;
                             itep.L1UPriceDate = item.UPriceDate;
                             itep.L1Disc1 = item.Disc1;
@@ -865,6 +868,7 @@ namespace EdlDRO.Ventas
                             itep.L2PurListID = item.PurListID;
                             itep.L2ProductID = item.ProductID;
                             itep.L2Cost = item.Cost;
+                            itep.L2PAdjPrec = item.PAdjPrec;
                             itep.L2UPrice = item.UPrice;
                             itep.L2UPriceDate = item.UPriceDate;
                             itep.L2Disc1 = item.Disc1;
@@ -883,6 +887,7 @@ namespace EdlDRO.Ventas
                             itep.L3PurListID = item.PurListID;
                             itep.L3ProductID = item.ProductID;
                             itep.L3Cost = item.Cost;
+                            itep.L3PAdjPrec = item.PAdjPrec;
                             itep.L3UPrice = item.UPrice;
                             itep.L3UPriceDate = item.UPriceDate;
                             itep.L3Disc1 = item.Disc1;
@@ -901,6 +906,7 @@ namespace EdlDRO.Ventas
                             itep.L4PurListID = item.PurListID;
                             itep.L4ProductID = item.ProductID;
                             itep.L4Cost = item.Cost;
+                            itep.L4PAdjPrec = item.PAdjPrec;
                             itep.L4UPrice = item.UPrice;
                             itep.L4UPriceDate = item.UPriceDate;
                             itep.L4Disc1 = item.Disc1;
@@ -919,6 +925,7 @@ namespace EdlDRO.Ventas
                             itep.L5PurListID = item.PurListID;
                             itep.L5ProductID = item.ProductID;
                             itep.L5Cost = item.Cost;
+                            itep.L5PAdjPrec = item.PAdjPrec;
                             itep.L5UPrice = item.UPrice;
                             itep.L5UPriceDate = item.UPriceDate;
                             itep.L5Disc1 = item.Disc1;
@@ -947,6 +954,8 @@ namespace EdlDRO.Ventas
                 {
                     if (ited.PListID == PListID1)
                     {
+                        ited.PAdjPrec = item.L1PAdjPrec;
+                        ited.UPrice = item.L1UPrice;
                         ited.Disc1 = item.L1Disc1;
                         ited.Disc2 = item.L1Disc2;
                     }

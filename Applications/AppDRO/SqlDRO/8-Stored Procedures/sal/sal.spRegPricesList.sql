@@ -15,15 +15,14 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.PListID,PListName=a.Name,a.DaysDue,
-			a.BasListID,a.PerAdj,
+		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerAdj,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
-			e.HTypeID,e.UPrice,e.UPriceDate,e.Units,
+			e.HTypeID,e.UPrice,e.UPriceDate,e.Units,e.PAdjCost,e.PAdjPrec,
 			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),
 			PTope=isnull(d.PTope,0),b.ApplyPTope,
-			PurListID=b.PListID,Cost=e.LastCost
+			PurListID=b.PListID,Cost=e.ReplCost
 		From [sal].[PricesList] a
 		Left Outer Join [sal].[PriceListTypes] b On a.PListTypeID=b.PListTypeID
 		Left Outer Join [pro].[ProductGroupsDetail] c On c.GroupName='PRODUCTOS'
@@ -50,4 +49,37 @@ Begin
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
 	End Catch
 End	
+GO
+
+Create Or Alter Procedure [sal].[uspUpdPricesListProd]
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+		@XmlPathProducts varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
 GO
