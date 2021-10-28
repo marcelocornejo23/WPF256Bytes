@@ -32,6 +32,7 @@ namespace AppDRO
             _oEntContext = new EdlDRO.Compras.cmRegPricesList();
             EdlDRO.Compras.cmRegPricesList def = new EdlDRO.Compras.cmRegPricesList();
             Edl256.InpcHelper.ResetProperties(def);
+            def.PListID = 1;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();

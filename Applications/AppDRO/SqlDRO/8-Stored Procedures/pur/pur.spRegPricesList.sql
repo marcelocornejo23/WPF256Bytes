@@ -1,8 +1,8 @@
 ﻿Create Or Alter Procedure [pur].[uspGetPricesListProd]
 (
-	@LaboratoryID int,@DrugID int,
-	@PTypeID int,@HTypeID int,
-	@GroupID int,
+	@PListID int,@LaboratoryID int,
+	@DrugID int,@PTypeID int,
+	@HTypeID int,@GroupID int,
 	@InfNote bit,@InfDays bit,
 	@StockCri bit,@TempLack bit,
 	@AllowChg bit,@QuoteReq bit,
@@ -15,19 +15,21 @@ Begin
 	Begin Try
 		Select a.ProductID,a.Active,a.Units,a.HTypeID,
 			ProductName=isnull(a.Name,''),Detail=isnull(a.detail,''),
-			UPrice=a.PPrice,UPriceDate=a.PPriceDate,
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
 			a.AllowChg,a.QuoteReq,a.PAdjCost,a.ReplCost,
 			a.InfDays,a.InfNote,a.InfUser,a.InfDate,
 			LaboratoryName=isnull(b.Name,''),DrugName=isnull(b.Name,''),
-			PTypeName=isnull(d.Name,''),
-			StockDis=isnull(z.QtyDisp,0)
+			PTypeName=isnull(d.Name,''),StockDis=isnull(z.QtyDisp,0),
+			PriceList=case when a.AlfaBetaID>0 and a.HTypeID=1 then a.PPrice else isnull(y.PriceLis,0) end,
+			PriceDate=case when a.AlfaBetaID>0 and a.HTypeID=1 then a.PPriceDate else y.UpdDate end,
+			Disc1=isnull(y.Disc1,0),Disc2=isnull(y.Disc2,0),
+			Disc3=isnull(y.Disc3,0),Disc4=isnull(y.Disc4,0)
 			From [pro].[Products] a
 			Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 			Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
 			Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
 			Left Outer Join [pur].[PricesListProducts] y On a.ProductID=y.ProductID
-				and y.PListID=1
+				and y.PListID=@PListID
 			Left Outer Join [sto].[ProductStock] z On a.ProductID=z.ProductID
 				and z.StockID=1
 			Where (@LaboratoryID=0 or @LaboratoryID=a.LaboratoryID)

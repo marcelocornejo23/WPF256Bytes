@@ -10,7 +10,8 @@ namespace DalDRO.Compras
     public class daRegPricesList
     {
         #region GetProducts
-        public DataTable GetProducts(int LaboratoryID, int DrugID, int PTypeID, int HTypeID, int GroupID, 
+        public DataTable GetProducts(int PListID, int LaboratoryID, 
+            int DrugID, int PTypeID, int HTypeID, int GroupID, 
             bool InfNote, bool InfDays, bool StockCri, bool TempLack, 
             bool AllowChg, bool QuoteReq, string UserLog)
         {
@@ -21,6 +22,7 @@ namespace DalDRO.Compras
                 SqlCommand oCmd = new SqlCommand("[pur].[uspGetPricesListProd]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("PListID", SqlDbType.Int).Value = PListID;
                 oCmd.Parameters.Add("LaboratoryID", SqlDbType.Int).Value = LaboratoryID;
                 oCmd.Parameters.Add("DrugID", SqlDbType.Int).Value = DrugID;
                 oCmd.Parameters.Add("PTypeID", SqlDbType.Int).Value = PTypeID;

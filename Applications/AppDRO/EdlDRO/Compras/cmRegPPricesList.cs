@@ -10,6 +10,7 @@ namespace EdlDRO.Compras
     public class rgPricesList : Edl256.cmBaseINPC
     {
         #region Fields
+        private int _plistid;
         private int _laboratoryid;
         private int _drugid;
         private int _ptypeid;
@@ -24,6 +25,11 @@ namespace EdlDRO.Compras
         #endregion
 
         #region Properties
+        public int PListID
+        {
+            get { return _plistid; }
+            set { _plistid = value; RaisePropertyChanged("PListID"); }
+        }
         public int LaboratoryID
         {
             get { return _laboratoryid; }
@@ -88,14 +94,12 @@ namespace EdlDRO.Compras
     {
         #region Fields
         private string _ptypename;
-        private DateTime _upricedate;
-        private decimal _uprice;
-
-        private decimal _pricepur;
-        private decimal _discount1;
-        private decimal _discount2;
-        private decimal _discount3;
-
+        private DateTime _pricedate;
+        private decimal _pricelist;
+        private decimal _disc1;
+        private decimal _disc2;
+        private decimal _disc3;
+        private decimal _disc4;
         private decimal _replcost;
         private decimal _padjcost;
         private int _stockmin;
@@ -121,35 +125,35 @@ namespace EdlDRO.Compras
         {
             RaisePropertyChanged("UniqueID");
         }
-        public decimal UPrice
+        public DateTime PriceDate
         {
-            get { return _uprice; }
-            set { _uprice = value; RaisePropertyChanged("UPrice"); }
+            get { return _pricedate; }
+            set { _pricedate = value; RaisePropertyChanged("PriceDate"); }
         }
-        public DateTime UPriceDate
+        public decimal PriceList
         {
-            get { return _upricedate; }
-            set { _upricedate = value; RaisePropertyChanged("UPriceDate"); }
+            get { return _pricelist; }
+            set { _pricelist = value; RaisePropertyChanged("PriceList"); }
         }
-        public decimal PricePur
+        public decimal Disc1
         {
-            get { return _pricepur; }
-            set { _pricepur = value; RaisePropertyChanged("PricePur"); }
+            get { return _disc1; }
+            set { _disc1 = value; RaisePropertyChanged("Disc"); }
         }
-        public decimal Discount1
+        public decimal Disc2
         {
-            get { return _discount1; }
-            set { _discount1 = value; RaisePropertyChanged("Discount1"); }
+            get { return _disc2; }
+            set { _disc2 = value; RaisePropertyChanged("Disc2"); }
         }
-        public decimal Discount2
+        public decimal Disc3
         {
-            get { return _discount2; }
-            set { _discount2 = value; RaisePropertyChanged("Discount2"); }
+            get { return _disc3; }
+            set { _disc3 = value; RaisePropertyChanged("Disc3"); }
         }
-        public decimal Discount3
+        public decimal Disc4
         {
-            get { return _discount3; }
-            set { _discount3 = value; RaisePropertyChanged("Discount3"); }
+            get { return _disc4; }
+            set { _disc4 = value; RaisePropertyChanged("Disc4"); }
         }
         public decimal ReplCost
         {
