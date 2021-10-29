@@ -453,10 +453,14 @@
                 Key="Unidades x Pack:" lblWidth="90"
                 valBinding="true" cntMargin="-10,0,0,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="17" x:Name="Revision" 
-                Key="Revision:" valBinding="True"  
+            <cc:ccLblCheckBox Grid.Row="17" x:Name="PriceUnq" 
+                Key="Hosp.Precio.Ind:" valBinding="True"  
                 lblWidth="80"
                 Style="{DynamicResource LblCheckBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="18" x:Name="Revision" 
+                Key="Revision:" valBinding="True"  
+                lblWidth="80"
+                Style="{DynamicResource LblCheckBoxStyle}"/>            
         </Grid>
     </Grid>
 </UserControl>

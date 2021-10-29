@@ -31,10 +31,15 @@ namespace BrlDRO.Compras
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
                     oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
+                    oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
+                    oEntity.Power = dr["Power"].ToString().Trim();
+                    oEntity.PriceUnq = Bdl256.fnHelper.ConvertToBool(dr["PriceUnq"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     if (oEntity.Units < 1) oEntity.Units = 1;
-                    oEntity.PriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
-                    oEntity.PriceList = Bdl256.fnHelper.ConvertToDecimal(dr["PricePur"]);
+                    oEntity.PriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["PriceDate"]);
+                    oEntity.PriceList = Bdl256.fnHelper.ConvertToDecimal(dr["PriceList"]);
                     oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oEntity.Disc3 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc3"]);

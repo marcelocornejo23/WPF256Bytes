@@ -267,6 +267,71 @@ namespace EdlDRO.Compras
             }
         }
         #endregion
+
+        #region Fields Similar
+        private int _dosageid;
+        private int _munitid;
+        private string _power;
+        private bool _priceunq;
+        #endregion
+
+        #region Properties Similar
+        public int DosageID
+        {
+            get { return _dosageid; }
+            set
+            {
+                _dosageid = value; RaisePropertyChanged("DosageID");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public int MUnitID
+        {
+            get { return _munitid; }
+            set
+            {
+                _munitid = value; RaisePropertyChanged("MUnitID");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public string Power
+        {
+            get { return _power; }
+            set
+            {
+                _power = value; RaisePropertyChanged("Power");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public bool PriceUnq
+        {
+            get { return _priceunq; }
+            set
+            {
+                _priceunq = value; RaisePropertyChanged("PriceUnq");
+                RaisePropertyChanged("Similar");
+            }
+        }
+
+        //este campo tiene el mismo valor en todos los productos
+        //hospitalarios o institucionales que contienen la misma
+        //droga, forma farmaceutica, potencia y medida
+        //sus costos y precios deben ser iguales salvo que la 
+        //excepcion priceunq indique lo contrario
+        public string Similar
+        {
+            get
+            {
+                if (HTypeID == 1 || PriceUnq)
+                    return ProductID.ToString();
+                else
+                    return DrugID.ToString() + "*" +
+                        DosageID.ToString() + "*" +
+                        MUnitID.ToString() + "*" +
+                        Power;
+            }
+        }
+        #endregion
     }
     #endregion
 
@@ -279,6 +344,23 @@ namespace EdlDRO.Compras
         public override void ResetList()
         {
             if (Products != null) Products.Clear();
+        }
+        #endregion
+
+        #region SetSimilar
+        public void SetSimilar(int ProductID, string Similar)
+        {
+            foreach (dgPricesListProduct item in Products.Where(x => x.ProductID == ProductID))
+            {
+                foreach (dgPricesListProduct itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
+                {
+                    itep.PAdjCost = item.PAdjCost;
+                    itep.Disc1 = item.Disc1;
+                    itep.Disc2 = item.Disc2;
+                    itep.Disc3 = item.Disc3;
+                    itep.Disc4 = item.Disc4;
+                }
+            }
         }
         #endregion
     }

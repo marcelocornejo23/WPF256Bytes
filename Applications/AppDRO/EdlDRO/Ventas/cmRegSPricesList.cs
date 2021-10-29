@@ -135,6 +135,11 @@ namespace EdlDRO.Ventas
         public string DrugName { get; set; }
         public string PTypeName { get; set; }
         public int HTypeID { get; set; }
+        public int DrugID { get; set; }
+        public int DosageID { get; set; }
+        public int MUnitID { get; set; }
+        public string Power { get; set; }
+        public bool PriceUnq { get; set; }
         public int Units { get; set; }
         public decimal PAdjCost { get; set; }
         public decimal PAdjPrec { get; set; }
@@ -169,7 +174,15 @@ namespace EdlDRO.Ventas
         private string _laboratoryname;
         private string _drugname;
         private string _ptypename;
+        #endregion
+
+        #region Fields Similar
         private int _htypeid;
+        private int _drugid;
+        private int _dosageid;
+        private int _munitid;
+        private string _power;
+        private bool _priceunq;
         private int _units;
         #endregion
 
@@ -258,6 +271,7 @@ namespace EdlDRO.Ventas
             {
                 _productid = value; RaisePropertyChanged("ProductID");
                 RaisePropertyChanged("UniqueID");
+                RaisePropertyChanged("Similar");
             }
         }
         public string ProductName
@@ -303,6 +317,9 @@ namespace EdlDRO.Ventas
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
         }
+        #endregion
+
+        #region Properties Similar
         public int HTypeID
         {
             get { return _htypeid; }
@@ -311,12 +328,72 @@ namespace EdlDRO.Ventas
                 _htypeid = value;
                 RaisePropertyChanged("HTypeID");
                 RaisePropertyChanged("SaleType");
+                RaisePropertyChanged("Similar");
             }
         }
-        public int Units
+        public int DrugID
         {
-            get { return _units; }
-            set { _units = value; RaisePropertyChanged("Units"); }
+            get { return _drugid; }
+            set
+            {
+                _drugid = value; RaisePropertyChanged("DrugID");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public int DosageID
+        {
+            get { return _dosageid; }
+            set
+            {
+                _dosageid = value; RaisePropertyChanged("DosageID");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public int MUnitID
+        {
+            get { return _munitid; }
+            set
+            {
+                _munitid = value; RaisePropertyChanged("MUnitID");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public string Power
+        {
+            get { return _power; }
+            set
+            {
+                _power = value; RaisePropertyChanged("Power");
+                RaisePropertyChanged("Similar");
+            }
+        }
+        public bool PriceUnq
+        {
+            get { return _priceunq; }
+            set
+            {
+                _priceunq = value; RaisePropertyChanged("PriceUnq");
+                RaisePropertyChanged("Similar");
+            }
+        }
+
+        //este campo tiene el mismo valor en todos los productos
+        //hospitalarios o institucionales que contienen la misma
+        //droga, forma farmaceutica, potencia y medida
+        //sus costos y precios deben ser iguales salvo que la 
+        //excepcion priceunq indique lo contrario
+        public string Similar
+        {
+            get
+            {
+                if (HTypeID == 1 || PriceUnq)
+                    return ProductID.ToString();
+                else
+                    return DrugID.ToString() + "*" +
+                        DosageID.ToString() + "*" +
+                        MUnitID.ToString() + "*" +
+                        Power;
+            }
         }
         public string SaleType
         {
@@ -337,6 +414,11 @@ namespace EdlDRO.Ventas
                 }
                 return RetVal;
             }
+        }
+        public int Units
+        {
+            get { return _units; }
+            set { _units = value; RaisePropertyChanged("Units"); }
         }
         #endregion
 
@@ -835,7 +917,12 @@ namespace EdlDRO.Ventas
                         DrugName = y.First().DrugName,
                         PTypeName = y.First().PTypeName,
                         HTypeID = y.First().HTypeID,
-                        Units=y.First().Units,
+                        DrugID = y.First().DrugID,
+                        DosageID = y.First().DosageID,
+                        MUnitID = y.First().MUnitID,
+                        Power = y.First().Power,
+                        PriceUnq=y.First().PriceUnq,
+                        Units = y.First().Units,
                         ValidList = ValidBList
                     }
                     ).OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ToList());
@@ -978,6 +1065,68 @@ namespace EdlDRO.Ventas
                     {
                         ited.Disc1 = item.L5Disc1;
                         ited.Disc2 = item.L5Disc2;
+                    }
+                }
+            }
+        }
+        #endregion
+
+        #region SetSimilar
+        public void SetSimilar(int ProductID, string Similar)
+        {
+            foreach (dgProductPricesList item in Products.Where(x => x.ProductID == ProductID))
+            {
+                foreach (dgProductPricesList itep in Products.Where(x => x.ProductID != ProductID & x.Similar == Similar))
+                {
+                    if (itep.L1UPrice > 0)
+                    {
+                        itep.L1PAdjPrec = item.L1PAdjPrec;
+                        itep.L1Disc1 = item.L1Disc1;
+                        itep.L1Disc2 = item.L1Disc2;
+                        itep.L1Price = itep.L1UPrice - Math.Round(itep.L1UPrice * itep.L1Disc1 / 100, itep.Decimals) -
+                            Math.Round((itep.L1UPrice - Math.Round(itep.L1UPrice * itep.L1Disc1 / 100, 2)) * itep.L1Disc2 / 100, itep.Decimals);
+                        itep.L1PriceUni = Math.Round(itep.L1Price / itep.Units, itep.Decimals);
+                        itep.L1UtiPrice = itep.L1Cost > 0 ? 100 + (itep.L1Price * 100 / itep.L1Cost) : 0;
+                    }
+                    if (itep.L2UPrice > 0)
+                    {
+                        itep.L2PAdjPrec = item.L2PAdjPrec;
+                        itep.L2Disc1 = item.L2Disc1;
+                        itep.L2Disc2 = item.L2Disc2;
+                        itep.L2Price = itep.L2UPrice - Math.Round(itep.L2UPrice * itep.L2Disc1 / 100, itep.Decimals) -
+                            Math.Round((itep.L2UPrice - Math.Round(itep.L2UPrice * itep.L2Disc1 / 100, 2)) * itep.L2Disc2 / 100, itep.Decimals);
+                        itep.L2PriceUni = Math.Round(itep.L2Price / itep.Units, itep.Decimals);
+                        itep.L2UtiPrice = itep.L2Cost > 0 ? 100 + (itep.L2Price * 100 / itep.L2Cost) : 0;
+                    }
+                    if (itep.L3UPrice > 0)
+                    {
+                        itep.L3PAdjPrec = item.L3PAdjPrec;
+                        itep.L3Disc1 = item.L3Disc1;
+                        itep.L3Disc2 = item.L3Disc2;
+                        itep.L3Price = itep.L3UPrice - Math.Round(itep.L3UPrice * itep.L3Disc1 / 100, itep.Decimals) -
+                            Math.Round((itep.L3UPrice - Math.Round(itep.L3UPrice * itep.L3Disc1 / 100, 2)) * itep.L3Disc2 / 100, itep.Decimals);
+                        itep.L3PriceUni = Math.Round(itep.L3Price / itep.Units, itep.Decimals);
+                        itep.L3UtiPrice = itep.L3Cost > 0 ? 100 + (itep.L3Price * 100 / itep.L3Cost) : 0;
+                    }
+                    if (itep.L4UPrice > 0)
+                    {
+                        itep.L4PAdjPrec = item.L4PAdjPrec;
+                        itep.L4Disc1 = item.L4Disc1;
+                        itep.L4Disc2 = item.L4Disc2;
+                        itep.L4Price = itep.L4UPrice - Math.Round(itep.L4UPrice * itep.L4Disc1 / 100, itep.Decimals) -
+                            Math.Round((itep.L4UPrice - Math.Round(itep.L4UPrice * itep.L4Disc1 / 100, 2)) * itep.L4Disc2 / 100, itep.Decimals);
+                        itep.L4PriceUni = Math.Round(itep.L4Price / itep.Units, itep.Decimals);
+                        itep.L4UtiPrice = itep.L4Cost > 0 ? 100 + (itep.L4Price * 100 / itep.L4Cost) : 0;
+                    }
+                    if (itep.L5UPrice > 0)
+                    {
+                        itep.L5PAdjPrec = item.L5PAdjPrec;
+                        itep.L5Disc1 = item.L5Disc1;
+                        itep.L5Disc2 = item.L5Disc2;
+                        itep.L5Price = itep.L5UPrice - Math.Round(itep.L5UPrice * itep.L5Disc1 / 100, itep.Decimals) -
+                            Math.Round((itep.L5UPrice - Math.Round(itep.L5UPrice * itep.L5Disc1 / 100, 2)) * itep.L5Disc2 / 100, itep.Decimals);
+                        itep.L5PriceUni = Math.Round(itep.L5Price / itep.Units, itep.Decimals);
+                        itep.L5UtiPrice = itep.L5Cost > 0 ? 100 + (itep.L5Price * 100 / itep.L5Cost) : 0;
                     }
                 }
             }

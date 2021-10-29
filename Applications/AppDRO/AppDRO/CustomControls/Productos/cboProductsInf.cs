@@ -172,6 +172,7 @@ namespace AppDRO
                     ValDec2 = oEntity.Disc2,
                     ValDec3 = oEntity.UnitPCost,
                     ValDec4 = oEntity.AverageCost,
+                    ValLog5 = oEntity.PriceUnq,
                     Flag = oEntity.Flag.ToString()
                 }) ;
             }
@@ -459,6 +460,7 @@ namespace AppDRO
                     ValDec1 = oEntity.Disc1,
                     ValDec2 = oEntity.Disc2,
                     ValDec3 = oEntity.UnitPCost,
+                    ValLog5 = oEntity.PriceUnq,
                     Flag = oEntity.Flag.ToString()
                 });
             }
@@ -502,6 +504,7 @@ namespace AppDRO
             obj.DosageUnit = oEntity.ValStre;
             obj.MUnitID = oEntity.ValInt9;
             obj.MUnitName = oEntity.ValStrf;
+            obj.PriceUnq = oEntity.ValLog5;
             obj.CTypeID = oEntity.ValInta;
             obj.CTypeName = oEntity.ValStrg;
             obj.STypeID = oEntity.ValIntb;

@@ -89,6 +89,7 @@ namespace EdlDRO
         public int QtySRes { get; set; }
         public int QtySSeg { get; set; }
         public int QtyDisp { get; set; }
+        public bool PriceUnq { get; set; }
 
         #region Precio
         public decimal AverageCost;
@@ -203,6 +204,7 @@ namespace EdlDRO
         private string _power;
         private int _munitid;
         private string _munitname;
+        private bool? _priceunq;
         private int _tclassid;
         private int _ctempid;
         private string _ctempname;
@@ -513,6 +515,11 @@ namespace EdlDRO
         {
             get { return _munitname; }
             set { _munitname = value; RaisePropertyChanged("MUnitName"); }
+        }
+        public bool? PriceUnq
+        {
+            get { return _priceunq; }
+            set { _priceunq = value; RaisePropertyChanged("PriceUnq"); }
         }
         public int IvaTasaID
         {
@@ -2413,6 +2420,7 @@ namespace EdlDRO
         private string _power;
         private int _munitid;
         private string _munitname;
+        private bool _priceunq;
         private int _pdrugid;
         private string _ctypename;
         private string _stypename;
@@ -2503,6 +2511,13 @@ namespace EdlDRO
                 //RaisePropertyChanged("ProdUnit");
             }
         }
+        public bool PriceUnq
+        {
+            get { return _priceunq; }
+            set { _priceunq = value; RaisePropertyChanged("PriceUnq");
+                RaisePropertyChanged("Similar");
+            }
+        }
         public string PowerName
         {
             get
@@ -2571,6 +2586,25 @@ namespace EdlDRO
             set { _rownum = value; RaisePropertyChanged("RowNum"); }
         }
         #endregion
+
+        //este campo tiene el mismo valor en todos los productos
+        //hospitalarios o institucionales que contienen la misma
+        //droga, forma farmaceutica, potencia y medida
+        //sus costos y precios deben ser iguales salvo que la 
+        //excepcion priceunq indique lo contrario
+        public string Similar
+        {
+            get
+            {
+                if (HTypeID == 1 || PriceUnq)
+                    return ProductID.ToString();
+                else
+                    return DrugID.ToString() + "*" +
+                        DosageID.ToString() + "*" +
+                        MUnitID.ToString() + "*" +
+                        Power;
+            }
+        }
 
         #region Precio
         public bool IsTotalPrice;

@@ -35,7 +35,7 @@ As
 		a.UTypeID,UTypeName=isnull(j.Name,''),
 		UTypeUnit=isnull(j.unitname,''),
 		a.UPrice,a.LastCost,a.AverageCost,a.ReplCost,
-		a.AllowChg,a.QuoteReq,a.InfNote
+		a.AllowChg,a.QuoteReq,a.InfNote,a.PriceUnq
 		From [pro].[Products] a
 		Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
 		Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID

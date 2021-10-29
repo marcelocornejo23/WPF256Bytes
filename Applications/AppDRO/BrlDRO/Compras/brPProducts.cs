@@ -202,6 +202,7 @@ namespace BrlDRO.Compras
                 oEntity.TempLack = Bdl256.fnHelper.ConvertToBool(dr["TempLack"]);
                 oEntity.Fragile = Bdl256.fnHelper.ConvertToBool(dr["Fragile"]);
                 oEntity.PDrugID = Bdl256.fnHelper.ConvertToInt32(dr["PDrugID"]);
+                oEntity.PriceUnq = Bdl256.fnHelper.ConvertToBool(dr["PriceUnq"]);
 
                 oEntity.QtySRes = Bdl256.fnHelper.ConvertToInt32(dr["QtySRes"]);
                 oEntity.QtySSeg = Bdl256.fnHelper.ConvertToInt32(dr["QtySSeg"]);

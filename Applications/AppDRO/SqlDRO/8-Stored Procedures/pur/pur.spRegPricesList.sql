@@ -13,7 +13,8 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.ProductID,a.Active,a.Units,a.HTypeID,
+		Select a.ProductID,a.Active,a.Units,
+			a.HTypeID,a.DrugID,a.DosageID,a.Power,a.MUnitID,a.PriceUnq,
 			ProductName=isnull(a.Name,''),Detail=isnull(a.detail,''),
 			a.Discontinued,a.TempLack,a.StockMin,a.StockCri,
 			a.AllowChg,a.QuoteReq,a.PAdjCost,a.ReplCost,

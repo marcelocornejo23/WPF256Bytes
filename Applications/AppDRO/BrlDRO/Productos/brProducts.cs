@@ -150,6 +150,7 @@ namespace BrlDRO
                     oEntity.Power = dr["Power"].ToString().Trim();
                     oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
                     oEntity.MUnitName = dr["MUnitName"].ToString().Trim();
+                    oEntity.PriceUnq = Bdl256.fnHelper.ConvertToBool(dr["PriceUnq"]);
                     oEntity.UnitPack = Bdl256.fnHelper.ConvertToInt32(dr["UnitPack"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);

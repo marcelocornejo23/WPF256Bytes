@@ -30,6 +30,11 @@ namespace BrlDRO.Ventas
                     oItem.DrugName = dr["DrugName"].ToString().Trim();
                     oItem.PTypeName = dr["PTypeName"].ToString().Trim();
                     oItem.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oItem.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oItem.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
+                    oItem.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
+                    oItem.Power = dr["Power"].ToString().Trim();
+                    oItem.PriceUnq = Bdl256.fnHelper.ConvertToBool(dr["PriceUnq"]);
                     oItem.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oItem.PAdjCost = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjCost"]);
                     oItem.PAdjPrec = Bdl256.fnHelper.ConvertToDecimal(dr["PAdjPrec"]);

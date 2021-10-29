@@ -17,7 +17,8 @@ Begin
 	Begin Try
 		Select a.PListID,PListName=a.Name,a.DaysDue,a.BasListID,a.PerAdj,
 			ProductID=c.EntityID,ProductName=e.Name,Detail=e.Detail,
-			e.HTypeID,e.UPrice,e.UPriceDate,e.Units,e.PAdjCost,e.PAdjPrec,
+			e.HTypeID,e.DrugID,e.DosageID,e.Power,e.MUnitID,e.PriceUnq,
+			e.UPrice,e.UPriceDate,e.Units,e.PAdjCost,e.PAdjPrec,
 			LaboratoryName=isnull(f.Name,''),DrugName=isnull(g.Name,''),
 			PTypeName=isnull(h.Name,''),
 			Disc1=isnull(d.Disc1,0),Disc2=isnull(d.Disc2,0),

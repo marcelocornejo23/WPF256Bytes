@@ -617,6 +617,7 @@ namespace AppDRO
                     }
                 }
                 #endregion
+                objReg.SetSimilar(objCurr.ProductID, objCurr.Similar);
                 Edl256.InpcHelper.CopyObject(objCurr, objPrev);
             }
         }
