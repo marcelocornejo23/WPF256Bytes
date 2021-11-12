@@ -78,7 +78,8 @@ Begin
 				Where y.ProductID=z.ProductID and y.HTypeID>1 
 					and (y.UPrice<>z.UPrice or y.PAdjPrec<>z.PAdjPrec)
 			Update [sal].[PricesListProducts]
-				Set Disc1=z.Disc1,Disc2=z.Disc2
+				Set Disc1=z.Disc1,Disc2=z.Disc2,
+					UpdUser=@UserLog,UpdDate=getdate()
 				From [sal].[PricesListProducts] y,
 				(Select PListID=x.PListID,ProductID=x.ProductID,
 					Disc1=x.Disc1,Disc2=x.Disc2
@@ -88,8 +89,8 @@ Begin
 				Where y.PListID=z.PListID and y.ProductID=z.ProductID
 					and (y.Disc1<>z.Disc1 or y.Disc2<>z.Disc2)
 			Insert [sal].[PricesListProducts]
-				(PListID,ProductID,Disc1,Disc2)
-				Select z.PListID,z.ProductID,z.Disc1,z.Disc2
+				(PListID,ProductID,Disc1,Disc2,UpdUser)
+				Select z.PListID,z.ProductID,z.Disc1,z.Disc2,@UserLog
 					From OpenXml (@iDoc,@XmlPathProducts,2) 
 					With (PListID int,ProductID int,
 						Disc1 decimal(19,7),Disc2 decimal(9,2)) z

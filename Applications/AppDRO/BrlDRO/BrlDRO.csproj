@@ -154,6 +154,7 @@
     <Compile Include="Trazabilidad\brRepTransacInf.cs" />
     <Compile Include="Vendedores\brBusinessAgents.cs" />
     <Compile Include="Vendedores\brBusinessAgentTypes.cs" />
+    <Compile Include="Ventas\brRegSPricesCust.cs" />
     <Compile Include="Ventas\brRegSPricesList.cs" />
     <Compile Include="Ventas\brSDevRejected.cs" />
     <Compile Include="Ventas\brSDevolutions.cs" />

@@ -153,6 +153,7 @@
     <Compile Include="Vendedores\cmBusinessAgentTypes.cs" />
     <Compile Include="Ventas\cmDevOrderTypes.cs" />
     <Compile Include="Ventas\cmDocSal.cs" />
+    <Compile Include="Ventas\cmRegSPriceCust.cs" />
     <Compile Include="Ventas\cmRegSPricesList.cs" />
     <Compile Include="Ventas\cmSPriceListTypes.cs" />
     <Compile Include="Ventas\cmRegSDevolution.cs" />
