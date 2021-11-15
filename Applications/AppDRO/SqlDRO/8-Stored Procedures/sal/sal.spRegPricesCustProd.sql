@@ -1,4 +1,76 @@
-﻿Create Or Alter Procedure [sal].[uspGetPricesCustProd]
+﻿--Select * From sal.PricesCustProducts
+--GO
+
+Create Or Alter Procedure [sal].[uspGetProductsPre]
+(
+	@CustomerID int,@SearchText varchar(100),
+	@UserLog varchar(20)
+)
+As
+--exec [sal].[uspGetProductsPre] 101,'41088','mc'
+--exec [sal].[uspGetProductsPre] 101,'L','mc'
+Begin
+	Begin Try
+		If IsNumeric(@SearchText)=0
+			Select a.ProductID,ProductName=a.Name,a.Detail,a.UnitName,
+				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+				a.DrugID,DrugName=isnull(c.name,''),a.Active,
+				PTypeName=isnull(d.name,''),a.Units,a.Power,
+				a.DosageID,a.MUnitID,a.HTypeID,a.PriceUnq,
+				UnitPrice=a.UPrice,UnitPCost=a.ReplCost,
+				CustomerID=@CustomerID,CustomerName=isnull(e.name,''),
+				InvTypeID=isnull(e.InvTypeID,0),InvTypeName=isnull(f.name,''),
+				Disc1=isnull(y.Disc1,isnull(z.Disc1,0)),
+				Disc2=isnull(y.Disc2,isnull(z.Disc2,0)),
+				PTope=isnull(y.PTope,isnull(z.PTope,0))
+				From [pro].[Products] a
+				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+				Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+				Left Outer Join [sal].[vCustomersBase] e On e.CustomerID=@CustomerID
+				Left Outer Join [sal].[InvTypes] f On e.InvTypeID=f.InvTypeID
+				Left Outer Join [sal].[PricesCustProducts] y On a.ProductID=y.ProductID
+					and y.CustomerID=e.CustomerID and y.InvTypeID=e.InvTypeID
+				Left Outer Join [sal].[PricesListProducts] z On a.ProductID=z.ProductID
+					and e.PListID=z.PListID
+				Where (@SearchText='' 
+					OR Substring(a.Name,1,len(@SearchText))=@SearchText)
+					and a.Enabled=1
+		Else
+			Select a.ProductID,ProductName=a.Name,a.Detail,a.UnitName,
+				a.LaboratoryID,LaboratoryName=isnull(b.name,''),
+				a.DrugID,DrugName=isnull(c.name,''),a.Active,
+				PTypeName=isnull(d.name,''),a.Units,a.Power,
+				a.DosageID,a.MUnitID,a.HTypeID,a.PriceUnq,
+				UnitPrice=a.UPrice,UnitPCost=a.ReplCost,
+				CustomerID=@CustomerID,CustomerName=isnull(e.name,''),
+				InvTypeID=isnull(e.InvTypeID,0),InvTypeName=isnull(f.name,''),
+				Disc1=isnull(y.Disc1,isnull(z.Disc1,0)),
+				Disc2=isnull(y.Disc2,isnull(z.Disc2,0)),
+				PTope=isnull(y.PTope,isnull(z.PTope,0))
+				From [pro].[Products] a
+				Left Outer Join [alf].[Laboratories] b On a.LaboratoryID=b.LaboratoryID
+				Left Outer Join [alf].[Drugs] c On a.DrugID=c.DrugID
+				Left Outer Join [pro].[ProductTypes] d On a.PTypeID=d.PTypeID
+				Left Outer Join [sal].[vCustomersBase] e On e.CustomerID=@CustomerID
+				Left Outer Join [sal].[InvTypes] f On e.InvTypeID=f.InvTypeID
+				Left Outer Join [sal].[PricesCustProducts] y On a.ProductID=y.ProductID
+					and y.CustomerID=e.CustomerID and y.InvTypeID=e.InvTypeID
+				Left Outer Join [sal].[PricesListProducts] z On a.ProductID=z.ProductID
+					and e.PListID=z.PListID
+				Where Convert(int,@SearchText)=a.ProductID
+					and a.Enabled=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+
+Create Or Alter Procedure [sal].[uspGetPricesCustProd]
 (
 	@InvTypeID int,@CustomerID int,@ProductID int,
 	@LaboratoryID int,@DrugID int,
@@ -17,10 +89,10 @@ Begin
 			a.CustomerID,CustomerName=isnull(c.Name,''),
 			a.ProductID,ProductName=d.Name,Detail=d.Detail,
 			d.HTypeID,d.DrugID,d.DosageID,d.Power,d.MUnitID,d.PriceUnq,
-			d.UPrice,d.UPriceDate,d.Units,d.PAdjCost,d.PAdjPrec,
+			UnitPrice=d.UPrice,d.UPriceDate,d.Units,UnitPCost=d.ReplCost,
 			LaboratoryName=isnull(e.Name,''),DrugName=isnull(f.Name,''),
-			PTypeName=isnull(g.Name,''),
-			PurListID=0,Cost=d.ReplCost
+			PTypeName=isnull(g.Name,''),PurListID=0,
+			a.Disc1,a.Disc2,a.PTope
 		From [sal].[PricesCustProducts] a
 		Left Outer Join [sal].[InvTypes] b On a.InvTypeID=b.InvTypeID
 		Left Outer Join [sal].[Customers] c On a.CustomerID=c.CustomerID
@@ -46,6 +118,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 Create Or Alter Procedure [sal].[uspUpdPricesCustProd]
 (

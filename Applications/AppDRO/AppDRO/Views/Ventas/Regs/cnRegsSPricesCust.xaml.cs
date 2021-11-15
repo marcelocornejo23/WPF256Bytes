@@ -18,11 +18,6 @@ namespace AppDRO
 {
     public partial class cnRegsSPricesCust : Wpf256.cnRegs
     {
-        private int ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
-        private double ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
-        private bool ChgResolution = false;
-        private double dtgParentWidth = 0;
-        private double pgbWidth = 0;
         EdlDRO.Ventas.cmRegPricesCust objReg;
         EdlDRO.Ventas.dgProductPricesCust objPrev = new EdlDRO.Ventas.dgProductPricesCust();
         EdlDRO.Ventas.dgProductPricesCust objCurr = new EdlDRO.Ventas.dgProductPricesCust();
@@ -43,8 +38,6 @@ namespace AppDRO
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
             dtgParent._Action = Wpf256.Forms.Action.Insert;
-            dtgParentWidth = dtgParent.Width;
-            pgbWidth = pgbGetWidth();
             Init();
         }
         #endregion
@@ -54,8 +47,6 @@ namespace AppDRO
         {
             try
             {
-                ScreenIndex = Wpf256.bcApplication.ScreenResolutionIndex;
-                ScreenWidth = Wpf256.bcApplication.ScreenResolutions[Wpf256.bcApplication.ScreenResolutionIndex].WinWidth;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -86,8 +77,9 @@ namespace AppDRO
             BrlDRO.Ventas.brRegPricesCust oBrl = new BrlDRO.Ventas.brRegPricesCust();
             try
             {
+                dtgParent.CanUserAddRows = objReg.CustomerID == 0 ? false : true;
                 oBrl.GetProducts(objReg, Wpf256.bcApplication._UserLog);
-                if (objReg.Products.Count == 0)
+                if (objReg.Products.Count == 0 & objReg.CustomerID==0)
                     Wpf256.CustomControls.TaskDialog.Show("NO SE OBTUVIERON PRODUCTOS");
                 else
                 {
@@ -99,7 +91,6 @@ namespace AppDRO
                     GroupID.IsEnabled = false;
                     btnSearch.IsEnabled = false;
                     dtgParent.IsEnabled = true;
-                    dtgParent.SelectedIndex = 0;
                     DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgParent, 0, 0);
                     if (FirstCell != null) FirstCell.Focus();
                     Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
@@ -148,7 +139,10 @@ namespace AppDRO
             DataGridCell cell = Wpf256.DataGridHelper.GetSelectedCell(dtgParent);
             if (cell != null)
             {
-
+                objCurr.PriceFin = objCurr.UnitPrice - Math.Round(objCurr.UnitPrice * objCurr.Disc1 / 100, objCurr.Decimals) -
+                    Math.Round((objCurr.UnitPrice - Math.Round(objCurr.UnitPrice * objCurr.Disc1 / 100, 2)) * objCurr.Disc2 / 100, objCurr.Decimals);
+                objCurr.PriceUni = Math.Round(objCurr.PriceFin / objCurr.Units, objCurr.Decimals);
+                objCurr.UtiPriceFin = objCurr.UnitPCost > 0 ? 100 + (objCurr.PriceFin * 100 / objCurr.UnitPCost) : 0;
                 objReg.SetSimilar(objCurr.ProductID, objCurr.Similar);
                 Edl256.InpcHelper.CopyObject(objCurr, objPrev);
             }
@@ -162,20 +156,6 @@ namespace AppDRO
         }
         #endregion
 
-        #region dtgParent_SelectionChanged
-        private void dtgParent_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (dtgParent.SelectedIndex > -1)
-            {
-                EdlDRO.Ventas.dgProductPricesCust obj = (EdlDRO.Ventas.dgProductPricesCust)dtgParent.Items[dtgParent.SelectedIndex];
-                dtgParent.Columns[07].IsReadOnly = obj.HTypeID < 2 ? true : false;
-                dtgParent.Columns[15].IsReadOnly = obj.HTypeID < 2 ? true : false;
-                dtgParent.Columns[23].IsReadOnly = obj.HTypeID < 2 ? true : false;
-                dtgParent.Columns[31].IsReadOnly = obj.HTypeID < 2 ? true : false;
-                dtgParent.Columns[39].IsReadOnly = obj.HTypeID < 2 ? true : false;
-            }
-        }
-        #endregion
         public override void Debug()
         {
         }

@@ -295,5 +295,49 @@ namespace BrlDRO.Ventas
             }
         }
         #endregion
+
+        #region GetProductsPre
+        public List<EdlDRO.Ventas.dgProductPricesCust> GetProductsPre(int CustomerID, string SearchText, string UserLog)
+        {
+            List<EdlDRO.Ventas.dgProductPricesCust> oEntities = new List<EdlDRO.Ventas.dgProductPricesCust>();
+            try
+            {
+                DalDRO.Ventas.daProducts oDal = new DalDRO.Ventas.daProducts();
+                DataTable dt = oDal.GetProductsPre(CustomerID, SearchText, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.Ventas.dgProductPricesCust oEntity = new EdlDRO.Ventas.dgProductPricesCust();
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.ProductName = dr["ProductName"].ToString().Trim();
+                    oEntity.Detail = dr["Detail"].ToString().Trim();
+                    oEntity.LaboratoryID = Bdl256.fnHelper.ConvertToInt32(dr["LaboratoryID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
+                    oEntity.DrugID = Bdl256.fnHelper.ConvertToInt32(dr["DrugID"]);
+                    oEntity.DrugName = dr["DrugName"].ToString().Trim();
+                    oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
+                    oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
+                    oEntity.Power = dr["Power"].ToString().Trim();
+                    oEntity.DosageID = Bdl256.fnHelper.ConvertToInt32(dr["DosageID"]);
+                    oEntity.HTypeID = Bdl256.fnHelper.ConvertToInt32(dr["HTypeID"]);
+                    oEntity.MUnitID = Bdl256.fnHelper.ConvertToInt32(dr["MUnitID"]);
+                    oEntity.PriceUnq = Bdl256.fnHelper.ConvertToBool(dr["PriceUnq"]);
+                    oEntity.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
+                    oEntity.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
+                    oEntity.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
+                    oEntity.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
+                    oEntity.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
+                    oEntity.CustomerName = dr["CustomerName"].ToString().Trim();
+                    oEntity.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
+                    oEntity.InvTypeName = dr["InvTypeName"].ToString().Trim();
+                    oEntities.Add(oEntity);
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return oEntities;
+        }
+        #endregion
     }
 }

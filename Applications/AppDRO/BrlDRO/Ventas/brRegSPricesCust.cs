@@ -25,7 +25,7 @@ namespace BrlDRO.Ventas
                     oItem.InvTypeID = Bdl256.fnHelper.ConvertToInt32(dr["InvTypeID"]);
                     oItem.InvTypeName = dr["InvTypeName"].ToString().Trim();
                     oItem.CustomerID = Bdl256.fnHelper.ConvertToInt32(dr["CustomerID"]);
-                    oItem.CustomerName = dr["InvTypeName"].ToString().Trim();
+                    oItem.CustomerName = dr["CustomerName"].ToString().Trim();
                     oItem.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oItem.ProductName = dr["ProductName"].ToString().Trim();
                     oItem.Detail = dr["Detail"].ToString().Trim();
@@ -40,12 +40,17 @@ namespace BrlDRO.Ventas
                     oItem.PriceUnq = Bdl256.fnHelper.ConvertToBool(dr["PriceUnq"]);
                     oItem.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     if (oItem.Units < 1) oItem.Units = 1;
-                    oItem.Cost = Bdl256.fnHelper.ConvertToDecimal(dr["Cost"]);
-                    oItem.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
+                    oItem.UnitPCost = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPCost"]);
+                    oItem.UnitPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UnitPrice"]);
                     oItem.UPriceDate = Bdl256.fnHelper.ConvertToDateTime(dr["UPriceDate"]);
                     oItem.Disc1 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc1"]);
                     oItem.Disc2 = Bdl256.fnHelper.ConvertToDecimal(dr["Disc2"]);
                     oItem.PTope = Bdl256.fnHelper.ConvertToDecimal(dr["PTope"]);
+                    oItem.PriceFin = oItem.UnitPrice - Math.Round(oItem.UnitPrice * oItem.Disc1 / 100, oItem.Decimals) -
+                        Math.Round((oItem.UnitPrice - Math.Round(oItem.UnitPrice * oItem.Disc1 / 100, 2)) * oItem.Disc2 / 100, oItem.Decimals);
+                    oItem.PriceUni = Math.Round(oItem.PriceFin / oItem.Units, oItem.Decimals);
+                    oItem.UtiPriceFin = oItem.UnitPCost > 0 ? 100 + (oItem.Price * 100 / oItem.UnitPCost) : 0;
+                    objReg.Products.Add(oItem);
                 }
             }
             catch (Exception ex)
