@@ -71,7 +71,8 @@ namespace BrlDRO.Ventas
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 string XmlPath = oEntity.GetType().Name;
                 string XmlPathProducts = XmlPath + "/Products/dgProductPricesCust";
-                RetVal = oDal.UpdProducts(XmlPath, XmlEntity, XmlPathProducts, UserLog);
+                string XmlPathProdDels = XmlPath + "/ProdDels/dgProductPricesCust";
+                RetVal = oDal.UpdProducts(XmlPath, XmlEntity, XmlPathProducts, XmlPathProdDels, UserLog);
             }
             catch (Exception ex)
             {

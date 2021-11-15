@@ -176,6 +176,7 @@ namespace EdlDRO.Ventas
     public class cmRegPricesCust : rgPricesCust
     {
         public Edl256.FullObservableCollection<dgProductPricesCust> Products = new Edl256.FullObservableCollection<dgProductPricesCust>();
+        public Edl256.FullObservableCollection<dgProductPricesCust> ProdDels = new Edl256.FullObservableCollection<dgProductPricesCust>();
 
         #region SetSimilar
         public void SetSimilar(int ProductID, string Similar)
@@ -199,12 +200,14 @@ namespace EdlDRO.Ventas
         public override void ResetList()
         {
             if (Products != null) Products.Clear();
+            if (ProdDels != null) ProdDels.Clear();
         }
         #endregion
 
         #region DeleteItemList
         public override void DeleteItemList(Edl256.dgRow oRow, int currIndex)
         {
+            ProdDels.Add(Products[currIndex]);
             Products.RemoveAt(currIndex);
         }
         #endregion

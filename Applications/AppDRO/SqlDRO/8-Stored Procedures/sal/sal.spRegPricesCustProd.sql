@@ -124,6 +124,7 @@ Create Or Alter Procedure [sal].[uspUpdPricesCustProd]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
 		@XmlPathProducts varchar(100),
+		@XmlPathProdDels varchar(100),
 		@UserLog varchar(20)
 )
 As
@@ -136,6 +137,13 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete a From [sal].[PricesCustProducts] a
+				Left Outer Join OpenXml (@iDoc,@XmlPathProdDels,2) 
+					With (InvTypeID int,CustomerID int,ProductID int) x
+					On a.InvTypeID=x.InvTypeID 
+						and a.CustomerID=x.CustomerID
+						and a.ProductID=x.ProductID
+					Where x.CustomerID is not null
 			Update [sal].[PricesCustProducts]
 				Set Disc1=z.Disc1,Disc2=z.Disc2,
 					UpdUser=@UserLog,UpdDate=getdate()

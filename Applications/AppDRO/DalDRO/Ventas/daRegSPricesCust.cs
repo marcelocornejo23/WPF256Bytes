@@ -58,7 +58,7 @@ namespace DalDRO.Ventas
 
         #region UpdProducts
         public int UpdProducts(string XmlPath, string XmlEntity,
-            string XmlPathProducts, string UserLog)
+            string XmlPathProducts, string XmlPathProdDels, string UserLog)
         {
             int Flag = -1;
             try
@@ -70,6 +70,7 @@ namespace DalDRO.Ventas
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
                 oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
                 oCmd.Parameters.Add("@XmlPathProducts", SqlDbType.VarChar).Value = XmlPathProducts;
+                oCmd.Parameters.Add("@XmlPathProdDels", SqlDbType.VarChar).Value = XmlPathProdDels;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
