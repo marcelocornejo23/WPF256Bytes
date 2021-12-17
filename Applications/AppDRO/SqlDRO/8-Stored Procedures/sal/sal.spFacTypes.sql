@@ -57,7 +57,7 @@ Begin
 			DocTypeID,NoteDoc,InvCopies,InvCopDif,
 			SPersonID,PerSale,PerPaid,
 			StockID,CustInvID,CustPayID,TemplateID,
-			DecPrice,UniPrice,FixPrice,PurTypeID,
+			DecPrice,PriceUnit,FixPrice,PurTypeID,
 			Discount3,Discount4,PListID,
 			RemCopies,RemCopDif,FinPrice' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
@@ -98,17 +98,17 @@ Begin
 					FacComRO,FacAccRO,FacDocRO,FacSalRO,
 					FacComID,FacAccID,FacDocID,FacSalID,
 					StockID,CustInvID,CustPayID,TemplateID,
-					DecPrice,UniPrice,FixPrice,PurTypeID)
+					DecPrice,PriceUnit,FixPrice,PurTypeID)
 				Select Name,Active,InvTypeID,@UserLog,
 					FacComRO,FacAccRO,FacDocRO,FacSalRO,
 					@FacComID,@FacAccID,@FacDocID,@FacSalID,
 					StockID,CustInvID,CustPayID,TemplateID,
-					DecPrice,UniPrice,FixPrice,PurTypeID
+					DecPrice,PriceUnit,FixPrice,PurTypeID
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,InvTypeID tinyint,
 						FacComRO bit,FacAccRO bit,FacDocRO bit,FacSalRO bit,
 						StockID int,CustInvID int,CustPayID int,TemplateID int,
-						DecPrice smallmoney,UniPrice bit,FixPrice int,PurTypeID int)
+						DecPrice smallmoney,PriceUnit bit,FixPrice int,PurTypeID int)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -157,7 +157,7 @@ Begin
 					UpdUser=@UserLog,UpdDate=GETDATE(),
 					StockID=x.StockID,CustInvID=x.CustInvID,
 					CustPayID=x.CustPayID,TemplateID=x.TemplateID,
-					DecPrice=x.DecPrice,UniPrice=x.UniPrice,
+					DecPrice=x.DecPrice,PriceUnit=x.PriceUnit,
 					FixPrice=x.FixPrice,PurTypeID=x.PurTypeID
 				From [sal].[FacTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
@@ -165,7 +165,7 @@ Begin
 					Active bit,InvTypeID tinyint,
 					FacComRO bit,FacAccRO bit,FacDocRO bit,FacSalRO bit,
 					StockID int,CustInvID int,CustPayID int,TemplateID int,
-					DecPrice smallmoney,UniPrice bit,FixPrice int,PurTypeID int) x
+					DecPrice smallmoney,PriceUnit bit,FixPrice int,PurTypeID int) x
 				Where a.FacTypeID=x.FacTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

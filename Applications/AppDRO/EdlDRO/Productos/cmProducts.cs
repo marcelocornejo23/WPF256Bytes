@@ -2610,18 +2610,20 @@ namespace EdlDRO
         public bool IsTotalPrice;
         private string _pricetype = "";
         private bool _utiprice;
-        private bool _uniprice;
-        private int _decprice;
         private bool _priceunit;
+        private int _decprice;
         private decimal _unitprice;
         private decimal _unidprice;
+        private decimal _unixprice;
         private decimal _disc1;
         private decimal _disc2;
         private decimal _unitpcost;
         private decimal _unidpcost;
+        private decimal _unixpcost;
         private decimal _putil;
         private decimal _price;
         private decimal _priceunid;
+        private decimal _priceunix;
         private decimal _averagecost;
         private bool _pbase;
 
@@ -2641,15 +2643,22 @@ namespace EdlDRO
                 RaisePropertyChanged("PriceUnid");
             }
         }
-        public bool UniPrice
+        public bool PriceUnit
         {
-            get { return _uniprice; }
+            get { return _priceunit; }
             set
             {
-                _uniprice = value;
-                RaisePropertyChanged("UniPrice");
-                RaisePropertyChanged("Price");
-                RaisePropertyChanged("PriceUnid");
+                _priceunit = value;
+                RaisePropertyChanged("PriceUnit");
+                //UpdTotUnid();
+            }
+        }
+
+        public string FlagUnd
+        {
+            get
+            {
+                return PriceUnit ? "lightgray" : "";
             }
         }
         public decimal UnitPrice
@@ -2680,6 +2689,27 @@ namespace EdlDRO
                 _unitprice = Math.Round(_unidprice * Units, DecPrice);
                 RaisePropertyChanged("UnidPrice");
                 RaisePropertyChanged("UnitPrice");
+            }
+        }
+
+        public decimal UnixPrice
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (Units > 0)
+                    RetVal = PriceUnit ? Math.Round(UnitPrice / Units, DecPrice) : UnitPrice;
+                _unixprice = RetVal;
+                return RetVal;
+            }
+            set
+            {
+                _unixprice = value;
+                _unitprice = PriceUnit ? Math.Round(_unixprice * Units, DecPrice) : _unixprice;
+                _unidprice = PriceUnit ? Math.Round(_unixprice / Units, DecPrice) : _unixprice;
+                RaisePropertyChanged("UnixPrice");
+                RaisePropertyChanged("UnitPrice");
+                RaisePropertyChanged("UnidPrice");
             }
         }
         public decimal Disc1
@@ -2718,15 +2748,6 @@ namespace EdlDRO
                 UpdTotPrice();
             }
         }
-        public bool PriceUnit
-        {
-            get { return _priceunit; }
-            set
-            {
-                _priceunit = value;
-                RaisePropertyChanged("PriceUnit");
-            }
-        }
         public decimal UnitPCost
         {
             get { return _unitpcost; }
@@ -2756,6 +2777,27 @@ namespace EdlDRO
                 _unitpcost = Math.Round(_unidpcost * Units, DecPrice);
                 RaisePropertyChanged("UnidPCost");
                 RaisePropertyChanged("UnitPCost");
+            }
+        }
+
+        public decimal UnixPCost
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (Units > 0)
+                    RetVal = PriceUnit ? Math.Round(UnitPCost / Units, DecPrice) : UnitPCost;
+                _unixpcost = RetVal;
+                return RetVal;
+            }
+            set
+            {
+                _unixpcost = value;
+                _unitpcost = PriceUnit ? Math.Round(_unixpcost * Units, DecPrice) : _unixpcost;
+                _unidpcost = PriceUnit ? Math.Round(_unixpcost / Units, DecPrice) : _unixpcost;
+                RaisePropertyChanged("UnixPCost");
+                RaisePropertyChanged("UnitPCost");
+                RaisePropertyChanged("UnidPCost");
             }
         }
         public decimal PUtil
@@ -2830,6 +2872,27 @@ namespace EdlDRO
                 RaisePropertyChanged("PUtil");
             }
         }
+
+        public decimal PriceUnix
+        {
+            get
+            {
+                decimal RetVal = 0;
+                if (Units > 0)
+                    RetVal = PriceUnit ? Math.Round(UnitPCost / Units, DecPrice) : UnitPCost;
+                _unixpcost = RetVal;
+                return RetVal;
+            }
+            set
+            {
+                _priceunix = value;
+                _price = PriceUnit ? Math.Round(_priceunix * Units, DecPrice) : _priceunix;
+                _priceunid = PriceUnit ? Math.Round(_priceunix / Units, DecPrice) : _priceunix;
+                RaisePropertyChanged("PriceUnix");
+                RaisePropertyChanged("Price");
+                RaisePropertyChanged("PriceUnid");
+            }
+        }
         public decimal AverageCost
         {
             get { return _averagecost; }
@@ -2842,6 +2905,20 @@ namespace EdlDRO
             set { _pbase = value; RaisePropertyChanged("PBase"); }
         }
         public virtual void UpdTotPrice() { }
+
+        public void UpdTotUnid()
+        {
+            RaisePropertyChanged("Units");
+            RaisePropertyChanged("PriceUnit");
+
+            RaisePropertyChanged("UnixPrice");
+            RaisePropertyChanged("UnixPCost");
+;
+            RaisePropertyChanged("Price");
+            RaisePropertyChanged("PriceUnid");
+            RaisePropertyChanged("PriceUnix");
+            RaisePropertyChanged("FlagUnd");
+        }
         #endregion
 
         #region RaiseProperties

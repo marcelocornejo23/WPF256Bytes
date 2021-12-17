@@ -106,8 +106,15 @@
         <Setter Property="IsTabStop" Value="False"/>
         <Setter Property="Background" Value="{Binding FlagSnt}"/>
         <Setter Property="Foreground" Value="{Binding FlagSnt}"/>
-    </Style>    
-    
+    </Style>
+
+    <Style TargetType="DataGridCell" x:Key="DataGridFlagUndStyle">
+        <Setter Property="Width" Value="7"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Background" Value="{Binding FlagUnd}"/>
+        <Setter Property="Foreground" Value="{Binding FlagUnd}"/>
+    </Style>
+
     <Style TargetType="DataGridCell" x:Key="DataGridFlagStyle">
         <Setter Property="Width" Value="7"/>
         <Setter Property="IsTabStop" Value="False"/>

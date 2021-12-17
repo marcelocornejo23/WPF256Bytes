@@ -72,7 +72,7 @@ namespace AppDRO
                         ValStr6 = oEntity.StockID.ToString(),
                         ValStr7 = oEntity.TemplateID.ToString(),
                         ValStr8 = oEntity.DecPrice.ToString(),
-                        ValLog5 = oEntity.UniPrice,
+                        ValLog5 = oEntity.PriceUnit,
                         ValStr9 = oEntity.CustInvID.ToString(),
                         ValStra = oEntity.CustPayID.ToString(),
                         ValStrb = oEntity.FixPrice.ToString(),
@@ -176,7 +176,7 @@ namespace AppDRO
                 obj.StockID = Convert.ToInt32(oEntity.ValStr6);
                 obj.TemplateID = Convert.ToInt32(oEntity.ValStr7);
                 obj.DecPrice = Convert.ToInt32(oEntity.ValStr8);
-                obj.UniPrice = oEntity.ValLog5;
+                obj.PriceUnit = oEntity.ValLog5;
                 obj.CustInvID = Convert.ToInt32(oEntity.ValStr9);
                 obj.CustPayID = Convert.ToInt32(oEntity.ValStra);
                 obj.FixPrice = Convert.ToInt32(oEntity.ValStrb);

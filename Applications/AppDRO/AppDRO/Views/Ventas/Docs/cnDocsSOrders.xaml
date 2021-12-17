@@ -232,7 +232,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="249" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="242" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -251,6 +251,9 @@
                             <DataGridTextColumn Header="LABORATORIO" Width="160" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding FlagUnd}" 
+                                Header="U"  IsReadOnly="True"
+                                CellStyle="{StaticResource DataGridFlagUndStyle}"/>                            
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                                 Binding="{Binding SaleType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -272,7 +275,7 @@
                             <DataGridTextColumn Header="P" Width="20" IsReadOnly="True"
                                 Binding="{Binding PriceType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/> 
-                            <cc:dgTemplateColumn Header="PRECIO BASE" Width="90" IsReadOnly="True">
+                            <cc:dgTemplateColumn Header="PRECIO BASEX" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellStyle>
                                     <Style>
                                         <Setter Property="KeyboardNavigation.IsTabStop" Value="False" />
@@ -281,7 +284,7 @@
                                 </DataGridTemplateColumn.CellStyle>
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding UnitPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                        <TextBlock Text="{Binding UnixPrice, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
@@ -314,7 +317,7 @@
                             <cc:dgTemplateColumn Header="PRECIO FINAL" Width="90" IsReadOnly="True">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <TextBlock Text="{Binding Price, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
+                                        <TextBlock Text="{Binding PriceUnix, StringFormat={StaticResource FormatdgTextBlockThousandSepN2}}" Style="{DynamicResource dgTemplateTextBlockAmountStyle}"/>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
@@ -348,13 +351,17 @@
                         valBinding="true" valWidth="220"  
                         cntMargin="0,5,0,0" cntIsReadOnly="True"
                         Style="{DynamicResource LbvComboBoxStyle}"/>
+                    <cc:ccLblCheckBox Grid.Row="1" x:Name="PriceUnit" 
+                        Key="Cotizacion por Unidad:" lblWidth="120"
+                        valBinding="True" cntMargin="370,5,0,0"
+                        Style="{DynamicResource LblCheckBoxStyle}"/>                    
                     <cc:ccLblCheckBox x:Name="Reservar" Grid.Row="1"
                         Key="Reservar:" lblWidth="50" Visibility="Hidden"
-                        valBinding="True" cntMargin="691,5,0,0"
+                        valBinding="True" cntMargin="775,5,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblCheckBox x:Name="Facturar" Grid.Row="1"
                         Key="Facturar:" lblWidth="50" Visibility="Hidden"
-                        valBinding="True" cntMargin="761,5,0,0"
+                        valBinding="True" cntMargin="845,5,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyOrd" 
                         valWidth="55" cntMargin="1022,0,0,0" valBinding="True"
@@ -386,7 +393,7 @@
                             <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                 Header="Nº" Width="30" IsReadOnly="True" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                            <cc:dgTemplateColumn Header="PRODUCTO" Width="211" IsReadOnly="False">
+                            <cc:dgTemplateColumn Header="PRODUCTO" Width="203" IsReadOnly="False">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <TextBlock Text="{Binding ProductName}" Style="{DynamicResource dgTemplateTextBlockStyle}"/>
@@ -404,6 +411,9 @@
                             <DataGridTextColumn Header="LABORATORIO" Width="150" IsReadOnly="True"
                                 Binding="{Binding LaboratoryName}" 
                                 CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                            <DataGridTextColumn Binding="{Binding FlagUnd}" 
+                                Header="U"  IsReadOnly="True"
+                                CellStyle="{StaticResource DataGridFlagUndStyle}"/>                            
                             <DataGridTextColumn Header="T" Width="20" IsReadOnly="True"
                                 Binding="{Binding SaleType}" 
                                 CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>

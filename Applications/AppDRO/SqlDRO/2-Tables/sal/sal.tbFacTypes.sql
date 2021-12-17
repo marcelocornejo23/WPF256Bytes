@@ -43,7 +43,7 @@ CREATE TABLE [sal].[FacTypes](
 	[StockID] [sto].[StockID] NOT NULL Default(1),
 	[TemplateID] [sal].[TemplateID] NOT NULL Default(0),
 	[DecPrice] [tinyint] NOT NULL Default(2),
-	[UniPrice] [bit] NOT NULL Default(0),
+	[PriceUnit] [bit] NOT NULL Default(0),
 	[FixPrice] [tinyint] NOT NULL Default(1),
 	[PurTypeID] [gen].[InvTypeID] NOT NULL DEFAULT(0),
 	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,

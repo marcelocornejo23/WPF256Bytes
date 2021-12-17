@@ -22,6 +22,7 @@ namespace EdlDRO
         private int _stockid;
         private int _laboratoryid;
         private DateTime _minexpdate = DateTime.ParseExact("20010101", "yyyyMMdd", null);
+        private bool _priceunit;
         public int StockID
         {
             get { return _stockid; }
@@ -36,6 +37,13 @@ namespace EdlDRO
         {
             get { return _minexpdate; }
             set { _minexpdate = value; RaisePropertyChanged("MinExpDate"); }
+        }
+
+        [Edl256.Help(HelpText = "NotQuery")]
+        public bool PriceUnit
+        {
+            get { return _priceunit; }
+            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
     }
 }

@@ -52,7 +52,7 @@ Begin
 			DaysDue,DiscDue,DaysFin,DiscFin,FDiscount,DiscountG,
 			DisCount1,Discount2,
 			GciaTypeID,GciaTypeName,AccDeuID,AccDeuName,AccAcrID,AccAcrName,
-			StockID,TemplateID,DecPrice,UniPrice,
+			StockID,TemplateID,DecPrice,PriceUnit,
 			Discount3,Discount4' 
 		Set @Sql='Select '+@Columns+' From '+@Source+' Where '+@Condition
 		Exec(@Sql)
@@ -88,14 +88,14 @@ Begin
 			Insert Into [pur].[FacTypes]
 				(Name,Active,InvTypeID,FacComRO,FacAccRO,
 					CreUser,FacComID,FacAccID,
-					StockID,TemplateID,DecPrice,UniPrice)
+					StockID,TemplateID,DecPrice,PriceUnit)
 				Select Name,Active,InvTypeID,FacComRO,FacAccRO,
 					@UserLog,@FacComID,@FacAccID,
-					StockID,TemplateID,DecPrice,UniPrice
+					StockID,TemplateID,DecPrice,PriceUnit
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (Name char(30),Active bit,InvTypeID tinyint,
 						FacComRO bit,FacAccRO bit,
-						StockID int,TemplateID int,DecPrice smallmoney,UniPrice bit)
+						StockID int,TemplateID int,DecPrice smallmoney,PriceUnit bit)
 			Set @RetVal=Convert(varchar(100),(Select Scope_Identity()))
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -139,12 +139,12 @@ Begin
 					FacComID=@FacComID,FacAccID=@FacAccID,
 					UpdUser=@UserLog,UpdDate=GETDATE(),
 					StockID=x.StockID,TemplateID=x.TemplateID,
-					DecPrice=x.DecPrice,UniPrice=x.UniPrice
+					DecPrice=x.DecPrice,PriceUnit=x.PriceUnit
 				From [pur].[FacTypes] a,
 				OpenXml (@iDoc,@XmlPath,2) 
 					With (FacTypeID int,Name char(30),
 					Active bit,InvTypeID tinyint,FacComRO bit,FacAccRO bit,
-					StockID int,TemplateID int,DecPrice smallmoney,UniPrice bit) x
+					StockID int,TemplateID int,DecPrice smallmoney,PriceUnit bit) x
 				Where a.FacTypeID=x.FacTypeID	
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc

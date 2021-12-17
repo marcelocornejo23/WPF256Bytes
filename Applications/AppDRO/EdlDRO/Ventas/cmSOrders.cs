@@ -169,7 +169,6 @@ namespace EdlDRO.Ventas
         #region DatosAdicionales
         private int _doctypeid;
         private int _plistid;
-        private bool _uniprice;
         private bool _finprice;
         private string _notedoc;
         private int _remcopies;
@@ -189,12 +188,7 @@ namespace EdlDRO.Ventas
             get { return _plistid; }
             set { _plistid = value; RaisePropertyChanged("PListID"); }
         }
-        [Edl256.Help(HelpText = "NotQuery")]
-        public bool UniPrice
-        {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
-        }
+
         [Edl256.Help(HelpText = "NotQuery")]
         public bool FinPrice
         {
@@ -424,13 +418,16 @@ namespace EdlDRO.Ventas
     #region dgOrderDetail
     public class dgOrderDetail : EdlDRO.dgProdInfDetail
     {
+        #region Fields
         public string DesTyp;
         public int DesID;
+        private int _quantity;
         private int _qtyord;
         private int _qtyres;
         private int _qtypro;
         private int _qtyinv;
         private bool _fixprice;
+        #endregion
 
         #region Properties
         public int QtyOrd

@@ -176,7 +176,7 @@ namespace AppDRO
             objDoc.PListID = FacTipoID.oEntity.PListID;
             objDoc.DecPrice = FacTipoID.oEntity.DecPrice;
             objDoc.FixPrice = FacTipoID.oEntity.FixPrice;
-            objDoc.UniPrice = FacTipoID.oEntity.UniPrice;
+            objDoc.PriceUnit = FacTipoID.oEntity.PriceUnit;
             objDoc.NoteDoc = FacTipoID.oEntity.NoteDoc;
             objDoc.RemCopies = FacTipoID.oEntity.RemCopies;
             objDoc.RemCopDif = FacTipoID.oEntity.RemCopDif;

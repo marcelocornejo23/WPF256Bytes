@@ -125,7 +125,6 @@ namespace EdlDRO.Compras
         #endregion
 
         public bool DruPrice;
-        public bool UniPrice;
         public bool EnabledPBase;
         public bool EnabledDisc1;
         public bool EnabledDisc2;

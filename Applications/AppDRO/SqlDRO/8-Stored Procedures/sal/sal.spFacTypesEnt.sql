@@ -52,7 +52,7 @@ Begin
 				FacDocID=0,DocTypeID=0,NoteDoc='',InvCopies=0,InvCopDif=0,
 				FacSalID=0,SPersonID=0,PerSale=0,PerPaid=0,
 				StockID=1,CustInvID=0,CustPayID=0,TemplateID=0,
-				DecPrice=2,UniPrice=0,FixPrice=0,PurTypeID=0,
+				DecPrice=2,PriceUnit=0,FixPrice=0,PurTypeID=0,
 				Discount3=0,Discount4=0,PListID=0,
 				RemCopies=0,RemCopDif=0,FinPrice=0
 				From [sal].[FacTypes] a
@@ -74,7 +74,7 @@ Begin
 				a.FacDocID,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 				a.FacSalID,g.SPersonID,g.PerSale,g.PerPaid,
 				b.StockID,b.CustInvID,b.CustPayID,b.TemplateID,
-				b.DecPrice,b.UniPrice,b.FixPrice,b.PurTypeID,
+				b.DecPrice,b.PriceUnit,b.FixPrice,b.PurTypeID,
 				d.Discount3,d.Discount4,d.PListID,
 				f.RemCopies,f.RemCopDif,f.FinPrice
 				From [sal].[FacTypesEnt] a
@@ -123,7 +123,7 @@ Begin
 			a.FacDocID,b.FacDocRO,f.DocTypeID,f.NoteDoc,f.InvCopies,f.InvCopDif,
 			a.FacSalID,b.FacSalRO,g.SPersonID,g.PerSale,g.PerPaid,
 			b.StockID,b.CustInvID,b.CustPayID,b.TemplateID,
-			b.DecPrice,b.UniPrice,b.FixPrice,b.PurTypeID,
+			b.DecPrice,b.PriceUnit,b.FixPrice,b.PurTypeID,
 			d.Discount3,d.Discount4,d.PListID,
 			f.RemCopies,f.RemCopDif,f.FinPrice
 			From [sal].[FacTypesEnt] a

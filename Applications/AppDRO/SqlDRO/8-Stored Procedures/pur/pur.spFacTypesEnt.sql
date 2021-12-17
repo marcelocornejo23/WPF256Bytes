@@ -63,7 +63,7 @@ Begin
 				Discount1=0,Discount2=0,
 				FacAccID=0,GciaTypeID=0,GciaTypeName='',
 				AccDeuID=0,AccDeuName='',AccAcrID='',AccAcrName='',
-				StockID=1,TemplateID=0,DecPrice=2,UniPrice=0,
+				StockID=1,TemplateID=0,DecPrice=2,PriceUnit=0,
 				Discount3=0,Discount4=0
 				From [pur].[FacTypes] a
 				Left Outer Join [pur].[InvTypes] b On a.InvTypeID=b.InvTypeID
@@ -80,7 +80,7 @@ Begin
 				d.Discount1,d.Discount2,
 				a.FacAccID,e.GciaTypeID,e.GciaTypeName,
 				e.AccDeuID,e.AccDeuName,e.AccAcrID,e.AccAcrName,
-				b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,
+				b.StockID,b.TemplateID,b.DecPrice,b.PriceUnit,
 				d.Discount3,d.Discount4
 				From [pur].[FacTypesEnt] a
 				Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID
@@ -118,7 +118,7 @@ Begin
 			d.Discount1,d.Discount2,
 			a.FacAccID,b.FacAccRO,e.GciaTypeID,
 			e.AccDeuID,e.AccDeuName,e.AccAcrID,AccAcrName,
-			b.StockID,b.TemplateID,b.DecPrice,b.UniPrice,
+			b.StockID,b.TemplateID,b.DecPrice,b.PriceUnit,
 			d.Discount3,d.Discount4
 			From [pur].[FacTypesEnt] a
 			Left Outer Join [pur].[FacTypes] b On a.FacTypeID=b.FacTypeID

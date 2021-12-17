@@ -62,7 +62,7 @@
                         valBinding="True" valWidth="20" txtMaxLength="1"
                         txtStringFormatEnabled="#" txtStringFormatDisabled="#;;#"  
                         Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
-                    <cc:ccLblCheckBox Grid.Row="6" x:Name="UniPrice" 
+                    <cc:ccLblCheckBox Grid.Row="6" x:Name="PriceUnit" 
                         Key="Cotizacion por Unidad:" lblWidth="120"
                         valBinding="True" cntMargin="215,0,0,0"
                         Style="{DynamicResource LblCheckBoxStyle}"/>

@@ -67,7 +67,7 @@ As
 		e.DocTypeID,e.NoteDoc,e.InvCopies,e.InvCopDif,
 		f.SPersonID,f.PerSale,f.PerPaid,
 		a.StockID,a.CustInvID,a.CustPayID,a.TemplateID,
-		a.DecPrice,a.UniPrice,a.FixPrice,a.PurTypeID,
+		a.DecPrice,a.PriceUnit,a.FixPrice,a.PurTypeID,
 		c.Discount3,c.Discount4,c.PListID,
 		e.RemCopies,e.RemCopDif,e.FinPrice
 		From [sal].[FacTypes] a

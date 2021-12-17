@@ -11,7 +11,7 @@ namespace EdlDRO.Acreedores
         public int StockID { get; set; }
         public int TemplateID { get; set; }
         public int DecPrice { get; set; }
-        public bool UniPrice { get; set; }
+        public bool PriceUnit { get; set; }
         #endregion
 
         #region FacCommercials
@@ -26,7 +26,7 @@ namespace EdlDRO.Acreedores
         private int _stockid;
         private int _templateid;
         private int _decprice;
-        private bool? _uniprice;
+        private bool? _priceunit;
 
         public int StockID
         {
@@ -43,10 +43,10 @@ namespace EdlDRO.Acreedores
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public bool? UniPrice
+        public bool? PriceUnit
         {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
+            get { return _priceunit; }
+            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
         #endregion
 
@@ -72,7 +72,7 @@ namespace EdlDRO.Acreedores
         public int StockID;
         public int TemplateID;
         public int DecPrice;
-        public bool UniPrice;
+        public bool PriceUnit;
 
         #region FacCommercials
         public decimal Discount3;
@@ -336,7 +336,7 @@ namespace EdlDRO.Acreedores
         private int _stockid;
         private int _templateid;
         private int _decprice;
-        private bool _uniprice;
+        private bool _priceunit;
 
         public int StockID
         {
@@ -353,10 +353,10 @@ namespace EdlDRO.Acreedores
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public bool UniPrice
+        public bool PriceUnit
         {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
+            get { return _priceunit; }
+            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
         #endregion
 

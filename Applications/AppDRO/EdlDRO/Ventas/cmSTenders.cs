@@ -21,7 +21,6 @@ namespace EdlDRO.Ventas
         private int _tendertypeid;
         private string _tendernum;
         private DateTime _tendate;
-        private bool _priceunit;
         private DateTime _opedate;
         private string _opehour;
         private int _daysbid;
@@ -61,11 +60,6 @@ namespace EdlDRO.Ventas
         {
             get { return _tendate; }
             set { _tendate = value; RaisePropertyChanged("TenDate"); }
-        }
-        public bool PriceUnit
-        {
-            get { return _priceunit; }
-            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
         public DateTime OpeDate
         {
@@ -136,7 +130,6 @@ namespace EdlDRO.Ventas
         public string Cuit;
         public string IvaName;
 
-        public bool UniPrice;
         public bool UtiPrice;
         public bool DruPrice;
         public bool EnabledPUtil;

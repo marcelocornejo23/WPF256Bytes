@@ -22,7 +22,7 @@ namespace AppDRO
     {
         private EdlDRO.Ventas.cmDocTender objDoc;
         private bool UtiPrice = false;
-        private bool UniPrice = false;
+        private bool PriceUnit = false;
         public cnDocsSTenders()
         {
             _IsCnDocs = true;
@@ -51,7 +51,7 @@ namespace AppDRO
                 def.StockID = 1;
                 def.Priority = 3;
                 def.DecPrice = 3;
-                def.UniPrice = true;
+                def.PriceUnit = true;
                 def.UtiPrice = true;
                 def.EnabledPUtil = true;
                 def.CreDate = DateTime.Now;
@@ -115,7 +115,7 @@ namespace AppDRO
                 PayMethID.UpdList(objDoc.FacTypeID == 0 ? 0 : FacTipoID.oEntity.PayMethID, true);
                 objDoc.DecPrice = objDoc.FacTypeID == 0 ? (int)3 : FacTipoID.oEntity.DecPrice;
                 //objDoc.DruPrice = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.DruPrice;
-                objDoc.UniPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UniPrice;
+                objDoc.PriceUnit = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.PriceUnit;
                 //objDoc.UtiPrice = objDoc.FacTypeID == 0 ? true : FacTipoID.oEntity.UtiPrice;
                 //objDoc.EnabledPBase = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledPBase;
                 //objDoc.EnabledDisc1 = objDoc.FacTypeID == 0 ? false : FacTipoID.oEntity.EnabledDisc1;
@@ -319,10 +319,10 @@ namespace AppDRO
         public void SetdViewP()
         {
             dtgViewP.SetDecimals(objDoc.DecPrice);
-            if (objDoc.UtiPrice != UtiPrice || objDoc.UniPrice != UniPrice)
+            if (objDoc.UtiPrice != UtiPrice || objDoc.PriceUnit != PriceUnit)
             {
                 //UtiPrice = objDoc.UtiPrice;
-                //UniPrice = objDoc.UniPrice;
+                //PriceUnit = objDoc.PriceUnit;
                 foreach (DataGridColumn column in dtgViewP.Columns)
                 {
                     switch (column.Header.ToString())
@@ -334,28 +334,28 @@ namespace AppDRO
                             column.Width = objDoc.UtiPrice ? 191 : 171;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
                             column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
                             column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
-                            column.Visibility = !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.FINAL":
-                            column.Visibility = objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -389,7 +389,7 @@ namespace AppDRO
                         column.IsReadOnly = !objDoc.EnabledPrice;
                         break;
                     case "CANTIDAD":
-                        column.IsReadOnly = !objDoc.UniPrice;
+                        column.IsReadOnly = !objDoc.PriceUnit;
                         break;
                 }
             }
@@ -401,10 +401,10 @@ namespace AppDRO
         public void SetdViewD()
         {
             dtgViewD.SetDecimals(objDoc.DecPrice);
-            if (objDoc.UtiPrice != UtiPrice || objDoc.UniPrice != UniPrice)
+            if (objDoc.UtiPrice != UtiPrice || objDoc.PriceUnit != PriceUnit)
             {
                 UtiPrice = objDoc.UtiPrice;
-                UniPrice = objDoc.UniPrice;
+                PriceUnit = objDoc.PriceUnit;
                 foreach (DataGridColumn column in dtgViewD.Columns)
                 {
                     switch (column.Header.ToString())
@@ -416,28 +416,28 @@ namespace AppDRO
                             column.Width = objDoc.UtiPrice ? 186 : 166;
                             break;
                         case "PRECIO PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.PUBLICO":
-                            column.Visibility = !objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "DCTO":
                             column.Visibility = objDoc.UtiPrice ? Visibility.Collapsed : Visibility.Visible;
                             break;
                         case "COSTO BASE":
-                            column.Visibility = objDoc.UtiPrice & !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "COSTO.BASE":
-                            column.Visibility = objDoc.UtiPrice & objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.UtiPrice & objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "UTIL":
                             column.Visibility = objDoc.UtiPrice ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO FINAL":
-                            column.Visibility = !objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = !objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                         case "PRECIO.FINAL":
-                            column.Visibility = objDoc.UniPrice ? Visibility.Visible : Visibility.Collapsed;
+                            column.Visibility = objDoc.PriceUnit ? Visibility.Visible : Visibility.Collapsed;
                             break;
                     }
                 }
@@ -475,7 +475,7 @@ namespace AppDRO
                         column.IsReadOnly = objDoc.DruPrice ? !objDoc.EnabledPrice : true;
                         break;
                     case "CANTIDAD":
-                        column.IsReadOnly = !objDoc.UniPrice;
+                        column.IsReadOnly = !objDoc.PriceUnit;
                         break;
                 }
             }
@@ -543,7 +543,7 @@ namespace AppDRO
         {
             EdlDRO.Ventas.dgTenderDetail objDet = (EdlDRO.Ventas.dgTenderDetail)dtg.Items[dtg.SelectedIndex];
             DataGridRow row = Wpf256.DataGridHelper.GetRow(dtg, dtg.SelectedIndex);
-            if (!objDoc.UniPrice || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
+            if (!objDoc.PriceUnit || Edl256.Helper.IsDivisble(objDet.QtyOrd, objDet.Units))
             {
                 objDet.QtyTen = objDet.QtyOrd;
                 dtg.Columns[colQtyTen].IsReadOnly = true;

@@ -269,6 +269,7 @@ namespace AppDRO
                 AlternativeSearch = false;
                 SetDropDownList();
             }
+            obj.UpdTotUnid();
         }
         #endregion
 
@@ -279,6 +280,9 @@ namespace AppDRO
         }
         public override void RunProcess_DoWork(object sender, System.ComponentModel.DoWorkEventArgs e)
         {
+            EdlDRO.cmDroDocs objDoc = (EdlDRO.cmDroDocs)ucParent._oEntContext;
+            obj.PriceUnit = objDoc.PriceUnit;
+
             Edl256.edComboBox oEntity = (Edl256.edComboBox)e.Argument;
 
             #region Products

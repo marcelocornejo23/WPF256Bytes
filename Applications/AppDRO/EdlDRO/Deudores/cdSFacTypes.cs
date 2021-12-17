@@ -13,7 +13,7 @@ namespace EdlDRO.Deudores
         public int CustPayID { get; set; }
         public int TemplateID { get; set; }
         public int DecPrice { get; set; }
-        public bool UniPrice { get; set; }
+        public bool PriceUnit { get; set; }
         public int FixPrice { get; set; }
         public int PurTypeID { get; set; }
         #endregion
@@ -39,7 +39,7 @@ namespace EdlDRO.Deudores
         private int _custpayid;
         private int _templateid;
         private int _decprice;
-        private bool? _uniprice;
+        private bool? _priceunit;
         private int _fixprice;
         private int _purtypeid;
         public int StockID
@@ -67,10 +67,10 @@ namespace EdlDRO.Deudores
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public bool? UniPrice
+        public bool? PriceUnit
         {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
+            get { return _priceunit; }
+            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
         public int FixPrice
         {
@@ -133,7 +133,7 @@ namespace EdlDRO.Deudores
         public int StockID;
         public int TemplateID;
         public int DecPrice;
-        public bool UniPrice;
+        public bool PriceUnit;
         public int CustInvID;
         public int CustPayID;
         public int FixPrice;
@@ -495,7 +495,7 @@ namespace EdlDRO.Deudores
         private int _custpayid;
         private int _templateid;
         private int _decprice;
-        private bool _uniprice;
+        private bool _priceunit;
         private int _fixprice;
         private int _purtypeid;
         public int StockID
@@ -523,10 +523,10 @@ namespace EdlDRO.Deudores
             get { return _decprice; }
             set { _decprice = value; RaisePropertyChanged("DecPrice"); }
         }
-        public bool UniPrice
+        public bool PriceUnit
         {
-            get { return _uniprice; }
-            set { _uniprice = value; RaisePropertyChanged("UniPrice"); }
+            get { return _priceunit; }
+            set { _priceunit = value; RaisePropertyChanged("PriceUnit"); }
         }
         public int FixPrice
         {

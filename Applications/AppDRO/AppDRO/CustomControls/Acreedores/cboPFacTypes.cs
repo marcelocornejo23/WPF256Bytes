@@ -57,7 +57,7 @@ namespace AppDRO
                         ValInt9 = oEntity.StockID,
                         ValInta= oEntity.TemplateID,
                         ValIntb= oEntity.DecPrice,
-                        ValLog4= oEntity.UniPrice,
+                        ValLog4= oEntity.PriceUnit,
                         #endregion
                         #region FacCommercials
                         ValDec5 = oEntity.Discount3,
@@ -114,7 +114,7 @@ namespace AppDRO
                 obj.StockID = oEntity.ValInt9;
                 obj.TemplateID = oEntity.ValInta;
                 obj.DecPrice = oEntity.ValIntb;
-                obj.UniPrice = oEntity.ValLog4;
+                obj.PriceUnit = oEntity.ValLog4;
                 #endregion
                 #region FacCommercials
                 obj.Discount3 = oEntity.ValDec5;

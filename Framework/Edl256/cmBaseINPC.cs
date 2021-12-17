@@ -57,7 +57,7 @@ namespace Edl256
                             new PropertyChangedEventArgs(propertyName));
                 }
             }
-            catch { }
+            catch (Exception ex) { string msg = ex.Message; }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;

@@ -56,7 +56,7 @@ As
 		c.FDiscount,c.DiscountG,c.Discount1,c.Discount2,
 		d.GciaTypeID,d.GciaTypeName,
 		d.AccDeuID,d.AccDeuName,d.AccAcrID,d.AccAcrName,
-		a.StockID,a.TemplateID,a.DecPrice,a.UniPrice,
+		a.StockID,a.TemplateID,a.DecPrice,a.PriceUnit,
 		c.Discount3,c.Discount4
 		From [pur].[FacTypes] a
 		Left Outer Join [pur].[InvTypes] b On a.InvTypeID=b.InvTypeID
