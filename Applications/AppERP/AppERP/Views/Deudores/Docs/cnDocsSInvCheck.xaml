@@ -268,7 +268,7 @@
                     Header="PLAZA" Width="180" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     
-                    <cc:dgTemplateColumn Header="NUMERO" Width="65">
+                    <!--<cc:dgTemplateColumn Header="NUMERO" Width="65">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0.00;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
@@ -282,6 +282,24 @@
                                         </Binding>
                                     </TextBox.Text>
                                 </cc:dgTextBoxDecimal>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
+                    </cc:dgTemplateColumn>-->
+
+                    <cc:dgTemplateColumn Header="NUMERO" Width="65">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding CheckNum, StringFormat={}{0:0;;#}}" 
+                                HorizontalAlignment="Right"
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="8" 
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"
+                                    Text="{Binding Path=CheckNum, StringFormat={}{0:0;;#}, 
+                                    Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
