@@ -53,6 +53,8 @@ namespace AppERP
                 def.DocDate = DateTime.Now;
                 def.DateEnd = DateTime.Now;
             }
+            def.ValDateMin = par.ValDateMin;
+            def.ValDateMax = par.ValDateMax;
             _oDefContext = def;
             _oNewContext = def;
             if (FormAction == Wpf256.Forms.Action.Update)
@@ -61,6 +63,10 @@ namespace AppERP
                 objDoc.DateEnd = DateTime.Now;
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
+                if (objDoc.DocDate < par.ValDateMin)
+                {
+                    objDoc.ValDateMin = objDoc.DocDate;
+                }
             }
         }
         public override void SetParameters()
@@ -73,6 +79,9 @@ namespace AppERP
                     oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     PopCash.SetParam2(objDoc.CashsBook.Count);
                 }
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                objDoc.ValDateMin = par.ValDateMin;
+                objDoc.ValDateMax = par.ValDateMax;
             }
             catch (Exception ex)
             {

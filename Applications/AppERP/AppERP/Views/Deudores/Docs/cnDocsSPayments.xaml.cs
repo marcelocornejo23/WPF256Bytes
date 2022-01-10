@@ -67,6 +67,12 @@ namespace AppERP
             {
                 objDoc.DateIni = new DateTime(2001, 01, 01);
                 objDoc.DateEnd = DateTime.Now;
+                objDoc.ValDateMin = par.ValDateMin;
+                objDoc.ValDateMax = par.ValDateMax;
+                if (FormAction == Wpf256.Forms.Action.Update & objDoc.DocDate < par.ValDateMin)
+                {
+                    objDoc.ValDateMin = objDoc.DocDate;
+                }
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
             }
@@ -213,7 +219,7 @@ namespace AppERP
 
                 List<EdlERP.Deudores.cmDocPayments> objDocs = new List<EdlERP.Deudores.cmDocPayments>();
                 BrlERP.Deudores.brDocsPayments oBrl = new BrlERP.Deudores.brDocsPayments();
-                if (objDoc.TaxesBook.Count==0)
+                if (objDoc.TaxesBook.Count == 0)
                 {
                     oBrl.GetTaxes(objDoc.TaxesBook, objDoc.CustomerID, objDoc.DocID, Wpf256.bcApplication._UserLog);
                 }
@@ -344,48 +350,76 @@ namespace AppERP
                     RetVal = "NO HA INGRESADO NINGUN VALOR, NI CANCELADO NINGUN COMPROBANTE";
                 else
                 {
-                    if (objDoc.SumAmountPag > objDoc.Amount + objDoc.SumAmountDto)
-                        RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
-                    else
+                    bool errordate = false;
+                    foreach (EdlERP.Finanzas.dgChecTBook item in objDoc.ChecTBook)
                     {
-                        if (objDoc.Amount == 0 & objDoc.SumAmountDeb != objDoc.SumAmountCre + objDoc.SumAmountDto)
+                        if (item.CheckDate > objDoc.ValDateMax || item.CheckDate < objDoc.ValDateMin)
                         {
-                            RetVal = "NO COINCIDE LA SUMA DE DEBITOS CON LA DE CREDITOS";
+                            RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.CheckDate.ToShortDateString() + ")";
+                            errordate = true;
+                            break;
                         }
+                    }
+                    foreach (EdlERP.Finanzas.dgTranTBook item in objDoc.TranTBook)
+                    {
+                        if (item.BankDate > objDoc.ValDateMax || item.BankDate < objDoc.ValDateMin)
+                        {
+                            RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.BankDate.ToShortDateString() + ")";
+                            errordate = true;
+                            break;
+                        }
+                    }
+                    if (errordate)
+                    {
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes(RetVal + " , DESEA CONTINUAR") == MessageBoxResult.No)
+                            RetVal = "NODIALOG";
+                        else RetVal = "";
+                    }
+                    if (RetVal == "")
+                    {
+                        if (objDoc.SumAmountPag > objDoc.Amount + objDoc.SumAmountDto)
+                            RetVal = "LA SUMA DE LOS COMPROBANTES A CANCELAR SUPERAN LOS VALORES INGRESADOS";
                         else
                         {
-                            foreach (EdlERP.Finanzas.dgInvoices item in objDoc.Invoices)
+                            if (objDoc.Amount == 0 & objDoc.SumAmountDeb != objDoc.SumAmountCre + objDoc.SumAmountDto)
                             {
-                                if (item.ApplyDisc & item.Flag.ToLower() == "yellow")
-                                {
-                                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                        "EXISTEN FACTURAS A LAS QUE SE LE ESTA APLICANDO EL DESCUENTO FINANCIERO QUE TIENEN CANCELACION PARCIAL, DESEA CONTINUAR") == MessageBoxResult.No)
-                                    {
-                                        RetVal = "NODIALOG";
-                                    }
-                                    break;
-                                }
+                                RetVal = "NO COINCIDE LA SUMA DE DEBITOS CON LA DE CREDITOS";
                             }
-                            if (RetVal == "")
+                            else
                             {
-                                if (objDoc.Amount == 0)
+                                foreach (EdlERP.Finanzas.dgInvoices item in objDoc.Invoices)
                                 {
-                                    if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                        "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
+                                    if (item.ApplyDisc & item.Flag.ToLower() == "yellow")
                                     {
-                                        RetVal = "NODIALOG";
-                                    }
-                                }
-                                else
-                                {
-                                    if (objDoc.Amount + objDoc.SumAmountDto > objDoc.SumAmountPag)
-                                    {
-                                        string saldo = objDoc.AmountDif.ToString("0.00").Trim();
                                         if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
-                                            "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
-                                            saldo) == MessageBoxResult.No)
+                                            "EXISTEN FACTURAS A LAS QUE SE LE ESTA APLICANDO EL DESCUENTO FINANCIERO QUE TIENEN CANCELACION PARCIAL, DESEA CONTINUAR") == MessageBoxResult.No)
                                         {
                                             RetVal = "NODIALOG";
+                                        }
+                                        break;
+                                    }
+                                }
+                                if (RetVal == "")
+                                {
+                                    if (objDoc.Amount == 0)
+                                    {
+                                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                            "ESTE COMPROBANTE SOLO REGISTRARA LA APLICACION DE LAS NOTAS DE CREDITO, DESEA CONTINUAR") == MessageBoxResult.No)
+                                        {
+                                            RetVal = "NODIALOG";
+                                        }
+                                    }
+                                    else
+                                    {
+                                        if (objDoc.Amount + objDoc.SumAmountDto > objDoc.SumAmountPag)
+                                        {
+                                            string saldo = objDoc.AmountDif.ToString("0.00").Trim();
+                                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONTROL DE VALIDACION",
+                                                "DESEA REGISTRAR ESTE COMPROBANTE CON EL SIGUIENTE IMPORTE SIN IMPUTAR: " +
+                                                saldo) == MessageBoxResult.No)
+                                            {
+                                                RetVal = "NODIALOG";
+                                            }
                                         }
                                     }
                                 }
@@ -887,7 +921,7 @@ namespace AppERP
                         item.ObsAdicionales6,
                         item.Anulado,
                         item.Remito);
-                    foreach (EdlERP.Deudores.enFacturaTributo det in item.Tributos.Where(x=>x.Importe>0))
+                    foreach (EdlERP.Deudores.enFacturaTributo det in item.Tributos.Where(x => x.Importe > 0))
                     {
                         dtTributos.AdddtTributosRow(
                             det.DocID,

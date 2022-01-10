@@ -58,6 +58,10 @@ namespace AppERP
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 btnSetDate.IsEnabled = true;
+                if (objDoc.DocDate < par.ValDateMin)
+                {
+                    objDoc.ValDateMin = objDoc.DocDate;
+                }
             }
         }
         public override void SetParameters()
@@ -70,6 +74,9 @@ namespace AppERP
                     oBrl.GetDocsCashs(objDoc.CashsBook, objDoc.DocTyp, objDoc.DocID, Wpf256.bcApplication._UserLog);
                     PopCash.SetParam2(objDoc.CashsBook.Count);
                 }
+                EdlERP.enParameters par = (EdlERP.enParameters)_oParameters;
+                objDoc.ValDateMin = par.ValDateMin;
+                objDoc.ValDateMax = par.ValDateMax;
             }
             catch (Exception ex)
             {
@@ -259,7 +266,7 @@ namespace AppERP
                         bool errordate = false;
                         foreach (EdlERP.Finanzas.dgChecPBook item in objDoc.ChecPBook)
                         {
-                            if (item.CheckDate > objDoc.ValDateMax)
+                            if (item.CheckDate > objDoc.ValDateMax || item.CheckDate < objDoc.ValDateMin)
                             {
                                 RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.CheckDate.ToShortDateString() + ")";
                                 errordate = true;
@@ -268,7 +275,7 @@ namespace AppERP
                         }
                         foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
                         {
-                            if (item.DocDate > objDoc.ValDateMax)
+                            if (item.DocDate > objDoc.ValDateMax || item.DocDate < objDoc.ValDateMin)
                             {
                                 RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.DocDate.ToShortDateString() + ")";
                                 errordate = true;
@@ -306,14 +313,28 @@ namespace AppERP
             {
                 if (item.CheckDate > objDoc.ValDateMax)
                 {
-                    item.CheckDate = new DateTime(item.CheckDate.Year - 1, item.CheckDate.Month, item.CheckDate.Day);
+                    item.CheckDate = new DateTime(objDoc.ValDateMax.Year, item.CheckDate.Month, item.CheckDate.Day);
+                }
+                else
+                {
+                    if (item.CheckDate < objDoc.ValDateMin)
+                    {
+                        item.CheckDate = new DateTime(objDoc.ValDateMin.Year, item.CheckDate.Month, item.CheckDate.Day);
+                    }
                 }
             }
             foreach (EdlERP.Finanzas.dgTranPBook item in objDoc.TranPBook)
             {
                 if (item.DocDate > objDoc.ValDateMax)
                 {
-                    item.DocDate = new DateTime(item.DocDate.Year - 1, item.DocDate.Month, item.DocDate.Day);
+                    item.DocDate = new DateTime(objDoc.ValDateMax.Year, item.DocDate.Month, item.DocDate.Day);
+                }
+                else
+                {
+                    if (item.DocDate < objDoc.ValDateMin)
+                    {
+                        item.DocDate = new DateTime(objDoc.ValDateMin.Year, item.DocDate.Month, item.DocDate.Day);
+                    }
                 }
             }
         }

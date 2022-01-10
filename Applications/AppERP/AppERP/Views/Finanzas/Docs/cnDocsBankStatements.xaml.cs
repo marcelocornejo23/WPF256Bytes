@@ -66,11 +66,17 @@ namespace AppERP
             def.ValDateMax = par.ValDateMax;
             _oDefContext = def;
             _oNewContext = def;
+            objDoc.ValDateMin = par.ValDateMin;
+            objDoc.ValDateMax = par.ValDateMax;
             if (FormAction == Wpf256.Forms.Action.Update)
             {
                 EntityID.SetCtrEnabled(false);
                 btnSearch.IsEnabled = true;
                 btnSetDate.IsEnabled = true;
+                if (objDoc.DocDate < par.ValDateMin)
+                {
+                    objDoc.ValDateMin = objDoc.DocDate;
+                }
             }
         }
         #endregion
@@ -200,7 +206,7 @@ namespace AppERP
                     bool errordate = false;
                     foreach (EdlERP.Finanzas.dgTranTSumm item in objDoc.TranTSumm)
                     {
-                        if (item.BankDate > objDoc.ValDateMax)
+                        if (item.BankDate > objDoc.ValDateMax || item.BankDate < objDoc.ValDateMin)
                         {
                             RetVal = "SE REGISTRARON VALORES CON FECHAS INCORRECTAS (" + item.BankDate.ToShortDateString() + ")";
                             errordate = true;
@@ -268,14 +274,28 @@ namespace AppERP
             {
                 if (item.BankDate > objDoc.ValDateMax)
                 {
-                    item.BankDate = new DateTime(item.BankDate.Year - 1, item.BankDate.Month, item.BankDate.Day);
+                    item.BankDate = new DateTime(objDoc.ValDateMax.Year, item.BankDate.Month, item.BankDate.Day);
+                }
+                else
+                {
+                    if (item.BankDate < objDoc.ValDateMin)
+                    {
+                        item.BankDate = new DateTime(objDoc.ValDateMin.Year, item.BankDate.Month, item.BankDate.Day);
+                    }
                 }
             }
             foreach (EdlERP.Finanzas.dgBankBSumm item in objDoc.BankBSumm)
             {
-                if (item.BankDate > objDoc.ValDateMax & item.TypeID == 3)
+                if (item.BankDate > objDoc.ValDateMax)
                 {
-                    item.BankDate = new DateTime(item.BankDate.Year - 1, item.BankDate.Month, item.BankDate.Day);
+                    item.BankDate = new DateTime(objDoc.ValDateMax.Year, item.BankDate.Month, item.BankDate.Day);
+                }
+                else
+                {
+                    if (item.BankDate < objDoc.ValDateMin)
+                    {
+                        item.BankDate = new DateTime(objDoc.ValDateMin.Year, item.BankDate.Month, item.BankDate.Day);
+                    }
                 }
             }
         }
