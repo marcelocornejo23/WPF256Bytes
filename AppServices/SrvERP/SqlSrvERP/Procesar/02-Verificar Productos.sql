@@ -9,7 +9,7 @@ Select ProductID=x.productid,ERPProductID=a.ProductID,b.Name,b.Detail,b.Active,b
 	CTypeID=case when b.CTypeID='A' then 9 when b.CTypeID=0 then 1
 		when b.CTypeID>5 then b.CTypeID-1 else b.CTypeID end,
 	b.STypeID,b.UTypeID,b.ZTypeID,b.Power,CTempID=case when b.Cold=1 then 2 else 1 end,
-	SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,
+	SNTInf=0,b.Units,b.UnitPack,b.UnimFrac,
 	PPrice=isnull(b.UnitPrice,0),PPriceDate=b.DateValidity,
 	LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 	CreUser=b.UpdUser,CreDate=b.UpdDate
@@ -23,7 +23,7 @@ Select ProductID=x.productid,ERPProductID=a.ProductID,b.Name,b.Detail,b.Active,b
 	Group By a.ProductID,b.Name,b.Detail,b.Active,b.Troquel,
 	b.BarCode,b.Gtin,b.Certificate,b.LaboratoryID,b.DrugID,b.PShapeID,b.AWayID,
 	b.PActID,b.PUnitID,b.CTypeID,b.STypeID,b.UTypeID,b.ZTypeID,b.Power,b.Cold,
-	b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,
+	b.Units,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,
 	b.LCost,b.DateLCost,b.ACost,b.UpdUser,b.UpdDate,x.productid
 
 --PRODUCTOS QUE TIENEN EL MISMO CODIGO DE BARRA QUE PRODUCTOS DE ALFABETA
@@ -36,7 +36,7 @@ Select ProductID=x.productid,ERPProductID=a.ProductID,b.Name,b.Detail,b.Active,b
 	CTypeID=case when b.CTypeID='A' then 9 when b.CTypeID=0 then 1
 		when b.CTypeID>5 then b.CTypeID-1 else b.CTypeID end,
 	b.STypeID,b.UTypeID,b.ZTypeID,b.Power,CTempID=case when b.Cold=1 then 2 else 1 end,
-	SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,
+	SNTInf=0,b.Units,b.UnitPack,b.UnimFrac,
 	PPrice=isnull(b.UnitPrice,0),PPriceDate=b.DateValidity,
 	LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 	CreUser=b.UpdUser,CreDate=b.UpdDate
@@ -50,11 +50,10 @@ Select ProductID=x.productid,ERPProductID=a.ProductID,b.Name,b.Detail,b.Active,b
 	Group By a.ProductID,b.Name,b.Detail,b.Active,b.Troquel,
 	b.BarCode,b.Gtin,b.Certificate,b.LaboratoryID,b.DrugID,b.PShapeID,b.AWayID,
 	b.PActID,b.PUnitID,b.CTypeID,b.STypeID,b.UTypeID,b.ZTypeID,b.Power,b.Cold,
-	b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,
+	b.Units,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,
 	b.LCost,b.DateLCost,b.ACost,b.UpdUser,b.UpdDate,x.productid
 
---Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (58619,100105)
---Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (58620,100113)
+--Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (59211,100142)
 
 
 Select a.ProductID,a.name,a.detail,a.troquel,a.barcode,a.gtin,b.productid,b.name,b.detail,b.troquel,b.barcode,b.gtin,d.name,e.name

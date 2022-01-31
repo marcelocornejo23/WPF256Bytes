@@ -35,7 +35,7 @@ Begin
 					Certificate,LaboratoryID,DrugID,
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
 					STypeID,UTypeID,ZTypeID,Power,CTempID,SNTInf,
-					Units,UnitFrac,UnitPack,UnitItem,PPrice,PPriceDate,
+					Units,UnitPack,UnitItem,PPrice,PPriceDate,
 					LastCost,LastCostDate,AverageCost,CreUser,CreDate)
 				Select a.ProductID,b.Name,b.Detail,b.Active,b.BarCode,b.Gtin,
 					Troquel=case when b.Troquel=0 then '' else convert(char(7),b.Troquel) end,
@@ -45,7 +45,7 @@ Begin
 					CTypeID=case when b.CTypeID='A' then 9 when b.CTypeID=0 then 1
 						when b.CTypeID>5 then b.CTypeID-1 else b.CTypeID end,
 					b.STypeID,b.UTypeID,b.ZTypeID,b.Power,CTempID=case when b.Cold=1 then 2 else 1 end,
-					SNTInf=0,b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,
+					SNTInf=0,b.Units,b.UnitPack,b.UnimFrac,
 					PPrice=isnull(b.UnitPrice,0),PPriceDate=b.DateValidity,
 					LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
 					CreUser=b.UpdUser,CreDate=b.UpdDate
@@ -57,7 +57,7 @@ Begin
 					Group By a.ProductID,b.Name,b.Detail,b.Active,b.Troquel,
 					b.BarCode,b.Gtin,b.Certificate,b.LaboratoryID,b.DrugID,b.PShapeID,b.AWayID,
 					b.PActID,b.PUnitID,b.CTypeID,b.STypeID,b.UTypeID,b.ZTypeID,b.Power,b.Cold,
-					b.Units,b.UnitFrac,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,
+					b.Units,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,
 					b.LCost,b.DateLCost,b.ACost,b.UpdUser,b.UpdDate
 			Set Identity_Insert [256DRO].[pro].[Products] Off
 

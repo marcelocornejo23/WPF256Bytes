@@ -50,8 +50,11 @@ Begin
 					Left Outer Join [256DRO].[snt].[Agents] y On m.cuit=y.cuit and y.gln=''
 					Where a.EntityType='C'
 						and d.CarrierID is not null 
-						and a.SPackID not in (13544,23886,51731) 
+						and a.SPackID not in (13544,23886,51731,88158) 
 						and z.PackID is null
+						--88158 son tres remitos dos con un agente logistico y el ultimo
+						--a otro agente, este es el error, la misma etiqueta no puede
+						--tener destinos diferente
 				UNION
 				Select PackID=a.SPackID,
 					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),AgentName=a.LogAgentName,

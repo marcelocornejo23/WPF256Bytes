@@ -50,8 +50,10 @@ Begin
 					Where y.ShipID is not null
 						and z.PackCode is null
 						and c.SPackID is not null
-						and c.SPackID not in (13544,23886,51731) 
-
+						and c.SPackID not in (13544,23886,51731,88158) 
+						--88158 son tres remitos dos con un agente logistico y el ultimo
+						--a otro agente, este es el error, la misma etiqueta no puede
+						--tener destinos diferente
 			--marcadas despachadas, sin despachos
 			Update [256DRO].[log].[PackagesBoxes]
 				Set ShipID=999999
