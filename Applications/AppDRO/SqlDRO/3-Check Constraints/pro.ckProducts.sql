@@ -2,6 +2,10 @@
 	OBJECT_ID(N'[pro].[CK_pro.Batchs_Product]') 
 	AND parent_object_id = OBJECT_ID(N'[pro].[Batchs]'))
 	ALTER TABLE [pro].[Batchs] DROP CONSTRAINT [CK_pro.Batchs_Product]
+IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+	object_id(N'[pro].[ufnChkBatchsProduct]') 
+    AND xtype IN (N'FN', N'IF', N'TF'))
+    DROP FUNCTION  [pro].[ufnChkBatchsProduct]
 IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
 	OBJECT_ID(N'[pro].[CK_pro.Products_Troquel]') 
 	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
@@ -26,35 +30,27 @@ IF EXISTS (SELECT * FROM sysobjects WHERE id =
 	object_id(N'[pro].[ufnChkProductsGtin]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
     DROP FUNCTION  [pro].[ufnChkProductsGtin]
---IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
---	OBJECT_ID(N'[pro].[CK_pro.Products_AlfaBetaID]') 
---	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
---	ALTER TABLE [pro].[Products] DROP CONSTRAINT [CK_pro.Products_AlfaBetaID]
---IF EXISTS (SELECT * FROM sysobjects WHERE id = 
---	object_id(N'[pro].[ufnChkProductsAlfaBetaID]') 
---    AND xtype IN (N'FN', N'IF', N'TF'))
---    DROP FUNCTION  [pro].[ufnChkProductsAlfaBetaID]
  GO
  
--- Create Or Alter Function [pro].[ufnChkBatchsProduct]
---	(@Batch varchar(20),@Active bit,@ProductID int)
---Returns varchar(20)
---AS
---Begin
---	Declare @RetVal varchar(20)
---	Set @RetVal=(Select Top 1 Batch From [pro].[Batchs]
---		Where Batch=@Batch and Active=1 and ProductID=@ProductID
---			and @Active=1)
---	If @RetVal is null Set @RetVal='XXXXXXXXXXXXXXXXXXXX'
---	Return (@RetVal)
---End
---GO
---Alter Table [pro].[Batchs]
---	With NoCheck Add Constraint [CK_pro.Batchs_Product]
---	Check ([Batch]<>[pro].[ufnChkBatchsProduct]([Batch],[Active],[ProductID]))
---GO
---ALTER TABLE [pro].[Batchs] CHECK CONSTRAINT [CK_pro.Batchs_Product]
---GO
+Create Or Alter Function [pro].[ufnChkBatchsProduct]
+	(@Batch varchar(20),@Active bit,@ProductID int,@BatchID int)
+Returns varchar(20)
+AS
+Begin
+	Declare @RetVal varchar(20)
+	Set @RetVal=(Select Top 1 Batch From [pro].[Batchs]
+		Where Batch=@Batch and Active=@Active and ProductID=@ProductID
+			and BatchID<>@BatchID)
+	If @RetVal is null Set @RetVal='XXXXXXXXXXXXXXXXXXXX'
+	Return (@RetVal)
+End
+GO
+Alter Table [pro].[Batchs]
+	With NoCheck Add Constraint [CK_pro.Batchs_Product]
+	Check ([Batch]<>[pro].[ufnChkBatchsProduct]([Batch],[Active],[ProductID],[BatchID]))
+GO
+ALTER TABLE [pro].[Batchs] CHECK CONSTRAINT [CK_pro.Batchs_Product]
+GO
 
 Create Or Alter Function [pro].[ufnChkProductsTroquel]
 	(@Troquel char(7),@Active bit,@ProductID int)
@@ -118,7 +114,17 @@ GO
 ALTER TABLE [pro].[Products] CHECK CONSTRAINT [CK_pro.Products_Gtin]
 GO
 
-           
+
+
+--IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id = 
+--	OBJECT_ID(N'[pro].[CK_pro.Products_AlfaBetaID]') 
+--	AND parent_object_id = OBJECT_ID(N'[pro].[Products]'))
+--	ALTER TABLE [pro].[Products] DROP CONSTRAINT [CK_pro.Products_AlfaBetaID]
+--IF EXISTS (SELECT * FROM sysobjects WHERE id = 
+--	object_id(N'[pro].[ufnChkProductsAlfaBetaID]') 
+--    AND xtype IN (N'FN', N'IF', N'TF'))
+--    DROP FUNCTION  [pro].[ufnChkProductsAlfaBetaID]
+--GO
 --Create Or Alter Function [pro].[ufnChkProductsAlfaBetaID]
 --	(@AlfaBetaID int,@Active bit,@ProductID int)
 --Returns Int

@@ -87,7 +87,7 @@ Begin
 			Declare @StockID int,@WarehID int,@ProductID int,
 				@BatchID int,@UnitItem int,@UnitPack int,
 				@SntInf bit,@Labelled bit,@SerieLength int,
-				@SetPack bit
+				@SetPack bit,@VtoDate date
 			Select @StockID=StockID,@WarehID=WarehID,
 				@ProductID=ProductID,@BatchID=BatchID,
 				@UnitItem=UnitItem,@UnitPack=UnitPack,
@@ -97,7 +97,11 @@ Begin
 				With (StockID int,WarehID int,ProductID int,
 					BatchID int,UnitItem int,UnitPack int,
 					SntInf bit,Labelled bit,Serie varchar(20),
-					SetPack bit)
+					SetPack bit,VtoDate date)
+
+			Update [pro].[Batchs] Set VtoDate=@VtoDate
+				Where BatchID=@BatchID and VtoDate<>@VtoDate
+
 			Declare @PackID int=0
 			If @SetPack=1
 				Begin

@@ -294,6 +294,7 @@
     <None Include="8-Stored Procedures\pro\pro.spRegProductsData.sql" />
     <None Include="8-Stored Procedures\stt\stt.spRepSInvoices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRegPricesCustProd.sql" />
+    <None Include="7-Functions\pro\pro.ufnSetExpDateToVtoDate.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

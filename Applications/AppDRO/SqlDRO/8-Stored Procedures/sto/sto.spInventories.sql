@@ -93,18 +93,38 @@ Begin
 						Controlled bit) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID
+
+			Insert Into [pro].[Batchs]
+				(ProductID,Batch,Active,VtoDate,
+					Gtin,BarCode,Troquel,CreUser)
+				Select x.ProductID,x.Batch,Active=1,
+					VtoDate=[pro].[ufnSetExpDateToVtoDate](x.ExpDate),
+					y.Gtin,y.BarCode,y.Troquel,@UserLog
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (ProductID int,BatchID int,
+						Batch varchar(20),ExpDate char(4)) x
+					Left Outer Join [pro].[Products] y On x.ProductID=y.ProductID
+					Left Outer Join [pro].[Batchs] z On x.ProductID=y.ProductID
+						and x.Batch=z.Batch and x.ExpDate=z.ExpDate
+						and z.Active=1
+					Where x.BatchID=0 and z.BatchID is null
+
 			Insert Into [sto].[InventoriesDetail]
 				(DocID,WarehID,Item,ProductID,BatchID,QtyInv,
 					SNTInf,Serialized,Labelled)
-				Select @DocID,x.WarehID,x.Item,x.ProductID,x.BatchID,
+				Select @DocID,x.WarehID,x.Item,x.ProductID,z.BatchID,
 					x.QtyInv,x.SNTInf,x.Serialized,x.Labelled
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (WarehID int,Item int,ProductID int,
 						BatchID int,QtyInv int,
-						SNTInf bit,Serialized bit,Labelled bit) x
+						SNTInf bit,Serialized bit,Labelled bit,
+						Batch varchar(20),ExpDate char(4)) x
 					Left Outer Join [sto].[InventoriesDetail] y On @DocID=y.DocID
 						and x.ProductID=y.ProductID
 						and x.BatchID=y.BatchID
+					Left Outer Join [pro].[Batchs] z On x.ProductID=z.ProductID
+						and x.Batch=z.Batch and x.ExpDate=z.ExpDate
+						and z.Active=1
 					Where y.DocID is null
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
