@@ -102,3 +102,23 @@ GO
 ALTER TABLE [pro].[Batchs] CHECK CONSTRAINT [CK_pro.Batchs_Product]
 GO
 
+
+Alter Table pro.Batchs
+Add  CONSTRAINT [UQ_pro.Batchs] UNIQUE NONCLUSTERED 
+([ProductID] ASC,[Batch] ASC,[ExpDate] ASC, [Active] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+GO
+
+
+Select ProductID,Batch,VtoDate,Count(BatchID) 
+From pro.Batchs
+Group By ProductID,Batch,VtoDate
+Having Count(BatchID)>1
+
+Select * From pro.Batchs
+Where Batch in (Select batch
+From pro.Batchs
+Group By ProductID,Batch,VtoDate
+Having Count(BatchID)>1)
+order by batch
