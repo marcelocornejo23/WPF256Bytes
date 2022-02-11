@@ -96,6 +96,7 @@ namespace BrlDRO
                 obj.WarehID = objReg.WarehID;
                 obj.ProductID = objReg.ProductID;
                 obj.BatchID = objReg.BatchID;
+                obj.VtoDate = objReg.VtoDate;
                 obj.Serie = objReg.Serie;
                 obj.UnitItem = objReg.UnitItem;
                 obj.UnitPack = objReg.UnitPack;

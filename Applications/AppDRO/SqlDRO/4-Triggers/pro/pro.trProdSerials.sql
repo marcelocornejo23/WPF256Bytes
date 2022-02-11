@@ -65,7 +65,7 @@ Begin
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID
 		Update [pur].[ReceivingsDetail] 
-			Set QtySer=y.QtySer+z.QtySer
+			Set QtySer=y.QtySer+z.QtySer,QtyIng=y.QtyIng+z.QtySer
 			From [pur].[ReceivingsDetail] y,
 			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
 				From Inserted a
@@ -73,7 +73,19 @@ Begin
 				Where a.Doc='IC'
 				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
-				and y.BatchID=z.BatchID			
+				and y.BatchID=z.BatchID		
+		Update [pur].[ReceivingsDetail] 
+			Set Controlled=1,ConUser=z.CreUser,ConDate=z.CreDate
+			From [pur].[ReceivingsDetail] y,
+			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate
+				From Inserted a
+				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
+				Left Outer Join [pur].[ReceivingsDetail] c On b.DocID=c.DocID
+					and a.ProductID=c.ProductID and a.BatchID=c.BatchID
+				Where a.Doc='IC' and c.QtyRem=c.QtyIng
+				Group By a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate) z
+			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
+				and y.BatchID=z.BatchID					
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -127,7 +139,8 @@ Begin
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID
 		Update [pur].[ReceivingsDetail] 
-			Set QtySer=y.QtySer-z.QtySer
+			Set QtySer=y.QtySer-z.QtySer,
+				QtyIng=y.QtyIng-z.QtySer,Controlled=0,ConUser=0,ConDate=null
 			From [pur].[ReceivingsDetail] y,
 			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
 				From Deleted a

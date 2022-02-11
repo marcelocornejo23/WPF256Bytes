@@ -416,6 +416,9 @@
     <Compile Include="Views\Compras\Docs\cnDocsPInvoices.xaml.cs">
       <DependentUpon>cnDocsPInvoices.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Compras\Regs\cnRegsPIncomes.xaml.cs">
+      <DependentUpon>cnRegsPIncomes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Compras\Regs\cnWorkPDevolutions.xaml.cs">
       <DependentUpon>cnWorkPDevolutions.xaml</DependentUpon>
     </Compile>
@@ -1077,6 +1080,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Compras\Docs\cnDocsPInvoices.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Compras\Regs\cnRegsPIncomes.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

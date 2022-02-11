@@ -88,7 +88,7 @@
                 Style="{DynamicResource wpfDateStyle}"/>
             <cc:ccCboPrinterTrays Grid.Row="4" x:Name="PrinterLab" 
                 Key="Etiquetas:" cboParameter="ETIQSERIE"
-                lblWidth="70" valBinding="True"
+                lblWidth="70" valBinding="True" cntTabOrder="99"
                 valWidth="300" cntMargin="10,0,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblCheckBox Grid.Row="4" x:Name="GenPack" 

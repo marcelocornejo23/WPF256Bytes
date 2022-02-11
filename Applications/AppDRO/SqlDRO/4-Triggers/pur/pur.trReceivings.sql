@@ -221,6 +221,7 @@ Begin
 					Where y.Doc=z.Doc and y.DocID=z.DocID
 						and y.ProductID=z.ProductID
 						and y.BatchID=z.BatchID
+
 			End
 
 		If UpDate(Controlled)

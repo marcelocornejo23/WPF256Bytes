@@ -10,18 +10,19 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.CreDate,a.DocTyp,a.DocID,
-			Doc=case when a.RemNum>0 then 'RV' else 'FC' end,
+			Doc=case when a.RemNum>0 then 'RC' else 'FC' end,
 			DocLet=case when a.RemNum>0 then a.RemLet else a.InvLet end,
 			DocPto=case when a.RemNum>0 then a.RemPto else a.InvPto end,
 			DocNum=case when a.RemNum>0 then a.RemNum else a.InvNum end,
-			b.BatchID,QtyRec=b.QtyIng,b.QtySer
+			b.BatchID,b.QtySer,
+			QtyRec=case when b.QtyIng>b.QtyRem then b.QtyIng else b.QtyRem end
 			From [pur].[Receivings] a
 			Left Outer Join [pur].[ReceivingsDetail] b On a.DocID=b.DocID
 			Left Outer Join [pro].[Batchs] c On b.BatchID=c.BatchID
-			Where a.StdID<>'A' and b.Retained=0
+			Where a.StdID<>'A' and b.Retained=0 and b.Controlled=0
 				and a.StockID=@StockID and b.ProductID=@ProductID
 				and c.Batch=@Batch and c.ExpDate=@ExpDate
-				and b.QtyIng>b.QtySer
+				and case when b.QtyIng>b.QtyRem then b.QtyIng else b.QtyRem end>b.QtySer
 		Union
 		Select a.CreDate,a.DocTyp,a.DocID,
 			Doc=a.DocTyp,DocLet='X',DocPto=0,DocNum=a.DocID,
@@ -44,6 +45,7 @@ Begin
 End
 Return @Flag
 GO
+
 
 Create Or Alter Procedure [sto].[uspGetSerActSerials] 
 (
@@ -90,6 +92,7 @@ Begin
 				@SetPack bit,@VtoDate date
 			Select @StockID=StockID,@WarehID=WarehID,
 				@ProductID=ProductID,@BatchID=BatchID,
+				@VtoDate=VtoDate,
 				@UnitItem=UnitItem,@UnitPack=UnitPack,
 				@SntInf=SntInf,@Labelled=Labelled,
 				@SerieLength=len(Serie),@SetPack=SetPack
