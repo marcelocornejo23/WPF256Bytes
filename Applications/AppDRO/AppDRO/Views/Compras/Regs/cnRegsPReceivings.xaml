@@ -1,0 +1,108 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsPReceivings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:wpf="clr-namespace:AppWPF;assembly=AppWPF"           
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"           
+             xmlns:dro="clr-namespace:AppDRO"          
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <erp:ccCboPInvTypes Grid.Row="1" x:Name="InvTypeID" 
+            Key="Tipo:" lblWidth="30"
+            valBinding="true" cntIsReadOnly="True"
+            valWidth="200" cntMargin="10,0,10,0" 
+            Style="{DynamicResource LbvComboBoxStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="1" x:Name="Cold" 
+            Key="Cadena de Frio:" valBinding="True"
+            lblWidth="80" cntMargin="260,0,0,0"
+            Style="{DynamicResource LblCheckBoxStyle}"/>
+        <cc:ccButton Grid.Row="1" x:Name="btnSearch" 
+            Content="BUSCAR" ToolTip="Buscar"  Height="20"
+            Click="btnSearch_Click" HorizontalAlignment="Right"
+            Width="70" Margin="0,0,10,0"
+            Style="{DynamicResource ButtonStyle}"/>        
+        
+        <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="2"
+            Width="972" Height="500" Margin="10,10,10,0"
+            Style="{DynamicResource DataGridEditErrorStyle}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Binding="{Binding EntityID, StringFormat='{}{0:00000;;#}'}"
+                    Header="INGRESO" Width="50" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
+                    Header="FECHA" Width="55" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding InvTypeName}" 
+                    Header="TIPO" Width="80" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding EntityID, StringFormat='{}{0:00;;#}'}"
+                    Header="PRI" Width="30" IsReadOnly="True"  
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding ProdDesc}"
+                    Header="PRODUCTO" Width="300" 
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding SNTLet}"
+                    Header="SNT" Width="30" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding CTempLet}"
+                    Header="TEM" Width="30" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding PscLet}"
+                    Header="PSC" Width="30" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding EstLet}"
+                    Header="EST" Width="30" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding ExpDate}"
+                    Header="VTO" Width="40" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                <DataGridTextColumn Binding="{Binding Batch}"
+                    Header="LOTE" Width="100" IsReadOnly="True"
+                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <cc:dgTemplateColumn Header="REM" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyRem, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="ING" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyIng, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledD, UpdateSourceTrigger=PropertyChanged}">
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="False"
+                     Binding="{Binding IsEnabledD, UpdateSourceTrigger=PropertyChanged}">
+                </DataGridCheckBoxColumn>                
+                <DataGridTextColumn Binding="{Binding Flag}" 
+                    Header=" " IsReadOnly="True"
+                    CellStyle="{StaticResource DataGridFlagStyle}"/>
+            </DataGrid.Columns>
+        </cc:ceDataGrid>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SupQtyRem" 
+            valWidth="50" cntMargin="804,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SupQtyIng" 
+            valWidth="50" cntMargin="854,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+    </Grid>
+</ui:cnRegs>
