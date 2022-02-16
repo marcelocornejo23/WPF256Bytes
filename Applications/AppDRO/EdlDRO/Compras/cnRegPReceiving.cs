@@ -332,6 +332,35 @@ namespace EdlDRO.Compras
             set { _retained = value; RaisePropertyChanged("Retained"); }
         }
         #endregion
+
+        #region IDataErrorInfo
+        //public override string CheckColumns(string ColumnName)
+        //{
+        //    string ErrorMsg = "";
+        //    switch (ColumnName)
+        //    {
+        //        case "Retained":
+        //            if (Retained)
+        //                Controlled = false;
+        //            break;
+        //        case "Controlled":
+        //            if (Controlled)
+        //                Retained = false;
+        //            break;
+        //    }
+        //    return ErrorMsg;
+        //}
+        #endregion
+
+        #region Validation Unique
+        public override string UniqueID
+        {
+            get
+            {
+                return DocID.ToString() + "*" + ProductID.ToString() + "*" + BatchID.ToString();
+            }
+        }
+        #endregion
     }
     #endregion
 
@@ -351,6 +380,8 @@ namespace EdlDRO.Compras
             RaisePropertyChanged("SubQtyIng");
             RaisePropertyChanged("SubQtySer");
         }
+
+        
         public int SubQtyRem
         {
             get

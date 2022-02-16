@@ -421,7 +421,7 @@ namespace EdlDRO.Ventas
         #region Fields
         public string DesTyp;
         public int DesID;
-        private int _quantity;
+        //private int _quantity;
         private int _qtyord;
         private int _qtyres;
         private int _qtypro;

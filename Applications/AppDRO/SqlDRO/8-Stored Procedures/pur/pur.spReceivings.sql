@@ -330,3 +330,74 @@ Begin
 End
 Return @Flag
 GO
+
+Create Or Alter Procedure [pur].[uspGetRegsReceivingsControl]
+(
+	@InvTypeID int,@Cold bit,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select b.InvTypeID,InvTypeName=isnull(y.Name,''),
+			b.StockID,StockName=isnull(z.Name,''),
+			a.DocID,b.DocDate,b.Priority,
+			a.ProductID,ProductName=c.Name,c.Detail,c.UnitName,
+			a.BatchID,d.Batch,d.ExpDate,
+			C.CTempID,CTempName=isnull(e.Name,''),
+			c.Labelled,c.Serialized,c.SNTInf,c.HTypeID,c.CTypeID,
+			a.QtyRem,a.QtyIng,a.QtySer,
+			a.Controlled,a.Retained
+		From [pur].[ReceivingsDetail] a
+		Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
+		Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
+		Left Outer Join [pro].[Batchs] d On a.BatchID=d.BatchID
+		Left Outer Join [pro].[ConservationTemps] e On c.CTempID=e.CTempID
+		Left Outer Join [pur].[InvTypes] y On b.InvTypeID=y.InvTypeID
+		Left Outer Join [sto].[Stocks] z On b.StockID=z.StockID
+		Where a.Controlled=0 and b.StdID<>'A'
+			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
+			and (@Cold=0 or case when c.CTempID>1 then 1 else 0 end=1)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [pur].[uspUpdRegsReceivingsControl]
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO

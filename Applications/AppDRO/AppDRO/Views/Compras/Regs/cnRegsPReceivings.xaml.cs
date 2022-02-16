@@ -49,15 +49,12 @@ namespace AppDRO
             try
             {
                 btnSearch.IsEnabled = true;
-                //btnExit.IsEnabled = true;
-
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
                     Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                     ucr.btnEnabled(false, false);
                 }
-                //dtgParent.ItemsSource = "";
             }
             catch (Exception exCmd)
             {
@@ -69,20 +66,26 @@ namespace AppDRO
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            BrlDRO.Compras.brRegDevolutions oBrl = new BrlDRO.Compras.brRegDevolutions();
+            BrlDRO.Compras.brRegReceivings oBrl = new BrlDRO.Compras.brRegReceivings();
             try
             {
                 pgbBegin(4);
                 pgbUpdate(3);
-                //oBrl.GetWorkOrdersDev(objReg, objReg.WorkNum, objReg.SupplierID, objReg.StockID, Wpf256.bcApplication._UserLog);
-                //if (objReg.DevOrders.Count == 0)
-                //{
-                //    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN ENVIOS PENDIENTES DE DEVOLUCION");
-                //}
-                //else
-                //{
-                //    btnSearch.IsEnabled = false;
-                //}
+                oBrl.GetRegReceivings(objReg, Wpf256.bcApplication._UserLog);
+                if (objReg.Products.Count == 0)
+                {
+                    Wpf256.CustomControls.TaskDialog.Show("NO EXISTEN INGRESOS PENDIENTES DE CONTROL");
+                }
+                else
+                {
+                    btnSearch.IsEnabled = false;
+                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                    if (chw != null)
+                    {
+                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                        ucr.btnEnabled(true, true);
+                    }
+                }
             }
             catch (Exception exCmd)
             {
@@ -95,11 +98,32 @@ namespace AppDRO
         }
         #endregion
 
+        #region CheckBox_Events
+        private void CheckBoxRetained_Events(object sender, RoutedEventArgs e)
+        {
+            int i = dtgProducts.SelectedIndex;
+            if (i > -1)
+            {
+                if (objReg.Products[i].Retained)
+                    objReg.Products[i].Controlled = false;
+            }
+        }
+        private void CheckBoxControlled_Events(object sender, RoutedEventArgs e)
+        {
+            int i = dtgProducts.SelectedIndex;
+            if (i > -1)
+            {
+                if (objReg.Products[i].Controlled)
+                    objReg.Products[i].Retained = false;
+            }
+        }
+        #endregion
+
         #region ValidBeginProcess
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (objReg.SubQtyIng == 0 || objReg.SubQtyRet==0)
+            if (objReg.SubQtyIng == 0 & objReg.SubQtyRet == 0)
                 RetVal = "NO HA CONTROLADO O RETENIDO NINGUN INGRESO";
             return RetVal;
         }
@@ -113,8 +137,8 @@ namespace AppDRO
             {
                 InitAfterProcess = true;
                 pgbBegin(10);
-                BrlDRO.Compras.brRegDevolutions oBrl = new BrlDRO.Compras.brRegDevolutions();
-                //RetVal = oBrl.UpdWorkOrdersDev(objReg, Wpf256.bcApplication._UserLog);
+                BrlDRO.Compras.brRegReceivings oBrl = new BrlDRO.Compras.brRegReceivings();
+                RetVal = oBrl.UpdRegReceivings(objReg, Wpf256.bcApplication._UserLog);
                 pgbUpdate(5);
                 pgbEnd();
             }
@@ -128,6 +152,16 @@ namespace AppDRO
 
         public override void Debug()
         {
+        }
+
+        private void dtgProducts_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            int a = 1;
+        }
+
+        private void dtgProducts_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            int a = 1;
         }
     }
 }

@@ -34,9 +34,11 @@
         
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="2"
             Width="972" Height="500" Margin="10,10,10,0"
-            Style="{DynamicResource DataGridEditErrorStyle}">
+           MouseDoubleClick="dtgProducts_MouseDoubleClick"
+           MouseDown="dtgProducts_MouseDown"
+             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
-                <DataGridTextColumn Binding="{Binding EntityID, StringFormat='{}{0:00000;;#}'}"
+                <DataGridTextColumn Binding="{Binding DocID, StringFormat='{}{0:00000;;#}'}"
                     Header="INGRESO" Width="50" IsReadOnly="True"  
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding DocDate, StringFormat=\{0:dd/MM/yy\}}" 
@@ -85,23 +87,39 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False"
-                     Binding="{Binding IsEnabledD, UpdateSourceTrigger=PropertyChanged}">
+                <!--<DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False"
+                     Binding="{Binding Retained, UpdateSourceTrigger=PropertyChanged}">
                 </DataGridCheckBoxColumn>
                 <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="False"
-                     Binding="{Binding IsEnabledD, UpdateSourceTrigger=PropertyChanged}">
+                     Binding="{Binding Controlled, UpdateSourceTrigger=PropertyChanged}">
+                </DataGridCheckBoxColumn>-->    
+                <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False"
+                     Binding="{Binding Retained, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBoxRetained_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
+                </DataGridCheckBoxColumn>
+                <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="False"
+                     Binding="{Binding Controlled, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGridCheckBoxColumn.CellStyle>
+                        <Style>
+                            <EventSetter Event="CheckBox.Click" Handler="CheckBoxControlled_Events"/>
+                        </Style>
+                    </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>                
                 <DataGridTextColumn Binding="{Binding Flag}" 
                     Header=" " IsReadOnly="True"
                     CellStyle="{StaticResource DataGridFlagStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-        <cc:ccLblTextBlock Grid.Row="3" x:Name="SupQtyRem" 
-            valWidth="50" cntMargin="804,0,0,0" valBinding="True"
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyRem" 
+            valWidth="50" cntMargin="802,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
-        <cc:ccLblTextBlock Grid.Row="3" x:Name="SupQtyIng" 
-            valWidth="50" cntMargin="854,0,0,0" valBinding="True"
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyIng" 
+            valWidth="50" cntMargin="852,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
     </Grid>
