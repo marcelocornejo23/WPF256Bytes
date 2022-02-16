@@ -55,7 +55,7 @@ namespace DalDRO.Compras
             try
             {
                 SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
-                SqlCommand oCmd = new SqlCommand("[pur].[uspUpdRegReceivingsControl]", oCon);
+                SqlCommand oCmd = new SqlCommand("[pur].[uspUpdRegsReceivingsControl]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;

@@ -377,11 +377,14 @@ namespace EdlDRO.Compras
         private void Products_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SubQtyRem");
+            UpdSubQty();
+        }
+
+        public void UpdSubQty()
+        {
             RaisePropertyChanged("SubQtyIng");
             RaisePropertyChanged("SubQtySer");
         }
-
-        
         public int SubQtyRem
         {
             get

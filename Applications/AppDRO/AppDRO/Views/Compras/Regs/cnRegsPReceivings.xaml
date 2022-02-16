@@ -30,12 +30,11 @@
             Content="BUSCAR" ToolTip="Buscar"  Height="20"
             Click="btnSearch_Click" HorizontalAlignment="Right"
             Width="70" Margin="0,0,10,0"
-            Style="{DynamicResource ButtonStyle}"/>        
-        
+            Style="{DynamicResource ButtonStyle}"/>
+
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="2"
             Width="972" Height="500" Margin="10,10,10,0"
-           MouseDoubleClick="dtgProducts_MouseDoubleClick"
-           MouseDown="dtgProducts_MouseDown"
+            CanUserAddRows="False"
              Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding DocID, StringFormat='{}{0:00000;;#}'}"
@@ -88,16 +87,17 @@
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
                 <!--<DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False"
-                     Binding="{Binding Retained, UpdateSourceTrigger=PropertyChanged}">
+                     Binding="{Binding Retained, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
                 </DataGridCheckBoxColumn>
                 <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="False"
-                     Binding="{Binding Controlled, UpdateSourceTrigger=PropertyChanged}">
+                     Binding="{Binding Controlled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                 </DataGridCheckBoxColumn>-->    
-                <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False"
+                <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False" 
                      Binding="{Binding Retained, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBoxRetained_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBoxRetained_Events"/>
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>
@@ -106,6 +106,7 @@
                     <DataGridCheckBoxColumn.CellStyle>
                         <Style>
                             <EventSetter Event="CheckBox.Click" Handler="CheckBoxControlled_Events"/>
+                            <EventSetter Event="CheckBox.Checked" Handler="CheckBoxControlled_Events"/>                            
                         </Style>
                     </DataGridCheckBoxColumn.CellStyle>
                 </DataGridCheckBoxColumn>                

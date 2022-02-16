@@ -106,6 +106,7 @@ namespace AppDRO
             {
                 if (objReg.Products[i].Retained)
                     objReg.Products[i].Controlled = false;
+                objReg.UpdSubQty();
             }
         }
         private void CheckBoxControlled_Events(object sender, RoutedEventArgs e)
@@ -115,6 +116,7 @@ namespace AppDRO
             {
                 if (objReg.Products[i].Controlled)
                     objReg.Products[i].Retained = false;
+                objReg.UpdSubQty();
             }
         }
         #endregion
@@ -152,16 +154,6 @@ namespace AppDRO
 
         public override void Debug()
         {
-        }
-
-        private void dtgProducts_MouseDoubleClick(object sender, MouseButtonEventArgs e)
-        {
-            int a = 1;
-        }
-
-        private void dtgProducts_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            int a = 1;
         }
     }
 }
