@@ -372,6 +372,7 @@ End
 Return @Flag
 GO
 
+
 Create Or Alter Procedure [pur].[uspUpdRegsReceivingsControl]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -387,7 +388,20 @@ Begin
 		Begin Transaction
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-
+			Update [pur].[ReceivingsDetail]
+				Set Retained=z.Retained,Controlled=z.Controlled,
+					ConDate=case when (z.Retained=1 and y.Retained=0) or z.Controlled=1 then getdate() else y.ConDate end,
+					ConUser=case when (z.Retained=1 and y.Retained=0) or z.Controlled=1 then @UserLog else y.ConUser end
+				From [pur].[ReceivingsDetail] y,
+				(Select DocID=x.DocID,ProductID=x.ProductID,
+					BatchID=x.BatchID,Retained=x.Retained,
+					Controlled=x.Controlled
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,ProductID int,BatchID int,
+						Retained bit,Controlled bit) x) z
+					Where y.DocID=z.DocID
+						and y.ProductID=z.ProductID
+						and y.BatchID=z.BatchID
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -401,3 +415,4 @@ Begin
 End
 Return @Flag
 GO
+

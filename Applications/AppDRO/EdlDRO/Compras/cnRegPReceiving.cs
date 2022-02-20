@@ -333,25 +333,6 @@ namespace EdlDRO.Compras
         }
         #endregion
 
-        #region IDataErrorInfo
-        //public override string CheckColumns(string ColumnName)
-        //{
-        //    string ErrorMsg = "";
-        //    switch (ColumnName)
-        //    {
-        //        case "Retained":
-        //            if (Retained)
-        //                Controlled = false;
-        //            break;
-        //        case "Controlled":
-        //            if (Controlled)
-        //                Retained = false;
-        //            break;
-        //    }
-        //    return ErrorMsg;
-        //}
-        #endregion
-
         #region Validation Unique
         public override string UniqueID
         {

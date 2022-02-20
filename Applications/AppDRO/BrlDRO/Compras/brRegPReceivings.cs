@@ -66,7 +66,7 @@ namespace BrlDRO.Compras
             try
             {
                 DalDRO.Compras.daRegReceivings oDal = new DalDRO.Compras.daRegReceivings();
-                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Products.Where(x => x.Controlled || x.Retained));
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Products.Where(x => x.Controlled || x.Retained).ToList());
                 string XmlPath = "ArrayOfDgProductReceiving/dgProductReceiving";
                 Flag = oDal.UpdRegReceivings(XmlPath, XmlCollection, UserLog);
             }
