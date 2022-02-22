@@ -84,6 +84,8 @@
                     valWidth="165" 
                     cntMargin="0,0,0,0"  lblWidth="60"                                         
                     Style="{DynamicResource LbvComboBoxStyle}"/>
+                
+                
                 <local:ccCboPaymentTypes Grid.Row="1" x:Name="PayTypeID" 
                     Key="Condicion:" cntTabOrder="4"
                     valBinding="true" cntIsReadOnly="True"

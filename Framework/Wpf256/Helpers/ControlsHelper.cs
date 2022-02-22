@@ -472,10 +472,12 @@ namespace Wpf256
                     {
                         foreach (FrameworkElement cc in ControlsHelper.FindVisualChildren<FrameworkElement>(fe))
                         {
-                            if (cc.ActualHeight != 0)
+                            if (cc.ActualHeight != 0 & cc.Height != 0)
                             {
-                                //if (cc is ContentPresenter) { }else{ relacioonado con combobox
                                 cc.Height = cc.ActualHeight * sFactor;
+                            }
+                            if (cc.ActualWidth != 0 & cc.Width != 0)
+                            {
                                 cc.Width = cc.ActualWidth * sFactor;
                             }
                         }

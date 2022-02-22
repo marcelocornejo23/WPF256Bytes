@@ -248,7 +248,7 @@ namespace Wpf256.CustomControls
                 SelectedDate = DateTime.Now;
             else
             {
-                if(SelectedDate == null)
+                if (SelectedDate == null)
                     SelectedDate = new DateTime(2001, 01, 01);
             }
         }
@@ -260,18 +260,21 @@ namespace Wpf256.CustomControls
             foreach (bcMaskedTextBox txt in ControlsHelper.FindVisualChildren<bcMaskedTextBox>(this))
             {
                 string Value = txt.Text.ToString();
-                try
+                if (!Value.Contains("_"))
                 {
-                    DateTime date = Convert.ToDateTime(Value);
-                    SelectedDate = SelectedDate = date;
-                }
-                catch
-                {
-                    if (txt.SelectionStart == 6)
+                    try
                     {
-                        CustomControls.TaskDialog.ShowWarning("LA FECHA INGRESADA ES INVALIDA");
-                        SelectedDate = new DateTime(2001, 01, 01);
-                        txt.Text = ((DateTime)SelectedDate).ToString("dd/MM/yy");
+                        DateTime date = Convert.ToDateTime(Value);
+                        SelectedDate = SelectedDate = date;
+                    }
+                    catch
+                    {
+                        if (txt.SelectionStart == 6)
+                        {
+                            CustomControls.TaskDialog.ShowWarning("LA FECHA INGRESADA ES INVALIDA");
+                            SelectedDate = new DateTime(2001, 01, 01);
+                            txt.Text = ((DateTime)SelectedDate).ToString("dd/MM/yy");
+                        }
                     }
                 }
                 break;

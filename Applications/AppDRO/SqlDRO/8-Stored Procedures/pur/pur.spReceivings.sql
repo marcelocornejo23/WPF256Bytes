@@ -55,7 +55,9 @@ Begin
 				Set Item=z.Item,QtyRem=z.QtyRem,
 					QtyIng=z.QtyIng,QtyDev=z.QtyDev,
 					SNTInf=z.SNTInf,Serialized=z.Serialized,
-					Labelled=z.Labelled,Controlled=z.Controlled
+					Labelled=z.Labelled,
+					Controlled=case when y.QtyRem<>z.QtyRem 
+						then 0 else z.Controlled end
 				From [pur].[ReceivingsDetail] y,
 				(Select DocID=@DocID,Item=x.Item,
 					ProductID=x.ProductID,BatchID=x.BatchID,

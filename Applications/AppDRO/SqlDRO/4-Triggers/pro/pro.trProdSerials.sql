@@ -24,6 +24,7 @@ Begin
 					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
 				Where z.DocID Is Null
 				Group By i.StockID,i.ProductID,i.BatchID,i.Doc,i.IngID,i.CreDate,i.CreUser
+
 		Update [sto].[Transactions]	
 			Set Quantity=y.Quantity-z.Quantity
 			From [sto].[Transactions] y,
@@ -54,6 +55,7 @@ Begin
 				Left Outer Join [sto].[SerOrders] z On z.Ing=i.Doc and z.IngID=i.IngID
 					and z.ProductID=i.ProductID and z.BatchID=i.BatchID
 					and z.CreUser=i.CreUser and z.CreDate=i.CreDate
+
 		Update [sto].[InventoriesDetail] 
 			Set QtySer=y.QtySer+z.QtySer
 			From [sto].[InventoriesDetail] y,
