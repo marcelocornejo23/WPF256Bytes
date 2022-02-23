@@ -144,7 +144,7 @@ Begin
 				Group By z.DocTyp,z.DocID) z
 			Where y.Doc=z.Doc and y.DocID=z.DocID and y.SerialID=0
 		Update [sto].[InventoriesDetail] 
-			Set QtySer=y.QtySer-z.QtySer
+			Set QtySer=y.QtySer-z.QtySer,Controlled=0,ConUser=0,ConDate=null
 			From [sto].[InventoriesDetail] y,
 			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
 				From Deleted a

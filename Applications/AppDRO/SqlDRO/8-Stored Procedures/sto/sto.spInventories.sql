@@ -79,7 +79,9 @@ Begin
 			Update [sto].[InventoriesDetail]
 				Set Item=z.Item,QtyInv=z.QtyInv,
 					SNTInf=z.SNTInf,Serialized=z.Serialized,
-					Labelled=z.Labelled,Controlled=z.Controlled
+					Labelled=z.Labelled,
+					Controlled=case when y.QtyInv<>z.QtyInv
+						then 0 else z.Controlled end
 				From [sto].[InventoriesDetail] y,
 				(Select DocID=@DocID,Item=x.Item,
 					ProductID=x.ProductID,BatchID=x.BatchID,

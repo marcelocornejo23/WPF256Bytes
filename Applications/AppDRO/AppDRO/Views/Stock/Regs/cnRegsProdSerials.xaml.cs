@@ -184,7 +184,7 @@ namespace AppDRO
                 objReg.CTempID = ProductName.oProduct.CTempID;
                 objReg.CTypeID = ProductName.oProduct.CTypeID;
                 objReg.STypeID = ProductName.oProduct.STypeID;
-                //objReg.Serialized = ProductName.oProduct.Serialized;
+                objReg.Serialized = ProductName.oProduct.Serialized;
                 objReg.SntInf = ProductName.oProduct.SNTInf;
                 objReg.Labelled = ProductName.oProduct.Labelled;
                 objReg.UnitItem = ProductName.oProduct.UnitItem;

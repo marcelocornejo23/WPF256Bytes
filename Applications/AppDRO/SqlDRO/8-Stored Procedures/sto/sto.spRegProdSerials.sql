@@ -22,7 +22,6 @@ Begin
 			Where a.StdID<>'A' and b.Retained=0 and b.Controlled=0
 				and a.StockID=@StockID and b.ProductID=@ProductID
 				and c.Batch=@Batch and c.ExpDate=@ExpDate
-				and case when b.QtyIng>b.QtyRem then b.QtyIng else b.QtyRem end>b.QtySer
 		Union
 		Select a.CreDate,a.DocTyp,a.DocID,
 			Doc=a.DocTyp,DocLet='X',DocPto=0,DocNum=a.DocID,
@@ -30,10 +29,9 @@ Begin
 			From [sto].[Inventories] a
 			Left Outer Join [sto].[InventoriesDetail] b On a.DocID=b.DocID
 			Left Outer Join [pro].[Batchs] c On b.BatchID=c.BatchID
-			Where a.StdID<>'A' and b.Retained=0
+			Where a.StdID<>'A' and b.Retained=0 and b.Controlled=0
 				and a.StockID=@StockID and b.ProductID=@ProductID
 				and c.Batch=@Batch and c.ExpDate=@ExpDate
-				and b.QtyInv>b.QtySer
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch
