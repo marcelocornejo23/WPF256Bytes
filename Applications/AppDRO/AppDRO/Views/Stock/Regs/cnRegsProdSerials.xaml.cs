@@ -31,7 +31,6 @@ namespace AppDRO
             EdlDRO.cmRegProdSerial def = new EdlDRO.cmRegProdSerial();
             Edl256.InpcHelper.ResetProperties(def);
             def.StockID = 1;
-            def.WarehID = 7;
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -181,6 +180,11 @@ namespace AppDRO
                 objReg.Gtin = ProductName.oProduct.Gtin;
                 objReg.BarCode = ProductName.oProduct.BarCode;
                 objReg.Troquel = ProductName.oProduct.Troquel;
+                objReg.HTypeID = ProductName.oProduct.HTypeID;
+                objReg.CTempID = ProductName.oProduct.CTempID;
+                objReg.CTypeID = ProductName.oProduct.CTypeID;
+                objReg.STypeID = ProductName.oProduct.STypeID;
+                //objReg.Serialized = ProductName.oProduct.Serialized;
                 objReg.SntInf = ProductName.oProduct.SNTInf;
                 objReg.Labelled = ProductName.oProduct.Labelled;
                 objReg.UnitItem = ProductName.oProduct.UnitItem;
@@ -192,8 +196,9 @@ namespace AppDRO
                     Batch.IsEnabled = true;
                     VtoDate.IsEnabled = true;
                 }
-                GenPack.IsEnabled = true;
-                UnitPack.IsEnabled = true;
+                GenPack.IsEnabled = objReg.Serialized;
+                UnitPack.IsEnabled = objReg.Serialized;
+                objReg.WarehID = objReg.Serialized & objReg.SntInf ? 4 : 7;
             }
             else
             {
@@ -201,6 +206,7 @@ namespace AppDRO
                 objReg.ProductName = "";
                 objReg.LabelGS1 = LabelGS1;
             }
+            dtgProducts.cntIsRequired = objReg.Serialized;
         }
         #endregion
 
@@ -221,7 +227,7 @@ namespace AppDRO
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
             bool IsValid = false;
-            if (Keyboard.GetKeyStates(Key.CapsLock) == KeyStates.Toggled)
+            if (objReg.Serialized & Keyboard.GetKeyStates(Key.CapsLock) == KeyStates.Toggled)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning("DEBE DESBLOQUEAR LAS MAYUSUCLAS EN EL TECLADO ANTES DE EMPEZAR A SERIALIZAR");
             }
@@ -263,7 +269,7 @@ namespace AppDRO
                                     }
                                     else
                                     {
-                                        if(objReg.UnitPack>=MinUnitPack & !objReg.GenPack)
+                                        if (objReg.UnitPack >= MinUnitPack & !objReg.GenPack)
                                         {
                                             if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONFIRME QUE NO SE GENERARAN PACKS") == MessageBoxResult.Yes)
                                                 IsValid = true;
@@ -336,11 +342,28 @@ namespace AppDRO
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                 ucr.btnEnabled(true, true);
             }
-            dtgProducts.ItemsSource = objReg.Products;
-            dtgProducts.IsReadOnly = false;
-            dtgProducts.SelectedIndex = 0;
-            DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, 0, 0);
-            if (FirstCell != null) FirstCell.Focus();
+            if (objReg.Serialized)
+            {
+                dtgProducts.ItemsSource = objReg.Products;
+                dtgProducts.IsReadOnly = false;
+                dtgProducts.SelectedIndex = 0;
+                DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgProducts, 0, 0);
+                if (FirstCell != null) FirstCell.Focus();
+            }
+            else
+            {
+                dtgReceivings.IsReadOnly = false;
+                dtgReceivings.SelectedIndex = 0;
+                DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgReceivings, 0, 7);
+                if (FirstCell != null) FirstCell.Focus();
+            }
+        }
+        #endregion
+
+        #region dtgReceivings_DataGridCellValid
+        private void dtgReceivings_DataGridCellValid(object sender, RoutedEventArgs e)
+        {
+            objReg.UpdSumQtyIng();
         }
         #endregion
 
@@ -422,7 +445,7 @@ namespace AppDRO
                         {
                             if (item.QtyFal > 0)
                             {
-                                item.QtyReg += obj.Quantity;
+                                item.QtyIng += obj.Quantity;
                                 obj.DocTyp = item.DocTyp;
                                 obj.DocID = item.DocID;
                                 break;
@@ -510,19 +533,34 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).ToList().Count == 0)
+            if (objReg.Serialized)
             {
-                RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
+                if (objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).ToList().Count == 0)
+                {
+                    RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
+                }
+                else
+                {
+                    if (String.IsNullOrEmpty(RetVal) & objReg.GenPack)
+                    {
+                        if (objReg.Products.Where(x => x.PackID == 0).Sum(x => x.Quantity) > 0)
+                            RetVal = "*TODAVIA NO SE HA COMPLETADO EL PACK";
+                    }
+                    if (String.IsNullOrEmpty(RetVal) & objReg.SumQtyFal != 0)
+                        RetVal = "*TODAVIA FALTAN UNIDADES PARA SERIALIZAR";
+                }
             }
             else
             {
-                if (String.IsNullOrEmpty(RetVal) & objReg.GenPack)
+                if (objReg.SumQtyIng == 0)
                 {
-                    if (objReg.Products.Where(x => x.PackID == 0).Sum(x => x.Quantity) > 0)
-                        RetVal = "*TODAVIA NO SE HA COMPLETADO EL PACK";
+                    RetVal = "NO SE INGRESARON UNIDADES";
                 }
-                if (String.IsNullOrEmpty(RetVal) & objReg.SumQtyFal != 0)
-                    RetVal = "*TODAVIA FALTAN UNIDADES PARA SERIALIZAR";
+                else
+                {
+                    if (objReg.SumQtyRec != objReg.SumQtyIng)
+                        RetVal = "*HAY DIFERENCIA ENTRE LAS UNIDADES DEL REMITO Y LAS UNIDADES INGRESADAS";
+                }
             }
             return RetVal;
         }

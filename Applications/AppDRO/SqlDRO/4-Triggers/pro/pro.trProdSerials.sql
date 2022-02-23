@@ -3,7 +3,7 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WarehID tinyint=3 -- SERIALIZACION
+		Declare @WarehID tinyint=1 -- CONTROL DE INGRESOS
 		Update [sto].[SerOrders]
 			Set StdID='',UpdUser=z.CreUser,UpdDate=z.CreDate
 			From [sto].[SerOrders] y,
@@ -56,16 +56,6 @@ Begin
 					and z.ProductID=i.ProductID and z.BatchID=i.BatchID
 					and z.CreUser=i.CreUser and z.CreDate=i.CreDate
 
-		Update [sto].[InventoriesDetail] 
-			Set QtySer=y.QtySer+z.QtySer
-			From [sto].[InventoriesDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
-				From Inserted a
-				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
-				Where a.Doc='IN'
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
-			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
-				and y.BatchID=z.BatchID
 		Update [pur].[ReceivingsDetail] 
 			Set QtySer=y.QtySer+z.QtySer,QtyIng=y.QtyIng+z.QtySer
 			From [pur].[ReceivingsDetail] y,
@@ -76,6 +66,17 @@ Begin
 				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID		
+		Update [sto].[InventoriesDetail] 
+			Set QtySer=y.QtySer+z.QtySer
+			From [sto].[InventoriesDetail] y,
+			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
+				From Inserted a
+				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
+				Where a.Doc='IN'
+				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
+			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
+				and y.BatchID=z.BatchID
+
 		Update [pur].[ReceivingsDetail] 
 			Set Controlled=1,ConUser=z.CreUser,ConDate=z.CreDate
 			From [pur].[ReceivingsDetail] y,
@@ -84,7 +85,19 @@ Begin
 				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
 				Left Outer Join [pur].[ReceivingsDetail] c On b.DocID=c.DocID
 					and a.ProductID=c.ProductID and a.BatchID=c.BatchID
-				Where a.Doc='IC' and c.QtyRem=c.QtyIng
+				Where a.Doc='IC' and c.QtyRem=c.QtySer
+				Group By a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate) z
+			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
+				and y.BatchID=z.BatchID		
+		Update [sto].[InventoriesDetail] 
+			Set Controlled=1,ConUser=z.CreUser,ConDate=z.CreDate
+			From [sto].[InventoriesDetail] y,
+			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate
+				From Inserted a
+				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
+				Left Outer Join [sto].[InventoriesDetail] c On b.DocID=c.DocID
+					and a.ProductID=c.ProductID and a.BatchID=c.BatchID
+				Where a.Doc='IN' and c.QtyInv=c.QtySer
 				Group By a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID					

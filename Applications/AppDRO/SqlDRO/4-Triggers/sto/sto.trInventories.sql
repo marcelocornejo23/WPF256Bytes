@@ -133,8 +133,6 @@ Begin
 						y.ProductID=z.ProductID	and y.BatchID=z.BatchID
 				Declare @WStoCon tinyint=01 -- CONTROL DE INGRESO
 				Declare @WStoRet tinyint=14 -- INGRESO RETENIDO
-				Declare @WStoEti tinyint=02	-- ETIQUETADO
-				Declare @WStoSer tinyint=03 -- SERIALIZADO
 				Declare @WStoMan tinyint=07 -- DISTRIBUCION
 				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
@@ -142,17 +140,15 @@ Begin
 						i.DocID,i.QtyInv*-1,i.ConDate,'IN',i.DocID,@WStoCon,i.SNTInf
 						From Inserted i 
 						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
-						Where i.Controlled=1
+						Where i.Controlled=1 and i.Serialized=0
 				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyInv,DateAdd(s,1,i.ConDate),'IN',i.DocID,
-						case when i.Retained=1 then @WStoRet
-							when i.Labelled=1 then @WStoEti
-							when i.Serialized=1 then @WStoSer else @WStoMan end,i.SNTInf
+						case when i.Retained=1 then @WStoRet else @WStoMan end,i.SNTInf
 						From Inserted i 
 						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
-						Where i.Controlled=1
+						Where i.Controlled=1 and i.Serialized=0
 			End
 
 		Update [sto].[Inventories]

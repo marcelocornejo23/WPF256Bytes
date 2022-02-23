@@ -23,7 +23,10 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>                
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
             <dro:ccTxtSearchSerie Grid.Row="0" x:Name="ProductName" 
                 Key="Producto:" lblWidth="70" 
@@ -58,8 +61,8 @@
                 txtMaxLength="20" IsEnabled="False"
                 cntMargin="190,0,0,0" 
                 Style="{DynamicResource LbvTextBoxStyle}"/>            
-            <cc:ccLblCheckBox Grid.Row="2" x:Name="SntInf" 
-                Key="SNT:" HorizontalAlignment="Left"
+            <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
+                Key="SER:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>
@@ -76,8 +79,8 @@
                 valBinding="true" IsEnabled="False"
                 cntMargin="185,0,0,0"
                 Style="{DynamicResource proBarCodeStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="3" x:Name="GenBatch" 
-                Key="Lote:" HorizontalAlignment="Left"
+            <cc:ccLblCheckBox Grid.Row="3" x:Name="Labelled" 
+                Key="ETI:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>
@@ -86,26 +89,61 @@
                 valBinding="True" IsEnabled="False"
                 cntMargin="450,0,5,0" 
                 Style="{DynamicResource wpfDateStyle}"/>
-            <cc:ccCboPrinterTrays Grid.Row="4" x:Name="PrinterLab" 
+
+            <dro:ccCboProdSaleTypes Grid.Row="4" x:Name="HTypeID" 
+                Key="Comercial:" lblWidth="70"
+                valBinding="true" valWidth="200"
+                cntMargin="10,0,0,0" IsEnabled="False"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="4" x:Name="SntInf" 
+                Key="SNT:" HorizontalAlignment="Left"
+                cntMargin="390,0,10,0" lblWidth="50"
+                valBinding="True" IsEnabled="False"
+                Style="{DynamicResource wpfActiveStyle}"/>            
+            <dro:ccCboConservationTemps Grid.Row="4" x:Name="CTempID" 
+                Key="Temp:" lblWidth="50"
+                valBinding="true" valWidth="105" 
+                cntMargin="450,0,5,0" IsEnabled="False"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+
+            <dro:ccCboControlTypes Grid.Row="5" x:Name="CTypeID" 
+                Key="Tipo Control:" lblWidth="70"
+                valBinding="true" valWidth="200"
+                cntMargin="10,0,0,0" IsEnabled="False"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+            <cc:ccLblCheckBox Grid.Row="5" x:Name="GenBatch" 
+                Key="Lote:" HorizontalAlignment="Left"
+                cntMargin="390,0,10,0" lblWidth="50"
+                valBinding="True" IsEnabled="False"
+                Style="{DynamicResource wpfActiveStyle}"/>            
+            <dro:ccCboSaleTypes Grid.Row="5" x:Name="STypeID" 
+                Key="Venta:" lblWidth="50"
+                valBinding="true" valWidth="105" 
+                cntMargin="450,0,5,0" IsEnabled="False"
+                Style="{DynamicResource LbvComboBoxStyle}"/>
+
+
+
+            <cc:ccCboPrinterTrays Grid.Row="6" x:Name="PrinterLab" 
                 Key="Etiquetas:" cboParameter="ETIQSERIE"
                 lblWidth="70" valBinding="True" cntTabOrder="99"
                 valWidth="300" cntMargin="10,0,0,0"
                 Style="{DynamicResource wpfPrinterTrayStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="4" x:Name="GenPack" 
+            <cc:ccLblCheckBox Grid.Row="6" x:Name="GenPack" 
                 Key="Pack:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblTextBox Grid.Row="4" x:Name="UnitPack" 
+            <cc:ccLblTextBox Grid.Row="6" x:Name="UnitPack" 
                 valBinding="true" IsEnabled="False"
                 cntMargin="470,0,5,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
-            <cc:ccLblTextBox Grid.Row="5" x:Name="LabelGS1" 
+            <cc:ccLblTextBox Grid.Row="7" x:Name="LabelGS1" 
                 Key="Serie:" lblWidth="30"
                 cntMargin="10,5,0,0" IsEnabled="False"
                 valWidth="480" valBinding="True" 
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccButton Grid.Row="5" x:Name="btnSearch"
+            <cc:ccButton Grid.Row="7" x:Name="btnSearch"
                 Content="BUSCAR" Click="btnSearch_Click"
                 Width="77" Margin="531,0,5,0" 
                 Height="25" HorizontalContentAlignment="Center"          
@@ -116,8 +154,10 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgReceivings" Grid.Row="0"
-                Width="600" Height="60" IsReadOnly="True"
+            <cc:ceDataGrid x:Name="dtgReceivings" Grid.Row="0"
+                Width="600" Height="80" IsReadOnly="True"
+                cntIsRequired="False"
+                DataGridCellValid="dtgReceivings_DataGridCellValid"
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding CreDate, StringFormat=\{0:dd/MM/yy\}}" 
@@ -132,7 +172,7 @@
                     <DataGridTextColumn Binding="{Binding DocFull}"
                         Header="COMPROBANTE" Width="125" 
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                    <cc:dgTemplateColumn Header="REC" Width="60">
+                    <cc:dgTemplateColumn Header="REM" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding QtyRec, StringFormat={}{0:0;;#}}" 
@@ -156,13 +196,20 @@
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
                     </cc:dgTemplateColumn>
-                    <cc:dgTemplateColumn Header="REG" Width="60">
+                    <cc:dgTemplateColumn Header="ING" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding QtyReg, StringFormat={}{0:0;;#}}" 
+                                <TextBlock Text="{Binding QtyIng, StringFormat={}{0:0;;#}}" 
                                         Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                             </DataTemplate>
                         </DataGridTemplateColumn.CellTemplate>
+                        <DataGridTemplateColumn.CellEditingTemplate>
+                            <DataTemplate>
+                                <cc:dgTextBoxInteger MaxLength="6"   
+                                    Style="{DynamicResource dgTemplateTextBoxNumericStyle}"        
+                                    Text="{Binding Path=QtyIng, StringFormat={}{0:0;;#}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellEditingTemplate>
                     </cc:dgTemplateColumn>
                     <cc:dgTemplateColumn Header="FAL" Width="60">
                         <DataGridTemplateColumn.CellTemplate>
@@ -176,7 +223,7 @@
                         Header="" IsReadOnly="True"
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
-            </cc:ccDataGrid>
+            </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyRec" 
                 valWidth="60" cntMargin="280,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
@@ -189,7 +236,7 @@
                 valWidth="60" cntMargin="400,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
-            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyReg" 
+            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyIng" 
                 valWidth="60" cntMargin="460,0,0,0" valBinding="True"
                 txtStringFormatDisabled="0;;#"               
                 Style="{DynamicResource LbvDGTotRightStyle}"/>

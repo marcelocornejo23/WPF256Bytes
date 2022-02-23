@@ -14,7 +14,7 @@ Begin
 			DocLet=case when a.RemNum>0 then a.RemLet else a.InvLet end,
 			DocPto=case when a.RemNum>0 then a.RemPto else a.InvPto end,
 			DocNum=case when a.RemNum>0 then a.RemNum else a.InvNum end,
-			b.BatchID,b.QtySer,
+			b.ProductID,b.BatchID,b.QtySer,
 			QtyRec=case when b.QtyIng>b.QtyRem then b.QtyIng else b.QtyRem end
 			From [pur].[Receivings] a
 			Left Outer Join [pur].[ReceivingsDetail] b On a.DocID=b.DocID
@@ -26,7 +26,7 @@ Begin
 		Union
 		Select a.CreDate,a.DocTyp,a.DocID,
 			Doc=a.DocTyp,DocLet='X',DocPto=0,DocNum=a.DocID,
-			b.BatchID,QtyRec=b.QtyInv,b.QtySer
+			b.ProductID,b.BatchID,QtyRec=b.QtyInv,b.QtySer
 			From [sto].[Inventories] a
 			Left Outer Join [sto].[InventoriesDetail] b On a.DocID=b.DocID
 			Left Outer Join [pro].[Batchs] c On b.BatchID=c.BatchID
@@ -152,3 +152,90 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sto].[uspUpdProdReceivings] 
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [pur].[ReceivingsDetail]
+				Set QtyIng=z.QtyIng,Controlled=1,
+					ConUser=@UserLog,ConDate=getdate()
+				From [pur].[ReceivingsDetail] y,
+				(Select DocID=x.DocID,ProductID=x.ProductID,
+					BatchID=x.BatchID,QtyIng=x.QtyIng
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,ProductID int,
+						BatchID int,QtyIng int) x) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sto].[uspUpdProdInventories] 
+(
+	@XmlPath varchar(50),@XmlCollection nvarchar(max),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Update [sto].[InventoriesDetail]
+				Set QtyInv=z.QtyIng,Controlled=1,
+					ConUser=@UserLog,ConDate=getdate()
+				From [sto].[InventoriesDetail] y,
+				(Select DocID=x.DocID,ProductID=x.ProductID,
+					BatchID=x.BatchID,QtyIng=x.QtyIng
+					From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,ProductID int,
+						BatchID int,QtyIng int) x) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
