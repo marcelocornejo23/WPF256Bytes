@@ -548,9 +548,13 @@
                                 <DataGridTextColumn Binding="{Binding ConUser}"
                                     Header="CONTROL USUARIO" Width="150" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                                <DataGridTextColumn Binding="{Binding ConDate}"
-                                    Header="CONTROL FECHA" Width="120" IsReadOnly="True"
-                                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
+                                <cc:dgDatePickerColumn Header="CONTROL FECHA" Width="100">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Style="{DynamicResource TextBlockConDateStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgDatePickerColumn>
                             </DataGrid.Columns>
                             </cc:ceDataGrid>
                             <dro:ucDocViewsProd x:Name="DocViewL" 

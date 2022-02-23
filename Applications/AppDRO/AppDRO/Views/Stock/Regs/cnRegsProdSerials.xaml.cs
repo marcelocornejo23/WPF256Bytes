@@ -476,7 +476,7 @@ namespace AppDRO
                     ProcPack();
                     setpack = true;
                 }
-                if (objReg.SumQtyFal == 0)
+                if (objReg.SumQtyRec > 0 & objReg.SumQtyFal == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
                     if (setpack)

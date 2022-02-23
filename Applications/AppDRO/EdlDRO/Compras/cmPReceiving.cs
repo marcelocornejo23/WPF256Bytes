@@ -309,18 +309,23 @@ namespace EdlDRO.Compras
 
         public override StringBuilder CompareColumns(StringBuilder error)
         {
-            if (QtyRem + QtyIng + QtyDev <= 0 & ProductID != 0)
+            //if (QtyRem + QtyIng + QtyDev <= 0 & ProductID != 0)
+            //{
+            //    error.Append((error.Length != 0 ? Environment.NewLine : "") +
+            //        "DEBE INGRESAR LAS UNIDADES");
+            //}
+            //else
+            //{
+            //    if (QtyIng + QtyDev < QtySer)
+            //    {
+            //        error.Append((error.Length != 0 ? Environment.NewLine : "") +
+            //            "LAS UNIDADES INGRESADAS NO PUEDEN SER MENORES A LAS YA SERIALIZADAS");
+            //    }
+            //}
+            if (QtyIng + QtyDev < QtySer)
             {
                 error.Append((error.Length != 0 ? Environment.NewLine : "") +
-                    "DEBE INGRESAR LAS UNIDADES");
-            }
-            else
-            {
-                if (QtyIng + QtyDev < QtySer)
-                {
-                    error.Append((error.Length != 0 ? Environment.NewLine : "") +
-                        "LAS UNIDADES INGRESADAS NO PUEDEN SER MENORES A LAS YA SERIALIZADAS");
-                }
+                    "LAS UNIDADES INGRESADAS NO PUEDEN SER MENORES A LAS YA SERIALIZADAS");
             }
             return error;
         }
