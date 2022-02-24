@@ -14,8 +14,7 @@ Begin
 			DocLet=case when a.RemNum>0 then a.RemLet else a.InvLet end,
 			DocPto=case when a.RemNum>0 then a.RemPto else a.InvPto end,
 			DocNum=case when a.RemNum>0 then a.RemNum else a.InvNum end,
-			b.ProductID,b.BatchID,b.QtySer,
-			QtyRec=case when b.QtyIng>b.QtyRem then b.QtyIng else b.QtyRem end
+			b.ProductID,b.BatchID,QtyRec=b.QtyRem,b.QtySer
 			From [pur].[Receivings] a
 			Left Outer Join [pur].[ReceivingsDetail] b On a.DocID=b.DocID
 			Left Outer Join [pro].[Batchs] c On b.BatchID=c.BatchID
@@ -43,7 +42,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [sto].[uspGetSerActSerials] 
 (

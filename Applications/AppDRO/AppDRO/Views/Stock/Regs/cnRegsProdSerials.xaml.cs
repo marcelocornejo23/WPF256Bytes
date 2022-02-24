@@ -440,6 +440,7 @@ namespace AppDRO
                     }
                     if (String.IsNullOrEmpty(MsgValid))
                     {
+                        bool Flag = false;
                         obj.Quantity = objReg.UnitItem;
                         foreach (EdlDRO.dgSerReceiving item in objReg.Receivings)
                         {
@@ -448,7 +449,22 @@ namespace AppDRO
                                 item.QtyIng += obj.Quantity;
                                 obj.DocTyp = item.DocTyp;
                                 obj.DocID = item.DocID;
+                                Flag = true;
                                 break;
+                            }
+                        }
+                        if (!Flag)
+                        {
+                            foreach (EdlDRO.dgSerReceiving item in objReg.Receivings)
+                            {
+                                if (item.QtyRec == 0)
+                                {
+                                    item.QtyIng += obj.Quantity;
+                                    obj.DocTyp = item.DocTyp;
+                                    obj.DocID = item.DocID;
+                                    Flag = true;
+                                    break;
+                                }
                             }
                         }
                         objReg.PackCount++;

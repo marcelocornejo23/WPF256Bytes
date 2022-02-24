@@ -9,8 +9,8 @@
              xmlns:dro="clr-namespace:AppDRO"          
              mc:Ignorable="d" 
              cntPrimaryKey="DocID" cntAllowBtnDuplicate="False"
-             cntAllowBtnNew="False" cntAllowBtnEdit="False" 
-             cntAllowBtnDelete="False" cntAllowBtnState="True"
+             cntAllowBtnNew="False" cntAllowBtnEdit="True" 
+             cntAllowBtnDelete="True" cntAllowBtnState="False"
              cntQueryOrder="DocDate Desc" cntAllowBtnAudit="True"
              d:DesignHeight="300" d:DesignWidth="300">
     <Grid x:Name="grdChildForm"
@@ -111,10 +111,10 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <cc:bcDataGrid x:Name="dtgDViewS" Grid.Row="0"
-                        Width="1000" Height="300" 
+                    <cc:ceDataGrid x:Name="dtgDViewS" Grid.Row="0"
+                        Width="1000" Height="300" CanUserAddRows="False"
                         CanUserResizeColumns="True"                                   
-                        Style="{DynamicResource DataGridStyle}">
+                        Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding ProductName}"
                                     Header="PRODUCTO" Width="200" 
@@ -123,7 +123,7 @@
                                     Header="PRESENTACION" Width="171"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                    Header="SERIE" Width="250" IsReadOnly="True"
+                                    Header="SERIE" Width="234" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Batch}"
                                 Header="LOTE" Width="120" IsReadOnly="True"
@@ -156,7 +156,7 @@
                                 Header=" "  IsReadOnly="True"
                                 CellStyle="{StaticResource DataGridFlagSntStyle}"/>
                         </DataGrid.Columns>
-                    </cc:bcDataGrid>
+                    </cc:ceDataGrid>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 
                             valWidth="50" cntMargin="922,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               

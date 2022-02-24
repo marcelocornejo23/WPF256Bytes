@@ -143,6 +143,14 @@ Begin
 					and d.CreUser=z.CreUser and d.CreDate=z.CreDate
 				Group By z.DocTyp,z.DocID) z
 			Where y.Doc=z.Doc and y.DocID=z.DocID and y.SerialID=0
+
+		Delete [sto].[SerOrders] Where DocID In
+			(Select a.DocID
+				From [sto].[SerOrders] a
+				Left Outer Join [sto].[Transactions] b On b.Doc='OS'
+					and a.DocID=b.DocID
+				Where b.DocID is null)
+
 		Update [sto].[InventoriesDetail] 
 			Set QtySer=y.QtySer-z.QtySer,Controlled=0,ConUser=0,ConDate=null
 			From [sto].[InventoriesDetail] y,
