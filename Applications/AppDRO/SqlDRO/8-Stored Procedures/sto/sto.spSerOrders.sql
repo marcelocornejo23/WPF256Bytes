@@ -45,10 +45,80 @@ End
 Return @Flag
 GO
 
-Create Or Alter Procedure [sto].[uspActDocsSerOrders] 
+Create Or Alter Procedure [sto].[uspUpdDocsSerOrdersDetail]
+(
+	@XmlPath varchar(100),@XmlCollection nvarchar(max),
+	@DocID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Delete [pro].[ProdSerials] Where SerialID In
+				(Select a.SerialID
+					From [sto].[Transactions] a
+					Left Outer Join OpenXml (@iDoc,@XmlPath,2)
+					With (SerialID int) b On a.SerialID=b.SerialID
+					Where a.Doc='OS' and a.DocID=@DocID
+						and b.SerialID Is Null)
+			Set @Flag=@@Rowcount
+			Exec sp_xml_removedocument @iDoc
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @idoc is not null Exec sp_xml_removedocument @idoc
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sto].[uspUpdDocsSerOrders]
 (
 	@XmlPath varchar(50),@XmlEntity nvarchar(max),
-	@StdID char(1),@UserLog varchar(20)
+		@XmlPathDetail varchar(100),
+		@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int,@DocID int
+	Declare @iDoc int,@XmlDoc varchar(max)	
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Exec [sto].[uspUpdDocsSerOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Begin Try
+			Exec sp_xml_removedocument @idoc
+		End Try	Begin Catch	End Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Declare @ErrorProcedure nvarchar(126)=OBJECT_NAME(@@PROCID)
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog,@ErrorProcedure
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [sto].[uspDelDocsSerOrders] 
+(
+	@XmlPath varchar(50),@XmlEntity nvarchar(max),
+	@UserLog varchar(20)
 )
 As
 Begin
@@ -58,12 +128,16 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Update [sto].[SerOrders] 
-			Set StdID=@StdID,UpdUser=@UserLog,UpdDate=getdate() 
-			From [sto].[SerOrders]
+		Delete From [sto].[SerOrders]
 			Where DocID In (Select DocID From 
 				OpenXml (@iDoc,@XmlPath,2) 
 				With (DocID int))
+		Delete From [pro].[ProdSerials] Where SerialID In 
+			(Select SerialID From [sto].[Transactions]
+				Where Doc='OS' and DocID In 
+				(Select DocID From 
+				OpenXml (@iDoc,@XmlPath,2) 
+				With (DocID int)))
 		Set @Flag=@@Rowcount
 		Exec sp_xml_removedocument @iDoc
 	End Try

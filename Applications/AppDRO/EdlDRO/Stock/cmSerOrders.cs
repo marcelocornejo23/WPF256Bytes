@@ -146,33 +146,17 @@ namespace EdlDRO
         private void Series_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SubQtySer");
-            RaisePropertyChanged("FlagSnt");
+            RaisePropertyChanged("FlagTra");
         }
         public int SubQtySer
         {
             get { return Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum(); }
         }
-        public string FlagSnt
+        public string FlagTra
         {
             get
             {
-                string retval = "";
-                int totser = Series.Where(x => x.ProductID != 0).Select(x => x.Quantity).Sum();
-                int totinf = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.SNTInf).Select(x => x.Quantity).Sum();
-                int tottra = Series.Where(x => !String.IsNullOrWhiteSpace(x.ProductName) & x.TransNum > 0).Select(x => x.Quantity).Sum();
-                if (totser > 0)
-                {
-                    if (totinf == 0)
-                        retval = "l";
-                    else
-                    {
-                        if (tottra == 0)
-                            retval = "r";
-                        else
-                            retval = totinf > tottra ? "y" : "g";
-                    }
-                }
-                return retval;
+                return Series.Where(x => x.Transactions > 0).Count() > 0 ? "r" : "";
             }
         }
         #endregion

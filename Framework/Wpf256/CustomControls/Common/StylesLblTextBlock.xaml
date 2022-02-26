@@ -664,9 +664,56 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-    </Style>    
-   
-   
+    </Style>
+
+
+    <Style x:Key="TextFlagTraStyle" TargetType="{x:Type TextBlock}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding FlagTra}" Value="w">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="White"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding FlagTra}" Value="r">
+                <Setter Property="Background" Value="Red" />
+                <Setter Property="Foreground" Value="Red"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="LbvDGFlagTraStyle" TargetType="{x:Type cc:ccLblTextBlock}">
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="Key" Value=""/>
+        <Setter Property="lblWidth" Value="1"/>
+        <Setter Property="valWidth" Value="7"/>
+        <Setter Property="lblBackground" Value="#FF688CAF"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type cc:ccLblTextBlock}">
+                    <Grid Name="grd" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Name="col1"/>
+                            <ColumnDefinition Name="col2"/>
+                            <ColumnDefinition Name="col3"/>
+                        </Grid.ColumnDefinitions>
+                        <cc:bcTextBlock x:Name="lbl" Grid.Column="0" Margin="0,0,0,0" 
+                           Text="{Binding Key, RelativeSource={RelativeSource TemplatedParent}}" 
+                           TextWrapping="Wrap"        
+                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="txt" Grid.Column="1" HorizontalAlignment="Left"
+                            Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, 
+                            UpdateSourceTrigger=PropertyChanged}"
+                            FontWeight="Bold" TextAlignment="Right"  Padding="0,0,5,0"          
+                            Style="{DynamicResource TextFlagTraStyle}" 
+                            VerticalAlignment="Top"/>
+                        <cc:bcTextBlock x:Name="sep" Grid.Column="2" Margin="0,0,0,0" 
+                           Width="1" Background="#FF688CAF" Height="20" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+
     <Style x:Key="TextFlagOrdStyle" TargetType="{x:Type TextBlock}">
         <Style.Triggers>
             <DataTrigger Binding="{Binding FlagOrd}" Value="w">

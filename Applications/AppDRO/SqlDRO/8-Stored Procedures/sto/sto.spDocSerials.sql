@@ -141,14 +141,22 @@ Begin
 			Quantity=case when a.Quantity<0 then a.Quantity*-1 
 				else a.Quantity end,a.SNTInf,a.TransNum,
 			a.PackID,PackCode=isnull(d.LabelCode,''),
-			Transactions=(Select Count(SerialID) From [sto].[Transactions] 
-				Where SerialID=a.SerialID and UpdDate>a.UpdDate)
+			Transactions=sum(case when z.SerialID is null then 0 else 1 end)
 			From [sto].[Transactions] a
 			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
 			Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
 			Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
 			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
-			Where a.DocTyp=@Doc and a.DocTypID=@DocID and a.SerialID>0
+			Left Outer Join [sto].[Transactions] z On a.SerialID=z.SerialID	
+				and a.Doc<>z.Doc and a.DocID<>z.DocID
+			Where a.Doc=@Doc and a.DocID=@DocID and a.SerialID<>0
+			Group By a.DocID,a.DocID,a.StockID,a.WarehID,
+				a.ProductID,a.BatchID,a.SerialID,a.SNTInf,
+				a.PackID,a.TransNum,a.Quantity,
+				b.Name,c.ProductName,c.Detail,
+				c.BatchName,c.VtoDate,c.Gtin,C.Active,
+				c.TraceCode,c.LabelCode,c.SerieLength,
+				d.LabelCode,e.Name
 		Set @Flag=@@Rowcount
 	End Try
 	Begin Catch

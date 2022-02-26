@@ -125,7 +125,7 @@
                                     Header="PRESENTACION" Width="171"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding TraceGS1}"
-                                    Header="SERIE" Width="234" IsReadOnly="True"
+                                    Header="SERIE" Width="235" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                             <DataGridTextColumn Binding="{Binding Batch}"
                                 Header="LOTE" Width="120" IsReadOnly="True"
@@ -163,9 +163,9 @@
                             valWidth="50" cntMargin="922,0,0,0" valBinding="True"
                             txtStringFormatDisabled="0;;#"               
                             Style="{DynamicResource LbvDGTotRightStyle}"/>
-                    <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagSnt" 
+                    <cc:ccLblTextBlock Grid.Row="1" x:Name="FlagTra" 
                             cntMargin="972,0,0,0" valBinding="True"
-                            Style="{DynamicResource LbvDGFlagSntStyle}"/>
+                            Style="{DynamicResource LbvDGFlagTraStyle}"/>
                 </Grid>
             </ui:bcStackPanel>
         </Grid>
