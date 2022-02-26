@@ -47,13 +47,14 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <dro:ccCboIngs Grid.Row="0" x:Name="Ing" 
-                    valBinding="True" 
+                    valBinding="True" cntIsReadOnly="True"
                     cntTabOrder="2" cntIsGridQuery="true" 
                     lblWidth="70" valWidth="100"
                     cntMargin="0,0,0,0" cntIsRequired="True" 
                     Style="{DynamicResource genDocsStyle}"/>
                <cc:ccLblTextBox Grid.Row="0" x:Name="IngID" 
                     cntTabOrder="3" valBinding="True"
+                    cntIsReadOnly="True"
                     cntMargin="200,0,0,0" Key="Ingreso:"
                     cntIsGridQuery="true" lblWidth="60"             
                     Style="{DynamicResource genDocNumStyle}"/>
@@ -61,10 +62,10 @@
                     valBinding="True" valWidth="250" 
                     cntMargin="-30,0,0,0" lblWidth="100"
                     cboIsTargetUpdateEnabled="True"
-                    cboEntityName="Producto"
+                    cboEntityName="Producto" cntIsReadOnly="True"
                     Style="{DynamicResource proProductRepStyle}"/>
                 <dro:ccCboStocks Grid.Row="2" x:Name="StockID" 
-                    Key="Stock:" 
+                    Key="Stock:" cntIsReadOnly="True"
                     valBinding="true" valWidth="250" 
                     cntMargin="-30,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
@@ -78,6 +79,7 @@
                 </Grid.RowDefinitions>
                 <cc:ccLblDatePicker Grid.Row="0" x:Name="DocDate" 
                     Key="Fecha:" valBinding="True"
+                    cntIsReadOnly="True"
                     cntTabOrder="1" cntIsGridQuery="true" 
                     cntMargin="-40,0,0,0" lblWidth="100"
                     Style="{DynamicResource wpfDateStyle}"/>
@@ -89,7 +91,7 @@
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
                     valBinding="True" lblWidth="100"
                     valWidth="280" txtHeight="45" 
-                    cntMargin="-40,0,0,0"           
+                    cntMargin="-40,0,0,0" cntIsReadOnly="True"          
                     Style="{DynamicResource genNoteStyle}"/>
                 <cc:ccPopupExpander Grid.Row="1"
                     CntMain="AppERP.cnStdDocStd,AppERP"  
@@ -152,9 +154,9 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </cc:dgTemplateColumn>
-                            <DataGridTextColumn Binding="{Binding FlagSnt}" 
+                            <DataGridTextColumn Binding="{Binding FlagTra}" 
                                 Header=" "  IsReadOnly="True"
-                                CellStyle="{StaticResource DataGridFlagSntStyle}"/>
+                                CellStyle="{StaticResource DataGridFlagTraStyle}"/>
                         </DataGrid.Columns>
                     </cc:ceDataGrid>
                     <cc:ccLblTextBlock Grid.Row="1" x:Name="SubQtySer" 

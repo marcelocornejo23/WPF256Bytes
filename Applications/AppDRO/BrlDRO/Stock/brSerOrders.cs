@@ -13,7 +13,7 @@ namespace BrlDRO
         public brDocsSerOrders()
         {
             _oDal = new DalDRO.daSerOrders();
-        }
+        }--73698687
 
         #region GetData
         public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)

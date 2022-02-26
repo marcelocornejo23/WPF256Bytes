@@ -123,6 +123,44 @@ End
 Return @Flag
 GO
 
+Create Or Alter Procedure [sto].[uspGetDocsSerSerialsDetail]
+(
+	@Doc char(2),@DocID int,@UserLog varchar(20)
+)
+As
+--'OS'
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select a.DocID,a.StockID,StockName=isnull(e.Name,''),
+			a.WarehID,WarehName=isnull(b.Name,''),
+			a.ProductID,c.ProductName,c.Detail,c.Active,
+			a.BatchID,Batch=c.BatchName,c.VtoDate,c.Gtin,
+			a.SerialID,c.TraceCode,c.LabelCode,c.SerieLength,
+			Quantity=case when a.Quantity<0 then a.Quantity*-1 
+				else a.Quantity end,a.SNTInf,a.TransNum,
+			a.PackID,PackCode=isnull(d.LabelCode,''),
+			Transactions=(Select Count(SerialID) From [sto].[Transactions] 
+				Where SerialID=a.SerialID and UpdDate>a.UpdDate)
+			From [sto].[Transactions] a
+			Left Outer Join [sto].[Warehouses] b On a.WarehID=b.WarehID
+			Left Outer Join [pro].[vProdSeries] c On a.SerialID=c.SerialID
+			Left Outer Join [pro].[ProdPacks] d On a.PackID=d.PackID
+			Left Outer Join [sto].[Stocks] e On a.StockID=e.StockID
+			Where a.DocTyp=@Doc and a.DocTypID=@DocID and a.SerialID>0
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
 Create Or Alter Procedure [sto].[uspGetDocsVarSerialsDetail]
 (
 	@Doc char(2),@DocID int,@UserLog varchar(20)

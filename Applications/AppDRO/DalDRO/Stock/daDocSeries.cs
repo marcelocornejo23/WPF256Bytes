@@ -6,14 +6,14 @@ using System.Data;
 using System.Data.SqlClient;
 
 namespace DalDRO
-{ 
+{
     public class daDocSeries
     {
         #region GetSeries
         public DataTable GetSeries(string Doc, int DocID, string UserLog)
         {
             string SpName = "[sto].[uspGetDocsVarSerialsDetail]";
-            switch(Doc)
+            switch (Doc)
             {
                 case "IC":
                 case "IN":
@@ -25,6 +25,9 @@ namespace DalDRO
                     break;
                 case "FC":
                     SpName = "[sto].[uspGetDocsFacSerialsDetail]";
+                    break;
+                case "OS":
+                    SpName = "[sto].[uspGetDocsSerSerialsDetail]";
                     break;
             }
             DataTable dt = new DataTable();
@@ -61,6 +64,6 @@ namespace DalDRO
             }
             return dt;
         }
-        #endregion
+        #endregion    }
     }
 }

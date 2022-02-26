@@ -28,6 +28,7 @@ namespace EdlDRO
         private int _serielength;
         private int _quantity;
         private bool _active;
+        private int _transactions;
 
         #region Deposito
         public int WarehID
@@ -283,6 +284,23 @@ namespace EdlDRO
                     }
                 }
                 return retval;
+            }
+        }
+
+        public int Transactions
+        {
+            get { return _transactions; }
+            set { _transactions = value; 
+                RaisePropertyChanged("Transactions");
+                RaisePropertyChanged("FlagTra");
+            }
+        }
+
+        public string FlagTra
+        {
+            get
+            {
+                return _transactions > 0 ? "red" : "";
             }
         }
         #endregion

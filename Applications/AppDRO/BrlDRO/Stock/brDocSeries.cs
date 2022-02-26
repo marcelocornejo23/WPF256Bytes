@@ -40,6 +40,11 @@ namespace BrlDRO
                     oEntity.Quantity = Bdl256.fnHelper.ConvertToInt32(dr["Quantity"]);
                     oEntity.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SntInf"]);
                     oEntity.TransNum = Bdl256.fnHelper.ConvertToInt64(dr["TransNum"]);
+                    if(Doc=="OS")
+                    {
+                        oEntity.Transactions = Bdl256.fnHelper.ConvertToInt32(dr["Transactions"]);
+                        oEntity.IsLocked = oEntity.Transactions > 0 ? true : false;
+                    }
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.ProductName).ThenBy(x => x.Detail).ThenBy(x => x.VtoDate).ThenBy(x => x.Batch).ThenBy(x => x.PackID).ThenBy(x => x.TraceCode));

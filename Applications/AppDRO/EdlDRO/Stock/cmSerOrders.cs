@@ -217,6 +217,16 @@ namespace EdlDRO
             return retval;
         }
         #endregion
+
+        #region ValidLocked
+        public override string ValidLocked()
+        {
+            string RetVal = "";
+            if (Series.Where(x => x.IsLocked).ToList().Count > 0)
+                RetVal += "Existen Series con Movimientos Posteriores";
+            return RetVal;
+        }
+        #endregion
     }
     #endregion
 }
