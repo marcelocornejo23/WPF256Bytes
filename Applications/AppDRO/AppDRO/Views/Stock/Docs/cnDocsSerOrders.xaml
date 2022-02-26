@@ -115,7 +115,7 @@
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgDViewS" Grid.Row="0"
                         Width="1000" Height="300" CanUserAddRows="False"
-                        CanUserResizeColumns="True"                                   
+                        CanUserResizeColumns="True" cntIsRequired="False"                                  
                         Style="{DynamicResource DataGridEditErrorStyle}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Binding="{Binding ProductName}"

@@ -66,6 +66,7 @@ Begin
 					Left Outer Join OpenXml (@iDoc,@XmlPath,2)
 					With (SerialID int) b On a.SerialID=b.SerialID
 					Where a.Doc='OS' and a.DocID=@DocID
+						and a.SerialID>0
 						and b.SerialID Is Null)
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
@@ -97,6 +98,11 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
+			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+			Set @DocID=(Select DocID From OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int))
+			Exec sp_xml_removedocument @iDoc
 			Exec [sto].[uspUpdDocsSerOrdersDetail] @XmlPathDetail,@XmlEntity,@DocID,@UserLog
 		Commit Transaction
 	End Try
@@ -128,10 +134,6 @@ Begin
 	Begin Try
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
-		Delete From [sto].[SerOrders]
-			Where DocID In (Select DocID From 
-				OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int))
 		Delete From [pro].[ProdSerials] Where SerialID In 
 			(Select SerialID From [sto].[Transactions]
 				Where Doc='OS' and DocID In 
@@ -152,3 +154,4 @@ Begin
 End
 Return @Flag
 GO
+

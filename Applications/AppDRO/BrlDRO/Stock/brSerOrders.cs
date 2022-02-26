@@ -14,7 +14,6 @@ namespace BrlDRO
         {
             _oDal = new DalDRO.daSerOrders();
         }
-        //73698687
 
         #region GetData
         public override int GetData(List<Edl256.cmBaseINPC> oEntities, string Condition, string UserLog)
@@ -61,6 +60,32 @@ namespace BrlDRO
                 throw ex;
             }
             return oEntities.Count;
+        }
+        #endregion
+
+        #region UpdData
+        public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
+        {
+            DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
+            int Flag = -1;
+            try
+            {
+                Edl256.cmDocs obj = (Edl256.cmDocs)oEntity;
+                obj.Entity = null;
+                string XmlEntity = Brl256.brHelper.SerializeINPCToXML(obj);
+                string XmlPath = oEntity.GetType().Name;
+                string XmlPathDetail = XmlPath + "/Series/dgDocSerie";
+                Flag = oDal.UpdData(XmlPath, XmlEntity, XmlPathDetail, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return Flag;
         }
         #endregion
     }
