@@ -8,6 +8,14 @@ IF  EXISTS (SELECT * FROM sys.check_constraints WHERE object_id =
 IF EXISTS (SELECT * FROM sysobjects WHERE id = 
 	object_id(N'[pro].[ufnChkBatchsProduct]') 
     AND xtype IN (N'FN', N'IF', N'TF'))
+	DROP FUNCTION  [pro].[ufnChkBatchsProduct]
+GO
+
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IN_pro.Products_ProdFoxID' 
+    AND object_id = OBJECT_ID('[pro].[Products]'))
+	DROP INDEX [IN_pro.Products_ProdFoxID] ON [pro].[Products]
+CREATE NONCLUSTERED INDEX [IN_pro.Products_ProdFoxID]
+	ON [pro].[Products] ([ProdFoxID])
 GO
 
 Use [256SRV]
@@ -54,6 +62,12 @@ GO
 --SE BUSCAN LOTES REPETIDOS
 Use [256DRO]
 GO
+
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IN_pro.Products_ProdFoxID' 
+    AND object_id = OBJECT_ID('[pro].[Products]'))
+	DROP INDEX [IN_pro.Products_ProdFoxID] ON [pro].[Products]
+GO
+
 
 Select a.ProductID,a.Batch,a.VtoDate,a.ExpDate,a.GTin,a.BarCode,a.Troquel,a.CreDate,a.Active,a.BatchID,
 row_number() over(partition by a.ProductID,a.Batch Order By a.CreDate) as rn

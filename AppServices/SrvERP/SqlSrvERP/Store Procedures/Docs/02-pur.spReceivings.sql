@@ -106,9 +106,9 @@ Begin
 					CreUser=b.UpdUser,CreDate=b.UpdDate
 					From [ERPBosch].[Purchasing].[ReceivingDetails] a
 					Left Outer Join [ERPBosch].[Products].[Products] b On a.ProductID=b.ProductID
-					Left Outer Join [256SRV].[erp].[Products] y On a.ProductID=y.ERPProductID
+					Left Outer Join [256DRO].[pro].[Products] y On a.ProductID=y.ProdFoxID
 					Left Outer Join [256DRO].[pro].[Products] z On a.ProductID=z.ProductID
-					Where z.ProductID is null and y.ERPProductID is null
+					Where z.ProductID is null and y.ProdFoxID is null
 					Group By a.ProductID,b.Name,b.Detail,b.Active,b.Troquel,
 					b.BarCode,b.Gtin,b.Certificate,b.LaboratoryID,b.DrugID,b.PShapeID,b.AWayID,
 					b.PActID,b.PUnitID,b.CTypeID,b.STypeID,b.UTypeID,b.ZTypeID,b.Power,b.Cold,
@@ -159,7 +159,9 @@ Begin
 			Update [256DRO].[pur].[ReceivingsDetail]
 				Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1,Retained=z.Retained
 				From [256DRO].[pur].[ReceivingsDetail] y,
-				(Select Distinct DocID=b.DocNo,a.ProductID,a.BatchID,Retained=a.ConRet,
+				(Select Distinct DocID=b.DocNo,
+					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
+					a.BatchID,Retained=a.ConRet,
 					a.ConUser,ConDate=case when w.UpdDate is not null and w.UpdDate<a.ConDate 
 						then dateadd(ss,-4,w.upddate) 
 						else SUBSTRING(CONVERT(varchar,a.ConDate,121),1,17)+'00.000' end
@@ -170,6 +172,37 @@ Begin
 						From [ERPBosch].[Products].[vStockItems] a) as w 
 							On w.Doc='IC' and a.DocID=w.DocID and a.ProductID=w.ProductID and a.BatchID=w.BatchID
 					Where Control=1) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
+					and y.Controlled=0
+
+			--cantidad en remito mayor que cero pero ingresados igual cero
+			Update [256DRO].[pur].[ReceivingsDetail]
+				Set Controlled=1,ConUser=z.ConUser,ConDate=z.ConDate
+				From [256DRO].[pur].[ReceivingsDetail] y,
+				(Select a.DocID,a.ProductID,a.BatchID,
+					ConUser=b.CreUser,ConDate=b.CreDate
+					From [256DRO].[pur].[ReceivingsDetail] a
+					Left Outer Join [256DRO].[pur].[Receivings] b On a.DocID=b.DocID
+					Where a.Controlled=0 and a.Serialized=0 
+						and a.QtyRem>0 and a.QtyIng=0
+						and b.StdID<>'A') z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
+					and y.Controlled=0
+
+			--ingresos con devoluciones
+			Update [256DRO].[pur].[ReceivingsDetail]
+				Set Controlled=1,ConUser=z.ConUser,ConDate=z.ConDate
+				From [256DRO].[pur].[ReceivingsDetail] y,
+				(Select a.DocID,a.ProductID,a.BatchID,
+					ConUser=b.CreUser,ConDate=b.CreDate
+					From [256DRO].[pur].[ReceivingsDetail] a
+					Left Outer Join [256DRO].[pur].[Receivings] b On a.DocID=b.DocID
+					Left Outer Join [ERPBosch].[Purchasing].[Receivings] c On a.DocID=c.DocNo
+					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] d On c.DocID=d.DocID
+						and a.ProductID=d.ProductID and a.BatchID=d.BatchID
+					Where a.Controlled=0 and a.Serialized=0 
+						and a.QtyRem>0 and a.QtyIng>0 and d.QtyDev>0
+						and b.StdID<>'A') z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
 					and y.Controlled=0
 

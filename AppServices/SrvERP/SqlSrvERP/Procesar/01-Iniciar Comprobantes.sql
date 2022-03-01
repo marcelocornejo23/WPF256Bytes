@@ -70,6 +70,23 @@ CREATE NONCLUSTERED INDEX IX_stoSerOrders_ID_PERIOD_COLUMNS
    ON his.stoSerOrders (ValidFrom, ValidTo, DocID);   
 GO
 
+Create Or Alter Trigger [sto].[fdSerOrders] On [sto].[SerOrders] For Delete As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Delete From [sto].[Transactions] 
+			Where Doc='OS' and SerialID=0
+				and DocID In (Select docid From Deleted)
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'WorkOrdersDev' AND TABLE_SCHEMA = 'pur')
     DROP TABLE  [pur].[WorkOrdersDev]
@@ -271,7 +288,6 @@ Delete From sto.ProductStock
 Delete From pro.ProdSerials
 Delete From sto.Transactions
 Delete From pro.Batchs
-Delete From pro.Products Where AlfaBetaID=0
 GO
 
 Update pur.Invoices Set FacItemID=1

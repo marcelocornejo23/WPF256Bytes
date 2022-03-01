@@ -28,8 +28,10 @@ Create Or Alter Function [erp].[ufnGetProductID](@ERPProductID int)
 Returns Int
 As
 Begin
-	Declare @RetVal int=(Select ProductID From [erp].[Products]
-		Where ERPProductID=@ERPProductID)
+	--Declare @RetVal int=(Select ProductID From [erp].[Products]
+	--	Where ERPProductID=@ERPProductID)
+	Declare @RetVal int=(Select ProductID From [256DRO].[pro].[Products]
+		Where ProdFoxID=@ERPProductID)
 	If @RetVal is null Set @RetVal=@ERPProductID
 	Return @RetVal 
 End
