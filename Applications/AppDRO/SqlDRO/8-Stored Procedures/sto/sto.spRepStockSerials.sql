@@ -1,11 +1,12 @@
 ﻿Create Or Alter View [pur].[vDevolutionsSto]
 AS
 Select a.DocID,a.UpdDate,a.UpdUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
-	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
-	a.AgentID,AgentName=isnull(c.Name,'')
+	EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+	b.AgentID,AgentName=isnull(d.Name,'')
 	From [pur].[Devolutions] a
-	Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
-	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
+	Left Outer Join [pur].[WorkOrdersDev] b On a.WorkID=b.WorkID
+	Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+	Left Outer Join [snt].[Agents] d On b.AgentID=d.AgentID
 GO
 
 Create Or Alter View [pur].[vDevOrdersSto]
@@ -42,36 +43,40 @@ Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
 	Left Outer Join [sal].[Invoices] f On d.DevLet<>'R' and d.DevID=f.DocID
 GO
 
+--REHACER ESTAN MAL
 Create Or Alter View [sal].[vDevRejectedSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
-	DocTip=case when d.DevLet='R' then 'RV' else f.Doc end,
-	DocPto=case when d.DevLet='R' then e.DocPto else f.DocPto end,
-	DocNum=case when d.DevLet='R' then e.DocNum else f.DocNum end,
-	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-	a.AgentID,AgentName=isnull(c.Name,'')
+Select a.DocID,a.UpdDate,a.UpdUser,DocLet=e.DevLet,
+	DocTip=case when e.DevLet='R' then 'RV' else g.Doc end,
+	DocPto=case when e.DevLet='R' then f.DocPto else g.DocPto end,
+	DocNum=case when e.DevLet='R' then f.DocNum else g.DocNum end,
+	EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+	b.AgentID,AgentName=isnull(d.Name,'')
 	From [sal].[DevRejected] a
-	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
-	Left Outer Join [sal].[DevOrders] d On a.OrdID=d.DocID
-	Left Outer Join [sal].[DispatchNotes] e On d.DevLet='R' and d.DevID=e.DocID
-	Left Outer Join [sal].[Invoices] f On d.DevLet<>'R' and d.DevID=f.DocID
+	Left Outer Join [sal].[WorkOrdersRej] b On a.WorkID=b.WorkID
+	Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+	Left Outer Join [snt].[Agents] d On b.AgentID=d.AgentID
+	Left Outer Join [sal].[DevOrders] e On e.DocID=1---a.OrdID=e.DocID
+	Left Outer Join [sal].[DispatchNotes] f On e.DevLet='R' and e.DevID=f.DocID
+	Left Outer Join [sal].[Invoices] g On e.DevLet<>'R' and e.DevID=g.DocID
 GO
 
+--REHACER ESTAN MAL
 Create Or Alter View [sal].[vDevReceivingsSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
-	DocTip=case when d.DevLet='R' then 'RV' else f.Doc end,
-	DocPto=case when d.DevLet='R' then e.DocPto else f.DocPto end,
-	DocNum=case when d.DevLet='R' then e.DocNum else f.DocNum end,
-	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-	a.AgentID,AgentName=isnull(c.Name,'')
+Select a.DocID,a.UpdDate,a.UpdUser,DocLet=e.DevLet,
+	DocTip=case when e.DevLet='R' then 'RV' else g.Doc end,
+	DocPto=case when e.DevLet='R' then f.DocPto else g.DocPto end,
+	DocNum=case when e.DevLet='R' then f.DocNum else g.DocNum end,
+	EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
+	e.AgentID,AgentName=isnull(d.Name,'')
 	From [sal].[DevReceivings] a
-	Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
-	Left Outer Join [sal].[DevOrders] d On a.OrdID=d.DocID
-	Left Outer Join [sal].[DispatchNotes] e On d.DevLet='R' and d.DevID=e.DocID
-	Left Outer Join [sal].[Invoices] f On d.DevLet<>'R' and d.DevID=f.DocID
+	Left Outer Join [sal].[WorkOrdersDev] b On a.WorkID=b.WorkID
+	Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
+	Left Outer Join [snt].[Agents] d On b.AgentID=d.AgentID
+	Left Outer Join [sal].[DevOrders] e On e.DocID=1---a.OrdID=e.DocID
+	Left Outer Join [sal].[DispatchNotes] f On e.DevLet='R' and e.DevID=f.DocID
+	Left Outer Join [sal].[Invoices] g On e.DevLet<>'R' and e.DevID=g.DocID
 GO
 
 Create Or Alter View [sal].[vDispatchNotesSto]

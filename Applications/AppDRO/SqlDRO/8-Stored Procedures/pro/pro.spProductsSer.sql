@@ -182,6 +182,7 @@ Begin
 						Left Outer Join [sto].[Stocks] d On a.StockID=d.StockID
 						Left Outer Join [sto].[Warehouses] e On a.WarehID=e.WarehID
 						Where (len(@SearchText)<21 and rtrim(substring(TraceCode,19,len(TraceCode)-18))=@SearchText)
+							or (len(@SearchText)<39 and TraceCode=@SearchText)
 							or (len(@SearchText)>20 and LabelCode=@SearchText)
 			End
 		If @SearchSource=3	-- ProdPacks

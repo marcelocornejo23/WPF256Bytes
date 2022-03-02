@@ -269,7 +269,7 @@
                     </Grid.RowDefinitions>
                     <cc:ceDataGrid x:Name="dtgPGroup" Grid.Row="0"
                         Width="840" Height="300" 
-                        CanUserAddRows="False" CanUserDeleteRows="False"
+                        CanUserAddRows="True" CanUserDeleteRows="False"
                         RowStyle="{StaticResource DataGridRowBaseStyle}"
                         RowDetailsTemplate="{StaticResource DetailTemplate}"
                         RowDetailsVisibilityChanged="dtgPGroup_RowDetailsVisibilityChanged"

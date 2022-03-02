@@ -25,7 +25,7 @@ As
 		Left Outer Join [pur].[Receivings] b On w.DocID=b.DocID 
 		Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
 		Left Outer Join [gen].[vCities] d On c.CityID=d.CityID
-		Left Outer Join [snt].[vAgents] e On a.AgentID=e.AgentID
+		Left Outer Join [snt].[vAgents] e On b.AgentID=e.AgentID
 		Left Outer Join [log].[Carriers] f On b.CarrierID=f.CarrierID
 		Where w.rn=1
 GO
