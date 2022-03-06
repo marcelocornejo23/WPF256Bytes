@@ -24,6 +24,7 @@ namespace EdlDRO
         private int _productid;
         private string _productname;
         private string _detail;
+        private string _batch;
         private string _expdate="";
         private int _units;
         private int _stockid;
@@ -73,6 +74,11 @@ namespace EdlDRO
         {
             get { return _units; }
             set { _units = value; RaisePropertyChanged("Units"); }
+        }
+        public string Batch
+        {
+            get { return _batch; }
+            set { _batch = value; RaisePropertyChanged("Batch"); }
         }
         public string ExpDate
         {

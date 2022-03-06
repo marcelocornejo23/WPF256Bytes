@@ -79,17 +79,27 @@ namespace AppDRO
                             Grupo = oEnt.CTempName;
                             break;
                     }
+                    string Temp = "";
+                    switch(oEnt.CTempID)
+                    {
+                        case 2:
+                            Temp = "FRIO";
+                            break;
+                        case 3:
+                            Temp = "CONT";
+                            break;
+                    }
                     dt.AdddtProductsRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                         oEnt.Name, oEnt.Detail,
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Active),
                         oEnt.BarCode, oEnt.Troquel, oEnt.Certificate, oEnt.Gtin,
-                        oEnt.CTempName, oEnt.LaboratoryName, oEnt.DrugName,
+                        Temp, oEnt.LaboratoryName, oEnt.DrugName,
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Serialized),
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.Labelled),
                         Wpf256.BaseHelper.BoolToString((bool)oEnt.SNTInf),
                         Wpf256.BaseHelper.StrZero(oEnt.AlfaBetaID, 5), Grupo);
                 }
-                //FormRep.BuildReport(new Reports.Productos.rpProducts(), dt, oCF);            
+                FormRep.BuildReport(new Reports.Productos.rpProducts(), dt, oCF);            
             }
             catch (Exception exCmd)
             {

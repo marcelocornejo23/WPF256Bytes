@@ -83,10 +83,10 @@ namespace AppDRO
                                     break;
                             }
                             dt0.AdddtStockExpsProRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
-                                oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName, 
+                                oEnt.ProductName, oEnt.Detail, oEnt.Batch, oEnt.ExpDate, oEnt.StockName, 
                                 oEnt.WarehName, oEnt.Units, Grupo);
                         }
-                        //FormRep.BuildReport(new Reports.Productos.rpStockExpsPro(), dt0, oCF);
+                        FormRep.BuildReport(new Reports.Stock.rpStockExpsPro(), dt0, oCF);
                         break;
                     case 1:
                         List<EdlDRO.rpStockExpSer> oCol1 = oBiz.RepStockExpsSer(obj.DateIni, obj.DateEnd,
@@ -133,10 +133,10 @@ namespace AppDRO
                                     break;
                             }
                             dt1.AdddtStockExpsSerRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
-                                oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.TraceCode, 
+                                oEnt.ProductName, oEnt.Detail, oEnt.Batch, oEnt.ExpDate, oEnt.TraceCode, 
                                 oEnt.StockName, oEnt.WarehName, oEnt.Units, Grupo);
                         }
-                        //FormRep.BuildReport(new Reports.Productos.rpStockExpsSer(), dt1, oCF);
+                        FormRep.BuildReport(new Reports.Stock.rpStockExpsSer(), dt1, oCF);
                         break;
                 }
             }

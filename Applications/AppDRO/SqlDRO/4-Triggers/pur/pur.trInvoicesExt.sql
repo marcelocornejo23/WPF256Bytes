@@ -40,11 +40,6 @@ Create Or Alter Trigger [pur].[fiInvoicesDetail] On [pur].[InvoicesDetail] For I
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Update [pur].[DispatchNotes] Set StdID='F'
-			From [pur].[DispatchNotes] Where DocID In
-			(Select DisID From Inserted a
-				Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
-				Where b.Doc='FC' Group By DisID)
 		Update [pur].[Receivings] Set StdID='F'
 			From [pur].[Receivings] Where DocID In
 			(Select DisID From Inserted a
@@ -66,11 +61,6 @@ Create Or Alter Trigger [pur].[fdInvoicesDetail] On [pur].[InvoicesDetail] For D
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Update [pur].[DispatchNotes] Set StdID=' '
-			From [pur].[DispatchNotes] Where DocID In
-			(Select DisID From Deleted a
-				Left Outer Join [pur].[Invoices] b On a.DocID=b.DocID
-				Where b.Doc='FC' Group By DisID)
 		Update [pur].[Receivings] Set StdID='X'
 			From [pur].[Receivings] Where DocID In
 			(Select DisID From Deleted a
