@@ -94,23 +94,23 @@ namespace AppDRO
                             obj.CTempID, obj.GroupID, obj.ProductID, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                             ThenBy(x => x.LaboratoryName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
-                            ThenBy(x => x.ExpDate).ThenBy(x => x.LabelCode);
+                            ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);
                         switch (obj.Orders)
                         {
                             case 1:
                                 SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.DrugName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
-                                    ThenBy(x => x.ExpDate).ThenBy(x => x.LabelCode);
+                                    ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);
                                 break;
                             case 2:
                                 SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.PTypeName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
-                                    ThenBy(x => x.ExpDate).ThenBy(x => x.LabelCode);
+                                    ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);
                                 break;
                             case 3:
                                 SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehID).
                                     ThenBy(x => x.CTempName).ThenBy(x => x.ProductName).ThenBy(x => x.Detail).
-                                    ThenBy(x => x.ExpDate).ThenBy(x => x.LabelCode);
+                                    ThenBy(x => x.ExpDate).ThenBy(x => x.TraceCode);
                                 break;
                         }
                         Reports.Stock.dsRepStocks.dtStockExpsSerDataTable dt1 = new Reports.Stock.dsRepStocks.dtStockExpsSerDataTable();
@@ -134,7 +134,7 @@ namespace AppDRO
                             }
                             dt1.AdddtStockExpsSerRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5) + " " +
                                 oEnt.ProductName.Trim() + " " + oEnt.Detail.Trim(), 
-                                oEnt.Batch, oEnt.ExpDate, oEnt.LabelCode,
+                                oEnt.Batch, oEnt.ExpDate, oEnt.TraceCode,
                                 oEnt.StockName, oEnt.WarehName, oEnt.Units, Grupo);
                         }
                         FormRep.BuildReport(new Reports.Stock.rpStockExpsSer(), dt1, oCF);

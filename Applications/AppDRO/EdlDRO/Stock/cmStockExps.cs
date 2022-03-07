@@ -111,11 +111,11 @@ namespace EdlDRO
     #region rpStockExpSer
     public class rpStockExpSer : rpStockExpPro
     {
-        private string _labelcode;
-        public string LabelCode
+        private string _tracecode;
+        public string TraceCode
         {
-            get { return _labelcode; }
-            set { _labelcode = value; RaisePropertyChanged("LabelCode"); }
+            get { return _tracecode; }
+            set { _tracecode = value; RaisePropertyChanged("TraceCode"); }
         }
     }
     #endregion
