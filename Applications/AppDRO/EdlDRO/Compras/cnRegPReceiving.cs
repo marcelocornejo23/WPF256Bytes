@@ -47,8 +47,6 @@ namespace EdlDRO.Compras
         private int _batchid;
         private string _batch;
         private string _expdate;
-        private int _ctempid;
-        private string _ctempname;
         public int _ctypeid;
         public bool _sntinf;
         private bool _labelled;
@@ -154,50 +152,7 @@ namespace EdlDRO.Compras
             get { return _expdate; }
             set { _expdate = value; RaisePropertyChanged("ExpDate"); }
         }
-        public int CTempID
-        {
-            get { return _ctempid; }
-            set
-            {
-                _ctempid = value;
-                RaisePropertyChanged("CTempID");
-                RaisePropertyChanged("CTempLet");
-            }
-        }
-        public string CTempName
-        {
-            get { return _ctempname; }
-            set
-            {
-                _ctempname = value;
-                RaisePropertyChanged("CTempName");
-                RaisePropertyChanged("CTempLet");
-            }
-        }
-        public string CTempLet
-        {
-            get
-            {
-                string RetVal = "";
-                switch (_ctempid)
-                {
-                    case 1:
-                        RetVal = "N";
-                        break;
-                    case 2:
-                        RetVal = "F";
-                        break;
-                    case 3:
-                        RetVal = "C";
-                        break;
-                    default:
-                        if (!String.IsNullOrEmpty(_ctempname))
-                            RetVal = _ctempname.Substring(0, 1);
-                        break;
-                }
-                return RetVal;
-            }
-        }
+
         public int HTypeID
         {
             get { return _htypeid; }
@@ -330,6 +285,55 @@ namespace EdlDRO.Compras
         {
             get { return _retained; }
             set { _retained = value; RaisePropertyChanged("Retained"); }
+        }
+        #endregion
+
+        #region Temperatura
+        private int _ctempid;
+        private string _ctempname;
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set
+            {
+                _ctempid = value;
+                RaisePropertyChanged("CTempID");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set
+            {
+                _ctempname = value;
+                RaisePropertyChanged("CTempName");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctempid)
+                {
+                    case 1:
+                        RetVal = "";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
+                }
+                return RetVal;
+            }
         }
         #endregion
 

@@ -1428,9 +1428,6 @@ namespace EdlDRO
         private int _drugid;
         private string _drugname;
         private int _expminmonth;
-        private int _ctempid;
-        private string _ctempname;
-        private string _ctempnote;
         private int _ctypeid;
         private int _stypeid;
         private int _units;
@@ -1602,55 +1599,6 @@ namespace EdlDRO
             get { return _labelled; }
             set { _labelled = value; RaisePropertyChanged("Labelled"); }
         }
-        public int CTempID
-        {
-            get { return _ctempid; }
-            set
-            {
-                _ctempid = value;
-                RaisePropertyChanged("CTempID");
-                RaisePropertyChanged("CTempLet");
-            }
-        }
-        public string CTempName
-        {
-            get { return _ctempname; }
-            set
-            {
-                _ctempname = value;
-                RaisePropertyChanged("CTempName");
-                RaisePropertyChanged("CTempLet");
-            }
-        }
-        public string CTempLet
-        {
-            get
-            {
-                string RetVal = "";
-                switch (_ctempid)
-                {
-                    case 1:
-                        RetVal = "N";
-                        break;
-                    case 2:
-                        RetVal = "F";
-                        break;
-                    case 3:
-                        RetVal = "C";
-                        break;
-                    default:
-                        if (!String.IsNullOrEmpty(_ctempname))
-                            RetVal = _ctempname.Substring(0, 1);
-                        break;
-                }
-                return RetVal;
-            }
-        }
-        public string CTempNote
-        {
-            get { return _ctempnote; }
-            set { _ctempnote = value; RaisePropertyChanged("CTempNote"); }
-        }
         public int STypeID
         {
             get { return _stypeid; }
@@ -1736,6 +1684,65 @@ namespace EdlDRO
         {
             get { return _expminmonth; }
             set { _expminmonth = value; RaisePropertyChanged("ExpMinMonth"); }
+        }
+        #endregion
+
+        #region Temperatura
+        private int _ctempid;
+        private string _ctempname;
+        private string _ctempnote;
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set
+            {
+                _ctempid = value;
+                RaisePropertyChanged("CTempID");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set
+            {
+                _ctempname = value;
+                RaisePropertyChanged("CTempName");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctempid)
+                {
+                    case 1:
+                        RetVal = "";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set
+            {
+                _ctempnote = value;
+                RaisePropertyChanged("CTempNote");
+            }
         }
         #endregion
     }

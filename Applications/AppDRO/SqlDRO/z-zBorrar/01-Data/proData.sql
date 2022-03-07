@@ -5,11 +5,11 @@ GO
 Set Identity_Insert [pro].[ConservationTemps] On
 GO
 Insert Into [pro].[ConservationTemps]
-	(CTempID,Name) values (1,'NATURAL')
+	(CTempID,Name,Note) values (1,'NATURAL','')
 Insert Into [pro].[ConservationTemps]
-	(CTempID,Name) values (2,'CADENA DE FRIO')
+	(CTempID,Name,Note) values (2,'CADENA DE FRIO','ENTRE MENOS DOS Y OCHO GRADOS CENTIGRADOS')
 Insert Into [pro].[ConservationTemps]
-	(CTempID,Name) values (3,'TEMPERATURA CONTROLADA')
+	(CTempID,Name,Note) values (3,'TEMPERATURA CONTROLADA','MENOR A VEINTICINCO GRADOS CENTIGRADOS')
 GO
 Set Identity_Insert [pro].[ConservationTemps] Off
 GO

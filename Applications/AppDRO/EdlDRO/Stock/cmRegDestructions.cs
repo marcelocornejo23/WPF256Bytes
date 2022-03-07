@@ -43,15 +43,71 @@ namespace EdlDRO
         public int SerieLength;
         public int UnitItem;
         public bool SNTInf;
-        public int CTempID;
-        public string CTempName;
-        public string CTempNote;
         public int CTypeID;
         public int HTypeID;
         public int STypeID;
         public int QtyOrd;
         public int QtyDes;
         public int EventTypeID;
+
+        #region Temperatura
+        private int _ctempid;
+        private string _ctempname;
+        private string _ctempnote;
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set
+            {
+                _ctempid = value;
+                RaisePropertyChanged("CTempID");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set
+            {
+                _ctempname = value;
+                RaisePropertyChanged("CTempName");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctempid)
+                {
+                    case 1:
+                        RetVal = "";
+                        break;
+                    case 2:
+                        RetVal = "F";
+                        break;
+                    case 3:
+                        RetVal = "C";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        public string CTempNote
+        {
+            get { return _ctempnote; }
+            set
+            {
+                _ctempnote = value;
+                RaisePropertyChanged("CTempNote");
+            }
+        }
+        #endregion
     }
     #endregion
 

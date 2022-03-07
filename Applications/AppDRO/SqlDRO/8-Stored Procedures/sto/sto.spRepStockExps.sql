@@ -14,13 +14,14 @@ Create Or Alter Procedure [sto].[uspRepStockExpsPro]
 As
 Begin
 	Begin Try
-		Select a.StockID,StockName=d.Name,a.WarehID,WarehName=e.Name,
+		Select a.StockID,StockName=d.Name,
+			a.WarehID,WarehName=e.Name,WareHOrd=e.OrdNum,
 			a.ProductID,ProductName=b.Name,Detail=b.Detail,
 			c.Batch,c.ExpDate,Units=SUM(a.Quantity),
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
-			CTempName=isnull(i.Name,'SIN CLASIFICAR')
+			b.CTempID,CTempName=isnull(i.Name,'SIN CLASIFICAR')
 		From [sto].[Transactions] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
@@ -40,7 +41,7 @@ Begin
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.WarehID,a.ProductID,
-			b.Name,b.Detail,c.Batch,c.ExpDate,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
+			b.Name,b.Detail,b.CTempID,c.Batch,c.ExpDate,d.Name,e.Name,e.OrdNum,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0
 	End Try
 	Begin Catch
@@ -67,13 +68,14 @@ Create Or Alter Procedure [sto].[uspRepStockExpsSer]
 As
 Begin
 	Begin Try
-		Select a.StockID,StockName=d.Name,a.WarehID,WarehName=e.Name,
+		Select a.StockID,StockName=d.Name,
+			a.WarehID,WarehName=e.Name,WareHOrd=e.OrdNum,
 			a.ProductID,ProductName=b.Name,Detail=b.Detail,
 			c.Batch,c.ExpDate,a.TraceCode,Units=a.UnitItem,
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),
-			CTempName=isnull(i.Name,'SIN CLASIFICAR')
+			b.CTempID,CTempName=isnull(i.Name,'SIN CLASIFICAR')
 		From [pro].[ProdSerials] a
 		Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID

@@ -24,12 +24,13 @@ namespace AppDRO
         {
             EdlDRO.rfStockExp def = new EdlDRO.rfStockExp();
             Edl256.InpcHelper.ResetProperties(def);
+            def.StockID = 1;
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfStockExp();
             ReportTypes.Add(new Edl256.edReportType { Name = "VENCIMIENTO POR PRODUCTOS" });
             ReportTypes.Add(new Edl256.edReportType { Name = "VENCIMIENTO POR SERIES" });
+            ReportDetail = "STOCK,DEPOSITOS";
             ReportOrders = "LABORATORIO,DROGA,TIPO DE PRODUCTO,TEMPERATURA";
-
             InitializeComponent();
         }
 
@@ -133,7 +134,7 @@ namespace AppDRO
                                     break;
                             }
                             dt1.AdddtStockExpsSerRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5) + " " +
-                                oEnt.ProductName.Trim() + " " + oEnt.Detail.Trim(), 
+                                oEnt.ProductName.Trim() + " " + oEnt.Detail.Trim() + " " + oEnt.CTempLet,
                                 oEnt.Batch, oEnt.ExpDate, oEnt.TraceCode,
                                 oEnt.StockName, oEnt.WarehName, oEnt.Units, Grupo);
                         }

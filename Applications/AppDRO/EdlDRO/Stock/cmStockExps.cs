@@ -31,10 +31,10 @@ namespace EdlDRO
         private string _stockname;
         private int _warehid;
         private string _warehname;
+        private int _warehord;
         private string _laboratoryname;
         private string _drugname;
         private string _ptypename;
-        private string _ctempname;
         public int ProductID
         {
             get { return _productid; }
@@ -70,6 +70,11 @@ namespace EdlDRO
             get { return _warehname; }
             set { _warehname = value; RaisePropertyChanged("WarehName"); }
         }
+        public int WarehOrd
+        {
+            get { return _warehord; }
+            set { _warehord = value; RaisePropertyChanged("WarehOrd"); }
+        }
         public int Units
         {
             get { return _units; }
@@ -95,16 +100,60 @@ namespace EdlDRO
             get { return _drugname; }
             set { _drugname = value; RaisePropertyChanged("DrugName"); }
         }
-        public string CTempName
-        {
-            get { return _ctempname; }
-            set { _ctempname = value; RaisePropertyChanged("CTempName"); }
-        }
         public string PTypeName
         {
             get { return _ptypename; }
             set { _ptypename = value; RaisePropertyChanged("PTypeName"); }
         }
+
+        #region Temperatura
+        private int _ctempid;
+        private string _ctempname;
+        public int CTempID
+        {
+            get { return _ctempid; }
+            set
+            {
+                _ctempid = value;
+                RaisePropertyChanged("CTempID");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempName
+        {
+            get { return _ctempname; }
+            set
+            {
+                _ctempname = value;
+                RaisePropertyChanged("CTempName");
+                RaisePropertyChanged("CTempLet");
+            }
+        }
+        public string CTempLet
+        {
+            get
+            {
+                string RetVal = "";
+                switch (_ctempid)
+                {
+                    case 1:
+                        RetVal = "";
+                        break;
+                    case 2:
+                        RetVal = "(F)";
+                        break;
+                    case 3:
+                        RetVal = "(C)";
+                        break;
+                    default:
+                        if (!String.IsNullOrEmpty(_ctempname))
+                            RetVal = _ctempname.Substring(0, 1);
+                        break;
+                }
+                return RetVal;
+            }
+        }
+        #endregion
     }
     #endregion
 
