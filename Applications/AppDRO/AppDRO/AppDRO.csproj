@@ -194,14 +194,26 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockExpsPro.cs">
-      <DependentUpon>rpStockExpsPro.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockExpsWhSer.cs">
+      <DependentUpon>rpStockExpsWhSer.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockExpsSer.cs">
-      <DependentUpon>rpStockExpsSer.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockExpsWhPro.cs">
+      <DependentUpon>rpStockExpsWhPro.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Stock\rpStockExpsWgPro.cs">
+      <DependentUpon>rpStockExpsWgPro.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Stock\rpStockExpsWgSer.cs">
+      <DependentUpon>rpStockExpsWgSer.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1913,13 +1925,21 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpProducts.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockExpsPro.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockExpsWhSer.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockExpsPro.cs</LastGenOutput>
+      <LastGenOutput>rpStockExpsWhSer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockExpsSer.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockExpsWhPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockExpsSer.cs</LastGenOutput>
+      <LastGenOutput>rpStockExpsWhPro.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Stock\rpStockExpsWgPro.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockExpsWgPro.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Stock\rpStockExpsWgSer.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockExpsWgSer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Trazabilidad\rpTransacErrDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
