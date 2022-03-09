@@ -2252,6 +2252,8 @@ namespace AppDRO.Reports.Stock {
             
             private global::System.Data.DataColumn columnGrupo;
             
+            private global::System.Data.DataColumn columnDetalle;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtStockUniBatDataTable() {
@@ -2359,6 +2361,14 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DetalleColumn {
+                get {
+                    return this.columnDetalle;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2394,7 +2404,7 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtStockUniBatRow AdddtStockUniBatRow(string Codigo, string Producto, string Presentacion, string Lote, string Vencimiento, string Stock, string Depostio, int Cantidad, string Grupo) {
+            public dtStockUniBatRow AdddtStockUniBatRow(string Codigo, string Producto, string Presentacion, string Lote, string Vencimiento, string Stock, string Depostio, int Cantidad, string Grupo, string Detalle) {
                 dtStockUniBatRow rowdtStockUniBatRow = ((dtStockUniBatRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -2405,7 +2415,8 @@ namespace AppDRO.Reports.Stock {
                         Stock,
                         Depostio,
                         Cantidad,
-                        Grupo};
+                        Grupo,
+                        Detalle};
                 rowdtStockUniBatRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtStockUniBatRow);
                 return rowdtStockUniBatRow;
@@ -2437,6 +2448,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnDepostio = base.Columns["Depostio"];
                 this.columnCantidad = base.Columns["Cantidad"];
                 this.columnGrupo = base.Columns["Grupo"];
+                this.columnDetalle = base.Columns["Detalle"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2460,6 +2472,8 @@ namespace AppDRO.Reports.Stock {
                 base.Columns.Add(this.columnCantidad);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
+                this.columnDetalle = new global::System.Data.DataColumn("Detalle", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDetalle);
                 this.columnCodigo.MaxLength = 5;
                 this.columnProducto.MaxLength = 50;
                 this.columnPresentacion.MaxLength = 50;
@@ -2468,6 +2482,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnStock.MaxLength = 30;
                 this.columnDepostio.MaxLength = 30;
                 this.columnGrupo.MaxLength = 50;
+                this.columnDetalle.MaxLength = 100;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2636,6 +2651,8 @@ namespace AppDRO.Reports.Stock {
             private global::System.Data.DataColumn columnTotalCPromedio;
             
             private global::System.Data.DataColumn columnGrupo;
+            
+            private global::System.Data.DataColumn columnDetalle;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -2816,6 +2833,14 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DetalleColumn {
+                get {
+                    return this.columnDetalle;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -2869,7 +2894,8 @@ namespace AppDRO.Reports.Stock {
                         decimal TotalDrogueria, 
                         decimal TotalUltCosto, 
                         decimal TotalCPromedio, 
-                        string Grupo) {
+                        string Grupo, 
+                        string Detalle) {
                 dtStockValBatRow rowdtStockValBatRow = ((dtStockValBatRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -2889,7 +2915,8 @@ namespace AppDRO.Reports.Stock {
                         TotalDrogueria,
                         TotalUltCosto,
                         TotalCPromedio,
-                        Grupo};
+                        Grupo,
+                        Detalle};
                 rowdtStockValBatRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtStockValBatRow);
                 return rowdtStockValBatRow;
@@ -2930,6 +2957,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnTotalUltCosto = base.Columns["TotalUltCosto"];
                 this.columnTotalCPromedio = base.Columns["TotalCPromedio"];
                 this.columnGrupo = base.Columns["Grupo"];
+                this.columnDetalle = base.Columns["Detalle"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -2971,6 +2999,8 @@ namespace AppDRO.Reports.Stock {
                 base.Columns.Add(this.columnTotalCPromedio);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
+                this.columnDetalle = new global::System.Data.DataColumn("Detalle", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDetalle);
                 this.columnCodigo.MaxLength = 5;
                 this.columnProducto.MaxLength = 50;
                 this.columnPresentacion.MaxLength = 50;
@@ -3128,6 +3158,8 @@ namespace AppDRO.Reports.Stock {
             
             private global::System.Data.DataColumn columnGrupo;
             
+            private global::System.Data.DataColumn columnDetalle;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtStockUniExpDataTable() {
@@ -3227,6 +3259,14 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DetalleColumn {
+                get {
+                    return this.columnDetalle;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -3262,7 +3302,7 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtStockUniExpRow AdddtStockUniExpRow(string Codigo, string Producto, string Presentacion, string Vencimiento, string Stock, string Depostio, int Cantidad, string Grupo) {
+            public dtStockUniExpRow AdddtStockUniExpRow(string Codigo, string Producto, string Presentacion, string Vencimiento, string Stock, string Depostio, int Cantidad, string Grupo, string Detalle) {
                 dtStockUniExpRow rowdtStockUniExpRow = ((dtStockUniExpRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -3272,7 +3312,8 @@ namespace AppDRO.Reports.Stock {
                         Stock,
                         Depostio,
                         Cantidad,
-                        Grupo};
+                        Grupo,
+                        Detalle};
                 rowdtStockUniExpRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtStockUniExpRow);
                 return rowdtStockUniExpRow;
@@ -3303,6 +3344,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnDepostio = base.Columns["Depostio"];
                 this.columnCantidad = base.Columns["Cantidad"];
                 this.columnGrupo = base.Columns["Grupo"];
+                this.columnDetalle = base.Columns["Detalle"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3324,6 +3366,8 @@ namespace AppDRO.Reports.Stock {
                 base.Columns.Add(this.columnCantidad);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
+                this.columnDetalle = new global::System.Data.DataColumn("Detalle", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDetalle);
                 this.columnCodigo.MaxLength = 5;
                 this.columnProducto.MaxLength = 50;
                 this.columnPresentacion.MaxLength = 50;
@@ -3331,6 +3375,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnStock.MaxLength = 30;
                 this.columnDepostio.MaxLength = 30;
                 this.columnGrupo.MaxLength = 50;
+                this.columnDetalle.MaxLength = 100;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3497,6 +3542,8 @@ namespace AppDRO.Reports.Stock {
             private global::System.Data.DataColumn columnTotalCPromedio;
             
             private global::System.Data.DataColumn columnGrupo;
+            
+            private global::System.Data.DataColumn columnDetalle;
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
@@ -3669,6 +3716,14 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DetalleColumn {
+                get {
+                    return this.columnDetalle;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -3721,7 +3776,8 @@ namespace AppDRO.Reports.Stock {
                         decimal TotalDrogueria, 
                         decimal TotalUltCosto, 
                         decimal TotalCPromedio, 
-                        string Grupo) {
+                        string Grupo, 
+                        string Detalle) {
                 dtStockValExpRow rowdtStockValExpRow = ((dtStockValExpRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -3740,7 +3796,8 @@ namespace AppDRO.Reports.Stock {
                         TotalDrogueria,
                         TotalUltCosto,
                         TotalCPromedio,
-                        Grupo};
+                        Grupo,
+                        Detalle};
                 rowdtStockValExpRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtStockValExpRow);
                 return rowdtStockValExpRow;
@@ -3780,6 +3837,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnTotalUltCosto = base.Columns["TotalUltCosto"];
                 this.columnTotalCPromedio = base.Columns["TotalCPromedio"];
                 this.columnGrupo = base.Columns["Grupo"];
+                this.columnDetalle = base.Columns["Detalle"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -3819,6 +3877,8 @@ namespace AppDRO.Reports.Stock {
                 base.Columns.Add(this.columnTotalCPromedio);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
+                this.columnDetalle = new global::System.Data.DataColumn("Detalle", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDetalle);
                 this.columnCodigo.MaxLength = 5;
                 this.columnProducto.MaxLength = 50;
                 this.columnPresentacion.MaxLength = 50;
@@ -3973,6 +4033,8 @@ namespace AppDRO.Reports.Stock {
             
             private global::System.Data.DataColumn columnGrupo;
             
+            private global::System.Data.DataColumn columnDetalle;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtStockUniProDataTable() {
@@ -4064,6 +4126,14 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DetalleColumn {
+                get {
+                    return this.columnDetalle;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -4099,7 +4169,7 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtStockUniProRow AdddtStockUniProRow(string Codigo, string Producto, string Presentacion, string Stock, string Depostio, int Cantidad, string Grupo) {
+            public dtStockUniProRow AdddtStockUniProRow(string Codigo, string Producto, string Presentacion, string Stock, string Depostio, int Cantidad, string Grupo, string Detalle) {
                 dtStockUniProRow rowdtStockUniProRow = ((dtStockUniProRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -4108,7 +4178,8 @@ namespace AppDRO.Reports.Stock {
                         Stock,
                         Depostio,
                         Cantidad,
-                        Grupo};
+                        Grupo,
+                        Detalle};
                 rowdtStockUniProRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtStockUniProRow);
                 return rowdtStockUniProRow;
@@ -4138,6 +4209,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnDepostio = base.Columns["Depostio"];
                 this.columnCantidad = base.Columns["Cantidad"];
                 this.columnGrupo = base.Columns["Grupo"];
+                this.columnDetalle = base.Columns["Detalle"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4157,12 +4229,15 @@ namespace AppDRO.Reports.Stock {
                 base.Columns.Add(this.columnCantidad);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
+                this.columnDetalle = new global::System.Data.DataColumn("Detalle", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDetalle);
                 this.columnCodigo.MaxLength = 5;
                 this.columnProducto.MaxLength = 50;
                 this.columnPresentacion.MaxLength = 50;
                 this.columnStock.MaxLength = 30;
                 this.columnDepostio.MaxLength = 30;
                 this.columnGrupo.MaxLength = 50;
+                this.columnDetalle.MaxLength = 100;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4328,6 +4403,8 @@ namespace AppDRO.Reports.Stock {
             
             private global::System.Data.DataColumn columnGrupo;
             
+            private global::System.Data.DataColumn columnDetalle;
+            
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public dtStockValProDataTable() {
@@ -4491,6 +4568,14 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn DetalleColumn {
+                get {
+                    return this.columnDetalle;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             [global::System.ComponentModel.Browsable(false)]
             public int Count {
                 get {
@@ -4542,7 +4627,8 @@ namespace AppDRO.Reports.Stock {
                         decimal TotalDrogueria, 
                         decimal TotalUltCosto, 
                         decimal TotalCPromedio, 
-                        string Grupo) {
+                        string Grupo, 
+                        string Detalle) {
                 dtStockValProRow rowdtStockValProRow = ((dtStockValProRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
                         Codigo,
@@ -4560,7 +4646,8 @@ namespace AppDRO.Reports.Stock {
                         TotalDrogueria,
                         TotalUltCosto,
                         TotalCPromedio,
-                        Grupo};
+                        Grupo,
+                        Detalle};
                 rowdtStockValProRow.ItemArray = columnValuesArray;
                 this.Rows.Add(rowdtStockValProRow);
                 return rowdtStockValProRow;
@@ -4599,6 +4686,7 @@ namespace AppDRO.Reports.Stock {
                 this.columnTotalUltCosto = base.Columns["TotalUltCosto"];
                 this.columnTotalCPromedio = base.Columns["TotalCPromedio"];
                 this.columnGrupo = base.Columns["Grupo"];
+                this.columnDetalle = base.Columns["Detalle"];
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -4636,6 +4724,8 @@ namespace AppDRO.Reports.Stock {
                 base.Columns.Add(this.columnTotalCPromedio);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
+                this.columnDetalle = new global::System.Data.DataColumn("Detalle", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnDetalle);
                 this.columnCodigo.MaxLength = 5;
                 this.columnProducto.MaxLength = 50;
                 this.columnPresentacion.MaxLength = 50;
@@ -6708,6 +6798,22 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Detalle {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtStockUniBat.DetalleColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Detalle\' in table \'dtStockUniBat\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtStockUniBat.DetalleColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCodigoNull() {
                 return this.IsNull(this.tabledtStockUniBat.CodigoColumn);
             }
@@ -6812,6 +6918,18 @@ namespace AppDRO.Reports.Stock {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetGrupoNull() {
                 this[this.tabledtStockUniBat.GrupoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDetalleNull() {
+                return this.IsNull(this.tabledtStockUniBat.DetalleColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDetalleNull() {
+                this[this.tabledtStockUniBat.DetalleColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -7119,6 +7237,22 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Detalle {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtStockValBat.DetalleColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Detalle\' in table \'dtStockValBat\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtStockValBat.DetalleColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCodigoNull() {
                 return this.IsNull(this.tabledtStockValBat.CodigoColumn);
             }
@@ -7332,6 +7466,18 @@ namespace AppDRO.Reports.Stock {
             public void SetGrupoNull() {
                 this[this.tabledtStockValBat.GrupoColumn] = global::System.Convert.DBNull;
             }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDetalleNull() {
+                return this.IsNull(this.tabledtStockValBat.DetalleColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDetalleNull() {
+                this[this.tabledtStockValBat.DetalleColumn] = global::System.Convert.DBNull;
+            }
         }
         
         /// <summary>
@@ -7478,6 +7624,22 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Detalle {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtStockUniExp.DetalleColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Detalle\' in table \'dtStockUniExp\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtStockUniExp.DetalleColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCodigoNull() {
                 return this.IsNull(this.tabledtStockUniExp.CodigoColumn);
             }
@@ -7570,6 +7732,18 @@ namespace AppDRO.Reports.Stock {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetGrupoNull() {
                 this[this.tabledtStockUniExp.GrupoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDetalleNull() {
+                return this.IsNull(this.tabledtStockUniExp.DetalleColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDetalleNull() {
+                this[this.tabledtStockUniExp.DetalleColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -7861,6 +8035,22 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Detalle {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtStockValExp.DetalleColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Detalle\' in table \'dtStockValExp\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtStockValExp.DetalleColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCodigoNull() {
                 return this.IsNull(this.tabledtStockValExp.CodigoColumn);
             }
@@ -8062,6 +8252,18 @@ namespace AppDRO.Reports.Stock {
             public void SetGrupoNull() {
                 this[this.tabledtStockValExp.GrupoColumn] = global::System.Convert.DBNull;
             }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDetalleNull() {
+                return this.IsNull(this.tabledtStockValExp.DetalleColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDetalleNull() {
+                this[this.tabledtStockValExp.DetalleColumn] = global::System.Convert.DBNull;
+            }
         }
         
         /// <summary>
@@ -8192,6 +8394,22 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Detalle {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtStockUniPro.DetalleColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Detalle\' in table \'dtStockUniPro\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtStockUniPro.DetalleColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCodigoNull() {
                 return this.IsNull(this.tabledtStockUniPro.CodigoColumn);
             }
@@ -8272,6 +8490,18 @@ namespace AppDRO.Reports.Stock {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetGrupoNull() {
                 this[this.tabledtStockUniPro.GrupoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDetalleNull() {
+                return this.IsNull(this.tabledtStockUniPro.DetalleColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDetalleNull() {
+                this[this.tabledtStockUniPro.DetalleColumn] = global::System.Convert.DBNull;
             }
         }
         
@@ -8547,6 +8777,22 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Detalle {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtStockValPro.DetalleColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Detalle\' in table \'dtStockValPro\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtStockValPro.DetalleColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public bool IsCodigoNull() {
                 return this.IsNull(this.tabledtStockValPro.CodigoColumn);
             }
@@ -8735,6 +8981,18 @@ namespace AppDRO.Reports.Stock {
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public void SetGrupoNull() {
                 this[this.tabledtStockValPro.GrupoColumn] = global::System.Convert.DBNull;
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsDetalleNull() {
+                return this.IsNull(this.tabledtStockValPro.DetalleColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetDetalleNull() {
+                this[this.tabledtStockValPro.DetalleColumn] = global::System.Convert.DBNull;
             }
         }
         

@@ -208,14 +208,19 @@ namespace AppDRO
                                             Grupo = oEnt.CTempName;
                                             break;
                                     }
+                                    string Detalle = oEnt.StockName.Trim();
+                                    if (objRep.Detail == 1)
+                                    {
+                                        Detalle += " " + oEnt.WarehName;
+                                    }
                                     dt0.AdddtStockUniProRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.StockName,
-                                        oEnt.WarehName, oEnt.Units, Grupo);
+                                        oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                                 }
-                                //if(objRep.Detail==0)
-                                //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgPro(), dt, oCF);
-                                //else
-                                //    FormRep.BuildReport(new Reports.Stock.rpStockUniWhPro(), dt, oCF);
+                                if (objRep.Detail == 0)
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWgPro(), dt0, oCF);
+                                else
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWhPro(), dt0, oCF);
                                 break;
                             #endregion
                             case 1:
@@ -260,14 +265,19 @@ namespace AppDRO
                                             Grupo = oEnt.CTempName;
                                             break;
                                     }
+                                    string Detalle = oEnt.StockName.Trim();
+                                    if (objRep.Detail == 1)
+                                    {
+                                        Detalle += " " + oEnt.WarehName;
+                                    }
                                     dt1.AdddtStockUniExpRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName,
-                                        oEnt.WarehName, oEnt.Units, Grupo);
+                                        oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                                 }
-                                //if(objRep.Detail==0)
-                                //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgExp(), dt, oCF);
-                                //else
-                                //    FormRep.BuildReport(new Reports.Stock.rpStockUniWhExp(), dt, oCF);
+                                if (objRep.Detail == 0)
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWgExp(), dt1, oCF);
+                                else
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWhExp(), dt1, oCF);
                                 break;
                             #endregion
                             case 2:
@@ -312,14 +322,19 @@ namespace AppDRO
                                             Grupo = oEnt.CTempName;
                                             break;
                                     }
+                                    string Detalle = oEnt.StockName.Trim();
+                                    if (objRep.Detail == 1)
+                                    {
+                                        Detalle += " " + oEnt.WarehName;
+                                    }
                                     dt2.AdddtStockUniBatRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate, oEnt.StockName,
-                                        oEnt.WarehName, oEnt.Units, Grupo);
+                                        oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                                 }
-                                //if(objRep.Detail==0)
-                                //    FormRep.BuildReport(new Reports.Stock.rpStockUniWgBat(), dt, oCF);
-                                //else
-                                //    FormRep.BuildReport(new Reports.Stock.rpStockUniWhBat(), dt, oCF);
+                                if (objRep.Detail == 0)
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWgBat(), dt2, oCF);
+                                else
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWhBat(), dt2, oCF);
                                 break;
                                 #endregion
                         }
@@ -370,11 +385,16 @@ namespace AppDRO
                                             Grupo = oEnt.CTempName;
                                             break;
                                     }
+                                    string Detalle = oEnt.StockName.Trim();
+                                    if (objRep.Detail == 1)
+                                    {
+                                        Detalle += " " + oEnt.WarehName;
+                                    }
                                     dt0.AdddtStockValProRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.StockName, oEnt.WarehName, oEnt.Units, 
                                         oEnt.PPrice, oEnt.UPrice, oEnt.DPrice, oEnt.LastCost, oEnt.AverageCost,
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
-                                        Grupo);
+                                        Grupo, Detalle);
                                 }
                                 //if(objRep.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockValWgPro(), dt, oCF);
@@ -424,12 +444,17 @@ namespace AppDRO
                                             Grupo = oEnt.CTempName;
                                             break;
                                     }
+                                    string Detalle = oEnt.StockName.Trim();
+                                    if (objRep.Detail == 1)
+                                    {
+                                        Detalle += " " + oEnt.WarehName;
+                                    }
                                     dt1.AdddtStockValExpRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.ExpDate, oEnt.StockName, 
                                         oEnt.WarehName, oEnt.Units,
                                         oEnt.PPrice, oEnt.UPrice, oEnt.DPrice, oEnt.LastCost, oEnt.AverageCost,
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
-                                        Grupo);
+                                        Grupo, Detalle);
                                 }
                                 //if(objRep.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockValWgExp(), dt, oCF);
@@ -479,12 +504,17 @@ namespace AppDRO
                                             Grupo = oEnt.CTempName;
                                             break;
                                     }
+                                    string Detalle = oEnt.StockName.Trim();
+                                    if (objRep.Detail == 1)
+                                    {
+                                        Detalle += " " + oEnt.WarehName;
+                                    }
                                     dt2.AdddtStockValBatRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                         oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate, oEnt.StockName,
                                         oEnt.WarehName, oEnt.Units,
                                         oEnt.PPrice, oEnt.UPrice, oEnt.DPrice, oEnt.LastCost, oEnt.AverageCost,
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
-                                        Grupo);
+                                        Grupo, Detalle);
                                 }
                                 //if(objRep.Detail==0)
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockValWgBat(), dt, oCF);
