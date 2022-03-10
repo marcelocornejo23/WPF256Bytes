@@ -74,7 +74,7 @@ As
 Begin
 	Begin Try
 		Select a.StockID,StockName=isnull(d.Name,''),
-			a.WarehID,WarehName=isnull(e.Name,''),a.ProductID,
+			a.WarehID,WarehName=isnull(e.Name,''),WarehOrd=e.OrdNum,a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			BatchName=isnull(c.Batch,''),ExpDate=isnull(c.ExpDate,''),
 			Units=SUM(a.Quantity),
@@ -104,7 +104,7 @@ Begin
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.WarehID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
-			b.Name,b.Detail,c.Batch,c.ExpDate,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
+			b.Name,b.Detail,c.Batch,c.ExpDate,d.Name,e.Name,e.OrdNum,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
 	End Try
 	Begin Catch
@@ -190,7 +190,7 @@ As
 Begin
 	Begin Try
 		Select a.StockID,StockName=isnull(d.Name,''),
-			a.WarehID,WarehName=isnull(e.Name,''),a.ProductID,
+			a.WarehID,WarehName=isnull(e.Name,''),WarehOrd=e.OrdNum,a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			ExpDate=isnull(c.ExpDate,''),Units=SUM(a.Quantity),
 			DPrice=b.UPrice-round(b.UPrice*31.03/100,2),
@@ -219,7 +219,7 @@ Begin
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.WarehID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
-			b.Name,b.Detail,c.ExpDate,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
+			b.Name,b.Detail,c.ExpDate,d.Name,e.Name,e.OrdNum,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
 	End Try
 	Begin Catch
@@ -304,7 +304,7 @@ As
 Begin
 	Begin Try
 		Select a.StockID,StockName=isnull(d.Name,''),
-			a.WarehID,WarehName=isnull(e.Name,''),a.ProductID,
+			a.WarehID,WarehName=isnull(e.Name,''),WarehOrd=e.OrdNum,a.ProductID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			Units=SUM(a.Quantity),
 			DPrice=b.UPrice-round(b.UPrice*31.03/100,2),
@@ -332,7 +332,7 @@ Begin
 			and (@CTempID=0 or @CTempID=b.CTempID or (@CTempID=100 and i.Name Is Null))
 			and (@GroupID=0 or a.ProductID In (Select ProductID From [pro].[ufnGetProductGroups](@GroupID)))
 		Group By a.StockID,a.WarehID,a.ProductID,b.PPrice,b.UPrice,b.LastCost,b.AverageCost,
-			b.Name,b.Detail,d.Name,e.Name,f.Name,g.Name,h.Name,i.Name
+			b.Name,b.Detail,d.Name,e.Name,e.OrdNum,f.Name,g.Name,h.Name,i.Name
 		Having SUM(Quantity)>0 or @Filter=1
 	End Try
 	Begin Catch

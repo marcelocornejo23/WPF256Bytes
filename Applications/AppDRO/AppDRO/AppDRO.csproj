@@ -194,6 +194,24 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\Stock\rpStockTrazaPro.cs">
+      <DependentUpon>rpStockTrazaPro.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Stock\rpStockValWgBat.cs">
+      <DependentUpon>rpStockValWgBat.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Stock\rpStockValWgExp.cs">
+      <DependentUpon>rpStockValWgExp.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\Stock\rpStockValWgPro.cs">
       <DependentUpon>rpStockValWgPro.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1967,6 +1985,10 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpProducts.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Stock\rpStockTrazaPro.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockTrazaPro.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\Stock\rpStockValWgPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpStockValWgPro.cs</LastGenOutput>
@@ -2062,6 +2084,14 @@
     <None Include="Reports\Acreedores\dsRepAcreedores.xss">
       <DependentUpon>dsRepAcreedores.xsd</DependentUpon>
     </None>
+    <EmbeddedResource Include="Reports\Stock\rpStockValWgBat.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockValWgBat.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Stock\rpStockValWgExp.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockValWgExp.cs</LastGenOutput>
+    </EmbeddedResource>
     <None Include="Reports\Ventas\dsComRemito.xsc">
       <DependentUpon>dsComRemito.xsd</DependentUpon>
     </None>

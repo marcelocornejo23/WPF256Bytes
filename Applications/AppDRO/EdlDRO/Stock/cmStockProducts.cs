@@ -193,6 +193,7 @@ namespace EdlDRO
         private int _units;
         private int _stockid;
         private string _stockname;
+        private int _warehord;
         private int _warehid;
         private string _warehname;
         private string _laboratoryname;
@@ -232,6 +233,11 @@ namespace EdlDRO
         {
             get { return _warehid; }
             set { _warehid = value; RaisePropertyChanged("WarehID"); }
+        }
+        public int WarehOrd
+        {
+            get { return _warehord; }
+            set { _warehord = value; RaisePropertyChanged("WarehOrd"); }
         }
         public string WarehName
         {
