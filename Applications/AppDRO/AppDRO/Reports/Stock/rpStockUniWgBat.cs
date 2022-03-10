@@ -16,14 +16,14 @@ namespace AppDRO.Reports.Stock {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpStockUnitWhPro : ReportClass {
+    public class rpStockUniWgBat : ReportClass {
         
-        public rpStockUnitWhPro() {
+        public rpStockUniWgBat() {
         }
         
         public override string ResourceName {
             get {
-                return "rpStockUnitWhPro.rpt";
+                return "rpStockUnitWgBat.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppDRO.Reports.Stock {
         
         public override string FullResourceName {
             get {
-                return "AppDRO.Reports.Stock.rpStockUnitWhPro.rpt";
+                return "AppDRO.Reports.Stock.rpStockUnitWgBat.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace AppDRO.Reports.Stock {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpStockUnitWhPro : Component, ICachedReport {
+    public class CachedrpStockUnitWgBat : Component, ICachedReport {
         
-        public CachedrpStockUnitWhPro() {
+        public CachedrpStockUnitWgBat() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace AppDRO.Reports.Stock {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpStockUnitWhPro rpt = new rpStockUnitWhPro();
+            rpStockUniWgBat rpt = new rpStockUniWgBat();
             rpt.Site = this.Site;
             return rpt;
         }

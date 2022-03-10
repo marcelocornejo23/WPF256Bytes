@@ -372,6 +372,7 @@ namespace Wpf256
                     oCF.Clear();
                 rep.SelReport(this);
                 Orders.IsEnabled = rep.OrdersEnabled;
+                STypes.IsEnabled = rep.STypesEnabled;
                 OrdSub.IsEnabled = rep.OrdSubEnabled;
                 Detail.IsEnabled = rep.DetailEnabled;
                 Groups.IsEnabled = rep.GroupsEnabled;
@@ -611,7 +612,7 @@ namespace Wpf256
             {
                 foreach (CustomControls.ccLblBase ctr in ControlsHelper.FindVisualChildren<CustomControls.ccLblBase>(rep))
                 {
-                    if (ctr.DisplayValue != "" & ctr.IsEnabled)
+                    if (ctr.DisplayValue != "" & ctr.IsEnabled & ctr.Visibility==Visibility.Visible)
                         RetVal = (RetVal == "" ? "" : RetVal + ", ") + ctr.Key.ToString() + " " + ctr.DisplayValue;
                 }
             }

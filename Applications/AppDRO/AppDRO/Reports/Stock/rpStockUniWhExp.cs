@@ -16,14 +16,14 @@ namespace AppDRO.Reports.Stock {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpStockExpsWgPro : ReportClass {
+    public class rpStockUniWhExp : ReportClass {
         
-        public rpStockExpsWgPro() {
+        public rpStockUniWhExp() {
         }
         
         public override string ResourceName {
             get {
-                return "rpStockExpsWgPro.rpt";
+                return "rpStockUnitWhExp.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppDRO.Reports.Stock {
         
         public override string FullResourceName {
             get {
-                return "AppDRO.Reports.Stock.rpStockExpsWgPro.rpt";
+                return "AppDRO.Reports.Stock.rpStockUnitWhExp.rpt";
             }
             set {
                 // Do nothing
@@ -66,7 +66,7 @@ namespace AppDRO.Reports.Stock {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupHeaderSection2 {
+        public CrystalDecisions.CrystalReports.Engine.Section GroupHeaderSection1 {
             get {
                 return this.ReportDefinition.Sections[2];
             }
@@ -74,7 +74,7 @@ namespace AppDRO.Reports.Stock {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupHeaderSection1 {
+        public CrystalDecisions.CrystalReports.Engine.Section GroupHeaderSection2 {
             get {
                 return this.ReportDefinition.Sections[3];
             }
@@ -90,7 +90,7 @@ namespace AppDRO.Reports.Stock {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection1 {
+        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection2 {
             get {
                 return this.ReportDefinition.Sections[5];
             }
@@ -98,7 +98,7 @@ namespace AppDRO.Reports.Stock {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection2 {
+        public CrystalDecisions.CrystalReports.Engine.Section GroupFooterSection1 {
             get {
                 return this.ReportDefinition.Sections[6];
             }
@@ -122,9 +122,9 @@ namespace AppDRO.Reports.Stock {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpStockExpsWgPro : Component, ICachedReport {
+    public class CachedrpStockUnitWhExp : Component, ICachedReport {
         
-        public CachedrpStockExpsWgPro() {
+        public CachedrpStockUnitWhExp() {
         }
         
         [Browsable(false)]
@@ -161,7 +161,7 @@ namespace AppDRO.Reports.Stock {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpStockExpsWgPro rpt = new rpStockExpsWgPro();
+            rpStockUniWhExp rpt = new rpStockUniWhExp();
             rpt.Site = this.Site;
             return rpt;
         }

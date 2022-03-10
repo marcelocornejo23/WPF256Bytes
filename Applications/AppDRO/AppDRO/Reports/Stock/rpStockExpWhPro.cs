@@ -16,9 +16,9 @@ namespace AppDRO.Reports.Stock {
     using CrystalDecisions.CrystalReports.Engine;
     
     
-    public class rpStockExpsWhPro : ReportClass {
+    public class rpStockExpWhPro : ReportClass {
         
-        public rpStockExpsWhPro() {
+        public rpStockExpWhPro() {
         }
         
         public override string ResourceName {
@@ -161,7 +161,7 @@ namespace AppDRO.Reports.Stock {
         }
         
         public virtual CrystalDecisions.CrystalReports.Engine.ReportDocument CreateReport() {
-            rpStockExpsWhPro rpt = new rpStockExpsWhPro();
+            rpStockExpWhPro rpt = new rpStockExpWhPro();
             rpt.Site = this.Site;
             return rpt;
         }

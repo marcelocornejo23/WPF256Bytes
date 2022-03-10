@@ -29,9 +29,9 @@ namespace AppDRO
             _oEntContext = new EdlDRO.rfStockProduct();
             ReportTypes.Add(new Edl256.edReportType { Name = "UNIDADES EN STOCK" });
             ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR PRODUCTO" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "STOCK VALORIZADO", UserLevelID = 1 });
+            ReportTypes.Add(new Edl256.edReportType { Name = "STOCK VALORIZADO", VerticalOrientation = false, UserLevelID = 1 });
             ReportTypes.Add(new Edl256.edReportType { Name = "UNIDADES EN STOCK HISTORICO", UserLevelID = 1 });
-            ReportTypes.Add(new Edl256.edReportType { Name = "STOCK VALORIZADO HISTORICO", UserLevelID = 1 });
+            ReportTypes.Add(new Edl256.edReportType { Name = "STOCK VALORIZADO HISTORICO", VerticalOrientation = false, UserLevelID = 1 });
             ReportDetail = "STOCK,DEPOSITOS";
             ReportSTypes = "PRODUCTOS,VENCIMIENTOS,LOTES";
             ReportOrders = "LABORATORIO,DROGA,TIPO DE PRODUCTO,TEMPERATURA";
@@ -47,7 +47,7 @@ namespace AppDRO
             {
                 OrdersEnabled = true;
                 DetailEnabled = true;
-                STypesEnabled = true;
+                STypesEnabled = objRep.Report == 0 || objRep.Report == 3 ? true : false;
                 FilterEnabled = true;
                 switch (objRep.Report)
                 {
@@ -71,7 +71,6 @@ namespace AppDRO
                     case 1:
                         OrdersEnabled = false;
                         DetailEnabled = false;
-                        STypesEnabled = false;
                         FilterEnabled = false;
                         ProductID.Visibility = Visibility.Visible;
                         BatchID.Visibility = Visibility.Visible;
@@ -218,9 +217,9 @@ namespace AppDRO
                                         oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                                 }
                                 if (objRep.Detail == 0)
-                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWgPro(), dt0, oCF);
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUniWgPro(), dt0, oCF);
                                 else
-                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWhPro(), dt0, oCF);
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUniWhPro(), dt0, oCF);
                                 break;
                             #endregion
                             case 1:
@@ -275,9 +274,9 @@ namespace AppDRO
                                         oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                                 }
                                 if (objRep.Detail == 0)
-                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWgExp(), dt1, oCF);
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUniWgExp(), dt1, oCF);
                                 else
-                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWhExp(), dt1, oCF);
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUniWhExp(), dt1, oCF);
                                 break;
                             #endregion
                             case 2:
@@ -332,9 +331,9 @@ namespace AppDRO
                                         oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                                 }
                                 if (objRep.Detail == 0)
-                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWgBat(), dt2, oCF);
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUniWgBat(), dt2, oCF);
                                 else
-                                    FormRep.BuildReport(new Reports.Stock.rpStockUnitWhBat(), dt2, oCF);
+                                    FormRep.BuildReport(new Reports.Stock.rpStockUniWhBat(), dt2, oCF);
                                 break;
                                 #endregion
                         }
@@ -397,7 +396,7 @@ namespace AppDRO
                                         Grupo, Detalle);
                                 }
                                 //if(objRep.Detail==0)
-                                //    FormRep.BuildReport(new Reports.Stock.rpStockValWgPro(), dt, oCF);
+                                    FormRep.BuildReport(new Reports.Stock.rpStockValWgPro(), dt0, oCF);
                                 //else
                                 //    FormRep.BuildReport(new Reports.Stock.rpStockValWhPro(), dt, oCF);
                                 break;

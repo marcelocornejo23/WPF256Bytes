@@ -194,62 +194,68 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockUnitWhPro.cs">
-      <DependentUpon>rpStockUnitWhPro.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockValWgPro.cs">
+      <DependentUpon>rpStockValWgPro.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockUnitWgPro.cs">
-      <DependentUpon>rpStockUnitWgPro.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockUniWhPro.cs">
+      <DependentUpon>rpStockUniWhPro.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockUnitWhExp.cs">
-      <DependentUpon>rpStockUnitWhExp.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockUniWgPro.cs">
+      <DependentUpon>rpStockUniWgPro.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockUnitWgExp.cs">
-      <DependentUpon>rpStockUnitWgExp.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockUniWhExp.cs">
+      <DependentUpon>rpStockUniWhExp.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockUnitWhBat.cs">
-      <DependentUpon>rpStockUnitWhBat.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockUniWgExp.cs">
+      <DependentUpon>rpStockUniWgExp.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockUnitWgBat.cs">
-      <DependentUpon>rpStockUnitWgBat.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockUniWhBat.cs">
+      <DependentUpon>rpStockUniWhBat.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockExpsWhSer.cs">
-      <DependentUpon>rpStockExpsWhSer.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockUniWgBat.cs">
+      <DependentUpon>rpStockUniWgBat.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockExpsWhPro.cs">
-      <DependentUpon>rpStockExpsWhPro.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockExpWhSer.cs">
+      <DependentUpon>rpStockExpWhSer.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockExpsWgPro.cs">
-      <DependentUpon>rpStockExpsWgPro.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockExpWhPro.cs">
+      <DependentUpon>rpStockExpWhPro.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockExpsWgSer.cs">
-      <DependentUpon>rpStockExpsWgSer.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockExpWgPro.cs">
+      <DependentUpon>rpStockExpWgPro.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Stock\rpStockExpWgSer.cs">
+      <DependentUpon>rpStockExpWgSer.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1961,45 +1967,49 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpProducts.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockUnitWhPro.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockValWgPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockUnitWhPro.cs</LastGenOutput>
+      <LastGenOutput>rpStockValWgPro.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockUnitWgPro.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockUniWhPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockUnitWgPro.cs</LastGenOutput>
+      <LastGenOutput>rpStockUniWhPro.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockUnitWhExp.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockUniWgPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockUnitWhExp.cs</LastGenOutput>
+      <LastGenOutput>rpStockUniWgPro.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockUnitWgExp.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockUniWhExp.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockUnitWgExp.cs</LastGenOutput>
+      <LastGenOutput>rpStockUniWhExp.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockUnitWhBat.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockUniWgExp.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockUnitWhBat.cs</LastGenOutput>
+      <LastGenOutput>rpStockUniWgExp.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockUnitWgBat.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockUniWhBat.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockUnitWgBat.cs</LastGenOutput>
+      <LastGenOutput>rpStockUniWhBat.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockExpsWhSer.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockUniWgBat.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockExpsWhSer.cs</LastGenOutput>
+      <LastGenOutput>rpStockUniWgBat.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockExpsWhPro.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockExpWhSer.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockExpsWhPro.cs</LastGenOutput>
+      <LastGenOutput>rpStockExpWhSer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockExpsWgPro.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockExpWhPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockExpsWgPro.cs</LastGenOutput>
+      <LastGenOutput>rpStockExpWhPro.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockExpsWgSer.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockExpWgPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockExpsWgSer.cs</LastGenOutput>
+      <LastGenOutput>rpStockExpWgPro.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Stock\rpStockExpWgSer.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockExpWgSer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Trazabilidad\rpTransacErrDet.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

@@ -200,12 +200,12 @@ namespace BrlDRO
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.PPrice = Bdl256.fnHelper.ConvertToDecimal(dr["PPrice"]);
                     oEntity.UPrice = Bdl256.fnHelper.ConvertToDecimal(dr["UPrice"]);
-                    oEntity.DPrice = Bdl256.fnHelper.ConvertToDecimal(dr["Drice"]);
+                    oEntity.DPrice = Bdl256.fnHelper.ConvertToDecimal(dr["DPrice"]);
                     oEntity.LastCost = Bdl256.fnHelper.ConvertToDecimal(dr["LastCost"]);
                     oEntity.AverageCost = Bdl256.fnHelper.ConvertToDecimal(dr["AverageCost"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.StockName = dr["StockName"].ToString().Trim();
-                    oEntity.WarehID = Bdl256.fnHelper.ConvertToInt32(dr["WarehID"]);
+                    oEntity.LaboratoryName = dr["LaboratoryName"].ToString().Trim();
                     oEntity.DrugName = dr["DrugName"].ToString().Trim();
                     oEntity.PTypeName = dr["PTypeName"].ToString().Trim();
                     oEntity.CTempName = dr["CTempName"].ToString().Trim();

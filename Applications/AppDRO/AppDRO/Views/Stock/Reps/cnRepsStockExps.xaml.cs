@@ -128,9 +128,9 @@ namespace AppDRO
                                 oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                         }
                         if (objRep.Detail == 2)
-                            FormRep.BuildReport(new Reports.Stock.rpStockExpsWhPro(), dt0, oCF);
+                            FormRep.BuildReport(new Reports.Stock.rpStockExpWhPro(), dt0, oCF);
                         else
-                            FormRep.BuildReport(new Reports.Stock.rpStockExpsWgPro(), dt0, oCF);
+                            FormRep.BuildReport(new Reports.Stock.rpStockExpWgPro(), dt0, oCF);
                         break;
                     #endregion
                     case 1:
@@ -189,9 +189,9 @@ namespace AppDRO
                                 oEnt.StockName, oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                         }
                         if (objRep.Detail == 2)
-                            FormRep.BuildReport(new Reports.Stock.rpStockExpsWhSer(), dt1, oCF);
+                            FormRep.BuildReport(new Reports.Stock.rpStockExpWhSer(), dt1, oCF);
                         else
-                            FormRep.BuildReport(new Reports.Stock.rpStockExpsWgSer(), dt1, oCF);
+                            FormRep.BuildReport(new Reports.Stock.rpStockExpWgSer(), dt1, oCF);
                         break;
                         #endregion
                 }
