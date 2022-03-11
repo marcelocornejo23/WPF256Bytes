@@ -50,6 +50,7 @@ namespace EdlDRO
         private string _stockname;
         private int _warehid;
         private string _warehname;
+        private int _warehord;
         private string _laboratoryname;
         private string _drugname;
         private string _ptypename;
@@ -87,6 +88,11 @@ namespace EdlDRO
         {
             get { return _warehname; }
             set { _warehname = value; RaisePropertyChanged("WarehName"); }
+        }
+        public int WarehOrd
+        {
+            get { return _warehord; }
+            set { _warehord = value; RaisePropertyChanged("WarehOrd"); }
         }
         public int Units
         {
@@ -557,7 +563,7 @@ namespace EdlDRO
                 if (!string.IsNullOrEmpty(_doclet))
                     retval = retval + _doclet.Trim() + "-";
                 if (_docpto != 0)
-                    retval = retval + Edl256.Helper.StrZero(_docpto, 4) + "-";
+                    retval = retval + Edl256.Helper.StrZero(_docpto, 5) + "-";
                 if (_docnum != 0)
                     retval = retval + Edl256.Helper.StrZero(_docnum, 8);
                 return retval;

@@ -79,22 +79,22 @@ As
 		when a.Doc='RD' then dn.AgentName
 		else '' end,
 	UpdUser=case 
-		when a.Doc='IC' then dk.UpdUser
-		when a.Doc='RV' then do.UpdUser
-		when a.Doc='FV' then dp.UpdUser
-		when a.Doc='DC' then di.UpdUser
-		when a.Doc='OD' then dj.UpdUser
-		when a.Doc='DV' then dl.UpdUser
-		when a.Doc='ID' then dm.UpdUser
-		when a.Doc='RD' then dn.UpdUser
-		when a.Doc='AN' then da.UpdUser
-		when a.Doc='AP' then db.UpdUser
-		when a.Doc='OT' then dc.UpdUser
-		when a.Doc='DE' then dd.UpdUser
-		when a.Doc='IN' then de.UpdUser
-		when a.Doc='PE' then df.UpdUser
-		when a.Doc='OS' then dg.UpdUser
-		when a.Doc='TR' then dh.UpdUser
+		when a.Doc='IC' then dk.CreUser
+		when a.Doc='RV' then do.CreUser
+		when a.Doc='FV' then dp.CreUser
+		when a.Doc='DC' then di.CreUser
+		when a.Doc='OD' then dj.CreUser
+		when a.Doc='DV' then dl.CreUser
+		when a.Doc='ID' then dm.CreUser
+		when a.Doc='RD' then dn.CreUser
+		when a.Doc='AN' then da.CreUser
+		when a.Doc='AP' then db.CreUser
+		when a.Doc='OT' then dc.CreUser
+		when a.Doc='DE' then dd.CreUser
+		when a.Doc='IN' then de.CreUser
+		when a.Doc='PE' then df.CreUser
+		when a.Doc='OS' then dg.CreUser
+		when a.Doc='TR' then dh.CreUser
 		else '' end
 	From [sto].[Transactions] a
 	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
@@ -131,9 +131,9 @@ As
 			dl.AgentID,dm.AgentID,dn.AgentID,
 		dk.AgentName,do.AgentName,dp.AgentName,di.AgentName,
 			dj.AgentName,dl.AgentName,dm.AgentName,dn.AgentName,
-		dk.UpdUser,do.UpdUser,dp.UpdUser,di.UpdUser,dj.UpdUser,dl.UpdUser,
-		dm.UpdUser,dn.UpdUser,da.UpdUser,db.UpdUser,dc.UpdUser,dd.UpdUser,
-		de.UpdUser,df.UpdUser,dg.UpdUser,dh.UpdUser
+		dk.CreUser,do.CreUser,dp.CreUser,di.CreUser,dj.CreUser,dl.CreUser,
+		dm.CreUser,dn.CreUser,da.CreUser,db.CreUser,dc.CreUser,dd.CreUser,
+		de.CreUser,df.CreUser,dg.CreUser,dh.CreUser
 GO
 
 Create Or Alter Procedure [sto].[uspRepStockMovProdB]
@@ -152,9 +152,9 @@ Begin
 			Quantity,DocLet,DocTip,DocPto,DocNum,
 			EntityID,EntityName,AgentID,AgentName,UpdUser
 			From [sto].[vStockMovProdB]
-			Where StockID=@StockID
+			Where StockID=@StockID and ProductID=@ProductID
 				and UpdDate>=@DateIni and UpdDate<dateadd(dd,1,@DateEnd)
-				and (ProductID=@ProductID or BatchID=@BatchID)
+				and (@BatchID=0 or BatchID=@BatchID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

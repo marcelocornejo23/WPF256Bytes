@@ -1,6 +1,6 @@
 ﻿Create Or Alter View [pur].[vDevolutionsSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
+Select a.DocID,a.CreDate,a.CreUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
 	b.AgentID,AgentName=isnull(d.Name,'')
 	From [pur].[Devolutions] a
@@ -11,7 +11,7 @@ GO
 
 Create Or Alter View [pur].[vDevOrdersSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
+Select a.DocID,a.CreDate,a.CreUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
 	AgentID=0,AgentName=''
 	From [pur].[DevOrders] a
@@ -20,7 +20,7 @@ GO
 
 Create Or Alter View [pur].[vReceivingsSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet='R',DocTip='RC',DocPto=a.RemPto,DocNum=a.RemNum,
+Select a.DocID,a.CreDate,a.CreUser,DocLet='R',DocTip='RC',DocPto=a.RemPto,DocNum=a.RemNum,
 	EntityID=a.SupplierID,EntityName=isnull(b.Name,''),
 	a.AgentID,AgentName=isnull(c.Name,'')
 	From [pur].[Receivings] a
@@ -30,7 +30,7 @@ GO
 
 Create Or Alter View [sal].[vDevolutionsSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet=d.DevLet,
+Select a.DocID,a.CreDate,a.CreUser,DocLet=d.DevLet,
 	DocTip=case when d.DevLet='R' then 'RV' else f.Doc end,
 	DocPto=case when d.DevLet='R' then e.DocPto else f.DocPto end,
 	DocNum=case when d.DevLet='R' then e.DocNum else f.DocNum end,
@@ -46,7 +46,7 @@ GO
 --REHACER ESTAN MAL
 Create Or Alter View [sal].[vDevRejectedSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet=e.DevLet,
+Select a.DocID,a.CreDate,a.CreUser,DocLet=e.DevLet,
 	DocTip=case when e.DevLet='R' then 'RV' else g.Doc end,
 	DocPto=case when e.DevLet='R' then f.DocPto else g.DocPto end,
 	DocNum=case when e.DevLet='R' then f.DocNum else g.DocNum end,
@@ -64,7 +64,7 @@ GO
 --REHACER ESTAN MAL
 Create Or Alter View [sal].[vDevReceivingsSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet=e.DevLet,
+Select a.DocID,a.CreDate,a.CreUser,DocLet=e.DevLet,
 	DocTip=case when e.DevLet='R' then 'RV' else g.Doc end,
 	DocPto=case when e.DevLet='R' then f.DocPto else g.DocPto end,
 	DocNum=case when e.DevLet='R' then f.DocNum else g.DocNum end,
@@ -81,7 +81,7 @@ GO
 
 Create Or Alter View [sal].[vDispatchNotesSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet='R',
+Select a.DocID,a.CreDate,a.CreUser,DocLet='R',
 	DocTip='RV',DocPto=a.DocPto,DocNum=a.DocNum,
 	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
 	a.AgentID,AgentName=isnull(c.Name,'')
@@ -92,7 +92,7 @@ GO
 
 Create Or Alter View [sal].[vInvoicesSto]
 AS
-Select a.DocID,a.UpdDate,a.UpdUser,DocLet=a.DocLet,
+Select a.DocID,a.CreDate,a.CreUser,DocLet=a.DocLet,
 	DocTip='FV',DocPto=a.DocPto,DocNum=a.DocNum,
 	EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
 	a.AgentID,AgentName=isnull(c.Name,'')
@@ -177,22 +177,22 @@ As
 		when a.Doc='RD' then dn.AgentName
 		else '' end,
 	UpdUser=case 
-		when a.Doc='IC' then dk.UpdUser
-		when a.Doc='RV' then do.UpdUser
-		when a.Doc='FV' then dp.UpdUser
-		when a.Doc='DC' then di.UpdUser
-		when a.Doc='OD' then dj.UpdUser
-		when a.Doc='DV' then dl.UpdUser
-		when a.Doc='ID' then dm.UpdUser
-		when a.Doc='RD' then dn.UpdUser
-		when a.Doc='AN' then da.UpdUser
-		when a.Doc='AP' then db.UpdUser
-		when a.Doc='OT' then dc.UpdUser
-		when a.Doc='DE' then dd.UpdUser
-		when a.Doc='IN' then de.UpdUser
-		when a.Doc='PE' then df.UpdUser
-		when a.Doc='OS' then dg.UpdUser
-		when a.Doc='TR' then dh.UpdUser
+		when a.Doc='IC' then dk.CreUser
+		when a.Doc='RV' then do.CreUser
+		when a.Doc='FV' then dp.CreUser
+		when a.Doc='DC' then di.CreUser
+		when a.Doc='OD' then dj.CreUser
+		when a.Doc='DV' then dl.CreUser
+		when a.Doc='ID' then dm.CreUser
+		when a.Doc='RD' then dn.CreUser
+		when a.Doc='AN' then da.CreUser
+		when a.Doc='AP' then db.CreUser
+		when a.Doc='OT' then dc.CreUser
+		when a.Doc='DE' then dd.CreUser
+		when a.Doc='IN' then de.CreUser
+		when a.Doc='PE' then df.CreUser
+		when a.Doc='OS' then dg.CreUser
+		when a.Doc='TR' then dh.CreUser
 		else '' end
 	From [sto].[Transactions] a
 	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
@@ -249,9 +249,9 @@ Begin
 	Begin Try
 		Select *
 			From [sto].[vStockSerialsMov]
-			Where StockID=@StockID
+			Where StockID=@StockID and ProductID=@ProductID
 				and UpdDate>=@DateIni and UpdDate<dateadd(dd,1,@DateEnd)
-				and (ProductID=@ProductID or BatchID=@BatchID)
+				and (@BatchID=0 or BatchID=@BatchID)
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

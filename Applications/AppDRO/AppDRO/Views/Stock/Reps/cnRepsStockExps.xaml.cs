@@ -20,6 +20,7 @@ namespace AppDRO
 {
     public partial class cnRepsStockExps : Wpf256.cnReps
     {
+        EdlDRO.rfStockExp objRep;
         public cnRepsStockExps()
         {
             EdlDRO.rfStockExp def = new EdlDRO.rfStockExp();
@@ -32,6 +33,8 @@ namespace AppDRO
             ReportDetail = "STOCK,DEPOSITOS,PRODUCTOS";
             ReportOrders = "LABORATORIO,DROGA,TIPO DE PRODUCTO,TEMPERATURA";
             InitializeComponent();
+            objRep = (EdlDRO.rfStockExp)_oEntContext;
+            objRep.StockID = 1;
         }
 
         #region SetReport
@@ -39,7 +42,6 @@ namespace AppDRO
         {
             try
             {
-                EdlDRO.rfStockExp objRep = (EdlDRO.rfStockExp)_oEntContext;
                 BrlDRO.brStockExps oBiz = new BrlDRO.brStockExps();
                 switch (objRep.Report)
                 {

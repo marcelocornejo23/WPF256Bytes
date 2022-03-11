@@ -28,7 +28,7 @@ namespace AppDRO
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfStockProduct();
             ReportTypes.Add(new Edl256.edReportType { Name = "UNIDADES EN STOCK" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR PRODUCTO" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR PRODUCTO", VerticalOrientation = false });
             ReportTypes.Add(new Edl256.edReportType { Name = "STOCK VALORIZADO", VerticalOrientation = false, UserLevelID = 1 });
             ReportTypes.Add(new Edl256.edReportType { Name = "UNIDADES EN STOCK HISTORICO", UserLevelID = 1 });
             ReportTypes.Add(new Edl256.edReportType { Name = "STOCK VALORIZADO HISTORICO", VerticalOrientation = false, UserLevelID = 1 });
@@ -38,6 +38,7 @@ namespace AppDRO
             ReportFilter = "PRODUCTOS CON STOCK,TODOS LOS PRODUCTOS";
             InitializeComponent();
             objRep = (EdlDRO.rfStockProduct)_oEntContext;
+            objRep.StockID = 1;
         }
 
         #region SelReport
@@ -153,11 +154,11 @@ namespace AppDRO
                             dt10.AdddtStockProductsMovRow(oEnt.UpdDate,oEnt.Doc,
                                 Wpf256.BaseHelper.StrZero(oEnt.DocID, 8),
                                 Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
-                                oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate,
+                                oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.ExpDate, 
                                 oEnt.StockName, oEnt.WarehName, oEnt.Document,
-                                Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
-                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5), oEnt.AgentName,
-                                oEnt.UpdUser);
+                                Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5, true), oEnt.EntityName,
+                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5, true), oEnt.AgentName,
+                                oEnt.UpdUser, oEnt.Quantity);
                         }
                         FormRep.BuildReport(new Reports.Stock.rpStockTrazaPro(), dt10, oCF);
                         break;
@@ -453,7 +454,7 @@ namespace AppDRO
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo, Detalle);
                                 }
-                                FormRep.BuildReport(new Reports.Stock.rpStockValWgExp(), dt, oCF);
+                                FormRep.BuildReport(new Reports.Stock.rpStockValWgExp(), dt1, oCF);
                                 break;
                             #endregion
                             case 2:
@@ -510,7 +511,7 @@ namespace AppDRO
                                         oEnt.TotUPrice, oEnt.TotDPrice, oEnt.TotLastCost, oEnt.TotAverageCost,
                                         Grupo, Detalle);
                                 }
-                                FormRep.BuildReport(new Reports.Stock.rpStockValWgBat(), dt, oCF);
+                                FormRep.BuildReport(new Reports.Stock.rpStockValWgBat(), dt2, oCF);
                                 break;
                                 #endregion
                         }

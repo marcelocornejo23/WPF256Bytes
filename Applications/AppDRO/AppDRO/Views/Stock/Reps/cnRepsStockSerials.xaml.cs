@@ -28,8 +28,8 @@ namespace AppDRO
             _oDefContext = def;
             _oEntContext = new EdlDRO.rfStockSerial();
             ReportTypes.Add(new Edl256.edReportType { Name = "SERIES ACTIVAS" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR SERIE" });
-            ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR PRODUCTO" });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR SERIE", VerticalOrientation = false });
+            ReportTypes.Add(new Edl256.edReportType { Name = "TRAZABILIDAD POR PRODUCTO", VerticalOrientation = false });
             ReportOrders = "PRODUCTO,LABORATORIO,DROGA,TIPO DE PRODUCTO,TEMPERATURA";
             InitializeComponent();
             objRep = (EdlDRO.rfStockSerial)_oEntContext;
@@ -175,7 +175,7 @@ namespace AppDRO
                                 oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                 Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
                                 Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5), oEnt.AgentName,
-                                oEnt.UpdUser);
+                                oEnt.UpdUser, oEnt.UnitItem);
                         }
                         //FormRep.BuildReport(new Reports.Products.rpStockSerialsTra(), dt1, oCF);
                         break;
@@ -194,7 +194,7 @@ namespace AppDRO
                                oEnt.StockName, oEnt.WarehName, oEnt.Document,
                                Wpf256.BaseHelper.StrZero(oEnt.EntityID, 5), oEnt.EntityName,
                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5), oEnt.AgentName,
-                               oEnt.UpdUser);
+                               oEnt.UpdUser, oEnt.UnitItem);
                         }
                         //FormRep.BuildReport(new Reports.Productos.rpStockSerialsPro(), dt2, oCF);
                         break;
