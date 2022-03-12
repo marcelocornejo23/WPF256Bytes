@@ -187,7 +187,7 @@ namespace AppDRO
                             }
                             dt1.AdddtStockExpsSerRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5) + " " +
                                 oEnt.ProductName.Trim() + " " + oEnt.Detail.Trim() + " " + oEnt.CTempLet,
-                                oEnt.Batch, oEnt.ExpDate, oEnt.TraceCode,
+                                oEnt.Batch, oEnt.ExpDate, oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode,
                                 oEnt.StockName, oEnt.WarehName, oEnt.Units, Grupo, Detalle);
                         }
                         if (objRep.Detail == 2)

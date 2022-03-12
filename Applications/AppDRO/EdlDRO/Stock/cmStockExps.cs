@@ -161,10 +161,25 @@ namespace EdlDRO
     public class rpStockExpSer : rpStockExpPro
     {
         private string _tracecode;
+        private string _labelcode;
         public string TraceCode
         {
             get { return _tracecode; }
-            set { _tracecode = value; RaisePropertyChanged("TraceCode"); }
+            set { _tracecode = value; RaisePropertyChanged("TraceCode");
+                RaisePropertyChanged("TraceGS1");
+            }
+        }
+        public string TraceGS1
+        {
+            get
+            {
+                return Edl256.Helper.GS1Code(TraceCode);
+            }
+        }
+        public string LabelCode
+        {
+            get { return _labelcode; }
+            set { _labelcode = value; RaisePropertyChanged("LabelCode"); }
         }
     }
     #endregion

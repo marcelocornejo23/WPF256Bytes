@@ -71,7 +71,7 @@ Begin
 		Select a.StockID,StockName=d.Name,
 			a.WarehID,WarehName=e.Name,WareHOrd=e.OrdNum,
 			a.ProductID,ProductName=b.Name,Detail=b.Detail,
-			c.Batch,c.ExpDate,a.TraceCode,Units=a.UnitItem,
+			c.Batch,c.ExpDate,a.TraceCode,a.LabelCode,Units=a.UnitItem,
 			LaboratoryName=isnull(f.Name,'SIN CLASIFICAR'),
 			DrugName=isnull(g.Name,'SIN CLASIFICAR'),
 			PTypeName=isnull(h.Name,'SIN CLASIFICAR'),

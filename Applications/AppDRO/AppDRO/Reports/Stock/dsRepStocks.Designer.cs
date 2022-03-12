@@ -629,6 +629,8 @@ namespace AppDRO.Reports.Stock {
         [global::System.Xml.Serialization.XmlSchemaProviderAttribute("GetTypedTableSchema")]
         public partial class dtStockSerialsActDataTable : global::System.Data.TypedTableBase<dtStockSerialsActRow> {
             
+            private global::System.Data.DataColumn columnStock;
+            
             private global::System.Data.DataColumn columnCodigo;
             
             private global::System.Data.DataColumn columnProducto;
@@ -680,6 +682,14 @@ namespace AppDRO.Reports.Stock {
             protected dtStockSerialsActDataTable(global::System.Runtime.Serialization.SerializationInfo info, global::System.Runtime.Serialization.StreamingContext context) : 
                     base(info, context) {
                 this.InitVars();
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public global::System.Data.DataColumn StockColumn {
+                get {
+                    return this.columnStock;
+                }
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
@@ -799,9 +809,10 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
-            public dtStockSerialsActRow AdddtStockSerialsActRow(string Codigo, string Producto, string Presentacion, string Lote, string Vencimiento, string Serie, string SerieGS1, string SerieEtiqueta, int Cantidad, string Grupo) {
+            public dtStockSerialsActRow AdddtStockSerialsActRow(string Stock, string Codigo, string Producto, string Presentacion, string Lote, string Vencimiento, string Serie, string SerieGS1, string SerieEtiqueta, int Cantidad, string Grupo) {
                 dtStockSerialsActRow rowdtStockSerialsActRow = ((dtStockSerialsActRow)(this.NewRow()));
                 object[] columnValuesArray = new object[] {
+                        Stock,
                         Codigo,
                         Producto,
                         Presentacion,
@@ -834,6 +845,7 @@ namespace AppDRO.Reports.Stock {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             internal void InitVars() {
+                this.columnStock = base.Columns["Stock"];
                 this.columnCodigo = base.Columns["Codigo"];
                 this.columnProducto = base.Columns["Producto"];
                 this.columnPresentacion = base.Columns["Presentacion"];
@@ -849,6 +861,8 @@ namespace AppDRO.Reports.Stock {
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             private void InitClass() {
+                this.columnStock = new global::System.Data.DataColumn("Stock", typeof(string), null, global::System.Data.MappingType.Element);
+                base.Columns.Add(this.columnStock);
                 this.columnCodigo = new global::System.Data.DataColumn("Codigo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnCodigo);
                 this.columnProducto = new global::System.Data.DataColumn("Producto", typeof(string), null, global::System.Data.MappingType.Element);
@@ -869,6 +883,7 @@ namespace AppDRO.Reports.Stock {
                 base.Columns.Add(this.columnCantidad);
                 this.columnGrupo = new global::System.Data.DataColumn("Grupo", typeof(string), null, global::System.Data.MappingType.Element);
                 base.Columns.Add(this.columnGrupo);
+                this.columnStock.MaxLength = 30;
                 this.columnCodigo.MaxLength = 5;
                 this.columnProducto.MaxLength = 50;
                 this.columnPresentacion.MaxLength = 50;
@@ -5500,6 +5515,22 @@ namespace AppDRO.Reports.Stock {
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public string Stock {
+                get {
+                    try {
+                        return ((string)(this[this.tabledtStockSerialsAct.StockColumn]));
+                    }
+                    catch (global::System.InvalidCastException e) {
+                        throw new global::System.Data.StrongTypingException("The value for column \'Stock\' in table \'dtStockSerialsAct\' is DBNull.", e);
+                    }
+                }
+                set {
+                    this[this.tabledtStockSerialsAct.StockColumn] = value;
+                }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
             public string Codigo {
                 get {
                     try {
@@ -5656,6 +5687,18 @@ namespace AppDRO.Reports.Stock {
                 set {
                     this[this.tabledtStockSerialsAct.GrupoColumn] = value;
                 }
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public bool IsStockNull() {
+                return this.IsNull(this.tabledtStockSerialsAct.StockColumn);
+            }
+            
+            [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+            [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "15.0.0.0")]
+            public void SetStockNull() {
+                this[this.tabledtStockSerialsAct.StockColumn] = global::System.Convert.DBNull;
             }
             
             [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
