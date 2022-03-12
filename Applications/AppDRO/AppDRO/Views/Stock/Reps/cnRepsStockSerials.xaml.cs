@@ -157,7 +157,7 @@ namespace AppDRO
                             }
                             dt0.AdddtStockSerialsActRow(Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5),
                                 oEnt.ProductName, oEnt.Detail, oEnt.BatchName, oEnt.VtoDate,
-                                oEnt.TraceCode, oEnt.UnitItem, Grupo);
+                                oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, oEnt.UnitItem, Grupo);
                         }
                         //FormRep.BuildReport(new Reports.Productos.rpStockSerialsAct(), dt0, oCF);
                         break;
@@ -168,8 +168,10 @@ namespace AppDRO
                         Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable dt1 = new Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable();
                         foreach (EdlDRO.rpStockSerialMov oEnt in SortedList1)
                         {
+                            string estado = (bool)oEnt.Active ? "ACTIVO" : "INACTIVO";
                             dt1.AdddtStockSerialsMovRow(oEnt.UpdDate,oEnt.Doc,
-                                Wpf256.BaseHelper.StrZero(oEnt.DocID, 8), oEnt.TraceCode,
+                                Wpf256.BaseHelper.StrZero(oEnt.DocID, 8), 
+                                oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode, estado,
                                 Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5), oEnt.ProductName, oEnt.Detail,
                                 oEnt.BatchName, oEnt.VtoDate,
                                 oEnt.StockName, oEnt.WarehName, oEnt.Document,
@@ -187,8 +189,10 @@ namespace AppDRO
                         Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable dt2 = new Reports.Stock.dsRepStocks.dtStockSerialsMovDataTable();
                         foreach (EdlDRO.rpStockSerialMov oEnt in SortedList2)
                         {
+                            string estado = (bool)oEnt.Active ? "ACTIVO" : "INACTIVO";
                             dt2.AdddtStockSerialsMovRow(oEnt.UpdDate, oEnt.Doc,
-                               Wpf256.BaseHelper.StrZero(oEnt.DocID, 8), oEnt.TraceCode,
+                               Wpf256.BaseHelper.StrZero(oEnt.DocID, 8), 
+                               oEnt.TraceCode, oEnt.TraceGS1, oEnt.LabelCode,estado,
                                Wpf256.BaseHelper.StrZero(oEnt.ProductID, 5), oEnt.ProductName, oEnt.Detail,
                                oEnt.BatchName, oEnt.VtoDate,
                                oEnt.StockName, oEnt.WarehName, oEnt.Document,
@@ -196,7 +200,7 @@ namespace AppDRO
                                Wpf256.BaseHelper.StrZero(oEnt.AgentID, 5), oEnt.AgentName,
                                oEnt.UpdUser, oEnt.UnitItem);
                         }
-                        //FormRep.BuildReport(new Reports.Productos.rpStockSerialsPro(), dt2, oCF);
+                        FormRep.BuildReport(new Reports.Stock.rpStockSerialsPro(), dt2, oCF);
                         break;
                 }
             }

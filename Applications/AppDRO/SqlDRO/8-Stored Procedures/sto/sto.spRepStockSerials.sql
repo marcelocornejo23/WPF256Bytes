@@ -105,7 +105,8 @@ Create Or Alter View [sto].[vStockSerialsMov]
 As
 	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,a.SerialID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
-		UnitItem=a.Quantity,d.TraceCode,d.LabelCode,d.ProductID,d.BatchID,
+		UnitItem=a.Quantity,d.TraceCode,d.LabelCode,
+		d.ProductID,d.BatchID,d.Active,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		BatchName=isnull(f.Batch,''),VtoDate=f.VtoDate,
 	DocLet=case 
@@ -274,6 +275,7 @@ As
 Begin
 	Begin Try
 		Select a.SerialID,a.UnitItem,a.PackID,a.ProductID,
+			a.TraceCode,a.LabelCode,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.Detail,''),
 			a.BatchID,BatchName=isnull(c.Batch,''),VtoDate=c.VtoDate,
 			a.StockID,StockName=isnull(d.Name,''),

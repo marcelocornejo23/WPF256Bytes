@@ -194,8 +194,14 @@
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="Reports\Stock\rpStockSerialsTra.cs">
-      <DependentUpon>rpStockSerialsTra.rpt</DependentUpon>
+    <Compile Include="Reports\Stock\rpStockExpWhSer - Copy.cs">
+      <DependentUpon>rpStockExpWhSer - Copy.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Reports\Stock\rpStockSerialsPro.cs">
+      <DependentUpon>rpStockSerialsPro.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
       <SubType>Component</SubType>
       <DesignTime>True</DesignTime>
@@ -1991,9 +1997,13 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>rpProducts.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="Reports\Stock\rpStockSerialsTra.rpt">
+    <EmbeddedResource Include="Reports\Stock\rpStockExpWhSer - Copy.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpStockSerialsTra.cs</LastGenOutput>
+      <LastGenOutput>rpStockExpWhSer - Copy.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\Stock\rpStockSerialsPro.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>rpStockSerialsPro.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\Stock\rpStockTrazaPro.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>

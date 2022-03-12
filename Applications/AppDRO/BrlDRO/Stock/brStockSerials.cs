@@ -25,6 +25,8 @@ namespace BrlDRO
                 {
                     EdlDRO.rpStockSerialAct oEntity = new EdlDRO.rpStockSerialAct();
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.PackID = Bdl256.fnHelper.ConvertToInt32(dr["PackID"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
@@ -69,6 +71,9 @@ namespace BrlDRO
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
+                    oEntity.Active = Bdl256.fnHelper.ConvertToBool(dr["Active"]);
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
@@ -118,6 +123,8 @@ namespace BrlDRO
                     oEntity.Doc = dr["Doc"].ToString().Trim();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.SerialID = Bdl256.fnHelper.ConvertToInt32(dr["SerialID"]);
+                    oEntity.TraceCode = dr["TraceCode"].ToString().Trim();
+                    oEntity.LabelCode = dr["LabelCode"].ToString().Trim();
                     oEntity.UnitItem = Bdl256.fnHelper.ConvertToInt32(dr["UnitItem"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
