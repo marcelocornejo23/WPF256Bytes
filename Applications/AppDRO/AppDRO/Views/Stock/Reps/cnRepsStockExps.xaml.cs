@@ -137,7 +137,7 @@ namespace AppDRO
                     #endregion
                     case 1:
                         #region StockExpSer
-                        List<EdlDRO.rpStockExpSer> oCol1 = oBiz.RepStockExpsSer(objRep.DateIni, objRep.DateEnd,
+                        List<EdlDRO.rpStockExper> oCol1 = oBiz.RepStockExpsSer(objRep.DateIni, objRep.DateEnd,
                             objRep.StockID, objRep.WarehID, objRep.LaboratoryID, objRep.DrugID, objRep.PTypeID,
                             objRep.CTempID, objRep.GroupID, objRep.ProductID, Wpf256.bcApplication._UserLog);
                         var SortedList1 = oCol1.OrderBy(x => x.StockID).ThenBy(x => x.WarehOrd).
@@ -162,7 +162,7 @@ namespace AppDRO
                                 break;
                         }
                         Reports.Stock.dsRepStocks.dtStockExpsSerDataTable dt1 = new Reports.Stock.dsRepStocks.dtStockExpsSerDataTable();
-                        foreach (EdlDRO.rpStockExpSer oEnt in SortedList1)
+                        foreach (EdlDRO.rpStockExper oEnt in SortedList1)
                         {
                             string Grupo = "";
                             switch (objRep.Orders)

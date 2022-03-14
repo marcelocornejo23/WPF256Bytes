@@ -1,0 +1,70 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32106.194
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDROBoschTesting", "AppDROBoschTesting\AppDROBoschTesting.csproj", "{30EE631B-9B0A-473D-8EFA-E7B1859BFC90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppDRO", "..\..\Applications\AppDRO\AppDRO\AppDRO.csproj", "{957620AE-D72E-4065-AFF0-CBE34BBB187F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppERP", "..\..\Applications\AppERP\AppERP\AppERP.csproj", "{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppWPF", "..\..\Applications\AppWPF\AppWPF\AppWPF.csproj", "{1931F455-BCA8-4025-9D8A-14D4D851A8BA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Wpf256", "..\..\Framework\Wpf256\Wpf256.csproj", "{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{30EE631B-9B0A-473D-8EFA-E7B1859BFC90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30EE631B-9B0A-473D-8EFA-E7B1859BFC90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30EE631B-9B0A-473D-8EFA-E7B1859BFC90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30EE631B-9B0A-473D-8EFA-E7B1859BFC90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{957620AE-D72E-4065-AFF0-CBE34BBB187F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFC83876-2109-44D1-AF5A-5B0BCD80D7DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1931F455-BCA8-4025-9D8A-14D4D851A8BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26F2A65F-48FB-4E4D-B7B1-3EB8764BF6B9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DB400CA3-0741-4499-AD0E-6514CA88A497}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = https://dev.azure.com/256bytesarg
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = AppDROBoschTesting\\AppDROBoschTesting.csproj
+		SccProjectName1 = AppDROBoschTesting
+		SccLocalPath1 = AppDROBoschTesting
+		SccProjectUniqueName2 = ..\\..\\Applications\\AppDRO\\AppDRO\\AppDRO.csproj
+		SccProjectName2 = ../../Applications/AppDRO/AppDRO
+		SccLocalPath2 = ..\\..\\Applications\\AppDRO\\AppDRO
+		SccProjectUniqueName3 = ..\\..\\Applications\\AppERP\\AppERP\\AppERP.csproj
+		SccProjectName3 = ../../Applications/AppERP/AppERP
+		SccLocalPath3 = ..\\..\\Applications\\AppERP\\AppERP
+		SccProjectUniqueName4 = ..\\..\\Applications\\AppWPF\\AppWPF\\AppWPF.csproj
+		SccProjectName4 = ../../Applications/AppWPF/AppWPF
+		SccLocalPath4 = ..\\..\\Applications\\AppWPF\\AppWPF
+		SccProjectUniqueName5 = ..\\..\\Framework\\Wpf256\\Wpf256.csproj
+		SccProjectName5 = ../../Framework/Wpf256
+		SccLocalPath5 = ..\\..\\Framework\\Wpf256
+	EndGlobalSection
+EndGlobal

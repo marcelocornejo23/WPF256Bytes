@@ -164,7 +164,7 @@ namespace Wpf256
             {
                 oBrl = null;
             }
-            if (themeXamlFileName.Length == 0)
+            if (themeXamlFileName.Length == 0 || System.Configuration.ConfigurationManager.AppSettings["apptesting"]=="true")
                 themeXamlFileName = System.Configuration.ConfigurationManager.AppSettings["apptheme"];
             ResourceDictionary skin = new ResourceDictionary();
             skin.Source = new Uri(@"/Wpf256;component/Themes/Skins/Skin" + themeXamlFileName + ".xaml", UriKind.Relative);
@@ -210,7 +210,7 @@ namespace Wpf256
             {
                 bcApplication._oUserLog = oBrl.GetData(UserLog);
                 themeXamlFileName = bcApplication._oUserLog.ThemeSkin;
-                if (themeXamlFileName.Length == 0)
+                if (themeXamlFileName.Length == 0 || System.Configuration.ConfigurationManager.AppSettings["apptesting"] == "true")
                     themeXamlFileName = System.Configuration.ConfigurationManager.AppSettings["apptheme"];
                 ResourceDictionary skin = new ResourceDictionary();
                 skin.Source = new Uri(@"/Wpf256;component/Themes/Skins/Skin" + themeXamlFileName + ".xaml", UriKind.Relative);

@@ -23,7 +23,7 @@ namespace AppDRO.Reports.Stock {
         
         public override string ResourceName {
             get {
-                return "rpStockUnitWhBat.rpt";
+                return "rpStockUniWhBat.rpt";
             }
             set {
                 // Do nothing
@@ -41,7 +41,7 @@ namespace AppDRO.Reports.Stock {
         
         public override string FullResourceName {
             get {
-                return "AppDRO.Reports.Stock.rpStockUnitWhBat.rpt";
+                return "AppDRO.Reports.Stock.rpStockUniWhBat.rpt";
             }
             set {
                 // Do nothing
@@ -122,9 +122,9 @@ namespace AppDRO.Reports.Stock {
     }
     
     [System.Drawing.ToolboxBitmapAttribute(typeof(CrystalDecisions.Shared.ExportOptions), "report.bmp")]
-    public class CachedrpStockUnitWhBat : Component, ICachedReport {
+    public class CachedrpStockUniWhBat : Component, ICachedReport {
         
-        public CachedrpStockUnitWhBat() {
+        public CachedrpStockUniWhBat() {
         }
         
         [Browsable(false)]

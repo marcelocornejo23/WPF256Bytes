@@ -56,7 +56,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>Naranja.ico</ApplicationIcon>
+    <ApplicationIcon>256Bytes.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <ManifestCertificateThumbprint>CBA0EFDD532F15447CCEE292DE3124450CB4E7AE</ManifestCertificateThumbprint>
@@ -2058,6 +2058,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="256Bytes.ico" />
     <Resource Include="Resources\Splash256BytesVerde.png" />
   </ItemGroup>
   <ItemGroup />
@@ -2078,12 +2079,6 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Icon256Bytes.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="256Bytes.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Naranja.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
