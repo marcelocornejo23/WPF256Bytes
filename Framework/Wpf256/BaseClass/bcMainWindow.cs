@@ -55,15 +55,16 @@ namespace Wpf256
             System.IO.FileInfo fileInfo = new System.IO.FileInfo(assembly.Location);
             DateTime lastModified = fileInfo.LastWriteTime;
             string AppVersion = "";
-            try
-            {
-                if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
-                {
-                    AppVersion = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString();
-                    AppVersion = AppVersion + " " + lastModified.ToString("yyMMddHHmm");
-                }
-            }
-            catch { }
+            //NO MUESTRA LA FECHA Y HORA DE LA INSTALACION DE LA VERSION DEL SISTEMA
+            //try
+            //{
+            //    if (System.Deployment.Application.ApplicationDeployment.IsNetworkDeployed)
+            //    {
+            //        AppVersion = ApplicationDeployment.CurrentDeployment.CurrentVersion.ToString();
+            //        AppVersion = AppVersion + " " + lastModified.ToString("yyMMddHHmm");
+            //    }
+            //}
+            //catch { }
             Title = System.Configuration.ConfigurationManager.AppSettings["appname"] +
                 (String.IsNullOrEmpty(AppVersion) ? "" : " (Version: " + AppVersion.Replace("1.1.1.", "") + ")");
             if (bcApplication.AppTesting)

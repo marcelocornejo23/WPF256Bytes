@@ -6,7 +6,7 @@
     VerticalAlignment="Center" HorizontalAlignment="Center" 
     Style="{DynamicResource SkinWindowStyle}">
     <Grid>
-        <ui:ucMenuTop x:Name="ucMainMenu" Background="{DynamicResource WindowBackgroundBrush}"
+        <ui:ucMenuTop x:Name="ucMainMenu" 
             HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
     </Grid>
 </ui:bcMainWindow>
