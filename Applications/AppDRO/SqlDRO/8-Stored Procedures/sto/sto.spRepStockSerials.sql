@@ -1,4 +1,23 @@
-﻿Create Or Alter View [pur].[vDevolutionsSto]
+﻿Create Or Alter View [sto].[vSerOrdersSto]
+AS
+Select b.DocID,b.CreDate,b.CreUser,DocLet='R',DocTip='RC',DocPto=b.RemPto,DocNum=b.RemNum,
+	EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
+	b.AgentID,AgentName=isnull(d.Name,''),a.Ing
+	From [sto].[SerOrders] a
+	Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
+	Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
+	Left Outer Join [snt].[Agents] d On b.AgentID=d.AgentID
+	Where a.Ing='IC'
+Union
+Select b.DocID,b.CreDate,b.CreUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
+	EntityID=0,EntityName='',AgentID=0,AgentName='',a.Ing
+	From [sto].[SerOrders] a
+	Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
+	Where a.Ing='IN'
+GO
+
+
+Create Or Alter View [pur].[vDevolutionsSto]
 AS
 Select a.DocID,a.CreDate,a.CreUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
@@ -27,6 +46,8 @@ Select a.DocID,a.CreDate,a.CreUser,DocLet='R',DocTip='RC',DocPto=a.RemPto,DocNum
 	Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 GO
+
+
 
 Create Or Alter View [sal].[vDevolutionsSto]
 AS
@@ -101,14 +122,156 @@ Select a.DocID,a.CreDate,a.CreUser,DocLet=a.DocLet,
 	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 GO
 
-Create Or Alter View [sto].[vStockSerialsMov]
+Create Or Alter View [sto].[vStockSerialsTra]
 As
-	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,a.SerialID,
+	Select a.UpdDate,
+		Doc=case when a.Doc='OS' then a.DocTyp else a.Doc end,
+		DocID=case when a.Doc='OS' then a.DocTypID else a.DocID end,
+		a.StockID,a.WarehID,a.SerialID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
 		UnitItem=a.Quantity,d.TraceCode,d.LabelCode,
 		d.ProductID,d.BatchID,d.Active,
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		BatchName=isnull(f.Batch,''),VtoDate=f.VtoDate,
+	DocLet=case 
+		when a.Doc='OS' then dg.DocLet
+		when a.Doc='RV' then do.DocLet
+		when a.Doc='FV' then dp.DocLet
+		when a.Doc='DV' then dl.DocLet
+		when a.Doc='ID' then dm.DocLet
+		when a.Doc='RD' then dn.DocLet
+		else '' end,
+	DocTip=case 
+		when a.Doc='OS' then dg.DocTip
+		when a.Doc='RV' then do.DocTip
+		when a.Doc='FV' then dp.DocTip
+		when a.Doc='DV' then dl.DocTip
+		when a.Doc='ID' then dm.DocTip
+		when a.Doc='RD' then dn.DocTip
+		else '' end,
+	DocPto=case 
+		when a.Doc='OS' then dg.DocPto
+		when a.Doc='RV' then do.DocPto
+		when a.Doc='FV' then dp.DocPto
+		when a.Doc='DV' then dl.DocPto
+		when a.Doc='ID' then dm.DocPto
+		when a.Doc='RD' then dn.DocPto
+		else 0 end,
+	DocNum=case 
+		when a.Doc='OS' then dg.DocNum
+		when a.Doc='RV' then do.DocNum
+		when a.Doc='FV' then dp.DocNum
+		when a.Doc='DV' then dl.DocNum
+		when a.Doc='ID' then dm.DocNum
+		when a.Doc='RD' then dn.DocNum
+		else 0 end,
+	EntityID=case 
+		when a.Doc='OS' then dg.EntityID
+		when a.Doc='RV' then do.EntityID
+		when a.Doc='FV' then dp.EntityID
+		when a.Doc='DC' then di.EntityID
+		when a.Doc='OD' then dj.EntityID
+		when a.Doc='DV' then dl.EntityID
+		when a.Doc='ID' then dm.EntityID
+		when a.Doc='RD' then dn.EntityID
+		else 0 end,
+	EntityName=case 
+		when a.Doc='OS' then dg.EntityName
+		when a.Doc='RV' then do.EntityName
+		when a.Doc='FV' then dp.EntityName
+		when a.Doc='DC' then di.EntityName
+		when a.Doc='OD' then dj.EntityName
+		when a.Doc='DV' then dl.EntityName
+		when a.Doc='ID' then dm.EntityName
+		when a.Doc='RD' then dn.EntityName
+		else '' end,
+	AgentID=case 
+		when a.Doc='OS' then dg.AgentID
+		when a.Doc='RV' then do.AgentID
+		when a.Doc='FV' then dp.AgentID
+		when a.Doc='DC' then di.AgentID
+		when a.Doc='ID' then dm.AgentID
+		when a.Doc='RD' then dn.AgentID
+		else 0 end,
+	AgentName=case 
+		when a.Doc='OS' then dg.AgentName
+		when a.Doc='RV' then do.AgentName
+		when a.Doc='FV' then dp.AgentName
+		when a.Doc='DC' then di.AgentName
+		when a.Doc='ID' then dm.AgentName
+		when a.Doc='RD' then dn.AgentName
+		else '' end,
+	UpdUser=case 
+		when a.Doc='OS' then dg.CreUser
+		when a.Doc='RV' then do.CreUser
+		when a.Doc='FV' then dp.CreUser
+		when a.Doc='DC' then di.CreUser
+		when a.Doc='OD' then dj.CreUser
+		when a.Doc='DV' then dl.CreUser
+		when a.Doc='ID' then dm.CreUser
+		when a.Doc='RD' then dn.CreUser
+		when a.Doc='AN' then da.CreUser
+		when a.Doc='AP' then db.CreUser
+		when a.Doc='OT' then dc.CreUser
+		when a.Doc='DE' then dd.CreUser
+		when a.Doc='PE' then df.CreUser
+		when a.Doc='OS' then dg.CreUser
+		when a.Doc='TR' then dh.CreUser
+		else '' end
+	From [sto].[Transactions] a
+	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
+	Left Outer Join [sto].[Warehouses] c On a.WarehID=c.WarehID
+	Left Outer Join [pro].[ProdSerials] d On a.SerialID=d.SerialID
+	Left Outer Join [pro].[Products] e On d.ProductID=e.ProductID
+	Left Outer Join [pro].[Batchs] f On d.BatchID=f.BatchID
+	Left Outer Join [sto].[AdjustmentsNeg] da On a.Doc='AN' and a.DocID=da.DocID
+	Left Outer Join [sto].[AdjustmentsPos] db On a.Doc='AP' and a.DocID=db.DocID
+	Left Outer Join [sto].[DesOrders] dc On a.Doc='OT' and a.DocID=dc.DocID
+	Left Outer Join [sto].[Destructions] dd On a.Doc='DE' and a.DocID=dd.DocID
+	Left Outer Join [sto].[Losses] df On a.Doc='PE' and a.DocID=df.DocID
+	Left Outer Join [sto].[vSerOrdersSto] dg On a.Doc='OS' and a.DocID=dg.DocID
+	Left Outer Join [sto].[Transfers] dh On a.Doc='TR' and a.DocID=dh.DocID
+	Left Outer Join [pur].[vDevolutionsSto] di On a.Doc='DC' and a.DocID=di.DocID
+	Left Outer Join [pur].[vDevOrdersSto] dj On a.Doc='OD' and a.DocID=dj.DocID
+	Left Outer Join [sal].[vDevolutionsSto] dl On a.Doc='DV' and a.DocID=dl.DocID
+	Left Outer Join [sal].[vDevReceivingsSto] dm On a.Doc='ID' and a.DocID=dm.DocID
+	Left Outer Join [sal].[vDevRejectedSto] dn On a.Doc='RD' and a.DocID=dn.DocID
+	Left Outer Join [sal].[vDispatchNotesSto] do On a.Doc='RV' and a.DocID=do.DocID
+	Left Outer Join [sal].[vInvoicesSto] dp On a.Doc='ID' and a.DocID=dp.DocID
+	Where case when a.Doc In ('AN','AP','OS','OT','TR','OD','DV') 
+		and a.Quantity<0 then 0 else 1 end=1
+GO
+
+Create Or Alter Procedure [sto].[uspRepStockSerialsTra]
+(
+	@SerialID int,
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select *
+			From [sto].[vStockSerialsTra]
+			Where SerialID=@SerialID
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter View [sto].[vStockSerialsMov]
+As
+	Select a.UpdDate,a.Doc,a.DocID,a.StockID,a.WarehID,a.SerialID,
+		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
+		UnitItem=a.Quantity,a.ProductID,a.BatchID,
+		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
+		BatchName=isnull(f.Batch,''),VtoDate=f.VtoDate,
+		TraceCode=isnull(d.TraceCode,''),
+		LabelCode=isnull(d.LabelCode,''),
+		Active=isnull(d.Active,0),
 	DocLet=case 
 		when a.Doc='IC' then dk.DocLet
 		when a.Doc='RV' then do.DocLet
@@ -199,8 +362,8 @@ As
 	Left Outer Join [sto].[Stocks] b On a.StockID=b.StockID
 	Left Outer Join [sto].[Warehouses] c On a.WarehID=c.WarehID
 	Left Outer Join [pro].[ProdSerials] d On a.SerialID=d.SerialID
-	Left Outer Join [pro].[Products] e On d.ProductID=e.ProductID
-	Left Outer Join [pro].[Batchs] f On d.BatchID=f.BatchID
+	Left Outer Join [pro].[Products] e On a.ProductID=e.ProductID
+	Left Outer Join [pro].[Batchs] f On a.BatchID=f.BatchID
 	Left Outer Join [sto].[AdjustmentsNeg] da On a.Doc='AN' and a.DocID=da.DocID
 	Left Outer Join [sto].[AdjustmentsPos] db On a.Doc='AP' and a.DocID=db.DocID
 	Left Outer Join [sto].[DesOrders] dc On a.Doc='OT' and a.DocID=dc.DocID
@@ -217,26 +380,6 @@ As
 	Left Outer Join [sal].[vDevRejectedSto] dn On a.Doc='RD' and a.DocID=dn.DocID
 	Left Outer Join [sal].[vDispatchNotesSto] do On a.Doc='RV' and a.DocID=do.DocID
 	Left Outer Join [sal].[vInvoicesSto] dp On a.Doc='ID' and a.DocID=dp.DocID
-GO
-
-Create Or Alter Procedure [sto].[uspRepStockSerialsTra]
-(
-	@SerialID int,
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select *
-			From [sto].[vStockSerialsMov]
-			Where SerialID=@SerialID
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
 GO
 
 Create Or Alter Procedure [sto].[uspRepStockSerialsPro]
@@ -261,6 +404,7 @@ Begin
 	End Catch
 End	
 GO
+
 
 Create Or Alter Procedure [sto].[uspRepStockSerialsAct]
 (

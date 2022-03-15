@@ -789,8 +789,17 @@ namespace EdlERP.Contabilidad
                 case "904": //cordoba
                     RetVal = 15;
                     break;
+                case "906": //chaco
+                    RetVal = 14;
+                    break;
+                case "908": //entre rios
+                    RetVal = 11;
+                    break;
                 case "914": //misiones
                     RetVal = 22;
+                    break;
+                case "917": //salta
+                    RetVal = 14;
                     break;
                 case "919": //san luis
                     RetVal = 209;

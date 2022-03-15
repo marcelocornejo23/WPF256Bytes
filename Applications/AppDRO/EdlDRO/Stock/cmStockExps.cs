@@ -157,8 +157,8 @@ namespace EdlDRO
     }
     #endregion
 
-    #region rpStockExpSer
-    public class rpStockExpSer : rpStockExpPro
+    #region rpStockExper
+    public class rpStockExper : rpStockExpPro
     {
         private string _tracecode;
         private string _labelcode;

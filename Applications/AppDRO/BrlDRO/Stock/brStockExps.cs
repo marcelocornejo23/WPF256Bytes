@@ -53,12 +53,12 @@ namespace BrlDRO
         #endregion
 
         #region RepStockExpsSer
-        public List<EdlDRO.rpStockExpSer> RepStockExpsSer(DateTime DateIni, DateTime DateEnd,
+        public List<EdlDRO.rpStockExper> RepStockExpsSer(DateTime DateIni, DateTime DateEnd,
                 int StockID, int WarehID, int LaboratoryID, int DrugID,
                 int PTypeID, int CTempID, int GroupID, int ProductID,
                 string UserLog)
         {
-            List<EdlDRO.rpStockExpSer> oEntities = new List<EdlDRO.rpStockExpSer>();
+            List<EdlDRO.rpStockExper> oEntities = new List<EdlDRO.rpStockExper>();
             try
             {
                 DalDRO.daStockExps oDal = new DalDRO.daStockExps();
@@ -67,7 +67,7 @@ namespace BrlDRO
                     LaboratoryID, DrugID, PTypeID, CTempID, GroupID, ProductID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.rpStockExpSer oEntity = new EdlDRO.rpStockExpSer();
+                    EdlDRO.rpStockExper oEntity = new EdlDRO.rpStockExper();
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.ProductName = dr["ProductName"].ToString().Trim();
                     oEntity.Detail = dr["Detail"].ToString().Trim();
