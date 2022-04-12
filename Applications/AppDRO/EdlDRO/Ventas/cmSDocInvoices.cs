@@ -781,6 +781,7 @@ namespace EdlDRO.Ventas
         public int DecPrice { get; set; }
         public decimal UnitPCost { get; set; }
         public decimal AverageCost { get; set; }
+        public bool PriceUnit { get; set; }
         public int Quantity { get; set; }
         public bool SNTInf { get; set; }
         public string Note { get; set; }

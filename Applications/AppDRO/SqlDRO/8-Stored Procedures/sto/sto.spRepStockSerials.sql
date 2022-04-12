@@ -90,7 +90,7 @@ Select a.DocID,a.CreDate,a.CreUser,DocLet=e.DevLet,
 	DocPto=case when e.DevLet='R' then f.DocPto else g.DocPto end,
 	DocNum=case when e.DevLet='R' then f.DocNum else g.DocNum end,
 	EntityID=b.CustomerID,EntityName=isnull(c.Name,''),
-	e.AgentID,AgentName=isnull(d.Name,'')
+	b.AgentID,AgentName=isnull(d.Name,'')
 	From [sal].[DevReceivings] a
 	Left Outer Join [sal].[WorkOrdersDev] b On a.WorkID=b.WorkID
 	Left Outer Join [sal].[Customers] c On b.CustomerID=c.CustomerID
@@ -229,7 +229,7 @@ As
 	Left Outer Join [sto].[DesOrders] dc On a.Doc='OT' and a.DocID=dc.DocID
 	Left Outer Join [sto].[Destructions] dd On a.Doc='DE' and a.DocID=dd.DocID
 	Left Outer Join [sto].[Losses] df On a.Doc='PE' and a.DocID=df.DocID
-	Left Outer Join [sto].[vSerOrdersSto] dg On a.Doc='OS' and a.DocID=dg.DocID
+	Left Outer Join [sto].[vSerOrdersSto] dg On a.Doc='OS' and a.DocTypID=dg.DocID
 	Left Outer Join [sto].[Transfers] dh On a.Doc='TR' and a.DocID=dh.DocID
 	Left Outer Join [pur].[vDevolutionsSto] di On a.Doc='DC' and a.DocID=di.DocID
 	Left Outer Join [pur].[vDevOrdersSto] dj On a.Doc='OD' and a.DocID=dj.DocID

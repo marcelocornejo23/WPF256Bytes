@@ -132,17 +132,17 @@ Begin
 					Set @Pendiente=1
 					If @Automated=0
 						Declare C_PRODEXPBATCHS Cursor Static For
-							Select expdate,qtydisp=WStoMan-QtyPMan
+							Select expdate,qtydisp=WStoMan-QtyPMan+QtySRes	--modifique agregando qtysres
 								From [sto].[ProdExpBatchs]
 								Where stockid=@StockID and productid=@ProductID
-									and WStoMan-QtyPMan>0 and ExpDate>=@ExpOrd
+									and WStoMan-QtyPMan+QtySRes>0 and ExpDate>=@ExpOrd
 								Order By stockid,productid,expdate
 					Else
 						Declare C_PRODEXPBATCHS Cursor Static For
-							Select expdate='',qtydisp=WStoAut-QtyPAut
+							Select expdate='',qtydisp=WStoAut-QtyPAut+QtySRes	--modifique agregando qtysres
 								From [sto].[ProductStock]
 								Where stockid=@StockID and productid=@ProductID
-									and WStoAut-QtyPAut>0
+									and WStoAut-QtyPAut+QtySRes>0
 					Open C_PRODEXPBATCHS
 					Fetch Next From C_PRODEXPBATCHS Into @ExpDate,@QtyDis
 					While @@Fetch_Status<>-1 and @QtyFal>0

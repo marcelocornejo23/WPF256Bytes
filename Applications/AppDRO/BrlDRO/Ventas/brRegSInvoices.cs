@@ -525,6 +525,7 @@ namespace BrlDRO
                             Disc2=itep.Disc2,
                             UnitPCost=itep.UnitPCost,
                             AverageCost=itep.AverageCost,
+                            PriceUnit=itep.PriceUnit,
                             Quantity=itep.Quantity,
                             SNTInf=itep.SNTInf,
                             Note=itep.Note

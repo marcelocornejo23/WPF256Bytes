@@ -248,6 +248,7 @@ namespace EdlDRO
         private int _batchid;
         private string _batchname;
         private string _vtodate;
+        private DateTime _vtodateord;
         private bool? _active;
         private bool? _enabled;
         private int _stockid;
@@ -312,6 +313,11 @@ namespace EdlDRO
         {
             get { return _vtodate; }
             set { _vtodate = value; RaisePropertyChanged("VtoDate"); }
+        }
+        public DateTime VtoDateOrd
+        {
+            get { return _vtodateord; }
+            set { _vtodateord = value; RaisePropertyChanged("VtoDateOrd"); }
         }
         public int BatchID
         {

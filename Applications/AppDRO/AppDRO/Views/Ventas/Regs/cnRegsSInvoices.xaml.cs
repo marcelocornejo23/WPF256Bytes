@@ -305,7 +305,7 @@ namespace AppDRO
                 {
                     obj.ApprovedPro = true;
                     if ((obj.PackID != 0 || obj.SerialID != 0) &
-                        (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
+                        (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) ==
                             Edl256.Helper.ConvertToInt32(obj.ExpDate)))
                     {
                         obj.ApprovedExp = true;
@@ -336,7 +336,7 @@ namespace AppDRO
                 {
                     if (objReg.dgProdOrders[j].ProductID == obj.ProductID)
                     {
-                        if (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
+                        if (Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) ==
                         Edl256.Helper.ConvertToInt32(obj.ExpDate))
                         {
                             obj.ApprovedExp = true;
@@ -387,7 +387,7 @@ namespace AppDRO
             for (int j = 0; j < objReg.dgProdOrders.Count; j++)
             {
                 if (objReg.dgProdOrders[j].ProductID == ProductID &
-                    Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) <=
+                    Edl256.Helper.ConvertToInt32(objReg.dgProdOrders[j].ExpDate) ==
                     Edl256.Helper.ConvertToInt32(ExpDate) &
                     objReg.dgProdOrders[j].QtyOrd > objReg.dgProdOrders[j].QtyDes)
                 {

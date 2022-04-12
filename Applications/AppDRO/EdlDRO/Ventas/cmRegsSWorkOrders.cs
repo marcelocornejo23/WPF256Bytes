@@ -1164,7 +1164,7 @@ namespace EdlDRO.Ventas
                         for (int j = 0; j < dyProdOrders.Count; j++)
                         {
                             if (dyProdOrders[j].ProductID == Products[i].ProductID &
-                                Edl256.Helper.ConvertToInt32(dyProdOrders[j].ExpDate) <=
+                                Edl256.Helper.ConvertToInt32(dyProdOrders[j].ExpDate) ==
                                 Edl256.Helper.ConvertToInt32(Products[i].ExpDate) &
                                 dyProdOrders[j].QtyOrd > dyProdOrders[j].QtyDes)
                             {
@@ -1254,7 +1254,7 @@ namespace EdlDRO.Ventas
                         for (int j = 0; j < dgProdOrders.Count; j++)
                         {
                             if (dgProdOrders[j].ProductID == Products[i].ProductID &
-                                Edl256.Helper.ConvertToInt32(dgProdOrders[j].ExpDate) <=
+                                Edl256.Helper.ConvertToInt32(dgProdOrders[j].ExpDate) ==
                                 Edl256.Helper.ConvertToInt32(Products[i].ExpDate) &
                                 dgProdOrders[j].QtyOrd > dgProdOrders[j].QtyDes)
                             {
