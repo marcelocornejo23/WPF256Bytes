@@ -63,6 +63,12 @@ Begin
 						and a.ItemID=z.SerialID 
 					Where z.DocID Is null and y.FromERP=1 
 						and substring(y.Note,1,19)='INFORMADO AL SNT FC'
+
+			Update [256DRO].sal.DispatchNotes 
+				Set WorkID=z.JobID
+				From [256DRO].sal.DispatchNotes y
+				Left Outer Join ERPBosch.Sales.Remits z On y.DocPto=z.SucNo and y.DocNum=z.DocNo
+				Where y.WorkID<>z.JobID
 		Commit Transaction
 	End Try
 	Begin Catch

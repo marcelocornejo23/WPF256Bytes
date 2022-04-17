@@ -49,3 +49,13 @@ From [256DRO].[sto].[ProductStock] a
 Left Outer Join [ERPBosch].[Products].[ProductStock] b On a.StockID=b.StockID
 	and a.ProductID=b.ProductID
 Where a.QtyDisp<>b.QtyDisp 
+
+
+
+---CONTROL DE STOCK
+Select a.ProductID,b.Name,b.Detail,a.Units,a.QtyDisp,c.Units,c.QtyDisp,b.ProdFoxID
+From [256DRO].[sto].[ProductStock] a
+Left Outer Join [256DRO].[pro].[Products] b On a.ProductID=b.ProductID
+Left Outer Join [ERPBosch].[Products].[ProductStock] c
+	On c.ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID)
+Where a.QtyDisp<>c.QtyDisp and a.ProductID<80000
