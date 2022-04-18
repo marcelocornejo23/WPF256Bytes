@@ -19,6 +19,7 @@ namespace EdlDRO
         private int _shiptypeid;
         private int _boxes;
         private bool _boxgeneric;
+        private int _entityid;
         private string _entityname;
         private int _agentid;
         private string _agentname;
@@ -80,6 +81,11 @@ namespace EdlDRO
         {
             get { return _boxgeneric; }
             set { _boxgeneric = value; RaisePropertyChanged("BoxGeneric"); }
+        }
+        public int EntityID
+        {
+            get { return _entityid; }
+            set { _entityid = value; RaisePropertyChanged("EntityID"); }
         }
         public string EntityName
         {
@@ -155,6 +161,7 @@ namespace EdlDRO
         public bool Urgent;
         public string ServiceTypeName="";
         public string ServiceCode="";
+        public string ShipTypeName = "";
         public string Docs = "";
         public string PackCode
         {

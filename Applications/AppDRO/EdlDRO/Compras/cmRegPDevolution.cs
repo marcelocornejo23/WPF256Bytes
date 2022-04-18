@@ -1170,6 +1170,7 @@ namespace EdlDRO.Compras
         public void SetPackage()
         {
             Package.Boxes = Boxes;
+            Package.EntityID = SupplierID;
             Package.EntityName = SupplierName;
             Package.ShipTypeID = ShipTypeID;
 

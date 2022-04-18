@@ -14,15 +14,15 @@ Begin
 		Set @XmlDoc=substring(@XmlEntity,2,len(@XmlEntity)-1)					
 		Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 		Insert Into [log].[Packages]
-			(CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
+			(CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityID,EntityName,
 				AgentID,AgentName,Address,CityID,PostalCode,AddressNote,
 				Priority,DeliveryPayment,ColdType,Note,UpdUser)
-			Select CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityName,
+			Select CarrierID,ServiceTypeID,ShipTypeID,Boxes,EntityID,EntityName,
 				AgentID,AgentName,Address,CityID,PostalCode,isnull(AddressNote,''),
 				Priority,DeliveryPayment,ColdType,isnull(Note,''),@UserLog
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (CarrierID int,ServiceTypeID int,
-					ShipTypeID int,Boxes int,EntityName varchar(60),
+					ShipTypeID int,Boxes int,EntityID int,EntityName varchar(60),
 					AgentID int,AgentName varchar(60),Address varchar(100),
 					CityID int,PostalCode varchar(8),AddressNote varchar(200),
 					Priority int,DeliveryPayment bit,
@@ -81,17 +81,52 @@ Create Or Alter Procedure [log].[uspGetPackCarrierZone]
 )
 As
 Begin
-	Select CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
-		CarrierZoneName=isnull(c.Name,isnull(d.name,''))
-		From [log].[Carriers] a
-		Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
-			and ((b.EntityType='A' and b.EntityID=@AgentID) or
-				(b.EntityType='C' and b.EntityID=@CityID) or 
-				(b.EntityType='P' and b.EntityID=(Select ProvinceID From [gen].[Cities] Where CityID=@CityID)))
-		Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
-			and b.CarrierZoneID=c.CarrierZoneID
-		Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
-			and d.Name='GENERAL'
-		Where a.CarrierID=@CarrierID
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
+			CarrierZoneName=isnull(c.Name,isnull(d.name,''))
+			From [log].[Carriers] a
+			Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
+				and ((b.EntityType='A' and b.EntityID=@AgentID) or
+					(b.EntityType='C' and b.EntityID=@CityID) or 
+					(b.EntityType='P' and b.EntityID=(Select ProvinceID From [gen].[Cities] Where CityID=@CityID)))
+			Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
+				and b.CarrierZoneID=c.CarrierZoneID
+			Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
+				and d.Name='GENERAL'
+			Where a.CarrierID=@CarrierID
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
 End	
+GO
+
+
+Create Or Alter Procedure [log].[uspGetDocsPackagesDetail]
+(
+	@PackID int,@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Select *
+			From [log].[vPackagesDetail]
+			Where PackID=@PackID
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
 GO

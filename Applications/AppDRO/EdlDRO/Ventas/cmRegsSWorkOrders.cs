@@ -1121,6 +1121,7 @@ namespace EdlDRO.Ventas
         public void SetPackage()
         {
             Package.Boxes = Boxes;
+            Package.EntityID = CustomerID;
             Package.EntityName = CustomerName;
             Package.ShipTypeID = ShipTypeID;
 

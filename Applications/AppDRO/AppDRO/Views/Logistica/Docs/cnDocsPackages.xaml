@@ -59,7 +59,7 @@
                     </DataGridTemplateColumn.CellEditingTemplate>
                 </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding Description}"
-                    Header="TIPO DE COMPROBANTE" Width="275" IsReadOnly="True"
+                    Header="TIPO DE COMPROBANTE" Width="259" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
             </DataGrid.Columns>
         </cc:ceDataGrid>
@@ -115,11 +115,11 @@
                 cntIsRequired="true" cntMargin="10,0,10,0"
                 RaiseValueChanged="CityID_RaiseValueChanged"               
                 Style="{DynamicResource genCities1Style}"/>
-            <cc:ccLblMaskedTextBox Grid.Row="5" x:Name="PostalCode" 
+            <cc:ccLblTextBox Grid.Row="5" x:Name="PostalCode" 
                 cntMargin="315,0,10,0"
-                cntTabOrder="8"
-                valBinding="true" 
-                Style="{DynamicResource genPostalCode2Style}"/>
+                lblWidth="20" valWidth="55"
+                cntTabOrder="8" valBinding="true" 
+                Style="{DynamicResource LbvTextBoxStyle}"/>
         </Grid>
 
         <Grid Grid.Row="4" Margin="0,5,0,0">

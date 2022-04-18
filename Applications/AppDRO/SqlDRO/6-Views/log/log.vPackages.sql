@@ -12,7 +12,7 @@ As
 			then d.ServiceCode else c.ServiceCode end,
 		a.ShipTypeID,ShipTypeName=e.Name,
 		b.DCarrierZoneID,DCarrierName=isnull(h.Name,''),
-		a.EntityName,a.AgentID,a.AgentName,
+		a.EntityID,a.EntityName,a.AgentID,a.AgentName,a.CityID,
 		f.ProvinceID,f.ProvCode,f.ProvinceName,CityName=f.Name,
 		a.Address,a.PostalCode,a.AddressNote,
 		a.DeliveryPayment,a.UpdUser,a.UpdDate
@@ -26,3 +26,61 @@ As
 		Left Outer Join [log].[CarrierZones] g On b.DCarrierZoneID=g.CarrierZoneID
 		Left Outer Join [log].[Carriers] h On g.CarrierID=h.CarrierID
 GO
+
+Create Or Alter View [log].[vDocPackages]
+As
+	Select a.*,
+		CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
+		CarrierZoneName=isnull(c.Name,isnull(d.name,''))
+		From [log].[vPackages] a
+		Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
+			and ((b.EntityType='A' and b.EntityID=a.AgentID) or
+				(b.EntityType='C' and b.EntityID=a.CityID) or 
+				(b.EntityType='P' and b.EntityID=(Select ProvinceID From [gen].[Cities] Where CityID=a.CityID)))
+		Left Outer Join [log].[CarrierZones] c On c.CarrierID=a.CarrierID 
+			and b.CarrierZoneID=c.CarrierZoneID
+		Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
+			and d.Name='GENERAL'
+GO
+
+Create Or Alter View [log].[vPackagesDetail]
+As
+	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+		c.DocLet,c.DocPto,c.DocNum
+	From [log].[Packages] a
+	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
+	Left Outer Join [sal].[DispatchNotes] c On b.SendID=c.WorkID
+	Where a.ShipTypeID=1
+	Union
+	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),DocNum=isnull(d.DocNum,0)
+	From [log].[Packages] a
+	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
+	Left Outer Join [pur].[Devolutions] c On b.SendID=c.WorkID
+	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
+	Where a.ShipTypeID=2
+	Union
+	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),DocNum=isnull(d.DocNum,0)
+	From [log].[Packages] a
+	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
+	Left Outer Join [sto].[Destructions] c On b.SendID=c.WorkID
+	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
+	Where a.ShipTypeID=3
+	Union
+	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
+		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),DocNum=isnull(d.DocNum,0)
+	From [log].[Packages] a
+	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
+	Left Outer Join [sal].[DevRejected] c On b.SendID=c.WorkID
+	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
+	Where a.ShipTypeID=4
+	Union
+	Select a.PackID,a.ShipTypeID,b.SendID,DocTyp='XX',DocID=c.PackID,
+		DocLet='',DocPto=0,DocNum=0
+	From [log].[Packages] a
+	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
+	Left Outer Join [log].[Packages] c On b.SendID=c.PackID
+	Where a.ShipTypeID=99
+GO
+

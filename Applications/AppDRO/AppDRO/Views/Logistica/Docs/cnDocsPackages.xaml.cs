@@ -27,11 +27,13 @@ namespace AppDRO
             _IsCnDocs = true;
             EdlDRO.cmDocPackage def = new EdlDRO.cmDocPackage();
             Edl256.InpcHelper.ResetProperties(def);
-            def.ShipTypeID = 5;
             _oDefContext = def;
-            _oNewContext = def;
+            EdlDRO.cmDocPackage nef = new EdlDRO.cmDocPackage();
+            Edl256.InpcHelper.ResetProperties(nef);
+            nef.ShipTypeID = 5;
+            _oNewContext = nef;
             _oEntContext = new EdlDRO.cmDocPackage();
-            _oBrl = new BrlERP.Acreedores.brDocsInvDes();
+            _oBrl = new BrlDRO.brDocsPackages();
             InitializeComponent();
             objDoc = (EdlDRO.cmDocPackage)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;

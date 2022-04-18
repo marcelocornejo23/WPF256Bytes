@@ -52,5 +52,6 @@
         <Setter Property="txtMaxLength" Value="9"/>
         <Setter Property="txtStringFormatEnabled" Value="#########"/>
         <Setter Property="txtStringFormatDisabled" Value="000000000;;#########"/>
+        <Setter Property="cntIsReadOnly" Value="True"/>
     </Style>    
 </ResourceDictionary>

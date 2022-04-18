@@ -20,6 +20,7 @@ CREATE TABLE [log].[Packages](
 	[ShipTypeID] [log].[ShipTypeID] NOT NULL,
 	[Boxes] [log].[Boxes] NOT NULL,
 	[BoxGeneric] [bit] NOT NULL DEFAULT(0),
+	[EntityID] [int] NOT NULL,
 	[EntityName] [varchar](60) NOT NULL,
 	[AgentID] [snt].[AgentID] NOT NULL,
 	[AgentName] [varchar](60) NOT NULL,
@@ -35,20 +36,11 @@ CREATE TABLE [log].[Packages](
 	[ReEntry] [tinyint] NOT NULL Default(0),
 	[UpdUser] [dbo].[CreUser],
 	[UpdDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_log.Packages] PRIMARY KEY CLUSTERED 
 ([PackID] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_log.Packages] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [log].[Packages] ADD CONSTRAINT [DF_Packages_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 CREATE TABLE [log].[PackagesDetail](
