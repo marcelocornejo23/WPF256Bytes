@@ -260,12 +260,34 @@ namespace EdlDRO
     #region dgPackDet
     public class dgPackDet : Edl256.dgRow
     {
+        private int _packid;
+        private int _shiptypeid;
         private int _sendid;
-        private int _entityid;
-        private int _agentid;
-        private string _description;
+        private string _doctyp;
+        private int _docid;
+        private string _doclet;
+        private int _docpto;
+        private int _docnum;
 
         #region Properties
+        public int PackID
+        {
+            get { return _packid; }
+            set
+            {
+                _packid = value; RaisePropertyChanged("PackID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int ShipTypeID
+        {
+            get { return _shiptypeid; }
+            set
+            {
+                _shiptypeid = value; RaisePropertyChanged("ShipTypeID");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
         public int SendID
         {
             get { return _sendid; }
@@ -276,20 +298,40 @@ namespace EdlDRO
                 RaisePropertyChanged("UniqueID");
             }
         }
-        public int EntityID
+        public string DocTyp
         {
-            get { return _entityid; }
-            set { _entityid = value; RaisePropertyChanged("EntityID"); }
+            get { return _doctyp; }
+            set { _doctyp = value; RaisePropertyChanged("DocTyp");
+                RaisePropertyChanged("UniqueID");
+            }
         }
-        public int AgentID
+        public int DocID
         {
-            get { return _agentid; }
-            set { _agentid = value; RaisePropertyChanged("AgentID"); }
+            get { return _docid; }
+            set { _docid = value; RaisePropertyChanged("DocID");
+                RaisePropertyChanged("UniqueID");
+            }
         }
-        public String Description
+        public string DocLet
         {
-            get { return _description; }
-            set { _description = value; RaisePropertyChanged("Description"); }
+            get { return _doclet; }
+            set { _doclet = value; RaisePropertyChanged("DocLet");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int DocPto
+        {
+            get { return _docpto; }
+            set { _docpto = value; RaisePropertyChanged("DocPto");
+                RaisePropertyChanged("UniqueID");
+            }
+        }
+        public int DocNum
+        {
+            get { return _docnum; }
+            set { _docnum = value; RaisePropertyChanged("DocNum");
+                RaisePropertyChanged("UniqueID");
+            }
         }
         #endregion
 
@@ -298,7 +340,7 @@ namespace EdlDRO
         {
             get
             {
-                return SendID.ToString();
+                return SendID.ToString() + "*" + DocTyp + "*" + DocID.ToString() + "*" + DocLet + "*" + DocPto.ToString() + "*" + DocNum.ToString();
             }
         }
         #endregion

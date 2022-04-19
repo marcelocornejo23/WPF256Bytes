@@ -75,10 +75,38 @@ namespace AppDRO
         }
         #endregion
 
+        #region ItemDetail
+        public override void ItemDetailShow()
+        {
+            if (objDoc.PackID != 0)
+            {
+                BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
+                try
+                {
+                    oBrl.GetDetail(objDoc, Wpf256.bcApplication._UserLog);
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+                }
+            }
+        }
+        #endregion
+
         #region ItemPrint
         public override void ItemPrint(bool Preview, string OtherDocs = null)
         {
 
+        }
+        #endregion
+
+        #region AfterAddItem
+        public override void AfterAddItem()
+        {
+            if (_AddRetVal.Length >= 12)
+            {
+                objDoc.PackID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
+            }
         }
         #endregion
         public override void Debug()

@@ -154,7 +154,7 @@ namespace DalDRO
         }
 
         #region GetDetail
-        public DataTable GetDetail(int DocID, string UserLog)
+        public DataTable GetDetail(int PackID, string UserLog)
         {
             DataTable dt = new DataTable();
             try
@@ -163,7 +163,7 @@ namespace DalDRO
                 SqlCommand oCmd = new SqlCommand("[log].[uspGetDocsPackagesDetail]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("DocID", SqlDbType.Int).Value = DocID;
+                oCmd.Parameters.Add("PackID", SqlDbType.Int).Value = PackID;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {
