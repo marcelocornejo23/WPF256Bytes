@@ -46,9 +46,12 @@ namespace AppDRO
             cnCus.Visibility = objDoc.ShipTypeID == 1 || objDoc.ShipTypeID == 4 ? Visibility.Visible : Visibility.Collapsed;
             cnSup.Visibility = objDoc.ShipTypeID == 2 || objDoc.ShipTypeID == 3 ? Visibility.Visible : Visibility.Collapsed;
             dtgDetail.Visibility = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
+            PackID.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(275, 0, 0, 0) : new Thickness(345, 0, 0, 0);
+            grd4.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(0, 5, 0, 0) : new Thickness(35, 5, 0, 0);
+            grd5.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(0, 5, 0, 0) : new Thickness(35, 5, 0, 0);
             if (ShipTypeID.IsEnabled)
             {
-                bool enabled = objDoc.ShipTypeID == 5 ? true : false;
+                bool enabled = objDoc.ShipTypeID == 5 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
                 DeliveryPayment.IsEnabled = enabled;
                 LargeVolumes.IsEnabled = enabled;
                 ColdType.IsEnabled = enabled;
@@ -78,11 +81,19 @@ namespace AppDRO
         }
         #endregion
 
+        #region SetCarrierID
+        public void SetCarrierID(int AgentID, int CityID, int CarrierIX, bool NotDispatch)
+        {
+            bool SelItem = true;
+            CarrierID.UpdList(AgentID, CityID, CarrierIX, NotDispatch, true, SelItem);
+        }
+        #endregion
+
         #region CarrierID
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            //objDoc.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
-            //objDoc.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
+            objDoc.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
+            objDoc.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
         }
         #endregion
 

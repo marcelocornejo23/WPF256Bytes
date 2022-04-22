@@ -78,7 +78,7 @@
         <Setter Property="Key1" Value="Gln:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
         <Setter Property="lbl1Width" Value="55"/>
-        <Setter Property="val1Width" Value="120"/>
+        <Setter Property="val1Width" Value="150"/>
         <Setter Property="Key2" Value=""/>
         <Setter Property="val2Path" Value="ValStr4"/>
         <Setter Property="lbl2Width" Value="1"/>

@@ -32,7 +32,13 @@ namespace AppDRO
         #region AgentID
         private void AgentID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-
+            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
+            if (ucParent != null)
+            {
+                EdlDRO.cmDocPackage objDoc = (EdlDRO.cmDocPackage)ucParent._oEntContext;
+                AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
+                cn.SetCarrierID(objDoc.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false);
+            }
         }
         #endregion
     }
