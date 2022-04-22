@@ -453,14 +453,18 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pro].[Products]
-				Set Gtin=b.Gtin,Serialized=1,SNTInf=1,
+				Set Gtin=b.Gtin,Serialized=case when b.Serialized=1 then 1 else a.Serialized end,
+					SNTInf=case when b.SNTInf=1 then 1 else a.SNTInf end,
 					BarCode=substring(b.Gtin,2,13),
 					AlfUser=@UserLog,AlfDate=GETDATE()
 				From [pro].[Products] a,
-				(Select AlfaBetaID=a.AlfaBetaID,Gtin=case when z.AlfaBetaID is not null then '' else a.Gtin end
+				(Select AlfaBetaID=a.AlfaBetaID,Gtin=case when z.AlfaBetaID is not null then '' else a.Gtin end,
+					Serialized=case when isnull(c.DisposicionID,0)>1 then 1 else 0 end,
+					SNTInf=case when isnull(c.DisposicionID,0)>1 then 1 else 0 end
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (AlfaBetaID int,Gtin char(14)) a
-					Left Outer Join [pro].[Products] z On rtrim(a.Gtin)<>'' and a.Gtin=z.Gtin and a.AlfaBetaID<>z.AlfaBetaID) b
+					Left Outer Join [pro].[Products] z On rtrim(a.Gtin)<>'' and a.Gtin=z.Gtin and a.AlfaBetaID<>z.AlfaBetaID
+					Left Outer Join [snt].[AnmatMedicamentos] c On a.Gtin=c.Gtin) b
 				Where a.AlfaBetaID=b.AlfaBetaID
 					and rtrim(a.Gtin)='' and rtrim(b.Gtin)<>''
 			Exec sp_xml_removedocument @iDoc

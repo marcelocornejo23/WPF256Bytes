@@ -42,16 +42,13 @@ namespace AppDRO
         #region ShipTypeID
         private void ShipTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
+            cnVar.Visibility = objDoc.ShipTypeID == 0 || objDoc.ShipTypeID > 4 ? Visibility.Visible : Visibility.Collapsed;
+            cnCus.Visibility = objDoc.ShipTypeID == 1 || objDoc.ShipTypeID == 4 ? Visibility.Visible : Visibility.Collapsed;
+            cnSup.Visibility = objDoc.ShipTypeID == 2 || objDoc.ShipTypeID == 3 ? Visibility.Visible : Visibility.Collapsed;
             dtgDetail.Visibility = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
             if (ShipTypeID.IsEnabled)
             {
                 bool enabled = objDoc.ShipTypeID == 5 ? true : false;
-                AgentName.IsEnabled = enabled;
-                EntityName.IsEnabled = enabled;
-                Address.IsEnabled = enabled;
-                AddressNote.IsEnabled = enabled;
-                CityID.IsEnabled = enabled;
-                PostalCode.IsEnabled = enabled;
                 DeliveryPayment.IsEnabled = enabled;
                 LargeVolumes.IsEnabled = enabled;
                 ColdType.IsEnabled = enabled;
@@ -60,10 +57,24 @@ namespace AppDRO
         }
         #endregion
 
-        #region CityID
-        private void CityID_RaiseValueChanged(object sender, RoutedEventArgs e)
+        #region GetEntity
+        public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
-
+            switch(objDoc.ShipTypeID)
+            {
+                case 1:
+                case 4:
+                    EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+                    objDoc.Entity = oCustomer;
+                    cnCus.SetAgent(objDoc.CustomerID, objDoc.AgentID);
+                    break;
+                case 2:
+                case 3:
+                    EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
+                    objDoc.Entity = oSupplier;
+                    cnSup.SetAgent(objDoc.SupplierID, objDoc.AgentID);
+                    break;
+            }
         }
         #endregion
 

@@ -1,0 +1,72 @@
+﻿<UserControl x:Class="AppDRO.cnPackagesVar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>            
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Background="LightGray">
+            <cc:bcTextBlock Text="     L U G A R  D E  E N T R E G A"
+                    Background="LightGray" Foreground="White" Height="10" 
+                    HorizontalAlignment="Left" VerticalAlignment="Top" 
+                    FontSize="7" FontWeight="Bold"/>
+        </Grid>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="AgentName" 
+                Key="Destino:" cntTabOrder="4" 
+                txtMaxLength="40" txtCharacterCasing="Upper"    
+                valWidth="320" lblWidth="60"
+                cntMargin="10,5,10,0"
+                cntIsRequired="true" valBinding="True"      
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="EntityName" 
+                Key="" cntTabOrder="4" 
+                txtMaxLength="40" txtCharacterCasing="Upper"    
+                valWidth="320" lblWidth="60"
+                valBinding="True" cntMargin="10,0,10,0"     
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="3" x:Name="Address" 
+                Key="Domicilio:" cntTabOrder="4" 
+                valWidth="320" lblWidth="60"
+                txtCharacterCasing="Upper" 
+                cntIsRequired="true" valBinding="True" 
+                cntMargin="10,0,10,0"
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="AddressNote" 
+                Key="" cntTabOrder="4" 
+                valWidth="320" lblWidth="60"
+                valBinding="True" txtCharacterCasing="Upper"
+                cntMargin="10,0,10,0"
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+        <erp:ccCboCities Grid.Row="5" x:Name="CityID" 
+                cntTabOrder="9"
+                valBinding="true" lblWidth="60"
+                cntIsRequired="true" cntMargin="10,0,10,0"
+                RaiseValueChanged="CityID_RaiseValueChanged"               
+                Style="{DynamicResource genCities1Style}"/>
+        <cc:ccLblTextBox Grid.Row="5" x:Name="PostalCode" 
+                cntMargin="315,0,10,0"
+                lblWidth="20" valWidth="55"
+                cntTabOrder="8" valBinding="true" 
+                Style="{DynamicResource LbvTextBoxStyle}"/>
+    </Grid>
+</UserControl>

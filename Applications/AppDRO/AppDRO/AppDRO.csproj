@@ -566,6 +566,15 @@
     <Compile Include="Views\Logistica\Docs\cnDocsPackages.xaml.cs">
       <DependentUpon>cnDocsPackages.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Logistica\Docs\cnPackagesCus.xaml.cs">
+      <DependentUpon>cnPackagesCus.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Logistica\Docs\cnPackagesSup.xaml.cs">
+      <DependentUpon>cnPackagesSup.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Logistica\Docs\cnPackagesVar.xaml.cs">
+      <DependentUpon>cnPackagesVar.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Logistica\Regs\cnRegsCarrierDelivery.xaml.cs">
       <DependentUpon>cnRegsCarrierDelivery.xaml</DependentUpon>
     </Compile>
@@ -1244,6 +1253,18 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Logistica\Docs\cnDocsPackages.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Logistica\Docs\cnPackagesCus.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Logistica\Docs\cnPackagesSup.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Logistica\Docs\cnPackagesVar.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

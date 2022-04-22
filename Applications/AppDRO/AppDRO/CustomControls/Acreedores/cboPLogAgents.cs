@@ -256,7 +256,10 @@ namespace AppDRO
             if (EntityID == 0)
                 oEntity = new EdlDRO.enAgent();
             else
-                oEntity = oEntities.Where(x => x.AgentID == EntityID).Single();
+            {
+                if (oEntities != null)
+                    oEntity = oEntities.Where(x => x.AgentID == EntityID).Single();
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion

@@ -38,8 +38,12 @@
             cntIsGridQuery="true" cntIsRequired="False"
             Style="{DynamicResource logPackIDStyle}"/>
 
-        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="1"
-            Width="316" Height="90" Margin="25,0,10,5" Visibility="Collapsed"
+        <dro:cnPackagesVar Grid.Row="1" Margin="10,5,0,0" x:Name="cnVar"/>
+        <dro:cnPackagesCus Grid.Row="1" Margin="10,5,10,5" x:Name="cnCus" Visibility="Collapsed"/>
+        <dro:cnPackagesSup Grid.Row="1" Margin="10,5,10,5" x:Name="cnSup" Visibility="Collapsed"/>
+
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3"
+            Width="316" Height="90" Margin="25,0,10,0" Visibility="Collapsed"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="ORDEN" Width="70">
@@ -76,7 +80,7 @@
                                 Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                         </DataTemplate>
                     </DataGridTemplateColumn.CellEditingTemplate>
-                </cc:dgTemplateColumn>                
+                </cc:dgTemplateColumn>
                 <DataGridTextColumn Binding="{Binding DocLet}"
                     Header="LET" Width="30" 
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -114,64 +118,6 @@
                 </cc:dgTemplateColumn>
             </DataGrid.Columns>
         </cc:ceDataGrid>
-
-        <Grid Grid.Row="3" Margin="0,5,0,0">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Background="LightGray">
-                <cc:bcTextBlock Text="     L U G A R  D E  E N T R E G A"
-                    Background="LightGray" Foreground="White" Height="10" 
-                    HorizontalAlignment="Left" VerticalAlignment="Top" 
-                    FontSize="7" FontWeight="Bold"/>
-            </Grid>
-            <cc:ccLblTextBox Grid.Row="1" x:Name="AgentName" 
-                Key="Destino:" cntTabOrder="4" 
-                txtMaxLength="40" txtCharacterCasing="Upper"    
-                valWidth="320" lblWidth="60"
-                cntMargin="10,5,10,0"
-                cntIsRequired="true" valBinding="True"      
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="2" x:Name="EntityName" 
-                Key="" cntTabOrder="4" 
-                txtMaxLength="40" txtCharacterCasing="Upper"    
-                valWidth="320" lblWidth="60"
-                valBinding="True" cntMargin="10,0,10,0"     
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="3" x:Name="Address" 
-                Key="Domicilio:" cntTabOrder="4" 
-                valWidth="320" lblWidth="60"
-                txtCharacterCasing="Upper" 
-                cntIsRequired="true" valBinding="True" 
-                cntMargin="10,0,10,0"
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="4" x:Name="AddressNote" 
-                Key="" cntTabOrder="4" 
-                valWidth="320" lblWidth="60"
-                valBinding="True" txtCharacterCasing="Upper"
-                cntMargin="10,0,10,0"
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-            <erp:ccCboCities Grid.Row="5" x:Name="CityID" 
-                cntTabOrder="9"
-                valBinding="true" lblWidth="60"
-                cntIsRequired="true" cntMargin="10,0,10,0"
-                RaiseValueChanged="CityID_RaiseValueChanged"               
-                Style="{DynamicResource genCities1Style}"/>
-            <cc:ccLblTextBox Grid.Row="5" x:Name="PostalCode" 
-                cntMargin="315,0,10,0"
-                lblWidth="20" valWidth="55"
-                cntTabOrder="8" valBinding="true" 
-                Style="{DynamicResource LbvTextBoxStyle}"/>
-        </Grid>
 
         <Grid Grid.Row="4" Margin="0,5,0,0">
             <Grid.RowDefinitions>

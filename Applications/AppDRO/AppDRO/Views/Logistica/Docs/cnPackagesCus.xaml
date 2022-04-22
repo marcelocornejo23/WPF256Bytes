@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="AppDRO.cnPackagesCus"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"               
+             xmlns:erp="clr-namespace:AppERP;assembly=AppERP"
+             xmlns:dro="clr-namespace:AppDRO"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <cc:ccPopupExpander Grid.Row="0" Margin="0,0,10,5"   
+            IsEntity="True" Height="75" x:Name="Customer"             
+            BarTitle="    C L I E N T E"   
+            CntMain="AppERP.cnEntCustomerDoc,AppERP"     
+            CntChild="AppERP.cnEntCustomerDet,AppERP"           
+            HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <dro:ccCboSAgentCust Grid.Row="1" x:Name="AgentID" 
+            valBinding="true" Key="Agente:"
+            cntIsRequired="true" cntMargin="-25,0,0,0" 
+            RaiseValueChanged="AgentID_RaiseValueChanged"
+            Style="{DynamicResource sntAgentStyle}"/>
+    </Grid>
+</UserControl>

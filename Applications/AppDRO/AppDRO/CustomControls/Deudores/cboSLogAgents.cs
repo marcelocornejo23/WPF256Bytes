@@ -256,7 +256,10 @@ namespace AppDRO
             if (EntityID == 0)
                 oEntity = new EdlDRO.enAgent();
             else
-                oEntity = oEntities.Where(x => x.AgentID == EntityID).Single();
+            {
+                if (oEntities != null)
+                    oEntity = oEntities.Where(x => x.AgentID == EntityID).Single();
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -294,7 +297,7 @@ namespace AppDRO
                         val.UpdList();
                         if (SelItem || AgentID != 0)
                         {
-                            if(AgentID!=0)
+                            if (AgentID != 0)
                             {
                                 int index = val.FirstItem;
                                 foreach (Edl256.edComboBox item in val._oItems)

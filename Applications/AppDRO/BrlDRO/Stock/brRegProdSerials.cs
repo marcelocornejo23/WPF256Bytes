@@ -151,7 +151,7 @@ namespace BrlDRO
                         string XmlPath = "ArrayOfDgSerReceiving/dgSerReceiving";
                         RetVal = oDal.UpdProdReceivings(XmlPath, XmlCollection, UserLog);
                     }
-                    if (objReg.Receivings.Where(x => x.DocTyp == "IC").ToList().Count > 0)
+                    if (objReg.Receivings.Where(x => x.DocTyp == "IN").ToList().Count > 0)
                     {
                         string XmlCollection = Brl256.brHelper.SerializeObjectToXML(objReg.Receivings.Where(x => x.DocTyp == "IN").ToList());
                         string XmlPath = "ArrayOfDgSerReceiving/dgSerReceiving";

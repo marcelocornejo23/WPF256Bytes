@@ -350,6 +350,33 @@ namespace EdlDRO
     #region cmDocPackage
     public class cmDocPackage: cmPackage
     {
+        #region Properties
+        private int _customerid;
+        private string _customername;
+        private int _supplierid;
+        private string _suppliername;
+        public int CustomerID
+        {
+            get { return _customerid; }
+            set { _customerid = value; RaisePropertyChanged("CustomerID"); }
+        }
+        public int SupplierID
+        {
+            get { return _supplierid; }
+            set { _supplierid = value; RaisePropertyChanged("SupplierID"); }
+        }
+        public string CustomerName
+        {
+            get { return _customername; }
+            set { _customername = value; RaisePropertyChanged("CustomerName"); }
+        }
+        public string SupplierName
+        {
+            get { return _suppliername; }
+            set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
+        }
+        #endregion
+
         #region Detail
         public Edl256.FullObservableCollection<dgPackDet> Detail = new Edl256.FullObservableCollection<dgPackDet>();
         public cmDocPackage()

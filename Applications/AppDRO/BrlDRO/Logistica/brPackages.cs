@@ -132,6 +132,16 @@ namespace BrlDRO
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    if (oEntity.ShipTypeID == 1 || oEntity.ShipTypeID == 4)
+                    {
+                        oEntity.CustomerID = oEntity.EntityID;
+                        oEntity.CustomerName = dr["EntityName"].ToString().Trim();
+                    }
+                    if (oEntity.ShipTypeID == 2 || oEntity.ShipTypeID == 3)
+                    {
+                        oEntity.SupplierID = oEntity.EntityID;
+                        oEntity.SupplierName = dr["EntityName"].ToString().Trim();
+                    }
                     oEntities.Add(oEntity);
                 }
             }

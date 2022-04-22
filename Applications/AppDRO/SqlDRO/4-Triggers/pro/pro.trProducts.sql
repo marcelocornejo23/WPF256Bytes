@@ -80,6 +80,26 @@ Begin
 				Where y.ProductID=z.ProductID
 		---------------------------------------------------------------------------------------------------
 
+		If Update(SNTInf)
+			Update [pur].[ReceivingsDetail] Set SNTInf=z.SNTInf
+				From [pur].[ReceivingsDetail] y,
+				(Select DocID=a.DocID,ProductID=b.ProductID,SNTInf=c.SNTInf
+					From [pur].[Receivings] a
+					Left Outer Join [pur].[ReceivingsDetail] b On a.DocID=b.DocID
+					Left Outer Join Inserted c On b.ProductID=c.ProductID
+					Where a.StdID='' and c.ProductID is not null) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+
+		If Update(Serialized)
+			Update [pur].[ReceivingsDetail] Set Serialized=z.Serialized
+				From [pur].[ReceivingsDetail] y,
+				(Select DocID=a.DocID,ProductID=b.ProductID,Serialized=c.Serialized
+					From [pur].[Receivings] a
+					Left Outer Join [pur].[ReceivingsDetail] b On a.DocID=b.DocID
+					Left Outer Join Inserted c On b.ProductID=c.ProductID
+					Where a.StdID='' and c.ProductID is not null) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+
 		If Update(Discontinued)
 			Update [pro].[Products]
 				Set Active=z.Active
