@@ -234,8 +234,8 @@ Begin
 					Where y.Doc='CI' and y.DocID=z.DocID and 
 						y.ProductID=z.ProductID	and y.BatchID=z.BatchID
 				Declare @WStoCon tinyint=01 -- CONTROL DE INGRESO
-				Declare @WStoRet tinyint=14 -- INGRESO RETENIDO
-				Declare @WStoMan tinyint=07 -- DISTRIBUCION
+				Declare @WStoRet tinyint=12 -- INGRESO RETENIDO
+				Declare @WStoMan tinyint=05 -- DISTRIBUCION
 				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',

@@ -8,7 +8,6 @@ Insert Into [sto].[Stocks]
 	(StockID,Name,Active) Values (2,'INSTITUCIONAL',1)
 Set Identity_Insert [sto].[Stocks] Off
 GO
-
 Delete From [sto].[Warehouses]
 If @@ROWCOUNT>0
 	DBCC CHECKIDENT ('[sto].[Warehouses]', RESEED, 0);
@@ -16,35 +15,31 @@ Set Identity_Insert [sto].[Warehouses] On
 Insert Into [sto].[Warehouses]
 	(WarehID,Name,ColName,OrdNum) values (01,'CONTROL INGRESOS','WStoCon',12)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (02,'ETIQUETADO','WStoEti',13)
+	(WarehID,Name,ColName,OrdNum) values (02,'SNT INGRESOS','WStoSnt',3)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (03,'SERIALIZACION','WStoSer',14)
+	(WarehID,Name,ColName,OrdNum) values (03,'REPOSICION','WStoRep',6)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (04,'SNT INGRESOS','WStoSnt',3)
+	(WarehID,Name,ColName,OrdNum) values (04,'REVISION','WStoRev',7)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (05,'REPOSICION','WStoRep',6)
-Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (06,'REVISION','WStoRev',7)
-Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (07,'DISTRIBUCION','WStoMan',1)
+	(WarehID,Name,ColName,OrdNum) values (05,'DISTRIBUCION','WStoMan',1)
 --Insert Into [sto].[Warehouses]
---	(WarehID,Name,ColName,OrdNum) values (08,'AUTOMATICO','WStoAut',2)
+--	(WarehID,Name,ColName,OrdNum) values (06,'AUTOMATICO','WStoAut',2)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (09,'DEV.VENTAS','WRetDev',5)
+	(WarehID,Name,ColName,OrdNum) values (07,'DEV.VENTAS','WRetDev',5)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (10,'SNT.DEV.VTAS','WRetSnv',10)
+	(WarehID,Name,ColName,OrdNum) values (08,'SNT.DEV.VTAS','WRetSnv',10)
+Insert Into  [sto].[Warehouses]
+	(WarehID,Name,ColName,OrdNum) values (09,'DEV.COMPRAS','WRetDec',4)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (11,'DEV.COMPRAS','WRetDec',4)
+	(WarehID,Name,ColName,OrdNum) values (10,'DESTRUCCION','WRetDes',8)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (12,'DESTRUCCION','WRetDes',8)
+	(WarehID,Name,ColName,OrdNum) values (11,'FALTANTES','WRetFal',9)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (13,'FALTANTES','WRetFal',9)
+	(WarehID,Name,ColName,OrdNum) values (12,'INGRESOS RETENIDOS','WRetIng',13)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (14,'INGRESOS RETENIDOS','WRetIng',15)
+	(WarehID,Name,ColName,OrdNum) values (13,'DEV.VTA. RECHAZADOS','WRetRdv',14)
 Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (15,'DEV.VTA. RECHAZADOS','WRetRdv',16)
-Insert Into [sto].[Warehouses]
-	(WarehID,Name,ColName,OrdNum) values (16,'SNT RECHAZADOS','WRetSnt',11)
+	(WarehID,Name,ColName,OrdNum) values (14,'SNT RECHAZADOS','WRetSnt',11)
 Set Identity_Insert [sto].[Warehouses] Off
 GO
 --Select * From [sto].[Stocks]

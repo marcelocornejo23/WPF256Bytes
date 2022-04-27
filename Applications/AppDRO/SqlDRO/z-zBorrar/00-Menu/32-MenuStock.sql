@@ -65,9 +65,6 @@ Insert Into dbo.Menu
 	Values (32,25,'Reportes de Control','AppDRO','ucReps','cnRepsStockControl','Report','Varios')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (32,26,'Ordenes de Serializacion','AppDRO','ucDocs','cnDocsSerOrders','QRCode','Varios')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (32,27,'Armado de Packs','AppDRO','ucRegs','cnRegsPacks','BarCode','Varios')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)

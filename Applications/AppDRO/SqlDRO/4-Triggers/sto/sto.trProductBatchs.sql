@@ -5,7 +5,6 @@ Begin
 	Begin Try
 		Update [sto].[ProdExpBatchs] 
 			Set Units=y.Units+z.Units,WStoCon=y.WStoCon+z.WStoCon,
-				WStoEti=y.WStoEti+z.WStoEti,WStoSer=y.WStoSer+z.WStoSer,
 				WStoSnt=y.WStoSnt+z.WStoSnt,WStoRep=y.WStoRep+z.WStoRep,
 				WStoRev=y.WStoRev+z.WStoRev,WStoAut=y.WStoAut+z.WStoAut,
 				WRetDev=y.WRetDev+z.WRetDev,WRetSnv=y.WRetSnv+z.WRetSnv,
@@ -14,7 +13,6 @@ Begin
 			From [sto].[ProdExpBatchs] y,
 			(Select StockID,ProductID,ExpDate,
 				Units=sum(Units),WStoCon=sum(WStoCon),
-				WStoEti=sum(WStoEti),WStoSer=sum(WStoSer),
 				WStoSnt=sum(WStoSnt),WStoRep=sum(WStoRep),
 				WStoRev=sum(WStoRev),WStoAut=sum(WStoAut),
 				WRetDev=sum(WRetDev),WRetSnv=sum(WRetSnv),
@@ -26,14 +24,12 @@ Begin
 			Where y.StockID=z.StockID and y.ProductID=z.ProductID
 				and y.ExpDate=z.ExpDate
 		Insert Into [sto].[ProdExpBatchs] 
-			(stockid,productid,expdate,
-				units,wstocon,wstoeti,wstoser,
+			(stockid,productid,expdate,units,wstocon,
 				wstosnt,wstorep,wstorev,wstoaut,
 				wretdev,wretsnv,wretdec,wretdes,
 				wretfal,wreting,wretrdv,wretsnt)
 			Select i.StockID,i.ProductID,i.ExpDate,
 				Units=sum(i.Units),WStoCon=sum(i.WStoCon),
-				WStoEti=sum(i.WStoEti),WStoSer=sum(i.WStoSer),
 				WStoSnt=sum(i.WStoSnt),WStoRep=sum(i.WStoRep),
 				WStoRev=sum(i.WStoRev),WStoAut=sum(i.WStoAut),
 				WRetDev=sum(i.WRetDev),WRetSnv=sum(i.WRetSnv),
@@ -63,7 +59,6 @@ Begin
 	Begin Try
 		Update [sto].[ProdExpBatchs] 
 			Set Units=y.Units-z.Units,WStoCon=y.WStoCon-z.WStoCon,
-				WStoEti=y.WStoEti-z.WStoEti,WStoSer=y.WStoSer-z.WStoSer,
 				WStoSnt=y.WStoSnt-z.WStoSnt,WStoRep=y.WStoRep-z.WStoRep,
 				WStoRev=y.WStoRev-z.WStoRev,WStoAut=y.WStoAut-z.WStoAut,
 				WRetDev=y.WRetDev-z.WRetDev,WRetSnv=y.WRetSnv-z.WRetSnv,
@@ -72,7 +67,6 @@ Begin
 			From [sto].[ProdExpBatchs] y,
 			(Select StockID,ProductID,ExpDate,
 				Units=sum(Units),WStoCon=sum(WStoCon),
-				WStoEti=sum(WStoEti),WStoSer=sum(WStoSer),
 				WStoSnt=sum(WStoSnt),WStoRep=sum(WStoRep),
 				WStoRev=sum(WStoRev),WStoAut=sum(WStoAut),
 				WRetDev=sum(WRetDev),WRetSnv=sum(WRetSnv),
@@ -131,34 +125,6 @@ Begin
 					From [sto].[ProdExpBatchs] y,
 						(Select i.StockID,i.ProductID,i.ExpDate,
 							WStoCon=sum(i.WStoCon-d.WStoCon)
-							From Inserted i 
-							Left Outer Join Deleted d On i.StockID=d.StockID and 
-								i.ProductID=d.ProductID and i.BatchID=d.BatchID
-							Group By i.StockID,i.ProductID,i.ExpDate) z
-					Where y.StockID=z.StockID and y.ProductID=z.ProductID 
-						and y.ExpDate=z.ExpDate
-			End
-		If Update(WStoEti)
-			Begin
-				Update [sto].[ProdExpBatchs] 
-					Set WStoEti=y.WStoEti+z.WStoEti
-					From [sto].[ProdExpBatchs] y,
-						(Select i.StockID,i.ProductID,i.ExpDate,
-							WStoEti=sum(i.WStoEti-d.WStoEti)
-							From Inserted i 
-							Left Outer Join Deleted d On i.StockID=d.StockID and 
-								i.ProductID=d.ProductID and i.BatchID=d.BatchID
-							Group By i.StockID,i.ProductID,i.ExpDate) z
-					Where y.StockID=z.StockID and y.ProductID=z.ProductID 
-						and y.ExpDate=z.ExpDate
-			End
-		If Update(WStoSer)
-			Begin
-				Update [sto].[ProdExpBatchs] 
-					Set WStoSer=y.WStoSer+z.WStoSer
-					From [sto].[ProdExpBatchs] y,
-						(Select i.StockID,i.ProductID,i.ExpDate,
-							WStoSer=sum(i.WStoSer-d.WStoSer)
 							From Inserted i 
 							Left Outer Join Deleted d On i.StockID=d.StockID and 
 								i.ProductID=d.ProductID and i.BatchID=d.BatchID

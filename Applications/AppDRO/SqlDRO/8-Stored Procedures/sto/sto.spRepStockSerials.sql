@@ -1,9 +1,9 @@
-﻿Create Or Alter View [sto].[vSerOrdersSto]
+﻿Create Or Alter View [sto].[vIncomesControlSto]
 AS
 Select b.DocID,b.CreDate,b.CreUser,DocLet='R',DocTip='RC',DocPto=b.RemPto,DocNum=b.RemNum,
 	EntityID=b.SupplierID,EntityName=isnull(c.Name,''),
 	b.AgentID,AgentName=isnull(d.Name,''),a.Ing
-	From [sto].[SerOrders] a
+	From [sto].[IncomesControl] a
 	Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
 	Left Outer Join [pur].[Suppliers] c On b.SupplierID=c.SupplierID
 	Left Outer Join [snt].[Agents] d On b.AgentID=d.AgentID
@@ -11,11 +11,10 @@ Select b.DocID,b.CreDate,b.CreUser,DocLet='R',DocTip='RC',DocPto=b.RemPto,DocNum
 Union
 Select b.DocID,b.CreDate,b.CreUser,DocLet='',DocTip='',DocPto=0,DocNum=0,
 	EntityID=0,EntityName='',AgentID=0,AgentName='',a.Ing
-	From [sto].[SerOrders] a
+	From [sto].[IncomesControl] a
 	Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
 	Where a.Ing='IN'
 GO
-
 
 Create Or Alter View [pur].[vDevolutionsSto]
 AS
@@ -46,8 +45,6 @@ Select a.DocID,a.CreDate,a.CreUser,DocLet='R',DocTip='RC',DocPto=a.RemPto,DocNum
 	Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 	Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 GO
-
-
 
 Create Or Alter View [sal].[vDevolutionsSto]
 AS
@@ -124,9 +121,9 @@ GO
 
 Create Or Alter View [sto].[vStockSerialsTra]
 As
-	Select a.UpdDate,
-		Doc=case when a.Doc='OS' then a.DocTyp else a.Doc end,
-		DocID=case when a.Doc='OS' then a.DocTypID else a.DocID end,
+	Select a.UpdDate,a.Doc,
+		--Doc=case when a.Doc='CI' then a.DocTyp else a.Doc end,
+		DocID=case when a.Doc='CI' then a.DocTypID else a.DocID end,
 		a.StockID,a.WarehID,a.SerialID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),
 		UnitItem=a.Quantity,d.TraceCode,d.LabelCode,
@@ -134,7 +131,7 @@ As
 		ProductName=isnull(e.Name,''),Detail=isnull(e.Detail,''),
 		BatchName=isnull(f.Batch,''),VtoDate=f.VtoDate,
 	DocLet=case 
-		when a.Doc='OS' then dg.DocLet
+		when a.Doc='CI' then dg.DocLet
 		when a.Doc='RV' then do.DocLet
 		when a.Doc='FV' then dp.DocLet
 		when a.Doc='DV' then dl.DocLet
@@ -142,7 +139,7 @@ As
 		when a.Doc='RD' then dn.DocLet
 		else '' end,
 	DocTip=case 
-		when a.Doc='OS' then dg.DocTip
+		when a.Doc='CI' then dg.DocTip
 		when a.Doc='RV' then do.DocTip
 		when a.Doc='FV' then dp.DocTip
 		when a.Doc='DV' then dl.DocTip
@@ -150,7 +147,7 @@ As
 		when a.Doc='RD' then dn.DocTip
 		else '' end,
 	DocPto=case 
-		when a.Doc='OS' then dg.DocPto
+		when a.Doc='CI' then dg.DocPto
 		when a.Doc='RV' then do.DocPto
 		when a.Doc='FV' then dp.DocPto
 		when a.Doc='DV' then dl.DocPto
@@ -158,7 +155,7 @@ As
 		when a.Doc='RD' then dn.DocPto
 		else 0 end,
 	DocNum=case 
-		when a.Doc='OS' then dg.DocNum
+		when a.Doc='CI' then dg.DocNum
 		when a.Doc='RV' then do.DocNum
 		when a.Doc='FV' then dp.DocNum
 		when a.Doc='DV' then dl.DocNum
@@ -166,7 +163,7 @@ As
 		when a.Doc='RD' then dn.DocNum
 		else 0 end,
 	EntityID=case 
-		when a.Doc='OS' then dg.EntityID
+		when a.Doc='CI' then dg.EntityID
 		when a.Doc='RV' then do.EntityID
 		when a.Doc='FV' then dp.EntityID
 		when a.Doc='DC' then di.EntityID
@@ -176,7 +173,7 @@ As
 		when a.Doc='RD' then dn.EntityID
 		else 0 end,
 	EntityName=case 
-		when a.Doc='OS' then dg.EntityName
+		when a.Doc='CI' then dg.EntityName
 		when a.Doc='RV' then do.EntityName
 		when a.Doc='FV' then dp.EntityName
 		when a.Doc='DC' then di.EntityName
@@ -186,7 +183,7 @@ As
 		when a.Doc='RD' then dn.EntityName
 		else '' end,
 	AgentID=case 
-		when a.Doc='OS' then dg.AgentID
+		when a.Doc='CI' then dg.AgentID
 		when a.Doc='RV' then do.AgentID
 		when a.Doc='FV' then dp.AgentID
 		when a.Doc='DC' then di.AgentID
@@ -194,7 +191,7 @@ As
 		when a.Doc='RD' then dn.AgentID
 		else 0 end,
 	AgentName=case 
-		when a.Doc='OS' then dg.AgentName
+		when a.Doc='CI' then dg.AgentName
 		when a.Doc='RV' then do.AgentName
 		when a.Doc='FV' then dp.AgentName
 		when a.Doc='DC' then di.AgentName
@@ -202,7 +199,7 @@ As
 		when a.Doc='RD' then dn.AgentName
 		else '' end,
 	UpdUser=case 
-		when a.Doc='OS' then dg.CreUser
+		when a.Doc='CI' then dg.CreUser
 		when a.Doc='RV' then do.CreUser
 		when a.Doc='FV' then dp.CreUser
 		when a.Doc='DC' then di.CreUser
@@ -215,7 +212,6 @@ As
 		when a.Doc='OT' then dc.CreUser
 		when a.Doc='DE' then dd.CreUser
 		when a.Doc='PE' then df.CreUser
-		when a.Doc='OS' then dg.CreUser
 		when a.Doc='TR' then dh.CreUser
 		else '' end
 	From [sto].[Transactions] a
@@ -229,7 +225,7 @@ As
 	Left Outer Join [sto].[DesOrders] dc On a.Doc='OT' and a.DocID=dc.DocID
 	Left Outer Join [sto].[Destructions] dd On a.Doc='DE' and a.DocID=dd.DocID
 	Left Outer Join [sto].[Losses] df On a.Doc='PE' and a.DocID=df.DocID
-	Left Outer Join [sto].[vSerOrdersSto] dg On a.Doc='OS' and a.DocTypID=dg.DocID
+	Left Outer Join [sto].[vIncomesControlSto] dg On a.Doc='CI' and a.DocTypID=dg.DocID
 	Left Outer Join [sto].[Transfers] dh On a.Doc='TR' and a.DocID=dh.DocID
 	Left Outer Join [pur].[vDevolutionsSto] di On a.Doc='DC' and a.DocID=di.DocID
 	Left Outer Join [pur].[vDevOrdersSto] dj On a.Doc='OD' and a.DocID=dj.DocID
@@ -238,7 +234,7 @@ As
 	Left Outer Join [sal].[vDevRejectedSto] dn On a.Doc='RD' and a.DocID=dn.DocID
 	Left Outer Join [sal].[vDispatchNotesSto] do On a.Doc='RV' and a.DocID=do.DocID
 	Left Outer Join [sal].[vInvoicesSto] dp On a.Doc='ID' and a.DocID=dp.DocID
-	Where case when a.Doc In ('AN','AP','OS','OT','TR','OD','DV') 
+	Where case when a.Doc In ('AN','AP','CI','OT','TR','OD','DV') 
 		and a.Quantity<0 then 0 else 1 end=1
 GO
 
@@ -355,7 +351,7 @@ As
 		when a.Doc='DE' then dd.CreUser
 		when a.Doc='IN' then de.CreUser
 		when a.Doc='PE' then df.CreUser
-		when a.Doc='OS' then dg.CreUser
+		when a.Doc='CI' then dg.CreUser
 		when a.Doc='TR' then dh.CreUser
 		else '' end
 	From [sto].[Transactions] a
@@ -370,7 +366,7 @@ As
 	Left Outer Join [sto].[Destructions] dd On a.Doc='DE' and a.DocID=dd.DocID
 	Left Outer Join [sto].[Inventories] de On a.Doc='IN' and a.DocID=de.DocID
 	Left Outer Join [sto].[Losses] df On a.Doc='PE' and a.DocID=df.DocID
-	Left Outer Join [sto].[SerOrders] dg On a.Doc='OS' and a.DocID=dg.DocID
+	Left Outer Join [sto].[IncomesControl] dg On a.Doc='CI' and a.DocID=dg.DocID
 	Left Outer Join [sto].[Transfers] dh On a.Doc='TR' and a.DocID=dh.DocID
 	Left Outer Join [pur].[vDevolutionsSto] di On a.Doc='DC' and a.DocID=di.DocID
 	Left Outer Join [pur].[vDevOrdersSto] dj On a.Doc='OD' and a.DocID=dj.DocID
@@ -404,7 +400,6 @@ Begin
 	End Catch
 End	
 GO
-
 
 Create Or Alter Procedure [sto].[uspRepStockSerialsAct]
 (

@@ -5,8 +5,7 @@ Begin
 	Begin Try
 		Update [sto].[ProductStock]
 			Set Units=y.Units+z.Units,WStoAut=y.WStoAut+z.WStoAut,
-				WStoCon=y.WStoCon+z.WStoCon,WStoEti=y.WStoEti+z.WStoEti,
-				WStoSer=y.WStoSer+z.WStoSer,WStoSnt=y.WStoSnt+z.WStoSnt,
+				WStoCon=y.WStoCon+z.WStoCon,WStoSnt=y.WStoSnt+z.WStoSnt,
 				WStoRep=y.WStoRep+z.WStoRep,WStoRev=y.WStoRev+z.WStoRev,
 				WRetDev=y.WRetDev+z.WRetDev,WRetSnv=y.WRetSnv+z.WRetSnv,
 				WRetDec=y.WRetDec+z.WRetDec,WRetDes=y.WRetDes+z.WRetDes,
@@ -18,8 +17,7 @@ Begin
 			From [sto].[ProductStock] y,
 			(Select i.StockID,i.ProductID,
 				Units=sum(i.Units),WStoAut=sum(i.WStoAut),
-				WStoCon=sum(i.WStoCon),WStoEti=sum(i.WStoEti),
-				WStoSer=sum(i.WStoSer),WStoSnt=sum(i.WStoSnt),
+				WStoCon=sum(i.WStoCon),WStoSnt=sum(i.WStoSnt),
 				WStoRep=sum(i.WStoRep),WStoRev=sum(i.WStoRev),
 				WRetDev=sum(i.WRetDev),WRetSnv=sum(i.WRetSnv),
 				WRetDec=sum(i.WRetDec),WRetDes=sum(i.WRetDes),
@@ -32,14 +30,12 @@ Begin
 				Group By i.StockID,i.ProductID) z
 			Where y.StockID=z.StockID and y.ProductID=z.ProductID
 		Insert Into [sto].[ProductStock] 
-			(stockid,productid,
-				units,wstocon,wstoeti,wstoser,
+			(stockid,productid,units,wstocon,
 				wstosnt,wstorep,wstorev,wstoaut,
 				wretdev,wretsnv,wretdec,wretdes,
 				wretfal,wreting,wretrdv,wretsnt)
 			Select i.StockID,i.ProductID,
 				Units=sum(i.Units),WStoCon=sum(i.WStoCon),
-				WStoEti=sum(i.WStoEti),WStoSer=sum(i.WStoSer),
 				WStoSnt=sum(i.WStoSnt),WStoRep=sum(i.WStoRep),
 				WStoRev=sum(i.WStoRev),WStoAut=sum(i.WStoAut),
 				WRetDev=sum(i.WRetDev),WRetSnv=sum(i.WRetSnv),
@@ -68,8 +64,7 @@ Begin
 	Begin Try
 		Update [sto].[ProductStock]
 			Set Units=y.Units-z.Units,WStoAut=y.WStoAut-z.WStoAut,
-				WStoCon=y.WStoCon-z.WStoCon,WStoEti=y.WStoEti-z.WStoEti,
-				WStoSer=y.WStoSer-z.WStoSer,WStoSnt=y.WStoSnt-z.WStoSnt,
+				WStoCon=y.WStoCon-z.WStoCon,WStoSnt=y.WStoSnt-z.WStoSnt,
 				WStoRep=y.WStoRep-z.WStoRep,WStoRev=y.WStoRev-z.WStoRev,
 				WRetDev=y.WRetDev-z.WRetDev,WRetSnv=y.WRetSnv-z.WRetSnv,
 				WRetDec=y.WRetDec-z.WRetDec,WRetDes=y.WRetDes-z.WRetDes,
@@ -81,8 +76,7 @@ Begin
 			From [sto].[ProductStock] y,
 			(Select d.StockID,d.ProductID,
 				Units=sum(d.Units),WStoAut=sum(d.WStoAut),
-				WStoCon=sum(d.WStoCon),WStoEti=sum(d.WStoEti),
-				WStoSer=sum(d.WStoSer),WStoSnt=sum(d.WStoSnt),
+				WStoCon=sum(d.WStoCon),WStoSnt=sum(d.WStoSnt),
 				WStoRep=sum(d.WStoRep),WStoRev=sum(d.WStoRev),
 				WRetDev=sum(d.WRetDev),WRetSnv=sum(d.WRetSnv),
 				WRetDec=sum(d.WRetDec),WRetDes=sum(d.WRetDes),
@@ -134,26 +128,6 @@ Begin
 				Set WStoCon=y.WStoCon+z.WStoCon
 				From [sto].[ProductStock] y,
 				(Select i.StockID,i.ProductID,WStoCon=sum(i.WStoCon-d.WStoCon)
-					From Inserted i
-					Left Outer Join Deleted d On i.StockID=d.StockID
-						and i.ProductID=d.ProductID and i.ExpDate=d.ExpDate
-					Group By i.StockID,i.ProductID) z
-				Where y.StockID=z.StockID and y.ProductID=z.ProductID
-		If Update(WStoEti)
-			Update [sto].[ProductStock]
-				Set WStoEti=y.WStoEti+z.WStoEti
-				From [sto].[ProductStock] y,
-				(Select i.StockID,i.ProductID,WStoEti=sum(i.WStoEti-d.WStoEti)
-					From Inserted i
-					Left Outer Join Deleted d On i.StockID=d.StockID
-						and i.ProductID=d.ProductID and i.ExpDate=d.ExpDate
-					Group By i.StockID,i.ProductID) z
-				Where y.StockID=z.StockID and y.ProductID=z.ProductID
-		If Update(WStoSer)
-			Update [sto].[ProductStock]
-				Set WStoSer=y.WStoSer+z.WStoSer
-				From [sto].[ProductStock] y,
-				(Select i.StockID,i.ProductID,WStoSer=sum(i.WStoSer-d.WStoSer)
 					From Inserted i
 					Left Outer Join Deleted d On i.StockID=d.StockID
 						and i.ProductID=d.ProductID and i.ExpDate=d.ExpDate

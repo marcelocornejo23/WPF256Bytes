@@ -34,7 +34,7 @@ CREATE TABLE [pur].[DevOrders](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
 	[DocTyp] [gen].[DocTyp] NOT NULL default('OD'),
 	[StockID] [sto].[StockID] NOT NULL,
-	[WarehID] [sto].[WarehID] NOT NULL default(11),
+	[WarehID] [sto].[WarehID] NOT NULL default(9),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[SupplierID] [pur].[SupplierID] NOT NULL,
 	[DOrdTypeID] [pur].[DOrdTypeID] NOT NULL,
@@ -52,20 +52,11 @@ CREATE TABLE [pur].[DevOrders](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DevOrders] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.DevOrders] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [pur].[DevOrders] ADD CONSTRAINT [DF_DevOrders_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 CREATE TABLE [pur].[DevOrdersDetail](
@@ -79,20 +70,11 @@ CREATE TABLE [pur].[DevOrdersDetail](
 	[Item] [int] NOT NULL default(0),
 	[QtyDev] [int] NOT NULL,
 	[QtyDes] [int] NOT NULL Default(0),
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DevOrdersDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [StockID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.DevOrdersDetail] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-Alter TABLE [pur].[DevOrdersDetail] ADD CONSTRAINT [DF_DevOrdersDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 --HISTORY
@@ -155,20 +137,11 @@ CREATE TABLE [pur].[DevOrdersCancel](
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[SerialID] [pro].[SerialID] NOT NULL,
 	[Quantity] [int] NOT NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DevOrdersCancel] PRIMARY KEY CLUSTERED 
 	([OrdID] ASC, [Doc] ASC, [DocID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_pur.DevOrdersCancel] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-Alter TABLE [pur].[DevOrdersCancel] ADD CONSTRAINT [DF_DevOrdersCancel_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [pur].[DevOrdersCancel]

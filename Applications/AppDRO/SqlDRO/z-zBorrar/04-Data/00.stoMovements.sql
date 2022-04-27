@@ -38,7 +38,7 @@ Delete From pur.Receivings
 Delete From sto.AdjustmentsNeg
 Delete From sto.AdjustmentsPos
 Delete From sto.Losses
-Delete From sto.SerOrders
+Delete From sto.IncomesControl
 Delete From sto.Transfers
 Delete From sto.Destructions
 Delete From sto.Inventories

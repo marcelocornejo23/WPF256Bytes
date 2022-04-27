@@ -93,7 +93,7 @@ As
 		when a.Doc='DE' then dd.CreUser
 		when a.Doc='IN' then de.CreUser
 		when a.Doc='PE' then df.CreUser
-		when a.Doc='OS' then dg.CreUser
+		when a.Doc='CI' then dg.CreUser
 		when a.Doc='TR' then dh.CreUser
 		else '' end
 	From [sto].[Transactions] a
@@ -107,7 +107,7 @@ As
 	Left Outer Join [sto].[Destructions] dd On a.Doc='DE' and a.DocID=dd.DocID
 	Left Outer Join [sto].[Inventories] de On a.Doc='IN' and a.DocID=de.DocID
 	Left Outer Join [sto].[Losses] df On a.Doc='PE' and a.DocID=df.DocID
-	Left Outer Join [sto].[SerOrders] dg On a.Doc='OS' and a.DocID=dg.DocID
+	Left Outer Join [sto].[IncomesControl] dg On a.Doc='CI' and a.DocID=dg.DocID
 	Left Outer Join [sto].[Transfers] dh On a.Doc='TR' and a.DocID=dh.DocID
 	Left Outer Join [pur].[vDevolutionsSto] di On a.Doc='DC' and a.DocID=di.DocID
 	Left Outer Join [pur].[vDevOrdersSto] dj On a.Doc='OD' and a.DocID=dj.DocID

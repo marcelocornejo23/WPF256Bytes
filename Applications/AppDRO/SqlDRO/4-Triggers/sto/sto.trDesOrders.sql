@@ -97,13 +97,12 @@ Begin
 				and y.SerialID=z.SerialID
 		Delete From [pur].[DevOrdersCancel] 
 			From [pur].[DevOrdersCancel] y,
-			(Select	d.DocID,d.ProductID,d.BatchID,d.StockID,d.SerialID
+			(Select	d.DocID,d.ProductID,d.BatchID,d.SerialID
 				From Deleted d
-				Group By d.DocID,d.ProductID,d.BatchID,d.StockID,d.SerialID) z
+				Group By d.DocID,d.ProductID,d.BatchID,d.SerialID) z
 			Where y.Doc='OT' and y.DocID=z.DocID 
 				and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID 
-				and y.StockID=z.StockID
 				and y.SerialID=z.SerialID
 	End Try
 	Begin Catch

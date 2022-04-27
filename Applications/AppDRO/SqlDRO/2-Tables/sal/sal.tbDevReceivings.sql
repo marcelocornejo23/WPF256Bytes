@@ -36,7 +36,7 @@ CREATE TABLE [sal].[DevReceivings](
 	[DocTyp] [gen].[DocTyp] NOT NULL default('ID'),
 	[WorkID] [gen].[WorkID] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WarehID] [sto].[WarehID] NOT NULL default(9),
+	[WarehID] [sto].[WarehID] NOT NULL default(7),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[EventTypeID] [snt].[EventTypeID] NOT NULL,
 	[StdID] [gen].[StdID],
@@ -48,20 +48,11 @@ CREATE TABLE [sal].[DevReceivings](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevReceivings] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.DevReceivings] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [sal].[DevReceivings] ADD CONSTRAINT [DF_DevReceivings_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 CREATE TABLE [sal].[DevReceivingsDetail](
@@ -75,20 +66,11 @@ CREATE TABLE [sal].[DevReceivingsDetail](
 	[SNTInf] [bit] NOT NULL default(0),
 	[AlertMsg] [gen].[Note],
 	[Note] [gen].[Note],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sal.DevReceivingsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [OrdID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sal.DevReceivingsDetail] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-Alter TABLE [sal].[DevReceivingsDetail] ADD CONSTRAINT [DF_DevReceivingsDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 

@@ -23,8 +23,6 @@ CREATE TABLE [sto].[ProdExpBatchs](
 	[ExpDate] [pro].[ExpDate] NOT NULL,
 	[Units] [int] NOT NULL Default(0),
 	[WStoCon] [int] NOT NULL Default(0),
-	[WStoEti] [int] NOT NULL Default(0),
-	[WStoSer] [int] NOT NULL Default(0),
 	[WStoSnt] [int] NOT NULL Default(0),
 	[WStoRep] [int] NOT NULL Default(0),
 	[WStoRev] [int] NOT NULL Default(0),
@@ -37,7 +35,7 @@ CREATE TABLE [sto].[ProdExpBatchs](
 	[WRetIng] [int] NOT NULL Default(0),
 	[WRetRdv] [int] NOT NULL Default(0),
 	[WRetSnt] [int] NOT NULL Default(0),	
-	[WStoMan] As (Units-(WStoCon+WStoEti+WStoSer+WStoSnt+WStoRep+WStoRev+WStoAut+
+	[WStoMan] As (Units-(WStoCon+WStoSnt+WStoRep+WStoRev+WStoAut+
 		WRetDev+WRetSnv+WRetDec+WRetDes+WRetFal+WRetIng+WRetRdv+WRetSnt)) PERSISTED,
 	[QtySRes] [int] NOT NULL Default(0),
 	[QtySSeg] [int] NOT NULL Default(0),
@@ -46,19 +44,11 @@ CREATE TABLE [sto].[ProdExpBatchs](
 	[QtyPAut] [int] NOT NULL Default(0),
 	[QtyDisp] As (Units-(QtySRes+QtySSeg+QtySAdj+
 		WRetDev+WRetSnv+WRetDec+WRetDes+WRetFal+WRetIng+WRetRdv+WRetSnt)) PERSISTED,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.ProdExpBatchs] PRIMARY KEY CLUSTERED 
 ([StockID] ASC, [ProductID] ASC, [ExpDate] ASC
 )WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sto.ProdExpBatchs] UNIQUE NONCLUSTERED 
-(	[rowguid] ASC
-)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-ALTER TABLE [sto].[ProdExpBatchs] ADD CONSTRAINT [DF_ProdExpBatchs_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 ALTER TABLE [sto].[ProdExpBatchs]

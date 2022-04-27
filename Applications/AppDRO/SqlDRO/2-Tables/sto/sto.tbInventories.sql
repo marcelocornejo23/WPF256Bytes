@@ -46,20 +46,11 @@ CREATE TABLE [sto].[Inventories](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_sto.Inventories] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sto.Inventories] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
-GO
-
-ALTER TABLE [sto].[Inventories] ADD CONSTRAINT [DF_Inventories_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
 GO
 
 CREATE TABLE [sto].[InventoriesDetail](
@@ -69,31 +60,21 @@ CREATE TABLE [sto].[InventoriesDetail](
 	[WarehID] [sto].[WarehID] NOT NULL,
 	[Item] [int] NOT NULL default(0),
 	[QtyInv] [int] NOT NULL,
-	[QtySer] [int] NOT NULL default(0),
-	[QtySnt] [int] NOT NULL default(0),
-	[Controlled] [bit] NOT NULL default(0),
-	[Retained] [bit] NOT NULL default(0),
-	[Serialized] [bit] NOT NULL default(0),
+	[QtyIng] [int] NOT NULL default(0),
+	[QtyRet] [int] NOT NULL default(0),
 	[Labelled] [bit] NOT NULL default(0),
+	[Serialized] [bit] NOT NULL default(0),
 	[SNTInf] [bit] NOT NULL default(0),
+	[Controlled] [bit] NOT NULL default(0),
 	[ConUser] [dbo].[UserName] NOT NULL,
 	[ConDate] [datetime] NULL,
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
+	[Incidence] [bit] NOT NULL default(0),
  CONSTRAINT [PK_sto.InventoriesDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [ProductID] ASC, [BatchID] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sto.InventoriesDetail] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-
-Alter TABLE [sto].[InventoriesDetail] ADD CONSTRAINT [DF_InventoriesDetail_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 
 --HISTORY
 ALTER TABLE [sto].[Inventories]

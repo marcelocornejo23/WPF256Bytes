@@ -11,19 +11,10 @@ Insert Into dbo.Menu
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
 	Values (14,03,'Registro de Ingresos','AppDRO','ucDocs','cnDocsPReceivings','FormDownLoad','')
 
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (14,04,'Control de Ingresos','AppDRO','ucRegs','cnRegsIncomes','Gear','')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (14,05,'Consulta de Control','AppDRO','ucDocs','cnDocsIncomes','NoteMemo','')
-Insert Into dbo.Menu	
-	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (14,06,'Serializacion','AppDRO','ucRegs','cnRegsSerOrders','BarCode','')
 
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu)
-	Values (14,07,'Consulta de Serializacion','AppDRO','ucDocs','cnDocsSerOrders','QRCode','')
+	Values (14,07,'Control de Ingresos','AppDRO','ucDocs','cnDocsIncomesControl','QRCode','')
 Insert Into dbo.Menu	
 	(PadID,OrdNum,Header,AssemblyName,ParentControl,UserControl,Icon,SubMenu,Parameter)
 	Values (14,08,'Transmision SNT Ingresos','AppDRO','ucRegs','cnRegsTransacInf','Antena','','Ingresos')
