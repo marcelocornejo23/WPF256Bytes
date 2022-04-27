@@ -16,19 +16,19 @@ using Wpf256;
 
 namespace AppDRO
 {
-    public partial class cnDocsSerOrders : Wpf256.cnDocs
+    public partial class cnDocsIncomesControl : Wpf256.cnDocs
     {
-        private EdlDRO.cmDocSerOrders objDoc;
-        public cnDocsSerOrders()
+        private EdlDRO.cmDocIncomesControl objDoc;
+        public cnDocsIncomesControl()
         {
             _IsCnDocs = true;
-            EdlDRO.cmDocSerOrders def = new EdlDRO.cmDocSerOrders();
+            EdlDRO.cmDocIncomesControl def = new EdlDRO.cmDocIncomesControl();
             Edl256.InpcHelper.ResetProperties(def);
             _oDefContext = def;
-            _oEntContext = new EdlDRO.cmDocSerOrders();
-            _oBrl = new BrlDRO.brDocsSerOrders();
+            _oEntContext = new EdlDRO.cmDocIncomesControl();
+            _oBrl = new BrlDRO.brDocsIncomesControl();
             InitializeComponent();
-            objDoc = (EdlDRO.cmDocSerOrders)_oEntContext;
+            objDoc = (EdlDRO.cmDocIncomesControl)_oEntContext;
             dtgDViewS.ItemsSource = objDoc.Series;
         }
 

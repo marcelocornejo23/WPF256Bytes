@@ -587,6 +587,8 @@ namespace EdlDRO
                     Batch = "";
                     VtoDate = new DateTime(2001, 01, 01);
                     ElaDate = new DateTime(2001, 01, 01);
+                    Labelled = false;
+                    Serialized = false;
                     SntInf = false;
                     GenBatch = false;
                     GenPack = false;
@@ -596,6 +598,11 @@ namespace EdlDRO
                     Gln = "";
                     SepUno = 0;
                     SepDos = 0;
+                    HTypeID = 0;
+                    CTypeID = 0;
+                    CTempID = 0;
+                    STypeID = 0;
+                    WarehID = 0;
                     ResetList();
                 }
             }

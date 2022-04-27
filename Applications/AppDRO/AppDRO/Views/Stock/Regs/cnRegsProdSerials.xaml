@@ -156,7 +156,7 @@
             </Grid.RowDefinitions>
             <cc:ceDataGrid x:Name="dtgReceivings" Grid.Row="0"
                 Width="600" Height="80" IsReadOnly="True"
-                cntIsRequired="False"
+                cntIsRequired="False" CanUserAddRows="False"
                 DataGridCellValid="dtgReceivings_DataGridCellValid"
                 Style="{DynamicResource DataGridStyle}">
                 <DataGrid.Columns>
@@ -164,13 +164,13 @@
                         Header="FECHA" Width="55" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocTyp}"
-                        Header="DOC" Width="30" 
+                        Header="DOC" Width="30" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>                    
                     <DataGridTextColumn Binding="{Binding DocID, StringFormat='{}{0:00000000;;#}'}"
                         Header="NUMERO" Width="60" IsReadOnly="True"  
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding DocFull}"
-                        Header="COMPROBANTE" Width="125" 
+                        Header="COMPROBANTE" Width="125" IsReadOnly="True"
                         CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <cc:dgTemplateColumn Header="REM" Width="60">
                         <DataGridTemplateColumn.CellTemplate>

@@ -295,7 +295,8 @@
     <None Include="8-Stored Procedures\stt\stt.spRepSInvoices.sql" />
     <None Include="8-Stored Procedures\sal\sal.spRegPricesCustProd.sql" />
     <None Include="7-Functions\pro\pro.ufnSetExpDateToVtoDate.sql" />
-    <None Include="4-Triggers\sto\sto.trSerOrders.sql" />
+    <None Include="4-Triggers\sto\sto.trIncomesControl.sql" />
+    <None Include="2-Tables\sto\sto.tbIncomesControl.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />
@@ -400,7 +401,7 @@
     <None Include="6-Views\sto\sto.vInventories.sql" />
     <None Include="2-Tables\sto\sto.tbAdjustmentsNeg.sql" />
     <None Include="6-Views\sto\sto.vAdjustmentsNeg.sql" />
-    <None Include="6-Views\sto\sto.vSerOrders.sql" />
+    <None Include="6-Views\sto\sto.vIncomesControl.sql" />
     <None Include="2-Tables\sto\sto.tbAdjustmentsPos.sql" />
     <None Include="6-Views\sto\sto.vAdjustmentsPos.sql" />
     <None Include="2-Tables\alf\alf.tbSizeTypes.sql" />
@@ -641,16 +642,10 @@
     <None Include="6-Views\pur\pur.vDevolutions.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\sto\Varios\sto.tbIncomes.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="z-Deploy\256DRO.02.dbWpf.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="2-Tables\sto\sto.tbSerOrders.sql" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="8-Stored Procedures\sto\sto.spSerOrders.sql" />
+    <None Include="8-Stored Procedures\sto\sto.spIncomesControl.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="6-Views\snt\erp\erp.vDocuments.sql" />

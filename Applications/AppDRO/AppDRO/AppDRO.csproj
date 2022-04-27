@@ -845,8 +845,8 @@
     <Compile Include="Views\Stock\Docs\cnDocsLosses.xaml.cs">
       <DependentUpon>cnDocsLosses.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Stock\Docs\cnDocsSerOrders.xaml.cs">
-      <DependentUpon>cnDocsSerOrders.xaml</DependentUpon>
+    <Compile Include="Views\Stock\Docs\cnDocsIncomesControl.xaml.cs">
+      <DependentUpon>cnDocsIncomesControl.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Stock\Docs\cnDocsTransfers.xaml.cs">
       <DependentUpon>cnDocsTransfers.xaml</DependentUpon>
@@ -1628,7 +1628,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\Stock\Docs\cnDocsSerOrders.xaml">
+    <Page Include="Views\Stock\Docs\cnDocsIncomesControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

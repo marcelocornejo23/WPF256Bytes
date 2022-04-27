@@ -5,8 +5,8 @@ using System.Text;
 
 namespace EdlDRO
 {
-    #region enSerOrders
-    public class enSerOrders : Edl256.enDocs
+    #region enIncomesControl
+    public class enIncomesControl : Edl256.enDocs
     {
         public int ProductID { get; set; }
         public string ProductName { get; set; }
@@ -19,12 +19,12 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmSerOrders
-    public class cmSerOrders : EdlDRO.cmDocsStock
+    #region cmIncomesControl
+    public class cmIncomesControl : EdlDRO.cmDocsStock
     {
         public override void Init()
         {
-            DocTyp = "OS";
+            DocTyp = "CI";
         }
         private int _warehid;
         private DateTime _docdate;
@@ -133,10 +133,10 @@ namespace EdlDRO
     }
     #endregion
 
-    #region cmDocSerOrders
-    public class cmDocSerOrders : cmSerOrders
+    #region cmDocIncomesControl
+    public class cmDocIncomesControl : cmIncomesControl
     {
-        public cmDocSerOrders()
+        public cmDocIncomesControl()
         {
             Series.CollectionChanged += Series_CollectionChanged;
         }

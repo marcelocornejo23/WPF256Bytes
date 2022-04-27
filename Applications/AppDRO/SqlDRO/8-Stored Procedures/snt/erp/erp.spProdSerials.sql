@@ -34,10 +34,10 @@ Create Or Alter Procedure [erp].[uspGetProdSerials]
 	)
 As
 --Exec [erp].[uspGetProdSerials] '01080540830151562110000015900617201101101095838',0,'marcelo'
-
 --Exec [erp].[uspGetProdSerials] '0107790375000097171807101116071110BPUK21BPUK001634',0,'marcelo'
 --Exec [erp].[uspGetProdSerials] '0664172648',0,'marcelo'
 --Exec [erp].[uspGetProdSerials] '100051045',1,'marcelo'
+--Exec [pro].[uspGetProdSerials] '0107791848424044215153749751',0,'marcelo'
 Begin
 	If @SearchByID=1
 		Select *
@@ -54,7 +54,7 @@ Begin
 			Else
 				Select *
 					From [erp].[vProdSerials]
-					Where LabelCode=@SearchText					
+					Where LabelCode=@SearchText	or TraceCode=@SearchText						
 		End
 End	
 GO

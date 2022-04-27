@@ -8,11 +8,11 @@ using System.Linq;
 
 namespace BrlDRO
 {
-    public class brDocsSerOrders : Brl256.brINPC
+    public class brDocsIncomesControl : Brl256.brINPC
     {
-        public brDocsSerOrders()
+        public brDocsIncomesControl()
         {
-            _oDal = new DalDRO.daSerOrders();
+            _oDal = new DalDRO.daIncomesControl();
         }
 
         #region GetData
@@ -23,7 +23,7 @@ namespace BrlDRO
                 DataTable dt = _oDal.GetData(Condition, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
-                    EdlDRO.cmSerOrders oEntity = new EdlDRO.cmSerOrders();
+                    EdlDRO.cmIncomesControl oEntity = new EdlDRO.cmIncomesControl();
                     oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
                     oEntity.StockID = Bdl256.fnHelper.ConvertToInt32(dr["StockID"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
@@ -66,7 +66,7 @@ namespace BrlDRO
         #region UpdData
         public override int UpdData(Edl256.cmBaseINPC oEntity, string UserLog)
         {
-            DalDRO.daSerOrders oDal = new DalDRO.daSerOrders();
+            DalDRO.daIncomesControl oDal = new DalDRO.daIncomesControl();
             int Flag = -1;
             try
             {

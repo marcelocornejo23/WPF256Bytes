@@ -130,7 +130,7 @@
     <Compile Include="Stock\cmRegProdSerials.cs" />
     <Compile Include="Stock\cmRegSerLabels.cs" />
     <Compile Include="Stock\cmSerie.cs" />
-    <Compile Include="Stock\cmSerOrders.cs" />
+    <Compile Include="Stock\cmIncomesControl.cs" />
     <Compile Include="Stock\cmStock.cs" />
     <Compile Include="Stock\cmStockExps.cs" />
     <Compile Include="Stock\cmStockProducts.cs" />

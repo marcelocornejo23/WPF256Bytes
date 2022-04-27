@@ -134,7 +134,7 @@
     <Compile Include="Stock\brInventories.cs" />
     <Compile Include="Stock\brLosses.cs" />
     <Compile Include="Stock\brRegDestructions.cs" />
-    <Compile Include="Stock\brSerOrders.cs" />
+    <Compile Include="Stock\brIncomesControl.cs" />
     <Compile Include="Stock\brStockExps.cs" />
     <Compile Include="Stock\brStockProducts.cs" />
     <Compile Include="Stock\brStocks.cs" />

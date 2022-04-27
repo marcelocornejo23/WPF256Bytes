@@ -7,13 +7,13 @@ using System.Data.SqlClient;
 
 namespace DalDRO
 {
-    public class daSerOrders : Bdl256.bdINPC
+    public class daIncomesControl : Bdl256.bdINPC
     {
-        public daSerOrders()
+        public daIncomesControl()
         {
-            spGetData = "[sto].[uspGetDocsSerOrders]";
-            spUpdData = "[sto].[uspUpdDocsSerOrders]";
-            spDelData = "[sto].[uspDelDocsSerOrders]";
+            spGetData = "[sto].[uspGetDocsIncomesControl]";
+            spUpdData = "[sto].[uspUpdDocsIncomesControl]";
+            spDelData = "[sto].[uspDelDocsIncomesControl]";
         }
 
         #region UpdData
