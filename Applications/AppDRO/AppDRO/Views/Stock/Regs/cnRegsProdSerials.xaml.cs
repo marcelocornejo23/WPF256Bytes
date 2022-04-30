@@ -25,6 +25,8 @@ namespace AppDRO
         EdlDRO.cmRegProdSerial objReg;
         private bool ChkSntInf;
         private int MinUnitPack = 3;
+        private int WarehIDSnt = 2;
+        private int WarehIDDis = 5;
         public cnRegsProdSerials()
         {
             _oEntContext = new EdlDRO.cmRegProdSerial();
@@ -55,6 +57,8 @@ namespace AppDRO
                 ProductName.IsEnabled = true;
                 StockID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
+                Retained.IsEnabled = false;
+                Note.IsEnabled = false;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -198,7 +202,9 @@ namespace AppDRO
                 }
                 GenPack.IsEnabled = objReg.Serialized;
                 UnitPack.IsEnabled = objReg.Serialized;
-                objReg.WarehID = objReg.Serialized & objReg.SntInf ? 4 : 7;
+                objReg.WarehID = objReg.Serialized & objReg.SntInf ? WarehIDSnt : WarehIDDis;
+                Retained.IsEnabled = true;
+                Note.IsEnabled = true;
             }
             else
             {
@@ -375,6 +381,7 @@ namespace AppDRO
                 EdlDRO.dgSerProduct obj = (EdlDRO.dgSerProduct)dtgProducts.Items[dtgProducts.SelectedIndex];
                 obj.ProductBatch = objReg.Batch;
                 obj.ProductSerie = objReg.Serie;
+                obj.Retained = objReg.Incidence;
             }
             catch (Exception exCmd)
             {
@@ -446,9 +453,12 @@ namespace AppDRO
                         {
                             if (item.QtyFal > 0)
                             {
-                                item.QtyIng += obj.Quantity;
                                 obj.DocTyp = item.DocTyp;
                                 obj.DocID = item.DocID;
+                                if (obj.Retained)
+                                    item.QtyRet += obj.Quantity;
+                                else
+                                    item.QtyApt += obj.Quantity;
                                 Flag = true;
                                 break;
                             }
@@ -457,11 +467,14 @@ namespace AppDRO
                         {
                             foreach (EdlDRO.dgSerReceiving item in objReg.Receivings)
                             {
-                                if (item.QtyRec == 0)
+                                if (item.QtyRem == 0)
                                 {
-                                    item.QtyIng += obj.Quantity;
                                     obj.DocTyp = item.DocTyp;
                                     obj.DocID = item.DocID;
+                                    if (obj.Retained)
+                                        item.QtyRet += obj.Quantity;
+                                    else
+                                        item.QtyApt += obj.Quantity;
                                     Flag = true;
                                     break;
                                 }
@@ -492,7 +505,7 @@ namespace AppDRO
                     ProcPack();
                     setpack = true;
                 }
-                if (objReg.SumQtyRec > 0 & objReg.SumQtyFal == 0)
+                if (objReg.SumQtyRem > 0 & objReg.SumQtyFal == 0)
                 {
                     Wpf256.CustomControls.TaskDialog.Show("SE HA SERIALIZADO COMPLETAMENTE ESTE PRODUCTO");
                     if (setpack)
@@ -568,13 +581,13 @@ namespace AppDRO
             }
             else
             {
-                if (objReg.SumQtyIng == 0)
+                if (objReg.SumQtyApt + objReg.SumQtyRet == 0)
                 {
                     RetVal = "NO SE INGRESARON UNIDADES";
                 }
                 else
                 {
-                    if (objReg.SumQtyRec != objReg.SumQtyIng)
+                    if (objReg.SumQtyRem != objReg.SumQtyIng + objReg.SumQtyApt + objReg.SumQtyRet)
                         RetVal = "*HAY DIFERENCIA ENTRE LAS UNIDADES DEL REMITO Y LAS UNIDADES INGRESADAS";
                 }
             }

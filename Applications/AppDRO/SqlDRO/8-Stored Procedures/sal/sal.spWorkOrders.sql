@@ -261,11 +261,11 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
-	Declare @WarehID int=7	-- deposito distribucion
+	Declare @WStoManID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan')	--DISTRIBUCION
 	Begin Try
 		Select PackID=0,LabelPack='',d.Active,
 			e.StockID,StockName=IsNull(f.Name,''),
-			WarehID=@WarehID,WarehName=IsNull(g.Name,''),
+			WarehID=@WStoManID,WarehName=IsNull(g.Name,''),
 			c.ProductID,ProductName=IsNull(d.Name,''),Detail=IsNull(d.Detail,''),
 			e.BatchID,Batch=IsNull(e.Batch,''),VtoDate=IsNull(e.ExpDate,'0101')+'01',
 			BarCode=IsNull(d.BarCode,''),Troquel=IsNull(d.Troquel,''),
@@ -280,7 +280,7 @@ Begin
 				and c.ProductID=e.ProductID and c.ExpDate=e.ExpDate
 				and c.Quantity<=e.WStoMan
 			Left Outer Join [sto].[Stocks] f On e.StockID=f.StockID
-			Left Outer Join [sto].[Warehouses] g On g.WarehID=@WarehID
+			Left Outer Join [sto].[Warehouses] g On g.WarehID=@WStoManID
 			Where a.WorkID=@WorkID and d.Serialized=0
 				and e.ProductID is not null
 			Group By e.StockID,c.ProductID,d.Active,e.BatchID,e.Batch,e.ExpDate,

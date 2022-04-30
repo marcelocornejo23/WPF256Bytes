@@ -46,10 +46,10 @@ Create Or Alter Trigger [sal].[fiDevRejectedDetail] On [sal].[DevRejectedDetail]
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WarehID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
+		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')	--DEV.VTAS RECHAZADOS
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
-			Select a.DocTyp,i.DocID,a.StockID,@WarehID,i.ProductID,i.BatchID,i.SerialID,
+			Select a.DocTyp,i.DocID,a.StockID,@WRetRdvID,i.ProductID,i.BatchID,i.SerialID,
 				a.CreDate,sum(i.Quantity*-1)
 				From Inserted i 
 				Left Outer Join [sal].[DevRejected] a On i.DocID=a.DocID

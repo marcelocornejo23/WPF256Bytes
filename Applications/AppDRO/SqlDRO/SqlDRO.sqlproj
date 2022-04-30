@@ -813,9 +813,6 @@
     <None Include="z-zBorrar\04-Data\00.stoMovements.sql" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="z-zBorrar\04-Data\01-stoInventories.sql" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="z-zBorrar\04-Data\02-purReceivings.sql" />
   </ItemGroup>
   <ItemGroup>

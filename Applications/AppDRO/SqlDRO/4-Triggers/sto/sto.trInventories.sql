@@ -39,10 +39,10 @@ Create Or Alter Trigger [sto].[fiInventoriesDetail] On [sto].[InventoriesDetail]
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WarehID tinyint=1 -- CONTROL DE INGRESO
+		Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESO
 		Insert Into [sto].[Transactions]
 			(StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,Quantity,UpdDate,SNTInf)
-			Select a.StockID,@WarehID,
+			Select a.StockID,@WStoConID,
 				i.ProductID,i.BatchID,0,a.DocTyp,i.DocID,i.QtyInv,a.CreDate,i.SNTInf
 				From Inserted i
 				Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
@@ -131,13 +131,13 @@ Begin
 						Group By DocID,ProductID,BatchID) z
 					Where y.Doc='CI' and y.DocID=z.DocID and 
 						y.ProductID=z.ProductID	and y.BatchID=z.BatchID
-				Declare @WStoCon tinyint=01 -- CONTROL DE INGRESO
-				Declare @WStoRet tinyint=12 -- INGRESO RETENIDO
-				Declare @WStoMan tinyint=05 -- DISTRIBUCION
+				Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESO
+				Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESO RETENIDO
+				Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyInv*-1,i.ConDate,'IN',i.DocID,@WStoCon,i.SNTInf
+						i.DocID,i.QtyInv*-1,i.ConDate,'IN',i.DocID,@WStoConID,i.SNTInf
 						From Inserted i 
 						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
 						Where i.Controlled=1 and i.Serialized=0
@@ -145,7 +145,7 @@ Begin
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyInv,DateAdd(s,1,i.ConDate),'IN',i.DocID,
-						case when i.Retained=1 then @WStoRet else @WStoMan end,i.SNTInf
+						case when i.Retained=1 then @WRetIng else @WStoManID end,i.SNTInf
 						From Inserted i 
 						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
 						Where i.Controlled=1 and i.Serialized=0

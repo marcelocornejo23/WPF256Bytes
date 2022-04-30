@@ -134,7 +134,8 @@ namespace DalDRO
         #endregion
 
         #region UpdProdReceivings
-        public int UpdProdReceivings(string XmlPath, string XmlCollection, string UserLog)
+        public int UpdProdReceivings(string XmlPath, string XmlEntity, 
+            string XmlPathReceivings, string UserLog)
         {
             int Flag = -1;
             try
@@ -144,7 +145,7 @@ namespace DalDRO
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
-                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@XmlPathReceivings", SqlDbType.NVarChar).Value = XmlPathReceivings;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;
@@ -176,7 +177,8 @@ namespace DalDRO
         #endregion
 
         #region UpdProdInventories
-        public int UpdProdInventories(string XmlPath, string XmlCollection, string UserLog)
+        public int UpdProdInventories(string XmlPath, string XmlEntity, 
+            string XmlPathReceivings, string UserLog)
         {
             int Flag = -1;
             try
@@ -186,7 +188,8 @@ namespace DalDRO
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
                 oCmd.Parameters.Add("@XmlPath", SqlDbType.VarChar).Value = XmlPath;
-                oCmd.Parameters.Add("@XmlCollection", SqlDbType.NVarChar).Value = XmlCollection;
+                oCmd.Parameters.Add("@XmlEntity", SqlDbType.NVarChar).Value = XmlEntity;
+                oCmd.Parameters.Add("@XmlPathReceivings", SqlDbType.NVarChar).Value = XmlPathReceivings;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
                 parReturn.Direction = ParameterDirection.ReturnValue;

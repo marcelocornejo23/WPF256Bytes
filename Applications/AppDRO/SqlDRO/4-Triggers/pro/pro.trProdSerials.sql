@@ -3,11 +3,15 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WarehID tinyint=1 -- CONTROL DE INGRESOS
+		Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESOS
+		Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESOS RETENIDOS
 		Update [sto].[IncomesControl]
-			Set StdID='',UpdUser=z.CreUser,UpdDate=z.CreDate
+			Set StdID='',UpdUser=z.CreUser,UpdDate=z.CreDate,
+				QtyIng=z.QtyIng,QtyRet=z.QtyRet
 			From [sto].[IncomesControl] y,
-			(Select z.DocID,i.CreUser,i.CreDate	
+			(Select z.DocID,i.CreUser,i.CreDate,
+				QtyIng=sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
+				QtyRet=sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
 				From Inserted i
 				Left Outer Join [sto].[IncomesControl] z On i.Doc=z.Ing and i.IngID=z.IngID
 					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
@@ -16,8 +20,11 @@ Begin
 				Group By z.DocID,i.CreUser,i.CreDate) z
 			Where y.DocID=z.DocID
 		Insert Into [sto].[IncomesControl]
-			(StockID,DocDate,ProductID,BatchID,Ing,IngID,CreDate,CreUser)
-			Select i.StockID,i.CreDate,i.ProductID,i.BatchID,i.Doc,i.IngID,i.CreDate,i.CreUser
+			(StockID,DocDate,ProductID,BatchID,Ing,IngID,Serialized,QtyIng,QtyRet,CreDate,CreUser)
+			Select i.StockID,i.CreDate,i.ProductID,i.BatchID,i.Doc,i.IngID,Serialized=1,
+				QtyIng=sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
+				QtyRet=sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
+				i.CreDate,i.CreUser
 				From Inserted i
 				Left Outer Join [sto].[IncomesControl] z On i.Doc=z.Ing and i.IngID=z.IngID
 					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
@@ -37,7 +44,7 @@ Begin
 			Where y.Doc=z.Doc and y.DocID=z.DocID
 		Insert Into [sto].[Transactions]
 			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
-			Select i.CreDate,z.StockID,@WarehID,i.ProductID,i.BatchID,SerialID=0,
+			Select i.CreDate,z.StockID,@WStoConID,i.ProductID,i.BatchID,SerialID=0,
 				z.DocTyp,z.DocID,i.Doc,i.IngID,Sum(i.UnitItem)*-1
 				From Inserted i
 				Left Outer Join [sto].[IncomesControl] z On i.Doc=z.Ing and i.IngID=z.IngID
@@ -57,48 +64,48 @@ Begin
 					and z.CreUser=i.CreUser and z.CreDate=i.CreDate
 
 		Update [pur].[ReceivingsDetail] 
-			Set QtySer=y.QtySer+z.QtySer,QtyIng=y.QtyIng+z.QtySer
+			Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet
 			From [pur].[ReceivingsDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
+			(Select a.IngID,a.ProductID,a.BatchID,
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
 				From Inserted a
-				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
 				Where a.Doc='IC'
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
+				Group By a.IngID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID		
 		Update [sto].[InventoriesDetail] 
-			Set QtySer=y.QtySer+z.QtySer
+			Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet
 			From [sto].[InventoriesDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
+			(Select a.IngID,a.ProductID,a.BatchID,
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
 				From Inserted a
-				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
 				Where a.Doc='IN'
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
+				Group By a.IngID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID
 
 		Update [pur].[ReceivingsDetail] 
 			Set Controlled=1,ConUser=z.CreUser,ConDate=z.CreDate
 			From [pur].[ReceivingsDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate
+			(Select a.IngID,a.ProductID,a.BatchID,a.CreUser,a.CreDate
 				From Inserted a
-				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
-				Left Outer Join [pur].[ReceivingsDetail] c On b.DocID=c.DocID
-					and a.ProductID=c.ProductID and a.BatchID=c.BatchID
-				Where a.Doc='IC' and c.QtyRem=c.QtySer
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate) z
+				Left Outer Join [pur].[ReceivingsDetail] b On a.IngID=b.DocID
+					and a.ProductID=b.ProductID and a.BatchID=b.BatchID
+				Where a.Doc='IC' and b.QtyRem=b.QtyIng and b.QtyRet=0
+				Group By a.IngID,a.ProductID,a.BatchID,a.CreUser,a.CreDate) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID		
 		Update [sto].[InventoriesDetail] 
 			Set Controlled=1,ConUser=z.CreUser,ConDate=z.CreDate
 			From [sto].[InventoriesDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate
+			(Select a.IngID,a.ProductID,a.BatchID,a.CreUser,a.CreDate
 				From Inserted a
-				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
-				Left Outer Join [sto].[InventoriesDetail] c On b.DocID=c.DocID
-					and a.ProductID=c.ProductID and a.BatchID=c.BatchID
-				Where a.Doc='IN' and c.QtyInv=c.QtySer
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID,a.CreUser,a.CreDate) z
+				Left Outer Join [sto].[InventoriesDetail] b On a.IngID=b.DocID
+					and a.ProductID=b.ProductID and a.BatchID=b.BatchID
+				Where a.Doc='IN' and b.QtyInv=b.QtyIng and b.QtyRet=0
+				Group By a.IngID,a.ProductID,a.BatchID,a.CreUser,a.CreDate) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID					
 	End Try
@@ -116,6 +123,7 @@ As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
+		Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESOS RETENIDOS
 		--FALTA CONTROLAR QUE NO SE ELIMINEN SERIES CON MOVIMIENTOS POSTERIORES AL SERIALZADO
 		Delete From [sto].[Transactions]
 			Where SerialID In (Select SerialID From Deleted)
@@ -152,22 +160,25 @@ Begin
 				Where b.DocID is null)
 
 		Update [sto].[InventoriesDetail] 
-			Set QtySer=y.QtySer-z.QtySer,Controlled=0,ConUser=0,ConDate=null
+			Set QtyIng=y.QtyIng-z.QtyIng,QtyRet=y.QtyRet-z.QtyRet,
+				Controlled=0,ConUser=0,ConDate=null
 			From [sto].[InventoriesDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
+			(Select a.IngID,a.ProductID,a.BatchID,
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
 				From Deleted a
-				Left Outer Join [sto].[Inventories] b On a.IngID=b.DocID
 				Where a.Doc='IN'
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
+				Group By a.IngID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID
 		Update [pur].[ReceivingsDetail] 
-			Set QtySer=y.QtySer-z.QtySer,
-				QtyIng=y.QtyIng-z.QtySer,Controlled=0,ConUser=0,ConDate=null
+			Set QtyIng=y.QtyIng-z.QtyIng,QtyRet=y.QtyRet-z.QtyRet,
+				Controlled=0,ConUser=0,ConDate=null
 			From [pur].[ReceivingsDetail] y,
-			(Select a.IngID,b.StockID,a.ProductID,a.BatchID,QtySer=Sum(a.UnitItem)
+			(Select a.IngID,,a.ProductID,a.BatchID,
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
 				From Deleted a
-				Left Outer Join [pur].[Receivings] b On a.IngID=b.DocID
 				Where a.Doc='IC'
 				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	

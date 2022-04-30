@@ -39,11 +39,11 @@ Create Or Alter Trigger [sal].[fiDevolutionsDetail] On [sal].[DevolutionsDetail]
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
-		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')
-		Declare @WStoManID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan')
-		Declare @WStoRevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoRev')
-		Declare @WStoDesID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDes')
-		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')
+		Declare @WRetDevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDev')	--DEV.VTAS
+		Declare @WStoManID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan')	--DISTRIBUCION
+		Declare @WStoRevID int=(Select WarehID From [sto].[Warehouses] Where ColName='WStoRev')	--REVISION
+		Declare @WStoDesID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetDes')	--DESTRUCCION
+		Declare @WRetRdvID int=(Select WarehID From [sto].[Warehouses] Where ColName='WRetRdv')	--DEV.VTAS RECHAZADOS
 		Insert Into [sto].[Transactions]
 			(Doc,DocID,StockID,WarehID,ProductID,BatchID,SerialID,UpdDate,Quantity)
 			Select a.DocTyp,i.DocID,a.StockID,@WRetDevID,i.ProductID,i.BatchID,i.SerialID,

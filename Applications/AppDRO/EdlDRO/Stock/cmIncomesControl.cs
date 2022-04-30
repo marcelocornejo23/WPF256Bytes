@@ -37,7 +37,10 @@ namespace EdlDRO
         private DateTime _vtodate;
         private string _ing;
         private int _ingid;
-
+        private bool? _serialized;
+        private int _qtying;
+        private int _qtyret;
+        private bool? _incidence;
         public int WarehID
         {
             get { return _warehid; }
@@ -129,6 +132,26 @@ namespace EdlDRO
         {
             get { return _ingid; }
             set { _ingid = value; RaisePropertyChanged("IngID"); }
+        }
+        public bool? Serialized
+        {
+            get { return _serialized; }
+            set { _serialized = value; RaisePropertyChanged("Serialized"); }
+        }
+        public int QtyIng
+        {
+            get { return _qtying; }
+            set { _qtying = value; RaisePropertyChanged("QtyIng"); }
+        }
+        public int QtyRet
+        {
+            get { return _qtyret; }
+            set { _qtyret = value; RaisePropertyChanged("QtyRet"); }
+        }
+        public bool? Incidence
+        {
+            get { return _incidence; }
+            set { _incidence = value; RaisePropertyChanged("Incidence"); }
         }
     }
     #endregion

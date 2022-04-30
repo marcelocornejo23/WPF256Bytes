@@ -130,11 +130,11 @@ GO
 Create Or Alter Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
 Begin
 	Set Xact_Abort, NoCount On
-	Declare @WarehID tinyint=1 -- CONTROL DE INGRESO
+	Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESO
 	Begin Try
 		Insert Into [sto].[Transactions]
 			(StockID,WarehID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,SNTInf)
-			Select a.StockID,@WarehID,i.ProductID,i.BatchID,a.DocTyp,i.DocID,
+			Select a.StockID,@WStoConID,i.ProductID,i.BatchID,a.DocTyp,i.DocID,
 				i.QtyRem,a.CreDate,i.SNTInf
 				From Inserted i
 				Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
@@ -233,13 +233,13 @@ Begin
 						Group By DocID,ProductID,BatchID) z
 					Where y.Doc='CI' and y.DocID=z.DocID and 
 						y.ProductID=z.ProductID	and y.BatchID=z.BatchID
-				Declare @WStoCon tinyint=01 -- CONTROL DE INGRESO
-				Declare @WStoRet tinyint=12 -- INGRESO RETENIDO
-				Declare @WStoMan tinyint=05 -- DISTRIBUCION
+				Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESO
+				Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESO RETENIDO
+				Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 				Insert Into [sto].[Transactions]
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyRem*-1,i.ConDate,'IC',i.DocID,@WStoCon,i.SNTInf
+						i.DocID,i.QtyRem*-1,i.ConDate,'IC',i.DocID,@WStoConID,i.SNTInf
 						From Inserted i 
 						Left Outer Join Deleted d On i.DocID=d.DocID
 							and i.ProductID=d.ProductID
@@ -250,7 +250,7 @@ Begin
 					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
 					Select a.StockID,i.ProductID,i.BatchID,'CI',
 						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),'IC',i.DocID,
-						case when i.Retained=1 then @WStoRet else @WStoMan end,i.SNTInf
+						case when i.Retained=1 then @WRetIngID else @WStoManID end,i.SNTInf
 						From Inserted i 
 						Left Outer Join Deleted d On i.DocID=d.DocID
 							and i.ProductID=d.ProductID

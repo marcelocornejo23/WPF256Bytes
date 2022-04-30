@@ -17,9 +17,10 @@ namespace EdlDRO
         private string _doclet;
         private int _docpto;
         private int _docnum;
-        private int _qtyrec;
-        private int _qtyser;
+        private int _qtyrem;
         private int _qtying;
+        private int _qtyapt;
+        private int _qtyret;
         #endregion
 
         #region Properties
@@ -74,22 +75,12 @@ namespace EdlDRO
                 return RetVal;
             }
         }
-        public int QtyRec
+        public int QtyRem
         {
-            get { return _qtyrec; }
+            get { return _qtyrem; }
             set
             {
-                _qtyrec = value; RaisePropertyChanged("QtyRec");
-                RaisePropertyChanged("QtyPen");
-                RaisePropertyChanged("QtyFal");
-            }
-        }
-        public int QtySer
-        {
-            get { return _qtyser; }
-            set
-            {
-                _qtyser = value; RaisePropertyChanged("QtySer");
+                _qtyrem = value; RaisePropertyChanged("QtyRem");
                 RaisePropertyChanged("QtyPen");
                 RaisePropertyChanged("QtyFal");
             }
@@ -100,23 +91,43 @@ namespace EdlDRO
             set
             {
                 _qtying = value; RaisePropertyChanged("QtyIng");
+                RaisePropertyChanged("QtyPen");
                 RaisePropertyChanged("QtyFal");
-                RaisePropertyChanged("Flag");
             }
         }
         public int QtyPen
         {
             get
             {
-                int RetVal = _qtyrec - _qtyser;
+                int RetVal = _qtyrem - _qtying;
                 return RetVal;
+            }
+        }
+        public int QtyApt
+        {
+            get { return _qtyapt; }
+            set
+            {
+                _qtyapt = value; RaisePropertyChanged("QtyApt");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyRet
+        {
+            get { return _qtyret; }
+            set
+            {
+                _qtyret = value; RaisePropertyChanged("QtyRet");
+                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
             }
         }
         public int QtyFal
         {
             get
             {
-                int RetVal = _qtyrec - _qtyser - _qtying;
+                int RetVal = _qtyrem - _qtying - _qtyapt - _qtyret;
                 return RetVal;
             }
         }
@@ -126,7 +137,7 @@ namespace EdlDRO
             get
             {
                 string retval = "";
-                retval = _qtyrec - _qtyser > _qtying ? _qtying > 0 ? "yellow" : "red" : " ";
+                retval = _qtyrem - _qtying > _qtyapt + _qtyret ? _qtyapt + _qtyret > 0 ? "yellow" : "red" : " ";
                 return retval;
             }
         }
@@ -147,6 +158,7 @@ namespace EdlDRO
         private int _serialid;
         private int _packid;
         private int _quantity;
+        private bool _retained;
         #endregion
 
         #region Properties
@@ -215,6 +227,20 @@ namespace EdlDRO
             get { return _quantity; }
             set { _quantity = value; RaisePropertyChanged("Quantity"); }
         }
+        public bool Retained
+        {
+            get { return _retained; }
+            set { _retained = value; RaisePropertyChanged("Retained");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public string Flag
+        {
+            get
+            {
+                return _retained ? "orange" : "";
+            }
+        }
         #endregion
 
         #region Validation Unique
@@ -253,6 +279,8 @@ namespace EdlDRO
     public class rgProdSerial : Edl256.cmRegs
     {
         #region Fields
+        private bool _retained;
+        private string _note;
         private int _stockid;
         private int _warehid;
         private int _productid;
@@ -278,6 +306,16 @@ namespace EdlDRO
         #endregion
 
         #region Properties
+        public bool Retained
+        {
+            get { return _retained; }
+            set { _retained = value; RaisePropertyChanged("Retained"); }
+        }
+        public string Note
+        {
+            get { return _note; }
+            set { _note = value; RaisePropertyChanged("Note"); }
+        }
         public int StockID
         {
             get { return _stockid; }
@@ -633,33 +671,42 @@ namespace EdlDRO
         #region Receivings_CollectionChanged
         private void Receivings_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SumQtyRec");
-            RaisePropertyChanged("SumQtySer");
+            RaisePropertyChanged("SumQtyRem");
+            RaisePropertyChanged("SumQtyIng");
             RaisePropertyChanged("SumQtyPen");
             UpdSumQtyIng();
         }
 
         public void UpdSumQtyIng()
         {
-            RaisePropertyChanged("SumQtyIng");
+            RaisePropertyChanged("SumQtyApt");
+            RaisePropertyChanged("SumQtyRet");
             RaisePropertyChanged("SumQtyFal");
             RaisePropertyChanged("FlagOrd");
         }
-        public int SumQtyRec
+        public int SumQtyRem
         {
-            get { return Receivings.Select(x => x.QtyRec).Sum(); }
+            get { return Receivings.Select(x => x.QtyRem).Sum(); }
         }
-        public int SumQtySer
+        public int SumQtyIng
         {
-            get { return Receivings.Select(x => x.QtySer).Sum(); }
+            get { return Receivings.Select(x => x.QtyIng).Sum(); }
         }
         public int SumQtyPen
         {
             get { return Receivings.Select(x => x.QtyPen).Sum(); }
         }
-        public int SumQtyIng
+        public int SumQtyApt
         {
-            get { return Receivings.Select(x => x.QtyIng).Sum(); }
+            get { return Receivings.Select(x => x.QtyApt).Sum(); }
+        }
+        public int SumQtyRet
+        {
+            get { return Receivings.Select(x => x.QtyRet).Sum(); }
+        }
+        public bool Incidence
+        {
+            get { return Receivings.Select(x => x.QtyRet).Sum() > 0 ? true : false; }
         }
         public int SumQtyFal
         {
@@ -669,8 +716,8 @@ namespace EdlDRO
         {
             get
             {
-                return Receivings.Select(x => x.QtyIng).Sum() > 0 ?
-                    (Receivings.Select(x => x.QtyFal).Sum() == 0 ? "" : "y") : "r";
+                return Receivings.Select(x => x.QtyApt + x.QtyRet).Sum() > 0 ?
+                    (Receivings.Select(x => x.QtyFal).Sum() == 0 ? "r" : "y") : "";
             }
         }
         #endregion
@@ -682,7 +729,8 @@ namespace EdlDRO
             RaisePropertyChanged("SumQuantity");
             if (Receivings.Count > 0 & Products.Count > 0)
             {
-                RaisePropertyChanged("SumQtyIng");
+                RaisePropertyChanged("SumQtyApt");
+                RaisePropertyChanged("SumQtyRet");
                 RaisePropertyChanged("SumQtyFal");
                 RaisePropertyChanged("FlagOrd");
             }
@@ -726,9 +774,12 @@ namespace EdlDRO
         public string TraceCode { get; set; }
         public string DocTyp { get; set; }
         public int DocID { get; set; }
+        public bool Retained { get; set; }
     }
     public class xmRegProdSerial : rgProdSerial
     {
+        public bool Incidence { get; set; }
+        public List<dgSerReceiving> Receivings = new List<dgSerReceiving>();
         public List<enProdSeries> Products = new List<enProdSeries>();
     }
     #endregion

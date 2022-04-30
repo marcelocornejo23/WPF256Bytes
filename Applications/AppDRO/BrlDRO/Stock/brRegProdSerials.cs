@@ -29,8 +29,8 @@ namespace BrlDRO
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
-                    oEntity.QtyRec = Bdl256.fnHelper.ConvertToInt32(dr["QtyRec"]);
-                    oEntity.QtySer = Bdl256.fnHelper.ConvertToInt32(dr["QtySer"]);
+                    oEntity.QtyRem = Bdl256.fnHelper.ConvertToInt32(dr["QtyRem"]);
+                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
                     oCollection.Add(oEntity);
@@ -74,6 +74,22 @@ namespace BrlDRO
             DalDRO.daRegProdSerials oDal = new DalDRO.daRegProdSerials();
             try
             {
+                EdlDRO.xmRegProdSerial obj = new EdlDRO.xmRegProdSerial();
+                obj.StockID = objReg.StockID;
+                obj.WarehID = objReg.WarehID;
+                obj.ProductID = objReg.ProductID;
+                obj.BatchID = objReg.BatchID;
+                obj.VtoDate = objReg.VtoDate;
+                obj.Serie = objReg.Serie;
+                obj.UnitItem = objReg.UnitItem;
+                obj.UnitPack = objReg.UnitPack;
+                obj.SntInf = objReg.SntInf;
+                obj.Labelled = objReg.Labelled;
+                obj.SetPack = objReg.SetPack;
+                obj.Incidence = objReg.Incidence;
+                obj.Note = objReg.Note;
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                string XmlPath = "xmRegProdSerial";
                 if (objReg.Serialized)
                 {
                     if (objReg.SetPack)
@@ -94,27 +110,14 @@ namespace BrlDRO
                     }
                     bool DatPack = false;
                     int Series = objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).ToList().Count;
-                    EdlDRO.xmRegProdSerial obj = new EdlDRO.xmRegProdSerial();
-                    obj.StockID = objReg.StockID;
-                    obj.WarehID = objReg.WarehID;
-                    obj.ProductID = objReg.ProductID;
-                    obj.BatchID = objReg.BatchID;
-                    obj.VtoDate = objReg.VtoDate;
-                    obj.Serie = objReg.Serie;
-                    obj.UnitItem = objReg.UnitItem;
-                    obj.UnitPack = objReg.UnitPack;
-                    obj.SntInf = objReg.SntInf;
-                    obj.Labelled = objReg.Labelled;
-                    obj.SetPack = objReg.SetPack;
                     obj.Products.AddRange(objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).Select(y => new EdlDRO.enProdSeries
                     {
                         LabelCode = y.LabelCode.ToString(),
                         TraceCode = y.TraceCode.ToString(),
                         DocTyp = y.DocTyp.ToString(),
-                        DocID = y.DocID
+                        DocID = y.DocID,
+                        Retained = y.Retained
                     }).ToList());
-                    string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
-                    string XmlPath = "xmRegProdSerial";
                     string XmlPathSeries = XmlPath + "/Products/enProdSeries";
                     DataTable dt = oDal.UpdProdSerials(XmlPath, XmlEntity, XmlPathSeries, UserLog);
                     foreach (DataRow dr in dt.Rows)
@@ -145,17 +148,16 @@ namespace BrlDRO
                 }
                 else
                 {
+                    string XmlPathReceivings = XmlPath + "/Receivings/dgSerReceiving";
                     if (objReg.Receivings.Where(x => x.DocTyp == "IC").ToList().Count > 0)
                     {
-                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(objReg.Receivings.Where(x => x.DocTyp == "IC").ToList());
-                        string XmlPath = "ArrayOfDgSerReceiving/dgSerReceiving";
-                        RetVal = oDal.UpdProdReceivings(XmlPath, XmlCollection, UserLog);
+                        obj.Receivings.AddRange(objReg.Receivings.Where(x => x.DocTyp == "IC").ToList());
+                        RetVal = oDal.UpdProdInventories(XmlPath, XmlEntity, XmlPathReceivings, UserLog);
                     }
                     if (objReg.Receivings.Where(x => x.DocTyp == "IN").ToList().Count > 0)
                     {
-                        string XmlCollection = Brl256.brHelper.SerializeObjectToXML(objReg.Receivings.Where(x => x.DocTyp == "IN").ToList());
-                        string XmlPath = "ArrayOfDgSerReceiving/dgSerReceiving";
-                        RetVal = oDal.UpdProdInventories(XmlPath, XmlCollection, UserLog);
+                        obj.Receivings.AddRange(objReg.Receivings.Where(x => x.DocTyp == "IN").ToList());
+                        RetVal = oDal.UpdProdInventories(XmlPath, XmlEntity, XmlPathReceivings, UserLog);
                     }
                 }
             }

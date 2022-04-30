@@ -1,4 +1,38 @@
-﻿Create Or Alter Trigger [sto].[fdIncomesControl] On [sto].[IncomesControl] For Delete As
+﻿Create Or Alter Trigger [sto].[fiIncomesControl] On [sto].[IncomesControl] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESOS
+		Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESOS RETENIDOS
+		Insert Into [sto].[Transactions]
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
+			Select i.CreDate,i.StockID,@WStoConID,i.ProductID,i.BatchID,SerialID=0,
+				i.DocTyp,i.DocID,i.Doc,i.IngID,(i.QtyIng+i.QtyRet)*-1
+				From Inserted i
+				Where i.Serialized=0
+		Insert Into [sto].[Transactions]
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
+			Select DateAdd(s,1,i.CreDate),i.StockID,i.WarehID,i.ProductID,
+				i.BatchID,SerialID=0,z.DocTyp,z.DocID,i.Doc,i.IngID,i.QtyIng
+				From Inserted i
+				Where i.Serialized=0 and i.QtyIng>0
+		Insert Into [sto].[Transactions]
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
+			Select DateAdd(s,2,i.CreDate),i.StockID,i.WarehID,i.ProductID,
+				i.BatchID,SerialID=0,z.DocTyp,z.DocID,i.Doc,i.IngID,i.QtyRet
+				From Inserted i
+				Where i.Serialized=0 and i.QtyRet>0
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [sto].[fdIncomesControl] On [sto].[IncomesControl] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try

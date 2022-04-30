@@ -37,6 +37,10 @@ namespace BrlDRO
                     oEntity.Ing = dr["Ing"].ToString().Trim();
                     oEntity.IngID = Bdl256.fnHelper.ConvertToInt32(dr["IngID"]);
                     oEntity.Note = dr["Note"].ToString().Trim();
+                    oEntity.Serialized = Bdl256.fnHelper.ConvertToBoolean(dr["Serialized"]);
+                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
+                    oEntity.Incidence = Bdl256.fnHelper.ConvertToBoolean(dr["Incidence"]);
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.StdCauseID = Bdl256.fnHelper.ConvertToInt32(dr["StdCauseID"]);
                     oEntity.StdNote = dr["StdNote"].ToString().Trim();
