@@ -42,18 +42,13 @@ namespace EdlDRO
     public class dgInventoriesDetail : EdlDRO.dgProdStoDetail
     {
         private int _qtyinv;
-        private int _qtyser;
-        private bool _retained;
+        private int _qtying;
+        private int _qtyret;
         private bool _controlled;
         private string _conuser;
         private DateTime _condate;
 
         #region Properties
-        public bool Retained
-        {
-            get { return _retained; }
-            set { _retained = value; RaisePropertyChanged("Retained"); }
-        }
         public bool Controlled
         {
             get { return _controlled; }
@@ -76,26 +71,28 @@ namespace EdlDRO
             {
                 _qtyinv = value;
                 RaisePropertyChanged("QtyInv");
-                RaisePropertyChanged("QtyFal");
+                RaisePropertyChanged("Flag");
             }
         }
-        public int QtySer
+        public int QtyIng
         {
-            get { return _qtyser; }
+            get { return _qtying; }
             set
             {
-                _qtyser = value;
-                RaisePropertyChanged("QtySer");
-                RaisePropertyChanged("QtyFal");
-                RaisePropertyChanged("IsNotRowReset");
+                _qtying = value;
+                RaisePropertyChanged("QtyIng");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
             }
         }
-        public int QtyFal
+        public int QtyRet
         {
-            get
+            get { return _qtyret; }
+            set
             {
-                int RetVal = _qtyinv - _qtyser;
-                return RetVal;
+                _qtyret = value;
+                RaisePropertyChanged("QtyRet");
+                RaisePropertyChanged("Flag");
             }
         }
         public string Flag
@@ -103,9 +100,9 @@ namespace EdlDRO
             get
             {
                 string retval = "";
-                if (DocID > 0 & ProductID != 0 & _qtyinv > _qtyser & Serialized)
+                if (DocID > 0 & ProductID != 0 & QtyInv > QtyIng)
                 {
-                    if (_qtyser > 0) retval = "yellow"; else retval = "red";
+                    if (QtyIng > 0) retval = "yellow"; else retval = "red";
                 }
                 return retval;
             }
@@ -148,8 +145,8 @@ namespace EdlDRO
                     }
                     break;
                 case "QtyInv":
-                    if (QtyInv < QtySer)
-                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR A LA YA SERIALIZADA";
+                    if (QtyInv < QtyIng)
+                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR A LA YA INGRESADA";
                     break;
             }
             return ErrorMsg;
@@ -180,17 +177,17 @@ namespace EdlDRO
         {
             get
             {
-                IsLocked = (QtyInv > 0 & QtyInv == QtySer) ? true : false;
-                MsgLocked = IsLocked ? "EL PRODUCTO ESTA FINALIZADO, SE SERIALIZARON LAS UNIDADES REGISTRADAS" : "";
+                IsLocked = QtyInv > 0 & QtyInv == QtyIng ? true : false;
+                MsgLocked = IsLocked ? "EL PRODUCTO YA FUE COMPLETADO, SE REGISTRARON LAS UNIDADES INGRESADAS" : "";
                 RaisePropertyChanged("MsgNotRowReset");
-                return QtySer > 0 ? true : false;
+                return QtyIng > 0 ? true : false;
             }
         }
         public override string MsgNotRowReset
         {
             get
             {
-                return IsNotRowReset ? "EL PRODUCTO TIENE UNIDADES SERIALIZADAS" : "";
+                return QtyIng + QtyRet > 0 ? "EL PRODUCTO TIENE UNIDADES REGISTRADAS" : "";
             }
         }
         #endregion
@@ -212,8 +209,8 @@ namespace EdlDRO
         private void Detail_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             RaisePropertyChanged("SumQtyInv");
-            RaisePropertyChanged("SumQtySer");
-            RaisePropertyChanged("SumQtyFal");
+            RaisePropertyChanged("SumQtyIng");
+            RaisePropertyChanged("SumQtyRet");
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -224,7 +221,8 @@ namespace EdlDRO
                             ProductName = y.First().ProductName,
                             Detail = y.First().Detail,
                             QtyInv = y.Sum(z => z.QtyInv),
-                            QtySer = y.Sum(z => z.QtySer)
+                            QtyIng = y.Sum(z => z.QtyIng),
+                            QtyRet = y.Sum(z => z.QtyRet)
                         }).ToList());
                 for (int i = 0; i < Pgroup.Count; i++)
                 {
@@ -236,13 +234,13 @@ namespace EdlDRO
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyInv).Sum(); }
         }
-        public int SumQtySer
+        public int SumQtyIng
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
-        public int SumQtyFal
+        public int SumQtyRet
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRet).Sum(); }
         }
         #endregion
 
@@ -250,21 +248,21 @@ namespace EdlDRO
         public Edl256.FullObservableCollection<dgInventoriesDetail> Pgroup = new Edl256.FullObservableCollection<dgInventoriesDetail>();
         private void Pgroup_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            RaisePropertyChanged("SupQtyInv");
-            RaisePropertyChanged("SupQtySer");
-            RaisePropertyChanged("SupQtyFal");
+            RaisePropertyChanged("SumQtyInv");
+            RaisePropertyChanged("SumQtyIng");
+            RaisePropertyChanged("SumQtyRet");
         }
         public int SupQtyInv
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyInv).Sum(); }
         }
-        public int SupQtySer
+        public int SupQtyIng
         {
-            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
-        public int SupQtyFal
+        public int SupQtyRet
         {
-            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyFal).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyRet).Sum(); }
         }
         #endregion
 
@@ -394,8 +392,8 @@ namespace EdlDRO
         public override string ValidLocked()
         {
             string RetVal = "";
-            if (SumQtySer > 0)
-                RetVal += "Existen Unidades Serializadas";
+            if (SumQtyIng + SumQtyRet > 0)
+                RetVal += "Existen Unidades Ingresadas";
             return RetVal;
         }
         #endregion

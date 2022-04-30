@@ -77,8 +77,8 @@ namespace BrlDRO
                     oEntity.Batch = dr["Batch"].ToString().Trim();
                     oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
                     oEntity.QtyInv = Bdl256.fnHelper.ConvertToInt32(dr["QtyInv"]);
-                    oEntity.QtySer = Bdl256.fnHelper.ConvertToInt32(dr["QtySer"]);
-                    oEntity.Retained = Bdl256.fnHelper.ConvertToBool(dr["Retained"]);
+                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
                     oEntity.Controlled = Bdl256.fnHelper.ConvertToBool(dr["Controlled"]);
                     oEntity.ConUser = dr["ConUser"].ToString().Trim();
                     oEntity.ConDate = Bdl256.fnHelper.ConvertToDateTime(dr["ConDate"]);

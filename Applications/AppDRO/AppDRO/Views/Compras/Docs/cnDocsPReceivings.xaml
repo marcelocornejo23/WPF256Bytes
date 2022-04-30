@@ -394,11 +394,8 @@
                                 <DataGridTextColumn Binding="{Binding Item, StringFormat='{}{0:000;;#}'}"
                                     Header="Nº" Width="30"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                                <DataGridTextColumn Binding="{Binding ProductName}"
-                                    Header="PRODUCTO" Width="200" 
-                                    CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                                <DataGridTextColumn Binding="{Binding Detail}"
-                                    Header="PRESENTACION" Width="250"
+                                <DataGridTextColumn Binding="{Binding ProdDesc}"
+                                    Header="PRODUCTO" Width="300" 
                                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                                 <cc:dgTemplateColumn Header="CAN.REM" Width="50">
                                     <DataGridTemplateColumn.CellTemplate>
@@ -414,6 +411,13 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="CAN.RET" Width="50">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding QtyRet, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>                                
                                 <cc:dgTemplateColumn Header="CAN.DEV" Width="50">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
@@ -421,10 +425,24 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
-                                <cc:dgTemplateColumn Header="CAN.SER" Width="50">
+                                <cc:dgTemplateColumn Header="SNT.PEN" Width="50">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding QtySer, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                            <TextBlock Text="{Binding SntPen, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="SNT.REC" Width="50">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding SntErr, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="CAN.DIS" Width="50">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding QtyDis, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
@@ -437,18 +455,30 @@
                             Grid.Row="1" Margin="0,0,0,0" 
                             cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupQtyRem" 
-                                valWidth="50" cntMargin="483,0,0,0" valBinding="True"
+                                valWidth="50" cntMargin="333,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                         <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupQtyIng" 
+                                valWidth="50" cntMargin="383,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyRet" 
+                                valWidth="50" cntMargin="433,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupQtyDev" 
+                                valWidth="50" cntMargin="483,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SupSntPen" 
                                 valWidth="50" cntMargin="533,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyDev" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SupSntErr" 
                                 valWidth="50" cntMargin="583,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtySer" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQtyDis" 
                                 valWidth="50" cntMargin="633,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>
@@ -522,6 +552,13 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="CAN.RET" Width="45" IsReadOnly="True">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding QtyRet, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>
                                 <cc:dgTemplateColumn Header="CAN.DEV" Width="45" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
@@ -529,18 +566,29 @@
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
-                                <cc:dgTemplateColumn Header="CAN.SER" Width="45" IsReadOnly="True">
+                                <cc:dgTemplateColumn Header="SNT.PEN" Width="45" IsReadOnly="True">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <TextBlock Text="{Binding QtySer, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                            <TextBlock Text="{Binding SntPen, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
                                         </DataTemplate>
                                     </DataGridTemplateColumn.CellTemplate>
                                 </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="SNT.REC" Width="45" IsReadOnly="True">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding SntErr, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>
+                                <cc:dgTemplateColumn Header="CAN.DIS" Width="45" IsReadOnly="True">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding QtyDis, StringFormat={}{0:0;;#}}" Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </cc:dgTemplateColumn>                                    
                                 <DataGridCheckBoxColumn Binding="{Binding Controlled, UpdateSourceTrigger=PropertyChanged}"
                                     Header="CON" Width="25" IsReadOnly="True"
-                                    CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                                <DataGridCheckBoxColumn Binding="{Binding Retained, UpdateSourceTrigger=PropertyChanged}"
-                                    Header="RET" Width="25" IsReadOnly="True"
                                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                                 <DataGridTextColumn Binding="{Binding Flag}" 
                                     Header=" " IsReadOnly="True"
@@ -561,18 +609,30 @@
                                 Grid.Row="1" Margin="0,0,0,0" 
                                 cntViewDef="stkViewL" cntViewNew="stkViewN"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRem" 
-                                valWidth="45" cntMargin="460,0,0,0" valBinding="True"
+                                valWidth="45" cntMargin="325,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
                             <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyIng" 
+                                valWidth="45" cntMargin="370,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyRet" 
+                                valWidth="45" cntMargin="415,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="x_SumQtyDev" 
+                                valWidth="45" cntMargin="460,0,0,0" valBinding="True"
+                                txtStringFormatDisabled="0;;#"               
+                                Style="{DynamicResource LbvDGTotLeftStyle}"/>
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumSntPen" 
                                 valWidth="45" cntMargin="505,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDev" 
+                        <cc:ccLblTextBlock Grid.Row="1" x:Name="SumSntErr" 
                                 valWidth="45" cntMargin="550,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotLeftStyle}"/>
-                            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtySer" 
+                            <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQtyDis" 
                                 valWidth="45" cntMargin="595,0,0,0" valBinding="True"
                                 txtStringFormatDisabled="0;;#"               
                                 Style="{DynamicResource LbvDGTotRightStyle}"/>

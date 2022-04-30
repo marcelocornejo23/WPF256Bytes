@@ -50,13 +50,11 @@ GO
 
 Create Or Alter View [pur].[vReceivingsDetail]
 As
-	Select a.DocID,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
+	Select a.DocID,a.ProductID,a.BatchID,
+		a.Labelled,a.Serialized,a.SNTInf,
 		a.Controlled,a.ConUser,a.ConDate,
-		a.QtyRem,a.QtyIng,
-		QtyFal=a.QtyRem-a.QtyIng,a.QtyDev,
-		QtySnt=case when a.SntInf=0 then 0 else a.QtyIng-a.QtyDev-a.QtyRet-a.SntErr-a.SntApp end,
-		QtyRet=a.QtyRet+a.SntErr,
-		QtyApt=a.QtyIng-a.QtyDev-a.QtyRet-a.SntErr-
-			case when a.SntInf=0 then 0 else a.QtyIng-a.QtyDev-a.QtyRet-a.SntErr-a.SntApp end
+		a.QtyRem,a.QtyIng,a.QtyRet,a.QtyDev,
+		a.SntApp,a.SntErr,
+		SntPen=case when a.SntInf=0 then 0 else a.QtyIng-a.QtyDev-a.SntErr-a.SntApp end
 		From [snt].[vReceivingsDetail] a
 GO

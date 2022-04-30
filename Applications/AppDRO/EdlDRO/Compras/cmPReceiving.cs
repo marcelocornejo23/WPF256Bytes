@@ -181,19 +181,16 @@ namespace EdlDRO.Compras
     {
         private int _qtyrem;
         private int _qtying;
+        private int _qtyret;
         private int _qtydev;
-        private int _qtyser;
-        private bool _retained;
+        private int _sntpen;
+        private int _sntapp;
+        private int _snterr;
         private bool _controlled;
         private string _conuser;
         private DateTime _condate;
 
         #region Properties
-        public bool Retained
-        {
-            get { return _retained; }
-            set { _retained = value; RaisePropertyChanged("Retained"); }
-        }
         public bool Controlled
         {
             get { return _controlled; }
@@ -226,6 +223,17 @@ namespace EdlDRO.Compras
             {
                 _qtying = value;
                 RaisePropertyChanged("QtyIng");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int QtyRet
+        {
+            get { return _qtyret; }
+            set
+            {
+                _qtyret = value;
+                RaisePropertyChanged("QtyRet");
                 RaisePropertyChanged("Flag");
             }
         }
@@ -236,32 +244,55 @@ namespace EdlDRO.Compras
             {
                 _qtydev = value;
                 RaisePropertyChanged("QtyDev");
+                RaisePropertyChanged("QtyDis");
                 RaisePropertyChanged("Flag");
             }
         }
-        public int QtySer
+        public int SntPen
         {
-            get { return _qtyser; }
+            get { return _sntpen; }
             set
             {
-                _qtyser = value;
-                RaisePropertyChanged("QtySer");
+                _sntpen = value;
+                RaisePropertyChanged("SntPen");
+                RaisePropertyChanged("QtyDis");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int SntApp
+        {
+            get { return _sntapp; }
+            set
+            {
+                _sntapp = value;
+                RaisePropertyChanged("SntApp");
+                RaisePropertyChanged("Flag");
+            }
+        }
+        public int SntErr
+        {
+            get { return _snterr; }
+            set
+            {
+                _snterr = value;
+                RaisePropertyChanged("SntErr");
+                RaisePropertyChanged("QtyDis");
                 RaisePropertyChanged("Flag");
             }
         }
 
+        public int QtyDis
+        {
+            get { return QtyIng - QtyDev - SntPen - SntErr; }
+        }
         public string Flag
         {
             get
             {
                 string retval = "";
-                if (DocID > 0 & ProductID != 0)
+                if (DocID > 0 & ProductID != 0 & QtyRem > QtyIng)
                 {
-                    retval = _qtyrem != _qtying ? "E" :
-                        _qtydev > 0 ? "Q" :
-                        _qtying > _qtyser & Serialized ? "V" :
-                        _retained ? "D" :
-                        _controlled ? " " : "P";
+                    if (QtyIng > 0) retval = "yellow"; else retval = "red";
                 }
                 return retval;
             }
@@ -303,6 +334,10 @@ namespace EdlDRO.Compras
                         }
                     }
                     break;
+                case "QtyRem":
+                    if (QtyRem < QtyIng)
+                        ErrorMsg = "LA CANTIDAD NO PUEDE SER MENOR A LA YA INGRESADA";
+                    break;
             }
             return ErrorMsg;
         }
@@ -322,11 +357,6 @@ namespace EdlDRO.Compras
             //            "LAS UNIDADES INGRESADAS NO PUEDEN SER MENORES A LAS YA SERIALIZADAS");
             //    }
             //}
-            if (QtyIng + QtyDev < QtySer)
-            {
-                error.Append((error.Length != 0 ? Environment.NewLine : "") +
-                    "LAS UNIDADES INGRESADAS NO PUEDEN SER MENORES A LAS YA SERIALIZADAS");
-            }
             return error;
         }
         #endregion
@@ -347,17 +377,17 @@ namespace EdlDRO.Compras
         {
             get
             {
-                IsLocked = QtyRem > 0 & QtyRem == QtyIng + QtyDev ? true : false;
+                IsLocked = QtyRem > 0 & QtyRem == QtyIng ? true : false;
                 MsgLocked = IsLocked ? "EL PRODUCTO YA FUE COMPLETADO, SE REGISTRARON LAS UNIDADES INGRESADAS" : "";
                 RaisePropertyChanged("MsgNotRowReset");
-                return QtyIng + QtyDev > 0 ? true : false;
+                return QtyIng > 0 ? true : false;
             }
         }
         public override string MsgNotRowReset
         {
             get
             {
-                return QtyIng + QtyDev > 0 ? "EL PRODUCTO TIENE UNIDADES REGISTRADAS" : "";
+                return QtyIng + QtyRet > 0 ? "EL PRODUCTO TIENE UNIDADES REGISTRADAS" : "";
             }
         }
         #endregion
@@ -506,8 +536,12 @@ namespace EdlDRO.Compras
         {
             RaisePropertyChanged("SumQtyRem");
             RaisePropertyChanged("SumQtyIng");
+            RaisePropertyChanged("SumQtyRet");
             RaisePropertyChanged("SumQtyDev");
-            RaisePropertyChanged("SumQtySer");
+            RaisePropertyChanged("SumSntApp");
+            RaisePropertyChanged("SumSntPen");
+            RaisePropertyChanged("SumSntErr");
+            RaisePropertyChanged("SumQtyDis");
             if (DocID != 0)
             {
                 Pgroup.Clear();
@@ -519,8 +553,11 @@ namespace EdlDRO.Compras
                             Detail = y.First().Detail,
                             QtyRem = y.Sum(z => z.QtyRem),
                             QtyIng = y.Sum(z => z.QtyIng),
+                            QtyRet = y.Sum(z => z.QtyRet),
                             QtyDev = y.Sum(z => z.QtyDev),
-                            QtySer = y.Sum(z => z.QtySer)
+                            SntApp = y.Sum(z => z.SntApp),
+                            SntPen = y.Sum(z => z.SntPen),
+                            SntErr = y.Sum(z => z.SntErr)
                         }).ToList());
                 for (int i = 0; i < Pgroup.Count; i++)
                 {
@@ -536,13 +573,29 @@ namespace EdlDRO.Compras
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
+        public int SumQtyRet
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyRet).Sum(); }
+        }
         public int SumQtyDev
         {
             get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
-        public int SumQtySer
+        public int SumSntApp
         {
-            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.SntApp).Sum(); }
+        }
+        public int SumSntPen
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.SntPen).Sum(); }
+        }
+        public int SumSntErr
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.SntErr).Sum(); }
+        }
+        public int SumQtyDis
+        {
+            get { return Detail.Where(x => x.ProductID != 0).Select(x => x.QtyDis).Sum(); }
         }
         #endregion
 
@@ -552,8 +605,12 @@ namespace EdlDRO.Compras
         {
             RaisePropertyChanged("SupQtyRem");
             RaisePropertyChanged("SupQtyIng");
+            RaisePropertyChanged("SupQtyRet");
             RaisePropertyChanged("SupQtyDev");
-            RaisePropertyChanged("SupQtySer");
+            RaisePropertyChanged("SupSntApp");
+            RaisePropertyChanged("SupSntPen");
+            RaisePropertyChanged("SupSntErr");
+            RaisePropertyChanged("SupQtyDis");
         }
         public int SupQtyRem
         {
@@ -563,13 +620,29 @@ namespace EdlDRO.Compras
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyIng).Sum(); }
         }
+        public int SupQtyRet
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyRet).Sum(); }
+        }
         public int SupQtyDev
         {
             get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyDev).Sum(); }
         }
-        public int SupQtySer
+        public int SupSntApp
         {
-            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtySer).Sum(); }
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.SntApp).Sum(); }
+        }
+        public int SupSntPen
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.SntPen).Sum(); }
+        }
+        public int SupSntErr
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.SntErr).Sum(); }
+        }
+        public int SupQtyDis
+        {
+            get { return Pgroup.Where(x => x.ProductID != 0).Select(x => x.QtyDis).Sum(); }
         }
         #endregion
 
@@ -599,7 +672,7 @@ namespace EdlDRO.Compras
                         retval = "l";
                     else
                     {
-                        if (totact<totser)
+                        if (totact < totser)
                             retval = "y";
                     }
                 }
@@ -672,9 +745,11 @@ namespace EdlDRO.Compras
             Detail.ToList().ForEach(x =>
             {
                 x.QtyIng = 0;
+                x.QtyRet = 0;
                 x.QtyDev = 0;
-                x.QtySer = 0;
-                x.Retained = false;
+                x.SntApp = 0;
+                x.SntPen = 0;
+                x.SntErr = 0;
                 x.Controlled = false;
                 x.ConUser = "";
                 x.ConDate = new DateTime(2001, 01, 01);
@@ -753,7 +828,7 @@ namespace EdlDRO.Compras
         public override string ValidLocked()
         {
             string RetVal = "";
-            if (SumQtyIng + SumQtyDev > 0)
+            if (SumQtyIng + SumQtyRet > 0)
                 RetVal += "Existen Unidades Ingresadas";
             return RetVal;
         }

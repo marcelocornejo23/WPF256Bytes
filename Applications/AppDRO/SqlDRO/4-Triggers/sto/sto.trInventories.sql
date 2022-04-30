@@ -115,7 +115,7 @@ Begin
 					Set Quantity=z.QtyInv
 					From [sto].[Transactions] y,
 					(Select	Doc='IN',DocID,ProductID,BatchID,QtyInv
-						From Inserted Where QtyInv>QtySer) z
+						From Inserted Where QtyInv>QtyIng) z
 					Where y.Doc=z.Doc and y.DocID=z.DocID
 						and y.ProductID=z.ProductID
 						and y.BatchID=z.BatchID

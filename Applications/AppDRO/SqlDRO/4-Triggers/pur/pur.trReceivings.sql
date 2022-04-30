@@ -175,7 +175,7 @@ Begin
 			From [pur].[Receivings] y,
 			(Select a.DocID,StdID=case 
 					when sum(a.QtyRem)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyRem end) then ' '
-					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.QtySnt else a.QtyIng end) then ' ' 
+					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.SntApp else a.QtyIng end) then ' ' 
 					else 'X' end
 				From [snt].[vReceivingsDetail] a
 				Where a.DocID In (Select DocID From Inserted)
@@ -217,7 +217,7 @@ Begin
 			From [pur].[Receivings] y,
 			(Select a.DocID,StdID=case 
 					when sum(a.QtyRem)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyRem end) then ' '
-					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.QtySnt else a.QtyIng end) then ' ' 
+					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.SntApp else a.QtyIng end) then ' ' 
 					else 'X' end
 				From [snt].[vReceivingsDetail] a
 				Where a.DocID In (Select DocID From Deleted)
@@ -255,7 +255,7 @@ Begin
 			From [pur].[Receivings] y,
 			(Select a.DocID,StdID=case 
 					when sum(a.QtyRem)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyRem end) then ' '
-					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.QtySnt else a.QtyIng end) then ' ' 
+					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.SntApp else a.QtyIng end) then ' ' 
 					else 'X' end
 				From [snt].[vReceivingsDetail] a
 				Where a.DocID In (Select DocID From Inserted)

@@ -341,8 +341,8 @@ Begin
 			a.BatchID,d.Batch,d.ExpDate,
 			C.CTempID,CTempName=isnull(e.Name,''),
 			c.Labelled,c.Serialized,c.SNTInf,c.HTypeID,c.CTypeID,
-			a.QtyRem,a.QtyIng,a.QtyRet,a.QtyDev,a.QtySnt,a.QtyApt,
-			a.Controlled
+			a.QtyRem,a.QtyIng,a.QtyRet,a.QtyDev,
+			a.SntApp,a.SntPen,a.SntErr,a.Controlled
 		From [pur].[vReceivingsDetail] a
 		Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
 		Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
@@ -351,7 +351,7 @@ Begin
 		Left Outer Join [pur].[InvTypes] y On b.InvTypeID=y.InvTypeID
 		Left Outer Join [sto].[Stocks] z On b.StockID=z.StockID
 		Where a.Controlled=0 and b.StdID<>'A'
-			and (a.InvTypeID=@InvTypeID or @InvTypeID=0)
+			and (b.InvTypeID=@InvTypeID or @InvTypeID=0)
 			and (@Cold=0 or case when c.CTempID>1 then 1 else 0 end=1)
 		Set @Flag=@@Rowcount
 	End Try

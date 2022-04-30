@@ -110,9 +110,11 @@ namespace BrlDRO.Compras
                     oEntity.ExpDate = dr["ExpDate"].ToString().Trim();
                     oEntity.QtyRem = Bdl256.fnHelper.ConvertToInt32(dr["QtyRem"]);
                     oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
                     oEntity.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
-                    oEntity.QtySer = Bdl256.fnHelper.ConvertToInt32(dr["QtySer"]);
-                    oEntity.Retained = Bdl256.fnHelper.ConvertToBool(dr["Retained"]);
+                    oEntity.SntApp = Bdl256.fnHelper.ConvertToInt32(dr["SntApp"]);
+                    oEntity.SntPen = Bdl256.fnHelper.ConvertToInt32(dr["SntPen"]);
+                    oEntity.SntErr = Bdl256.fnHelper.ConvertToInt32(dr["SntErr"]);
                     oEntity.Controlled = Bdl256.fnHelper.ConvertToBool(dr["Controlled"]);
                     oEntity.ConUser = dr["ConUser"].ToString().Trim();
                     oEntity.ConDate = Bdl256.fnHelper.ConvertToDateTime(dr["ConDate"]);

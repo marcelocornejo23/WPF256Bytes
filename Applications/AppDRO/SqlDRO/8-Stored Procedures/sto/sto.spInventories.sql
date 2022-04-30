@@ -34,7 +34,7 @@ Begin
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
 			a.QtyInv,a.QtyIng,a.QtyRet,
-			a.Controlled,a.ConUser,a.ConDate,a.Retained,
+			a.Controlled,a.ConUser,a.ConDate,
 			a.SNTInf,a.Serialized,a.Labelled
 			From [sto].[InventoriesDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID

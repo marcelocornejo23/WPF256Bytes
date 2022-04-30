@@ -7,19 +7,19 @@ Begin
 		Insert Into [sto].[Transactions]
 			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
 			Select i.CreDate,i.StockID,@WStoConID,i.ProductID,i.BatchID,SerialID=0,
-				i.DocTyp,i.DocID,i.Doc,i.IngID,(i.QtyIng+i.QtyRet)*-1
+				i.DocTyp,i.DocID,i.Ing,i.IngID,(i.QtyIng+i.QtyRet)*-1
 				From Inserted i
 				Where i.Serialized=0
 		Insert Into [sto].[Transactions]
 			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
 			Select DateAdd(s,1,i.CreDate),i.StockID,i.WarehID,i.ProductID,
-				i.BatchID,SerialID=0,z.DocTyp,z.DocID,i.Doc,i.IngID,i.QtyIng
+				i.BatchID,SerialID=0,i.DocTyp,i.DocID,i.Ing,i.IngID,i.QtyIng
 				From Inserted i
 				Where i.Serialized=0 and i.QtyIng>0
 		Insert Into [sto].[Transactions]
 			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
 			Select DateAdd(s,2,i.CreDate),i.StockID,i.WarehID,i.ProductID,
-				i.BatchID,SerialID=0,z.DocTyp,z.DocID,i.Doc,i.IngID,i.QtyRet
+				i.BatchID,SerialID=0,i.DocTyp,i.DocID,i.Ing,i.IngID,i.QtyRet
 				From Inserted i
 				Where i.Serialized=0 and i.QtyRet>0
 	End Try
