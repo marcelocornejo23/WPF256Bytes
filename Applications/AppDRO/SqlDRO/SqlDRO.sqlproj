@@ -297,6 +297,7 @@
     <None Include="7-Functions\pro\pro.ufnSetExpDateToVtoDate.sql" />
     <None Include="4-Triggers\sto\sto.trIncomesControl.sql" />
     <None Include="2-Tables\sto\sto.tbIncomesControl.sql" />
+    <None Include="6-Views\snt\snt.vTransacInfDoc.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="0-Data Base\256DRO.Schemas.sql" />

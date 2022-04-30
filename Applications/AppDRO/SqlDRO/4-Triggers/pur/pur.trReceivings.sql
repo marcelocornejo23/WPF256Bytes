@@ -126,6 +126,36 @@ Begin
 End
 GO
 
+Create Or Alter View [snt].[vTransacInfApp]
+As
+	Select ProductID=b.ProductID,BatchID=b.BatchID,b.UnitItem,a.*
+		From [snt].[TransacInf] a
+		Left Outer Join [pro].[ProdSerials] b On a.SerialID=b.SerialID
+		Where a.State='' and a.ErrMsg=''
+GO
+
+Create Or Alter View [snt].[vTransacInfErr]
+As
+	Select ProductID=b.ProductID,BatchID=b.BatchID,b.UnitItem,a.*
+		From [snt].[TransacInf] a
+		Left Outer Join [pro].[ProdSerials] b On a.SerialID=b.SerialID
+		Where a.State='' and a.ErrMsg<>''
+GO
+
+Create Or Alter View [snt].[vReceivingsDetail]
+As
+	Select a.DocID,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
+		a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,
+		SntApp=isnull(sum(b.UnitItem),0),SntErr=isnull(sum(c.UnitItem),0),
+		a.Controlled,a.ConUser,a.ConDate
+		From [pur].[ReceivingsDetail] a
+		Left Outer Join [snt].[vTransacInfApp] b On b.Doc='IC'	
+			and a.DocID=b.DocID and a.ProductID=b.ProductID  and a.BatchID=b.BatchID
+		Left Outer Join [snt].[vTransacInfErr] c On c.Doc='IC'	
+			and a.DocID=c.DocID and a.ProductID=c.ProductID  and a.BatchID=c.BatchID
+		Group By a.DocID,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
+			a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate
+GO
 
 Create Or Alter Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
 Begin
@@ -139,20 +169,19 @@ Begin
 				From Inserted i
 				Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
 				Where a.StdID<>'R'
+
 		Update [pur].[Receivings]
 			Set StdID=z.StdID
 			From [pur].[Receivings] y,
 			(Select a.DocID,StdID=case 
-					when sum(a.QtyRem)>Sum(a.QtyIng) then ' '
-					when sum(a.QtyIng)>sum(case 
-					when b.SntInf=1 then a.QtySnt 
-					when b.Serialized=1 then a.QtySer else a.QtyIng end)
-				then ' ' else 'X' end
-				From [pur].[ReceivingsDetail] a
-				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+					when sum(a.QtyRem)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyRem end) then ' '
+					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.QtySnt else a.QtyIng end) then ' ' 
+					else 'X' end
+				From [snt].[vReceivingsDetail] a
 				Where a.DocID In (Select DocID From Inserted)
 				Group By a.DocID) z
 			Where y.DocID=z.DocID
+				and y.StdID<>'A'
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -187,16 +216,14 @@ Begin
 			Set StdID=z.StdID
 			From [pur].[Receivings] y,
 			(Select a.DocID,StdID=case 
-					when sum(a.QtyRem)>Sum(a.QtyIng) then ' '
-					when sum(a.QtyIng)>sum(case 
-					when b.SntInf=1 then a.QtySnt 
-					when b.Serialized=1 then a.QtySer else a.QtyIng end)
-				then ' ' else 'X' end
-				From [pur].[ReceivingsDetail] a
-				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+					when sum(a.QtyRem)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyRem end) then ' '
+					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.QtySnt else a.QtyIng end) then ' ' 
+					else 'X' end
+				From [snt].[vReceivingsDetail] a
 				Where a.DocID In (Select DocID From Deleted)
 				Group By a.DocID) z
 			Where y.DocID=z.DocID
+				and y.StdID<>'A'
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -223,56 +250,18 @@ Begin
 						and y.BatchID=z.BatchID
 			End
 
-		If UpDate(Controlled)
-			Begin
-				Delete From [sto].[Transactions] 
-					From [sto].[Transactions] y,
-					(Select	DocID,ProductID,BatchID
-						From Inserted 
-						Where Controlled=0
-						Group By DocID,ProductID,BatchID) z
-					Where y.Doc='CI' and y.DocID=z.DocID and 
-						y.ProductID=z.ProductID	and y.BatchID=z.BatchID
-				Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESO
-				Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESO RETENIDO
-				Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
-				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
-					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyRem*-1,i.ConDate,'IC',i.DocID,@WStoConID,i.SNTInf
-						From Inserted i 
-						Left Outer Join Deleted d On i.DocID=d.DocID
-							and i.ProductID=d.ProductID
-							and i.BatchID=d.BatchID
-						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
-						Where i.Controlled=1 and d.Controlled=0 and i.Serialized=0
-				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
-					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyIng,DateAdd(s,1,i.ConDate),'IC',i.DocID,
-						case when i.Retained=1 then @WRetIngID else @WStoManID end,i.SNTInf
-						From Inserted i 
-						Left Outer Join Deleted d On i.DocID=d.DocID
-							and i.ProductID=d.ProductID
-							and i.BatchID=d.BatchID
-						Left Outer Join [pur].[Receivings] a On i.DocID=a.DocID
-						Where i.Controlled=1 and d.Controlled=0 and i.Serialized=0
-			End
-
 		Update [pur].[Receivings]
 			Set StdID=z.StdID
 			From [pur].[Receivings] y,
 			(Select a.DocID,StdID=case 
-					when sum(a.QtyRem)>Sum(a.QtyIng) then ' '
-					when sum(a.QtyIng)>sum(case 
-					when b.SntInf=1 then a.QtySnt 
-					when b.Serialized=1 then a.QtySer else a.QtyIng end)
-				then ' ' else 'X' end
-				From [pur].[ReceivingsDetail] a
-				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
+					when sum(a.QtyRem)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyRem end) then ' '
+					when sum(a.QtyIng)>sum(case when a.SntInf=1 then a.QtySnt else a.QtyIng end) then ' ' 
+					else 'X' end
+				From [snt].[vReceivingsDetail] a
 				Where a.DocID In (Select DocID From Inserted)
 				Group By a.DocID) z
 			Where y.DocID=z.DocID
+				and y.StdID<>'A'
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

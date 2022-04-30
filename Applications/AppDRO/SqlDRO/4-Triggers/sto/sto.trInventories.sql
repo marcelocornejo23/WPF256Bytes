@@ -50,14 +50,14 @@ Begin
 		Update [sto].[Inventories]
 			Set StdID=z.StdID
 			From [sto].[Inventories] y,
-			(Select a.DocID,StdID=case when sum(a.QtyInv)>sum(case 
-					when b.Serialized=1 then a.QtySer else a.QtyInv end)
-				then ' ' else 'X' end
+			(Select a.DocID,StdID=case 
+					when sum(a.QtyInv)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyInv end) then ' '
+					else 'X' end
 				From [sto].[InventoriesDetail] a
-				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 				Where a.DocID In (Select DocID From Inserted)
 				Group By a.DocID) z
 			Where y.DocID=z.DocID
+				and y.StdID<>'A'
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -87,14 +87,14 @@ Begin
 		Update [sto].[Inventories]
 			Set StdID=z.StdID
 			From [sto].[Inventories] y,
-			(Select a.DocID,StdID=case when sum(a.QtyInv)>sum(case 
-				when b.Serialized=1 then a.QtySer else a.QtyInv end)
-				then ' ' else 'X' end
+			(Select a.DocID,StdID=case 
+					when sum(a.QtyInv)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyInv end) then ' '
+					else 'X' end
 				From [sto].[InventoriesDetail] a
-				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 				Where a.DocID In (Select DocID From Deleted)
 				Group By a.DocID) z
 			Where y.DocID=z.DocID
+				and y.StdID<>'A'
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction
@@ -121,47 +121,17 @@ Begin
 						and y.BatchID=z.BatchID
 			End
 
-		If UpDate(Controlled)
-			Begin
-				Delete From [sto].[Transactions] 
-					From [sto].[Transactions] y,
-					(Select	DocID,ProductID,BatchID
-						From Inserted 
-						Where Controlled=0
-						Group By DocID,ProductID,BatchID) z
-					Where y.Doc='CI' and y.DocID=z.DocID and 
-						y.ProductID=z.ProductID	and y.BatchID=z.BatchID
-				Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESO
-				Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESO RETENIDO
-				Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
-				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
-					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyInv*-1,i.ConDate,'IN',i.DocID,@WStoConID,i.SNTInf
-						From Inserted i 
-						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
-						Where i.Controlled=1 and i.Serialized=0
-				Insert Into [sto].[Transactions]
-					(StockID,ProductID,BatchID,Doc,DocID,Quantity,UpdDate,DocTyp,DocTypID,WarehID,SNTInf)
-					Select a.StockID,i.ProductID,i.BatchID,'CI',
-						i.DocID,i.QtyInv,DateAdd(s,1,i.ConDate),'IN',i.DocID,
-						case when i.Retained=1 then @WRetIng else @WStoManID end,i.SNTInf
-						From Inserted i 
-						Left Outer Join [sto].[Inventories] a On i.DocID=a.DocID
-						Where i.Controlled=1 and i.Serialized=0
-			End
-
 		Update [sto].[Inventories]
 			Set StdID=z.StdID
 			From [sto].[Inventories] y,
-			(Select a.DocID,StdID=case when sum(a.QtyInv)>sum(case 
- 					when b.Serialized=1 then a.QtySer else a.QtyInv end)
-				then ' ' else 'X' end
+			(Select a.DocID,StdID=case 
+					when sum(a.QtyInv)>sum(case when a.Controlled=0 then a.QtyIng else a.QtyInv end) then ' '
+					else 'X' end
 				From [sto].[InventoriesDetail] a
-				Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 				Where a.DocID In (Select DocID From Inserted)
 				Group By a.DocID) z
 			Where y.DocID=z.DocID
+				and y.StdID<>'A'
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

@@ -33,7 +33,7 @@ Begin
 		Select a.DocID,a.Item,a.ProductID,a.WarehID,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
 			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
-			a.QtyInv,a.QtySer,
+			a.QtyInv,a.QtyIng,a.QtyRet,
 			a.Controlled,a.ConUser,a.ConDate,a.Retained,
 			a.SNTInf,a.Serialized,a.Labelled
 			From [sto].[InventoriesDetail] a
@@ -79,20 +79,17 @@ Begin
 			Update [sto].[InventoriesDetail]
 				Set Item=z.Item,QtyInv=z.QtyInv,
 					SNTInf=z.SNTInf,Serialized=z.Serialized,
-					Labelled=z.Labelled,
-					Controlled=case when y.QtyInv<>z.QtyInv
-						then 0 else z.Controlled end
+					Labelled=z.Labelled
 				From [sto].[InventoriesDetail] y,
 				(Select DocID=@DocID,Item=x.Item,
 					ProductID=x.ProductID,BatchID=x.BatchID,
 					QtyInv=x.QtyInv,
 					SNTInf=x.SNTInf,Serialized=x.Serialized,
-					Labelled=x.Labelled,Controlled=x.Controlled
+					Labelled=x.Labelled
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (WarehID int,Item int,ProductID int,
 						BatchID int,QtyInv int,
-						SNTInf bit,Serialized bit,Labelled bit,
-						Controlled bit) x) z
+						SNTInf bit,Serialized bit,Labelled bit) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID
 

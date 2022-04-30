@@ -150,3 +150,5 @@ As
 			and a.SerialID=b.SerialID and a.TransNum=b.TransNum
 		Where a.State='A' and b.AnnTransNum is not null
 GO
+
+

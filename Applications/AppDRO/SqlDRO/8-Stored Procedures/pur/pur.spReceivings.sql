@@ -7,13 +7,10 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.DocID,a.Item,a.ProductID,a.WarehID,
+		Select a.*,
 			ProductName=isnull(b.Name,''),Detail=isnull(b.detail,''),
-			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate,
-			a.QtyRem,a.QtyIng,a.QtyDev,a.QtySer,
-			a.Controlled,a.ConUser,a.ConDate,a.Retained,
-			a.SNTInf,a.Serialized,a.Labelled
-			From [pur].[ReceivingsDetail] a
+			a.BatchID,Batch=isnull(c.Batch,''),ExpDate=c.ExpDate
+			From [pur].[vReceivingsDetail] a
 			Left Outer Join [pro].[Products] b On a.ProductID=b.ProductID
 			Left Outer Join [pro].[Batchs] c On a.BatchID=c.BatchID
 			Where a.DocID=@DocID
@@ -53,23 +50,18 @@ Begin
 				Where DocID=@DocID and z.ProductID is null
 			Update [pur].[ReceivingsDetail]
 				Set Item=z.Item,QtyRem=z.QtyRem,
-					QtyIng=z.QtyIng,QtyDev=z.QtyDev,
 					SNTInf=z.SNTInf,Serialized=z.Serialized,
-					Labelled=z.Labelled,
-					Controlled=case when y.QtyRem<>z.QtyRem 
-						then 0 else z.Controlled end
+					Labelled=z.Labelled
 				From [pur].[ReceivingsDetail] y,
 				(Select DocID=@DocID,Item=x.Item,
 					ProductID=x.ProductID,BatchID=x.BatchID,
-					QtyRem=x.QtyRem,QtyIng=x.QtyIng,QtyDev=x.QtyDev,
+					QtyRem=x.QtyRem,
 					SNTInf=x.SNTInf,Serialized=x.Serialized,
-					Labelled=x.Labelled,Controlled=x.Controlled,
-					Retained=x.Retained
+					Labelled=x.Labelled
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (WarehID int,Item int,ProductID int,
-						BatchID int,QtyRem int,QtyIng int,QtyDev int,
-						SNTInf bit,Serialized bit,Labelled bit,
-						Controlled bit,Retained bit) x) z
+						BatchID int,QtyRem int,
+						SNTInf bit,Serialized bit,Labelled bit) x) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID
 
@@ -89,14 +81,13 @@ Begin
 					Where x.BatchID=0 and z.BatchID is null
 
 			Insert Into [pur].[ReceivingsDetail]
-				(DocID,WarehID,Item,ProductID,BatchID,QtyRem,QtyIng,QtyDev,
+				(DocID,WarehID,Item,ProductID,BatchID,QtyRem,
 					SNTInf,Serialized,Labelled)
 				Select @DocID,x.WarehID,x.Item,x.ProductID,z.BatchID,
-					x.QtyRem,x.QtyIng,x.QtyDev,
-					x.SNTInf,x.Serialized,x.Labelled
+					x.QtyRem,x.SNTInf,x.Serialized,x.Labelled
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (WarehID int,Item int,ProductID int,
-						BatchID int,QtyRem int,QtyIng int,QtyDev int,
+						BatchID int,QtyRem int,
 						SNTInf bit,Serialized bit,Labelled bit,
 						Batch varchar(20),ExpDate char(4)) x
 					Left Outer Join [pur].[ReceivingsDetail] y On @DocID=y.DocID
@@ -350,9 +341,9 @@ Begin
 			a.BatchID,d.Batch,d.ExpDate,
 			C.CTempID,CTempName=isnull(e.Name,''),
 			c.Labelled,c.Serialized,c.SNTInf,c.HTypeID,c.CTypeID,
-			a.QtyRem,a.QtyIng,a.QtySer,
-			a.Controlled,a.Retained
-		From [pur].[ReceivingsDetail] a
+			a.QtyRem,a.QtyIng,a.QtyRet,a.QtyDev,a.QtySnt,a.QtyApt,
+			a.Controlled
+		From [pur].[vReceivingsDetail] a
 		Left Outer Join [pur].[Receivings] b On a.DocID=b.DocID
 		Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
 		Left Outer Join [pro].[Batchs] d On a.BatchID=d.BatchID
@@ -374,7 +365,6 @@ End
 Return @Flag
 GO
 
-
 Create Or Alter Procedure [pur].[uspUpdRegsReceivingsControl]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
@@ -391,13 +381,12 @@ Begin
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Update [pur].[ReceivingsDetail]
-				Set Retained=z.Retained,Controlled=z.Controlled,
-					ConDate=case when (z.Retained=1 and y.Retained=0) or z.Controlled=1 then getdate() else y.ConDate end,
-					ConUser=case when (z.Retained=1 and y.Retained=0) or z.Controlled=1 then @UserLog else y.ConUser end
+				Set Controlled=z.Controlled,
+					ConDate=case when z.Controlled=1 then getdate() else y.ConDate end,
+					ConUser=case when z.Controlled=1 then @UserLog else y.ConUser end
 				From [pur].[ReceivingsDetail] y,
 				(Select DocID=x.DocID,ProductID=x.ProductID,
-					BatchID=x.BatchID,Retained=x.Retained,
-					Controlled=x.Controlled
+					BatchID=x.BatchID,Controlled=x.Controlled
 					From OpenXml (@iDoc,@XmlPath,2) 
 					With (DocID int,ProductID int,BatchID int,
 						Retained bit,Controlled bit) x) z
