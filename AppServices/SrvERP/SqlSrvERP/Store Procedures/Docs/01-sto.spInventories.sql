@@ -78,25 +78,16 @@ Begin
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off
 
 			Insert Into [256DRO].[sto].[InventoriesDetail]
-				(DocID,ProductID,BatchID,WarehID,QtyInv,QtySer,SNTInf,Serialized)
+				(DocID,ProductID,BatchID,WarehID,QtyInv,SNTInf,Serialized)
 				Select DocID=b.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,@WarehIDC,a.Quantity,0,1,1
+					a.BatchID,@WarehIDC,a.Quantity,1,1
 					From [ERPBosch].[Products].[StockInvDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockInv] b On a.DocID=b.DocID
 					Left Outer Join [256DRO].[pro].[Products] c On a.ProductID=c.ProductID
 					Left Outer Join [256DRO].[sto].[InventoriesDetail] z On b.DocNo=z.DocID
 						and a.ProductID=z.ProductID and a.BatchID=z.BatchID
 					Where z.DocID is null
-			Update [256DRO].[sto].[InventoriesDetail]
-				Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1
-				From [256DRO].[sto].[InventoriesDetail] y,
-				(Select a.DocID,a.ProductID,a.BatchID,
-					ConUser=b.CreUser,ConDate=dateadd(s,1,b.CreDate)
-					From [256DRO].[sto].[InventoriesDetail] a
-					Left Outer Join [256DRO].[sto].[Inventories] b On a.DocID=b.DocID) z
-				Where y.DocID=z.DocID and y.ProductID=z.ProductID
-					and y.BatchID=z.BatchID 
-					and y.Controlled=0
+
 		Commit Transaction
 	End Try
 	Begin Catch

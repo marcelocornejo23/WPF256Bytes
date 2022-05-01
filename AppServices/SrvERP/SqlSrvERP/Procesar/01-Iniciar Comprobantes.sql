@@ -1,35 +1,39 @@
 ﻿Use [256DRO]
 GO
 
- IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_stoSerOrders_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[stoSerOrders]'))
-	DROP INDEX [IX_stoSerOrders_ID_PERIOD_COLUMNS] ON [his].[stoSerOrders]
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_stoIncomesControl_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[stoIncomesControl]'))
+	DROP INDEX [IX_stoIncomesControl_ID_PERIOD_COLUMNS] ON [his].[stoIncomesControl]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'SerOrders' AND TABLE_SCHEMA = 'sto')
+	WHERE TABLE_NAME = 'IncomesControl' AND TABLE_SCHEMA = 'sto')
 	BEGIN
-		ALTER TABLE [sto].[SerOrders] SET (SYSTEM_VERSIONING = OFF) 
+		ALTER TABLE [sto].[IncomesControl] SET (SYSTEM_VERSIONING = OFF) 
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'stoSerOrders' AND TABLE_SCHEMA = 'his')
-    DROP TABLE  [his].[stoSerOrders]
+	WHERE TABLE_NAME = 'stoIncomesControl' AND TABLE_SCHEMA = 'his')
+    DROP TABLE  [his].[stoIncomesControl]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'SerOrders' AND TABLE_SCHEMA = 'sto')
-    DROP TABLE  [sto].[SerOrders]
+	WHERE TABLE_NAME = 'IncomesControl' AND TABLE_SCHEMA = 'sto')
+    DROP TABLE  [sto].[IncomesControl]
 GO
 
-CREATE TABLE [sto].[SerOrders](
+CREATE TABLE [sto].[IncomesControl](
 	[DocID] [gen].[DocID] IDENTITY(1,1)NOT NULL,
-	[DocTyp] [gen].[DocTyp] NOT NULL default('OS'),
+	[DocTyp] [gen].[DocTyp] NOT NULL default('CI'),
 	[DocDate] [gen].[DocDate] NOT NULL,
 	[StockID] [sto].[StockID] NOT NULL,
-	[WarehID] [sto].[WarehID] NOT NULL default(3),
+	[WarehID] [sto].[WarehID] NOT NULL,
 	[ProductID] [pro].[ProductID] NOT NULL,
 	[BatchID] [pro].[BatchID] NOT NULL,
 	[Ing] [gen].[Doc] NOT NULL,
 	[IngID] [gen].[DocID] NOT NULL,
+	[Serialized] [bit] NOT NULL,
+	[QtyIng] [int] NOT NULL,
+	[QtyRet] [int] NOT NULL,
+	[Incidence] [bit] NOT NULL default(0),
 	[StdID] [gen].[StdID],
 	[StdCauseID] [gen].[StdCauseID],
 	[StdNote] [gen].[Note],
@@ -39,43 +43,68 @@ CREATE TABLE [sto].[SerOrders](
 	[UpdDate] [dbo].[UpdDate],
 	[CreUser] [dbo].[CreUser],
 	[CreDate] [dbo].[CreDate],
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
- CONSTRAINT [PK_sto.SerOrders] PRIMARY KEY CLUSTERED 
+ CONSTRAINT [PK_sto.IncomesControl] PRIMARY KEY CLUSTERED 
 	([DocID] ASC)
-	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
-		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY],
- CONSTRAINT [UQ_sto.SerOrders] UNIQUE NONCLUSTERED 
-	([rowguid] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
 		ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sto].[SerOrders] ADD CONSTRAINT [DF_SerOrders_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
-ALTER TABLE [sto].[SerOrders]
+ALTER TABLE [sto].[IncomesControl]
    ADD   
     [ValidFrom] datetime2 (2) GENERATED ALWAYS AS ROW START HIDDEN
    ,[ValidTo] datetime2 (2) GENERATED ALWAYS AS ROW END HIDDEN
    ,PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo)    
 GO
   
-ALTER TABLE [sto].[SerOrders]
-   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoSerOrders))   
+ALTER TABLE [sto].[IncomesControl]
+   SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = his.stoIncomesControl))   
 GO
 
-CREATE NONCLUSTERED INDEX IX_stoSerOrders_ID_PERIOD_COLUMNS   
-   ON his.stoSerOrders (ValidFrom, ValidTo, DocID);   
+CREATE NONCLUSTERED INDEX IX_stoIncomesControl_ID_PERIOD_COLUMNS   
+   ON his.stoIncomesControl (ValidFrom, ValidTo, DocID);   
 GO
 
-Create Or Alter Trigger [sto].[fdSerOrders] On [sto].[SerOrders] For Delete As
+Create Or Alter Trigger [sto].[fiIncomesControl] On [sto].[IncomesControl] For Insert As
+Begin
+	Set Xact_Abort, NoCount On
+	Begin Try
+		Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESOS
+		Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESOS RETENIDOS
+		Insert Into [sto].[Transactions]
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
+			Select i.CreDate,i.StockID,@WStoConID,i.ProductID,i.BatchID,SerialID=0,
+				i.DocTyp,i.DocID,i.Ing,i.IngID,(i.QtyIng+i.QtyRet)*-1
+				From Inserted i
+				Where i.Serialized=0
+		Insert Into [sto].[Transactions]
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
+			Select DateAdd(s,1,i.CreDate),i.StockID,i.WarehID,i.ProductID,
+				i.BatchID,SerialID=0,i.DocTyp,i.DocID,i.Ing,i.IngID,i.QtyIng
+				From Inserted i
+				Where i.Serialized=0 and i.QtyIng>0
+		Insert Into [sto].[Transactions]
+			(UpdDate,StockID,WarehID,ProductID,BatchID,SerialID,Doc,DocID,DocTyp,DocTypID,Quantity)
+			Select DateAdd(s,2,i.CreDate),i.StockID,i.WarehID,i.ProductID,
+				i.BatchID,SerialID=0,i.DocTyp,i.DocID,i.Ing,i.IngID,i.QtyRet
+				From Inserted i
+				Where i.Serialized=0 and i.QtyRet>0
+	End Try
+	Begin Catch
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=0
+		Exec [dbo].[uspErrorLog] @ErrorID Output
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError	
+	End Catch
+End
+GO
+
+Create Or Alter Trigger [sto].[fdIncomesControl] On [sto].[IncomesControl] For Delete As
 Begin
 	Set Xact_Abort, NoCount On
 	Begin Try
 		Delete From [sto].[Transactions] 
-			Where Doc='OS' and SerialID=0
+			Where Doc='CI' and SerialID=0
 				and DocID In (Select docid From Deleted)
 	End Try
 	Begin Catch
@@ -86,6 +115,7 @@ Begin
 	End Catch
 End
 GO
+
 
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
 	WHERE TABLE_NAME = 'WorkOrdersDev' AND TABLE_SCHEMA = 'pur')
@@ -259,7 +289,7 @@ Delete From pur.Receivings
 Delete From sto.AdjustmentsNeg
 Delete From sto.AdjustmentsPos
 Delete From sto.Losses
-Delete From sto.SerOrders
+Delete From sto.IncomesControl
 Delete From sto.Transfers
 Delete From sto.DesOrders
 Delete From sto.WorkOrdersDes

@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdFromErpPackages]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdFromErpPackages]
-GO
-
-Create Procedure [log].[uspUpdFromErpPackages]
+﻿ALTER Procedure [log].[uspUpdFromErpPackages]
 (
 	@UserLog varchar(20)
 )
@@ -17,7 +12,7 @@ Begin
 			Set Identity_Insert [256DRO].[log].[Packages] On
 			Insert Into [256DRO].[log].[Packages]
 				(PackID,AgentID,AgentName,CarrierID,ServiceTypeID,ShipTypeID,
-					Boxes,EntityName,Address,CityID,PostalCode,
+					Boxes,EntityID,EntityName,Address,CityID,PostalCode,
 					AddressNote,Priority,DeliveryPayment,ColdType,
 					Note,StdID,ReEntry,UpdDate,UpdUser)	
 				Select PackID=a.SPackID,
@@ -29,7 +24,7 @@ Begin
 						when SUBSTRING(a.packid,1,1)='3' then 3
 						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
 						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
-					a.EntityName,Address=ShipAddress,
+					a.EntityID,a.EntityName,Address=ShipAddress,
 					CityID=ShipCityID,PostalCode=isnull(ShipPostalCode,''),AddressNote='',
 					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,
 					ColdType=case when Cold=0 then 1 else 2 end,
@@ -52,9 +47,6 @@ Begin
 						and d.CarrierID is not null 
 						and a.SPackID not in (13544,23886,51731,88158) 
 						and z.PackID is null
-						--88158 son tres remitos dos con un agente logistico y el ultimo
-						--a otro agente, este es el error, la misma etiqueta no puede
-						--tener destinos diferente
 				UNION
 				Select PackID=a.SPackID,
 					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),AgentName=a.LogAgentName,
@@ -65,7 +57,7 @@ Begin
 						when SUBSTRING(a.packid,1,1)='3' then 3
 						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
 						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
-					a.EntityName,Address=a.ShipAddress,
+					a.EntityID,a.EntityName,Address=a.ShipAddress,
 					CityID=a.ShipCityID,PostalCode=isnull(a.ShipPostalCode,''),AddressNote='',
 					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,
 					ColdType=case when Cold=0 then 1 else 2 end,
@@ -98,7 +90,7 @@ Begin
 						when SUBSTRING(a.packid,1,1)='3' then 3
 						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
 						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
-					a.EntityName,Address=ShipAddress,
+					a.EntityID,a.EntityName,Address=ShipAddress,
 					CityID=ShipCityID,PostalCode=isnull(ShipPostalCode,''),AddressNote='',
 					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,
 					ColdType=case when Cold=0 then 1 else 2 end,

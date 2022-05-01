@@ -132,13 +132,9 @@ Begin
 			Set Identity_Insert [256DRO].[pro].[Batchs] Off
 
 			Insert Into [256DRO].[pur].[ReceivingsDetail]
-				(DocID,ProductID,BatchID,WarehID,QtyRem,QtyIng,SNTInf,Serialized)
+				(DocID,ProductID,BatchID,WarehID,QtyRem,SNTInf,Serialized)
 				Select a.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](b.ProductID),
-					b.BatchID,
-					WarehID=case when c.Anmat is not null then 3 
-						when d.InfAnmat=0 then 7 else 3 end,
-					b.QtyRem,QtyIng=case when b.qtying+b.qtydev>b.qtyrem then b.qtyrem 
-						else b.qtying+b.qtydev end,
+					b.BatchID,WarehID=1,b.QtyRem,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						when a.upddate<@TopDate then b.printed
 						else d.InfAnmat end,0),
@@ -156,12 +152,40 @@ Begin
 					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,b.QtyDev,b.Printed,
 						c.Anmat,d.InfAnmat,a.upddate
 
+
+			Insert Into [256DRO].[sto].[IncomesControl]
+				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
+					QtyIng,QtyRet,CreUser,Incidence)
+				Select a.StockID,WarehID=5,a.Note,a.DocDate,b.ProductID,b.BatchID,
+					Ing='IC',IngID=a.DocID,d.QtyIng,QtyRet=0,a.CreUser,Incidence=0
+					From [256DRO].[pur].[Receivings] a
+					Left Outer Join [256DRO].[pur].[ReceivingsDetail] b On a.DocID=b.DocID
+					Left Outer Join [ERPBosch].[Purchasing].[Receivings] c On a.DocID=c.DocNo
+					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] d On c.DocID=d.DocID
+						and b.ProductID=[256SRV].[erp].[ufnGetProductID](d.ProductID)
+						and b.BatchID=d.BatchID
+					Where b.Serialized=0 and b.QtyIng>0
+
 			Update [256DRO].[pur].[ReceivingsDetail]
-				Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1,Retained=z.Retained
+				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
+					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
+					ConUser=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then @UserLog else '' end,
+					ConDate=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
+				From [256DRO].[pur].[ReceivingsDetail] y,
+				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
+					QtyIng=x.QtyIng,QtyRet=x.QtyRet
+					From [256DRO].[sto].[IncomesControl] x
+					Where x.Serialized=0 and x.QtyIng>0) z
+				Where y.DocID=z.DocID and y.ProductID=z.ProductID
+					and y.BatchID=z.BatchID
+
+
+
+			Update [256DRO].[pur].[ReceivingsDetail]
+				Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1
 				From [256DRO].[pur].[ReceivingsDetail] y,
 				(Select Distinct DocID=b.DocNo,
-					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,Retained=a.ConRet,
+					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),a.BatchID,
 					a.ConUser,ConDate=case when w.UpdDate is not null and w.UpdDate<a.ConDate 
 						then dateadd(ss,-4,w.upddate) 
 						else SUBSTRING(CONVERT(varchar,a.ConDate,121),1,17)+'00.000' end

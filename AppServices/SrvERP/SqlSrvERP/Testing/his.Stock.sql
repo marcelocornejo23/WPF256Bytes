@@ -191,19 +191,19 @@ IF EXISTS (select * from INFORMATION_SCHEMA.TABLES
     DROP TABLE [his].[stoProductStock]
 GO
 
-IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_stoSerOrders_ID_PERIOD_COLUMNS' 
-    AND object_id = OBJECT_ID('[his].[stoSerOrders]'))
-	DROP INDEX [IX_stoSerOrders_ID_PERIOD_COLUMNS] ON [his].[stoSerOrders]
+IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_stoIncomesControl_ID_PERIOD_COLUMNS' 
+    AND object_id = OBJECT_ID('[his].[stoIncomesControl]'))
+	DROP INDEX [IX_stoIncomesControl_ID_PERIOD_COLUMNS] ON [his].[stoIncomesControl]
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'SerOrders' AND TABLE_SCHEMA = 'sto')
+	WHERE TABLE_NAME = 'IncomesControl' AND TABLE_SCHEMA = 'sto')
 	BEGIN
-		ALTER TABLE [sto].[SerOrders] SET (SYSTEM_VERSIONING = OFF) 
+		ALTER TABLE [sto].[IncomesControl] SET (SYSTEM_VERSIONING = OFF) 
 	END
 GO
 IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
-	WHERE TABLE_NAME = 'stoSerOrders' AND TABLE_SCHEMA = 'his')
-    DROP TABLE [his].[stoSerOrders]
+	WHERE TABLE_NAME = 'stoIncomesControl' AND TABLE_SCHEMA = 'his')
+    DROP TABLE [his].[stoIncomesControl]
 GO
 
 IF EXISTS (SELECT * FROM sys.indexes  WHERE name='IX_stoTransfers_ID_PERIOD_COLUMNS' 
