@@ -306,7 +306,7 @@ Begin
 				Left Outer Join [sal].[OrdersProcess] c On b.DocID=c.DocID
 				Left Outer Join [pro].[Products] d On c.ProductID=d.ProductID
 				Left Outer Join [sto].[Stocks] f On b.StockID=f.StockID
-				Left Outer Join [sto].[Warehouses] g On g.WarehID=@WarehID
+				Left Outer Join [sto].[Warehouses] g On g.WarehID=@WStoManID
 				Where a.WorkID=@WorkID and d.Serialized=1
 				Group By b.StockID,c.ProductID,
 					d.Name,d.Detail,d.Troquel,d.BarCode,d.Gtin,d.SNTInf,d.Labelled,
@@ -321,7 +321,7 @@ Begin
 							BatchName,VtoDate,Active,TraceCode,LabelCode,
 							SerieLength,UnitItem) as e
 					On z.StockID=e.StockID and z.ProductID=e.ProductID 
-						and z.ExpDate=e.ExpDate	and e.WareHID=@WarehID
+						and z.ExpDate=e.ExpDate	and e.WareHID=@WStoManID
 						and e.rn<=z.QtyOrd
 				Where e.SerialID is not null
 	End Try

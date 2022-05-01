@@ -58,10 +58,6 @@ CREATE TABLE [sto].[DesOrders](
 ) ON [PRIMARY]
 GO
 
-ALTER TABLE [sto].[DesOrders] ADD CONSTRAINT [DF_DesOrders_rowguid]  
-	DEFAULT (newid()) FOR [rowguid]
-GO
-
 CREATE TABLE [sto].[DesOrdersDetail](
 	[DocID] [gen].[DocID] NOT NULL,
 	[PackID] [pro].[PackID] NOT NULL,

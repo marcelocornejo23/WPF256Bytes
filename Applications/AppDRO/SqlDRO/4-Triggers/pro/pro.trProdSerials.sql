@@ -10,8 +10,8 @@ Begin
 				QtyIng=z.QtyIng,QtyRet=z.QtyRet
 			From [sto].[IncomesControl] y,
 			(Select z.DocID,i.CreUser,i.CreDate,
-				QtyIng=sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
-				QtyRet=sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
+				QtyIng=sum(case when i.WarehID=@WRetIngID then 0 else i.UnitItem end),
+				QtyRet=sum(case when i.WarehID=@WRetIngID then i.UnitItem else 0 end)
 				From Inserted i
 				Left Outer Join [sto].[IncomesControl] z On i.Doc=z.Ing and i.IngID=z.IngID
 					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
@@ -22,8 +22,8 @@ Begin
 		Insert Into [sto].[IncomesControl]
 			(StockID,DocDate,ProductID,BatchID,Ing,IngID,Serialized,QtyIng,QtyRet,CreDate,CreUser)
 			Select i.StockID,i.CreDate,i.ProductID,i.BatchID,i.Doc,i.IngID,Serialized=1,
-				QtyIng=sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
-				QtyRet=sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
+				QtyIng=sum(case when i.WarehID=@WRetIngID then 0 else i.UnitItem end),
+				QtyRet=sum(case when i.WarehID=@WRetIngID then i.UnitItem else 0 end),
 				i.CreDate,i.CreUser
 				From Inserted i
 				Left Outer Join [sto].[IncomesControl] z On i.Doc=z.Ing and i.IngID=z.IngID
@@ -175,12 +175,12 @@ Begin
 			Set QtyIng=y.QtyIng-z.QtyIng,QtyRet=y.QtyRet-z.QtyRet,
 				Controlled=0,ConUser=0,ConDate=null
 			From [pur].[ReceivingsDetail] y,
-			(Select a.IngID,,a.ProductID,a.BatchID,
+			(Select a.IngID,a.ProductID,a.BatchID,
 				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
 				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
 				From Deleted a
 				Where a.Doc='IC'
-				Group By a.IngID,b.StockID,a.ProductID,a.BatchID) z
+				Group By a.IngID,a.ProductID,a.BatchID) z
 			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
 				and y.BatchID=z.BatchID		
 		If Update(PackID)
@@ -202,6 +202,7 @@ Begin
 	End Catch
 End
 GO
+
 
 Create Or Alter Trigger [pro].[fuProdSerials] On [pro].[ProdSerials] For Update
 As
@@ -238,9 +239,3 @@ Begin
 	End Catch
 End
 GO
-
-
-
-
-
-

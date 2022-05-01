@@ -18,7 +18,7 @@ Begin
 			From [pur].[Receivings] a
 			Left Outer Join [pur].[ReceivingsDetail] b On a.DocID=b.DocID
 			Left Outer Join [pro].[Batchs] c On b.BatchID=c.BatchID
-			Where a.StdID<>'A' and b.Retained=0 and b.Controlled=0
+			Where a.StdID<>'A' and b.Controlled=0
 				and a.StockID=@StockID and b.ProductID=@ProductID
 				and c.Batch=@Batch and c.ExpDate=@ExpDate
 		Union
@@ -28,7 +28,7 @@ Begin
 			From [sto].[Inventories] a
 			Left Outer Join [sto].[InventoriesDetail] b On a.DocID=b.DocID
 			Left Outer Join [pro].[Batchs] c On b.BatchID=c.BatchID
-			Where a.StdID<>'A' and b.Retained=0 and b.Controlled=0
+			Where a.StdID<>'A' and b.Controlled=0
 				and a.StockID=@StockID and b.ProductID=@ProductID
 				and c.Batch=@Batch and c.ExpDate=@ExpDate
 		Set @Flag=@@Rowcount
@@ -120,7 +120,7 @@ Begin
 					SerieLength,Labelled,SNTInf,UnitItem,
 					LabelCode,TraceCode,Doc,IngID,PackID,CreUser)
 				Select @ProductID,@BatchID,@StockID,Active=1,
-					case when Retained=1 then @WarehRetID else @WarehID end,
+					case when Retained=1 then @WRetIngID else @WarehID end,
 					@SerieLength,@Labelled,@SntInf,@UnitItem,
 					LabelCode,TraceCode,DocTyp,DocID,@PackID,@UserLog
 					From OpenXml (@iDoc,@XmlPathSeries,2) 
@@ -189,7 +189,7 @@ Begin
 			Insert Into [sto].[IncomesControl]
 				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
 					QtyIng,QtyRet,CreUser,Incidence)
-				Select @StockID,@WarehID,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
+				Select @StockID,@WarehID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
 					x.QtyIng,x.QtyRet,@UserLog,
 					Incidence=case when x.QtyRet>0 then 1 else 0 end
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 
@@ -252,7 +252,7 @@ Begin
 			Insert Into [sto].[IncomesControl]
 				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
 					QtyIng,QtyRet,CreUser,Incidence)
-				Select @StockID,@WarehID,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
+				Select @StockID,@WarehID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
 					x.QtyIng,x.QtyRet,@UserLog,
 					Incidence=case when x.QtyRet>0 then 1 else 0 end
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 
@@ -261,9 +261,9 @@ Begin
 					Where x.QtyIng>0 or x.QtyRet>0
 			Update [sto].[InventoriesDetail]
 				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
-					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
-					ConUser=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then @UserLog else '' end,
-					ConDate=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
+					Controlled=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
+					ConUser=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then @UserLog else '' end,
+					ConDate=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
 				From [sto].[InventoriesDetail] y,
 				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
 					QtyIng=x.QtyIng,QtyRet=x.QtyRet
