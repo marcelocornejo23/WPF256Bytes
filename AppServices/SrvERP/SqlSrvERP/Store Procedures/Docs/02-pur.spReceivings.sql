@@ -1,4 +1,4 @@
-﻿Create Or Alter Procedure [pur].[uspUpdFromErpReceivings]
+﻿ALTER Procedure [pur].[uspUpdFromErpReceivings]
 (
 	@UserLog varchar(20)
 )
@@ -152,83 +152,54 @@ Begin
 					Group By a.DocNo,b.ProductID,b.BatchID,b.QtyRem,b.QtyIng,b.QtyDev,b.Printed,
 						c.Anmat,d.InfAnmat,a.upddate
 
+			--Update [256DRO].[pur].[ReceivingsDetail]
+			--	Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1
+			--	From [256DRO].[pur].[ReceivingsDetail] y,
+			--	(Select Distinct DocID=b.DocNo,
+			--		ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),a.BatchID,
+			--		a.ConUser,ConDate=case when w.UpdDate is not null and w.UpdDate<a.ConDate 
+			--			then dateadd(ss,-4,w.upddate) 
+			--			else SUBSTRING(CONVERT(varchar,a.ConDate,121),1,17)+'00.000' end
+			--		From [ERPBosch].[Purchasing].[ReceivingDetails] a
+			--		Left Outer Join [ERPBosch].[Purchasing].[Receivings] b On a.DocID=b.DocID
+			--		Left Outer Join (Select a.Doc,a.DocID,a.ProductID,a.BatchID,a.UpdDate,row_number()
+			--			over (partition by ItemID Order By a.Doc,a.DocID,a.ProductID,a.BatchID,a.UpdDate) as rn
+			--			From [ERPBosch].[Products].[vStockItems] a) as w 
+			--				On w.Doc='IC' and a.DocID=w.DocID and a.ProductID=w.ProductID and a.BatchID=w.BatchID
+			--		Where Control=1) z
+			--	Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
+			--		and y.Controlled=0
 
-			Insert Into [256DRO].[sto].[IncomesControl]
-				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
-					QtyIng,QtyRet,CreUser,Incidence)
-				Select a.StockID,WarehID=5,a.Note,a.DocDate,b.ProductID,b.BatchID,
-					Ing='IC',IngID=a.DocID,d.QtyIng,QtyRet=0,a.CreUser,Incidence=0
-					From [256DRO].[pur].[Receivings] a
-					Left Outer Join [256DRO].[pur].[ReceivingsDetail] b On a.DocID=b.DocID
-					Left Outer Join [ERPBosch].[Purchasing].[Receivings] c On a.DocID=c.DocNo
-					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] d On c.DocID=d.DocID
-						and b.ProductID=[256SRV].[erp].[ufnGetProductID](d.ProductID)
-						and b.BatchID=d.BatchID
-					Where b.Serialized=0 and b.QtyIng>0
+			----cantidad en remito mayor que cero pero ingresados igual cero
+			--Update [256DRO].[pur].[ReceivingsDetail]
+			--	Set Controlled=1,ConUser=z.ConUser,ConDate=z.ConDate
+			--	From [256DRO].[pur].[ReceivingsDetail] y,
+			--	(Select a.DocID,a.ProductID,a.BatchID,
+			--		ConUser=b.CreUser,ConDate=b.CreDate
+			--		From [256DRO].[pur].[ReceivingsDetail] a
+			--		Left Outer Join [256DRO].[pur].[Receivings] b On a.DocID=b.DocID
+			--		Where a.Controlled=0 and a.Serialized=0 
+			--			and a.QtyRem>0 and a.QtyIng=0
+			--			and b.StdID<>'A') z
+			--	Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
+			--		and y.Controlled=0
 
-			Update [256DRO].[pur].[ReceivingsDetail]
-				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
-					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
-					ConUser=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then @UserLog else '' end,
-					ConDate=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
-				From [256DRO].[pur].[ReceivingsDetail] y,
-				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
-					QtyIng=x.QtyIng,QtyRet=x.QtyRet
-					From [256DRO].[sto].[IncomesControl] x
-					Where x.Serialized=0 and x.QtyIng>0) z
-				Where y.DocID=z.DocID and y.ProductID=z.ProductID
-					and y.BatchID=z.BatchID
-
-
-
-			Update [256DRO].[pur].[ReceivingsDetail]
-				Set ConUser=z.ConUser,ConDate=z.ConDate,Controlled=1
-				From [256DRO].[pur].[ReceivingsDetail] y,
-				(Select Distinct DocID=b.DocNo,
-					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),a.BatchID,
-					a.ConUser,ConDate=case when w.UpdDate is not null and w.UpdDate<a.ConDate 
-						then dateadd(ss,-4,w.upddate) 
-						else SUBSTRING(CONVERT(varchar,a.ConDate,121),1,17)+'00.000' end
-					From [ERPBosch].[Purchasing].[ReceivingDetails] a
-					Left Outer Join [ERPBosch].[Purchasing].[Receivings] b On a.DocID=b.DocID
-					Left Outer Join (Select a.Doc,a.DocID,a.ProductID,a.BatchID,a.UpdDate,row_number()
-						over (partition by ItemID Order By a.Doc,a.DocID,a.ProductID,a.BatchID,a.UpdDate) as rn
-						From [ERPBosch].[Products].[vStockItems] a) as w 
-							On w.Doc='IC' and a.DocID=w.DocID and a.ProductID=w.ProductID and a.BatchID=w.BatchID
-					Where Control=1) z
-				Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
-					and y.Controlled=0
-
-			--cantidad en remito mayor que cero pero ingresados igual cero
-			Update [256DRO].[pur].[ReceivingsDetail]
-				Set Controlled=1,ConUser=z.ConUser,ConDate=z.ConDate
-				From [256DRO].[pur].[ReceivingsDetail] y,
-				(Select a.DocID,a.ProductID,a.BatchID,
-					ConUser=b.CreUser,ConDate=b.CreDate
-					From [256DRO].[pur].[ReceivingsDetail] a
-					Left Outer Join [256DRO].[pur].[Receivings] b On a.DocID=b.DocID
-					Where a.Controlled=0 and a.Serialized=0 
-						and a.QtyRem>0 and a.QtyIng=0
-						and b.StdID<>'A') z
-				Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
-					and y.Controlled=0
-
-			--ingresos con devoluciones
-			Update [256DRO].[pur].[ReceivingsDetail]
-				Set Controlled=1,ConUser=z.ConUser,ConDate=z.ConDate
-				From [256DRO].[pur].[ReceivingsDetail] y,
-				(Select a.DocID,a.ProductID,a.BatchID,
-					ConUser=b.CreUser,ConDate=b.CreDate
-					From [256DRO].[pur].[ReceivingsDetail] a
-					Left Outer Join [256DRO].[pur].[Receivings] b On a.DocID=b.DocID
-					Left Outer Join [ERPBosch].[Purchasing].[Receivings] c On a.DocID=c.DocNo
-					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] d On c.DocID=d.DocID
-						and a.ProductID=d.ProductID and a.BatchID=d.BatchID
-					Where a.Controlled=0 and a.Serialized=0 
-						and a.QtyRem>0 and a.QtyIng>0 and d.QtyDev>0
-						and b.StdID<>'A') z
-				Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
-					and y.Controlled=0
+			----ingresos con devoluciones
+			--Update [256DRO].[pur].[ReceivingsDetail]
+			--	Set Controlled=1,ConUser=z.ConUser,ConDate=z.ConDate
+			--	From [256DRO].[pur].[ReceivingsDetail] y,
+			--	(Select a.DocID,a.ProductID,a.BatchID,
+			--		ConUser=b.CreUser,ConDate=b.CreDate
+			--		From [256DRO].[pur].[ReceivingsDetail] a
+			--		Left Outer Join [256DRO].[pur].[Receivings] b On a.DocID=b.DocID
+			--		Left Outer Join [ERPBosch].[Purchasing].[Receivings] c On a.DocID=c.DocNo
+			--		Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] d On c.DocID=d.DocID
+			--			and a.ProductID=d.ProductID and a.BatchID=d.BatchID
+			--		Where a.Controlled=0 and a.Serialized=0 
+			--			and a.QtyRem>0 and a.QtyIng>0 and d.QtyDev>0
+			--			and b.StdID<>'A') z
+			--	Where y.DocID=z.DocID and y.ProductID=z.ProductID and y.BatchID=z.BatchID
+			--		and y.Controlled=0
 
 			Insert Into [256DRO].[pur].[FacTypesEnt]
 				(EntityID,FacTypeID,FacItemID,Active,Description)

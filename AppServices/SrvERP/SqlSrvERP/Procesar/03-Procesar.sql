@@ -24,6 +24,8 @@ Exec [sto].[uspUpdFromErpInventories] 'MC'
 
 Exec [pur].[uspUpdFromErpReceivings] 'MC'
 
+Exec [pur].[uspUpdFromErpIncomesControl] 'MC'
+
 Exec [pro].[uspUpdFromErpProdSerials] 'MC'
 
 Exec [pur].[uspUpdFromErpPurDevOrders] 'MC'

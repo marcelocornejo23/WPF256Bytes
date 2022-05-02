@@ -1,6 +1,7 @@
 ﻿--PRODUCTOS QUE TIENEN EL MISMO TROQUEL QUE PRODUCTOS DE ALFABETA
 --SE DEBEN AGREGAR     
---Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (56889,100112)
+--Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (80010,98085)
+--Insert Into [256SRV].[erp].[Products] (ProductID,ERPProductID) Values (80004,98711)
 Select ProductID=x.productid,ERPProductID=a.ProductID,b.Name,b.Detail,b.Active,b.BarCode,b.Gtin,
 	Troquel=case when b.Troquel=0 then '' else convert(char(7),b.Troquel) end,
 	Certificate=case when b.Certificate=0 then '' else convert(char(7),b.Certificate) end,
