@@ -36,8 +36,8 @@ Begin
 			Left Outer Join [pro].[Products] c On a.ProductID=c.ProductID
 			Left Outer Join [alf].[DosageForms] d On c.DosageID=d.DosageID
 			Where a.StockID=@StockID and a.ProductID=@ProductID
-				and (a.Units<>0 or WStoCon<>0 or WStoEti<>0 
-				or WStoSer<>0 or WStoSnt<>0 or WStoRep<>0
+				and (a.Units<>0 
+				or WStoCon<>0 or WStoSnt<>0 or WStoRep<>0
 				or WStoRev<>0 or WStoAut<>0 or WRetDev<>0
 				or WRetSnv<>0 or WRetDec<>0 or WRetDes<>0
 				or WRetFal<>0 or WRetIng<>0 or WRetRdv<>0

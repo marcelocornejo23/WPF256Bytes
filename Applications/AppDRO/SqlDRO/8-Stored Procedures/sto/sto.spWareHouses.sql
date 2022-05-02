@@ -12,21 +12,19 @@ Begin
 		If @SearchByID=1
 			Select a.WarehID,a.Name,a.OrdNum,QtyDisp=case 
 				when a.WarehID=01 then b.WStoCon
-				when a.WarehID=02 then b.WStoEti
-				when a.WarehID=03 then b.WStoSer
-				when a.WarehID=04 then b.WStoSnt
-				when a.WarehID=05 then b.WStoRep
-				when a.WarehID=06 then b.WStoRev
-				when a.WarehID=07 then b.WStoMan
-				when a.WarehID=08 then b.WStoAut
-				when a.WarehID=09 then b.WRetDev
-				when a.WarehID=10 then b.WRetSnv
-				when a.WarehID=11 then b.WRetDec
-				when a.WarehID=12 then b.WRetDes
-				when a.WarehID=13 then b.WRetFal
-				when a.WarehID=14 then b.WRetIng
-				when a.WarehID=15 then b.WRetRdv
-				when a.WarehID=16 then b.WRetSnt
+				when a.WarehID=02 then b.WStoSnt
+				when a.WarehID=03 then b.WStoRep
+				when a.WarehID=04 then b.WStoRev
+				when a.WarehID=05 then b.WStoMan
+				when a.WarehID=06 then b.WStoAut
+				when a.WarehID=07 then b.WRetDev
+				when a.WarehID=08 then b.WRetSnv
+				when a.WarehID=09 then b.WRetDec
+				when a.WarehID=10 then b.WRetDes
+				when a.WarehID=11 then b.WRetFal
+				when a.WarehID=12 then b.WRetIng
+				when a.WarehID=13 then b.WRetRdv
+				when a.WarehID=14 then b.WRetSnt
 				end
 				From [sto].[Warehouses] a
 				Left Outer Join [sto].[ProductBatchs] b
@@ -36,21 +34,19 @@ Begin
 		Else
 			Select a.WarehID,a.Name,a.OrdNum,QtyDisp=case 
 				when a.WarehID=01 then b.WStoCon
-				when a.WarehID=02 then b.WStoEti
-				when a.WarehID=03 then b.WStoSer
-				when a.WarehID=04 then b.WStoSnt
-				when a.WarehID=05 then b.WStoRep
-				when a.WarehID=06 then b.WStoRev
-				when a.WarehID=07 then b.WStoMan
-				when a.WarehID=08 then b.WStoAut
-				when a.WarehID=09 then b.WRetDev
-				when a.WarehID=10 then b.WRetSnv
-				when a.WarehID=11 then b.WRetDec
-				when a.WarehID=12 then b.WRetDes
-				when a.WarehID=13 then b.WRetFal
-				when a.WarehID=14 then b.WRetIng
-				when a.WarehID=15 then b.WRetRdv
-				when a.WarehID=16 then b.WRetSnt
+				when a.WarehID=02 then b.WStoSnt
+				when a.WarehID=03 then b.WStoRep
+				when a.WarehID=04 then b.WStoRev
+				when a.WarehID=05 then b.WStoMan
+				when a.WarehID=06 then b.WStoAut
+				when a.WarehID=07 then b.WRetDev
+				when a.WarehID=08 then b.WRetSnv
+				when a.WarehID=09 then b.WRetDec
+				when a.WarehID=10 then b.WRetDes
+				when a.WarehID=11 then b.WRetFal
+				when a.WarehID=12 then b.WRetIng
+				when a.WarehID=13 then b.WRetRdv
+				when a.WarehID=14 then b.WRetSnt
 				end-isnull(z.Series,0)
 				From [sto].[Warehouses] a
 				Left Outer Join [sto].[ProductBatchs] b
@@ -64,21 +60,19 @@ Begin
 						and b.StockID=z.StockID and a.WarehID=z.WarehID
 				Where case 
 					when a.WarehID=01 then b.WStoCon
-					when a.WarehID=02 then b.WStoEti
-					when a.WarehID=03 then b.WStoSer
-					when a.WarehID=04 then b.WStoSnt
-					when a.WarehID=05 then b.WStoRep
-					when a.WarehID=06 then b.WStoRev
-					when a.WarehID=07 then b.WStoMan
-					when a.WarehID=08 then b.WStoAut
-					when a.WarehID=09 then b.WRetDev
-					when a.WarehID=10 then b.WRetSnv
-					when a.WarehID=11 then b.WRetDec
-					when a.WarehID=12 then b.WRetDes
-					when a.WarehID=13 then b.WRetFal
-					when a.WarehID=14 then b.WRetIng
-					when a.WarehID=15 then b.WRetRdv
-					when a.WarehID=16 then b.WRetSnt
+					when a.WarehID=02 then b.WStoSnt
+					when a.WarehID=03 then b.WStoRep
+					when a.WarehID=04 then b.WStoRev
+					when a.WarehID=05 then b.WStoMan
+					when a.WarehID=06 then b.WStoAut
+					when a.WarehID=07 then b.WRetDev
+					when a.WarehID=08 then b.WRetSnv
+					when a.WarehID=09 then b.WRetDec
+					when a.WarehID=10 then b.WRetDes
+					when a.WarehID=11 then b.WRetFal
+					when a.WarehID=12 then b.WRetIng
+					when a.WarehID=13 then b.WRetRdv
+					when a.WarehID=14 then b.WRetSnt
 					end-isnull(z.Series,0)>0
 	End Try
 	Begin Catch

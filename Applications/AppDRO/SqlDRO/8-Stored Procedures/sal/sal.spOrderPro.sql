@@ -197,7 +197,7 @@ Begin
 						-- ir distribuyendose en los pedidos que tambien se pueden
 						-- estar procesando entre el momento del control y la
 						-- reserva efectiva de las unidades
-						Set @SisCauseID=37
+						Set @SisCauseID=35
 						Update [sal].[Orders] Set SisCauseID=@SisCauseID Where DocID=@DocID
 					End
 

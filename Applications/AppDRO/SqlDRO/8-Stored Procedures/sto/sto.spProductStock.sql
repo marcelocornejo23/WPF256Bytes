@@ -8,7 +8,7 @@ Begin
 	Declare @Flag int
 	Begin Try
 		Select a.StockID,StockName=b.Name,a.ProductID,a.Units,
-			a.WStoCon,a.WStoEti,a.WStoSer,a.WStoSnt,a.WStoRep,a.WStoRev,a.WStoAut,a.WStoMan,
+			a.WStoCon,a.WStoSnt,a.WStoRep,a.WStoRev,a.WStoAut,a.WStoMan,
 			a.WRetDec,a.WRetDes,a.WRetDev,a.WRetFal,a.WRetIng,a.WRetRdv,a.WRetSnt,a.WRetSnv,
 			a.QtySRes,a.QtySSeg,a.QtySAdj,a.QtyPMan,a.QtyPAut,a.QtyDisp,
 			a.QtyPOrd,a.QtySOrd,a.QtySMin,a.QtySFal

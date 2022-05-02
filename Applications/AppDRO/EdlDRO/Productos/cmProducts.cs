@@ -965,8 +965,6 @@ namespace EdlDRO
         private int _unids;
         private int _units;
         private int _wstocon;
-        private int _wstoeti;
-        private int _wstoser;
         private int _wstosnt;
         private int _wstorep;
         private int _wstorev;
@@ -1146,26 +1144,6 @@ namespace EdlDRO
                 RaisePropertyChanged("CantVta");
             }
         }
-        public int WStoEti
-        {
-            get { return _wstoeti; }
-            set
-            {
-                _wstoeti = value; RaisePropertyChanged("WStoEti");
-                RaisePropertyChanged("CantPre");
-                RaisePropertyChanged("CantVta");
-            }
-        }
-        public int WStoSer
-        {
-            get { return _wstoser; }
-            set
-            {
-                _wstoser = value; RaisePropertyChanged("WStoSer");
-                RaisePropertyChanged("CantPre");
-                RaisePropertyChanged("CantVta");
-            }
-        }
         public int WStoSnt
         {
             get { return _wstosnt; }
@@ -1198,11 +1176,11 @@ namespace EdlDRO
         }
         public int CantPre
         {
-            get { return _wstocon + _wstoeti + _wstoser + _wstosnt + _wstorep + _wstorev; }
+            get { return _wstocon + _wstosnt + _wstorep + _wstorev; }
         }
         public int CantVta
         {
-            get { return _qtydisp - _wstocon - _wstoeti - _wstoser - _wstosnt - _wstorep - _wstorev; }
+            get { return _qtydisp - _wstocon - _wstosnt - _wstorep - _wstorev; }
         }
         public int QtyPMan
         {
@@ -1335,12 +1313,6 @@ namespace EdlDRO
                         break;
                     case "WStoCon":
                         item.QtyUni = Stock[Index].WStoCon;
-                        break;
-                    case "WStoEti":
-                        item.QtyUni = Stock[Index].WStoEti;
-                        break;
-                    case "WStoSer":
-                        item.QtyUni = Stock[Index].WStoSer;
                         break;
                     case "WStoSnt":
                         item.QtyUni = Stock[Index].WStoSnt;

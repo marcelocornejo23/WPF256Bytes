@@ -253,8 +253,6 @@ namespace BrlDRO
                     oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
                     oEntity.Units = Bdl256.fnHelper.ConvertToInt32(dr["Units"]);
                     oEntity.WStoCon = Bdl256.fnHelper.ConvertToInt32(dr["WStoCon"]);
-                    oEntity.WStoEti = Bdl256.fnHelper.ConvertToInt32(dr["WStoEti"]);
-                    oEntity.WStoSer = Bdl256.fnHelper.ConvertToInt32(dr["WStoSer"]);
                     oEntity.WStoSnt = Bdl256.fnHelper.ConvertToInt32(dr["WStoSnt"]);
                     oEntity.WStoRep = Bdl256.fnHelper.ConvertToInt32(dr["WStoRep"]);
                     oEntity.WStoRev = Bdl256.fnHelper.ConvertToInt32(dr["WStoRev"]);
