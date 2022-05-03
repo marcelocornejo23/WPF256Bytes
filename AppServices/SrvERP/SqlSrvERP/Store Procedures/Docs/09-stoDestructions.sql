@@ -12,6 +12,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Declare @WRetDesID tinyint=(Select WarehID From [256DRO].[sto].[Warehouses] Where ColName='WRetDes') -- DESTRUCCION
 			Insert Into [256DRO].[sto].[WorkOrdersDes]
 				(SupplierID,AgentID,CarrierID,Priority,ColdType,
 					PackID,ShipID,ShipDate,CreUser,CreDate)
@@ -49,7 +50,7 @@ Begin
 					SerialID,Quantity,SNTInf)
 				Select DocID=b.DocNo,OrdID=b.DocNo,PackID=0,
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,WarehID=12,SerialID=isnull(c.ItemID,0),
+					a.BatchID,@WRetDesID,SerialID=isnull(c.ItemID,0),
 					Quantity=case when c.ItemID Is null then a.Quantity else 1 end,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)

@@ -14,6 +14,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Declare @WStoManID tinyint=(Select WarehID From [256DRO].[sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 			Set Identity_Insert [256DRO].[sto].[DesOrders] On
 			Insert Into [256DRO].[sto].[DesOrders]
 				(DocID,StockID,DocDate,DocCauseID,EventTypeID,Note,CreUser,CreDate)
@@ -28,7 +29,7 @@ Begin
 				(DocID,OrdID,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,QtyRet)
 				Select DocID=b.DocNo,OrdID=0,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,b.StockID,WarehID=7,SerialID=isnull(c.ItemID,0),
+					a.BatchID,b.StockID,@WStoManID,SerialID=isnull(c.ItemID,0),
 					QtyRet=case when c.ItemID Is null then a.Quantity else 1 end
 					From [ERPBosch].[Products].[StockDestDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockDest] b On a.DocID=b.DocID

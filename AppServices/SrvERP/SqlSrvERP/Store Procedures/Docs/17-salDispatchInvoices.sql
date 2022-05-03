@@ -12,6 +12,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Declare @WStoManID tinyint=(Select WarehID From [256DRO].[sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 			Insert Into [256DRO].[sal].[DispatchNotes]
 				(DocDate,InvTypeID,FacTypeID,FacItemID,DocTypeID,DocPto,DocNum,Trans,
 					CustomerID,CustInvID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
@@ -44,7 +45,7 @@ Begin
 				--119 series mas invoices docid 141 y 311
 				Select y.DocID,a.OrdID,DesID=0,PackID=0,
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,SerialID=a.ItemID,WarehID=7,
+					a.BatchID,SerialID=a.ItemID,@WStoManID,
 					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,UnitPCost=0,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)

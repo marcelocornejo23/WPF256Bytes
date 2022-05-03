@@ -9,10 +9,11 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Declare @WStoManID tinyint=(Select WarehID From [256DRO].[sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 			Insert Into [256DRO].[sto].[IncomesControl]
 				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
 					QtyRet,CreUser,Serialized,Incidence,QtyIng)
-				Select a.StockID,WarehID=5,a.Note,a.DocDate,b.ProductID,b.BatchID,
+				Select a.StockID,@WStoManID,a.Note,a.DocDate,b.ProductID,b.BatchID,
 					Ing='IC',IngID=a.DocID,QtyRet=0,a.CreUser,Serialized=0,Incidence=0,
 					QtyIng=case when d.QtyDev>0 and d.QtyRem=d.QtyIng+d.QtyDev
 						then d.QtyIng+d.QtyDev else d.QtyIng end
@@ -29,13 +30,19 @@ Begin
 			Update [256DRO].[pur].[ReceivingsDetail]
 				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
 					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
-					ConUser=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then @UserLog else '' end,
-					ConDate=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
+					ConUser=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then z.ConUser else '' end,
+					ConDate=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then z.ConDate else null end
 				From [256DRO].[pur].[ReceivingsDetail] y,
-				(Select DocID=x.IngID,ProductID=x.ProductID,BatchID=x.BatchID,
-					QtyIng=x.QtyIng,QtyRet=x.QtyRet
-					From [256DRO].[sto].[IncomesControl] x
-						Where x.QtyIng>0 or x.QtyRet>0) z
+				(Select DocID=a.IngID,ProductID=a.ProductID,BatchID=a.BatchID,
+					QtyIng=a.QtyIng,QtyRet=a.QtyRet,
+					ConUser=case when c.ConUser is null then b.UpdUser else c.ConUser end,
+					ConDate=case when c.ConDate is null then b.UpdDate else c.ConDate end
+					From [256DRO].[sto].[IncomesControl] a
+					Left Outer Join [ERPBosch].[Purchasing].[Receivings] b On a.IngID=b.DocNo
+					Left Outer Join [ERPBosch].[Purchasing].[ReceivingDetails] c On b.DocID=c.DocID
+						and a.ProductID=[256SRV].[erp].[ufnGetProductID](c.ProductID)
+						and a.BatchID=c.BatchID
+						Where a.QtyIng>0) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID
 		Commit Transaction

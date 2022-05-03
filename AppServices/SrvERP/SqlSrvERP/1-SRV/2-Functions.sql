@@ -52,21 +52,21 @@ Returns Int
 As
 Begin
 	Declare @RetVal int=case 
-		when @SDepID=01 then 03	-- serializacion			/ serializacion
-		when @SDepID=02 then 05	-- reposicion				/ reposicion
-		when @SDepID=03 then 07	-- distribucion				/ distribucion
-		when @SDepID=04 then 08	-- automatico				/ automatico
-		when @SDepID=05 then 11	-- devolucion de compras	/ dev.compras
-		when @SDepID=06 then 09	-- devolucion de ventas		/ dev.ventas
-		when @SDepID=07 then 14	-- ingresos retenidos		/ ingresos retenidos
-		when @SDepID=09 then 12	-- destruccion				/ destruccion
-		when @SDepID=10 then 13	-- faltantes				/ faltantes	
-		when @SDepID=11 then 06	-- segregados				/ revision
-		when @SDepID=12 then 06	-- revision					/ revision
-		when @SDepID=13 then 07	-- alto valor				/ distribucion
-		when @SDepID=14 then 07	-- psicofarmacos			/ distribucion
-		when @SDepID=15 then 04	-- snt pendintes aprobacion	/ snt ingresos
-		when @SDepID=16 then 16	-- snt rechazos				/ snt rechazados
+		when @SDepID=01 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoCon') -- serializacion			/ serializacion
+		when @SDepID=02 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoRep')-- reposicion				/ reposicion
+		when @SDepID=03 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoMan')-- distribucion				/ distribucion
+		when @SDepID=04 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoAut')-- automatico				/ automatico
+		when @SDepID=05 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WRetDec')-- devolucion de compras	/ dev.compras
+		when @SDepID=06 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WRetDev')-- devolucion de ventas		/ dev.ventas
+		when @SDepID=07 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WRetIng')-- ingresos retenidos		/ ingresos retenidos
+		when @SDepID=09 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WRetDes')-- destruccion				/ destruccion
+		when @SDepID=10 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WRetFal')-- faltantes				/ faltantes	
+		when @SDepID=11 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoRev')-- segregados				/ revision
+		when @SDepID=12 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoRev')-- revision					/ revision
+		when @SDepID=13 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoMan')-- alto valor				/ distribucion
+		when @SDepID=14 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoMan')-- psicofarmacos			/ distribucion
+		when @SDepID=15 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WStoSnt')-- snt pendintes aprobacion	/ snt ingresos
+		when @SDepID=16 then (Select WarehID From [256DRO].[sto].[WareHouses] Where ColName='WRetSnt')-- snt rechazos				/ snt rechazados
 		end 
 	Return @RetVal 
 End

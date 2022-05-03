@@ -13,6 +13,7 @@ Begin
 		Set @Flag=1
 		Begin Transaction
 			--303 FACTURAS
+			Declare @WStoManID tinyint=(Select WarehID From [256DRO].[sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 			Insert Into [256DRO].[gen].[Documents]
 				(YDocDate,EntityID,CbteTipo,Doc)
 				Select Distinct
@@ -92,7 +93,7 @@ Begin
 					Quantity,UnitPrice,Disc1,Disc2,AverageCost,UnitPCost,SNTInf)
 				Select y.DocID,a.OrdID,DisID=a.RemID,DesID=0,PackID=0,
 					ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,SerialID=a.ItemID,WarehID=7,
+					a.BatchID,SerialID=a.ItemID,@WStoManID,
 					a.Quantity,a.UnitPrice,a.Disc1,a.Disc2,AverageCost=0,UnitPCost=0,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						else d.SNTInf end,0)

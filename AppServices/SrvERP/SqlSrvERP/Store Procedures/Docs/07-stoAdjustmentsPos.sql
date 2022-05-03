@@ -14,6 +14,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
+			Declare @WRetFalID tinyint=(Select WarehID From [256DRO].[sto].[Warehouses] Where ColName='WRetFal') -- FALTANTES
 			Set Identity_Insert [256DRO].[sto].[AdjustmentsPos] On
 			Insert Into [256DRO].[sto].[AdjustmentsPos]
 				(DocID,StockID,DocDate,DocCauseID,Note,CreUser,CreDate)
@@ -27,7 +28,7 @@ Begin
 				(DocID,PackID,ProductID,BatchID,StockID,WarehID,
 					SerialID,Quantity)
 				Select DocID=b.DocNo,PackID=0,ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID),
-					a.BatchID,b.StockID,WarehID=13,SerialID=isnull(c.ItemID,0),
+					a.BatchID,b.StockID,@WRetFalID,SerialID=isnull(c.ItemID,0),
 					QtyPos=case when c.ItemID Is null then a.Quantity else 1 end
 					From [ERPBosch].[Products].[StockAdjPosDetails] a
 					Left Outer Join [ERPBosch].[Products].[StockAdjPos] b On a.DocID=b.DocID
