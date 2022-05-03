@@ -68,7 +68,6 @@ CREATE TABLE [pur].[DevolutionsDetail](
 	[Item] [int] NOT NULL default(0),
 	[Quantity] [int] NOT NULL,
 	[SNTInf] [bit] NOT NULL default(0),
-	[rowguid] [uniqueidentifier] ROWGUIDCOL  NOT NULL,
  CONSTRAINT [PK_pur.DevolutionsDetail] PRIMARY KEY CLUSTERED 
 	([DocID] ASC, [OrdID] ASC, [PackID] ASC, [ProductID] ASC, [BatchID] ASC, [WarehID] ASC, [SerialID] ASC)
 	WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 

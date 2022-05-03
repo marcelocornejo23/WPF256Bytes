@@ -5,6 +5,8 @@ Begin
 	Begin Try
 		Declare @WStoConID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoCon') -- CONTROL DE INGRESOS
 		Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESOS RETENIDOS
+		Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
+		Declare @WStoSntID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoSnt') -- SNT PENDIENTE
 		Update [sto].[IncomesControl]
 			Set StdID='',UpdUser=z.CreUser,UpdDate=z.CreDate,
 				QtyIng=z.QtyIng,QtyRet=z.QtyRet
@@ -20,8 +22,9 @@ Begin
 				Group By z.DocID,i.CreUser,i.CreDate) z
 			Where y.DocID=z.DocID
 		Insert Into [sto].[IncomesControl]
-			(StockID,DocDate,ProductID,BatchID,Ing,IngID,Serialized,QtyIng,QtyRet,CreDate,CreUser)
-			Select i.StockID,i.CreDate,i.ProductID,i.BatchID,i.Doc,i.IngID,Serialized=1,
+			(StockID,WarehID,DocDate,ProductID,BatchID,Ing,IngID,Serialized,QtyIng,QtyRet,CreDate,CreUser)
+			Select i.StockID,WarehID=case when y.SntInf=1 then @WStoSntID else @WStoManID end,
+				i.CreDate,i.ProductID,i.BatchID,i.Doc,i.IngID,Serialized=1,
 				QtyIng=sum(case when i.WarehID=@WRetIngID then 0 else i.UnitItem end),
 				QtyRet=sum(case when i.WarehID=@WRetIngID then i.UnitItem else 0 end),
 				i.CreDate,i.CreUser
@@ -29,8 +32,9 @@ Begin
 				Left Outer Join [sto].[IncomesControl] z On i.Doc=z.Ing and i.IngID=z.IngID
 					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
 					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
+				Left Outer Join [pro].[Products] y On z.ProductID=y.ProductID 
 				Where z.DocID Is Null
-				Group By i.StockID,i.ProductID,i.BatchID,i.Doc,i.IngID,i.CreDate,i.CreUser
+				Group By i.StockID,y.SntInf,i.ProductID,i.BatchID,i.Doc,i.IngID,i.CreDate,i.CreUser
 
 		Update [sto].[Transactions]	
 			Set Quantity=y.Quantity-z.Quantity
@@ -67,8 +71,8 @@ Begin
 			Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet
 			From [pur].[ReceivingsDetail] y,
 			(Select a.IngID,a.ProductID,a.BatchID,
-				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
-				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
 				From Inserted a
 				Where a.Doc='IC'
 				Group By a.IngID,a.ProductID,a.BatchID) z
@@ -78,8 +82,8 @@ Begin
 			Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet
 			From [sto].[InventoriesDetail] y,
 			(Select a.IngID,a.ProductID,a.BatchID,
-				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
-				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
 				From Inserted a
 				Where a.Doc='IN'
 				Group By a.IngID,a.ProductID,a.BatchID) z
