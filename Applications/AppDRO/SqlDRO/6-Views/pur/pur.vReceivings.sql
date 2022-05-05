@@ -50,7 +50,7 @@ GO
 
 Create Or Alter View [pur].[vReceivingsDetail]
 As
-	Select a.DocID,a.ProductID,a.BatchID,
+	Select a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,
 		a.Labelled,a.Serialized,a.SNTInf,
 		a.Controlled,a.ConUser,a.ConDate,
 		a.QtyRem,a.QtyIng,a.QtyRet,a.QtyDev,

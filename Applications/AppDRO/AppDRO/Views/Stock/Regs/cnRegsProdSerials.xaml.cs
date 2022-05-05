@@ -23,7 +23,7 @@ namespace AppDRO
     public partial class cnRegsProdSerials : Wpf256.cnRegs
     {
         EdlDRO.cmRegProdSerial objReg;
-        private bool ChkSntInf;
+        private bool ChkSNTInf;
         private int MinUnitPack = 3;
         private int WarehIDSnt = 2;
         private int WarehIDDis = 5;
@@ -33,6 +33,7 @@ namespace AppDRO
             EdlDRO.cmRegProdSerial def = new EdlDRO.cmRegProdSerial();
             Edl256.InpcHelper.ResetProperties(def);
             def.StockID = 1;
+            def.Ing = "IC";
             _oDefContext = def;
             Loaded += OnLoaded;
             InitializeComponent();
@@ -53,9 +54,11 @@ namespace AppDRO
         {
             try
             {
-                ChkSntInf = false;
+                ChkSNTInf = false;
                 ProductName.IsEnabled = true;
                 StockID.IsEnabled = true;
+                Ing.IsEnabled = true;
+                IngID.IsEnabled = true;
                 btnSearch.IsEnabled = true;
                 Retained.IsEnabled = false;
                 Note.IsEnabled = false;
@@ -83,6 +86,19 @@ namespace AppDRO
                 Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                 ucr.btnEnabled(true, true);
             }
+        }
+        #endregion
+
+        #region BtnProduct
+        private void BtnProduct_Click(object sender, RoutedEventArgs e)
+        {
+            BtnProductClick();
+        }
+        private void BtnProductClick()
+        {
+            ProductName.Visibility = ProductName.Visibility == Visibility.Visible ? Visibility.Hidden : Visibility.Visible;
+            ProductID.Visibility = ProductID.Visibility == Visibility.Visible ? Visibility.Hidden : Visibility.Visible;
+            BtnProduct.ToolTip = ProductName.Visibility == Visibility.Visible ? "BUSQUEDA POR PRODUCTO" : "BUSQUEDA POR SERIE";
         }
         #endregion
 
@@ -176,6 +192,10 @@ namespace AppDRO
         #region ProductName_RaisePostSearch
         private void ProductName_RaisePostSearch(object sender, RoutedEventArgs e)
         {
+            GetProduct();
+        }
+        private void GetProduct()
+        {
             if (ProductName.oProduct != null && ProductName.oProduct.ProductID != 0)
             {
                 objReg.ProductID = ProductName.oProduct.ProductID;
@@ -189,7 +209,7 @@ namespace AppDRO
                 objReg.CTypeID = ProductName.oProduct.CTypeID;
                 objReg.STypeID = ProductName.oProduct.STypeID;
                 objReg.Serialized = ProductName.oProduct.Serialized;
-                objReg.SntInf = ProductName.oProduct.SNTInf;
+                objReg.SNTInf = ProductName.oProduct.SNTInf;
                 objReg.Labelled = ProductName.oProduct.Labelled;
                 objReg.UnitItem = ProductName.oProduct.UnitItem;
                 objReg.UnitPack = ProductName.oProduct.UnitPack;
@@ -202,7 +222,7 @@ namespace AppDRO
                 }
                 GenPack.IsEnabled = objReg.Serialized;
                 UnitPack.IsEnabled = objReg.Serialized;
-                objReg.WarehID = objReg.Serialized & objReg.SntInf ? WarehIDSnt : WarehIDDis;
+                objReg.WarehID = objReg.Serialized & objReg.SNTInf ? WarehIDSnt : WarehIDDis;
                 Retained.IsEnabled = true;
                 Note.IsEnabled = true;
             }
@@ -229,6 +249,30 @@ namespace AppDRO
         }
         #endregion
 
+        #region ProductID_ValueChanged
+        private void ProductID_HandlerValueChanged(object sender, RoutedEventArgs e)
+        {
+            if (objReg.ProductID != 0)
+            {
+                BrlDRO.brProductsSer oBrl = new BrlDRO.brProductsSer();
+                try
+                {
+                    ProductName.oProduct = oBrl.GetByLabel(objReg.ProductID.ToString(), Wpf256.bcApplication._UserLog);
+                    GetProduct();
+                    BtnProductClick();
+                }
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
+            }
+        }
+        #endregion
+
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
@@ -251,38 +295,31 @@ namespace AppDRO
                     }
                     else
                     {
-                        if (objReg.WarehID == 0)
+                        if (String.IsNullOrWhiteSpace(objReg.Batch))
                         {
-                            Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL DEPOSITO");
+                            Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL LOTE");
                         }
                         else
                         {
-                            if (String.IsNullOrWhiteSpace(objReg.Batch))
+                            if (objReg.VtoDate == new DateTime(2001, 01, 01))
                             {
-                                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL LOTE");
+                                Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL VENCIMIENTO");
                             }
                             else
                             {
-                                if (objReg.VtoDate == new DateTime(2001, 01, 01))
+                                if (objReg.GenPack & objReg.UnitPack < MinUnitPack)
                                 {
-                                    Wpf256.CustomControls.TaskDialog.Show("DEBE ESPECIFICAR EL VENCIMIENTO");
+                                    Wpf256.CustomControls.TaskDialog.Show("LA CANTIDAD POR PACK DEBE SER MAYOR O IGUAL A " + MinUnitPack.ToString() + " UNIDADES");
                                 }
                                 else
                                 {
-                                    if (objReg.GenPack & objReg.UnitPack < MinUnitPack)
+                                    if (objReg.UnitPack >= MinUnitPack & !objReg.GenPack)
                                     {
-                                        Wpf256.CustomControls.TaskDialog.Show("LA CANTIDAD POR PACK DEBE SER MAYOR O IGUAL A " + MinUnitPack.ToString() + " UNIDADES");
-                                    }
-                                    else
-                                    {
-                                        if (objReg.UnitPack >= MinUnitPack & !objReg.GenPack)
-                                        {
-                                            if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONFIRME QUE NO SE GENERARAN PACKS") == MessageBoxResult.Yes)
-                                                IsValid = true;
-                                        }
-                                        else
+                                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("CONFIRME QUE NO SE GENERARAN PACKS") == MessageBoxResult.Yes)
                                             IsValid = true;
                                     }
+                                    else
+                                        IsValid = true;
                                 }
                             }
                         }
@@ -307,14 +344,34 @@ namespace AppDRO
                     oBrl.GetSerReceivings(objReg, Wpf256.bcApplication._UserLog);
                     if (objReg.Receivings.Count == 0)
                     {
-                        Wpf256.CustomControls.TaskDialog.Show("NO SE HAN ENCONTRADO NINGUN INGRESO PENDIENTE DE SERIALIZAR");
+                        if (objReg.IngID == 0)
+                            Wpf256.CustomControls.TaskDialog.Show("ESTE PRODUCTO NO SE ENCUENTRA PENDIENTE DE CONTROL");
+                        else
+                        if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ESTE PRODUCTO NO SE ENCUENTRA PENDIENTE DE CONTROL" +
+                            Environment.NewLine + Environment.NewLine + "DESEA AGREGARLO AL INGRESO " + 
+                             objReg.Ing + " " + Edl256.Helper.StrZero(objReg.IngID, 8)) == MessageBoxResult.Yes)
+                        {
+                            oBrl.AddProdSerials(objReg, Wpf256.bcApplication._UserLog);
+                            if (objReg.Receivings.Count == 0)
+                            {
+                                Wpf256.CustomControls.TaskDialog.Show("EL INGRESO ASIGANADO NO SE ENCUENTRA REGISTRADO O ESTA ANULADO");
+                            }
+                            else
+                            {
+                                objReg.AddIngreso = true;
+                                objReg.Retained = true;
+                                Retained.IsEnabled = false;
+                            }
+                        }
                     }
-                    else
+                    if (objReg.Receivings.Count != 0)
                     {
                         objReg.BatchID = objReg.Receivings[0].BatchID;
                         btnSearch.IsEnabled = false;
                         ProductName.IsEnabled = false;
                         StockID.IsEnabled = false;
+                        Ing.IsEnabled = false;
+                        IngID.IsEnabled = false;
                         WarehID.IsEnabled = false;
                         Batch.IsEnabled = false;
                         VtoDate.IsEnabled = false;
@@ -359,6 +416,7 @@ namespace AppDRO
             else
             {
                 dtgReceivings.IsReadOnly = false;
+                dtgReceivings.Columns[7].IsReadOnly = objReg.Retained;
                 dtgReceivings.SelectedIndex = 0;
                 DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgReceivings, 0, 7);
                 if (FirstCell != null) FirstCell.Focus();
@@ -399,7 +457,7 @@ namespace AppDRO
                 if (!String.IsNullOrEmpty(obj.LabelCode))
                 {
                     string MsgValid = BrlDRO.brGS1Code.ChkLabelCode(obj.LabelCode, objReg.GS1Separators,
-                        objReg.Gtin, objReg.Gln, objReg.Batch, objReg.GenBatch, objReg.SntInf, ChkSntInf);
+                        objReg.Gtin, objReg.Gln, objReg.Batch, objReg.GenBatch, objReg.SNTInf, ChkSNTInf);
                     if (!String.IsNullOrEmpty(MsgValid))
                     {
                         if (MsgValid.Substring(0, 1) == "*")
@@ -417,7 +475,7 @@ namespace AppDRO
                         {
                             Wpf256.CustomControls.TaskDialog.ShowPassword(this, MsgValid);
                         }
-                        ChkSntInf = true;
+                        ChkSNTInf = true;
                     }
                     if (String.IsNullOrEmpty(MsgValid))
                     {
@@ -591,6 +649,10 @@ namespace AppDRO
                         RetVal = "*HAY DIFERENCIA ENTRE LAS UNIDADES DEL REMITO Y LAS UNIDADES INGRESADAS";
                 }
             }
+            if(string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet>0 & string.IsNullOrEmpty(objReg.Note))
+            {
+                RetVal = "EXISTEN UNIDADES RETENIDAS, DEBE DESCRIBIR LA CAUSA";
+            }
             return RetVal;
         }
         #endregion
@@ -616,6 +678,26 @@ namespace AppDRO
         }
         #endregion
 
+        #region Cancel
+        public override void Cancel()
+        {
+            if (objReg.AddIngreso)
+            {
+                try
+                {
+                    pgbBegin(10);
+                    BrlDRO.brRegProdSerials oBrl = new BrlDRO.brRegProdSerials();
+                    oBrl.DelProdSerials(objReg, Wpf256.bcApplication._UserLog);
+                    pgbUpdate(5);
+                    pgbEnd();
+                }
+                catch (Exception exCmd)
+                {
+                    throw (exCmd);
+                }
+            }
+        }
+        #endregion
         public override void Debug()
         {
         }

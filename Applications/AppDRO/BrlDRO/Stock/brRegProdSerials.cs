@@ -18,7 +18,7 @@ namespace BrlDRO
             {
                 DalDRO.daRegProdSerials oDal = new DalDRO.daRegProdSerials();
                 DataTable dt = oDal.GetReceivings(objReg.StockID, objReg.ProductID,
-                    objReg.Batch, objReg.ExpDate, UserLog);
+                    objReg.Batch, objReg.ExpDate, objReg.Ing, objReg.IngID, UserLog);
                 foreach (DataRow dr in dt.Rows)
                 {
                     EdlDRO.dgSerReceiving oEntity = new EdlDRO.dgSerReceiving();
@@ -67,6 +67,89 @@ namespace BrlDRO
         }
         #endregion
 
+        #region AddProdSerials
+        public int AddProdSerials(EdlDRO.cmRegProdSerial objReg, string UserLog)
+        {
+            int RetVal = 0;
+            DalDRO.daRegProdSerials oDal = new DalDRO.daRegProdSerials();
+            try
+            {
+                EdlDRO.xmRegProdSerial obj = new EdlDRO.xmRegProdSerial();
+                obj.Ing = objReg.Ing;
+                obj.IngID = objReg.IngID;
+                obj.StockID = objReg.StockID;
+                obj.WarehID = objReg.WarehID;
+                obj.ProductID = objReg.ProductID;
+                obj.BatchID = objReg.BatchID;
+                obj.Batch = objReg.Batch;
+                obj.VtoDate = objReg.VtoDate;
+                obj.ExpDate = objReg.ExpDate;
+                obj.Serialized = objReg.Serialized;
+                obj.SNTInf = objReg.SNTInf;
+                obj.Labelled = objReg.Labelled;
+                string XmlPath = "xmRegProdSerial";
+                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                DataTable dt = new DataTable();
+                if(obj.Ing=="IC")
+                    dt = oDal.AddProdReceivings(XmlPath, XmlEntity, UserLog);
+                else
+                    dt = oDal.AddProdInventories(XmlPath, XmlEntity, UserLog);
+                foreach (DataRow dr in dt.Rows)
+                {
+                    EdlDRO.dgSerReceiving oEntity = new EdlDRO.dgSerReceiving();
+                    oEntity.DocTyp = dr["DocTyp"].ToString().Trim();
+                    oEntity.DocID = Bdl256.fnHelper.ConvertToInt32(dr["DocID"]);
+                    oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
+                    oEntity.Doc = dr["Doc"].ToString().Trim();
+                    oEntity.DocLet = dr["DocLet"].ToString().Trim();
+                    oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
+                    oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.QtyRem = Bdl256.fnHelper.ConvertToInt32(dr["QtyRem"]);
+                    oEntity.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
+                    oEntity.ProductID = Bdl256.fnHelper.ConvertToInt32(dr["ProductID"]);
+                    oEntity.BatchID = Bdl256.fnHelper.ConvertToInt32(dr["BatchID"]);
+                    objReg.Receivings.Add(oEntity);
+                }
+                RetVal = objReg.Receivings.Count;
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region DelProdSerials
+        public int DelProdSerials(EdlDRO.cmRegProdSerial objReg, string UserLog)
+        {
+            int RetVal = 0;
+            DalDRO.daRegProdSerials oDal = new DalDRO.daRegProdSerials();
+            try
+            {
+                if (objReg.Receivings[0].DocTyp == "IC")
+                    RetVal = oDal.DelProdReceivings(objReg.Receivings[0].DocID, 
+                        objReg.Receivings[0].ProductID, objReg.Receivings[0].BatchID, UserLog);
+                else
+                    RetVal = oDal.DelProdInventories(objReg.Receivings[0].DocID,
+                        objReg.Receivings[0].ProductID, objReg.Receivings[0].BatchID, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
+            return RetVal;
+        }
+        #endregion
+
         #region UpdProdSerials
         public int UpdProdSerials(EdlDRO.cmRegProdSerial objReg, string UserLog)
         {
@@ -83,7 +166,7 @@ namespace BrlDRO
                 obj.Serie = objReg.Serie;
                 obj.UnitItem = objReg.UnitItem;
                 obj.UnitPack = objReg.UnitPack;
-                obj.SntInf = objReg.SntInf;
+                obj.SNTInf = objReg.SNTInf;
                 obj.Labelled = objReg.Labelled;
                 obj.SetPack = objReg.SetPack;
                 obj.Incidence = objReg.Incidence;

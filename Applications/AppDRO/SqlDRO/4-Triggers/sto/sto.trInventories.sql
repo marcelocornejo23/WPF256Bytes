@@ -84,6 +84,15 @@ Begin
 			Where y.DocTyp='IN' and y.DocTypID=z.DocID and 
 				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
 
+		Delete From [pro].[Batchs]
+			From [pro].[Batchs] y,
+			(Select a.BatchID
+				From Deleted a
+				Left Outer Join [sto].[Transactions] b On a.BatchID=b.BatchID
+				Where b.BatchID is null
+				Group By a.BatchID) z
+			Where y.BatchID=z.BatchID
+
 		Update [sto].[Inventories]
 			Set StdID=z.StdID
 			From [sto].[Inventories] y,

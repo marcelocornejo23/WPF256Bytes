@@ -144,7 +144,7 @@ GO
 
 Create Or Alter View [snt].[vReceivingsDetail]
 As
-	Select a.DocID,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
+	Select a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
 		a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,
 		SntApp=isnull(sum(b.UnitItem),0),SntErr=isnull(sum(c.UnitItem),0),
 		a.Controlled,a.ConUser,a.ConDate
@@ -153,7 +153,7 @@ As
 			and a.DocID=b.DocID and a.ProductID=b.ProductID  and a.BatchID=b.BatchID
 		Left Outer Join [snt].[vTransacInfErr] c On c.Doc='IC'	
 			and a.DocID=c.DocID and a.ProductID=c.ProductID  and a.BatchID=c.BatchID
-		Group By a.DocID,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
+		Group By a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
 			a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate
 GO
 
@@ -211,6 +211,15 @@ Begin
 				Group By DocID,ProductID,BatchID) z
 			Where y.DocTyp='IC' and y.DocTypID=z.DocID and 
 				y.ProductID=z.ProductID	and y.BatchID=z.BatchID
+
+		Delete From [pro].[Batchs]
+			From [pro].[Batchs] y,
+			(Select a.BatchID
+				From Deleted a
+				Left Outer Join [sto].[Transactions] b On a.BatchID=b.BatchID
+				Where b.BatchID is null
+				Group By a.BatchID) z
+			Where y.BatchID=z.BatchID
 
 		Update [pur].[Receivings]
 			Set StdID=z.StdID

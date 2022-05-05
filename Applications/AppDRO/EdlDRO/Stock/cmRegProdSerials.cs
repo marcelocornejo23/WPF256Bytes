@@ -303,6 +303,8 @@ namespace EdlDRO
         private int _unitpack;
         private string _labelgs1;
         private string _serie;
+        private string _ing;
+        private int _ingid;
         #endregion
 
         #region Properties
@@ -397,10 +399,10 @@ namespace EdlDRO
             get { return _serialized; }
             set { _serialized = value; RaisePropertyChanged("Serialized"); }
         }
-        public bool SntInf
+        public bool SNTInf
         {
             get { return _sntinf; }
-            set { _sntinf = value; RaisePropertyChanged("SntInf"); }
+            set { _sntinf = value; RaisePropertyChanged("SNTInf"); }
         }
         public bool Labelled
         {
@@ -443,6 +445,16 @@ namespace EdlDRO
             set { _serie = value; RaisePropertyChanged("Serie");
                 RaisePropertyChanged("SerieLength");
             }
+        }
+        public string Ing
+        {
+            get { return _ing; }
+            set { _ing = value; RaisePropertyChanged("Ing"); }
+        }
+        public int IngID
+        {
+            get { return _ingid; }
+            set { _ingid = value; RaisePropertyChanged("IngID"); }
         }
 
         public int SepUno;
@@ -627,7 +639,7 @@ namespace EdlDRO
                     ElaDate = new DateTime(2001, 01, 01);
                     Labelled = false;
                     Serialized = false;
-                    SntInf = false;
+                    SNTInf = false;
                     GenBatch = false;
                     GenPack = false;
                     UnitPack = 0;
@@ -646,6 +658,8 @@ namespace EdlDRO
             }
         }
         #endregion
+
+        public bool AddIngreso { get; set; }
 
         public int PackCount = 0;
 
@@ -779,6 +793,7 @@ namespace EdlDRO
     public class xmRegProdSerial : rgProdSerial
     {
         public bool Incidence { get; set; }
+        public new string ExpDate { get; set; }
         public List<dgSerReceiving> Receivings = new List<dgSerReceiving>();
         public List<enProdSeries> Products = new List<enProdSeries>();
     }

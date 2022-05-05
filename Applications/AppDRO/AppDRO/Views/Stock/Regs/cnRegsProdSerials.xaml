@@ -29,10 +29,17 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
+            <cc:bcBtnPath x:Name="BtnProduct"
+                Grid.Row="0" Margin="10,-5,0,0" 
+                HorizontalAlignment="Left"
+                ToolTip="BUSQUEDA POR PRODUCTO" 
+                IconName="iconSearch"
+                Click="BtnProduct_Click" IsEnabled="True"
+                Style="{DynamicResource winToolBarStyle}"/>
             <dro:ccTxtSearchSerie Grid.Row="0" x:Name="ProductName" 
-                Key="Producto:" lblWidth="70" 
+                Key="Producto:" lblWidth="60" 
                 valWidth="300" valBinding="True" 
-                cntMargin="10,5,0,0"
+                cntMargin="20,5,0,0"
                 RaisePreSearch="ProductName_RaisePreSearch"
                 RaisePostSearch="ProductName_RaisePostSearch"
                 RaiseKeyDown="ProductName_RaiseKeyDown"
@@ -42,109 +49,114 @@
                 valBinding="true" valWidth="165" 
                 cntMargin="390,5,5,0" 
                 Style="{DynamicResource LbvComboBoxStyle}"/>
+            <dro:ccCboProducts Grid.Row="0" x:Name="ProductID" 
+                valWidth="300" cntMargin="20,5,0,0" cboActiveOnly="True"
+                HandlerValueChanged="ProductID_HandlerValueChanged"
+                Visibility="Hidden" lblWidth="60"
+                Style="{DynamicResource proProductRepStyle}"/>
             <cc:ccLblTextBox Grid.Row="1" x:Name="Detail" 
                 Key="Presentacion:" lblWidth="70"
                 valWidth="300" valBinding="True" 
                 cntMargin="10,0,0,0" IsEnabled="False"
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <dro:ccCboWarehouses Grid.Row="1" x:Name="WarehID" 
-                Key="Deposito:" lblWidth="50"
-                valBinding="true" valWidth="165" 
-                cntMargin="390,0,5,0" IsEnabled="False"
-                Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccLblTextBox Grid.Row="2" x:Name="Gtin" 
+            <dro:ccCboIngs Grid.Row="1" x:Name="Ing" 
+                valBinding="True" valWidth="100"
+                lblWidth="30" Key="Cbte:"
+                cntMargin="410,0,0,0" 
+                Style="{DynamicResource genDocsStyle}"/>
+            <cc:ccLblTextBox Grid.Row="1" x:Name="IngID" 
+                valBinding="True" cntMargin="545,0,0,0" 
+                lblWidth="0" Key="Nº:" 
+                txtStringFormatDisabled="########"
+                Style="{DynamicResource genDocNumStyle}"/>            
+            <cc:ccLblTextBox Grid.Row="3" x:Name="Gtin" 
                 valBinding="true" lblWidth="70"
                 cntMargin="10,0,0,0" IsEnabled="False"
                 Style="{DynamicResource proGtinStyle}"/>
-            <cc:ccLblTextBox Grid.Row="2" x:Name="Batch" 
+            <cc:ccLblTextBox Grid.Row="3" x:Name="Batch" 
                 Key="Lote:" lblWidth="30"
                 valWidth="160" valBinding="True" 
                 txtMaxLength="20" IsEnabled="False"
-                cntMargin="190,0,0,0" 
+                cntMargin="190,0,0,0" txtCharacterCasing="Upper"
                 Style="{DynamicResource LbvTextBoxStyle}"/>            
-            <cc:ccLblCheckBox Grid.Row="2" x:Name="Serialized" 
+            <cc:ccLblCheckBox Grid.Row="3" x:Name="Serialized" 
                 Key="SER:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblDatePicker Grid.Row="2" x:Name="VtoDate" 
+            <cc:ccLblDatePicker Grid.Row="3" x:Name="VtoDate" 
                 Key="Vencimiento:" lblWidth="80"
                 valBinding="True" IsEnabled="False"
                 cntMargin="450,0,5,0" 
                 Style="{DynamicResource wpfDateStyle}"/>
-            <cc:ccLblTextBox Grid.Row="3" x:Name="Troquel" 
+            <cc:ccLblTextBox Grid.Row="4" x:Name="Troquel" 
                 valBinding="true" lblWidth="70"
                 cntMargin="10,0,0,0" IsEnabled="False"                        
                 Style="{DynamicResource proTroquelStyle}"/>            
-            <cc:ccLblTextBox Grid.Row="3" x:Name="BarCode" 
+            <cc:ccLblTextBox Grid.Row="4" x:Name="BarCode" 
                 valBinding="true" IsEnabled="False"
                 cntMargin="185,0,0,0"
                 Style="{DynamicResource proBarCodeStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="3" x:Name="Labelled" 
+            <cc:ccLblCheckBox Grid.Row="4" x:Name="Labelled" 
                 Key="ETI:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblDatePicker Grid.Row="3" x:Name="ElaDate" 
+            <cc:ccLblDatePicker Grid.Row="4" x:Name="ElaDate" 
                 Key="Elaboracion:" lblWidth="80"
                 valBinding="True" IsEnabled="False"
                 cntMargin="450,0,5,0" 
                 Style="{DynamicResource wpfDateStyle}"/>
-
-            <dro:ccCboProdSaleTypes Grid.Row="4" x:Name="HTypeID" 
+            <dro:ccCboProdSaleTypes Grid.Row="5" x:Name="HTypeID" 
                 Key="Comercial:" lblWidth="70"
                 valBinding="true" valWidth="200"
                 cntMargin="10,0,0,0" IsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="4" x:Name="SntInf" 
+            <cc:ccLblCheckBox Grid.Row="5" x:Name="SntInf" 
                 Key="SNT:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>            
-            <dro:ccCboConservationTemps Grid.Row="4" x:Name="CTempID" 
+            <dro:ccCboConservationTemps Grid.Row="5" x:Name="CTempID" 
                 Key="Temp:" lblWidth="50"
                 valBinding="true" valWidth="105" 
                 cntMargin="450,0,5,0" IsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-
-            <dro:ccCboControlTypes Grid.Row="5" x:Name="CTypeID" 
+            <dro:ccCboControlTypes Grid.Row="6" x:Name="CTypeID" 
                 Key="Tipo Control:" lblWidth="70"
                 valBinding="true" valWidth="200"
                 cntMargin="10,0,0,0" IsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="5" x:Name="GenBatch" 
+            <cc:ccLblCheckBox Grid.Row="6" x:Name="GenBatch" 
                 Key="Lote:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>            
-            <dro:ccCboSaleTypes Grid.Row="5" x:Name="STypeID" 
+            <dro:ccCboSaleTypes Grid.Row="6" x:Name="STypeID" 
                 Key="Venta:" lblWidth="50"
                 valBinding="true" valWidth="105" 
                 cntMargin="450,0,5,0" IsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-
-
-
-            <cc:ccCboPrinterTrays Grid.Row="6" x:Name="PrinterLab" 
-                Key="Etiquetas:" cboParameter="ETIQSERIE"
-                lblWidth="70" valBinding="True" cntTabOrder="99"
-                valWidth="300" cntMargin="10,0,0,0"
-                Style="{DynamicResource wpfPrinterTrayStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="6" x:Name="GenPack" 
+            <dro:ccCboWarehouses Grid.Row="7" x:Name="WarehID" 
+                Key="Deposito:" lblWidth="70"
+                valBinding="true" valWidth="200" 
+                cntMargin="10,0,5,0" IsEnabled="False"
+                Style="{DynamicResource LbvComboBoxStyle}"/>            
+            <cc:ccLblCheckBox Grid.Row="7" x:Name="GenPack" 
                 Key="Pack:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
                 Style="{DynamicResource wpfActiveStyle}"/>
-            <cc:ccLblTextBox Grid.Row="6" x:Name="UnitPack" 
+            <cc:ccLblTextBox Grid.Row="7" x:Name="UnitPack" 
                 valBinding="true" IsEnabled="False"
                 cntMargin="470,0,5,0"
                 Style="{DynamicResource proUnitPackStyle}"/>
-            <cc:ccLblTextBox Grid.Row="7" x:Name="LabelGS1" 
+            <cc:ccLblTextBox Grid.Row="8" x:Name="LabelGS1" 
                 Key="Serie:" lblWidth="30"
                 cntMargin="10,5,0,0" IsEnabled="False"
                 valWidth="480" valBinding="True" 
                 Style="{DynamicResource LbvTextBoxStyle}"/>
-            <cc:ccButton Grid.Row="7" x:Name="btnSearch"
+            <cc:ccButton Grid.Row="8" x:Name="btnSearch"
                 Content="BUSCAR" Click="btnSearch_Click"
                 Width="77" Margin="531,0,5,0" 
                 Height="25" HorizontalContentAlignment="Center"          
@@ -279,7 +291,6 @@
             valWidth="600" txtHeight="45" 
             cntMargin="10,0,0,0"           
             Style="{DynamicResource genNoteStyle}"/>
-
         <Grid Grid.Row="3" Margin="0,5,0,0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
@@ -324,12 +335,17 @@
             </cc:ceDataGrid>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SupQuantity" 
                 Key="Total Packs: " lblWidth="60" lblBackground="LightGray"
-                valWidth="60" cntMargin="10,0,0,0" 
+                valWidth="60" cntMargin="10,5,0,0" 
                 txtStringFormatDisabled="0;;#" valBinding="True"              
-                Style="{DynamicResource LbvDGTotRightStyle}"/>            
+                Style="{DynamicResource LbvDGTotRightStyle}"/>
+            <cc:ccCboPrinterTrays Grid.Row="1" x:Name="PrinterLab" 
+                Key="Impresora:" cboParameter="ETIQSERIE"
+                lblWidth="70" valBinding="True" cntTabOrder="99"
+                valWidth="250" cntMargin="120,5,0,0"
+                Style="{DynamicResource wpfPrinterTrayStyle}"/>
             <cc:ccLblTextBlock Grid.Row="1" x:Name="SumQuantity" 
                 Key="Total Series: " lblWidth="60" lblBackground="LightGray"
-                valWidth="60" cntMargin="468,0,0,0" 
+                valWidth="60" cntMargin="468,5,0,0" 
                 txtStringFormatDisabled="0;;#" valBinding="True"              
                 Style="{DynamicResource LbvDGTotRightStyle}"/>
         </Grid>
