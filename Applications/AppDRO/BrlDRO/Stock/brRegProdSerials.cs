@@ -90,7 +90,7 @@ namespace BrlDRO
                 string XmlPath = "xmRegProdSerial";
                 string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                 DataTable dt = new DataTable();
-                if(obj.Ing=="IC")
+                if (obj.Ing == "IC")
                     dt = oDal.AddProdReceivings(XmlPath, XmlEntity, UserLog);
                 else
                     dt = oDal.AddProdInventories(XmlPath, XmlEntity, UserLog);
@@ -132,7 +132,7 @@ namespace BrlDRO
             try
             {
                 if (objReg.Receivings[0].DocTyp == "IC")
-                    RetVal = oDal.DelProdReceivings(objReg.Receivings[0].DocID, 
+                    RetVal = oDal.DelProdReceivings(objReg.Receivings[0].DocID,
                         objReg.Receivings[0].ProductID, objReg.Receivings[0].BatchID, UserLog);
                 else
                     RetVal = oDal.DelProdInventories(objReg.Receivings[0].DocID,
@@ -157,6 +157,7 @@ namespace BrlDRO
             DalDRO.daRegProdSerials oDal = new DalDRO.daRegProdSerials();
             try
             {
+                string XmlPath = "xmRegProdSerial";
                 EdlDRO.xmRegProdSerial obj = new EdlDRO.xmRegProdSerial();
                 obj.StockID = objReg.StockID;
                 obj.WarehID = objReg.WarehID;
@@ -171,8 +172,6 @@ namespace BrlDRO
                 obj.SetPack = objReg.SetPack;
                 obj.Incidence = objReg.Incidence;
                 obj.Note = objReg.Note;
-                string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
-                string XmlPath = "xmRegProdSerial";
                 if (objReg.Serialized)
                 {
                     if (objReg.SetPack)
@@ -201,6 +200,7 @@ namespace BrlDRO
                         DocID = y.DocID,
                         Retained = y.Retained
                     }).ToList());
+                    string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                     string XmlPathSeries = XmlPath + "/Products/enProdSeries";
                     DataTable dt = oDal.UpdProdSerials(XmlPath, XmlEntity, XmlPathSeries, UserLog);
                     foreach (DataRow dr in dt.Rows)
@@ -232,14 +232,16 @@ namespace BrlDRO
                 else
                 {
                     string XmlPathReceivings = XmlPath + "/Receivings/dgSerReceiving";
-                    if (objReg.Receivings.Where(x => x.DocTyp == "IC").ToList().Count > 0)
+                    if (objReg.Receivings.Where(x => x.DocTyp == "IC" & !x.IsLocked).ToList().Sum(x => x.QtyApt + x.QtyRet) > 0)
                     {
-                        obj.Receivings.AddRange(objReg.Receivings.Where(x => x.DocTyp == "IC").ToList());
-                        RetVal = oDal.UpdProdInventories(XmlPath, XmlEntity, XmlPathReceivings, UserLog);
+                        obj.Receivings.AddRange(objReg.Receivings.Where(x => x.DocTyp == "IC" & !x.IsLocked & (x.QtyApt + x.QtyRet) > 0).ToList());
+                        string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
+                        RetVal = oDal.UpdProdReceivings(XmlPath, XmlEntity, XmlPathReceivings, UserLog);
                     }
-                    if (objReg.Receivings.Where(x => x.DocTyp == "IN").ToList().Count > 0)
+                    if (objReg.Receivings.Where(x => x.DocTyp == "IN" & !x.IsLocked).ToList().Sum(x => x.QtyApt + x.QtyRet) > 0)
                     {
-                        obj.Receivings.AddRange(objReg.Receivings.Where(x => x.DocTyp == "IN").ToList());
+                        obj.Receivings.AddRange(objReg.Receivings.Where(x => x.DocTyp == "IN" & !x.IsLocked & (x.QtyApt + x.QtyRet) > 0).ToList());
+                        string XmlEntity = Brl256.brHelper.SerializeObjectToXML(obj);
                         RetVal = oDal.UpdProdInventories(XmlPath, XmlEntity, XmlPathReceivings, UserLog);
                     }
                 }

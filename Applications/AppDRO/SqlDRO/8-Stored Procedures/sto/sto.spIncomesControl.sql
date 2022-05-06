@@ -138,8 +138,14 @@ Begin
 			(Select SerialID From [sto].[Transactions]
 				Where Doc='CI' and DocID In 
 				(Select DocID From 
+					OpenXml (@iDoc,@XmlPath,2) 
+					With (DocID int,Serialized bit)
+					Where Serialized=1))
+		Delete From [sto].[IncomesControl]
+			Where DocID In (Select DocID From 
 				OpenXml (@iDoc,@XmlPath,2) 
-				With (DocID int)))
+				With (DocID int,Serialized bit)
+				Where Serialized=0)
 		Set @Flag=@@Rowcount
 		Exec sp_xml_removedocument @iDoc
 	End Try

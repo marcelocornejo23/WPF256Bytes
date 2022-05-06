@@ -80,6 +80,7 @@ namespace AppDRO
         #region ReInit
         public override void ReInit()
         {
+            ChkProcess();
             Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
             if (chw != null)
             {
@@ -348,7 +349,7 @@ namespace AppDRO
                             Wpf256.CustomControls.TaskDialog.Show("ESTE PRODUCTO NO SE ENCUENTRA PENDIENTE DE CONTROL");
                         else
                         if (Wpf256.CustomControls.TaskDialog.ShowNoYes("ESTE PRODUCTO NO SE ENCUENTRA PENDIENTE DE CONTROL" +
-                            Environment.NewLine + Environment.NewLine + "DESEA AGREGARLO AL INGRESO " + 
+                            Environment.NewLine + Environment.NewLine + "DESEA AGREGARLO AL INGRESO " +
                              objReg.Ing + " " + Edl256.Helper.StrZero(objReg.IngID, 8)) == MessageBoxResult.Yes)
                         {
                             oBrl.AddProdSerials(objReg, Wpf256.bcApplication._UserLog);
@@ -418,7 +419,7 @@ namespace AppDRO
                 dtgReceivings.IsReadOnly = false;
                 dtgReceivings.Columns[7].IsReadOnly = objReg.Retained;
                 dtgReceivings.SelectedIndex = 0;
-                DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgReceivings, 0, 7);
+                DataGridCell FirstCell = Wpf256.DataGridHelper.GetCell(dtgReceivings, 0, objReg.Retained ? 8 : 7);
                 if (FirstCell != null) FirstCell.Focus();
             }
         }
@@ -507,7 +508,7 @@ namespace AppDRO
                     {
                         bool Flag = false;
                         obj.Quantity = objReg.UnitItem;
-                        foreach (EdlDRO.dgSerReceiving item in objReg.Receivings)
+                        foreach (EdlDRO.dgSerReceiving item in objReg.Receivings.Where(x => !x.IsLocked))
                         {
                             if (item.QtyFal > 0)
                             {
@@ -523,7 +524,7 @@ namespace AppDRO
                         }
                         if (!Flag)
                         {
-                            foreach (EdlDRO.dgSerReceiving item in objReg.Receivings)
+                            foreach (EdlDRO.dgSerReceiving item in objReg.Receivings.Where(x => !x.IsLocked))
                             {
                                 if (item.QtyRem == 0)
                                 {
@@ -620,38 +621,41 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            if (objReg.Serialized)
-            {
-                if (objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).ToList().Count == 0)
-                {
-                    RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
-                }
-                else
-                {
-                    if (String.IsNullOrEmpty(RetVal) & objReg.GenPack)
-                    {
-                        if (objReg.Products.Where(x => x.PackID == 0).Sum(x => x.Quantity) > 0)
-                            RetVal = "*TODAVIA NO SE HA COMPLETADO EL PACK";
-                    }
-                    if (String.IsNullOrEmpty(RetVal) & objReg.SumQtyFal != 0)
-                        RetVal = "*TODAVIA FALTAN UNIDADES PARA SERIALIZAR";
-                }
-            }
-            else
-            {
-                if (objReg.SumQtyApt + objReg.SumQtyRet == 0)
-                {
-                    RetVal = "NO SE INGRESARON UNIDADES";
-                }
-                else
-                {
-                    if (objReg.SumQtyRem != objReg.SumQtyIng + objReg.SumQtyApt + objReg.SumQtyRet)
-                        RetVal = "*HAY DIFERENCIA ENTRE LAS UNIDADES DEL REMITO Y LAS UNIDADES INGRESADAS";
-                }
-            }
-            if(string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet>0 & string.IsNullOrEmpty(objReg.Note))
+            if (string.IsNullOrEmpty(RetVal) & objReg.SumQtyRet > 0 & string.IsNullOrEmpty(objReg.Note))
             {
                 RetVal = "EXISTEN UNIDADES RETENIDAS, DEBE DESCRIBIR LA CAUSA";
+            }
+            if (string.IsNullOrEmpty(RetVal))
+            {
+                if (objReg.Serialized)
+                {
+                    if (objReg.Products.Where(x => x.SerialID == 0 & !String.IsNullOrEmpty(x.LabelCode)).ToList().Count == 0)
+                    {
+                        RetVal = "NO EXISTEN SERIES PENDIENTES DE GRABACION";
+                    }
+                    else
+                    {
+                        if (String.IsNullOrEmpty(RetVal) & objReg.GenPack)
+                        {
+                            if (objReg.Products.Where(x => x.PackID == 0).Sum(x => x.Quantity) > 0)
+                                RetVal = "*TODAVIA NO SE HA COMPLETADO EL PACK";
+                        }
+                        if (String.IsNullOrEmpty(RetVal) & objReg.SumQtyFal != 0)
+                            RetVal = "*TODAVIA FALTAN UNIDADES PARA SERIALIZAR";
+                    }
+                }
+                else
+                {
+                    if (objReg.SumQtyApt + objReg.SumQtyRet == 0)
+                    {
+                        RetVal = "NO SE INGRESARON UNIDADES";
+                    }
+                    else
+                    {
+                        if (objReg.SumQtyRem != objReg.SumQtyIng + objReg.SumQtyApt + objReg.SumQtyRet)
+                            RetVal = "*HAY DIFERENCIA ENTRE LAS UNIDADES DEL REMITO Y LAS UNIDADES INGRESADAS";
+                    }
+                }
             }
             return RetVal;
         }
@@ -675,6 +679,42 @@ namespace AppDRO
                 throw (exCmd);
             }
             return RetVal.ToString();
+        }
+        #endregion
+
+        #region ChkProcess
+        private void ChkProcess()
+        {
+            foreach (var item in objReg.Receivings.Where(x => !x.IsLocked & (x.QtyApt + x.QtyRet) > 0))
+            {
+                item.IsLocked = true;
+            }
+            List<EdlDRO.dgSerReceiving> oCollection = new List<EdlDRO.dgSerReceiving>();
+            foreach (EdlDRO.dgSerReceiving item in objReg.Receivings.Where(x => x.IsLocked & x.QtyFal > 0))
+            {
+                bool isfound = false;
+                foreach (EdlDRO.dgSerReceiving itex in oCollection.Where(x => x.DocTyp == item.DocTyp &
+                    x.DocID == item.DocID))
+                {
+                    isfound = true;
+                }
+                if (!isfound)
+                {
+                    oCollection.Add(new EdlDRO.dgSerReceiving()
+                    {
+                        DocTyp = item.DocTyp,
+                        DocID = item.DocID,
+                        Doc = item.Doc,
+                        DocLet = item.DocLet,
+                        DocPto = item.DocPto,
+                        DocNum = item.DocNum,
+                        ProductID = item.ProductID,
+                        BatchID = item.BatchID,
+                    });
+                }
+            }
+            if (oCollection.Count > 0)
+                objReg.Receivings.AddRange(oCollection);
         }
         #endregion
 

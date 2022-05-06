@@ -7,20 +7,6 @@ Begin
 		Declare @WRetIngID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WRetIng') -- INGRESOS RETENIDOS
 		Declare @WStoManID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoMan') -- DISTRIBUCION
 		Declare @WStoSntID tinyint=(Select WarehID From [sto].[Warehouses] Where ColName='WStoSnt') -- SNT PENDIENTE
-		Update [sto].[IncomesControl]
-			Set StdID='',UpdUser=z.CreUser,UpdDate=z.CreDate,
-				QtyIng=z.QtyIng,QtyRet=z.QtyRet
-			From [sto].[IncomesControl] y,
-			(Select z.DocID,i.CreUser,i.CreDate,
-				QtyIng=sum(case when i.WarehID=@WRetIngID then 0 else i.UnitItem end),
-				QtyRet=sum(case when i.WarehID=@WRetIngID then i.UnitItem else 0 end)
-				From Inserted i
-				Left Outer Join [sto].[IncomesControl] z On i.Doc=z.Ing and i.IngID=z.IngID
-					and i.ProductID=z.ProductID and i.BatchID=z.BatchID
-					and i.CreUser=z.CreUser and i.CreDate=z.CreDate
-				Where z.DocID Is Not Null
-				Group By z.DocID,i.CreUser,i.CreDate) z
-			Where y.DocID=z.DocID
 		Insert Into [sto].[IncomesControl]
 			(StockID,WarehID,DocDate,ProductID,BatchID,Ing,IngID,Serialized,QtyIng,QtyRet,CreDate,CreUser)
 			Select i.StockID,WarehID=case when y.SntInf=1 then @WStoSntID else @WStoManID end,
@@ -168,8 +154,8 @@ Begin
 				Controlled=0,ConUser=0,ConDate=null
 			From [sto].[InventoriesDetail] y,
 			(Select a.IngID,a.ProductID,a.BatchID,
-				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
-				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
 				From Deleted a
 				Where a.Doc='IN'
 				Group By a.IngID,a.ProductID,a.BatchID) z
@@ -180,8 +166,8 @@ Begin
 				Controlled=0,ConUser=0,ConDate=null
 			From [pur].[ReceivingsDetail] y,
 			(Select a.IngID,a.ProductID,a.BatchID,
-				QtyIng=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end),
-				QtyRet=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end)
+				QtyIng=Sum(case when a.WarehID=@WRetIngID then 0 else a.UnitItem end),
+				QtyRet=Sum(case when a.WarehID=@WRetIngID then a.UnitItem else 0 end)
 				From Deleted a
 				Where a.Doc='IC'
 				Group By a.IngID,a.ProductID,a.BatchID) z

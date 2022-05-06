@@ -39,6 +39,29 @@ Begin
 		Delete From [sto].[Transactions] 
 			Where Doc='CI' and SerialID=0
 				and DocID In (Select docid From Deleted)
+
+		Update [sto].[InventoriesDetail] 
+			Set QtyIng=y.QtyIng-z.QtyIng,QtyRet=y.QtyRet-z.QtyRet,
+				Controlled=0,ConUser=0,ConDate=null
+			From [sto].[InventoriesDetail] y,
+			(Select a.IngID,a.ProductID,a.BatchID,
+				QtyIng=Sum(a.QtyIng),QtyRet=Sum(a.QtyRet)
+				From Deleted a
+				Where a.Ing='IN' and a.Serialized=0
+				Group By a.IngID,a.ProductID,a.BatchID) z
+			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
+				and y.BatchID=z.BatchID
+		Update [pur].[ReceivingsDetail] 
+			Set QtyIng=y.QtyIng-z.QtyIng,QtyRet=y.QtyRet-z.QtyRet,
+				Controlled=0,ConUser=0,ConDate=null
+			From [pur].[ReceivingsDetail] y,
+			(Select a.IngID,a.ProductID,a.BatchID,
+				QtyIng=Sum(a.QtyIng),QtyRet=Sum(a.QtyRet)
+				From Deleted a
+				Where a.Ing='IC' and a.Serialized=0
+				Group By a.IngID,a.ProductID,a.BatchID) z
+			Where y.DocID=z.IngID and y.ProductID=z.ProductID	
+				and y.BatchID=z.BatchID	
 	End Try
 	Begin Catch
 		If @@Trancount>0 Rollback Transaction

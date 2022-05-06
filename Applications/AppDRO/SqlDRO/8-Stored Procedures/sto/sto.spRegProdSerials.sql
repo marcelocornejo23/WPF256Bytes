@@ -315,7 +315,7 @@ Begin
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
 			Declare @StockID int,@WarehID int,@ProductID int,
 				@BatchID int,@UnitItem int,@UnitPack int,
-				@SntInf bit,@Labelled bit,@SerieLength int,
+				@SNTInf bit,@Labelled bit,@SerieLength int,
 				@SetPack bit,@VtoDate date,
 				@Note varchar(250),@Incidence bit
 			Select @StockID=StockID,@WarehID=WarehID,
@@ -323,12 +323,12 @@ Begin
 				@VtoDate=VtoDate,
 				@Note=Note,@Incidence=Incidence,
 				@UnitItem=UnitItem,@UnitPack=UnitPack,
-				@SntInf=SntInf,@Labelled=Labelled,
+				@SNTInf=SNTInf,@Labelled=Labelled,
 				@SerieLength=len(Serie),@SetPack=SetPack
 				From OpenXml (@iDoc,@XmlPath,2) 
 				With (StockID int,WarehID int,ProductID int,
 					BatchID int,UnitItem int,UnitPack int,
-					SntInf bit,Labelled bit,Serie varchar(20),
+					SNTInf bit,Labelled bit,Serie varchar(20),
 					SetPack bit,VtoDate date,
 					Note varchar(250),Incidence bit)
 
@@ -351,7 +351,7 @@ Begin
 					LabelCode,TraceCode,Doc,IngID,PackID,CreUser)
 				Select @ProductID,@BatchID,@StockID,Active=1,
 					case when Retained=1 then @WRetIngID else @WarehID end,
-					@SerieLength,@Labelled,@SntInf,@UnitItem,
+					@SerieLength,@Labelled,@SNTInf,@UnitItem,
 					LabelCode,TraceCode,DocTyp,DocID,@PackID,@UserLog
 					From OpenXml (@iDoc,@XmlPathSeries,2) 
 					With (LabelCode varchar(100),TraceCode varchar(38),
@@ -418,14 +418,14 @@ Begin
 				With (StockID int,WarehID int,Serialized bit,Note varchar(250))
 			Insert Into [sto].[IncomesControl]
 				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
-					QtyIng,QtyRet,CreUser,Incidence)
+					QtyIng,QtyRet,CreUser,Incidence,Serialized)
 				Select @StockID,@WarehID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
-					x.QtyIng,x.QtyRet,@UserLog,
-					Incidence=case when x.QtyRet>0 then 1 else 0 end
+					x.QtyApt,x.QtyRet,@UserLog,
+					Incidence=case when x.QtyRet>0 then 1 else 0 end,@Serialized
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 
 					With (DocTyp char(2),DocID int,ProductID int,BatchID int,
-						QtyIng int,QtyRet int) x
-					Where x.QtyIng>0 or x.QtyRet>0
+						QtyApt int,QtyRet int) x
+					Where x.QtyApt>0 or x.QtyRet>0
 			Update [pur].[ReceivingsDetail]
 				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
 					Controlled=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
@@ -433,11 +433,11 @@ Begin
 					ConDate=case when QtyRem=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
 				From [pur].[ReceivingsDetail] y,
 				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
-					QtyIng=x.QtyIng,QtyRet=x.QtyRet
+					QtyIng=x.QtyApt,QtyRet=x.QtyRet
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 
 					With (DocID int,ProductID int,BatchID int,
-						QtyIng int,QtyRet int) x
-						Where x.QtyIng>0 or x.QtyRet>0) z
+						QtyApt int,QtyRet int) x
+						Where x.QtyApt>0 or x.QtyRet>0) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
@@ -481,14 +481,14 @@ Begin
 				With (StockID int,WarehID int,Serialized bit,Note varchar(250))
 			Insert Into [sto].[IncomesControl]
 				(StockID,WarehID,Note,DocDate,ProductID,BatchID,Ing,IngID,
-					QtyIng,QtyRet,CreUser,Incidence)
+					QtyIng,QtyRet,CreUser,Incidence,Serialized)
 				Select @StockID,@WarehID,@Note,@DocDate,x.ProductID,x.BatchID,x.DocTyp,x.DocID,
-					x.QtyIng,x.QtyRet,@UserLog,
-					Incidence=case when x.QtyRet>0 then 1 else 0 end
+					x.QtyApt,x.QtyRet,@UserLog,
+					Incidence=case when x.QtyRet>0 then 1 else 0 end,@Serialized
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 
 					With (DocTyp char(2),DocID int,ProductID int,BatchID int,
-						QtyIng int,QtyRet int) x
-					Where x.QtyIng>0 or x.QtyRet>0
+						QtyApt int,QtyRet int) x
+					Where x.QtyApt>0 or x.QtyRet>0
 			Update [sto].[InventoriesDetail]
 				Set QtyIng=y.QtyIng+z.QtyIng,QtyRet=y.QtyRet+z.QtyRet,
 					Controlled=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then 1 else 0 end,
@@ -496,11 +496,11 @@ Begin
 					ConDate=case when QtyInv=y.QtyIng+z.QtyIng and y.QtyRet+z.QtyRet=0 then getdate() else null end
 				From [sto].[InventoriesDetail] y,
 				(Select DocID=x.DocID,ProductID=x.ProductID,BatchID=x.BatchID,
-					QtyIng=x.QtyIng,QtyRet=x.QtyRet
+					QtyIng=x.QtyApt,QtyRet=x.QtyRet
 					From OpenXml (@iDoc,@XmlPathReceivings,2) 
 					With (DocID int,ProductID int,BatchID int,
-						QtyIng int,QtyRet int) x
-						Where x.QtyIng>0 or x.QtyRet>0) z
+						QtyApt int,QtyRet int) x
+						Where x.QtyApt>0 or x.QtyRet>0) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 					and y.BatchID=z.BatchID
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc

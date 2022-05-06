@@ -70,7 +70,7 @@
                     cntMargin="-30,0,0,0" 
                     Style="{DynamicResource LbvComboBoxStyle}"/>
             </Grid>
-            <cc:ccLblTextBlock Grid.Column="1" valWidth="115"
+            <cc:ccLblTextBlock Grid.Column="1" valWidth="65"
                 Style="{DynamicResource SepTextBlockStyle}"/>
             <Grid Grid.Column="2">
                 <Grid.RowDefinitions>
@@ -83,11 +83,32 @@
                     cntTabOrder="1" cntIsGridQuery="true" 
                     cntMargin="-40,0,0,0" lblWidth="100"
                     Style="{DynamicResource wpfDateStyle}"/>
+                <cc:ccLblTextBox Grid.Row="0" x:Name="QtyIng" 
+                    Key="CantIng:" lblWidth="50"
+                    valBinding="True" cntMargin="140,0,0,0"
+                    valWidth="50" txtMaxLength="5"
+                    txtStringFormatEnabled="#####" 
+                    txtStringFormatDisabled="#####;;#####"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                <cc:ccLblTextBox Grid.Row="0" x:Name="QtyRet" 
+                    Key="CantRet:" lblWidth="50"
+                    valBinding="True" cntMargin="240,0,0,0"
+                    valWidth="50" txtMaxLength="5"
+                    txtStringFormatEnabled="#####" 
+                    txtStringFormatDisabled="#####;;#####"  
+                    Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
+                
+                <cc:ccLblCheckBox Grid.Row="0" x:Name="Serialized" 
+                    Key="Serializado" HorizontalAlignment="Left"
+                    cntMargin="408,0,10,0" lblWidth="60"
+                    valBinding="True" IsEnabled="False"
+                    Style="{DynamicResource LbrCheckBoxStyle}"/>
                 <cc:ccLblTextBox Grid.Row="0" x:Name="DocID" 
-                    Key="Número:" 
+                    Key="Nº:" lblWidth="20" 
                     cntTabOrder="4" valBinding="True" 
-                    cntMargin="430,0,0,0" lblWidth="50" 
+                    cntMargin="510,0,0,0"
                     Style="{DynamicResource genDocIDStyle}"/>
+                
                 <cc:ccLblTextBox Grid.Row="1" x:Name="Note" 
                     valBinding="True" lblWidth="100"
                     valWidth="280" txtHeight="45" 
