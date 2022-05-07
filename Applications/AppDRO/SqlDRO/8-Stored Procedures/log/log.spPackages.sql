@@ -144,18 +144,152 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Declare @ShipTypeID int=(Select ShipTypeID From [log].[Packages] Where PackID=@PackID)
+			Declare @ShipTypeID int,@EntityID int,@AgentID int,
+				@CarrierID int,@UpdDate datetime
+			Select @ShipTypeID=ShipTypeID,@UpdDate=UpdDate,
+				@EntityID=EntityID,@AgentID=AgentID,@CarrierID=CarrierID
+				From [log].[Packages] Where PackID=@PackID
 			Set @XmlDoc=substring(@XmlCollection,2,len(@XmlCollection)-1)
 			Exec sp_xml_preparedocument @iDoc Output,@XmlDoc
+
 			Delete y From [log].[PackagesDetail] y
 				Left Outer Join OpenXml (@iDoc,@XmlPath,2)
 					With (PackID int,SendID int) z
 					On y.PackID=z.PackID and y.SendID=z.SendID
 					Where y.PackID=@PackID and z.SendID is null
 
-			--If @ShipTypeID=1
-			--	Begin
-			--	End
+			If @ShipTypeID=1
+				Begin
+					Declare @WorkID int=0,@InvTypeID int=255,@FacTypeID int=1,
+						@FacItemID int=1,@PrepType int=1
+					Select Top 1 @WorkID=y.WorkID
+						From OpenXml (@iDoc,@XmlPath,2)
+							With (DocPto int,DocNum int) x
+						Left Outer Join [sal].[DispatchNotes] y On x.DocPto=y.DocPto
+							and x.DocNum=y.DocNum
+						Where y.WorkID is not null
+					If @WorkID=0
+						Begin
+							Insert Into [sal].[WorkOrders]
+								(CustomerID,AgentID,CarrierID,InvTypeID,FacTypeID,FacItemID,
+									ColdType,PrepType,Priority,DeliveryPayment,CreUser,PackID) 
+								Select EntityID,AgentID,CarrierID,@InvTypeID,@FacTypeID,@FacItemID,
+									ColdType,@PrepType,Priority,DeliveryPayment,UpdUser,@PackID
+									From [log].[Packages] Where PackID=@PackID
+							Set @WorkID=(Select Scope_Identity())
+							Insert Into [log].[PackagesDetail]
+								(PackID,SendID) Values (@PackID,@WorkID)
+						End
+					Else
+						Begin
+							Update [sal].[WorkOrders]
+								Set AgentID=@AgentID,CarrierID=@CarrierID
+								From [sal].[WorkOrders] 
+								Where WorkID In (Select SendID From [log].[PackagesDetail]
+									Where PackID=@PackID) and
+									(AgentID<>@AgentID or CarrierID<>@CarrierID)
+						End
+					Update [sal].[Orders]
+						Set AgentID=@AgentID,CarrierID=@CarrierID
+						From [sal].[Orders] 
+						Where WorkID In (Select SendID From [log].[PackagesDetail]
+							Where PackID=@PackID) and
+							(AgentID<>@AgentID or CarrierID<>@CarrierID)
+					Update [sal].[DispatchNotes]
+						Set AgentID=@AgentID
+						From [sal].[DispatchNotes] 
+						Where WorkID In (Select SendID From [log].[PackagesDetail]
+							Where PackID=@PackID) and AgentID<>@AgentID
+					Declare @DocTypeID int=1,@PayTypeID int=0,@PayMethID int=0,@Cai char(14)=''
+					Insert Into [sal].[DispatchNotes]
+						(DocPto,DocNum,WorkID,DocDate,InvTypeID,FacTypeID,FacItemID,DocTypeID,
+							CustomerID,CustInvID,CustPayID,AgentID,PayTypeID,PayMethID,Cai,
+							CreUser,CreDate)
+						Select x.DocPto,x.DocNum,
+							@WorkID,@UpdDate,@InvTypeID,@FacTypeID,@FacItemID,@DocTypeID,
+							@EntityID,@EntityID,@EntityID,@AgentID,@PayTypeID,@PayMethID,
+							@Cai,@UserLog,@UpdDate
+						From OpenXml (@iDoc,@XmlPath,2)
+							With (DocPto int,DocNum int) x
+						Left Outer Join [sal].[DispatchNotes] y On x.DocPto=y.DocPto
+							and x.DocNum=y.DocNum
+						Where y.DocNum is null
+					Insert Into [log].[PackagesDetail]
+						(PackID,SendID)
+						Select @PackID,SendID=y.WorkID
+							From OpenXml (@iDoc,@XmlPath,2)
+								With (DocPto int,DocNum int) x
+							Left Outer Join [sal].[DispatchNotes] y On x.DocPto=y.DocPto
+								and x.DocNum=y.DocNum
+							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
+								and z.SendID=y.WorkID
+							Where z.SendID is null
+								and y.CustomerID=@EntityID and y.AgentID=@AgentID
+							Group By y.WorkID
+				End
+			If @ShipTypeID=2
+				Begin
+					Insert Into [log].[PackagesDetail]
+						(PackID,SendID)
+						Select @PackID,SendID=w.WorkID
+							From OpenXml (@iDoc,@XmlPath,2)
+								With (DocPto int,DocNum int) x
+							Left Outer Join [sto].[DispatchNotes] y On x.DocPto=y.DocPto
+								and x.DocNum=y.DocNum
+							Left Outer Join [pur].[Devolutions] w On y.DocID=w.DisID
+							Left Outer Join [pur].[WorkOrdersDev] q On w.WorkID=q.WorkID
+							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
+								and z.SendID=w.WorkID
+							Where z.SendID is null
+								and q.SupplierID=@EntityID and q.AgentID=@AgentID
+							Group By w.WorkID
+				End
+			If @ShipTypeID=3
+				Begin
+					Insert Into [log].[PackagesDetail]
+						(PackID,SendID)
+						Select @PackID,SendID=w.WorkID
+							From OpenXml (@iDoc,@XmlPath,2)
+								With (DocPto int,DocNum int) x
+							Left Outer Join [sto].[DispatchNotes] y On x.DocPto=y.DocPto
+								and x.DocNum=y.DocNum
+							Left Outer Join [sto].[Destructions] w On y.DocID=w.DisID
+							Left Outer Join [sto].[WorkOrdersDes] q On w.WorkID=q.WorkID
+							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
+								and z.SendID=w.WorkID
+							Where z.SendID is null
+								and q.SupplierID=@EntityID and q.AgentID=@AgentID
+							Group By w.WorkID
+				End
+			If @ShipTypeID=4
+				Begin
+					Insert Into [log].[PackagesDetail]
+						(PackID,SendID)
+						Select @PackID,SendID=w.WorkID
+							From OpenXml (@iDoc,@XmlPath,2)
+								With (DocPto int,DocNum int) x
+							Left Outer Join [sto].[DispatchNotes] y On x.DocPto=y.DocPto
+								and x.DocNum=y.DocNum
+							Left Outer Join [sal].[DevRejected] w On y.DocID=w.DisID
+							Left Outer Join [sal].[WorkOrdersRej] q On w.WorkID=q.WorkID
+							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
+								and z.SendID=w.WorkID
+							Where z.SendID is null
+								and q.CustomerID=@EntityID and q.AgentID=@AgentID
+							Group By w.WorkID
+				End
+			If @ShipTypeID=99
+				Begin
+					Insert Into [log].[PackagesDetail]
+						(PackID,SendID)
+						Select @PackID,SendID=x.SendID
+							From OpenXml (@iDoc,@XmlPath,2)
+								With (SendID int) x
+							Left Outer Join [log].[PackagesDetail] z On z.PackID=@PackID
+								and z.SendID=x.SendID
+							Where z.SendID is null
+							Group By x.SendID
+				End
 			Set @Flag=@@Rowcount
 			Exec sp_xml_removedocument @iDoc
 		Commit Transaction
@@ -171,7 +305,6 @@ Begin
 End
 Return @Flag
 GO
-
 
 Create Or Alter Procedure [log].[uspAddDocsPackages]
 (
@@ -340,6 +473,31 @@ Begin
 		Set @Flag=-1
 		If @idoc is not null Exec sp_xml_removedocument @idoc
 		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+Return @Flag
+GO
+
+Create Or Alter Procedure [log].[uspGetDocsPackages] 
+(
+	@Condition varchar(200),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Declare @Source varchar(100),@Sql varchar(1000)
+		Set @Source='[log].[vDocPackages]'
+		Set @Sql='Select * From '+@Source+' Where '+@Condition
+		Exec(@Sql)
+		Set @Flag=@@Rowcount
+	End Try
+	Begin Catch
+		Set @Flag=-1
 		Declare @ErrorID int,@RaisError bit=1
 		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
 		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError

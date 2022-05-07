@@ -112,7 +112,7 @@
                 valBinding="true" valWidth="200"
                 cntMargin="10,0,0,0" IsEnabled="False"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
-            <cc:ccLblCheckBox Grid.Row="5" x:Name="SntInf" 
+            <cc:ccLblCheckBox Grid.Row="5" x:Name="SNTInf" 
                 Key="SNT:" HorizontalAlignment="Left"
                 cntMargin="390,0,10,0" lblWidth="50"
                 valBinding="True" IsEnabled="False"
