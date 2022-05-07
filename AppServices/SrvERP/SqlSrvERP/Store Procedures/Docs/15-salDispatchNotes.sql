@@ -131,6 +131,15 @@ Begin
 				From [256DRO].sal.DispatchNotes y
 				Left Outer Join ERPBosch.Sales.Remits z On y.DocPto=z.SucNo and y.DocNum=z.DocNo
 				Where y.WorkID<>z.JobID
+
+			Insert Into [256DRO].[sal].[AgentsCust]
+				(CustomerID,AgentID,Active,OrdNum)
+				Select a.CustomerID,a.AgentID,Active=1,OrdNum=99
+				From [256DRO].[sal].[DispatchNotes] a
+				Left Outer Join [256DRO].[sal].[AgentsCust] b On a.CustomerID=b.CustomerID
+					and a.AgentID=b.AgentID
+				Where a.AgentID>0 and b.AgentID is null
+				Group By a.CustomerID,a.AgentID
 		Commit Transaction
 	End Try
 	Begin Catch

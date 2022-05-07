@@ -1,4 +1,7 @@
-﻿ALTER Procedure [pur].[uspUpdFromErpReceivings]
+﻿Use [256SRV]
+GO
+
+ALTER Procedure [pur].[uspUpdFromErpReceivings]
 (
 	@UserLog varchar(20)
 )
@@ -9,8 +12,7 @@ Begin
 	Begin Try
 		Set @Flag=1
 		Begin Transaction
-			Declare @WarehIDS tinyint=3 -- SERIALIZACION
-			Declare @WarehIDD tinyint=7 -- DISTRIBUCION
+			Declare @WStoConID tinyint=(Select WarehID From [256DRO].[sto].[Warehouses] Where ColName='WStoCon') -- DESTRUCCION
 			Declare @TopDate datetime=(Select Top 1 UpdDate From [ERPBosch].[Products].[StockBatchs] 
 				Where UpdDate<=getdate() Order By UpdDate Desc)
 			Set @TopDate=dateadd(dd,-15,@TopDate)
@@ -134,7 +136,7 @@ Begin
 			Insert Into [256DRO].[pur].[ReceivingsDetail]
 				(DocID,ProductID,BatchID,WarehID,QtyRem,SNTInf,Serialized)
 				Select a.DocNo,ProductID=[256SRV].[erp].[ufnGetProductID](b.ProductID),
-					b.BatchID,WarehID=1,b.QtyRem,
+					b.BatchID,@WStoConID,b.QtyRem,
 					SNTInf=isnull(case when c.Anmat is not null then c.Anmat
 						when a.upddate<@TopDate then b.printed
 						else d.InfAnmat end,0),
@@ -221,6 +223,16 @@ Begin
 					Left Outer Join [256DRO].[pur].[Receivings] b On a.DocNo=b.DocID
 					Where b.StdID<>a.State and a.State='A') z
 				Where y.DocID=z.DocID
+
+			Insert Into [256DRO].[pur].[AgentsSupp]
+				(SupplierID,AgentID,Active,OrdNum)
+				Select a.SupplierID,a.AgentID,Active=1,OrdNum=99
+				From [256DRO].[pur].[Receivings] a
+				Left Outer Join [256DRO].[pur].[AgentsSupp] b On a.SupplierID=b.SupplierID
+					and a.AgentID=b.AgentID
+				Where b.AgentID is null
+				Group By a.SupplierID,a.AgentID
+
 		Commit Transaction
 	End Try
 	Begin Catch
