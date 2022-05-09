@@ -42,7 +42,8 @@ Begin
 					CustomerID,CustInvID,CustPayID,PayTypeID,PayMethID,WorkID,StockID,
 					EventTypeID,AgentID,Cai,CaiExp,
 					Note,Copies,SignDispatchNotes,CreUser,CreDate,FromERP)
-				Select Distinct a.DocDate,b.InvTypeID,b.FacTypeID,FacItemID=1,DocTypeID=a.DocType,
+				Select Distinct a.DocDate,b.InvTypeID,b.FacTypeID,FacItemID=1,
+					DocTypeID=case when a.InvType=255 then 99 else a.DocType end,
 					DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,a.CustomerID,
 					a.CustInvID,a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
 					EventTypeID=1,AgentID=isnull(y.LogAgentID,88888),

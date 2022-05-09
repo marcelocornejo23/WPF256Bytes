@@ -61,6 +61,18 @@ Exec [sal].[uspUpdFromErpDevReceivings] 'MC'
 Exec [sal].[uspUpdFromErpDevolutions] 'MC'
 GO
 
+Update [256DRO].[sal].[DispatchNotes]
+	Set DocTypeID=99
+	From [256DRO].[sal].[DispatchNotes] y,
+	(Select b.DocID
+		From [ERPBosch].[Sales].[Remits] a
+		Left Outer Join [256DRO].[sal].[DispatchNotes] b On a.SucNo=b.DocPto
+			and a.DocNo=b.DocNum
+		Where a.InvType=255) z
+	Where y.DocID=z.DocID
+GO
+
+
 --SE BUSCAN LOTES REPETIDOS
 Use [256DRO]
 GO
