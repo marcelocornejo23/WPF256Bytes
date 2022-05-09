@@ -31,7 +31,7 @@
             valWidth="242" 
             cntMargin="0,0,0,0"  lblWidth="23"
             RaiseValueChanged="ShipTypeID_RaiseValueChanged"
-            Style="{DynamicResource LbvComboBoxStyle}"/>        
+            Style="{DynamicResource LbvComboBoxStyle}"/>
         <cc:ccLblTextBox Grid.Row="0" x:Name="PackID" 
             cntTabOrder="2" valBinding="True"
             cntMargin="275,0,0,0" 
@@ -39,8 +39,8 @@
             Style="{DynamicResource logPackIDStyle}"/>
 
         <dro:cnPackagesVar Grid.Row="1" Margin="10,5,0,0" x:Name="cnVar"/>
-        <dro:cnPackagesCus Grid.Row="1" Margin="10,5,10,5" x:Name="cnCus" Visibility="Collapsed"/>
-        <dro:cnPackagesSup Grid.Row="1" Margin="10,5,10,5" x:Name="cnSup" Visibility="Collapsed"/>
+        <dro:cnPackagesCus Grid.Row="1" Margin="10,5,10,5" x:Name="cnCus"/>
+        <dro:cnPackagesSup Grid.Row="1" Margin="10,5,10,5" x:Name="cnSup"/>
 
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3"
             Width="316" Height="90" Margin="25,0,10,0" Visibility="Collapsed"

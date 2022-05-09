@@ -24,6 +24,7 @@ namespace AppDRO
         private EdlDRO.cmDocPackage objDoc;
         public cnDocsPackages()
         {
+            _UpdateTabDetail = true;
             _IsCnDocs = true;
             EdlDRO.cmDocPackage def = new EdlDRO.cmDocPackage();
             Edl256.InpcHelper.ResetProperties(def);
@@ -37,7 +38,17 @@ namespace AppDRO
             InitializeComponent();
             objDoc = (EdlDRO.cmDocPackage)_oEntContext;
             dtgDetail.ItemsSource = objDoc.Detail;
+            Loaded += OnLoaded;
         }
+
+        #region OnLoaded
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            cnVar.Visibility = objDoc.ShipTypeID == 0 || objDoc.ShipTypeID > 4 ? Visibility.Visible : Visibility.Collapsed;
+            cnCus.Visibility = objDoc.ShipTypeID == 1 || objDoc.ShipTypeID == 4 ? Visibility.Visible : Visibility.Collapsed;
+            cnSup.Visibility = objDoc.ShipTypeID == 2 || objDoc.ShipTypeID == 3 ? Visibility.Visible : Visibility.Collapsed;
+        }
+        #endregion
 
         #region ShipTypeID
         private void ShipTypeID_RaiseValueChanged(object sender, RoutedEventArgs e)
@@ -51,11 +62,11 @@ namespace AppDRO
             grd5.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(0, 5, 0, 0) : new Thickness(35, 5, 0, 0);
             if (ShipTypeID.IsEnabled)
             {
-                bool enabled = objDoc.ShipTypeID == 5 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
-                DeliveryPayment.IsEnabled = enabled;
-                LargeVolumes.IsEnabled = enabled;
-                ColdType.IsEnabled = enabled;
-                Priority.IsEnabled = enabled;
+                bool IsEnabled = objDoc.ShipTypeID == 5 || FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update ? true : false;
+                DeliveryPayment.IsEnabled = IsEnabled;
+                LargeVolumes.IsEnabled = IsEnabled;
+                ColdType.IsEnabled = IsEnabled;
+                Priority.IsEnabled = IsEnabled;
             }
         }
         #endregion
@@ -63,7 +74,7 @@ namespace AppDRO
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
-            switch(objDoc.ShipTypeID)
+            switch (objDoc.ShipTypeID)
             {
                 case 1:
                 case 4:
@@ -106,6 +117,36 @@ namespace AppDRO
                 try
                 {
                     oBrl.GetDetail(objDoc, Wpf256.bcApplication._UserLog);
+                    //SOLO PERMITE EDITAR EL CLIENTE Y EL AGENTE
+                    //SI LOS REMITOS SON LOS QUE NO SE TRAZARON
+                    //Y LA ETIQUETA SOLO CONTIENE ESTE TIPO DE REMITOS
+                    if (FormAction == Wpf256.Forms.Action.Update)
+                    {
+                        ShipTypeID.IsEnabled = false;
+                        bool IsEnabled = true;
+                        foreach (EdlDRO.dgPackDet item in objDoc.Detail)
+                        {
+                            if (item.IsLocked)
+                            {
+                                IsEnabled = false;
+                                break;
+                            }
+                        }
+                        if (!IsEnabled)
+                        {
+                            switch (objDoc.ShipTypeID)
+                            {
+                                case 1:
+                                case 4:
+                                    cnCus.SetEnabled(IsEnabled);
+                                    break;
+                                case 2:
+                                case 3:
+                                    cnSup.SetEnabled(IsEnabled);
+                                    break;
+                            }
+                        }
+                    }
                 }
                 catch (Exception exCmd)
                 {

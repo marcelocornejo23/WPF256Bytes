@@ -41,5 +41,13 @@ namespace AppDRO
             }
         }
         #endregion
+
+        #region SetEnabled
+        public void SetEnabled(bool IsEnabled)
+        {
+            Customer.SetCtrEnabled(IsEnabled);
+            AgentID.IsEnabled = IsEnabled;
+        }
+        #endregion
     }
 }

@@ -25,7 +25,14 @@ namespace AppDRO
         #region CityID
         private void CityID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-
+            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
+            if (ucParent != null)
+            {
+                EdlDRO.cmDocPackage objDoc = (EdlDRO.cmDocPackage)ucParent._oEntContext;
+                if (objDoc.CityID == 0) objDoc.CarrierID = 0;
+                AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
+                cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
+            }
         }
         #endregion
     }

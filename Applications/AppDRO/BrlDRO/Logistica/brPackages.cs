@@ -172,6 +172,7 @@ namespace BrlDRO
                     oEntity.DocLet = dr["DocLet"].ToString().Trim();
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
+                    oEntity.IsLocked = Bdl256.fnHelper.ConvertToInt32(dr["DocTypeID"]) > 90 ? true : false;
                     oEntities.Add(oEntity);
                 }
                 objDoc.Detail.AddRange(oEntities.OrderBy(x => x.DocTyp).ThenBy(x => x.DocLet).ThenBy(x => x.DocPto).ThenBy(x => x.DocNum).ThenBy(x => x.DocID));

@@ -493,5 +493,6 @@ namespace Wpf256.CustomControls
             RaiseEvent(new RoutedEventArgs(RaiseLostFocusEvent));
         }
         #endregion
+
     }
 }

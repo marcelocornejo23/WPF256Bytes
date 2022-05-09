@@ -46,14 +46,15 @@ GO
 Create Or Alter View [log].[vPackagesDetail]
 As
 	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
-		c.DocLet,c.DocPto,c.DocNum
+		c.DocLet,c.DocPto,c.DocNum,c.DocTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [sal].[DispatchNotes] c On b.SendID=c.WorkID
 	Where a.ShipTypeID=1
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
-		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),DocNum=isnull(d.DocNum,0)
+		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
+		DocNum=isnull(d.DocNum,0),DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [pur].[Devolutions] c On b.SendID=c.WorkID
@@ -61,7 +62,8 @@ As
 	Where a.ShipTypeID=2
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
-		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),DocNum=isnull(d.DocNum,0)
+		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
+		DocNum=isnull(d.DocNum,0),DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [sto].[Destructions] c On b.SendID=c.WorkID
@@ -69,7 +71,8 @@ As
 	Where a.ShipTypeID=3
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
-		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),DocNum=isnull(d.DocNum,0)
+		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
+		DocNum=isnull(d.DocNum,0),DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [sal].[DevRejected] c On b.SendID=c.WorkID
@@ -77,10 +80,10 @@ As
 	Where a.ShipTypeID=4
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,DocTyp='XX',DocID=c.PackID,
-		DocLet='',DocPto=0,DocNum=0
+		DocLet='',DocPto=0,DocNum=0,DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [log].[Packages] c On b.SendID=c.PackID
-	Where a.ShipTypeID=99
+	Where a.ShipTypeID=9
 GO
 
