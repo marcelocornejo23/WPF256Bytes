@@ -29,6 +29,7 @@
 
     <Style x:Key="genCities0Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
@@ -50,6 +51,7 @@
     
     <Style x:Key="genCities1Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMC1Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
         <Setter Property="valBinding" Value="True"/>
@@ -78,6 +80,7 @@
 
     <Style x:Key="genCities2Style" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="lblTextAlignment" Value="Right"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código Postal Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="valBinding" Value="True"/>
@@ -110,6 +113,7 @@
 
     <Style x:Key="gendgCitiesStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
         <Setter Property="SelectedValue" Value="{Binding Path=CityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
@@ -126,6 +130,7 @@
 
     <Style x:Key="genEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMCEStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
@@ -159,6 +164,7 @@
     
     <Style x:Key="getEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC5Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Nombre:"/>
         <Setter Property="lblWidth" Value="70"/>
@@ -196,6 +202,7 @@
 
     <Style x:Key="gehEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbhComboMulStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valWidth" Value="200"/>
         <Setter Property="col0Header" Value="codigo"/>
@@ -213,6 +220,7 @@
 
     <Style x:Key="gecEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>        
         <Setter Property="valWidth" Value="200"/>
         <Setter Property="col0Header" Value="codigo"/>
@@ -230,6 +238,7 @@
 
     <Style x:Key="gendgEntityStyle" TargetType="{x:Type cc:dgComboMul}" 
         BasedOn="{StaticResource ComboMulGridStyle}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="ToolTip" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>        
@@ -246,6 +255,7 @@
 
     <Style x:Key="worEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC7Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
@@ -282,6 +292,7 @@
 
     <Style x:Key="regEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC2Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
@@ -312,6 +323,7 @@
 
     <Style x:Key="sttEntityStyle" TargetType="{x:Type cc:ccLblComboMul}" 
         BasedOn="{StaticResource LbvComboMC0Style}">
+        <Setter Property="cboMinLengthToSearch" Value="2"/>
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código o Cuit Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
