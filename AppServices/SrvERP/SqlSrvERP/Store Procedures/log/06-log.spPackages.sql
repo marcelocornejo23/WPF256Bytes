@@ -1,4 +1,7 @@
-﻿ALTER Procedure [log].[uspUpdFromErpPackages]
+﻿Use [256SRV]
+GO
+
+ALTER Procedure [log].[uspUpdFromErpPackages]
 (
 	@UserLog varchar(20)
 )
@@ -16,7 +19,9 @@ Begin
 					AddressNote,Priority,DeliveryPayment,ColdType,
 					Note,StdID,ReEntry,UpdDate,UpdUser)	
 				Select PackID=a.SPackID,
-					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),AgentName=a.LogAgentName,
+					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),
+					AgentName=case when SUBSTRING(a.packid,1,1)='4' 
+						then a.EntityName else a.LogAgentName end,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
 					ServiceTypeID=isnull(c.ServiceTypeID,0),
 					ShipTypeID=case when SUBSTRING(a.packid,1,1)='1' then 1
@@ -24,7 +29,9 @@ Begin
 						when SUBSTRING(a.packid,1,1)='3' then 3
 						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
 						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
-					a.EntityID,a.EntityName,Address=ShipAddress,
+					a.EntityID,EntityName=case when SUBSTRING(a.packid,1,1)='4' 
+						then a.LogAgentName else a.EntityName end,
+					Address=ShipAddress,
 					CityID=ShipCityID,PostalCode=isnull(ShipPostalCode,''),AddressNote='',
 					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,
 					ColdType=case when Cold=0 then 1 else 2 end,
@@ -49,7 +56,9 @@ Begin
 						and z.PackID is null
 				UNION
 				Select PackID=a.SPackID,
-					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),AgentName=a.LogAgentName,
+					AgentID=isnull(x.AgentID,isnull(y.AgentID,0)),
+					AgentName=case when SUBSTRING(a.packid,1,1)='4' 
+						then a.EntityName else a.LogAgentName end,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
 					ServiceTypeID=isnull(c.ServiceTypeID,0),
 					ShipTypeID=case when SUBSTRING(a.packid,1,1)='1' then 1
@@ -57,7 +66,9 @@ Begin
 						when SUBSTRING(a.packid,1,1)='3' then 3
 						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
 						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
-					a.EntityID,a.EntityName,Address=a.ShipAddress,
+					a.EntityID,EntityName=case when SUBSTRING(a.packid,1,1)='4' 
+						then a.LogAgentName else a.EntityName end,
+					Address=a.ShipAddress,
 					CityID=a.ShipCityID,PostalCode=isnull(a.ShipPostalCode,''),AddressNote='',
 					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,
 					ColdType=case when Cold=0 then 1 else 2 end,
@@ -82,7 +93,8 @@ Begin
 						and z.PackID is null
 				UNION
 				Select PackID=a.SPackID,
-					AgentID=0,AgentName=a.LogAgentName,
+					AgentID=0,AgentName=case when SUBSTRING(a.packid,1,1)='4' 
+						then a.EntityName else a.LogAgentName end,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.CarrierID),
 					ServiceTypeID=isnull(c.ServiceTypeID,0),
 					ShipTypeID=case when SUBSTRING(a.packid,1,1)='1' then 1
@@ -90,7 +102,9 @@ Begin
 						when SUBSTRING(a.packid,1,1)='3' then 3
 						when SUBSTRING(a.packid,1,1)='4' then 5 else 0 end,
 						Boxes=case when a.Boxes=0 then 1 else a.Boxes end,
-					a.EntityID,a.EntityName,Address=ShipAddress,
+					a.EntityID,EntityName=case when SUBSTRING(a.packid,1,1)='4' 
+						then a.LogAgentName else a.EntityName end,
+					Address=ShipAddress,
 					CityID=ShipCityID,PostalCode=isnull(ShipPostalCode,''),AddressNote='',
 					Priority=ISNULL(a.Priority,3),DeliveryPayment=ConReem,
 					ColdType=case when Cold=0 then 1 else 2 end,
