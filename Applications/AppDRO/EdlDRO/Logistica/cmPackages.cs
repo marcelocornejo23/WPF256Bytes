@@ -18,7 +18,7 @@ namespace EdlDRO
         private int _servicetypeid;
         private int _shiptypeid;
         private int _boxes;
-        private bool _boxgeneric;
+        private bool? _boxgeneric;
         private int _entityid;
         private string _entityname;
         private int _agentid;
@@ -77,7 +77,7 @@ namespace EdlDRO
             get { return _boxes; }
             set { _boxes = value; RaisePropertyChanged("Boxes"); }
         }
-        public bool BoxGeneric
+        public bool? BoxGeneric
         {
             get { return _boxgeneric; }
             set { _boxgeneric = value; RaisePropertyChanged("BoxGeneric"); }

@@ -46,8 +46,11 @@ namespace AppDRO
                     objDoc.PostalCode = AgentID.oEntity.AgentPostalCode;
                     objDoc.ProvCode = AgentID.oEntity.AgentProvCode;
                 }
-                AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
-                cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
+                if (objDoc.AgentID != 0)
+                {
+                    AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
+                    cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
+                }
             }
         }
         #endregion
