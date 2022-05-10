@@ -415,7 +415,8 @@ Return @Flag
 GO
 
 
-Create Or Alter Procedure [gen].[uspGetStdAppDocs] 
+
+Create or Alter  Procedure [gen].[uspGetStdAppDocs] 
 (
 	@DocTyp char(2),@UserLog varchar(20)
 )
@@ -424,7 +425,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select a.StdID,b.Name
+		Select a.StdID,Name=case when a.name<>'' then a.name else b.name end
 			From [gen].[StdAppDocs] a
 			Left Outer Join [gen].[StdDocs] b On a.StdID=b.StdID
 			Where a.DocTyp=@DocTyp
@@ -439,3 +440,4 @@ Begin
 End
 Return @Flag
 GO
+
