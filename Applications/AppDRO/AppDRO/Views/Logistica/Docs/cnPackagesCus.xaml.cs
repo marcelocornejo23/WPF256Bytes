@@ -36,8 +36,18 @@ namespace AppDRO
             if (ucParent != null)
             {
                 EdlDRO.cmDocPackage objDoc = (EdlDRO.cmDocPackage)ucParent._oEntContext;
+                if (ucParent.FormAction == Wpf256.Forms.Action.Insert || ucParent.FormAction == Wpf256.Forms.Action.Update)
+                {
+                    objDoc.AgentName = AgentID.oEntity.AgentName;
+                    objDoc.Address = AgentID.oEntity.AgentAddress;
+                    objDoc.AddressNote = AgentID.oEntity.AgentAddressNote;
+                    objDoc.CityID = AgentID.oEntity.CityID;
+                    objDoc.CityName = AgentID.oEntity.AgentCityName;
+                    objDoc.PostalCode = AgentID.oEntity.AgentPostalCode;
+                    objDoc.ProvCode = AgentID.oEntity.AgentProvCode;
+                }
                 AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
-                cn.SetCarrierID(objDoc.AgentID, AgentID.oEntity.CityID, objDoc.CarrierID, false);
+                cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
             }
         }
         #endregion

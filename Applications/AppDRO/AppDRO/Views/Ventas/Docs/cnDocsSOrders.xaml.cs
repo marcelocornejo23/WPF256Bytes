@@ -70,7 +70,7 @@ namespace AppDRO
         }
         #endregion
 
-        #region 
+        #region SetSearch
         public override void SetSearch()
         {
             objDoc.StdID = " ";
@@ -251,7 +251,7 @@ namespace AppDRO
                     }
                     else
                     {
-                        _AddRetVal = oBrl.UpdData(_oEntContext, bcApplication._UserLog);
+                        _AddRetVal = oBrl.UpdData(_oEntContext, bcApplication._UserLog).ToString();
                         Edl256.InpcHelper.CopyObject(_oEntContext, _oEntCollection[Index]);
                         AfterUpdItem();
                         if (_IsCnDocs && oPar.PrintAfterUpdate)

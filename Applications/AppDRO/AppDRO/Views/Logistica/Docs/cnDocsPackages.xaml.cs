@@ -22,6 +22,8 @@ namespace AppDRO
     public partial class cnDocsPackages : Wpf256.cnDocs
     {
         private EdlDRO.cmDocPackage objDoc;
+        int DocPtoRV = 2;
+        int DocPtoRX = 4;
         public cnDocsPackages()
         {
             _UpdateTabDetail = true;
@@ -80,12 +82,16 @@ namespace AppDRO
                 case 4:
                     EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
                     objDoc.Entity = oCustomer;
+                    objDoc.EntityID = objDoc.CustomerID;
+                    objDoc.EntityName = oCustomer.Name;
                     cnCus.SetAgent(objDoc.CustomerID, objDoc.AgentID);
                     break;
                 case 2:
                 case 3:
                     EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
                     objDoc.Entity = oSupplier;
+                    objDoc.EntityID = objDoc.SupplierID;
+                    objDoc.EntityName = oSupplier.Name;
                     cnSup.SetAgent(objDoc.SupplierID, objDoc.AgentID);
                     break;
             }
@@ -103,8 +109,14 @@ namespace AppDRO
         #region CarrierID
         private void CarrierID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            objDoc.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
-            objDoc.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
+            if (FormAction == Wpf256.Forms.Action.Insert || FormAction == Wpf256.Forms.Action.Update)
+            {
+                objDoc.CarrierName = CarrierID.oEntity.CarrierName;
+                objDoc.CarrierDeliveryPayment = CarrierID.oEntity.DeliveryPayment;
+                objDoc.CarrierLargeVolumes = CarrierID.oEntity.LargeVolumes;
+                objDoc.CarrierZoneID = CarrierID.oEntity.CarrierZoneID;
+                objDoc.CarrierZoneName = CarrierID.oEntity.CarrierZoneName;
+            }
         }
         #endregion
 
@@ -116,7 +128,6 @@ namespace AppDRO
                 BrlDRO.brDocsPackages oBrl = new BrlDRO.brDocsPackages();
                 try
                 {
-                    oBrl.GetDetail(objDoc, Wpf256.bcApplication._UserLog);
                     //SOLO PERMITE EDITAR EL CLIENTE Y EL AGENTE
                     //SI LOS REMITOS SON LOS QUE NO SE TRAZARON
                     //Y LA ETIQUETA SOLO CONTIENE ESTE TIPO DE REMITOS
@@ -147,6 +158,10 @@ namespace AppDRO
                             }
                         }
                     }
+                    else
+                    {
+                        oBrl.GetDetail(objDoc, Wpf256.bcApplication._UserLog);
+                    }
                 }
                 catch (Exception exCmd)
                 {
@@ -170,6 +185,86 @@ namespace AppDRO
             {
                 objDoc.PackID = Convert.ToInt32(_AddRetVal.Substring(0, 12));
             }
+        }
+        #endregion
+
+        #region dtgDetail_DataGridBeginEdit
+        private void dtgDetail_DataGridBeginEdit(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                EdlDRO.dgPackDet objDet = (EdlDRO.dgPackDet)dtgDetail.Items[dtgDetail.SelectedIndex];
+                objDet.ShipTypeID = objDoc.ShipTypeID;
+                string DocTyp = "";
+                string DocLet = "";
+                int DocPto = 0;
+                switch (objDoc.ShipTypeID)
+                {
+                    case 1:
+                        DocTyp = "RV";
+                        DocLet = "R";
+                        DocPto = DocPtoRV;
+                        dtgDetail.Columns[0].IsReadOnly = true;
+                        dtgDetail.Columns[2].IsReadOnly = true;
+                        dtgDetail.Columns[4].IsReadOnly = true;
+                        break;
+                    case 2:
+                        DocTyp = "DC";
+                        DocLet = "R";
+                        DocPto = DocPtoRX;
+                        dtgDetail.Columns[0].IsReadOnly = true;
+                        dtgDetail.Columns[4].IsReadOnly = true;
+                        break;
+                    case 3:
+                        DocTyp = "DE";
+                        DocLet = "R";
+                        DocPto = DocPtoRX;
+                        dtgDetail.Columns[0].IsReadOnly = true;
+                        dtgDetail.Columns[4].IsReadOnly = true;
+                        break;
+                    case 4:
+                        DocTyp = "RD";
+                        DocLet = "R";
+                        DocPto = DocPtoRX;
+                        dtgDetail.Columns[0].IsReadOnly = true;
+                        dtgDetail.Columns[4].IsReadOnly = true;
+                        break;
+                    case 9:
+                        DocTyp = "XX";
+                        dtgDetail.Columns[0].IsReadOnly = true;
+                        dtgDetail.Columns[4].IsReadOnly = true;
+                        dtgDetail.Columns[5].IsReadOnly = true;
+                        break;
+                }
+                objDet.DocTyp = DocTyp;
+                objDet.DocLet = DocLet;
+                objDet.DocPto = DocPto;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+        }
+        #endregion
+
+        #region ValidFormSave
+        public override string ValidFormSave()
+        {
+            string RetVal = "";
+            try
+            {
+                BrlDRO.brPackages oBrl = new BrlDRO.brPackages();
+                EdlDRO.cmServiceType oCod = oBrl.GetServiceCode(objDoc.CarrierID, objDoc.ShipTypeID,
+                    objDoc.ColdType, objDoc.Urgent, Wpf256.bcApplication._UserLog);
+                objDoc.ServiceTypeID = oCod.ServiceTypeID;
+                objDoc.ServiceTypeName = oCod.Name;
+                objDoc.ServiceCode = oCod.ServiceCode;
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            return RetVal;
         }
         #endregion
         public override void Debug()

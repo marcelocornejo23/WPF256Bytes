@@ -59,7 +59,7 @@ Begin
 	Begin Try
 		Select SupplierID=0,a.AgentID,a.AgentName,a.Cuit,a.Gln,
 			a.ATypeID,a.ATypeName,a.GlnActive,
-			a.Active,OrdNum=0,a.Address,
+			a.Active,OrdNum=0,a.Address,a.AddressNote,
 			CityID=isnull(a.CityID,0),
 			PostalCode=isnull(a.PostalCode,''),
 			CityName=isnull(a.CityName,''),
@@ -73,6 +73,7 @@ Begin
 			AgentName=isnull(b.AgentName,''),b.Cuit,
 			b.Gln,b.ATypeID,b.ATypeName,b.GlnActive,
 			a.Active,a.OrdNum,Address=isnull(b.Address,''),
+			AddressNote=isnull(b.AddressNote,''),
 			CityID=isnull(b.CityID,0),
 			PostalCode=isnull(b.PostalCode,''),
 			CityName=isnull(b.CityName,''),

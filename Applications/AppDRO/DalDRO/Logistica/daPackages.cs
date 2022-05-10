@@ -240,7 +240,7 @@ namespace DalDRO
         #endregion
 
         #region UpdData
-        public string UpdData(string XmlPath, string XmlEntity, string XmlPathDetail, string UserLog)
+        public int UpdData(string XmlPath, string XmlEntity, string XmlPathDetail, string UserLog)
         {
             int Flag = -1;
             try
@@ -278,7 +278,7 @@ namespace DalDRO
             {
                 throw ex;
             }
-            return Flag.ToString();
+            return Flag;
         }
         #endregion
     }

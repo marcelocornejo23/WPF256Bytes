@@ -44,6 +44,7 @@
 
         <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="3"
             Width="316" Height="90" Margin="25,0,10,0" Visibility="Collapsed"
+            DataGridBeginEdit="dtgDetail_DataGridBeginEdit"
             Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <cc:dgTemplateColumn Header="ORDEN" Width="70">
@@ -145,7 +146,7 @@
                 RaiseValueChanged="CarrierID_RaiseValueChanged"
                 Style="{DynamicResource LbvComboBoxStyle}"/>
             <dro:ccCboColdTypes Grid.Row="1" x:Name="ColdType" 
-                Key="Frio:" 
+                Key="Frio:" cntIsRequired="True"
                 lblWidth="35" cntMargin="290,0,0,0"
                 valBinding="true" valWidth="80"
                 Style="{DynamicResource LbvComboBoxStyle}"/>

@@ -13,6 +13,9 @@ namespace AppERP
 {
     public class ccCboCities : Wpf256.CustomControls.ccLblComboMul
     {
+        List<EdlERP.enCities> oEntities;
+        public EdlERP.enCities oEntity = new EdlERP.enCities();
+
         #region ValueChanged
         public static readonly RoutedEvent RaiseValueChangedEvent = EventManager.RegisterRoutedEvent("RaiseValueChanged", RoutingStrategy.Bubble,
             typeof(RoutedEventHandler), typeof(ccCboCities));
@@ -24,6 +27,15 @@ namespace AppERP
 
         public override void ValueChanged(object sender, RoutedEventArgs e)
         {
+            Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+            int EntityID = val.SelectedValue == null || val.SelectedIndex == -1 ? 0 : Convert.ToInt32(val.SelectedValue.ToString());
+            if (EntityID == 0)
+                oEntity = new EdlERP.enCities();
+            else
+            {
+                if (oEntities != null)
+                    oEntity = oEntities.Where(x => x.CityID == EntityID).Single();
+            }
             RaiseEvent(new RoutedEventArgs(RaiseValueChangedEvent));
         }
         #endregion
@@ -39,7 +51,7 @@ namespace AppERP
                 {
                     if (!String.IsNullOrEmpty(val.SearchText))
                     {
-                        List<EdlERP.enCities> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
                         foreach (EdlERP.enCities oEntity in oEntities.OrderBy(x => x.Name))
                         {
                             val._oItems.Add(new Edl256.edComboBox()

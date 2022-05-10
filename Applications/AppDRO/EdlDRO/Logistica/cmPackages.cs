@@ -28,7 +28,7 @@ namespace EdlDRO
         private int _cityid;
         private string _cityname;
         private string _provcode;
-        private string _addressnote="";
+        private string _addressnote = "";
         private int _priority;
         private bool? _deliverypayment;
         private int _coldtype;
@@ -159,8 +159,8 @@ namespace EdlDRO
         public bool CarrierLargeVolumes;
         public bool CarrierSignDispatchNotes;
         public bool Urgent;
-        public string ServiceTypeName="";
-        public string ServiceCode="";
+        public string ServiceTypeName = "";
+        public string ServiceCode = "";
         public string ShipTypeName = "";
         public string Docs = "";
         public string PackCode
@@ -301,37 +301,71 @@ namespace EdlDRO
         public string DocTyp
         {
             get { return _doctyp; }
-            set { _doctyp = value; RaisePropertyChanged("DocTyp");
+            set
+            {
+                _doctyp = value; RaisePropertyChanged("DocTyp");
                 RaisePropertyChanged("UniqueID");
             }
         }
         public int DocID
         {
             get { return _docid; }
-            set { _docid = value; RaisePropertyChanged("DocID");
+            set
+            {
+                _docid = value; RaisePropertyChanged("DocID");
                 RaisePropertyChanged("UniqueID");
             }
         }
         public string DocLet
         {
             get { return _doclet; }
-            set { _doclet = value; RaisePropertyChanged("DocLet");
+            set
+            {
+                _doclet = value; RaisePropertyChanged("DocLet");
                 RaisePropertyChanged("UniqueID");
             }
         }
         public int DocPto
         {
             get { return _docpto; }
-            set { _docpto = value; RaisePropertyChanged("DocPto");
+            set
+            {
+                _docpto = value; RaisePropertyChanged("DocPto");
                 RaisePropertyChanged("UniqueID");
             }
         }
         public int DocNum
         {
             get { return _docnum; }
-            set { _docnum = value; RaisePropertyChanged("DocNum");
+            set
+            {
+                _docnum = value; RaisePropertyChanged("DocNum");
                 RaisePropertyChanged("UniqueID");
             }
+        }
+        #endregion
+
+        #region IDataErrorInfo
+        public override string CheckColumns(string ColumnName)
+        {
+            string ErrorMsg = "";
+            switch (ColumnName)
+            {
+                case "DocID":
+                    if (ShipTypeID != 1 & DocID == 0)
+                        ErrorMsg = "DEBE INGRESAR EL NUMERO";
+                    break;
+                case "DocNum":
+                    if (ShipTypeID == 1 & DocNum == 0)
+                        ErrorMsg = "DEBE INGRESAR EL NUMERO DE REMITO";
+                    else
+                    {
+                        if ((ShipTypeID == 2 || ShipTypeID == 3 || ShipTypeID == 4) & DocID == 0 & DocNum == 0)
+                            ErrorMsg = "DEBE INGRESAR EL NUMERO DE REMITO";
+                    }
+                    break;
+            }
+            return ErrorMsg;
         }
         #endregion
 
@@ -348,7 +382,7 @@ namespace EdlDRO
     #endregion
 
     #region cmDocPackage
-    public class cmDocPackage: cmPackage
+    public class cmDocPackage : cmPackage
     {
         #region Properties
         private int _customerid;
@@ -540,7 +574,9 @@ namespace EdlDRO
         public int ReEntry
         {
             get { return _reentry; }
-            set { _reentry = value; 
+            set
+            {
+                _reentry = value;
                 RaisePropertyChanged("ReEntry");
                 RaisePropertyChanged("Flag2");
             }
@@ -614,7 +650,7 @@ namespace EdlDRO
     #region dgPackCod
     public class dgPackCod : Edl256.dgRowCrud
     {
-        private string _packcode="";
+        private string _packcode = "";
         private string _agentname;
         private int _shipid;
 
@@ -629,7 +665,7 @@ namespace EdlDRO
                 RaisePropertyChanged("ShipTypeID");
                 RaisePropertyChanged("PackID");
                 RaisePropertyChanged("BoxNum");
-                if(String.IsNullOrEmpty(_packcode))
+                if (String.IsNullOrEmpty(_packcode))
                 {
                     _agentname = "";
                     RaisePropertyChanged("AgentName");
@@ -652,7 +688,7 @@ namespace EdlDRO
             {
                 int retval = 0;
                 if (!String.IsNullOrEmpty(PackCode))
-                    if(PackCode.Length==13)
+                    if (PackCode.Length == 13)
                         retval = Convert.ToInt32(PackCode.Substring(1, 9));
                 return retval;
             }
@@ -719,10 +755,10 @@ namespace EdlDRO
     #region dgPackRen
     public class dgPackRen : Edl256.dgDocDetail
     {
-        private string _packcode="";
+        private string _packcode = "";
         private string _agentname;
         private int _packid;
-        private string _note="";
+        private string _note = "";
 
         #region Properties
         public string PackCode
@@ -893,7 +929,7 @@ namespace EdlDRO
         public int SendID;
     }
 
-    public class rgPackage: cmPackage
+    public class rgPackage : cmPackage
     {
         public List<enPackageDetail> Detail = new List<enPackageDetail>();
     }

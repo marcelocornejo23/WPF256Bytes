@@ -160,14 +160,8 @@ Begin
 
 			If @ShipTypeID=1
 				Begin
-					Declare @WorkID int=0,@PrepType int=1,@DocTypeID int=99,@Cai char(14)=''
-					Declare @InvTypeID int=1,@FacTypeID int=1,@FacItemID int=1,
-						@PayTypeID int=0,@PayMethID int=0
-					Select @InvTypeID=InvTypeID,@FacTypeID=FacTypeID,@FacItemID=FacItemID,
-						@PayTypeID=PayTypeID,@PayMethID=PayMethID
-						From [sal].[vCustomersBase]
-						Where CustomerID=@EntityID
-
+					Declare @WorkID int=0,@InvTypeID int=255,@FacTypeID int=1,
+						@FacItemID int=1,@PrepType int=1
 					Select Top 1 @WorkID=y.WorkID
 						From OpenXml (@iDoc,@XmlPath,2)
 							With (DocPto int,DocNum int) x
@@ -206,14 +200,15 @@ Begin
 						From [sal].[DispatchNotes] 
 						Where WorkID In (Select SendID From [log].[PackagesDetail]
 							Where PackID=@PackID) and AgentID<>@AgentID
+					Declare @DocTypeID int=1,@PayTypeID int=0,@PayMethID int=0,@Cai char(14)=''
 					Insert Into [sal].[DispatchNotes]
 						(DocPto,DocNum,WorkID,DocDate,InvTypeID,FacTypeID,FacItemID,DocTypeID,
 							CustomerID,CustInvID,CustPayID,AgentID,PayTypeID,PayMethID,Cai,
-							CreUser,CreDate)
+							CreUser,CreDate,Trans)
 						Select x.DocPto,x.DocNum,
 							@WorkID,@UpdDate,@InvTypeID,@FacTypeID,@FacItemID,@DocTypeID,
 							@EntityID,@EntityID,@EntityID,@AgentID,@PayTypeID,@PayMethID,
-							@Cai,@UserLog,@UpdDate
+							@Cai,@UserLog,@UpdDate,Trans=0
 						From OpenXml (@iDoc,@XmlPath,2)
 							With (DocPto int,DocNum int) x
 						Left Outer Join [sal].[DispatchNotes] y On x.DocPto=y.DocPto

@@ -519,7 +519,7 @@ namespace Wpf256
             foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
             {
                 string nombre = ctrl.Name;
-                if (ctrl is Wpf256.CustomControls.ccLblBase)
+                if (ctrl is Wpf256.CustomControls.ccLblBase & ctrl.IsVisible)
                 {
                     if (ctrl.valValidationError.Length != 0)
                     {

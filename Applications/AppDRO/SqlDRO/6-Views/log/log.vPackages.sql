@@ -50,7 +50,7 @@ As
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [sal].[DispatchNotes] c On b.SendID=c.WorkID
-	Where a.ShipTypeID=1
+	Where a.ShipTypeID=1 and b.PackID is not null
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
 		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
@@ -59,7 +59,7 @@ As
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [pur].[Devolutions] c On b.SendID=c.WorkID
 	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
-	Where a.ShipTypeID=2
+	Where a.ShipTypeID=2 and b.PackID is not null
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
 		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
@@ -68,7 +68,7 @@ As
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [sto].[Destructions] c On b.SendID=c.WorkID
 	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
-	Where a.ShipTypeID=3
+	Where a.ShipTypeID=3 and b.PackID is not null
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,c.DocTyp,c.DocID,
 		DocLet=isnull(d.DocLet,''),DocPto=isnull(d.DocPto,0),
@@ -77,13 +77,13 @@ As
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [sal].[DevRejected] c On b.SendID=c.WorkID
 	Left Outer Join [sto].[DispatchNotes] d On d.DocID=c.DisID
-	Where a.ShipTypeID=4
+	Where a.ShipTypeID=4 and b.PackID is not null
 	Union
 	Select a.PackID,a.ShipTypeID,b.SendID,DocTyp='XX',DocID=c.PackID,
 		DocLet='',DocPto=0,DocNum=0,DocTypeID=a.ShipTypeID
 	From [log].[Packages] a
 	Left Outer Join [log].[PackagesDetail] b On a.PackID=b.PackID
 	Left Outer Join [log].[Packages] c On b.SendID=c.PackID
-	Where a.ShipTypeID=9
+	Where a.ShipTypeID=9 and b.PackID is not null
 GO
 
