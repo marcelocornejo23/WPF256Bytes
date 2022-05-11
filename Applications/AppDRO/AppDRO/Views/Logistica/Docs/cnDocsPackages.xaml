@@ -25,6 +25,25 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>            
         </Grid.RowDefinitions>
+
+        <cc:ccLblTextBox Grid.Row="0" x:Name="AgentName" 
+            Key="Destino:" cntTabOrder="8" Visibility="Collapsed" 
+            valWidth="200" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="ProvCode" 
+            Key="Pcia:" cntTabOrder="9" Visibility="Collapsed" 
+            txtTextAlignment="Center"
+            valWidth="25" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="CityName" 
+            Key="Localidad:" cntTabOrder="10" Visibility="Collapsed"
+            valWidth="120" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="0" x:Name="StdId" 
+            Key="Estado:" Visibility="Collapsed" 
+            valWidth="20" valBinding="True" cntIsGridQuery="true" 
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+
         <dro:ccCboShipTypes Grid.Row="0" x:Name="ShipTypeID" 
             Key="Tipo:" cntTabOrder="1"
             valBinding="true" cntIsRequired="true" 
@@ -35,7 +54,7 @@
         <cc:ccLblTextBox Grid.Row="0" x:Name="PackID" 
             cntTabOrder="2" valBinding="True"
             cntMargin="275,0,0,0" 
-            cntIsGridQuery="true" cntIsRequired="False"
+            cntIsGridQuery="false" cntIsRequired="False"
             Style="{DynamicResource logPackIDStyle}"/>
 
         <dro:cnPackagesVar Grid.Row="1" Margin="10,5,0,0" x:Name="cnVar"/>
@@ -201,6 +220,32 @@
                 txtStringFormatDisabled="000;;###"
                 cntIsRequired="true"                         
                 Style="{DynamicResource LbvSpinnerStyle}"/>
+        </Grid>
+
+        <Grid Grid.Row="6" Margin="0,5,0,0" x:Name="grd6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <cc:ccLblTextBlock Grid.Column="0" x:Name="PackCode" 
+                Key="Número de Guía:" valWidth="100"
+                cntIsGridQuery="true" cntTabOrder="1"
+                valQueryWidth="80" cntKeyQuery="Nº de Guía"
+                valBinding="True" cntMargin="75,0,55,0" 
+                lblTextAlignment="Center" txtTextAlignment="Center"
+                Style="{DynamicResource LbhTextBlockStyle}"/>
+            <cc:ccPopupExpander Grid.Column="1"
+                CntMain="AppERP.cnStdDocStd,AppERP"
+                CntMain2="AppERP.cnStdDocSum,AppERP"
+                CntChild="AppERP.cnStdDocDet,AppERP"
+                ChildTop="False" PopType="3"
+                Height="50" VerticalAlignment="Top"
+                HorizontalAlignment="Right" />
         </Grid>
     </Grid>
 </ui:cnDocs>

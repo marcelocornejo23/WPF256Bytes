@@ -132,6 +132,8 @@ namespace BrlDRO
                     oEntity.StdID = dr["StdID"].ToString().Trim();
                     oEntity.UpdUser = dr["UpdUser"].ToString().Trim();
                     oEntity.UpdDate = Bdl256.fnHelper.ConvertToDateTime(dr["UpdDate"]);
+                    oEntity.CreUser = oEntity.UpdUser;
+                    oEntity.CreDate = oEntity.UpdDate;
                     if (oEntity.ShipTypeID == 1 || oEntity.ShipTypeID == 4)
                     {
                         oEntity.CustomerID = oEntity.EntityID;
@@ -142,6 +144,11 @@ namespace BrlDRO
                         oEntity.SupplierID = oEntity.EntityID;
                         oEntity.SupplierName = dr["EntityName"].ToString().Trim();
                     }
+                    oEntity.AgentCityName = oEntity.CityName;
+                    oEntity.AgentProvCode = oEntity.ProvCode;
+                    oEntity.AgentAddress = oEntity.Address;
+                    oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
+                    oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
                     oEntities.Add(oEntity);
                 }
             }

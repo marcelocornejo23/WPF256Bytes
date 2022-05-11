@@ -126,11 +126,11 @@
                             Style="{DynamicResource LbvComboBoxStyle}"/>
                     </Grid>
                     <cc:ccPopupExpander Grid.Column="1"
-                        CntMain="AppERP.cnStdDocStd,AppERP"  
-                        CntMain2="AppERP.cnStdDocSum,AppERP"     
-                        CntChild="AppERP.cnStdDocDet,AppERP"         
-                        ChildTop="False" PopType="3"          
-                        Height="50" VerticalAlignment="Top"                    
+                        CntMain="AppERP.cnStdDocStd,AppERP"
+                        CntMain2="AppERP.cnStdDocSum,AppERP"
+                        CntChild="AppERP.cnStdDocDet,AppERP"
+                        ChildTop="False" PopType="3"
+                        Height="50" VerticalAlignment="Top"
                         HorizontalAlignment="Right" />
                 </Grid>
                 <cc:ccLblTextBox Grid.Row="2" x:Name="Note" 

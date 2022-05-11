@@ -59,6 +59,7 @@ namespace AppDRO
             cnCus.Visibility = objDoc.ShipTypeID == 1 || objDoc.ShipTypeID == 4 ? Visibility.Visible : Visibility.Collapsed;
             cnSup.Visibility = objDoc.ShipTypeID == 2 || objDoc.ShipTypeID == 3 ? Visibility.Visible : Visibility.Collapsed;
             dtgDetail.Visibility = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? Visibility.Collapsed : Visibility.Visible;
+            PackCode.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(75, 0, 55, 0) : new Thickness(110, 0, 55, 0);
             PackID.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(275, 0, 0, 0) : new Thickness(345, 0, 0, 0);
             grd4.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(0, 5, 0, 0) : new Thickness(35, 5, 0, 0);
             grd5.Margin = objDoc.ShipTypeID == 5 || objDoc.ShipTypeID == 0 ? new Thickness(0, 5, 0, 0) : new Thickness(35, 5, 0, 0);
@@ -76,25 +77,29 @@ namespace AppDRO
         #region GetEntity
         public override void GetEntity(Edl256.cmBaseINPC oEntity)
         {
-            switch (objDoc.ShipTypeID)
+            try
             {
-                case 1:
-                case 4:
-                    EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
-                    objDoc.Entity = oCustomer;
-                    objDoc.EntityID = objDoc.CustomerID;
-                    objDoc.EntityName = oCustomer.Name;
-                    cnCus.SetAgent(objDoc.CustomerID, objDoc.AgentID);
-                    break;
-                case 2:
-                case 3:
-                    EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
-                    objDoc.Entity = oSupplier;
-                    objDoc.EntityID = objDoc.SupplierID;
-                    objDoc.EntityName = oSupplier.Name;
-                    cnSup.SetAgent(objDoc.SupplierID, objDoc.AgentID);
-                    break;
+                switch (objDoc.ShipTypeID)
+                {
+                    case 1:
+                    case 4:
+                        EdlERP.cmCustomer oCustomer = (EdlERP.cmCustomer)oEntity;
+                        objDoc.Entity = oCustomer;
+                        objDoc.EntityID = objDoc.CustomerID;
+                        objDoc.EntityName = oCustomer.Name;
+                        cnCus.SetAgent(objDoc.CustomerID, objDoc.AgentID);
+                        break;
+                    case 2:
+                    case 3:
+                        EdlERP.cmSupplier oSupplier = (EdlERP.cmSupplier)oEntity;
+                        objDoc.Entity = oSupplier;
+                        objDoc.EntityID = objDoc.SupplierID;
+                        objDoc.EntityName = oSupplier.Name;
+                        cnSup.SetAgent(objDoc.SupplierID, objDoc.AgentID);
+                        break;
+                }
             }
+            catch { }
         }
         #endregion
 
@@ -263,6 +268,22 @@ namespace AppDRO
             catch (Exception exCmd)
             {
                 Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
+            }
+            return RetVal;
+        }
+        #endregion
+
+        #region ValidEdit
+        public override string ValidEdit()
+        {
+            string RetVal = "";
+            Edl256.cmDocs obj = (Edl256.cmDocs)_oEntContext;
+            if (obj.Closed != null && (bool)obj.Closed) return "Pertenece a un Periodo Anterior que ha sido Cerrado";
+            switch (obj.StdID)
+            {
+                case "A":
+                    RetVal = "El Comprobante se encuentra Anulado";
+                    break;
             }
             return RetVal;
         }

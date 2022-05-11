@@ -28,16 +28,16 @@ namespace AppDRO
             Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
             if (ucParent != null)
             {
+                EdlDRO.cmDocPackage objDoc = (EdlDRO.cmDocPackage)ucParent._oEntContext;
                 if (ucParent.FormAction == Wpf256.Forms.Action.Insert || ucParent.FormAction == Wpf256.Forms.Action.Update)
                 {
-                    EdlDRO.cmDocPackage objDoc = (EdlDRO.cmDocPackage)ucParent._oEntContext;
                     if (objDoc.CityID == 0) objDoc.CarrierID = 0;
                     objDoc.CityName = CityID.oEntity.Name;
                     objDoc.PostalCode = CityID.oEntity.PostalCode;
                     objDoc.ProvCode = CityID.oEntity.ProvCode;
-                    AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
-                    cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
                 }
+                AppDRO.cnDocsPackages cn = (AppDRO.cnDocsPackages)ucParent;
+                cn.SetCarrierID(objDoc.AgentID, objDoc.CityID, objDoc.CarrierID, false);
             }
         }
         #endregion

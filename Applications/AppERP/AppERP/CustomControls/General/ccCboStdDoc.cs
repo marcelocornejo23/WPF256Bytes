@@ -17,33 +17,37 @@ namespace AppERP
         #region GetList
         public override void GetList(object sender, RoutedEventArgs e)
         {
-            Edl256.cmDocs objDoc = (Edl256.cmDocs)ucParent._oEntContext;
-            BrlERP.brStdDoc oBrl = new BrlERP.brStdDoc();
-            try
+            Wpf256.cnChildToolBar ucParent = Wpf256.ControlsHelper.FindParentcnChildToolBar(this);
+            if (ucParent != null)
             {
-                List<EdlERP.enStdDoc> oEntities = oBrl.GetList(objDoc.DocTyp, Wpf256.bcApplication._UserLog);
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
+                Edl256.cmDocs objDoc = (Edl256.cmDocs)ucParent._oEntContext;
+                BrlERP.brStdDoc oBrl = new BrlERP.brStdDoc();
+                try
                 {
-                    foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.StdID))
+                    List<EdlERP.enStdDoc> oEntities = oBrl.GetList(objDoc.DocTyp, Wpf256.bcApplication._UserLog);
+                    Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                    if (val != null)
                     {
-                        val._oItems.Add(new Edl256.edComboBox()
+                        foreach (EdlERP.enStdDoc oEntity in oEntities.OrderBy(x => x.StdID))
                         {
-                            IdStr = oEntity.StdID,
-                            Name = oEntity.Name.ToString(),
-                        });
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdStr = oEntity.StdID,
+                                Name = oEntity.Name.ToString(),
+                            });
+                        }
+                        val.SelectedValuePath = "IdStr";
+                        val.DisplayMemberPath = "Name";
                     }
-                    val.SelectedValuePath = "IdStr";
-                    val.DisplayMemberPath = "Name";
                 }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
+                catch (Exception exCmd)
+                {
+                    Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+                }
+                finally
+                {
+                    oBrl = null;
+                }
             }
         }
         #endregion

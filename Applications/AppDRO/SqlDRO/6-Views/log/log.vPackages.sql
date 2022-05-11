@@ -31,7 +31,8 @@ Create Or Alter View [log].[vDocPackages]
 As
 	Select a.*,
 		CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
-		CarrierZoneName=isnull(c.Name,isnull(d.name,''))
+		CarrierZoneName=isnull(c.Name,isnull(d.name,'')),
+		AgentGln=isnull(e.Gln,''),AgentTypeName=isnull(f.Name,'')
 		From [log].[vPackages] a
 		Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
 			and ((b.EntityType='A' and b.EntityID=a.AgentID) or
@@ -41,6 +42,8 @@ As
 			and b.CarrierZoneID=c.CarrierZoneID
 		Left Outer Join [log].[CarrierZones] d On d.CarrierID=a.CarrierID 
 			and d.Name='GENERAL'
+		Left Outer Join [snt].[Agents] e On a.AgentID=e.AgentID
+		Left Outer Join [snt].[AgentTypes] f On e.ATypeID=f.ATypeID
 GO
 
 Create Or Alter View [log].[vPackagesDetail]

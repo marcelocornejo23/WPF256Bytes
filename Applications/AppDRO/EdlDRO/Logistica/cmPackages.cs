@@ -40,7 +40,9 @@ namespace EdlDRO
         public int PackID
         {
             get { return _packid; }
-            set { _packid = value; RaisePropertyChanged("PackID"); }
+            set { _packid = value; RaisePropertyChanged("PackID");
+                RaisePropertyChanged("PackCode");
+            }
         }
         public int CarrierID
         {
@@ -70,7 +72,9 @@ namespace EdlDRO
         public int ShipTypeID
         {
             get { return _shiptypeid; }
-            set { _shiptypeid = value; RaisePropertyChanged("ShipTypeID"); }
+            set { _shiptypeid = value; RaisePropertyChanged("ShipTypeID");
+                RaisePropertyChanged("PackCode");
+            }
         }
         public int Boxes
         {
@@ -410,6 +414,19 @@ namespace EdlDRO
             set { _suppliername = value; RaisePropertyChanged("SupplierName"); }
         }
         #endregion
+
+        #region Agente
+        public string AgentCityName { get; set; }
+        public string AgentProvCode { get; set; }
+        public string AgentAddress { get; set; }
+        public string AgentGln { get; set; }
+        public string AgentTypeName { get; set; }
+        #endregion
+
+        public override void Init()
+        {
+            DocTyp = "ED";
+        }
 
         #region Detail
         public Edl256.FullObservableCollection<dgPackDet> Detail = new Edl256.FullObservableCollection<dgPackDet>();
