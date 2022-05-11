@@ -6,7 +6,9 @@ As
 			case when a.AddressNumber='' then '' else ' Nº '+a.AddressNumber end+
 			case when a.AddressFloor=0 then '' else ' Piso '+
 			Right('00'+Convert(varchar(2),a.AddressFloor),2) end,
-		a.AddressNote,a.CityID,a.PostalCode,
+		a.AddressNote,a.CityID,
+		PostalCode=case when a.PostalCode='' then isnull(b.PostalCode,'')
+			else a.PostalCode end,
 		ProvCode=isnull(b.ProvCode,''),
 		ProvinceName=isnull(b.ProvinceName,''),
 		ProvinceID=isnull(b.ProvinceID,0),

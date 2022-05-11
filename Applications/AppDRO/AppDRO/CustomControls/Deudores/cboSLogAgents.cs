@@ -35,9 +35,9 @@ namespace AppDRO
                         ValStr1 = y.AgentGln.ToString(),
                         ValStr2 = y.AgentCityName.ToString(),
                         ValStr3 = y.AgentProvCode.ToString(),
-                        ValStr4 = y.AgentTypeName.ToString(),
-                        ValStr5 = y.AgentAddress.ToString(),
-                        ValStr6 = y.AgentPostalCode.ToString(),
+                        ValStr4 = y.AgentAddress.ToString(),
+                        ValStr5 = y.AgentPostalCode.ToString(),
+                        ValStr6 = y.AgentTypeName.ToString()
                     }).ToList());
                     val.SelectedValuePath = "IdInt";
                     val.DisplayMemberPath = "Name";
@@ -79,9 +79,9 @@ namespace AppDRO
                                 ValStr1 = oEntity.AgentGln.ToString(),
                                 ValStr2 = oEntity.AgentCityName.ToString(),
                                 ValStr3 = oEntity.AgentProvCode.ToString(),
-                                ValStr4 = oEntity.AgentTypeName.ToString(),
-                                ValStr5 = oEntity.AgentAddress.ToString(),
-                                ValStr6 = oEntity.AgentPostalCode.ToString(),
+                                ValStr4 = oEntity.AgentAddress.ToString(),
+                                ValStr5 = oEntity.AgentPostalCode.ToString(),
+                                ValStr6 = oEntity.AgentTypeName.ToString(),
                             });
                         }
                     }
@@ -99,95 +99,6 @@ namespace AppDRO
         #endregion
     }
 
-    public class ccCboSAgents : Wpf256.CustomControls.ccLblComboMul
-    {
-        #region UpdList
-        public override void UpdList(int EntityID)
-        {
-            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
-            try
-            {
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
-                {
-                    val.SearchText = EntityID.ToString();
-                    val.SearchByID = true;
-                    val._oItems.Clear();
-                    List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                    val._oItems.AddRange(oEntities.OrderBy(x => x.AgentName).Select(y => new Edl256.edComboBox
-                    {
-                        IdInt = y.AgentID,
-                        Name = y.AgentName.ToString(),
-                        Active = y.Active == false ? false : y.GlnActive,
-                        ValStr0 = Wpf256.BaseHelper.StrZero(y.AgentID, 5),
-                        ValStr1 = y.AgentName.ToString(),
-                        ValStr2 = y.AgentProvCode.ToString(),
-                        ValStr3 = y.AgentCityName.ToString(),
-                        ValStr4 = y.AgentGln.ToString(),
-                        ValStr5 = y.AgentTypeName.ToString(),
-                        ValStr6 = y.AgentAddress.ToString(),
-                        ValStr7 = y.AgentPostalCode.ToString(),
-                    }).ToList());
-                    val.SelectedValuePath = "IdInt";
-                    val.DisplayMemberPath = "Name";
-                    val.UpdList();
-                    val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
-            }
-        }
-        #endregion
-
-        #region GetList
-        public override void GetList(object sender, RoutedEventArgs e)
-        {
-            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
-            try
-            {
-                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
-                if (val != null)
-                {
-                    if (!String.IsNullOrEmpty(val.SearchText))
-                    {
-                        List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
-                        foreach (EdlDRO.enAgent oEntity in oEntities.OrderBy(x => x.AgentName))
-                        {
-                            val._oItems.Add(new Edl256.edComboBox()
-                            {
-                                IdInt = oEntity.AgentID,
-                                Name = oEntity.AgentName.ToString(),
-                                Active = oEntity.Active == false ? false : oEntity.GlnActive,
-                                ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.AgentID, 5),
-                                ValStr1 = oEntity.AgentName.ToString(),
-                                ValStr2 = oEntity.AgentProvCode.ToString(),
-                                ValStr3 = oEntity.AgentCityName.ToString(),
-                                ValStr4 = oEntity.AgentGln.ToString(),
-                                ValStr5 = oEntity.AgentTypeName.ToString(),
-                                ValStr6 = oEntity.AgentAddress.ToString(),
-                                ValStr7 = oEntity.AgentPostalCode.ToString(),
-                            });
-                        }
-                    }
-                }
-            }
-            catch (Exception exCmd)
-            {
-                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
-            }
-            finally
-            {
-                oBrl = null;
-            }
-        }
-        #endregion
-    }
     public class dgCboSAgents : Wpf256.CustomControls.dgComboMul
     {
         #region GetList
@@ -286,8 +197,9 @@ namespace AppDRO
                             ValStr1 = oEntity.AgentGln.ToString(),
                             ValStr2 = oEntity.AgentCityName.ToString(),
                             ValStr3 = oEntity.AgentProvCode.ToString(),
-                            ValStr4 = oEntity.AgentTypeName.ToString(),
-                            ValStr5 = oEntity.AgentAddress.ToString()
+                            ValStr4 = oEntity.AgentAddress.ToString(),
+                            ValStr5 = oEntity.AgentPostalCode.ToString(),
+                            ValStr6 = oEntity.AgentTypeName.ToString()
                         });
                     }
                     val.SelectedValuePath = "IdInt";
@@ -338,6 +250,96 @@ namespace AppDRO
         #endregion
     }
 
+
+    public class ccCboSAgents : Wpf256.CustomControls.ccLblComboMul
+    {
+        #region UpdList
+        public override void UpdList(int EntityID)
+        {
+            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    val.SearchText = EntityID.ToString();
+                    val.SearchByID = true;
+                    val._oItems.Clear();
+                    List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                    val._oItems.AddRange(oEntities.OrderBy(x => x.AgentName).Select(y => new Edl256.edComboBox
+                    {
+                        IdInt = y.AgentID,
+                        Name = y.AgentName.ToString(),
+                        Active = y.Active == false ? false : y.GlnActive,
+                        ValStr0 = Wpf256.BaseHelper.StrZero(y.AgentID, 5),
+                        ValStr1 = y.AgentName.ToString(),
+                        ValStr2 = y.AgentProvCode.ToString(),
+                        ValStr3 = y.AgentCityName.ToString(),
+                        ValStr4 = y.AgentGln.ToString(),
+                        ValStr5 = y.AgentAddress.ToString(),
+                        ValStr6 = y.AgentPostalCode.ToString(),
+                        ValStr7 = y.AgentTypeName.ToString(),
+                    }).ToList());
+                    val.SelectedValuePath = "IdInt";
+                    val.DisplayMemberPath = "Name";
+                    val.UpdList();
+                    val.SelectedIndex = EntityID != 0 ? val.FirstItem : -1;
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+
+        #region GetList
+        public override void GetList(object sender, RoutedEventArgs e)
+        {
+            BrlDRO.brSAgents oBrl = new BrlDRO.brSAgents();
+            try
+            {
+                Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
+                if (val != null)
+                {
+                    if (!String.IsNullOrEmpty(val.SearchText))
+                    {
+                        List<EdlDRO.enAgent> oEntities = oBrl.GetList(val.SearchText, val.SearchByID, Wpf256.bcApplication._UserLog);
+                        foreach (EdlDRO.enAgent oEntity in oEntities.OrderBy(x => x.AgentName))
+                        {
+                            val._oItems.Add(new Edl256.edComboBox()
+                            {
+                                IdInt = oEntity.AgentID,
+                                Name = oEntity.AgentName.ToString(),
+                                Active = oEntity.Active == false ? false : oEntity.GlnActive,
+                                ValStr0 = Wpf256.BaseHelper.StrZero(oEntity.AgentID, 5),
+                                ValStr1 = oEntity.AgentName.ToString(),
+                                ValStr2 = oEntity.AgentProvCode.ToString(),
+                                ValStr3 = oEntity.AgentCityName.ToString(),
+                                ValStr4 = oEntity.AgentGln.ToString(),
+                                ValStr5 = oEntity.AgentAddress.ToString(),
+                                ValStr6 = oEntity.AgentPostalCode.ToString(),
+                                ValStr7 = oEntity.AgentTypeName.ToString(),
+                            });
+                        }
+                    }
+                }
+            }
+            catch (Exception exCmd)
+            {
+                Wpf256.CustomControls.TaskDialog.ShowException(exCmd);
+            }
+            finally
+            {
+                oBrl = null;
+            }
+        }
+        #endregion
+    }
     public class ccCboRegSAgents : ccCboSAgents
     {
         #region ValueChanged

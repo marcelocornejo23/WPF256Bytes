@@ -32,7 +32,9 @@ As
 	Select a.*,
 		CarrierZoneID=isnull(c.CarrierZoneID,d.CarrierZoneID),
 		CarrierZoneName=isnull(c.Name,isnull(d.name,'')),
-		AgentGln=isnull(e.Gln,''),AgentTypeName=isnull(f.Name,'')
+		AgentGln=isnull(e.Gln,''),AgentTypeName=isnull(f.Name,''),
+		CustomerID=case when a.ShipTypeID in (1,4) then a.EntityID else 0 end,
+		SupplierID=case when a.ShipTypeID in (2,3) then a.EntityID else 0 end
 		From [log].[vPackages] a
 		Left Outer Join [log].[CarrierCoverage] b On a.CarrierID=b.CarrierID
 			and ((b.EntityType='A' and b.EntityID=a.AgentID) or

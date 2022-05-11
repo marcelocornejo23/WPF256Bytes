@@ -147,6 +147,7 @@ namespace BrlDRO
                     oEntity.AgentCityName = oEntity.CityName;
                     oEntity.AgentProvCode = oEntity.ProvCode;
                     oEntity.AgentAddress = oEntity.Address;
+                    oEntity.AgentPostalCode = oEntity.PostalCode;
                     oEntity.AgentGln = dr["AgentGln"].ToString().Trim();
                     oEntity.AgentTypeName = dr["AgentTypeName"].ToString().Trim();
                     oEntities.Add(oEntity);

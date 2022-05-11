@@ -419,6 +419,7 @@ namespace EdlDRO
         public string AgentCityName { get; set; }
         public string AgentProvCode { get; set; }
         public string AgentAddress { get; set; }
+        public string AgentPostalCode { get; set; }
         public string AgentGln { get; set; }
         public string AgentTypeName { get; set; }
         #endregion

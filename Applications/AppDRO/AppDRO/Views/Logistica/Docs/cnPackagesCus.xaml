@@ -22,8 +22,8 @@
             HorizontalAlignment="Left" VerticalAlignment="Top"/>
         <dro:ccCboSAgentCust Grid.Row="1" x:Name="AgentID" 
             valBinding="true" Key="Agente:"
-            cntIsRequired="true" cntMargin="50,0,0,0" 
+            cntIsRequired="true" cntMargin="60,0,0,0" 
             RaiseValueChanged="AgentID_RaiseValueChanged"
-            Style="{DynamicResource sntAgentStyle}"/>
+            Style="{DynamicResource worAgentStyle}"/>
     </Grid>
 </UserControl>

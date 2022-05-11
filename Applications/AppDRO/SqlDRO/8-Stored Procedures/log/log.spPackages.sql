@@ -160,8 +160,14 @@ Begin
 
 			If @ShipTypeID=1
 				Begin
-					Declare @WorkID int=0,@InvTypeID int=255,@FacTypeID int=1,
-						@FacItemID int=1,@PrepType int=1
+					Declare @WorkID int=0,@PrepType int=1,@DocTypeID int=99,@Cai char(14)=''
+					Declare @InvTypeID int=1,@FacTypeID int=1,@FacItemID int=1,
+						@PayTypeID int=0,@PayMethID int=0
+					Select @InvTypeID=InvTypeID,@FacTypeID=FacTypeID,@FacItemID=FacItemID,
+						@PayTypeID=PayTypeID,@PayMethID=PayMethID
+						From [sal].[vCustomersBase]
+						Where CustomerID=@EntityID
+
 					Select Top 1 @WorkID=y.WorkID
 						From OpenXml (@iDoc,@XmlPath,2)
 							With (DocPto int,DocNum int) x
@@ -172,9 +178,11 @@ Begin
 						Begin
 							Insert Into [sal].[WorkOrders]
 								(CustomerID,AgentID,CarrierID,InvTypeID,FacTypeID,FacItemID,
-									ColdType,PrepType,Priority,DeliveryPayment,CreUser,PackID) 
+									ColdType,PrepType,Priority,DeliveryPayment,CreUser,PackID,
+									UpdUser,UpdDate,PreUser,PreDate,PrnUser,PrnDate) 
 								Select EntityID,AgentID,CarrierID,@InvTypeID,@FacTypeID,@FacItemID,
-									ColdType,@PrepType,Priority,DeliveryPayment,UpdUser,@PackID
+									ColdType,@PrepType,Priority,DeliveryPayment,UpdUser,@PackID,
+									UpdUser,UpdDate,UpdUser,UpdDate,UpdUser,UpdDate
 									From [log].[Packages] Where PackID=@PackID
 							Set @WorkID=(Select Scope_Identity())
 							Insert Into [log].[PackagesDetail]
@@ -200,7 +208,6 @@ Begin
 						From [sal].[DispatchNotes] 
 						Where WorkID In (Select SendID From [log].[PackagesDetail]
 							Where PackID=@PackID) and AgentID<>@AgentID
-					Declare @DocTypeID int=1,@PayTypeID int=0,@PayMethID int=0,@Cai char(14)=''
 					Insert Into [sal].[DispatchNotes]
 						(DocPto,DocNum,WorkID,DocDate,InvTypeID,FacTypeID,FacItemID,DocTypeID,
 							CustomerID,CustInvID,CustPayID,AgentID,PayTypeID,PayMethID,Cai,
@@ -278,7 +285,7 @@ Begin
 								and q.CustomerID=@EntityID and q.AgentID=@AgentID
 							Group By w.WorkID
 				End
-			If @ShipTypeID=99
+			If @ShipTypeID=9
 				Begin
 					Insert Into [log].[PackagesDetail]
 						(PackID,SendID)
@@ -305,6 +312,8 @@ Begin
 End
 Return @Flag
 GO
+
+
 
 Create Or Alter Procedure [log].[uspAddDocsPackages]
 (
