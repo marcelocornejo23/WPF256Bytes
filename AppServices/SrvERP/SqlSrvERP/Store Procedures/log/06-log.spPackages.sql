@@ -163,6 +163,17 @@ Begin
 						and c.AgentID is not null
 					Group By a.PackID,c.AgentID) z
 				Where y.PackID=z.PackID
+			Update [256DRO].[log].[Packages]
+				Set AgentID=z.AgentID
+				From [256DRO].[log].[Packages] y,
+				(Select a.PackID,c.AgentID
+					From [256DRO].[log].[Packages] a
+					Left Outer Join [256DRO].[log].[PackagesDetail] b On a.PackID=b.PackID
+					Left Outer Join [256DRO].[pur].[WorkOrdersDev] c On c.WorkID=b.SendID
+					Where a.ShipTypeID=2 and a.AgentID=0 
+						and c.AgentID is not null
+					Group By a.PackID,c.AgentID) z
+				Where y.PackID=z.PackID
 		Commit Transaction
 	End Try
 	Begin Catch
