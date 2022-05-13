@@ -196,6 +196,8 @@ Begin
 								Where WorkID In (Select SendID From [log].[PackagesDetail]
 									Where PackID=@PackID) and
 									(AgentID<>@AgentID or CarrierID<>@CarrierID)
+							Select @InvTypeID=InvTypeID,@FacTypeID=FacTypeID,@FacItemID=FacItemID
+								From [sal].[WorkOrders] Where WorkID=@WorkID
 						End
 					Update [sal].[Orders]
 						Set AgentID=@AgentID,CarrierID=@CarrierID

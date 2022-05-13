@@ -87,6 +87,7 @@ namespace AppDRO
                         objDoc.Entity = oCustomer;
                         objDoc.EntityID = objDoc.CustomerID;
                         objDoc.EntityName = oCustomer.Name;
+                        if (objDoc.CustomerID == 0) objDoc.AgentID = 0;
                         cnCus.SetAgent(objDoc.CustomerID, objDoc.AgentID);
                         break;
                     case 2:
@@ -95,6 +96,7 @@ namespace AppDRO
                         objDoc.Entity = oSupplier;
                         objDoc.EntityID = objDoc.SupplierID;
                         objDoc.EntityName = oSupplier.Name;
+                        if (objDoc.SupplierID == 0) objDoc.AgentID = 0;
                         cnSup.SetAgent(objDoc.SupplierID, objDoc.AgentID);
                         break;
                 }
@@ -179,7 +181,13 @@ namespace AppDRO
         #region ItemPrint
         public override void ItemPrint(bool Preview, string OtherDocs = null)
         {
-
+            objDoc.SetDocs();
+            Reports.Logistica.zplPackage pkg = new Reports.Logistica.zplPackage();
+            for (int i = 0; i < objDoc.Boxes; i++)
+            {
+                string zplcommand = pkg.CreateZplCommand(objDoc, i + 1);
+                pkg.SendDataByPrinterName(zplcommand, objDoc.PrnTrayName);
+            }
         }
         #endregion
 

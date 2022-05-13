@@ -181,6 +181,8 @@ namespace AppDRO
             BrlDRO.brAgentsCust oBrl = new BrlDRO.brAgentsCust();
             try
             {
+                if (oEntities != null)
+                    oEntities.Clear();
                 oEntities = oBrl.GetList(EntityID, AgentID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

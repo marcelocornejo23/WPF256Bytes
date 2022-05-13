@@ -82,6 +82,8 @@ namespace AppDRO
             BrlDRO.brEventsDoc oBrl = new BrlDRO.brEventsDoc();
             try
             {
+                if (oEntities != null)
+                    oEntities.Clear();
                 oEntities = oBrl.GetList(EventTypeID,ATypeID);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

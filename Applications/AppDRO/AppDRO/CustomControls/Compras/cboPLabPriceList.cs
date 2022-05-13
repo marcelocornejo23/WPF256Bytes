@@ -302,6 +302,8 @@ namespace AppDRO
             BrlDRO.brPLabPriceListLab oBrl = new BrlDRO.brPLabPriceListLab();
             try
             {
+                if (oEntities != null)
+                    oEntities.Clear();
                 oEntities = oBrl.GetList(LaboratoryID);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

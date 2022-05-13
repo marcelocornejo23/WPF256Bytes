@@ -39,6 +39,8 @@ namespace AppDRO
             BrlDRO.brCarriersDest oBrl = new BrlDRO.brCarriersDest();
             try
             {
+                if (oEntities != null)
+                    oEntities.Clear();
                 oEntities = oBrl.GetList(AgentID, CityID, CarrierID, NotDispatch, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

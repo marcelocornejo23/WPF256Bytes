@@ -45,6 +45,8 @@ namespace AppERP
             BrlERP.Acreedores.brSubAccounts oBrl = new BrlERP.Acreedores.brSubAccounts();
             try
             {
+                if (oEntities != null)
+                    oEntities.Clear();
                 oEntities = oBrl.GetList(EntityID, Wpf256.bcApplication._UserLog);
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)

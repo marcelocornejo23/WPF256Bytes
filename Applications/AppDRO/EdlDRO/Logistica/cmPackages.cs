@@ -454,6 +454,21 @@ namespace EdlDRO
             Detail.RemoveAt(currIndex);
         }
         #endregion
+
+        #region SetDocs
+        public void SetDocs()
+        {
+            Docs = "";
+            foreach (dgPackDet item in Detail)
+            {
+                if (!String.IsNullOrEmpty(Docs))
+                    Docs += ",";
+                Docs += item.DocLet + "-" +
+                    Edl256.Helper.StrZero(item.DocPto, 2) + "-" +
+                    Edl256.Helper.StrZero(item.DocNum, 8);
+            }
+        }
+        #endregion
     }
     #endregion
 

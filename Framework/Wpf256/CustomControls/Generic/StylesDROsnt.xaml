@@ -72,7 +72,7 @@
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Agente Logistico:"/>
-        <Setter Property="cboIsPreLoaded" Value="false"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
         <Setter Property="lblWidth" Value="80"/>
         <Setter Property="valWidth" Value="270"/>
         <Setter Property="Key1" Value="Gln:"/>
@@ -132,8 +132,7 @@
         BasedOn="{StaticResource LbvComboMC6Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="valBinding" Value="True"/>
-        <Setter Property="cboIsEnabledDoubleClickClearText" Value="False"/>
-        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>
         <Setter Property="value0Path" Value="agentid"/>
@@ -185,7 +184,7 @@
         BasedOn="{StaticResource LbvComboMC8Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>        
         <Setter Property="Key" Value="Agente:"/>
-        <Setter Property="cboIsPreLoaded" Value="false"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
         <Setter Property="lblWidth" Value="55"/>
         <Setter Property="valWidth" Value="295"/>
         <Setter Property="Key1" Value="Gln:"/>
@@ -231,7 +230,7 @@
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
         <Setter Property="valBinding" Value="True"/>
-        <Setter Property="cboIsPreLoaded" Value="False"/>
+        <Setter Property="cboIsPreLoaded" Value="True"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
 
         <Setter Property="Key" Value="Nombre:"/>

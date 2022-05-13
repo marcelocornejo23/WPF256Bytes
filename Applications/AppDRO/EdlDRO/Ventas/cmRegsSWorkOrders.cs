@@ -1142,6 +1142,16 @@ namespace EdlDRO.Ventas
             Package.CityName = AgentCityName;
             Package.PostalCode = AgentPostalCode;
             Package.ProvCode = AgentProvCode;
+
+            Package.Docs = "";
+            foreach (dgWorkDoc item in dgWorkDocs)
+            {
+                if (!String.IsNullOrEmpty(Package.Docs))
+                    Package.Docs += ",";
+                Package.Docs += item.DocLet + "-" + 
+                    Edl256.Helper.StrZero(item.DocPto, 2) + "-" + 
+                    Edl256.Helper.StrZero(item.DocNum, 8);
+            }
         }
         #endregion
 
