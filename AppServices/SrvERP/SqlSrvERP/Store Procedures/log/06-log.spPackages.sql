@@ -52,7 +52,7 @@ Begin
 					Left Outer Join [256DRO].[snt].[Agents] y On m.cuit=y.cuit and y.gln=''
 					Where a.EntityType='C'
 						and d.CarrierID is not null 
-						and a.SPackID not in (13544,23886,51731,88158) 
+						and a.SPackID not in (13544,23886,51731,88158,9808) 
 						and z.PackID is null
 				UNION
 				Select PackID=a.SPackID,

@@ -1,9 +1,7 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[log].[uspUpdFromErpShipments]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [log].[uspUpdFromErpShipments]
+﻿Use [256SRV]
 GO
 
-Create Procedure [log].[uspUpdFromErpShipments]
+Create or Alter Procedure [log].[uspUpdFromErpShipments]
 (
 	@UserLog varchar(20)
 )
@@ -50,7 +48,7 @@ Begin
 					Where y.ShipID is not null
 						and z.PackCode is null
 						and c.SPackID is not null
-						and c.SPackID not in (13544,23886,51731,88158) 
+						and c.SPackID not in (13544,23886,51731,88158,98086) 
 						--88158 son tres remitos dos con un agente logistico y el ultimo
 						--a otro agente, este es el error, la misma etiqueta no puede
 						--tener destinos diferente

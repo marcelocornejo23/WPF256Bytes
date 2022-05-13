@@ -150,3 +150,88 @@ From pro.Batchs
 Group By ProductID,Batch,VtoDate
 Having Count(BatchID)>1)
 order by batch
+
+--REVISAR CLIENTES DE REMITOS
+Select a.DocPto,a.DocNum,
+		b.CustomerID,b.CustInvID,b.CustPayID
+		From [256DRO].[sal].[DispatchNotes] a
+		Left Outer Join [ERPBosch].[Sales].[Remits] b On a.DocPto=b.SucNo
+			and a.DocNum=b.DocNo
+		Where a.CustomerID<>b.CustomerID
+GO
+
+Update [256DRO].[sal].[DispatchNotes]
+	Set CustomerID=z.CustomerID,CustInvID=z.CustInvID,CustPayID=z.CustPayID
+	From [256DRO].[sal].[DispatchNotes] y,
+	(Select a.DocPto,a.DocNum,
+		b.CustomerID,b.CustInvID,b.CustPayID
+		From [256DRO].[sal].[DispatchNotes] a
+		Left Outer Join [ERPBosch].[Sales].[Remits] b On a.DocPto=b.SucNo
+			and a.DocNum=b.DocNo
+		Where a.CustomerID<>b.CustomerID) z
+	Where y.DocPto=z.DocPto and y.DocNum=z.DocNum
+GO
+
+
+Select *
+From [ERPBosch].[Sales].[Orders] a
+Left Outer Join [256DRO].[sal].[Orders] b On a.DocID=b.DocID
+Where b.DocID is null
+Select *
+From [ERPBosch].[Sales].[Remits] a
+Left Outer Join [256DRO].[sal].[DispatchNotes] b On a.SucNo=b.DocPto and a.DocNo=b.DocNum
+Where b.DocID is null
+Select *
+From [ERPBosch].[Sales].[Remits] a
+Left Outer Join [256DRO].[sal].[DispatchNotes] b On a.SucNo=b.DocPto and a.DocNo=b.DocNum
+Where a.JobID<>b.WorkID
+Select count(WorkID) From [256DRO].[sal].[WorkOrders]	--52297 
+Select count(a.JobID)	--99594/47297
+From [ERPBosch].[sales].[JobOrders] a
+Left Outer Join [256DRO].[sal].[WorkOrders] b On a.JobID=b.WorkID
+Where b.WorkID is null
+GO
+
+Update [256DRO].[sal].[DispatchNotes]
+	Set InvTypeID=z.InvTypeID,FacTypeID=z.FacTypeID,FacItemID=Z.FacItemID
+	From [256DRO].[sal].[DispatchNotes] y,
+	(Select a.DocID,b.InvTypeID,b.FacTypeID,b.FacItemID
+		From [256DRO].[sal].[DispatchNotes] a
+		Left Outer Join [256DRO].[sal].[vCustomersBase] b On a.CustomerID=b.Customerid
+		Where a.InvTypeID<>b.InvTypeID) z
+	Where y.DocID=z.DocID
+GO
+
+Set Identity_Insert [256DRO].[sal].[WorkOrders] On
+Insert Into [256DRO].[sal].[WorkOrders]
+	(WorkID,InvTypeID,FacTypeID,FacItemID,
+		CustomerID,AgentID,CarrierID,
+		PrepType,ColdType,Priority,
+		PackID,ShipID,ShipDate,
+		PrnNum,PrnUser,PrnDate,PreUser,PreDate,
+		UpdUser,UpdDate,CreUser,CreDate)
+		Select a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
+			a.CustomerID,a.AgentID,
+			CarrierID=[256SRV].[erp].[ufnGetCarrierID](b.SCarrierID),
+			b.PreType,b.ColType,b.Priority,
+			b.SPackID,b.ShipID,c.UpdDate,
+			b.PrnID,b.PrnUser,b.PrnDate,b.PreUser,b.PreDate,
+			b.UpdUser,b.UpdDate,b.ProUser,b.ProDate
+			From [ERPBosch].[Sales].[JobOrders] b 
+			Left Outer Join (Select x.WorkID,x.InvTypeID,x.FacTypeID,x.FacItemID,x.CustomerID,x.AgentID,row_number()
+				Over (Partition by x.WorkID Order by x.WorkID,x.InvTypeID,x.FacTypeID,x.FacItemID,x.CustomerID,x.AgentID,x.docnum) as rn
+				From [256DRO].[sal].[DispatchNotes] x) a On b.JobID=a.WorkID and a.rn=1
+			Left Outer Join [ERPBosch].[Logistics].[Shipments] c On b.ShipID=c.ShipID
+			Left Outer Join [256DRO].[sal].[WorkOrders] z On b.JobID=z.WorkID
+			Left Outer Join [256DRO].[log].[Packages] y On b.SPackID=y.PackID
+			Where b.JobID>0 and z.WorkID is null 
+				and a.WorkID is not null
+				and y.packid is not null
+			Group By a.WorkID,a.InvTypeID,a.FacTypeID,a.FacItemID,
+				a.CustomerID,a.AgentID,b.SCarrierID,
+				b.PreType,b.ColType,b.Priority,
+				b.SPackID,b.ShipID,c.UpdDate,
+				b.PrnID,b.PrnUser,b.PrnDate,b.PreUser,b.PreDate,
+				b.UpdUser,b.UpdDate,b.ProUser,b.ProDate
+Set Identity_Insert [256DRO].[sal].[WorkOrders] Off
+GO

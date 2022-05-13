@@ -86,7 +86,7 @@ Update [256DRO].[pro].[Products]
 	From [256DRO].[pro].[Products] y,
 	(Select a.ProductID,b.BarCode,b.Gtin,SNTInf=b.InfAnmat 
 		From [256DRO].[pro].[Products] a
-		Left Outer Join [ERPRosfar].[Products].[Products] b On a.ProductID=b.ProductID
+		Left Outer Join [ERPBosch].[Products].[Products] b On a.ProductID=b.ProductID
 		Left Outer Join [256DRO].[pro].[Products] c On b.BarCode=c.BarCode 
 			and b.ProductID<>c.ProductID
 		Where a.gtin='' and b.gtin<>'' and a.barcode=''
