@@ -1,7 +1,7 @@
 ﻿Create Or Alter View [snt].[vTransacInfDet]
 As
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
-	DocPto=0,DocNum=b.DocID,b.UpdDate as DocDate,
+	DocPto=0,DocNum=b.DocID,b.DocDate as DocDate,
 	Convenio=e.Name,a.f_evento,a.h_evento,a.id_evento,evento=isnull(g.Name,''),
 	ErrMsg=case when a.State='A' then 'Transaccion Anulada '+RTRIM(a.ErrMsg)
 		else RTRIM(a.ErrMsg) end,a.State,	
@@ -23,7 +23,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
-	DocPto=0,DocNum=b.DocID,b.UpdDate as DocDate,
+	DocPto=0,DocNum=b.DocID,b.DocDate as DocDate,
 	Convenio=e.Name,a.f_evento,a.h_evento,a.id_evento,evento=isnull(g.Name,''),
 	ErrMsg=case when a.State='A' then 'Transaccion Anulada '+RTRIM(a.ErrMsg)
 		else RTRIM(a.ErrMsg) end,a.State,	
@@ -45,7 +45,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Where a.Doc='DC'  and a.State=' ' and a.ErrMsg<>''
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
-	DocPto=b.DocPto,DocNum=b.DocNum,b.UpdDate as DocDate,
+	DocPto=b.DocPto,DocNum=b.DocNum,b.DocDate as DocDate,
 	Convenio=e.Name,a.f_evento,a.h_evento,a.id_evento,evento=isnull(g.Name,''),
 	ErrMsg=case when a.State='A' then 'Transaccion Anulada '+RTRIM(a.ErrMsg)
 		else RTRIM(a.ErrMsg) end,a.State,	
@@ -66,7 +66,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Where a.Doc='RV' 
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
-	DocPto=b.DocPto,DocPto=b.DocNum,b.UpdDate as DocDate,
+	DocPto=b.DocPto,DocPto=b.DocNum,b.DocDate as DocDate,
 	Convenio=e.Name,a.f_evento,a.h_evento,a.id_evento,evento=isnull(g.Name,''),
 	ErrMsg=case when a.State='A' then 'Transaccion Anulada '+RTRIM(a.ErrMsg)
 		else RTRIM(a.ErrMsg) end,a.State,	
@@ -87,7 +87,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Where a.Doc='FV' 	
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
-	DocPto=0,DocNum=b.DocID,b.UpdDate as DocDate,
+	DocPto=0,DocNum=b.DocID,b.DocDate as DocDate,
 	Convenio=e.Name,a.f_evento,a.h_evento,a.id_evento,evento=isnull(g.Name,''),
 	ErrMsg=case when a.State='A' then 'Transaccion Anulada '+RTRIM(a.ErrMsg)
 		else RTRIM(a.ErrMsg) end,a.State,	
@@ -109,7 +109,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Where a.Doc='ID'
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
-	DocPto=0,DocNum=b.DocID,b.UpdDate as DocDate,
+	DocPto=0,DocNum=b.DocID,b.DocDate as DocDate,
 	Convenio=e.Name,a.f_evento,a.h_evento,a.id_evento,evento=isnull(g.Name,''),
 	ErrMsg=case when a.State='A' then 'Transaccion Anulada '+RTRIM(a.ErrMsg)
 		else RTRIM(a.ErrMsg) end,a.State,	
@@ -126,7 +126,7 @@ Select a.TransNum,a.CreDate,a.Doc,a.DocID,
 	Where a.Doc='DE'
 Union
 Select a.TransNum,a.CreDate,a.Doc,a.DocID,
-	DocPto=0,DocNum=b.DocID,b.UpdDate as DocDate,
+	DocPto=0,DocNum=b.DocID,b.DocDate as DocDate,
 	Convenio=e.Name,a.f_evento,a.h_evento,a.id_evento,evento=isnull(g.Name,''),
 	ErrMsg=case when a.State='A' then 'Transaccion Anulada '+RTRIM(a.ErrMsg)
 		else RTRIM(a.ErrMsg) end,a.State,	

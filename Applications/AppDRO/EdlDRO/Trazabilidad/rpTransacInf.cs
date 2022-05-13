@@ -16,7 +16,7 @@ namespace EdlDRO.Trazabilidad
         private string _doc;
         private int _docpto;
         private int _docnum;
-        private int _transnum;
+        private Int64 _transnum;
         public string ErrState
         {
             get { return _errstate; }
@@ -37,7 +37,7 @@ namespace EdlDRO.Trazabilidad
             get { return _docnum; }
             set { _docnum = value; RaisePropertyChanged("DocNum"); }
         }
-        public int TransNum
+        public Int64 TransNum
         {
             get { return _transnum; }
             set { _transnum = value; RaisePropertyChanged("TransNum"); }
@@ -53,7 +53,7 @@ namespace EdlDRO.Trazabilidad
         public int DocPto { get; set; }
         public int DocNum { get; set; }
         public DateTime DocDate { get; set; }
-        public int TransNum { get; set; }
+        public Int64 TransNum { get; set; }
         public DateTime CreDate { get; set; }
         public string Convenio { get; set; }
         public string f_evento { get; set; }

@@ -54,7 +54,11 @@ namespace EdlDRO.Compras
         private int _htypeid;
         private int _qtyrem;
         private int _qtying;
-        private int _qtyser;
+        private int _qtyret;
+        private int _qtydev;
+        private int _sntapp;
+        private int _sntpen;
+        private int _snterr;
         private bool _controlled;
         private bool _retained;
         #endregion
@@ -269,12 +273,44 @@ namespace EdlDRO.Compras
         public int QtyIng
         {
             get { return _qtying; }
-            set { _qtying = value; RaisePropertyChanged("QtyIng"); }
+            set { _qtying = value; RaisePropertyChanged("QtyIng");
+                RaisePropertyChanged("QtyDis");
+            }
         }
-        public int QtySer
+        public int QtyRet
         {
-            get { return _qtyser; }
-            set { _qtyser = value; RaisePropertyChanged("QtySer"); }
+            get { return _qtyret; }
+            set { _qtyret = value; RaisePropertyChanged("QtyRet"); }
+        }
+        public int QtyDev
+        {
+            get { return _qtydev; }
+            set { _qtydev = value; RaisePropertyChanged("QtyDev");
+                RaisePropertyChanged("QtyDis");
+            }
+        }
+        public int SntApp
+        {
+            get { return _sntapp; }
+            set { _sntapp = value; RaisePropertyChanged("SntApp"); }
+        }
+        public int SntPen
+        {
+            get { return _sntpen; }
+            set { _sntpen = value; RaisePropertyChanged("SntPen");
+                RaisePropertyChanged("QtyDis");
+            }
+        }
+        public int SntErr
+        {
+            get { return _snterr; }
+            set { _snterr = value; RaisePropertyChanged("SntErr");
+                RaisePropertyChanged("QtyDis");
+            }
+        }
+        public int QtyDis
+        {
+            get { return QtyIng - QtyDev - SntPen - SntErr; }
         }
         public bool Controlled
         {
@@ -368,7 +404,12 @@ namespace EdlDRO.Compras
         public void UpdSubQty()
         {
             RaisePropertyChanged("SubQtyIng");
-            RaisePropertyChanged("SubQtySer");
+            RaisePropertyChanged("SubQtyRet");
+            RaisePropertyChanged("SubQtyDev");
+            RaisePropertyChanged("SubSntPen");
+            RaisePropertyChanged("SubSntApp");
+            RaisePropertyChanged("SubSntPen");
+            RaisePropertyChanged("SubQtyDis");
         }
         public int SubQtyRem
         {
@@ -381,21 +422,49 @@ namespace EdlDRO.Compras
         {
             get
             {
-                return Products.Where(x => x.Controlled == true).Select(x => x.QtyIng).Sum();
+                return Products.Select(x => x.QtyIng).Sum();
             }
         }
         public int SubQtyRet
         {
             get
             {
-                return Products.Where(x => x.Retained == true).Select(x => x.QtyIng).Sum();
+                return Products.Select(x => x.QtyRet).Sum();
             }
         }
-        public int SubQtySer
+        public int SubQtyDev
         {
             get
             {
-                return Products.Select(x => x.QtySer).Sum();
+                return Products.Select(x => x.QtyDev).Sum();
+            }
+        }
+        public int SubSntApp
+        {
+            get
+            {
+                return Products.Select(x => x.SntApp).Sum();
+            }
+        }
+        public int SubSntPen
+        {
+            get
+            {
+                return Products.Select(x => x.SntPen).Sum();
+            }
+        }
+        public int SubSntErr
+        {
+            get
+            {
+                return Products.Select(x => x.SntErr).Sum();
+            }
+        }
+        public int SubQtyDis
+        {
+            get
+            {
+                return Products.Select(x => x.QtyDis).Sum();
             }
         }
         #endregion

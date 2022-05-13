@@ -133,7 +133,7 @@ namespace DalDRO.Trazabilidad
         #endregion}
 
         #region RepTransacInfTra
-        public DataTable RepTransacInfTra(int TransNum,
+        public DataTable RepTransacInfTra(Int64 TransNum,
                 string UserLog)
         {
             DataTable dt = new DataTable();
@@ -143,7 +143,7 @@ namespace DalDRO.Trazabilidad
                 SqlCommand oCmd = new SqlCommand("[snt].[uspRepTransacInfTra]", oCon);
                 oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
                 oCmd.CommandType = CommandType.StoredProcedure;
-                oCmd.Parameters.Add("@TransNum", SqlDbType.Int).Value = TransNum;
+                oCmd.Parameters.Add("@TransNum", SqlDbType.BigInt).Value = TransNum;
                 oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
                 try
                 {

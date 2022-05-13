@@ -22,7 +22,7 @@
             Key="Comprobante:" valWidth="250" valBinding="True"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         
-        <my:ccCboErpProdSerials Grid.Row="1" x:Name="SerialID" 
+        <my:ccCboProdSerials Grid.Row="1" x:Name="SerialID" 
             valBinding="True"
             Style="{DynamicResource proProdSerialRepStyle}"/>
 

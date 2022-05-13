@@ -13,7 +13,7 @@ GO
 
 Create Or Alter View [snt].[vTransacPenDet]
 As
-Select a.UpdDate,Doc='IC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
+Select a.CreDate,Doc='IC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
 	OperadorID=a.AgentID,
 	Operador=case when d.Name is null then '' else d.Name end,
 	GLN=case when d.gln is null then '' else d.GLN end,
@@ -22,7 +22,7 @@ Select a.UpdDate,Doc='IC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name
 	numero_serial=case when substring(tracecode,1,3)='414' then 
 		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
 	c.ProductID,ProductName=c.productname,c.Detail,lote=c.BatchName,
-	vencimiento=c.Vto,a.UpdDate as DocDate
+	vencimiento=c.Vto,a.DocDate as DocDate
 	From [pur].[Receivings] a
 	Left Outer Join [pur].[ReceivingsDetail] b On a.docid=b.docid 
 	Left Outer Join [snt].[vTransacSerials] c On c.DocTyp='IC' and a.DocID=c.DocTypID 
@@ -36,29 +36,30 @@ Select a.UpdDate,Doc='IC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name
 		and c.SNTInf=1 and c.TransNum=0 
 		and x.docid is null
 Union
-Select a.UpdDate,Doc='DC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
-	OperadorID=a.AgentID,
+Select a.CreDate,Doc='DC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
+	OperadorID=z.AgentID,
 	Operador=case when d.Name is null then '' else d.Name end,
 	GLN=case when d.gln is null then '' else d.GLN end,
 	Cuit=case when d.Cuit is null then '' else d.Cuit end,
-	EntidadID=a.SupplierID,Entidad=e.Name,c.GTIN,
+	EntidadID=z.SupplierID,Entidad=e.Name,c.GTIN,
 	numero_serial=case when substring(tracecode,1,3)='414' then 
 		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
 	c.ProductID,ProductName=c.productname,c.Detail,lote=c.batchname,
-	vencimiento=c.Vto,a.UpdDate as DocDate
+	vencimiento=c.Vto,a.DocDate as DocDate
 	From [pur].[Devolutions] a
+	Left Outer Join [pur].[WorkOrdersDev] z On a.WorkID=z.WorkID
 	Left Outer Join [pur].[DevolutionsDetail] b On a.docid=b.docid 
 	Left Outer Join [snt].[vTransacSerials] c On c.DocTyp='DC' and a.DocID=c.DocTypID 
 		and b.productid=c.productid and b.BatchID=c.batchid 
-	Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID	
-	Left Outer Join [pur].[Suppliers] e On a.SupplierID=e.SupplierID	
+	Left Outer Join [snt].[Agents] d On z.AgentID=d.AgentID	
+	Left Outer Join [pur].[Suppliers] e On z.SupplierID=e.SupplierID	
 	Left Outer Join [sto].[Stocks] f On a.StockID=f.StockID	
 	Left Outer Join [snt].[TransacInf] x On c.DocTyp=x.Doc
 		and a.DocID=x.DocID and c.SerialID=x.SerialID
 	Where c.SNTInf=1 and c.TransNum=0 
 		and x.docid is null
 Union
-Select a.UpdDate,Doc='RV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnull(f.Name,''),
+Select a.CreDate,Doc='RV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnull(f.Name,''),
 	OperadorID=a.AgentID,
 	Operador=case when d.Name is null then '' else d.Name end,
 	GLN=case when d.gln is null then '' else d.GLN end,
@@ -67,7 +68,7 @@ Select a.UpdDate,Doc='RV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnul
 	numero_serial=case when substring(tracecode,1,3)='414' then 
 		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
 	c.ProductID,ProductName=c.productname,c.Detail,lote=c.BatchName,
-	vencimiento=c.Vto,a.UpdDate as DocDate
+	vencimiento=c.Vto,a.DocDate as DocDate
 	From [sal].[DispatchNotes] a
 	Left Outer Join [sal].[DispatchNotesDetail] b On a.docid=b.docid 
 	Left Outer Join [snt].[vTransacSerials] c On c.DocTyp='RV' 
@@ -81,7 +82,7 @@ Select a.UpdDate,Doc='RV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnul
 		and c.SNTInf=1 and c.TransNum=0 
 		and x.docid is null		
 Union
-Select a.UpdDate,Doc='FV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnull(f.Name,''),
+Select a.CreDate,Doc='FV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnull(f.Name,''),
 	OperadorID=a.AgentID,
 	Operador=case when d.Name is null then '' else d.Name end,
 	GLN=case when d.gln is null then '' else d.GLN end,
@@ -90,7 +91,7 @@ Select a.UpdDate,Doc='FV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnul
 	numero_serial=case when substring(tracecode,1,3)='414' then 
 		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
 	c.ProductID,ProductName=c.productname,c.Detail,lote=c.BatchName,
-	vencimiento=c.Vto,a.UpdDate as DocDate
+	vencimiento=c.Vto,a.DocDate as DocDate
 	From [sal].[Invoices] a
 	Left Outer Join [sal].[InvoicesDetail] b On a.docid=b.docid 
 	Left Outer Join [snt].[vTransacSerials] c On c.DocTyp='FV' 
@@ -104,35 +105,36 @@ Select a.UpdDate,Doc='FV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnul
 		and c.SerialID=1 and c.TraceCode=0 
 		and x.docid is null			
 Union
-Select a.UpdDate,Doc='ID',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
-	OperadorID=a.AgentID,
+Select a.CreDate,Doc='ID',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
+	OperadorID=z.AgentID,
 	Operador=case when d.Name is null then '' else d.Name end,
 	GLN=case when d.gln is null then '' else d.GLN end,
 	Cuit=case when d.Cuit is null then '' else d.Cuit end,
-	EntidadID=a.CustomerID,Entidad=e.Name,c.GTIN,
+	EntidadID=z.CustomerID,Entidad=e.Name,c.GTIN,
 	numero_serial=case when substring(tracecode,1,3)='414' then 
 		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
 	c.ProductID,ProductName=c.productname,c.Detail,lote=c.BatchName,
-	vencimiento=c.Vto,a.UpdDate as DocDate
+	vencimiento=c.Vto,a.DocDate as DocDate
 	From [sal].[DevReceivings] a
+	Left Outer Join [sal].[WorkOrdersDev] z On a.WorkID=z.WorkID
 	Left Outer Join [sal].[DevReceivingsDetail] b On a.docid=b.docid 
 	Left Outer Join [snt].[vTransacSerials] c On c.DocTyp='ID' and a.DocID=c.DocTypID 
 		and b.productid=c.productid and b.BatchID=c.batchid and b.SerialID=c.SerialID
-	Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID
-	Left Outer Join [sal].[Customers] e On a.AgentID=e.CustomerID
+	Left Outer Join [snt].[Agents] d On z.AgentID=d.AgentID
+	Left Outer Join [sal].[Customers] e On z.AgentID=e.CustomerID
 	Left Outer Join [sto].[Stocks] f On a.StockID=f.StockID
 	Left Outer Join [snt].[TransacInf] x On c.DocTyp=x.Doc
 		and a.DocID=x.DocID and c.SerialID=x.SerialID
 	Where c.SerialID=1 and c.TransNum=0 
 		and x.docid is null
 Union
-Select a.UpdDate,Doc='DE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
+Select a.CreDate,Doc='DE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
 	OperadorID=0,Operador='',GLN='',Cuit='',
 	EntidadID=0,Entidad='',c.GTIN,
 	numero_serial=case when substring(tracecode,1,3)='414' then 
 		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
 	c.ProductID,ProductName=c.productname,c.Detail,lote=c.BatchName,
-	vencimiento=c.Vto,a.UpdDate as DocDate
+	vencimiento=c.Vto,a.DocDate as DocDate
 	From [sto].[Destructions] a
 	Left Outer Join [sto].[DestructionsDetail] b On a.docid=b.docid 
 	Left Outer Join [snt].[vTransacSerials] c On c.DocTyp='DE' and a.DocID=c.DocTypID 
@@ -143,13 +145,13 @@ Select a.UpdDate,Doc='DE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
 	Where c.SNTInf=1 and c.TransNum=0 
 		and x.docid is null	
 Union
-Select a.UpdDate,Doc='PE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
+Select a.CreDate,Doc='PE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
 	OperadorID=0,Operador='',GLN='',Cuit='',
 	EntidadID=0,Entidad='',c.GTIN,
 	numero_serial=case when substring(tracecode,1,3)='414' then 
 		substring(tracecode,4,13)+SUBSTRING(tracecode,19,7) else SUBSTRING(TraceCode,19,20) end,
 	c.ProductID,ProductName=c.productname,c.Detail,lote=c.BatchName,
-	vencimiento=c.Vto,a.UpdDate as DocDate
+	vencimiento=c.Vto,a.DocDate as DocDate
 	From [sto].[Losses] a
 	Left Outer Join [sto].[LossesDetail] b On a.docid=b.docid 
 	Left Outer Join [snt].[vTransacSerials] c On c.DocTyp='PE' and a.DocID=c.DocTypID 

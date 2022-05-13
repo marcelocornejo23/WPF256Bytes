@@ -28,7 +28,7 @@ namespace BrlDRO.Trazabilidad
                     oEntity.DocPto = Bdl256.fnHelper.ConvertToInt32(dr["DocPto"]);
                     oEntity.DocNum = Bdl256.fnHelper.ConvertToInt32(dr["DocNum"]);
                     oEntity.DocDate = Bdl256.fnHelper.ConvertToDateTime(dr["DocDate"]);
-                    oEntity.TransNum = Bdl256.fnHelper.ConvertToInt32(dr["TransNum"]);
+                    oEntity.TransNum = Bdl256.fnHelper.ConvertToInt64(dr["TransNum"]);
                     oEntity.CreDate = Bdl256.fnHelper.ConvertToDateTime(dr["CreDate"]);
                     oEntity.Convenio = dr["Convenio"].ToString().Trim();
                     oEntity.f_evento = dr["f_evento"].ToString().Trim();

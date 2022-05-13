@@ -33,7 +33,7 @@
             Style="{DynamicResource ButtonStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="2"
-            Width="972" Height="500" Margin="10,10,10,0"
+            Width="1222" Height="500" Margin="10,10,10,0"
             CanUserAddRows="False"
              Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
@@ -86,12 +86,46 @@
                         </DataTemplate>
                     </DataGridTemplateColumn.CellTemplate>
                 </cc:dgTemplateColumn>
-                <!--<DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False"
-                     Binding="{Binding Retained, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}">
-                </DataGridCheckBoxColumn>
-                <DataGridCheckBoxColumn Header="CON" Width="30" IsReadOnly="False"
-                     Binding="{Binding Controlled, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
-                </DataGridCheckBoxColumn>-->    
+                <cc:dgTemplateColumn Header="RET" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyRet, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="DEV" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyDev, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="SNT" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding SntPen, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="ERR" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding SntErr, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
+                <cc:dgTemplateColumn Header="DIS" Width="50">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding QtyDis, StringFormat={}{0:0;;#}}" 
+                                Style="{DynamicResource dgTemplateTextBlockNumRightStyle}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </cc:dgTemplateColumn>
                 <DataGridCheckBoxColumn Header="RET" Width="30" IsReadOnly="False" 
                      Binding="{Binding Retained, UpdateSourceTrigger=PropertyChanged}">
                     <DataGridCheckBoxColumn.CellStyle>
@@ -123,5 +157,25 @@
             valWidth="50" cntMargin="852,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyRet" 
+            valWidth="50" cntMargin="902,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyDev" 
+            valWidth="50" cntMargin="952,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SubSntPen" 
+            valWidth="50" cntMargin="1002,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SubSntErr" 
+            valWidth="50" cntMargin="1052,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>
+        <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyDis" 
+            valWidth="50" cntMargin="1102,0,0,0" valBinding="True"
+            txtStringFormatDisabled="0;;#"               
+            Style="{DynamicResource LbvDGTotRightStyle}"/>        
     </Grid>
 </ui:cnRegs>

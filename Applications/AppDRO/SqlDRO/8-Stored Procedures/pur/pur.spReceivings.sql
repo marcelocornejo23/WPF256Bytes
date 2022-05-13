@@ -388,8 +388,7 @@ Begin
 				(Select DocID=x.DocID,ProductID=x.ProductID,
 					BatchID=x.BatchID,Controlled=x.Controlled
 					From OpenXml (@iDoc,@XmlPath,2) 
-					With (DocID int,ProductID int,BatchID int,
-						Retained bit,Controlled bit) x) z
+					With (DocID int,ProductID int,BatchID int,Controlled bit) x) z
 					Where y.DocID=z.DocID
 						and y.ProductID=z.ProductID
 						and y.BatchID=z.BatchID

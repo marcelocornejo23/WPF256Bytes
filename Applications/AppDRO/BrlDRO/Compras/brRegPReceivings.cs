@@ -45,9 +45,12 @@ namespace BrlDRO.Compras
                     oItem.SNTInf = Bdl256.fnHelper.ConvertToBool(dr["SNTInf"]);
                     oItem.QtyRem = Bdl256.fnHelper.ConvertToInt32(dr["QtyRem"]);
                     oItem.QtyIng = Bdl256.fnHelper.ConvertToInt32(dr["QtyIng"]);
-                    oItem.QtySer = Bdl256.fnHelper.ConvertToInt32(dr["QtySer"]);
+                    oItem.QtyRet = Bdl256.fnHelper.ConvertToInt32(dr["QtyRet"]);
+                    oItem.QtyDev = Bdl256.fnHelper.ConvertToInt32(dr["QtyDev"]);
+                    oItem.SntApp = Bdl256.fnHelper.ConvertToInt32(dr["SntApp"]);
+                    oItem.SntPen = Bdl256.fnHelper.ConvertToInt32(dr["SntPen"]);
+                    oItem.SntErr = Bdl256.fnHelper.ConvertToInt32(dr["SntErr"]);
                     oItem.Controlled = Bdl256.fnHelper.ConvertToBool(dr["Controlled"]); 
-                    oItem.Retained = Bdl256.fnHelper.ConvertToBool(dr["Retained"]);
                     oCollection.Add(oItem);
                 }
                 oEntity.Products.AddRange(oCollection.OrderBy(x => x.Priority).ThenBy(x => x.DocDate));
@@ -66,7 +69,7 @@ namespace BrlDRO.Compras
             try
             {
                 DalDRO.Compras.daRegReceivings oDal = new DalDRO.Compras.daRegReceivings();
-                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Products.Where(x => x.Controlled || x.Retained).ToList());
+                string XmlCollection = Brl256.brHelper.SerializeObjectToXML(oEntity.Products.Where(x => x.Controlled).ToList());
                 string XmlPath = "ArrayOfDgProductReceiving/dgProductReceiving";
                 Flag = oDal.UpdRegReceivings(XmlPath, XmlCollection, UserLog);
             }
