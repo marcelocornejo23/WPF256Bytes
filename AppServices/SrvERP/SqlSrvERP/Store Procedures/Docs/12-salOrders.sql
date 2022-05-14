@@ -15,7 +15,7 @@ Begin
 					CustomerID,CustInvID,CustPayID,AgentID,
 					Note,PurchaseOrder,DeliveryPayment,DesID,
 					PayTypeID,DaysDue,PayMethID,Priority,ColdType,CarrierID,
-					PrepType,PrepMan,ResID,WorkID,CreDate,CreUser,InvDate)
+					PrepType,PrepMan,WorkID,CreDate,CreUser,InvDate)
 				Select distinct a.DocID,InvTypeID=a.invtype,FacTypeID=a.Invtypeid,FacItemID=1,
 					DocTypeID=doctype,a.StockID,a.CustomerID,a.CustInvID,a.CustPayID,
 					AgentID=isnull(y.LogAgentID,88888),
@@ -23,7 +23,7 @@ Begin
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
-					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
+					PrepType=a.PreType,a.PrepMan,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
 					From [ERPBosch].[Sales].[Orders] a
 					Left Outer Join (Select OrdID,DocID,row_number() over 
 						(partition by OrdID order by OrdID,DocID) as rn 
@@ -40,7 +40,7 @@ Begin
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
-					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
+					PrepType=a.PreType,a.PrepMan,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
 					From [ERPBosch].[Sales].[Orders] a
 					Left Outer Join (Select OrdID,DocID,row_number() over 
 						(partition by OrdID order by OrdID,DocID) as rn 
@@ -61,7 +61,7 @@ Begin
 					a.DesID,a.PayTypeID,DaysDue=a.DaysExp,PayMethID=1,a.Priority,
 					ColdType=a.coltype,
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
-					PrepType=a.PreType,a.PrepMan,a.ResID,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
+					PrepType=a.PreType,a.PrepMan,WorkID=a.JobID,a.CreDate,a.CreUser,a.CreDate
 					From [ERPBosch].[Sales].[Orders] a
 					Left Outer Join [ERPBosch].[Sales].[RemitDetails] b On a.DocID=b.OrdID
 					Left Outer Join [ERPBosch].[Sales].[InvoiceDetails] c On a.DocID=c.OrdID
@@ -132,9 +132,11 @@ Begin
 					Where b.DocID Is Null) z
 				Where y.DocID=z.DocID and y.ProductID=z.ProductID
 			Update [256DRO].[sal].[Orders]
-				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				Set StdID=z.StdID,StdNote=z.StdNote,StdCauseID=z.StdCauseID,
+					UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sal].[Orders] y,
 				(Select b.DocID,StdID=a.State,
+					StdCauseID=case when a.State='A' then [256SRV].[erp].[ufnGetCauseID](a.AnnCauseID) else 0 end,
 					StdNote=case when a.State='A' then a.AnnNote else '' end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end

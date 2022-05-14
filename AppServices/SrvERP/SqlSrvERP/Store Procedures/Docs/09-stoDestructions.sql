@@ -68,9 +68,11 @@ Begin
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,
 						c.ItemID,c.Anmat,a.Quantity,d.SNTInf,b.UpdDate
 			Update [256DRO].[sto].[Destructions]
-				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				Set StdID=z.StdID,StdNote=z.StdNote,StdCauseID=z.StdCauseID,
+					UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sto].[Destructions] y,
 				(Select b.DocID,StdID=a.State,
+					StdCauseID=case when a.State='A' then [256SRV].[erp].[ufnGetCauseID](a.AnnCauseID) else 0 end,
 					StdNote=case when a.State='A' then a.AnnNote else '' end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end

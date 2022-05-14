@@ -125,3 +125,14 @@ Return
 		Where (y.rn is null or y.rn=1)
 )
 GO
+
+Create Or Alter Function [erp].[ufnGetCauseID](@DocCauseID int)
+Returns Int
+As
+Begin
+	Declare @RetVal int=(Select StdCauseID From [256SRV].[erp].[StdCauses]
+		Where DocCauseID=@DocCauseID)
+	If @RetVal is null Set @RetVal=0
+	Return @RetVal 
+End
+GO

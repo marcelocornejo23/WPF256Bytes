@@ -43,3 +43,12 @@ Create Table [pur].[GLN]
 	LogAgentID int not null
 )
 GO
+
+Create Table [erp].[StdCauses]
+(
+	DocCauseID int not null,
+	StdCauseID int not null,
+	Constraint [PK_erp.StdCauses] Primary Key Clustered 
+	(DocCauseID ASC, StdCauseID ASC)
+)
+GO

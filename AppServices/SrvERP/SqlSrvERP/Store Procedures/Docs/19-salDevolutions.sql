@@ -15,7 +15,7 @@ Begin
 					DOrdTypeID,DocCauseID,Note,CreUser,CreDate)
 				Select a.DocID,a.OrdID,a.StockID,a.UpdDate,
 					a.CustomerID,b.DOrdTypeID,
-					DocCauseID=a.CauseID,a.Note,a.UpdUser,
+					[256SRV].[erp].[ufnGetCauseID](a.CauseID),a.Note,a.UpdUser,
 					CreDate=case when w.UpdDate<a.UpdDate then DateAdd(s,1,w.UpdDate) else DateAdd(s,1,a.UpdDate) end
 					From [ERPBosch].[Sales].[Devolutions] a
 					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
@@ -37,9 +37,11 @@ Begin
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
 					Where z.DocID is null
 			Update [256DRO].[sal].[Devolutions]
-				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				Set StdID=z.StdID,StdNote=z.StdNote,StdCauseID=z.StdCauseID,
+					UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sal].[Devolutions] y,
 				(Select b.DocID,StdID=a.State,
+					StdCauseID=case when a.State='A' then [256SRV].[erp].[ufnGetCauseID](a.AnnCauseID) else 0 end,
 					StdNote=case when a.State='A' then a.AnnNote else '' end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end

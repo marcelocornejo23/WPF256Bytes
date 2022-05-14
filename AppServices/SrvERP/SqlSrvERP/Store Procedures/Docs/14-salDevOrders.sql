@@ -24,7 +24,7 @@ Begin
 						when a.DevL='R' then isnull(x.LogAgentID,88888)
 						when a.DevL<>'R' then isnull(x.LogAgentID,88888) else 0 end,
 					CarrierID=isnull(d.CarrierID,0),
-					a.DOrdTypeID,DocCauseID=a.CauseID,
+					a.DOrdTypeID,[256SRV].[erp].[ufnGetCauseID](a.CauseID),
 					a.Note,FileName='',a.UpdUser,a.UpdDate
 					From [ERPBosch].[Sales].[DevOrders] a
 					Left Outer Join [ERPBosch].[Sales].[Remits] b On a.DevID=b.DocID
@@ -45,9 +45,11 @@ Begin
 						and [256SRV].[erp].[ufnGetProductID](a.ProductID)=z.ProductID 
 					Where z.DocID is null
 			Update [256DRO].[sal].[DevOrders]
-				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				Set StdID=z.StdID,StdNote=z.StdNote,StdCauseID=z.StdCauseID,
+					UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sal].[DevOrders] y,
 				(Select b.DocID,StdID=a.State,
+					StdCauseID=case when a.State='A' then [256SRV].[erp].[ufnGetCauseID](a.AnnCauseID) else 0 end,
 					StdNote=case when a.State='A' then a.AnnNote else '' end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end

@@ -1,4 +1,7 @@
-﻿Create Or Alter Procedure [sto].[uspUpdFromErpInventories]
+﻿Use [256SRV]
+GO
+
+Create Or Alter Procedure [sto].[uspUpdFromErpInventories]
 (
 	@UserLog varchar(20)
 )
@@ -15,7 +18,7 @@ Begin
 				(DocID,DocDate,StockID,StdID,LaboratoryID,
 					StdCauseID,StdNote,UpdUser,UpdDate,CreUser,CreDate)
 				Select DocID=a.DocNo,a.DocDate,a.StockID,StdID=a.State,c.LaboratoryID,
-					a.AnnCauseID,a.AnnNote,
+					[256SRV].[erp].[ufnGetCauseID](a.AnnCauseID),a.AnnNote,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					CreUser=a.UpdUser,

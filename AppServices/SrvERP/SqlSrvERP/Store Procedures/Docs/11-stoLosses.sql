@@ -12,7 +12,7 @@ Begin
 			Set Identity_Insert [256DRO].[sto].[Losses] On
 			Insert Into [256DRO].[sto].[Losses]
 				(DocID,StockID,DocDate,DocCauseID,EventTypeID,Note,CreUser,CreDate)
-				Select DocID=a.DocNo,a.StockID,a.DocDate,DocCauseID=a.CauseID,
+				Select DocID=a.DocNo,a.StockID,a.DocDate,[256SRV].[erp].[ufnGetCauseID](a.CauseID),
 					EventTypeID=[256SRV].[erp].[ufnGetEventTypeID](a.EventID),
 					a.Note,a.UpdUser,a.UpdDate
 					From [ERPBosch].[Products].[StockPerd] a
@@ -43,9 +43,11 @@ Begin
 					Group By b.DocNo,a.ProductID,a.BatchID,b.StockID,
 						b.SDepID,c.ItemID,c.Anmat,a.Quantity,d.SNTInf
 			Update [256DRO].[sto].[Losses]
-				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				Set StdID=z.StdID,StdNote=z.StdNote,StdCauseID=z.StdCauseID,
+					UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[sto].[Losses] y,
 				(Select b.DocID,StdID=a.State,
+					StdCauseID=case when a.State='A' then [256SRV].[erp].[ufnGetCauseID](a.AnnCauseID) else 0 end,
 					StdNote=case when a.State='A' then a.AnnNote else '' end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end

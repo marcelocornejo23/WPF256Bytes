@@ -1,4 +1,7 @@
-﻿Create Or Alter Procedure [pur].[uspUpdFromErpPurDevOrders]
+﻿Use [256SRV]
+GO
+
+Create Or Alter Procedure [pur].[uspUpdFromErpPurDevOrders]
 (
 	@UserLog varchar(20)
 )
@@ -15,9 +18,8 @@ Begin
 					IngDoc,IngID,DocCauseID,Priority,Note,CreUser,CreDate)
 				Select DocID=a.DocNo,a.StockID,a.DocDate,
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
-					a.DOrdTypeID,IngDoc=a.Doc,a.IngID,DocCauseID=case when CauseID=0 then 6 
-						when CauseID=100 then 10 when CauseID=101 then 11 
-						when CauseID=103 then 12 else CauseID end,
+					a.DOrdTypeID,IngDoc=a.Doc,a.IngID,
+					[256SRV].[erp].[ufnGetCauseID](a.CauseID),
 					Priority=3,a.Note,CreUser=a.UpdUser,CreDate=a.UpdDate
 					From [ERPBosch].[Purchasing].[DevOrders] a
 					Left Outer Join [256DRO].[pur].[DevOrders] z On a.DocNo=z.DocID
@@ -35,9 +37,11 @@ Begin
 						and a.BatchID=z.BatchID	and a.ItemID=z.SerialID
 					Where z.DocID is null
 			Update [256DRO].[pur].[DevOrders]
-				Set StdID=z.StdID,StdNote=z.StdNote,UpdDate=z.UpdDate,UpdUser=z.UpdUser
+				Set StdID=z.StdID,StdNote=z.StdNote,StdCauseID=z.StdCauseID,
+					UpdDate=z.UpdDate,UpdUser=z.UpdUser
 				From [256DRO].[pur].[DevOrders] y,
 				(Select b.DocID,StdID=a.State,
+					StdCauseID=case when a.State='A' then [256SRV].[erp].[ufnGetCauseID](a.AnnCauseID) else 0 end,
 					StdNote=case when a.State='A' then a.AnnNote else '' end,
 					UpdDate=case when a.State='A' then a.AnnDate else a.UpdDate end,
 					UpdUser=case when a.State='A' then a.AnnUser else a.UpdUser end
