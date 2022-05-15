@@ -33,7 +33,7 @@
             Style="{DynamicResource ButtonStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="2"
-            Width="1222" Height="500" Margin="10,10,10,0"
+            Width="1252" Height="500" Margin="10,10,10,0"
             CanUserAddRows="False"
              Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
@@ -46,23 +46,27 @@
                 <DataGridTextColumn Binding="{Binding InvTypeName}" 
                     Header="TIPO" Width="80" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding EntityID, StringFormat='{}{0:00;;#}'}"
+                <DataGridTextColumn Binding="{Binding Priority, StringFormat='{}{0:00;;#}'}"
                     Header="PRI" Width="30" IsReadOnly="True"  
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
                     Header="PRODUCTO" Width="300" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
+                <DataGridCheckBoxColumn Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="SER" Width="25" IsReadOnly="True"/>
+                <DataGridCheckBoxColumn Binding="{Binding Labelled, UpdateSourceTrigger=PropertyChanged}" 
+                    Header="ETI" Width="25" IsReadOnly="True"/>
                 <DataGridTextColumn Binding="{Binding SNTLet}"
-                    Header="SNT" Width="30" IsReadOnly="True"
+                    Header="SNT" Width="25" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding CTempLet}"
-                    Header="TEM" Width="30" IsReadOnly="True"
+                    Header="TEM" Width="25" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding PscLet}"
-                    Header="PSC" Width="30" IsReadOnly="True"
+                    Header="PSC" Width="25" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding EstLet}"
-                    Header="EST" Width="30" IsReadOnly="True"
+                    Header="EST" Width="25" IsReadOnly="True"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ExpDate}"
                     Header="VTO" Width="40" IsReadOnly="True"
