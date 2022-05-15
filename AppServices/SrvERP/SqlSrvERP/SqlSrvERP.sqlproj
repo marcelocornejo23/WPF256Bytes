@@ -134,6 +134,7 @@
     <None Include="Store Procedures\Docs\12-salOrders.sql" />
     <None Include="Store Procedures\Docs\13-salWorkOrders.sql" />
     <None Include="Store Procedures\Docs\03-sto.IncomesControl.sql" />
+    <None Include="Procesar\03-zProcesar Incidencias.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Store Procedures\log\Script1.sql" />
