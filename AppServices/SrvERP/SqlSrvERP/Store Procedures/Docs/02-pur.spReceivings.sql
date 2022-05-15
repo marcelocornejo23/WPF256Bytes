@@ -86,6 +86,16 @@ Begin
 						a.AppUser,a.AppDate,a.UpdDate,a.UpdUser,a.UpdDate,a.UpdUser,w.UpdDate
 			Set Identity_Insert [256DRO].[pur].[Receivings] Off
 
+			Insert Into [256SRV].[pro].[FoxProducts] (FoxProductID)
+			Select a.ProductID
+				From [ERPBosch].[Purchasing].[ReceivingDetails] a
+				Left Outer Join [ERPBosch].[Products].[Products] b On a.ProductID=b.ProductID
+				Left Outer Join [256SRV].[pro].[FoxProducts] x On a.ProductID=x.FoxProductID
+				Left Outer Join [256DRO].[pro].[Products] y On a.ProductID=y.ProdFoxID
+				Left Outer Join [256DRO].[pro].[Products] z On a.ProductID=z.ProductID and z.ProductID<80000
+				Where z.ProductID is null and y.ProdFoxID is null
+				Group By a.ProductID
+
 			Set Identity_Insert [256DRO].[pro].[Products] On
 			Insert Into [256DRO].[pro].[Products]
 				(ProductID,Name,Detail,Active,BarCode,Gtin,Troquel,
@@ -93,8 +103,8 @@ Begin
 					DosageID,AMethID,TClassID,MUnitID,CTypeID,
 					STypeID,UTypeID,ZTypeID,Power,CTempID,SNTInf,
 					Units,UnitPack,UnitItem,PPrice,PPriceDate,
-					LastCost,LastCostDate,AverageCost,CreUser,CreDate)
-				Select a.ProductID,b.Name,b.Detail,b.Active,b.BarCode,b.Gtin,
+					LastCost,LastCostDate,AverageCost,CreUser,CreDate,ProdFoxID,UnitsFox)
+				Select x.ProductID,b.Name,b.Detail,b.Active,b.BarCode,b.Gtin,
 					Troquel=case when b.Troquel=0 then '' else convert(char(7),b.Troquel) end,
 					Certificate=case when b.Certificate=0 then '' else convert(char(7),b.Certificate) end,
 					b.LaboratoryID,b.DrugID,DosageID=b.PShapeID,AMethID=b.AWayID,
@@ -105,13 +115,14 @@ Begin
 					SNTInf=0,b.Units,b.UnitPack,b.UnimFrac,
 					PPrice=isnull(b.UnitPrice,0),PPriceDate=b.DateValidity,
 					LastCost=b.LCost,LastCostDate=b.DateLCost,AverageCost=b.ACost,
-					CreUser=b.UpdUser,CreDate=b.UpdDate
+					CreUser=b.UpdUser,CreDate=b.UpdDate,a.ProductID,b.Units
 					From [ERPBosch].[Purchasing].[ReceivingDetails] a
 					Left Outer Join [ERPBosch].[Products].[Products] b On a.ProductID=b.ProductID
+					Left Outer Join [256SRV].[pro].[FoxProducts] x On a.ProductID=x.FoxProductID
 					Left Outer Join [256DRO].[pro].[Products] y On a.ProductID=y.ProdFoxID
-					Left Outer Join [256DRO].[pro].[Products] z On a.ProductID=z.ProductID
+					Left Outer Join [256DRO].[pro].[Products] z On a.ProductID=z.ProductID and z.ProductID<80000
 					Where z.ProductID is null and y.ProdFoxID is null
-					Group By a.ProductID,b.Name,b.Detail,b.Active,b.Troquel,
+					Group By x.ProductID,a.ProductID,b.Name,b.Detail,b.Active,b.Troquel,
 					b.BarCode,b.Gtin,b.Certificate,b.LaboratoryID,b.DrugID,b.PShapeID,b.AWayID,
 					b.PActID,b.PUnitID,b.CTypeID,b.STypeID,b.UTypeID,b.ZTypeID,b.Power,b.Cold,
 					b.Units,b.UnitPack,b.UnimFrac,b.UnitPrice,b.DateValidity,

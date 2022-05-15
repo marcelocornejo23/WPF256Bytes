@@ -235,3 +235,30 @@ Insert Into [256DRO].[sal].[WorkOrders]
 				b.UpdUser,b.UpdDate,b.ProUser,b.ProDate
 Set Identity_Insert [256DRO].[sal].[WorkOrders] Off
 GO
+
+--INCIDENCIAS CON CAUSAS 161 y 3 SIN CAUSAS
+Insert Into [256DRO].[sto].[IncomesManagement]
+	(Ing,IngID,ProductID,BatchID,Controlled,CreUser,CreDate,DocCauseID,Note)
+	Select Ing='IC',c.DocID,c.ProductID,c.BatchID,a.Control,a.ConUser,a.ConDate,
+		DocCauseID=[256SRV].[erp].[ufnGetCauseID](b.CauseID),b.Note
+		From [ERPBosch].[Purchasing].[ReceivingDetails] a
+		Left Outer Join [ERPBosch].[Purchasing].[Receivings] b On a.DocID=b.DocID
+		Left Outer Join [256DRO].[pur].[ReceivingsDetail] c On b.DocNo=c.DocID
+			and c.ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID)
+			and a.BatchID=c.BatchID
+		Where b.State<>'A' and a.Control=1 and c.Controlled=0
+			and a.QtyRem=c.QtyRem and a.QtyIng=c.QtyIng
+GO
+--INCIDENCIAS SOLO QTYREM>0 23
+Insert Into [256DRO].[sto].[IncomesManagement]
+	(Ing,IngID,ProductID,BatchID,Controlled,CreUser,CreDate,DocCauseID,Note)
+	Select Ing='IC',c.DocID,c.ProductID,c.BatchID,Controlled=1,b.UpdUser,b.UpdDate,
+		DocCauseID=[256SRV].[erp].[ufnGetCauseID](b.CauseID),b.Note
+		From [ERPBosch].[Purchasing].[ReceivingDetails] a
+		Left Outer Join [ERPBosch].[Purchasing].[Receivings] b On a.DocID=b.DocID
+		Left Outer Join [256DRO].[pur].[ReceivingsDetail] c On b.DocNo=c.DocID
+			and c.ProductID=[256SRV].[erp].[ufnGetProductID](a.ProductID)
+			and a.BatchID=c.BatchID
+		Where b.State<>'A' and a.Control=0 and c.Controlled=0
+			and a.QtyIng=0
+GO

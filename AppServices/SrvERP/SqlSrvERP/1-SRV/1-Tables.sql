@@ -52,3 +52,21 @@ Create Table [erp].[StdCauses]
 	(DocCauseID ASC, StdCauseID ASC)
 )
 GO
+
+IF EXISTS (select * from INFORMATION_SCHEMA.TABLES 
+	WHERE TABLE_NAME = 'FoxProducts' AND TABLE_SCHEMA = 'pro')
+    DROP TABLE  [pro].[FoxProducts]
+GO
+
+CREATE TABLE [pro].[FoxProducts](
+	[ProductID] [int] IDENTITY(1,1) NOT NULL,
+	[FoxProductID] [int] NOT NULL,
+ CONSTRAINT [PK_pro.FoxProducts] PRIMARY KEY CLUSTERED 
+([ProductID] ASC
+)WITH (PAD_INDEX  = OFF, STATISTICS_NORECOMPUTE  = OFF, IGNORE_DUP_KEY = OFF, 
+	ALLOW_ROW_LOCKS  = ON, ALLOW_PAGE_LOCKS  = ON, FILLFACTOR = 90) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+DBCC CHECKIDENT ('[pro].[FoxProducts]', RESEED, 90001)
+GO

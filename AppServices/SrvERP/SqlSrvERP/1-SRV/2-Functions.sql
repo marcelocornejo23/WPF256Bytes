@@ -30,8 +30,11 @@ As
 Begin
 	--Declare @RetVal int=(Select ProductID From [erp].[Products]
 	--	Where ERPProductID=@ERPProductID)
-	Declare @RetVal int=(Select ProductID From [256DRO].[pro].[Products]
-		Where ProdFoxID=@ERPProductID)
+	Declare @RetVal int=(Select Top 1 ProductID From [256DRO].[pro].[Products]
+		Where ProdFoxID=@ERPProductID Order By Active Desc)
+	If @RetVal is null
+		Set @RetVal=(Select ProductID From [256SRV].[pro].[FoxProducts]
+		Where FoxProductID=@ERPProductID)
 	If @RetVal is null Set @RetVal=@ERPProductID
 	Return @RetVal 
 End
