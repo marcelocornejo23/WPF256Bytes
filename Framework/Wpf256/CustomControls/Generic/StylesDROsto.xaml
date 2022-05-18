@@ -122,7 +122,7 @@
         <Setter Property="Key1" Value="Prod:"/>
         <Setter Property="val1Path" Value="ValStr1"/>
         <Setter Property="lbl1Width" Value="130"/>
-        <Setter Property="val1Width" Value="220"/>
+        <Setter Property="val1Width" Value="320"/>
         
         <Setter Property="Key2" Value="Lote:"/>
         <Setter Property="val2Path" Value="ValStr2"/>

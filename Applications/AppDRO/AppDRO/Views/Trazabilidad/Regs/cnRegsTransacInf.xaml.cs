@@ -21,6 +21,7 @@ namespace AppDRO
 {
     public partial class cnRegsTransacInf : Wpf256.cnRegs
     {
+        private bool eventgroupinit = false;
         private int eventgroupid;
         private int transtypeid;
 
@@ -59,6 +60,7 @@ namespace AppDRO
                     MenuParameter = MenuParameter.Replace("Recp", "Recepcion");
                     if (MenuParameter.ToUpper().Trim() == oEntity.Name.ToUpper().Trim())
                     {
+                        eventgroupinit = true;
                         eventgroupid = oEntity.EventGroupID;
                         break;
                     }
@@ -98,7 +100,7 @@ namespace AppDRO
                 }
                 DateIni.IsEnabled = true;
                 DateEnd.IsEnabled = true;
-                EventGroupID.IsEnabled = eventgroupid == 0 ? true : false;
+                EventGroupID.IsEnabled = !eventgroupinit;
                 TransTypeID.IsEnabled = true;
                 MaxTransmits.IsEnabled = true;
                 btnSearch.IsEnabled = true;
@@ -130,23 +132,30 @@ namespace AppDRO
             {
                 try
                 {
-                    DateIni.IsEnabled = false;
-                    DateEnd.IsEnabled = false;
-                    EventGroupID.IsEnabled = false;
-                    TransTypeID.IsEnabled = false;
-                    MaxTransmits.IsEnabled = false;
-                    btnSearch.IsEnabled = false;
                     eventgroupid = obj.EventGroupID;
                     transtypeid = obj.TransTypeID;
                     SntDRO.brTransInf oBrl = new SntDRO.brTransInf();
                     oBrl.GetPendTransmissions(obj.Detail, obj.DateIni, obj.DateEnd,
                         obj.EventGroupID, obj.TransTypeID,
                         Wpf256.bcApplication._UserLog);
-                    Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
-                    if (chw != null)
+                    if (obj.Detail.Count > 0)
                     {
-                        Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
-                        ucr.btnEnabled(true, true);
+                        DateIni.IsEnabled = false;
+                        DateEnd.IsEnabled = false;
+                        EventGroupID.IsEnabled = false;
+                        TransTypeID.IsEnabled = false;
+                        MaxTransmits.IsEnabled = false;
+                        btnSearch.IsEnabled = false;
+                        Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
+                        if (chw != null)
+                        {
+                            Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
+                            ucr.btnEnabled(true, true);
+                        }
+                    }
+                    else
+                    {
+                        Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRARON REGISTROS PENDIENTES DE TRANSMISION");
                     }
                 }
                 catch (Exception exCmd)

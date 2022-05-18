@@ -121,8 +121,8 @@ GO
 
 Create Or Alter View [sto].[vStockSerialsTra]
 As
-	Select a.UpdDate,a.Doc,
-		--Doc=case when a.Doc='CI' then a.DocTyp else a.Doc end,
+	Select a.UpdDate,
+		Doc=case when a.Doc='CI' then a.DocTyp else a.Doc end,
 		DocID=case when a.Doc='CI' then a.DocTypID else a.DocID end,
 		a.StockID,a.WarehID,a.SerialID,
 		StockName=isnull(b.Name,''),WarehName=isnull(c.Name,''),

@@ -32,9 +32,9 @@ Select a.CreDate,Doc='IC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name
 	Left Outer Join [sal].[InvTypes] f On a.InvTypeID=f.InvTypeID
 	Left Outer Join [snt].[TransacInf] x On c.DocTyp=x.Doc
 		and a.DocID=x.DocID and c.SerialID=x.SerialID 
-	Where b.Labelled=1
+	Where a.StdID<>'A'
 		and c.SNTInf=1 and c.TransNum=0 
-		and x.docid is null
+		and x.DocID is null	
 Union
 Select a.CreDate,Doc='DC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
 	OperadorID=z.AgentID,
@@ -56,8 +56,9 @@ Select a.CreDate,Doc='DC',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name
 	Left Outer Join [sto].[Stocks] f On a.StockID=f.StockID	
 	Left Outer Join [snt].[TransacInf] x On c.DocTyp=x.Doc
 		and a.DocID=x.DocID and c.SerialID=x.SerialID
-	Where c.SNTInf=1 and c.TransNum=0 
-		and x.docid is null
+	Where a.StdID<>'A'
+		and c.SNTInf=1 and c.TransNum=0 
+		and x.DocID is null	
 Union
 Select a.CreDate,Doc='RV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnull(f.Name,''),
 	OperadorID=a.AgentID,
@@ -80,7 +81,7 @@ Select a.CreDate,Doc='RV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnul
 		and a.DocID=x.DocID and c.SerialID=x.SerialID 
 	Where a.StdID<>'A'
 		and c.SNTInf=1 and c.TransNum=0 
-		and x.docid is null		
+		and x.DocID is null		
 Union
 Select a.CreDate,Doc='FV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnull(f.Name,''),
 	OperadorID=a.AgentID,
@@ -103,7 +104,7 @@ Select a.CreDate,Doc='FV',a.DocID,DocPto=a.DocPto,DocNum=a.DocNum,Convenio=isnul
 		and a.DocID=x.DocID and c.SerialID=x.SerialID 
 	Where a.Doc='FC' and a.StdID<>'A' and a.DocTypeID<3
 		and c.SerialID=1 and c.TraceCode=0 
-		and x.docid is null			
+		and x.DocID is null			
 Union
 Select a.CreDate,Doc='ID',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name,''),
 	OperadorID=z.AgentID,
@@ -125,8 +126,9 @@ Select a.CreDate,Doc='ID',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=isnull(f.Name
 	Left Outer Join [sto].[Stocks] f On a.StockID=f.StockID
 	Left Outer Join [snt].[TransacInf] x On c.DocTyp=x.Doc
 		and a.DocID=x.DocID and c.SerialID=x.SerialID
-	Where c.SerialID=1 and c.TransNum=0 
-		and x.docid is null
+	Where a.StdID<>'A'
+		and c.SNTInf=1 and c.TransNum=0 
+		and x.DocID is null	
 Union
 Select a.CreDate,Doc='DE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
 	OperadorID=0,Operador='',GLN='',Cuit='',
@@ -142,8 +144,9 @@ Select a.CreDate,Doc='DE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
 	Left Outer Join [sto].[Stocks]	d On a.StockID=d.StockID
 	Left Outer Join [snt].[TransacInf] x On c.DocTyp=x.Doc
 		and a.DocID=x.DocID and c.SerialID=x.SerialID 
-	Where c.SNTInf=1 and c.TransNum=0 
-		and x.docid is null	
+	Where a.StdID<>'A'
+		and c.SNTInf=1 and c.TransNum=0 
+		and x.DocID is null	
 Union
 Select a.CreDate,Doc='PE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
 	OperadorID=0,Operador='',GLN='',Cuit='',
@@ -159,6 +162,7 @@ Select a.CreDate,Doc='PE',a.DocID,DocPto=0,DocNum=a.DocID,Convenio=d.Name,
 	Left Outer Join [sto].[Stocks]	d On a.StockID=d.StockID
 	Left Outer Join [snt].[TransacInf] x On c.DocTyp=x.Doc
 		and a.DocID=x.DocID and c.SerialID=x.SerialID 
-	Where c.SNTInf=1 and c.TransNum=0 
-		and x.docid is null
+	Where a.StdID<>'A'
+		and c.SNTInf=1 and c.TransNum=0 
+		and x.DocID is null	
 GO

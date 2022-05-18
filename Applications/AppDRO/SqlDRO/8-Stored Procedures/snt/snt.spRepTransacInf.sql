@@ -1,9 +1,4 @@
-﻿IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacPenDet]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacPenDet]
-GO
-
-Create Or Alter Procedure [snt].[uspRepTransacPenDet]
+﻿Create Or Alter Procedure [snt].[uspRepTransacPenDet]
 (
 	@Doc char(2),
 	@DateIni char(8),@DateEnd char(8),
@@ -25,32 +20,6 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacInfTra]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacInfTra]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacInfDoc]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacInfDoc]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacInfSer]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacInfSer]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacInfFul]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacInfFul]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacInfDet]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacInfDet]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacErrDet]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacErrDet]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacErrSum]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacErrSum]
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacAnnDet]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacAnnDet]
-GO
-
 Create Or Alter Procedure [snt].[uspRepTransacErrSum]
 (
 	@ErrState char(1),@Doc char(2),@ErrorID int,
@@ -61,7 +30,7 @@ As
 Begin
 	Begin Try
 		Select ErrState=case when State='G' then 'GESTIONADO' 
-			when State='C' then 'CANCELADO' else 'PENDIENTE' end,
+			when State='F' then 'FINALIZADO' else 'PENDIENTE' end,
 			ErrorID,Description,Doc,Series=sum(Series)
 			From [snt].[vTransacErrSum]
 			Where DocDate>=@DateIni and DocDate<DATEADD(dd,1,@DateEnd)
@@ -88,16 +57,13 @@ As
 Begin
 	Begin Try
 		Select ErrState=case when State='G' then 'GESTIONADO' 
-			when State='C' then 'CANCELADO' else 'PENDIENTE' end,*
+			when State='F' then 'FINALIZADO' else 'PENDIENTE' end,*
 			From [snt].[vTransacInfDet]
-			Where State<>'R' and ErrMsg<>''
+			Where State In ('','F','G') and ErrMsg<>''
 				and DocDate>=@DateIni and DocDate<DATEADD(dd,1,@DateEnd)
 				and (@ErrState='' Or State=@ErrState)
 				and (@Doc='' Or Doc=@Doc)
-				and (@ErrorID=0 or case when substring(ErrMsg,1,6)='-20001' then 9998
-					when substring(ErrMsg,1,4)='- Er' then 9999
-					when substring(ErrMsg,1,1)='-' then 0			
-				else Convert(int,substring(ErrMsg,1,4)) end=@ErrorID)
+				and (@ErrorID=0 or [snt].[ufnGetErrorID](ErrMsg)=@ErrorID)
 	End Try
 	Begin Catch
 		Declare @ErrID int,@RaisError bit=1
@@ -234,13 +200,13 @@ Begin
 End	
 GO
 
-IF EXISTS (SELECT * FROM sys.objects WHERE object_id = 
-	OBJECT_ID(N'[snt].[uspRepTransacInfStt]') AND type in (N'P', N'PC'))
-	DROP PROCEDURE [snt].[uspRepTransacInfStt]
-IF EXISTS (SELECT * FROM sysobjects WHERE id = 
-	object_id(N'[snt].[ufnRepTransacInfStt]') 
-    AND xtype IN (N'FN', N'IF', N'TF'))
-    DROP FUNCTION [snt].[ufnRepTransacInfStt]
+Create Or Alter View [snt].[vTransacInfStt]
+As
+	Select a.UpdDate,a.SerialID,
+		Doc=case when a.Doc='CI' then a.DocTyp else a.Doc end,
+		DocID=case when a.Doc='CI' then a.DocTypID else a.DocID end
+		From [sto].[Transactions] a
+		Where a.SerialID>0
 GO
 
 Create Or Alter Function [snt].[ufnRepTransacInfStt]
@@ -255,7 +221,7 @@ Return
 		EntityID=case when a.ErrMsg='' then 1 else 2 end,
 		EntityName=case when a.ErrMsg='' then 'APROBADAS' else 'RECHAZADAS' end
 		From [snt].[TransacInf]  a
-		Left Outer Join [ERPBosch].[Products].[StockItems] b On a.SerialID=b.ItemID
+		Left Outer Join [snt].[vTransacInfStt] b On a.SerialID=b.SerialID
 			and a.Doc=b.Doc and a.DocID=b.DocID
 		Where a.State=' ' 
 			and b.UpdDate>=@DateIni and b.UpdDate<dateadd(dd,1,@DateEnd)

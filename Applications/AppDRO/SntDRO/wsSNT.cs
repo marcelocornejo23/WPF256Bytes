@@ -26,7 +26,7 @@ namespace SntDRO
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                        oParameter.SNTPassword); 
                     sendMedicamentosResponse respuesta = client.SendMedicamentos(parametros);
                     webServiceResult wsResult = respuesta.@return;
                     string Resultado = wsResult.resultado.ToString();
@@ -72,7 +72,7 @@ namespace SntDRO
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                         System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                        System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                        oParameter.SNTPassword);
                     sendCancelacTransaccResponse respuesta = client.SendCancelacTransacc(TransNum);
                     webServiceResult wsResult = respuesta.@return;
                     string Resultado = wsResult.resultado.ToString();
@@ -110,12 +110,13 @@ namespace SntDRO
             List<agente> Agentes = new List<agente>();
             try
             {
+                edParameter oParameter = brTransHelper.GetParameters();
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    oParameter.SNTPassword);
 
                 int provinciaini = ProvinciaID == 0 ? 1 : ProvinciaID;
                 int provinciaend = ProvinciaID == 0 ? 24 : ProvinciaID;
@@ -232,12 +233,13 @@ namespace SntDRO
             List<medicamento> Medicamentos = new List<medicamento>();
             try
             {
+                edParameter oParameter = brTransHelper.GetParameters();
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    oParameter.SNTPassword);
 
                 int paginas = 1000;
                 int maxrenglones = 90;
@@ -353,12 +355,13 @@ namespace SntDRO
                 {
                     GTINS.Add(new GTIN { gtin = Gtin });
                 }
+                edParameter oParameter = brTransHelper.GetParameters();
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    oParameter.SNTPassword);
                 int paginas = 1000;
                 int maxrenglones = 100;
                 string gln = Gln;
@@ -476,12 +479,13 @@ namespace SntDRO
             List<transacalertada> TransacAlertadas = new List<transacalertada>();
             try
             {
+                edParameter oParameter = brTransHelper.GetParameters();
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    oParameter.SNTPassword);
 
                 int paginas = 1000;
                 int maxrenglones = 80;
@@ -613,12 +617,13 @@ namespace SntDRO
             List<transacnoconfirmada> TransacNoConfirmadas = new List<transacnoconfirmada>();
             try
             {
+                edParameter oParameter = brTransHelper.GetParameters();
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    oParameter.SNTPassword);
 
                 int paginas = 1000;
                 int maxrenglones = 80;
@@ -754,12 +759,13 @@ namespace SntDRO
             List<transacinformada> TransacInformadas = new List<transacinformada>();
             try
             {
+                edParameter oParameter = brTransHelper.GetParameters();
                 WslSNT.Service client = new WslSNT.Service(
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUrl"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsUser"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTwsPass"),
                     System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTUser"),
-                    System.Configuration.ConfigurationManager.AppSettings.Get("wsSNTPass"));
+                    oParameter.SNTPassword);
 
                 int paginas = 1000;
                 int maxrenglones = 80;

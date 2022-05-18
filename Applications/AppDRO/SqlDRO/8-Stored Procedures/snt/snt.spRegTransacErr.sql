@@ -53,9 +53,9 @@ Begin
 			Update [snt].[TransacInf]
 				Set State=@ProcType,UpdDate=getdate(),UpdUser=@UserLog
 				From [snt].[TransacInf] y,
-				(Select Doc,DocID,SerialID,CreDate
+				(Select Doc=x.Doc,DocID=x.DocID,SerialID=x.SerialID,CreDate=x.CreDate
 					From OpenXml (@iDoc,@XmlPath,2)
-					With (Doc char(2),DocID int,SerialID int,CreDate datetime)) z
+					With (Doc char(2),DocID int,SerialID int,CreDate datetime) x) z
 				Where y.Doc=z.Doc and y.DocID=z.DocID 
 					and y.SerialID=z.SerialID 
 					and y.CreDate=z.CreDate
@@ -67,7 +67,7 @@ Begin
 						ErrState,Note,CreDate,CreUser)
 					Select Doc,DocID,SerialID,TransNum,CreDate,ErrMsg,
 						ErrState=case when @ProcType='G' then 'GESTIONADO'
-							when @ProcType='C' then 'CANCELADO' end,
+							when @ProcType='F' then 'FINALIZADO' end,
 						Note,getdate(),@UserLog
 						From OpenXml (@iDoc,@XmlPath,2)
 						With (Doc char(2),DocID int,SerialID int,TransNum bigint,

@@ -71,23 +71,28 @@ GO
 Create Or Alter View [snt].[vSDevolutions]
 As
 	Select a.DocID,a.DocDate,
-		RemLet=case when c.DocLet='R' then c.DocLet else '' end,
-		RemPto=case when c.DocLet='R' then c.DocPto else 0 end,
-		RemNum=case when c.DocLet='R' then c.DocNum else 0 end,
-		InvLet=case when c.DocLet='R' then '' else c.DocLet end,
-		InvPto=case when c.DocLet='R' then 0 else c.DocPto end,
-		InvNum=case when c.DocLet='R' then 0 else c.DocNum end,
-		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
-		c.AgentID,AgentName=isnull(d.Name,''),
-		Gln=isnull(d.Gln,''),Cuit=isnull(d.Cuit,''),
+		RemLet=case when f.DevLet='R' then f.DevLet else '' end,
+		RemPto=case when f.DevLet='R' then f.DevPto else 0 end,
+		RemNum=case when f.DevLet='R' then f.DevNum else 0 end,
+		InvLet=case when f.DevLet='R' then '' else f.DevLet end,
+		InvPto=case when f.DevLet='R' then 0 else f.DevPto end,
+		InvNum=case when f.DevLet='R' then 0 else f.DevNum end,
+		EntityID=c.CustomerID,EntityName=isnull(d.Name,''),
+		c.AgentID,AgentName=isnull(e.Name,''),
+		Gln=isnull(e.Gln,''),Cuit=isnull(e.Cuit,''),
 		EventID=isnull(z.EventID,0),
 		EventName=isnull(z.EventName,''),EventType=isnull(z.EventType,'')
 		From [sal].[DevReceivings] a
-		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
-		Left Outer Join [sal].[vDevOrders] c On a.OrdID=c.DocID
-		Left Outer Join [snt].[Agents] d On a.AgentID=d.AgentID
-		Left Outer Join [snt].[vEvents] z On c.EventTypeID=z.EventTypeID
-			and z.ATypeTID=1 and z.ATypeSID=d.ATypeID
+		Left Outer Join [sal].[DevReceivingsDetail] b On a.DocID=b.DocID
+		Left Outer Join [sal].[WorkOrdersDev] c On a.WorkID=c.WorkID
+		Left Outer Join [sal].[Customers] d On c.CustomerID=d.CustomerID
+		Left Outer Join [snt].[Agents] e On c.AgentID=e.AgentID
+		Left Outer Join [sal].[vDevOrders] f On b.OrdID=f.DocID
+		Left Outer Join [snt].[vEvents] z On a.EventTypeID=z.EventTypeID
+			and z.ATypeTID=1 and z.ATypeSID=e.ATypeID
+		Group By a.DocID,a.DocDate,f.DevLet,f.DevPto,f.DevNum,
+			c.CustomerID,d.Name,c.AgentID,e.Name,e.ATypeID,
+			e.Gln,e.Cuit,z.EventID,z.EventName,z.EventType
 GO
 
 Create Or Alter View [snt].[vDestructions]

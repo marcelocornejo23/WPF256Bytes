@@ -102,7 +102,7 @@ namespace AppDRO
                 {
                     val._oItems.Add(new Edl256.edComboBox() { IdStr = " ", Name = "PENDIENTES" });
                     val._oItems.Add(new Edl256.edComboBox() { IdStr = "G", Name = "GESTIONADOS" });
-                    val._oItems.Add(new Edl256.edComboBox() { IdStr = "C", Name = "CANCELADOS" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdStr = "F", Name = "FINALIZADOS" });
                     val.SelectedValuePath = "IdStr";
                     val.DisplayMemberPath = "Name";
                 }

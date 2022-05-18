@@ -27,11 +27,7 @@ Begin
 	Set Xact_Abort, NoCount On
 	Declare @Flag int
 	Begin Try
-		Select ErrorID,Name
-			From [snt].[ErrorTypes]
-			Where Convert(char(4),ErrorID) In (Select substring(ErrMsg,1,4) 
-				From [snt].[TransacInf] Where State=' ' or State='G'
-				Group By substring(ErrMsg,1,4)) 
+		Select ErrorID,Name From [snt].[vErrorTypes]
 	End Try
 	Begin Catch
 		Set @Flag=-1

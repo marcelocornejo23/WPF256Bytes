@@ -316,11 +316,11 @@ Begin
 			Declare @StockID int,@WarehID int,@ProductID int,
 				@BatchID int,@UnitItem int,@UnitPack int,
 				@SNTInf bit,@Labelled bit,@SerieLength int,
-				@SetPack bit,@VtoDate date,
+				@SetPack bit,@VtoDate date,@Gtin char(14),
 				@Note varchar(250),@Incidence bit
 			Select @StockID=StockID,@WarehID=WarehID,
 				@ProductID=ProductID,@BatchID=BatchID,
-				@VtoDate=VtoDate,
+				@VtoDate=VtoDate,@Gtin=Gtin,
 				@Note=Note,@Incidence=Incidence,
 				@UnitItem=UnitItem,@UnitPack=UnitPack,
 				@SNTInf=SNTInf,@Labelled=Labelled,
@@ -329,11 +329,14 @@ Begin
 				With (StockID int,WarehID int,ProductID int,
 					BatchID int,UnitItem int,UnitPack int,
 					SNTInf bit,Labelled bit,Serie varchar(20),
-					SetPack bit,VtoDate date,
+					SetPack bit,VtoDate date,Gtin char(14),
 					Note varchar(250),Incidence bit)
 
 			Update [pro].[Batchs] Set VtoDate=@VtoDate
 				Where BatchID=@BatchID and VtoDate<>@VtoDate
+
+			Update [pro].[Products] Set Gtin=@Gtin
+				Where ProductID=@ProductID and Gtin<>@Gtin
 
 			Declare @PackID int=0
 			If @SetPack=1
