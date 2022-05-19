@@ -144,17 +144,22 @@ GO
 
 Create Or Alter View [snt].[vReceivingsDetail]
 As
-	Select a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
-		a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,
-		SntApp=isnull(sum(b.UnitItem),0),SntErr=isnull(sum(c.UnitItem),0),
-		a.Controlled,a.ConUser,a.ConDate
-		From [pur].[ReceivingsDetail] a
-		Left Outer Join [snt].[vTransacInfApp] b On b.Doc='IC'	
-			and a.DocID=b.DocID and a.ProductID=b.ProductID  and a.BatchID=b.BatchID
-		Left Outer Join [snt].[vTransacInfErr] c On c.Doc='IC'	
-			and a.DocID=c.DocID and a.ProductID=c.ProductID  and a.BatchID=c.BatchID
-		Group By a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
-			a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate
+	Select y.DocID,y.WarehID,y.Item,y.ProductID,y.BatchID,y.Labelled,y.Serialized,y.SNTInf,
+		y.QtyRem,y.QtyIng,y.QtyDev,y.QtyRet,y.Controlled,y.ConUser,y.ConDate,y.SntApp,
+		SntErr=isnull(sum(z.UnitItem),0)
+	From (
+		Select a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
+			a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate,
+			SntApp=isnull(sum(b.UnitItem),0)
+			From [pur].[ReceivingsDetail] a
+			Left Outer Join [snt].[vTransacInfApp] b On b.Doc='IC'	
+				and a.DocID=b.DocID and a.ProductID=b.ProductID  and a.BatchID=b.BatchID
+			Group By a.DocID,a.WarehID,a.Item,a.ProductID,a.BatchID,a.Labelled,a.Serialized,a.SNTInf,
+				a.QtyRem,a.QtyIng,a.QtyDev,a.QtyRet,a.Controlled,a.ConUser,a.ConDate) y
+			Left Outer Join [snt].[vTransacInfErr] z On z.Doc='IC'	
+				and y.DocID=z.DocID and y.ProductID=z.ProductID  and y.BatchID=z.BatchID
+	Group By y.DocID,y.WarehID,y.Item,y.ProductID,y.BatchID,y.Labelled,y.Serialized,y.SNTInf,
+			y.QtyRem,y.QtyIng,y.QtyDev,y.QtyRet,y.Controlled,y.ConUser,y.ConDate,y.SntApp
 GO
 
 Create Or Alter Trigger [pur].[fiReceivingsDetail] On [pur].[ReceivingsDetail] For Insert As
