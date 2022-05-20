@@ -28,7 +28,7 @@ Begin
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					LaboratoryID=0,Priority=3,CarrierID=0,EventTypeID=2,
-					AgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,99999),
 					[256SRV].[erp].[ufnGetCauseID](a.CauseID),a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
@@ -56,7 +56,7 @@ Begin
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
 					SuppInvID=[256SRV].[erp].[ufnGetSupplierID](a.SuppInvID),
 					c.LaboratoryID,Priority=3,CarrierID=0,EventTypeID=2,
-					AgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,99999),
 					[256SRV].[erp].[ufnGetCauseID](a.CauseID),a.Note,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate<a.DocDate then dateadd(ss,-5,w.upddate)
 						when a.DocDate<a.UpdDate then a.DocDate else a.UpdDate end
@@ -186,6 +186,43 @@ Begin
 					From [ERPBosch].[Purchasing].[Receivings] a
 					Left Outer Join [256DRO].[pur].[Receivings] b On a.DocNo=b.DocID
 					Where b.StdID<>a.State and a.State='A') z
+				Where y.DocID=z.DocID
+
+			--AGENTES--------------------------------------------------------------------
+			Insert Into [256DRO].[snt].[Agents]
+				(Name,Active,AdmDoc,ATypeID,Gln,TaxName,Cuit,IvaID,
+					AddressStreet,AddressNumber,AddressFloor,AddressNote,
+					CityID,PostalCode,Email,Phone,Fax,Contact,Schedule,
+					Note,CreUser,CreDate)
+			Select d.Name,d.Active,d.AdmDoc,
+				ATypeID=case when d.AgentID=1 then 4 when d.AgentID=2 then 2 
+					when d.AgentID=3 then 6 when d.AgentID=4 then 5 
+					when d.AgentID=5 then 1 when d.AgentID=6 then 7 
+					when d.AgentID=7 then 3 when d.AgentID=8 then 8 else 0 end,
+				d.Gln,d.Name,d.Cuit,IvaID=1,AddressStreet=d.Address,
+				AddressNumber='',AddressFloor='',AddressNote='',
+				d.CityID,d.PostalCode,d.Email,d.Phone,d.Fax,
+				Contact='',Schedule='',d.Note,d.UpdUser,d.UpdDate
+			From [256DRO].[pur].[Receivings] a
+			Left Outer Join [256DRO].[snt].[Agents] b On a.AgentID=b.AgentID
+			Left Outer Join [ERPBosch].[purchasing].[Receivings] c On a.DocID=c.DocNo
+			Left Outer Join [ERPBosch].[Purchasing].[Suppliers] d On c.LogAgentID=d.SupplierID
+			Left Outer Join [256DRO].[snt].[Agents] z On d.GLN=z.Gln
+			Where b.AgentID is null and z.Gln is null
+			Group By d.Name,d.Address,d.CityID,d.Gln,d.Cuit,d.AgentID,
+				c.LogAgentID,d.Active,d.AdmDoc,d.PostalCode,d.EMail,d.Phone,
+				d.Fax,d.Note,d.UpdUser,d.UpdDate
+
+			Update [256DRO].[pur].[Receivings]
+				Set AgentID=z.AgentIO
+				From [256DRO].[pur].[Receivings] y,
+				(Select DocID=a.DocID,AgentIO=b.AgentID
+					From [256DRO].[pur].[Receivings] a
+					Left Outer Join [ERPBosch].[purchasing].[Receivings] c On a.DocID=c.DocNo
+					Left Outer Join [ERPBosch].[Purchasing].[Suppliers] d On c.LogAgentID=d.SupplierID
+					Left Outer Join [256DRO].[snt].[Agents] b On d.GLN=b.Gln
+					Where a.AgentID=99999
+				) z
 				Where y.DocID=z.DocID
 
 			Insert Into [256DRO].[pur].[AgentsSupp]

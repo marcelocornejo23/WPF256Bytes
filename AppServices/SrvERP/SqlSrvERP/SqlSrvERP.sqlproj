@@ -225,6 +225,6 @@
     <None Include="Procesar\11-VerificarGLN.sql" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="0-ERPBosch\04-GetGLN.sql" />
+    <None Include="0-ERPBosch\04-GetGLN.sql" />
   </ItemGroup>
 </Project>

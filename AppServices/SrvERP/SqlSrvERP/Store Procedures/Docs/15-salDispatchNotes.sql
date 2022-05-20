@@ -46,7 +46,7 @@ Begin
 					DocTypeID=case when a.InvType=255 then 99 else a.DocType end,
 					DocPto=a.SucNo,DocNum=a.DocNo,a.Trans,a.CustomerID,
 					a.CustInvID,a.CustPayID,a.PayTypeID,PayMethID=1,WorkID=a.JobID,a.StockID,
-					EventTypeID=1,AgentID=isnull(y.LogAgentID,88888),
+					EventTypeID=1,AgentID=isnull(y.LogAgentID,99999),
 					a.Cai,a.CaiExp,a.Note,Copies=a.RemCop,
 					SignDispatchNotes=0,CreUser=a.UpdUser,
 					CreDate=case when w.UpdDate is null or w.UpdDate<a.DocDate 
@@ -135,13 +135,51 @@ Begin
 				Left Outer Join ERPBosch.Sales.Remits z On y.DocPto=z.SucNo and y.DocNum=z.DocNo
 				Where y.WorkID<>z.JobID
 
+			--AGENTES--------------------------------------------------------------------------------
+			Insert Into [256DRO].[snt].[Agents]
+				(Name,Active,AdmDoc,ATypeID,Gln,TaxName,Cuit,IvaID,
+					AddressStreet,AddressNumber,AddressFloor,AddressNote,
+					CityID,PostalCode,Email,Phone,Fax,Contact,Schedule,
+					Note,CreUser,CreDate)
+			Select d.Name,d.Active,d.AdmDoc,
+				ATypeID=case when d.AgentID=1 then 4 when d.AgentID=2 then 2 
+					when d.AgentID=3 then 6 when d.AgentID=4 then 5 
+					when d.AgentID=5 then 1 when d.AgentID=6 then 7 
+					when d.AgentID=7 then 3 when d.AgentID=8 then 8 else 0 end,
+				d.Gln,d.Name,d.Cuit,IvaID=1,AddressStreet=d.Address,
+				AddressNumber='',AddressFloor='',AddressNote='',
+				d.CityID,d.PostalCode,d.Email,d.Phone,d.Fax,
+				Contact='',Schedule='',d.Note,d.UpdUser,d.UpdDate
+				From [256DRO].[sal].[DispatchNotes] a
+				Left Outer Join [256DRO].[snt].[Agents] b On a.AgentID=b.AgentID
+				Left Outer Join [ERPBosch].[sales].[Remits] c On a.DocPto=c.SucNo and a.DocNum=c.DocNo
+				Left Outer Join [ERPBosch].[sales].[Customers] d On c.LogAgentID=d.CustomerID
+				Left Outer Join [256DRO].[snt].[Agents] z On d.GLN=z.Gln
+				Where a.AgentID>0 and b.AgentID is null and z.Gln is null
+				Group By d.Name,d.Address,d.CityID,d.Gln,d.Cuit,d.AgentID,
+					c.LogAgentID,d.Active,d.AdmDoc,d.PostalCode,d.EMail,d.Phone,
+					d.Fax,d.Note,d.UpdUser,d.UpdDate
+
+			Update [256DRO].[sal].[DispatchNotes]
+				Set AgentID=z.AgentIO
+				From [256DRO].[sal].[DispatchNotes] y,
+				(Select DocID=a.DocID,AgentIO=b.AgentID
+					From [256DRO].[sal].[DispatchNotes] a
+					Left Outer Join [ERPBosch].[sales].[Remits] c On a.DocPto=c.SucNo and a.DocNum=c.DocNo
+					Left Outer Join [ERPBosch].[sales].[Customers] d On c.LogAgentID=d.CustomerID
+					Left Outer Join [256DRO].[snt].[Agents] b On d.GLN=b.Gln
+					Where a.AgentID=99999
+				) z
+				Where y.DocID=z.DocID
+
 			Insert Into [256DRO].[sal].[AgentsCust]
 				(CustomerID,AgentID,Active,OrdNum)
 				Select a.CustomerID,a.AgentID,Active=1,OrdNum=99
 				From [256DRO].[sal].[DispatchNotes] a
 				Left Outer Join [256DRO].[sal].[AgentsCust] b On a.CustomerID=b.CustomerID
 					and a.AgentID=b.AgentID
-				Where a.AgentID>0 and b.AgentID is null
+				Left Outer Join [256DRO].[snt].[Agents] c On a.AgentID=c.AgentID
+				Where a.AgentID>0 and b.AgentID is null and c.AgentID is not null
 				Group By a.CustomerID,a.AgentID
 		Commit Transaction
 	End Try

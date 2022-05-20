@@ -17,7 +17,7 @@ Begin
 					PackID,ShipID,ShipDate,CreUser,CreDate)
 				Select Distinct 
 					SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID),
-					AgentID=isnull(y.LogAgentID,88888),
+					AgentID=isnull(y.LogAgentID,99999),
 					CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID),
 					Priority=3,
 					ColdType=case when a.Cold=0 then 1 else 2 end,
@@ -42,7 +42,7 @@ Begin
 					Left Outer Join [256DRO].[pur].[Devolutions] z On a.DocNo=z.DocID
 					Left Outer Join [256DRO].[pur].[WorkOrdersDev] x On 
 						x.SupplierID=[256SRV].[erp].[ufnGetSupplierID](a.SupplierID) and
-						x.AgentID=isnull(y.LogAgentID,88888) and
+						x.AgentID=isnull(y.LogAgentID,99999) and
 						x.CarrierID=[256SRV].[erp].[ufnGetCarrierID](a.SCarrierID) and
 						x.CreDate=a.UpdDate and x.CreUser=a.UpdUser
 					Where z.DocID is null
@@ -85,6 +85,56 @@ Begin
 					Left Outer Join [256DRO].[pur].[Devolutions] b On a.DocNo=b.DocID
 					Where b.StdID<>a.State and a.State='A') z
 				Where y.DocID=z.DocID
+
+			--AGENTES----------------------------------------------------------------------------
+			Insert Into [256DRO].[snt].[Agents]
+				(Name,Active,AdmDoc,ATypeID,Gln,TaxName,Cuit,IvaID,
+					AddressStreet,AddressNumber,AddressFloor,AddressNote,
+					CityID,PostalCode,Email,Phone,Fax,Contact,Schedule,
+					Note,CreUser,CreDate)
+			Select d.Name,d.Active,d.AdmDoc,
+				ATypeID=case when d.AgentID=1 then 4 when d.AgentID=2 then 2 
+					when d.AgentID=3 then 6 when d.AgentID=4 then 5 
+					when d.AgentID=5 then 1 when d.AgentID=6 then 7 
+					when d.AgentID=7 then 3 when d.AgentID=8 then 8 else 0 end,
+				d.Gln,d.Name,d.Cuit,IvaID=1,AddressStreet=d.Address,
+				AddressNumber='',AddressFloor='',AddressNote='',
+				d.CityID,d.PostalCode,d.Email,d.Phone,d.Fax,
+				Contact='',Schedule='',d.Note,d.UpdUser,d.UpdDate
+			From [256DRO].[pur].[WorkOrdersDev] a
+			Left Outer Join [256DRO].[snt].[Agents] b On a.AgentID=b.AgentID
+			Left Outer Join [256DRO].[pur].[Devolutions] w On a.WorkID=w.WorkID
+			Left Outer Join [ERPBosch].[purchasing].[Devolutions] c On w.DocID=c.DocNo
+			Left Outer Join [ERPBosch].[Purchasing].[Suppliers] d On c.LogAgentID=d.SupplierID
+			Left Outer Join [256DRO].[snt].[Agents] z On d.GLN=z.Gln
+			Where b.AgentID is null and z.Gln is null
+			Group By d.Name,d.Address,d.CityID,d.Gln,d.Cuit,d.AgentID,
+				c.LogAgentID,d.Active,d.AdmDoc,d.PostalCode,d.EMail,d.Phone,
+				d.Fax,d.Note,d.UpdUser,d.UpdDate
+
+			Update [256DRO].[pur].[WorkOrdersDev]
+				Set AgentID=z.AgentIO
+				From [256DRO].[pur].[WorkOrdersDev] y,
+				(Select WorkID=a.WorkID,AgentIO=b.AgentID
+					From [256DRO].[pur].[WorkOrdersDev] a
+					Left Outer Join [256DRO].[pur].[Devolutions] w On a.WorkID=w.WorkID
+					Left Outer Join [ERPBosch].[purchasing].[Devolutions] c On w.DocID=c.DocNo
+					Left Outer Join [ERPBosch].[Purchasing].[Suppliers] d On c.LogAgentID=d.SupplierID
+					Left Outer Join [256DRO].[snt].[Agents] b On d.GLN=b.Gln
+					Where a.AgentID=99999
+				) z
+				Where y.WorkID=z.WorkID
+
+			Insert Into [256DRO].[pur].[AgentsSupp]
+				(SupplierID,AgentID,Active,OrdNum)
+				Select a.SupplierID,a.AgentID,Active=1,OrdNum=99
+				From [256DRO].[pur].[WorkOrdersDev] a
+				Left Outer Join [256DRO].[snt].[Agents] c On a.AgentID=c.AgentID
+				Left Outer Join [256DRO].[pur].[AgentsSupp] b On a.SupplierID=b.SupplierID
+					and a.AgentID=b.AgentID
+				Where b.AgentID is null and c.AgentID is not null
+				Group By a.SupplierID,a.AgentID
+
 		Commit Transaction
 	End Try
 	Begin Catch

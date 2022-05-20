@@ -11,7 +11,7 @@ Begin
 		Begin Transaction
 			Insert Into [256DRO].[sal].[WorkOrdersDev]
 				(CustomerID,AgentID,CreUser,CreDate)
-				Select a.CustomerID,AgentID=isnull(y.LogAgentID,88888),a.UpdUser,
+				Select a.CustomerID,AgentID=isnull(y.LogAgentID,99999),a.UpdUser,
 					CreDate=case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end
 					From [ERPBosch].[Sales].[Devolutions] a
 					Left Outer Join [ERPBosch].[Sales].[DevOrders] b On a.OrdID=b.DocID
@@ -21,7 +21,7 @@ Begin
 						over (partition by DocID Order By a.DocID,a.UpdDate) as rn
 						From [ERPBosch].[Products].[StockItems] a Where a.Doc='DV') as w 
 							On a.DocID=w.DocID
-					Group By a.CustomerID,isnull(y.LogAgentID,88888),a.UpdUser,
+					Group By a.CustomerID,isnull(y.LogAgentID,99999),a.UpdUser,
 						case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end
 			Set Identity_Insert [256DRO].[sal].[DevReceivings] On
 			Insert Into [256DRO].[sal].[DevReceivings]
@@ -39,7 +39,7 @@ Begin
 							On a.DocID=w.DocID
 					Left Outer Join [256DRO].[sal].[WorkOrdersDev] x On 
 						x.CustomerID=a.CustomerID and
-						x.AgentID=isnull(y.LogAgentID,88888) 
+						x.AgentID=isnull(y.LogAgentID,99999) 
 						and	x.CreDate=case when w.UpdDate<a.UpdDate then w.UpdDate else a.UpdDate end 
 						and x.CreUser=a.UpdUser
 					Where z.DocID Is Null and (w.rn=1 or w.rn is null)
@@ -67,6 +67,56 @@ Begin
 					Left Outer Join [256DRO].[sal].[DevReceivings] b On a.DocID=b.DocID
 					Where b.StdID<>a.State and a.State='A') z
 				Where y.DocID=z.DocID
+
+			--AGENTES--------------------------------------------------------------------
+			Insert Into [256DRO].[snt].[Agents]
+				(Name,Active,AdmDoc,ATypeID,Gln,TaxName,Cuit,IvaID,
+					AddressStreet,AddressNumber,AddressFloor,AddressNote,
+					CityID,PostalCode,Email,Phone,Fax,Contact,Schedule,
+					Note,CreUser,CreDate)
+			Select d.Name,d.Active,d.AdmDoc,
+				ATypeID=case when d.AgentID=1 then 4 when d.AgentID=2 then 2 
+					when d.AgentID=3 then 6 when d.AgentID=4 then 5 
+					when d.AgentID=5 then 1 when d.AgentID=6 then 7 
+					when d.AgentID=7 then 3 when d.AgentID=8 then 8 else 0 end,
+				d.Gln,d.Name,d.Cuit,IvaID=1,AddressStreet=d.Address,
+				AddressNumber='',AddressFloor='',AddressNote='',
+				d.CityID,d.PostalCode,d.Email,d.Phone,d.Fax,
+				Contact='',Schedule='',d.Note,d.UpdUser,d.UpdDate
+			From [256DRO].[sal].[WorkOrdersDev] a
+			Left Outer Join [256DRO].[snt].[Agents] b On a.AgentID=b.AgentID
+			Left Outer Join [256DRO].[sal].[DevReceivings] w On a.WorkID=w.WorkID
+			Left Outer Join [ERPBosch].[sales].[Devolutions] c On w.DocID=c.DocID
+			Left Outer Join [ERPBosch].[sales].[Customers] d On c.LogAgentID=d.CustomerID
+			Left Outer Join [256DRO].[snt].[Agents] z On d.GLN=z.Gln
+			Where b.AgentID is null and z.Gln is null
+			Group By d.Name,d.Address,d.CityID,d.Gln,d.Cuit,d.AgentID,
+				c.LogAgentID,d.Active,d.AdmDoc,d.PostalCode,d.EMail,d.Phone,
+				d.Fax,d.Note,d.UpdUser,d.UpdDate
+
+			Update [256DRO].[sal].[WorkOrdersDev]
+				Set AgentID=z.AgentIO
+				From [256DRO].[sal].[WorkOrdersDev] y,
+				(Select WorkID=a.WorkID,AgentIO=b.AgentID
+					From [256DRO].[sal].[WorkOrdersDev] a
+					Left Outer Join [256DRO].[sal].[DevReceivings] w On a.WorkID=w.WorkID
+					Left Outer Join [ERPBosch].[sales].[Devolutions] c On w.DocID=c.DocID
+					Left Outer Join [ERPBosch].[sales].[Customers] d On c.LogAgentID=d.CustomerID
+					Left Outer Join [256DRO].[snt].[Agents] b On d.GLN=b.Gln
+					Where a.AgentID=99999
+				) z
+				Where y.WorkID=z.WorkID
+
+			Insert Into [256DRO].[sal].[AgentsCust]
+				(CustomerID,AgentID,Active,OrdNum)
+				Select a.CustomerID,a.AgentID,Active=1,OrdNum=99
+				From [256DRO].[sal].[WorkOrdersDev] a
+				Left Outer Join [256DRO].[snt].[Agents] c On a.AgentID=c.AgentID
+				Left Outer Join [256DRO].[sal].[AgentsCust] b On a.CustomerID=b.CustomerID
+					and a.AgentID=b.AgentID
+				Where b.AgentID is null and c.AgentID is not null
+				Group By a.CustomerID,a.AgentID
+
 		Commit Transaction
 	End Try
 	Begin Catch
