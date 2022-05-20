@@ -25,15 +25,15 @@
             Style="{DynamicResource wpfDateNowStyle}"/>
 
         <my:ccCboEventGroups Grid.Row="0" x:Name="EventGroupID" 
-            valBinding="true" valWidth="180" 
-            cntMargin="230,0,0,0" 
+            valBinding="true" valWidth="210" 
+            cntMargin="220,0,0,0" 
             Key="Evento:" lblWidth="60"
             RaiseValueChanged="EventGroupID_RaiseValueChanged"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         
         <my:ccCboTransTypes Grid.Row="0" x:Name="TransTypeID" 
             valBinding="true" valWidth="110" 
-            cntMargin="480,0,0,0" 
+            cntMargin="505,0,0,0" 
             Key="Por:" lblWidth="25"
             Style="{DynamicResource LbvComboBoxStyle}"/>
         
@@ -42,7 +42,7 @@
             txtMaxLength="4" txtTextAlignment="Center"
             txtStringFormatEnabled="####"
             txtStringFormatDisabled="0000;;####"
-            cntMargin="630,0,0,0" 
+            cntMargin="660,0,0,0" 
             Key="Max:" lblWidth="25"
             Style="{DynamicResource LbvTextBoxIntegerStyle}"/>
 
@@ -50,49 +50,50 @@
             Key="REGISTROS" valWidth="70"
             lblBackground="Black" lblForeground="White"
             txtStringFormatDisabled="########"  
-            cntMargin="705,0,0,0" valBinding="True"
+            cntMargin="735,0,0,0" valBinding="True"
             Style="{DynamicResource LbtTextBlockStyle}"/>
         <cc:ccLblTotBlock Grid.Row="0" x:Name="SumQtyPro" 
             Key="PROCESADOS" valWidth="70"
             lblBackground="DimGray" lblForeground="White"
             txtStringFormatDisabled="00000000;;########"  
-            cntMargin="780,0,0,0" valBinding="True"
+            cntMargin="810,0,0,0" valBinding="True"
             Style="{DynamicResource LbtTextBlockStyle}"/>
         <cc:ccLblTotBlock Grid.Row="0" x:Name="SumQtyFal" 
             Key="PENDIENTES" valWidth="70"
             lblBackground="DimGray" lblForeground="White"
             txtStringFormatDisabled="00000000;;########"  
-            cntMargin="855,0,0,0" valBinding="True"
+            cntMargin="885,0,0,0" valBinding="True"
             Style="{DynamicResource LbtTextBlockStyle}"/>
         <cc:ccLblTotBlock Grid.Row="0" x:Name="SumQtyErr" 
             Key="ERRORES" valWidth="70"
             lblBackground="Red" lblForeground="White"
             txtStringFormatDisabled="00000000;;########"  
-            cntMargin="930,0,0,0" valBinding="True"
+            cntMargin="960,0,0,0" valBinding="True"
             Style="{DynamicResource LbtTextBlockStyle}"/>        
 
 
         <cc:ccButton Grid.Row="0" x:Name="btnSearch"  
             Content="BUSCAR" ToolTip="Buscar"         
-            Width="70" Margin="1005,0,10,0" 
+            Width="70" Margin="1040,0,10,0" 
             Click="btnSearch_Click" VerticalAlignment="Top"           
             Style="{DynamicResource ButtonStyle}"/>
     
         
-        <cc:ccDataGrid x:Name="dtgDetail" Grid.Row="2" Margin="10,0,10,0"
-            Width="1070" Height="480" CanUserAddRows="False" IsReadOnly="True"
-            RowStyle="{DynamicResource DataGridRowAlternatingStyle}"
-            Style="{DynamicResource DataGridStyle}">
+        <cc:ceDataGrid x:Name="dtgDetail" Grid.Row="2" Margin="10,0,10,0"
+            Width="1100" Height="480" 
+            CanUserAddRows="False" IsReadOnly="True"
+            RowStyle="{StaticResource DataGridRowInfoStyle}"
+            Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
                 <DataGridTextColumn Binding="{Binding f_evento}" Header="FECHA" Width="65"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding h_evento}" Header="HORA" Width="35"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding EventType}" Header="TIPO" Width="70"
+                <DataGridTextColumn Binding="{Binding EventType}" Header="TIPO" Width="60"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding n_remito}" Header="REMITO" Width="85"
+                <DataGridTextColumn Binding="{Binding n_remito}" Header="REMITO" Width="98"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding n_factura}" Header="FACTURA" Width="85"
+                <DataGridTextColumn Binding="{Binding n_factura}" Header="FACTURA" Width="98"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding gln_origen}" Header="GLN_ORIGEN" Width="85"
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
@@ -108,7 +109,7 @@
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding lote}" Header="LOTE" Width="90"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
-                <DataGridTextColumn Binding="{Binding numero_serial}" Header="SERIE" Width="133"
+                <DataGridTextColumn Binding="{Binding numero_serial}" Header="SERIE" Width="136"
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridTextColumn Header="E" Width="10" IsReadOnly="True"
                     Binding="{Binding Flag}" 
@@ -120,6 +121,7 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>                            
                         </Grid.RowDefinitions>
                         <TextBlock Grid.Row="0" Text="ENTIDAD:" Margin="15,0,0,0"/>
                         <TextBlock Grid.Row="0" Text="{Binding EntityID, StringFormat={}{0:00000}}" Margin="70,0,0,0"/>
@@ -130,13 +132,16 @@
                         <TextBlock Grid.Row="0" Text="PRODUCTO:" Margin="715,0,0,0"/>
                         <TextBlock Grid.Row="0" Text="{Binding ProductID, StringFormat={}{0:00000}}" Margin="780,0,0,0"/>
                         <TextBlock Grid.Row="0" Text="{Binding ProdDesc}" Margin="820,0,0,0" />
-                        <TextBlock Grid.Row="1" Text="TRANSACCION Nº:" Margin="10,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding InfTransNum}" Margin="110,0,0,0"/>
-                        <TextBlock Grid.Row="1" Text="{Binding InfErrMsg}" Margin="258,0,0,0" Foreground="Red"/>
+                        <TextBlock Grid.Row="1" Text="EVENTO:" Margin="15,0,0,0"/>
+                        <TextBlock Grid.Row="1" Text="{Binding id_evento, StringFormat={}{0:00000}}" Margin="70,0,0,0"/>                        
+                        <TextBlock Grid.Row="1" Text="{Binding EventName}" Margin="110,0,0,0" />
+                        <TextBlock Grid.Row="2" Text="TRANSACCION Nº:" Margin="10,0,0,0"/>
+                        <TextBlock Grid.Row="2" Text="{Binding InfTransNum}" Margin="110,0,0,0"/>
+                        <TextBlock Grid.Row="2" Text="{Binding InfErrMsg}" Margin="258,0,0,0" Foreground="Red"/>
                     </Grid>                    
                 </DataTemplate>
             </DataGrid.RowDetailsTemplate>
-        </cc:ccDataGrid>
+        </cc:ceDataGrid>
     </Grid>
 </ui:cnRegs>
  

@@ -165,4 +165,9 @@
         <Setter Property="RowStyle" Value="{DynamicResource DataGridRowAlternatingRowPathStyle}"/>
     </Style>
 
+    <Style x:Key="DataGridRowInfoStyle" TargetType="{x:Type DataGridRow}">
+        <Setter Property="FontWeight" Value="Normal"/>
+        <Setter Property="FontSize" Value="10"/>
+    </Style>
+
 </ResourceDictionary>

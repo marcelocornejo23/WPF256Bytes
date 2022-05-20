@@ -11,7 +11,7 @@ As
 		Left Outer Join [pur].[Suppliers] b On a.SupplierID=b.SupplierID
 		Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
-			and d.ATypeTID=1 and d.ATypeSID=c.ATypeID
+			and d.ATypeTID=4 and d.ATypeSID=c.ATypeID
 GO
 
 Create Or Alter View [snt].[vDispatchNotes]
@@ -28,7 +28,7 @@ As
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
-			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
+			and d.ATypeSID=4 and d.ATypeTID=c.ATypeID
 GO
 
 Create Or Alter View [snt].[vInvoices]
@@ -45,7 +45,7 @@ As
 		Left Outer Join [sal].[Customers] b On a.CustomerID=b.CustomerID
 		Left Outer Join [snt].[Agents] c On a.AgentID=c.AgentID
 		Left Outer Join [snt].[vEvents] d On a.EventTypeID=d.EventTypeID
-			and d.ATypeSID=1 and d.ATypeTID=c.ATypeID
+			and d.ATypeSID=4 and d.ATypeTID=c.ATypeID
 GO
 
 Create Or Alter View [snt].[vPDevolutions]
@@ -64,7 +64,7 @@ As
 		Left Outer Join [pur].[Suppliers] d On b.SupplierID=d.SupplierID
 		Left Outer Join [snt].[Agents] e On b.AgentID=e.AgentID
 		Left Outer Join [snt].[vEvents] f On a.EventTypeID=f.EventTypeID
-			and f.ATypeSID=1 and f.ATypeTID=e.ATypeID
+			and f.ATypeSID=4 and f.ATypeTID=e.ATypeID
 GO
 
 
@@ -89,7 +89,7 @@ As
 		Left Outer Join [snt].[Agents] e On c.AgentID=e.AgentID
 		Left Outer Join [sal].[vDevOrders] f On b.OrdID=f.DocID
 		Left Outer Join [snt].[vEvents] z On a.EventTypeID=z.EventTypeID
-			and z.ATypeTID=1 and z.ATypeSID=e.ATypeID
+			and z.ATypeTID=4 and z.ATypeSID=e.ATypeID
 		Group By a.DocID,a.DocDate,f.DevLet,f.DevPto,f.DevNum,
 			c.CustomerID,d.Name,c.AgentID,e.Name,e.ATypeID,
 			e.Gln,e.Cuit,z.EventID,z.EventName,z.EventType

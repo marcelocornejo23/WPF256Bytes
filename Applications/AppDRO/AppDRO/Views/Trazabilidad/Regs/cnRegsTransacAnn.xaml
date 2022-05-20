@@ -154,12 +154,13 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="720" Height="300" 
-                    MouseDoubleClick="dtgParent_MouseDoubleClick" 
-                    RowDetailsTemplate="{StaticResource ErrorDetailTemplate}" 
-                    RowDetailsVisibilityMode="VisibleWhenSelected" CanUserAddRows="False"  
-                    RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                                
-                    Style="{DynamicResource DataGridStyle}">
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="720" Height="300" 
+                MouseDoubleClick="dtgParent_MouseDoubleClick" 
+                RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"   
+                RowDetailsTemplate="{StaticResource ErrorDetailTemplate}"                           
+                CanUserAddRows="False" IsReadOnly="True"
+                RowStyle="{StaticResource DataGridRowInfoStyle}"
+                Style="{DynamicResource DataGridEditErrorStyle}">
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding TransNum, StringFormat={}{0:N0}}" 
                             Header="Nº TRANSACCION" Width="100" IsReadOnly="True"
@@ -174,7 +175,7 @@
                             Header="NUMERO" Width="60" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ProdDesc}" 
-                            Header="PRODUCTO" Width="273" IsReadOnly="True"
+                            Header="PRODUCTO" Width="260" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding numero_serial}" 
                             Header="SERIE" Width="140" IsReadOnly="True"
@@ -185,7 +186,7 @@
                         Binding="{Binding Flag}" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
-            </cc:ccDataGrid>
+            </cc:ceDataGrid>
         </Grid>
     </Grid>
 </ui:cnRegs>

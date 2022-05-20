@@ -230,7 +230,7 @@
         BasedOn="{StaticResource LbvComboMC4Style}">
         <Setter Property="cntTipNote" Value="Las Búsquedas Pueden Realizarse Ingresando el Código, Cuit o Gln Seguido de Enter &#x0a;o Alfabéticamente en Forma Progresiva Ingresando Parte del Nombre "/>
         <Setter Property="valBinding" Value="True"/>
-        <Setter Property="cboIsPreLoaded" Value="True"/>
+        <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
 
         <Setter Property="Key" Value="Nombre:"/>

@@ -106,14 +106,14 @@
             </Grid.ColumnDefinitions>
             <cc:ccPopupExpander Grid.Column="0" x:Name="Customers" 
                 IsEntity="True" Height="75" InitEnabled="True" 
-                BarTitle="    A G E N T E  L O G I S T I C O  V E N T A S"   
+                BarTitle="    A G E N T E  S A N I TA R I O  V E N T A S"   
                 CntMain="AppDRO.cnEntSAgentReg,AppDRO"     
                 CntChild="AppDRO.cnEntSAgentDet,AppDRO"   
                 Visibility="Visible"
                 HorizontalAlignment="Left" VerticalAlignment="Top"/>
             <cc:ccPopupExpander Grid.Column="0" x:Name="Suppliers" 
                 IsEntity="True" Height="75" InitEnabled="True" 
-                BarTitle="    A G E N T E  L O G I S T I C O  C O M P R A S"   
+                BarTitle="    A G E N T E  S A N I T A R I O  C O M P R A S"   
                 CntMain="AppDRO.cnEntPAgentReg,AppDRO"     
                 CntChild="AppDRO.cnEntPAgentDet,AppDRO" 
                 Visibility="Collapsed"
@@ -206,12 +206,13 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-            <cc:ccDataGrid x:Name="dtgParent" Grid.Row="0" Width="810" Height="300" 
-                    MouseDoubleClick="dtgParent_MouseDoubleClick" 
-                    RowDetailsTemplate="{StaticResource ErrorDetailTemplate}" 
-                    RowDetailsVisibilityMode="VisibleWhenSelected" CanUserAddRows="False"  
-                    RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"                                
-                    Style="{DynamicResource DataGridStyle}">
+            <cc:ceDataGrid x:Name="dtgParent" Grid.Row="0" Width="810" Height="300" 
+                MouseDoubleClick="dtgParent_MouseDoubleClick" 
+                RowDetailsVisibilityChanged="dtgParent_RowDetailsVisibilityChanged"   
+                RowDetailsTemplate="{StaticResource ErrorDetailTemplate}"                            
+                CanUserAddRows="False" IsReadOnly="True"
+                RowStyle="{StaticResource DataGridRowInfoStyle}"
+                Style="{DynamicResource DataGridEditErrorStyle}">                
                 <DataGrid.Columns>
                     <DataGridTextColumn Binding="{Binding ProdDesc}" 
                             Header="PRODUCTO" Width="270" IsReadOnly="True"
@@ -220,7 +221,7 @@
                             Header="SERIE" Width="140" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridTextColumn Binding="{Binding ErrMsg}" 
-                            Header="MENSAJE DE ERROR" Width="338" IsReadOnly="True"
+                            Header="MENSAJE DE ERROR" Width="325" IsReadOnly="True"
                             CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                     <DataGridCheckBoxColumn Binding="{Binding Process, UpdateSourceTrigger=PropertyChanged}" 
                             Header="SEL" Width="30" IsReadOnly="False"/>
@@ -228,7 +229,7 @@
                         Binding="{Binding Flag}" 
                         CellStyle="{StaticResource DataGridFlagStyle}"/>
                 </DataGrid.Columns>
-            </cc:ccDataGrid>
+            </cc:ceDataGrid>
         </Grid>
     </Grid>
 </ui:cnRegs>

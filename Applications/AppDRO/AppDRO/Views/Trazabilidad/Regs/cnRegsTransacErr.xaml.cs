@@ -21,8 +21,6 @@ namespace AppDRO
     public partial class cnRegsTransacErr : Wpf256.cnRegs
     {
         private bool _clickprocess;
-        private int _rowheightmin = 20;
-        private int _rowheightmax = 100;
         private Edl256.cmBaseINPC _oEntity;
 
         List<SntDRO.dgTransmission> objTrans = new List<SntDRO.dgTransmission>();
@@ -264,19 +262,6 @@ namespace AppDRO
                         dtg.Visibility = Flag=="red" ? Visibility.Visible : Visibility.Collapsed;
                     }
                 }
-                var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgParent);
-                foreach (DataGridRow row in rows)
-                {
-                    row.Height = dtgParent.SelectedIndex != row.GetIndex() ? _rowheightmin : _rowheightmax + (Flag == "red" ? 40 : 0);
-                }
-            }
-            else
-            {
-                var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgParent);
-                foreach (DataGridRow row in rows)
-                {
-                    row.Height = dtgParent.SelectedIndex != row.GetIndex() ? _rowheightmin : _rowheightmax;
-                }
             }
         }
         #endregion
@@ -288,54 +273,58 @@ namespace AppDRO
         }
         private void ValEntity(Edl256.cmBaseINPC oEntity)
         {
-            _oEntity = oEntity;
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            switch (obj.FiltType)
+            try
             {
-                case 2:
-                    EdlDRO.cmPAgent oPAgent = (EdlDRO.cmPAgent)oEntity;
-                    if (oPAgent.Name != null)
-                    {
-                        obj.PAgentID = oPAgent.AgentID;
-                        obj.Cuit = oPAgent.Cuit;
-                        obj.Gln = oPAgent.Gln;
-                        obj.ATypeID = oPAgent.ATypeID;
-                    }
-                    else
-                    {
-                        obj.SAgentID = 0;
-                        obj.PAgentID = 0;
-                    }
-                    break;
-                case 3:
-                    EdlDRO.cmProduct oProduct = (EdlDRO.cmProduct)oEntity;
-                    if (oProduct.Name != null)
-                    {
-                        obj.Gtin = oProduct.Gtin;
-                    }
-                    else
-                    {
-                        obj.Gtin = "";
-                    }
-                    break;
-                case 4:
-                    break;
-                default:
-                    EdlDRO.cmSAgent oSAgent = (EdlDRO.cmSAgent)oEntity;
-                    if (oSAgent.Name != null)
-                    {
-                        obj.SAgentID = oSAgent.AgentID;
-                        obj.Cuit = oSAgent.Cuit;
-                        obj.Gln = oSAgent.Gln;
-                        obj.ATypeID = oSAgent.ATypeID;
-                    }
-                    else
-                    {
-                        obj.SAgentID = 0;
-                        obj.PAgentID = 0;
-                    }
-                    break;
+                _oEntity = oEntity;
+                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
+                switch (obj.FiltType)
+                {
+                    case 2:
+                        EdlDRO.cmPAgent oPAgent = (EdlDRO.cmPAgent)oEntity;
+                        if (oPAgent.Name != null)
+                        {
+                            obj.PAgentID = oPAgent.AgentID;
+                            obj.Cuit = oPAgent.Cuit;
+                            obj.Gln = oPAgent.Gln;
+                            obj.ATypeID = oPAgent.ATypeID;
+                        }
+                        else
+                        {
+                            obj.SAgentID = 0;
+                            obj.PAgentID = 0;
+                        }
+                        break;
+                    case 3:
+                        EdlDRO.cmProduct oProduct = (EdlDRO.cmProduct)oEntity;
+                        if (oProduct.Name != null)
+                        {
+                            obj.Gtin = oProduct.Gtin;
+                        }
+                        else
+                        {
+                            obj.Gtin = "";
+                        }
+                        break;
+                    case 4:
+                        break;
+                    default:
+                        EdlDRO.cmSAgent oSAgent = (EdlDRO.cmSAgent)oEntity;
+                        if (oSAgent.Name != null)
+                        {
+                            obj.SAgentID = oSAgent.AgentID;
+                            obj.Cuit = oSAgent.Cuit;
+                            obj.Gln = oSAgent.Gln;
+                            obj.ATypeID = oSAgent.ATypeID;
+                        }
+                        else
+                        {
+                            obj.SAgentID = 0;
+                            obj.PAgentID = 0;
+                        }
+                        break;
+                }
             }
+            catch { }
         }
 
         #endregion
@@ -343,11 +332,15 @@ namespace AppDRO
         #region FiltType_ValueChanged
         private void FiltType_ValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
-            Customers.Visibility = obj.FiltType < 2 ? Visibility.Visible : Visibility.Collapsed;
-            Suppliers.Visibility = obj.FiltType == 2 ? Visibility.Visible : Visibility.Collapsed;
-            Products.Visibility = obj.FiltType == 3 ? Visibility.Visible : Visibility.Collapsed;
-            ProdSerials.Visibility = obj.FiltType == 4 ? Visibility.Visible : Visibility.Collapsed;
+            try
+            {
+                EdlDRO.Trazabilidad.rgTransacErr obj = (EdlDRO.Trazabilidad.rgTransacErr)_oEntContext;
+                Customers.Visibility = obj.FiltType < 2 ? Visibility.Visible : Visibility.Collapsed;
+                Suppliers.Visibility = obj.FiltType == 2 ? Visibility.Visible : Visibility.Collapsed;
+                Products.Visibility = obj.FiltType == 3 ? Visibility.Visible : Visibility.Collapsed;
+                ProdSerials.Visibility = obj.FiltType == 4 ? Visibility.Visible : Visibility.Collapsed;
+            }
+            catch { }
         }
         #endregion
 

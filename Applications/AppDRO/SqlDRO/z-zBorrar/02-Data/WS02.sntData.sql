@@ -106,12 +106,16 @@ Insert Into snt.EventGroupTypes
 	(EventGroupID,EventTypeID) Values (7,23)
 GO
 
-Delete From [snt].[Events]
-Insert Into [snt].[Events]
+Delete From [256DRO].[snt].[Events]
+Insert Into [256DRO].[snt].[Events]
 	(EventID,EventTypeID,ATypeNID,ATypeSID,ATypeTID) 
-		Select EventID,EventCode,AgentNID,AgentSID,AgentTID 
-			From [WS02].[MTSBosch].[Trace].[Events]
+		Select EventID,EventCode,
+			AgentNID=case when AgentNID=1 then 4 when AgentNID=2 then 2 when AgentNID=3 then 6 when AgentNID=4 then 5 when AgentNID=5 then 1 when AgentNID=6 then 7 when AgentNID=7 then 3 when AgentNID=8 then 8 end,
+			AgentSID=case when AgentSID=1 then 4 when AgentSID=2 then 2 when AgentSID=3 then 6 when AgentSID=4 then 5 when AgentSID=5 then 1 when AgentSID=6 then 7 when AgentSID=7 then 3 when AgentSID=8 then 8 end,
+			AgentTID=case when AgentTID=1 then 4 when AgentTID=2 then 2 when AgentTID=3 then 6 when AgentTID=4 then 5 when AgentTID=5 then 1 when AgentTID=6 then 7 when AgentTID=7 then 3 when AgentTID=8 then 8 else 0 end
+			From [MTSBosch].[Trace].[Events] 
 GO
+
 
 Delete From [snt].[EventsDoc]
 Insert Into [snt].[EventsDoc]

@@ -21,8 +21,6 @@ namespace AppDRO
     public partial class cnRegsTransacAnn : Wpf256.cnRegs
     {
         private bool _clickprocess;
-        private int _rowheightmin = 20;
-        private int _rowheightmax = 100;
 
         List<SntDRO.dgTransmission> objTrans = new List<SntDRO.dgTransmission>();
         public cnRegsTransacAnn()
@@ -246,19 +244,6 @@ namespace AppDRO
                     {
                         dtg.Visibility = Flag == "red" ? Visibility.Visible : Visibility.Collapsed;
                     }
-                }
-                var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgParent);
-                foreach (DataGridRow row in rows)
-                {
-                    row.Height = dtgParent.SelectedIndex != row.GetIndex() ? _rowheightmin : _rowheightmax + (Flag == "red" ? 40 : 0);
-                }
-            }
-            else
-            {
-                var rows = Wpf256.DataGridHelper.GetDataGridRows(dtgParent);
-                foreach (DataGridRow row in rows)
-                {
-                    row.Height = dtgParent.SelectedIndex != row.GetIndex() ? _rowheightmin : _rowheightmax;
                 }
             }
         }

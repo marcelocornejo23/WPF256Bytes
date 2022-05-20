@@ -74,8 +74,8 @@ namespace AppDRO
                 Wpf256.CustomControls.bcComboBox val = this.Template.FindName("cbo", this) as Wpf256.CustomControls.bcComboBox;
                 if (val != null)
                 {
-                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, Name = "CLIENTE" });
-                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, Name = "PROVEEDOR" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 1, Name = "AGENTE SANITARIO VENTAS" });
+                    val._oItems.Add(new Edl256.edComboBox() { IdInt = 2, Name = "AGENTE SANITARIO COMPRAS" });
                     val._oItems.Add(new Edl256.edComboBox() { IdInt = 3, Name = "PRODUCTO" });
                     val._oItems.Add(new Edl256.edComboBox() { IdInt = 4, Name = "SERIE" });
                     val.SelectedValuePath = "IdInt";
