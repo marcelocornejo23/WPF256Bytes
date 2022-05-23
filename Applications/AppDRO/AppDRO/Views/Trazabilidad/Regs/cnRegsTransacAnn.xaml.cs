@@ -153,11 +153,18 @@ namespace AppDRO
                 BrlDRO.Trazabilidad.brRegTransacAnn oBrl = new BrlDRO.Trazabilidad.brRegTransacAnn();
                 try
                 {
+                    pgbBegin(3);
+                    pgbUpdate(1);
                     oBrl.GetData(obj, Wpf256.bcApplication._UserLog);
+                    pgbUpdate(2);
                     if (obj.Detail.Count == 0)
+                    {
+                        pgbEnd();
                         Wpf256.CustomControls.TaskDialog.Show("NO SE HA ENCONTRADO NINGUN REGISTRO");
+                    }
                     else
                     {
+                        pgbEnd();
                         foreach (Wpf256.CustomControls.ccLblBase ctrl in ControlsHelper.FindLogicalChildren<Wpf256.CustomControls.ccLblBase>(this))
                         {
                             ctrl.IsEnabled = false;
@@ -174,6 +181,7 @@ namespace AppDRO
                 }
                 catch (Exception exCmd)
                 {
+                    pgbEnd();
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                 }
             }

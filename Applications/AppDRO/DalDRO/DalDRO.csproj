@@ -145,6 +145,7 @@
     <Compile Include="Trazabilidad\daEventGroups.cs" />
     <Compile Include="Trazabilidad\daEventTypes.cs" />
     <Compile Include="Trazabilidad\daEvents.cs" />
+    <Compile Include="Trazabilidad\daParameters.cs" />
     <Compile Include="Trazabilidad\daRegTransacAnn.cs" />
     <Compile Include="Trazabilidad\daRegTransacErr.cs" />
     <Compile Include="Trazabilidad\daRepTransacInf.cs" />

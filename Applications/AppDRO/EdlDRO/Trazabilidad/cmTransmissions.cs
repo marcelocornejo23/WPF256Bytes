@@ -50,10 +50,20 @@ namespace EdlDRO.Trazabilidad
         #endregion
     }
     #endregion
+
+    #region dgUnLock
+    public class dgUnLock
+    {
+        public string Doc { get; set; }
+        public string LocUser { get; set; }
+        public DateTime LocDate { get; set; }
+    }
+    #endregion
     public class rgTransmission: cmTransmission
     {
         #region Detail
         public Edl256.FullObservableCollection<SntDRO.dgTransmission> Detail = new Edl256.FullObservableCollection<SntDRO.dgTransmission>();
+        public List<dgUnLock> UnLock = new List<dgUnLock>();
         public rgTransmission()
         {
             Detail.CollectionChanged += Detail_CollectionChanged;
@@ -65,6 +75,9 @@ namespace EdlDRO.Trazabilidad
             RaisePropertyChanged("SumQtyErr");
             RaisePropertyChanged("SumQtyEok");
             RaisePropertyChanged("SumQtyFal");
+            UnLock.Clear();
+            UnLock.AddRange(Detail.GroupBy(x => new { x.Doc, x.LocUser, x.LocDate }).
+                Select(y => new dgUnLock { Doc = y.First().Doc, LocUser = y.First().LocUser, LocDate = y.First().LocDate }).ToList());
         }
         #endregion
 

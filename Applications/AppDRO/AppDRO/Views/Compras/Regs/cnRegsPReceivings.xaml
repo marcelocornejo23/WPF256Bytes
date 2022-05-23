@@ -33,7 +33,7 @@
             Style="{DynamicResource ButtonStyle}"/>
 
         <cc:ceDataGrid x:Name="dtgProducts" Grid.Row="2"
-            Width="1252" Height="500" Margin="10,10,10,0"
+            Width="1232" Height="500" Margin="10,10,10,0"
             CanUserAddRows="False"
              Style="{DynamicResource DataGridEditErrorStyle}">
             <DataGrid.Columns>
@@ -50,7 +50,7 @@
                     Header="PRI" Width="30" IsReadOnly="True"  
                     CellStyle="{DynamicResource DataGridAlignToCenterCellStyle}"/>
                 <DataGridTextColumn Binding="{Binding ProdDesc}"
-                    Header="PRODUCTO" Width="300" 
+                    Header="PRODUCTO" Width="280" 
                     CellStyle="{DynamicResource DataGridAlignToLeftCellStyle}"/>
                 <DataGridCheckBoxColumn Binding="{Binding Serialized, UpdateSourceTrigger=PropertyChanged}" 
                     Header="SER" Width="25" IsReadOnly="True"/>
@@ -154,31 +154,31 @@
             </DataGrid.Columns>
         </cc:ceDataGrid>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyRem" 
-            valWidth="50" cntMargin="802,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="782,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyIng" 
-            valWidth="50" cntMargin="852,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="832,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyRet" 
-            valWidth="50" cntMargin="902,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="882,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyDev" 
-            valWidth="50" cntMargin="952,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="932,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubSntPen" 
-            valWidth="50" cntMargin="1002,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="982,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubSntErr" 
-            valWidth="50" cntMargin="1052,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="1032,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>
         <cc:ccLblTextBlock Grid.Row="3" x:Name="SubQtyDis" 
-            valWidth="50" cntMargin="1102,0,0,0" valBinding="True"
+            valWidth="50" cntMargin="1082,0,0,0" valBinding="True"
             txtStringFormatDisabled="0;;#"               
             Style="{DynamicResource LbvDGTotRightStyle}"/>        
     </Grid>

@@ -1,0 +1,81 @@
+﻿<ui:cnRegs x:Class="AppDRO.cnRegsSntParameters"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ui="clr-namespace:Wpf256;assembly=Wpf256"
+             xmlns:cc="clr-namespace:Wpf256.CustomControls;assembly=Wpf256"   
+             xmlns:local="clr-namespace:AppDRO"        
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="300">
+    <Grid x:Name="grdChildProc" 
+        Style="{DynamicResource GridChildFormStyle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10px"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>            
+        </Grid.RowDefinitions>
+        <cc:ccLblTextBox Grid.Row="1" x:Name="Gln" 
+            valBinding="true" lblWidth="150"
+            Style="{DynamicResource proGlnStyle}"/>
+        <cc:ccLblTextBox Grid.Row="2" x:Name="SNTPassword" 
+            Key="Password:" lblWidth="150"
+            txtMaxLength="20"    
+            valWidth="100" valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblDatePicker Grid.Row="3" x:Name="SNTDateIni" 
+            Key="Fecha Inicial:"  
+            valBinding="True" lblWidth="150"
+            Style="{DynamicResource wpfDateStyle}"/>
+        <cc:ccLblTextBox Grid.Row="4" x:Name="SNTMaxTransmits" 
+            Key="Maximo Transmision:" lblWidth="150"
+            valBinding="True" valWidth="40" txtMaxLength="4"
+            txtStringFormatEnabled="####" 
+            txtStringFormatDisabled="0000;;####"  
+            Style="{DynamicResource LbvTextBoxIntegerStyle}"/>        
+        <cc:ccLblCheckBox Grid.Row="5" x:Name="SNTShipments" 
+            Key="Transmitir No Despachados:" 
+            HorizontalAlignment="Left"
+            valBinding="True" lblWidth="150"
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <cc:ccLblCheckBox Grid.Row="6" x:Name="SNTUnlock" 
+            Key="Desbloquear Transmisiones:" 
+            HorizontalAlignment="Left"
+            valBinding="True" lblWidth="150"
+            Style="{DynamicResource wpfActiveStyle}"/>
+        <cc:ccLblTextBox Grid.Row="7" x:Name="GS1CodePack" 
+            Key="GS1 Codigo Pack:" lblWidth="150"
+            txtMaxLength="3"    
+            valWidth="30" valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="8" x:Name="GS1CodeCant" 
+            Key="GS1 Codigo Cantidad:" lblWidth="150"
+            txtMaxLength="3"    
+            valWidth="30" valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>
+        <cc:ccLblTextBox Grid.Row="9" x:Name="GS1CodeSerie" 
+            Key="GS1 Codigo Serie:" lblWidth="150"
+            txtMaxLength="3"    
+            valWidth="30" valBinding="True"      
+            Style="{DynamicResource LbvTextBoxStyle}"/>        
+    </Grid>
+</ui:cnRegs>
+  

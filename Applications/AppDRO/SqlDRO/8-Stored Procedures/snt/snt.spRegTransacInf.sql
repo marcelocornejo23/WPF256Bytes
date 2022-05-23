@@ -31,6 +31,8 @@ Create Or Alter Procedure [snt].[uspGetPendInfRV]
 As
 Begin
 	Begin Try
+		Declare @SNTShipments bit=(Select Top 1 SNTShipments
+			From [dbo].[Parameters])
 		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
@@ -39,6 +41,8 @@ Begin
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'RV') a
 			Left Outer Join [snt].[vDispatchNotes] b On a.DocTypID=b.DocID
+			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
+			Where c.ShipID>0 or @SNTShipments=1
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -56,6 +60,8 @@ Create Or Alter Procedure [snt].[uspGetPendInfFV]
 As
 Begin
 	Begin Try
+		Declare @SNTShipments bit=(Select Top 1 SNTShipments
+			From [dbo].[Parameters])
 		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
@@ -64,6 +70,8 @@ Begin
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'FV') a
 			Left Outer Join [snt].[vInvoices] b On a.DocTypID=b.DocID
+			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
+			Where c.ShipID>0 or @SNTShipments=1
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -81,6 +89,8 @@ Create Or Alter Procedure [snt].[uspGetPendInfDC]
 As
 Begin
 	Begin Try
+		Declare @SNTShipments bit=(Select Top 1 SNTShipments
+			From [dbo].[Parameters])
 		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
@@ -89,31 +99,8 @@ Begin
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DC') a
 			Left Outer Join [snt].[vPDevolutions] b On a.DocTypID=b.DocID
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspGetPendInfID]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'ID') a
-			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
+			Left Outer Join [pur].[WorkOrdersDev] c On b.WorkID=c.WorkID
+			Where c.ShipID>0 or @SNTShipments=1
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1
@@ -131,6 +118,8 @@ Create Or Alter Procedure [snt].[uspGetPendInfDE]
 As
 Begin
 	Begin Try
+		Declare @SNTShipments bit=(Select Top 1 SNTShipments
+			From [dbo].[Parameters])
 		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
 			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
 			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
@@ -139,6 +128,34 @@ Begin
 			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
 			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DE') a
 			Left Outer Join [snt].[vDestructions] b On a.DocTypID=b.DocID
+			Left Outer Join [sto].[WorkOrdersDes] c On b.WorkID=c.WorkID
+			Where c.ShipID>0 or @SNTShipments=1
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+
+Create Or Alter Procedure [snt].[uspGetPendInfID]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'ID') a
+			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
 	End Try
 	Begin Catch
 		Declare @ErrorID int,@RaisError bit=1

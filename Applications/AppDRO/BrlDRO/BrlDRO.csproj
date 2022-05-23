@@ -88,6 +88,7 @@
     <Compile Include="Stock\brDocDestruccion.cs" />
     <Compile Include="Stock\brRegProdPacks.cs" />
     <Compile Include="Stock\brRegProdSerials.cs" />
+    <Compile Include="Trazabilidad\brParameters.cs" />
     <Compile Include="Ventas\brDocFactura.cs" />
     <Compile Include="Ventas\brDocRemito.cs" />
     <Compile Include="Deudores\brFactProd.cs" />

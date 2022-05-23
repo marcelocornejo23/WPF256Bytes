@@ -16,7 +16,7 @@ GO
 
 Create Or Alter View [snt].[vDispatchNotes]
 As
-	Select a.DocID,a.DocDate,
+	Select a.DocID,a.DocDate,a.WorkID,
 		RemLet=a.DocLet,RemPto=a.DocPto,RemNum=a.DocNum,
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
@@ -33,7 +33,7 @@ GO
 
 Create Or Alter View [snt].[vInvoices]
 As
-	Select a.DocID,a.DocDate,
+	Select a.DocID,a.DocDate,a.WorkID,
 		RemLet='',RemPto=0,RemNum=0,
 		InvLet=a.DocLet,InvPto=a.DocPto,InvNum=a.DocNum,
 		EntityID=a.CustomerID,EntityName=isnull(b.Name,''),
@@ -50,7 +50,7 @@ GO
 
 Create Or Alter View [snt].[vPDevolutions]
 As
-	Select a.DocID,a.DocDate,RemLet=isnull(c.DocLet,''),
+	Select a.DocID,a.DocDate,a.WorkID,RemLet=isnull(c.DocLet,''),
 		RemPto=isnull(c.DocPto,0),RemNum=isnull(c.DocNum,0),
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=b.SupplierID,EntityName=isnull(d.Name,''),
@@ -97,7 +97,7 @@ GO
 
 Create Or Alter View [snt].[vDestructions]
 As
-	Select a.DocID,a.DocDate,RemLet=isnull(c.DocLet,''),
+	Select a.DocID,a.DocDate,a.WorkID,RemLet=isnull(c.DocLet,''),
 		RemPto=isnull(c.DocPto,0),RemNum=isnull(c.DocNum,0),
 		InvLet='',InvPto=0,InvNum=0,
 		EntityID=0,EntityName='',

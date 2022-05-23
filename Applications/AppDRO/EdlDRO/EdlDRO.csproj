@@ -147,6 +147,7 @@
     <Compile Include="Trazabilidad\cmEventGroups.cs" />
     <Compile Include="Trazabilidad\cmEventTypes.cs" />
     <Compile Include="Trazabilidad\cmEvents.cs" />
+    <Compile Include="Trazabilidad\cmParameters.cs" />
     <Compile Include="Trazabilidad\cmTransmissions.cs" />
     <Compile Include="Trazabilidad\erTransmissions.cs" />
     <Compile Include="Trazabilidad\rpTransacInf.cs" />

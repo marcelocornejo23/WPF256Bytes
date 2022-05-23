@@ -131,6 +131,8 @@ namespace SntDRO
                     DateTime VtoDate = Bdl256.fnHelper.ConvertToDateTime(dr["VtoDate"]);
                     oEntity.vencimiento = Bdl256.fnHelper.ConvertToDD_MM_YYYY(VtoDate);
                     oEntity.lote = dr["Batch"].ToString().Trim();
+                    oEntity.LocUser = dr["LocUser"].ToString().Trim();
+                    oEntity.LocDate = Bdl256.fnHelper.ConvertToDateTime(dr["LocDate"]);
                     oEntities.Add(oEntity);
                 }
                 oCollection.AddRange(oEntities.OrderBy(x => x.DocDate).ThenBy(x => x.numero_serial));
@@ -246,6 +248,13 @@ namespace SntDRO
                 oDal = null;
             }
             return RetVal;
+        }
+        #endregion
+
+        #region LocData
+        public void LocData(DateTime LocDate, string LocUser, string Doc, string UserLog)
+        {
+            int a = 1;
         }
         #endregion
     }

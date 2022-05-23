@@ -20,6 +20,7 @@ namespace SntDRO
     #region dgTransmission
     public class dgTransmission : Edl256.dgRow
     {
+        #region Fields
         private long _transnum;
         private DateTime _credate;
         private string _errmsg = "";
@@ -60,6 +61,7 @@ namespace SntDRO
         private bool _process;
         private long _inftransnum;
         private string _inferrmsg;
+        #endregion
 
         #region Properties
         public long TransNum
@@ -295,6 +297,9 @@ namespace SntDRO
             set { _note = value; RaisePropertyChanged("Note"); }
         }
         #endregion
+
+        public string LocUser { get; set; }
+        public DateTime LocDate { get; set; }
     }
     #endregion
 

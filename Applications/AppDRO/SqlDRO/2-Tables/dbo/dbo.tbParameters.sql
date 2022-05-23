@@ -35,15 +35,19 @@ Alter Table [dbo].[Parameters]
 Alter Table [dbo].[Parameters]
 	Add GLN char(13) not null default('')
 GO
-Update [dbo].[Parameters] Set GLN='7798168090003'
+Alter Table [256DRO].[dbo].[Parameters]
+	Add SNTShipments Bit Not Null Default(1)
+Alter Table [256DRO].[dbo].[Parameters]
+	Add SNTUnlook Bit Not Null Default(0)
 GO
 
-
-Update dbo.Parameters 
+Update [256DRO].dbo.Parameters 
 	Set SNTDateIni='20170101',SNTMaxTransmits=1000,GastoAdmFactura=150,GastoAdmCheques=250,
-		SNTPassword=EncryptByPassPhrase('Serre-Montauban 24 de julio de 1916','1234*Indico')
-	From dbo.Parameters
+		SNTPassword=EncryptByPassPhrase('Serre-Montauban 24 de julio de 1916','TRAZA1605'),
+		SNTShipments=1,SNTUnlock=0,GLN='7798168090003'
+	From [256DRO].dbo.Parameters
 GO
+
 
 Select SNTDateIni,SNTMaxTransmits,GastoAdmFactura,GastoAdmCheques,
 	SNTPassword=Convert(varchar(257),DecryptByPassPhrase(

@@ -25,6 +25,7 @@ namespace AppDRO
         private int eventgroupid;
         private int transtypeid;
 
+        EdlDRO.Trazabilidad.rgTransmission objReg;
         List<SntDRO.dgTransmission> objTrans = new List<SntDRO.dgTransmission>();
         public cnRegsTransacInf()
         {
@@ -41,8 +42,8 @@ namespace AppDRO
 
             Loaded += OnLoaded;
             InitializeComponent();
-            EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-            dtgDetail.ItemsSource = obj.Detail;
+            objReg = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
+            dtgDetail.ItemsSource = objReg.Detail;
             OkMsg = true;
         }
 
@@ -65,8 +66,7 @@ namespace AppDRO
                         break;
                     }
                 }
-                EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-                obj.EventGroupID = eventgroupid;
+                objReg.EventGroupID = eventgroupid;
                 Init();
             }
             catch (Exception exCmd)
@@ -89,9 +89,8 @@ namespace AppDRO
                 val.Text = "";
                 Wpf256.CustomControls.bcTextBlock lbl = SumQtyFal.Template.FindName("lbl", SumQtyFal) as Wpf256.CustomControls.bcTextBlock;
                 lbl.Text = "PENDIENTES";
-                EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-                obj.EventGroupID = eventgroupid;
-                obj.TransTypeID = transtypeid;
+                objReg.EventGroupID = eventgroupid;
+                objReg.TransTypeID = transtypeid;
                 Wpf256.bcChildWindow chw = Wpf256.ControlsHelper.FindParentChildWindow(this);
                 if (chw != null)
                 {
@@ -115,16 +114,14 @@ namespace AppDRO
         #region EventGroupID_RaiseValueChanged
         private void EventGroupID_RaiseValueChanged(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-            obj.TransTypeID = EventGroupID.oEntity.TransTypeID;
+            objReg.TransTypeID = EventGroupID.oEntity.TransTypeID;
         }
         #endregion
 
         #region btnSearch
         private void btnSearch_Click(object sender, RoutedEventArgs e)
         {
-            EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-            if (obj.EventGroupID == 0)
+            if (objReg.EventGroupID == 0)
             {
                 Wpf256.CustomControls.TaskDialog.Show("DEBE SELECCIONAR EL TIPO DE EVENTO");
             }
@@ -132,13 +129,16 @@ namespace AppDRO
             {
                 try
                 {
-                    eventgroupid = obj.EventGroupID;
-                    transtypeid = obj.TransTypeID;
+                    pgbBegin(5);
+                    eventgroupid = objReg.EventGroupID;
+                    transtypeid = objReg.TransTypeID;
+                    pgbUpdate(2);
                     SntDRO.brTransInf oBrl = new SntDRO.brTransInf();
-                    oBrl.GetPendTransmissions(obj.Detail, obj.DateIni, obj.DateEnd,
-                        obj.EventGroupID, obj.TransTypeID,
+                    oBrl.GetPendTransmissions(objReg.Detail, objReg.DateIni, objReg.DateEnd,
+                        objReg.EventGroupID, objReg.TransTypeID,
                         Wpf256.bcApplication._UserLog);
-                    if (obj.Detail.Count > 0)
+                    pgbUpdate(4);
+                    if (objReg.Detail.Count > 0)
                     {
                         DateIni.IsEnabled = false;
                         DateEnd.IsEnabled = false;
@@ -152,14 +152,17 @@ namespace AppDRO
                             Wpf256.ucRegs ucr = (Wpf256.ucRegs)chw;
                             ucr.btnEnabled(true, true);
                         }
+                        pgbEnd();
                     }
                     else
                     {
+                        pgbEnd();
                         Wpf256.CustomControls.TaskDialog.Show("NO SE ENCONTRARON REGISTROS PENDIENTES DE TRANSMISION");
                     }
                 }
                 catch (Exception exCmd)
                 {
+                    pgbEnd();
                     Wpf256.CustomControls.TaskDialog.ShowWarning(exCmd);
                     Init();
                 }
@@ -171,12 +174,11 @@ namespace AppDRO
         public override string ValidBeginProcess()
         {
             string RetVal = "";
-            EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-            if (obj.Detail.Count == 0)
+            if (objReg.Detail.Count == 0)
                 RetVal = "NO EXISTEN TRANSACCIONES PENDIENTES PARA TRANSMITIR";
             else
             {
-                if (obj.MaxTransmits < 1)
+                if (objReg.MaxTransmits < 1)
                     RetVal = "LA CANTIDAD MAXIMA DE SERIES A TRANSMITIR DEBE SER MAYOR QUE CERO";
             }
             return RetVal;
@@ -192,30 +194,29 @@ namespace AppDRO
                 string idprev = "";
                 string idcurr = "";
                 int series = 0;
-                EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
-                pgbBegin(obj.Detail.Count);
-                for (int i = 0; i < obj.Detail.Count; i++)
+                pgbBegin(objReg.Detail.Count);
+                for (int i = 0; i < objReg.Detail.Count; i++)
                 {
-                    idcurr = obj.Detail[i].Doc + obj.Detail[i].DocID.ToString().Trim();
-                    if (obj.TransTypeID < 3)
+                    idcurr = objReg.Detail[i].Doc + objReg.Detail[i].DocID.ToString().Trim();
+                    if (objReg.TransTypeID < 3)
                     {
-                        idcurr = idcurr + obj.Detail[i].ProductID.ToString().Trim() +
-                            obj.Detail[i].BatchID.ToString().Trim();
-                        if (obj.TransTypeID == 1)
-                            idcurr = idcurr + obj.Detail[i].SerialID.ToString().Trim();
+                        idcurr = idcurr + objReg.Detail[i].ProductID.ToString().Trim() +
+                            objReg.Detail[i].BatchID.ToString().Trim();
+                        if (objReg.TransTypeID == 1)
+                            idcurr = idcurr + objReg.Detail[i].SerialID.ToString().Trim();
                     }
-                    if (idprev != idcurr || series > obj.MaxTransmits)
+                    if (idprev != idcurr || series > objReg.MaxTransmits)
                     {
                         series = 0;
                         Transmission(i);
                         objTrans.Clear();
                     }
                     idprev = idcurr;
-                    objTrans.Add(obj.Detail[i]);
+                    objTrans.Add(objReg.Detail[i]);
                     series++;
                 }
-                Transmission(obj.Detail.Count);
-                ErrMsg= obj.SumQtyErr > 0? "ERRORES":"";
+                Transmission(objReg.Detail.Count);
+                ErrMsg = objReg.SumQtyErr > 0? "ERRORES":"";
             }
             catch (Exception exCmd)
             {
@@ -234,10 +235,9 @@ namespace AppDRO
                 {
                     SntDRO.brTransUpd oBrl = new SntDRO.brTransUpd();
                     oBrl.InfData("I",objTrans, Wpf256.bcApplication.AppTesting, Wpf256.bcApplication._UserLog);
-                    EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
                     for (int i = 0; i < objTrans.Count; i++)
                     {
-                        obj.Detail.Where(x => x.Doc == objTrans[i].Doc &
+                        objReg.Detail.Where(x => x.Doc == objTrans[i].Doc &
                             x.DocID == objTrans[i].DocID &
                             x.SerialID == objTrans[i].SerialID)
                             .Update(x => x.InfTransNum = objTrans[i].InfTransNum)
@@ -256,23 +256,48 @@ namespace AppDRO
         #region DtgUpdate
         private void dtgUpdate(int Index, int Proc)
         {
-            EdlDRO.Trazabilidad.rgTransmission obj = (EdlDRO.Trazabilidad.rgTransmission)_oEntContext;
             Dispatcher.Invoke(() =>
             {
                 Wpf256.CustomControls.bcTextBlox val = SumQtyPro.Template.FindName("txt", SumQtyPro) as Wpf256.CustomControls.bcTextBlox;
-                val.Text = obj.SumQtyPro.ToString();
+                val.Text = objReg.SumQtyPro.ToString();
                 val = SumQtyErr.Template.FindName("txt", SumQtyErr) as Wpf256.CustomControls.bcTextBlox;
-                val.Text = obj.SumQtyErr.ToString();
+                val.Text = objReg.SumQtyErr.ToString();
                 val = SumQtyFal.Template.FindName("txt", SumQtyFal) as Wpf256.CustomControls.bcTextBlox;
-                val.Text = obj.SumQtyFal!=0?obj.SumQtyFal.ToString():obj.SumQtyEok.ToString();
+                val.Text = objReg.SumQtyFal!=0?objReg.SumQtyFal.ToString():objReg.SumQtyEok.ToString();
                 Wpf256.CustomControls.bcTextBlock lbl = SumQtyFal.Template.FindName("lbl", SumQtyFal) as Wpf256.CustomControls.bcTextBlock;
-                lbl.Text = obj.SumQtyFal != 0 ? "PENDIENTES" : "SIN ERRORES";
+                lbl.Text = objReg.SumQtyFal != 0 ? "PENDIENTES" : "SIN ERRORES";
                 //dtgDetail.Items.Refresh();
                 //dtgDetail.SelectedIndex = Index;
                 //if (dtgDetail.SelectedItem != null)
                     //dtgDetail.ScrollIntoView(dtgDetail.SelectedItem);
                     pgbUpdate(Proc);
             });
+        }
+        #endregion
+
+        #region UnLockTransmit
+        public override void EndProcess()
+        {
+            UnLockTransmit();
+        }
+        public override void Cancel() 
+        {
+            UnLockTransmit();
+        }
+        private void UnLockTransmit()
+        {
+            try
+            {
+                SntDRO.brTransUpd oBrl = new SntDRO.brTransUpd();
+                foreach (EdlDRO.Trazabilidad.dgUnLock item in objReg.UnLock)
+                {
+                    oBrl.LocData(item.LocDate, item.LocUser, item.Doc, Wpf256.bcApplication._UserLog);
+                }
+            }
+            catch (Exception exCmd)
+            {
+                throw (exCmd);
+            }
         }
         #endregion
     }

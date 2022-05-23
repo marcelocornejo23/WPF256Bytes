@@ -692,6 +692,9 @@
     <Compile Include="Views\Trazabilidad\Regs\cnRegsAdmDocTypes.xaml.cs">
       <DependentUpon>cnRegsAdmDocTypes.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Trazabilidad\Regs\cnRegsSntParameters.xaml.cs">
+      <DependentUpon>cnRegsSntParameters.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Trazabilidad\Regs\cnRegsTransacAnn.xaml.cs">
       <DependentUpon>cnRegsTransacAnn.xaml</DependentUpon>
     </Compile>
@@ -1421,6 +1424,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="Views\Trazabilidad\Regs\cnRegsAdmDocTypes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Trazabilidad\Regs\cnRegsSntParameters.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>

@@ -21,9 +21,21 @@ namespace Wpf256
         public ucRegs()
         {
             Loaded += OnLoaded;
-            Unloaded += base.ucUnLoaded;
+            Unloaded += OnUnloaded;
             InitializeComponent();
         }
+
+        #region UnLoaded
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            foreach (cnRegs cnp in ControlsHelper.FindVisualChildren<cnRegs>(this))
+            {
+                cnp.Cancel();
+                break;
+            }
+            --bcApplication._OpenForms;
+        }
+        #endregion
 
         #region Loaded
         private void OnLoaded(object sender, RoutedEventArgs e)
