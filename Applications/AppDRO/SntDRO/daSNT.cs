@@ -130,7 +130,7 @@ namespace SntDRO
             try
             {
                 string spName = "";
-                switch(ProcType)
+                switch (ProcType)
                 {
                     case "I":
                         spName = "[snt].[uspUpdTransacInf]";
@@ -175,6 +175,49 @@ namespace SntDRO
                 RetVal = "Error Base de Datos: " + ex.Message;
             }
             return RetVal;
+        }
+        #endregion
+
+        #region LocData
+        public int LocData(DateTime LocDate, string LocUser, string Doc, string UserLog)
+        {
+            int Flag = -1;
+            try
+            {
+                SqlConnection oCon = new SqlConnection(Bdl256.bdHelper.GetBDConnectionString());
+                SqlCommand oCmd = new SqlCommand("[snt].[uspUpdTransacLoc]", oCon);
+                oCmd.CommandTimeout = Bdl256.bdHelper.GetBDCommandTimeout();
+                oCmd.CommandType = CommandType.StoredProcedure;
+                oCmd.Parameters.Add("@LocDate", SqlDbType.DateTime).Value = LocDate;
+                oCmd.Parameters.Add("@LocUser", SqlDbType.VarChar).Value = LocUser;
+                oCmd.Parameters.Add("@Doc", SqlDbType.Char, 2).Value = Doc;
+                oCmd.Parameters.Add("@UserLog", SqlDbType.VarChar).Value = UserLog;
+                SqlParameter parReturn = new SqlParameter("@Flag", SqlDbType.Int, 4);
+                parReturn.Direction = ParameterDirection.ReturnValue;
+                oCmd.Parameters.Add(parReturn);
+                try
+                {
+                    oCon.Open();
+                    oCmd.ExecuteNonQuery();
+                    Flag = (int)parReturn.Value;
+                }
+                catch (Exception exCmd)
+                {
+                    throw exCmd;
+                }
+                finally
+                {
+                    if (oCmd != null)
+                        oCmd = null;
+                    if (oCon != null)
+                        oCon.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return Flag;
         }
         #endregion
     }

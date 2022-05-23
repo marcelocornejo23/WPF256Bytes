@@ -254,7 +254,20 @@ namespace SntDRO
         #region LocData
         public void LocData(DateTime LocDate, string LocUser, string Doc, string UserLog)
         {
-            int a = 1;
+            daTransInf oDal = new daTransInf();
+            int RetVal;
+            try
+            {
+                RetVal = oDal.LocData(LocDate, LocUser, Doc, UserLog);
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            finally
+            {
+                oDal = null;
+            }
         }
         #endregion
     }

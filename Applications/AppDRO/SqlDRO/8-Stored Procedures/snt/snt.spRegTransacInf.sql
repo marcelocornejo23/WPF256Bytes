@@ -1,196 +1,4 @@
-﻿Create Or Alter Procedure [snt].[uspGetPendInfIC]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'IC') a
-			Left Outer Join [snt].[vReceivings] b On a.DocTypID=b.DocID
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspGetPendInfRV]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Declare @SNTShipments bit=(Select Top 1 SNTShipments
-			From [dbo].[Parameters])
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'RV') a
-			Left Outer Join [snt].[vDispatchNotes] b On a.DocTypID=b.DocID
-			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
-			Where c.ShipID>0 or @SNTShipments=1
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspGetPendInfFV]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Declare @SNTShipments bit=(Select Top 1 SNTShipments
-			From [dbo].[Parameters])
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'FV') a
-			Left Outer Join [snt].[vInvoices] b On a.DocTypID=b.DocID
-			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
-			Where c.ShipID>0 or @SNTShipments=1
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspGetPendInfDC]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Declare @SNTShipments bit=(Select Top 1 SNTShipments
-			From [dbo].[Parameters])
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DC') a
-			Left Outer Join [snt].[vPDevolutions] b On a.DocTypID=b.DocID
-			Left Outer Join [pur].[WorkOrdersDev] c On b.WorkID=c.WorkID
-			Where c.ShipID>0 or @SNTShipments=1
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspGetPendInfDE]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Declare @SNTShipments bit=(Select Top 1 SNTShipments
-			From [dbo].[Parameters])
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'DE') a
-			Left Outer Join [snt].[vDestructions] b On a.DocTypID=b.DocID
-			Left Outer Join [sto].[WorkOrdersDes] c On b.WorkID=c.WorkID
-			Where c.ShipID>0 or @SNTShipments=1
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-
-Create Or Alter Procedure [snt].[uspGetPendInfID]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'ID') a
-			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspGetPendInfPE]
-(
-	@DateIni char(8),@DateEnd char(8),
-	@UserLog varchar(20)
-)
-As
-Begin
-	Begin Try
-		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
-			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
-			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
-			b.InvLet,b.InvPto,b.InvNum,
-			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
-			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName
-			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,'PE') a
-			Left Outer Join [snt].[vLosses] b On a.DocTypID=b.DocID
-	End Try
-	Begin Catch
-		Declare @ErrorID int,@RaisError bit=1
-		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
-		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
-	End Catch
-End	
-GO
-
-Create Or Alter Procedure [snt].[uspUpdTransacInf]
+﻿Create Or Alter Procedure [snt].[uspUpdTransacInf]
 (
 	@XmlPath varchar(50),@XmlCollection nvarchar(max),
 		@UserLog varchar(20)
@@ -238,4 +46,365 @@ Begin
 End
 Return @Flag
 GO
+
+Create Or Alter Procedure [snt].[uspUpdTransacLoc]
+(
+	@LocDate datetime,@LocUser varchar(20),
+	@Doc char(2),@UserLog varchar(20)
+)
+As
+Begin
+	Set Xact_Abort, NoCount On
+	Declare @Flag int
+	Begin Try
+		Set @Flag=1
+		Begin Transaction
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+				and CreDate=@LocDate and CreUser=@LocUser
+			Update [dbo].[Parameters] 
+				Set SNTUnLock=0,SNTShipments=0
+		Commit Transaction
+	End Try
+	Begin Catch
+		Set @Flag=-1
+		If @@Trancount>0 Rollback Transaction
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+Return @Flag
+GO
+
+Create Or Alter Procedure [snt].[uspGetPendInfIC]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @CreDate datetime=getdate(),@Doc char(2)='IC'
+		Declare @SNTUnlock bit
+		Select Top 1 @SNTUnlock=SNTUnLock
+			From [dbo].[Parameters]
+		If @SNTUnlock=1
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+		Insert Into [snt].[TransacLoc]
+			(Doc,DocID,SerialID,CreDate,CreUser)
+			Select a.DocTyp,a.DocTypID,a.SerialID,@CreDate,@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vReceivings] b On a.DocTypID=b.DocID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+			Where z.SerialID is null
+
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName,
+			LocDate=@CreDate,LocUser=@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vReceivings] b On a.DocTypID=b.DocID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+				and z.CreDate=@CreDate and z.CreUser=@UserLog
+			Where z.SerialID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspGetPendInfRV]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @CreDate datetime=getdate(),@Doc char(2)='RV'
+		Declare @SNTUnlock bit,@SNTShipments bit
+		Select Top 1 @SNTUnlock=SNTUnLock,@SNTShipments=SNTShipments
+			From [dbo].[Parameters]
+		If @SNTUnlock=1
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+		Insert Into [snt].[TransacLoc]
+			(Doc,DocID,SerialID,CreDate,CreUser)
+			Select a.DocTyp,a.DocTypID,a.SerialID,@CreDate,@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vDispatchNotes] b On a.DocTypID=b.DocID
+			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is null
+
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName,
+			LocDate=@CreDate,LocUser=@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vDispatchNotes] b On a.DocTypID=b.DocID
+			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+				and z.CreDate=@CreDate and z.CreUser=@UserLog
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End
+GO
+
+Create Or Alter Procedure [snt].[uspGetPendInfFV]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @CreDate datetime=getdate(),@Doc char(2)='FV'
+		Declare @SNTUnlock bit,@SNTShipments bit
+		Select Top 1 @SNTUnlock=SNTUnLock,@SNTShipments=SNTShipments
+			From [dbo].[Parameters]
+		If @SNTUnlock=1
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+		Insert Into [snt].[TransacLoc]
+			(Doc,DocID,SerialID,CreDate,CreUser)
+			Select a.DocTyp,a.DocTypID,a.SerialID,@CreDate,@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vInvoices] b On a.DocTypID=b.DocID
+			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is null
+
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName,
+			LocDate=@CreDate,LocUser=@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vInvoices] b On a.DocTypID=b.DocID
+			Left Outer Join [sal].[WorkOrders] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+				and z.CreDate=@CreDate and z.CreUser=@UserLog
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspGetPendInfDC]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @CreDate datetime=getdate(),@Doc char(2)='DC'
+		Declare @SNTUnlock bit,@SNTShipments bit
+		Select Top 1 @SNTUnlock=SNTUnLock,@SNTShipments=SNTShipments
+			From [dbo].[Parameters]
+		If @SNTUnlock=1
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+		Insert Into [snt].[TransacLoc]
+			(Doc,DocID,SerialID,CreDate,CreUser)
+			Select a.DocTyp,a.DocTypID,a.SerialID,@CreDate,@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vPDevolutions] b On a.DocTypID=b.DocID
+			Left Outer Join [pur].[WorkOrdersDev] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is null
+
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName,
+			LocDate=@CreDate,LocUser=@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vPDevolutions] b On a.DocTypID=b.DocID
+			Left Outer Join [pur].[WorkOrdersDev] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+				and z.CreDate=@CreDate and z.CreUser=@UserLog
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspGetPendInfDE]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @CreDate datetime=getdate(),@Doc char(2)='DE'
+		Declare @SNTUnlock bit,@SNTShipments bit
+		Select Top 1 @SNTUnlock=SNTUnLock,@SNTShipments=SNTShipments
+			From [dbo].[Parameters]
+		If @SNTUnlock=1
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+		Insert Into [snt].[TransacLoc]
+			(Doc,DocID,SerialID,CreDate,CreUser)
+			Select a.DocTyp,a.DocTypID,a.SerialID,@CreDate,@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vDestructions] b On a.DocTypID=b.DocID
+			Left Outer Join [sto].[WorkOrdersDes] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is null
+
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName,
+			LocDate=@CreDate,LocUser=@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vDestructions] b On a.DocTypID=b.DocID
+			Left Outer Join [sto].[WorkOrdersDes] c On b.WorkID=c.WorkID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+				and z.CreDate=@CreDate and z.CreUser=@UserLog
+			Where (c.ShipID>0 or @SNTShipments=1)
+				and z.SerialID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspGetPendInfID]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @CreDate datetime=getdate(),@Doc char(2)='ID'
+		Declare @SNTUnlock bit
+		Select Top 1 @SNTUnlock=SNTUnLock
+			From [dbo].[Parameters]
+		If @SNTUnlock=1
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+		Insert Into [snt].[TransacLoc]
+			(Doc,DocID,SerialID,CreDate,CreUser)
+			Select a.DocTyp,a.DocTypID,a.SerialID,@CreDate,@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+			Where z.SerialID is null
+
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName,
+			LocDate=@CreDate,LocUser=@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vSDevolutions] b On a.DocTypID=b.DocID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+				and z.CreDate=@CreDate and z.CreUser=@UserLog
+			Where z.SerialID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
+Create Or Alter Procedure [snt].[uspGetPendInfPE]
+(
+	@DateIni char(8),@DateEnd char(8),
+	@UserLog varchar(20)
+)
+As
+Begin
+	Begin Try
+		Declare @CreDate datetime=getdate(),@Doc char(2)='PE'
+		Declare @SNTUnlock bit
+		Select Top 1 @SNTUnlock=SNTUnLock
+			From [dbo].[Parameters]
+		If @SNTUnlock=1
+			Delete [snt].[TransacLoc] Where Doc=@Doc
+		Insert Into [snt].[TransacLoc]
+			(Doc,DocID,SerialID,CreDate,CreUser)
+			Select a.DocTyp,a.DocTypID,a.SerialID,@CreDate,@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vLosses] b On a.DocTypID=b.DocID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+			Where z.SerialID is null
+
+		Select a.DocTyp,b.DocID,a.ProductID,a.BatchID,a.SerialID,a.UpdDate,
+			a.TraceCode,a.ProductName,a.Detail,a.Batch,a.VtoDate,a.Gtin,
+			a.SerialNum,b.DocDate,b.RemLet,b.RemPto,b.RemNum,
+			b.InvLet,b.InvPto,b.InvNum,
+			b.EntityID,b.EntityName,b.AgentID,b.AgentName,
+			b.Gln,b.Cuit,b.EventID,b.EventType,b.EventName,
+			LocDate=@CreDate,LocUser=@UserLog
+			From [snt].[ufnGetSNTInf](@DateIni,@DateEnd,@Doc) a
+			Left Outer Join [snt].[vLosses] b On a.DocTypID=b.DocID
+			Left Outer Join [snt].[TransacLoc] z On a.DocTyp=z.Doc
+				and b.DocID=z.DocID and a.SerialID=z.SerialID
+				and z.CreDate=@CreDate and z.CreUser=@UserLog
+			Where z.SerialID is not null
+	End Try
+	Begin Catch
+		Declare @ErrorID int,@RaisError bit=1
+		Exec [dbo].[uspErrorLog] @ErrorID Output,@UserLog
+		Exec [dbo].[uspErrorPrint] @ErrorID,@RaisError
+	End Catch
+End	
+GO
+
 
