@@ -57,7 +57,7 @@
         <Setter Property="valBinding" Value="True"/>        
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
-        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboMinLengthToSearch" Value="3"/>
         <Setter Property="Key" Value="Producto:"/>
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="valWidth" Value="235"/>
@@ -92,7 +92,7 @@
         <Setter Property="Key" Value="Producto:"/>
         <Setter Property="cboIsPreLoaded" Value="false"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
-        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboMinLengthToSearch" Value="3"/>
         <Setter Property="cboIsTargetUpdateEnabled" Value="False"/>        
         <Setter Property="lblWidth" Value="70"/>
         <Setter Property="valWidth" Value="250"/>

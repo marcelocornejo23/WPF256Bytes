@@ -18,7 +18,7 @@
         <Setter Property="Key" Value="Laboratorio:"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
-        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboMinLengthToSearch" Value="3"/>
     </Style>
 
     <Style x:Key="alfDrugStyle" TargetType="{x:Type cc:ccLblComboBox}" 
@@ -26,7 +26,7 @@
         <Setter Property="Key" Value="Droga:"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
-        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboMinLengthToSearch" Value="3"/>
     </Style>
 
     <Style x:Key="prodgPowerDosageStyle" TargetType="{x:Type cc:dgComboMul}" 
@@ -61,7 +61,7 @@
         BasedOn="{StaticResource ComboMulGridStyle}">
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="True"/>
-        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboMinLengthToSearch" Value="3"/>
         <Setter Property="SelectedValue" Value="{Binding Path=ProductID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
@@ -163,7 +163,7 @@
         <Setter Property="SelectedValue" Value="{Binding Path=EntityID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
         <Setter Property="cboIsPreLoaded" Value="False"/>
         <Setter Property="cboIsNumericSearch" Value="true"/>
-        <Setter Property="cboMinLengthToSearch" Value="2"/>
+        <Setter Property="cboMinLengthToSearch" Value="3"/>
         <Setter Property="DisplayMemberPath" Value="Name"/>
         <Setter Property="cboParentName" Value=""/>
         <Setter Property="col10Header" Value="codigo"/>
